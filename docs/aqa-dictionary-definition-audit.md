@@ -67,7 +67,8 @@ cited question are represented. It is not owner approval or independent review.
 | AQA A-level Biology 7402 — sure | `SCI-1129` proteome, `SCI-1130` DNA probe, `SCI-1132` all-or-nothing principle, `SCI-1141` homologous chromosomes, `SCI-1144` gene pool, `SCI-1145` non-coding DNA and `SCI-1038` gene mutation. Genetic diversity and gene mutation now include the relevant credited points. The population row is restored to main while saved-card migration is coordinated. Gene mutation and non-coding DNA use a June 2020 cover that matches AQA’s November-labelled file. |
 | AQA GCSE Trilogy 8464 — sure | `SCI-0521` malignant tumour, `SCI-1133` double circulation, `SCI-1134` dilute aqueous solution, `SCI-1138` inelastic deformation, `SCI-1146` aqueous, `SCI-1147` vaporisation, `SCI-1151` efficacy and `SCI-1152` toxicity. The vaporisation scheme has a June 2020 cover and matches AQA’s November-labelled file.  |
 | AQA A-level Biology 7402 — requires review | `SCI-1131` autosomal linkage and `SCI-1148` genetic diversity. The linkage question asks pupils to explain the results of a genetic cross, and does not directly ask for a definition. The genetic-diversity question asks for the meaning in a specific investigation; its general wording needs further confirmation. |
-| AQA GCSE Trilogy 8464 — requires review | `SCI-1149` reaction time and `SCI-1150` dose. The reaction-time question is a context-specific example, not an explicitly stated general definition. The specimen question's matching answer describes the concentration to use and how often to give the drug. The entry now explicitly presents that as the AQA drug-testing context and retains a note distinguishing an individual dose from a dosing schedule. |
+| AQA GCSE Trilogy 8464 — requires review | `SCI-1149` reaction time. The question is a context-specific example, not an explicitly stated general definition. |
+| AQA GCSE Trilogy 8464 — owner decision | `SCI-1150` dose. On 22 December 2026 the owner chose the more specific specimen wording. The entry presents it as an AQA drug-testing context and retains a note distinguishing an individual dose from a dosing schedule. The owner has not approved the wider batch. |
 | Deferred — GCSE Separate Sciences | The remaining 18 entries are sourced from 8461/8462/8463 papers and have not been re-reviewed in this pass. Their proposed changes are excluded from publication in this PR. Some topics may overlap Trilogy, but the separate-paper source alone does not establish that they belong in the current GCSE Trilogy filter. `SCI-0323` enzyme is included in the existing course data and was cross-checked against PMT A-level notes above; its cited GCSE paper is Separate Biology. |
 
 Three drug-testing answers in the specimen mark scheme are a matching diagram.
@@ -92,8 +93,8 @@ The original 28 current-course entries were reviewed; two shared rows are restor
 questions and mark schemes (evidence level 1), except `SCI-1131` autosomal linkage, which comes from an application question,
 and `SCI-1148` genetic diversity and `SCI-1149` reaction time, which come from
 context-specific questions. Their general wording needs further source review
-and they are not classified as level 1 general definitions. `SCI-1150` dose remains flagged for owner review because
-the specimen's matching answer combines concentration and frequency. The source
+and they are not classified as level 1 general definitions. For `SCI-1150` dose, the
+owner chose the specimen wording on 22 December 2026. The source
 links and question numbers are in the detailed table below. Shared entries may
 have other course flags that this AQA-specific check does not validate.
 
@@ -124,26 +125,27 @@ have other course flags that this AQA-specific check does not validate.
   2025 Biology 1F Q06.4 scheme credits dose as “how much is needed”. These
   are context-dependent exam sources; the candidate explicitly labels its
   specimen wording as a drug-testing context and distinguishes a single dose
-  from a dosing schedule in its note. Whether that extra distinction should
-  appear remains a significant wording decision for the owner. [Specimen question](https://cdn.sanity.io/files/p28bar15/green/5ed0c2d076d3c04cc2e01c7ef8315b748d8f1333.pdf) · [2025 scheme](https://cdn.sanity.io/files/p28bar15/green/a8c7038293db49e87642a9e763638727fbae1286.pdf)
+  from a dosing schedule in its note. On 22 December 2026 the owner chose the more specific specimen wording; the
+  explanatory distinction remains in the note. [Specimen question](https://cdn.sanity.io/files/p28bar15/green/5ed0c2d076d3c04cc2e01c7ef8315b748d8f1333.pdf) · [2025 scheme](https://cdn.sanity.io/files/p28bar15/green/a8c7038293db49e87642a9e763638727fbae1286.pdf)
 
 ## Owner sample for the current-course batch
 
-The 10 IDs below were selected from the 22 entries marked sure using Python
+The 10 IDs below were selected from the 23 entries marked sure using Python
 `random.sample`, seed `1244856`, in the order of the generated dictionary. The
-four remaining entries, `SCI-1131` autosomal linkage, `SCI-1148` genetic
-diversity, `SCI-1149` reaction time and `SCI-1150` dose, are also presented
-because their source and course wording need review. Definitions and course flags are in the workbook and generated dictionary.
+three remaining entries, `SCI-1131` autosomal linkage, `SCI-1148` genetic
+diversity and `SCI-1149` reaction time, are also presented because their
+source and course wording need review. The owner selected the specimen wording
+for `SCI-1150` dose on 22 December 2026. Definitions and course flags are in the workbook and generated dictionary.
 The owner's verdicts and independent review remain outstanding. Selection does
 not approve any item. The sample is reproducible on this branch before wording
 changes; a changed entry requires its review to be recorded against the new text.
 
 | Course | IDs |
 | --- | --- |
-| AQA GCSE Combined Science: Trilogy | `SCI-1134`, `SCI-1133`, `SCI-1138`, `SCI-0521`, `SCI-1152` |
-| AQA AS and A-level Biology | `SCI-1141`, `SCI-1128`, `SCI-1144`, `SCI-1126`, `SCI-1132` |
+| AQA GCSE Combined Science: Trilogy | `SCI-1152`, `SCI-1134`, `SCI-1133`, `SCI-1138`, `SCI-0521`, `SCI-1151` |
+| AQA AS and A-level Biology | `SCI-1141`, `SCI-1128`, `SCI-1144`, `SCI-1126` |
 | AQA A-level Biology — unsure | `SCI-1131`, `SCI-1148` |
-| AQA GCSE Combined Science: Trilogy — unsure | `SCI-1149`, `SCI-1150` |
+| AQA GCSE Combined Science: Trilogy — unsure | `SCI-1149` |
 
 ## Audited entries, including deferred Separate Sciences
 

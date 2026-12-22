@@ -32,7 +32,9 @@ this order of evidence for course-specific wording:
 4. The owner's wording and Physics & Maths Tutor (PMT) flashcard wording,
    considered together.
 
-Record the evidence level and paper and question or specification reference.
+Owner decision, 22 December 2026: when AQA materials conflict, use the more
+specific wording to reduce the chance of losing a mark. Record the evidence
+level and paper and question or specification reference.
 Judge whether wordings are basically equivalent. Bring a significant clash to
 the owner, including when an extra clause or a difference changes the science.
 Show the wordings side by side and identify each source level. Use PMT as a
