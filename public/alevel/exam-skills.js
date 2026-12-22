@@ -449,6 +449,7 @@
         { here: i === current, done: Boolean(saved?.correct || saved?.revealed) });
     });
     if (questions) entry("Questions", questions);
+    if (window.ALevelExamTrapPanel?.available()) entry("Exam traps", () => window.ALevelExamTrapPanel.open());
     nav.append(list);
     box.append(nav);
     return box;
