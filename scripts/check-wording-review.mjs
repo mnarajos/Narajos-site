@@ -1,4 +1,4 @@
-// Wording review page: read-only, repeatable sets, every course, phone width, no page errors.
+// Wording review page (for the site owner): one term per screen, a choice for each, and a text report to copy.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import axe from "axe-core";
@@ -11,37 +11,55 @@ try {
   const page = await context.newPage();
   const errors = []; page.on("pageerror", error => errors.push(error.message));
   await page.route(/fonts\.(googleapis|gstatic)/, route => route.abort());
-  const terms = () => page.locator(".wr-item h2").allInnerTexts();
+  const open = async query => { await page.goto(base + "/wording-review/" + query); await page.locator(".wr-card").waitFor(); };
+  const accessible = async () => {
+    await page.addScriptTag({ content: axe.source });
+    const results = await page.evaluate(() => window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa"] } }));
+    assert.deepEqual(results.violations.map(v => v.id), [], "no accessibility violations");
+  };
 
-  await page.goto(base + "/wording-review/?set=1234");
-  await page.locator(".wr-item").first().waitFor();
-  const first = await terms();
-  assert.equal(first.length, 10, "ten terms are shown");
-  assert.match(await page.locator("#status").innerText(), /^Set 1234: 10 terms/);
-  for (const item of await page.locator(".wr-item").all()) assert((await item.locator(".wr-row").count()) > 1, "every term shows two or more wordings");
-  assert(await page.locator(".wr-row h3", { hasText: "Dictionary" }).count(), "dictionary wording appears");
-  assert(await page.locator(".wr-row h3", { hasText: "Glossary" }).count(), "glossary wording appears");
+  await open("?set=1234&course=gcse");
+  assert.match(await page.locator("#status").innerText(), /^Term 1 of 10 · set 1234/);
+  const first = await page.locator(".wr-card h2").innerText();
+  assert.equal(await page.locator(".wr-level").innerText(), "GCSE");
+  const choices = await page.locator(".wr-choice").count();
+  assert(choices >= 4, "two or more wordings, plus Fine as they are and Not sure");
+  const texts = await page.locator(".wr-choice .wr-text").allInnerTexts();
+  assert.equal(new Set(texts.map(t => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim())).size, texts.length, "identical wordings are merged");
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "no sideways scroll at 320px");
   assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), "noindex");
+  assert(await page.getByRole("button", { name: "Back" }).isDisabled());
+  await accessible();
 
-  await page.reload(); await page.locator(".wr-item").first().waitFor();
-  assert.deepEqual(await terms(), first, "a set number repeats the same terms");
+  // Keyboard: choose the second wording, add a note, move on.
+  await page.locator('.wr-choice input').nth(1).focus(); await page.keyboard.press("Space");
+  await page.locator("#note").fill("Prefer the shorter one.");
+  await page.getByRole("button", { name: "Next" }).press("Enter");
+  assert.match(await page.locator("#status").innerText(), /^Term 2 of 10/);
+  assert.equal(await page.evaluate(() => document.activeElement.id), "step", "focus moves to the new term");
+  await page.getByLabel("Fine as they are").check();
+  await page.getByRole("button", { name: "Back" }).click();
+  assert.equal(await page.locator(".wr-card h2").innerText(), first);
+  assert(await page.locator('.wr-choice input').nth(1).isChecked(), "a choice is kept when going back");
+  assert.equal(await page.locator("#note").inputValue(), "Prefer the shorter one.");
 
-  for (const course of ["ks3", "gcse", "alevel", "aaq"]) {
-    await page.selectOption("#course", course);
-    assert.equal((await terms()).length, 10, course + " shows ten terms");
-    assert(new URL(page.url()).searchParams.get("course") === course);
-  }
-  await page.selectOption("#course", "alevel");
-  await page.goto(base + "/wording-review/?set=7&course=alevel"); await page.locator(".wr-item").first().waitFor();
-  let cards = 0; for (let set = 7; set < 12 && !cards; set++) { await page.goto(base + "/wording-review/?set=" + set + "&course=alevel"); await page.locator(".wr-item").first().waitFor(); cards = await page.locator(".wr-row h3", { hasText: "Flashcard" }).count(); }
-  assert(cards, "flashcard wording appears for A-level");
+  // A reload keeps the set and the choices made so far.
+  await page.reload(); await page.locator(".wr-card").waitFor();
+  assert.equal(await page.locator(".wr-card h2").innerText(), first, "a set number repeats the same terms");
+  assert(await page.locator('.wr-choice input').nth(1).isChecked(), "choices survive a reload");
 
-  await page.getByRole("button", { name: "Pick another 10" }).press("Enter");
-  assert.match(await page.locator("#status").innerText(), /^Set \d{4}: 10 terms/);
-  await page.addScriptTag({ content: axe.source });
-  const results = await page.evaluate(() => window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa"] } }));
-  assert.deepEqual(results.violations.map(v => v.id), [], "no accessibility violations");
+  for (let i = 0; i < 10; i++) await page.locator(".wr-nav .primary").click();
+  const report = await page.locator(".wr-out").inputValue();
+  assert.match(report, /^Wording review, set 1234 \(GCSE\)/);
+  assert(report.includes("1. " + first + " (GCSE): Use this one:") && report.includes("Note: Prefer the shorter one."));
+  assert(report.includes("Fine as they are.") && report.includes("No decision."));
+  assert.match(await page.locator("#status").innerText(), /2 of 10 decided/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await accessible();
+
+  for (const course of ["ks3", "alevel", "aaq"]) { await open("?set=7&course=" + course); assert.match(await page.locator("#status").innerText(), /^Term 1 of 10/, course); }
+  await open("?set=7"); await page.getByRole("button", { name: "New set" }).click();
+  assert.match(await page.locator("#status").innerText(), /^Term 1 of 10 · set \d{4}/);
   assert.deepEqual(errors, []);
-  console.log("Wording review checks passed: ten terms, repeatable sets, each course, 320px, keyboard, accessibility.");
+  console.log("Wording review checks passed: one term per screen, choices kept, report text, each course, 320px, keyboard, accessibility.");
 } finally { await browser.close(); server.close(); }
