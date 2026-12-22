@@ -444,4 +444,18 @@
     "A man with an X-linked dominant condition and an unaffected woman have children. Who is expected to be affected?",
     [["All daughters and no sons", ""], ["All sons and no daughters", "Sons receive his Y, not his X."], ["Every child of either sex", "Sons do not receive the affected X."], ["No children at all", "Daughters receive the affected X."]],
     "Daughters receive the father's X and sons receive his Y.", "Which chromosome does a son get from his father?");
+
+  // ---- Specification coverage questions, added 22 Dec
+  S("a2-mutagen", "2.2.2", "core", "produce", "f172/2.2.2.acquired#causes", "C:M R:M A:M S:M",
+    "Which factor increases the rate of acquired mutations in skin cells?",
+    [["Ultraviolet radiation from sunlight", ""], ["A diet that is low in fibre", "Fibre intake does not mutate skin cells."], ["Antibodies made after a vaccine", "Antibodies do not change DNA."], ["A low resting heart rate", "Heart rate does not change DNA."]],
+    "Ultraviolet radiation damages DNA in skin cells, which raises the mutation rate.", "Which factor can damage DNA?");
+  S("a2-mutation-phenotype", "2.2.2", "core", "produce", "f172/2.2.2.acquired#causes", "C:M R:M A:M S:M",
+    "A mutation changes one amino acid in an enzyme. How could this change the phenotype?",
+    [["The enzyme's shape and action change", ""], ["The gene is copied into every other cell type", "A mutation is not copied into unrelated cells."], ["The cell gains an extra chromosome", "One changed amino acid does not add a chromosome."], ["The amino acid becomes a DNA base", "Amino acids are not turned into bases."]],
+    "A different amino acid can change the protein's shape and how it works, which can change a characteristic.", "What decides how well an enzyme works?");
+  S("a3-biochemical-test", "3.1.2", "core", "produce", "f172/a3#kinds", "C:M R:M A:M S:M",
+    "Which type of genetic test measures the activity of an enzyme made by a gene?",
+    [["A biochemical test", ""], ["A chromosome test", "A chromosome test looks at chromosome number or structure."], ["An ancestry test", "An ancestry test estimates where ancestors came from."], ["A molecular test", "A molecular test looks at the DNA itself."]],
+    "Biochemical tests measure the product of a gene, such as an enzyme's activity.", "Which test looks at the gene's product, not the DNA?");
 })();

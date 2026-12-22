@@ -48,6 +48,14 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 | f173-r-a3-electro | 3 | single | produce | C:M R:M A:M S:M | f173/3.4.electrophoresis#gel |
 | f173-r-a3-biosensor | 3 | single | produce | C:M R:M A:M S:M | f173/3.5.3.biosensors#parts |
 | f173-r-a3-transmission | 3 | single | produce | C:M R:M A:M S:M | f173/3.5.2.colorimetry#cuvette |
+| f173-r-a2-iron-test | 2 | single | produce | C:M R:M A:M S:M | f173/2.3.haematology#counts |
+| f173-r-a2-blood-group-o | 2 | single | produce | C:M R:M A:M S:M | f173/2.3.haematology#typing |
+| f173-r-a2-lawn-plate | 2 | single | produce | C:M R:M A:M S:M | f173/2.4.microbiology#plates |
+| f173-r-a2-qual-quant | 2 | single | produce | C:M R:M A:M S:M | f173/2.5.immunoassays#results |
+| f173-r-a2-assay-false-negative | 2 | single | produce | C:M R:M A:M S:M | f173/2.5.immunoassays#results |
+| f173-r-a3-strip-limit-other | 3 | single | produce | C:M R:M A:M S:M | f173/3.1.strips#other |
+| f173-r-a3-gc-suitable | 3 | single | produce | C:M R:M A:M S:M | f173/3.3.2.gcms#separate |
+| f173-r-a3-lcms-order | 3 | single | produce | C:M R:M A:M S:M | f173/3.3.2.gcms#identify |
 
 ## Diagrams for the added teaching
 
