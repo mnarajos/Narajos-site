@@ -342,7 +342,7 @@ export function photo(id, title, note, tile = false) {
   credit.append(origin ? link(origin.label, origin.url) : link(assetTitle, "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(source.replaceAll(" ", "_"))),
     " · " + author + " · ",
     licence === "pd" ? "Public domain" :
-    licence === "cc0" ? link("CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/") :
+    licence === "cc0" ? link("Public domain (CC0 1.0)", "https://creativecommons.org/publicdomain/zero/1.0/") :
       link("CC " + licence.replace("/", " ").toUpperCase(), "https://creativecommons.org/licenses/" + licence + "/"),
     origin && origin.change ? " · " + origin.change :
     (id === "copper-deposit" ? " · still from the video, converted to WebP" :
