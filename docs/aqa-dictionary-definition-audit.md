@@ -40,8 +40,8 @@ Biology material and does not independently establish GCSE mark-scheme wording.
 
 ## AQA A-level Biology mark-scheme corrections
 
-The owner decided on 21 December 2026 that the relevant mark-scheme answer
-should govern wording. The following candidate definitions reflect that
+The owner decided that the relevant mark-scheme answer to a definition
+question takes priority. The following candidate definitions reflect that
 instruction. The wider batch remains under review and unmerged.
 
 | Entry and course | Updated candidate wording | Source |
@@ -65,8 +65,8 @@ cited question are represented. It is not owner approval or independent review.
 | --- | --- |
 | AQA AS Biology 7401 — sure | `SCI-0388` gene, `SCI-1037` exon, `SCI-1123` tumour, `SCI-1124` mutagenic agent, `SCI-1125` locus, `SCI-1126` universal code, `SCI-1127` non-overlapping code, `SCI-1128` degenerate code. Paper and question links are in the table below. The mutagenic-agent pair is June-labelled 2021 material, rather than the autumn paper previously recorded. |
 | AQA A-level Biology 7402 — sure | `SCI-0688` population, `SCI-1129` proteome, `SCI-1130` DNA probe, `SCI-1131` autosomal linkage, `SCI-1132` all-or-nothing principle, `SCI-1141` homologous chromosomes, `SCI-1144` gene pool, `SCI-1145` non-coding DNA, `SCI-1038` gene mutation, `SCI-1148` genetic diversity. Population, genetic diversity and gene mutation now include the relevant credited points. Gene mutation and non-coding DNA use June-labelled 2020 material, rather than the autumn paper previously recorded. |
-| AQA GCSE Trilogy 8464 — sure | `SCI-0521` malignant tumour, `SCI-1133` double circulation, `SCI-1134` dilute aqueous solution, `SCI-1138` inelastic deformation, `SCI-1146` aqueous, `SCI-1147` vaporisation, `SCI-1149` reaction time, `SCI-1151` efficacy and `SCI-1152` toxicity. Vaporisation uses June-labelled 2020 material, rather than the autumn paper previously recorded. The reaction-time question is a context-specific example, not an explicitly stated general definition. |
-| AQA GCSE Trilogy 8464 — requires review | `SCI-1150` dose. The specimen question's matching answer describes the concentration to use and how often to give the drug. The entry now explicitly presents that as the AQA drug-testing context and retains a note distinguishing an individual dose from a dosing schedule. |
+| AQA GCSE Trilogy 8464 — sure | `SCI-0521` malignant tumour, `SCI-1133` double circulation, `SCI-1134` dilute aqueous solution, `SCI-1138` inelastic deformation, `SCI-1146` aqueous, `SCI-1147` vaporisation, `SCI-1151` efficacy and `SCI-1152` toxicity. Vaporisation uses June-labelled 2020 material, rather than the autumn paper previously recorded.  |
+| AQA GCSE Trilogy 8464 — requires review | `SCI-1149` reaction time and `SCI-1150` dose. The reaction-time question is a context-specific example, not an explicitly stated general definition. The specimen question's matching answer describes the concentration to use and how often to give the drug. The entry now explicitly presents that as the AQA drug-testing context and retains a note distinguishing an individual dose from a dosing schedule. |
 | Deferred — GCSE Separate Sciences | The remaining 18 entries are sourced from 8461/8462/8463 papers and have not been re-reviewed in this pass. Their proposed changes are excluded from publication in this PR. Some topics may overlap Trilogy, but the separate-paper source alone does not establish that they belong in the current GCSE Trilogy filter. `SCI-0323` enzyme is included in the existing course data and was cross-checked against PMT A-level notes above; its cited GCSE paper is Separate Biology. |
 
 Three drug-testing answers in the specimen mark scheme are a matching diagram.
@@ -74,12 +74,23 @@ The question and scheme were inspected as rendered PDF pages because text
 extraction omits their labels and connecting lines. All changes and source
 classifications remain subject to the independent review and owner batch check.
 
+## Evidence hierarchy classification
+
+The 28 current-course entries were reviewed against their cited definition
+questions and mark schemes (evidence level 1), except that `SCI-1149` reaction
+time comes from a contextual question rather than an explicit definition
+question. Its general wording needs a suitable definition source and is not
+classified as level 1. `SCI-1150` dose remains flagged for owner review because
+the specimen's matching answer combines concentration and frequency. The source
+links and question numbers are in the detailed table below. Shared entries may
+have other course flags that this AQA-specific check does not validate.
+
 ## Owner sample for the current-course batch
 
-The 10 IDs below were selected from the 27 entries marked sure using Python
+The 10 IDs below were selected from the 26 entries marked sure using Python
 `random.sample`, seed `1244856`, in the order of the generated dictionary. The
-28th entry, `SCI-1150` dose, is also presented because its course wording needs
-review. Definitions and course flags are in the workbook and generated dictionary.
+two remaining entries, `SCI-1149` reaction time and `SCI-1150` dose, are also
+presented because their source and course wording need review. Definitions and course flags are in the workbook and generated dictionary.
 The owner's verdicts and independent review remain outstanding. Selection does
 not approve any item. The sample is reproducible on this branch before wording
 changes; a changed entry requires its review to be recorded against the new text.
@@ -88,7 +99,7 @@ changes; a changed entry requires its review to be recorded against the new text
 | --- | --- |
 | AQA GCSE Combined Science: Trilogy | `SCI-1147`, `SCI-1133`, `SCI-1152`, `SCI-1151`, `SCI-1134` |
 | AQA AS and A-level Biology | `SCI-1131`, `SCI-1130`, `SCI-1132`, `SCI-1038`, `SCI-1126` |
-| AQA GCSE Combined Science: Trilogy — unsure | `SCI-1150` |
+| AQA GCSE Combined Science: Trilogy — unsure | `SCI-1149`, `SCI-1150` |
 
 ## Audited entries, including deferred Separate Sciences
 
