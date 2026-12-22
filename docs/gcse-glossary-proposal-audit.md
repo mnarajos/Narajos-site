@@ -7,15 +7,15 @@ AQA source used for initial triage: [GCSE Combined Science: Trilogy biology subj
 | Glossary ID | Same-word GCSE dictionary candidates | Status |
 | --- | --- | --- |
 | gcse-genetic-engineering | SCI-0391 | Check: owner wording requires a different species; AQA 4.6.2.4 says another organism. |
-| gcse-biotic-factor | SCI-0097 | Awaiting course and evidence review. |
+| gcse-biotic-factor | SCI-0097 | Specification 4.7.1.3 names living factors, including food availability, predators, pathogens and competition. Proposal reflects these examples; a definition-question mark scheme has not yet been checked. |
 | gcse-classification | SCI-0164 | Awaiting course and evidence review. |
 | gcse-virus | SCI-0964 | Awaiting course and evidence review. |
 | gcse-evolution | SCI-0340 | Awaiting course and evidence review. |
-| gcse-clone | SCI-0167 | Awaiting course and evidence review. |
+| gcse-clone | SCI-0167 | Specification 4.6.1.1 describes offspring of asexual reproduction as genetically identical clones. The dictionary also covers cloned cells; check course-specific scope and a definition-question mark scheme. |
 | gcse-surface-area-to-volume-ratio | SCI-0891 | Awaiting course and evidence review. |
 | gcse-random-sampling | SCI-0738 | Awaiting course and evidence review. |
 | gcse-meiosis | SCI-0534 | Awaiting course and evidence review. |
-| gcse-abiotic-factor | SCI-0001 | Awaiting course and evidence review. |
+| gcse-abiotic-factor | SCI-0001 | Specification 4.7.1.2 names non-living factors, including light, temperature and moisture. Proposal reflects these examples; a definition-question mark scheme has not yet been checked. |
 | gcse-bacterium | SCI-0078 | Awaiting course and evidence review. |
 | gcse-cancer | SCI-0110 | Awaiting course and evidence review. |
 | gcse-interdependence | SCI-0467 | Awaiting course and evidence review. |
@@ -23,7 +23,7 @@ AQA source used for initial triage: [GCSE Combined Science: Trilogy biology subj
 | gcse-carbon-cycle | SCI-0118 | Awaiting course and evidence review. |
 | gcse-electron-microscope | SCI-0302 | Awaiting course and evidence review. |
 | gcse-cell-differentiation | SCI-0135 | Awaiting course and evidence review. |
-| gcse-genome | SCI-0393 | Awaiting course and evidence review. |
+| gcse-genome | SCI-0393 | Specification 4.6.1.3 describes an organism's genome as its entire genetic material. Check the proposal's extra wording about cells against the intended scope and a definition-question mark scheme. |
 | gcse-glycogen | SCI-0400 | Awaiting course and evidence review. |
 | gcse-biomass | SCI-0095 | Check: proposal includes dead organisms; shared dictionary limits this to living material. |
 | gcse-coronary-heart-disease | SCI-0218 | Awaiting course and evidence review. |
@@ -40,7 +40,7 @@ AQA source used for initial triage: [GCSE Combined Science: Trilogy biology subj
 | gcse-mutation | SCI-0568 | Awaiting course and evidence review. |
 | gcse-white-blood-cell | SCI-0977 | Awaiting course and evidence review. |
 | gcse-communicable-disease | SCI-0176 | Awaiting course and evidence review. |
-| gcse-prokaryotic-cell | SCI-0716 | Awaiting course and evidence review. |
+| gcse-prokaryotic-cell | SCI-0716 | Specification 4.1.1.1 says bacterial genetic material is not enclosed in a nucleus. Check the proposal's cytoplasm wording and a definition-question mark scheme before changing the shared entry. |
 | gcse-negative-feedback | SCI-0574 | Awaiting course and evidence review. |
 | gcse-distribution | SCI-0268 | Awaiting course and evidence review. |
 | gcse-alkali | SCI-0031 | Awaiting course and evidence review. |
