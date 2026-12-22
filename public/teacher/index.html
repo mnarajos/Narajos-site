@@ -245,7 +245,6 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
   .q .more{min-height:44px}
 }
 @media(max-width:360px){.types{grid-template-columns:minmax(0,1fr)}}
-<<<<<<< HEAD
 #notes{border-top:2px solid var(--brand);background:var(--card);padding:10px 22px;max-height:40vh;overflow:auto}
 #notes .tag{margin-bottom:4px}#notes .tv{padding-left:1.4em;font-size:1rem;margin:0;max-width:none}#notes .tv>li{padding:6px 0}
 #notes .tv-a{color:var(--ok);font-weight:700}#notes .tv-a .acc{color:var(--muted);font-weight:400}#notes .tv-n{font-size:.95rem;margin-top:3px}
@@ -266,8 +265,6 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
 .tv .tv-q{font-weight:600}.tv .tv-a{color:var(--ok);font-weight:700;margin-top:4px}.tv .tv-a .acc{color:var(--muted);font-weight:400}
 .tv .tv-n{font-size:.95rem;margin-top:4px}.tv .opts{margin:4px 0 0;padding:0;list-style:none}
 @media(max-width:640px){.actions #teacherview{display:inline-flex;grid-column:1/-1}#teacherview-menu{display:none}}
-=======
->>>>>>> origin/main
 
 /* Set-up and action bar, 21 Dec 2026: one set-up for both activities; options folded with their state shown. */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -384,10 +381,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
   </section>
 
   <section class="results" aria-label="Questions">
-<<<<<<< HEAD
     <p id="first-hint">Choose a year group to see questions.</p>
-=======
->>>>>>> origin/main
     <p id="draft-status" class="hint" role="status" hidden></p>
     
     <div class="sumbar" id="sumbar" hidden>
@@ -3189,15 +3183,9 @@ const isNeed=q=>S.mode==="donow"&&needRank(q)>=0;
 function initYears(){
   const box=$("#years");
   box.innerHTML="";
-<<<<<<< HEAD
   [7,8,9,10,11,12,13].forEach(y=>{const b=document.createElement("button");b.className="pill";b.textContent=y;b.setAttribute("aria-label","Year "+y+(y>=12?" · A-level Biology":""));b.setAttribute("aria-pressed",y===S.year&&!firstVisit);
     if(!TODAY[y]){b.disabled=true;b.title="Coming soon";}
     b.addEventListener("click",()=>{if(S.year===y&&!firstVisit)return;if(firstVisit){firstVisit=false;document.body.classList.remove("first");}S.year=y;S.lesson=S.last[y]||null;S.sources=null;$("#source-search").value="";initYears();initLessons();regen();$("#years [aria-pressed=true]").focus();});box.appendChild(b);});
-=======
-  [7,8,9,10,11,12,13].forEach(y=>{const b=document.createElement("button");b.className="pill";b.textContent=y;b.setAttribute("aria-label","Year "+y+(y>=12?" · A-level Biology":""));b.setAttribute("aria-pressed",y===S.year);
-    if(!TODAY[y]){b.disabled=true;b.title="Coming soon";}
-    b.addEventListener("click",()=>{if(S.year===y)return;S.year=y;S.lesson=S.last[y]||null;S.sources=null;$("#source-search").value="";initYears();initLessons();regen();$("#years [aria-pressed=true]").focus();});box.appendChild(b);});
->>>>>>> origin/main
 }
 function suggestedLesson(){return TODAY[S.year][0];} // No assumption about another school’s current timetable
 function initLessons(){
@@ -3576,11 +3564,7 @@ function summary(){
   const c=chosen(); const most=c.reduce((a,q)=>a+secsOf(q,false),0), all=c.reduce((a,q)=>a+secsOf(q,true),0);
   const over=S.mode==="donow"&&all>300;
   $("#total").innerHTML=`${c.length} question${c.length===1?"":"s"}${useExt()?" + challenge":""} <small>· ${S.mode==="quiz"?(quizSourceKeys().length===1?"easiest first":"mixed topics"):fmtRange(most,all)}</small>${over?' <span class="warn">· over 5 min</span>':""}`;
-<<<<<<< HEAD
   ["#copyq","#copyms","#start","#teacherview","#teacherview-menu","#copylink","#copyboardlink"].forEach(s=>$(s).disabled=!c.length);
-=======
-  ["#copyq","#copyms","#start"].forEach(s=>$(s).disabled=!c.length);
->>>>>>> origin/main
   $("#start").textContent=S.mode==="quiz"?"Start MWB quiz":"Start Do Now";
   saveDraft();
 }
@@ -3906,17 +3890,13 @@ $("#copyboardlink").addEventListener("click",()=>copy(settingsLink(true),"Board 
 $("#close").addEventListener("click",closeStage);
 $("#copyclose").addEventListener("click",()=>$("#copydlg").close());
 document.addEventListener("keydown",e=>{
-<<<<<<< HEAD
  if(MIRROR){if(["PageDown","ArrowRight"," ","Enter"].includes(e.key)&&!e.repeat){e.preventDefault();boardChannel?.postMessage({type:"forward"});}return;}
-=======
->>>>>>> origin/main
  if(!$("#stage").classList.contains("open"))return;
  if(e.key==="Escape"){closeStage();return;}
  // A presenter clicker sends Page Down; the arrow key and (away from a button) Space or Enter do the same: one step on.
  const onControl=e.target.closest&&e.target.closest("button,input,select,textarea,a,summary");
  const forward=e.key==="PageDown"||e.key==="ArrowRight"||((e.key===" "||e.key==="Enter")&&!onControl);
  if(!forward||e.repeat||e.altKey||e.ctrlKey||e.metaKey||$("#count").classList.contains("open"))return;
-<<<<<<< HEAD
  e.preventDefault(); stepForward();
 });
 function stepForward(){const go=$("#ctrl .btn.solid")||$("#ctrl .rb.sec"); if(go&&!$("#count").classList.contains("open"))go.click();}
@@ -3968,14 +3948,6 @@ if(MIRROR){
   boardChannel?.postMessage({type:"hello"});
   addEventListener("pagehide",()=>boardChannel?.postMessage({type:"bye"}));
 }
-=======
- const go=$("#ctrl .btn.solid")||$("#ctrl .rb.sec"); if(!go)return;
- e.preventDefault(); go.click();
-});
-$("#fullscreen").hidden=!document.documentElement.requestFullscreen;
-$("#fullscreen").addEventListener("click",()=>{if(document.fullscreenElement)document.exitFullscreen();else $("#stage").requestFullscreen?.().catch(()=>{});});
-document.addEventListener("fullscreenchange",()=>{$("#fullscreen").textContent=document.fullscreenElement?"Exit full screen":"Full screen";});
->>>>>>> origin/main
 // Recover the last locally saved question set, or offer a new one.
 if(!recovered)sugg=generate(); if(linkedQuestions.length)useLinkedQuestions(); render();
 if(linkBoard&&chosen().length) start();
