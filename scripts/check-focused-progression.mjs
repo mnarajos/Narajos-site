@@ -68,6 +68,17 @@ try{
  await page.goto(link);assert(await page.locator('#stage').evaluate(e=>e.classList.contains('open')));assert.match(await page.locator('#where').textContent(),/MWB quiz/);
  assert.equal(await page.evaluate(()=>location.search),'');assert.deepEqual(await page.evaluate(()=>[S.year,S.lesson,S.mode,S.count]),[11,'wv5','quiz',10]);
  await page.keyboard.press('Escape');
+ // Board on a second screen: the board window follows this one and never shows the answer before Reveal; notes stay here.
+ const shared=await browser.newContext({viewport:{width:1280,height:800}}),desk=await shared.newPage();desk.on('pageerror',e=>errors.push(e.message));
+ await desk.goto(base+'/teacher/?y=10&t=el2&a=quiz');
+ const board=await shared.newPage();board.on('pageerror',e=>errors.push(e.message));await board.goto(base+'/teacher/?mirror=1');
+ await board.getByText('Board window',{exact:true}).waitFor();await desk.waitForFunction(()=>hasMirror);
+ await desk.click('#start');const first=await desk.evaluate(()=>R.list[0]);
+ await board.locator('#sbody .bigq').filter({hasText:first.q.slice(0,30)}).waitFor();
+ assert(await desk.locator('#notes').isVisible());assert.match(await desk.locator('#notes').textContent(),/not on the board/);
+ assert(!(await board.locator('#sbody').textContent()).includes('Watch for'));assert(await board.locator('#ctrl').isHidden());assert.equal(await board.locator('.bigans').count(),0);
+ await board.keyboard.press('PageDown');await desk.locator('#count.open').waitFor();await desk.getByRole('button',{name:'Reveal answer',exact:true}).click();
+ await board.locator('.bigans').waitFor();await board.close();await desk.keyboard.press('Escape');await shared.close();
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
  console.log('Topic selection, related questions, courses, recovery and mobile checks passed.');
 }finally{await browser.close();server.close();}

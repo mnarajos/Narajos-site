@@ -245,6 +245,10 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
   .q .more{min-height:44px}
 }
 @media(max-width:360px){.types{grid-template-columns:minmax(0,1fr)}}
+#notes{border-top:2px solid var(--brand);background:var(--card);padding:10px 22px;max-height:40vh;overflow:auto}
+#notes .tag{margin-bottom:4px}#notes .tv{padding-left:1.4em;font-size:1rem;margin:0;max-width:none}#notes .tv>li{padding:6px 0}
+#notes .tv-a{color:var(--ok);font-weight:700}#notes .tv-a .acc{color:var(--muted);font-weight:400}#notes .tv-n{font-size:.95rem;margin-top:3px}
+.mirror main,.mirror header.brand,.mirror footer,.mirror #ctrl,.mirror #close,.mirror #notes{display:none!important}
 #first-hint{display:none;margin:0;padding:18px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:1.05rem}
 .first #first-hint{display:block}.first .panel>*:not(#year-step),.first .results>*:not(#first-hint){display:none!important}
 .actions #teacherview{display:none}
@@ -386,6 +390,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
             <button type="button" id="printms">Answer sheet</button>
             <button type="button" id="printboth">Questions + answers</button>
             <button type="button" id="teacherview-menu">Teacher view</button>
+            <button type="button" id="openboard">Board on a second screen</button>
             <button type="button" id="copylink">Copy link to these settings</button>
             <button type="button" id="copyboardlink">Copy link that opens on the board</button>
           </div>
@@ -405,6 +410,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
   <div class="stagebar"><span class="where" id="where"></span><span class="clock" id="clock"></span><button class="btn x" id="fullscreen" type="button">Full screen</button><button class="btn x" id="close">Close</button></div>
   <div class="timerbar" id="tbar"><i></i></div>
   <div class="stagebody" id="sbody"></div>
+  <aside id="notes" aria-label="Your notes" hidden></aside>
   <div class="controls" id="ctrl"></div>
 </div>
 <div class="count" id="count" aria-live="assertive"></div>
@@ -3140,9 +3146,10 @@ const S={last:{},related:false,sources:null,timed:false,count:5,year:11,lesson:n
 let sugg=[];      // current suggestions
 let extQ=null;    // current extension question
 let customised=false;
+const MIRROR=new URLSearchParams(location.search).get("mirror")==="1"; // this window only shows the board, on a second screen
 let firstVisit=false; // nothing saved and no link: ask for the year group before showing a set
 const FQ_STORAGE_KEY="narajos-focused-questions-current-v1";
-function saveDraft(){try{localStorage.setItem(FQ_STORAGE_KEY,JSON.stringify({config:S,questions:sugg,extension:extQ,customised}));$("#draft-status").hidden=true;}catch(_){$("#draft-status").hidden=false;$("#draft-status").textContent="Changes cannot be saved in this browser. Copy or print your questions before leaving.";}}
+function saveDraft(){if(MIRROR)return;try{localStorage.setItem(FQ_STORAGE_KEY,JSON.stringify({config:S,questions:sugg,extension:extQ,customised}));$("#draft-status").hidden=true;}catch(_){$("#draft-status").hidden=false;$("#draft-status").textContent="Changes cannot be saved in this browser. Copy or print your questions before leaving.";}}
 function restoreDraft(){
  try{const d=JSON.parse(localStorage.getItem(FQ_STORAGE_KEY)||"null");if(!d||!d.config||![7,8,9,10,11,12,13].includes(d.config.year)||!TODAY[d.config.year])return false;
   const c=d.config; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null; S.last={};if(c.last&&typeof c.last==="object")for(const y of Object.keys(TODAY))if(TODAY[y].includes(c.last[y]))S.last[y]=c.last[y]; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
@@ -3875,18 +3882,64 @@ $("#copyboardlink").addEventListener("click",()=>copy(settingsLink(true),"Board 
 $("#close").addEventListener("click",closeStage);
 $("#copyclose").addEventListener("click",()=>$("#copydlg").close());
 document.addEventListener("keydown",e=>{
+ if(MIRROR){if(["PageDown","ArrowRight"," ","Enter"].includes(e.key)&&!e.repeat){e.preventDefault();boardChannel?.postMessage({type:"forward"});}return;}
  if(!$("#stage").classList.contains("open"))return;
  if(e.key==="Escape"){closeStage();return;}
  // A presenter clicker sends Page Down; the arrow key and (away from a button) Space or Enter do the same: one step on.
  const onControl=e.target.closest&&e.target.closest("button,input,select,textarea,a,summary");
  const forward=e.key==="PageDown"||e.key==="ArrowRight"||((e.key===" "||e.key==="Enter")&&!onControl);
  if(!forward||e.repeat||e.altKey||e.ctrlKey||e.metaKey||$("#count").classList.contains("open"))return;
- const go=$("#ctrl .btn.solid")||$("#ctrl .rb.sec"); if(!go)return;
- e.preventDefault(); go.click();
+ e.preventDefault(); stepForward();
 });
+function stepForward(){const go=$("#ctrl .btn.solid")||$("#ctrl .rb.sec"); if(go&&!$("#count").classList.contains("open"))go.click();}
 $("#fullscreen").hidden=!document.documentElement.requestFullscreen;
 $("#fullscreen").addEventListener("click",()=>{if(document.fullscreenElement)document.exitFullscreen();else $("#stage").requestFullscreen?.().catch(()=>{});});
 document.addEventListener("fullscreenchange",()=>{$("#fullscreen").textContent=document.fullscreenElement?"Exit full screen":"Full screen";});
+// ---------- board on a second screen ----------
+// With an extended display the board opens in its own window for the projector. This window keeps the
+// controls and adds the teacher's notes. The two windows talk inside the browser; nothing leaves the computer.
+const boardChannel=("BroadcastChannel" in window)?new BroadcastChannel("narajos-retrieval-board"):null;
+let hasMirror=false, framePending=false;
+function notesHTML(){
+  if(!$("#stage").classList.contains("open")||!R.list.length||$("#where").textContent.startsWith("Teacher view")) return "";
+  const one=q=>{const c=reteachFor(q)||{};const watch=q.w||c.slip;
+    return `<div class="tv-a">${esc(ansText(q))}${q.acc?` <span class="acc">(accept ${esc(q.acc)})</span>`:""}</div>`+
+     (q.gen?(q.steps&&q.steps.length?`<div class="tv-n"><b>Working:</b> ${q.steps.map(esc).join(" → ")}</div>`:""):(watch?`<div class="tv-n"><b>Watch for:</b> ${esc(watch)}</div>`:"")+(c.say?`<div class="tv-n"><b>Say:</b> ${esc(c.say)}</div>`:""));};
+  if(S.mode==="donow"&&R.phase==="answer") return `<ol class="tv">${R.list.map(q=>`<li>${one(q)}</li>`).join("")}</ol>`;
+  const q=R.list[R.i]; return q?one(q):"";
+}
+function sendFrame(){
+  framePending=false;
+  if(!boardChannel||MIRROR||!hasMirror) return;
+  const body=$("#sbody").cloneNode(true); body.querySelectorAll(".tnote").forEach(n=>n.remove());
+  boardChannel.postMessage({type:"frame",open:$("#stage").classList.contains("open")&&!$("#where").textContent.startsWith("Teacher view"),where:$("#where").textContent,clock:$("#clock").textContent,
+    bar:$("#tbar i").style.width,low:$("#tbar").classList.contains("low"),body:body.innerHTML,count:$("#count").textContent,counting:$("#count").classList.contains("open")});
+  const n=notesHTML(); $("#notes").hidden=!n; $("#notes").innerHTML=n?`<div class="tag">Your notes · not on the board</div>`+n:"";
+}
+function queueFrame(){ if(!framePending){framePending=true;requestAnimationFrame(sendFrame);} }
+if(boardChannel&&!MIRROR){
+  boardChannel.addEventListener("message",e=>{const m=e.data||{};
+    if(m.type==="hello"){hasMirror=true;document.body.classList.add("has-mirror");queueFrame();toast("Board window connected");}
+    else if(m.type==="bye"){hasMirror=false;document.body.classList.remove("has-mirror");$("#notes").hidden=true;}
+    else if(m.type==="forward"){stepForward();}});
+  const watch=new MutationObserver(queueFrame);
+  for(const id of ["#sbody","#where","#clock","#tbar","#count","#stage"]) watch.observe($(id),{subtree:id!=="#stage",childList:id!=="#stage",characterData:true,attributes:true});
+  $("#openboard").addEventListener("click",()=>{$("#print-menu").open=false;
+    const w=window.open(location.pathname+"?mirror=1","narajos-board","popup,width=1100,height=700");
+    if(!w)toast("Allow pop-ups for this site to open the board window.");});
+}else if($("#openboard")) $("#openboard").hidden=true;
+if(MIRROR){
+  document.body.classList.add("mirror");
+  const waiting=`<div class="bigq">Board window</div><div class="tag">Drag this window to the projector screen and press Full screen. Questions appear here when you press Start on your own screen.</div>`;
+  const show=m=>{ $("#stage").classList.add("open");
+    $("#where").textContent=m&&m.open?m.where:"Retrieval Questions"; $("#clock").textContent=m&&m.open?m.clock:"";
+    $("#tbar i").style.width=m&&m.open?m.bar:"0%"; $("#tbar").classList.toggle("low",!!(m&&m.open&&m.low));
+    $("#sbody").innerHTML=m&&m.open?m.body:waiting; $("#count").textContent=m?m.count:""; $("#count").classList.toggle("open",!!(m&&m.open&&m.counting)); };
+  show(null);
+  boardChannel?.addEventListener("message",e=>{if(e.data&&e.data.type==="frame")show(e.data);});
+  boardChannel?.postMessage({type:"hello"});
+  addEventListener("pagehide",()=>boardChannel?.postMessage({type:"bye"}));
+}
 // Recover the last locally saved question set, or offer a new one.
 if(!recovered)sugg=generate(); if(linkedQuestions.length)useLinkedQuestions(); render();
 if(linkBoard&&chosen().length) start();
