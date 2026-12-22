@@ -1516,13 +1516,13 @@
       "id": "SCI-0095",
       "term": "biomass",
       "sense": "General",
-      "definition": "The total mass of living biological material in a specified area or group.",
+      "definition": "The mass of the organic material made by living things, including dead organisms. It can be measured for a whole ecosystem or for one part of it, such as one trophic level.",
       "subject": "Biology",
       "courses": [
         "gcse",
         "alevel-biology"
       ],
-      "note": "",
+      "note": "In food-chain questions, follow the stated context when measuring the biomass at a trophic level; dry mass is often used.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
