@@ -355,23 +355,35 @@ try {
   assert.doesNotMatch(await page.locator('#rc').innerText(), /\boptional\b|\bLab\b/, 'house wording');
   assert.equal(await page.locator('#rc-ligase').isDisabled() && await page.locator('#rc-mix').isDisabled() && await page.locator('#rc-select').isDisabled(), true, 'later steps wait for earlier ones');
   // Step 1: three ways to make the fragment
-  await rclick(page, '[data-method="re"]'); await rres(page, /cut the insulin gene out of human DNA.*specific base sequence.*contains introns/);
-  await rclick(page, '[data-method="gm"]'); await rres(page, /gene machine made the fragment from nucleotides.*no introns/);
+  await rclick(page, '[data-method="re"]'); await rres(page, /cut the insulin gene out of human DNA.*specific base sequence.*different points.*sticky ends.*contains introns/);
+  // cutting the gene out is shown: both recognition sites marked on each strand, then the fragment with its sticky ends
+  assert.equal(await page.locator('#rc-fragview').isVisible(), true);
+  assert.equal(await page.locator('#rc-fragview .pc-b.cut').count(), 4, 'one cut mark on each strand at each site');
+  const fv = await page.locator('#rc-fragview .rc-piece').evaluateAll(ps => ps.map(p => [...p.querySelectorAll('.rc-col')].map(c => [...c.children].map(x => x.textContent || '-').join('/')).join(' ')));
+  assert.equal(fv[0], '…/… G/C A/T A/T T/A T/A C/G G/C A/T A/T T/A T/A C/G …/…');
+  assert.equal(fv[1], 'A/- A/- T/- T/- C/G G/C -/T -/T -/A -/A');
+  // the plasmid before cutting: both recognition sites, each strand marked where it will be cut
+  assert.deepEqual(await strip(page), ['Recognition site 1: …/… G/C A/T A/T T/A T/A C/G …/…', 'Recognition site 2: …/… G/C G/C A/T T/A C/G C/G …/…', 'Fragment: A/- A/- T/- T/- C/G …/…']);
+  assert.deepEqual(await page.locator('#rc-view .pc-b.cut').evaluateAll(xs => xs.map(x => x.textContent + (x === x.parentElement.firstElementChild ? ' top' : ' bottom'))), ['G top', 'A bottom', 'G top', 'G bottom']);
+  await rclick(page, '[data-method="gm"]'); await rres(page, /gene machine made the fragment from nucleotides.*no introns.*Sticky ends were then added/);
+  assert.equal(await page.locator('#rc-fragview').isHidden(), true);
   await rclick(page, '[data-method="rt"]'); await rres(page, /Reverse transcriptase made cDNA from the mRNA.*no introns/);
   // Step 2
   await rclick(page, '[data-reg="promoter"]'); await rres(page, /RNA polymerase binds to the promoter/);
   await rclick(page, '[data-reg="terminator"]'); await rres(page, /Transcription stops at the terminator/);
   // Step 3: the wrong restriction endonuclease gives sticky ends that are not complementary
   await rclick(page, '[data-cut="B"]'); await rres(page, /GGATCC.*not complementary/);
-  assert.deepEqual(await strip(page), ['Cut plasmid: …/… G/C -/C -/T -/A -/G', 'Fragment: A/- A/- T/- T/- C/G …/…']);
+  assert.deepEqual(await strip(page), ['One cut end: …/… G/C -/C -/T -/A -/G', 'The other cut end: G/- A/- T/- C/- C/G …/…', 'Fragment: A/- A/- T/- T/- C/G …/…']);
   await rclick(page, '#rc-ligase'); await rres(page, /does not join the plasmid.*not complementary/);
   assert.equal(await page.locator('#rc-mix').isDisabled(), true);
   // the same restriction endonuclease: every overhanging base of the plasmid pairs with the fragment's
   await rclick(page, '[data-cut="A"]'); await rres(page, /GAATTC.*\(TTAA\) are complementary to those of the fragment \(AATT\)/);
-  assert.deepEqual(await strip(page), ['Cut plasmid: …/… G/C -/T -/T -/A -/A', 'Fragment: A/- A/- T/- T/- C/G …/…']);
-  // the two pieces sit side by side on one line, and the map reads left to right: promoter, gene, terminator
-  const [pl, fr] = await page.locator('#rc-view .rc-piece').evaluateAll(ps => ps.map(p => p.getBoundingClientRect()));
-  assert.ok(fr.left > pl.right && Math.abs(fr.top - pl.top) < 2, 'plasmid end and fragment end are on one line');
+  await until(page, '#rc-view', /cut at recognition site 1.*different point.*sticky end.*TTAA.*complementary.*fit into the gap/i);
+  assert.deepEqual(await strip(page), ['One cut end: …/… G/C -/T -/T -/A -/A', 'The other cut end: A/- A/- T/- T/- C/G …/…', 'Fragment: A/- A/- T/- T/- C/G …/…']);
+  assert.equal(await page.locator('#rc-view .pc-b.cut').count(), 0, 'no cut marks once it is cut');
+  // the two cut ends sit side by side on one line, with the fragment end below them
+  const [pl, pr, fr] = await page.locator('#rc-view .rc-piece').evaluateAll(ps => ps.map(p => p.getBoundingClientRect()));
+  assert.ok(pr.left > pl.right && Math.abs(pr.top - pl.top) < 2 && fr.top > pl.bottom, 'cut ends on one line, fragment end below');
   assert.equal(await page.locator('#rc-view .rc-map').getAttribute('aria-label'), 'promoter, insulin gene, terminator');
   const segs = await page.locator('#rc-view .rc-map .rc-seg').evaluateAll(xs => xs.map(x => [x.textContent, Math.round(x.getBoundingClientRect().left), Math.round(x.getBoundingClientRect().top)]));
   assert.deepEqual(segs.map(x => x[0]), ['promoter', 'insulin gene', 'terminator']);

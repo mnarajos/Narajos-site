@@ -123,6 +123,10 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 .rc-col .pc-b{width:15px;height:24px;font-size:12.5px}
 .rc-col .pc-b.dots{background:transparent;color:var(--dim)}
 .rc-pieces.close{flex-wrap:nowrap;gap:1.1rem}
+.rc-col .pc-b.cut{position:relative}
+.rc-col .pc-b.cut::after{content:"";position:absolute;right:-2px;top:-3px;bottom:-3px;width:3px;border-radius:2px;background:#fff}
+#rc-fragview[hidden]{display:none}
+.rc-strip .rc-seg{min-height:0}
 .rc-h{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--dim);margin:.5rem 0 .2rem}
 .rc-h:first-child{margin-top:0}
 .rc-map{display:flex;align-items:stretch;gap:2px;margin:.1rem 0;max-width:100%}
@@ -229,6 +233,7 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
         <button type="button" class="act" data-method="rt">From mRNA, using reverse transcriptase</button>
         <button type="button" class="act" data-method="re">Cut from human DNA, using a restriction endonuclease</button>
         <button type="button" class="act" data-method="gm">Make it in a gene machine</button></div>
+      <div class="gt-panel" id="rc-fragview" hidden></div>
 
       <h3 class="gt-h"><span class="stepnum">Step 2</span> Add to the fragment</h3>
       <div class="gt-row" id="rc-regs" role="group" aria-label="Regions to add to the fragment">
@@ -236,6 +241,7 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
         <button type="button" class="act" data-reg="terminator">Terminator</button></div>
 
       <h3 class="gt-h"><span class="stepnum">Step 3</span> Put the fragment into a plasmid</h3>
+      <p class="gt-note">A plasmid is a small circle of DNA from a bacterium. This one carries a marker gene: a gene for resistance to an antibiotic.</p>
       <div class="gt-row" id="rc-cuts" role="group" aria-label="Cut the plasmid with"><span class="gt-lab">Cut the plasmid with</span>
         <button type="button" class="act" data-cut="A">Restriction endonuclease 1</button>
         <button type="button" class="act" data-cut="B">Restriction endonuclease 2</button></div>
@@ -681,40 +687,56 @@ const REC=(function(){
   const $=id=>document.getElementById(id);
   const say=(...ps)=>{ R.msg=ps.map(x=>"<p>"+x+"</p>").join(""); };
   const METHODS={
-    rt:["Reverse transcriptase made cDNA from the mRNA for insulin. DNA polymerase then made the cDNA double-stranded.","The mRNA has no introns, so the fragment has no introns."],
-    re:["A restriction endonuclease cut the insulin gene out of human DNA. It cut the DNA at a specific base sequence on each side of the gene.","The gene in human DNA contains introns, so this fragment contains introns."],
-    gm:["A gene machine made the fragment from nucleotides, using the base sequence worked out from the amino acid sequence of insulin.","The fragment has no introns."]};
+    rt:["Reverse transcriptase made cDNA from the mRNA for insulin. DNA polymerase then made the cDNA double-stranded.","The mRNA has no introns, so the fragment has no introns. Sticky ends were then added to each end of the fragment."],
+    re:["A restriction endonuclease cut the insulin gene out of human DNA. It cut the DNA at a specific base sequence, its recognition site, on each side of the gene. It cut the two strands at different points, which left sticky ends.","The gene in human DNA contains introns, so this fragment contains introns."],
+    gm:["A gene machine made the fragment from nucleotides, using the base sequence worked out from the amino acid sequence of insulin.","The fragment has no introns. Sticky ends were then added to each end of the fragment."]};
   const TRANSFORMED=[2,7,9];                                 // 3 of 12 cells take up a plasmid
   /* ---- drawing ---- */
   const c=(b,cls)=>b==="…"?'<span class="pc-b dots">…</span>':b?`<span class="pc-b ${b}${cls?" "+cls:""}">${b}</span>`:'<span class="pc-b none"></span>';
-  const cols=pairs=>pairs.map(([t,b])=>`<span class="rc-col">${c(t)}${c(b)}</span>`).join("");
+  const cc=x=>x.endsWith("|")?c(x.slice(0,-1),"cut"):c(x);                 // "G|" means: the enzyme cuts this strand after this base
+  const cols=pairs=>pairs.map(([t,b])=>`<span class="rc-col">${cc(t)}${cc(b)}</span>`).join("");
   /* Two pictures, to keep each one simple. The map shows the whole fragment in order, left to right, with no bases.
      The close-up shows the bases at one join only; the other end of the fragment joins in the same way. */
-  const FRAG=[["A",""],["A",""],["T",""],["T",""],["C","G"],["…","…"]];
-  const PLAS={A:[["…","…"],["G","C"],["","T"],["","T"],["","A"],["","A"]],B:[["…","…"],["G","C"],["","C"],["","T"],["","A"],["","G"]]};
-  const JOIN=[["…","…"],["G","C"],["A","T"],["A","T"],["T","A"],["T","A"],["C","G"],["…","…"]];
+  const D=["…","…"];
+  const FRAG=[["A",""],["A",""],["T",""],["T",""],["C","G"],D], FRAGR=[D,["G","C"],["","T"],["","T"],["","A"],["","A"]];
+  const SITE={A:[["G|","C"],["A","T"],["A","T"],["T","A"],["T","A|"],["C","G"]],B:[["G|","C"],["G","C"],["A","T"],["T","A"],["C","G|"],["C","G"]]};
+  const PLAS={A:[D,["G","C"],["","T"],["","T"],["","A"],["","A"]],B:[D,["G","C"],["","C"],["","T"],["","A"],["","G"]]};
+  const PLASR={A:[["A",""],["A",""],["T",""],["T",""],["C","G"],D],B:[["G",""],["A",""],["T",""],["C",""],["C","G"],D]};
+  const JOIN=[D,...SITE.A.map(([t,b])=>[t.replace("|",""),b.replace("|","")]),D];
   const piece=(name,inner)=>`<span class="rc-piece"><b>${name}</b><span class="rc-strip">${inner}</span></span>`;
   const seg=(t,cls)=>`<span class="rc-seg${cls?" "+cls:""}">${t}</span>`;
+  const MARKS="The white marks show where the restriction endonuclease cuts each strand. The two cuts are not opposite each other.";
+  /* Step 1, only when the gene is cut from human DNA: the same before and after as for the plasmid. */
+  function fragHTML(){
+    return '<p class="rc-h">Human DNA, before cutting</p><div class="rc-pieces close">'+piece("A recognition site on each side of the gene",cols([D,...SITE.A])+seg("insulin<br>gene")+cols([...SITE.A,D]))+"</div>"
+      +`<p class="ge-key">${MARKS}</p>`
+      +'<p class="rc-h">The fragment, cut out</p><div class="rc-pieces close">'+piece("Each end has a short single strand",cols(FRAG.slice(0,5))+seg("insulin<br>gene")+cols(FRAGR.slice(1)))+"</div>"
+      +'<p class="ge-key">These single-stranded ends are called sticky ends. Here their bases are AATT.</p>';
+  }
   function mapHTML(){
     const parts=[R.promoter?"promoter":null,R.method==="re"?"insulin gene, with introns":"insulin gene",R.terminator?"terminator":null].filter(Boolean);
     const mid=parts.map(t=>seg(t.replace(", ",",<br>"),t.startsWith("insulin")?"":"reg")).join("");
     const ends=R.joined?[seg("plasmid","pl"),seg("plasmid","pl")]:["",""];
     return `<p class="rc-h">${R.joined?"The recombinant plasmid, in order":"The DNA fragment, in order"}</p><div class="rc-map" role="img" aria-label="${(R.joined?"plasmid, ":"")+parts.join(", ")+(R.joined?", plasmid":"")}">${ends[0]}${mid}${ends[1]}</div>`;
   }
+  /* Step 3: the plasmid row changes from marked to cut; the fragment row below it stays the same, so the two can be compared. */
   function viewHTML(){
     if(!R.method) return '<p class="ge-key">Make a DNA fragment first.</p>';
     let h=mapHTML();
     if(R.joined) return h+'<p class="rc-h">Close-up of one join</p><div class="rc-pieces close">'+piece("Plasmid and fragment, joined",cols(JOIN))+'</div><p class="ge-key">The fragment and the plasmid are now one molecule of DNA.</p>';
-    h+=`<p class="rc-h">Close-up of ${R.cut?"one join":"one end of the fragment"}</p><div class="rc-pieces close">`+(R.cut?piece("Cut plasmid",cols(PLAS[R.cut])):"")+piece("Fragment",cols(FRAG))+"</div>";
-    h+=`<p class="ge-key">${!R.cut?"Each end of the fragment is a sticky end: a short single strand, here with the bases AATT.</p><p class=\"ge-key\">The plasmid is a small circle of DNA from a bacterium. It carries a marker gene, a gene for resistance to an antibiotic, and it has a recognition site for each restriction endonuclease."
-      :R.cut==="A"?"The plasmid's sticky end (TTAA) is complementary to the fragment's (AATT). The other end of the fragment is the same."
-      :"The plasmid's sticky end (CTAG) is not complementary to the fragment's (AATT). The other end of the fragment is the same."}</p>`;
+    if(!R.cut) h+='<p class="rc-h">The plasmid, before cutting</p><div class="rc-pieces close">'+piece("Recognition site 1",cols([D,...SITE.A,D]))+piece("Recognition site 2",cols([D,...SITE.B,D]))+`</div><p class="ge-key">${MARKS}</p>`;
+    else h+=`<p class="rc-h">The plasmid, cut at recognition site ${R.cut==="A"?1:2}</p><div class="rc-pieces close">`+piece("One cut end",cols(PLAS[R.cut]))+piece("The other cut end",cols(PLASR[R.cut]))
+      +`</div><p class="ge-key">Each strand was cut at a different point, so each cut end has a short single strand: a sticky end. Here its bases are ${R.cut==="A"?"TTAA":"CTAG"}.</p>`;
+    h+='<p class="rc-h">One end of the fragment</p><div class="rc-pieces close">'+piece("Fragment",cols(FRAG))+"</div>";
+    h+=`<p class="ge-key">${!R.cut?"Each end of the fragment is a sticky end with the bases AATT."
+      :R.cut==="A"?"The fragment's sticky end (AATT) is complementary to the plasmid's (TTAA), so the fragment can fit into the gap."
+      :"The fragment's sticky end (AATT) is not complementary to the plasmid's (CTAG)."}</p>`;
     return h;
   }
   function describe(){
     if(R.joined) return "The fragment is joined into the plasmid.";
     if(!R.method) return "No fragment yet.";
-    if(!R.cut) return "A fragment with sticky ends A A T T. The plasmid has not been cut.";
+    if(!R.cut) return "A fragment with sticky ends A A T T. The plasmid has not been cut. Restriction endonuclease 1 cuts G A A T T C after the G on one strand and, on the other strand, at the matching point four bases along. Restriction endonuclease 2 cuts G G A T C C in the same way.";
     return R.cut==="A"?"The cut plasmid has sticky ends T T A A, complementary to the fragment's sticky ends A A T T.":"The cut plasmid has sticky ends C T A G, which are not complementary to the fragment's sticky ends A A T T.";
   }
   function cellsHTML(){
@@ -731,6 +753,7 @@ const REC=(function(){
     $("rc-ligase").disabled=lock||!R.cut;
     $("rc-mix").disabled=!R.joined||R.mixed;
     $("rc-select").disabled=!R.mixed||R.selected;
+    const fv=$("rc-fragview"); fv.hidden=R.method!=="re"; fv.innerHTML=R.method==="re"?fragHTML():"";
     $("rc-view").innerHTML=viewHTML()+`<p class="sr-only">${describe()}</p>`;
     $("rc-cells").innerHTML=cellsHTML();
     $("rc-result").innerHTML='<p class="stepnum">Result</p>'+(R.msg||"<p>Start with Step 1: choose a way to make the DNA fragment.</p>");
@@ -741,7 +764,7 @@ const REC=(function(){
     say(k==="promoter"?(R.promoter?"<b>Promoter added.</b> RNA polymerase binds to the promoter, so the gene can be transcribed in the bacterium.":"Promoter removed.")
                       :(R.terminator?"<b>Terminator added.</b> Transcription stops at the terminator, at the end of the gene.":"Terminator removed.")); draw(); }
   function cut(k){ R.cut=k;
-    say(k==="A"?"<b>The plasmid is cut by restriction endonuclease 1</b> at its recognition site, GAATTC. This is the enzyme that made the fragment's sticky ends, so the sticky ends of the plasmid (TTAA) are complementary to those of the fragment (AATT)."
+    say(k==="A"?"<b>The plasmid is cut by restriction endonuclease 1</b> at its recognition site, GAATTC. This is the enzyme that makes the fragment's sticky ends, so the sticky ends of the plasmid (TTAA) are complementary to those of the fragment (AATT)."
                :"<b>The plasmid is cut by restriction endonuclease 2</b> at a different recognition site, GGATCC. Its sticky ends (CTAG) are not complementary to those of the fragment (AATT)."); draw(); }
   function ligase(){
     if(R.cut!=="A"){ R.seen.noJoin=true; say("<b>The fragment does not join the plasmid.</b> The sticky ends are not complementary, so their bases cannot pair. Ligase has nothing to join.","Cut the plasmid with the restriction endonuclease that made the fragment's sticky ends."); return draw(); }
