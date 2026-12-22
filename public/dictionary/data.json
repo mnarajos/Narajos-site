@@ -4936,7 +4936,7 @@
       "id": "SCI-0302",
       "term": "electron microscope",
       "sense": "General",
-      "definition": "A microscope that uses electrons to reveal structures smaller than those visible with light microscopes.",
+      "definition": "Also known as EM. It is a higher resolution microscope that uses a beam of electrons, so it can show much smaller details than a light microscope.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -8777,14 +8777,14 @@
       "id": "SCI-0534",
       "term": "meiosis",
       "sense": "General",
-      "definition": "Cell division that halves chromosome number and produces genetically varied gametes.",
+      "definition": "A form of cell division that makes gametes (sex cells like egg and sperm) with half the usual number of chromosomes that are found in the body's cells.",
       "subject": "Biology",
       "courses": [
         "gcse",
         "alevel-biology",
         "aaq"
       ],
-      "note": "",
+      "note": "Meiosis produces genetically varied gametes.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
