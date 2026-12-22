@@ -76,7 +76,7 @@ export const gcseLearnTextP6 = {
  "p6-infrared": {
   idea: "All objects give out infrared radiation. Dark, matt surfaces are the best absorbers and emitters, and light, shiny surfaces are the worst.",
   parts: [
-   ["Emitting and absorbing", "All objects emit and absorb infrared radiation. The hotter an object is, the more infrared radiation it emits in a given time."],
+   ["Emitting and absorbing", "All objects emit and absorb infrared radiation. The hotter an object is, the more infrared radiation it emits in a given time. The photo below shows a hot object that also glows."],
    ["Surfaces", "A dark, matt surface is a good absorber and a good emitter of infrared radiation. A light, shiny surface is a poor absorber and a poor emitter, and it reflects more."],
    ["Required practical", "In the practical, you investigate how the amount of infrared radiation emitted depends on the surface. Use a Leslie cube, which has four different surfaces and is filled with hot water. Use an infrared detector at the same distance from each surface and compare the readings."],
    ["Keeping the test fair", "Keep the temperature of the cube, the distance and the detector the same. Only the surface should change."]
