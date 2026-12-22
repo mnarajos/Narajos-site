@@ -134,7 +134,7 @@ export const gcseLearnTextC1 = {
   parts: [
    ["The particle model", "In a solid, the particles are close together in a fixed pattern and vibrate in place. In a liquid, the particles are close together but can move past each other. In a gas, the particles are far apart and move quickly in all directions."],
    ["State symbols", "In equations, (s) means solid, (l) means liquid, (g) means gas and (aq) means aqueous, which is dissolved in water."],
-   ["Changes of state", "Melting, boiling, freezing and condensing are changes of state. When a substance melts or boils, the particles gain enough energy to overcome the forces between them. The stronger the forces between the particles, the more energy is needed, so the higher the melting point or boiling point."],
+   ["Changes of state", "Melting, boiling, freezing and condensing are changes of state. When a substance melts or boils, the particles gain enough energy to overcome the forces between them. The stronger the forces between the particles, the more energy is needed, so the higher the melting point or boiling point. The photo below shows a change of state."],
    ["Limits of the model", "The particle model shows the particles as solid spheres, and it does not show the forces between them, or the sizes of the spaces."]
   ],
   watch: "When a substance melts or boils, the forces between particles are overcome. The bonds inside the molecules stay the same.",

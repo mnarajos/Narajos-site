@@ -122,10 +122,10 @@ export const gcseLearnTextC3 = {
  "c4-acidmetal": {
   idea: "Acids react with metals to make a salt and hydrogen.",
   parts: [
-   ["The reaction", "metal + acid → salt + hydrogen. For example, magnesium + sulfuric acid → magnesium sulfate + hydrogen. The reaction happens with metals that are more reactive than hydrogen. Copper does not react."],
+   ["The reaction", "metal + acid → salt + hydrogen. For example, magnesium + sulfuric acid → magnesium sulfate + hydrogen. The reaction happens with metals that are more reactive than hydrogen. Copper does not react. The photo below shows magnesium reacting with a different acid."],
    ["Naming the salt", "The salt takes its name from the metal and the acid. Hydrochloric acid makes chlorides, sulfuric acid makes sulfates and nitric acid makes nitrates."],
    ["Test for hydrogen", "Hold a lit splint at the mouth of the test tube. Hydrogen burns with a squeaky pop."],
-   ["Reactivity", "The more reactive the metal, the faster the bubbles of hydrogen form. This can be used to put metals in order of reactivity. The ionic equation is metal + hydrogen ions → metal ions + hydrogen, so the metal atoms lose electrons, and they are oxidised."]
+   ["Reactivity", "The more reactive the metal, the faster the bubbles of hydrogen form. This can be used to put metals in order of reactivity. The ionic equation is metal + hydrogen ions → metal ions + hydrogen, so the metal atoms lose electrons, and they are oxidised. The photo below compares two metals."]
   ],
   watch: "Sulfuric acid makes sulfates. A common mistake is to write sulfides or sulfites.",
   take: [

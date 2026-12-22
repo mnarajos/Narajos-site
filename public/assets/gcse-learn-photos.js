@@ -131,6 +131,12 @@ export const gcseLearnPhotos = {
     note: "Solutions of potassium permanganate. The concentration increases from left to right. The volumes are about the same, so the tube on the right has the most solute, and its colour is the deepest."},
   "c10-metals": {after: 0, id: "open-pit-copper-mine", title: "A copper mine from the air",
     note: "Part of the Chuquicamata copper mine in Chile. The steps are cut so that rock can be dug out from deeper and deeper. The piles around the pit show how much rock is moved."},
+  "c2-states": {after: 2, id: "melting-ice-at-zero", title: "Ice melting at 0 °C",
+    note: "This glass holds solid and liquid water at the same time. The thermometer reads 0 °C, which is the melting point of ice. While the ice melts, energy is used to overcome the forces between the particles."},
+  "c4-acidmetal": [{after: 0, id: "magnesium-in-hydrochloric-acid", title: "Magnesium reacting with hydrochloric acid",
+    note: "The bubbles are hydrogen gas. They form so quickly that they fill the tube with foam. The other product is a salt, magnesium chloride, which is dissolved in the liquid."},
+   {after: 3, id: "iron-and-copper-in-acid", title: "Iron and copper in the same acid",
+    note: "A: an iron paper clip in ethanoic acid. Bubbles of hydrogen form on it. B: copper in the same acid. No bubbles form, because copper is less reactive than hydrogen."}],
   "b3-defence": {after: 1, id: "phagocytosis-tem", title: "Phagocytosis in a white blood cell",
     note: "A white blood cell has taken in another cell. The dark cell sits inside the cytoplasm, where it will be broken down."},
   "c10-recycle": [
