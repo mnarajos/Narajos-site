@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Narajos">
 <meta property="og:title" content="Gene technologies simulation | A-level Biology">
-<meta property="og:description" content="Interactive A-level Biology model of the polymerase chain reaction (PCR): what goes in the tube, what each temperature change does, and why the amount of DNA doubles each cycle.">
+<meta property="og:description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), gel electrophoresis, and genetic fingerprinting: copy a DNA fragment, run a gel, and read the bands.">
 <meta property="og:url" content="https://narajos.com/teaching/simulations/gene-technologies/">
 <meta property="og:image" content="https://narajos.com/assets/social/narajos-v1.png">
 <meta property="og:image:width" content="1200">
@@ -17,12 +17,12 @@
 <meta property="og:image:alt" content="Narajos logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gene technologies simulation | A-level Biology">
-<meta name="twitter:description" content="Interactive A-level Biology model of the polymerase chain reaction (PCR): what goes in the tube, what each temperature change does, and why the amount of DNA doubles each cycle.">
+<meta name="twitter:description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), gel electrophoresis, and genetic fingerprinting: copy a DNA fragment, run a gel, and read the bands.">
 <meta name="twitter:image" content="https://narajos.com/assets/social/narajos-v1.png">
 <meta name="twitter:image:alt" content="Narajos logo">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="description" content="Interactive A-level Biology model of the polymerase chain reaction (PCR): what goes in the tube, what each temperature change does, and why the amount of DNA doubles each cycle.">
+<meta name="description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), gel electrophoresis, and genetic fingerprinting: copy a DNA fragment, run a gel, and read the bands.">
 <link rel="stylesheet" href="/assets/simulation-shell.css">
 <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <script src="/assets/fractions.js"></script>
@@ -44,7 +44,7 @@ h1{font-size:19px;margin:0 0 2px;letter-spacing:.2px}
 .stepnum{font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--accent);text-transform:uppercase}
 button.act{background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:7px 13px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}
 button.act:hover{border-color:#3c6274}
-button.act:focus-visible,#gt summary:focus-visible,#gt textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button.act:focus-visible,.tab:focus-visible,.gt-sec summary:focus-visible,.gt-sec textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 button.act[aria-pressed="true"],button.go{border-color:var(--accent);background:var(--accent);color:#12212b}
 button.act:disabled{opacity:.45;cursor:not-allowed}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -69,7 +69,7 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 .gt-fb{border-left:4px solid var(--accent);padding:.35rem .7rem;margin:.5rem 0;background:var(--panel2);border-radius:0 9px 9px 0}
 .gt-fb.ok{border-left-color:#7ef2b0}.gt-fb.no{border-left-color:#ff9d95}
 .gt-fb:focus{outline:2px solid var(--accent);outline-offset:2px}
-#gt details>summary{cursor:pointer;font-weight:700;padding:.5em 0}
+.gt-sec details>summary{cursor:pointer;font-weight:700;padding:.5em 0}
 /* the tube */
 .pc-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.45rem;margin:.4rem 0}
 .pc-shelf button{width:100%;text-align:left}
@@ -97,7 +97,23 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 .pc-therm b{display:inline-block;min-width:4.6em;padding:.2rem .5rem;border-radius:8px;background:var(--panel2);border:1px solid var(--line);text-align:center}
 .pc-graph{width:100%;max-width:520px;height:auto;display:block;margin:.3rem 0}
 .pc-table{border-collapse:collapse;font-size:14px}.pc-table th,.pc-table td{border:1px solid var(--line);padding:.25rem .6rem;text-align:right}
-@media(min-width:1100px){#gt-cols{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}#gt-side{position:sticky;top:10px}.gt-now{display:none}}
+@media(min-width:1100px){.gt-cols{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}.gt-side{position:sticky;top:10px}.gt-now{display:none}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{background:var(--panel2);border:1px solid var(--line);color:var(--dim);padding:8px 15px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;min-height:44px}
+.tab:hover{color:var(--txt)}
+.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#12212b}
+.gt-sec[hidden]{display:none}
+/* the gel */
+.ge-people{display:grid;gap:.35rem;margin:.1rem 0}
+.ge-copy{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;font-size:13px;line-height:1.3}
+.ge-who{flex:0 0 5.2em;font-weight:700}
+.ge-frag{display:inline-flex;gap:1px;align-items:center}
+.ge-frag i{display:inline-block;width:9px;height:14px;border-radius:2px;background:var(--C)}
+.ge-frag i.fl{width:14px;background:var(--dim)}
+.ge-len{color:var(--dim)}
+.ge-gel{width:100%;height:auto;display:block;margin:.2rem 0}
+.ge-key{font-size:12.5px;color:var(--dim);margin:.3rem 0 0;line-height:1.45}
+#ge-vntr[hidden]{display:none}
 @media(max-width:430px){.pc-b{width:17px}.pc-bonds span{width:17px}.pc-name{flex-basis:62px;font-size:10.5px}.pc-line{gap:4px}}
 </style>
 </head>
@@ -108,10 +124,15 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
   <p class="sub">AQA A-level Biology · Topic 8 · interactive models</p>
   <p class="related-note">Also in Topic 8: <a href="/teaching/simulations/gene-expression-mutation/">Gene expression and mutation</a>.</p>
 
-  <section id="gt" aria-labelledby="gt-title">
+  <div class="tabs" id="tabs" role="group" aria-label="Models">
+    <button type="button" class="tab" data-tab="pcr" aria-pressed="true">PCR</button>
+    <button type="button" class="tab" data-tab="gel" aria-pressed="false">Gel electrophoresis and genetic fingerprinting</button>
+  </div>
+
+  <section id="gt" class="gt-sec" aria-labelledby="gt-title">
     <h2 class="gt-title" id="gt-title">The polymerase chain reaction (PCR)</h2>
     <p class="gt-note">PCR makes many copies of a fragment of DNA in a tube. The fragment here is part of the gene for a polypeptide of haemoglobin.</p>
-    <div id="gt-cols"><div id="gt-model">
+    <div id="gt-cols" class="gt-cols"><div id="gt-model">
       <p class="gt-now" id="gt-now" aria-hidden="true" hidden></p>
 
       <h3 class="gt-h"><span class="stepnum">Step 1</span> Put what PCR needs in the tube</h3>
@@ -139,9 +160,39 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
         <svg class="pc-graph" id="pc-graph" viewBox="0 0 520 250" role="img" aria-labelledby="pc-graph-t"><title id="pc-graph-t">Graph of the number of DNA molecules against the number of cycles</title></svg>
         <details><summary>Graph values as a table</summary><div id="pc-tablewrap"></div></details>
       </div>
-    </div><div id="gt-side">
+    </div><div id="gt-side" class="gt-side">
       <div class="gt-row" id="gt-areas" role="group" aria-label="Tasks"></div>
       <div class="gt-task" id="gt-task"></div>
+    </div></div>
+  </section>
+
+  <section id="ge" class="gt-sec" aria-labelledby="ge-title" hidden>
+    <h2 class="gt-title" id="ge-title">Gel electrophoresis and genetic fingerprinting</h2>
+    <p class="gt-note">A variable number tandem repeat (VNTR) is a stretch of DNA where a short base sequence is repeated. The number of repeats differs between people, so the fragments copied by PCR differ in length.</p>
+    <div class="gt-cols"><div id="ge-model">
+      <p class="gt-now" id="ge-now" aria-hidden="true" hidden></p>
+
+      <h3 class="gt-h"><span class="stepnum">Step 1</span> Choose the samples</h3>
+      <div class="gt-row" id="ge-gels" role="group" aria-label="Samples"></div>
+      <p class="gt-note" id="ge-about"></p>
+      <div class="gt-panel" id="ge-vntr"></div>
+
+      <h3 class="gt-h"><span class="stepnum">Step 2</span> Run the gel</h3>
+      <div class="gt-row" id="ge-ends" role="group" aria-label="The wells are at the end with the"><span class="gt-lab">Put the wells at the</span>
+        <button type="button" class="act" data-end="neg">Negative electrode</button>
+        <button type="button" class="act" data-end="pos">Positive electrode</button></div>
+      <div class="gt-row"><button type="button" class="act go" id="ge-run">Switch on the current</button>
+        <button type="button" class="act" id="ge-reset">↺ Reset the gel</button></div>
+
+      <div class="gt-panel">
+        <svg class="ge-gel" id="ge-svg" role="img" aria-labelledby="ge-svg-t"></svg>
+        <p class="ge-key" id="ge-key">The ladder is a mixture of DNA fragments of known lengths. The numbers beside it are lengths in base pairs.</p>
+        <details><summary>Band lengths as a table</summary><div id="ge-tablewrap"></div></details>
+      </div>
+      <div class="gt-result" id="ge-result" role="status" aria-live="polite"></div>
+    </div><div class="gt-side">
+      <div class="gt-row" id="ge-areas" role="group" aria-label="Tasks"></div>
+      <div class="gt-task" id="ge-task"></div>
     </div></div>
   </section>
   <footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
@@ -150,6 +201,51 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 /* Polymerase chain reaction (AQA 3.8.4.1). Text and simple shapes, not a canvas, so every sequence is real text.
    The fragment is twelve base pairs of the human beta-globin gene (triplets 5 to 8). Wording follows AQA's mark scheme
    for the June 2021 Paper 2 question 08 (sat in the autumn 2021 series) and the examiners' reports named in the plan. */
+/* One task panel per model: Core, Investigate further, and Apply. px is the id prefix of that model's elements. */
+function TaskPanel(px,TASKS,root,onShow){
+  const T={area:"core",ti:{core:0,more:0,apply:0},done:{},hint:{},pick:{},wrong:{}};
+  const $=id=>document.getElementById(id), esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const AREAS=[["core","Core"],["more","Investigate further"],["apply","Apply"]];
+  const list=()=>TASKS[T.area], current=()=>list()[Math.min(T.ti[T.area],list().length-1)];
+  function draw(focusId){
+    $(px+"-areas").innerHTML='<span class="gt-lab">Tasks</span>'+AREAS.map(([k,n])=>`<button type="button" class="act" data-area="${k}" aria-pressed="${k===T.area}">${n}</button>`).join("");
+    const L=list(), i=Math.min(T.ti[T.area],L.length-1), t=L[i]; T.ti[T.area]=i;
+    let h=`<h3 class="stepnum">Task ${i+1} of ${L.length}</h3>`;
+    if(t.type==="write"){
+      h+=`<p><label for="${px}-w"><b>${esc(t.q)}</b> (${t.marks} marks)</label></p><textarea id="${px}-w" aria-describedby="${px}-wn"></textarea><p class="gt-note" id="${px}-wn">Write your answer here or on paper. It is not saved or marked: compare it with the marking points yourself.</p>`
+        +`<details><summary>Compare with the marking points</summary><ol>${t.points.map(p=>"<li>"+esc(p)+"</li>").join("")}</ol><p><b>An answer that gains full marks:</b> ${esc(t.model)}</p></details>`;
+    } else {
+      if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${t.opts.map((o,j)=>`<label><input type="radio" name="${px}-o" value="${j}"${T.pick[t.id]===j?" checked":""}${T.done[t.id]?" disabled":""}><span>${esc(o.t)}</span></label>`).join("")}</fieldset>`;
+      else h+=`<p><b>${esc(t.q)}</b></p><p class="gt-note">Do it in the model, then press Check.</p>`;
+      if(T.hint[t.id]&&!T.done[t.id]) h+=`<p class="gt-fb" id="${px}-hint" tabindex="-1"><b>Hint:</b> ${esc(t.hint)}</p>`;
+      if(T.done[t.id]) h+=`<p class="gt-fb ok" id="${px}-fb" tabindex="-1"><b>Correct.</b> ${esc(t.ok)}</p>`;
+      else if(T.wrong[t.id]) h+=`<p class="gt-fb no" id="${px}-fb" tabindex="-1"><b>Not yet.</b> ${esc(T.wrong[t.id])}</p>`;
+      if(!T.done[t.id]) h+=`<div class="gt-row"><button type="button" class="act go" id="${px}-check">Check</button>${T.hint[t.id]?"":`<button type="button" class="act" id="${px}-hintb">Hint</button>`}</div>`;
+    }
+    h+=`<div class="gt-row">${i>0?`<button type="button" class="act" id="${px}-prev">← Previous task</button>`:""}${i<L.length-1?`<button type="button" class="act${T.done[t.id]?" go":""}" id="${px}-next">Next task →</button>`:""}</div>`;
+    $(px+"-task").innerHTML=h;
+    const now=$(px+"-now"), show=t.type==="make"&&!T.done[t.id]; now.hidden=!show; now.textContent=show?"Task: "+t.q:"";
+    if(focusId){ const f=$(focusId); if(f) f.focus(); }
+  }
+  function check(){
+    const t=current(); let r;
+    if(t.type==="mcq"){ const c=root.querySelector(`input[name="${px}-o"]:checked`); if(!c){ T.wrong[t.id]="Choose an answer first."; return draw(px+"-fb"); }
+      T.pick[t.id]=+c.value; const o=t.opts[+c.value]; r=o.ok?true:o.fb; }
+    else r=t.check();
+    if(r===true){ T.done[t.id]=true; delete T.wrong[t.id]; } else T.wrong[t.id]=r;
+    draw(px+"-fb");
+  }
+  root.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b||b.disabled) return;
+    if(b.dataset.area){ T.area=b.dataset.area; if(onShow) onShow(current()); draw(); root.querySelector(`[data-area="${T.area}"]`).focus(); return; }
+    if(b.id===px+"-check") return check();
+    if(b.id===px+"-hintb"){ T.hint[current().id]=true; return draw(px+"-hint"); }
+    if(b.id===px+"-next"||b.id===px+"-prev"){ T.ti[T.area]+=b.id===px+"-next"?1:-1; if(onShow) onShow(current()); draw(); const h=$(px+"-task"); h.setAttribute("tabindex","-1"); h.focus(); return; }
+  });
+  return {draw,current};
+}
+const K=t=>({t,ok:true}), X=(t,fb)=>({t,fb});
+
 const PCR=(function(){
   const S2="ACTCCTGAGGAG", COMP={A:"T",T:"A",C:"G",G:"C"};        // strand 2 as written; strand 1 is complementary to it
   const S1=[...S2].map(b=>COMP[b]).join(""), LEN=S2.length, PRIMER=4, NEW=LEN-PRIMER;
@@ -163,8 +259,7 @@ const PCR=(function(){
     {k:"re",name:"Restriction endonuclease",why:"A restriction endonuclease cuts DNA at a specific base sequence. PCR copies DNA; it does not cut it."},
     {k:"ligase",name:"Ligase",why:"Ligase joins DNA fragments together, for example a gene and a plasmid. It is not used in PCR."}
   ];
-  const P={tube:new Set(),started:false,stage:0,temp:20,ext:0,cycles:0,msg:"",seen:{},run:null,
-    area:"core",ti:{core:0,more:0,apply:0},done:{},hint:{},pick:{},wrong:{}};
+  const P={tube:new Set(),started:false,stage:0,temp:20,ext:0,cycles:0,msg:"",seen:{},run:null};
   const $=id=>document.getElementById(id);
   const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const has=k=>P.tube.has(k);
@@ -275,7 +370,6 @@ const PCR=(function(){
   }
 
   /* ---- tasks ---- */
-  const K=t=>({t,ok:true}), X=(t,fb)=>({t,fb});
   const exact=()=>ITEMS.every(t=>has(t.k)===!!t.need);
   const TASKS={core:[
     {id:"c1",type:"make",q:"Put everything PCR needs in the tube, and nothing else. Then press Start PCR.",
@@ -347,56 +441,193 @@ const PCR=(function(){
      points:["The number of DNA molecules doubles each cycle, giving an exponential increase.","It levels off because there are no more nucleotides or primers. (Also accepted: the enzyme eventually denatures.) Not: DNA polymerase is used up."],
      model:"Every DNA molecule is copied in each cycle, so the number doubles each cycle and the increase is exponential. The number levels off when the nucleotides or primers have been used up, so no more new strands can be made."}
   ]};
-  const AREAS=[["core","Core"],["more","Investigate further"],["apply","Apply"]];
-  const list=()=>TASKS[P.area];
-  function drawTasks(focusId){
-    $("gt-areas").innerHTML='<span class="gt-lab">Tasks</span>'+AREAS.map(([k,n])=>`<button type="button" class="act" data-area="${k}" aria-pressed="${k===P.area}">${n}</button>`).join("");
-    const L=list(), i=Math.min(P.ti[P.area],L.length-1), t=L[i]; P.ti[P.area]=i;
-    let h=`<h3 class="stepnum">Task ${i+1} of ${L.length}</h3>`;
-    if(t.type==="write"){
-      h+=`<p><label for="gt-w"><b>${esc(t.q)}</b> (${t.marks} marks)</label></p><textarea id="gt-w" aria-describedby="gt-wn"></textarea><p class="gt-note" id="gt-wn">Write your answer here or on paper. It is not saved or marked: compare it with the marking points yourself.</p>`
-        +`<details><summary>Compare with the marking points</summary><ol>${t.points.map(p=>"<li>"+esc(p)+"</li>").join("")}</ol><p><b>An answer that gains full marks:</b> ${esc(t.model)}</p></details>`;
-    } else {
-      if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${t.opts.map((o,j)=>`<label><input type="radio" name="gt-o" value="${j}"${P.pick[t.id]===j?" checked":""}${P.done[t.id]?" disabled":""}><span>${esc(o.t)}</span></label>`).join("")}</fieldset>`;
-      else h+=`<p><b>${esc(t.q)}</b></p><p class="gt-note">Do it in the model, then press Check.</p>`;
-      if(P.hint[t.id]&&!P.done[t.id]) h+=`<p class="gt-fb" id="gt-hint" tabindex="-1"><b>Hint:</b> ${esc(t.hint)}</p>`;
-      if(P.done[t.id]) h+=`<p class="gt-fb ok" id="gt-fb" tabindex="-1"><b>Correct.</b> ${esc(t.ok)}</p>`;
-      else if(P.wrong[t.id]) h+=`<p class="gt-fb no" id="gt-fb" tabindex="-1"><b>Not yet.</b> ${esc(P.wrong[t.id])}</p>`;
-      if(!P.done[t.id]) h+=`<div class="gt-row"><button type="button" class="act go" id="gt-check">Check</button>${P.hint[t.id]?"":'<button type="button" class="act" id="gt-hintb">Hint</button>'}</div>`;
-    }
-    h+=`<div class="gt-row">${i>0?'<button type="button" class="act" id="gt-prev">← Previous task</button>':""}${i<L.length-1?`<button type="button" class="act${P.done[t.id]?" go":""}" id="gt-next">Next task →</button>`:""}</div>`;
-    $("gt-task").innerHTML=h;
-    const now=$("gt-now"), show=t.type==="make"&&!P.done[t.id]; now.hidden=!show; now.textContent=show?"Task: "+t.q:"";
-    if(focusId){ const f=$(focusId); if(f) f.focus(); }
-  }
-  function check(){
-    const t=list()[P.ti[P.area]]; let r;
-    if(t.type==="mcq"){ const c=document.querySelector('input[name="gt-o"]:checked'); if(!c){ P.wrong[t.id]="Choose an answer first."; return drawTasks("gt-fb"); }
-      P.pick[t.id]=+c.value; const o=t.opts[+c.value]; r=o.ok?true:o.fb; }
-    else r=t.check();
-    if(r===true){ P.done[t.id]=true; delete P.wrong[t.id]; } else P.wrong[t.id]=r;
-    drawTasks("gt-fb");
-  }
-
   function init(){
     const root=$("gt");
     root.addEventListener("click",e=>{
       const b=e.target.closest("button"); if(!b||b.disabled) return;
       if(b.dataset.item){ const k=b.dataset.item; has(k)?P.tube.delete(k):P.tube.add(k); draw(); root.querySelector(`[data-item="${k}"]`).focus(); return; }
       if(b.dataset.temp){ const t=+b.dataset.temp; setTemp(t); const again=root.querySelector(`[data-temp="${t}"]`); if(again&&!again.disabled) again.focus(); return; }
-      if(b.dataset.area){ P.area=b.dataset.area; drawTasks(); root.querySelector(`[data-area="${P.area}"]`).focus(); return; }
       if(b.id==="pc-start"){ start(); (P.started?root.querySelector('[data-temp="95"]'):$("pc-start")).focus(); return; }
       if(b.id==="pc-reset"){ reset(); root.querySelector("[data-item]").focus(); return; }
       if(b.id==="pc-one"||b.id==="pc-all") return more(b.id==="pc-all");
-      if(b.id==="gt-check") return check();
-      if(b.id==="gt-hintb"){ P.hint[list()[P.ti[P.area]].id]=true; return drawTasks("gt-hint"); }
-      if(b.id==="gt-next"||b.id==="gt-prev"){ P.ti[P.area]+=b.id==="gt-next"?1:-1; drawTasks(); const h=$("gt-task"); h.setAttribute("tabindex","-1"); h.focus(); return; }
     });
-    draw(); drawTasks();
+    draw(); TaskPanel("gt",TASKS,root).draw();
   }
   return {init,P,amount};
 })();
-PCR.init();
+/* Gel electrophoresis and genetic fingerprinting (AQA 3.8.4.3). The fragments are VNTRs copied by PCR, as the
+   specification describes. Every band is real text in the table below the gel. Lengths and people are invented. */
+const GEL=(function(){
+  const LADDER=[800,600,500,400,300,200,100];
+  const one=n=>40+20*n;                                    // a fragment: 20 base pairs each side plus 20 per repeat
+  const PEOPLE=[["Person A",3,6],["Person B",4,8],["Person C",5,5]];
+  const GELS={
+    one:{name:"One VNTR, three people",about:"PCR copied one VNTR from three people. Each person has two copies of this VNTR, one inherited from each parent.",
+      lanes:PEOPLE.map(([n,a,b])=>({name:n.split(" "),bands:[...new Set([one(a),one(b)])]}))},
+    family:{name:"A family",about:"PCR copied several VNTRs from a mother, her child, and two men. One of the men could be the child's father.",
+      lanes:[{name:["Mother"],bands:[120,200,260,340,450,600]},{name:["Child"],bands:[120,260,300,450,520,700]},{name:["Man 1"],bands:[150,300,340,520,600,780]},{name:["Man 2"],bands:[180,300,400,520,700,760]}]},
+    crime:{name:"A crime scene",about:"PCR copied several VNTRs from DNA found at a crime scene and from three suspects.",
+      lanes:[{name:["Crime","scene"],bands:[140,220,310,430,560,720]},{name:["Suspect","1"],bands:[140,250,310,480,600,760]},{name:["Suspect","2"],bands:[160,220,350,430,590,700]},{name:["Suspect","3"],bands:[140,220,310,430,560,720]}]},
+    pops:{name:"Two populations",about:"PCR copied several VNTRs from three animals in each of two populations of the same species, A and B.",
+      lanes:[{name:["A1"],bands:[150,300,450,600]},{name:["A2"],bands:[150,300,450,600]},{name:["A3"],bands:[150,300,480,600]},{name:["B1"],bands:[130,260,400,700]},{name:["B2"],bands:[180,330,520,640]},{name:["B3"],bands:[110,240,460,760]}]}
+  };
+  const G={gel:"one",end:"neg",p:0,lost:false,ran:false,run:null,msg:"",seen:{}};
+  const $=id=>document.getElementById(id);
+  const still=()=>window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const say=(...ps)=>{ G.msg=ps.map(x=>"<p>"+x+"</p>").join(""); };
+  const W0=38, LW=44, TOP=58, BOT=300, H=336, WELL=44;
+  const yOf=len=>TOP+(Math.log(900)-Math.log(len))/(Math.log(900)-Math.log(90))*(BOT-TOP);
+
+  function drawGel(){
+    const g=GELS[G.gel], lanes=[{name:["Ladder"],bands:LADDER,ladder:true},...g.lanes], W=W0+lanes.length*LW+6, top=G.end==="neg";
+    const svg=$("ge-svg"); svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.style.maxWidth=(W*1.3)+"px";
+    const state=G.lost?"No bands: the DNA moved out of the gel.":G.p>=1?"The bands have separated.":G.p>0?"The fragments are moving.":"The samples are in the wells.";
+    let h=`<title id="ge-svg-t">Gel with a ladder and ${g.lanes.length} samples. ${state}</title>`
+      +`<rect x="${W0-4}" y="${WELL-8}" width="${W-W0}" height="${BOT-WELL+22}" rx="6" fill="#0e1c27" stroke="#24404f"/>`
+      +`<text x="${W0}" y="12" fill="#dbe8f2" font-size="12" font-weight="700">${top?"− negative electrode":"+ positive electrode"}</text>`
+      +`<text x="${W0}" y="${H-4}" fill="#dbe8f2" font-size="12" font-weight="700">${top?"+ positive electrode":"− negative electrode"}</text>`;
+    lanes.forEach((l,i)=>{
+      const x=W0+i*LW, cx=x+LW/2-3;
+      l.name.forEach((t,k)=>{ h+=`<text x="${cx}" y="${(l.name.length>1?24:30)+k*11}" fill="#dbe8f2" font-size="10" text-anchor="middle">${t}</text>`; });
+      h+=`<rect x="${x+5}" y="${WELL}" width="${LW-16}" height="7" rx="2" fill="none" stroke="#8fa8b8"/>`;
+      l.bands.forEach(len=>{
+        const y=G.lost?WELL-G.p*10:WELL+2+(yOf(len)-WELL-2)*G.p, op=G.lost?Math.max(0,1-G.p*1.2):1;
+        h+=`<rect class="ge-band" x="${x+5}" y="${y.toFixed(1)}" width="${LW-16}" height="4" rx="1.5" fill="${l.ladder?"#8fa8b8":"#dbe8f2"}" opacity="${op.toFixed(2)}"/>`;
+        if(l.ladder&&G.p>=1&&!G.lost) h+=`<text x="${x+2}" y="${(yOf(len)+6).toFixed(1)}" fill="#8fa8b8" font-size="10" text-anchor="end">${len}</text>`;
+      });
+    });
+    svg.innerHTML=h;
+    $("ge-tablewrap").innerHTML=G.p>=1&&!G.lost?`<table class="pc-table"><thead><tr><th scope="col">Lane</th><th scope="col">Lengths of the fragments / base pairs</th></tr></thead><tbody>${lanes.map(l=>`<tr><th scope="row">${l.name.join(" ")}</th><td>${[...l.bands].sort((a,b)=>a-b).join(", ")}</td></tr>`).join("")}</tbody></table>`:"<p>Run the gel to see the lengths.</p>";
+  }
+  function draw(){
+    const g=GELS[G.gel];
+    $("ge-gels").innerHTML=Object.entries(GELS).map(([k,v])=>`<button type="button" class="act" data-gel="${k}" aria-pressed="${k===G.gel}">${v.name}</button>`).join("");
+    $("ge-about").textContent=g.about;
+    const v=$("ge-vntr"); v.hidden=G.gel!=="one";
+    if(G.gel==="one") v.innerHTML='<div class="ge-people">'+PEOPLE.map(([n,a,b])=>[a,b].map((r,k)=>`<div class="ge-copy"><span class="ge-who">${k?'<span class="sr-only">'+n+'</span>':n}</span><span class="ge-frag" aria-hidden="true"><i class="fl"></i>${"<i></i>".repeat(r)}<i class="fl"></i></span><span class="ge-len">${r} repeats · ${one(r)} base pairs</span></div>`).join("")).join("")+'</div><p class="ge-key">Each blue block is one repeat. More repeats give a longer fragment.</p>';
+    document.querySelectorAll("#ge-ends button").forEach(b=>{ b.setAttribute("aria-pressed",b.dataset.end===G.end); b.disabled=!!G.run||G.p>0; });
+    $("ge-run").disabled=!!G.run||G.p>0;
+    drawGel();
+    $("ge-result").innerHTML='<p class="stepnum">Result</p>'+(G.msg||"<p>The samples are in the wells. Choose where the wells go, then switch on the current.</p>");
+  }
+  const DONE=["<b>The fragments have separated into bands.</b> DNA is negatively charged, so the fragments moved towards the positive electrode. Shorter fragments moved further through the gel.","To find the length of a fragment, compare the position of its band with the ladder, which has fragments of known lengths."];
+  function run(){
+    if(G.run||G.p>0) return;
+    G.lost=G.end==="pos";
+    if(G.lost){ G.seen.wrongEnd=true; say("<b>No bands form.</b> DNA is negatively charged, so it moves towards the positive electrode. With the wells at the positive electrode end, the DNA moves out of the gel.","Reset the gel and put the wells at the negative electrode end."); }
+    else say("<b>The current is on.</b> DNA is negatively charged, so the fragments move towards the positive electrode.");
+    const end=()=>{ G.p=1; G.run=null; if(!G.lost){ G.ran=true; say(...DONE); } draw(); };
+    if(still()) return end();
+    const t0=performance.now(), T=G.lost?1200:3200;
+    G.p=0.001; draw();
+    G.run=setInterval(()=>{ const p=(performance.now()-t0)/T; if(p>=1){ clearInterval(G.run); end(); } else { G.p=p; drawGel(); } },60);
+  }
+  function reset(){ if(G.run) clearInterval(G.run); Object.assign(G,{end:"neg",p:0,lost:false,ran:false,run:null,msg:""}); draw(); }
+  function setGel(k){
+    if(!GELS[k]||k===G.gel) return;
+    if(G.run){ clearInterval(G.run); G.run=null; }
+    G.gel=k;
+    if(G.ran){ G.p=1; G.lost=false; say(...DONE); } else { G.p=0; G.lost=false; G.msg=""; }   // a gel that has been run stays run
+    draw();
+  }
+
+  /* ---- tasks ---- */
+  const ranOK=()=>G.ran&&G.p>=1&&!G.lost;
+  const TASKS={core:[
+    {id:"g1",at:"one",type:"make",q:"Run the gel so that the DNA fragments separate into bands.",
+     hint:"DNA is negatively charged. Which electrode will it move towards? The wells must be at the other end.",
+     check:()=>ranOK()?true:G.lost?"No bands formed. Reset the gel and think about the charge on DNA.":"The fragments have not separated yet. Switch on the current.",
+     ok:"The wells go at the negative electrode end, so the DNA moves through the gel towards the positive electrode."},
+    {id:"g2",at:"one",type:"mcq",q:"Why do the DNA fragments move towards the positive electrode?",
+     hint:"Opposite charges attract.",
+     opts:[K("DNA is negatively charged."),X("DNA is positively charged.","A positive charge would be repelled by the positive electrode. DNA is negatively charged."),X("The fragments diffuse from a high concentration in the wells.","Diffusion would spread the fragments in every direction. The electric current moves them one way."),X("Shorter fragments are attracted more strongly than longer ones.","Length changes how far a fragment moves, not the direction. The direction depends on charge.")],
+     ok:"All DNA fragments are negatively charged, so they all move the same way. What separates them is their length."},
+    {id:"g3",at:"one",type:"mcq",q:"Look at Person B's two bands. Which fragment moved further?",
+     hint:"Compare the two bands with the lengths shown beside the ladder.",
+     opts:[K("The shorter fragment, 120 base pairs long."),X("The longer fragment, 200 base pairs long.","The 200 base pair band is nearer the wells. Longer fragments move more slowly through the gel."),X("Both moved the same distance.","There are two separate bands, so the two fragments moved different distances."),X("The fragment with the greater negative charge, whatever its length.","Fragments are separated by length in gel electrophoresis.")],
+     ok:"Shorter fragments move further through the gel, so the band furthest from the wells is the shortest fragment."},
+    {id:"g4",at:"one",type:"mcq",q:"How is the length of a fragment found from a gel?",
+     hint:"What is in the first lane, and what is known about it?",
+     opts:[K("Compare the position of its band with the ladder, which has fragments of known lengths."),X("Count the number of bands in the lane.","The number of bands shows how many different lengths there are, not what the lengths are."),X("Measure how thick the band is.","Thickness depends on how much DNA is in the band, not on its length."),X("Compare the position of its band with the wells.","Distance from the wells on its own gives no length. It has to be compared with fragments of known lengths run on the same gel.")],
+     ok:"AQA's mark scheme credits both parts: fragments of known lengths, and comparing the position of the bands with them."},
+    {id:"g5",at:"one",type:"mcq",q:"Why are the fragments from Person A and Person B different lengths?",
+     hint:"Look at the picture of the VNTR in Step 1.",
+     opts:[K("Their VNTRs have different numbers of repeats."),X("Their VNTRs repeat a different base sequence.","The same short base sequence is repeated in everyone. What differs is how many times it is repeated."),X("Different primers were used for each person.","The same primers are used for every sample, so that the same VNTR is copied from each person."),X("Person B's DNA was copied for more cycles of PCR.","More cycles make more copies of a fragment. They do not make the fragment longer.")],
+     ok:"More repeats give a longer fragment, which moves a shorter distance through the gel."},
+    {id:"g6",at:"one",type:"mcq",q:"Person C has one band for this VNTR. Persons A and B have two. What explains Person C's result?",
+     hint:"Each person has two copies of the VNTR, one from each parent. Look at Person C's two copies in Step 1.",
+     opts:[K("Both of Person C's copies of the VNTR have the same number of repeats."),X("Person C has only one copy of this VNTR.","Person C has two copies, one inherited from each parent."),X("One of Person C's fragments moved out of the gel.","Both fragments are in the gel. They are the same length, so they are in the same band."),X("PCR copied only one of Person C's fragments.","The primers bind to both copies, so both are copied.")],
+     ok:"Two bands are usually seen for each VNTR, one from each parent. Fragments of the same length form a single band."},
+    {id:"g7",at:"family",type:"mcq",q:"Which man could be the father of the child?",
+     hint:"First find the child's bands that match the mother's. The rest must have come from the father.",
+     opts:[K("Man 2"),X("Man 1","Man 1 has no band at 700 base pairs, but the child has one that did not come from the mother."),X("Both men","Check the child's band at 700 base pairs. Only one man has it."),X("Neither man","One man has all three of the child's bands that did not come from the mother.")],
+     ok:"The child's bands at 300, 520, and 700 base pairs are not in the mother's lane. Man 2 has all three."},
+    {id:"g8",at:"family",type:"mcq",q:"Which statement about the child's bands is correct?",
+     hint:"A child inherits half of its DNA from each parent.",
+     opts:[K("Every band in the child's lane is also in the mother's lane or the father's lane."),X("The child has every band that the mother has.","The child inherits only half of the mother's DNA, so only some of her bands."),X("The child's bands all match the father's bands.","Half of the child's DNA came from the mother."),X("The child has some bands that neither parent has.","Each of the child's VNTRs was inherited from one parent or the other.")],
+     ok:"Half of the child's bands match the mother's and the other half match the father's."},
+    {id:"g9",at:"crime",type:"mcq",q:"Which suspect's DNA matches the DNA from the crime scene?",
+     hint:"Check every band, not just the first one or two.",
+     opts:[K("Suspect 3"),X("Suspect 1","Suspect 1 shares only two bands with the crime scene sample. All the bands must match."),X("Suspect 2","Suspect 2 shares only two bands with the crime scene sample. All the bands must match."),X("Suspects 1 and 3","Suspect 1 shares the band at 140 base pairs, but four of Suspect 1's other bands are different.")],
+     ok:"All six of Suspect 3's bands are in the same positions as the bands from the crime scene."},
+    {id:"g10",at:"crime",type:"mcq",q:"Why is PCR used before the gel is run?",
+     hint:"Think about how much DNA is in a sample from a crime scene.",
+     opts:[K("The sample contains very little DNA, and PCR makes many copies of the VNTRs."),X("PCR cuts the DNA into fragments of different lengths.","PCR copies DNA. It does not cut it."),X("PCR gives the DNA a negative charge.","DNA is already negatively charged."),X("PCR separates the fragments by length.","Gel electrophoresis separates the fragments. PCR makes more of them.")],
+     ok:"The specification describes genetic fingerprinting as analysing DNA fragments that have been cloned by PCR."}
+  ],more:[
+    {id:"h1",at:"one",type:"make",q:"Run a gel with the wells at the positive electrode end. Find out what happens.",
+     hint:"Reset the gel, choose Positive electrode, then switch on the current.",
+     check:()=>G.seen.wrongEnd?true:"Reset the gel, put the wells at the positive electrode end, then switch on the current.",
+     ok:"The negatively charged DNA moves towards the positive electrode, which is now behind the wells, so it leaves the gel."},
+    {id:"h2",at:"crime",type:"mcq",q:"Why is it very unlikely that two people have the same genetic fingerprint?",
+     hint:"A genome contains many VNTRs. What differs between people at each one?",
+     opts:[K("A genome has many VNTRs, and the number of repeats in each one differs between people."),X("Every person has a different number of genes.","People have the same genes. VNTRs are not genes: they do not code for polypeptides."),X("Each person's DNA is cut by a different enzyme.","The samples are all treated in the same way."),X("Mutations change the VNTRs each time a cell divides.","A person's VNTRs are the same in all of their cells.")],
+     ok:"The specification says the probability of two individuals having the same VNTRs is very low. Identical twins are the exception."},
+    {id:"h3",at:"crime",type:"mcq",q:"Suspect 1 shares two bands with the crime scene sample. What does this show?",
+     hint:"Could two unrelated people have the same number of repeats at one VNTR?",
+     opts:[K("Very little: unrelated people can share some bands, so only a match of all the bands counts."),X("Suspect 1 was at the crime scene.","Two shared bands are not a match. Four of Suspect 1's bands differ."),X("Suspect 1 is the parent of the person who was at the crime scene.","A parent would share half of the bands, three of six here."),X("The gel was not run for long enough.","The ladder has separated fully, so the gel ran properly.")],
+     ok:"A genetic fingerprint is compared as a whole pattern of bands."},
+    {id:"h4",at:"pops",type:"mcq",q:"Which population has the greater genetic variability?",
+     hint:"Compare how similar the three lanes are within each population.",
+     opts:[K("Population B, because its animals have bands in different positions from each other."),X("Population A, because its animals have almost the same bands as each other.","Similar bands mean similar DNA, so low genetic variability."),X("Neither: all six animals have four bands.","The number of bands is the same. What matters is whether the bands are in the same positions."),X("Population A, because its bands are more evenly spaced.","Spacing does not measure variability. Compare the lanes with each other.")],
+     ok:"Similar banding means similar DNA. Breeders use this to choose animals that are not closely related."}
+  ],apply:[
+    {id:"w1",at:"one",type:"write",marks:3,q:"Describe how gel electrophoresis is used to separate DNA fragments and to find their lengths.",
+     points:["DNA is negatively charged, so the fragments move towards the positive electrode.","Shorter fragments move further (or faster) through the gel.","Compare the position of the bands with DNA fragments of known lengths (a ladder)."],
+     model:"The DNA samples are placed in wells in a gel and a current is switched on. DNA is negatively charged, so the fragments move towards the positive electrode. Shorter fragments move further through the gel, so fragments of different lengths separate into bands. The length of a fragment is found by comparing the position of its band with a ladder of fragments of known lengths."},
+    {id:"w2",at:"family",type:"write",marks:2,q:"Use the family gel to explain why Man 2 could be the child's father and Man 1 could not.",
+     points:["The child's bands that do not match the mother's (300, 520, and 700 base pairs) must have come from the father, and Man 2 has all of them.","Man 1 does not have the band at 700 base pairs."],
+     model:"Half of the child's bands match the mother's, at 120, 260, and 450 base pairs. The other three, at 300, 520, and 700 base pairs, must have come from the father. Man 2 has all three of these bands. Man 1 has no band at 700 base pairs, so he cannot be the father."}
+  ]};
+
+  function init(){
+    const root=$("ge");
+    const panel=TaskPanel("ge",TASKS,root,t=>{ if(t.at) setGel(t.at); });
+    root.addEventListener("click",e=>{
+      const b=e.target.closest("button"); if(!b||b.disabled) return;
+      if(b.dataset.gel){ setGel(b.dataset.gel); root.querySelector(`[data-gel="${G.gel}"]`).focus(); return; }
+      if(b.dataset.end){ G.end=b.dataset.end; draw(); root.querySelector(`[data-end="${G.end}"]`).focus(); return; }
+      if(b.id==="ge-run"){ run(); $("ge-reset").focus(); return; }
+      if(b.id==="ge-reset"){ reset(); $("ge-run").focus(); return; }
+    });
+    draw(); panel.draw();
+  }
+  return {init,G,GELS,yOf};
+})();
+
+/* ---- the two models are tabs of one page: ?tab=pcr or ?tab=gel ---- */
+(function(){
+  const TABS={pcr:"gt",gel:"ge"}, bar=document.getElementById("tabs");
+  function show(k,push){
+    if(!TABS[k]) k="pcr";
+    for(const [t,id] of Object.entries(TABS)) document.getElementById(id).hidden=t!==k;
+    bar.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===k));
+    if(push){ try{ history.replaceState(null,"",k==="pcr"?location.pathname:"?tab="+k); }catch(e){} }
+  }
+  bar.addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) show(b.dataset.tab,true); });
+  PCR.init(); GEL.init();
+  show(new URLSearchParams(location.search).get("tab")||"pcr",false);
+})();
 </script>
 </body>
 </html>

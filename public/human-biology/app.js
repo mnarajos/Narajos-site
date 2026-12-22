@@ -42,6 +42,7 @@ var runner=window.KeystoneFlashRunner?window.KeystoneFlashRunner.create({
  lookup:function(id){var c=byCard[id];return c?{id:c.id,deck:"hbio",front:c.q,back:c.a,aliases:c.aliases||[],note:c.explain||""}:null;},
  /* Long answers cannot be typed word for word, so those cards use Flip it even in Type it mode. */
  typeable:function(base){return String(base.back).trim().split(/\s+/).length<=5;},
+ learn:function(base){var c=byCard[base.id],t=c&&/^f171-/.test(c.id)?String(c.sectionId).split(".")[0]:"";return /^[1-5]$/.test(t)?{href:"#unit/f171/a"+t+"?route=learn"}:null;},
  requireAttempt:function(base){return String(base.id).startsWith("f171-");},
  get leaveHref(){return "#"+(active?flashcardReturn(active.scope)[0]:"flashcards");},
  leaveLabel:"✕ Leave flashcards",

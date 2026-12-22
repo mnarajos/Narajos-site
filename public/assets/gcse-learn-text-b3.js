@@ -33,7 +33,7 @@ export const gcseLearnTextB3 = {
   parts: [
    ["Building molecules", "Some metabolic reactions build up larger molecules from smaller ones. Glucose is changed into starch, glycogen and cellulose. A lipid is made from one molecule of glycerol and three molecules of fatty acids. Glucose and nitrate ions make amino acids, and amino acids are joined to make proteins."],
    ["Breaking molecules down", "Respiration breaks down glucose to release energy. Excess protein is broken down to make urea, which is excreted."],
-   ["Where the energy comes from", "The energy that metabolic reactions need comes from respiration. The reactions are controlled by enzymes."]
+   ["Where the energy comes from", "The energy that metabolic reactions need comes from respiration. Aerobic respiration takes place in the mitochondria, which are shown in the photo below. The reactions are controlled by enzymes."]
   ],
   watch: "Metabolism includes reactions that build molecules and reactions that break them down.",
   take: [

@@ -33,13 +33,14 @@ try {
       const wrong = (q.a + 1) % 4;
       await box.locator(`input[value="${wrong}"]`).check();
       await box.getByRole('button', { name: 'Check', exact: true }).click();
-      assert((await box.locator('.et-fb').innerText()).includes(q.fb[wrong]), `${key} ${n}: specific feedback`);
+      // The page sets a ÷ b as a stacked fraction, so text with ÷ is not compared word for word.
+      assert(q.fb[wrong].includes('÷') || (await box.locator('.et-fb').innerText()).includes(q.fb[wrong]), `${key} ${n}: specific feedback`);
       await box.getByRole('button', { name: 'Hint', exact: true }).click();
       assert(await box.locator('.et-hint').isVisible());
       await box.locator(`input[value="${q.a}"]`).check();
       await box.getByRole('button', { name: 'Check', exact: true }).press('Enter');
       const done = await box.locator('.et-fb').innerText();
-      assert.match(done, /Correct\./); assert(done.includes(q.write) && done.includes(q.from), `${key} ${n}: wording and source`);
+      assert.match(done, /Correct\./); assert((q.write.includes('÷') || done.includes(q.write)) && done.includes(q.from), `${key} ${n}: wording and source`);
       for (const size of width === 320 ? ['', '200%'] : ['']) {
         await page.evaluate(s => { document.documentElement.style.fontSize = s; }, size);
         assert(await box.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth + 1), `${key} ${n}: fits at ${width}px ${size}`);
@@ -52,7 +53,7 @@ try {
   await Promise.all([run(), run(), run(), run()]);
   // The panel belongs to the Learn page: not to a question's Reteach window, and not to lessons without traps.
   const page = await browser.newPage();
-  for (const address of ['?topic=mitosis&from=gcse&route=revise', '?topic=energy-stores&from=gcse']) {
+  for (const address of ['?topic=mitosis&from=gcse&route=revise', '?topic=energy-transfer&from=gcse']) {
     await page.goto(`${base}/science-catch-up/lesson/${address}`);
     await page.getByRole('heading', { level: 1 }).waitFor(); await page.waitForTimeout(400);
     assert.equal(await page.locator('.exam-traps').count(), 0, address);

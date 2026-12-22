@@ -7233,7 +7233,7 @@ function startQuick(sc){var ks,pp=null;
  if(!ks||!ks.length)ks=["a1","a2","a3","a4","a5","a6","a7","a8"];
  ks=ks.filter(function(k){return CARDS[k];});FCP=pp;startTimed(ks,1);}
 
-var KSReview=window.KeystoneAlevelReview.create({CARDS:CARDS,render:render,esc:esc,fmt:fmt,guardOn:guardOn,fmatch:fmatch,fnote:function(){return FNOTE;},freject:freject,fhintAuto:fhintAuto,reportsUrl:function(){return ANSWER_REPORTS_URL;}});
+var KSReview=window.KeystoneAlevelReview.create({CARDS:CARDS,render:render,esc:esc,fmt:fmt,guardOn:guardOn,fmatch:fmatch,fnote:function(){return FNOTE;},freject:freject,fhintAuto:fhintAuto,reportsUrl:function(){return ANSWER_REPORTS_URL;},learn:function(base){var con=fcLearnConcept(base.deck,[base.front,base.back]);if(con)return {href:"#catchup-a1-"+con.id};return /^a[1-8]$/.test(base.deck)&&DATA[base.deck]?{href:"#topic-"+base.deck}:null;}});
 
 /* ---------- Views ---------- */
 function findNext(){
@@ -7300,6 +7300,8 @@ function topicLearnHref(t,c){if(t==='a2'&&c.id==='mitindex')return '#practical-2
 function hubIndependentPractice(t,c){
  var base='/alevel/independent-practice/',cross={genterms:'mono',codom:'codominance',sexlink:'sex-linkage',dihybrid:'dihybrid',linkage:'linkage',epistasis:'epistasis',pedigree:'diagram',chisq:'evaluate'};
  if(t==='a2'&&c.id==='active')return [base+'co-transport/','co-transport'];
+ if(t==='a3'&&(c.id==='lungdata'||c.id==='ventilation'))return [base+'lung-function/','ventilation and lung disease'];
+ if(t==='a8'&&(c.id==='fragments'||c.id==='invivo'))return [base+'recombinant-dna/','recombinant DNA and PCR'];
  var crossName={genterms:'Build a cross from evidence',codom:'Map alleles to a phenotype',sexlink:'Keep sex and phenotype together',dihybrid:'Combine independent gametes',linkage:'Predict linked gamete frequencies',epistasis:'Map genotype classes before ratios',pedigree:'Construct a complete diagram',chisq:'Evaluate an inheritance claim'};
  if(t==='a7'&&cross[c.id])return ['/alevel/inheritance-carrier/#'+cross[c.id],'genetic crosses — '+crossName[c.id]];
  var list=[[isGeneExpressionConcept,base+'gene-expression-evidence/','DNA and protein evidence'],[isEnergyConcept,'#energy-practice','energy transfers'],[isNutrientConcept,base+'nutrient-cycles/','nutrient cycles'],
@@ -7583,7 +7585,7 @@ function showTopic(t,focus,paper){
  var applicationFirst=/^a[1-8]$/.test(t)&&(paper==='p3'||parent[1]==='#paper-p3'||parent[1]==='#ptopics-p3');
  var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p>'+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(applicationFirst?'Paper 3 · application and skills':T.paper)+'</p>';
  if(t==='a7'&&!(window.ALevelLessonHub&&window.ALevelLessonHub.groups(t)))h+='<nav aria-label="Topic 7 specification sections" class="sklinks">'+['Inheritance','Populations','Evolution may lead to speciation','Populations in ecosystems'].map(function(name,i){return '<a href="#st'+i+'" onclick="event.preventDefault();var target=document.getElementById(this.hash.slice(1));for(var node=target.parentElement;node;node=node.parentElement)if(node.tagName===\'DETAILS\')node.open=true;target.scrollIntoView();target.focus();">3.7.'+(i+1)+' '+name+'</a>';}).join(' · ')+'</nav>';
-  if(t==="a8")h+='<p><a class="al-quiet-link" href="/teaching/simulations/gene-expression-mutation/">Gene expression and mutation model</a>. <a class="al-quiet-link" href="/teaching/simulations/gene-technologies/">Polymerase chain reaction (PCR) model</a>.</p>';
+  if(t==="a8")h+='<p><a class="al-quiet-link" href="/teaching/simulations/gene-expression-mutation/">Gene expression and mutation model</a>. <a class="al-quiet-link" href="/teaching/simulations/gene-technologies/">Gene technologies models: PCR, gel electrophoresis, and genetic fingerprinting</a>.</p>';
  if(t==="p3w")h+='<p><a class="btn" href="#exam-essaywriting">Paper 3 essay writing</a></p>';
  if(t==="p3e")h+='<p><a class="btn" href="#exam-investigations">Paper 3 investigations</a></p>';
  var sks=SKILLS.filter(function(x){return (x.t===t||(x.ts&&x.ts.indexOf(t)>-1)||(t==="p3s"&&x.p3));});
