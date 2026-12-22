@@ -24,6 +24,6 @@ jobs:
         run: |
           fails=0
           for rep in 1 2 3; do
-            if node scripts/_tmp-return-diag.mjs > out.log 2>&1; then echo "EVIDENCE pass"; else fails=$((fails+1)); echo "EVIDENCE FAIL"; grep -E "DIAG|Error|Timeout" out.log | cut -c1-4000 | head -6; fi
+            if node scripts/check-alevel-mixed-memory-return.mjs > out.log 2>&1; then echo "EVIDENCE pass"; else fails=$((fails+1)); echo "EVIDENCE FAIL"; grep -E "DIAG|Error|Timeout" out.log | cut -c1-4000 | head -6; fi
           done
           exit $fails
