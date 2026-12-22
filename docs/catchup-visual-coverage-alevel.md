@@ -61,7 +61,7 @@ Counts list concept entries on the catch-up index, including synoptic and passag
 | Gas exchange in leaves and xerophytes (`leafgas`) | 4 | No shared figure mapped | No |
 | The human gas exchange system (`lungs`) | 4 | No shared figure mapped | No |
 | Ventilation (`ventilation`) | 4 | No shared figure mapped | No |
-| Pulmonary ventilation and lung disease data (`lungdata`) | 5 | No shared figure mapped | No |
+| Pulmonary ventilation rate and lung disease data (`lungdata`) | 5 | No shared figure mapped | No |
 | Dissection (RP5) (`dissect`) | 4 | No shared figure mapped | No |
 | Digestion (`digestion`) | 4 | No shared figure mapped | No |
 | Absorption in the ileum (`absorption`) | 5 | No shared figure mapped | No |
