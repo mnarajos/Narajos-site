@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Narajos">
 <meta property="og:title" content="Gene technologies simulation | A-level Biology">
-<meta property="og:description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), gel electrophoresis and genetic fingerprinting, and recombinant DNA technology.">
+<meta property="og:description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), genetic fingerprinting, recombinant DNA technology, and DNA probes.">
 <meta property="og:url" content="https://narajos.com/teaching/simulations/gene-technologies/">
 <meta property="og:image" content="https://narajos.com/assets/social/narajos-v1.png">
 <meta property="og:image:width" content="1200">
@@ -17,12 +17,12 @@
 <meta property="og:image:alt" content="Narajos logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gene technologies simulation | A-level Biology">
-<meta name="twitter:description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), gel electrophoresis and genetic fingerprinting, and recombinant DNA technology.">
+<meta name="twitter:description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), genetic fingerprinting, recombinant DNA technology, and DNA probes.">
 <meta name="twitter:image" content="https://narajos.com/assets/social/narajos-v1.png">
 <meta name="twitter:image:alt" content="Narajos logo">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), gel electrophoresis and genetic fingerprinting, and recombinant DNA technology.">
+<meta name="description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), genetic fingerprinting, recombinant DNA technology, and DNA probes.">
 <link rel="stylesheet" href="/assets/simulation-shell.css">
 <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <script src="/assets/fractions.js"></script>
@@ -115,6 +115,18 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 .ge-gel{width:100%;height:auto;display:block;margin:.2rem 0}
 .ge-key{font-size:13px;color:var(--dim);margin:.7rem 0 0;line-height:1.6;max-width:62ch}
 #ge-vntr[hidden]{display:none}
+/* DNA probes */
+button.pq-seq{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px}
+.pq-row{display:inline-flex;gap:1px;align-items:center}
+.pq-row .pc-b{width:15px;height:24px;font-size:12.5px}
+.pq-row .pc-b.diff{box-shadow:0 0 0 2px #fff inset}
+.pq-star{margin-left:5px;color:var(--accent);font-size:15px;line-height:1}
+.pq-people{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:9px 8px;align-items:center;margin:.5rem 0 0;max-width:420px}
+.pq-people b{font-size:12.5px}
+.pq-bar{display:flex;align-items:center;justify-content:center;gap:4px;min-height:30px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);font-size:11.5px;color:var(--txt);text-align:center;line-height:1.15;padding:2px 4px}
+.pq-bar.lit{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.pq-bar .pq-star{margin:0}
+@media(max-width:430px){.pq-row .pc-b{width:13px;font-size:11.5px}}
 /* recombinant DNA */
 .rc-pieces{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;align-items:flex-end;margin:.5rem 0 0}
 .rc-piece{display:inline-flex;flex-direction:column;gap:6px}
@@ -154,6 +166,7 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
     <button type="button" class="tab" data-tab="pcr" aria-pressed="true">PCR</button>
     <button type="button" class="tab" data-tab="gel" aria-pressed="false">Genetic fingerprinting</button>
     <button type="button" class="tab" data-tab="rec" aria-pressed="false">Recombinant DNA</button>
+    <button type="button" class="tab" data-tab="probe" aria-pressed="false">DNA probes</button>
   </div>
 
   <section id="gt" class="gt-sec" aria-labelledby="gt-title">
@@ -259,6 +272,37 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
     </div><div class="gt-side">
       <div class="gt-row" id="rc-areas" role="group" aria-label="Tasks"></div>
       <div class="gt-task" id="rc-task"></div>
+    </div></div>
+  </section>
+
+  <section id="pq" class="gt-sec" aria-labelledby="pq-title" hidden>
+    <h2 class="gt-title" id="pq-title">DNA probes and genetic screening</h2>
+    <p class="gt-note">A DNA probe can show whether a person has a particular allele. Here three people are screened for the allele that causes sickle cell disease.</p>
+    <div class="gt-cols"><div id="pq-model">
+      <p class="gt-now" id="pq-now" aria-hidden="true" hidden></p>
+
+      <h3 class="gt-h"><span class="stepnum">Step 1</span> Choose a probe</h3>
+      <div class="gt-panel" id="pq-alleles"></div>
+      <div class="gt-row" id="pq-probes" role="group" aria-label="Probe"><span class="gt-lab">Probe</span>
+        <button type="button" class="act pq-seq" data-probe="same">CCTGTGGAG</button>
+        <button type="button" class="act pq-seq" data-probe="S">GGACACCTC</button>
+        <button type="button" class="act pq-seq" data-probe="N">GGACTCCTC</button>
+        <button type="button" class="act pq-seq" data-probe="short">CAC</button></div>
+      <div class="gt-row"><button type="button" class="act" id="pq-label" aria-pressed="false">Add a label</button></div>
+
+      <h3 class="gt-h"><span class="stepnum">Step 2</span> Prepare the DNA</h3>
+      <div class="gt-row"><button type="button" class="act" id="pq-heat" aria-pressed="false">Heat the DNA</button></div>
+
+      <h3 class="gt-h"><span class="stepnum">Step 3</span> Find the allele</h3>
+      <div class="gt-row"><button type="button" class="act" id="pq-add">Add the probe</button>
+        <button type="button" class="act" id="pq-wash">Wash</button></div>
+      <div class="gt-panel" id="pq-view"></div>
+
+      <div class="gt-result" id="pq-result" role="status" aria-live="polite" tabindex="-1"></div>
+      <div class="gt-row"><button type="button" class="act" id="pq-reset">↺ Start again</button></div>
+    </div><div class="gt-side">
+      <div class="gt-row" id="pq-areas" role="group" aria-label="Tasks"></div>
+      <div class="gt-task" id="pq-task"></div>
     </div></div>
   </section>
   <footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
@@ -874,9 +918,159 @@ const REC=(function(){
   return {init,R};
 })();
 
-/* ---- the models are tabs of one page: ?tab=pcr, ?tab=gel or ?tab=rec ---- */
+/* DNA probes and genetic screening (AQA 3.8.4.2). The two alleles are the normal and sickle cell alleles of the
+   beta-globin gene used elsewhere on this page (triplets 6 to 8 of the coding strand: CCT GAG GAG and CCT GTG GAG). */
+const PRB=(function(){
+  const ALLELE={N:"CCTGAGGAG",S:"CCTGTGGAG"}, COMP={A:"T",T:"A",C:"G",G:"C"};
+  const comp=x=>[...x].map(b=>COMP[b]).join("");
+  const PROBES={same:ALLELE.S,S:comp(ALLELE.S),N:comp(ALLELE.N),short:"CAC"};
+  const PEOPLE=[["Person 1","N","N"],["Person 2","N","S"],["Person 3","S","S"]];
+  const Q={probe:null,label:false,heated:false,added:false,washed:false,msg:"",seen:{}};
+  const $=id=>document.getElementById(id);
+  const say=(...ps)=>{ Q.msg=ps.map(x=>"<p>"+x+"</p>").join(""); };
+  const binds=a=>Q.probe==="S"?a==="S":Q.probe==="N"?a==="N":Q.probe==="short"?a==="S":false;   // GTG is in the sickle cell allele only
+  const elsewhere=()=>Q.probe==="short";                                                    // three bases occur in many places
+  const row=(seq,diff)=>`<span class="pq-row">${[...seq].map((b,i)=>b===" "?'<span class="pc-b none"></span>':`<span class="pc-b ${b}${i===diff?" diff":""}">${b}</span>`).join("")}</span>`;
+  const piece=(name,inner)=>`<span class="rc-piece"><b>${name}</b>${inner}</span>`;
+  const star='<span class="pq-star" aria-hidden="true">★</span>';
+  function allelesHTML(){
+    return '<p class="rc-h">The two alleles</p><div class="rc-pieces close">'+piece("Normal allele",row(ALLELE.N,4))+piece("Sickle cell allele",row(ALLELE.S,4))
+      +'</div><p class="ge-key">One strand of each allele is shown. The alleles differ by one base, marked in white.</p>'
+      +(Q.probe?'<p class="rc-h">Your probe</p><div class="rc-pieces close">'+piece(Q.label?"Probe, with a label":"Probe, no label",`<span class="pq-row">${row(PROBES[Q.probe])}${Q.label?star:""}</span>`)+'</div><p class="ge-key">A probe is a short single strand of DNA.'+(Q.label?" The star is its label, a fluorescent dye.":"")+"</p>":"");
+  }
+  /* The probe is drawn under the allele, lined up base for base. For the three-base probe it sits under the bases it pairs with. */
+  function under(a){ const p=PROBES[Q.probe]; if(Q.probe!=="short") return p; const i=ALLELE[a].indexOf("GTG"); return i<0?null:" ".repeat(i)+p+" ".repeat(9-i-3); }
+  function pairHTML(a){
+    const name=a==="S"?"Sickle cell allele":"Normal allele", u=under(a), ok=binds(a);
+    const miss=!ok&&(Q.probe==="S"||Q.probe==="N");            // one base of the probe is not complementary to this allele
+    return piece(`${name}: the probe ${ok?"binds":"does not bind"}`,row(ALLELE[a],miss?4:-1)+(ok?row(u):u?`<span style="margin-top:9px">${row(u,miss?4:-1)}</span>`:""))
+      +(miss?'<p class="ge-key" style="margin-top:.5rem">The bases marked in white are not complementary, so the probe does not stay bound.</p>':"");
+  }
+  function viewHTML(){
+    if(!Q.added) return `<p class="rc-h">The DNA from each person</p><div class="rc-pieces close">`+(Q.heated?piece("Single strands: the bases are exposed",row(ALLELE.S)):piece("Double-stranded: the bases are paired",row(ALLELE.S)+row(comp(ALLELE.S))))+"</div>";
+    let h='<p class="rc-h">Close-up of the probe and each allele</p><div class="rc-pieces">'+pairHTML("S")+"</div>"+'<div class="rc-pieces" style="margin-top:1.1rem">'+pairHTML("N")+"</div>";
+    h+='<p class="rc-h">The three people</p><div class="pq-people">';
+    for(const [n,a,b] of PEOPLE){
+      const cell=(txt,bound)=>{ const lit=Q.label&&(Q.washed?bound:true); return `<span class="pq-bar${lit?" lit":""}">${txt}${lit?star:""}<span class="sr-only">${lit?", label seen":", no label"}</span></span>`; };
+      h+=`<b>${n}</b>`+cell("allele",binds(a))+cell("allele",binds(b))+cell("other DNA",elsewhere());
+    }
+    return h+`</div><p class="ge-key">Each person has two alleles of this gene. ${Q.washed?"A star shows where labelled probe is still bound.":"Before washing, probe is everywhere, bound or not."}</p>`;
+  }
+  function draw(){
+    const lock=Q.added;
+    document.querySelectorAll("#pq-probes button").forEach(b=>{ b.setAttribute("aria-pressed",b.dataset.probe===Q.probe); b.disabled=lock; });
+    const L=$("pq-label"); L.setAttribute("aria-pressed",Q.label); L.disabled=lock||!Q.probe;
+    const Hh=$("pq-heat"); Hh.setAttribute("aria-pressed",Q.heated); Hh.disabled=lock;
+    $("pq-add").disabled=lock||!Q.probe; $("pq-wash").disabled=!Q.added||Q.washed;
+    $("pq-alleles").innerHTML=allelesHTML(); $("pq-view").innerHTML=viewHTML();
+    $("pq-result").innerHTML='<p class="stepnum">Result</p>'+(Q.msg||"<p>Start with Step 1: choose a probe.</p>");
+  }
+  const WHY={same:"Its base sequence is the same as the sickle cell allele's, not complementary to it. Identical bases do not pair.",
+    S:"Every base of the probe is complementary to the sickle cell allele.",
+    N:"Every base of the probe is complementary to the normal allele. One base is not complementary to the sickle cell allele.",
+    short:"Its three bases are complementary to GTG, which is in the sickle cell allele. A sequence of three bases also occurs in many other places in a person's DNA."};
+  function add(){
+    if(!Q.heated){ Q.seen.noHeat=true; say("<b>The probe does not bind.</b> The DNA is double-stranded, so its bases are paired with each other and not exposed.","Heat the DNA to separate the strands, then add the probe."); return draw(); }
+    Q.added=true;
+    say(Q.probe==="same"?"<b>The probe does not bind to either allele.</b> "+WHY.same
+       :Q.probe==="S"?"<b>The probe binds to the sickle cell allele only.</b> This binding of complementary single strands is DNA hybridisation."
+       :Q.probe==="N"?"<b>The probe binds to the normal allele only.</b> This binding of complementary single strands is DNA hybridisation."
+       :"<b>The probe binds to the sickle cell allele, and to many other places in the DNA.</b> A sequence of three bases occurs many times.");
+    draw();
+  }
+  function wash(){
+    Q.washed=true;
+    const count=PEOPLE.map(([n,a,b])=>`${n}: ${["no label","label on one allele","label on both alleles"][+binds(a)+ +binds(b)]}`).join(". ")+".";
+    if(!Q.label){ Q.seen.noLabel=true; say("<b>Nothing can be seen.</b> The unbound probe has been washed away, but the probe has no label, so there is no way to tell where it is bound."); }
+    else if(Q.probe==="same"){ say("<b>No label is seen in any of the three people.</b> The probe did not bind, so all of it was washed away."); }
+    else if(Q.probe==="short"){ Q.seen.short=true; say("<b>The label is seen in all three people.</b> The probe is bound to other DNA as well as to the allele, so it cannot show who has the sickle cell allele."); }
+    else { Q.seen[Q.probe==="S"?"success":"normalProbe"]=true; say("<b>The unbound probe has been washed away.</b> "+count); }
+    draw();
+  }
+  function reset(){ Object.assign(Q,{probe:null,label:false,heated:false,added:false,washed:false,msg:""}); draw(); }
+
+  const TASKS={core:[
+    {id:"p1",type:"make",q:"Choose a probe that will show who has the sickle cell allele, and get it ready to use.",
+     hint:"The probe must bind to the sickle cell allele and not to the normal allele. You also need to be able to see where it has bound.",
+     check:()=>!Q.probe?"Choose a probe in Step 1.":Q.probe==="same"?"Look at the bases. "+WHY.same:Q.probe==="N"?"This probe is complementary to the normal allele, not the sickle cell allele.":Q.probe==="short"?"Three bases are too few. That sequence occurs in many places in a person's DNA.":!Q.label?"The probe is right, but once it is bound there is no way to see it.":true,
+     ok:"The probe has a base sequence complementary to the sickle cell allele, and a label so that it can be detected."},
+    {id:"p2",type:"mcq",q:"What is a DNA probe?",
+     hint:"Look at the picture of your probe in Step 1.",
+     opts:[K("A short single strand of DNA with bases complementary to those of the allele."),X("A short double-stranded copy of the allele.","A double-stranded molecule has no exposed bases, so it could not bind to the allele."),X("An enzyme that cuts DNA where the allele is.","A probe is DNA, not an enzyme. A restriction endonuclease cuts DNA."),X("A primer that starts the copying of the allele.","A primer is used in PCR, where DNA polymerase adds nucleotides to it. A probe is used to find an allele, and nothing is added to it.")],
+     ok:"AQA's mark schemes credit: a (short) single strand of DNA; with bases complementary to the DNA, allele, or gene. Examiners report probes being confused with primers."},
+    {id:"p3",type:"make",q:"Get the probe to bind to the DNA.",
+     hint:"The probe pairs with exposed bases. Are the bases of the DNA exposed?",
+     check:()=>Q.added&&Q.probe!=="same"?true:Q.added?"This probe has not bound to anything. Start again with a different probe.":"The probe is not bound yet.",
+     ok:"The DNA is heated to separate its strands. The probe then binds where its bases are complementary."},
+    {id:"p4",type:"mcq",q:"Why does the DNA have to be single-stranded before the probe is added?",
+     hint:"Compare the two pictures of the DNA, before and after heating.",
+     opts:[K("So that its bases are exposed and the probe can pair with them."),X("So that the DNA is short enough to move through a gel.","Separating the strands does not shorten them."),X("So that the label can attach to the DNA.","The label is on the probe, not on the person's DNA."),X("So that the allele is cut out of the DNA.","Heating separates the two strands. It does not cut them.")],
+     ok:"AQA credits: (treat DNA to) form single strands, or expose bases."},
+    {id:"p5",type:"make",q:"Find out which of the three people have the sickle cell allele.",
+     hint:"Before washing, the probe is everywhere. What needs to be removed?",
+     check:()=>Q.washed&&Q.label&&(Q.probe==="S"||Q.probe==="N")?true:Q.washed?"This result cannot show who has the allele. Read the result, then start again.":"The label is still everywhere. One more step is needed.",
+     ok:"Washing removes the probe that is not bound, so the label is left only where the probe has bound."},
+    {id:"p6",type:"mcq",q:"With a labelled probe for the sickle cell allele, Person 2 shows the label on one of their two alleles. What does this show?",
+     hint:"Each person has two alleles of the gene, one from each parent.",
+     opts:[K("Person 2 has one sickle cell allele and one normal allele."),X("Person 2 has two sickle cell alleles.","The probe would then be bound to both alleles."),X("Person 2 has no sickle cell allele.","The probe has bound to one allele, so that allele is the sickle cell allele."),X("The probe did not work for Person 2.","The probe bound where its bases were complementary, which is what it is designed to do.")],
+     ok:"Person 2 is heterozygous: a carrier of the sickle cell allele."},
+    {id:"p7",type:"mcq",q:"Why does the probe have a label?",
+     hint:"Run the screening with no label and see what the result says.",
+     opts:[K("So that the position of the bound probe can be detected."),X("So that the probe can bind to the allele.","The probe binds because its bases are complementary. The label plays no part in binding."),X("So that the unbound probe can be washed away.","Unbound probe washes away with or without a label."),X("So that the DNA becomes single-stranded.","Heating makes the DNA single-stranded.")],
+     ok:"The label may be radioactive or fluorescent. It shows where the probe has bound."},
+    {id:"p8",type:"mcq",q:"A probe only three bases long is seen in all three people. Why?",
+     hint:"Think about how often one particular sequence of three bases would occur in all of a person's DNA.",
+     opts:[K("A sequence of three bases occurs in many places in the DNA, so the probe binds in many places."),X("A probe that short cannot bind to DNA at all.","It does bind, wherever its three bases are complementary. That is the problem."),X("All three people have the sickle cell allele.","Person 1 has two normal alleles. The label in Person 1 is on other DNA."),X("The label on a short probe is brighter.","The label is the same. The probe is bound in more places.")],
+     ok:"Examiners report that few students see this: a short base sequence can occur in several places, so the probe must be long enough to be specific to the allele."},
+    {id:"p9",type:"mcq",q:"Person 2 is told that they carry the sickle cell allele. They want to know the chance of a child of theirs having sickle cell disease. Who would advise them?",
+     hint:"The specification names two uses of the information from screening.",
+     opts:[K("A genetic counsellor."),X("A doctor choosing which drug to prescribe: personalised medicine.","Personalised medicine uses a person's alleles to choose the most effective treatment for them."),X("A scientist making a genetic fingerprint.","A genetic fingerprint compares VNTRs to identify or relate individuals."),X("A scientist making recombinant DNA.","Recombinant DNA technology transfers DNA from one organism to another.")],
+     ok:"Genetic counselling uses the results of screening to advise people about heritable conditions, for example the probability of a child inheriting one."}
+  ],more:[
+    {id:"q1",type:"make",q:"Add the probe to DNA that has not been heated. Find out what happens.",
+     hint:"Start again, choose any probe, do not heat the DNA, then add the probe.",
+     check:()=>Q.seen.noHeat?true:"Start again and add a probe without heating the DNA.",
+     ok:"In double-stranded DNA the bases are paired with each other, so there are no exposed bases for the probe to pair with."},
+    {id:"q2",type:"make",q:"Screen the three people using the probe GGACTCCTC, with a label. Find out what it shows.",
+     hint:"Start again. Choose GGACTCCTC, add a label, heat the DNA, add the probe, then wash.",
+     check:()=>Q.seen.normalProbe?true:"Use GGACTCCTC with a label, and complete all three steps.",
+     ok:"This probe is complementary to the normal allele, so it shows who has a normal allele: both alleles in Person 1, one in Person 2, none in Person 3."},
+    {id:"q3",type:"mcq",q:"A probe for the normal allele shows no label in Person 3. What does this show?",
+     hint:"Person 3 has two alleles of the gene. Neither is the normal allele.",
+     opts:[K("Person 3 has two sickle cell alleles."),X("Person 3 has two normal alleles.","The probe for the normal allele would then be bound to both."),X("Person 3 has one allele of each type.","The probe would then be bound to one allele."),X("Person 3 has no alleles of this gene.","Everyone has two alleles of this gene. The probe is not complementary to either of Person 3's.")],
+     ok:"Using one probe for each allele gives the same answer in two ways."},
+    {id:"q4",type:"mcq",q:"Screening shows that a patient has an allele that makes a common drug ineffective. Their doctor prescribes a different drug. What is this an example of?",
+     hint:"The treatment is chosen to suit this patient's alleles.",
+     opts:[K("Personalised medicine."),X("Genetic counselling.","Genetic counselling advises people about heritable conditions, such as the chance of passing one on."),X("Genetic fingerprinting.","Genetic fingerprinting compares VNTRs between individuals."),X("Gene therapy.","Gene therapy would change the patient's alleles. Here the treatment is chosen to fit them.")],
+     ok:"The specification lists screening for heritable conditions, for drug responses, and for health risks."}
+  ],apply:[
+    {id:"y1",type:"write",marks:2,q:"What is a DNA probe?",
+     points:["A (short) single strand of DNA.","With bases complementary to those of the DNA, allele, or gene."],
+     model:"A DNA probe is a short single strand of DNA. Its base sequence is complementary to the base sequence of the allele it is used to find."},
+    {id:"y2",type:"write",marks:3,q:"Describe how a labelled DNA probe is used to find out whether a person has a particular allele.",
+     points:["The person's DNA is made single-stranded (or: the bases are exposed).","The probe binds (hybridises, base pairs) to the allele, because its bases are complementary.","Unbound probe is washed away and the label is detected, for example by fluorescence or on photographic film."],
+     model:"The person's DNA is heated so that it becomes single-stranded and its bases are exposed. The labelled probe is added and binds to the allele, because its base sequence is complementary to that of the allele. The probe that has not bound is washed away. If the label is then detected, the person has the allele."}
+  ]};
+  function init(){
+    const root=$("pq"), panel=TaskPanel("pq",TASKS,root);
+    root.addEventListener("click",e=>{
+      const b=e.target.closest("button"); if(!b||b.disabled) return;
+      const again=sel=>{ const f=root.querySelector(sel); if(f&&!f.disabled) f.focus(); else $("pq-result").focus(); };
+      if(b.dataset.probe){ Q.probe=b.dataset.probe; say("<b>Probe "+PROBES[Q.probe]+".</b> "+WHY[Q.probe]); draw(); return again(`[data-probe="${Q.probe}"]`); }
+      if(b.id==="pq-label"){ Q.label=!Q.label; say(Q.label?"<b>Label added.</b> The label is a fluorescent dye attached to the probe.":"Label removed."); draw(); return again("#pq-label"); }
+      if(b.id==="pq-heat"){ Q.heated=!Q.heated; say(Q.heated?"<b>The DNA is heated.</b> The hydrogen bonds between its two strands break, so the strands separate and the bases are exposed.":"The DNA is double-stranded again."); draw(); return again("#pq-heat"); }
+      if(b.id==="pq-add"){ add(); return again(Q.added?"#pq-wash":"#pq-heat"); }
+      if(b.id==="pq-wash"){ wash(); return again("#pq-reset"); }
+      if(b.id==="pq-reset"){ reset(); return again("[data-probe]"); }
+    });
+    draw(); panel.draw();
+  }
+  return {init,Q,PROBES};
+})();
+
+/* ---- the models are tabs of one page: ?tab=pcr, ?tab=gel, ?tab=rec or ?tab=probe ---- */
 (function(){
-  const TABS={pcr:"gt",gel:"ge",rec:"rc"}, bar=document.getElementById("tabs");
+  const TABS={pcr:"gt",gel:"ge",rec:"rc",probe:"pq"}, bar=document.getElementById("tabs");
   function show(k,push){
     if(!TABS[k]) k="pcr";
     for(const [t,id] of Object.entries(TABS)) document.getElementById(id).hidden=t!==k;
@@ -884,7 +1078,7 @@ const REC=(function(){
     if(push){ try{ history.replaceState(null,"",k==="pcr"?location.pathname:"?tab="+k); }catch(e){} }
   }
   bar.addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) show(b.dataset.tab,true); });
-  PCR.init(); GEL.init(); REC.init();
+  PCR.init(); GEL.init(); REC.init(); PRB.init();
   show(new URLSearchParams(location.search).get("tab")||"pcr",false);
 })();
 </script>

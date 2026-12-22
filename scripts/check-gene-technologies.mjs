@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Browser check for the Gene technologies page (/teaching/simulations/gene-technologies/): the polymerase chain
-// reaction model, the gel electrophoresis and genetic fingerprinting model, and the recombinant DNA model.
+// reaction model, the gel electrophoresis and genetic fingerprinting model, the recombinant DNA model, and the DNA probes model.
 // The expected molecule numbers and the order of events follow AQA specification 3.8.4.1 and the mark scheme
 // for A-level Biology Paper 2, June 2021 question paper (autumn 2021 series), question 08.
 import assert from 'node:assert/strict';
@@ -482,6 +482,120 @@ try {
   assert.deepEqual(rsmall, [], 'every recombinant DNA button is at least 44 px tall');
   await page.close();
 
+  // ================= DNA probes and genetic screening =================
+  const prb = async (viewport = { width: 1280, height: 900 }) => {
+    const pg = await browser.newPage({ viewport });
+    pg.on('pageerror', e => errors.push(e.message));
+    pg.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    await pg.goto(site.base + PAGE + '?tab=probe');
+    await pg.getByRole('heading', { level: 2, name: 'DNA probes and genetic screening' }).waitFor();
+    return pg;
+  };
+  const qclick = (pg, sel) => pg.locator('#pq ' + sel).click();
+  const qres = (pg, re) => until(pg, '#pq-result', re);
+  const qcheck = pg => pg.locator('#pq-check').click();
+  const qchoose = (pg, text) => pg.locator('#pq-task label').filter({ hasText: text }).first().click();
+  const lit = pg => pg.locator('#pq-view .pq-people .pq-bar').evaluateAll(xs => xs.map(x => x.classList.contains('lit') ? '1' : '0').join('').match(/.{3}/g).join(' '));
+  const screen = async (pg, probe, { label = true, heat = true } = {}) => {
+    await qclick(pg, '#pq-reset'); await qres(pg, /Start with Step 1/);
+    await qclick(pg, `[data-probe="${probe}"]`); if (label) await qclick(pg, '#pq-label'); if (heat) await qclick(pg, '#pq-heat');
+    await qclick(pg, '#pq-add');
+  };
+
+  page = await prb();
+  assert.doesNotMatch(await page.locator('#pq').innerText(), /\boptional\b|\bLab\b/, 'house wording');
+  // the two alleles differ at one base; each probe button shows its own base sequence
+  assert.deepEqual(await page.locator('#pq-alleles .pq-row').allInnerTexts().then(x => x.map(t => t.replace(/\s/g, ''))), ['CCTGAGGAG', 'CCTGTGGAG']);
+  assert.deepEqual(await page.locator('#pq-alleles .pc-b.diff').allInnerTexts(), ['A', 'T']);
+  assert.deepEqual(await page.evaluate(() => PRB.PROBES), { same: 'CCTGTGGAG', S: 'GGACACCTC', N: 'GGACTCCTC', short: 'CAC' });
+  assert.deepEqual(await page.locator('#pq-probes button').allInnerTexts(), ['CCTGTGGAG', 'GGACACCTC', 'GGACTCCTC', 'CAC']);
+  assert.equal(await page.locator('#pq-add').isDisabled() && await page.locator('#pq-wash').isDisabled(), true);
+  // DNA not heated: the probe cannot bind
+  await qclick(page, '[data-probe="S"]'); await qres(page, /Every base of the probe is complementary to the sickle cell allele/);
+  await until(page, '#pq-view', /Double-stranded: the bases are paired/);
+  await qclick(page, '#pq-add'); await qres(page, /does not bind.*double-stranded.*not exposed/);
+  assert.equal(await page.locator('#pq-wash').isDisabled(), true);
+  await qclick(page, '#pq-heat'); await qres(page, /hydrogen bonds between its two strands break.*bases are exposed/);
+  await until(page, '#pq-view', /Single strands: the bases are exposed/);
+  // the right probe, labelled
+  await qclick(page, '#pq-label'); await qres(page, /Label added/);
+  await qclick(page, '#pq-add'); await qres(page, /binds to the sickle cell allele only.*DNA hybridisation/);
+  await until(page, '#pq-view', /Sickle cell allele: the probe binds.*Normal allele: the probe does not bind.*not complementary/);
+  assert.equal(await lit(page), '111 111 111', 'before washing, labelled probe is everywhere');
+  await qclick(page, '#pq-wash'); await qres(page, /Person 1: no label\. Person 2: label on one allele\. Person 3: label on both alleles\./);
+  assert.equal(await lit(page), '000 010 110');
+  assert.equal(await page.locator('#pq-probes button:disabled').count(), 4, 'the probe cannot be changed once added');
+  // the other three probes, and no label
+  await screen(page, 'N'); await qres(page, /binds to the normal allele only/); await qclick(page, '#pq-wash');
+  await qres(page, /Person 1: label on both alleles\. Person 2: label on one allele\. Person 3: no label\./); assert.equal(await lit(page), '110 100 000');
+  await screen(page, 'same'); await qres(page, /does not bind to either allele.*same as the sickle cell allele's, not complementary/); await qclick(page, '#pq-wash');
+  await qres(page, /No label is seen in any of the three people/); assert.equal(await lit(page), '000 000 000');
+  await screen(page, 'short'); await qres(page, /many other places in the DNA.*three bases occurs many times/); await qclick(page, '#pq-wash');
+  await qres(page, /label is seen in all three people.*cannot show who has the sickle cell allele/); assert.equal(await lit(page), '001 011 111');
+  await screen(page, 'S', { label: false }); await qres(page, /binds to the sickle cell allele only/); await qclick(page, '#pq-wash');
+  await qres(page, /Nothing can be seen.*no label/); assert.equal(await lit(page), '000 000 000');
+  await page.close();
+
+  // ---- tasks: the first poses a problem and refuses each wrong probe with its own reason ----
+  page = await prb();
+  await qcheck(page); await until(page, '#pq-fb', /Not yet\. Choose a probe in Step 1/);
+  for (const [k, re] of [['same', /Identical bases do not pair/], ['N', /complementary to the normal allele/], ['short', /Three bases are too few/], ['S', /no way to see it/]]) {
+    await qclick(page, `[data-probe="${k}"]`); await qcheck(page); await until(page, '#pq-fb', new RegExp('Not yet\\..*' + re.source));
+  }
+  await qclick(page, '#pq-label'); await qcheck(page); await until(page, '#pq-fb', /^Correct\./);
+  const qdo = { 3: async () => { await qclick(page, '#pq-heat'); await qclick(page, '#pq-add'); await qres(page, /hybridisation/); }, 5: async () => { await qclick(page, '#pq-wash'); await qres(page, /Person 2: label on one allele/); } };
+  const qans = { 2: 'A short single strand of DNA with bases complementary', 4: 'So that its bases are exposed', 6: 'Person 2 has one sickle cell allele and one normal allele.', 7: 'So that the position of the bound probe can be detected.', 8: 'A sequence of three bases occurs in many places', 9: 'A genetic counsellor.' };
+  for (let n = 2; n <= 9; n++) {
+    await page.locator('#pq-next').click(); await until(page, '#pq-task', new RegExp(`Task ${n} of 9`, 'i'));
+    if (qans[n]) {
+      assert.equal(await page.locator('#pq-task input[type=radio]').count(), 4, 'four options in probe task ' + n);
+      if (n === 2) { await qchoose(page, 'A primer that starts'); await qcheck(page); await until(page, '#pq-fb', /Not yet\..*used in PCR/); }
+      await qchoose(page, qans[n]);
+    } else { if (n === 5) { await qcheck(page); await until(page, '#pq-fb', /Not yet\. The label is still everywhere/); } await qdo[n](); }
+    await qcheck(page); await until(page, '#pq-fb', /^Correct\./);
+  }
+  await page.locator('#pq-areas').getByRole('button', { name: 'Investigate further' }).click();
+  await until(page, '#pq-task', /Task 1 of 4/i);
+  await screen(page, 'S', { heat: false }); await qres(page, /does not bind/); await qcheck(page); await until(page, '#pq-fb', /^Correct\./);
+  await page.locator('#pq-next').click(); await until(page, '#pq-task', /Task 2 of 4/i);
+  await qcheck(page); await until(page, '#pq-fb', /Not yet\. Use GGACTCCTC with a label/);
+  await screen(page, 'N'); await qclick(page, '#pq-wash'); await qres(page, /Person 3: no label/); await qcheck(page); await until(page, '#pq-fb', /^Correct\./);
+  for (const a of ['Person 3 has two sickle cell alleles.', 'Personalised medicine.']) {
+    await page.locator('#pq-next').click(); await page.locator('#pq-task input[type=radio]').first().waitFor();
+    assert.equal(await page.locator('#pq-task input[type=radio]').count(), 4);
+    await qchoose(page, a); await qcheck(page); await until(page, '#pq-fb', /^Correct\./);
+  }
+  await page.locator('#pq-areas').getByRole('button', { name: 'Apply' }).click();
+  await until(page, '#pq-task', /What is a DNA probe\?.*\(2 marks\).*not saved or marked/);
+  assert.equal(await page.locator('#pq-check').count(), 0);
+  await page.locator('#pq-task summary').click();
+  await until(page, '#pq-task ol', /single strand of DNA.*bases complementary/);
+  assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0, 'nothing saved on the device');
+  const [qm, qs] = await Promise.all(['#pq-model', '#pq .gt-side'].map(q => page.locator(q).boundingBox()));
+  assert.ok(qs.x > qm.x + qm.width - 2, 'probe tasks sit beside the model at 1280 px');
+  await page.close();
+
+  // ---- keyboard only ----
+  page = await prb();
+  for (const sel of ['[data-probe="S"]', '#pq-label', '#pq-heat', '#pq-add']) { await page.locator('#pq ' + sel).focus(); await page.keyboard.press('Enter'); }
+  await qres(page, /hybridisation/);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'pq-wash');
+  await page.keyboard.press('Space'); await qres(page, /Person 2: label on one allele/);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'pq-reset');
+  await page.close();
+
+  // ---- phone: 320 px wide, at every stage; all four tabs fit and no button wraps ----
+  page = await prb({ width: 320, height: 640 });
+  const qfits = async what => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= 320), true, what + ': no sideways scroll at 320 px');
+  await qfits('start'); assert.equal(await page.locator('#pq-now').isVisible(), true);
+  await qclick(page, '[data-probe="short"]'); await qclick(page, '#pq-label'); await qclick(page, '#pq-heat'); await qfits('ready');
+  await qclick(page, '#pq-add'); await qres(page, /many other places/); await qfits('added');
+  await qclick(page, '#pq-wash'); await qres(page, /all three people/); await qfits('washed');
+  assert.deepEqual(await page.locator('#tabs button').allInnerTexts(), ['PCR', 'Genetic fingerprinting', 'Recombinant DNA', 'DNA probes']);
+  const qtall = await page.locator('#pq button:visible, #tabs button').evaluateAll(els => els.map(e => [e.textContent.trim(), Math.round(e.getBoundingClientRect().height)]).filter(x => x[1] < 44 || (x[1] > 50 && !/Next|Previous/.test(x[0]))));
+  assert.deepEqual(qtall, [], 'probe buttons and tabs: at least 44 px tall and none wrapped');
+  await page.close();
+
   // ---- links in ----
   page = await browser.newPage();
   await page.goto(site.base + '/teaching/simulations/');
@@ -501,11 +615,12 @@ try {
     assert.match(text, /\/teaching\/simulations\/gene-technologies\//, file + ' links to the model');
     assert.match(text, /\/teaching\/simulations\/gene-technologies\/\?tab=gel/, file + ' links to the gel model');
     assert.match(text, /\/teaching\/simulations\/gene-technologies\/\?tab=rec/, file + ' links to the recombinant DNA model');
+    assert.match(text, /\/teaching\/simulations\/gene-technologies\/\?tab=probe/, file + ' links to the DNA probes model');
   }
   await page.close();
 
   assert.deepEqual(errors, [], 'no console errors');
-  console.log('Gene technologies: PCR (tube contents, temperature order, one cycle, doubling and levelling off, missing ingredients, 17 tasks) gel electrophoresis (wells at each end, four sets of samples, 16 tasks) and recombinant DNA (three fragment methods, both restriction endonucleases, three failures, 17 tasks), tabs, keyboard, reduced motion, 1280 px and 320 px passed.');
+  console.log('Gene technologies: PCR (tube contents, temperature order, one cycle, doubling and levelling off, missing ingredients, 17 tasks) gel electrophoresis (wells at each end, four sets of samples, 16 tasks) and recombinant DNA (three fragment methods, both restriction endonucleases, three failures, 17 tasks) and DNA probes (four probes, heating, label, washing, 15 tasks), tabs, keyboard, reduced motion, 1280 px and 320 px passed.');
 } finally {
   await browser.close();
   site.server.close();

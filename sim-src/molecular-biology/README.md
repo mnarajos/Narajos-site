@@ -64,3 +64,16 @@ one join with bases. Simplifications: the fragment is shown with sticky ends whi
 it was made; twelve bacteria, three transformed. Wording basis: the specification, and AQA's mark scheme for Paper 2,
 June 2024, question 07.4 (restriction endonucleases cut the plasmid or produce sticky ends; ligase joins the gene and
 the plasmid, or joins sticky ends, or forms phosphodiester bonds; references to hydrogen bonds ignored).
+
+Its fourth model, on the tab "DNA probes" (`?tab=probe`, AQA 3.8.4.2), screens three people for the sickle cell allele
+of the beta-globin gene (coding strand CCT GTG GAG; normal CCT GAG GAG). The student chooses one of four probes
+(complementary to the sickle cell allele, complementary to the normal allele, identical to the allele, or only three
+bases long), may add a label, heats the DNA, adds the probe and washes. Simplifications: a nine-base probe is treated as
+binding only where every base is complementary; real probes are longer; the label is described as a fluorescent dye.
+Wording basis: the specification; AQA mark schemes credit a probe as a (short) single strand of DNA with complementary
+bases, DNA treated to form single strands or expose bases, and the probe binding or hybridising; the June 2017 Paper 2
+report notes that a short base sequence can occur in several places and that probes are confused with primers.
+
+Design rules used on this page since Marco's review of 22 December 2026: DNA reads left to right; one idea per picture,
+with space and a thin rule between pictures; show the action before and after; short buttons; a task that involves a
+choice poses the problem instead of naming the answer; the result does not repeat the caption.
