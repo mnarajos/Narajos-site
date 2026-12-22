@@ -92,7 +92,7 @@ var CARDS={
   ["Gill arrangement in which blood and water flow in opposite directions","countercurrent flow",["countercurrent","counter-current flow"],3],
   ["A plant adapted to live in dry conditions","xerophyte",[],3],
   ["An air sac in the lungs where gas exchange takes place","alveolus",["alveoli"],1],
-  ["Tidal volume × ventilation rate","pulmonary ventilation rate",["pulmonary ventilation"],3],
+  ["Tidal volume × breathing rate","pulmonary ventilation rate",["pulmonary ventilation rate"],3],
   ["The volume of air breathed in or out in one normal breath","tidal volume",[],2],
   ["The enzyme that hydrolyses starch to maltose","amylase",[],1],
   ["The protease that hydrolyses peptide bonds at the ends of a polypeptide","exopeptidase",[],4],
