@@ -16,8 +16,8 @@ Priority reflects the examined units first, together with specific high-value tr
 
 | Requirements | Rows | Verified | Taught | Practised | Represented | Gap | Review | Unresolved | Centre-only |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [F170](human-biology-curriculum/f170.md) | 230 | 63 | 30 | 86 | 9 | 0 | 33 | 9 | 0 |
-| [F171](human-biology-curriculum/f171.md) | 148 | 32 | 46 | 25 | 2 | 0 | 12 | 31 | 0 |
+| [F170](human-biology-curriculum/f170.md) | 230 | 63 | 30 | 126 | 9 | 0 | 2 | 0 | 0 |
+| [F171](human-biology-curriculum/f171.md) | 148 | 32 | 46 | 67 | 2 | 0 | 1 | 0 | 0 |
 | [F172](human-biology-curriculum/f172.md) | 67 | 2 | 6 | 45 | 3 | 0 | 11 | 0 | 0 |
 | [F173](human-biology-curriculum/f173.md) | 94 | 5 | 5 | 49 | 1 | 0 | 24 | 4 | 6 |
 | [F174](human-biology-curriculum/f174.md) | 68 | 3 | 4 | 44 | 0 | 0 | 15 | 2 | 0 |
@@ -25,7 +25,7 @@ Priority reflects the examined units first, together with specific high-value tr
 | [F176](human-biology-curriculum/f176.md) | 60 | 3 | 2 | 0 | 0 | 0 | 16 | 38 | 1 |
 | [F177](human-biology-curriculum/f177.md) | 46 | 7 | 1 | 2 | 0 | 0 | 3 | 32 | 1 |
 | [Shared skills](human-biology-curriculum/shared-skills.md) | 49 | 3 | 0 | 0 | 0 | 0 | 20 | 26 | 0 |
-| **All rows** | **820** | **126** | **98** | **282** | **15** | **0** | **147** | **142** | **10** |
+| **All rows** | **820** | **126** | **98** | **364** | **15** | **0** | **105** | **102** | **10** |
 
 [Batch 23 foundations audit, scientific evidence and outstanding applications](human-biology-curriculum/batch-23.md).
 

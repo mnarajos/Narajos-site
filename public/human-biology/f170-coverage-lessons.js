@@ -330,5 +330,26 @@
           ["25 °C is below body temperature, so microbes that cause disease in humans are less likely to grow.", "Sealed plates stop microbes escaping, and stop other microbes getting in."],
           "At 25 °C, which is below body temperature, microbes that cause disease in humans are less likely to grow. Keeping the plates sealed stops microbes escaping and stops others getting in.", "Compare 25 °C with body temperature."]
       ] }
+,
+    { k: "f170/3.3.2.timing", p: "3.3.2", t: "Why is ovulation periodic but sperm production continuous?",
+      g: "Explain how hormone patterns make ovulation happen about once a cycle while sperm are made all the time.",
+      h: ["Ovulation needs a surge of LH, which happens about once in each menstrual cycle.", "Oestrogen and progesterone feed back on FSH and LH, so their levels rise and fall.", "In males FSH, LH and testosterone stay fairly steady, so sperm are made continuously."],
+      s: [
+        ["i", "periodic", "Ovulation is periodic", [
+          "In the ovary, FSH makes a follicle grow, and the growing follicle makes oestrogen. When oestrogen is high, the pituitary gland releases a surge of LH, and the LH surge causes ovulation: the release of an egg. Afterwards the empty follicle makes progesterone.",
+          "Progesterone and oestrogen hold FSH and LH down, so no new follicle matures until their levels fall again. The hormones therefore rise and fall in a cycle of about 28 days, and one egg is usually released in each cycle. Ovulation is periodic."]],
+        ["c", "surge", "Which event directly causes ovulation?", "A surge of LH.",
+          [["A steady level of testosterone.", "Testosterone supports sperm production in males."], ["A fall in the level of FSH.", "FSH makes a follicle grow; it is not the trigger for release."], ["The start of menstruation.", "Menstruation is the loss of the lining, about two weeks before ovulation."]],
+          "High oestrogen triggers a surge of LH, and the LH surge causes the egg to be released.", "Which hormone rises sharply at mid-cycle?"],
+        ["i", "continuous", "Sperm production is continuous", [
+          "In the testes, FSH supports sperm production and LH makes cells in the testes release testosterone, which is also needed to make sperm. Testosterone feeds back on the pituitary gland so that FSH and LH stay at fairly steady levels, with no monthly surge.",
+          "Because the hormone levels stay steady, sperm are made all the time from puberty onwards. Sperm production is continuous."]],
+        ["c", "steady", "Why is sperm production continuous?", "FSH, LH and testosterone stay fairly steady.",
+          [["An LH surge happens once a month.", "A monthly LH surge is the pattern in females."], ["Progesterone blocks FSH for two weeks.", "That happens in the menstrual cycle, not in males."], ["Sperm are all made before birth.", "Sperm are made from puberty onwards."]],
+          "With no cycle of rising and falling hormones, sperm are made all the time.", "Do male hormone levels cycle each month?"],
+        ["w", "timing-written", "Explain why a woman usually releases one egg in each cycle, but a man makes sperm all the time.",
+          ["Ovulation needs an LH surge, which happens about once in each cycle.", "After ovulation, progesterone and oestrogen hold FSH and LH down, so no other follicle matures until the next cycle.", "In men, FSH, LH and testosterone stay at fairly steady levels, so sperm production does not stop and start."],
+          "Ovulation needs a surge of LH, which happens about once in each cycle. Afterwards progesterone and oestrogen hold FSH and LH down until the next cycle. In men, FSH, LH and testosterone stay fairly steady, so sperm are made all the time.", "Compare how the hormone levels change over a month."]
+      ] }
   ]);
 })();
