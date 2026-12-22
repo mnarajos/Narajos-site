@@ -28,8 +28,8 @@ window.KeystoneHumanKnowledge={
         "Biomedical science",
         "Cells and microscopy",
         "Testing biological molecules",
-        "Investigation planning (excluded)",
-        "Report writing (excluded)"
+        "Planning and writing the investigation (assessed coursework, excluded)",
+        "Writing the report (assessed coursework, excluded)"
       ],
       "excluded": [
         "Investigation planning and assignment reports"

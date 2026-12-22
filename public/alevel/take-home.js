@@ -5,8 +5,9 @@
   var data = window.ALevelTakeHomeData = window.ALevelTakeHomeData || {};
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   var warn = '<svg class="al-exam-note-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 3 2.5 20h19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.15" fill="currentColor"/></svg>';
-  function noteHtml(text) {
-    return '<aside class="al-exam-note" data-exam-note="1" aria-label="Examiner’s report"><h2>' + warn + "<span>Examiner’s report</span></h2><p>" + esc(text) + "</p></aside>";
+  function noteHtml(text, title) {
+    title = esc(title || "Examiner’s report");
+    return '<aside class="al-exam-note" data-exam-note="1" aria-label="' + title + '"><h2>' + warn + "<span>" + title + "</span></h2><p>" + esc(text) + "</p></aside>";
   }
   // Put each note straight after the Learn paragraph it is about. Learn pages are drawn in several ways
   // (and step lessons redraw), so this runs again whenever the page changes; it never adds a note twice.
@@ -31,7 +32,7 @@
         var anchor = host.closest("li") && host.tagName !== "LI" ? host.closest("li") : host;
         // Notes for the same paragraph keep their order: each goes after the one before it.
         while (anchor.nextElementSibling && anchor.nextElementSibling.hasAttribute("data-exam-note-key")) anchor = anchor.nextElementSibling;
-        anchor.insertAdjacentHTML("afterend", noteHtml(n[0]));
+        anchor.insertAdjacentHTML("afterend", noteHtml(n[0], n[2]));
         anchor.nextElementSibling.setAttribute("data-exam-note-key", key);
       });
     } finally { placing = false; }
@@ -43,6 +44,8 @@
   }
   window.addEventListener("hashchange", schedule);
   window.ALevelTakeHome = {
+    // A yellow box with its own heading, for example under a question’s explanation.
+    note: noteHtml,
     box: function (topic, id) {
       var items = data[topic + "-" + id];
       var home = items && items.length

@@ -107,6 +107,70 @@
           ["LC separates the substances in the mixture.", "MS identifies each one from its pattern of masses.", "The size of the signal shows the amount, and the method is very sensitive."],
           "LC separates the drugs in the mixture. The mass spectrometer identifies each one from its pattern of masses, and the size of the signal shows how much is present. The method is sensitive enough to detect small amounts.", "Separate, identify, then measure."]
       ] },
+    /* General investigation skills from F173 topic areas 4 and 5. These teach the meaning of terms with examples unrelated to
+       the assessed task. They do not show how to plan, conclude or evaluate the assessed investigation, which stays excluded. */
+    { k: "f173/4.2.skills", p: "a1", t: "What do hypothesis, variable, hazard and risk mean?",
+      g: "Use the general terms of planning: hypothesis and null hypothesis, variables, contamination, hazard, risk and control measure.",
+      h: ["A null hypothesis states that there is no difference or no effect.", "Evidence supports a hypothesis; it does not prove it.", "Hazard: what could cause harm. Risk: how harm could happen. Control measure: what reduces it."],
+      s: [
+        ["i", "hypothesis", "Hypothesis and null hypothesis", [
+          "A hypothesis is a statement that can be tested, for example: caffeine raises heart rate. The null hypothesis states that there is no difference or no effect: caffeine makes no difference to heart rate.",
+          "Results either support a hypothesis or do not support it. They do not prove it, because any one investigation has limits."]],
+        ["c", "null", "A student predicts that exercise raises breathing rate. Which is the null hypothesis?", "Exercise does not change breathing rate.",
+          [["Exercise raises the breathing rate.", "That predicts a difference, so it is the hypothesis."], ["Does exercise change breathing rate?", "A question is not a hypothesis."], ["Breathing rate is counted per minute.", "That describes a measurement, not a prediction."]],
+          "A null hypothesis says that there is no difference or no effect.", "Which statement says nothing changes?"],
+        ["i", "method", "Variables, contamination and safety", [
+          "The independent variable is the one that is changed. The dependent variable is the one that is measured. Control variables are kept the same so that the test is fair. Equipment is calibrated, which means checked against a known value.",
+          "Contamination is when something unwanted gets into a sample, for example from a dirty pipette. It can give a false positive, a result that shows something that is not really there, or a false negative.",
+          "A hazard is something that could cause harm, such as a corrosive chemical. A risk is how that harm could happen and how likely it is. A control measure, such as wearing eye protection, reduces the risk. Hazard symbols on containers warn of dangers such as corrosive, flammable, toxic or a biological hazard."]],
+        ["c", "hazard", "A student uses sodium hydroxide solution. Which statement describes the risk?", "It could splash into the eyes.",
+          [["Sodium hydroxide is corrosive.", "That names the hazard, not the risk."], ["Wear eye protection throughout.", "That is a control measure, not a risk."], ["Sodium hydroxide is in a bottle.", "That does not describe how harm could happen."]],
+          "The hazard is the corrosive chemical; the risk is how it could cause harm.", "Which statement says how harm could happen?"],
+        ["c", "variable", "A student changes the temperature and measures how fast an enzyme works. What is the dependent variable?", "How fast the enzyme works.",
+          [["The temperature of the mixture.", "Temperature is changed, so it is the independent variable."], ["The volume of enzyme solution.", "Volume is kept the same, so it is a control variable."], ["The thermometer that is used.", "A thermometer is equipment, not a variable."]],
+          "The dependent variable is the one that is measured.", "Which variable is measured?"],
+        ["w", "contamination", "Explain how a pipette that has not been cleaned could cause a false positive result.",
+          ["Some of the previous solution stays on the pipette.", "It is carried into the next sample.", "The test detects it, although the sample itself does not contain it."],
+          "Some of the previous solution stays on the pipette and is carried into the next sample. The test detects it, so the result is positive although the sample itself does not contain the substance.", "What is left on the pipette?"]
+      ] },
+    { k: "f173/4.3.recording", p: "a1", t: "How should data be recorded?",
+      g: "Distinguish types of data and choose suitable headings, units and precision for a results table.",
+      h: ["Qualitative data are descriptions; quantitative data are numbers.", "Continuous data can take any value; discrete data are whole-number counts.", "Record every reading, including repeats, with units in the headings."],
+      s: [
+        ["i", "types", "Types of data", [
+          "Qualitative data are descriptions, such as the colour after a Benedict's test. Quantitative data are numbers. Continuous data can take any value in a range, such as an absorbance of 0.36. Discrete data can only be whole numbers, such as a count of 12 colonies."]],
+        ["c", "discrete", "Which is an example of discrete data?", "The number of colonies on a plate.",
+          [["The colour of a test strip pad.", "Colour is a description, so it is qualitative."], ["The absorbance of a solution.", "Absorbance can take any value, so it is continuous."], ["The volume added from a burette.", "Volume can take any value, so it is continuous."]],
+          "A count can only be a whole number, so it is discrete.", "Which is counted, not measured?"],
+        ["i", "tables", "Tables and other records", [
+          "Record all the data as they are collected, including every repeat, not only the mean. In a results table, put the independent variable in the first column. Put the quantity and its unit in each heading, such as Volume / cm³, and not in the body of the table. Record every reading to the same number of decimal places, matching the precision of the instrument.",
+          "Other formats suit other evidence. A labelled drawing or a photograph records what a slide looked like. A spreadsheet helps with calculations and graphs. A datalogger records many readings automatically over time."]],
+        ["c", "heading", "Which column heading is written correctly?", "Volume of acid / cm³",
+          [["Volume of acid (lots)", "A heading needs a unit, not a description."], ["cm³ only, with no name", "A heading needs the quantity as well as the unit."], ["Volume, with units in rows", "Units go in the heading, not in each row."]],
+          "A heading gives the quantity and its unit.", "What two things does a heading need?"],
+        ["w", "repeats", "Explain why every repeat reading is recorded, and not only the mean.",
+          ["Repeats show how close together the readings are.", "An anomalous reading can be identified.", "The mean can be checked or recalculated."],
+          "Recording each repeat shows how close together the readings are and lets an anomalous reading be spotted. The mean can then be calculated, and checked, without the anomaly.", "What could you not see from the mean alone?"]
+      ] },
+    { k: "f173/5.1.errors", p: "a1", t: "How are anomalies and errors recognised?",
+      g: "Tell an anomalous result, a measurement error and a systematic error apart, and use the terms repeatable, accurate and valid.",
+      h: ["An anomaly does not fit the pattern; it is left out of the mean.", "A systematic error shifts every reading the same way.", "Repeatable: repeats agree. Accurate: close to the true value. Valid: measures what was intended."],
+      s: [
+        ["i", "errors", "Anomalies and two kinds of error", [
+          "Raw data are processed so that patterns can be seen, for example by calculating a mean or plotting a graph. An anomalous result is one that does not fit the pattern of the others. It stays in the table, but it is usually left out of the mean, and the measurement is repeated if possible.",
+          "A measurement error makes readings scatter above and below the true value, so repeats and a mean reduce its effect. A systematic error shifts every reading in the same direction, for example a balance that was not set to zero. Repeats do not remove it; calibrating the equipment does."]],
+        ["c", "anomaly", "Three titres are 12.4, 12.5 and 15.9 cm³. What should be done with 15.9?", "Treat it as anomalous and repeat.",
+          [["Include it in the mean as usual.", "It does not fit the other two, so it would distort the mean."], ["Change it to 12.5 in the table.", "Results are never changed; the reading stays recorded."], ["Discard all three readings.", "The other two readings agree closely with each other."]],
+          "15.9 does not fit the pattern. It stays in the table but is left out of the mean.", "Which reading does not fit?"],
+        ["c", "systematic", "A colorimeter was not zeroed, so every reading is 0.05 too high. What type of error is this?", "A systematic error.",
+          [["A measurement error that averages out.", "Every reading is shifted the same way, so it does not average out."], ["An anomalous result in one reading.", "All the readings are affected, not only one."], ["No error, as the readings agree.", "The readings are all too high, so they are not accurate."]],
+          "A systematic error shifts all the readings in the same direction.", "Are all the readings affected in the same way?"],
+        ["i", "terms", "Repeatable, accurate and valid", [
+          "Results are repeatable when repeats give similar values. A result is accurate when it is close to the true value. A method is valid when it measures what it is meant to measure, with the other variables controlled. Results can be repeatable without being accurate: a balance that reads 0.2 g too high gives repeats that agree but are all wrong."]],
+        ["w", "systematic-written", "Explain why taking more repeats does not remove a systematic error.",
+          ["A systematic error shifts every reading in the same direction by a similar amount.", "So every repeat is affected in the same way, and so is the mean.", "Calibrating or zeroing the equipment removes it."],
+          "A systematic error shifts every reading in the same direction, so each repeat, and the mean, is wrong by the same amount. Calibrating or zeroing the equipment removes the error.", "What happens to every reading?"]
+      ] },
     { k: "f174/3.2.2.liverjobs", p: "a3", t: "What does the liver do with fats, stores and toxins?",
       g: "Describe the liver's roles in fat metabolism, storage of nutrients and detoxification.",
       h: ["The liver makes fatty acids and cholesterol.", "It stores glycogen, fat-soluble vitamins and iron.", "It makes ammonia, alcohol and drugs safe, and makes bile."],

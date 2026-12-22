@@ -1,6 +1,7 @@
 /* Examiner's report notes for A-level Learn pages. Each key is topic-lesson (for example a1-nucleic).
    Each entry is [note text, phrase]: the note is shown straight after the Learn paragraph that contains the phrase
-   (a regular expression, case-insensitive). Placed by take-home.js. */
+   (a regular expression, case-insensitive). An optional third item replaces the heading “Examiner’s report”, for a
+   warning that does not come from an examiners’ report. Placed by take-home.js. */
 (function () {
   "use strict";
   window.ALevelExamNotes = {
@@ -151,6 +152,9 @@
     ],
     "a6-heartrate": [
       ["The SAN starts the beat; the AVN delays it.", "A layer of non-conducting"]
+    ],
+    "a6-glucal": [
+      ["The two Benedict’s reagents look different. Ordinary (qualitative) Benedict’s gives a brick-red precipitate: this is the result to expect in most questions. Quantitative Benedict’s gives a white precipitate. Check which reagent the question uses.", "gives a white precipitate|Let the (white )?precipitate settle", "Be careful: brick-red or white?"]
     ],
     "a6-eye": [
       ["Cones are sensitive to different wavelengths of light.", "There are three types of cone"]
