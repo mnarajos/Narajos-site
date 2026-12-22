@@ -33,7 +33,7 @@ export const gcseLearnTextC1 = {
   parts: [
    ["Early models", "John Dalton described atoms as solid spheres, and each element had its own type of sphere. After the discovery of the electron, J. J. Thomson suggested the plum pudding model. It had a ball of positive charge with negative electrons spread through it."],
    ["The nuclear model", "In Rutherford's experiment, alpha particles were fired at thin gold foil. Most went straight through. A few were deflected, and a very few bounced back. This showed that the atom is mostly empty space, and that it has a very small, positively charged nucleus that contains most of the mass. This replaced the plum pudding model."],
-   ["Later changes", "Niels Bohr showed that electrons orbit the nucleus in shells at fixed distances. His model agreed with experimental results. Later experiments showed that the positive charge in the nucleus is shared between particles called protons. James Chadwick found that the nucleus also contains neutral particles called neutrons."],
+   ["Later changes", "Niels Bohr suggested that electrons orbit the nucleus in shells at specific distances. His model agreed with experimental results. Later experiments showed that the positive charge in the nucleus is shared between particles called protons. James Chadwick found that the nucleus also contains neutral particles called neutrons."],
    ["Size", "An atom has a radius of about 0.1 nm, which is 1 × 10⁻¹⁰ m. The nucleus has a radius of about one ten-thousandth of that of the atom."]
   ],
   watch: "A model is replaced when new evidence does not fit it. The plum pudding model could not explain why alpha particles bounced back.",
@@ -191,7 +191,7 @@ export const gcseLearnTextC1 = {
  "c2-giantcov": {
   idea: "In giant covalent structures, atoms are joined by strong covalent bonds in a huge network, and carbon forms several of them.",
   parts: [
-   ["Diamond", "In diamond, each carbon atom forms four covalent bonds in a rigid network. Diamond is very hard and has a very high melting point. It does not conduct electricity, because there are no free electrons."],
+   ["Diamond", "In diamond, each carbon atom forms four covalent bonds in a rigid network. Diamond is very hard. It has a very high melting point, because a lot of energy is needed to break the many strong covalent bonds. It does not conduct electricity, because there are no free electrons."],
    ["Graphite", "In graphite, each carbon atom forms three covalent bonds, in layers of hexagons. One electron from each atom is delocalised, so graphite conducts electricity. The layers are held by weak forces, so they can slide, and graphite is soft and slippery. The photo below shows graphite next to a diamond."],
    ["Silicon dioxide", "Silicon dioxide (silica, the main part of sand) is also a giant covalent structure. It has a high melting point and is hard."],
    ["Graphene and fullerenes", "Graphene is a single layer of graphite. It is very strong and conducts electricity. Fullerenes are molecules of carbon that form hollow shapes. The first fullerene was buckminsterfullerene (C₆₀), a ball of 60 carbon atoms. Carbon nanotubes are cylinders of carbon. They are very strong, and they conduct electricity."]
