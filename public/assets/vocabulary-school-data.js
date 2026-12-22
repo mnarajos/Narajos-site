@@ -2416,7 +2416,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-alloy","term":"Alloy","variants":["alloys"],"subjects":["chemistry"],"topics":["c2","c8"],"meaning":"A mixture of a metal with one or more other elements to change its properties."},
     {"id":"gcse-le-chatelier-s-principle","term":"Le Chatelier's principle","subjects":["chemistry"],"topics":["c6"],"meaning":"A change in conditions can shift an equilibrium to partly oppose that change.","tiers":["FH"]},
     {"id":"gcse-non-contact-force","term":"Non-contact force","variants":["non-contact forces"],"subjects":["physics"],"topics":["p5","p7"],"meaning":"A force acting without objects touching, such as gravity."},
-    {"id":"gcse-malignant-tumour","term":"Malignant tumour","variants":["malignant tumours"],"subjects":["biology"],"topics":["b2"],"meaning":"A cancerous growth that can invade surrounding tissues and spread."},
+    {"id":"gcse-malignant-tumour","term":"Malignant tumour","variants":["malignant tumours"],"subjects":["biology"],"topics":["b2"],"meaning":"A cancerous mass formed by uncontrolled cell division. It can invade nearby tissues, and its cells can spread to other parts of the body in the blood or lymph."},
     {"id":"gcse-mutation","term":"Mutation","variants":["mutations"],"subjects":["biology"],"topics":["b6"],"meaning":"A change in the DNA sequence."},
     {"id":"gcse-fossil","term":"Fossil","variants":["fossils"],"subjects":["biology"],"topics":["b6","b7"],"meaning":"Preserved remains, traces or impressions of organisms from the past."},
     {"id":"gcse-particulate","term":"Particulate","variants":["particulates"],"subjects":["chemistry"],"topics":["c9"],"meaning":"A tiny solid or liquid particle suspended in the air."},

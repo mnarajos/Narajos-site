@@ -1,6 +1,6 @@
 # GCSE glossary proposal audit
 
-Draft triage for the 44 changed records in owner review batches 1–10. Same-word dictionary IDs below are **candidates only**, not meaning matches or approval. Each proposal needs a course-specific source check and independent review. Retain original dictionary IDs and other courses until that review is complete. Claude confirmed the other 16 items from the owner’s 60-item review were unchanged, but their individual identities were not recorded; those items cannot be individually audited from the branch and remain outside this draft.
+Draft triage for the 44 changed records in owner review batches 1–10. Same-word dictionary IDs below are **candidates only**, not meaning matches or approval. Each proposal needs a course-specific source check and independent review. Retain original dictionary IDs and other courses until that review is complete. The original pre-edit data contains 59 biology entries, and alkali is the only edited chemistry entry before the next reported batch beginning with boiling point. Those 59 plus alkali are a plausible reconstruction of the owner’s 60 reviewed terms, including 17 unchanged biology entries; the review order is not independently confirmed. They are compared below rather than omitted.
 
 AQA source used for initial triage: [GCSE Combined Science: Trilogy biology subject content](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content), sections 4.6.2.4 and 4.2.2.4. The specification is not a mark scheme; a definition question and its mark scheme take precedence.
 
@@ -52,6 +52,31 @@ For this review, 32 public 8464 Biology question papers with paired mark schemes
 | gcse-artery | SCI-0064 | SCI-0064: ks3, gcse | Aligned shared SCI-0064 with the owner wording, retaining its direction away from the heart and adding thick walls. AQA Trilogy Biology 4.2.2.2 requires how vessel structures relate to their functions. KS3 course flag and saved ID are retained; independent shared-course review is pending. |
 | gcse-vein | SCI-0959 | SCI-0959: ks3, gcse | Aligned shared SCI-0959 with the owner wording, retaining its direction toward the heart and adding thin walls. [AQA 8464/B/1F June 2024 Q03.4 mark scheme](https://cdn.sanity.io/files/p28bar15/green/4581d897772bc703cdb6d169c6f52f61236b5fbd.pdf) accepts thinner vein walls when comparing blood donation vessels; this is a contextual answer, not a definition mark scheme. KS3 course flag and saved ID are retained; independent shared-course review is pending. |
 | gcse-eukaryotic-cell | SCI-0334 | SCI-0334: ks3, gcse | Aligned shared SCI-0334 with the owner wording. Specification 4.1.1.1 describes plant and animal cells as eukaryotic and their genetic material as enclosed in a nucleus. KS3 course flag and saved ID are retained; independent shared-course review is pending. |
+
+
+## Candidate unchanged biology items from the original review
+
+These 17 were unchanged on the historical branch. Their inclusion in the first 60 is inferred from the subject sequence, not verified against the original conversation. IDs are same-word candidates; their sense and course must still be checked.
+
+| Term | GCSE dictionary candidate and courses | Glossary and dictionary |
+| --- | --- | --- |
+| Benign tumour | SCI-0085 (ks3, gcse) | Exact wording |
+| Cell cycle | SCI-0134 (ks3, gcse, alevel-biology) | Different wording or unresolved sense; evidence review needed |
+| Competition | SCI-0181 (ks3, gcse) | Different wording or unresolved sense; evidence review needed |
+| Conservation | SCI-0201 (gcse) | Different wording or unresolved sense; evidence review needed |
+| Digestive system | SCI-0255 (ks3, gcse) | Exact wording |
+| Extinction | SCI-0345 (ks3, gcse) | Exact wording |
+| Fossil | SCI-0368 (gcse) | Exact wording |
+| Light microscope | SCI-0501 (ks3, gcse) | Exact wording |
+| Malignant tumour | SCI-0521 (ks3, gcse) | Aligned the GCSE glossary to the existing dictionary definition. [AQA Trilogy Biology 8464/B/1H June 2024 Q06.2](https://cdn.sanity.io/files/p28bar15/green/6096e5f6035fb604a7ed66fdcccf6a7e3ceec505.pdf) asks what a malignant tumour means; its [mark scheme](https://cdn.sanity.io/files/p28bar15/green/8fc71395d1f56c970f944e7d19868f60431eb24b.pdf) separately credits uncontrolled growth/division, invasion and spread in blood or lymph. Original dictionary ID and definition are retained. |
+| Metabolism | SCI-0540 (gcse) | Exact wording |
+| Non-communicable disease | SCI-0591 (gcse) | Exact wording |
+| Plasma | SCI-0676 (ks3, gcse) | Different wording or unresolved sense; evidence review needed |
+| Plasmid | SCI-0678 (ks3, gcse, alevel-biology) | Exact wording |
+| Selective breeding | SCI-0822 (gcse) | Different wording or unresolved sense; evidence review needed |
+| Species | SCI-1094 (ks3, gcse, alevel-biology) | Different wording or unresolved sense; evidence review needed |
+| Statin | SCI-0864 (ks3, gcse) | Different wording or unresolved sense; evidence review needed |
+| Water cycle | SCI-0969 (gcse) | Different wording or unresolved sense; evidence review needed |
 
 ## Next GCSE glossary review: batch 11
 
