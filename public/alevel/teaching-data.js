@@ -578,6 +578,7 @@ window.ALevelTeachingFamilies = {
     figureFamily: "micro",
     keyFigure: 0,
     stepFigures: [null, 0, 1, 2, 3, 0, null],
+    stepPhotos: {4: ["tem-mitochondrion", "sem-blood-cells"]},
     stepHeadings: [
       "",
       "Magnification",
@@ -3760,6 +3761,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       null,
       null
     ],
+    "stepPhotos": {"7": "sarcomeres-tem"},
     "stepHeadings": [
       "",
       "Parts of a sarcomere",
@@ -4026,6 +4028,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       null,
       null
     ],
+    "stepPhotos": {"2": "woodlouse"},
     "stepHeadings": [
       "",
       "Taxis and kinesis",

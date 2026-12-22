@@ -270,6 +270,19 @@ Cleaned copies of Mr Meade's photographs that are not yet used on any page are k
 
 Supplied by Dr Narajos with Miss Gray's permission, on the same terms as Mr Meade's photographs (reported in chat; no written permission is on file). Credit: "Miss Gray, with permission". The bank, the edits and the two placed copies are listed in [gray-photo-bank.md](gray-photo-bank.md).
 
+## A-level step and note photographs added 22 December 2026 (evening)
+
+Non-commercial licences are allowed by the owner's decision of 22 December 2026 (no adverts, no charge, nothing sold). Credits are shown under each figure by `public/alevel/lesson-photos.js`.
+
+| Local file | Source page | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `micrographs/skeletal-muscle-sarcomeres-tem.webp` (960 x 1046) | [Relaxed skeletal muscle showing sarcomeres & nucleus](https://wellcomecollection.org/works/vxx33fzm) (image B0003817) | University of Edinburgh, Wellcome Collection | CC BY-NC 4.0 (read from the Wellcome catalogue API) | Resized, WebP | A-level skeletal muscle structure, step "Lengths from a micrograph" |
+| `catchup-photos/woodlouse-porcellio-scaber.webp` (960 x 720) | [iNaturalist observation 259880219](https://www.inaturalist.org/observations/259880219), photo 466596338, research grade *Porcellio scaber* | Rupert Lees | CC BY 4.0 (read from the iNaturalist API) | Resized, WebP | A-level taxes and kineses, step "Woodlice and kinesis" |
+| `catchup-photos/mycorrhizal-root-tips.webp` (600 x 446) | [Mycorrhizal root tips (amanita).jpg](https://commons.wikimedia.org/wiki/File:Mycorrhizal_root_tips_(amanita).jpg), from Nilsson et al. (2005), BMC Bioinformatics 6: 178 | Ellen Larsson | CC BY 2.5 (read from the Commons API) | WebP | A-level phosphorus cycle and mycorrhizae, notes |
+| `catchup-photos/algal-bloom-lake-surface.webp` (960 x 720) | [Algal Bloom](https://www.flickr.com/photos/48722974@N07/5120831456/), Flickr account "eutrophication&hypoxia"; described there as Lake Binder, Iowa | Dr Jennifer L. Graham, U.S. Geological Survey | CC BY 2.0 (read from the Flickr page) | Resized, WebP | A-level fertilisers, leaching and eutrophication, notes |
+
+Reused files already recorded for Human Biology: `hb-lung-mitochondrion-tem.webp` and `hb-blood-cells-sem.webp` (A-level microscopes, step "TEM and SEM") and `hb-gel-electrophoresis.webp` (A-level genetic fingerprinting notes). `hb-coeliac-biopsy.webp` (Coeliac_path.jpg, Samir, English Wikipedia, CC BY-SA 3.0; already used in Human Biology coursework) is also shown in Human Biology F174 biomarkers, step "Comparing samples".
+
 ## Dr Narajos' own photograph bank
 
 Cleaned copies of Dr Narajos' own photographs that are not yet used on any page are kept in `public/assets/own-photos/bank/`, listed in [own-photo-bank.md](own-photo-bank.md) with the rules for using them. Each use still carries the credit "Author's own photograph" (linked to `/terms/`) and a licence `author` registry entry.
