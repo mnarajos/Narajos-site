@@ -248,6 +248,14 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
 #notes{border-top:2px solid var(--brand);background:var(--card);padding:10px 22px;max-height:40vh;overflow:auto}
 #notes .tag{margin-bottom:4px}#notes .tv{padding-left:1.4em;font-size:1rem;margin:0;max-width:none}#notes .tv>li{padding:6px 0}
 #notes .tv-a{color:var(--ok);font-weight:700}#notes .tv-a .acc{color:var(--muted);font-weight:400}#notes .tv-n{font-size:.95rem;margin-top:3px}
+/* On the teacher's own screen the answer is the biggest thing; the question is only a reminder of what the board shows. */
+.has-mirror #notes:not([hidden]){flex:1.3;max-height:none;padding:14px 22px}
+.has-mirror .stagebody{flex:1;padding:2vh 22px;gap:1.2vh}
+.has-mirror .stagebody .bigq{font-size:clamp(1.1rem,1.7vw,1.5rem)}.has-mirror .stagebody .bigopts{font-size:1rem}
+#notes .tv-a{font-size:clamp(1.5rem,2.8vw,2.5rem);line-height:1.2}#notes .tv-a .acc{font-size:.6em}
+#notes .tv-n{font-size:clamp(1.05rem,1.5vw,1.35rem);margin-top:8px}
+#notes .tv .tv-a{font-size:clamp(1.1rem,1.6vw,1.4rem)}#notes .tv .tv-n{font-size:1rem;margin-top:3px}
+.tv .tv-a{font-size:1.25rem}
 .mirror main,.mirror header.brand,.mirror footer,.mirror #ctrl,.mirror #close,.mirror #notes{display:none!important}
 #first-hint{display:none;margin:0;padding:18px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:1.05rem}
 .first #first-hint{display:block}.first .panel>*:not(#year-step),.first .results>*:not(#first-hint){display:none!important}
