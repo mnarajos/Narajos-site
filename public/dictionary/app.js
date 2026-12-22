@@ -183,14 +183,18 @@
   const reviewId = c => c.id + '@' + c.course;
   function cardFor(id) { const at = String(id).lastIndexOf('@'); return at < 0 ? null : findCard(id.slice(0, at), id.slice(at + 1)) || null; }
   const entryFor = c => c ? entries.find(e => e.id === c.id && e.courses.includes(c.course)) : null;
-  // When a course gets its own entry for a term (gene and antigen for A-level), the old entry loses that course.
-  // A saved card then follows the term to the new entry and keeps its review history. It moves only when exactly
-  // one other entry has the same term for that course; a term with several meanings in the course is left alone.
+  // When a course gets its own entry for a term, the old entry loses that course. A saved card then moves to the
+  // new entry and keeps its review history, but only for the reviewed pairs listed here: matching by term alone
+  // could move a card to a different meaning (an electrical cell to a living cell). One line per split:
+  // 'old ID|course': 'new ID'. A line does nothing until the data has made the change.
+  const MOVED = {
+    'SCI-0388|alevel-biology': 'SCI-1153', // gene
+    'SCI-0058|alevel-biology': 'SCI-1155', // antigen
+  };
   function successor(c) {
     if (entryFor(c)) return null;
-    const old = entries.find(e => e.id === c.id); if (!old) return null;
-    const next = entries.filter(e => e.id !== c.id && norm(e.term) === norm(old.term) && e.courses.includes(c.course));
-    return next.length === 1 ? next[0] : null;
+    const id = MOVED[c.id + '|' + c.course];
+    return id ? entries.find(e => e.id === id && e.courses.includes(c.course)) || null : null;
   }
   async function carryOver() {
     if (!cards.some(successor)) return;
