@@ -3,8 +3,12 @@
 // Record the review of each video in docs/reviews/watch-and-explore/README.md.
 export const gcseLearnVideos = {
   "b1-diffusion": [{after: 0, media: "diffusion-agar"}],
+  "c1-atoms": [{after: 1, media: "iron-sulfur"}],
+  "c2-bonds": [{after: 0, media: "sodium-chlorine"}],
   "c3-limiting": [{after: 0, media: "limiting-balloons"}],
+  "c4-extraction": [{after: 2, media: "copper-oxide-carbon"}],
   "c6-collision": [{after: 1, media: "glow-sticks-temperature"}],
+  "p6-wavespeed": [{after: 3, media: "sound-echo"}],
   "c7-cracking": [
     {after: 1, media: "cracking-paraffin"},
     {after: 3, media: "cracking-bromine-test"}

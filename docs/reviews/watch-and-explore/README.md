@@ -55,6 +55,22 @@ Both videos play in full in a closed box, as the site owner, a science teacher, 
 - **Reception.** Views and likes could not be read, so none are recorded.
 - **Limits.** The balloon video uses the American formula style HC2H3O2 for ethanoic acid, so the prompt gives the GCSE names. The amount of vinegar was not visible in the stills, so the prompt does not state it.
 
+## Four more short demonstrations, added 22 December 2026
+
+The site owner asked for more demonstration videos for GCSE Learn lessons without a picture: short ones play whole, each in a closed box. Lengths and embedding status were read from YouTube's embedded player on 22 December 2026.
+
+| Course and placement | Video | Length | What it adds |
+| --- | --- | --- | --- |
+| GCSE C4 Extraction of metals, after “Using carbon” | [Copper(ii) Oxide and Carbon · Rugby School Chemistry](https://www.youtube.com/watch?v=HrS7ENLxoIc) (ID HrS7ENLxoIc) | 1:07 | Copper oxide heated with carbon, with written notes on reduction as loss of oxygen. |
+| GCSE C2 The three types of bond, after “Ionic bonding” | [Sodium and chlorine - small scale reaction · Nigel Baldwin](https://www.youtube.com/watch?v=EPsN_XdMTRM) (ID EPsN_XdMTRM) | 0:22 | A piece of sodium reacts under a gas jar of chlorine and a white solid forms. |
+| GCSE C1 Atoms, elements and compounds, after “Compounds” | [Iron + Sulfur · Scott Milam](https://www.youtube.com/watch?v=hFaxkBYuH2o) (ID hFaxkBYuH2o) | 2:07 | Iron and sulfur are mixed, tested with a magnet, then heated. |
+| GCSE P6 Wave speed, after “Speed of sound” | [Measuring the speed of sound using a single echo · Physics with Simon Poliakoff](https://www.youtube.com/watch?v=kbY7Lu1SP54) (ID kbY7Lu1SP54) | 0:23 | A clap and its echo from a building, replayed at one eighth speed. It needs sound. |
+
+- **Review.** The person adding them saw each title, description and three or four stills, but could not play them. Sound and captions have not been checked. The owner has been asked to watch them.
+- **Lengths of the earlier whole videos.** Dyes in agar 0:31. Glow sticks 1:27. Limiting reactant balloons 5:25, which is longer than the owner may have expected; the link text now says so.
+- **Reception.** Views and likes could not be read, so none are recorded.
+- **Limits.** The sodium and copper oxide films show teacher demonstrations, and each box says not to try them. The iron and sulfur prompt asks only what the stills and description confirm.
+
 ## Exploring isotopes
 
 The [AQA Trilogy 5.1.1.5](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content) opening uses the existing sodium-23, sodium-24 and sodium-ion diagrams. Its optional link to [PhET Build an Atom](https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_all.html) lets learners independently vary particle counts and see atomic number, mass number and charge update together in nuclide notation. On the **Symbol** screen, adding one proton and one electron produced neutral hydrogen-1. Adding a neutron changed the mass number to 2, leaving the atomic number at 1 and charge at 0. The shell diagram compresses distances and enlarges particles. The starting screen retains access to Atom, Symbol and Game.

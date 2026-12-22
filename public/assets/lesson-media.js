@@ -28,15 +28,42 @@
     "limiting-balloons": {
       title: "Which flask makes the most gas?",
       prompt: "Baking soda (sodium hydrogencarbonate) reacts with vinegar (ethanoic acid) and makes carbon dioxide, which fills the balloons. Each flask has a different mass of baking soda. Compare the sizes of the balloons. If adding more baking soda makes no more gas, which reactant is the limiting reactant?",
-      link: "chemistryinaminute on YouTube · whole video",
+      link: "chemistryinaminute on YouTube · whole video, about 5 minutes",
       video: { id: "nQ-uy2l5zCw", placement: "enrichment" }
     },
     "glow-sticks-temperature": {
       title: "Glow sticks in hot and cold water",
       prompt: "A chemical reaction makes the light in a glow stick. One glow stick is in cold water and one is in hot water. Which is brighter at first? Which goes dim first? Use the collisions between particles to explain why.",
       limit: "This is a teacher demonstration. Do not try it yourself.",
-      link: "North Carolina School of Science and Mathematics on YouTube · whole video",
+      link: "North Carolina School of Science and Mathematics on YouTube · whole video, about 1 minute",
       video: { id: "cpWRf9xNJM8", placement: "enrichment" }
+    },
+    "copper-oxide-carbon": {
+      title: "Heating copper oxide with carbon",
+      prompt: "Black copper oxide is mixed with carbon and heated. Carbon is more reactive than copper. What does the carbon take from the copper oxide? Which substance is reduced?",
+      limit: "This is a teacher demonstration. Do not try it yourself.",
+      link: "Rugby School Chemistry on YouTube · whole video, about 1 minute",
+      video: { id: "HrS7ENLxoIc", placement: "enrichment" }
+    },
+    "sodium-chlorine": {
+      title: "Sodium reacting with chlorine",
+      prompt: "A small piece of sodium, which is a metal, reacts with chlorine, which is a non-metal, in a gas jar. The white solid that forms is sodium chloride, an ionic compound. Which atoms lose electrons, and which atoms gain them?",
+      limit: "This is a teacher demonstration. Do not try it yourself. Chlorine is a toxic gas.",
+      link: "Nigel Baldwin on YouTube · whole video, 22 seconds",
+      video: { id: "EPsN_XdMTRM", placement: "enrichment" }
+    },
+    "iron-sulfur": {
+      title: "Iron and sulfur: a mixture, then a compound",
+      prompt: "Iron and sulfur are mixed, and then the mixture is heated. Watch what the magnet does to the mixture before it is heated. What changes when the mixture is heated? Which of the two, the mixture or the new substance, is a compound?",
+      limit: "This is a teacher demonstration. Do not try it yourself.",
+      link: "Scott Milam on YouTube · whole video, about 2 minutes",
+      video: { id: "hFaxkBYuH2o", placement: "enrichment" }
+    },
+    "sound-echo": {
+      title: "Timing an echo to find the speed of sound",
+      prompt: "Turn the sound on. A teacher claps two blocks together and the sound comes back as an echo. The sound travels to the wall and back again. Which distance and which time would you need to calculate the speed of sound?",
+      link: "Physics with Simon Poliakoff on YouTube · whole video, 23 seconds",
+      video: { id: "kbY7Lu1SP54", placement: "enrichment" }
     },
     "cracking-paraffin": {
       title: "Cracking paraffin with a hot catalyst",
