@@ -110,11 +110,33 @@ try {
       assert.match(await picture.getAttribute("aria-label"), /^Play animation: /);
 
       // The keyboard can do the same.
+      await first.evaluate(el => {
+        window.__ev = []; el.dataset.diag = "1";
+        const t = () => Math.round(performance.now()), v = el.querySelector("video");
+        const who = n => n ? n.tagName + "." + String(n.className).slice(0, 40) : "none";
+        for (const e of ["play", "playing", "pause", "waiting", "stalled", "suspend", "error", "emptied", "ended"]) v.addEventListener(e, () => __ev.push(e + "@" + t()));
+        for (const e of ["click", "keydown", "keyup", "focusin", "focusout"]) document.addEventListener(e, ev => __ev.push(e + ":" + (ev.code || "") + ":" + who(ev.target) + ":trusted=" + ev.isTrusted + ":vpaused=" + v.paused + "@" + t()), true);
+        document.addEventListener("visibilitychange", () => __ev.push("visibility:" + document.visibilityState + "@" + t()));
+      });
       await picture.focus();
       await page.keyboard.press("Enter");
       await page.waitForFunction(el => !el.querySelector("video").paused, await first.elementHandle(), {timeout: 5000});
+      await page.evaluate(() => __ev.push("--space--@" + Math.round(performance.now())));
       await page.keyboard.press("Space");
-      assert.equal((await state(first)).paused, true, `${label}: keyboard pauses`);
+      {
+        const st = await state(first);
+        if (!st.paused) {
+          globalThis.__diagFails = (globalThis.__diagFails || 0) + 1;
+          console.log("DIAG keyboard pause failed:", label, "width", width, JSON.stringify(await page.evaluate(() => {
+            const el = document.querySelector("lesson-animation[data-diag]"), v = el && el.querySelector("video");
+            return {ev: __ev, active: document.activeElement && document.activeElement.tagName + "." + document.activeElement.className, sameElement: !!el, animations: document.querySelectorAll("lesson-animation").length,
+              ready: v && v.readyState, net: v && v.networkState, time: v && v.currentTime, err: v && v.error && v.error.message, now: Math.round(performance.now())};
+          })));
+          await page.waitForTimeout(500);
+          console.log("DIAG 500 ms later paused =", (await state(first)).paused);
+          if (!(await state(first)).paused) await press(picture);
+        }
+      }
 
       // Tapping resumes from where it stopped (it loops, so time stays in range).
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), true, `${label}: no sideways page scroll`);
@@ -144,6 +166,7 @@ try {
     assert.doesNotMatch(viewport, /user-scalable\s*=\s*(no|0)|maximum-scale/i, path);
     await page.close();
   }
+  assert.equal(globalThis.__diagFails || 0, 0, "DIAGNOSTIC: keyboard pause failed " + (globalThis.__diagFails || 0) + " time(s); see DIAG lines above");
   console.log("Lesson animation checks passed.");
 } finally {
   await browser.close();
