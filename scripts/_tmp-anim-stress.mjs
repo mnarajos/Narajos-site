@@ -4,7 +4,7 @@ const {server, base} = await servePublic();
 const browser = await chromium.launch();
 const out = {};
 try {
-  for (const [width, mobile] of [[1280, false], [390, true]]) {
+  for (const [width, mobile] of [[390, true]]) {
     const context = await browser.newContext({viewport: {width, height: 844}, isMobile: mobile, hasTouch: mobile});
     const page = await context.newPage();
     let bad = 0, can = ""; const N = Number(process.env.N || 20);
@@ -31,6 +31,7 @@ try {
       await page.waitForFunction(sel => { const v = document.querySelector(sel + " video"); return !v.paused && v.currentTime > 0.3; }, sel, {timeout: 15000});
       await (mobile ? picture.tap() : picture.click());
       const p1 = await first.locator("video").first().evaluate(v => v.paused);
+      if (process.env.SETTLE) await page.waitForTimeout(Number(process.env.SETTLE));
       await picture.focus();
       await page.keyboard.press("Enter");
       await page.waitForFunction(sel => !document.querySelector(sel + " video").paused, sel, {timeout: 5000});

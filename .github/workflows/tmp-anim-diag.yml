@@ -19,7 +19,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
-      - name: Stress the keyboard play and pause sequence with event logging
+      - name: Animation keyboard sequence, no settle wait (control)
         env:
-          N: "60"
+          N: "120"
         run: node scripts/_tmp-anim-stress.mjs
+      - name: Animation keyboard sequence, 300 ms after the tap
+        if: always()
+        env:
+          N: "120"
+          SETTLE: "300"
+        run: node scripts/_tmp-anim-stress.mjs
+      - name: Touch drag, as the check does it (control)
+        if: always()
+        env:
+          N: "50"
+        run: node scripts/_tmp-drag-stress.mjs
