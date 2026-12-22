@@ -89,8 +89,8 @@
         hints: ['Without crossing over, each chromosome stays intact.'], correct: 'Only AB and ab gametes: 2 types.', retry: 'No new combinations without crossing over.', model: '2.'},
       {id: 'lk-evaluate', title: 'Evaluate the conclusion', intro: testcross, prompt: 'A student says: “These results prove the two genes are on the same chromosome.” Evaluate this statement. (3 marks)', kind: 'written',
         hints: ['Compare with 1 : 1 : 1 : 1, and think about what the results can and cannot show.'],
-        criteria: marks(['For: the results are far from the 1 : 1 : 1 : 1 expected for unlinked genes (expected 250 in each class).', 'Two large parental classes and two small, equal recombinant classes fit linkage with some crossing over.', 'One cross / a statistical test (and repeat crosses) would be needed to show the difference is significant; “prove” is too strong.'], 'Any three.'),
-        model: 'Unlinked genes would give about 250 in each class, but here there are two large parental classes (440 and 430) and two small recombinant classes (65 each), which fits linkage with occasional crossing over. This is strong evidence, but one cross and no statistical test means “prove” is too strong.'}
+        criteria: marks(['For: the results are far from the 1 : 1 : 1 : 1 expected for unlinked genes (expected 250 in each class).', 'Two large parental classes and two small, equal recombinant classes fit linkage with some crossing over.', 'Only one cross was done, so a chi-squared test (and repeat crosses) would be needed to show the difference from 250 in each class is unlikely to be due to chance; “prove” is too strong.'], 'Any three.'),
+        model: 'Unlinked genes would give about 250 in each class, but here there are two large parental classes (440 and 430) and two small recombinant classes (65 each), which fits linkage with occasional crossing over. This is strong evidence, but only one cross was done, and a chi-squared test would be needed to show the difference from 250 in each class is unlikely to be due to chance, so “prove” is too strong.'}
     ]
   });
 

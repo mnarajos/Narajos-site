@@ -5,10 +5,10 @@
   const C = window.ALevelLessonChallenges;
   if (!C) return;
   const {marks, table} = C;
-  const shellBars = id => C.bars(id, 'Bar chart of mean limpet shell length on two shores, with error bars of one standard deviation. Sheltered shore: mean 32 mm, error bar from 30 to 34 mm. Exposed shore: mean 27 mm, error bar from 21 to 33 mm.', {
-    y: {label: 'Mean shell length / mm', min: 0, max: 40, step: 5}, x: {label: 'Shore'},
-    bars: [{label: 'Sheltered', value: 32, err: 2}, {label: 'Exposed', value: 27, err: 6}]
-  }, 'Simulated data, 50 limpets per shore. Error bars show ±1 standard deviation.');
+  const shellBars = id => C.bars(id, 'Bar chart of mean limpet shell length on two shores, with error bars of two standard deviations. Sheltered shore: mean 32 mm, error bar from 26 to 38 mm. Exposed shore: mean 31 mm, error bar from 21 to 41 mm.', {
+    y: {label: 'Mean shell length / mm', min: 0, max: 45, step: 5}, x: {label: 'Shore'},
+    bars: [{label: 'Sheltered', value: 32, err: 6}, {label: 'Exposed', value: 31, err: 10}]
+  }, 'Simulated data, 50 limpets per shore. Error bars show ±2 standard deviations.');
 
   /* DNA, genes and chromosomes */
   C.add('a4', 'dnachrom', {
@@ -260,9 +260,9 @@
   });
 
   /* Sampling and standard deviation */
-  const shells = table('Shell lengths of limpets', 'Simulated data from two shores', ['Shore', 'Mean length / mm', 'Standard deviation / mm', 'Sample size'], [['Sheltered', '32', '2', '50'], ['Exposed', '27', '6', '50']]);
+  const shells = table('Shell lengths of limpets', 'Simulated data from two shores', ['Shore', 'Mean length / mm', 'Standard deviation / mm', 'Sample size'], [['Sheltered', '32', '3', '50'], ['Exposed', '31', '5', '50']]);
   C.add('a4', 'sampling', {
-    teaching: '<p>Investigations of variation within a species need random sampling and a large enough sample, to avoid bias and reduce the effect of chance. The mean is the average value; the standard deviation (SD) measures the spread of values around the mean. Compare the difference between means with the spread of the data. Overlap alone does not settle statistical significance or biological importance.</p>',
+    teaching: '<p>Investigations of variation within a species need random sampling and a large enough sample, to avoid bias and reduce the effect of chance. The mean is the average value; the standard deviation (SD) measures the spread of values around the mean. The mean ± 2 SD includes over 95% of the data. If the mean ± 2 SD ranges of two samples overlap, the difference between the means is likely to be due to chance (no significant difference). If they do not overlap, the difference is unlikely to be due to chance. Write about the difference between the means, not about “the results”.</p>',
     tasks: [
       {id: 'sa2-random', title: 'Random sampling', intro: '<p>A student wants to measure limpet shells on a shore.</p>', prompt: 'Why should the limpets be chosen at random?', kind: 'choice',
         choices: [['bias', 'To avoid bias, such as choosing only large or easy-to-reach limpets'], ['more', 'To get more limpets'], ['mean', 'To make the mean bigger'], ['sd', 'To make the SD zero']], answer: 'bias',
@@ -272,19 +272,19 @@
       {id: 'sa2-sd', title: 'What does SD show?', intro: shells, prompt: 'What does the larger SD on the exposed shore show?', kind: 'choice',
         choices: [['spread', 'The lengths are more spread out around the mean'], ['larger', 'The limpets are larger'], ['more', 'More limpets were sampled'], ['wrong', 'The measurements were less accurate']], answer: 'spread',
         hints: ['SD measures spread.'], correct: 'A larger SD means lengths vary more around the mean.', retry: 'SD does not show size or sample number.', model: 'More spread around the mean.'},
-      {id: 'sa2-range', title: 'Using SD', intro: shells, prompt: 'About 68% of values lie within one SD of the mean. Calculate the upper limit of this range for the exposed shore.', kind: 'number', answer: 33, tolerance: 0, unitLabel: 'mm',
-        hints: ['Mean + 1 SD.'], correct: '27 + 6 = 33 mm (range 21–33 mm).', retry: 'Add one SD to the mean.', model: '33 mm.'},
-      {id: 'sa2-overlap', title: 'Do the ranges overlap?', intro: `<p>The bar chart shows the mean shell length of limpets on two shores, with error bars of ±1 standard deviation.</p>${shellBars('sa2-overlap-fig')}`, prompt: 'Explain what comparing mean ± 1 SD for the two shores suggests. (2 marks)', kind: 'written',
+      {id: 'sa2-range', title: 'Using SD', intro: shells, prompt: 'Over 95% of values lie within two SD of the mean. Calculate the upper limit of this range for the exposed shore.', kind: 'number', answer: 41, tolerance: 0, unitLabel: 'mm',
+        hints: ['Mean + (2 × SD).'], correct: '31 + (2 × 5) = 41 mm (range 21–41 mm).', retry: 'Add two SD to the mean.', model: '41 mm.'},
+      {id: 'sa2-overlap', title: 'Do the ranges overlap?', intro: `<p>The bar chart shows the mean shell length of limpets on two shores, with error bars of ±2 standard deviations.</p>${shellBars('sa2-overlap-fig')}`, prompt: 'Explain what comparing mean ± 2 SD for the two shores suggests. (2 marks)', kind: 'written',
         hints: ['Read the top and bottom of each error bar.'],
-        criteria: marks(['Sheltered 30–34 mm and exposed 21–33 mm overlap (30–33 mm).', 'So many individuals have similar lengths on both shores; the difference in means may not be significant / a statistical test is needed.']),
-        model: 'Sheltered limpets are 30–34 mm and exposed 21–33 mm within one SD, so the ranges overlap between 30 and 33 mm. Many limpets are similar in length on both shores, so a statistical test would be needed to decide whether the difference in means is significant.'},
+        criteria: marks(['The mean ± 2 SD ranges overlap (sheltered 26–38 mm, exposed 21–41 mm).', 'So the difference between the means is likely to be due to chance / there is no significant difference.']),
+        model: 'The mean ± 2 SD range is 26–38 mm on the sheltered shore and 21–41 mm on the exposed shore. These ranges overlap, so the difference between the mean lengths is likely to be due to chance: there is no significant difference.'},
       {id: 'sa2-size', title: 'Sample size', intro: '<p>A second student measured only 5 limpets on each shore.</p>', prompt: 'Why is a sample of 50 better than 5?', kind: 'choice',
         choices: [['chance', 'It reduces the effect of chance, so the mean is more likely to represent the population'], ['bias', 'It removes all bias'], ['sd', 'It always gives a smaller SD'], ['same', 'It makes no difference']], answer: 'chance',
         hints: ['Small samples are affected more by unusual individuals.'], correct: 'A larger sample reduces the effect of chance, so the mean is more representative.', retry: 'Sample size does not remove bias from a non-random method.', model: 'Reduces the effect of chance.'},
-      {id: 'sa2-evaluate', title: 'Evaluate the conclusion', intro: `<p>The bar chart shows the mean shell length of limpets on two shores, with error bars of ±1 standard deviation.</p>${shellBars('sa2-evaluate-fig')}`, prompt: 'A student concludes: “Waves on the exposed shore cause limpets to grow smaller shells.” Evaluate this conclusion. (3 marks)', kind: 'written',
+      {id: 'sa2-evaluate', title: 'Evaluate the conclusion', intro: `<p>The bar chart shows the mean shell length of limpets on two shores, with error bars of ±2 standard deviations.</p>${shellBars('sa2-evaluate-fig')}`, prompt: 'A student concludes: “Waves on the exposed shore cause limpets to grow smaller shells.” Evaluate this conclusion. (3 marks)', kind: 'written',
         hints: ['What do the data show, and what can they not show?'],
-        criteria: marks(['For: the mean is smaller on the exposed shore (27 vs 32 mm) with a good sample size (50).', 'The ranges (mean ± SD) overlap, and no statistical test was done.', 'This is a correlation between shore and size; other factors (age, food, predators) may differ, so waves are not shown to be the cause.'], 'Any three.'),
-        model: 'Exposed-shore limpets have a smaller mean length (27 compared with 32 mm) from samples of 50. But the ranges overlap, no statistical test was done, and only shore type was compared: age, food or predators might differ too. The data show a difference, not that waves cause it.'}
+        criteria: marks(['For: the mean is smaller on the exposed shore (31 compared with 32 mm), from a sample of 50 on each shore.', 'Against: the mean ± 2 SD ranges overlap, so the difference between the means is likely to be due to chance.', 'Against: only shore type was compared; other factors (age, food, predators) may differ, so waves are not shown to be the cause.']),
+        model: 'Exposed-shore limpets have a slightly smaller mean length (31 compared with 32 mm), from samples of 50. But the mean ± 2 SD ranges overlap, so the difference between the means is likely to be due to chance. Only shore type was compared: age, food or predators might differ too. The data do not show that waves cause smaller shells.'}
     ]
   });
 })();
