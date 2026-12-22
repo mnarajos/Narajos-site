@@ -2,31 +2,31 @@
 
 Draft triage for the 44 changed records in owner review batches 1–10. Same-word dictionary IDs below are **candidates only**, not meaning matches or approval. Every proposal still needs a course-specific source check and independent review. Retain original dictionary IDs and other courses until that review is complete.
 
-AQA source used for initial triage: [GCSE Combined Science: Trilogy biology subject content](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content), sections 4.6.2.4 and 4.2.2.5. The specification is not a mark scheme; a definition question and its mark scheme take precedence.
+AQA source used for initial triage: [GCSE Combined Science: Trilogy biology subject content](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content), sections 4.6.2.4 and 4.2.2.4. The specification is not a mark scheme; a definition question and its mark scheme take precedence.
 
 | Glossary ID | Same-word GCSE dictionary candidates | Status |
 | --- | --- | --- |
 | gcse-genetic-engineering | SCI-0391 | Check: owner wording requires a different species; AQA 4.6.2.4 says another organism. |
 | gcse-biotic-factor | SCI-0097 | Specification 4.7.1.3 names living factors, including food availability, predators, pathogens and competition. Proposal reflects these examples; a definition-question mark scheme has not yet been checked. |
-| gcse-classification | SCI-0164 | Awaiting course and evidence review. |
-| gcse-virus | SCI-0964 | Awaiting course and evidence review. |
+| gcse-classification | SCI-0164 | Specification 4.6.4 describes classification by structure and characteristics and discusses evolutionary relationships. Both entries reflect these ideas; no definition mark scheme verified yet. |
+| gcse-virus | SCI-0964 | Specification 4.3.1.1 says viruses reproduce inside cells. The owner proposal adds acellular structure and non-living status; check this broader framing and course scope before aligning the shared entry. |
 | gcse-evolution | SCI-0340 | Awaiting course and evidence review. |
 | gcse-clone | SCI-0167 | Specification 4.6.1.1 describes offspring of asexual reproduction as genetically identical clones. The dictionary also covers cloned cells; check course-specific scope and a definition-question mark scheme. |
 | gcse-surface-area-to-volume-ratio | SCI-0891 | Awaiting course and evidence review. |
 | gcse-random-sampling | SCI-0738 | Awaiting course and evidence review. |
-| gcse-meiosis | SCI-0534 | Awaiting course and evidence review. |
+| gcse-meiosis | SCI-0534 | Specification 4.6.1.2 says meiosis halves chromosome number and makes gametes, which are genetically different. The owner proposal describes halving; the dictionary adds variation. Check whether the extra detail belongs in the definition or its note. |
 | gcse-abiotic-factor | SCI-0001 | Specification 4.7.1.2 names non-living factors, including light, temperature and moisture. Proposal reflects these examples; a definition-question mark scheme has not yet been checked. |
 | gcse-bacterium | SCI-0078 | Awaiting course and evidence review. |
 | gcse-cancer | SCI-0110 | Awaiting course and evidence review. |
-| gcse-interdependence | SCI-0467 | Awaiting course and evidence review. |
+| gcse-interdependence | SCI-0467 | Specification 4.7.1.1 describes species depending on other species for food, shelter, pollination and seed dispersal. Both wordings express dependence; no definition mark scheme verified yet. |
 | gcse-toxin | SCI-0919 | Check scope: proposed wording allows substances not produced biologically; dictionary specifies biological origin. |
-| gcse-carbon-cycle | SCI-0118 | Awaiting course and evidence review. |
-| gcse-electron-microscope | SCI-0302 | Awaiting course and evidence review. |
-| gcse-cell-differentiation | SCI-0135 | Awaiting course and evidence review. |
+| gcse-carbon-cycle | SCI-0118 | Specification 4.7.2.2 describes carbon returning from organisms to the atmosphere and being used by plants. Both wordings describe movement of carbon more generally; no definition mark scheme verified yet. |
+| gcse-electron-microscope | SCI-0302 | Specification 4.1.1.5 says electron microscopes have higher resolving power than light microscopes and reveal finer detail. Both wordings include the electron method and finer detail; no definition mark scheme verified yet. |
+| gcse-cell-differentiation | SCI-0135 | Specification 4.1.1.4 says differentiating cells acquire structures for a particular function. Both wordings express specialisation; check whether the proposal’s “body cell” scope excludes relevant examples. |
 | gcse-genome | SCI-0393 | AQA Trilogy Biology 8464/B/2H November 2020 Q01.4 asks what genome means; its [mark scheme](https://cdn.sanity.io/files/p28bar15/green/297154f1bec71831c2f78b0c3e0e3c9040c41b7a.pdf) credits “all the genetic material (of an organism)”. The [question paper](https://cdn.sanity.io/files/p28bar15/green/145d95e26af7a3aaf922651054006b09d40528a2.pdf) and mark scheme both have June covers; the paper was checked byte for byte against the November-linked file. SCI-0393 already contains the credited idea; the proposal adds location and examples. Check the added scope before aligning. |
 | gcse-glycogen | SCI-0400 | Awaiting course and evidence review. |
 | gcse-biomass | SCI-0095 | Check distinct contexts: proposal includes dead organisms; shared dictionary limits this to living material. [AQA Trilogy Chemistry 8464/C/2F November 2020 Q01.1](https://cdn.sanity.io/files/p28bar15/green/8d215ae7ef0e6383fcc27bf829231bc41627e33f.pdf) refers to biomass buried millions of years ago in the formation of crude oil; this is contextual evidence, not a definition mark scheme. Although its cover says June 2020, the paper was checked byte for byte against the November-linked file. Do not assume the same meaning as ecological biomass. |
-| gcse-coronary-heart-disease | SCI-0218 | Awaiting course and evidence review. |
+| gcse-coronary-heart-disease | SCI-0218 | Specification 4.2.2.4 describes narrowed coronary arteries reducing blood flow and oxygen to the heart muscle. Both entries include reduced blood supply; the owner proposal adds a possible heart attack. No definition mark scheme verified yet. |
 | gcse-decomposer | SCI-0235 | Awaiting course and evidence review. |
 | gcse-diabetes | SCI-0248 | Awaiting course and evidence review. |
 | gcse-red-blood-cell | SCI-0758 | Awaiting course and evidence review. |
@@ -45,11 +45,11 @@ AQA source used for initial triage: [GCSE Combined Science: Trilogy biology subj
 | gcse-distribution | SCI-0268 | Awaiting course and evidence review. |
 | gcse-alkali | SCI-0031 | Awaiting course and evidence review. |
 | gcse-platelet | SCI-0680 | Awaiting course and evidence review. |
-| gcse-stent | SCI-0870 | Check claim that stents are usually used after a heart attack; AQA 4.2.2.5 says they keep coronary arteries open. |
+| gcse-stent | SCI-0870 | Check claim that stents are usually used after a heart attack; AQA 4.2.2.4 says they keep coronary arteries open. |
 | gcse-cell-division | SCI-0136 | Awaiting course and evidence review. |
 | gcse-artery | SCI-0064 | Awaiting course and evidence review. |
 | gcse-vein | SCI-0959 | Awaiting course and evidence review. |
-| gcse-eukaryotic-cell | SCI-0334 | Awaiting course and evidence review. |
+| gcse-eukaryotic-cell | SCI-0334 | Specification 4.1.1.1 describes plant and animal cells as eukaryotic and their genetic material as enclosed in a nucleus. Both wordings agree on nuclear location; no definition mark scheme verified yet. |
 
 ## Next GCSE glossary review: batch 11
 
