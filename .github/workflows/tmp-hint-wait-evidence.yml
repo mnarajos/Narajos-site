@@ -1,0 +1,30 @@
+# TEMPORARY: evidence run for the hint-wait test switch. Remove before merging.
+name: Temporary hint-wait evidence
+on:
+  push:
+    branches: [ci/hint-wait-test-switch]
+permissions:
+  contents: read
+jobs:
+  repeat:
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
+      - name: Repeat the hint checks
+        shell: bash
+        run: |
+          fails=0
+          for s in enzyme-factor2-choice enzyme-factor2-format dilution polysaccharide-choice polysaccharide-format enzyme-factor-choice enzyme-choice sugar-choice sugar-format; do
+            if node scripts/check-alevel-$s-hints.mjs > out.log 2>&1; then echo "EVIDENCE pass $s"; else fails=$((fails+1)); echo "EVIDENCE FAIL $s"; grep -E "Error|Timeout|timed out" out.log | cut -c1-400 | head -4; fi
+          done
+          echo "EVIDENCE shard ${{ matrix.shard }} failures=$fails"
+          exit $fails
