@@ -1,6 +1,6 @@
 # AQA definition audit and dictionary corrections
 
-This pass covers AQA AS Biology (7401), A-level Biology (7402), Combined Science: Trilogy (8464) and Separate Biology (8461), Chemistry (8462) and Physics (8463). Both GCSE tiers are in scope. The [paper inventory](aqa-dictionary-paper-inventory.csv) records the expected current-specification paper slots and the public copies of AQA PDFs located for each. Normal summer examinations in 2020 and 2021 were cancelled. Four pairs originally catalogued as autumn papers have June covers and are retained as released June-labelled assessment material, not evidence of a summer sitting. Autumn entries are listed separately.
+This pass covers AQA AS Biology (7401), A-level Biology (7402), Combined Science: Trilogy (8464) and Separate Biology (8461), Chemistry (8462) and Physics (8463). Both GCSE tiers are in scope. The [paper inventory](aqa-dictionary-paper-inventory.csv) records the expected current-specification paper slots and the public copies of AQA PDFs located for each. Normal summer examinations in 2020 and 2021 were cancelled. Fifty-eight mark schemes originally catalogued as autumn papers have June covers and are retained as released June-labelled assessment material, not evidence of a summer sitting. Autumn entries are listed separately.
 
 | Qualification | Paired papers screened | Earliest summer series with at least one pair |
 | --- | ---: | --- |
@@ -13,7 +13,7 @@ This pass covers AQA AS Biology (7401), A-level Biology (7402), Combined Science
 
 Question papers were screened from extracted PDF text for definition commands and close equivalents, including questions that ask what a term means. The edits below were checked against the matching mark schemes. Definition wording is written in our own words and preserves the credited scientific ideas. A contextual example or additional explanation mark is only included when it helps capture the assessed sense. A wording difference alone is not grounds for editing.
 
-This is a first pass. The screen can miss prompts split across lines, image-only material, and definitions embedded in longer questions. Earlier papers frequently lack a public paired scheme in the sources checked. The AQA assessment resource indexes were searched first. Public mirror copies were checked against their paper codes. The June 2018 Separate Chemistry Foundation Paper 2 was image-only, so it was screened using OCR. The second pass also paired AQA files named `W-MS` with their question papers and screened adjacent lines for split definition prompts. Separately published resits beyond the listed series and restricted papers remain unverified. A further screen covered 27 public specimen pairs, comprising all three A-level Biology papers and both tiers of all 24 GCSE papers. AS Biology specimen materials remain unverified. Specimens are listed separately in the inventory and do not fill exam-series gaps. The previous inventory counted 224 screened pairs and 44 outstanding slots. Four pairs were subsequently found to have June covers despite being catalogued as autumn papers. Their intended autumn slots are unverified, so the previously stated totals need a full recheck. Blank URLs identify other gaps in this audit.
+This is a first pass. The screen can miss prompts split across lines, image-only material, and definitions embedded in longer questions. Earlier papers frequently lack a public paired scheme in the sources checked. The AQA assessment resource indexes were searched first. Public mirror copies were checked against their paper codes. The June 2018 Separate Chemistry Foundation Paper 2 was image-only, so it was screened using OCR. The second pass also paired AQA files named `W-MS` with their question papers and screened adjacent lines for split definition prompts. Separately published resits beyond the listed series and restricted papers remain unverified. A further screen covered 27 public specimen pairs, comprising all three A-level Biology papers and both tiers of all 24 GCSE papers. AS Biology specimen materials remain unverified. Specimens are listed separately in the inventory and do not fill exam-series gaps. The previous inventory counted 224 screened pairs and 44 outstanding slots. A cover check found 58 mark schemes labelled June 2020 or June 2021 in slots catalogued as November. Four were identified in the initial definition review and a further 54 among the 220 remaining records labelled paired and screened. The intended November slots are unverified; do not treat these as confirmed November pairs. The check compared the mark-scheme covers and did not establish that the linked question papers and mark schemes match in all records. The previous overall screening totals therefore cannot be relied upon. Blank URLs identify other gaps in this audit.
 
 The dictionary currently groups AS content in the A-level Biology filter and uses a shared GCSE science filter. Course-specific notes distinguish assessment conventions where needed. No lesson or assessment answers were changed. The mechanics entry for *closed system* has its own ID so the existing chemistry card keeps its intended meaning.
 
@@ -85,6 +85,36 @@ and they are not classified as level 1 general definitions. `SCI-1150` dose rema
 the specimen's matching answer combines concentration and frequency. The source
 links and question numbers are in the detailed table below. Shared entries may
 have other course flags that this AQA-specific check does not validate.
+
+## Additional source work on the four flagged entries
+
+- **Autosomal linkage — AQA A-level Biology.** The 7402/2 June 2025 Q05.3
+  application scheme accepts that genes are on the same chromosome. PMT's
+  AQA A-level genetics definitions describe genes on the same autosome and
+  their tendency to be inherited together. The dictionary wording has both
+  points. This is a contextual scheme and a level-4 PMT cross-check, not an
+  explicit definition-question mark scheme. [AQA scheme](https://cdn.sanity.io/files/p28bar15/green/5dc276802d32b2bed2c83109fcbfb3a9ce5b8724.pdf) · [PMT definitions](https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/7-Genetics-Populations-Evolution-and-Ecosystems/Definitions.pdf)
+- **Genetic diversity — AQA A-level Biology.** The 7402/1 specimen Q06.2
+  asks about a specific investigation and credits the number of different
+  alleles of each gene. AQA's specification section 3.4.4 describes genetic
+  diversity as the number of different alleles of genes in a population. The
+  candidate includes “of each gene”; whether the contextual restriction should
+  be used in the general definition remains for review. [Scheme](https://cdn.sanity.io/files/p28bar15/green/51b894653e3a5c407b99c38b1078a53527edbac2.pdf) · [Specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems)
+- **Reaction time — AQA GCSE Trilogy.** In 8464 Physics specimen paper 2H
+  Q01.1, AQA asks what reaction time means in a particular experiment and
+  credits the time from seeing a light to pressing a key. The general candidate
+  refers to the interval from a stimulus to the start of a response. The
+  specification section 6.5.4.3.2 covers measuring reaction time but does not
+  state that general definition. No other direct general definition was found
+  in the 15 currently catalogued, paired Trilogy Physics paper 2 records
+  checked; this is not a complete paper inventory. [Question](https://cdn.sanity.io/files/p28bar15/green/97f1d201c9a5539c54c32417177f744cfb45dd82.pdf) · [Specification](https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/subject-content/forces)
+- **Dose — AQA GCSE Trilogy.** The specimen Biology paper 1F Q09.3 matches
+  “dose” to a statement combining drug concentration and frequency. The June
+  2025 Biology 1F Q06.4 scheme credits dose as “how much is needed”. These
+  are context-dependent exam sources; the candidate explicitly labels its
+  specimen wording as a drug-testing context and distinguishes a single dose
+  from a dosing schedule in its note. Whether that extra distinction should
+  appear remains a significant wording decision for the owner. [Specimen question](https://cdn.sanity.io/files/p28bar15/green/5ed0c2d076d3c04cc2e01c7ef8315b748d8f1333.pdf) · [2025 scheme](https://cdn.sanity.io/files/p28bar15/green/a8c7038293db49e87642a9e763638727fbae1286.pdf)
 
 ## Owner sample for the current-course batch
 
