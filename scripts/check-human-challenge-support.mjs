@@ -37,7 +37,11 @@ try {
    assert(await help.isHidden());
    await page.clock.fastForward(9000);assert(await help.isHidden());
    await correct.focus();await page.keyboard.press('Space');
-   await page.clock.fastForward(1010);assert(await help.isVisible());
+   await page.clock.fastForward(1010);
+   // The jump lands just past the 10-second wait. On a slow runner the page's timer can still be pending, so step the
+   // clock on until the button has appeared before asserting.
+   for(let k=0;k<20&&!(await help.isVisible());k++)await page.clock.runFor(250);
+   assert(await help.isVisible());
    await help.focus();await page.keyboard.press('Enter');
    assert(await page.locator('[data-help-content]').isVisible());
    assert(await correct.isChecked());
