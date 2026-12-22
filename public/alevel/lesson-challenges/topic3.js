@@ -282,7 +282,7 @@
     ]
   });
 
-  /* Pulmonary ventilation and lung disease data */
+  /* Pulmonary ventilation rate and lung disease data */
   const spiro = table('Breathing at rest and in exercise', 'Simulated spirometer data', ['Condition', 'Tidal volume / dm³', 'Breaths per minute'], [['Rest', '0.5', '12'], ['Exercise', '2.0', '30']]);
   C.add('a3', 'lungdata', {
     teaching: '<p>Tidal volume is the volume breathed in or out in each breath at rest; breathing rate is breaths per minute. Pulmonary ventilation rate = tidal volume × breathing rate (dm³ min⁻¹). A spirometer records lung volume against time. Fibrosis thickens alveolar walls (longer diffusion distance); emphysema breaks down alveolar walls (smaller surface area, less elastic recoil); asthma narrows bronchioles (less airflow). A correlation does not prove a cause.</p>',

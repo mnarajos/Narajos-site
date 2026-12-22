@@ -22,7 +22,24 @@ Measured on main on 21 December 2026, matching by word only (not by course or me
 - **Glossary**: displays the dictionary's definition. It keeps its own extra "here" sentence, word variants and context cues, but no definition of its own.
 - **Flashcard**: may keep its own clue when that asks a better recall question. Each card links to a dictionary Entry ID where one exists and is marked "same as dictionary" or "different on purpose", with a short reason. The science must agree.
 
-Where existing wordings clash: the owner's own edited wording wins, then wording credited in exam-board mark schemes, then the current dictionary wording. If the owner's wording and a mark scheme disagree, flag it to the owner; never settle it silently.
+Owner decision, 22 December 2026: for GCSE, A-level and Human Biology, use
+this order of evidence for course-specific wording:
+
+1. The mark scheme, when the exam question asked for the term's definition
+   and the scheme gives the credited wording.
+2. The question paper wording.
+3. The specification wording.
+4. The owner's wording and Physics & Maths Tutor (PMT) flashcard wording,
+   considered together.
+
+Owner decision, 22 December 2026: when AQA materials conflict, use the more
+specific wording to reduce the chance of losing a mark. Record the evidence
+level and paper and question or specification reference.
+Judge whether wordings are basically equivalent. Bring a significant clash to
+the owner, including when an extra clause or a difference changes the science.
+Show the wordings side by side and identify each source level. Use PMT as a
+cross-check; do not copy its cards word for word. Consider cognitive load for
+every definition and card. Preserve course and meaning distinctions.
 
 Wording comes from exam-board papers, mark schemes and examiners' reports, with the paper and question recorded. Never renumber or reuse a dictionary ID or a card ID: saved cards depend on them.
 
@@ -31,13 +48,13 @@ Wording comes from exam-board papers, mark schemes and examiners' reports, with 
 1. **Automatic, on every pull request**: broken links between card, glossary and dictionary; a glossary definition that differs from its dictionary row; a card difference with no reason recorded; a clue that contains its answer; two cards in a deck with the same clue; an answer that another card rejects; a missing source.
 2. **Every item read**: Codex reads every item in a batch and marks it sure or unsure, with its source. Claude reviews the batch independently.
 3. **Owner's sample**: the owner sees everything marked unsure or disputed, plus 10 random items from the rest. One science error in the 10 sends the whole batch back. The 10 are picked by the review page, not by either assistant. The owner gives verdicts and edits to Codex in its chat (or as an `[Owner]` comment on issue #1244), and Codex records them.
-4. **The owner's edits are proposals.** Codex checks each one against the exam-board wording before saving it and says so if it conflicts with a mark scheme or mixes two meanings. The owner then decides.
+4. **The owner's edits are checked against the evidence hierarchy.** Where the sources are not basically equivalent, bring the difference and source levels to the owner. Identify any mixed meanings.
 
 Limit: ten clean items do not prove a batch is right; a problem affecting about a quarter of items can still slip through. The sample checks the process. Steps 1 and 2 carry the rest.
 
 An item counts as approved only after the owner has approved its batch. Codex records the approval against the exact text, so changing approved wording clears its approval.
 
-**Wording review page (agreed 21 December 2026, not yet built):** a read-only page that does two things: it picks the 10 random items, and it shows dictionary, glossary and flashcard wording side by side, filtered by course, topic and status. It must work on a phone. It has no sign-in and no approve button, because most items so far have needed an edit or a discussion (the owner changed 43 of the first 60 glossary definitions reviewed). The wording it shows is already public. Approve and send-back buttons behind a sign-in can be added later if batches become mostly straight approvals.
+**Wording review page (built 22 December 2026, `/wording-review/`):** a page for the owner, not linked from any menu and hidden from search engines. It finds terms that have two or more different wordings for the same course level across the dictionary, glossary and flashcards (different wording between course levels is expected and is not shown), picks 10 with a set number that repeats the same 10, and shows one term per screen. Identical wordings are merged; where two wordings are close, the differing words are marked. For each term the owner chooses one wording, "Fine as they are" or "Not sure, discuss", with an optional note. The last screen gives the choices as text to paste into Codex's chat. These are the owner's proposals for Codex to check against the evidence, not approvals. The page reads the live data files and writes nothing to the site; choices stay in the browser tab. It has no sign-in, because the wording it shows is already public. It does not yet filter by topic or status, and it does not show the evidence for a wording, because that is not stored with each entry.
 
 ## Order of work
 
