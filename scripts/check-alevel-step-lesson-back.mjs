@@ -55,7 +55,8 @@ try {
       assert.equal(await contents.evaluate(el => el.open), false, `${family.id}: contents start closed`);
       await contents.locator('summary').click();
       const entries = contents.locator('li > button');
-      assert.equal(await entries.count(), family.steps + 2, `${family.id}: key idea, every step and the questions`);
+      const traps = await page.evaluate(() => window.ALevelExamTrapPanel.available()) ? 1 : 0;
+      assert.equal(await entries.count(), family.steps + 2 + traps, `${family.id}: key idea, every step and the questions`);
       assert.equal(await contents.locator('[aria-current="step"]').count(), 1, family.id);
       await entries.nth(family.steps).click();
       assert.equal(await page.locator('.al-model > .al-contents-host summary').innerText(), `Contents: step ${family.steps} of ${family.steps}`, family.id);

@@ -52,6 +52,14 @@ Used for "Essay checks and sentence drills", "Building a paragraph", "Planning t
 - [AQA essay teacher guide](https://filestore.aqa.org.uk/resources/biology/AQA-74023-ESSAY-TEACHER-GUIDE.PDF): linked paragraphs, planning practice, marking sample essays.
 - Writing instruction: EEF guidance on worked examples (weak and strong versions side by side, then fading support).
 
+## Exam traps in Learn: sources (22 December 2026)
+
+Pilot lessons: Prokaryotic cells and viruses, Genetic diversity and natural selection, Speciation and genetic drift. Questions are written for this site; the errors come from:
+
+- June 2022 Paper 1, [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74021-MS-JUN22.PDF) and report: features of all prokaryotic cells (70S ribosomes credited only as "prokaryotes only have smaller ribosomes"; plasmid, capsule and flagellum rejected), virus replication (assembly and release is one marking point), selection pressure in hospitals (more antibiotics used, or weakened immune systems; over-prescription and unfinished courses ignored).
+- [June 2023 Paper 1 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74021-WRE-JUN23.PDF): three features of all viruses, "resistance gene" and "immunity" in a natural selection answer.
+- [June 2023 Paper 2 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-WRE-JUN23.PDF): isolation not linked to altitude. [November 2020 Paper 3 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74023-WRE-NOV20.PDF): the main idea of sympatric speciation, and genetic drift. June 2024 Paper 3 mark scheme, question 05.3: genetic drift.
+
 [spec]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification
 [assessment]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/scheme-of-assessment
 [resources]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/assessment-resources
