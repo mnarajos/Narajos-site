@@ -314,3 +314,14 @@ Four more photographs from Wikimedia Commons, in `public/assets/micrographs/`, f
 
 The author's own photograph `own-024.webp` (a human chromosome preparation) is used, cropped as `own-024-chromosome-spreads.webp`, in the F172 step on reading a chromosome picture. Still not retrieved: cloudy and clear broth tubes (`Minimum Inhibitory Concentration.jpg`, Jenay DeCaussin, CC BY-SA 4.0), which Commons refused four times with a ten-minute retry notice.
 
+### Human Biology lesson pictures added 22 December 2026 (fourth set)
+
+Chosen against the F175 specification lines on ICSI and on using semen analysis to determine sperm count, motility and malformation. Both viewed before placing; the ICSI photograph was also checked by Dr Narajos.
+
+| Local file | Commons file page | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `hb-icsi-micrograph.webp` | [Icsi.JPG](https://commons.wikimedia.org/wiki/File:Icsi.JPG) | Ekem, courtesy of RWJMS IVF Laboratory | Public domain (released by the author) | Resized, WebP | F175 IUI, IVF and ICSI compared |
+| `hb-broth-cultures-cloudy.webp` | [Turbidity of bacteria in Peptone water.jpg](https://commons.wikimedia.org/wiki/File:Turbidity_of_bacteria_in_Peptone_water.jpg) | Ajay Kumar Chaurasiya | CC BY-SA 4.0, credit shown | Cropped, WebP | F170 growing microorganisms |
+
+Rejected: `Minimum Inhibitory Concentration.jpg` is a drawn chart, not a photograph of broth. The stained sperm photograph (`hb-sperm-stained.webp`) was already in use in the F175 causes and investigations step.
+
