@@ -79,6 +79,8 @@ export const gcseLearnPhotos = {
     note: "In these large beds, water passes through sand, which removes solid particles. The water still has to be sterilised to kill microbes."},
   "c2-ionic": [{after: 4, id: "salt-crystals-cubes", title: "Salt crystals",
     note: "Natural crystals of sodium chloride, each about 1 to 2 cm across. The ions are in a regular pattern, which gives the crystals flat faces and straight edges. In these solid crystals, the ions cannot move from place to place."},
+   {after: 4, id: "salt-conducts-only-in-solution", title: "Does salt conduct electricity?",
+    note: "A: solid salt. The bulb is off, because the ions are in fixed positions. B: salt solution. The bulb lights, because the ions are free to move and carry the charge. In a real test, you would also see bubbles of gas at the black rods."},
    {after: 4, id: "molten-salt", title: "A salt that has melted",
     note: "This salt has been heated in a gas flame until it melted. The ions can now move past each other, so the liquid conducts electricity."}],
   "c2-covalent2": {after: 1, id: "dry-ice-turning-to-gas", title: "Solid carbon dioxide turning into a gas",

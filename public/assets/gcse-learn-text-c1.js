@@ -151,7 +151,7 @@ export const gcseLearnTextC1 = {
    ["Charges in the groups", "The group number tells you the usual charge. Group 1 metals form 1+ ions, and Group 2 metals form 2+ ions. Group 6 non-metals form 2− ions, and Group 7 non-metals form 1− ions."],
    ["The giant lattice", "In an ionic compound, the ions are arranged in a regular, repeating pattern that is called a giant ionic lattice. Strong electrostatic forces of attraction act between the oppositely charged ions in all directions. This is the ionic bond."],
    ["Formulae", "The total positive charge equals the total negative charge. Magnesium chloride has Mg²⁺ and Cl⁻ ions, so there are two chloride ions for each magnesium ion, and the formula is MgCl₂."],
-   ["Properties", "Ionic compounds have high melting points and high boiling points, because a lot of energy is needed to break the many strong bonds. A solid ionic compound does not conduct electricity, because its ions are in fixed positions. When it is melted or dissolved in water, the ions are free to move, so it conducts. The photos below show solid sodium chloride, and another salt that has been melted."]
+   ["Properties", "Ionic compounds have high melting points and high boiling points, because a lot of energy is needed to break the many strong bonds. A solid ionic compound does not conduct electricity, because its ions are in fixed positions. When it is melted or dissolved in water, the ions are free to move, so it conducts. The images below show solid salt, a test of whether salt conducts, and another salt that has been melted."]
   ],
   watch: "A dot and cross diagram shows electrons moving from the metal to the non-metal. Show the charge of each ion, and give each ion a full outer shell.",
   take: [
