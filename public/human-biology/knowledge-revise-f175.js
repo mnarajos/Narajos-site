@@ -309,4 +309,38 @@
     "A couple feel very anxious during fertility treatment. Which role in the plan addresses this most directly?",
     [["A counsellor", ""], ["An embryologist", "An embryologist works with embryos."], ["A sonographer", "A sonographer produces scans."], ["A phlebotomist", "A phlebotomist takes blood samples."]],
     "Counsellors give emotional support.", "Who supports feelings?");
+
+  // ---- Specification coverage questions, added 22 Dec
+  S("a1-barrier-method", "1.4", "core", "produce", "f175/1.4#barriers", "C:M R:M A:M S:M",
+    "How does a condom prevent pregnancy?",
+    [["It stops sperm reaching the egg", ""], ["It stops the ovary releasing eggs", "Hormonal methods can stop ovulation."], ["It kills sperm with hormones", "A condom is a barrier and contains no hormones."], ["It cuts and seals the oviducts", "That describes tubal sterilisation."]],
+    "A barrier method keeps sperm and egg apart.", "What does a barrier do?");
+  S("a1-pill-method", "1.4", "core", "produce", "f175/1.4#effectiveness", "C:M R:M A:M S:M",
+    "How does the combined contraceptive pill mainly prevent pregnancy?",
+    [["Its hormones stop ovulation", ""], ["It forms a barrier at the cervix", "A diaphragm or cap forms a barrier."], ["It cuts the sperm ducts", "That describes a vasectomy."], ["It kills sperm on contact", "A spermicide kills sperm."]],
+    "The hormones in the pill stop an egg being released.", "What do the hormones in the pill prevent?");
+  S("a1-sterilisation", "1.4", "core", "produce", "f175/1.4#timing", "C:M R:M A:M S:M",
+    "Which method is a surgical form of contraception for men?",
+    [["Vasectomy", ""], ["Tubal sterilisation", "Tubal sterilisation is carried out on women."], ["The contraceptive implant", "An implant releases hormones."], ["Fertility awareness", "That is a natural method."]],
+    "In a vasectomy the sperm ducts are cut or sealed.", "Which operation is carried out on men?");
+  S("a1-pill-interaction", "1.4", "core", "produce", "f175/1.4#interaction", "C:M R:M A:M S:M",
+    "Why can some other medicines make the contraceptive pill less effective?",
+    [["They lower the level of its hormones", ""], ["They make condoms split more easily", "The pill does not involve condoms."], ["They increase the number of eggs", "The issue is the hormone level from the pill."], ["They block the oviducts", "Medicines do not block the oviducts."]],
+    "Some medicines speed up the breakdown of the pill's hormones or reduce their absorption.", "What does the pill depend on?");
+  S("a3-folic-acid", "3.3", "core", "produce", "f175/3.3.preconception#care", "C:M R:M A:M S:M",
+    "Which is part of preconception care?",
+    [["Taking folic acid before conception", ""], ["Measuring the nuchal translucency", "That is a screening scan during pregnancy."], ["Transferring an embryo to the uterus", "That is part of IVF."], ["Amniocentesis at about 16 weeks", "That is a diagnostic test in pregnancy."]],
+    "Preconception care happens before pregnancy begins.", "Which happens before pregnancy?");
+  S("a3-laparoscopy", "3.3", "core", "produce", "f175/3.3.preconception#tests", "C:M R:M A:M S:M",
+    "Which fertility test looks directly inside the abdomen with a camera?",
+    [["Laparoscopy", ""], ["Semen analysis", "Semen analysis examines sperm."], ["A hormone profile", "A hormone profile is a set of blood tests."], ["Hysterosalpingography", "That uses a dye and X-rays."]],
+    "In laparoscopy a thin camera is passed through a small cut.", "Which test is an operation?");
+  S("a3-complementary", "3.3", "core", "produce", "f175/3.3.preconception#care", "C:M R:M A:M S:M",
+    "Which statement about acupuncture and fertility is most accurate?",
+    [["Evidence that it helps fertility is limited", ""], ["It is proven to unblock oviducts", "There is no such evidence."], ["It replaces all medical fertility treatment", "It is used alongside medical care."], ["It is regulated by the HFEA", "The HFEA regulates fertility clinics."]],
+    "Complementary therapies may reduce stress, but evidence for improved fertility is limited.", "How strong is the evidence?");
+  S("a4-clomiphene", "4.1", "core", "produce", "f175/4.1.treatments#options", "C:M R:M A:M S:M",
+    "What is clomiphene used for in fertility treatment?",
+    [["To start ovulation", ""], ["To unblock the oviducts", "Surgery, not clomiphene, treats blocked oviducts."], ["To increase sperm movement", "Clomiphene is used to bring about ovulation."], ["To prevent implantation", "That would prevent pregnancy."]],
+    "Clomiphene is a medicine that brings about ovulation.", "What is missing when a woman is not ovulating?");
 })();

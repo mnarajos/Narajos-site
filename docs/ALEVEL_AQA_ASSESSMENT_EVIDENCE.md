@@ -45,7 +45,7 @@ An exact-term search across the sample can show what was found in those document
 
 ## Paper 3 essay: sources for the essay pages (checked 21 December 2026)
 
-Used for "Essay checks and sentence drills" and "Building a paragraph":
+Used for "Essay checks and sentence drills", "Building a paragraph", "Planning the essay" and "Writing the essay" (past titles checked against a published list of AQA titles, 2017 to 2025; no June 2026 report was found on 21 December 2026):
 
 - [AQA notes and guidance, Paper 3 essay](https://www.aqa.org.uk/files/829c8012-6276-4ee2-a8f9-24fc2c18c720/7436cd47f318b57e8b9bf230da205ecc61916116.pdf): level descriptors and caps (three areas: no higher than 15; one significant error or irrelevant section: no higher than 20; no beyond-specification material: no higher than 23), four discrete areas, AO2 theme at A-level depth.
 - AQA Paper 3 reports on the examination: [June 2022](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74023-WRE-JUN22.PDF), [June 2023](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74023-WRE-JUN23.PDF), June 2024 and [June 2025](https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvP4e2k/c6e12a04ae366bad118f5ceec823cd6264809d90.pdf). Yellow boxes paraphrase these; June 2024 was read from a mirrored copy.

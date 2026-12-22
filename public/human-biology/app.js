@@ -33,6 +33,9 @@ var progress={};try{var raw=JSON.parse(localStorage.getItem(practiceKey)||"null"
 var active=null,previousRoute="",previousEntry=0,pending=null;
 function hbHash(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619);}return(x>>>0).toString(36);}
 /* The card screen, Type it / Flip it, hints, "my answer was right too" and the end screen are the shared flashcard runner. */
+/* Typed answers: the shared matcher, with this course's answer rules from /human-biology/flashcard-rules.js. */
+var flashRules=window.KeystoneHumanBiologyFlashRules||{},FM=window.KeystoneFlashMatch?window.KeystoneFlashMatch.create({alts:flashRules.ALTS,strict:flashRules.STRICT,twins:flashRules.TWINS,hintAuto:flashRules.FHINT_AUTO,board:"OCR",otherTermRejects:false,
+ terms:function(){var t=[];Object.keys(byCard).forEach(function(id){var c=byCard[id];[c.a].concat(c.aliases||[]).forEach(function(w){t.push(w);});});return t;}}):null;
 var runner=window.KeystoneFlashRunner?window.KeystoneFlashRunner.create({
  engineId:"ocr-human-biology-f170",storageKey:sessionKey,modeKey:"narajos-human-biology-review-mode-v1",
  render:render,esc:esc,fmt:esc,
@@ -43,6 +46,7 @@ var runner=window.KeystoneFlashRunner?window.KeystoneFlashRunner.create({
  get leaveHref(){return "#"+(active?flashcardReturn(active.scope)[0]:"flashcards");},
  leaveLabel:"✕ Leave flashcards",
  context:function(base){var c=byCard[base.id];return c?c.sectionId+" · "+(c.sectionTitle||(bySection[c.sectionId]||{}).title||""):"";},
+ fmatch:FM?FM.match:null,fnote:FM?FM.note:null,freject:FM?FM.reject:null,fhintAuto:FM?FM.hintAuto:null,
  reportsUrl:function(){return "/api/answer-reports";},
  reportRef:function(base){return {deck:"hbio",id:"hbio:"+hbHash(String(base.id))};},
  quips:["Well done, future clinician! 🩺","Another set secured! 🌟","Recall power activated! ⚡","That is learning sticking! 🧠"],

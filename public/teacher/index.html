@@ -245,6 +245,64 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
   .q .more{min-height:44px}
 }
 @media(max-width:360px){.types{grid-template-columns:minmax(0,1fr)}}
+#notes{border-top:2px solid var(--brand);background:var(--card);padding:10px 22px;max-height:40vh;overflow:auto}
+#notes .tag{margin-bottom:4px}#notes .tv{padding-left:1.4em;font-size:1rem;margin:0;max-width:none}#notes .tv>li{padding:6px 0}
+#notes .tv-a{color:var(--ok);font-weight:700}#notes .tv-a .acc{color:var(--muted);font-weight:400}#notes .tv-n{font-size:.95rem;margin-top:3px}
+/* On the teacher's own screen the answer is the biggest thing; the question is only a reminder of what the board shows. */
+.has-mirror #notes:not([hidden]){flex:1.3;max-height:none;padding:14px 22px}
+.has-mirror .stagebody{flex:1;padding:2vh 22px;gap:1.2vh}
+.has-mirror .stagebody .bigq{font-size:clamp(1.1rem,1.7vw,1.5rem)}.has-mirror .stagebody .bigopts{font-size:1rem}
+#notes .tv-a{font-size:clamp(1.5rem,2.8vw,2.5rem);line-height:1.2}#notes .tv-a .acc{font-size:.6em}
+#notes .tv-n{font-size:clamp(1.05rem,1.5vw,1.35rem);margin-top:8px}
+#notes .tv .tv-a{font-size:clamp(1.1rem,1.6vw,1.4rem)}#notes .tv .tv-n{font-size:1rem;margin-top:3px}
+.tv .tv-a{font-size:1.25rem}
+.mirror main,.mirror header.brand,.mirror footer,.mirror #ctrl,.mirror #close,.mirror #notes{display:none!important}
+#first-hint{display:none;margin:0;padding:18px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:1.05rem}
+.first #first-hint{display:block}.first .panel>*:not(#year-step),.first .results>*:not(#first-hint){display:none!important}
+.actions #teacherview{display:none}
+.tv{margin:0 auto;padding:0 0 4vh 1.6em;max-width:46rem;font-size:1.05rem;text-align:left}
+.tv>li{padding:12px 0;border-bottom:1px solid var(--line)}.tv>li::marker{color:var(--brand);font-weight:700}
+.tv .tv-q{font-weight:600}.tv .tv-a{color:var(--ok);font-weight:700;margin-top:4px}.tv .tv-a .acc{color:var(--muted);font-weight:400}
+.tv .tv-n{font-size:.95rem;margin-top:4px}.tv .opts{margin:4px 0 0;padding:0;list-style:none}
+@media(max-width:640px){.actions #teacherview{display:inline-flex;grid-column:1/-1}#teacherview-menu{display:none}}
+
+/* Set-up and action bar, 21 Dec 2026: one set-up for both activities; options folded with their state shown. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.panel,.sumbar,.q{border-radius:8px}
+select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-name{border-radius:6px}
+.panel{gap:14px}
+.years{flex-wrap:nowrap;gap:5px}.years .pill{flex:1 1 0;min-width:0;padding:6px 0;border-radius:6px;text-align:center}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--brand);border-radius:6px;overflow:hidden}
+.seg .pill{border:0;border-radius:0;min-height:46px;color:var(--brand);font-weight:600}
+.seg .pill[aria-pressed="true"]{color:var(--brand-ink)}
+.seg .pill:focus-visible{outline-offset:-3px}
+.len{display:flex;align-items:center;gap:10px}.len .lab{color:var(--muted);font-size:.95rem}
+.len .pill,#quickpurpose .pill{border-radius:6px}.len .pill{min-width:46px;padding:6px 0;text-align:center}
+.len .pill[aria-pressed="true"],#quickpurpose .pill[aria-pressed="true"]{background:var(--brand-soft);color:var(--brand);border-color:var(--brand)}
+#quiz-availability:empty,#related-help:empty{display:none}
+#quiz-sources{margin-top:12px}#quiz-sources>label{display:block;margin-top:10px}
+#source-list legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.opt .t{display:block;font-size:.875rem;color:var(--muted);margin-bottom:5px}
+#options-count,#source-count{font-weight:400}
+#saved-sets{margin-bottom:0}
+.panel details{padding-top:0}.panel summary{padding-block:11px}.panel details[open]>summary{margin-bottom:2px}
+#source-search{min-height:44px}#saved-sets .btn{min-height:44px}
+.actions #newset span,.actions #copyq span,.actions #copyms span{white-space:nowrap}
+.action-panel .menu-tick{display:flex;align-items:center;gap:8px;min-height:44px;padding-inline:6px;font-size:.89rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.action-panel .menu-tick input{width:19px;height:19px;accent-color:var(--brand)}
+.print-menu .action-panel{min-width:230px}
+.q .side{align-self:end}
+@media(max-width:860px){.print-menu .action-panel{left:auto;right:0}}
+@media(max-width:640px){
+  header.brand{flex-wrap:nowrap;padding:9px 14px}header.brand a.narajos-home span{display:none}
+  .sumbar .actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+  .actions #newset{position:absolute;top:0;right:4px;border:0;background:none;min-height:44px;padding-inline:8px;margin:0}
+  .actions .btn{font-size:.8rem;padding-inline:4px;gap:4px;margin-top:0;min-width:0}
+  .actions #copyq span,.actions #copyms span{white-space:normal;text-align:left;line-height:1.1}
+  .action-menu summary{padding-inline:8px}
+  .actions #start{grid-column:1/-1;font-size:1rem}
+  .q .side{grid-column:2;justify-content:flex-end}
+}
 </style>
 <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <script src="/assets/fractions.js"></script>
@@ -255,71 +313,63 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
 <body>
 <header class="brand">
   <svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
-  <h1><span class="eyebrow">Narajos Keystone</span>Retrieval questions</h1>
+  <h1><span class="eyebrow">Narajos Keystone</span>Retrieval Questions</h1>
   <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
 </header>
 
 <main>
   <section class="panel" aria-label="Set up">
     <div class="step" id="year-step">
-      <h2 id="year-heading"><span class="step-number">1</span> Year</h2>
-      <div class="pills" id="years" role="group" aria-labelledby="year-heading"></div>
+      <h2 id="year-heading">Year</h2>
+      <div class="pills years" id="years" role="group" aria-labelledby="year-heading"></div>
     </div>
     <div class="step" id="lesson-step">
-      <h2><label for="lesson"><span class="step-number">2</span> Topic</label></h2>
-      <select id="lesson" aria-describedby="coverage"></select>
-      <div class="hint" id="coverage" aria-live="polite"></div>
+      <h2><label for="lesson">Topic</label></h2>
+      <select id="lesson"></select>
     </div>
     <div class="step">
-      <h2 id="activity-heading"><span class="step-number">3</span> Activity</h2>
-      <div class="pills" id="modes" role="group" aria-labelledby="activity-heading">
+      <div class="seg" id="modes" role="group" aria-label="Activity">
         <button type="button" class="pill" data-v="donow" aria-pressed="true">Do Now</button>
         <button type="button" class="pill" data-v="quiz" aria-pressed="false">MWB quiz</button>
       </div>
     </div>
-    <details id="purpose-settings" open>
-      <summary>Question purposes</summary>
+    <div class="step" id="quiz-settings" hidden>
+      <div class="len"><span class="lab" id="quiz-count-label">Questions</span>
+        <div class="pills" id="quiz-count" role="group" aria-labelledby="quiz-count-label"><button type="button" class="pill" data-v="5">5</button><button type="button" class="pill" data-v="10">10</button><button type="button" class="pill" data-v="15">15</button><button type="button" class="pill" data-v="20">20</button></div></div>
+      <p class="hint" id="quiz-availability" role="status"></p>
+      <details id="quiz-sources"><summary>Add topics <span id="source-count"></span></summary>
+        <label for="source-search">Search topics</label><input id="source-search" type="search" placeholder="e.g. bonding" autocomplete="off">
+        <fieldset id="source-list"><legend>Topics</legend></fieldset>
+        <label><input type="checkbox" id="include-related"> Add prerequisite questions</label>
+        <p class="hint" id="related-help"></p>
+      </details>
+    </div>
     <div class="step">
-      <h2 id="purpose-heading"><span class="step-number">4</span> Purpose(s)</h2>
-      <div class="types" id="types" role="group" aria-labelledby="purpose-heading" aria-describedby="purpose-help">
+      <div class="pills" id="quickpurpose" role="group" aria-label="Purpose">
+        <button type="button" class="pill" data-v="all" aria-pressed="true">All purposes</button>
+        <button type="button" class="pill" data-v="R" aria-pressed="false">Remember only</button>
+      </div>
+    </div>
+    <details id="options">
+      <summary>Options <span id="options-count"></span></summary>
+      <div class="opt"><span class="t" id="purpose-heading">Purposes</span>
+      <div class="types" id="types" role="group" aria-labelledby="purpose-heading">
         <button type="button" class="type" data-v="R" aria-pressed="true"><span class="purpose-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 8 4 4 8-8"/></svg></span>Remember</button>
         <button type="button" class="type" data-v="P" aria-pressed="false"><span class="purpose-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 8 4 4 8-8"/></svg></span>Practise</button>
         <button type="button" class="type" data-v="C" aria-pressed="false"><span class="purpose-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 8 4 4 8-8"/></svg></span>Check understanding</button>
         <button type="button" class="type" data-v="A" aria-pressed="false"><span class="purpose-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 8 4 4 8-8"/></svg></span>Apply &amp; challenge</button>
       </div>
-      <p class="hint" id="purpose-help">Select one or more. Restricting purposes may shorten the sequence.</p>
-    </div>
-    </details>
-    <div class="step" id="course-step" hidden><h2 id="course-heading">Course</h2><div class="pills" id="courses" role="group" aria-labelledby="course-heading"></div></div>
-    <div class="step" id="quiz-settings" hidden>
-      <h2><label for="quiz-count">Quiz length</label></h2>
-      <select id="quiz-count"><option value="5">5 questions</option><option value="10">10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option></select>
-      <div id="quiz-sources"><h2>Choose topics <span id="source-count"></span></h2>
-        <p class="hint">Choose one or more topics or lessons. Only the selected topics are used unless you choose related questions below.</p>
-        <label for="source-search">Find a source</label><input id="source-search" type="search" placeholder="e.g. bonding" autocomplete="off">
-        <fieldset id="source-list"><legend>Potential question sources</legend></fieldset>
-        <label><input type="checkbox" id="include-related"> Include related prerequisite questions where available</label>
-        <p class="hint" id="related-help"></p>
       </div>
-      <p class="hint" id="sequence-help"></p>
-      <details><summary>Presentation timing</summary><label><input type="checkbox" id="quiz-timed"> Use automatic countdowns</label><p class="hint">Off by default: move on when your class is ready.</p></details>
-      <p class="hint" id="quiz-availability" role="status"></p>
-    </div>
-    <div id="extstep">
-      <button type="button" class="pill challenge" id="useext" aria-pressed="false"><span class="challenge-check" aria-hidden="true">✓</span>+ 1 Challenge question</button>
-    </div>
-    <details id="donow-settings">
-      <summary>Do Now settings</summary>
-      <div class="opt"><label class="t">Knowledge</label>
+      <div id="donow-settings">
+      <div class="opt"><span class="t">Knowledge</span>
         <div class="pills" id="know"><button class="pill" data-v="mixed" aria-pressed="true">Mixed</button><button class="pill" data-v="recent" aria-pressed="false">Recent</button><button class="pill" data-v="older" aria-pressed="false">Older</button></div></div>
-      <div class="opt"><label class="t">Class level</label>
+      <div class="opt"><span class="t">Class level</span>
         <div class="pills" id="cls"><button class="pill" data-v="basics" aria-pressed="false">Securing basics</button><button class="pill" data-v="expected" aria-pressed="true">Expected level</button><button class="pill" data-v="high" aria-pressed="false">Aiming high</button></div></div>
+      </div>
+      <div class="opt" id="quiz-timing"><label><input type="checkbox" id="quiz-timed"> Countdown timer</label></div>
+      <div class="opt"><button type="button" class="btn" id="reset-options">Reset options</button></div>
     </details>
-  </section>
-
-  <section class="results" aria-label="Questions">
-    <p id="draft-status" class="hint" role="status" hidden></p>
-    <details id="saved-sets"><summary>Save or reuse a set</summary>
+    <details id="saved-sets"><summary>Saved sets</summary>
       <p class="hint">Saved only in this browser. Avoid student names or personal information.</p>
       <label for="set-name">Set name</label><input id="set-name" maxlength="80" placeholder="e.g. Bonding — lesson 3">
       <button type="button" class="btn" id="save-set">Save current set</button>
@@ -328,30 +378,33 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
       <button type="button" class="btn" id="delete-set">Delete saved set</button>
       <p class="hint" id="saved-status" role="status"></p>
     </details>
+  </section>
+
+  <section class="results" aria-label="Questions">
+    <p id="first-hint">Choose a year group to see questions.</p>
+    <p id="draft-status" class="hint" role="status" hidden></p>
+    
     <div class="sumbar" id="sumbar" hidden>
       <div class="total" id="total" role="status"></div>
       <div class="actions">
-        <button type="button" class="btn action-icon" id="newset" title="Generate different questions" aria-label="Generate different questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 10A8 8 0 1 0 20 15M20 4v6h-6"/></svg></button>
-        <div class="copy-pair">
-          <button type="button" class="btn" id="copyq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/></svg><span>Copy questions</span></button>
-          <button type="button" class="btn" id="copyms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/></svg><span>Copy mark scheme</span></button>
-          <details class="action-menu mark-options" id="mark-options">
-            <summary title="Mark scheme settings" aria-label="Mark scheme settings"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
-            <div class="action-panel">
-              <label><input type="checkbox" id="wrongs" aria-describedby="errors-help"> Include common errors</label>
-              <p class="hint" id="errors-help">Include typical incorrect answers and misconceptions.</p>
-            </div>
-          </details>
-        </div>
+        <button type="button" class="btn" id="newset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 10A8 8 0 1 0 20 15M20 4v6h-6"/></svg><span>New set</span></button>
+        <button type="button" class="btn" id="copyq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/></svg><span>Copy questions</span></button>
+        <button type="button" class="btn" id="copyms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/></svg><span>Copy mark scheme</span></button>
         <details class="action-menu print-menu" id="print-menu">
-          <summary>Print <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+          <summary>More <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
           <div class="action-panel">
+            <label class="menu-tick"><input type="checkbox" id="wrongs"> Mark scheme: add common errors</label>
             <button type="button" id="printq">Question sheet</button>
             <button type="button" id="printms">Answer sheet</button>
             <button type="button" id="printboth">Questions + answers</button>
+            <button type="button" id="teacherview-menu">Teacher view</button>
+            <button type="button" id="openboard">Board on a second screen</button>
+            <button type="button" id="copylink">Copy link to these settings</button>
+            <button type="button" id="copyboardlink">Copy link that opens on the board</button>
           </div>
         </details>
         <button type="button" class="btn solid" id="start">Start</button>
+        <button type="button" class="btn" id="teacherview">Teacher view</button>
       </div>
     </div>
 <ol class="qlist" id="qlist"></ol>
@@ -362,9 +415,10 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
 <footer class="narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
 <div id="stage" role="dialog" aria-modal="true" aria-label="Present">
-  <div class="stagebar"><span class="where" id="where"></span><span class="clock" id="clock"></span><button class="btn x" id="close">Close</button></div>
+  <div class="stagebar"><span class="where" id="where"></span><span class="clock" id="clock"></span><button class="btn x" id="fullscreen" type="button">Full screen</button><button class="btn x" id="close">Close</button></div>
   <div class="timerbar" id="tbar"><i></i></div>
   <div class="stagebody" id="sbody"></div>
+  <aside id="notes" aria-label="Your notes" hidden></aside>
   <div class="controls" id="ctrl"></div>
 </div>
 <div class="count" id="count" aria-live="assertive"></div>
@@ -2633,7 +2687,439 @@ Object.assign(RT_MAP,{fc8:{tangent:"dtgraph11"},fc9:{freefall:"falling11"},fc12:
 Object.assign(RT_DEFAULT,{fc1:"vectors11",fc2:"weight11",fc3:"resultant11",fc4:"fbd11",fc5:"work11",fc6:"elastic11",fc7:"velocity11",fc8:"dtgraph11",fc9:"accel11",fc10:"vtgraph11",fc11:"falling11",fc12:"newton1",fc13:"newton2",fc14:"rpaccel11",fc15:"newton3",fc16:"stopping11",fc17:"braking11",fc18:"momentum11"});
 Object.assign(RT_GEN,{g_weight11:"weight11",g_work:"work11",g_hooke:"elastic11",g_accel:"accel11",g_fma:"newton2",g_momentum:"momentum11"});
 
-// ---------- each year group's learning journey (school catalogues), up to its November lessons ----------
+// ===================== January lessons: Year 7 Forces, Year 8 Separating techniques, Year 9 P1 Energy =====================
+LESSONS.push(
+ {k:"f71", y:7, unit:"Forces", name:"1. Forces", sci:"Physics", today:true, connect:"Today: a force is a push or a pull. Forces can change an object’s speed, direction or shape."},
+ {k:"f72", y:7, unit:"Forces", name:"2. Representing forces", sci:"Physics", today:true, connect:"Today: drawing forces as arrows – the length shows the size, the arrow shows the direction."},
+ {k:"f73", y:7, unit:"Forces", name:"3. Balanced and unbalanced forces", sci:"Physics", today:true, connect:"Today: balanced forces don’t change motion; unbalanced forces do."},
+ {k:"f74", y:7, unit:"Forces", name:"4. Friction", sci:"Physics", today:true, connect:"Today: friction, air resistance and water resistance – forces that oppose motion, and when we want more or less of them."},
+ {k:"sp1", y:8, unit:"Separating techniques", name:"1. Mixtures", sci:"Chemistry", today:true, connect:"Today: mixtures are not chemically joined, so we can separate them – the method depends on the properties of what’s in the mixture."},
+ {k:"sp2", y:8, unit:"Separating techniques", name:"2. Solubility", sci:"Chemistry", today:true, connect:"Today: solutes, solvents and solutions – and how temperature affects how much dissolves."},
+ {k:"sp3", y:8, unit:"Separating techniques", name:"3. Filtration", sci:"Chemistry", today:true, connect:"Today: filtration separates an insoluble solid from a liquid."},
+ {k:"sp4", y:8, unit:"Separating techniques", name:"4. Crystallisation", sci:"Chemistry", today:true, connect:"Today: getting a dissolved solid back out of a solution as crystals."},
+ {k:"sp5", y:8, unit:"Separating techniques", name:"5. Distillation", sci:"Chemistry", today:true, connect:"Today: distillation – evaporate, then condense – to collect a pure liquid from a solution."},
+ {k:"sp6", y:8, unit:"Separating techniques", name:"6. Chromatography", sci:"Chemistry", today:true, connect:"Today: chromatography separates dissolved substances, like the dyes in an ink."},
+ ...["Energy stores and systems","Conservation and dissipation of energy","Kinetic energy","Gravitational potential energy","Elastic potential energy","Specific heat capacity","Power","Energy resources","Efficiency","Falling and rising: swapping stores"].map((n,i)=>({k:"pe"+(i+1),y:9,unit:"P1 Energy",name:(i+1)+". "+n,sci:"Physics",today:true,connect:["Today: energy is stored in different ways; when a system changes, energy is transferred between stores.","Today: energy can’t be created or destroyed – but some is always wasted, spreading out to the surroundings.","Today: moving objects store kinetic energy – Eₖ = ½ m v².","Today: lifting an object increases its gravitational potential energy store – Eₚ = m g h.","Today: stretching or squashing a spring stores elastic potential energy – Eₑ = ½ k e².","Today: the energy needed to warm a material depends on its mass, the temperature change and its specific heat capacity.","Today: power is how fast energy is transferred – P = E ÷ t.","Today: renewable and non-renewable energy resources – and the trade-offs in choosing them.","Today: efficiency – how much of the energy supplied is usefully transferred.","Today: when objects fall or rise, energy moves between the kinetic and gravitational potential energy stores."][i]}))
+);
+Object.assign(NEEDS,{
+ f71:["k2phy"], f72:["f71"], f73:["f72","f71"], f74:["f73","f71"],
+ sp1:["ae9","pa3"], sp2:["sp1","pa1"], sp3:["sp2","sp1"], sp4:["sp2","pa3"], sp5:["pa3","sp4","sp2"], sp6:["sp2","sp1"],
+ pe1:["en7","en8"], pe2:["pe1","en7"], pe3:["pe1","mp5"], pe4:["pe1","mp3"], pe5:["pe1"], pe6:["pe1","en8","pa3"], pe7:["pe1","en8"], pe8:["en7","ea8"], pe9:["pe2","pe7"], pe10:["pe3","pe4","pe2"]
+});
+
+// ---------- Year 7 Forces ----------
+QQ("f71",[
+ ["R","short",1,"force","What is a force?","A push or a pull"],
+ ["R","short",1,"newton","What is the unit of force?","The newton (N)"],
+ ["R","short",1,"meter","What do we use to measure a force?","A newtonmeter (force meter)"],
+ ["R","short",1,"effects","Give two things a force can change about an object.","Any two: speed, direction, shape"],
+ ["R","short",2,"noncontact","Name a force that acts without touching.","Any one: gravity, magnetism, static electricity"],
+ ["C","tf",1,"magnet","True or false: a magnet can push or pull without touching. Give a reason.","True – magnetism is a non-contact force"],
+ ["C","tf",2,"still","True or false: there are no forces on a book lying still on a table. Correct it if false.","False – gravity and the table’s push both act",{w:"True – pupils think still means no forces."}],
+ ["C","error",1,"kg","Find the error: “Forces are measured in kilograms.”","kilograms → newtons"],
+ ["C","who",2,"contact","Who is right? Amy: “Friction is a non-contact force.” Ben: “Friction is a contact force.”","Ben – the surfaces must touch"],
+ ["A","short",2,"squash","Squeezing a sponge changes which thing about it?","Its shape"]
+]);
+QQ("f72",[
+ ["R","short",1,"arrow","How do we show a force on a diagram?","With an arrow"],
+ ["R","short",1,"length","What does the length of a force arrow show?","The size of the force"],
+ ["R","short",1,"direction","What does the direction of a force arrow show?","Which way the force acts"],
+ ["R","short",2,"label","What two things should a force arrow label include?","The name of the force and its size in N"],
+ ["C","tf",2,"same","True or false: two forces of 5 N and 10 N should be drawn the same length. Correct it if false.","False – the 10 N arrow is twice as long"],
+ ["C","tf",2,"weightdown","True or false: the weight arrow always points straight down. Give a reason.","True – gravity pulls towards the Earth’s centre"],
+ ["C","error",2,"friction","Find the error: “The friction arrow on a sliding box points the same way as it moves.”","same way → opposite way"],
+ ["C","who",2,"upthrust","Who is right? Cara: “A floating boat has a force pushing it up.” Dan: “Only gravity acts on it.”","Cara – upthrust pushes it up"],
+ ["A","short",2,"hanging","A lamp hangs from a cable. Name the two forces on it.","Weight down; tension in the cable up"]
+]);
+QQ("f73",[
+ ["R","short",1,"balanced","What are balanced forces?","Equal forces acting in opposite directions"],
+ ["R","short",1,"unbalanced","What can unbalanced forces do to a moving object?","Speed it up, slow it down or change its direction"],
+ ["R","short",2,"resultant","What is the resultant force?","The overall force on an object"],
+ ["C","tf",2,"moving","True or false: an object moving at a steady speed can have balanced forces. Give a reason.","True – balanced forces mean no change in motion",{w:"False – pupils think moving needs a bigger forward force."}],
+ ["C","tf",1,"change","True or false: unbalanced forces change an object’s motion. Give a reason.","True – the bigger force wins"],
+ ["C","error",2,"add","Find the error: “8 N left and 3 N right give a resultant of 11 N.”","11 N → 5 N to the left"],
+ ["C","who",3,"stop","Who is right? Eli: “A car needs a bigger forward force to keep going at a steady speed.” Fay: “At a steady speed, the forces are balanced.”","Fay – steady speed: balanced forces"],
+ ["A","short",2,"floating","A boat floats still on water. What can you say about its weight and upthrust?","They are equal (balanced)"],
+ ["A","short",2,"pushcalc","Two pupils push a box: 20 N right and 15 N left. Which way does it move?","Right – 5 N resultant"]
+]);
+QQ("f74",[
+ ["R","short",1,"friction","What is friction?","A force that opposes motion when surfaces rub"],
+ ["R","short",1,"air","What is air resistance?","Friction from the air on a moving object"],
+ ["R","short",2,"reduce","Give one way to reduce friction.","Any one: lubricant (oil), smoother surfaces, streamlining"],
+ ["R","short",2,"useful","Give one example of useful friction.","Any one: brakes, walking, tyres gripping, striking a match"],
+ ["C","tf",2,"heat","True or false: friction makes surfaces warm up. Give a reason.","True – rubbing transfers energy as heat"],
+ ["C","tf",1,"speeds","True or false: friction speeds things up. Correct it if false.","False – it slows them down"],
+ ["C","error",2,"streamline","Find the error: “Streamlining a car increases air resistance.”","increases → decreases"],
+ ["C","who",2,"rough","Who is right? Gus: “A rough surface gives more friction.” Hal: “A smooth surface gives more friction.”","Gus – rough surfaces grip more"],
+ ["A","short",2,"shoes","Why do climbing shoes have rubbery, grippy soles?","More friction, so they don’t slip"],
+ ["A","short",3,"parachute","Why does a parachute have such a large area?","More air resistance, so it falls slower"]
+]);
+
+// ---------- Year 8 Separating techniques ----------
+QQ("sp1",[
+ ["R","short",1,"mixture","What is a mixture?","Substances not chemically joined"],
+ ["R","short",2,"pure","What is a pure substance?","A single substance"],
+ ["R","short",1,"which","Name four ways to separate mixtures.","Any four: filtration, crystallisation, distillation, chromatography, evaporation, magnet"],
+ ["C","tf",1,"physical","True or false: mixtures can be separated without a chemical reaction. Give a reason.","True – the substances are not joined"],
+ ["C","tf",2,"fixed","True or false: a mixture always has the same amounts of each substance. Correct it if false.","False – amounts can vary"],
+ ["C","error",2,"compound","Find the error: “Salt water is a compound of salt and water.”","compound → mixture"],
+ ["C","who",2,"iron","Who is right? Ivy: “A magnet can separate iron filings from sand.” Joe: “You must use filtration.”","Ivy – iron is magnetic; sand is not"],
+ ["A","short",2,"choose","Which property lets you separate sand from salt?","Salt dissolves in water; sand does not"],
+ ["A","short",3,"plan","Sand and iron filings are mixed. What is the simplest way to separate them?","Use a magnet"]
+]);
+QQ("sp2",[
+ ["R","short",1,"solute","What is a solute?","The substance that dissolves"],
+ ["R","short",1,"solvent","What is a solvent?","The liquid it dissolves in"],
+ ["R","short",1,"solution","What is a solution?","A solute dissolved in a solvent"],
+ ["R","short",2,"saturated","What is a saturated solution?","No more solute will dissolve"],
+ ["R","short",1,"insoluble","What does insoluble mean?","It does not dissolve"],
+ ["C","tf",2,"warm","True or false: more sugar usually dissolves in warm water than cold. Give a reason.","True – solubility usually increases with temperature"],
+ ["C","tf",2,"mass","True or false: when 5 g of salt dissolves in 100 g of water, the solution has a mass of 100 g. Correct it if false.","False – 105 g; mass is conserved"],
+ ["C","error",1,"melt","Find the error: “The sugar melted in the tea.”","melted → dissolved"],
+ ["C","who",2,"gone","Who is right? Kit: “Dissolved salt has disappeared.” Lea: “The salt is still there, spread through the water.”","Lea – you can taste it and get it back"],
+ ["A","short",3,"more","How could you dissolve more salt in a saturated solution?","Heat it (or add more water)"]
+]);
+QQ("sp3",[
+ ["R","short",1,"filtr","What does filtration separate?","An insoluble solid from a liquid"],
+ ["R","short",1,"filtrate","What is the filtrate?","The liquid that passes through the filter paper"],
+ ["R","short",1,"residue","What is the residue?","The solid left in the filter paper"],
+ ["R","short",2,"how","Why does filtration work?","Solid particles are too big to pass through the paper"],
+ ["C","tf",2,"salt","True or false: filtration can separate salt from salt water. Correct it if false.","False – dissolved salt passes through the paper",{w:"True – pupils think filters catch everything."}],
+ ["C","tf",1,"sand","True or false: filtration can separate sand from water. Give a reason.","True – sand is insoluble"],
+ ["C","error",2,"names","Find the error: “The sand left in the filter paper is called the filtrate.”","filtrate → residue"],
+ ["C","who",2,"tea","Who is right? Max: “A tea bag works like a filter.” Nia: “A tea bag works like distillation.”","Max – it holds back the solid leaves"],
+ ["A","short",2,"chalk","How would you separate chalk powder from water?","Filtration"]
+]);
+QQ("sp4",[
+ ["R","short",1,"cryst","What is crystallisation used for?","Getting a dissolved solid back from a solution"],
+ ["R","short",2,"steps","Describe the main steps of crystallisation.","Heat to evaporate some water, then leave to cool"],
+ ["R","short",2,"slow","How do you get larger crystals?","Let the solution cool slowly"],
+ ["C","tf",2,"dry","True or false: you should boil the solution until it is completely dry. Correct it if false.","False – stop early and let crystals form as it cools"],
+ ["C","tf",2,"saltback","True or false: crystallisation gets back the salt, not the water. Give a reason.","True – the water evaporates away"],
+ ["C","error",2,"filter","Find the error: “Use filtration to get salt crystals from salt water.”","filtration → crystallisation"],
+ ["C","who",3,"quick","Who is right? Ola: “Cooling quickly gives large crystals.” Pip: “Cooling slowly gives large crystals.”","Pip – crystals have time to grow"],
+ ["A","short",3,"rocksalt","Rock salt is salt mixed with sand. Give the steps to get pure salt.","Dissolve, filter, crystallise the filtrate"]
+]);
+QQ("sp5",[
+ ["R","short",1,"distil","What does simple distillation separate?","A pure liquid (solvent) from a solution"],
+ ["R","short",1,"twosteps","Which two changes of state happen in distillation?","Evaporation (boiling) then condensation"],
+ ["R","short",2,"condenser","What does the condenser do?","Cools the vapour so it condenses"],
+ ["R","short",2,"distillate","What is the liquid collected called?","The distillate"],
+ ["C","tf",2,"saltleft","True or false: when salt water is distilled, the salt is left behind. Give a reason.","True – salt has a much higher boiling point"],
+ ["C","tf",2,"cold","True or false: cold water should flow through the condenser. Give a reason.","True – it cools the vapour so it condenses"],
+ ["C","error",2,"cryst","Find the error: “Distillation gets salt back from salt water, but loses the water.”","loses the water → collects the water"],
+ ["C","who",3,"drinking","Who is right? Raj: “Distillation can make sea water drinkable.” Sam: “Only filtration can.”","Raj – filtration can’t remove dissolved salt"],
+ ["A","short",3,"why","Why would distillation be expensive for supplying a whole town with water?","It needs a lot of energy to boil the water"]
+]);
+QQ("sp6",[
+ ["R","short",1,"chrom","What does chromatography separate?","Dissolved substances, such as dyes in ink"],
+ ["R","short",1,"pencil","Why is the start line drawn in pencil?","Pencil does not dissolve or run"],
+ ["R","short",2,"above","Why must the start line be above the solvent level?","So the dots don’t dissolve into the solvent"],
+ ["R","short",2,"further","Which dye travels furthest up the paper?","The most soluble one"],
+ ["C","tf",2,"onespot","True or false: a pure substance gives one spot. Give a reason.","True – it contains only one substance"],
+ ["C","error",2,"pen","Find the error: “Draw the start line in felt-tip pen.”","felt-tip pen → pencil"],
+ ["C","who",2,"match","Who is right? Tom: “Spots at the same height probably are the same dye.” Uma: “Height doesn’t tell you anything.”","Tom – matching spots suggest the same dye"],
+ ["A","short",2,"forgery","How could chromatography show which pen wrote a note?","Compare the note’s ink pattern with each pen"],
+ ["A","short",3,"three","Ink X gives three spots. What does this tell you?","It contains at least three dyes"]
+]);
+
+// ---------- Year 9 P1 Energy ----------
+QQ("pe1",[
+ ["R","short",1,"stores","Name four energy stores.","Any four: kinetic, gravitational potential, elastic potential, thermal, chemical, nuclear, magnetic, electrostatic",{ex:1}],
+ ["R","short",1,"system","What is a system?","An object or group of objects",{ex:1}],
+ ["R","short",2,"ways","Name two ways energy can be transferred.","Any two: by heating, by forces (mechanical work), electrically, by radiation"],
+ ["C","tf",2,"usedup","True or false: when a system changes, energy is transferred between stores. Give a reason.","True – energy is not used up"],
+ ["C","error",2,"battery","Find the error: “A battery stores electrical energy.”","electrical → chemical"],
+ ["C","who",2,"ball","Who is right? Vic: “A ball thrown upwards gains gravitational potential energy.” Wes: “It gains kinetic energy as it rises.”","Vic – it slows down as it rises"],
+ ["A","short",2,"kettle","Name the main energy store that increases when a kettle heats water.","The water’s thermal store"],
+ ["A","short",3,"bike","A cyclist brakes to a stop. Describe the energy transfer.","Kinetic store → thermal store of the brakes (and surroundings)"]
+]);
+QQ("pe2",[
+ ["R","short",1,"conserve","State the law of conservation of energy.","Energy can’t be created or destroyed",{ex:1}],
+ ["R","short",1,"dissipate","What does dissipated mean?","Spread out and wasted, usually to the surroundings",{ex:1}],
+ ["R","short",2,"reduce","Give two ways to reduce unwanted energy transfers.","Any two: lubrication, thermal insulation, streamlining"],
+ ["R","short",2,"conduct","Higher thermal conductivity means what?","Energy is transferred faster by conduction",{ex:1}],
+ ["C","tf",2,"lost","True or false: energy wasted as heat no longer exists. Correct it if false.","False – it is spread out in the surroundings"],
+ ["C","tf",2,"walls","True or false: thicker walls with lower thermal conductivity reduce heat loss from a house. Give a reason.","True – energy is transferred more slowly"],
+ ["C","error",2,"oil","Find the error: “Oiling a bike chain increases friction.”","increases → reduces"],
+ ["C","who",3,"total","Who is right? Xia: “A motor is supplied 100 J and transfers 70 J usefully, so 30 J is wasted.” Yan: “30 J is destroyed.”","Xia – it is dissipated, not destroyed"],
+ ["A","short",2,"wasted","Where does most wasted energy end up?","In the thermal store of the surroundings"]
+]);
+QQ("pe3",[
+ ["R","short",1,"ke","Give the equation for kinetic energy.","Eₖ = ½ m v²",{ex:1}],
+ ["R","short",1,"unit","What is the unit of energy?","The joule (J)"],
+ ["R","short",2,"depends","Kinetic energy depends on which two quantities?","Mass and speed"],
+ ["C","tf",3,"double","True or false: doubling the speed doubles the kinetic energy. Correct it if false.","False – it multiplies it by four",{w:"True – pupils forget speed is squared."}],
+ ["C","tf",2,"mass","True or false: doubling the mass doubles the kinetic energy. Give a reason.","True – Eₖ is proportional to mass"],
+ ["C","error",3,"square","Find the error: “Eₖ = ½ × 2 kg × 3 m/s = 3 J.”","3 J → 9 J (square the speed)"],
+ ["C","who",2,"lorry","Who is right? Zac: “A lorry and a car at the same speed have the same kinetic energy.” Ali: “The lorry has more.”","Ali – it has more mass"],
+ ["A","short",2,"calc","A 4 kg ball moves at 5 m/s. What is its kinetic energy?","50 J"]
+]);
+QQ("pe4",[
+ ["R","short",1,"gpe","Give the equation for gravitational potential energy.","Eₚ = m g h",{ex:1}],
+ ["R","short",1,"g","What is g on Earth?","9.8 N/kg"],
+ ["R","short",2,"increase","What happens to a book’s gravitational potential energy store when it is lifted?","It increases"],
+ ["C","tf",2,"height","True or false: lifting a mass twice as high doubles its gain in Eₚ. Give a reason.","True – Eₚ is proportional to height"],
+ ["C","tf",2,"moon","True or false: lifting a box 1 m on the Moon gives it the same Eₚ as on Earth. Correct it if false.","False – g is smaller on the Moon, so less"],
+ ["C","error",2,"cm","Find the error: “A 2 kg mass lifted 50 cm gains 2 × 9.8 × 50 J.”","50 → 0.5 (height in metres)"],
+ ["C","who",2,"stairs","Who is right? Bea: “Running or walking up the same stairs gives the same Eₚ gain.” Cal: “Running gives more.”","Bea – same mass and height"],
+ ["A","short",2,"calc","A 3 kg box is lifted 2 m. How much Eₚ does it gain? (g = 9.8 N/kg)","58.8 J"]
+]);
+QQ("pe5",[
+ ["R","short",1,"ee","Give the equation for elastic potential energy.","Eₑ = ½ k e²",{ex:1}],
+ ["R","short",1,"e","What does e stand for in Eₑ = ½ k e²?","Extension"],
+ ["R","short",2,"k","What does the spring constant tell you?","How stiff the spring is"],
+ ["C","tf",2,"stiffer","True or false: a stiffer spring stores more energy for the same extension. Give a reason.","True – it has a larger spring constant"],
+ ["C","tf",3,"doublee","True or false: doubling the extension doubles the elastic potential energy. Correct it if false.","False – it multiplies it by four"],
+ ["C","error",2,"units","Find the error: “A spring stretched 10 cm has e = 10 in Eₑ = ½ k e².”","10 → 0.1 (metres)"],
+ ["C","who",2,"limit","Who is right? Dee: “Eₑ = ½ k e² works for any stretch.” Eve: “Only up to the limit of proportionality.”","Eve – beyond it, the equation fails"],
+ ["A","short",2,"calc","A spring with k = 100 N/m stretches 0.2 m. How much energy does it store?","2 J"]
+]);
+QQ("pe6",[
+ ["R","short",1,"shc","What is specific heat capacity?","Energy to raise 1 kg by 1 °C",{ex:1}],
+ ["R","short",1,"eq","Give the equation that uses specific heat capacity.","ΔE = m c Δθ",{ex:1}],
+ ["R","short",2,"water","Water has a high specific heat capacity. What does that mean?","It needs a lot of energy to warm up"],
+ ["C","tf",2,"same","True or false: 1 kg of water and 1 kg of iron need the same energy to warm by 1 °C. Correct it if false.","False – water needs more (higher c)"],
+ ["C","tf",2,"mass","True or false: warming 2 kg of water needs twice the energy of 1 kg, for the same temperature rise. Give a reason.","True – ΔE is proportional to mass"],
+ ["C","error",2,"temp","Find the error: “Specific heat capacity is the temperature of 1 kg of a substance.”","temperature → energy to raise by 1 °C"],
+ ["C","who",3,"seaside","Who is right? Fin: “The sea warms up slowly because water has a high specific heat capacity.” Gil: “Because water is a good conductor.”","Fin – it needs lots of energy per °C"],
+ ["A","short",3,"calc","How much energy warms 2 kg of water by 10 °C? (c = 4200 J/kg °C)","84 000 J"]
+]);
+QQ("pe7",[
+ ["R","short",1,"power","What is power?","The rate of energy transfer",{ex:1}],
+ ["R","short",1,"eq","Give the equation that links power, energy and time.","P = E ÷ t",{ex:1}],
+ ["R","short",1,"watt","What is 1 watt?","1 joule transferred per second",{ex:1}],
+ ["C","tf",2,"faster","True or false: a more powerful motor lifts the same load the same height faster. Give a reason.","True – it transfers energy at a greater rate"],
+ ["C","tf",2,"moreE","True or false: a 2000 W kettle always transfers more energy than a 1000 W kettle. Correct it if false.","False – it depends on how long each is on"],
+ ["C","error",2,"minutes","Find the error: “A 50 W bulb on for 1 minute transfers 50 J.”","50 J → 3000 J"],
+ ["C","who",2,"kW","Who is right? Hal: “1 kW = 1000 W.” Ivy: “1 kW = 100 W.”","Hal – kilo means thousand"],
+ ["A","short",2,"calc","A motor transfers 600 J in 20 s. What is its power?","30 W"]
+]);
+QQ("pe8",[
+ ["R","short",1,"renew","What is a renewable energy resource?","One that is replenished as it is used",{ex:1}],
+ ["R","short",1,"fossil","Name the three fossil fuels.","Coal, oil and natural gas"],
+ ["R","short",2,"renewables","Name three renewable energy resources.","Any three: solar, wind, hydroelectric, tidal, wave, geothermal, bio-fuel"],
+ ["R","short",2,"reliable","Give one renewable resource that is reliable at any time.","Any one: geothermal, tidal, hydroelectric"],
+ ["C","tf",2,"windreliable","True or false: wind turbines can supply electricity at any time. Correct it if false.","False – only when the wind blows"],
+ ["C","tf",2,"nuclear","True or false: nuclear power does not release carbon dioxide while generating. Give a reason.","True – no fuel is burned"],
+ ["C","error",2,"coal","Find the error: “Coal is a renewable resource.”","renewable → non-renewable"],
+ ["C","who",3,"biofuel","Who is right? Jo: “Bio-fuels are renewable.” Kay: “Bio-fuels are fossil fuels.”","Jo – crops can be regrown"],
+ ["A","short",3,"tradeoff","Give one advantage and one disadvantage of solar power.","Renewable, no CO₂; doesn’t work at night"]
+]);
+QQ("pe9",[
+ ["R","short",1,"eff","Give the equation for efficiency.","Efficiency = useful output ÷ total input",{ex:1}],
+ ["R","short",2,"more1","Can an efficiency be more than 100%?","No – energy can’t be created"],
+ ["R","short",2,"improve","Give one way to increase efficiency.","Any one: reduce friction, insulate, lubricate"],
+ ["C","tf",2,"wasted","True or false: a device with 40% efficiency wastes 60% of the energy supplied. Give a reason.","True – the rest is dissipated"],
+ ["C","error",2,"swap","Find the error: “Efficiency = total input ÷ useful output.”","total input ÷ useful output → useful output ÷ total input"],
+ ["C","who",2,"percent","Who is right? Lee: “0.75 efficiency is the same as 75%.” Mo: “0.75 is less than 1%.”","Lee – multiply by 100"],
+ ["A","short",2,"calc","A lamp uses 200 J and gives out 50 J of light. What is its efficiency?","0.25 (25%)"],
+ ["A","short",3,"useful","A motor is 80% efficient and is supplied 500 J. How much energy is useful?","400 J"]
+]);
+QQ("pe10",[
+ ["R","short",1,"fall","As an object falls, which energy store increases?","Kinetic"],
+ ["R","short",1,"rise","As a ball rises, which energy store increases?","Gravitational potential"],
+ ["R","short",2,"top","At the top of its flight, which store does a thrown ball have most energy in?","Gravitational potential"],
+ ["C","tf",2,"equal","True or false: ignoring air resistance, the Eₚ lost by a falling object equals the Eₖ gained. Give a reason.","True – energy is conserved"],
+ ["C","tf",3,"bounce","True or false: a dropped ball bounces back to the same height. Correct it if false.","False – some energy is dissipated each bounce"],
+ ["C","error",2,"dest","Find the error: “A swinging pendulum slowly stops because its energy is destroyed.”","destroyed → dissipated"],
+ ["C","who",3,"speedcalc","Who is right? Nia: “To find a falling object’s speed, set ½ m v² equal to m g h.” Ola: “You can’t use energy for speed.”","Nia – Eₚ lost = Eₖ gained"],
+ ["A","short",3,"calc","A 2 kg ball falls and loses 100 J of Eₚ. What is its speed? (no air resistance)","10 m/s"]
+]);
+
+GENS.push(
+ {id:"g_ke9",l:"pe3",lv:2,t:"F",name:"Kinetic energy",eq:"Eₖ = ½ × m × v²",make(){const m=pick([2,4,10,60,800]);const v=pick([2,3,4,5,10]);const E=0.5*m*v*v;
+   return {q:`Calculate the kinetic energy of a ${m} kg object moving at ${v} m/s.`,a:`${E} J`,why:`Eₖ = ½ × ${m} × ${v}² = ½ × ${m} × ${v*v} = ${E} J.`,steps:[`Eₖ = ½ × m × v²`,`v² = ${v}² = ${v*v}`,`½ × ${m} × ${v*v}`,`= ${E} J`]};}},
+ {id:"g_gpe",l:"pe4",lv:2,t:"F",name:"Gravitational potential energy",eq:"Eₚ = m × g × h",make(){const m=pick([1,2,5,10,50]);const h=pick([2,3,5,10,20]);const E=+(m*9.8*h).toFixed(1);
+   return {q:`A ${m} kg object is lifted ${h} m. Calculate its gain in gravitational potential energy. (g = 9.8 N/kg)`,a:`${E} J`,why:`Eₚ = m g h = ${m} × 9.8 × ${h} = ${E} J.`,steps:[`Eₚ = m × g × h`,`= ${m} × 9.8 × ${h}`,`= ${E} J`]};}},
+ {id:"g_ee",l:"pe5",lv:3,t:"F",name:"Elastic potential energy",eq:"Eₑ = ½ × k × e²",make(){const k=pick([50,100,200,400]);const e=pick([0.1,0.2,0.3,0.5]);const E=+(0.5*k*e*e).toFixed(2);
+   return {q:`A spring with k = ${k} N/m is stretched by ${e} m. Calculate the energy stored.`,a:`${E} J`,why:`Eₑ = ½ × ${k} × ${e}² = ${E} J.`,steps:[`Eₑ = ½ × k × e²`,`e² = ${e}² = ${+(e*e).toFixed(2)}`,`½ × ${k} × ${+(e*e).toFixed(2)}`,`= ${E} J`]};}},
+ {id:"g_shc",l:"pe6",lv:3,t:"F",name:"Specific heat capacity",eq:"ΔE = m × c × Δθ",make(){const s=pick([["water",4200],["aluminium",900],["copper",390],["oil",2000]]);const m=pick([0.5,1,2,3]);const dt=pick([5,10,20,40]);const E=Math.round(m*s[1]*dt);
+   return {q:`How much energy raises ${m} kg of ${s[0]} by ${dt} °C? (c = ${s[1]} J/kg °C)`,a:`${E.toLocaleString("en-GB")} J`,why:`ΔE = m c Δθ = ${m} × ${s[1]} × ${dt} = ${E.toLocaleString("en-GB")} J.`,steps:[`ΔE = m × c × Δθ`,`= ${m} × ${s[1]} × ${dt}`,`= ${E.toLocaleString("en-GB")} J`]};}},
+ {id:"g_power9",l:"pe7",lv:1,t:"F",name:"Power",eq:"P = E ÷ t",make(){const P=pick([20,50,100,500,2000]);const t=pick([5,10,20,60]);const E=P*t;
+   return {q:`A device transfers ${E} J in ${t} s. Calculate its power.`,a:`${P} W`,why:`P = E ÷ t = ${E} ÷ ${t} = ${P} W.`,steps:[`P = E ÷ t`,`= ${E} ÷ ${t}`,`= ${P} W`]};}},
+ {id:"g_eff9",l:"pe9",lv:2,t:"F",name:"Efficiency",eq:"efficiency = useful output ÷ total input",make(){const tot=pick([200,400,500,1000]);const f=pick([0.2,0.25,0.4,0.6,0.75,0.8]);const u=tot*f;
+   return {q:`A device is supplied ${tot} J and transfers ${u} J usefully. Calculate its efficiency.`,a:`${f} (${Math.round(f*100)}%)`,why:`Efficiency = ${u} ÷ ${tot} = ${f} = ${Math.round(f*100)}%.`,steps:[`Efficiency = useful output ÷ total input`,`= ${u} ÷ ${tot}`,`= ${f}`,`× 100 = ${Math.round(f*100)}%`]};}}
+);
+
+EXT.push(
+ {id:"x_f72",l:"f72",q:"Draw and label the forces on a skydiver falling at a steady speed. How do you show they are balanced?",a:"Weight arrow down, air resistance arrow up; draw both arrows the same length to show equal size."},
+ {id:"x_f74",l:"f74",q:"Would it be easier or harder to walk if there were no friction at all? Explain.",a:"Much harder – you could not push backwards on the ground to move forwards; you would slip, and couldn’t stop once moving."},
+ {id:"x_sp2",l:"sp2",q:"Why do you think sugar dissolves faster in hot tea than in iced tea?",a:"Hotter water particles move faster, so they collide with the sugar more often and break it apart faster; hot water can also hold more sugar."},
+ {id:"x_sp5",l:"sp5",q:"How could you separate a mixture of water (boils at 100 °C) and ethanol (boils at 78 °C)?",a:"Fractional distillation: heat to about 78 °C so the ethanol evaporates first, condense it and collect it; the water is left behind (a fractionating column improves the separation)."},
+ {id:"x_sp6",l:"sp6",q:"A food colouring is said to contain only safe dyes A and B. How could you test this?",a:"Run chromatography with the colouring and pure samples of A and B side by side; if it gives only spots matching A and B, it contains no other dyes (that this solvent separates)."},
+ {id:"x_pe2",l:"pe2",q:"If energy is always conserved, why do people talk about an ‘energy crisis’?",a:"Energy isn’t destroyed, but it becomes dissipated – spread out as thermal energy in the surroundings – where it is no longer useful; useful stores like fossil fuels are running out."},
+ {id:"x_pe3",l:"pe3",q:"Why do speed limits make such a difference to injuries in crashes?",a:"Kinetic energy depends on speed squared, so a small increase in speed means much more energy to be transferred in a crash, causing more damage."},
+ {id:"x_pe6",l:"pe6",q:"Why do coastal places have milder winters than inland places at the same latitude?",a:"Water has a high specific heat capacity: the sea stores a lot of energy in summer and releases it slowly in winter, warming the air nearby."},
+ {id:"x_pe8",l:"pe8",q:"Should the UK build more wind farms or more nuclear power stations? Give one argument each way.",a:"Wind: renewable, no fuel cost, but unreliable and needs lots of land/sea. Nuclear: reliable, no CO₂ when running, but radioactive waste, high cost and long build time."},
+ {id:"x_pe10",l:"pe10",q:"A roller coaster starts 45 m high. Why can the next hill never be taller than 45 m?",a:"The train’s Eₚ at the top is the most energy it has; rising higher would need more Eₚ than it started with, and some energy is dissipated by friction and air resistance."}
+);
+
+// ===================== YEAR 11 January: Waves (GCSE app lessons, AQA Trilogy 6.6) =====================
+const WVN=["Transverse and longitudinal waves","Describing waves","The wave equation and period","Measuring waves","The electromagnetic spectrum","Infrared radiation and surfaces","How electromagnetic waves behave","Uses of electromagnetic waves","Hazards of electromagnetic waves"];
+const WVC=["Today: waves transfer energy, not matter – and particles vibrate either across or along the direction of travel.","Today: amplitude, wavelength, frequency and period – the words that describe a wave.","Today: wave speed = frequency × wavelength, and period = 1 ÷ frequency.","Today: measuring the speed of waves – in a ripple tank, on a string, and sound in air.","Today: the electromagnetic spectrum – transverse waves that all travel at the same speed in a vacuum.","Today: all bodies emit and absorb infrared – and some surfaces are better at it than others.","Today: what happens when electromagnetic waves meet a boundary – absorbed, transmitted, reflected or refracted.","Today: how each part of the electromagnetic spectrum is used, and why its properties suit the job.","Today: why ultraviolet, X-rays and gamma rays can be harmful – and how we measure radiation dose."];
+WVN.forEach((n,i)=>LESSONS.push({k:"wv"+(i+1),y:11,unit:"Waves",name:(i+1)+". "+n,sci:"Physics",today:true,connect:WVC[i]}));
+Object.assign(NEEDS,{wv1:["pm2"], wv2:["wv1"], wv3:["wv2","fc7"], wv4:["wv3","wv2"], wv5:["wv1","wv3"], wv6:["wv5","p1"], wv7:["wv5","wv2"], wv8:["wv5","wv7"], wv9:["wv5","r3"]});
+
+QQ("wv1",[
+ ["R","short",1,"transfer","What do waves transfer?","Energy (not matter)",{ex:1}],
+ ["R","short",1,"transverse","In a transverse wave, how do the particles vibrate?","At right angles to the direction of travel",{ex:1}],
+ ["R","short",1,"longitudinal","In a longitudinal wave, how do the particles vibrate?","Parallel to the direction of travel",{ex:1}],
+ ["R","short",1,"sound","Is sound a transverse or a longitudinal wave?","Longitudinal"],
+ ["R","short",2,"compress","Name the regions of a longitudinal wave where particles are close together and spread out.","Compressions and rarefactions"],
+ ["C","tf",2,"duck","True or false: a duck on a pond moves up and down as ripples pass, but is not carried along. Give a reason.","True – waves transfer energy, not the water"],
+ ["C","tf",1,"lightlong","True or false: light is a longitudinal wave. Correct it if false.","False – light is transverse"],
+ ["C","who",3,"air","Who is right? Ali: “Sound waves carry air from the speaker to your ear.” Bea: “The air vibrates back and forth; energy travels to your ear.”","Bea – the air doesn’t travel; energy does"],
+ ["A","short",2,"slinky","How would you make a longitudinal wave on a slinky?","Push and pull one end along its length"]
+]);
+QQ("wv2",[
+ ["R","short",1,"amplitude","What is the amplitude of a wave?","Maximum displacement from the rest position",{ex:1}],
+ ["R","short",1,"wavelength","What is the wavelength?","Distance from one point to the same point on the next wave",{ex:1}],
+ ["R","short",1,"frequency","What is frequency?","Number of waves passing a point each second",{ex:1}],
+ ["R","short",1,"hz","What is the unit of frequency?","Hertz (Hz)"],
+ ["R","short",2,"period","What is the period of a wave?","Time for one complete wave to pass",{ex:1}],
+ ["C","tf",2,"peaktotrough","True or false: amplitude is the height from a trough to a crest. Correct it if false.","False – it is from the rest position to a crest",{w:"True – pupils measure peak to trough."}],
+ ["C","error",2,"wl","Find the error: “Wavelength is the distance from a crest to the next trough.”","next trough → next crest"],
+ ["C","who",2,"loud","Who is right? Cal: “A louder sound has a bigger amplitude.” Dee: “A louder sound has a higher frequency.”","Cal – amplitude sets loudness; frequency sets pitch"],
+ ["A","short",2,"count","10 waves pass a point in 2 seconds. What is the frequency?","5 Hz"]
+]);
+QQ("wv3",[
+ ["R","short",1,"vfl","Give the wave equation.","Wave speed = frequency × wavelength (v = f λ)",{ex:1}],
+ ["R","short",2,"tf","Give the equation that links period and frequency.","T = 1 ÷ f",{ex:1}],
+ ["R","short",1,"units","What are the units of v, f and λ?","m/s, Hz, m"],
+ ["C","tf",2,"constant","True or false: if the frequency of a wave doubles in the same medium, its wavelength halves. Give a reason.","True – the speed stays the same"],
+ ["C","error",2,"divide","Find the error: “v = f ÷ λ”","f ÷ λ → f × λ"],
+ ["C","who",3,"period","Who is right? Eve: “A wave with frequency 50 Hz has a period of 0.02 s.” Fin: “Its period is 50 s.”","Eve – T = 1 ÷ 50 = 0.02 s"],
+ ["A","short",2,"calc","A wave has frequency 200 Hz and wavelength 1.5 m. What is its speed?","300 m/s"],
+ ["A","short",3,"cm","A water wave has frequency 4 Hz and wavelength 25 cm. What is its speed?","1 m/s",{why:"25 cm = 0.25 m; v = 4 × 0.25 = 1 m/s.",w:"100 m/s – pupils forget to change cm to m."}]
+]);
+QQ("wv4",[
+ ["R","short",1,"ripple","Which apparatus is used to observe water waves in the lab?","A ripple tank"],
+ ["R","short",2,"lamp","In a ripple tank, why is a lamp shone from above?","To project the waves onto a screen to measure"],
+ ["R","short",2,"manywaves","Why measure across several wavelengths, then divide?","Reduces the uncertainty (more accurate)",{ex:1}],
+ ["R","short",2,"string","On a vibrating string, what sets the frequency?","The signal generator"],
+ ["C","tf",2,"photo","True or false: taking a photo of the ripples helps measure wavelength. Give a reason.","True – the waves stay still in the photo"],
+ ["C","error",2,"echo","Find the error: “To find the speed of sound from an echo, use distance to the wall ÷ time.”","distance to the wall → twice the distance"],
+ ["C","who",3,"sound","Who is right? Gus: “Two people 100 m apart can time a clap with a stopwatch.” Hal: “Reaction time makes this inaccurate unless the distance is large.”","Hal – reaction time is large compared with the time"],
+ ["A","short",3,"calc","Sound travels 660 m in 2 s. What is its speed?","330 m/s"]
+]);
+QQ("wv5",[
+ ["R","short",1,"order","List the EM spectrum from longest to shortest wavelength.","Radio, micro, infrared, visible, UV, X-ray, gamma",{ex:1}],
+ ["R","short",1,"type","Are electromagnetic waves transverse or longitudinal?","Transverse",{ex:1}],
+ ["R","short",1,"speed","How do the speeds of EM waves compare in a vacuum?","All the same",{ex:1}],
+ ["R","short",2,"eye","Which part of the spectrum can our eyes detect?","Visible light"],
+ ["R","short",2,"energy","Which end of the spectrum has the highest frequency?","Gamma rays"],
+ ["C","tf",2,"vacuum","True or false: electromagnetic waves can travel through a vacuum. Give a reason.","True – light reaches us from the Sun"],
+ ["C","tf",2,"radiofast","True or false: radio waves travel faster than gamma rays in a vacuum. Correct it if false.","False – all travel at the same speed"],
+ ["C","error",2,"sound","Find the error: “Sound is part of the electromagnetic spectrum.”","Sound is not – it is a mechanical, longitudinal wave"],
+ ["C","who",2,"transfer","Who is right? Ivy: “EM waves transfer energy from source to absorber.” Joe: “EM waves transfer matter.”","Ivy – waves transfer energy"],
+ ["A","short",2,"between","Which EM wave has wavelengths between visible light and microwaves?","Infrared"]
+]);
+QQ("wv6",[
+ ["R","short",1,"all","Which objects emit infrared radiation?","All objects"],
+ ["R","short",1,"black","Which surfaces are the best emitters and absorbers of infrared?","Matt black"],
+ ["R","short",1,"shiny","Which surfaces are the poorest emitters and best reflectors?","Shiny (light, silvery)"],
+ ["R","short",2,"hotter","The hotter an object, what happens to the infrared it emits?","It emits more"],
+ ["C","tf",2,"cold","True or false: an ice cube emits infrared radiation. Give a reason.","True – all objects emit infrared"],
+ ["C","tf",2,"blanket","True or false: shiny emergency blankets keep runners warm by reflecting infrared back. Give a reason.","True – shiny surfaces reflect infrared"],
+ ["C","error",2,"white","Find the error: “Matt black cans cool down more slowly than shiny cans.”","more slowly → faster"],
+ ["C","who",3,"leslie","Who is right? Kay: “In a Leslie cube test, all faces must be at the same temperature.” Lee: “Each face can be at a different temperature.”","Kay – only the surface should differ (a fair test)"],
+ ["A","short",2,"hot","Why are houses in hot countries often painted white?","White reflects infrared, keeping them cooler"]
+]);
+QQ("wv7",[
+ ["R","short",1,"boundary","What four things can happen to an EM wave at a boundary?","Absorbed, transmitted, reflected or refracted"],
+ ["R","short",1,"refract","What is refraction?","A change of direction when a wave changes speed",{ex:1}],
+ ["R","short",2,"normal","Along the normal, what happens to the direction of a wave entering glass?","It does not change"],
+ ["R","short",3,"why","Why does light refract when it enters glass?","It slows down",{t:"HT",ex:1}],
+ ["C","tf",2,"wavelength","True or false: different wavelengths can behave differently in the same material. Give a reason.","True – e.g. glass transmits light but absorbs UV"],
+ ["C","tf",2,"towards","True or false: light entering glass from air bends away from the normal. Correct it if false.","False – it bends towards the normal"],
+ ["C","error",3,"wavefront","Find the error: “Wavefronts get further apart when light enters glass.”","further apart → closer together",{t:"HT"}],
+ ["C","who",3,"radio","Who is right? Max: “Radio waves can be produced by oscillations in electrical circuits.” Nia: “Only stars produce radio waves.”","Max – that is how aerials transmit",{t:"HT"}],
+ ["A","short",2,"straw","Why does a straw look bent in a glass of water?","Light refracts at the water surface"]
+]);
+QQ("wv8",[
+ ["R","short",1,"radio","Give one use of radio waves.","Television and radio broadcasting"],
+ ["R","short",1,"micro","Give two uses of microwaves.","Satellite communications and cooking food"],
+ ["R","short",1,"ir","Give two uses of infrared.","Any two: heaters, cooking, infrared cameras"],
+ ["R","short",1,"visible","Give one use of visible light.","Fibre optic communications"],
+ ["R","short",2,"uv","Give two uses of ultraviolet.","Energy-efficient lamps and sun tanning"],
+ ["R","short",2,"xray","Give one use of X-rays and gamma rays.","Medical imaging and treatments"],
+ ["C","tf",2,"satellite","True or false: microwaves are used for satellites because they pass through the atmosphere. Give a reason.","True – they are not absorbed much by the atmosphere"],
+ ["C","error",2,"bones","Find the error: “X-rays show bones because bones transmit X-rays.”","transmit → absorb"],
+ ["C","who",2,"camera","Who is right? Ola: “Thermal cameras detect infrared.” Pip: “Thermal cameras detect ultraviolet.”","Ola – warm objects emit more infrared"],
+ ["A","short",3,"fibre","Why is visible light used in optical fibres?","It travels along glass fibres with little loss"]
+]);
+QQ("wv9",[
+ ["R","short",1,"uvharm","Give two harmful effects of ultraviolet on skin.","Premature ageing and skin cancer",{ex:1}],
+ ["R","short",1,"ionising","Which EM waves are ionising?","UV, X-rays and gamma rays",{ex:1}],
+ ["R","short",2,"sievert","What is the unit of radiation dose?","The sievert (Sv)",{ex:1}],
+ ["R","short",2,"mutation","How can X-rays and gamma rays cause cancer?","They ionise atoms and can cause gene mutations",{ex:1}],
+ ["C","tf",2,"radioharm","True or false: radio waves are ionising. Correct it if false.","False – they are low-energy and non-ionising"],
+ ["C","tf",2,"dose","True or false: the risk depends on the type of radiation and the size of the dose. Give a reason.","True – more energy absorbed means more risk"],
+ ["C","error",2,"msv","Find the error: “1 sievert = 100 millisieverts.”","100 → 1000"],
+ ["C","who",3,"radiographer","Who is right? Raj: “Radiographers leave the room during X-rays to reduce their own dose.” Sam: “X-rays are harmless to staff.”","Raj – repeated exposure adds up"],
+ ["A","short",2,"suncream","How does sun cream protect the skin?","It absorbs or reflects UV"]
+]);
+
+GENS.push(
+ {id:"g_wave",l:"wv3",lv:2,t:"F",name:"Wave equation",eq:"v = f × λ",make(){const k=pick(["v","f","l"]);const f=pick([2,5,50,200,500,1000]);const l=pick([0.2,0.5,1.5,2,3.4]);const v=+(f*l).toFixed(1);
+   if(k==="v")return {q:`A wave has frequency ${f} Hz and wavelength ${l} m. Calculate its speed.`,a:`${v} m/s`,why:`v = f × λ = ${f} × ${l} = ${v} m/s.`,steps:[`v = f × λ`,`= ${f} × ${l}`,`= ${v} m/s`]};
+   if(k==="f")return {q:`A wave travels at ${v} m/s with wavelength ${l} m. Calculate its frequency.`,a:`${f} Hz`,why:`f = v ÷ λ = ${v} ÷ ${l} = ${f} Hz.`,steps:[`v = f × λ, so f = v ÷ λ`,`= ${v} ÷ ${l}`,`= ${f} Hz`]};
+   return {q:`A wave travels at ${v} m/s with frequency ${f} Hz. Calculate its wavelength.`,a:`${l} m`,why:`λ = v ÷ f = ${v} ÷ ${f} = ${l} m.`,steps:[`v = f × λ, so λ = v ÷ f`,`= ${v} ÷ ${f}`,`= ${l} m`]};}},
+ {id:"g_period",l:"wv3",lv:2,t:"F",name:"Period and frequency",eq:"T = 1 ÷ f",make(){const f=pick([2,4,5,10,20,50,100]);const T=1/f;
+   return {q:`A wave has a frequency of ${f} Hz. Calculate its period.`,a:`${T} s`,why:`T = 1 ÷ f = 1 ÷ ${f} = ${T} s.`,steps:[`T = 1 ÷ f`,`= 1 ÷ ${f}`,`= ${T} s`]};}}
+);
+
+EXT.push(
+ {id:"x_wv1",l:"wv1",q:"At a football stadium the crowd does a ‘Mexican wave’. Is it transverse or longitudinal? What is transferred, and what isn’t?",a:"Transverse – people move up and down while the wave travels sideways; the pattern (energy) moves round the stadium, but the people stay in their seats."},
+ {id:"x_wv3",l:"wv3",q:"Why does your voice sound different after breathing helium, even though your vocal cords vibrate at the same frequency?",a:"Sound travels faster in helium; with v = f λ, the resonant wavelengths in your throat give higher frequencies for the resonances, changing the tone (the vocal-cord frequency itself barely changes)."},
+ {id:"x_wv6",l:"wv6",q:"Design a fair test to find which colour of mug keeps tea hottest.",a:"Same mug shape/material/volume, same starting temperature, different surface colours/finishes; measure temperature every minute with thermometers; same room; repeat; compare cooling rates."},
+ {id:"x_wv8",l:"wv8",q:"Why are mobile phone signals carried by microwaves rather than visible light?",a:"Microwaves pass through walls, cloud and the atmosphere and are not blocked by most obstacles; visible light would be blocked and is needed for seeing."},
+ {id:"x_wv9",l:"wv9",q:"A hospital worker and a patient both have X-rays. Why is the risk for each so different?",a:"The patient has an occasional small dose where the benefit outweighs the risk; staff could receive many doses, so they are shielded and leave the room to keep their total dose low."}
+);
+
+// ----- January: Year 7 Forces, Year 8 Separating techniques, Year 9 P1 Energy
+Object.assign(RETEACH,{
+forces7a:{key:"A force is a push or a pull, measured in newtons (N) with a newtonmeter. Forces can change an object’s speed, direction or shape. Contact forces need touching; non-contact forces (gravity, magnetism, static electricity) don’t.",vis:{t:"steps",steps:["Push or pull → force","Measured in newtons (N)","Changes speed, direction or shape","Contact: friction, air resistance, upthrust","Non-contact: gravity, magnetism, static"]},say:"Still objects still have forces on them – they’re just balanced.",slip:"Pupils think forces are measured in kg, or that still objects have no forces."},
+arrows7:{key:"Forces are drawn as arrows: the length shows the size, the arrowhead shows the direction. Label each arrow with the force’s name and size.",vis:{t:"steps",steps:["Weight: arrow straight down","Friction: arrow opposite to the motion","10 N arrow twice as long as 5 N","Label: name + size (e.g. weight 20 N)"]},say:"Ask: which way does this force push or pull?",slip:"Pupils draw friction in the direction of motion."},
+balanced7:{key:"Balanced forces (equal and opposite) cause no change in motion: still objects stay still; moving objects keep a steady speed. Unbalanced forces change speed or direction. Resultant force = the overall force.",vis:{t:"steps",steps:["8 N left, 3 N right","Opposite → subtract: 8 − 3 = 5 N","Resultant: 5 N left","Equal forces → resultant 0 → no change in motion"]},say:"Balanced does not mean stopped.",slip:"Pupils add opposite forces, or think steady motion needs a bigger forward force."},
+friction7:{key:"Friction opposes motion when surfaces rub; air resistance and water resistance are kinds of friction. Friction can be useful (grip, brakes) or unwanted (wear, heating). Reduce it with lubricants, smooth surfaces and streamlining.",vis:{t:"steps",steps:["Always acts against the motion","Rough → more friction; smooth → less","Useful: brakes, tyres, walking","Unwanted: wears parts, wastes energy as heat","Reduce: oil, smooth surfaces, streamlining"]},say:"Friction always points against the motion.",slip:"Pupils think friction can speed things up."},
+mixtures8:{key:"A mixture contains substances that are not chemically joined, so physical methods separate them. Choose the method from the properties: size, solubility, boiling point, magnetism.",vis:{t:"steps",steps:["Insoluble solid + liquid → filtration","Dissolved solid → crystallisation","Liquid from a solution → distillation","Dyes → chromatography","Iron + sand → magnet"]},say:"Ask: what is different about the substances?",slip:"Pupils pick a method without linking it to a property."},
+solubility8:{key:"Solute + solvent → solution. Soluble substances dissolve; insoluble ones don’t. A saturated solution can’t dissolve any more. Solubility usually increases with temperature. Mass is conserved when dissolving.",vis:{t:"steps",steps:["Solute: what dissolves (salt)","Solvent: what it dissolves in (water)","Solution: salt water","5 g salt + 100 g water → 105 g solution","Dissolving is not melting"]},say:"The solute is still there – just spread out.",slip:"Pupils say ‘melted’ or think dissolved substances vanish."},
+filtration8:{key:"Filtration separates an insoluble solid from a liquid. The solid is too big to pass through the filter paper and stays as the residue; the liquid passes through as the filtrate.",vis:{t:"steps",steps:["Pour the mixture into filter paper in a funnel","Insoluble solid stays: residue","Liquid passes through: filtrate","Dissolved substances pass through too"]},say:"Filtration can’t remove anything dissolved.",slip:"Pupils think filtering removes dissolved salt."},
+cryst8:{key:"Crystallisation gets a soluble solid back from a solution: heat to evaporate some solvent, then leave to cool so crystals form. Slow cooling gives larger crystals.",vis:{t:"steps",steps:["Heat the solution in an evaporating basin","Stop when crystals start to form at the edge","Leave to cool slowly","Filter off and dry the crystals"]},say:"Don’t boil it dry – the crystals can spit and break down.",slip:"Pupils boil to dryness or use filtration."},
+distil8:{key:"Simple distillation collects the pure solvent from a solution: the liquid boils, the vapour is cooled in the condenser, and the pure liquid (distillate) is collected. The dissolved solid is left behind.",vis:{t:"steps",steps:["Heat the salt water: water boils","Steam goes into the condenser","Cold water cools it: condensation","Pure water (distillate) drips into the beaker","Salt stays in the flask"]},say:"Evaporate, then condense.",slip:"Pupils think distillation keeps the salt and loses the water."},
+chrom8:{key:"Chromatography separates dissolved substances. Spots on a pencil start line (above the solvent) are carried up by the solvent; more soluble substances travel further. A pure substance gives one spot.",vis:{t:"steps",steps:["Pencil line – pencil doesn’t dissolve","Spots above the solvent level","Solvent soaks up the paper","More soluble dyes travel further","Same height in the same solvent → probably the same dye"]},say:"Ask: why pencil, and why above the solvent?",slip:"Pupils draw the line in pen or below the solvent."},
+stores9:{key:"Energy is stored in kinetic, gravitational potential, elastic potential, thermal, chemical, nuclear, magnetic and electrostatic stores. When a system changes, energy is transferred between stores – by heating, by forces (work), electrically or by radiation.",vis:{t:"steps",steps:["Battery: chemical store","Moving car: kinetic store","Lifted book: gravitational potential store","Stretched spring: elastic potential store","Hot water: thermal store"]},say:"Name the store, then the way it is transferred.",slip:"Pupils call electricity or light a store."},
+conserve9:{key:"Energy cannot be created or destroyed – only transferred. Some energy is always dissipated (wasted), usually as thermal energy in the surroundings. Lubrication and insulation reduce unwanted transfers.",vis:{t:"steps",steps:["Motor supplied 100 J","70 J useful (kinetic)","30 J dissipated (thermal, sound)","Total still 100 J – nothing destroyed"]},say:"Wasted ≠ destroyed.",slip:"Pupils say energy is lost or used up."},
+ke9:{key:"Kinetic energy = ½ × mass × speed² (Eₖ = ½ m v²). Speed is squared: double the speed, four times the kinetic energy.",vis:{t:"steps",steps:["2 kg at 3 m/s","v² = 3² = 9","½ × 2 × 9","= 9 J"]},say:"Square the speed first.",slip:"Pupils forget to square the speed."},
+gpe9:{key:"Gravitational potential energy = mass × g × height (Eₚ = m g h), with g = 9.8 N/kg and height in metres.",vis:{t:"steps",steps:["3 kg lifted 2 m","Eₚ = m × g × h","= 3 × 9.8 × 2","= 58.8 J"]},say:"Height in metres – change cm first.",slip:"Pupils use cm, or forget g."},
+ee9:{key:"Elastic potential energy = ½ × spring constant × extension² (Eₑ = ½ k e²), up to the limit of proportionality. Extension in metres.",vis:{t:"steps",steps:["k = 100 N/m, e = 0.2 m","e² = 0.04","½ × 100 × 0.04","= 2 J"]},say:"Extension is the change in length, in metres – then square it.",slip:"Pupils forget to square, or use cm."},
+shc9:{key:"Specific heat capacity: the energy needed to raise 1 kg of a substance by 1 °C. ΔE = m × c × Δθ. Water’s is high (4200 J/kg °C), so it warms and cools slowly.",vis:{t:"steps",steps:["2 kg water, 10 °C rise, c = 4200","ΔE = m × c × Δθ","= 2 × 4200 × 10","= 84 000 J"]},say:"Δθ is the change in temperature, not the final temperature.",slip:"Pupils use the final temperature, or confuse c with temperature."},
+power9:{key:"Power is the rate of energy transfer: P = E ÷ t, in watts. 1 W = 1 J per second. Time must be in seconds.",vis:{t:"steps",steps:["600 J in 20 s","P = E ÷ t","= 600 ÷ 20","= 30 W"]},say:"Watts = joules per second.",slip:"Pupils use minutes or think power is total energy."},
+resources9:{key:"Non-renewable: coal, oil, gas (fossil fuels) and nuclear – they will run out. Renewable: solar, wind, hydroelectric, tidal, wave, geothermal, bio-fuel – replenished as they are used. Each has trade-offs: reliability, cost, pollution, land use.",vis:{t:"steps",steps:["Fossil fuels: reliable, but release CO₂ and will run out","Nuclear: reliable, no CO₂, radioactive waste","Wind, solar: renewable, but weather-dependent","Tidal, geothermal, hydro: reliable renewables"]},say:"Every resource has a trade-off – ask for one plus and one minus.",slip:"Pupils think renewables have no downsides, or call nuclear renewable."},
+efficiency9:{key:"Efficiency = useful output energy ÷ total input energy. It is never more than 1 (100%). Reduce wasted energy to increase efficiency.",vis:{t:"steps",steps:["Lamp: 200 J in, 50 J light out","Efficiency = 50 ÷ 200","= 0.25","= 25%"]},say:"Useful on top.",slip:"Pupils divide the wrong way round."},
+swap9:{key:"As an object falls, gravitational potential energy is transferred to kinetic energy; as it rises, the reverse. Ignoring air resistance, Eₚ lost = Eₖ gained.",vis:{t:"steps",steps:["Top: most Eₚ, least Eₖ","Falling: Eₚ → Eₖ","Bottom: most Eₖ","2 kg ball loses 100 J of Eₚ","½ × 2 × v² = 100 → v = 10 m/s"]},say:"Track the energy between the two stores.",slip:"Pupils forget dissipation, or think energy is destroyed."}
+});
+Object.assign(RT_DEFAULT,{f71:"forces7a",f72:"arrows7",f73:"balanced7",f74:"friction7",sp1:"mixtures8",sp2:"solubility8",sp3:"filtration8",sp4:"cryst8",sp5:"distil8",sp6:"chrom8",pe1:"stores9",pe2:"conserve9",pe3:"ke9",pe4:"gpe9",pe5:"ee9",pe6:"shc9",pe7:"power9",pe8:"resources9",pe9:"efficiency9",pe10:"swap9"});
+Object.assign(RT_GEN,{g_ke9:"ke9",g_gpe:"gpe9",g_ee:"ee9",g_shc:"shc9",g_power9:"power9",g_eff9:"efficiency9"});
+
+// ----- Year 11 Waves
+Object.assign(RETEACH,{
+waves11:{key:"Waves transfer energy, not matter. Transverse: vibrations at right angles to the direction of travel (light, water ripples). Longitudinal: vibrations parallel to it, with compressions and rarefactions (sound).",vis:{t:"steps",steps:["Duck on a pond bobs up and down – not carried along","Transverse: up-down, wave goes sideways","Longitudinal: back-and-forth along the direction","Sound: longitudinal · Light: transverse"]},say:"Ask: what moves along – the stuff, or the energy?",slip:"Pupils think waves carry the material with them."},
+describe11:{key:"Amplitude: maximum displacement from the rest position. Wavelength: distance from a point on one wave to the same point on the next. Frequency: waves per second (Hz). Period: time for one wave.",vis:{t:"steps",steps:["Amplitude: rest line → crest (not trough to crest)","Wavelength: crest → next crest","Frequency: 10 waves in 2 s = 5 Hz","Bigger amplitude → louder; higher frequency → higher pitch"]},say:"Measure amplitude from the middle line.",slip:"Pupils measure amplitude trough to crest."},
+waveeq11:{key:"Wave speed = frequency × wavelength (v = f λ). Period = 1 ÷ frequency (T = 1 ÷ f). Wavelength in metres.",vis:{t:"steps",steps:["f = 4 Hz, λ = 25 cm","λ in metres: 0.25 m","v = f × λ = 4 × 0.25","= 1 m/s"]},say:"Same medium, same speed: higher frequency means shorter wavelength.",slip:"Pupils divide, or leave the wavelength in cm."},
+measure11:{key:"Ripple tank: a lamp projects the waves onto a screen; measure across several wavelengths and divide; count waves per second for frequency; v = f λ. Sound in air: time over a long distance or use an echo (twice the distance).",vis:{t:"steps",steps:["Measure 10 wavelengths, divide by 10","Photo freezes the waves","Echo: sound travels there and back","Speed of sound in air ≈ 330 m/s"]},say:"Measuring many waves reduces uncertainty.",slip:"Pupils forget the echo’s return journey."},
+emspec11:{key:"The electromagnetic spectrum: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma – from longest wavelength (lowest frequency) to shortest (highest frequency). All are transverse and travel at the same speed in a vacuum.",vis:{t:"steps",steps:["Radio → Microwave → Infrared → Visible → UV → X-ray → Gamma","Wavelength gets shorter →","Frequency (and energy) gets higher →","All transverse, same speed in a vacuum","Sound is NOT electromagnetic"]},say:"Long and lazy at the radio end; short and energetic at the gamma end.",slip:"Pupils think some EM waves travel faster, or include sound."},
+ir11:{key:"Required practical: the faces of a Leslie cube are at the same temperature; an infrared detector shows matt black surfaces emit (and absorb) the most infrared, and shiny, silvery surfaces the least – shiny surfaces are the best reflectors.",vis:{t:"steps",steps:["Leslie cube full of hot water: all faces the same temperature","Infrared detector the same distance from each face","Matt black face: highest reading","Shiny silver face: lowest reading","Good absorber = good emitter"]},say:"Only the surface changes – it’s a fair test.",slip:"Pupils think light-coloured matt surfaces are poor emitters, or that shiny means hot."},
+behave11:{key:"At a boundary an EM wave can be absorbed, transmitted, reflected or refracted. Refraction is a change of direction when the wave changes speed; entering a denser material such as glass, light bends towards the normal. Different wavelengths behave differently.",vis:{t:"steps",steps:["Air → glass: light slows down","Bends towards the normal","Along the normal: no change of direction","Higher: wavefronts get closer together as the wave slows"]},say:"Slower → towards the normal.",slip:"Pupils bend light the wrong way."},
+uses11:{key:"Radio: TV and radio. Microwaves: satellites, cooking. Infrared: heaters, cooking, thermal cameras. Visible: fibre optics. UV: energy-efficient lamps, sun tanning. X-rays and gamma: medical imaging and treatment.",vis:{t:"steps",steps:["Radio – broadcasting","Microwave – satellites, cooking","Infrared – heaters, cameras","Visible – fibre optics","UV – lamps, tanning","X-ray / gamma – imaging, treatment"]},say:"Link each use to a property: passes through, absorbed by, emitted by.",slip:"Pupils think bones transmit X-rays."},
+hazards11:{key:"UV, X-rays and gamma rays are ionising: they can cause gene mutations and cancer. UV also ages the skin. Radiation dose is measured in sieverts (1 Sv = 1000 mSv); risk depends on the type of radiation and the dose.",vis:{t:"steps",steps:["UV: skin ageing, skin cancer","X-ray, gamma: ionise atoms → mutations → cancer","Dose in sieverts (mSv)","Reduce exposure: shielding, distance, less time"]},say:"Higher frequency → more energy → more harmful.",slip:"Pupils call radio waves or visible light ionising."}
+});
+Object.assign(RT_DEFAULT,{wv1:"waves11",wv2:"describe11",wv3:"waveeq11",wv4:"measure11",wv5:"emspec11",wv6:"ir11",wv7:"behave11",wv8:"uses11",wv9:"hazards11"});
+Object.assign(RT_GEN,{g_wave:"waveeq11",g_period:"waveeq11"});
+
+// ---------- each year group's learning journey (school catalogues) ----------
 const Y9 = ["b1","c1","p1","b2","c2"];
 const KS2 = ["k2mat","k2liv","k2evo","k2phy"];
 const Y7AUT = ["sk7","ce7","pa1","pa2","pa3","ae1","ae2","ae3","ae4","ae5","ae6","ae7","ae8","ae9"];
@@ -2641,20 +3127,20 @@ const Y7 = [...Y7AUT,"fo7","bo7","en7","rp7","ac7","ty7","ls7","sp7"];
 const Y8AUT = ["he8","pt8","mp1","mp2","mp3","mp4","mp5","mp6","ad1","ad2","ad3","ad4","ad5"];
 const Y8 = [...Y8AUT,"se8","en8","rs8","ea8","ph8","el8","me8"];
 const SEQ = {
- 7:[...KS2,...Y7AUT],
- 8:[...Y7,...Y8AUT],
- 9:[...Y7,...Y8,"b1","ca1","ca2","ca3","ca4","ca5","ca6","ca7","ca8","ca9","ca10"],
+ 7:[...KS2,...Y7AUT,"f71","f72","f73","f74"],
+ 8:[...Y7,...Y8AUT,"sp1","sp2","sp3","sp4","sp5","sp6"],
+ 9:[...Y7,...Y8,"b1","ca1","ca2","ca3","ca4","ca5","ca6","ca7","ca8","ca9","ca10","pe1","pe2","pe3","pe4","pe5","pe6","pe7","pe8","pe9","pe10"],
  10:[...Y9,"inf","bio","pm1","pm2","pm3","pm4","r1","r2","r3","r4","r5","r6","el1","el2","el3","el4","el5","el6","el7"],
- 11:[...Y9,"inf","bio","pm1","pm2","pm3","pm4","r1","r2","r3","r4","r5","r6","p2","c3","c5","b7","c4","c6","o1","o2","o3","an1","an2","an3","at1","at2","at3","u1","u2","u3","fc1","fc2","fc3","fc4","fc5","fc6","fc7","fc8","fc9","fc10","fc11","fc12","fc13","fc14","fc15","fc16","fc17","fc18"]
+ 11:[...Y9,"inf","bio","pm1","pm2","pm3","pm4","r1","r2","r3","r4","r5","r6","p2","c3","c5","b7","c4","c6","o1","o2","o3","an1","an2","an3","at1","at2","at3","u1","u2","u3","fc1","fc2","fc3","fc4","fc5","fc6","fc7","fc8","fc9","fc10","fc11","fc12","fc13","fc14","fc15","fc16","fc17","fc18","wv1","wv2","wv3","wv4","wv5","wv6","wv7","wv8","wv9"]
 };
 // The lessons teachers can pick, in blocks by when they are taught.
 // from = months after the start of November (0 = Nov, 1 = Dec, 2 = Jan, 3 = Feb); months = how long the block runs.
 const BLOCKS = {
- 7:[{from:0,months:2,keys:["pa1","pa2","pa3","ae1","ae2","ae3","ae4","ae5","ae6","ae7","ae8","ae9"]}],
- 8:[{from:0,months:2,keys:["mp1","mp2","mp3","mp4","mp5","mp6","ad1","ad2","ad3","ad4","ad5"]}],
- 9:[{from:0,months:2,keys:["ca1","ca2","ca3","ca4","ca5","ca6","ca7","ca8","ca9","ca10"]}],
+ 7:[{from:0,months:2,keys:["pa1","pa2","pa3","ae1","ae2","ae3","ae4","ae5","ae6","ae7","ae8","ae9"]},{from:2,months:2,keys:["f71","f72","f73","f74"]}],
+ 8:[{from:0,months:2,keys:["mp1","mp2","mp3","mp4","mp5","mp6","ad1","ad2","ad3","ad4","ad5"]},{from:2,months:1,keys:["sp1","sp2","sp3","sp4","sp5","sp6"]}],
+ 9:[{from:0,months:2,keys:["ca1","ca2","ca3","ca4","ca5","ca6","ca7","ca8","ca9","ca10"]},{from:2,months:2,keys:Array.from({length:10},(_,i)=>"pe"+(i+1))}],
  10:[{from:0,months:1,keys:["pm1","pm2","pm3","pm4","r1","r2","r3","r4","r5","r6"]},{from:1,months:2,keys:["el1","el2","el3","el4","el5","el6","el7"]}],
- 11:[{from:0,months:1,keys:["o1","o2","o3","an1","an2","an3","at1","at2","at3","u1","u2","u3"]},{from:1,months:1,keys:Array.from({length:18},(_,i)=>"fc"+(i+1))}]
+ 11:[{from:0,months:1,keys:["o1","o2","o3","an1","an2","an3","at1","at2","at3","u1","u2","u3"]},{from:1,months:1,keys:Array.from({length:18},(_,i)=>"fc"+(i+1))},{from:2,months:1,keys:Array.from({length:9},(_,i)=>"wv"+(i+1))}]
 };
 const TODAY = Object.fromEntries(Object.entries(BLOCKS).map(([y,b])=>[y,b.flatMap(x=>x.keys)]));
 
@@ -2664,15 +3150,17 @@ const TODAY = Object.fromEntries(Object.entries(BLOCKS).map(([y,b])=>[y,b.flatMa
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const S={related:false,sources:null,timed:false,count:5,year:11,lesson:null,mode:"quiz",types:["R","P","C","A"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
+const S={last:{},related:false,sources:null,timed:false,count:5,year:11,lesson:null,mode:"quiz",types:["R","P","C","A"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
 let sugg=[];      // current suggestions
 let extQ=null;    // current extension question
 let customised=false;
+const MIRROR=new URLSearchParams(location.search).get("mirror")==="1"; // this window only shows the board, on a second screen
+let firstVisit=false; // nothing saved and no link: ask for the year group before showing a set
 const FQ_STORAGE_KEY="narajos-focused-questions-current-v1";
-function saveDraft(){try{localStorage.setItem(FQ_STORAGE_KEY,JSON.stringify({config:S,questions:sugg,extension:extQ,customised}));$("#draft-status").hidden=true;}catch(_){$("#draft-status").hidden=false;$("#draft-status").textContent="Changes cannot be saved in this browser. Copy or print your questions before leaving.";}}
+function saveDraft(){if(MIRROR)return;try{localStorage.setItem(FQ_STORAGE_KEY,JSON.stringify({config:S,questions:sugg,extension:extQ,customised}));$("#draft-status").hidden=true;}catch(_){$("#draft-status").hidden=false;$("#draft-status").textContent="Changes cannot be saved in this browser. Copy or print your questions before leaving.";}}
 function restoreDraft(){
  try{const d=JSON.parse(localStorage.getItem(FQ_STORAGE_KEY)||"null");if(!d||!d.config||![7,8,9,10,11,12,13].includes(d.config.year)||!TODAY[d.config.year])return false;
-  const c=d.config; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
+  const c=d.config; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null; S.last={};if(c.last&&typeof c.last==="object")for(const y of Object.keys(TODAY))if(TODAY[y].includes(c.last[y]))S.last[y]=c.last[y]; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
   S.mode=c.mode==="quiz"?"quiz":"donow"; S.types=Array.isArray(c.types)?c.types.filter(t=>"RPCA".includes(t)):["R"];if(!S.types.length)S.types=["R"];
   S.know=["mixed","recent","older"].includes(c.know)?c.know:"mixed";S.cls=["basics","expected","high"].includes(c.cls)?c.cls:"expected";S.seq=S.mode==="quiz"?"build":"ind";S.ext=!!c.ext;S.errors=!!c.errors;customised=d.customised!==false;
   if(Array.isArray(d.questions)&&d.questions.length&&d.questions.length<=40){sugg=d.questions.filter(q=>q&&typeof q.q==="string"&&typeof q.l==="string"&&typeof q.on==="boolean");extQ=d.extension||null;return !!sugg.length;}return false;
@@ -2695,9 +3183,9 @@ const isNeed=q=>S.mode==="donow"&&needRank(q)>=0;
 function initYears(){
   const box=$("#years");
   box.innerHTML="";
-  [7,8,9,10,11,12,13].forEach(y=>{const b=document.createElement("button");b.className="pill";b.textContent="Year "+y+(y>=12?" · A-level Biology":"");b.setAttribute("aria-pressed",y===S.year);
+  [7,8,9,10,11,12,13].forEach(y=>{const b=document.createElement("button");b.className="pill";b.textContent=y;b.setAttribute("aria-label","Year "+y+(y>=12?" · A-level Biology":""));b.setAttribute("aria-pressed",y===S.year&&!firstVisit);
     if(!TODAY[y]){b.disabled=true;b.title="Coming soon";}
-    b.addEventListener("click",()=>{if(S.year===y)return;S.year=y;S.sources=null;$("#source-search").value="";initYears();initLessons();regen();$("#years [aria-pressed=true]").focus();});box.appendChild(b);});
+    b.addEventListener("click",()=>{if(S.year===y&&!firstVisit)return;if(firstVisit){firstVisit=false;document.body.classList.remove("first");}S.year=y;S.lesson=S.last[y]||null;S.sources=null;$("#source-search").value="";initYears();initLessons();regen();$("#years [aria-pressed=true]").focus();});box.appendChild(b);});
 }
 function suggestedLesson(){return TODAY[S.year][0];} // No assumption about another school’s current timetable
 function initLessons(){
@@ -2706,9 +3194,8 @@ function initLessons(){
   TODAY[S.year].forEach(k=>{const l=lessonOf(k);
     if(l.unit!==unit){unit=l.unit;og=document.createElement("optgroup");og.label="Year "+S.year+" · "+unit;sel.appendChild(og);}
     const o=document.createElement("option");o.value=k;o.textContent=l.name;og.appendChild(o);});
-  sel.value=sug; S.lesson=sug;
-  $("#coverage").textContent=TODAY[S.year].length+" topic sets for Year "+S.year+". Review them against your teaching sequence.";
-  if(!sel._bound){sel.addEventListener("change",()=>{S.lesson=sel.value;S.sources=null;$("#source-search").value="";regen();});sel._bound=true;}
+  sel.value=sug; S.lesson=sug; S.last[S.year]=sug;
+  if(!sel._bound){sel.addEventListener("change",()=>{S.lesson=sel.value;S.last[S.year]=S.lesson;S.sources=null;$("#source-search").value="";regen();});sel._bound=true;}
 }
 function bindPills(id,key,after){
   document.querySelectorAll("#"+id+" [data-v]").forEach(b=>b.addEventListener("click",()=>{
@@ -2774,8 +3261,6 @@ function slotOf(l){ return partition().recent.includes(l)||l===S.lesson?"recent"
 // ===================== Corrections from the independent review of the question bank (20 Nov 2026) =====================
 // These run after every bank has loaded and replace the fields named here. To change one of these questions,
 // edit it in this block, not only in the bank above, or this block will overwrite the change.
-// Corrections for lessons not yet on the site (Year 7 Forces, Year 8 Separating techniques, Year 9 P1 Energy,
-// Year 11 Waves) are added with those lessons.
 // Applied after every bank has loaded and before multiple-choice options are rotated,
 // so options here are written with the correct answer first (a:0) and "common error" letters refer to that order.
 (function(){
@@ -2855,6 +3340,34 @@ EX("x_el3",{a:"Simplest: a thermistor in series with the fan – as it warms, it
  ["fc3_3","fc3_7"],["fc12_3","fc12_5"],["fc10_2","fc10_4","fc10_6"],["fc14_5","fc14_6"],["fc16_4","fc16_6"],["fc15_2","fc15_5"],
  ["el7_3","el7_4","el7_6","el7_7","el7_9"]
 ].forEach((g,i)=>{const idea="dup"+i; g.forEach(id=>{Q(id).idea=idea;});});
+
+// ---- January lessons (Year 7 Forces, Year 8 Separating techniques, Year 9 P1 Energy)
+ACC("sp4_5","evaporation");
+FX("f73_8",{q:"Two pupils push a box: 20 N right and 15 N left. What is the resultant force?",a:"5 N to the right"});
+FX("f73_4",{a:"True – there is a resultant force"});
+FX("pe3_5",{a:"3 m/s → (3 m/s)²",why:"The speed must be squared: ½ × 2 × 3² = 9 J."});
+FX("pe8_3",{q:"Give one renewable resource whose output can be controlled to meet demand.",a:"Any one: hydroelectric, geothermal, bio-fuel"});
+FX("pe10_2",{q:"A ball is thrown straight up. At the top, which store holds most of its energy?"});
+FX("sp2_9",{q:"How could you dissolve more sugar in a saturated sugar solution?"});
+EX("x_pe10",{q:"A roller coaster starts from rest 45 m high. Why can the next hill never be taller than 45 m?"});
+[["pe7_5","1 minute → 1 second"],["pe4_5","50 cm → 50 m"],["pe5_5","10 cm → 10 m"]].forEach(([id,t])=>ACC(id,t));
+[["f73_3","f73_6"],["sp1_6","sp1_8"]].forEach((g,i)=>{g.forEach(id=>{Q(id).idea="jdup"+i;});});
+
+// ---- Year 11 Waves review (21 Nov)
+FX("wv7_1",{a:"Change of direction entering another material"});
+FX("wv9_1",{a:"X-rays and gamma rays (and some UV)",acc:"X-rays and gamma rays"});
+// infrared: Trilogy has the surfaces practical only (black-body radiation is separate physics)
+FX("wv6_0",{idea:"leslieface",q:"In the infrared practical, which face of a Leslie cube gives the highest detector reading?",a:"The matt black face"});
+FX("wv6_3",{idea:"detector",q:"In the Leslie cube practical, what measures the infrared emitted?",a:"An infrared detector",acc:"a thermometer with a blackened bulb"});
+FX("wv6_4",{idea:"teapot",q:"True or false: a shiny teapot keeps tea hot longer than a matt black one. Give a reason.",a:"True – shiny surfaces emit less infrared"});
+FX("wv6_2",{a:"Shiny, silvery surfaces"});
+FX("wv6_8",{a:"White reflects most of the Sun’s radiation"});
+ACC("wv4_5","time → half the time"); ACC("wv6_6","swap matt black and shiny"); ACC("wv8_7","bones transmit → soft tissue transmits");
+FX("wv5_7",{a:"is → is not (needs a medium)"});
+FX("wv5_0",{a:"Radio, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays"});
+FX("wv4_6",{a:"Hal – 0.3 s is close to reaction time",why:"Sound takes only about 0.3 s to travel 100 m, which is about the same as human reaction time."});
+EX("x_wv8",{a:"Microwaves pass through walls, cloud and the atmosphere; visible light is blocked by walls and absorbed or scattered by cloud."});
+[["wv1_0","wv1_5","wv1_7"],["wv5_2","wv5_6"],["wv6_1","wv6_6","wv6_4"],["wv2_1","wv2_6"],["wv9_1","wv9_4"]].forEach((g,i)=>{g.forEach(id=>{Q(id).idea="wdup"+i;});});
 })();
 // Multiple-choice options are written with the correct answer first; rotate them per question
 // (fixed by its id) so the correct letter varies, and update the "common error" letter to match.
@@ -3007,9 +3520,9 @@ function card(q,i){
   li.innerHTML=`<input type="checkbox" id="${id}" ${q.on?"checked":""} aria-label="Use question">
     <div><label for="${id}" class="txt">${esc(q.q)}</label>
     ${q.o?`<ul class="opts">${q.o.map((o,k)=>`<li>${"ABCD"[k]} ${esc(o)}</li>`).join("")}</ul>`:""}
-    <div class="ans">Answer: <b>${esc(ansText(q))}</b>${q.acc?` <span style="color:var(--muted)">(accept ${esc(q.acc)})</span>`:""}</div>
-    <div class="meta"><span class="chip c-${cat}">${ICON[cat]}${esc(q.reason)}</span>${q.t==="HT"?'<span class="chip tier" title="Higher tier only">HT</span>':""}${cat==="need"?'<span class="chip c-need">Aim: 100%</span>':""}${q.flag?'<span class="chip flag">Go through</span>':""}</div></div>
-    <div class="side"><span class="time">${Math.round(secsOf(q,true)/5)*5} s</span><button class="more" ${q.on?"":"hidden"}>Swap for similar</button></div>`;
+    <div class="ans"><span class="vh">Answer: </span><b>${esc(ansText(q))}</b>${q.acc?` <span style="color:var(--muted)">(accept ${esc(q.acc)})</span>`:""}</div>
+    <div class="meta">${q.reason?`<span class="chip c-${cat}">${ICON[cat]}${esc(q.reason)}${cat==="need"?" · aim 100%":""}</span>`:""}${q.t==="HT"?'<span class="chip tier" title="Higher tier only">HT</span>':""}${q.flag?'<span class="chip flag">Go through</span>':""}</div></div>
+    <div class="side"><button class="more" ${q.on?"":"hidden"}>Swap</button></div>`;
   li.querySelector("input").addEventListener("change",e=>{q.on=e.target.checked;customised=true;li.classList.toggle("on",q.on);li.querySelector(".more").hidden=(!q.on||S.mode==="quiz");summary();});
   li.querySelector(".more").hidden=S.mode==="quiz"||!q.on;
   li.querySelector(".more").addEventListener("click",()=>moreLike(i));
@@ -3021,7 +3534,7 @@ function extCard(){
     <div><label for="cbext" class="txt">${esc(extQ.q)}</label>
     <div class="ans">Look for: <b>${esc(extQ.a)}</b></div>
     <div class="meta"><span class="chip c-ext">${ICON.ext}Challenge question</span></div></div>
-    <div class="side"><button class="more" ${S.ext?"":"hidden"}>Swap for similar</button></div>`;
+    <div class="side"><button class="more" ${S.ext?"":"hidden"}>Swap</button></div>`;
   li.querySelector("input").addEventListener("change",e=>{S.ext=e.target.checked;syncChallenge();li.classList.toggle("on",S.ext);li.querySelector(".more").hidden=!S.ext;summary();});
   li.querySelector(".more").addEventListener("click",()=>{pickExt(extQ);customised=true;render();$("#cbext")?.focus();});
   return li;
@@ -3031,15 +3544,12 @@ function render(){
   $("#empty").hidden=sugg.length>0; $("#sumbar").hidden=!sugg.length;
   syncChallenge();
   $("#quiz-settings").hidden=S.mode!=="quiz";
-  $("#year-step").hidden=S.mode==="quiz";$("#lesson-step").hidden=S.mode==="quiz";$("#course-step").hidden=S.mode!=="quiz";
-  renderCourses();
-  $("#quiz-count").value=S.count;
+  setPill("quiz-count",String(S.count));
   $("#quiz-timed").checked=S.timed;
-  $("#donow-settings").hidden=S.mode==="quiz";
-  renderSources();
-  $("#sequence-help").textContent=quizSourceKeys().length>1?"Mixed sources: questions are grouped by existing demand labels. Review topic transitions and support for your class; this is not a prepared progression across topics.":FQ_SEQUENCES[quizSourceKeys()[0]]?"Prepared sequence: supported recall towards independent application. Longer sets add intermediate questions. Review suitability for your class.":"These questions stay on the selected topic and are ordered by existing level labels. Review the order: this bank has no prepared scaffold progression.";
+  $("#donow-settings").hidden=S.mode==="quiz"; $("#quiz-timing").hidden=S.mode!=="quiz";
+  renderSources(); syncOptions();
   $("#newset").hidden=S.mode==="quiz";
-  $("#quiz-availability").textContent=S.mode==="quiz"?`${sugg.length} of ${S.count} requested questions available from the chosen sources and purposes. No repeated questions are added to fill a set.`:"";
+  $("#quiz-availability").textContent=S.mode==="quiz"&&sugg.length<S.count?`Only ${sugg.length} question${sugg.length===1?"":"s"} for ${quizSourceKeys().length>1?"these topics":"this topic"}.`:"";
   sugg.forEach((q,i)=>{
     if(i===5&&S.mode!=="quiz"){ if(S.mode==="donow"&&extQ) ol.appendChild(extCard());
       const d=document.createElement("li");d.className="divider";d.textContent="Spares – tick to add";ol.appendChild(d);}
@@ -3053,8 +3563,8 @@ function useExt(){return S.mode==="donow"&&S.ext&&extQ;}
 function summary(){
   const c=chosen(); const most=c.reduce((a,q)=>a+secsOf(q,false),0), all=c.reduce((a,q)=>a+secsOf(q,true),0);
   const over=S.mode==="donow"&&all>300;
-  $("#total").innerHTML=`${c.length} ticked${useExt()?" + challenge":""} <small>· ${fmtRange(most,all)}</small>${over?' <span class="warn">· over 5 min</span>':""}`;
-  ["#copyq","#copyms","#start"].forEach(s=>$(s).disabled=!c.length);
+  $("#total").innerHTML=`${c.length} question${c.length===1?"":"s"}${useExt()?" + challenge":""} <small>· ${S.mode==="quiz"?(quizSourceKeys().length===1?"easiest first":"mixed topics"):fmtRange(most,all)}</small>${over?' <span class="warn">· over 5 min</span>':""}`;
+  ["#copyq","#copyms","#start","#teacherview","#teacherview-menu","#copylink","#copyboardlink"].forEach(s=>$(s).disabled=!c.length);
   $("#start").textContent=S.mode==="quiz"?"Start MWB quiz":"Start Do Now";
   saveDraft();
 }
@@ -3109,8 +3619,8 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");cl
 
 // ---------- present ----------
 const R={list:[],i:0,timer:null,left:0,total:0,paused:false,phase:""};
-function openStage(){ $("#stage").classList.add("open"); document.body.style.overflow="hidden"; }
-function closeStage(){ clearInterval(R.showTimer); stopTimer(); $("#stage").classList.remove("open"); $("#count").classList.remove("open"); document.body.style.overflow=""; }
+function openStage(){ $("#stage").classList.add("open"); document.body.style.overflow="hidden"; $("#close").focus(); }
+function closeStage(){ if(document.fullscreenElement)document.exitFullscreen?.(); clearInterval(R.showTimer); stopTimer(); $("#stage").classList.remove("open"); $("#count").classList.remove("open"); document.body.style.overflow=""; }
 function stopTimer(){clearInterval(R.timer);R.timer=null;}
 function clearTimer(){stopTimer();R.total=0;$("#tbar i").style.width="0%";$("#clock").textContent="";}
 function startTimer(sec,onEnd){
@@ -3133,6 +3643,55 @@ function qHTML(q){
 }
 function ansHTML(q,showWhy){
   return `<div class="bigans">${esc(ansText(q))}${q.acc?` <span style="color:var(--muted);font-size:.7em">(accept ${esc(q.acc)})</span>`:""}${showWhy&&(q.why||q.w)?`<span class="why">${esc(q.why||"")}${q.w?"<br>Watch for: "+esc(q.w):""}</span>`:""}</div>`;
+}
+// Teacher view: every chosen question with its answer, what to watch for and what to say.
+// It is for the teacher's own screen (a phone in the hand), never the board.
+function teacherView(){
+  const list=chosen(); if(!list.length) return;
+  clearTimer(); openStage();
+  $("#where").textContent="Teacher view · keep off the board";
+  $("#sbody").innerHTML=`<ol class="tv">${list.map(q=>{const c=reteachFor(q)||{};const watch=q.w||c.slip;
+    return `<li><div class="tv-q">${esc(q.q)}</div>${q.o?`<ul class="opts">${q.o.map((o,k)=>`<li>${"ABCD"[k]} ${esc(o)}</li>`).join("")}</ul>`:""}
+      <div class="tv-a">${esc(ansText(q))}${q.acc?` <span class="acc">(accept ${esc(q.acc)})</span>`:""}</div>
+      ${q.gen?(q.steps&&q.steps.length?`<div class="tv-n"><b>Working:</b> ${q.steps.map(esc).join(" → ")}</div>`:(q.why?`<div class="tv-n"><b>Working:</b> ${esc(q.why)}</div>`:"")):(watch?`<div class="tv-n"><b>Watch for:</b> ${esc(watch)}</div>`:"")+(c.say?`<div class="tv-n"><b>Say:</b> ${esc(c.say)}</div>`:"")}</li>`;}).join("")}</ol>`;
+  ctrls([]);
+}
+// A link carries the year, topic and activity, so a set chosen on one device opens on another.
+// With board=1 it opens straight on the board, so the page of answers is never shown to the class.
+function settingsLink(board){
+  const u=new URL(location.pathname,location.origin);
+  u.searchParams.set("y",S.year);u.searchParams.set("t",S.lesson);u.searchParams.set("a",S.mode);
+  if(S.mode==="quiz"){u.searchParams.set("n",S.count);const k=chosenSourceKeys();if(k.length>1||k[0]!==S.lesson)u.searchParams.set("s",k.join("."));}
+  if(S.types.length<4)u.searchParams.set("p",S.types.join(""));
+  if(S.mode==="donow")u.searchParams.set("q",chosen().map(q=>q.gen?"g:"+q.gen:q.id).join("."));
+  if(board)u.searchParams.set("board","1");
+  return u.toString();
+}
+let linkedQuestions=[];
+// A Do Now link names its questions, so the set checked on one device is the set that opens on another.
+// Calculations are named by skill and get fresh numbers.
+function useLinkedQuestions(){
+  const nq=s=>s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const picked=linkedQuestions.map(id=>{
+    if(id.startsWith("g:")){const g=GENS.find(x=>x.id===id.slice(2));if(!g||!seqOf().includes(g.l))return null;const q=makeGen(g),slot=slotOf(g.l);return {...q,slot,reason:reasonFor(q,slot)};}
+    const q=QS.find(x=>x.id===id);if(!q||!seqOf().includes(q.l))return null;const slot=slotOf(q.l);return {...q,slot,reason:reasonFor(q,slot)};
+  }).filter(Boolean);
+  linkedQuestions=[];
+  if(!picked.length)return;
+  const seen=new Set(picked.map(q=>nq(q.q)));
+  sugg=[...picked.map(q=>({...q,on:true})),...sugg.filter(q=>!seen.has(nq(q.q))).map(q=>({...q,on:false,flag:false}))].slice(0,Math.max(10,picked.length));
+  customised=true;
+}
+function applyLink(){
+  const p=new URLSearchParams(location.search), y=Number(p.get("y")), t=p.get("t");
+  if(!TODAY[y]||!TODAY[y].includes(t)) return null;
+  S.year=y;S.lesson=t;S.last[y]=t;S.mode=p.get("a")==="quiz"?"quiz":"donow";S.seq=S.mode==="quiz"?"build":"ind";S.related=false;S.ext=false;
+  S.count=[5,10,15,20].includes(Number(p.get("n")))?Number(p.get("n")):5;
+  const src=(p.get("s")||"").split(".").filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(y)));S.sources=src.length?src:null;
+  const ty=[...(p.get("p")||"")].filter(c=>"RPCA".includes(c));S.types=ty.length?[...new Set(ty)]:["R","P","C","A"];
+  linkedQuestions=S.mode==="donow"?(p.get("q")||"").split(".").filter(Boolean).slice(0,12):[];
+  try{history.replaceState(null,"",location.pathname);}catch(_){}
+  return p.get("board")==="1";
 }
 function start(){
   R.list=chosen().map(q=>({...q})); R.i=0; if(!R.list.length) return;
@@ -3270,34 +3829,45 @@ function generateDifferent(){
  extQ=oldExtension;
  toast("No different questions match these settings.");
 }
+// Options stay folded, so show how many differ from the defaults.
+function syncOptions(){
+ const all=S.types.length===4, remember=S.types.length===1&&S.types[0]==="R";
+ document.querySelectorAll("#types [data-v]").forEach(b=>b.setAttribute("aria-pressed",String(S.types.includes(b.dataset.v))));
+ $("#quickpurpose [data-v=all]").setAttribute("aria-pressed",String(all)); $("#quickpurpose [data-v=R]").setAttribute("aria-pressed",String(remember));
+ const n=(!all&&!remember?1:0)+(S.mode==="donow"?(S.know!=="mixed")+(S.cls!=="expected"):(S.timed?1:0));
+ $("#options-count").textContent=n?"· "+n+" changed":""; $("#reset-options").hidden=!n&&all;
+}
 function syncChallenge(){
- $("#extstep").hidden=S.mode!=="donow"||!extQ;
- $("#useext").setAttribute("aria-pressed",String(S.ext));
 }
 function syncMode(){
-  $("#purpose-settings").open=S.mode!=="quiz";
-  if(S.mode==="quiz"){S.types=["R","P","C","A"];document.querySelectorAll("#types [data-v]").forEach(b=>b.setAttribute("aria-pressed","true"));}
+  if(S.mode==="quiz"){S.types=["R","P","C","A"];}
   S.seq=S.mode==="quiz"?"build":"ind"; // Do Now: separate questions; quiz: builds to a challenge
   initYears();initLessons();regen();
 }
-const recovered=restoreDraft();
+let recovered=restoreDraft();
+const linkBoard=applyLink(); if(linkBoard!==null) recovered=false;
+try{firstVisit=linkBoard===null&&!recovered&&localStorage.getItem(FQ_STORAGE_KEY)===null;}catch(_){firstVisit=false;}
+document.body.classList.toggle("first",firstVisit);
 initYears(); initLessons(); bindTypes();
 setPill("modes",S.mode);setPill("know",S.know);setPill("cls",S.cls);
 document.querySelectorAll("#types [data-v]").forEach(b=>b.setAttribute("aria-pressed",S.types.includes(b.dataset.v)));
 $("#wrongs").checked=S.errors;
 bindPills("modes","mode",syncMode);
-$("#purpose-settings").open=S.mode!=="quiz";
 $("#source-search").addEventListener("input",filterSources);
 $("#include-related").addEventListener("change",e=>{S.related=e.target.checked;regen();});
-$("#quiz-timed").addEventListener("change",e=>{S.timed=e.target.checked;saveDraft();});
-$("#quiz-count").addEventListener("change",e=>{
+$("#quiz-timed").addEventListener("change",e=>{S.timed=e.target.checked;syncOptions();saveDraft();});
+document.querySelectorAll("#quiz-count [data-v]").forEach(b=>b.addEventListener("click",()=>{
+ if(S.count===Number(b.dataset.v))return;
  const previous=new Map(sugg.map(q=>[q.id,q.on]));
- S.count=Number(e.target.value);sugg=generate();
+ S.count=Number(b.dataset.v);sugg=generate();
  sugg.forEach(q=>{if(previous.has(q.id))q.on=previous.get(q.id);});
  customised=true;render();
-});
+}));
+// Purpose shortcuts in view; the full choice of four is in Options.
+const ALLP=["R","P","C","A"];
+document.querySelectorAll("#quickpurpose [data-v]").forEach(b=>b.addEventListener("click",()=>{S.types=b.dataset.v==="all"?ALLP.slice():["R"];regen();}));
+$("#reset-options").addEventListener("click",()=>{S.types=ALLP.slice();S.know="mixed";S.cls="expected";S.timed=false;setPill("know","mixed");setPill("cls","expected");regen();});
 bindPills("know","know",regen); bindPills("cls","cls",regen);
-$("#useext").addEventListener("click",()=>{S.ext=!S.ext;render();});
 $("#wrongs").addEventListener("change",e=>{S.errors=e.target.checked;saveDraft();});
 $("#newset").addEventListener("click",generateDifferent);
 $("#copyq").addEventListener("click",()=>copy(qText(),"Questions"));
@@ -3314,11 +3884,73 @@ for(const menu of actionMenus)menu.addEventListener("keydown",event=>{
  menu.open=false;menu.querySelector("summary").focus();
 });
 $("#start").addEventListener("click",start);
+$("#teacherview").addEventListener("click",teacherView);$("#teacherview-menu").addEventListener("click",()=>{$("#print-menu").open=false;teacherView();});
+$("#copylink").addEventListener("click",()=>copy(settingsLink(false),"Link"));
+$("#copyboardlink").addEventListener("click",()=>copy(settingsLink(true),"Board link"));
 $("#close").addEventListener("click",closeStage);
 $("#copyclose").addEventListener("click",()=>$("#copydlg").close());
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#stage").classList.contains("open"))closeStage();});
+document.addEventListener("keydown",e=>{
+ if(MIRROR){if(["PageDown","ArrowRight"," ","Enter"].includes(e.key)&&!e.repeat){e.preventDefault();boardChannel?.postMessage({type:"forward"});}return;}
+ if(!$("#stage").classList.contains("open"))return;
+ if(e.key==="Escape"){closeStage();return;}
+ // A presenter clicker sends Page Down; the arrow key and (away from a button) Space or Enter do the same: one step on.
+ const onControl=e.target.closest&&e.target.closest("button,input,select,textarea,a,summary");
+ const forward=e.key==="PageDown"||e.key==="ArrowRight"||((e.key===" "||e.key==="Enter")&&!onControl);
+ if(!forward||e.repeat||e.altKey||e.ctrlKey||e.metaKey||$("#count").classList.contains("open"))return;
+ e.preventDefault(); stepForward();
+});
+function stepForward(){const go=$("#ctrl .btn.solid")||$("#ctrl .rb.sec"); if(go&&!$("#count").classList.contains("open"))go.click();}
+$("#fullscreen").hidden=!document.documentElement.requestFullscreen;
+$("#fullscreen").addEventListener("click",()=>{if(document.fullscreenElement)document.exitFullscreen();else $("#stage").requestFullscreen?.().catch(()=>{});});
+document.addEventListener("fullscreenchange",()=>{$("#fullscreen").textContent=document.fullscreenElement?"Exit full screen":"Full screen";});
+// ---------- board on a second screen ----------
+// With an extended display the board opens in its own window for the projector. This window keeps the
+// controls and adds the teacher's notes. The two windows talk inside the browser; nothing leaves the computer.
+const boardChannel=("BroadcastChannel" in window)?new BroadcastChannel("narajos-retrieval-board"):null;
+let hasMirror=false, framePending=false;
+function notesHTML(){
+  if(!$("#stage").classList.contains("open")||!R.list.length||$("#where").textContent.startsWith("Teacher view")) return "";
+  const one=q=>{const c=reteachFor(q)||{};const watch=q.w||c.slip;
+    return `<div class="tv-a">${esc(ansText(q))}${q.acc?` <span class="acc">(accept ${esc(q.acc)})</span>`:""}</div>`+
+     (q.gen?(q.steps&&q.steps.length?`<div class="tv-n"><b>Working:</b> ${q.steps.map(esc).join(" → ")}</div>`:""):(watch?`<div class="tv-n"><b>Watch for:</b> ${esc(watch)}</div>`:"")+(c.say?`<div class="tv-n"><b>Say:</b> ${esc(c.say)}</div>`:""));};
+  if(S.mode==="donow"&&R.phase==="answer") return `<ol class="tv">${R.list.map(q=>`<li>${one(q)}</li>`).join("")}</ol>`;
+  const q=R.list[R.i]; return q?one(q):"";
+}
+function sendFrame(){
+  framePending=false;
+  if(!boardChannel||MIRROR||!hasMirror) return;
+  const body=$("#sbody").cloneNode(true); body.querySelectorAll(".tnote").forEach(n=>n.remove());
+  boardChannel.postMessage({type:"frame",open:$("#stage").classList.contains("open")&&!$("#where").textContent.startsWith("Teacher view"),where:$("#where").textContent,clock:$("#clock").textContent,
+    bar:$("#tbar i").style.width,low:$("#tbar").classList.contains("low"),body:body.innerHTML,count:$("#count").textContent,counting:$("#count").classList.contains("open")});
+  const n=notesHTML(); $("#notes").hidden=!n; $("#notes").innerHTML=n?`<div class="tag">Your notes · not on the board</div>`+n:"";
+}
+function queueFrame(){ if(!framePending){framePending=true;requestAnimationFrame(sendFrame);} }
+if(boardChannel&&!MIRROR){
+  boardChannel.addEventListener("message",e=>{const m=e.data||{};
+    if(m.type==="hello"){hasMirror=true;document.body.classList.add("has-mirror");queueFrame();toast("Board window connected");}
+    else if(m.type==="bye"){hasMirror=false;document.body.classList.remove("has-mirror");$("#notes").hidden=true;}
+    else if(m.type==="forward"){stepForward();}});
+  const watch=new MutationObserver(queueFrame);
+  for(const id of ["#sbody","#where","#clock","#tbar","#count","#stage"]) watch.observe($(id),{subtree:id!=="#stage",childList:id!=="#stage",characterData:true,attributes:true});
+  $("#openboard").addEventListener("click",()=>{$("#print-menu").open=false;
+    const w=window.open(location.pathname+"?mirror=1","narajos-board","popup,width=1100,height=700");
+    if(!w)toast("Allow pop-ups for this site to open the board window.");});
+}else if($("#openboard")) $("#openboard").hidden=true;
+if(MIRROR){
+  document.body.classList.add("mirror");
+  const waiting=`<div class="bigq">Board window</div><div class="tag">Drag this window to the projector screen and press Full screen. Questions appear here when you press Start on your own screen.</div>`;
+  const show=m=>{ $("#stage").classList.add("open");
+    $("#where").textContent=m&&m.open?m.where:"Retrieval Questions"; $("#clock").textContent=m&&m.open?m.clock:"";
+    $("#tbar i").style.width=m&&m.open?m.bar:"0%"; $("#tbar").classList.toggle("low",!!(m&&m.open&&m.low));
+    $("#sbody").innerHTML=m&&m.open?m.body:waiting; $("#count").textContent=m?m.count:""; $("#count").classList.toggle("open",!!(m&&m.open&&m.counting)); };
+  show(null);
+  boardChannel?.addEventListener("message",e=>{if(e.data&&e.data.type==="frame")show(e.data);});
+  boardChannel?.postMessage({type:"hello"});
+  addEventListener("pagehide",()=>boardChannel?.postMessage({type:"bye"}));
+}
 // Recover the last locally saved question set, or offer a new one.
-if(!recovered)sugg=generate(); render();
+if(!recovered)sugg=generate(); if(linkedQuestions.length)useLinkedQuestions(); render();
+if(linkBoard&&chosen().length) start();
 </script>
 <script src="/teacher/saved-sets.js"></script>
 </body>

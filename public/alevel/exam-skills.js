@@ -693,6 +693,14 @@
       if (checks) art.replaceChildren(...(relevantVisual ? [relevantVisual] : stepGraph ? [stepGraph] : []));
       else art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
       art.hidden = checks ? !(relevantVisual || stepGraph) : false;
+      // A step-by-step lesson can show one photograph with the step it helps to explain.
+      const stepPhoto = checks && family.stepPhotos?.[index];
+      if (stepPhoto && window.ALevelLessonPhotos) {
+        const photo = node("div", null, "al-guided-visual");
+        photo.innerHTML = window.ALevelLessonPhotos.figure(stepPhoto);
+        art.append(photo);
+        art.hidden = false;
+      }
       if (checks) {
         // Next step stays available (nothing is blocked), but Check is the main
         // action until the question is answered or its answer is shown.
@@ -2673,7 +2681,7 @@
     "a8-transfac": "interpret",
     "p3e-usedata": "evidence",
     "p3s-methods": "practical",
-    "p3w-eplan": "extended",
+    "p3w-planning": "extended",
   };
 
   function addQuestionSupport() {

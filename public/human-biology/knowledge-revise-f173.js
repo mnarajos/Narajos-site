@@ -10,8 +10,9 @@
   "use strict";
   const K = window.KeystoneHumanKnowledge;
   if (!K) return;
+  // General skills from topic areas 4 and 5 (terms, data types, errors) sit with area 1. Writing the assessed investigation and report stays excluded.
   const base = (id, section, level, support, source, cras) => ({
-    id: "f173-r-" + id, unit: "f173", area: Number(section[0]), section, level, support, source, cras,
+    id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -332,4 +333,80 @@
     "A colorimeter shows 80 %T. What percentage of the light does not pass through?",
     [["20%, absorbed or scattered", ""], ["80%, absorbed by the sample", "80% is the light that passes through."], ["100%, as nothing is seen", "Most of the light passes."], ["8%, a tenth of the reading", "Subtract the reading from 100%."]],
     "100% minus 80% is 20%.", "What is left after the transmitted light?");
+
+  // ---- Specification coverage questions, added 22 Dec
+  S("a2-iron-test", "2.3", "core", "produce", "f173/2.3.haematology#counts", "C:M R:M A:M S:M",
+    "A patient has anaemia. Why is the iron level in the blood measured?",
+    [["To see if lack of iron is the cause", ""], ["To find the patient's ABO blood group", "Blood typing finds the blood group."], ["To count the white blood cells", "A blood count does that."], ["To check for a bacterial infection", "Iron level does not show infection."]],
+    "Anaemia has several causes. A low iron level points to iron deficiency.", "What might the anaemia be caused by?");
+  S("a2-blood-group-o", "2.3", "core", "produce", "f173/2.3.haematology#typing", "C:M R:M A:M S:M",
+    "A blood sample does not clump with anti-A or with anti-B. What is the blood group?",
+    [["Group O", ""], ["Group A", "Group A cells clump with anti-A."], ["Group B", "Group B cells clump with anti-B."], ["Group AB", "Group AB cells clump with both."]],
+    "No clumping means that neither antigen A nor antigen B is present.", "Which group has neither antigen?");
+  S("a2-lawn-plate", "2.4", "core", "produce", "f173/2.4.microbiology#plates", "C:M R:M A:M S:M",
+    "Which plate is most suitable for testing antibiotic discs?",
+    [["A lawn plate, with even growth", ""], ["A streak plate, with single colonies", "Single colonies do not show clear zones around discs."], ["An uninoculated sterile plate", "There would be no bacteria to test."], ["A plate left open to the air", "That would be contaminated."]],
+    "Even growth over the surface lets clear zones around the discs be compared.", "Which plate has bacteria all over the surface?");
+  S("a2-qual-quant", "2.5", "core", "produce", "f173/2.5.immunoassays#results", "C:M R:M A:M S:M",
+    "Which statement describes a qualitative result?",
+    [["It shows whether a substance is present", ""], ["It gives a concentration with a unit", "That is a quantitative result."], ["It is always more accurate", "Qualitative results are not always more accurate."], ["It needs no control to be valid", "Controls are still needed."]],
+    "Qualitative results say present or absent. Quantitative results say how much.", "Which kind of result has no number?");
+  S("a2-assay-false-negative", "2.5", "core", "produce", "f173/2.5.immunoassays#results", "C:M R:M A:M S:M",
+    "Why can a pregnancy test taken very early give a false negative?",
+    [["The hCG concentration is still too low", ""], ["The antibodies bind every hormone", "The antibodies are specific to hCG."], ["The control line always fails early", "The control line does not depend on the stage of pregnancy."], ["Urine contains no hormones at all", "Urine does contain hormones."]],
+    "Every test has a lowest concentration that it can detect.", "How much hCG is there very early on?");
+  S("a3-strip-limit-other", "3.1", "core", "produce", "f173/3.1.strips#other", "C:M R:M A:M S:M",
+    "A urine strip is positive for leukocytes. What is the most reasonable conclusion?",
+    [["Infection is possible; confirm it", ""], ["A urinary infection is now certain", "A strip is a screening test, not a diagnosis."], ["The person certainly has diabetes mellitus", "Glucose, not leukocytes, is linked to diabetes."], ["The strip must be out of date", "Nothing suggests that the strip is faulty."]],
+    "A strip result is a screen. A laboratory test confirms it.", "Is a strip a screening test or a diagnosis?");
+  S("a3-gc-suitable", "3.3.2", "core", "produce", "f173/3.3.2.gcms#separate", "C:M R:M A:M S:M",
+    "Which sample is most suitable for gas chromatography?",
+    [["Alcohol in blood, which forms a gas", ""], ["A large protein that is damaged by heating", "GC needs the sample to become a gas without breaking down."], ["Whole red blood cells", "Cells cannot be turned into a gas."], ["A solid piece of bone", "Bone cannot be turned into a gas for GC."]],
+    "GC suits small molecules that turn into a gas without breaking down.", "What must happen to a sample in GC?");
+  S("a3-lcms-order", "3.3.2", "core", "produce", "f173/3.3.2.gcms#identify", "C:M R:M A:M S:M",
+    "In LC-MS, what happens first?",
+    [["Chromatography separates the mixture", ""], ["The mass spectrometer sorts ions", "That happens after separation."], ["A stain is added to the column", "No stain is used."], ["The sample is spun in a centrifuge", "Centrifugation is a different technique."]],
+    "The mixture is separated first, then each substance is identified by mass.", "Which part comes first in the name?");
+
+  // ---- General investigation skills (4.2, 4.3, 5.1), with examples unrelated to the assessed task; added 22 Dec
+  S("a1-null-hypothesis", "4.2.1", "core", "produce", "f173/4.2.skills#hypothesis", "C:M R:M A:M S:M",
+    "A student predicts that caffeine raises heart rate. What is the null hypothesis?",
+    [["Caffeine makes no difference to heart rate", ""], ["Caffeine raises the heart rate", "That is the hypothesis itself."], ["Caffeine might affect the body", "That is too vague to test."], ["Heart rate is measured in beats", "That is not a prediction."]],
+    "A null hypothesis states that there is no difference or no effect.", "Which statement predicts no effect?");
+  S("a1-support-not-proof", "4.2.1", "core", "produce", "f173/4.2.skills#hypothesis", "C:M R:M A:M S:M",
+    "A result agrees with a student's hypothesis. Which wording is best?",
+    [["The result supports the hypothesis", ""], ["The result proves the hypothesis", "One investigation has limits, so it cannot prove it."], ["The result rejects the hypothesis", "The result agrees with the hypothesis."], ["The result replaces the hypothesis", "The hypothesis is what the result is judged against."]],
+    "Evidence supports a hypothesis. More evidence increases confidence.", "Can one test prove something?");
+  S("a1-contamination-false", "4.2.3", "core", "produce", "f173/4.2.skills#method", "C:M R:M A:M S:M",
+    "A pipette used for a glucose solution is reused for a water sample. What could this cause?",
+    [["A false positive result for glucose", ""], ["A false negative result for glucose", "Carried-over glucose makes a positive more likely."], ["A more accurate result for glucose", "Contamination makes the result less accurate."], ["No effect on the result at all", "Carried-over glucose would be detected."]],
+    "Glucose carried over on the pipette would be detected in the water sample.", "What is left on the pipette?");
+  S("a1-hazard-risk", "4.2.4", "core", "produce", "f173/4.2.skills#method", "C:M R:M A:M S:M",
+    "Which statement names a hazard?",
+    [["Hydrochloric acid is an irritant", ""], ["Acid may splash on the skin", "That describes a risk."], ["Wear gloves and eye protection", "That is a control measure."], ["Rinse the skin with water", "That is an emergency measure."]],
+    "A hazard is the thing that could cause harm.", "Which statement names the harmful thing?");
+  S("a1-hazard-symbol", "4.2.4", "core", "produce", "f173/4.2.skills#method", "C:M R:M A:M S:M",
+    "A bottle carries a hazard symbol showing a flame. What does it mean?",
+    [["The contents are flammable", ""], ["The contents are corrosive", "Corrosive is shown by liquid damaging a hand and a surface."], ["The contents are a biohazard", "A biohazard has its own symbol."], ["The contents must be heated", "A symbol is a warning, not an instruction."]],
+    "A flame symbol warns that the substance catches fire easily.", "What does a flame suggest?");
+  S("a1-data-continuous", "4.3", "core", "produce", "f173/4.3.recording#types", "C:M R:M A:M S:M",
+    "Which is an example of continuous data?",
+    [["The absorbance of a solution", ""], ["The number of colonies", "A count is discrete."], ["The colour of a precipitate", "Colour is qualitative."], ["The blood group of a sample", "Blood group is a category."]],
+    "Continuous data can take any value in a range.", "Which is measured on a scale?");
+  S("a1-table-precision", "4.3", "core", "produce", "f173/4.3.recording#tables", "C:M R:M A:M S:M",
+    "A burette is read to the nearest 0.05 cm\u00b3. Which set of readings is recorded correctly?",
+    [["12.40, 12.55 and 12.50", ""], ["12.4, 12.55 and 12.5", "The number of decimal places should be the same."], ["12, 13 and 13", "This loses the precision of the burette."], ["12.400, 12.550 and 12.500", "This claims more precision than the burette has."]],
+    "Record every reading to the same number of decimal places, matching the instrument.", "How many decimal places does the burette give?");
+  S("a1-graph-choice", "5.1.1", "core", "produce", "f173/5.1.errors#errors", "C:M R:M A:M S:M",
+    "Absorbance was measured for five known concentrations. Which graph is most suitable?",
+    [["A line graph with a line of best fit", ""], ["A pie chart of the five readings", "A pie chart shows parts of a whole."], ["A bar chart of categories", "Both variables here are continuous."], ["A tally chart of the readings", "A tally chart counts items."]],
+    "Two continuous variables are shown on a line graph.", "Are both variables continuous?");
+  S("a1-anomaly-treat", "5.1.2", "core", "produce", "f173/5.1.errors#errors", "C:M R:M A:M S:M",
+    "Repeat readings are 0.41, 0.42, 0.40 and 0.67. How should the mean be found?",
+    [["Leave out 0.67 and average the rest", ""], ["Average all four readings", "0.67 does not fit and would distort the mean."], ["Use 0.67, as it is the largest", "The largest reading is not the best one."], ["Change 0.67 to 0.41 first", "Readings are never changed."]],
+    "0.67 is anomalous. It stays in the table but is left out of the mean.", "Which reading does not fit the others?");
+  S("a1-valid-repeatable", "5.3", "core", "produce", "f173/5.1.errors#terms", "C:M R:M A:M S:M",
+    "Three repeats give almost the same value, but the balance was not zeroed. How are the results described?",
+    [["Repeatable, but not accurate", ""], ["Accurate, but not repeatable", "The repeats agree, so they are repeatable."], ["Both repeatable and accurate", "The balance error shifts every reading."], ["Neither repeatable nor accurate", "The repeats agree closely."]],
+    "Close repeats are repeatable. A systematic error still makes them inaccurate.", "Do the repeats agree? Is the balance right?");
 })();

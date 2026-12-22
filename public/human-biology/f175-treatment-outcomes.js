@@ -7,9 +7,9 @@
     goal: "Choose a denominator for a specific question and explain why a group rate cannot predict one person’s outcome.",
     practice: "a4", revision: 1,
     takeHome: [
-      "Name the outcome, the starting group and the follow-up period before comparing percentages.",
-      "A rate per transfer leaves out cycles that did not reach transfer. A rate per cycle started includes them.",
-      "Eligibility concerns access to treatment. Outcomes in a previous group cannot decide what will happen in an individual case."
+      "Before comparing success rates, check the outcome counted (such as live births), who was included and the time period.",
+      "A rate per transfer leaves out cycles that did not reach transfer. It can be higher than the rate per cycle started, even when the number of births is the same.",
+      "A success rate describes a group. It cannot predict what will happen for one person, and being eligible for treatment does not mean it will work."
     ],
     explain: [
       "A fertility service can record pregnancies, live births or other outcomes. A pregnancy does not always result in a live birth. Two percentages describing different outcomes can therefore differ even if they use the same denominator.",

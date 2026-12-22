@@ -1,6 +1,11 @@
 // Shared waits for the A-level question tests. They wait for the thing the test
 // means (hint box showing, correct feedback showing) and, if the wait times out,
 // say what the page looked like, so a slow CI run is told apart from a real fault.
+//
+// A check that reads hint wording (not hint timing) should switch the 10 s Hint wait off before
+// the page loads: page.addInitScript(() => window.__hintWaitOff = true), alongside window.name = 'kstest'.
+// Jumping a fake clock past the wait and pressing Hint at once failed now and then on CI runners.
+// Checks of the wait itself (for example check-alevel-mixed-memory-return.mjs) leave the wait on.
 export async function pageState(page) {
   return page.evaluate(() => {
     const q = s => document.querySelector(s);

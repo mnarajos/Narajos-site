@@ -851,17 +851,19 @@ try{
  });
  await fq.goto(base+"/teacher/");
  const setup=fq.getByRole("region",{name:"Set up",exact:true});
+ await setup.getByRole("button",{name:"Year 11",exact:true}).click(); // a first visit asks for the year group
  await setup.getByRole("button",{name:"Do Now",exact:true}).click();
- assert.deepEqual((await setup.locator(".step h2").allTextContents()).map(x=>x.trim()),["1 Year","2 Topic","3 Activity","4 Purpose(s)","Course","Quiz length","Choose topics · 1 selected"]);
+ assert.deepEqual((await setup.locator(".step h2").allTextContents()).map(x=>x.trim()),["Year","Topic"]);
  for(const year of [7,8,9,10,11]){
   const toggle=setup.getByRole("button",{name:"Year "+year,exact:true});
   await toggle.click();
   assert.equal(await toggle.getAttribute("aria-pressed"),"true");
   assert(await fq.locator("#lesson option").count()>0);
  }
- const topic=setup.getByLabel("2 Topic",{exact:true});
+ const topic=setup.getByLabel("Topic",{exact:true});
  assert.equal(await topic.inputValue(),await topic.locator("option").first().getAttribute("value"));
  await topic.selectOption({index:2});
+ await setup.locator("#options summary").click();
  const remember=setup.getByRole("button",{name:"Remember",exact:true});
  const understanding=setup.getByRole("button",{name:"Check understanding",exact:true});
  if(await understanding.getAttribute("aria-pressed")==="true") await understanding.click();
@@ -869,21 +871,20 @@ try{
  assert.equal(await remember.getAttribute("aria-pressed"),"true");
  assert.equal(await understanding.getAttribute("aria-pressed"),"true");
  assert(await understanding.locator("svg").isVisible());
- await setup.getByText("Do Now settings",{exact:true}).click();
  await setup.getByRole("button",{name:"Securing basics",exact:true}).click();
  assert.equal(await setup.getByRole("button",{name:"Securing basics",exact:true}).getAttribute("aria-pressed"),"true");
- const challenge=setup.getByRole("button",{name:"+ 1 Challenge question",exact:true});
- await challenge.click();
- assert.equal(await challenge.getAttribute("aria-pressed"),"true");
- assert(await fq.getByRole("checkbox",{name:"Use challenge question",exact:true}).isChecked());
+ // The challenge question is its own card: ticking it adds it; an MWB quiz has none.
+ const challenge=fq.getByRole("checkbox",{name:"Use challenge question",exact:true});
+ await challenge.check();
+ assert(await challenge.isChecked());
  await setup.getByRole("button",{name:"MWB quiz",exact:true}).click();
- assert(await challenge.isHidden());
+ assert.equal(await challenge.count(),0);
  const startQuiz=fq.getByRole("button",{name:"Start MWB quiz",exact:true});
  await startQuiz.click();
  await fq.locator("#stage.open").getByText(/Write your answer on your whiteboard/).waitFor();
  await fq.keyboard.press("Escape");
  await setup.getByRole("button",{name:"Do Now",exact:true}).click();
- assert.equal(await challenge.getAttribute("aria-pressed"),"true");
+ assert(await challenge.isChecked());
  const startDoNow=fq.getByRole("button",{name:"Start Do Now",exact:true});
  await startDoNow.click();
  await fq.locator("#stage.open").getByRole("button",{name:"Go to answers",exact:true}).click();
@@ -897,7 +898,7 @@ try{
  await fq.reload();
  assert.deepEqual(await snapshot(),customSet);
  fq.once("dialog",dialog=>dialog.dismiss());
- const generate=fq.getByRole("button",{name:"Generate different questions",exact:true});
+ const generate=fq.getByRole("button",{name:"New set",exact:true});
  await generate.click();
  assert.deepEqual(await snapshot(),customSet);
  fq.once("dialog",dialog=>dialog.accept());
@@ -925,8 +926,8 @@ try{
  assert.doesNotMatch(await readClipboard(),/Watch for:/);
  const chosenBefore=await snapshot();
  const commonErrors=async enabled=>{
-  await fq.locator("#mark-options summary").click();
-  await fq.getByLabel("Include common errors",{exact:true}).setChecked(enabled);
+  await fq.locator("#print-menu summary").click();
+  await fq.getByLabel("Mark scheme: add common errors",{exact:true}).setChecked(enabled);
   await fq.keyboard.press("Escape");
  };
  await commonErrors(true);
@@ -974,8 +975,8 @@ try{
   const bar=fq.locator("#sumbar");
   await bar.evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY+200,behavior:"instant"}));
   assert((await bar.boundingBox()).y>=-1,"The question actions should stay visible while scrolling");
-  await fq.locator("#mark-options summary").click();
-  const popoverBox=await fq.locator("#mark-options .action-panel").boundingBox();
+  await fq.locator("#print-menu summary").click();
+  const popoverBox=await fq.locator("#print-menu .action-panel").boundingBox();
   assert(popoverBox.x>=0&&popoverBox.x+popoverBox.width<=width+1,"Mark scheme settings overflow at "+width);
   await fq.keyboard.press("Escape");
  }

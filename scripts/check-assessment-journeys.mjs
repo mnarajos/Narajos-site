@@ -239,7 +239,7 @@ export async function checkAssessmentJourneys(browser,base) {
     await open("/alevel/#lesson-p3w-epara");
     await page.locator("#qf").waitFor();
     let selfReviews=0, reveals=0;
-    for(let i=0;i<60 && await page.locator("#qf,#rtgo").count();i++){
+    for(let i=0;i<200 && await page.locator("#qf,#rtgo").count();i++){
       if(await page.locator("#rtgo").isVisible()){await page.locator("#rtgo").click();continue;}
       if(await page.locator("#fb").isVisible()){await check.click();continue;}
       if(await page.locator("#sa").count()){
@@ -255,7 +255,7 @@ export async function checkAssessmentJourneys(browser,base) {
           const prompt=await page.locator("legend").last().innerText();
           await reload();
           await page.locator("#qf").waitFor();
-          for(let step=0;step<12 && !await page.locator("#sa").count();step++){
+          for(let step=0;step<60 && !await page.locator("#sa").count();step++){
             if(await page.locator("#rtgo").isVisible())await page.locator("#rtgo").click();
             else if(await page.locator("#fb").isVisible())await check.click();
             else await reveal();

@@ -592,23 +592,23 @@ function lineFn(r,type){const S=runStats(r);if(S.length<3)return null;const P=S.
 function zeroOf(r,type){const f=lineFn(r,type);if(!f)return null;const cs=r.rows.map(o=>o.c),x0=Math.min(...cs),x1=Math.max(...cs);let pv=f(x0);if(Math.abs(pv)<1e-9)return x0;
  for(let i=1;i<=800;i++){const x=x0+(x1-x0)*i/800,v=f(x);if(pv*v<=0)return x-(x1-x0)/800*v/(v-pv||1);pv=v;}return null;}
 const curRun=()=>{if(cr&&cr.status==="weighing")return{live:true,s:cr.s,rows:cr.rows.map(row=>({c:row.c,cyl:row.cyl.filter(c=>c.m1shown).map(c=>({m0:c.m0,m1:c.m1,skin:c.skin}))}))};return showRun||cRuns[cRuns.length-1];};
-function pctSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,x0=50,x1=W-16,y0=14,y1=H-46,line=o.line||"none",eb=o.eb||"none";
- const tickSize=o.apply?19:10,titleSize=o.apply?18:11;
+function pctSVG(r,o){o=o||{};const W=o.w||(o.apply?290:360),H=o.h||(o.apply?300:290),x0=o.apply?58:50,x1=W-16,y0=14,y1=H-(o.apply?48:46),line=o.line||"none",eb=o.eb||"none";
+ const tickSize=o.apply?16.8:10,titleSize=o.apply?16.8:11;
  const S=runStats(r),cmax=Math.max(...r.rows.map(p=>p.c)),XM=cmax<=.5?.5:1,XS=XM===.5?.1:.2,XN=XM===.5?.05:.1;
  const vals=S.flatMap(o=>o.P.concat(eb==="sd"&&o.sd?[o.mean-o.sd,o.mean+o.sd]:[]));let lo=Math.min(-2,...vals),hi=Math.max(2,...vals);const span=hi-lo,step=span>30?10:span>12?5:2;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
  const X=c=>x0+(x1-x0)*c/XM,Yp=v=>y1-(y1-y0)*(v-lo)/(hi-lo),cid="cp"+(++calN);let g=`<clipPath id="${cid}"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/></clipPath>`;
  for(let k=0;k<=Math.round(XM/XN);k++){const c=k*XN,mj=Math.abs(c/XS-Math.round(c/XS))<1e-6;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${X(c)}" y1="${y0}" x2="${X(c)}" y2="${y1}"/>`;}
- const mn=step/(step===2?2:5),nl=Math.round((hi-lo)/mn);for(let k=0;k<=nl;k++){const v=lo+k*mn,maj=Math.abs(v/step-Math.round(v/step))<1e-6;g+=`<line class="${maj?"g-maj":"g-min"}" x1="${x0}" y1="${Yp(v)}" x2="${x1}" y2="${Yp(v)}"/>`;if(maj)g+=`<text class="f-sm" style="font-size:${tickSize}px" x="${x0-(o.apply?13:4)}" y="${Yp(v)+3}" text-anchor="end">${v>0?"+":""}${neg(String(Math.round(v)))}</text>`;}
- for(let k=0;k<=Math.round(XM/XS);k++){const c=k*XS;g+=`<text class="f-sm" style="font-size:${tickSize}px" x="${X(c)}" y="${y1+(o.apply?26:13)}" text-anchor="middle">${c.toFixed(1)}</text>`;}
+ const mn=step/(step===2?2:5),nl=Math.round((hi-lo)/mn);for(let k=0;k<=nl;k++){const v=lo+k*mn,maj=Math.abs(v/step-Math.round(v/step))<1e-6;g+=`<line class="${maj?"g-maj":"g-min"}" x1="${x0}" y1="${Yp(v)}" x2="${x1}" y2="${Yp(v)}"/>`;if(maj)g+=`<text class="f-sm" style="font-size:${tickSize}px" x="${x0-(o.apply?7:4)}" y="${Yp(v)+(o.apply?5:3)}" text-anchor="end">${v>0?"+":""}${neg(String(Math.round(v)))}</text>`;}
+ for(let k=0;k<=Math.round(XM/XS);k++){const c=k*XS;g+=`<text class="f-sm" style="font-size:${tickSize}px" x="${X(c)}" y="${y1+(o.apply?19:13)}" text-anchor="middle">${c.toFixed(1)}</text>`;}
  g+=`<line class="f-axis" x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}"/><line class="f-axis" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}"/><line class="f-zero" x1="${x0}" y1="${Yp(0)}" x2="${x1}" y2="${Yp(0)}"/>`;
- g+=`<text class="f-sm" style="font-size:${titleSize}px" x="${(x0+x1)/2}" y="${o.apply?H+12:H-16}" text-anchor="middle">Sucrose concentration / mol dm⁻³</text><text class="f-sm" style="font-size:${titleSize}px" transform="translate(${o.apply?-4:13} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">Change in mass / %</text>`;
+ g+=`<text class="f-sm" style="font-size:${titleSize}px" x="${o.apply?W/2:(x0+x1)/2}" y="${o.apply?H-6:H-16}" text-anchor="middle">Sucrose concentration / mol dm⁻³</text><text class="f-sm" style="font-size:${titleSize}px" transform="translate(${o.apply?17:13} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">Change in mass / %</text>`;
  const f=S.length>=3&&line!=="none"?lineFn(r,line):null;
  if(f){const cs=r.rows.map(p=>p.c),a=Math.min(...cs),b=Math.max(...cs);let d="";for(let i=0;i<=80;i++){const c=a+(b-a)*i/80;d+=(i?" L":"M")+X(c).toFixed(1)+" "+Yp(f(c)).toFixed(1);}g+=`<path class="g-line" clip-path="url(#${cid})" d="${d}"/>`;}
  for(const s of S){const x=X(s.c);if(eb!=="none"&&s.P.length>1){const[a,b]=eb==="sd"?[s.mean-s.sd,s.mean+s.sd]:[s.min,s.max];g+=`<path class="g-eb" d="M${x} ${Yp(a)} V${Yp(b)} M${x-4} ${Yp(a)} H${x+4} M${x-4} ${Yp(b)} H${x+4}"/>`;}
   if(o.reps!==false&&s.P.length>1)s.P.forEach((p,k)=>g+=`<circle class="g-rep" cx="${(x+(k-(s.P.length-1)/2)*3.2).toFixed(1)}" cy="${Yp(p).toFixed(1)}" r="2.3"/>`);
   g+=`<circle class="g-mean" cx="${x}" cy="${Yp(s.mean)}" r="${s.P.length>1?3.6:3}"/>`;}
  if(o.guides&&f){const z=zeroOf(r,line);if(z!=null)g+=`<path class="g-guide" d="M${X(z)} ${Yp(0)} V${y1}"/><circle class="g-umark" cx="${X(z)}" cy="${Yp(0)}" r="3.5"/><text class="f-sm g-gtxt" x="${X(z)+4}" y="${y1-5}">${z.toFixed(2)}</text>`;}
- return`<svg viewBox="${o.apply?"-22 0 386 320":`0 0 ${W} ${H}`}" role="img" aria-label="${esc(o.aria||"Graph of percentage change in mass against sucrose concentration: dots show the mean at each concentration"+(S.some(s=>s.P.length>1)?", small circles each repeat":""))}">${g}</svg>`;}
+ return`<svg${o.apply?' style="max-width:24rem"':""} viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||"Graph of percentage change in mass against sucrose concentration: dots show the mean at each concentration"+(S.some(s=>s.P.length>1)?", small circles each repeat":""))}">${g}</svg>`;}
 function gDraw(){const r=curRun();if(!r||!runStats(r).length){$("#gsvg").innerHTML=`<text class="f-sm" x="180" y="140" text-anchor="middle">Reweigh the cylinders to plot the graph.</text>`;$("#gnote").textContent="";return;}
  const gl=guidesLocked();$("#gsvg").innerHTML=pctSVG(r,{line:gLine,eb:gEB,guides:guides&&!gl}).replace(/^<svg[^>]*>|<\/svg>$/g,"");
  const z=gLine!=="none"?zeroOf(r,gLine):null;
