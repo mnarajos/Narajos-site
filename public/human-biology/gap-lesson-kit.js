@@ -31,4 +31,7 @@
     const changes = { drawn: "Original figure", own: "Resized", image: "Generated image" }[k];
     return { src, width, height, compact: true, alt, caption, source: docs, credit, licence: "Used by the author", licenceUrl: docs, changes };
   };
+  // An openly licensed photograph from Wikimedia Commons: file is the Commons file name, lic is [name, url].
+  window.KeystoneGapCommonsPhoto = (src, width, height, alt, caption, file, credit, lic, changes) =>
+    ({ src, width, height, compact: true, alt, caption, source: "https://commons.wikimedia.org/wiki/File:" + file, credit, licence: lic[0], licenceUrl: lic[1], changes });
 })();
