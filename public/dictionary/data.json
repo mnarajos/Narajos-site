@@ -10600,13 +10600,13 @@
       "id": "SCI-1005",
       "term": "peptide bond",
       "sense": "General",
-      "definition": "The covalent bond linking two amino acid residues in a protein.",
+      "definition": "A bond that forms between two amino acids in a condensation reaction.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "note": "Peptide bonds are covalent.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
       "aliases": [],
       "links": []
     },
@@ -10951,13 +10951,13 @@
       "id": "SCI-1112",
       "term": "phosphodiester bond",
       "sense": "nucleic acids",
-      "definition": "The covalent bond that joins nucleotides in a polynucleotide, linking the phosphate group of one nucleotide to the sugar of the next.",
+      "definition": "A covalent bond that forms between the phosphate group of one nucleotide and the pentose of another in a condensation reaction.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/715e63d87124b700414b56eac30cd85e343fe3f5.pdf",
       "aliases": [],
       "links": []
     },
@@ -11725,13 +11725,13 @@
       "id": "SCI-1008",
       "term": "primary structure",
       "sense": "protein structure",
-      "definition": "The sequence of amino acids in a polypeptide.",
+      "definition": "The sequence of amino acids in a polypeptide joined together by peptide bonds.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/c25479b08798b134ac73f228398b9cde49d50555.pdf",
       "aliases": [],
       "links": []
     },
