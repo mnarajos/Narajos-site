@@ -74,7 +74,7 @@ export const gcseLearnTextC1 = {
  "c1-g0": {
   idea: "The noble gases in Group 0 are unreactive, because their outer shells are full.",
   parts: [
-   ["Unreactive", "The noble gases are helium, neon, argon, krypton, xenon and radon. They have full outer shells of electrons. This is a stable arrangement, so they do not easily gain, lose or share electrons. They do not form molecules, and they exist as single atoms."],
+   ["Unreactive", "The noble gases are helium, neon, argon, krypton, xenon and radon. They have full outer shells of electrons. This is a stable arrangement, so they do not easily gain, lose or share electrons. They do not form molecules, and they exist as single atoms. The photo below shows five of them."],
    ["Trends", "The boiling points of the noble gases increase down the group. This goes with the increase in relative atomic mass."],
    ["Why this matters", "Helium has two outer electrons, which is a full first shell. The other noble gases have eight. This explains why they are used where a gas that does not react is needed."]
   ],

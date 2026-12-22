@@ -168,7 +168,7 @@ export const gcseLearnTextC3 = {
   idea: "Aluminium is extracted from aluminium oxide by electrolysis, because aluminium is more reactive than carbon.",
   parts: [
    ["The process", "Aluminium oxide is ionic, and it has a very high melting point. It is dissolved in molten cryolite, which lowers the temperature that is needed and saves energy. The mixture is melted so that the ions can move, and an electric current is passed through it."],
-   ["At the electrodes", "Positive aluminium ions move to the negative electrode, where aluminium forms. Negative oxide ions move to the positive electrode, where oxygen forms."],
+   ["At the electrodes", "Positive aluminium ions move to the negative electrode, where aluminium forms. Negative oxide ions move to the positive electrode, where oxygen forms. The photo below was taken at a factory that produces aluminium."],
    ["Carbon electrodes", "The electrodes are made of carbon. The oxygen reacts with the carbon of the positive electrodes to form carbon dioxide. So the positive electrodes wear away, and they have to be replaced regularly."]
   ],
   watch: "The role of cryolite is to lower the melting temperature, not to take part in the products.",

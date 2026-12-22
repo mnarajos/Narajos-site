@@ -92,7 +92,7 @@ export const gcseLearnTextC9 = {
   idea: "Potable water is water that is safe to drink. It is not pure water, because it still contains some dissolved substances.",
   parts: [
    ["Potable and pure", "Potable water has low levels of dissolved salts and microbes. It is not chemically pure, because it contains dissolved substances. Pure water contains only water molecules."],
-   ["Making potable water in the UK", "In the UK, rain fills lakes, rivers and underground sources with fresh water. To make it potable, we choose a suitable source of fresh water. Then we pass it through filter beds to remove solid particles. Then we sterilise it to kill microbes, using chlorine, ozone or ultraviolet light."],
+   ["Making potable water in the UK", "In the UK, rain fills lakes, rivers and underground sources with fresh water. To make it potable, we choose a suitable source of fresh water. Then we pass it through filter beds to remove solid particles. The photo below shows filter beds. Then we sterilise it to kill microbes, using chlorine, ozone or ultraviolet light."],
    ["When fresh water is limited", "If there is not enough fresh water, salty water or sea water can be used. Desalination removes the salt. It can be done by distillation, or by reverse osmosis, which uses membranes. Both need large amounts of energy, so they are expensive."],
    ["Testing water", "In the required practical, you test water samples for pH and dissolved solids, and purify water by distillation."]
   ],

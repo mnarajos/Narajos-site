@@ -249,7 +249,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Starting to fall", "At first, the only big force is weight, so the object accelerates downwards at about 10 m/s²."],
    ["Air resistance increases", "As the object speeds up, the air resistance increases. So the resultant force gets smaller, and the acceleration gets smaller."],
-   ["Terminal velocity", "Eventually, the air resistance equals the weight. The resultant force is zero, so the object stops accelerating and falls at a constant speed. This is terminal velocity."],
+   ["Terminal velocity", "Eventually, the air resistance equals the weight. The resultant force is zero, so the object stops accelerating and falls at a constant speed. This is terminal velocity. The photo below shows skydivers falling before their parachutes open."],
    ["Parachutes", "When a parachute opens, the air resistance becomes much bigger than the weight. The skydiver slows down. As the speed falls, so does air resistance, until the forces balance again at a smaller terminal velocity."]
   ],
   watch: "At terminal velocity the object is still falling. It has stopped accelerating, not stopped moving.",
