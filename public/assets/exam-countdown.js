@@ -26,6 +26,8 @@
     [["f170", "F170", "2027-05-17"], ["f171", "F171", "2027-05-27"]],
   ];
 
+  const gcseSubjects = { b: "Bio", c: "Chem", p: "Phys" };
+
   const ukDay = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit",
   });
@@ -49,7 +51,6 @@
     if (!activeDate) return;
     const { date, button, trigger } = activeDate;
     date.hidden = true;
-    date.classList.remove("exam-countdown-date-row");
     trigger.append(date);
     activeDate.pinned = false;
     button.setAttribute("aria-expanded", "false");
@@ -64,20 +65,10 @@
     const { date, button, group } = item;
     date.hidden = false;
     button.setAttribute("aria-expanded", "true");
-    const popup = date.getBoundingClientRect();
-    const coversTimer = Array.from(group.querySelectorAll(".exam-countdown-item")).some(other => {
-      if (other.contains(button)) return false;
-      const bounds = other.getBoundingClientRect();
-      return popup.left < bounds.right && popup.right > bounds.left
-        && popup.top < bounds.bottom && popup.bottom > bounds.top;
-    });
-    if (coversTimer || popup.right > document.documentElement.clientWidth - 8) {
-      date.classList.add("exam-countdown-date-row");
-      group.append(date);
-    }
+    group.querySelector(".exam-countdown-date-slot").append(date);
   }
 
-  function paperMarkup([paper, name, iso], today, showName, course) {
+  function paperMarkup([paper, name, iso], today, { course, paper: singlePaper, subject }) {
     const remaining = (Date.parse(iso) - Date.parse(today)) / 86400000;
     const weeks = Math.floor(remaining / 7);
     const days = remaining % 7;
@@ -85,17 +76,21 @@
     const daysLabel = days === 1 ? "day" : "days";
     const id = "exam-countdown-date-" + ++nextId;
     const unit = (value, label) => '<span class="exam-countdown-unit" aria-hidden="true"><b>'
-      + String(value).padStart(2, "0") + '</b><small>' + label + '</small></span>';
+      + value + '</b><small>' + label + '</small></span>';
     const science = course === "gcse" ? ' data-science="' + paper[0] + '"' : "";
-    return '<div class="exam-countdown-item"' + science + '>'
-      + (showName ? '<span class="exam-countdown-name">' + name + '</span>' : "")
+    const label = course !== "gcse" ? name : subject ? "Paper " + paper[1]
+      : gcseSubjects[paper[0]] + " P" + paper[1];
+    const paperNumber = science ? ' data-paper-number="' + paper[1] + '"' : "";
+    return '<div class="exam-countdown-item"' + science + paperNumber + '>'
+      + (singlePaper ? "" : '<span class="exam-countdown-name">' + label + '</span>')
       + '<span class="exam-countdown-trigger"><button type="button" class="exam-countdown-clock"'
       + ' aria-expanded="false" aria-controls="' + id + '" aria-describedby="' + id + '" aria-label="' + name + ', '
       + weeks + ' ' + weeksLabel + ' and ' + days + ' ' + daysLabel + ' remaining. Show exam date">'
       + unit(weeks, weeksLabel) + unit(days, daysLabel)
       + '<span class="exam-countdown-caption" aria-hidden="true">remaining</span></button>'
-      + '<time hidden class="exam-countdown-date" id="' + id + '" datetime="' + iso + '">'
-      + examDate.format(new Date(iso)) + '</time></span></div>';
+      + '<span hidden class="exam-countdown-date" id="' + id + '"' + science + '>'
+      + '<strong>' + (singlePaper ? "Exam date" : name) + ' · </strong><time datetime="' + iso + '">'
+      + examDate.format(new Date(iso)) + '</time></span></span></div>';
   }
 
   class ExamCountdown extends HTMLElement {
@@ -122,17 +117,16 @@
       const { course, paper, subject } = this.dataset;
       const exams = course === "alevel" ? alevel : course === "gcse" ? gcse
         : humanSeries.find(series => series.some(([, , date]) => date >= today)) ?? [];
-      let next = exams.filter(([id, , date]) => date >= today
+      const next = exams.filter(([id, , date]) => date >= today
         && (!paper || paper === id) && (!subject || id.startsWith(subject)));
-      if (!paper && course === "gcse") {
-        next = ["b", "c", "p"].map(code => next.find(([id]) => id.startsWith(code))).filter(Boolean);
-      }
 
-      this.innerHTML = next.map(exam => paperMarkup(exam, today, !paper, course)).join("");
+      this.innerHTML = '<div class="exam-countdown-items">'
+        + next.map(exam => paperMarkup(exam, today, this.dataset)).join("")
+        + '</div><div class="exam-countdown-date-slot"></div>';
       this.hidden = next.length === 0;
       for (const trigger of this.querySelectorAll(".exam-countdown-trigger")) {
         const button = trigger.querySelector("button");
-        const date = trigger.querySelector("time");
+        const date = trigger.querySelector(".exam-countdown-date");
         const item = { group: this, trigger, button, date, pinned: false };
         trigger.addEventListener("pointerenter", event => {
           if (event.pointerType === "mouse") showDate(item);
@@ -169,7 +163,6 @@
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") closeDate();
   });
-  window.addEventListener("resize", closeDate);
   window.addEventListener("pageshow", refresh);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) refresh();

@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+import { servePublic } from './browser-test-site.mjs';
+
+// GCSE exam traps use the A-level panel (public/assets/exam-traps.js) with their own data, keyed by lesson topic.
+const window = {};
+new Function('window', readFileSync(new URL('../public/assets/gcse-exam-traps-data.js', import.meta.url), 'utf8'))(window);
+const data = window.GcseExamTraps;
+for (const [key, traps] of Object.entries(data)) {
+  assert(traps.length >= 1 && traps.length <= 3, `${key}: one to three traps`);
+  for (const q of traps) {
+    assert.equal(q.opts.length, 4, key); assert.equal(new Set(q.opts).size, 4, key);
+    assert.equal(q.fb[q.a], null, key); assert(q.fb.every((f, i) => i === q.a || f?.length > 15), `${key}: feedback on each wrong option`);
+    for (const field of ['exam', 'ask', 'hint', 'why', 'write', 'from']) assert(q[field]?.length > 10, `${key}: ${field}`);
+    assert.match(q.from, /AQA .*(20\d\d)/, `${key}: names its source`); assert(q.marks >= 1, key);
+  }
+}
+const { server, base } = await servePublic();
+const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? { executablePath: '/usr/bin/chromium' } : {});
+try {
+  for (const width of [320, 1280]) for (const [key, traps] of Object.entries(data)) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.goto(`${base}/science-catch-up/lesson/?topic=${key}&from=gcse`);
+    const box = page.locator('.exam-traps');
+    await box.waitFor({ state: 'visible' });
+    assert(await box.evaluate(el => el.nextElementSibling?.classList.contains('school-completion')), `${key}: just before What next`);
+    for (const [n, q] of traps.entries()) {
+      assert.equal(await box.locator('.et-count').innerText(), `Question ${n + 1} of ${traps.length}`);
+      const wrong = (q.a + 1) % 4;
+      await box.locator(`input[value="${wrong}"]`).check();
+      await box.getByRole('button', { name: 'Check', exact: true }).click();
+      assert((await box.locator('.et-fb').innerText()).includes(q.fb[wrong]), `${key} ${n}: specific feedback`);
+      await box.getByRole('button', { name: 'Hint', exact: true }).click();
+      assert(await box.locator('.et-hint').isVisible());
+      await box.locator(`input[value="${q.a}"]`).check();
+      await box.getByRole('button', { name: 'Check', exact: true }).press('Enter');
+      const done = await box.locator('.et-fb').innerText();
+      assert.match(done, /Correct\./); assert(done.includes(q.write) && done.includes(q.from), `${key} ${n}: wording and source`);
+      for (const size of width === 320 ? ['', '200%'] : ['']) {
+        await page.evaluate(s => { document.documentElement.style.fontSize = s; }, size);
+        assert(await box.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth + 1), `${key} ${n}: fits at ${width}px ${size}`);
+      }
+      await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+      if (n < traps.length - 1) await box.getByRole('button', { name: 'Next question', exact: true }).click();
+    }
+    assert.deepEqual(errors, []); await page.close();
+  }
+  // The panel belongs to the Learn page: not to a question's Reteach window, and not to lessons without traps.
+  const page = await browser.newPage();
+  for (const address of ['?topic=mitosis&from=gcse&route=revise', '?topic=vaccine-memory&from=gcse']) {
+    await page.goto(`${base}/science-catch-up/lesson/${address}`);
+    await page.getByRole('heading', { level: 1 }).waitFor(); await page.waitForTimeout(400);
+    assert.equal(await page.locator('.exam-traps').count(), 0, address);
+  }
+  console.log(`GCSE exam traps: ${Object.values(data).flat().length} questions in ${Object.keys(data).length} lessons checked at phone and desktop widths.`);
+} finally { await browser.close(); server.close(); }
