@@ -6,7 +6,7 @@ export const gcseLearnTextP1 = {
    ["What kinetic energy depends on", "Any moving object has energy in its kinetic energy store. The store gets bigger when the mass is bigger. It gets much bigger when the speed is bigger."],
    ["The equation", "kinetic energy = 0.5 × mass × speed². In symbols, Ek = ½ m v². Kinetic energy is in joules (J), mass is in kilograms (kg) and speed is in metres per second (m/s)."],
    ["Worked example", "A 2 kg ball moves at 3 m/s. Ek = 0.5 × 2 × 3² = 0.5 × 2 × 9 = 9 J."],
-   ["Why speed matters most", "The speed is squared. If the speed doubles, the kinetic energy becomes four times bigger."]
+   ["Why speed matters most", "The speed is squared. If the speed doubles, the kinetic energy becomes four times bigger. The photo below shows a crater made by a meteorite. The meteorite was moving very fast, so it had a very large kinetic energy store."]
   ],
   watch: "Square the speed first, then multiply. Do not multiply the mass by the speed and then square.",
   take: [
@@ -124,7 +124,7 @@ export const gcseLearnTextP1 = {
   idea: "A scalar has only size. A vector has size and direction. A force is a vector, and can be a contact force or a non-contact force.",
   parts: [
    ["Scalars and vectors", "Scalar quantities have only a size, such as speed, distance, mass and energy. Vector quantities have a size and a direction, such as velocity, displacement, force and acceleration. A vector is drawn as an arrow. The length shows the size and the direction of the arrow shows the direction."],
-   ["Contact forces", "Contact forces happen when objects touch. Examples are friction, air resistance, tension and normal contact force."],
+   ["Contact forces", "Contact forces happen when objects touch. Examples are friction, air resistance, tension and normal contact force. The photo below shows a tug of war team."],
    ["Non-contact forces", "Non-contact forces act without touching. Examples are gravity, magnetic force and electrostatic force."],
    ["Interactions", "A force is a push or pull that acts on an object because of an interaction with another object."]
   ],
@@ -231,7 +231,7 @@ export const gcseLearnTextP1 = {
  "p5-accel": {
   idea: "Acceleration is the rate of change of velocity. A negative acceleration is a deceleration.",
   parts: [
-   ["The equation", "acceleration = ⟦change in velocity|time taken⟧. In symbols, a = ⟦Δv|t⟧. Acceleration is in metres per second squared (m/s²)."],
+   ["The equation", "acceleration = ⟦change in velocity|time taken⟧. In symbols, a = ⟦Δv|t⟧. Acceleration is in metres per second squared (m/s²). The photo below shows a rocket sled, which was built to give a person a very large acceleration."],
    ["Worked example", "A car speeds up from 0 to 20 m/s in 5 s. Acceleration = ⟦20|5⟧ = 4 m/s²."],
    ["Constant acceleration", "For an object with constant acceleration, final speed² − initial speed² = 2 × acceleration × distance. In symbols, v² − u² = 2 a s."],
    ["Velocity–time graphs", "On a velocity–time graph, the gradient is the acceleration. A horizontal line means constant velocity. A straight sloping line means constant acceleration."],
