@@ -15,8 +15,11 @@ try {
     await touch.evaluate(() => document.fonts.ready);
     await tch.evaluate(el => el.scrollIntoView({block: "center", behavior: "instant"}));
     await touch.evaluate(() => { window.__ev = []; const t0 = performance.now(); for (const n of ["touchstart", "touchmove", "touchend", "touchcancel", "pointerdown", "pointermove", "pointerup", "pointercancel", "click", "scroll"]) document.addEventListener(n, e => window.__ev.push([Math.round(performance.now() - t0), n, (e.target && e.target.textContent || "").trim().slice(0, 12)]), true); });
-    if (process.env.SETTLE) await touch.waitForTimeout(Number(process.env.SETTLE));
+    const settle = () => touch.evaluate(() => new Promise(done => { let last = "", still = 0; const end = performance.now() + 5000; const tick = () => { const now = [scrollY, document.documentElement.scrollHeight].join(); still = now === last ? still + 1 : 0; last = now; if (still >= 15 || performance.now() > end) done(still); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); }));
+    if (process.env.FIX) { await settle(); await tch.evaluate(el => el.scrollIntoView({block: "center", behavior: "instant"})); await settle(); }
+    const y0 = await touch.evaluate(() => scrollY);
     const t1 = await tch.boundingBox(), t2 = await dst.boundingBox();
+    const hit = await touch.evaluate(([x, y]) => { const el = document.elementFromPoint(x, y); return (el && (el.textContent || "").trim().slice(0, 12)) + "|" + (el && el.className && String(el.className.baseVal ?? el.className).slice(0, 20)) + "|y=" + scrollY; }, [t1.x + t1.width / 2, t1.y + t1.height / 2]);
     const device = await touch.context().newCDPSession(touch);
     const center = rect => ({x: rect.x + rect.width / 2, y: rect.y + rect.height / 2});
     await device.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: [center(t1)]});
@@ -29,7 +32,7 @@ try {
       const then = await touchLabels.locator(".dp-placements").innerText();
       const ok = /A · Cathode/.test(then);
       if (ok) late++; else never++;
-      if (late + never <= 3) console.log("DRAGBAD #" + i + " late=" + ok + " boxes=" + JSON.stringify([t1, t2]) + " after=" + JSON.stringify(await Promise.all([tch.boundingBox(), dst.boundingBox()])) + " ev=" + JSON.stringify(await touch.evaluate(() => window.__ev)));
+      if (late + never <= 3) console.log("DRAGBAD #" + i + " late=" + ok + " y0=" + y0 + " hit=" + hit + " yAfter=" + (await touch.evaluate(() => scrollY)) + " boxes=" + JSON.stringify([t1, t2]) + " after=" + JSON.stringify(await Promise.all([tch.boundingBox(), dst.boundingBox()])) + " ev=" + JSON.stringify((await touch.evaluate(() => window.__ev)).slice(0, 9)));
     }
     await touch.close();
   }
