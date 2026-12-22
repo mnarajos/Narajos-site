@@ -55,14 +55,14 @@
         ["The strip will have used up all the sample.", "The pads do not run out of sample; the colour keeps changing."],
         ["The colours may no longer match the chart.", ""],
         ["The reagents will become harmful to touch.", "Timing affects the colour, not how hazardous the strip is."]
-      ], "Pad colours keep developing, so a reading at the wrong time can match the wrong box on the chart.", ["What do the colours do over time?"], "Revisit the paragraph on how a strip is used.") },
+      , ["The strip will give a result for another person.", "Timing does not change whose sample was tested."]], "Pad colours keep developing, so a reading at the wrong time can match the wrong box on the chart.", ["What do the colours do over time?"], "Revisit the paragraph on how a strip is used.") },
       { type: "input", key: "meaning", heading: "What a result can point to", paragraphs: [l.explain[1],
         "Glucose in urine can point to raised blood glucose, as in diabetes mellitus. Protein can point to kidney damage. Ketones can point to uncontrolled diabetes or fasting. Leukocytes and nitrite can point to a urinary tract infection. Each result needs follow-up, because other causes exist."] },
       { type: "ask", id: "strip-limit", q: kit.choice("strip-limit", "Choose", "Which is a limit of reagent strips compared with a laboratory test?", 0, [
         ["Colour is judged by eye, so results are rough.", ""],
         ["Strips need a hospital laboratory to be read.", "Strips are read at the point of care without a laboratory."],
         ["Strips can only test one sample a week.", "Strips are quick, and the number of tests is not restricted this way."]
-      ], "Comparing colours by eye is subjective and gives a range, not a precise concentration. Sensitivity may also be lower.", ["Who reads the colour, and how?"], "Revisit the paragraph on what a result can point to.") },
+      , ["Strips cannot detect glucose in any urine sample.", "Urine strips do have a pad that detects glucose."]], "Comparing colours by eye is subjective and gives a range, not a precise concentration. Sensitivity may also be lower.", ["Who reads the colour, and how?"], "Revisit the paragraph on what a result can point to.") },
       { type: "input", key: "other", heading: "Strips for hormones and antibodies", paragraphs: [
         "Some strips detect large molecules. A rapid test cassette uses antibodies that bind a target such as a hormone, and a coloured line shows the result. A line at the control mark shows the test worked. A line at the test mark shows the target was detected.",
         "These tests are quick, but a faint line can be hard to judge and a very low amount may be missed."],
@@ -96,12 +96,12 @@
         ["Mg\u00b2\u207a, because magnesium hydroxide is a white solid.", "A magnesium precipitate is white but stays when more sodium hydroxide is added."],
         ["Cu\u00b2\u207a, because copper salts give a precipitate.", "A copper precipitate is pale blue, not white."],
         ["Al\u00b3\u207a, whose precipitate dissolves in excess.", ""]
-      ], "White precipitates that dissolve in excess sodium hydroxide point to aluminium. Calcium and magnesium precipitates stay.", ["Which white precipitate dissolves in excess?"], "Revisit the paragraph on the sodium hydroxide test.") },
+      , ["Fe³⁺, because iron(III) hydroxide is brown.", "A brown precipitate is not white, and it does not dissolve in excess."]], "White precipitates that dissolve in excess sodium hydroxide point to aluminium. Calcium and magnesium precipitates stay.", ["Which white precipitate dissolves in excess?"], "Revisit the paragraph on the sodium hydroxide test.") },
       { type: "ask", id: "iron", q: kit.choice("iron", "Interpret", "A green precipitate forms with sodium hydroxide and turns brown at the surface. Which ion fits?", 0, [
         ["Fe\u00b2\u207a, which is slowly oxidised in air.", ""],
         ["Fe\u00b3\u207a, because it is brown.", "Fe\u00b3\u207a gives a red-brown precipitate straight away, not green first."],
         ["Cu\u00b2\u207a, because its colour changes.", "A copper precipitate is pale blue and does not turn brown."]
-      ], "Green Fe(OH)\u2082 is oxidised by air and turns brown, so the green precipitate means iron(II).", ["What colour is the precipitate before it changes?"], "Revisit the paragraph on the sodium hydroxide test.") },
+      , ["Al³⁺, because its precipitate is white.", "A white precipitate would not be green or turn brown."]], "Green Fe(OH)\u2082 is oxidised by air and turns brown, so the green precipitate means iron(II).", ["What colour is the precipitate before it changes?"], "Revisit the paragraph on the sodium hydroxide test.") },
       { type: "input", key: "gas", heading: "Ammonium, sodium and potassium", paragraphs: [l.explain[1],
         "A flame test uses a clean wire dipped in the sample. Sodium's yellow can hide other colours, so a mixture can be misleading. Calcium burns orange-red and copper blue-green."],
         photos: () => [flames()] },
@@ -109,7 +109,7 @@
         ["Na\u207a, because sodium gives a lilac flame.", "Sodium gives a bright yellow flame."],
         ["K\u207a, because potassium gives a lilac flame.", ""],
         ["Ca\u00b2\u207a, because calcium gives a lilac flame.", "Calcium gives an orange-red flame."]
-      ], "Potassium burns lilac and sodium yellow. Sodium can hide the lilac, so look carefully.", ["Which ion goes with lilac?"], "Revisit the paragraph on flame tests.") },
+      , ["Cu²⁺, because copper gives a lilac flame.", "Copper gives a blue-green flame, not a lilac one."]], "Potassium burns lilac and sodium yellow. Sodium can hide the lilac, so look carefully.", ["Which ion goes with lilac?"], "Revisit the paragraph on flame tests.") },
       { type: "ask", id: "ammonium", heading: "Try it yourself", q: T.written(
         "Describe the test for ammonium ions and what you would see if they are present.",
         ["Warm the sample with sodium hydroxide solution.", "Ammonia gas is given off.", "The gas turns damp red litmus paper blue."],
@@ -137,14 +137,14 @@
         ["Chloride, because its precipitate is white.", "A chloride precipitate is white, not pale yellow."],
         ["Iodide, because its precipitate is pale yellow.", ""],
         ["Sulfate, because it gives a precipitate.", "Sulfate is tested with barium chloride, not silver nitrate."]
-      ], "Silver iodide is pale yellow. Silver chloride is white.", ["Which silver halide is yellow?"], "Revisit the paragraph on halides.") },
+      , ["Carbonate, because it fizzes with the acid.", "Carbonate is removed by the acid and gives no yellow precipitate."]], "Silver iodide is pale yellow. Silver chloride is white.", ["Which silver halide is yellow?"], "Revisit the paragraph on halides.") },
       { type: "input", key: "others", heading: "Carbonate, sulfate and nitrate", paragraphs: [l.explain[1],
         "Barium compounds are toxic, so wash hands after the test. Sulfate and carbonate both give white precipitates with some reagents, which is why the order of reagents and the acid matter."] },
       { type: "ask", id: "carbonate", q: kit.choice("carbonate", "Choose", "Dilute acid added to a sample makes it fizz. The gas turns limewater cloudy. Which ion is present?", 2, [
         ["Sulfate, because barium chloride is needed.", "Sulfate does not fizz; it gives a white precipitate with barium chloride."],
         ["Nitrate, because ammonia would be given off.", "Nitrate gives ammonia with sodium hydroxide and aluminium foil, not fizzing with acid."],
         ["Carbonate, because carbon dioxide is released.", ""]
-      ], "Acid and carbonate release carbon dioxide, which turns limewater cloudy.", ["Which gas turns limewater cloudy?"], "Revisit the paragraph on carbonate.") },
+      , ["Chloride, because silver nitrate is needed.", "Chloride does not give a gas with dilute acid."]], "Acid and carbonate release carbon dioxide, which turns limewater cloudy.", ["Which gas turns limewater cloudy?"], "Revisit the paragraph on carbonate.") },
       { type: "ask", id: "sulfate-order", heading: "Try it yourself", q: T.written(
         "Describe how to test for sulfate ions and say why acid is added before the barium chloride.",
         ["Add dilute hydrochloric acid, then barium chloride solution.", "A white precipitate shows sulfate.", "The acid removes carbonate, which would also form a white precipitate."],
@@ -174,7 +174,7 @@
         ["It sets the reading to zero without the coloured substance.", ""],
         ["It makes the unknown sample more concentrated in the cuvette.", "A blank has none of the coloured substance and does not change the sample."],
         ["It chooses the wavelength of light automatically for you.", "The wavelength is selected separately, based on which light the solution absorbs most."]
-      ], "The blank holds the solvent and every reagent but not the coloured substance, so only the substance's absorbance is measured.", ["What is left out of a blank?"], "Revisit the paragraph on blanks.") },
+      , ["It warms the cuvette to the right temperature first.", "A blank does not heat the cuvette; it sets the zero."]], "The blank holds the solvent and every reagent but not the coloured substance, so only the substance's absorbance is measured.", ["What is left out of a blank?"], "Revisit the paragraph on blanks.") },
       { type: "input", key: "cuvette", heading: "The cuvette, the blank and the reading", paragraphs: ["The sample goes in a cuvette, a small clear container that the light passes through. With a blank in place, the colorimeter is set to zero absorbance. Some colorimeters can also show percentage transmission (%T): the share of the light that passes through."],
         photos: () => [still(295, 1280, 720, "A hand holds an empty clear square-sided cuvette beside a white colorimeter. A black handheld colorimeter lies to the left.", "A cuvette, held beside two kinds of colorimeter."),
           still(296, 1280, 720, "A white colorimeter shows 0.00 Abs on its screen. A black handheld colorimeter lies beside it.", "The screen reads 0.00 Abs: zero absorbance."),
@@ -184,7 +184,7 @@
         ["93% of the light passes through.", ""],
         ["93% of the light is absorbed here.", "%T is transmission, the light that gets through."],
         ["The solution is 93% pigment.", "The reading is about light, not the percentage of pigment."]
-      ], "Transmission is the share of light passing through, so only 7% is absorbed or scattered.", ["What does the T stand for?"], "Revisit percentage transmission.") },
+      , ["93 units of light are made.", "A colorimeter measures light passing through; it does not make light units."]], "Transmission is the share of light passing through, so only 7% is absorbed or scattered.", ["What does the T stand for?"], "Revisit percentage transmission.") },
       { type: "input", key: "wavelength", heading: "Why the colour of light matters", paragraphs: ["The two readings below come from the same handheld colorimeter, first with red light and then with green light, taken to be on the same sample. Less green light gets through, so this sample absorbs green more than red. Choosing the colour that is absorbed most makes small differences in concentration easier to detect. A spectrophotometer lets you choose an exact wavelength, so it can be more sensitive than a simple colorimeter with a few filters or lamps."],
         photos: () => [still(299, 560, 720, "A black handheld colorimeter with red light in its well. The screen shows 97.5 T.", "Red light: 97.5 T."),
           still(300, 560, 720, "A black handheld colorimeter with green light in its well. The screen shows 74.0 T.", "Green light: 74.0 T."),
@@ -193,7 +193,7 @@
         ["Green, as more of it is absorbed.", ""],
         ["Red, as more of it gets through.", "Light that mostly passes through changes little with concentration."],
         ["Either, as both give a number.", "The colour that is absorbed most gives the most useful readings."]
-      ], "Green light is absorbed more, so changes in concentration give bigger changes in the reading.", ["Which light had less getting through?"], "Revisit the colour of light.") },
+      , ["Neither, as white light is best.", "White light includes colours the sample does not absorb, so it is less sensitive."]], "Green light is absorbed more, so changes in concentration give bigger changes in the reading.", ["Which light had less getting through?"], "Revisit the colour of light.") },
       { type: "input", key: "curve", heading: "Standards and the calibration curve", paragraphs: [l.explain[1],
         "Serial dilution means taking a measured volume of a solution, adding a measured volume of water, mixing, and repeating. Pipetting errors build up from one tube to the next. Teaching data below are invented for practice."],
         photos: () => [own(a + "red-tubes-colour-gradient.webp", 960, 720,
@@ -206,7 +206,7 @@
         ["45 mmol/dm\u00b3, the same number as the absorbance.", "The axes use different units, so the numbers are not equal."],
         ["30 mmol/dm\u00b3, halfway between the two points.", "The line keeps rising, so 0.45 is beyond the 0.30 point."],
         ["60 mmol/dm\u00b3, the next step on the line.", ""]
-      ], "Every 0.15 of absorbance adds 20 mmol/dm\u00b3, so 0.45 is 60.", ["How much does concentration rise for each 0.15 of absorbance?"], "Revisit the calibration curve.") },
+      , ["15 mmol/dm³, below the first point given.", "0.45 is above 0.30, so the concentration is above 40."]], "Every 0.15 of absorbance adds 20 mmol/dm\u00b3, so 0.45 is 60.", ["How much does concentration rise for each 0.15 of absorbance?"], "Revisit the calibration curve.") },
       { type: "ask", id: "colorimetry-written", heading: "Try it yourself", q: T.written(
         "A student's unknown sample has an absorbance far above the highest standard. Explain what to do and why.",
         ["Dilute the sample and measure again.", "The reading is beyond the range of the calibration curve, so it cannot be read reliably.", "Multiply the result by the dilution factor."],

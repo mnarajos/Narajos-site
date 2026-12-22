@@ -3,8 +3,9 @@
   const storage = await import('/assets/dictionary-storage.js');
   const $ = id => document.getElementById(id), content = $('content'), notice = $('notice'), course = $('course'), search = $('search');
   const key = 'narajos-dictionary-cards-v1';
-  let entries = [], cards = [], view = 'browse', session = null, loadFailed = false, unreadable = false, page = 0;
-  const pageSize = 50;
+  let entries = [], cards = [], view = 'browse', reviewing = false, loadFailed = false, unreadable = false, page = 0;
+  const pageSize = 50, setSize = 12;
+  const courseKey = 'narajos-dictionary-course-v1', activeKey = 'narajos-dictionary-review-active-v1';
   const warning = message => { $('storage-warning').hidden = false; $('storage-warning').textContent = message; };
   try { cards = storage.read(); } catch (_) { unreadable = true; warning('Saved flashcards could not be read. Changes will remain in this session so the existing data is not overwritten.'); }
   // Once a write fails, keep subsequent changes in memory: silently resuming
@@ -24,26 +25,94 @@
       if (view === 'browse') content.querySelectorAll('[data-card-id]').forEach(action => {
         const saved = Boolean(findCard(action.dataset.cardId, action.dataset.cardCourse));
         const suffix = action.dataset.courseSuffix || '';
-        action.textContent = (saved ? 'Remove flashcard' : 'Add flashcard') + suffix;
+        updateFlashcardButton(action, saved, suffix);
+        updateChooser(action.closest('details'));
       });
-      else if (!session && !content.contains(document.activeElement)) render();
+      else if (!reviewing && !content.contains(document.activeElement)) render();
     } catch (_) { unreadable = true; warning('Saved flashcards could not be read. Changes will remain in this session so the existing data is not overwritten.'); }
   });
   const node = (tag, text) => { const el = document.createElement(tag); if (text != null) el.textContent = text; return el; };
   function button(text, handler) { const el = node('button', text); el.type = 'button'; el.addEventListener('click', handler); return el; }
+  function updateFlashcardButton(action, saved, suffix) {
+    const icon = node('span', saved ? '✓' : '+');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.className = 'flashcard-icon';
+    action.replaceChildren(icon, node('span', suffix ? suffix.slice(3) : saved ? 'Saved' : 'Flashcard'));
+    action.className = 'flashcard-toggle';
+    action.setAttribute('aria-pressed', String(saved));
+    const label = (saved ? 'Saved — remove flashcard' : 'Add flashcard') + suffix;
+    action.setAttribute('aria-label', label);
+    action.title = label;
+  }
   const norm = s => String(s || '').normalize('NFKC').toLocaleLowerCase('en-GB').replace(/[‐‑–—]/g, '-').replace(/’/g, "'").replace(/\s+/g, ' ').trim();
   function label(c) { return [...course.options].find(o => o.value === c)?.textContent || c; }
+  // Students have already chosen their course, so cards carry only a short level label (KS3, GCSE, A-level, AAQ).
+  // The subject is added only when one term is offered for two courses at the same level.
+  const levels = {ks3: 'KS3', gcse: 'GCSE', 'alevel-biology': 'A-level', 'alevel-chemistry': 'A-level', 'alevel-physics': 'A-level', aaq: 'AAQ'};
+  const subjects = {'alevel-biology': 'Biology', 'alevel-chemistry': 'Chemistry', 'alevel-physics': 'Physics'};
+  function level(c, among) {
+    const name = levels[c] || label(c);
+    return among && among.filter(other => (levels[other] || label(other)) === name).length > 1 && subjects[c] ? `${name} ${subjects[c]}` : name;
+  }
+  // "General" says nothing: a meaning label is shown only when it tells two meanings of a term apart.
+  const meaning = e => e && e.sense && norm(e.sense) !== 'general' ? e.sense : '';
   function matches(e) { const q = norm(search.value); return (!q || [e.term, ...(e.aliases || [])].some(s => norm(s).includes(q))) && (course.value === 'all' || e.courses.includes(course.value)); }
+  function spellingSuggestions(query) {
+    if (query.length < 4) return [];
+    function close(word) {
+      if (Math.abs(word.length - query.length) > 1) return false;
+      let i = 0;
+      while (i < word.length && word[i] === query[i]) i++;
+      const a = word.slice(i), b = query.slice(i);
+      if (a.length === b.length) return a.slice(1) === b.slice(1) || (a[0] === b[1] && a[1] === b[0] && a.slice(2) === b.slice(2));
+      return a.slice(1) === b || b.slice(1) === a;
+    }
+    const terms = entries.filter(entry => course.value === 'all' || entry.courses.includes(course.value)).map(entry => entry.term);
+    return [...new Set(terms)].filter(term => close(norm(term))).slice(0, 3);
+  }
   function findCard(id, c) { return cards.find(x => x.id === id && x.course === c); }
   function cardCourse(e) { return course.value !== 'all' ? course.value : e.courses.length === 1 ? e.courses[0] : ''; }
-  async function toggle(e, c, shouldAdd) { if (!c) return; await change(latest => { const index = latest.findIndex(x => x.id === e.id && x.course === c); if (shouldAdd && index < 0) latest.push({id:e.id,course:c}); else if (!shouldAdd && index >= 0) latest.splice(index,1); else return false; }); render(); const action = [...content.querySelectorAll('[data-card-id]')].find(el => el.dataset.cardId === e.id && el.dataset.cardCourse === c); action?.focus(); }
+  async function toggle(e, c, shouldAdd) {
+    if (!c) return;
+    await change(latest => { const index = latest.findIndex(x => x.id === e.id && x.course === c); if (shouldAdd && index < 0) latest.push({id:e.id,course:c}); else if (!shouldAdd && index >= 0) latest.splice(index,1); else return false; });
+    render();
+    const action = [...content.querySelectorAll('[data-card-id]')].find(el => el.dataset.cardId === e.id && el.dataset.cardCourse === c);
+    const chooser = action?.closest('details');
+    if (chooser) chooser.open = true;
+    action?.focus();
+  }
+  // A term used by several courses gets one "Flashcard" control that opens the course choices, so a card
+  // never shows a row of near-identical buttons.
+  function updateChooser(details) {
+    if (!details) return;
+    const saved = details.querySelectorAll('button[aria-pressed="true"]').length, summary = details.querySelector('summary');
+    const icon = node('span', saved ? '✓' : '+'); icon.setAttribute('aria-hidden', 'true'); icon.className = 'flashcard-icon';
+    summary.replaceChildren(icon, node('span', saved ? 'Saved' : 'Flashcard'));
+    summary.classList.toggle('is-saved', saved > 0);
+  }
   function conceal(text, term) { const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return String(text).replace(new RegExp('(?<![\\p{L}\\p{N}])' + escaped + '(?![\\p{L}\\p{N}])', 'giu'), '…'); }
   function entryCard(e) {
-    const a = node('article'), title = node('h2', e.term), meta = node('p', `${e.subject} · ${e.sense}`); meta.className = 'meta'; a.append(title, meta, node('p',e.definition));
+    const a = node('article'), title = node('h2', e.term);
+    a.className = 'dictionary-word-card';
+    a.append(title);
+    if (meaning(e)) { const meta = node('p', meaning(e)); meta.className = 'meta'; a.append(meta); }
+    a.append(node('p',e.definition));
     if (e.note) a.append(node('p',e.note));
     (e.links || []).forEach(link => { if ((course.value === 'all' || !link.course || link.course === course.value) && typeof link.href === 'string' && link.href.startsWith('/') && !link.href.startsWith('//')) { const p = node('p'), l = node('a',link.label); l.href = link.href; p.append(l); a.append(p); } });
     const choices = course.value === 'all' ? e.courses : [course.value];
-    choices.forEach(c => { const action = button((findCard(e.id,c) ? 'Remove flashcard' : 'Add flashcard') + (choices.length > 1 ? ` · ${label(c)}` : ''), () => toggle(e,c, !action.textContent.startsWith('Remove'))); action.dataset.cardId = e.id; action.dataset.cardCourse = c; action.dataset.courseSuffix = choices.length > 1 ? ` · ${label(c)}` : ''; a.append(action); });
+    const chooser = choices.length > 1 ? node('details') : null, holder = chooser ? node('div') : a;
+    // Equal-width level buttons, two to a row.
+    if (chooser) { chooser.className = 'flashcard-chooser'; holder.className = 'flashcard-levels'; chooser.append(node('summary'), holder); a.append(chooser); }
+    choices.forEach(c => {
+      const suffix = choices.length > 1 ? ` · ${level(c, choices)}` : '';
+      const action = button('', () => toggle(e, c, !findCard(e.id, c)));
+      action.dataset.cardId = e.id;
+      action.dataset.cardCourse = c;
+      action.dataset.courseSuffix = suffix;
+      updateFlashcardButton(action, Boolean(findCard(e.id, c)), suffix);
+      holder.append(action);
+    });
+    if (chooser) updateChooser(chooser);
     return a;
   }
   function render() {
@@ -53,8 +122,21 @@
     if (loadFailed) { notice.textContent = 'The dictionary could not be loaded. Please try again later.'; return; }
     if (!entries.length) { notice.textContent = 'Dictionary entries are awaiting departmental review and are not yet available.'; return; }
     if (!course.value) { notice.textContent = 'Choose a course to see relevant terms, or select All sciences.'; return; }
+    document.querySelector('.controls').hidden = false;
+    search.hidden = view !== 'browse'; if (search.labels[0]) search.labels[0].hidden = view !== 'browse';
     if (view === 'browse') {
-      const found = entries.filter(matches), pages = Math.ceil(found.length / pageSize);
+      const query = norm(search.value);
+      if (course.value === 'all' && !query) { notice.textContent = 'Search for a science term, or choose a course to browse.'; return; }
+      const found = entries.filter(matches);
+      if (query) found.sort((x, y) => Number(norm(y.term) === query) - Number(norm(x.term) === query));
+      const pages = Math.ceil(found.length / pageSize);
+      if (!found.length && query) {
+        const suggestions = spellingSuggestions(query);
+        if (suggestions.length) {
+          content.append(node('p', 'Did you mean one of these terms?'));
+          for (const term of suggestions) content.append(button(term, () => { search.value = term; search.focus(); render(); }));
+        }
+      }
       page = Math.max(0, Math.min(page, pages - 1));
       const first = page * pageSize, end = Math.min(first + pageSize, found.length);
       notice.textContent = found.length ? `Showing ${first + 1}–${end} of ${found.length} meanings.` : 'No matching meanings. Try another term or course.';
@@ -91,32 +173,157 @@
       if (pages > 1) content.append(pager());
       return;
     }
-    if (session) { renderSession(); return; }
-    const selected = cards.filter(c => course.value === 'all' || c.course === course.value);
-    const actions = node('div'); actions.className = 'actions';
-    if (selected.some(c => entries.some(e => e.id === c.id && e.courses.includes(c.course)))) {
-      actions.append(button('Review flashcards', () => start(selected, false)), button('Vocabulary test', () => start(selected, true)));
+    renderCollection();
+  }
+
+  // ----- My flashcards: the shared flashcard review (assets/flashcard-runner.js) -----
+  // Saved cards and their review history stay where they have always been (narajos-dictionary-cards-v1), so
+  // nothing a student has saved is moved or lost. The shared review reads and writes that history through this adapter.
+  const R = window.KeystoneReview, plain = R.open('science-dictionary');
+  const reviewId = c => c.id + '@' + c.course;
+  function cardFor(id) { const at = String(id).lastIndexOf('@'); return at < 0 ? null : findCard(id.slice(0, at), id.slice(at + 1)) || null; }
+  const entryFor = c => c ? entries.find(e => e.id === c.id && e.courses.includes(c.course)) : null;
+  const esc = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const engine = {
+    get: id => cardFor(id)?.review || null,
+    due(id, when) { const n = engine.get(id); return !!(n && n.seen && n.due <= (Number.isFinite(when) ? when : Date.now())); },
+    secure(id) { const n = engine.get(id); return !!(n && n.seen && n.stage >= 4); },
+    weak(id) { const n = engine.get(id); return !!(n && n.again > 0 && (n.stage < 3 || n.good / Math.max(1, n.seen) < .8)); },
+    stats(ids, when) {
+      const a = {total: ids.length, seen: 0, due: 0, weak: 0, retained: 0, new: 0};
+      ids.forEach(id => { const n = engine.get(id); if (!n || !n.seen) { a.new++; return; } a.seen++; if (engine.due(id, when)) a.due++; if (engine.weak(id)) a.weak++; if (n.stage >= 3) a.retained++; });
+      return a;
+    },
+    matches: plain.matches,
+    mark(id, gotIt, when, evidence) {
+      const c = cardFor(id), before = c?.review || null, next = R.nextRecord(before, gotIt, when, evidence);
+      if (!c) { warning('This flashcard was removed in another tab, so this review was not saved.'); return next; }
+      const cardId = c.id, cardCourse = c.course;
+      c.review = next; // shown at once; the saved copy below is worked out from the latest stored history
+      change(latest => {
+        const current = latest.find(x => x.id === cardId && x.course === cardCourse);
+        if (!current) return false;
+        // Another tab may have reviewed this card since this tab read it: advance from what is stored now.
+        current.review = R.nextRecord(current === c ? before : current.review, gotIt, when, evidence);
+      }).then(saved => { if (!saved) warning('This flashcard was removed in another tab, so this review was not saved.'); });
+      return next;
     }
-    content.append(actions);
-    if (!selected.length) content.append(node('p','No saved flashcards for this course yet.'));
-    selected.forEach(c => { const e = entries.find(x => x.id === c.id && x.courses.includes(c.course)); const a=node('article'); a.append(node('h2',e ? e.term : 'Unavailable flashcard'), node('p', e ? `${label(c.course)} · ${e.subject} · ${e.sense}` : `The saved meaning ${c.id} is no longer available. ${label(c.course)}.`), node('p', c.review?.lastGood === false ? 'Practise again' : c.review?.due && c.review.due <= Date.now() ? 'Ready to review' : c.review?.due ? 'Reviewed' : 'Not reviewed yet'), button('Remove', async () => {await change(latest => { const i=latest.findIndex(x=>x.id===c.id && x.course===c.course); if(i<0)return false; latest.splice(i,1); });render();$('collection').focus();})); content.append(a); });
+  };
+  const matcher = window.KeystoneFlashMatch.create({otherTermRejects: false, terms: () => entries.flatMap(e => [e.term, ...(e.aliases || [])])});
+  const runner = window.KeystoneFlashRunner.create({
+    engine, storageKey: activeKey, modeKey: 'narajos-dictionary-review-mode-v1',
+    render: html => { content.innerHTML = html; }, esc, fmt: esc,
+    lookup(id) { const e = entryFor(cardFor(id)); return e ? {id, deck: 'dict', front: conceal(e.definition, e.term), back: e.term, aliases: e.aliases || [], note: ''} : null; },
+    // A long term cannot be typed word for word, so those cards use Flip it even in Type it mode.
+    typeable: base => String(base.back).trim().split(/\s+/).length <= 5,
+    leaveHref: '#saved', leaveLabel: '✕ Leave flashcards',
+    context(base) { const c = cardFor(base.id), e = entryFor(c); return e ? [course.value === 'all' ? level(c.course) : '', conceal(meaning(e), e.term)].filter(Boolean).join(' · ') : ''; },
+    fmatch: matcher.match, fnote: matcher.note, freject: matcher.reject, fhintAuto: matcher.hintAuto,
+    reportsUrl: () => '/api/answer-reports',
+    reportRef: base => ({deck: 'dict', id: 'dict:' + String(base.id).split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16)}),
+    quips: ['Word power! 📖', 'Another set secured! 🌟', 'Recall power activated! ⚡', 'That is learning sticking! 🧠'],
+    finishLinks(ctx) {
+      const fresh = pool().filter(c => !c.review?.seen).length;
+      return {back: '#saved', more: ctx.good && fresh ? {href: '#review-new', label: 'Learn ' + Math.min(setSize, fresh) + ' new cards'} : null};
+    }
+  });
+  function pool() { return cards.filter(c => (course.value === 'all' || c.course === course.value) && entryFor(c)); }
+  function shuffled(list) { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  // A set left part-way through, if its cards are still saved.
+  function pausedSet() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(activeKey) || 'null');
+      if (!saved || saved.over || !Array.isArray(saved.queue) || !Array.isArray(saved.original)) return null;
+      saved.queue = saved.queue.filter(id => entryFor(cardFor(id)));
+      return saved.queue.length ? saved : null;
+    } catch (_) { return null; }
   }
-  function start(selected, reverse) { session={queue:selected.filter(c=>entries.some(e=>e.id===c.id && e.courses.includes(c.course))).slice(),reverse,revealed:false}; render(); content.querySelector('button')?.focus(); }
-  function renderSession() {
-    if (!session.queue.length) { content.append(node('h2','Review complete'),button('Return to flashcards',()=>{session=null;render();})); return; }
-    const c=session.queue[0], e=entries.find(x=>x.id===c.id), a=node('article');
-    a.append(node('h2', session.reverse ? 'Recall the term' : e.term), node('p',`${label(c.course)} · ${e.subject} · ${session.reverse ? conceal(e.sense,e.term) : e.sense}`), node('p', session.reverse ? conceal(e.definition,e.term) : 'Recall the definition before revealing it.'));
-    if (session.revealed) {
-      a.append(node('p',session.reverse ? `Answer: ${e.term}${e.aliases && e.aliases.length ? ' (also: '+e.aliases.join(', ')+')' : ''}` : e.definition));
-      a.append(node('p','Compare your answer, then choose how it went.'));
-      a.append(button('Got it',()=>grade(true)),button('Practise again',()=>grade(false)));
-    } else a.append(button('Reveal answer',()=>{session.revealed=true;render();content.querySelector('button')?.focus();}));
-    content.append(a,button('End review',()=>{session=null;render();}));
+  function choose(kind) {
+    const all = pool(), id = reviewId;
+    if (kind === 'due') return all.filter(c => engine.due(id(c)) && !engine.secure(id(c))).sort((x, y) => x.review.due - y.review.due);
+    if (kind === 'new') return all.filter(c => !c.review?.seen);
+    if (kind === 'secure') return all.filter(c => engine.secure(id(c)) && engine.due(id(c)));
+    return shuffled(all);
   }
-  async function grade(good) { if (!session || session.saving) return; const active=session; active.saving=true; const c=active.queue.shift(); const updated=await change(latest => { const current=latest.find(x=>x.id===c.id && x.course===c.course); if (!current) return false; current.review=window.KeystoneReview.nextRecord(current.review,good,undefined,good ? 'self-rated' : 'again'); }); if (updated && !good) active.queue.push(c); if (!updated) warning('This flashcard was removed in another tab, so this review was not saved.'); active.saving=false; active.revealed=false; if (session===active) {render();content.querySelector('button')?.focus();} }
-  $('browse').onclick=()=>{view='browse';session=null;render();}; $('collection').onclick=()=>{view='collection';session=null;render();};
-  course.onchange=()=>{session=null;page=0;render();}; search.oninput=()=>{page=0;if(view==='browse')render();};
-  const requested = new URLSearchParams(location.search).get('course'); if ([...course.options].some(o=>o.value===requested)) course.value=requested;
-  fetch('/dictionary/data.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.version!==1 || !Array.isArray(data.entries))throw Error();entries=data.entries;render();}).catch(()=>{loadFailed=true;render();});
+  function showReview(active) {
+    reviewing = true; view = 'collection';
+    $('browse').setAttribute('aria-pressed', 'false'); $('collection').setAttribute('aria-pressed', 'true');
+    document.querySelector('.controls').hidden = true; notice.textContent = '';
+    // A review set gets the whole screen: the page heading, introduction and view buttons step aside.
+    $('main').classList.add('is-reviewing');
+    runner.adopt(active);
+    window.scrollTo(0, 0);
+  }
+  function startReview(kind) {
+    const paused = kind === 'resume' ? pausedSet() : null;
+    if (paused) return showReview(paused);
+    const picked = choose(kind === 'resume' ? 'due' : kind).slice(0, setSize).map(reviewId);
+    if (!picked.length) return go('saved');
+    const active = {route: 'dict-' + kind, original: picked.slice(), queue: picked.slice(), first: {}, complete: 0, over: false, phase: 'front',
+      mode: runner.getMode(), secureAtStart: cards.filter(c => engine.secure(reviewId(c))).map(reviewId)};
+    try { localStorage.setItem(activeKey, JSON.stringify(active)); } catch (_) {}
+    showReview(active);
+  }
+  function renderCollection() {
+    const all = pool(), id = reviewId;
+    const selected = cards.filter(c => course.value === 'all' || c.course === course.value);
+    const due = choose('due').length, secure = all.filter(c => engine.secure(id(c))), secureDue = choose('secure').length;
+    const fresh = choose('new').length, paused = pausedSet(), acts = [];
+    if (paused) acts.push({id: 'resume', href: '#review-resume', label: `Resume your review (${paused.queue.length} left)`});
+    if (due) acts.push({id: 'due', href: '#review-due', label: `Start today’s review (${due} due)`});
+    if (fresh) acts.push({id: 'new', href: '#review-new', label: 'Learn new cards'});
+    if (secureDue) acts.push({id: 'secure', href: '#review-secure', label: `Check secure cards (${secureDue} ready)`});
+    if (all.length) acts.push({id: 'all', href: '#review-all', label: 'Practise any saved cards'});
+    const lead = acts[0] && acts[0].id !== 'all' ? acts[0] : null;
+    const visible = acts.filter(a => a !== lead && a.id === 'secure'), more = acts.filter(a => a !== lead && a.id !== 'secure');
+    const link = (a, primary) => `<a href="${a.href}" class="btn${primary ? ' primary' : ''}">${esc(a.label)}</a>`;
+    if (all.length) {
+      const panel = node('section'); panel.className = 'kr-entry kr-lively';
+      panel.innerHTML = '<h2>Flashcard review</h2><p class="kr-metrics"><span><strong>' + due + '</strong> due</span><span><strong>' + secure.length + '</strong> secure</span></p>' +
+        (lead ? '<div class="kr-actions">' + link(lead, true) + visible.map(a => link(a)).join('') + '</div>' : '<p>You are all caught up. Come back tomorrow.</p>') +
+        '<details class="kr-more"><summary>More ways to practise</summary>' + runner.modeButtons() +
+        (more.length ? '<div class="kr-actions">' + more.map(a => link(a)).join('') + '</div>' : '') +
+        '<p class="kr-subtle">Each card shows a definition: recall the scientific term. A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review.</p></details>';
+      const modes = panel.querySelector('.kr-mode');
+      if (modes) modes.onclick = event => {
+        const pressed = event.target.closest ? event.target.closest('[data-krmode]') : null;
+        if (!pressed) return;
+        runner.setMode(pressed.getAttribute('data-krmode')); render();
+        const again = content.querySelector('.kr-more'); if (again) again.open = true;
+      };
+      content.append(panel);
+    }
+    if (!selected.length) content.append(node('p', 'No saved flashcards for this course yet. Find a term in the Dictionary and choose “Flashcard” to save it.'));
+    else content.append(node('h2', 'Saved cards'));
+    selected.forEach(c => {
+      const e = entries.find(x => x.id === c.id && x.courses.includes(c.course)), a = node('article'); a.className = 'dictionary-word-card';
+      const state = engine.secure(id(c)) ? 'Secure' : c.review?.seen && c.review.due <= Date.now() ? 'Ready to review' : c.review?.seen ? 'Reviewed' : 'Not reviewed yet';
+      a.append(node('h2', e ? e.term : 'Unavailable flashcard'), node('p', e ? [course.value === 'all' ? level(c.course) : '', meaning(e), state].filter(Boolean).join(' · ') : `The saved meaning ${c.id} is no longer available. ${level(c.course)}.`),
+        button('Remove', async () => { await change(latest => { const i = latest.findIndex(x => x.id === c.id && x.course === c.course); if (i < 0) return false; latest.splice(i, 1); }); render(); $('collection').focus(); }));
+      content.append(a);
+    });
+  }
+
+  // ----- Views and addresses: #saved is My flashcards, #review-… is a review set -----
+  function go(hash) {
+    if (location.hash.slice(1) === hash) return route();
+    if (hash) location.hash = hash; else { history.replaceState(null, '', location.pathname + location.search); route(); }
+  }
+  function route(first) {
+    const hash = location.hash.slice(1), wanted = /^review-(due|new|secure|all|resume)$/.exec(hash);
+    if (wanted && entries.length && course.value) return startReview(first === true && pausedSet() ? 'resume' : wanted[1]);
+    reviewing = false; $('main').classList.remove('is-reviewing');
+    view = hash === 'saved' || wanted ? 'collection' : 'browse';
+    render();
+  }
+  window.addEventListener('hashchange', () => route());
+  $('browse').onclick = () => go('');
+  $('collection').onclick = () => go('saved');
+  course.onchange = () => { page = 0; try { localStorage.setItem(courseKey, course.value); } catch (_) {} if (reviewing) go('saved'); else render(); };
+  search.oninput = () => { page = 0; if (view === 'browse' && !reviewing) render(); };
+  const options = [...course.options].map(o => o.value), requested = new URLSearchParams(location.search).get('course');
+  let remembered = ''; try { remembered = localStorage.getItem(courseKey) || ''; } catch (_) {}
+  if (options.includes(requested)) course.value = requested; else if (remembered && options.includes(remembered)) course.value = remembered;
+  fetch('/dictionary/data.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.version!==1 || !Array.isArray(data.entries))throw Error();entries=data.entries;route(true);}).catch(()=>{loadFailed=true;render();});
 })();
 
