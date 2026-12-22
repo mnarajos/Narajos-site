@@ -198,6 +198,17 @@ DermNet rules (read from https://dermnetnz.org/image-licence on 22 December 2026
 
 Considered and not used: DermNet's radiation dermatitis images for `p6-hazards` (an ulcerated wound, too graphic for this age group; the mild one shows too little to teach from).
 
+### GCSE Learn photographs from iNaturalist, added 22 December 2026
+
+Found through the iNaturalist API (research-grade observations with an open photo licence). The credit links to the observation.
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `peppered-moths-dark-and-pale.webp` (960 x 520) | [iNaturalist observation 335645157](https://www.inaturalist.org/observations/335645157), Grays, England, 26 July 2025 | aliciamkels | CC BY-NC 4.0 | Resized, WebP | GCSE Learn `b6-variation`, after part 3, added beside the owner's moth photo |
+| `ladybird-among-aphids.webp` (750 x 987) | [iNaturalist observation 163963266](https://www.inaturalist.org/observations/163963266), Sant Cugat del Vallès, Spain, 26 May 2023 | Oriol Sastre | CC BY 4.0 | Cropped at the sides, resized, WebP | GCSE Learn `b7-chains`, after part 2 |
+
+Wikimedia Commons refused API requests from Claude's workspace on 22 December 2026 (HTTP 429 on the first search), so Commons files still come through the owner.
+
 ## Dr Narajos' own photographs, batch 1 (18 December 2026)
 
 Source: photographs taken by the site owner, Dr Narajos, on his own phone. Licence: own work (photographs the owner took); covered by the site's [Terms of Use](../public/terms/index.html) (personal study and classroom teaching; commercial reuse needs permission). Credit shown with each figure: "Author's own photograph", linked to `/terms/` with a faint dotted underline that is always visible (his decision, 18 December 2026; a hover-only link was rejected because it fails on touch screens, keyboards and screen readers). Registered in `public/assets/catchup-photos.js` with licence `author`; files in `public/assets/own-photos/`. All files were resized and converted to WebP, which removes location and date metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text.
