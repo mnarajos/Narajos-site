@@ -36,7 +36,7 @@ export const gcseLearnTextC9 = {
    ["The greenhouse effect", "Water vapour, carbon dioxide and methane are greenhouse gases. Radiation from the Sun passes through the atmosphere and warms the Earth's surface. The Earth then gives out longer wavelength infrared radiation. Greenhouse gases absorb some of this and send it back out in all directions, so the Earth stays warm enough for life."],
    ["Human activities", "Some human activities increase the greenhouse gases. Burning fossil fuels and deforestation increase carbon dioxide. Farming cattle and rice, and landfill waste, increase methane."],
    ["Global climate change", "Many scientists believe that more greenhouse gases will make the Earth's surface warmer. This is a cause of climate change. Possible effects include rising sea levels, more flooding, more extreme weather, changes to where food can be grown, and changes to the habitats of animals and plants."],
-   ["Judging the evidence", "Climate is very complex, so it is hard to model. Models are simplified, so some opinions in the media may use only part of the evidence and may be biased. Peer review, where other scientists check the work, helps to make results reliable."]
+   ["Judging the evidence", "Climate is very complex, so it is hard to model. Models are simplified, so some opinions in the media may use only part of the evidence and may be biased. Peer review, where other scientists check the work, helps to check that the results and conclusions are valid."]
   ],
   watch: "Greenhouse gases do not trap the Sun's light. They absorb the long wavelength infrared radiation that the Earth gives out.",
   take: [

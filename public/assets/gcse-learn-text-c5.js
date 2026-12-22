@@ -191,9 +191,9 @@ export const gcseLearnTextC5 = {
  "c8-chroma": {
   idea: "Chromatography separates a mixture by letting the substances move different distances with a solvent. The Rf value compares those distances.",
   parts: [
-   ["How it works", "The stationary phase is the paper. The mobile phase is the solvent. Draw the start line in pencil, because pencil does not dissolve in the solvent. As the solvent moves up the paper, each substance moves at a different speed. This depends on how well it dissolves in the solvent, and how strongly it sticks to the paper. In the photographs, a paper strip hangs in a beaker with four spots on a pencil line (A), and the finished chromatogram shows the colours that each spot has separated into (B)."],
+   ["How it works", "The stationary phase is the paper. The mobile phase is the solvent. Draw the start line in pencil, because pencil does not dissolve in the solvent. Keep the solvent below the start line, so the spots do not wash off into it. As the solvent moves up the paper, each substance moves at a different speed. This depends on how well it dissolves in the solvent, and how strongly it sticks to the paper. In the photographs, a paper strip hangs in a beaker with four spots on a pencil line (A), and the finished chromatogram shows the colours that each spot has separated into (B)."],
    ["Reading a chromatogram", "A pure substance gives one spot. A mixture gives more than one spot. If a spot is at the same height as a known substance, the two may be the same."],
-   ["Rf value", "Rf = ⟦distance moved by the substance|distance moved by the solvent⟧. Both distances are measured from the start line. The Rf value is always between 0 and 1. The same substance has the same Rf value in the same solvent."],
+   ["Rf value", "Rf = ⟦distance moved by the substance|distance moved by the solvent⟧. Both distances are measured from the start line. The Rf value is always between 0 and 1. The same substance has the same Rf value in the same solvent, so you can identify a substance by comparing its Rf value with known values."],
    ["Worked example", "A spot moves 3.0 cm. The solvent moves 6.0 cm. Rf = ⟦3.0|6.0⟧ = 0.5."]
   ],
   watch: "Measure the distance to the middle of each spot, and measure the solvent distance to the solvent front.",
