@@ -2654,12 +2654,12 @@
       "id": "SCI-0164",
       "term": "classification",
       "sense": "General",
-      "definition": "Sorting organisms into groups according to shared features or evolutionary relationships.",
+      "definition": "Grouping living things based on other organisms they are related to and features they have in common.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Classification methods may use shared features or evidence of evolutionary relationships.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
