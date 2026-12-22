@@ -13080,8 +13080,7 @@
       "definition": "The ability to distinguish two close points as separate.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -14076,7 +14075,6 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-biology"
       ],
       "note": "The interbreeding criterion is not suitable for every organism, particularly asexually reproducing organisms.",
@@ -16836,6 +16834,34 @@
         "gcse"
       ],
       "note": "Coronary stents can also be used to treat severe angina without a heart attack.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1159",
+      "term": "resolving power",
+      "sense": "microscopy",
+      "definition": "How well a microscope can show two nearby objects as separate objects.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1160",
+      "term": "species",
+      "sense": "AQA GCSE Biology",
+      "definition": "A group of living things that can breed together to produce fertile offspring.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "The interbreeding criterion is not suitable for every organism, particularly asexually reproducing organisms.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []

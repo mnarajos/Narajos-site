@@ -192,6 +192,8 @@
     'SCI-0058|alevel-biology': 'SCI-1155', // antigen
     'SCI-0391|gcse': 'SCI-1157', // genetic engineering
     'SCI-0870|gcse': 'SCI-1158', // stent
+    'SCI-0793|gcse': 'SCI-1159', // resolving power
+    'SCI-1094|gcse': 'SCI-1160', // species
   };
   function successor(c) {
     if (entryFor(c)) return null;
