@@ -59,6 +59,18 @@
       ["In June 2025 examiners reported that students wrote everything they knew about a topic instead of selecting. A precise first sentence tells you what to leave out.", "help because a precise claim"],
       ["In June 2024, essays on phosphorus-containing substances that wrote only about ATP limited what they could show. Read every word of the title before choosing.", "Read the title word by word"]
     ],
+    "p3w-planning": [
+      ["In June 2024 students counted parts of one topic as separate topics: haemoglobin, blood circulation, the cardiac cycle and tissue fluid. The same happened with xylem and phloem, and with gas exchange in different organisms.", "one section count as one area"],
+      ["In June 2023 examiners saw ideas that stayed at GCSE level, such as food chains, the carbon cycle, and camel and polar bear adaptations. Choose areas you can explain at A-level depth.", "Choose ideas you know securely"],
+      ["In June 2022, for ‘The importance of cycles in biology’, some outlined all of photosynthesis or respiration. The title asked about cycles, so this was irrelevant.", "Choose between two titles"],
+      ["In June 2024 some wrote three to four pages on protein synthesis that could have been summarised in half a page. A few ordered notes keep the detail that matters.", "Three or four brief notes"]
+    ],
+    "p3w-writing": [
+      ["Muscle contraction often goes wrong. In June 2024 examiners saw ATP hydrolysis used to explain every part of it. Say which step ATP is needed for.", "whole paragraph"],
+      ["In June 2025 some tried to link their areas to each other, which led to weak, forced links. Each area only needs to link to the title.", "both answering the same title"],
+      ["In June 2024 some essays that had reached 24 or 25 marks then added weaker, irrelevant paragraphs, which dropped their level.", "deserves a place"],
+      ["In June 2025 some wrote about six or more topics in little detail, instead of four at the right depth.", "four developed areas beat six"]
+    ],
     "a2-prok": [
       ["Viruses are acellular and non-living. All have genetic material, a capsid and attachment proteins. They are not cells and do not divide.", "Prokaryotic cells are smaller"]
     ],

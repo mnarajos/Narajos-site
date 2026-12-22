@@ -2673,7 +2673,7 @@
     "a8-transfac": "interpret",
     "p3e-usedata": "evidence",
     "p3s-methods": "practical",
-    "p3w-eplan": "extended",
+    "p3w-planning": "extended",
   };
 
   function addQuestionSupport() {
