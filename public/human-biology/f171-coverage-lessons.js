@@ -52,6 +52,26 @@
           ["The organ can be rejected, because the immune system recognises the donor's antigens as foreign.", "Immunosuppressant drugs are needed, and these raise the risk of infection.", "Or: donor organs are scarce, so patients wait."],
           "A transplanted organ can be rejected, because the recipient's immune system recognises the antigens on the donor cells as foreign. Immunosuppressant drugs reduce this, but they raise the risk of infection.", "How does the immune system respond to donor cells?"]
       ] },
+    { k: "f171/2.2.autoimmune", p: "a2", t: "How are multiple sclerosis and rheumatoid arthritis managed?",
+      g: "Explain why these autoimmune diseases are managed and not cured, and what each kind of management does.",
+      h: ["Neither disease can be cured at present; management relieves symptoms and slows damage.", "Medication reduces the immune attack or the inflammation.", "Physiotherapy and occupational therapy keep people moving and independent."],
+      s: [
+        ["i", "why", "Why management, not cure", [
+          "Multiple sclerosis (MS) and rheumatoid arthritis are autoimmune diseases. In MS the immune system damages the myelin around nerve fibres in the brain and spinal cord, so impulses travel more slowly. In rheumatoid arthritis it attacks the lining of joints, which become swollen, painful and stiff.",
+          "Neither can be cured at present, because the cause, the immune system attacking the body's own tissue, cannot yet be switched off for good. Management aims to relieve symptoms, improve quality of life and slow further damage. Both diseases can go into remission, a period when symptoms ease or disappear, and then return."]],
+        ["c", "remission", "A person with MS has had no symptoms for a year. Which term describes this?", "Remission, as symptoms may return.",
+          [["Cure, as the disease has gone.", "MS cannot be cured at present, and symptoms can return."], ["Palliation, at the end of life.", "Palliative care relieves symptoms when a disease cannot be cured; this is a symptom-free period."], ["Infection, from a pathogen.", "MS is an autoimmune disease, not an infection."]],
+          "Remission is a period when symptoms ease or disappear. The disease is still present.", "Could the symptoms come back?"],
+        ["i", "how", "Ways of managing", [
+          "Medication: some medicines reduce the activity of the immune system, so there is less damage and there are fewer relapses. Anti-inflammatory medicines and pain relief reduce swelling and pain in rheumatoid arthritis. Medicines that lower immune activity raise the risk of infection.",
+          "Supportive therapies: physiotherapy and exercise keep muscles strong and joints moving. Occupational therapy adapts daily tasks and the home so that the person stays independent. Surgery can replace a badly damaged joint. Progress is monitored with scores such as DAS28 for rheumatoid arthritis."]],
+        ["c", "medicine", "How does a medicine that lowers immune activity help in rheumatoid arthritis?", "Less immune attack on the joints.",
+          [["It kills the bacteria in the joints.", "Rheumatoid arthritis is not caused by bacteria."], ["It replaces the damaged joints.", "Surgery, not medication, replaces a joint."], ["It rebuilds myelin on the nerves.", "Myelin damage is a feature of MS, not of rheumatoid arthritis."]],
+          "The joints are damaged by the person's own immune system, so lowering its activity slows the damage.", "What is attacking the joints?"],
+        ["w", "msra-written", "Explain why physiotherapy is described as management and not as a cure for multiple sclerosis.",
+          ["Physiotherapy keeps muscles strong and helps movement and balance.", "It improves quality of life or independence.", "It does not stop the immune system damaging myelin, so the cause remains."],
+          "Physiotherapy keeps muscles strong and helps with movement and balance, which improves quality of life. It does not stop the immune system damaging myelin, so the cause of the disease remains and it is not a cure.", "Does physiotherapy change the cause?"]
+      ] },
     { k: "f171/2.3.promotion", p: "a2", t: "How do preventive strategies protect health?",
       g: "State the aims of preventive care and give the reason for each strategy, including health education programmes.",
       h: ["Preventive care promotes wellbeing and prevents disease, disability and death.", "Early detection of long-term disease improves outcomes.", "Each strategy has its own purpose: educate, protect, detect or support."],
