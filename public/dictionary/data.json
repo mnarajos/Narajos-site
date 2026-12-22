@@ -2181,7 +2181,6 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
         "aaq"
       ],
       "note": "",
@@ -3786,8 +3785,7 @@
       "definition": "An organism that breaks down dead organisms or waste, returning nutrients to the environment.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -6568,7 +6566,6 @@
       "definition": "A storage carbohydrate made from glucose, found especially in liver and muscle cells.",
       "subject": "Biology",
       "courses": [
-        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -16862,6 +16859,48 @@
         "gcse"
       ],
       "note": "The interbreeding criterion is not suitable for every organism, particularly asexually reproducing organisms.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1163",
+      "term": "cell differentiation",
+      "sense": "AQA GCSE Biology",
+      "definition": "How a body cell changes to become specialised for a particular function.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Stem cells can also differentiate into specialised cells.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1161",
+      "term": "decomposer",
+      "sense": "AQA GCSE Biology",
+      "definition": "A microorganism such as a fungus or bacterium that breaks down dead material, causing decay.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Decomposers can also break down waste; some fungi grow as large multicellular networks.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1162",
+      "term": "glycogen",
+      "sense": "AQA GCSE Biology",
+      "definition": "A carbohydrate made by the body from glucose units, stored in the liver and muscles as a medium-term energy store.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Glycogen is a storage carbohydrate made from glucose.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []

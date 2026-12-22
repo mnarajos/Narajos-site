@@ -194,6 +194,9 @@
     'SCI-0870|gcse': 'SCI-1158', // stent
     'SCI-0793|gcse': 'SCI-1159', // resolving power
     'SCI-1094|gcse': 'SCI-1160', // species
+    'SCI-0235|gcse': 'SCI-1161', // decomposer
+    'SCI-0400|gcse': 'SCI-1162', // glycogen
+    'SCI-0135|gcse': 'SCI-1163', // cell differentiation
   };
   function successor(c) {
     if (entryFor(c)) return null;
