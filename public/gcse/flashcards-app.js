@@ -105,6 +105,9 @@ function create(env){
  }
  var deckReturn;
  /* The card screen, Type it / Flip it, hints, "my answer was right too" and the end screen are the shared flashcard runner. */
+ /* Typed answers: the shared matcher, with this course's answer rules from /gcse/flashcard-rules.js. */
+ var rules=root.KeystoneGcseFlashRules||{},FM=root.KeystoneFlashMatch.create({alts:rules.ALTS,strict:rules.STRICT,twins:rules.TWINS,hintAuto:rules.FHINT_AUTO,board:"AQA",otherTermRejects:false,
+  terms:function(){var t=[];cards.forEach(function(c){[c.back].concat(c.aliases||[]).forEach(function(w){t.push(w);});});return t;}});
  var runner=root.KeystoneFlashRunner.create({
   engineId:"gcse-trilogy-8464",storageKey:activeKey,modeKey:"narajos-gcse-review-mode-v1",
   render:E.render,esc:E.esc,fmt:E.esc,lookup:function(id){var c=card(id);return c?{id:c.id,deck:c.topic,front:c.front,back:c.back,aliases:c.aliases||[],note:""}:null;},
@@ -113,6 +116,7 @@ function create(env){
   typeable:function(base){return String(base.back).trim().split(/\s+/).length<=5;},
   leaveLabel:"✕ Leave flashcards",
   context:function(base){var c=card(base.id),t=c&&topicInfo[c.topic],paper=active&&E.PAPERS.find(function(p){return active.route==="paperflash-"+p.id;});return [paper&&paper.name,t?t.name:"Mixed science"].filter(Boolean).join(" · ");},
+  fmatch:FM.match,fnote:FM.note,freject:FM.reject,fhintAuto:FM.hintAuto,
   reportsUrl:function(){return "/api/answer-reports";},
   reportRef:function(base){var m=/^([a-z0-9]+)-(\d+)$/.exec(base.id)||[];return {deck:m[1]||"gcse",id:(m[1]||"gcse")+":"+(m[2]||"0")};},
   quips:["Science-tific! 🔬","You’re on a roll! 🧪","Another set secured! 🌟","Recall power activated! ⚡"],

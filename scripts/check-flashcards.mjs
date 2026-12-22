@@ -20,6 +20,8 @@ load("assets/spaced-review.js");
 load("gcse/cards-biology.js");
 load("gcse/cards-chemistry.js");
 load("gcse/cards-physics.js");
+load("assets/flashcard-match.js");
+load("gcse/flashcard-rules.js");
 load("gcse/flashcards-app.js");
 load("assets/flashcard-runner.js");
 const decks=box.window.KeystoneGcseDecks;
@@ -97,6 +99,9 @@ el("kr-input").value="definitely not an answer";el("kr-form").onsubmit({preventD
 assert.equal(el("kr-result").hidden,false,"GCSE: a wrong typed answer shows the expected answer");
 assert.equal(el("kr-claim").hidden,false,"GCSE: a miss offers my answer was right too");
 el("kr-next").click();gNext();
+// A spelling slip on a short answer is counted as right, with a note (shared matcher; the same in every course).
+{const right=gAnswer();if(/^[A-Za-z]{8,}$/.test(right)){el("kr-input").value=right.slice(0,3)+right.slice(4);el("kr-form").onsubmit({preventDefault(){}});
+  assert.equal(el("kr-claim").hidden,true,"GCSE: a near spelling of "+right+" is accepted, so no claim button");el("kr-next").click();gNext();}}
 gStep();
 assert(box.window.KeystoneReview.open("gcse-trilogy-8464").stats(Array.from({length:11},(_,i)=>"b1-"+String(i+1).padStart(3,"0"))).seen>=1);
 // Reverse definitions were removed: the review home must not offer them.

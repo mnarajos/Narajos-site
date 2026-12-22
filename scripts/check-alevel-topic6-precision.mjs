@@ -138,7 +138,7 @@ assert.match(evaluation.why,/does not say whether a placebo group was used/i);
 assert.doesNotMatch(evaluation.opts[0]+' '+evaluation.why,/no group was given|without a placebo group|self-reported.*invalid/i);
 assert.match(evaluation.fb[1],/does not show the toxin caused/i);
 assert.match(evaluation.fb[2],/could reduce pain/i);
-const beyond=source.slice(source.indexOf('{id:"ebeyond"'),source.indexOf('\nvar CARDS='));
+const beyond=source.slice(source.indexOf('{id:"ebeyond"'),source.indexOf('\nvar MNEM='));
 const beyondKey=beyond.slice(0,beyond.indexOf('\n  qs:['));
 assert.match(beyondKey,/Organophosphates.*inhibit acetylcholinesterase.*hydrolysed more slowly.*can remain available longer.*prolong stimulation/is);
 assert.match(beyondKey,/severe exposure.*can cause.*may lead/is);
