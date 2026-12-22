@@ -9,7 +9,7 @@
  /* Independent Practice and required practical for each lesson, where one exists. */
  function sk(id,name){return {id:id,name:name};}
  function ex(id,name){return {href:"#exam-"+id,name:name};}
- var MUSCLE="/alevel/muscle-contraction/",GENEX="/teaching/simulations/molecular-biology/?tab=genex&view=",HW_VIDEO={id:"mpm8-pTEmJ4",name:"Hardy–Weinberg"},DI_VIDEO={id:"_1H9S7QixwY",name:"Dihybrid and linkage"};
+ var MUSCLE="/alevel/muscle-contraction/",GENEX="/teaching/simulations/gene-expression-mutation/?view=",HW_VIDEO={id:"mpm8-pTEmJ4",name:"Hardy–Weinberg"},DI_VIDEO={id:"_1H9S7QixwY",name:"Dihybrid and linkage"};
  /* What the site cannot work out for itself: each maths skill and each topic's own exam skill is matched by hand to
     the lesson that uses it; curated videos get a short title; models count as simulations. */
  var EXTRAS={a1:{
