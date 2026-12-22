@@ -8,9 +8,6 @@ const photos = {
     "Three photos labelled A to C. A: a blue liquid is poured from a beaker through filter paper in a funnel above a conical flask. B: a blue solution in a white evaporating dish stands on a wire gauze on a tripod. C: close view of a dish with a clump of deep blue crystals and a paler blue crust around it."],
   "paper-chromatography-setup-and-result": ["", "", "meade", 960, 401,
     "Two photos labelled A and B. A: a paper strip hangs in a beaker from a paper clip and a wooden splint, with four dark spots along a pencil line near the bottom. B: the dried strip with four colour trails labelled lime, grey, brown and black, each spread into blue, purple, red, orange or yellow."],
-  // Photograph by Miss Gray, supplied by Dr Narajos on 22 December 2026 with her permission.
-  "agar-phenolphthalein-cut-shape": ["", "", "gray", 963, 589,
-    "A round slice of bright pink agar with a sad face cut into its surface, lying on graph paper."],
   "gas-syringe-rate-apparatus": ["", "", "meade", 960, 720,
     "A conical flask with a bung and a bent tube stands on a tile. The tube leads to a gas syringe held level in a clamp. A measuring cylinder, a large bottle and a digital stop-clock stand in front of a grey bench screen."],
   "disappearing-cross-clear-and-cloudy": ["", "", "meade", 960, 585,

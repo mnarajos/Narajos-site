@@ -16,9 +16,10 @@ The same rules as for Mr Meade's photographs ([meade-photo-bank.md](meade-photo-
 
 | Bank file | Edited copy | Where |
 | --- | --- | --- |
-| `gray-016` (cropped) | `agar-phenolphthalein-cut-shape.webp` | GCSE Biology Learn, surface area to volume ratio (`b1-sav`) |
 | `gray-008` | `dcpip-and-isolation-medium.webp` | A-level dehydrogenase activity in chloroplasts, required practical 8 (`a5/dcpip`) |
 | `gray-012` (cropped) | `respirometer-with-larvae-and-beans.webp` | A-level rate of respiration, required practical 9 (`a5/respiro`) |
+
+`gray-015` and `gray-016` (agar) are not on a page. The face cut into `gray-016` was judged a distraction beside the surface area to volume calculation (22 December 2026).
 
 ## Files
 

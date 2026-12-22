@@ -208,4 +208,4 @@ New original figures: `blood-vessels-compared.svg`, `liver-sinusoid-canaliculus.
 
 ## Photographs by Miss Gray (22 December 2026)
 
-Supplied by Dr Narajos with Miss Gray's permission, on the same terms as Mr Meade's photographs (reported in chat; no written permission is on file). Credit: "Miss Gray, with permission". The bank, the edits and the three placed copies are listed in [gray-photo-bank.md](gray-photo-bank.md).
+Supplied by Dr Narajos with Miss Gray's permission, on the same terms as Mr Meade's photographs (reported in chat; no written permission is on file). Credit: "Miss Gray, with permission". The bank, the edits and the two placed copies are listed in [gray-photo-bank.md](gray-photo-bank.md).
