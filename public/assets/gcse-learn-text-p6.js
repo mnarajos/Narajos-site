@@ -17,7 +17,7 @@ export const gcseLearnTextP6 = {
  "p6-props": {
   idea: "Waves are described by their amplitude, wavelength, frequency and period.",
   parts: [
-   ["Amplitude and wavelength", "The amplitude is the maximum displacement of a point on the wave from its rest position. The wavelength is the distance from a point on one wave to the same point on the next wave, such as from crest to crest."],
+   ["Amplitude and wavelength", "The amplitude is the maximum displacement of a point on the wave from its rest position. The wavelength is the distance from a point on one wave to the same point on the next wave, such as from crest to crest. The photo below shows ripples on water."],
    ["Frequency", "The frequency is the number of waves passing a point each second. It is measured in hertz (Hz). 1 Hz is one wave per second."],
    ["Period", "The period is the time for one wave to pass a point. period = ⟦1|frequency⟧. If the frequency is 50 Hz, the period is ⟦1|50⟧ = 0.02 s."]
   ],
