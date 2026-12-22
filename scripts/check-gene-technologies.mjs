@@ -377,7 +377,7 @@ try {
   await rclick(page, '#rc-ligase'); await rres(page, /does not join the plasmid.*not complementary/);
   assert.equal(await page.locator('#rc-mix').isDisabled(), true);
   // the same restriction endonuclease: every overhanging base of the plasmid pairs with the fragment's
-  await rclick(page, '[data-cut="A"]'); await rres(page, /GAATTC.*\(TTAA\) are complementary to those of the fragment \(AATT\)/);
+  await rclick(page, '[data-cut="A"]'); await rres(page, /recognition site 1, GAATTC\. Its sticky ends are complementary/);
   await until(page, '#rc-view', /cut at recognition site 1.*different point.*sticky end.*TTAA.*complementary.*fit into the gap/i);
   assert.deepEqual(await strip(page), ['One cut end: …/… G/C -/T -/T -/A -/A', 'The other cut end: A/- A/- T/- T/- C/G …/…', 'Fragment: A/- A/- T/- T/- C/G …/…']);
   assert.equal(await page.locator('#rc-view .pc-b.cut').count(), 0, 'no cut marks once it is cut');

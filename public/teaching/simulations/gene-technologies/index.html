@@ -48,16 +48,17 @@ button.act:focus-visible,.tab:focus-visible,.gt-sec summary:focus-visible,.gt-se
 button.act[aria-pressed="true"],button.go{border-color:var(--accent);background:var(--accent);color:#12212b}
 button.act:disabled{opacity:.45;cursor:not-allowed}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.gt-h{font-size:15px;margin:.9rem 0 .15rem}.gt-h .stepnum{display:block;margin-bottom:1px}
-.gt-title{font-size:16px;margin:.2rem 0}
-.gt-note{font-size:14px;color:var(--dim);margin:.1rem 0 .4rem;max-width:62ch;line-height:1.5}
-.gt-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
+.gt-h{font-size:15px;margin:2rem 0 .5rem}.gt-h .stepnum{display:block;margin-bottom:3px}
+.gt-now+.gt-h,.gt-cols>div>.gt-h:first-child{margin-top:1rem}
+.gt-title{font-size:16px;margin:.6rem 0 .3rem}
+.gt-note{font-size:14px;color:var(--dim);margin:.2rem 0 .8rem;max-width:62ch;line-height:1.55}
+.gt-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.7rem 0}
 .gt-lab{font-size:13px;font-weight:700;color:var(--dim)}
 .gt-now{border-left:4px solid var(--accent);background:var(--panel2);padding:.45rem .7rem;border-radius:0 9px 9px 0;margin:.5rem 0;font-weight:700;line-height:1.45;max-width:62ch}
 .gt-now[hidden]{display:none}
-.gt-panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 12px}
-.gt-result{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:9px 0;font-size:1rem;line-height:1.55;max-width:70ch}
-.gt-result p{margin:.2rem 0}
+.gt-panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 14px;margin:.9rem 0}
+.gt-result{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px 14px;margin:1.4rem 0 .9rem;font-size:1rem;line-height:1.6;max-width:70ch}
+.gt-result p{margin:.55rem 0}.gt-result p:first-child{margin-top:0}.gt-result p:last-child{margin-bottom:0}
 .gt-task{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-top:.3rem;max-width:70ch}
 .gt-task h3.stepnum{margin:0 0 .35rem}
 .gt-task p,.gt-task li{font-size:1rem;line-height:1.55}
@@ -87,7 +88,7 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 .pc-bonds{color:var(--dim);font:700 12px ui-monospace,Menlo,Consolas,monospace;height:10px;line-height:10px}
 .pc-bonds span{width:19px;display:inline-block;text-align:center;margin-right:1px}
 .pc-gap{height:16px;font-size:12px;color:var(--dim);display:flex;align-items:center}
-.pc-key{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:12.5px;color:var(--dim);margin:.5rem 0 0}
+.pc-key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:12.5px;color:var(--dim);margin:1rem 0 0}
 .pc-key .pc-b{width:14px;height:16px;font-size:0;vertical-align:middle;background:var(--dim);margin-right:.3rem}.pc-key .pc-b.primer,.pc-key .pc-b.new,.pc-key .pc-b.pol{background:var(--panel2)}
 .pc-wrong{font-size:13px;color:var(--dim);margin:.4rem 0 0;line-height:1.45}
 @media (prefers-reduced-motion:no-preference){.pc-b.in{animation:pcin .35s ease-out}.pc-wrong .pc-cells{animation:pcaway 1.6s ease-in-out both}}
@@ -104,7 +105,7 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 .tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#12212b}
 .gt-sec[hidden]{display:none}
 /* the gel */
-.ge-people{display:grid;gap:.35rem;margin:.1rem 0}
+.ge-people{display:grid;gap:.5rem;margin:.1rem 0}
 .ge-copy{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;font-size:13px;line-height:1.3}
 .ge-who{flex:0 0 5.2em;font-weight:700}
 .ge-frag{display:inline-flex;gap:1px;align-items:center}
@@ -112,11 +113,11 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 .ge-frag i.fl{width:14px;background:var(--dim)}
 .ge-len{color:var(--dim)}
 .ge-gel{width:100%;height:auto;display:block;margin:.2rem 0}
-.ge-key{font-size:12.5px;color:var(--dim);margin:.3rem 0 0;line-height:1.45}
+.ge-key{font-size:13px;color:var(--dim);margin:.7rem 0 0;line-height:1.6;max-width:62ch}
 #ge-vntr[hidden]{display:none}
 /* recombinant DNA */
-.rc-pieces{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;align-items:flex-end;margin:.2rem 0}
-.rc-piece{display:inline-flex;flex-direction:column;gap:3px}
+.rc-pieces{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;align-items:flex-end;margin:.5rem 0 0}
+.rc-piece{display:inline-flex;flex-direction:column;gap:6px}
 .rc-piece>b{font-size:11px;font-weight:700;color:var(--txt)}
 .rc-strip{display:inline-flex;gap:1px;align-items:stretch}
 .rc-col{display:inline-flex;flex-direction:column;gap:2px}
@@ -127,14 +128,14 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 .rc-col .pc-b.cut::after{content:"";position:absolute;right:-2px;top:-3px;bottom:-3px;width:3px;border-radius:2px;background:#fff}
 #rc-fragview[hidden]{display:none}
 .rc-strip .rc-seg{min-height:0}
-.rc-h{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--dim);margin:.5rem 0 .2rem}
-.rc-h:first-child{margin-top:0}
-.rc-map{display:flex;align-items:stretch;gap:2px;margin:.1rem 0;max-width:100%}
+.rc-h{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--dim);margin:1.3rem 0 .6rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.rc-h:first-child{margin-top:0;padding-top:0;border-top:0}
+.rc-map{display:flex;align-items:stretch;gap:2px;margin:.5rem 0 0;max-width:100%}
 .rc-map .rc-seg{flex:0 1 auto;min-width:0}
 .rc-seg{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:2px 7px;font-size:11.5px;font-weight:700;line-height:1.15;color:#10202b;background:var(--txt)}
 .rc-seg.reg{background:var(--accent)}
 .rc-seg.pl{background:var(--dim)}
-.rc-dish{display:grid;grid-template-columns:repeat(6,28px);gap:7px;margin:.3rem 0}
+.rc-dish{display:grid;grid-template-columns:repeat(6,28px);gap:9px;margin:.2rem 0 .3rem}
 .rc-cell{width:28px;height:20px;border-radius:10px;border:2px solid var(--dim);display:inline-flex;align-items:center;justify-content:center}
 .rc-cell.has::after{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--accent)}
 .rc-cell.dead{border-style:dotted;border-color:var(--line)}
@@ -764,8 +765,8 @@ const REC=(function(){
     say(k==="promoter"?(R.promoter?"<b>Promoter added.</b> RNA polymerase binds to the promoter, so the gene can be transcribed in the bacterium.":"Promoter removed.")
                       :(R.terminator?"<b>Terminator added.</b> Transcription stops at the terminator, at the end of the gene.":"Terminator removed.")); draw(); }
   function cut(k){ R.cut=k;
-    say(k==="A"?"<b>The plasmid is cut by restriction endonuclease 1</b> at its recognition site, GAATTC. This is the enzyme that makes the fragment's sticky ends, so the sticky ends of the plasmid (TTAA) are complementary to those of the fragment (AATT)."
-               :"<b>The plasmid is cut by restriction endonuclease 2</b> at a different recognition site, GGATCC. Its sticky ends (CTAG) are not complementary to those of the fragment (AATT)."); draw(); }
+    say(k==="A"?"<b>The plasmid is cut at recognition site 1</b>, GAATTC. Its sticky ends are complementary to those of the fragment."
+               :"<b>The plasmid is cut at recognition site 2</b>, GGATCC. Its sticky ends are not complementary to those of the fragment."); draw(); }
   function ligase(){
     if(R.cut!=="A"){ R.seen.noJoin=true; say("<b>The fragment does not join the plasmid.</b> The sticky ends are not complementary, so their bases cannot pair. Ligase has nothing to join.","Cut the plasmid with the restriction endonuclease that made the fragment's sticky ends."); return draw(); }
     R.joined=true;
