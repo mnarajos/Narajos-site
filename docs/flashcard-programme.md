@@ -22,7 +22,7 @@ Measured on main on 21 December 2026, matching by word only (not by course or me
 - **Glossary**: displays the dictionary's definition. It keeps its own extra "here" sentence, word variants and context cues, but no definition of its own.
 - **Flashcard**: may keep its own clue when that asks a better recall question. Each card links to a dictionary Entry ID where one exists and is marked "same as dictionary" or "different on purpose", with a short reason. The science must agree.
 
-Where existing wordings clash: the owner's own edited wording wins, then wording credited in exam-board mark schemes, then the current dictionary wording. If the owner's wording and a mark scheme disagree, flag it to the owner; never settle it silently.
+Owner decision, 21 December 2026: when wording is in conflict, defer to the relevant course's exam-board mark scheme. Apply its credited scientific points to the matching course and meaning, and record the paper and question. Check the owner's edits against that source and correct conflicts in line with this decision.
 
 Wording comes from exam-board papers, mark schemes and examiners' reports, with the paper and question recorded. Never renumber or reuse a dictionary ID or a card ID: saved cards depend on them.
 
@@ -31,7 +31,7 @@ Wording comes from exam-board papers, mark schemes and examiners' reports, with 
 1. **Automatic, on every pull request**: broken links between card, glossary and dictionary; a glossary definition that differs from its dictionary row; a card difference with no reason recorded; a clue that contains its answer; two cards in a deck with the same clue; an answer that another card rejects; a missing source.
 2. **Every item read**: Codex reads every item in a batch and marks it sure or unsure, with its source. Claude reviews the batch independently.
 3. **Owner's sample**: the owner sees everything marked unsure or disputed, plus 10 random items from the rest. One science error in the 10 sends the whole batch back. The 10 are picked by the review page, not by either assistant. The owner gives verdicts and edits to Codex in its chat (or as an `[Owner]` comment on issue #1244), and Codex records them.
-4. **The owner's edits are proposals.** Codex checks each one against the exam-board wording before saving it and says so if it conflicts with a mark scheme or mixes two meanings. The owner then decides.
+4. **The owner's edits are checked against the relevant mark scheme.** Apply the owner's decision to defer to the mark scheme when wording conflicts, and identify any mixed meanings.
 
 Limit: ten clean items do not prove a batch is right; a problem affecting about a quarter of items can still slip through. The sample checks the process. Steps 1 and 2 carry the rest.
 
