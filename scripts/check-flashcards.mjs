@@ -75,8 +75,8 @@ const SCI=[
  {name:"Physics",topics:topics.filter(x=>x.startsWith("p")).map(x=>[x,"","Physics "+x])}
 ];
 const PAPERS=["b1","b2","c1","c2","p1","p2"].map(id=>({id,name:id.toUpperCase()+" paper",topics: id[0]==="b"?(id==="b1"?["b1","b2","b3","b4"]:["b5","b6","b7"]):id[0]==="c"?(id==="c1"?["c1","c2","c3","c4","c5"]:["c6","c7","c8","c9","c10"]):(id==="p1"?["p1","p2","p3","p4"]:["p5","p6","p7"])}));
-let last="",guards=0;
-const display=(html)=>{last=html;};
+let last="",guards=0,renders=0;
+const display=(html)=>{last=html;renders++;};
 const GCSE=box.window.KeystoneGcseFlash.create({
  SCI,PAPERS,render:display,esc:s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;"),
  getTier:()=>"FH"
@@ -86,7 +86,7 @@ GCSE.route("flashcards");
 assert(last.includes("Flashcard review")&&last.includes("paperflash-b1")&&last.includes("More ways to practise"),"GCSE review home uses the shared layout");
 assert(/<details class="kr-more">[\s\S]*Type it[\s\S]*Flip it[\s\S]*<\/details>/.test(last)&&last.includes('data-krmode="type" aria-pressed="true"'),"GCSE: modes sit under the disclosure and Type it is the default");
 assert(!last.includes("Type my answers")&&!last.includes("Review for today"),"GCSE: the old checkbox and heading are gone");
-const gNext=()=>{el("kr-result").hidden=true;el("kr-checkrow").hidden=false;el("kr-input").readOnly=false;};
+const gNext=()=>{el("kr-result").hidden=true;el("kr-checkrow").hidden=false;el("kr-input").readOnly=false;el("kr-retype").value="";el("kr-retype-skip").hidden=true;};
 const gAnswer=()=>/class="kr-answer">([^<]*)</.exec(last)[1].replaceAll("&amp;","&").replaceAll("&lt;","<");
 const gFlipStep=()=>{el("kr-reveal").click();el("kr-good").click();};
 const gStep=()=>{if(last.includes('id="kr-reveal"'))return gFlipStep();el("kr-input").value=gAnswer();el("kr-form").onsubmit({preventDefault(){}});el("kr-next").click();gNext();};
@@ -98,7 +98,14 @@ assert(GCSE.isActive()&&last.includes("Type your answer")&&last.includes("Check"
 el("kr-input").value="definitely not an answer";el("kr-form").onsubmit({preventDefault(){}});
 assert.equal(el("kr-result").hidden,false,"GCSE: a wrong typed answer shows the expected answer");
 assert.equal(el("kr-claim").hidden,false,"GCSE: a miss offers my answer was right too");
-el("kr-next").click();gNext();
+// After a miss the expected answer must be typed once before Next moves on.
+{const held=last,right=gAnswer();
+ assert.equal(el("kr-retype-form").hidden,false,"GCSE: a miss asks for the answer to be typed");
+ el("kr-next").click();assert.equal(last,held,"GCSE: Next does not move on until the answer is typed");
+ assert(el("kr-retype-msg").textContent.includes(right)&&el("kr-retype-skip").hidden===false,"GCSE: an empty try names the answer and offers a way past");
+ el("kr-retype").value="definitely not an answer";el("kr-retype-form").onsubmit({preventDefault(){}});assert.equal(last,held,"GCSE: a wrong copy does not move on");
+ el("kr-retype").value=right.toUpperCase();el("kr-next").click();assert.notEqual(last,held,"GCSE: typing the answer moves on; capitals do not matter");}
+gNext();
 // A spelling slip on a short answer is counted as right, with a note (shared matcher; the same in every course).
 {const right=gAnswer();if(/^[A-Za-z]{8,}$/.test(right)){el("kr-input").value=right.slice(0,3)+right.slice(4);el("kr-form").onsubmit({preventDefault(){}});
   assert.equal(el("kr-claim").hidden,true,"GCSE: a near spelling of "+right+" is accepted, so no claim button");el("kr-next").click();gNext();}}
@@ -128,19 +135,22 @@ assert(/<details class="kr-more">[\s\S]*Type it[\s\S]*<\/details>/.test(last),"T
 assert(last.includes('data-krmode="type" aria-pressed="true"'),"Type it must be the default");
 // Type it (default): the site marks the answer, there is no self-rating.
 const ACTIVE="narajos-alevel-spaced-active-v1";
-const nextCard=()=>{el("kr-result").hidden=true;el("kr-checkrow").hidden=false;el("kr-input").readOnly=false;};
+const nextCard=()=>{el("kr-result").hidden=true;el("kr-checkrow").hidden=false;el("kr-input").readOnly=false;el("kr-retype").value="";el("kr-retype-skip").hidden=true;};
 const shownAnswer=()=>/class="kr-answer">([^<]*)</.exec(last)[1];
 A.route("spaced-new");assert(A.isActive()&&last.includes("Type your answer")&&last.includes("Check")&&!last.includes("Reveal answer")&&!last.includes("I knew it"));
 el("kr-input").value="definitely not it";el("kr-form").onsubmit({preventDefault(){}});
 assert.equal(el("kr-result").hidden,false,"A wrong typed answer must show the expected answer");
-const missed=shownAnswer();el("kr-next").click();nextCard();
+const missed=shownAnswer();
+// "Continue without typing" appears after one failed try and moves on; the card is still a miss.
+{const held=renders;el("kr-next").click();assert.equal(renders,held);el("kr-retype-skip").onclick();assert.equal(renders,held+1,"Continue without typing moves on");}
+nextCard();
 el("kr-input").value="";el("kr-form").onsubmit({preventDefault(){}});assert.equal(el("kr-result").hidden,true,"An empty answer must not be checked");
-el("kr-input").value=shownAnswer();el("kr-form").onsubmit({preventDefault(){}});assert.equal(el("kr-result").hidden,false);el("kr-next").click();nextCard();
+el("kr-input").value=shownAnswer();el("kr-form").onsubmit({preventDefault(){}});assert.equal(el("kr-result").hidden,false);assert.equal(el("kr-retype-form").hidden,true,"A right answer is not typed again");el("kr-next").click();nextCard();
 assert.match(last,/data-learning-feedback="complete"[^>]*>.*Review complete/);
 assert(missed&&box.localStorage.getItem(ACTIVE)===null,"A finished set must be cleared");
 // "I don't know" counts as not yet and shows the answer.
 data.delete(ACTIVE);nextCard();A.route("spaced-weak");assert(A.isActive()&&last.includes("I don’t know"));
-el("kr-idk").onclick();assert.equal(el("kr-result").hidden,false);el("kr-next").click();nextCard();
+el("kr-idk").onclick();assert.equal(el("kr-result").hidden,false);assert.equal(el("kr-retype-form").hidden,false,"I don’t know also asks for the answer to be typed");el("kr-retype").value=shownAnswer();el("kr-next").click();nextCard();
 data.delete(ACTIVE);
 // Hints, "My answer was right too", definite rejects and the reports switch.
 assert.equal(box.window.KeystoneAlevelReview.hintPattern("clonal selection"),"c_____ s________");
@@ -157,11 +167,11 @@ assert.match(last,/kr-answer/);assert.equal(el("kr-claim").hidden,true,"A right 
 const hintedId=(()=>{el("kr-next").click();return null;})();nextCard();
 data.delete(ACTIVE);nextCard();A2.route("spaced-weak");assert(A2.isActive());
 rejectNext=true;el("kr-input").value="mitosis";el("kr-form").onsubmit({preventDefault(){}});
-assert.equal(el("kr-claim").hidden,true,"A definite reject must not offer the claim button");el("kr-next").click();
+assert.equal(el("kr-claim").hidden,true,"A definite reject must not offer the claim button");el("kr-retype").value=shownAnswer();el("kr-next").click();
 data.delete(ACTIVE);nextCard();rejectNext=false;A2.route("spaced-weak");assert(A2.isActive());
 el("kr-input").value="my own wording";el("kr-form").onsubmit({preventDefault(){}});
 assert.equal(el("kr-claim").hidden,false,"A miss that is not a reject offers the claim button");
-el("kr-claim").click();assert.equal(posts.length,1);
+el("kr-claim").click();assert.equal(posts.length,1);assert.equal(el("kr-retype-form").hidden,true,"A claimed answer is not typed again");
 const sent=JSON.parse(posts[0].opts.body);
 assert.deepEqual(Object.keys(sent).sort(),["answer","clue","deck","id","typed","v"],"Only the card, the answer and the typed word are sent");
 assert.equal(sent.typed,"my own wording");assert.equal(posts[0].opts.credentials,"omit");assert.equal(posts[0].opts.referrerPolicy,"no-referrer");

@@ -114,8 +114,10 @@ function create(E){
      '<div class="kr-result" id="kr-result" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
      (base.note?'<p class="kr-subtle">'+E.esc(base.note)+'</p>':'')+
      '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+
+     '<form id="kr-retype-form" class="kr-retype" novalidate hidden><label for="kr-retype" class="kr-subtle">Type the answer to continue</label><input type="text" class="kr-typed" id="kr-retype" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="kr-typed-feedback" id="kr-retype-msg" aria-live="polite"></p></form>'+
      '<div class="kr-actions"><button type="button" class="btn primary" id="kr-next">Next</button>'+
-     '<button type="button" class="btn kr-claim" id="kr-claim" hidden>my answer was right too</button></div></div></section>':
+     '<button type="button" class="btn kr-claim" id="kr-claim" hidden>my answer was right too</button>'+
+     '<button type="button" class="kr-linkbtn" id="kr-retype-skip" hidden>Continue without typing</button></div></div></section>':
      '<label for="kr-input" class="kr-subtle">Your answer (optional)</label><input type="text" class="kr-typed" id="kr-input" autocomplete="off" spellcheck="false">'+
      '<button type="button" class="btn primary" id="kr-reveal">Reveal answer</button>'+
      '<div class="kr-result" id="kr-result" data-simple="1" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
@@ -159,6 +161,13 @@ function create(E){
   var result=document.getElementById("kr-result"),comparison=document.getElementById("kr-comparison"),row=document.getElementById("kr-checkrow"),next=document.getElementById("kr-next");
   var claim=document.getElementById("kr-claim"),hintBtn=document.getElementById("kr-hintbtn"),hintLine=document.getElementById("kr-hintline");
   var id=active.queue[0],done=false,auto=!!(E.fhintAuto&&E.fhintAuto(answer)),pattern=hintPattern(answer);
+  /* After a miss the student types the expected answer once before moving on. It is shown just above, so this is
+     copying for spelling, not recall, and the card is still recorded as a miss. One failed try offers a way past,
+     so nobody is held on a term that is hard to type. */
+  var reForm=document.getElementById("kr-retype-form"),reInput=document.getElementById("kr-retype"),reMsg=document.getElementById("kr-retype-msg"),reSkip=document.getElementById("kr-retype-skip");
+  function plain(x){return String(x).toLowerCase().replace(/\s+/g," ").trim();}
+  function retypeNeeded(){return !!reForm&&active.checked==="again"&&!active.retyped;}
+  function retypeOk(){var t=reInput.value.trim();if(!t)return false;if(plain(t)===plain(answer))return true;var j=judge(t);return !!j.r&&j.r!=="near";}
   function judge(typed){
    var r=E.fmatch?E.fmatch(typed,[answer].concat(base.aliases)):(engine.matches(typed,answer,base.aliases)?"exact":"");
    return {r:r,note:E.fnote?E.fnote():"",reject:!!(E.freject&&E.freject())};
@@ -176,7 +185,8 @@ function create(E){
    if(active.checkedNote&&!active.skipped&&c!=="claimed")msg+=" "+active.checkedNote;
    if(ok&&c!=="claimed"&&root.KeystoneFeedback)comparison.innerHTML=root.KeystoneFeedback.markup("correct",{key:active.complete,animate:fresh})+" "+E.esc(msg);else comparison.textContent=msg;
    if(claim)claim.hidden=!(c==="again"&&!active.skipped&&!active.checkedReject&&reportsOn()&&String(active.checkedTyped||"").trim());
-   next.focus();
+   if(reForm){reForm.hidden=!retypeNeeded();if(reForm.hidden&&reSkip)reSkip.hidden=true;}
+   if(retypeNeeded())reInput.focus();else next.focus();
   }
   function record(matched,near,skipped,note,reject,typed){
    var used=!!(active.hinted&&active.hinted[id])&&!auto;
@@ -197,7 +207,11 @@ function create(E){
    if(active.phase!=="back"||active.checked!=="again"||active.checkedReject||done)return;
    sendReport(base,active.checkedTyped);active.checked="claimed";saveActive();showChecked(false);
   };
-  next.onclick=function(){if(done||active.phase!=="back"||!active.checked)return;done=true;var o=active.checked;["checked","checkedNear","skipped","checkedNote","checkedReject","checkedTyped"].forEach(function(k){delete active[k];});if(active.hinted)delete active.hinted[id];advance(o);};
+  next.onclick=function(){if(done||active.phase!=="back"||!active.checked)return;
+   if(retypeNeeded()&&!retypeOk()){reMsg.textContent=reInput.value.trim()?"Not quite. Copy the answer shown above: "+answer+".":"Type the answer shown above: "+answer+".";if(reSkip)reSkip.hidden=false;reInput.focus();return;}
+   done=true;var o=active.checked;["checked","checkedNear","skipped","checkedNote","checkedReject","checkedTyped","retyped"].forEach(function(k){delete active[k];});if(active.hinted)delete active.hinted[id];advance(o);};
+  if(reForm){reForm.onsubmit=function(ev){ev.preventDefault();next.onclick();};reInput.oninput=function(){reMsg.textContent="";};}
+  if(reSkip)reSkip.onclick=function(){if(done||!retypeNeeded())return;active.retyped=true;saveActive();next.onclick();};
   if(active.phase==="back"&&active.checked)showChecked(false);else input.focus();
  }
  function finish(){
