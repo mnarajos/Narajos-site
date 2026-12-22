@@ -66,7 +66,15 @@ function create(E){
   return '<div class="kr-mode" role="group" aria-label="How you answer"><p class="kr-subtle">How do you want to answer? This applies to your next set.</p>'+
    '<button type="button" class="btn kr-modebtn" data-krmode="type" aria-pressed="'+(m==="type")+'"><strong>Type it</strong><span>I check your answer</span></button>'+
    '<button type="button" class="btn kr-modebtn" data-krmode="flip" aria-pressed="'+(m==="flip")+'"><strong>Flip it</strong><span>Tap to see the answer then mark yourself</span></button></div>';}
- function newCards(){return cards.filter(function(c){return !engine.get(c.id);});}
+ /* New cards come only from the topics the student has ticked, when the course lists its topics (E.topicGroups,
+    a function so the course can build the list after its own data has loaded). */
+ var topicList;
+ function topics(){
+  if(topicList===undefined)topicList=E.topicGroups&&root.KeystoneFlashTopics?root.KeystoneFlashTopics.create({key:E.topicsKey||storageKey+"-topics",groups:E.topicGroups(),
+   started:function(deck){return cards.some(function(c){return c.deck===deck&&!!engine.get(c.id);});}}):null;
+  return topicList;
+ }
+ function newCards(){var t=topics();return cards.filter(function(c){return !engine.get(c.id)&&(!t||t.has(c.deck));});}
  function plural(n,one,many){return n+" "+(n===1?one:many);}
  function menu(){
   active=null;var r=restore(),due=dueCards().length,sec=secureCards().length,secDue=secureDue().length,fresh=newCards().length;
@@ -79,12 +87,13 @@ function create(E){
   var main=acts[0],visible=acts.filter(function(a,k){return k>0&&a.id==="secure";}),more=acts.filter(function(a,k){return k>0&&a.id!=="secure";});
   var h='<p class="crumb"><a href="#flashcards">← Flashcards</a></p><h1>Flashcard review</h1>'+
    '<section class="kr-entry kr-lively"><p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+sec+'</strong> secure</span></p>'+
-   (main?'<div class="kr-actions"><a href="'+main.href+'" class="btn primary">'+E.esc(main.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'<p>You are all caught up. Come back tomorrow for your next review.</p>')+'</section>'+
+   (main?'<div class="kr-actions"><a href="'+main.href+'" class="btn primary">'+E.esc(main.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':(topics()&&!topics().any()?'':'<p>You are all caught up. Come back tomorrow for your next review.</p>'))+(topics()?topics().markup(E.esc):'')+'</section>'+
    '<details class="kr-more"><summary>More ways to practise</summary>'+modeButtons()+
    (more.length?'<div class="kr-actions">'+more.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'')+
    '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review.</p>'+
    '<p class="kr-subtle"><a href="#flashcards">Topic and timed flashcards</a> also count towards this review.</p></details>';
   E.render(h);
+  if(topics())topics().bind(document,menu);
   var box=document.querySelector(".kr-mode");
   if(box)box.onclick=function(ev){var b=ev.target.closest?ev.target.closest("[data-krmode]"):null;if(!b)return;setMode(b.getAttribute("data-krmode"));menu();var d=document.querySelector(".kr-more");if(d)d.open=true;};
  }
@@ -93,10 +102,12 @@ function create(E){
   if(route==="spaced-due")list=dueCards();
   else if(route==="spaced-secure")list=secureDue();
   else if(route==="spaced-weak")list=list.filter(function(c){return engine.weak(c.id);});
-  else if(route==="spaced-new")list=list.filter(function(c){return !engine.get(c.id);});
+  else if(route==="spaced-new")list=newCards();
   return shuffle(list).slice(0,route==="spaced-due"||route==="spaced-secure"?20:12).map(function(c){return c.id;});
  }
  function start(route){
+  /* Nothing ticked yet: show the review page, where the topics are chosen, instead of an empty set. */
+  if(route==="spaced-new"&&topics()&&!topics().any())return menu();
   var old=restore();
   if(route==="spaced-resume"){if(!old)return empty("There is no unfinished set.");active=old;if(E.guardOn)E.guardOn();return show();}
   if(old&&old.route===route){active=old;if(E.guardOn)E.guardOn();return show();}
@@ -249,7 +260,7 @@ function create(E){
  function route(hash){if(hash==="spaced")return menu();if(/^spaced-(?:due|new|weak|secure|resume)$/.test(hash))return start(hash);menu();}
  function isActive(){return !!(active&&!active.over);}
  function adopt(session){active=session;if(E.guardOn)E.guardOn();return show();}
- return {route:route,isActive:isActive,adopt:adopt,getMode:getMode,setMode:setMode,modeButtons:modeButtons,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
+ return {route:route,isActive:isActive,adopt:adopt,topics:topics,getMode:getMode,setMode:setMode,modeButtons:modeButtons,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
 }
 root.KeystoneAlevelReview=root.KeystoneFlashRunner={create:create,hintPattern:hintPattern,keyboardable:keyboardable};
 })(window);

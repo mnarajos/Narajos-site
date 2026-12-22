@@ -53,7 +53,7 @@ var runner=window.KeystoneFlashRunner?window.KeystoneFlashRunner.create({
  quips:["Well done, future clinician! 🩺","Another set secured! 🌟","Recall power activated! ⚡","That is learning sticking! 🧠"],
  finishLinks:function(ctx){
   var back="#"+(active?flashcardReturn(active.scope)[0]:"flashcards");
-  var fresh=cards.filter(function(c){return !review.get(c.id);}).length;
+  var fresh=cards.filter(isNewCard).length;
   return {back:back,more:ctx.good&&fresh>0?{href:"#cards/new",label:"Learn "+Math.min(12,fresh)+" new cards"}:null};
  },
  onFinish:function(){active=null;}
@@ -170,6 +170,11 @@ function showLearn(id){
  var h='<div class="learning">'+crumb("area/"+s.areaId,"Topic Area "+areaById[s.areaId].number)+'<div class="eyebrow">Learning · '+esc(s.id)+'</div><h1>'+esc(s.title)+'</h1><p class="lead">'+esc(s.summary)+'</p><section class="paper"><h2>What you need to understand</h2><ul class="keylines">'+s.points.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul><div class="callout"><strong>Check your understanding</strong><p>Can you explain these ideas without looking? If not, read again before attempting the flashcards.</p></div><div class="actions">'+link("cards/"+s.id,"Recall with flashcards","primary")+link("practice/"+s.id,"Apply to a question")+'</div></section><div class="session-tools">'+link("area/"+s.areaId,"Back to topic area")+'</div></div>'+sourceNote();
  render(h);
 }
+/* My topics (F170): new cards come only from the topic areas the student has ticked. */
+var flashTopics=window.KeystoneFlashTopics?window.KeystoneFlashTopics.create({key:"narajos-human-biology-flashcard-topics-v1",
+ groups:[{title:"F170 topic areas",topics:areas.map(function(a){return {id:a.id,label:"Topic Area "+a.number+": "+a.title};})}],
+ started:function(id){return cards.some(function(c){return c.areaId===id&&!!review.get(c.id);});}}):null;
+function isNewCard(c){return !review.get(c.id)&&(!flashTopics||flashTopics.has(c.areaId));}
 function cardsFor(scope){
  if(scope==="f171")return f171Cards.slice();
  if(scope==="f171-due")return f171Cards.filter(c=>review.due(c.id)&&!review.secure(c.id));
@@ -179,7 +184,7 @@ function cardsFor(scope){
  if(scope==="due")return cards.filter(function(c){return review.due(c.id)&&!review.secure(c.id);});
  if(scope==="secure")return cards.filter(function(c){return review.secure(c.id)&&review.due(c.id);});
  if(scope==="weak")return cards.filter(function(c){return review.weak(c.id);});
- if(scope==="new")return cards.filter(function(c){return !review.get(c.id);});
+ if(scope==="new")return cards.filter(isNewCard);
  if(scope==="all")return cards.slice();
  if(areaById[scope])return cards.filter(function(c){return c.areaId===scope;});
  if(bySection[scope])return bySection[scope].cards.slice();
@@ -201,18 +206,19 @@ function showFlashMenu(){
  var st=stats(),old=restoreSession(),acts=[];
  if(old&&old.type==="cards")acts.push({id:"resume",href:"#resume",label:"Resume your review ("+old.queue.length+" left)"});
  if(due)acts.push({id:"due",href:"#cards/due",label:"Start today’s review ("+due+" due)"});
- if(st.newCards)acts.push({id:"new",href:"#cards/new",label:"Learn new cards"});
+ if(cards.some(isNewCard))acts.push({id:"new",href:"#cards/new",label:"Learn new cards"});
  if(secDue)acts.push({id:"secure",href:"#cards/secure",label:"Check secure cards ("+secDue+" ready)"});
  if(st.weak)acts.push({id:"weak",href:"#cards/weak",label:"My weak cards"});
  var lead=acts[0],visible=acts.filter(function(a,k){return k>0&&a.id==="secure";}),more=acts.filter(function(a,k){return k>0&&a.id!=="secure";});
  var h=crumb("home","Overview")+'<div class="k-compact-hero"><div class="eyebrow">F170 · Active recall</div><h1>Flashcards</h1></div>';
  h+='<section class="kr-entry kr-lively"><h2>Flashcard review</h2><p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+secure.length+'</strong> secure</span></p>'+
-  (lead?'<div class="kr-actions"><a href="'+lead.href+'" class="btn primary">'+esc(lead.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+esc(a.label)+'</a>';}).join("")+'</div>':'<p>You are all caught up. Come back tomorrow.</p>')+
+  (lead?'<div class="kr-actions"><a href="'+lead.href+'" class="btn primary">'+esc(lead.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+esc(a.label)+'</a>';}).join("")+'</div>':(flashTopics&&!flashTopics.any()?'':'<p>You are all caught up. Come back tomorrow.</p>'))+(flashTopics?flashTopics.markup(esc):'')+
   '<details class="kr-more"><summary>More ways to practise</summary>'+(runner?runner.modeButtons():"")+
   '<div class="kr-actions">'+more.map(function(a){return '<a href="'+a.href+'" class="btn">'+esc(a.label)+'</a>';}).join("")+'<a href="#cards/all" class="btn">Mixed revision across F170</a>'+(f171Cards.length?'<a href="#flashcards/f171" class="btn">F171 flashcards</a>':'')+'<a href="#keyterms/f170" class="btn">Key-term rounds: Timed and Quick 2 minutes</a></div>'+
   '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review. Your progress stays in this browser.</p></details></section>';
  h+='<h2 class="k-subhead">By topic</h2>'+chooserOptions("cards");
  render('<div class="k-wrap">'+h+'</div>');
+ if(flashTopics)flashTopics.bind(main,showFlashMenu);
  var box=main.querySelector(".kr-mode");
  if(box)box.onclick=function(ev){var b=ev.target.closest?ev.target.closest("[data-krmode]"):null;if(!b)return;runner.setMode(b.getAttribute("data-krmode"));showFlashMenu();var d=main.querySelector(".kr-more");if(d)d.open=true;};
 }
@@ -230,6 +236,8 @@ function showPracticeMenu(){
  render('<div class="k-wrap">'+crumb("home","Overview")+'<div class="k-compact-hero"><div class="eyebrow">F170 · Explanation practice</div><h1>Explain the biology</h1><p>Write a short answer, then check the key points.</p></div><div class="k-quick-buttons"><a class="k-shortcut primary" href="#challenge/f170/all"><span class="k-mini-symbol">⚡</span><span><strong>Varied exam questions</strong><small>Choose, order, calculate, and explain</small></span></a><a class="k-shortcut secondary" href="#practice/all"><span class="k-mini-symbol">'+kIcon("book")+'</span><span><strong>Explanation-only practice</strong><small>'+st.sections+' independent prompts</small></span></a></div><h2 class="k-subhead">Choose a topic</h2>'+chooserOptions("practice")+'</div>');
 }
 function createSession(type,scope){
+ /* Nothing ticked yet: show the flashcards page, where the topics are chosen, instead of an empty set. */
+ if(type==="cards"&&scope==="new"&&flashTopics&&!flashTopics.any())return showFlashMenu();
  var selected=type==="cards"?cardsFor(scope).map(function(x){return x.id;}):sectionsFor(scope).map(function(x){return x.id;});
  if(!selected.length)return empty("No items are available in this selection. Try another topic or review mode.");
  var n=(areaById[scope]||scope==="all")?10:12;

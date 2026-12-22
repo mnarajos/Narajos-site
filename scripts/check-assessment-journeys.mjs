@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { gcseCardTestAnswer } from "./gcse-card-test-answer.mjs";
+import { tickAllFlashcardTopics } from "./flashcard-topics-test.mjs";
 
 export async function checkAssessmentJourneys(browser,base) {
   const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
+  await context.addInitScript(tickAllFlashcardTopics);
   await context.addInitScript(()=>{try{localStorage.setItem("narajos-alevel-review-mode-v1","flip");}catch(_){}});
   // These functional checks navigate away from active practice and deliberately reload drafts.
   context.on("page",tab=>tab.on("dialog",dialog=>dialog.type()==="beforeunload"?dialog.accept():dialog.dismiss()));

@@ -15,6 +15,11 @@ function create(env){
    cards.push(card);byId[card.id]=card;
   });
  });
+ /* My topics: new cards come only from the topics the student has ticked. */
+ var topics=root.KeystoneFlashTopics?root.KeystoneFlashTopics.create({key:"narajos-gcse-flashcard-topics-v1",
+  groups:E.SCI.map(function(sc){return {title:sc.name,subject:sc.topics[0][0].charAt(0),topics:sc.topics.filter(function(t){return (root.KeystoneGcseDecks||{})[t[0]];}).map(function(t){return {id:t[0],label:t[2]};})};}),
+  started:function(t){return cards.some(function(c){return c.topic===t&&!!engine.get(c.id);});}}):null;
+ function isNew(c){return !engine.get(c.id)&&(!topics||topics.has(c.topic));}
  function valid(card){return card&&!(card.tier==="H"&&E.getTier()==="F");}
  function subjectForRoute(route){return (/^flash(?:cards|review|weak|mixed|resume|secure)-([bcp])$|^(?:cards|paperflash)-([bcp])\d+$/.exec(route)||[]).slice(1).find(Boolean);}
  function menuLink(subject){return "#flashcards"+(subject?"-"+subject:"");}
@@ -39,7 +44,7 @@ function create(env){
   var hasResume=resume&&(!subject||subjectForRoute(resume.route)===subject);
   var due=pool.filter(function(c){return engine.due(c.id)&&!engine.secure(c.id);}).length;
   var secureAll=pool.filter(function(c){return engine.secure(c.id);}),secDue=secureAll.filter(function(c){return engine.due(c.id);}).length;
-  var fresh=pool.filter(function(c){return !engine.get(c.id);}).length,weak=engine.stats(ids).weak;
+  var fresh=pool.filter(isNew).length,weak=engine.stats(ids).weak;
   var papers=E.PAPERS.filter(function(p){return !subject||p.id.startsWith(subject);});
   var acts=[];
   if(hasResume)acts.push({id:"resume",href:"#flashresume"+suffix,label:"Resume your review ("+resume.queue.length+" left)"});
@@ -54,7 +59,8 @@ function create(env){
     return '<a class="btn" href="#paperflash-'+p.id+'">'+E.esc(p.name.replace(sc.name+" ",""))+'</a>';
    }).join("")+'</nav>':'')+
    '<section class="kr-entry kr-lively"><h2>Flashcard review</h2><p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+secureAll.length+'</strong> secure</span></p>'+
-   (main?'<div class="kr-actions"><a href="'+main.href+'" class="btn primary">'+E.esc(main.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'<p>You are all caught up. Come back tomorrow.</p>')+
+   (main?'<div class="kr-actions"><a href="'+main.href+'" class="btn primary">'+E.esc(main.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':(topics&&!topics.any()?'':'<p>You are all caught up. Come back tomorrow.</p>'))+
+   (topics?topics.markup(E.esc,subject?function(g){return g.subject===subject;}:null):'')+
    '<details class="kr-more"><summary>More ways to practise</summary>'+runner.modeButtons()+
    (more.length?'<div class="kr-actions">'+more.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'')+
    '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review. Progress stays in this browser.</p></details></section>';
@@ -69,6 +75,7 @@ function create(env){
    h+='</div></section>';
   });
   E.render(h);
+  if(topics)topics.bind(document,function(){menu(subject);});
   var box=document.querySelector(".kr-mode");
   if(box)box.onclick=function(ev){var b=ev.target.closest?ev.target.closest("[data-krmode]"):null;if(!b)return;runner.setMode(b.getAttribute("data-krmode"));menu(subject);var d=document.querySelector(".kr-more");if(d)d.open=true;};
  }
@@ -86,7 +93,7 @@ function create(env){
    ids=base.filter(function(c){return engine.weak(c.id);});
    return shuffle(ids).map(function(c){return c.id;});
   }
-  else if(/^flashmixed(?:-[bcp])?$/.test(route))ids=shuffle(base.filter(function(c){return !engine.get(c.id);})).slice(0,12);
+  else if(/^flashmixed(?:-[bcp])?$/.test(route))ids=shuffle(base.filter(isNew)).slice(0,12);
   else if(/^cards-[bcp]\d+$/.test(route))ids=base.filter(function(c){return c.topic===route.slice(6);});
   else if(/^paperflash-[bcp]\d$/.test(route)){
    var p=E.PAPERS.filter(function(p){return p.id===route.slice(11);})[0];ids=p?base.filter(function(c){return p.topics.indexOf(c.topic)>=0;}):[];
@@ -123,7 +130,7 @@ function create(env){
   quips:["Science-tific! 🔬","You’re on a roll! 🧪","Another set secured! 🌟","Recall power activated! ⚡"],
   finishLinks:function(ctx){
    var subject=active?subjectForRoute(active.route):"",suffix=subject?"-"+subject:"";
-   var fresh=reviewPool(subject).filter(function(c){return !engine.get(c.id);}).length;
+   var fresh=reviewPool(subject).filter(isNew).length;
    return {back:deckReturn||menuLink(subject),more:ctx.good&&fresh>0?{href:"#flashmixed"+suffix,label:"Learn "+Math.min(12,fresh)+" new cards"}:null};
   }
  });
@@ -135,6 +142,8 @@ function create(env){
   deckReturn=history.state?.deckReturn||(previousIsOrigin?previousHash:fallback);
   history.replaceState({...history.state,deckReturn:deckReturn},"");
   var prior=applyTier(restored()),subject=subjectForRoute(route);
+  /* Nothing ticked yet: show the flashcards page, where the topics are chosen, instead of an empty set. */
+  if(/^flashmixed(?:-[bcp])?$/.test(route)&&topics&&!topics.any())return menu(subject);
   if(/^flashresume(?:-[bcp])?$/.test(route)){
    if(!prior||!prior.queue.length||subject&&subjectForRoute(prior.route)!==subject)return empty("There is no unfinished flashcard session for this subject and tier.",subject);
    active=prior;
