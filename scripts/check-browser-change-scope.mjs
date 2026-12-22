@@ -149,5 +149,12 @@ try{
   assert(jobs.some(job=>job[1]==='gate'),'the workflow must contain the gate job');
   const triggers=readFileSync('.github/workflows/browser-smoke.yml','utf8').split('jobs:\n')[0];
   assert.match(triggers,/\n  pull_request:\n  workflow_dispatch:\n/,'the workflow must start on every pull request, or the required gate would never report on some');
+  // Runs on main take turns: pushes share one group, a started run is never cancelled, and a waiting run gives way to a newer one.
+  const turns=(triggers.match(/\nconcurrency:\n((?:  .*\n)+)/)||[,''])[1];
+  assert(turns.includes("  group: ${{ github.workflow }}-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref) || github.sha }}\n"),'pull requests are grouped by number and pushes by branch, so runs on main take turns');
+  assert(turns.includes("  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n"),'only a pull request run may be cancelled once it has started');
+  assert(!/^\s*queue:/m.test(turns),'no queue setting: a run on main that is waiting must give way to a newer one');
+  // A run on main must stay the full suite, or a replaced run could lose coverage.
+  assert.match(readFileSync('scripts/browser-change-scope.mjs','utf8'),/let result=\{browserRequired:true,scope:'full',reason:'Main\/manual runs retain full coverage\.'\};\n  if\(event\.pull_request\)\{/,'runs on main must keep the full suite');
   console.log(`Browser scope passed ${assertions} change cases, shallow merge integration, NUL/rename parsing, failure/skip gates and browser environment wiring.`);
 }finally{rmSync(root,{recursive:true,force:true});}
