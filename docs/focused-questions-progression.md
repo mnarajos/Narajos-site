@@ -37,3 +37,10 @@ MWB quizzes now have a collapsed **Question sources** picker beside quiz length.
 Questions are drawn only from the selected sources and selected purposes. Sources take turns contributing candidates; when the requested count is smaller than the number of sources, some sources can contribute zero, shown in their labels. Normalised duplicate prompts are removed. Increasing length uses a stable selection priority, preserving existing questions and exclusions. Mixed sets are ordered using existing demand metadata; no cross-topic scaffold progression is claimed. Named saved sets and draft recovery retain source choices. Old saved sets without source choices use their selected lesson.
 
 Additional browser checks exercise strict source scope, search, deselecting the main lesson, preventing an empty selection, persistence across refresh and named-set loading, and reset to the main lesson.
+
+
+## Set-up from 21 December 2026
+
+This replaces the set-up described above where the two differ. Year and Topic stay in view for both activities, and the Course row is removed: the year gives the course. For an MWB quiz the chosen topic is the default source; other topics in the same course sit behind **Add topics**, listed in year order, with **Search topics** and, where a mapping exists, **Add prerequisite questions**. Quiz length is four buttons (5, 10, 15, 20). A message appears only when fewer questions exist than were asked for.
+
+**All purposes** and **Remember only** stay in view. The four separate purposes, Knowledge, Class level and the countdown timer are under **Options**, which shows how many differ from the defaults and offers a reset. Each year group reopens on its own last topic. Printing and "add common errors" share the **More** menu. On the board, Page Down, the right arrow, or Space or Enter away from a button, move one step on; Esc closes; a full-screen button is offered where the browser supports it.
