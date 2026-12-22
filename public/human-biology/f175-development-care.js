@@ -1,4 +1,5 @@
-/* OCR F175 1.3 (development), 2.2 (antenatal care plan), 2.5 (NICE and integrated care boards), 3.4 (reproductive health plan).
+/* The care-plan lessons explain what the published specification lists. They do not tell students what to write in their assessed plans.
+   OCR F175 1.3 (development), 2.2 (antenatal care plan), 2.5 (NICE and integrated care boards), 3.4 (reproductive health plan).
    Level 3 drafts for teacher review. No individual medical advice. */
 (function () {
   "use strict";
@@ -50,9 +51,9 @@
       choice(kit, "who-scan", "Who usually carries out a routine ultrasound scan?", "A sonographer.",
         [["An obstetrician.", "An obstetrician is a doctor who manages higher-risk pregnancy."], ["A health visitor.", "A health visitor mainly supports families with young children."]],
         "Sonographers are trained to produce and read scan images.", "Think of the word sonogram.", "Revisit who is involved."),
-      written("careplan-written", "A pregnant patient has had high blood pressure before. Suggest two things the care plan should include and explain why.",
-        ["More frequent blood pressure and urine protein checks, to find pre-eclampsia early.", "Referral to an obstetrician, because the pregnancy is higher risk.", "Advice on warning signs, so that help is sought quickly."],
-        "The plan should include more frequent blood pressure and urine checks, because high blood pressure raises the risk of pre-eclampsia and early signs can then be found. It should also include referral to an obstetrician, who specialises in higher-risk pregnancies.", "What problem is linked to blood pressure in pregnancy?")
+      written("careplan-written", "A pregnant patient has had high blood pressure before. Explain why this part of the medical history matters.",
+        ["High blood pressure raises the risk of pre-eclampsia.", "Knowing this means blood pressure and urine protein can be checked more often, so a problem is found early.", "The pregnancy is higher risk, so an obstetrician may be involved."],
+        "High blood pressure in the past raises the risk of pre-eclampsia. Knowing this, staff can check blood pressure and urine protein more often, so a problem is found early, and an obstetrician may be involved because the pregnancy is higher risk.", "What problem is linked to blood pressure in pregnancy?")
     ]);
 
   build("f175/2.5.regulators", "a2", "How do NICE and integrated care boards affect antenatal care?",
