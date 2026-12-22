@@ -119,7 +119,7 @@ export const gcseLearnTextC5 = {
  "c7-crude": {
   idea: "Crude oil is a mixture of hydrocarbons, and most of them are alkanes.",
   parts: [
-   ["Where it comes from", "Crude oil is a finite resource. It formed from the remains of ancient marine organisms, mainly plankton, that were buried in mud and changed over millions of years."],
+   ["Where it comes from", "Crude oil is a finite resource. It formed from the remains of ancient marine organisms, mainly plankton, that were buried in mud and changed over millions of years. The photo below shows crude oil."],
    ["Hydrocarbons", "A hydrocarbon is a molecule that contains hydrogen and carbon atoms only. Most of the hydrocarbons in crude oil are alkanes. Alkanes are saturated, which means that all the bonds between the carbon atoms are single bonds."],
    ["The alkanes", "The general formula of the alkanes is CₙH₂ₙ₊₂. Methane is CH₄, ethane is C₂H₆, propane is C₃H₈ and butane is C₄H₁₀. Each alkane has one more carbon atom than the one before."]
   ],

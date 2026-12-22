@@ -125,6 +125,12 @@ export const gcseLearnPhotos = {
     note: "This is a cloud chamber, a container of cold vapour. Each short, thick white streak is a trail of tiny droplets left by an alpha particle. The particles are too small to see, so scientists study the evidence that they leave. This is not the gold foil experiment."},
   "c1-shells": {after: 2, id: "potassium-water", title: "Potassium reacting with water",
     note: "Potassium (2,8,8,1) has one electron in its outer shell, and so does sodium (2,8,1). This is why both metals react with water in a similar way. The water contains an indicator, which has turned pink because the solution is alkaline."},
+  "c7-crude": {after: 0, id: "crude-oil-samples", title: "Crude oil",
+    note: "Crude oil in a bottle and a beaker. It looks black where it is deep, and brown where it is a thin layer. It is a mixture of many different compounds, and most of them are hydrocarbons."},
+  "c3-conc": {after: 0, id: "potassium-permanganate-concentrations", title: "One solute at different concentrations",
+    note: "Solutions of potassium permanganate. The concentration increases from left to right. The volumes are about the same, so the tube on the right has the most solute, and its colour is the deepest."},
+  "c10-metals": {after: 0, id: "open-pit-copper-mine", title: "A copper mine from the air",
+    note: "Part of the Chuquicamata copper mine in Chile. The steps are cut so that rock can be dug out from deeper and deeper. The piles around the pit show how much rock is moved."},
   "b3-defence": {after: 1, id: "phagocytosis-tem", title: "Phagocytosis in a white blood cell",
     note: "A white blood cell has taken in another cell. The dark cell sits inside the cytoplasm, where it will be broken down."},
   "c10-recycle": [

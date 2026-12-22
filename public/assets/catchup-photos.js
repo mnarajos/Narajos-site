@@ -240,6 +240,13 @@ const photos = {
   // The owner's images made with Canva AI (22 December 2026); the power pack symbols and one label were corrected, and the two images joined.
   "salt-conducts-only-in-solution": ["", "", "own", 960, 1218,
     "Two circuits, each with a power pack, a bulb and two black rods in a beaker. In A, the beaker holds solid salt and the bulb is off. In B, the beaker holds salt solution, the bulb is lit, and small bubbles cover the parts of the rods that are under the solution."],
+  "crude-oil-samples": ["Petroleum sample.jpg", "Nefronus", "cc0", 960, 960,
+    "A brown glass bottle nearly full of black liquid, next to a small beaker with a little of the same liquid. Where the liquid is thin on the glass, it looks orange-brown."],
+  "potassium-permanganate-concentrations": ["Potassium permanganate solutions 2.JPG", "Leiem", "by-sa/4.0", 960, 446,
+    "Seven test tubes in a white rack, each holding the same depth of liquid. From left to right, the colour changes from almost colourless, through pale pink, to deep purple.",
+    {url: "https://commons.wikimedia.org/wiki/File:Potassium_permanganate_solutions_2.JPG", label: "Potassium permanganate solutions 2", change: "cropped, resized and converted to WebP"}],
+  "open-pit-copper-mine": ["Chuquicamata copper mine chile.jpg", "Owen Cliffe", "by-sa/3.0", 960, 720,
+    "A view from an aeroplane of a very large open pit in bare, orange-brown ground. The sides are cut into steps, and roads and piles of rock surround the pit."],
   "e-coli-sem": ["E. coli Bacteria (7316101966).jpg", "NIAID", "pd", 720, 605,
     "A scanning electron micrograph of many rod-shaped E. coli bacteria lying across each other. The bar at the bottom reads 2 micrometres."],
   "activated-sludge-tank": ["Beckton STP, Activated Sludge Tank - geograph.org.uk - 1481906.jpg", "John Rostron", "by-sa/2.0", 494, 640,

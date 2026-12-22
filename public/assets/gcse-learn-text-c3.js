@@ -63,7 +63,7 @@ export const gcseLearnTextC3 = {
  "c3-conc": {
   idea: "Concentration tells you how much solute is dissolved in a given volume of solution.",
   parts: [
-   ["Meaning", "In a more concentrated solution, there is more solute in the same volume. The solute is the substance that dissolves, and the solvent is the liquid that it dissolves in."],
+   ["Meaning", "In a more concentrated solution, there is more solute in the same volume. The solute is the substance that dissolves, and the solvent is the liquid that it dissolves in. The photo below shows one solute at different concentrations."],
    ["The equation", "concentration (g/dm³) = mass of solute (g) ÷ volume of solution (dm³). Volumes are often in cm³, so convert first: 1 dm³ = 1000 cm³, so divide cm³ by 1000 to get dm³."],
    ["Worked example", "25 g of sugar is dissolved in 500 cm³ of solution. Convert the volume: ⟦500|1000⟧ = 0.5 dm³. Concentration = ⟦25|0.5⟧ = 50 g/dm³."],
    ["Rearranging", "mass = concentration × volume, and volume = ⟦mass|concentration⟧. A solution with a concentration of 50 g/dm³ has 50 g of solute in each dm³."]
