@@ -95,6 +95,9 @@ try{
     assert.match(block,/image: mcr\.microsoft\.com\/playwright:v1\.57\.0-noble@sha256:/);
     assert.match(block,/uses: \.\/scripts\/actions\/browser-test-environment/);
     assert(!block.includes('playwright install --with-deps'));
+    // Every browser job repeats a failed step once and records it (scripts/run-check.mjs).
+    assert.match(block,/    defaults:\n      run:\n        shell: node scripts\/run-check\.mjs --step \{0\}\n/,`${name}: browser jobs use the second-attempt shell`);
+    assert(!/^\s+shell: (?!node scripts\/run-check\.mjs --step \{0\})/m.test(block),`${name}: no step may set its own shell`);
   }
   console.log(`Browser scope passed ${assertions} change cases, shallow merge integration, NUL/rename parsing, failure/skip gates and browser environment wiring.`);
 }finally{rmSync(root,{recursive:true,force:true});}

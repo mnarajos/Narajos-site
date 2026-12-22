@@ -87,6 +87,16 @@ cannot be treated as an approved skip. The existing **Browser checks gate** stil
 reads the overall browser workflow result; its workflow and main-protection
 settings are maintained separately and are not replaced by this selection logic.
 
+A browser check step that fails is run once more (owner decision, 22 December 2026).
+The browser jobs use `node scripts/run-check.mjs --step {0}` as their default shell, so
+every `run:` step in them is covered and a new step needs nothing extra. A real fault
+fails twice and fails the job as before. A step that passes only on its second attempt
+raises a warning on the run that names the check and its first error;
+`node scripts/list-second-attempts.mjs` tallies those warnings over recent runs, and a
+check that appears there repeatedly should be fixed properly. A first attempt longer
+than eight minutes is not repeated. The scope job and the final result check are not
+wrapped. `scripts/check-run-check-test.mjs` tests the wrapper.
+
 Browser jobs use the official Playwright 1.57.0 Ubuntu Noble image pinned by digest,
 Node 22, Playwright 1.57.0 and axe-core 4.10.3. The image contains full Chromium
 (including the binary used by real browser zoom), headless Chromium, Firefox,
