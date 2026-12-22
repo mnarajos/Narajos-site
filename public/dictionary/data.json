@@ -1777,13 +1777,13 @@
       "id": "SCI-0110",
       "term": "cancer",
       "sense": "General",
-      "definition": "A disease involving uncontrolled cell division; some tumours invade other tissues.",
+      "definition": "A disease involving uncontrolled cell division by abnormal cells carrying genetic mutations.",
       "subject": "Biology",
       "courses": [
         "ks3",
         "gcse"
       ],
-      "note": "",
+      "note": "Cancerous tumours can invade other tissues.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
