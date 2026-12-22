@@ -49,6 +49,22 @@ try {
         await previous.click();
         assert.equal(await heading(), seen[i], `${family.id}: going back from step ${i + 2} shows step ${i + 1}`);
       }
+      // The contents list names every step, marks the current one and opens any of them.
+      const contents = page.locator('.al-model > .al-contents-host details');
+      assert.equal(await contents.locator('summary').innerText(), `Contents: step 1 of ${family.steps}`, family.id);
+      assert.equal(await contents.evaluate(el => el.open), false, `${family.id}: contents start closed`);
+      await contents.locator('summary').click();
+      const entries = contents.locator('li > button');
+      assert.equal(await entries.count(), family.steps + 2, `${family.id}: key idea, every step and the questions`);
+      assert.equal(await contents.locator('[aria-current="step"]').count(), 1, family.id);
+      await entries.nth(family.steps).click();
+      assert.equal(await page.locator('.al-model > .al-contents-host summary').innerText(), `Contents: step ${family.steps} of ${family.steps}`, family.id);
+      assert.ok(await page.evaluate(() => /al-step-heading|al-step-check-label/.test(document.activeElement.className)), `${family.id}: focus moves to the chosen step`);
+      await page.locator('.al-model > .al-contents-host summary').click();
+      await page.locator('.al-model > .al-contents-host li > button').nth(1).click();
+      // Previous sits to the left of Next, on the same row or above it.
+      const order = await page.locator('.al-model > .al-controls > button').evaluateAll(all => all.map(b => b.getBoundingClientRect()).map(r => [r.left, r.top]));
+      assert.ok(order[0][1] < order[1][1] || order[0][0] < order[1][0], `${family.id}: Previous comes before Next`);
       // Finish the steps, then use the way back from the questions.
       for (let i = 0; i < family.steps - 1; i++) await page.getByRole('button', { name: 'Next step', exact: true }).click();
       await page.locator('.al-model > .al-controls').getByRole('button').filter({ hasNotText: /Previous step|Key idea/ }).first().click();

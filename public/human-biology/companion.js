@@ -416,6 +416,9 @@ const focusedLessons={
  "f174/4.3.1.management":{area:"a4",section:"4.3.1",title:"How are nutritional disorders treated, and who helps?",practice:"a4",lines:["Match treatments and describe who supports the person."]},
  "f175/3.3.preconception":{area:"a3",section:"3.3",title:"How can preconception care and fertility tests help?",practice:"a3",lines:["Describe preconception care and the main fertility tests."]},
  "f175/4.1.treatments":{area:"a4",section:"4.1",title:"Which treatment suits which cause of infertility?",practice:"a4",lines:["Match treatments to causes and describe regulation."]},
+ "f173/4.2.skills":{area:"a1",section:"4.2",title:"What do hypothesis, variable, hazard and risk mean?",practice:"a1",lines:["Use the general terms of planning: hypotheses, variables, contamination, hazards and risks."]},
+ "f173/4.3.recording":{area:"a1",section:"4.3",title:"How should data be recorded?",practice:"a1",lines:["Distinguish types of data and set out a results table."]},
+ "f173/5.1.errors":{area:"a1",section:"5.1.2",title:"How are anomalies and errors recognised?",practice:"a1",lines:["Tell anomalies, measurement errors and systematic errors apart."]},
  "f173/2.1.count":{area:"a2",section:"2.1",title:"How many red blood cells are in a microlitre?",practice:"a2",lines:["Estimate red cell concentration from a known volume and dilution."]},
  "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
@@ -610,6 +613,9 @@ function areaLessons(unit,a,heading){
    if(unit==="f175"&&a.code==="a2"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f175/2.1">First antenatal appointment</a><a class="button secondary" href="#catchup/f175/2.4">Interpreting signs of pre-eclampsia</a></div>';
    }
+   // Any focused lesson registered for this area and not listed above is listed here, so every lesson can be reached from the unit page.
+   {const unlisted=Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.area===a.code&&!h.includes('#catchup/'+key+'"'));
+    h+=unlisted.map(([key,lesson])=>'<a class="lesson hb-lesson-link" href="#catchup/'+esc(key)+'"><div><strong>'+esc(lesson.title)+'</strong></div></a>').join("");}
    if(hasFocusedLessons)h+='</div>';
    if(unit==="f171")h+='</section>';
   }
