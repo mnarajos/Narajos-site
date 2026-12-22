@@ -18,7 +18,7 @@ Rules in brief:
 | a3 Exchange and transport | 366 | 1.6 / 1.3 / 2.0 / 1.7 | 15% | 34% | 70 | none |
 | a4 Genetic information, variation, and relationships between organisms | 349 | 1.6 / 1.4 / 2.0 / 1.6 | 14% | 39% | 67 | none |
 | a5 Energy transfers in and between organisms | 321 | 1.6 / 1.4 / 2.0 / 1.7 | 17% | 38% | 71 | none |
-| a6 Organisms respond to changes in their internal and external environments | 366 | 1.5 / 1.2 / 1.9 / 1.6 | 8% | 45% | 70 | none |
+| a6 Organisms respond to changes in their internal and external environments | 389 | 1.5 / 1.3 / 1.9 / 1.6 | 14% | 42% | 84 | none |
 | a7 Genetics, populations, evolution, and ecosystems | 289 | 1.5 / 1.3 / 2.0 / 1.6 | 17% | 46% | 51 | none |
 | a8 The control of gene expression | 210 | 1.5 / 1.3 / 2.2 / 1.5 | 18% | 43% | 44 | none |
 | p3s Practical and maths skills | 91 | 1.5 / 1.6 / 1.8 / 1.6 | 21% | 43% | 23 | none |

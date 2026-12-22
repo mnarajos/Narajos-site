@@ -287,4 +287,26 @@
      ["The embryo is fertilised again inside the uterus", "Fertilisation happened in the dish."],
      ["Transfer makes implantation certain", "Implantation is uncertain."]],
     "Transfer places the embryo in the uterus; implantation into the lining may or may not follow.", "Is transfer the same as implantation?");
+
+  // ---- Development, care plans and regulators (1.3, 2.2, 2.5, 3.4), added 21 Dec
+  S("a1-blastocyst", "1.3", "core", "produce", "f175/1.3.development#early", "C:M R:M A:M S:M",
+    "What is the correct order of early development?",
+    [["Zygote, blastocyst, embryo, fetus", ""], ["Blastocyst, zygote, fetus, embryo", "The zygote comes first, at fertilisation."], ["Zygote, fetus, embryo, blastocyst", "The fetus is the last of these stages."], ["Embryo, zygote, blastocyst, fetus", "The zygote comes before the embryo."]],
+    "Fertilisation gives a zygote, then a blastocyst, an embryo and a fetus.", "Which is a single cell?");
+  S("a1-fetus-week", "1.3", "core", "produce", "f175/1.3.development#later", "C:M R:M A:M S:M",
+    "From about which time after fertilisation is the developing baby called a fetus?",
+    [["From week 9", ""], ["From day 1", "At day 1 there is a zygote."], ["From week 2", "At week 2 implantation is finishing."], ["From week 30", "The fetal stage starts long before this."]],
+    "The embryo stage lasts to the end of week 8.", "When does the embryo stage end?");
+  S("a2-obstetrician", "2.2", "core", "produce", "f175/2.2.careplan#people", "C:M R:M A:M S:M",
+    "Which professional is a doctor specialising in higher-risk pregnancy?",
+    [["Obstetrician", ""], ["Sonographer", "A sonographer carries out scans."], ["Health visitor", "A health visitor supports young families."], ["Embryologist", "An embryologist works in a fertility laboratory."]],
+    "Obstetricians specialise in pregnancy and birth.", "Think of the doctor for complications.");
+  S("a2-icb", "2.5", "core", "produce", "f175/2.5.regulators#icb", "C:M R:M A:M S:M",
+    "What does an integrated care board do for maternity care?",
+    [["Plans and funds local services", ""], ["Writes national research guidance", "NICE writes national guidance."], ["Carries out each woman's scans", "Sonographers carry out scans."], ["Delivers babies on the ward", "Midwives and obstetricians deliver babies."]],
+    "ICBs arrange NHS services for their area.", "Is its role local or national?");
+  S("a3-counsellor", "3.4", "core", "produce", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M",
+    "A couple feel very anxious during fertility treatment. Which role in the plan addresses this most directly?",
+    [["A counsellor", ""], ["An embryologist", "An embryologist works with embryos."], ["A sonographer", "A sonographer produces scans."], ["A phlebotomist", "A phlebotomist takes blood samples."]],
+    "Counsellors give emotional support.", "Who supports feelings?");
 })();
