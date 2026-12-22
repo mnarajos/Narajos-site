@@ -7,11 +7,10 @@ on:
       - 'public/**'
       - 'scripts/**'
       - '.github/workflows/browser-smoke.yml'
+  # Every pull request (22 December 2026), so the gate job at the end of this file always reports.
+  # The scope job skips the browser jobs when no file under public/ or scripts/ changed, as the
+  # path filter that used to be here did.
   pull_request:
-    paths:
-      - 'public/**'
-      - 'scripts/**'
-      - '.github/workflows/browser-smoke.yml'
   workflow_dispatch:
 
 # A newer push to a pull request cancels that pull request's older run of this workflow.
@@ -796,3 +795,25 @@ jobs:
       - uses: ./scripts/actions/browser-test-environment
       - name: Sample the same routes before and after the change
         run: node scripts/measure-site.mjs perf-baseline/public
+
+  # The one check the main-branch rule requires, under the name "Browser checks gate".
+  # It needs every other job, so it reports when they have finished: no job waits and holds a machine,
+  # and re-running failed jobs re-runs this one too. Until 22 December 2026 a separate workflow
+  # (browser-gate.yml) polled for this workflow's result for up to 90 minutes on its own machine.
+  # Add any new job in this file to the needs list; scripts/check-browser-change-scope.mjs checks it.
+  gate:
+    name: Browser checks gate
+    if: ${{ always() }}
+    needs: [scope, human-biology-skin, course-skins, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-interactions, alevel-hint-interactions, chromium-lesson-support, chromium-smoke, additional-browser-smoke, visual-audit, performance-sample]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require every browser job to have passed, or an approved skip
+        env:
+          BROWSER_JOB_RESULTS: ${{ toJSON(needs) }}
+          BROWSER_EVENT: ${{ github.event_name }}
+        run: node scripts/browser-job-results.mjs --all
