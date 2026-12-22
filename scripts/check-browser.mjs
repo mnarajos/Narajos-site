@@ -1,6 +1,6 @@
 /* Headless real-browser smoke checks for Narajos revision tools.
  * Distinct from unit tests: these exercise rendered DOM, navigation and mobile layout.
- * Run after: npm install --no-save playwright@1.56.1 && npx playwright install chromium
+ * Run after: npm install --no-save playwright@1.57.0 && npx playwright install chromium
  */
 import {checkAboutNavigation} from "./check-about-navigation.mjs";
 import {checkAssessmentJourneys} from "./check-assessment-journeys.mjs";

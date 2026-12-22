@@ -12,7 +12,7 @@ runs:
         node-version: '22'
     - name: Install pinned JavaScript test dependencies
       shell: bash
-      run: npm install --no-save playwright@1.56.1 axe-core@4.10.3
+      run: npm install --no-save playwright@1.57.0 axe-core@4.10.3
     - name: Verify browser and system dependencies
       shell: bash
       env:
