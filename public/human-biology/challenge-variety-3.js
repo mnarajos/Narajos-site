@@ -240,11 +240,11 @@ var additions=[
 },
 {
  id:"var3-f170-action-potential-order",unit:"f170",area:3,section:"3.2.1",type:"order",level:"apply",
- register:"3.2.1-r03",cras:"Complexity: link ion movements to changes in membrane potential.",
+ register:"3.2.1-r03",cras:"Complexity: sequence voltage changes relative to the resting level.",
  stem:"Put these stages of an action potential in order.",
- items:["At rest, the inside of the neurone is negative compared with the outside","Sodium ions enter and the membrane depolarises","Potassium ions leave and the membrane repolarises","The membrane briefly becomes more negative than at rest (hyperpolarisation)","The resting potential is restored"],
- model:"Resting potential → depolarisation (sodium in) → repolarisation (potassium out) → hyperpolarisation → resting potential restored.",
- explain:"Each step depends on the movement of ions across the membrane. After the action potential, the neurone returns to its resting state.",
+ items:["At rest, the inside of the neurone is negative compared with the outside","The inside becomes less negative, then briefly positive","The potential falls from its peak towards the resting level","The membrane briefly becomes more negative than at rest (hyperpolarisation)","The resting potential is restored"],
+ model:"Resting potential → depolarisation → repolarisation → hyperpolarisation → resting potential restored.",
+ explain:"Follow the change from the negative resting level to the positive peak, back towards rest, briefly below it and then back to rest.",
  misconception:"Depolarisation means the inside becomes less negative, not more.",
  hintCue:"The neurone must be at rest before anything changes."
 },
@@ -318,7 +318,7 @@ var additions=[
  correct:75,tolerance:0,answerUnit:"%",
  numberFeedback:[[0.75,"This is the fraction. Multiply by 100 to give a percentage."],[25,"This is the percentage who still had the disease. The question asks for those free of it."]],
  model:"75%",
- explain:"Percentage = (45 ÷ 60) × 100 = 75%.",
+ explain:"Percentage = (⟦45|60⟧) × 100% = 75%.",
  misconception:"Divide the number who were free of disease by the total, then multiply by 100.",
  hintCue:"Divide the part by the whole, then multiply by 100."
 },

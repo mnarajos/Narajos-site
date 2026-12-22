@@ -19,10 +19,10 @@
   kit.finish([
     {type: "input", key: "cold", heading: "Why can someone shiver and still cool down?", paragraphs: [
       ...lesson.explain,
-      "In cold conditions, narrowing blood vessels supplying the skin reduces heat loss. Shivering increases heat production through repeated muscle contractions. If heat loss still exceeds heat production, core temperature falls. Below 35 °C this is hypothermia. As cooling impairs nerve and muscle function, coordination and thinking can deteriorate."
+      "In cold conditions, narrowing of the blood vessels supplying the skin (vasoconstriction) reduces blood flow near the surface and so reduces heat loss. Shivering increases heat production through repeated muscle contractions. If heat loss still exceeds heat production, core temperature falls. Below 35 °C this is hypothermia. As cooling impairs nerve and muscle function, coordination and thinking can deteriorate."
     ]},
     {type: "input", key: "heat", heading: "Why can someone sweat and still overheat?", paragraphs: [
-      "Working muscles release heat. Increased blood flow to the skin can help transfer heat to cooler surroundings. Sweat removes heat when it evaporates. In humid air sweat evaporates more slowly. If heat gain and production exceed heat loss, core temperature rises. This is hyperthermia when the rise takes the core above its normal range.",
+      "Working muscles release heat. Widening of the blood vessels supplying the skin (vasodilation) increases blood flow near the surface and can help transfer heat to cooler surroundings. Sweat removes heat when it evaporates. In humid air sweat evaporates more slowly. If heat gain and production exceed heat loss, core temperature rises. This is hyperthermia when the rise takes the core above its normal range.",
       "Sweating and a rapid pulse may accompany overheating. Severe overheating can disturb brain function and cause confusion. Confusion can therefore occur at either extreme. A core reading helps distinguish them."
     ]},
     {type: "input", key: "monitor", heading: "How do repeated readings help?", paragraphs: [

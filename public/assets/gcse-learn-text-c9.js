@@ -17,7 +17,7 @@ export const gcseLearnTextC9 = {
  "c9-early": {
   idea: "The early atmosphere was mostly carbon dioxide. Plants and algae, the oceans and the formation of rocks and fossil fuels slowly lowered the carbon dioxide and raised the oxygen.",
   parts: [
-   ["The early atmosphere", "The Earth is about 4.6 billion years old, so the evidence for the early atmosphere is limited. One theory says that in the first billion years there was a lot of volcanic activity. The volcanoes released gases that formed the early atmosphere, and water vapour that condensed to form the oceans."],
+   ["The early atmosphere", "The Earth is about 4.6 billion years old, so the evidence for the early atmosphere is limited. One theory says that in the first billion years there was a lot of volcanic activity. The volcanoes released gases that formed the early atmosphere, and water vapour that condensed to form the oceans. The photo below shows a volcano erupting today."],
    ["What the early air may have contained", "The early atmosphere may have been like the atmospheres of Mars and Venus today. These are mostly carbon dioxide, with little or no oxygen. Volcanoes also released nitrogen, which gradually built up. There may have been small amounts of methane and ammonia."],
    ["How carbon dioxide decreased", "When the oceans formed, carbon dioxide dissolved in the water. Carbonates were precipitated and formed sediments, so the amount of carbon dioxide in the air went down. Algae and plants also took in carbon dioxide for photosynthesis. Carbon dioxide was also locked away in sedimentary rocks such as limestone, and in fossil fuels such as coal, crude oil and natural gas."],
    ["How oxygen increased", "Algae first made oxygen by photosynthesis about 2.7 billion years ago. Over the next billion years plants evolved and the percentage of oxygen slowly rose. This allowed animals to evolve. Photosynthesis is: carbon dioxide + water → glucose + oxygen."],
@@ -36,7 +36,7 @@ export const gcseLearnTextC9 = {
    ["The greenhouse effect", "Water vapour, carbon dioxide and methane are greenhouse gases. Radiation from the Sun passes through the atmosphere and warms the Earth's surface. The Earth then gives out longer wavelength infrared radiation. Greenhouse gases absorb some of this and send it back out in all directions, so the Earth stays warm enough for life."],
    ["Human activities", "Some human activities increase the greenhouse gases. Burning fossil fuels and deforestation increase carbon dioxide. Farming cattle and rice, and landfill waste, increase methane."],
    ["Global climate change", "Many scientists believe that more greenhouse gases will make the Earth's surface warmer. This is a cause of climate change. Possible effects include rising sea levels, more flooding, more extreme weather, changes to where food can be grown, and changes to the habitats of animals and plants."],
-   ["Judging the evidence", "Climate is very complex, so it is hard to model. Models are simplified, so some opinions in the media may use only part of the evidence and may be biased. Peer review, where other scientists check the work, helps to make results reliable."]
+   ["Judging the evidence", "Climate is very complex, so it is hard to model. Models are simplified, so some opinions in the media may use only part of the evidence and may be biased. Peer review, where other scientists check the work, helps to check that the results and conclusions are valid."]
   ],
   watch: "Greenhouse gases do not trap the Sun's light. They absorb the long wavelength infrared radiation that the Earth gives out.",
   take: [
@@ -65,7 +65,7 @@ export const gcseLearnTextC9 = {
    ["What fuels contain", "Most fuels contain carbon, hydrogen or both. Some, such as coal, also contain sulfur. When a fuel burns with plenty of oxygen, the products are carbon dioxide and water vapour."],
    ["Carbon monoxide and soot", "If there is not enough oxygen, the burning is incomplete. This makes carbon monoxide, and tiny solid carbon particles called soot. Unburned hydrocarbons may also be released. Carbon monoxide is a toxic gas. It is colourless and odourless, so it is hard to detect."],
    ["Sulfur dioxide and oxides of nitrogen", "Sulfur in a fuel burns to make sulfur dioxide. At the high temperatures inside engines, nitrogen and oxygen from the air react to make oxides of nitrogen. Both gases cause breathing problems and cause acid rain."],
-   ["Particulates", "Solid particles in the air are called particulates. They cause health problems for humans, and they cause global dimming, which means less sunlight reaches the Earth's surface."]
+   ["Particulates", "Solid particles in the air are called particulates. They cause health problems for humans, and they cause global dimming, which means less sunlight reaches the Earth's surface. The photo below shows haze that contains particulates."]
   ],
   watch: "Carbon monoxide is made by incomplete combustion, when there is not enough oxygen. Do not say it is made by complete combustion.",
   take: [
@@ -136,7 +136,7 @@ export const gcseLearnTextC9 = {
  "c10-lca": {
   idea: "A life cycle assessment (LCA) looks at the environmental impact of a product at every stage of its life.",
   parts: [
-   ["The four stages", "An LCA looks at extracting and processing raw materials, manufacturing and packaging, use during the product's lifetime, and disposal at the end of its life. Transport and distribution at each stage are included."],
+   ["The four stages", "An LCA looks at extracting and processing raw materials, manufacturing and packaging (the photo shows a cardboard box used as packaging), use during the product's lifetime, and disposal at the end of its life. Transport and distribution at each stage are included."],
    ["What can be measured", "The use of water, resources and energy, and the amount of some wastes, can be measured fairly easily. Giving numbers to the effects of pollution is harder, because it needs value judgements. This means an LCA is not purely objective."],
    ["Misuse", "A selective or shortened LCA can be used to reach a conclusion that was decided in advance, for example in an advertisement."],
    ["Comparing bags", "You may compare shopping bags made from plastic and from paper. Compare each stage, such as the energy and water used to make them, how many times they can be reused, and how they are disposed of."]
@@ -152,8 +152,8 @@ export const gcseLearnTextC9 = {
   idea: "Reducing, reusing and recycling materials saves limited resources and energy, and reduces waste and damage to the environment.",
   parts: [
    ["Why reduce use", "Metals, glass, building materials, clay ceramics and most plastics are made from limited raw materials. Much of the energy used to make them comes from limited resources. Quarrying and mining also damage the environment."],
-   ["Reuse and recycle", "Some products can be reused. Glass bottles can be washed and reused. Glass bottles can also be crushed and melted to make different glass products. Metals can be melted and made into new products."],
-   ["Benefits and limits", "Recycling saves raw materials and energy and reduces waste. However, it takes energy to collect, sort and transport the materials. Some materials are hard to separate."]
+   ["Reuse and recycle", "Some products can be reused. Glass bottles can be washed and reused. The photo shows a shelf with a notice that asks people to reduce their impact, reuse a bread bag for their lunch, and recycle it with soft plastics when it can no longer be reused. Paper can be collected in a bin like the one in the video and recycled. Glass bottles can also be crushed and melted to make different glass products. Metals can be melted and made into new products."],
+   ["Benefits and limits", "Recycling saves raw materials and energy and reduces waste. However, it takes energy to collect, sort and transport the materials. The photo shows boxes and bags of recycling left at the kerb for collection. Some materials are hard to separate."]
   ],
   watch: "Reuse and recycle are different. Reusing keeps the same product. Recycling processes the material into something new.",
   take: [

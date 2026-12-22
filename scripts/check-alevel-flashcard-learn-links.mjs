@@ -4,7 +4,7 @@ import vm from "node:vm";
 // "Show me this word": every Topic 1 card points to a real Learn page, and every mapped word is a real card.
 const html=readFileSync("public/alevel/index.html","utf8");
 const ctx={};vm.createContext(ctx);
-vm.runInContext(html.split("\n").find(l=>l.startsWith("var CARDS=")),ctx);
+vm.runInContext(readFileSync("public/alevel/flashcard-data.js","utf8"),ctx);
 const start=html.indexOf("var FCLEARN=");assert(start>0,"FCLEARN map is missing");
 vm.runInContext(html.slice(start,html.indexOf("\n",start)),ctx);
 const a1=html.slice(html.indexOf("DATA.a1={"),html.indexOf("DATA.a2={"));

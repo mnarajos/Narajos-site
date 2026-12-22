@@ -33,7 +33,7 @@ export const gcseLearnTextC1 = {
   parts: [
    ["Early models", "John Dalton described atoms as solid spheres, and each element had its own type of sphere. After the discovery of the electron, J. J. Thomson suggested the plum pudding model. It had a ball of positive charge with negative electrons spread through it."],
    ["The nuclear model", "In Rutherford's experiment, alpha particles were fired at thin gold foil. Most went straight through. A few were deflected, and a very few bounced back. This showed that the atom is mostly empty space, and that it has a very small, positively charged nucleus that contains most of the mass. This replaced the plum pudding model."],
-   ["Later changes", "Niels Bohr showed that electrons orbit the nucleus in shells at fixed distances. His model agreed with experimental results. Later experiments showed that the positive charge in the nucleus is shared between particles called protons. James Chadwick found that the nucleus also contains neutral particles called neutrons."],
+   ["Later changes", "Niels Bohr suggested that electrons orbit the nucleus in shells at specific distances. His model agreed with experimental results. Later experiments showed that the positive charge in the nucleus is shared between particles called protons. James Chadwick found that the nucleus also contains neutral particles called neutrons."],
    ["Size", "An atom has a radius of about 0.1 nm, which is 1 × 10⁻¹⁰ m. The nucleus has a radius of about one ten-thousandth of that of the atom."]
   ],
   watch: "A model is replaced when new evidence does not fit it. The plum pudding model could not explain why alpha particles bounced back.",
@@ -88,7 +88,7 @@ export const gcseLearnTextC1 = {
  "c1-g1": {
   idea: "The alkali metals in Group 1 react more as you go down the group, because the outer electron is lost more easily.",
   parts: [
-   ["Properties", "Lithium, sodium and potassium are soft metals, and they have low melting points and low densities. Each atom has 1 electron in its outer shell. They react with non-metals to form ionic compounds, in which the metal ion has a charge of +1."],
+   ["Properties", "Lithium, sodium and potassium are soft metals, and they have low melting points and low densities. Each atom has 1 electron in its outer shell. They react with non-metals to form ionic compounds, in which the metal ion has a charge of +1. The photo below shows potassium, which is stored in oil."],
    ["Reaction with water", "Alkali metals react with water to form a metal hydroxide and hydrogen. The hydroxide dissolves, and the solution is alkaline. For example, sodium + water → sodium hydroxide + hydrogen, or 2Na + 2H₂O → 2NaOH + H₂. Lithium fizzes and floats, sodium melts into a ball, and potassium burns with a lilac flame."],
    ["The trend", "Reactivity increases down the group. As the atoms get larger, the outer electron is further from the nucleus and is held less strongly, so it is lost more easily. The melting points and boiling points decrease down the group."]
   ],
@@ -102,7 +102,7 @@ export const gcseLearnTextC1 = {
  "c1-g7": {
   idea: "The halogens in Group 7 become less reactive down the group, and a more reactive halogen displaces a less reactive one.",
   parts: [
-   ["Properties", "The halogens are non-metals. They have 7 electrons in their outer shell, and they exist as molecules of two atoms (F₂, Cl₂, Br₂, I₂). Chlorine is a pale green gas, bromine is a red-brown liquid and iodine is a dark grey solid. The melting points and boiling points increase down the group."],
+   ["Properties", "The halogens are non-metals. They have 7 electrons in their outer shell, and they exist as molecules of two atoms (F₂, Cl₂, Br₂, I₂). Chlorine is a pale green gas, bromine is a red-brown liquid and iodine is a dark grey solid. The melting points and boiling points increase down the group. The photo below shows three halogens at room temperature."],
    ["Reactions", "Halogens react with metals to form ionic compounds that have a halide ion with a charge of −1. They react with non-metals to form molecules that have covalent bonds."],
    ["Reactivity", "Reactivity decreases down the group. The outer shell is further from the nucleus in a larger atom, so it attracts an extra electron less strongly."],
    ["Displacement", "A more reactive halogen displaces a less reactive halogen from a solution of its salt. For example, chlorine + potassium bromide → potassium chloride + bromine. The solution turns orange as bromine forms."]
@@ -178,8 +178,8 @@ export const gcseLearnTextC1 = {
   idea: "The structure of a metal explains its properties, and mixing metals into alloys can make them harder.",
   parts: [
    ["The structure", "A metal has layers of positive ions in a regular pattern. The outer electrons are delocalised, so they move freely through the structure, like a sea of electrons. There are strong electrostatic forces between the positive ions and the electrons."],
-   ["Explaining the properties", "Metals have high melting and boiling points because the forces are strong. They conduct electricity and heat because the delocalised electrons carry the charge and the energy through the metal. They are malleable because the layers of ions can slide over each other."],
-   ["Alloys", "An alloy is a mixture of a metal with other elements. The atoms of the other elements have different sizes, so the layers of ions are disturbed and cannot slide as easily. This makes alloys harder than pure metals. Examples are bronze, brass and steel. The photo below shows a statue made of bronze."]
+   ["Explaining the properties", "Metals have high melting and boiling points because the metallic bonds are strong. They conduct electricity and heat because the delocalised electrons carry the charge and the energy through the metal. They are malleable because the layers of ions can slide over each other."],
+   ["Alloys", "An alloy is a mixture of a metal with other elements. The atoms of the other elements have different sizes, so the layers of ions are disturbed and cannot slide as easily. This makes alloys harder than pure metals. Examples are bronze, brass and steel. Steel is an alloy of iron. The first photo below shows a statue made of bronze. The second photo shows two pans: one made of stainless steel (A) and one made of cast iron (B)."]
   ],
   watch: "Pure metals are soft because the layers slide easily. In an alloy, the different sized atoms stop the layers sliding.",
   take: [
@@ -191,7 +191,7 @@ export const gcseLearnTextC1 = {
  "c2-giantcov": {
   idea: "In giant covalent structures, atoms are joined by strong covalent bonds in a huge network, and carbon forms several of them.",
   parts: [
-   ["Diamond", "In diamond, each carbon atom forms four covalent bonds in a rigid network. Diamond is very hard and has a very high melting point. It does not conduct electricity, because there are no free electrons."],
+   ["Diamond", "In diamond, each carbon atom forms four covalent bonds in a rigid network. Diamond is very hard. It has a very high melting point, because a lot of energy is needed to break the many strong covalent bonds. It does not conduct electricity, because there are no free electrons."],
    ["Graphite", "In graphite, each carbon atom forms three covalent bonds, in layers of hexagons. One electron from each atom is delocalised, so graphite conducts electricity. The layers are held by weak forces, so they can slide, and graphite is soft and slippery. The photo below shows graphite next to a diamond."],
    ["Silicon dioxide", "Silicon dioxide (silica, the main part of sand) is also a giant covalent structure. It has a high melting point and is hard."],
    ["Graphene and fullerenes", "Graphene is a single layer of graphite. It is very strong and conducts electricity. Fullerenes are molecules of carbon that form hollow shapes. The first fullerene was buckminsterfullerene (C₆₀), a ball of 60 carbon atoms. Carbon nanotubes are cylinders of carbon. They are very strong, and they conduct electricity."]

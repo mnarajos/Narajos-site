@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { pressHint, waitForGood, waitForHint } from './alevel-test-waits.mjs';
 
 const cases = [
  {id:'ester-count',topic:'a1',bank:'lipids',index:3},
@@ -35,7 +36,8 @@ try {
       const hints = [];
       for (let i = 0; i < 8 && await page.locator('#hint').isVisible(); i++) {
         await page.clock.fastForward(10001);
-        await page.locator('#hint').press('Enter');
+        await pressHint(page);
+        await waitForHint(page);
         const hint = await page.locator('#hintbox').innerText();
         console.log(JSON.stringify({ width, id: c.id, step, hint }));
         assert(hint.trim(), 'Hint contains support');
@@ -72,7 +74,7 @@ try {
       } else await page.locator(`input[name="${name}"][value="${step ? q.a2 : q.a}"]`).press('Space');
       await page.locator('#act').press('Enter');
     }
-    assert(await page.locator('#fb.good').isVisible());
+    await waitForGood(page);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     console.log(JSON.stringify({ width, id: c.id, retainedAndCompleted: true }));
     await page.close();

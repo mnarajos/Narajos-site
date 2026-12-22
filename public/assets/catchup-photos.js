@@ -23,6 +23,19 @@ const photos = {
     "Three photos labelled A to C. A: a metal cylinder with two holes in its top stands on a black balance. B: a hand holds a dropper over the smaller hole of the cylinder, which sits in a thick brown insulating wrap. C: the cylinder in its wrap with a rod in the larger hole and a thermometer in the smaller one, with wires leading to a red power supply, a voltmeter, an ammeter and a digital stop-clock."],
   "spring-extension-apparatus-and-masses": ["", "", "meade", 960, 618,
     "Two photos labelled A and B. A: a spring hangs from a stand with a wooden splint pointer, beside a tall wooden rule held upright in a base. A small hooked mass stands on the bench. B: close view of the spring with a stack of slotted masses hanging from it, and the red tip of the splint level with a mark on the rule."],
+  // Third batch from Mr Meade, 19 December 2026 (resistance of a wire). Composite of two photos from the bank (b2-013, b2-012).
+  "resistance-wire-apparatus-and-clip": ["", "", "meade", 960, 724,
+    "Two photos labelled A and B. A: a metre rule lies along the front of a bench. Behind it on a wooden board are a digital ammeter reading 0.00, a digital voltmeter reading 1.58 and a yellow power supply, joined by red and black leads. A black lead with a crocodile clip hangs loose at the right. A second lead with a clip is at the left end of the rule. B: close view of a thin wire stretched along the metre rule beside the markings. A crocodile clip grips the wire near the 10 cm mark, and a wooden toothpick lies across the rule."],
+  // Food tests photos from Mr Meade, identified by Dr Narajos on 19 December 2026 (bank b3-047, b3-037).
+  "food-tests-four-positive-results": ["", "", "meade", 960, 720,
+    "Four test tubes in a wooden rack against a dark background. From left to right the liquids are blue-black, yellow-brown, purple and cloudy white."],
+  "benedicts-glucose-series-0-to-10": ["", "", "meade", 750, 580,
+    "Six test tubes in a wooden rack, numbered 0, 2, 4, 6, 8 and 10 from left to right. The liquids change from bright blue, through blue-green and green, to olive green."],
+  // Microscopy practical photos from Mr Meade (bank b3-063, b3-131, b3-076).
+  "toluidine-blue-drop-on-slide": ["", "", "meade", 960, 720,
+    "A glass microscope slide on a white surface. A drop of blue stain lies on the slide. Behind it is a bottle labelled Toluidine Blue with hazard symbols, and a mounted needle lies in front."],
+  "microscope-and-slide-on-stage": ["", "", "meade", 1089, 520,
+    "Two photos labelled A and B. A: a light microscope with an eyepiece, objective lenses, a stage with a clip and focusing knobs. B: a glass slide with a square cover slip over a small blue spot, resting on the stage under an objective lens."],
   "ripple-tank-and-string-waves": ["", "", "meade", 960, 1292,
     "Two photos labelled A and B. A: a dark bar with a small motor fixed to it is hung by blue elastic bands over a shallow tank of water. B: a thin string is stretched along a bench from a vibration generator on a block of white foam to a support on the right, and its middle is blurred into loops where it vibrates. A wooden rule lies along the front of the bench."],
   // Dr Narajos' own photographs, added 18 December 2026. Shown with the credit "Author's own photograph", linked to the terms of use.
@@ -41,6 +54,34 @@ const photos = {
     "Two photos labelled A and B. A: a dark grey coot standing on a metal step, showing long grey toes with flat lobes along each toe. B: a greylag goose standing on concrete, showing pink feet with skin joining the toes."],
   "sheep-resting-in-shade": ["", "", "author", 960, 720,
     "A group of shorn ewes and lambs on dry grass beside a wire fence and a thick hedge. Most are lying down in the shade and a few are standing. Sunlight falls on the grass in the foreground. Some lambs have yellow or blue ear tags and blue marks on their backs."],
+  "insect-and-wind-pollination": ["", "", "author", 960, 640,
+    "Two photos labelled A and B. A: a hoverfly on the orange-red centre of a pink coneflower. B: oak twigs in spring against a blue sky, with new green leaves and small catkins opening."],
+  "frog-on-hand": ["", "", "author", 720, 960,
+    "A small yellow-orange frog with dark markings and a dark patch behind the eye, sitting on the back of a hand in front of green grass."],
+  "steel-and-cast-iron-pans": ["", "", "author", 960, 640,
+    "Two photos labelled A and B. A: a silver-grey stainless steel pan seen from above, with a patterned circle in the centre and a ring of slots around it. B: the inside of a black cast iron frying pan with a rough, matt surface and a pouring lip at the left."],
+  "seedling-conditions-packet-and-bottle": ["", "", "author", 960, 640,
+    "Two photos labelled A and B. A: the back of a basil seed packet lying on a grey worktop, with a sowing and harvest calendar, sowing instructions and a sow depth of 3 mm. B: a hand holds a cut plastic bottle upside down over a small pot with one seedling, under a purple grow light, with other pots and trays behind."],
+  "yogurt-pot-nutrition-label": ["", "", "author", 960, 1280,
+    "A hand holds a pot of natural yogurt with its nutrition table facing forward. The table lists energy, fat, carbohydrate, sugars, fibre, protein and salt, per 100 g and per quarter pot."],
+  "garlic-bulb-with-shoots": ["", "", "author", 960, 1280,
+    "A garlic bulb held in an open palm, split to show its cloves, with green shoots growing from the top."],
+  "cacti-and-succulents-on-windowsill": ["", "", "author", 1280, 960,
+    "A tray of small potted cacti and aloe-like plants with thick, fleshy stems and leaves on a sunny windowsill. Some cacti are covered in spines."],
+  "carousel-horses-at-night": ["", "", "author", 1280, 960,
+    "A lit carousel at night with golden horses on poles going round a circular platform. Riders sit on some of the horses and the picture is blurred by the movement."],
+  "broccoli-and-peppers": ["", "", "author", 720, 960,
+    "A hand holds a head of broccoli wrapped in clear film with a green and yellow label. Behind it on a black worktop are an orange pepper and a red pepper in a clear bag, with a lemon juice bottle and a kettle at the back."],
+  "reduce-reuse-recycle-shelf": ["", "", "author", 960, 720,
+    "A wooden shelf unit holding a green crate of bananas, a clear tray of satsumas, a basket of biscuits and a bin. A paper notice on the shelf is headed Reduce, Reuse, Recycle and asks people to reuse a bread bag and recycle it with soft plastics, under a Field Studies Council logo. A person with a face blurred holds a paper bag and a plastic bag at the right."],
+  "shredded-cardboard-box": ["", "", "author", 720, 960,
+    "A torn and flattened cardboard box with ripped corrugated edges lying on a pale wooden floor, with a strip of black packaging tape across it."],
+  "kerbside-recycling-boxes": ["", "", "author", 960, 720,
+    "Five red lidded boxes, two woven bags (one yellow, one blue) and a wheelie bin stacked beside a hedge at the edge of a road, ready for collection."],
+  "snowy-drive-tyre-tracks": ["", "", "author", 960, 720,
+    "A wet, dark road surface with many curved tyre tracks running through light snow on either side, in front of a large brick building and trees under a grey sky."],
+  "snowy-street-with-motorbike": ["", "", "author", 720, 960,
+    "A snowy residential street. A black motorbike with snow on its seat is parked at the left kerb in the foreground, a white van and a dark car with red lights are ahead, and the road surface is covered in slush and snow."],
   "hooked-fruits-dog-fur": ["", "", "author", 960, 960,
     "Three photos labelled A to C. A: wood avens plants with round, spiky fruit heads. B: two small green fruits on a palm, each with a long hooked tip. C: several of the same fruits caught in a dog's pale fur."],
   "bronze-lion-statue": ["", "", "author", 560, 793,
@@ -95,6 +136,36 @@ const photos = {
     "A fossil ammonite, a flat spiral shell with evenly spaced ribs, set in grey rock. The shell has a dull metallic sheen and a piece of the outer coil is broken away."],
   "diamond-graphite": ["Graphite-and-diamond-with-scale.jpg", "Robert M. Lavinsky", "by-sa/3.0", 720, 421,
     "A dark, shiny lump of graphite on the left and a small, clear, eight-faced diamond crystal on the right, with a 5 millimetre scale bar."],
+  "neurons-from-embryonic-stem-cells": ["Neurons derived from ES cells", "Steven Pollard", "by/4.0", 640, 478,
+    "Fluorescence micrograph on a black background. Many long, thin green threads branch and cross each other. Small round blue dots, the cell nuclei, are scattered between them.", {url: "https://wellcomecollection.org/works/wzqvaqqu", label: "Wellcome Collection"}],
+  "amoeba-proteus-pseudopodia": ["Amoeba proteus with many pseudopodia.jpg", "SmallRex", "by-sa/4.0", 960, 737,
+    "A light-microscope photograph of one amoeba on a grey background. The cell has an irregular shape with about eight finger-like projections, and its cytoplasm looks grainy."],
+  "villi-human-small-intestine": ["Villi from the small intestine", "S. Schuller", "by/4.0", 640, 663,
+    "Coloured micrograph on a black background. Several tall, finger-shaped projections with blue edges point upwards, with gaps between them. Many small red nuclei fill the projections and the layer below.", {url: "https://wellcomecollection.org/works/s8aw7rxq", label: "Wellcome Collection"}],
+  "astronaut-leaping-on-moon": ["AS16-113-18339", "NASA", "pd", 960, 720,
+    "An astronaut in a white spacesuit and large backpack is off the ground, saluting beside a United States flag. Behind him are the lunar lander, a rover and grey hills under a black sky.", {url: "https://images.nasa.gov/details/as16-113-18339", label: "NASA"}],
+  "volcano-eruption-from-space": ["ISS013-E-24184", "NASA", "pd", 960, 630,
+    "View from space of a snow-streaked volcano on an island in a dark blue sea. A thick grey-brown cloud of ash spreads from its summit over the water.", {url: "https://images.nasa.gov/details/iss013e24184", label: "NASA"}],
+  "haze-over-eastern-china": ["Haze over eastern China", "NASA", "pd", 800, 751,
+    "Satellite view of land and coast. A broad grey haze hides most of the land in the centre, with brown hills showing at the upper left and white clouds at the edges.", {url: "https://images.nasa.gov/details/GSFC_20171208_Archive_e001269", label: "NASA"}],
+  "space-shuttle-lift-off": ["STS065-S-049", "NASA", "pd", 900, 763,
+    "A space shuttle rises from its launch pad on a column of bright flame. Large white clouds spread out on both sides at ground level, and the light is reflected in water in front.", {url: "https://images.nasa.gov/details/sts065-s-049", label: "NASA"}],
+  "woodland-waterfall": ["", "", "author", 960, 720,
+    "A wide waterfall drops over a rock ledge into a pool in a wood. A shallow river with many stones flows in front."],
+  "toaster-elements-glowing": ["", "", "author", 720, 960,
+    "Looking down into a toaster that is switched on. Thin metal heating strips glow red-orange behind wire guards."],
+  "plant-stem-tissues-low-power": ["", "", "author", 720, 754,
+    "Thin slice of a plant stem seen through a light microscope. Several round groups of small, thick-walled cells stained red are spread among larger, pale, thin-walled cells."],
+  "one-mole-of-four-substances": ["Becher con una mole di diverse sostanze.jpg", "GloriaBo", "by-sa/4.0", 960, 543,
+    "Four labelled glass beakers in a row. From left to right: a large beaker of white sucrose, a beaker of blue copper sulfate crystals, a small beaker of white sodium chloride, and a small beaker with a shallow layer of water. The amounts get smaller from left to right."],
+  "potassium-under-oil": ["Potassium.jpg", "Jurii", "by/3.0", 960, 960,
+    "A sealed glass tube of clear oil lies on a white surface. Inside are two shiny silver balls of metal and a few much smaller ones."],
+  "chlorine-bromine-iodine-bulbs": ["Halogens.jpg", "W. Oelen", "by-sa/3.0", 800, 350,
+    "Three sealed glass bulbs in a row. The left bulb holds a pale yellow-green gas. The middle bulb holds a small pool of very dark liquid and orange-brown vapour. The right bulb has dark grey solid on the glass and faint purple vapour."],
+  "catalytic-converter-cut-open": ["Aufgeschnittener Metall Katalysator für ein Auto.jpg", "Stahlkocher", "by-sa/2.0", 640, 297,
+    "A metal catalytic converter from a car, shaped like a wide tube, with a section of its case cut away. Inside is a honeycomb of many tiny metal channels."],
+  "oil-refinery-columns": ["ShellMartinez-refi.jpg", "Leonard G.", "sa/1.0", 800, 480,
+    "An oil refinery under a blue sky. Three very tall, plain chimneys stand above many shorter metal towers with pipes, ladders and platforms."],
   "e-coli-sem": ["E. coli Bacteria (7316101966).jpg", "NIAID", "pd", 720, 605,
     "A scanning electron micrograph of many rod-shaped E. coli bacteria lying across each other. The bar at the bottom reads 2 micrometres."],
   "activated-sludge-tank": ["Beckton STP, Activated Sludge Tank - geograph.org.uk - 1481906.jpg", "John Rostron", "by-sa/2.0", 494, 640,
@@ -156,7 +227,7 @@ export function photo(id, title, note, tile = false) {
   const [source, author, licence, width, height, alt, origin] = photos[id];
   const figure = node("figure", "", "catchup-picture");
   const image = node("img", "", "catchup-photo" + (tile ? " catchup-photo-tile" : ""));
-  image.src = (licence === "own" ? "/assets/clinical-photos/" : licence === "author" ? "/assets/own-photos/" : licence === "meade" ? "/assets/contributed-photos/" : "/assets/catchup-photos/") + id + ".webp";
+  image.src = (licence === "own" ? "/assets/clinical-photos/" : licence === "author" ? "/assets/own-photos/" : licence === "meade" || licence === "gray" ? "/assets/contributed-photos/" : "/assets/catchup-photos/") + id + ".webp";
   image.width = width;
   image.height = height;
   image.alt = alt;
@@ -171,8 +242,8 @@ export function photo(id, title, note, tile = false) {
     figure.append(image, caption);
     return figure;
   }
-  if (licence === "meade") {
-    const credit = node("small", "Mr R Meade, with permission");
+  if (licence === "meade" || licence === "gray") {
+    const credit = node("small", licence === "gray" ? "Miss Gray, with permission" : "Mr R Meade, with permission");
     caption.append(node("strong", title), node("span", note), credit);
     figure.append(image, caption);
     return figure;

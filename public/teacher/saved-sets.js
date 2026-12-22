@@ -36,7 +36,7 @@
   initYears();initLessons();
   setPill('modes',S.mode);setPill('know',S.know);setPill('cls',S.cls);
   document.querySelectorAll('#types [data-v]').forEach(b=>b.setAttribute('aria-pressed',String(S.types.includes(b.dataset.v))));
-  $('#wrongs').checked=S.errors;$('#purpose-settings').open=S.mode!=='quiz';
+  $('#wrongs').checked=S.errors;
   render();status('Loaded “'+set.name+'”.');
  });
  $('#delete-set').addEventListener('click',()=>{
