@@ -1,62 +1,83 @@
-// Wording review: for the site owner. Shows one term at a time where the dictionary, glossary and flashcards
-// word the same idea differently for the same course, and collects a proposal for each to paste to Codex.
+// Wording review: for the site owner. Shows one term at a time where the dictionary and the glossary define the
+// same meaning differently for the same course, and collects a proposal for each to paste to Codex.
 // Read-only: it loads the data files the student pages use and never writes to the site.
 (async function () {
   const $ = id => document.getElementById(id);
   const step = $('step'), status = $('status'), course = $('course');
   const norm = s => String(s || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
   const same = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const levelOf = c => /^alevel/.test(c) ? 'alevel' : c;
-  const names = { ks3: 'KS3', gcse: 'GCSE', alevel: 'A-level', aaq: 'AAQ' };
+  // Courses are kept apart exactly: A-level Biology, Chemistry and Physics are three courses, not one level.
+  const names = { ks3: 'KS3', gcse: 'GCSE', 'alevel-biology': 'A-level Biology', 'alevel-chemistry': 'A-level Chemistry', 'alevel-physics': 'A-level Physics', aaq: 'AAQ' };
   const node = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const hash = text => { let x = 2166136261; for (let i = 0; i < text.length; i++) { x ^= text.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36); };
 
   let data;
   try { data = await (await fetch('/dictionary/data.json')).json(); }
   catch (error) { status.textContent = 'The dictionary could not be loaded. Reload the page to try again.'; return; }
 
-  // term key -> { term, rows: [{ where, levels, text, ref }] }. "text" is always the definition side.
+  // term key -> { term, dict: [entries], gloss: [entries], cards: [cards] }
   const terms = new Map(), alias = new Map();
-  const slot = (key, term) => { if (!terms.has(key)) terms.set(key, { term, rows: [] }); return terms.get(key); };
+  const slot = (key, term) => { if (!terms.has(key)) terms.set(key, { term, dict: [], gloss: [], cards: [] }); return terms.get(key); };
   for (const e of data.entries) {
     const key = norm(e.term); if (!key) continue;
-    slot(key, e.term).rows.push({ where: 'Dictionary', levels: [...new Set(e.courses.map(levelOf))], text: e.definition, ref: e.id });
+    slot(key, e.term).dict.push({ courses: e.courses, text: e.definition, ref: e.id, subject: String(e.subject || '').toLowerCase(), sense: e.sense && e.sense !== 'General' ? e.sense : '' });
     for (const a of e.aliases || []) if (norm(a) && !alias.has(norm(a))) alias.set(norm(a), key);
   }
-  for (const g of window.SiteVocabularyData || []) {
-    if (!g || !g.term || !g.meaning) continue;
-    let key = norm(g.term); if (!terms.has(key) && alias.has(key)) key = alias.get(key);
-    slot(key, g.term).rows.push({ where: 'Glossary', levels: [...new Set((g.courses || []).map(levelOf))], text: g.meaning, ref: g.id || '' });
-    for (const v of g.variants || []) if (norm(v) && !alias.has(norm(v)) && !terms.has(norm(v))) alias.set(norm(v), key);
-  }
-  const find = text => { const key = norm(text); return terms.has(key) ? key : alias.get(key) || ''; };
-  // A flashcard belongs to a term when its answer is the term (the clue is the definition),
-  // or its clue asks for the term's definition (the answer is the definition).
-  const card = (level, ref, clue, answer) => {
-    const asked = /^(?:define|what is meant by|what is|what are)\s+(?:the term\s+)?(?:an?\s+|the\s+)?(.+?)\??$/i.exec(String(clue).trim());
-    if (find(answer)) terms.get(find(answer)).rows.push({ where: 'Flashcard', levels: [level], text: clue, ref });
-    else if (asked && find(asked[1])) terms.get(find(asked[1])).rows.push({ where: 'Flashcard', levels: [level], text: answer, ref });
+  const glossary = (list, courses, subjects) => {
+    for (const g of list || []) {
+      if (!g || !g.term || !g.meaning) continue;
+      let key = norm(g.term); if (!terms.has(key) && alias.has(key)) key = alias.get(key);
+      slot(key, g.term).gloss.push({ courses: courses || g.courses || [], text: g.meaning, ref: g.id || '', subjects: (subjects || g.subjects || []).map(x => String(x).toLowerCase().replace('human-biology', 'biology')) });
+      for (const v of g.variants || []) if (norm(v) && !alias.has(norm(v)) && !terms.has(norm(v))) alias.set(norm(v), key);
+    }
   };
-  try { for (const [deck, list] of Object.entries(CARDS)) list.forEach((c, i) => card('alevel', 'A-level deck ' + deck + ', card ' + (i + 1), c[0], c[1])); } catch (error) { /* deck not loaded */ }
-  for (const [deck, list] of Object.entries(window.KeystoneGcseDecks || {})) list.forEach((c, i) => card('gcse', 'GCSE deck ' + deck + ', card ' + (i + 1), c[0], c[1]));
-  for (const group of window.KeystoneF171Recall || []) (group[2] || []).forEach((c, i) => card('aaq', 'Human Biology ' + group[0] + ' ' + group[1] + ', card ' + (i + 1), c[0], c[1]));
+  glossary(window.SiteVocabularyData);
+  glossary(window.ALevelVocabularyData, ['alevel-biology'], ['biology']);
+  const find = text => { const key = norm(text); return terms.has(key) ? key : alias.get(key) || ''; };
+  // A flashcard belongs to a term when its answer is the term, or its clue asks for the term's definition.
+  // Flashcards keep their own wording, so they are shown for information and are never one of the choices.
+  const card = (course, subject, ref, clue, answer) => {
+    const asked = /^(?:define|what is meant by|what is|what are)\s+(?:the term\s+)?(?:an?\s+|the\s+)?(.+?)\??$/i.exec(String(clue).trim());
+    const key = find(answer) || (asked ? find(asked[1]) : '');
+    if (key) terms.get(key).cards.push({ course, subject, ref, text: clue + ' → ' + answer });
+  };
+  try { for (const [deck, list] of Object.entries(CARDS)) list.forEach((c, i) => card('alevel-biology', 'biology', 'A-level deck ' + deck + ', card ' + (i + 1), c[0], c[1])); } catch (error) { /* deck not loaded */ }
+  const gcseSubject = { b: 'biology', c: 'chemistry', p: 'physics' };
+  for (const [deck, list] of Object.entries(window.KeystoneGcseDecks || {})) list.forEach((c, i) => card('gcse', gcseSubject[deck.charAt(0)] || '', 'GCSE deck ' + deck + ', card ' + (i + 1), c[0], c[1]));
+  for (const group of window.KeystoneF171Recall || []) (group[2] || []).forEach((c, i) => card('aaq', 'biology', 'Human Biology ' + group[0] + ' ' + group[1] + ', card ' + (i + 1), c[0], c[1]));
 
-  const hash = text => { let x = 2166136261; for (let i = 0; i < text.length; i++) { x ^= text.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36); };
-  // One unit = one term in one course level with two or more different wordings. Identical wordings are merged.
-  const order = { Dictionary: 0, Glossary: 1, Flashcard: 2 }, units = [];
+  // One unit = one meaning of a term in one course, where the dictionary and glossary word it differently.
+  // A term with several dictionary meanings in a course (cell: living organisms, or electrochemical) is split by
+  // meaning; a glossary entry or flashcard joins a meaning only when its subject matches, and is left out if unclear.
+  const units = [];
   for (const key of [...terms.keys()].sort()) {
     const t = terms.get(key);
-    for (const level of Object.keys(names)) {
-      const wordings = [];
-      for (const r of t.rows.filter(r => r.levels.includes(level)).sort((a, b) => order[a.where] - order[b.where])) {
-        let w = wordings.find(w => same(w.text) === same(r.text));
-        if (!w) wordings.push(w = { text: r.text, where: [], refs: [] });
-        if (!w.where.includes(r.where)) w.where.push(r.where);
-        if (r.ref) w.refs.push(r.where + ' ' + r.ref);
+    for (const course of Object.keys(names)) {
+      const dict = t.dict.filter(d => d.courses.includes(course)), gloss = t.gloss.filter(g => g.courses.includes(course)), cards = t.cards.filter(c => c.course === course);
+      const fits = (subjects, d) => subjects.some(x => x && d.subject.includes(x));
+      const groups = dict.length
+        ? dict.map(d => ({ sense: d.sense || (dict.length > 1 ? d.subject : ''), dict: [d],
+            gloss: dict.length === 1 ? gloss : gloss.filter(g => fits(g.subjects, d) && dict.filter(o => fits(g.subjects, o)).length === 1),
+            cards: dict.length === 1 ? cards : cards.filter(c => fits([c.subject], d) && dict.filter(o => fits([c.subject], o)).length === 1) }))
+        : [...new Set(gloss.map(g => g.subjects.join('/')))].map(subject => ({ sense: subject, dict: [], gloss: gloss.filter(g => g.subjects.join('/') === subject), cards: [] }));
+      for (const group of groups) {
+        const wordings = [];
+        for (const r of group.dict.map(d => ['Dictionary', d]).concat(group.gloss.map(g => ['Glossary', g]))) {
+          let w = wordings.find(w => same(w.text) === same(r[1].text));
+          if (!w) wordings.push(w = { text: r[1].text, where: [], refs: [] });
+          if (!w.where.includes(r[0])) w.where.push(r[0]);
+          if (r[1].ref) w.refs.push(r[0] + ' ' + r[1].ref);
+        }
+        // The id changes when any wording changes, so a term comes back for review if its wording is edited later.
+        if (wordings.length > 1) units.push({ term: t.term, course, sense: group.sense, wordings, cards: group.cards,
+          id: key + '|' + course + '|' + group.sense + '|' + hash(wordings.map(w => same(w.text)).sort().join('|')) });
       }
-      // The id changes when any wording changes, so a term comes back for review if its wording is edited later.
-      if (wordings.length > 1) units.push({ term: t.term, level, wordings, id: key + '|' + level + '|' + hash(wordings.map(w => same(w.text)).sort().join('|')) });
     }
   }
+
+  // Courses with nothing to review (those with no glossary yet) are not offered. The list is exposed for the page's check.
+  for (const option of [...course.options]) if (option.value !== 'all' && !units.some(u => u.course === option.value)) option.remove();
+  window.NarajosWordingReview = { units };
 
   // A small seeded shuffle, so a set number always gives the same ten terms.
   function pick(list, seed) {
@@ -82,10 +103,10 @@
   // Terms already decided are remembered in this browser, so a new set only brings terms not yet decided.
   const DONE = 'narajos-wording-review-done-v1';
   const done = () => { try { const a = JSON.parse(localStorage.getItem(DONE) || '[]'); return new Set(Array.isArray(a) ? a : []); } catch (error) { return new Set(); } };
-  const remember = () => { try { const d = done(); shown.forEach((u, i) => { if (answers[i] && answers[i].choice) d.add(u.id); }); localStorage.setItem(DONE, JSON.stringify([...d])); } catch (error) { /* without storage, decided terms can come round again */ } };
+  const remember = () => { try { const d = done(); shown.forEach((u, i) => { if (answers[i] && (answers[i].choice || answers[i].cards)) d.add(u.id); }); localStorage.setItem(DONE, JSON.stringify([...d])); } catch (error) { /* without storage, decided terms can come round again */ } };
 
   function start() {
-    const decided = done(), inCourse = units.filter(u => course.value === 'all' || u.level === course.value);
+    const decided = done(), inCourse = units.filter(u => course.value === 'all' || u.course === course.value);
     const list = inCourse.filter(u => !decided.has(u.id)), kept = load();
     pool = list.length; total = inCourse.length;
     // A set in progress in this tab is kept as it was, so a reload does not lose or reshuffle it.
@@ -103,8 +124,8 @@
     if (at >= shown.length) return finish(focus);
     const u = shown[at], a = answers[at] || {}, box = node('section', '', 'wr-card');
     status.textContent = 'Term ' + (at + 1) + ' of ' + shown.length + ' · set ' + set + ' · ' + pool + ' of ' + total + ' terms still to decide';
-    box.append(node('h2', u.term), node('p', names[u.level], 'wr-level'));
-    const field = node('fieldset'); field.append(node('legend', 'Which should we use?'));
+    box.append(node('h2', u.term), node('p', names[u.course] + (u.sense ? ' · ' + u.sense : ''), 'wr-level'));
+    const field = node('fieldset'); field.append(node('legend', 'Which definition should we use?'));
     const option = (value, content) => { const label = node('label', '', 'wr-choice'), input = node('input'); input.type = 'radio'; input.name = 'choice'; input.value = value; input.checked = a.choice === value;
       input.addEventListener('change', () => { answers[at] = Object.assign({}, answers[at], { choice: value }); save(); }); label.append(input, content); field.append(label); };
     const others = w => u.wordings.filter(x => x !== w).map(x => x.text), close = u.wordings.every(w => marked(w.text, others(w)) <= 0.4);
@@ -120,7 +141,17 @@
     nav.append(back, next);
     const refs = node('details', '', 'wr-refs'); refs.append(node('summary', 'References for Codex'));
     u.wordings.forEach(w => refs.append(node('p', w.refs.join('; '))));
-    box.append(field, noteLabel, note, nav, refs); step.append(box);
+    u.cards.forEach(c => refs.append(node('p', 'Flashcard ' + c.ref)));
+    // Flashcards on this term: for information. They keep their own wording; the owner only flags one that looks wrong.
+    const extra = node('div', '', 'wr-cards');
+    if (u.cards.length) {
+      extra.append(node('h3', u.cards.length === 1 ? 'Flashcard on this term' : 'Flashcards on this term'), node('p', 'Flashcards keep their own wording. Tick only if one looks wrong.', 'wr-hint'));
+      const list = node('ul'); u.cards.forEach(c => list.append(node('li', c.text))); extra.append(list);
+      const flag = node('label', '', 'wr-flag'), tick = node('input'); tick.type = 'checkbox'; tick.checked = !!a.cards;
+      tick.addEventListener('change', () => { answers[at] = Object.assign({}, answers[at], { cards: tick.checked }); save(); });
+      flag.append(tick, node('span', 'A flashcard here looks wrong')); extra.append(flag);
+    }
+    box.append(field, extra, noteLabel, note, nav, refs); step.append(box);
     if (focus) step.focus();
   }
 
@@ -128,13 +159,14 @@
     const line = (u, a, i) => {
       const all = u.wordings.map(w => '   - ' + w.refs.join('; ') + ': "' + w.text + '"').join('\n'), c = a.choice || '';
       const verdict = c === 'fine' ? 'Fine as they are.' : c === 'discuss' ? 'Not sure, discuss.' : /^use-/.test(c) ? 'Use this one: "' + u.wordings[+c.slice(4)].text + '"' : 'No decision.';
-      return (i + 1) + '. ' + u.term + ' (' + names[u.level] + '): ' + verdict + (a.note && a.note.trim() ? '\n   Note: ' + a.note.trim() : '') + '\n' + all;
+      const cards = a.cards ? '\n   A flashcard here looks wrong:\n' + u.cards.map(c => '   - ' + c.ref + ': "' + c.text + '"').join('\n') : '';
+      return (i + 1) + '. ' + u.term + ' (' + names[u.course] + (u.sense ? ', ' + u.sense : '') + '): ' + verdict + (a.note && a.note.trim() ? '\n   Note: ' + a.note.trim() : '') + '\n' + all + cards;
     };
     return 'Wording review, set ' + set + (course.value === 'all' ? '' : ' (' + names[course.value] + ')') + '\nThese are my proposals. Please check each against the evidence before changing anything.\n\n' + shown.map((u, i) => line(u, answers[i] || {}, i)).join('\n\n');
   }
 
   function finish(focus) {
-    const count = shown.filter((u, i) => answers[i] && answers[i].choice).length, box = node('section', '', 'wr-card');
+    const count = shown.filter((u, i) => answers[i] && (answers[i].choice || answers[i].cards)).length, box = node('section', '', 'wr-card');
     remember();
     status.textContent = 'Set ' + set + ' finished: ' + count + ' of ' + shown.length + ' decided. Decided terms will not come up again.';
     box.append(node('h2', 'Your decisions'), node('p', 'Copy this and paste it into your chat with Codex.'));
