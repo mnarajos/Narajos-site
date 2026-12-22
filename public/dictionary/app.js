@@ -190,6 +190,8 @@
   const MOVED = {
     'SCI-0388|alevel-biology': 'SCI-1153', // gene
     'SCI-0058|alevel-biology': 'SCI-1155', // antigen
+    'SCI-0391|gcse': 'SCI-1157', // genetic engineering
+    'SCI-0870|gcse': 'SCI-1158', // stent
   };
   function successor(c) {
     if (entryFor(c)) return null;

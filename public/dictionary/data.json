@@ -6425,7 +6425,6 @@
       "definition": "Deliberately changing an organism's DNA using laboratory techniques.",
       "subject": "Biology",
       "courses": [
-        "gcse",
         "aaq"
       ],
       "note": "",
@@ -14450,8 +14449,7 @@
       "definition": "A small mesh tube used to hold open a narrowed blood vessel.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -16810,6 +16808,34 @@
         "gcse"
       ],
       "note": "AQA GCSE Trilogy Higher Tier: bacterial plasmids and viruses are common vectors. This is not a disease vector or a vector quantity.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1157",
+      "term": "genetic engineering",
+      "sense": "AQA GCSE Trilogy",
+      "definition": "Changing the genome of an organism by transferring a gene from one organism into another of a different species.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "This wording describes transfer between species; the AQA specification describes transfer from another organism.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1158",
+      "term": "stent",
+      "sense": "coronary arteries",
+      "definition": "A small mesh tube used to hold open a narrowed coronary artery, usually after a heart attack.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Coronary stents can also be used to treat severe angina without a heart attack.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
