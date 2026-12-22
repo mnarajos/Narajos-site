@@ -2026,7 +2026,7 @@ tabsEl.hidden=ORDER.length<2;   // a page with one section needs no tab bar
 
 // The gene mutations section is a text panel, not a canvas view: show it in place of the canvas and stop there.
 function showMutation(k){ const m=document.getElementById("mut"); if(!m) return false;
-  const on=k==="mutation"; m.hidden=!on; document.querySelector(".main").hidden=on; if(on) setRun(false); return on; }
+  const on=k==="mutation"; m.hidden=!on; document.querySelector(".main").hidden=on; if(on){ setRun(false); MU.shown(); } return on; }
 function select(k){ S.sub=k;
   [...tabsEl.children].forEach(b=>b.classList.toggle("on",b.dataset.k===k));
   if(showMutation(k)) return;

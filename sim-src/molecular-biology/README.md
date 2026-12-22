@@ -32,6 +32,9 @@ link to `molecular-biology/?tab=genex&view=…` is sent on to the same view on t
   says an amino acid is "formed" (June 2019 Paper 2 report); tertiary structure is tied to hydrogen, ionic and disulfide
   bonds; a base count shows that inversion and substitution do not change the number of bases (June 2018 Paper 2, 02.1).
   Terms outside the specification (missense, nonsense, silent) are not used.
+- **Cognitive load:** only one line of the gene is on screen (3 to 6 triplets, as many as fit), original above mutated,
+  each line starting with its row labels (Template DNA, mRNA, Amino acid). Each task brings its own triplet into view with
+  one unchanged triplet before it. Arrow buttons and the arrow keys move along the gene; the whole gene opens on request.
 - **Tasks:** Core (10; 9 at Year 12), Investigate further (7; 3 at Year 12), Apply (2 written questions with marking
   points and a full-mark answer for self-review; 1 at Year 12). Written answers are never marked automatically. Nothing is
   saved on the device.

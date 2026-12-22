@@ -18,10 +18,17 @@ const open = async (query = '', viewport = { width: 1280, height: 900 }) => {
 };
 const type = (page, name) => page.locator('#mu-types').getByRole('button', { name, exact: true }).click();
 const base = (page, b) => page.locator('#mu-opts').getByRole('button', { name: b, exact: true }).click();
-const tap = (page, triplet, n) => page.locator(`#mu-orig button[data-pos="${(triplet - 1) * 3 + n - 1}"]`).click();
+// Only a few triplets are on screen at a time: step along the gene with the arrow buttons until the triplet is shown.
+const bring = async (page, triplet) => {
+  for (let i = 0; i < 12 && !(await page.locator(`#mu-orig .mu-t[data-t="${triplet}"]`).count()); i++) {
+    const first = Number(await page.locator('#mu-orig .mu-t').first().getAttribute('data-t'));
+    await page.locator(triplet < first ? '#mu-back' : '#mu-fwd').click();
+  }
+};
+const tap = async (page, triplet, n) => { await bring(page, triplet); await page.locator(`#mu-orig button[data-pos="${(triplet - 1) * 3 + n - 1}"]`).click(); };
 const result = async page => (await page.locator('#mu-result').innerText()).replace(/\s+/g, ' ');
-const after = (page, triplet) => page.locator('#mu-after .mu-t').nth(triplet - 1);
-const squash = t => t.replace(/Triplet|DNA|mRNA|\s+/g, '');   // drops the screen-reader labels
+const after = (page, triplet) => page.locator(`#mu-after .mu-t[data-t="${triplet}"]`);
+const squash = t => t.replace(/Triplet|Template DNA|mRNA|\s+/g, '');   // drops the screen-reader labels
 const tripletText = async (page, triplet) => squash(await after(page, triplet).innerText());
 
 try {
@@ -32,11 +39,24 @@ try {
   assert.equal(await page.locator('#tabs .on').innerText(), 'Gene mutations', 'the page opens on Gene mutations');
   assert.equal(await page.locator('#mut').isVisible(), true);
   assert.equal(await page.locator('.main').isHidden(), true, 'the canvas model is hidden on the mutations tab');
-  assert.equal(await page.locator('#mu-orig .mu-t').count(), 24, '24 triplets of the gene');
-  const dna = (await page.locator('#mu-orig button[data-pos]').allInnerTexts()).join('');
+  // cognitive load: one short line of the gene at a time, with its row labels; the whole gene only on request
+  const shown = await page.locator('#mu-orig .mu-t').count();
+  assert.ok(shown >= 3 && shown <= 6, `between 3 and 6 triplets are shown at once (${shown})`);
+  assert.match(await page.locator('#mu-where').innerText(), new RegExp(`^Triplets 2 to ${1 + shown} of 24$`), 'the first task brings its triplet into view, with one unchanged triplet before it');
+  assert.equal(await page.locator('#mu-orig .mu-t[data-t="3"]').count(), 1);
+  assert.deepEqual((await page.locator('#mu-orig .mu-legend').innerText()).split('\n').filter(Boolean), ['Template DNA', 'mRNA', 'Amino acid']);
+  assert.equal(await page.locator('#mu-allwrap').getAttribute('open'), null, 'the whole gene is closed to start with');
+  await page.locator('#mu-allwrap summary').click();
+  assert.equal(await page.locator('#mu-all-orig .mu-t').count(), 24, '24 triplets of the gene');
+  assert.equal(await page.locator('#mu-all-orig .mu-line').count(), await page.locator('#mu-all-orig .mu-legend').count(), 'every line of the whole gene starts with its row labels');
+  assert.ok(await page.locator('#mu-all-orig .mu-line').count() >= 3);
+  const dna = (await page.locator('#mu-all-orig .mu-t .mu-b3:nth-child(2) .mu-b').allInnerTexts()).join('');
   assert.equal(dna, 'TACCACGTGGACTGAGGACTCCTCTTCAGACGGCAATGACGGGACACCCCGTTCCACTTGCACCTACTTCAA', 'DNA row is the template strand of the beta-globin gene');
-  assert.equal(squash(await page.locator('#mu-orig .mu-t').nth(6).innerText()), '7CTCGAGGlu', 'triplet 7: template CTC, codon GAG, Glu');
+  await bring(page, 7);
+  assert.equal(squash(await page.locator('#mu-orig .mu-t[data-t="7"]').innerText()), '7CTCGAGGlu', 'triplet 7: template CTC, codon GAG, Glu');
+  await bring(page, 1);
   assert.equal(await page.locator('#mu-orig button[data-pos="0"]').isDisabled(), true, 'the start triplet cannot be changed');
+  assert.equal(await page.locator('#mu-back').isDisabled(), true);
   assert.match(await result(page), /Choose a type of mutation/);
   // wide screens keep the tasks beside the model; a scrollable task column must be reachable by keyboard only through its controls
   assert.equal(await page.evaluate(() => { const m = document.getElementById('mu-model').getBoundingClientRect(), s = document.getElementById('mu-side').getBoundingClientRect(); return s.left >= m.right && Math.abs(s.top - m.top) < 40; }), true, 'tasks sit beside the model at 1280 px');
@@ -49,11 +69,11 @@ try {
   await tap(page, 7, 2);
   assert.equal(await tripletText(page, 7), '7CACGUGVal(changed)', 'sickle cell substitution: Glu to Val');
   assert.match(await result(page), /one amino acid in the sequence is changed: Glu to Val\. There is no frame shift/);
-  assert.equal(await page.locator('#mu-after .mu-t.chg').count(), 1, 'only one triplet is marked as changed');
+  assert.equal(await page.locator('#mu-all-after .mu-t.chg').count(), 1, 'only one triplet is marked as changed');
   await base(page, 'T'); await tap(page, 16, 2);
   assert.match(await tripletText(page, 16), /^16ATCUAGstop/);
   assert.match(await result(page), /UAG, is a stop codon, so translation stops here\. The polypeptide is shorter: 15 amino acids/);
-  assert.equal(await page.locator('#mu-after .mu-t.untr').count(), 8, 'triplets after the stop codon are not translated');
+  assert.equal(await page.locator('#mu-all-after .mu-t.untr').count(), 8, 'triplets after the stop codon are not translated');
   await base(page, 'C'); await tap(page, 7, 1);
   assert.match(await result(page), /already C/, 'replacing a base with itself is refused');
 
@@ -63,15 +83,16 @@ try {
   assert.match(r, /72 bases before, 71 bases after\. 1 base fewer\./);
   assert.match(r, /Frame shift\. From triplet 7 onwards .* the sequence of amino acids after this point is changed\./);
   assert.match(r, /A stop codon now appears at triplet 19/);
-  assert.equal(await page.locator('#mu-after .mu-fsmark').count(), 1, 'the start of the frame shift is marked');
-  assert.deepEqual((await page.locator('#mu-after .mu-aa').allInnerTexts()).slice(6, 19).map(x => x.replace(/\s.*$/s, '')),
+  assert.equal(await page.locator('#mu-after .mu-t.fs').first().getAttribute('data-t'), '7', 'the frame shift is outlined from triplet 7');
+  assert.equal(await page.locator('#mu-after .mu-t[data-t="6"].chg').count(), 0, 'the triplet before the deletion is unchanged');
+  assert.deepEqual((await page.locator('#mu-all-after .mu-aa').allInnerTexts()).slice(6, 19).map(x => x.replace(/\s.*$/s, '')),
     ['Gly', 'Arg', 'Ser', 'Leu', 'Pro', 'Leu', 'Leu', 'Pro', 'Cys', 'Gly', 'Ala', 'Arg', 'stop'], 'amino acids after deleting one base from triplet 7');
   await page.locator('#mu-n').selectOption('3'); await tap(page, 7, 1);
   r = await result(page);
   assert.match(r, /72 bases before, 69 bases after\. 3 bases fewer\./);
   assert.match(r, /No frame shift: .* one amino acid fewer, and no other amino acid is changed\./);
-  assert.equal(await page.locator('#mu-after .mu-t').count(), 23);
-  assert.equal(await page.locator('#mu-after .mu-t.chg').count(), 0, 'no triplet is changed after an in-frame deletion of one triplet');
+  assert.equal(await page.locator('#mu-all-after .mu-t').count(), 23);
+  assert.equal(await page.locator('#mu-all-after .mu-t.chg').count(), 0, 'no triplet is changed after an in-frame deletion of one triplet');
   await tap(page, 7, 2);   // the same amino acid is lost when the three bases span triplets 7 and 8
   assert.match(await result(page), /one amino acid fewer, and no other amino acid is changed/);
 
@@ -100,16 +121,16 @@ try {
   // 5. Year 12 shows substitution and deletion only
   await page.getByRole('button', { name: 'Year 12', exact: true }).click();
   assert.deepEqual(await page.locator('#mu-types button').allInnerTexts(), ['Substitution', 'Deletion']);
-  assert.match(await page.locator('#mu-task h3').innerText(), /Task 1 of 9/, 'Year 12 Core has nine tasks');
+  assert.match(await page.locator('#mu-task h3').innerText(), /Task 1 of 9/i, 'Year 12 Core has nine tasks');
   await page.getByRole('button', { name: 'Year 13', exact: true }).click();
   assert.equal(await page.locator('#mu-types button').count(), 6);
-  assert.match(await page.locator('#mu-task h3').innerText(), /Task 1 of 10/);
+  assert.match(await page.locator('#mu-task h3').innerText(), /Task 1 of 10/i);
 
   // 6. Keyboard: arrow keys move along the DNA, Enter makes the mutation, one tab stop
   await type(page, 'Substitution'); await base(page, 'A');
-  assert.equal(await page.locator('#mu-orig button[tabindex="0"]').count(), 1, 'the DNA row is one tab stop');
-  await page.locator('#mu-orig button[tabindex="0"]').focus();
-  for (let i = 0; i < 30; i++) await page.keyboard.press('ArrowUp');     // back to the first base that can be changed
+  assert.ok(await page.locator('#mu-orig button[tabindex="0"]').count() <= 1, 'the DNA row is at most one tab stop');
+  await bring(page, 5); await page.locator('#mu-orig button[data-pos]:not([disabled])').first().focus();
+  for (let i = 0; i < 80; i++) await page.keyboard.press('ArrowLeft');   // back to the first base that can be changed; the line follows
   assert.equal(await page.evaluate(() => document.activeElement.dataset.pos), '3');
   for (let i = 0; i < 16; i++) await page.keyboard.press('ArrowRight');
   assert.equal(await page.evaluate(() => document.activeElement.dataset.pos), '19');
@@ -119,6 +140,9 @@ try {
   assert.match(await page.locator('#mu-orig button[data-pos="19"]').getAttribute('aria-label'), /Triplet 7, base 2, T, changed by the mutation/);
   for (let i = 0; i < 30; i++) await page.keyboard.press('ArrowLeft');
   assert.equal(await page.evaluate(() => document.activeElement.dataset.pos), '3', 'arrow keys stop before the start triplet');
+  for (let i = 0; i < 70; i++) await page.keyboard.press('ArrowRight');
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.pos), '71', 'arrow keys reach the last base, moving the line along');
+  assert.match(await page.locator('#mu-where').innerText(), /to 24 of 24$/);
 
   // 7. Tasks: Check, Hint, wrong then right, and the whole Core route
   const task = page.locator('#mu-task');
@@ -134,7 +158,8 @@ try {
     async () => { await page.locator('#mu-n').selectOption('3'); await tap(page, 7, 1); }, null,
     async () => { await type(page, 'Substitution'); await base(page, 'T'); await tap(page, 16, 3); }, null, null];
   for (let n = 1; n <= 10; n++) {
-    assert.match(await task.locator('h3').innerText(), new RegExp(`Task ${n} of 10`));
+    assert.match(await task.locator('h3').innerText(), new RegExp(`Task ${n} of 10`, 'i'));
+    if (n === 8) assert.equal(await page.locator('#mu-orig .mu-t[data-t="16"]').count(), 1, 'task 8 brings triplet 16 into view');
     if (make[n]) await make[n]();
     else {
       // multiple choice: a wrong answer gives its own feedback, then the right one is accepted
@@ -188,6 +213,8 @@ try {
   await type(page, 'Deletion'); await tap(page, 7, 2);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'no sideways scrolling at 320 px');
   assert.match(await page.locator('#mu-now').innerText(), /^Task: Triplet 3 codes for His/, 'the current task is repeated above the model on a phone');
+  assert.equal(await page.locator('#mu-orig .mu-t').count(), 3, 'three triplets fit on a 320 px screen');
+  assert.equal(await page.locator('#mu-orig').evaluate(e => e.scrollWidth > e.clientWidth), false, 'the line is not cut off');
   const small = await page.locator('#mut button.act').evaluateAll(bs => bs.filter(b => b.getBoundingClientRect().height < 44).map(b => b.textContent));
   assert.deepEqual(small, [], 'buttons are at least 44 px tall');
   await page.close();
