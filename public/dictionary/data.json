@@ -16045,12 +16045,12 @@
       "id": "SCI-0964",
       "term": "virus",
       "sense": "General",
-      "definition": "An infectious particle containing genetic material that reproduces only inside host cells.",
+      "definition": "A tiny biological entity, often described as a microorganism, that is not made of cells, is non-living, but can only reproduce inside the cells of a living thing.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Viruses contain genetic material and can cause infectious disease.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
