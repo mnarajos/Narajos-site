@@ -50,3 +50,17 @@ AQA source used for initial triage: [GCSE Combined Science: Trilogy biology subj
 | gcse-artery | SCI-0064 | Awaiting course and evidence review. |
 | gcse-vein | SCI-0959 | Awaiting course and evidence review. |
 | gcse-eukaryotic-cell | SCI-0334 | Awaiting course and evidence review. |
+
+## Next GCSE glossary review: batch 11
+
+Initial comparison only; the exact subject and AQA evidence still need review.
+These are not included in the proposed data edits above.
+
+| Term | GCSE dictionary | Existing GCSE glossary | Initial triage |
+| --- | --- | --- | --- |
+| Boiling point | SCI-0101: The temperature at which a liquid's vapour pressure equals the surrounding pressure. | The temperature at which a liquid boils and turns into a gas. | Check the source and appropriate level of detail before aligning. |
+| Electronic structure | SCI-0304: The arrangement of electrons in an atom's energy levels or shells. | The way the electrons in an atom are arranged in shells. | Similar GCSE atomic sense; check the source. |
+| Energy level | SCI-0317: The energy of a substance or particle, often shown vertically on a reaction profile. | A shell in an atom where electrons are found. On a reaction profile it shows how much energy the chemicals have. | Atomic energy levels and reaction profiles need distinct context; do not map by the word alone. |
+| Graphite | SCI-0405: A form of carbon made of sheets of atoms, with delocalised electrons and weak forces between sheets. | Identical to SCI-0405. | No wording difference. |
+| Group 0 | SCI-0413: The noble gases, which have full outer electron shells and are usually unreactive. | Identical to SCI-0413. | No wording difference. |
+| Group 1 | SCI-0414: The alkali metals, which typically form 1+ ions and become more reactive down the group. | Identical to SCI-0414. | No wording difference. |
