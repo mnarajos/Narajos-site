@@ -851,6 +851,7 @@ try{
  });
  await fq.goto(base+"/teacher/");
  const setup=fq.getByRole("region",{name:"Set up",exact:true});
+ await setup.getByRole("button",{name:"Year 11",exact:true}).click(); // a first visit asks for the year group
  await setup.getByRole("button",{name:"Do Now",exact:true}).click();
  assert.deepEqual((await setup.locator(".step h2").allTextContents()).map(x=>x.trim()),["Year","Topic"]);
  for(const year of [7,8,9,10,11]){
