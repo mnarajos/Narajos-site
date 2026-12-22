@@ -38,18 +38,19 @@ try {
     const expectedFigures = wantsPhoto ? photoEntries.length - animationEntries.length : wantsFigure ? 1 : 0;
     for (const entry of animationEntries) assert.equal(await page.locator('lesson-animation[resource="' + entry.animation + '"]').count(), 1, k + ' animation ' + entry.animation);
     assert.equal(await figures.count(), expectedFigures, k + ' figure count');
-    if (wantsFigure) {
+    if (wantsFigure || photoEntries.some(entry => entry.build)) {
       assert.ok(await figures.locator('svg[role="img"]').evaluate(s => (s.getAttribute('aria-label') || '').length > 30), k + ' drawn figure needs a text alternative');
     }
     if (wantsPhoto) {
       // The site owner's own photos (licence "own" in catchup-photos.js) carry no credit line.
-      const ownPhoto = photoEntries.filter(entry => !entry.animation).every(entry => photoRegistrySource.includes('"' + entry.id + '": ["", "", "own"'));
+      const photoFigures = figures.filter({has: page.locator('img')});
+      const ownPhoto = photoEntries.filter(entry => !entry.animation && !entry.build).every(entry => photoRegistrySource.includes('"' + entry.id + '": ["", "", "own"'));
       if (!ownPhoto) {
-        const credit = await figures.first().locator('figcaption small').innerText();
+        const credit = await photoFigures.first().locator('figcaption small').innerText();
         assert.match(credit, /Public domain|CC BY|CC SA|Author's own photograph|Mr R Meade, with permission/, k + ' needs a licence credit');
       }
-      await figures.first().scrollIntoViewIfNeeded(); await page.waitForFunction(() => document.querySelector('figure.catchup-picture img')?.complete, null, {timeout: 5000});
-      assert.ok(await figures.first().locator('img').evaluate(i => i.complete && i.naturalWidth > 0 && i.alt.length > 30), k + ' image loads with alt text');
+      await photoFigures.first().scrollIntoViewIfNeeded(); await page.waitForFunction(() => document.querySelector('figure.catchup-picture img')?.complete, null, {timeout: 5000});
+      assert.ok(await photoFigures.first().locator('img').evaluate(i => i.complete && i.naturalWidth > 0 && i.alt.length > 30), k + ' image loads with alt text');
     }
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.ok(over <= 0, k + ' overflows by ' + over);

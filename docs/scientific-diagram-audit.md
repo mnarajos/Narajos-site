@@ -8630,3 +8630,10 @@ Second half of the label-size work. Measured at 320 px, the smallest labels were
 - **Check.** `scripts/check-alevel-practical-figure-text.mjs` now covers all five practical pages with their own figures.
 - Still deferred for other reasons: `DIAG.autumn` (faint spots; the alternative text states the assessed conclusion) and the unused pairs `PAIRS.ben` and `PAIRS.shake`. The live simulation graphs and drawings are not covered by this check.
 - **Second round, from the teacher's review:** the labels on the chromatography set-up with errors named three of the four errors ("No bung: tube open", "Solvent above starting line", "Starting line drawn in ink"). They now name the parts only ("Boiling tube", "Paper", "Solvent", "Starting line (ink)"), so the student has to spot the open tube and the solvent level. The description for screen readers still states both, because they cannot be seen.
+
+## 22 December 2026: agar cubes figure for GCSE surface area to volume ratio
+
+- **New figure** `agarCubes` in `public/assets/gcse-learn-figures.js`, shown after "Calculating the ratio" in GCSE Learn `b1-sav`. Its one job: acid moves the same distance into each cube, so only the smallest cube is changed all the way through.
+- Drawn as flat cut faces with no 3D shading. Scale 44 units to 1 cm; the colourless layer is 0.5 cm deep in every cube, so the 1 cm cube is fully colourless and the 2 cm and 3 cm cubes keep pink centres 1 cm and 2 cm across.
+- Black labels at 19 units (14px or more at 320px); "Colourless" and "Pink" each have a straight line ending inside the part. No ratios are printed, because the next question asks for the ratio of the 3 cm cube.
+- Checked in the lesson page at 320, 390 and 768px wide. A drawn figure can now sit in a lesson's photo list (`build` entry in `gcse-learn-photos.js`).
