@@ -225,6 +225,10 @@ try {
   assert.doesNotMatch(await page.locator('#ge').innerText(), /\boptional\b|\bLab\b/, 'house wording');
   assert.match(await page.locator('#ge-vntr').innerText(), /3 repeats · 100 base pairs.*6 repeats · 160 base pairs.*4 repeats · 120.*8 repeats · 200.*5 repeats · 140.*5 repeats · 140/s);
   assert.match(await page.locator('#ge-tablewrap').textContent(), /Run the gel/);
+  // nothing is chosen in advance: the student must decide where the wells go
+  assert.equal(await page.locator('#ge-ends [aria-pressed="true"]').count(), 0);
+  await page.locator('#ge-run').click(); await until(page, '#ge-result', /Choose which electrode the wells are nearest/);
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.end), 'neg', 'focus moves to the choice');
   // wells at the wrong end: no bands
   await page.locator('#ge-ends [data-end="pos"]').click();
   await page.locator('#ge-run').click();
@@ -234,8 +238,9 @@ try {
   await page.locator('#ge-reset').click();
   await until(page, '#ge-result', /The samples are in the wells/);
   // wells at the negative end: bands separate, shorter fragments further from the wells
-  await page.locator('#ge-run').click();
-  await until(page, '#ge-result', /separated into bands.*negatively charged.*positive electrode.*Shorter fragments moved further.*known lengths/);
+  await page.locator('#ge-ends [data-end="neg"]').click(); await page.locator('#ge-run').click();
+  await until(page, '#ge-result', /separated into bands.*negatively charged.*positive electrode.*Shorter fragments moved further/);
+  assert.match(await page.locator('#ge-key').innerText(), /known lengths.*compare the position of its band with the ladder/);
   assert.deepEqual(await lanes(page), { Ladder: '100, 200, 300, 400, 500, 600, 800', 'Person A': '100, 160', 'Person B': '120, 200', 'Person C': '140' });
   assert.ok(await bandY(page, 2, 0) > await bandY(page, 2, 1) || await bandY(page, 2, 1) > await bandY(page, 2, 0), 'Person B has two bands apart');
   const [y100, y200, y800] = await page.evaluate(() => [100, 200, 800].map(GEL.yOf));
@@ -267,7 +272,7 @@ try {
   page = await gel({ width: 1280, height: 900 }, { reducedMotion: 'reduce' });
   await gcheck(page); await until(page, '#ge-fb', /Not yet\. The fragments have not separated/);
   await page.locator('#ge-hintb').click(); await until(page, '#ge-hint', /Hint:/);
-  await page.locator('#ge-run').click(); await until(page, '#ge-result', /separated into bands/);
+  await page.locator('#ge-ends [data-end="neg"]').click(); await page.locator('#ge-run').click(); await until(page, '#ge-result', /separated into bands/);
   await gcheck(page); await until(page, '#ge-fb', /^Correct\./);
   const ganswers = [null, null, 'DNA is negatively charged.', 'The shorter fragment, 120 base pairs long.', 'Compare the position of its band with the ladder', 'Their VNTRs have different numbers of repeats.', 'Both of Person C', 'Man 2', 'Every band in the child', 'Suspect 3', 'The sample contains very little DNA'];
   const gshown = { 7: 'family', 8: 'family', 9: 'crime', 10: 'crime' };
@@ -314,6 +319,7 @@ try {
 
   // ---- the gel animates when motion is allowed, and can be run by keyboard ----
   page = await gel();
+  await page.locator('#ge-ends [data-end="neg"]').focus(); await page.keyboard.press('Enter');
   await page.locator('#ge-run').focus(); await page.keyboard.press('Enter');
   await until(page, '#ge-result', /The current is on/);
   assert.equal(await page.evaluate(() => document.activeElement.id), 'ge-reset', 'focus moves to a control that is still enabled');
@@ -324,7 +330,7 @@ try {
   page = await gel({ width: 320, height: 640 }, { reducedMotion: 'reduce' });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= 320), true, 'gel tab: no sideways scroll at 320 px');
   assert.equal(await page.locator('#ge-now').isVisible(), true);
-  await page.locator('#ge-run').click(); await until(page, '#ge-result', /separated into bands/);
+  await page.locator('#ge-ends [data-end="neg"]').click(); await page.locator('#ge-run').click(); await until(page, '#ge-result', /separated into bands/);
   for (const k of ['family', 'crime', 'pops']) {
     await page.locator(`#ge-gels [data-gel="${k}"]`).click();
     await page.waitForFunction(k => document.querySelector(`#ge-gels [data-gel="${k}"]`).getAttribute('aria-pressed') === 'true', k);
