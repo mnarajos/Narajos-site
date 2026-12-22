@@ -37,7 +37,7 @@
     const icon = node('span', saved ? '✓' : '+');
     icon.setAttribute('aria-hidden', 'true');
     icon.className = 'flashcard-icon';
-    action.replaceChildren(icon, node('span', (saved ? 'Saved' : 'Flashcard') + suffix));
+    action.replaceChildren(icon, node('span', suffix ? suffix.slice(3) : saved ? 'Saved' : 'Flashcard'));
     action.className = 'flashcard-toggle';
     action.setAttribute('aria-pressed', String(saved));
     const label = (saved ? 'Saved — remove flashcard' : 'Add flashcard') + suffix;
@@ -46,6 +46,16 @@
   }
   const norm = s => String(s || '').normalize('NFKC').toLocaleLowerCase('en-GB').replace(/[‐‑–—]/g, '-').replace(/’/g, "'").replace(/\s+/g, ' ').trim();
   function label(c) { return [...course.options].find(o => o.value === c)?.textContent || c; }
+  // Students have already chosen their course, so cards carry only a short level label (KS3, GCSE, A-level, AAQ).
+  // The subject is added only when one term is offered for two courses at the same level.
+  const levels = {ks3: 'KS3', gcse: 'GCSE', 'alevel-biology': 'A-level', 'alevel-chemistry': 'A-level', 'alevel-physics': 'A-level', aaq: 'AAQ'};
+  const subjects = {'alevel-biology': 'Biology', 'alevel-chemistry': 'Chemistry', 'alevel-physics': 'Physics'};
+  function level(c, among) {
+    const name = levels[c] || label(c);
+    return among && among.filter(other => (levels[other] || label(other)) === name).length > 1 && subjects[c] ? `${name} ${subjects[c]}` : name;
+  }
+  // "General" says nothing: a meaning label is shown only when it tells two meanings of a term apart.
+  const meaning = e => e && e.sense && norm(e.sense) !== 'general' ? e.sense : '';
   function matches(e) { const q = norm(search.value); return (!q || [e.term, ...(e.aliases || [])].some(s => norm(s).includes(q))) && (course.value === 'all' || e.courses.includes(course.value)); }
   function spellingSuggestions(query) {
     if (query.length < 4) return [];
@@ -77,21 +87,23 @@
     if (!details) return;
     const saved = details.querySelectorAll('button[aria-pressed="true"]').length, summary = details.querySelector('summary');
     const icon = node('span', saved ? '✓' : '+'); icon.setAttribute('aria-hidden', 'true'); icon.className = 'flashcard-icon';
-    summary.replaceChildren(icon, node('span', saved ? `Saved for ${saved} ${saved === 1 ? 'course' : 'courses'}` : 'Flashcard: choose a course'));
+    summary.replaceChildren(icon, node('span', saved ? 'Saved' : 'Flashcard'));
     summary.classList.toggle('is-saved', saved > 0);
   }
   function conceal(text, term) { const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return String(text).replace(new RegExp('(?<![\\p{L}\\p{N}])' + escaped + '(?![\\p{L}\\p{N}])', 'giu'), '…'); }
   function entryCard(e) {
-    const a = node('article'), title = node('h2', e.term), meta = node('p', `${e.subject} · ${e.sense}`);
+    const a = node('article'), title = node('h2', e.term);
     a.className = 'dictionary-word-card';
-    meta.className = 'meta'; a.append(title, meta, node('p',e.definition));
+    a.append(title);
+    if (meaning(e)) { const meta = node('p', meaning(e)); meta.className = 'meta'; a.append(meta); }
+    a.append(node('p',e.definition));
     if (e.note) a.append(node('p',e.note));
     (e.links || []).forEach(link => { if ((course.value === 'all' || !link.course || link.course === course.value) && typeof link.href === 'string' && link.href.startsWith('/') && !link.href.startsWith('//')) { const p = node('p'), l = node('a',link.label); l.href = link.href; p.append(l); a.append(p); } });
     const choices = course.value === 'all' ? e.courses : [course.value];
     const holder = choices.length > 1 ? node('details') : a;
     if (holder !== a) { holder.className = 'flashcard-chooser'; holder.append(node('summary')); a.append(holder); }
     choices.forEach(c => {
-      const suffix = choices.length > 1 ? ` · ${label(c)}` : '';
+      const suffix = choices.length > 1 ? ` · ${level(c, choices)}` : '';
       const action = button('', () => toggle(e, c, !findCard(e.id, c)));
       action.dataset.cardId = e.id;
       action.dataset.cardCourse = c;
@@ -204,7 +216,7 @@
     // A long term cannot be typed word for word, so those cards use Flip it even in Type it mode.
     typeable: base => String(base.back).trim().split(/\s+/).length <= 5,
     leaveHref: '#saved', leaveLabel: '✕ Leave flashcards',
-    context(base) { const c = cardFor(base.id), e = entryFor(c); return e ? `${label(c.course)} · ${e.subject} · ${conceal(e.sense, e.term)}` : ''; },
+    context(base) { const c = cardFor(base.id), e = entryFor(c); return e ? [course.value === 'all' ? level(c.course) : '', conceal(meaning(e), e.term)].filter(Boolean).join(' · ') : ''; },
     fmatch: matcher.match, fnote: matcher.note, freject: matcher.reject, fhintAuto: matcher.hintAuto,
     reportsUrl: () => '/api/answer-reports',
     reportRef: base => ({deck: 'dict', id: 'dict:' + String(base.id).split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16)}),
@@ -285,7 +297,7 @@
     selected.forEach(c => {
       const e = entries.find(x => x.id === c.id && x.courses.includes(c.course)), a = node('article'); a.className = 'dictionary-word-card';
       const state = engine.secure(id(c)) ? 'Secure' : c.review?.seen && c.review.due <= Date.now() ? 'Ready to review' : c.review?.seen ? 'Reviewed' : 'Not reviewed yet';
-      a.append(node('h2', e ? e.term : 'Unavailable flashcard'), node('p', e ? `${label(c.course)} · ${e.subject} · ${e.sense}` : `The saved meaning ${c.id} is no longer available. ${label(c.course)}.`), node('p', state),
+      a.append(node('h2', e ? e.term : 'Unavailable flashcard'), node('p', e ? [course.value === 'all' ? level(c.course) : '', meaning(e), state].filter(Boolean).join(' · ') : `The saved meaning ${c.id} is no longer available. ${level(c.course)}.`),
         button('Remove', async () => { await change(latest => { const i = latest.findIndex(x => x.id === c.id && x.course === c.course); if (i < 0) return false; latest.splice(i, 1); }); render(); $('collection').focus(); }));
       content.append(a);
     });
