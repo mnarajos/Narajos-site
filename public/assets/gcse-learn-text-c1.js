@@ -32,8 +32,8 @@ export const gcseLearnTextC1 = {
   idea: "The model of the atom has changed as new experimental evidence was found.",
   parts: [
    ["Early models", "John Dalton described atoms as solid spheres, and each element had its own type of sphere. After the discovery of the electron, J. J. Thomson suggested the plum pudding model. It had a ball of positive charge with negative electrons spread through it."],
-   ["The nuclear model", "In Rutherford's experiment, alpha particles were fired at thin gold foil. Most went straight through. A few were deflected, and a very few bounced back. This showed that the atom is mostly empty space, and that it has a very small, positively charged nucleus that contains most of the mass. This replaced the plum pudding model."],
-   ["Later changes", "Niels Bohr showed that electrons orbit the nucleus in shells at fixed distances. His model agreed with experimental results. Later experiments showed that the positive charge in the nucleus is shared between particles called protons. James Chadwick found that the nucleus also contains neutral particles called neutrons."],
+   ["The nuclear model", "In Rutherford's experiment, alpha particles were fired at thin gold foil. Most went straight through. A few were deflected, and a very few bounced back. This showed that the atom is mostly empty space, and that it has a very small, positively charged nucleus that contains most of the mass. This replaced the plum pudding model. The photo below shows how thin gold can be made."],
+   ["Later changes", "Niels Bohr suggested that electrons orbit the nucleus in shells at specific distances. His model agreed with experimental results. Later experiments showed that the positive charge in the nucleus is shared between particles called protons. James Chadwick found that the nucleus also contains neutral particles called neutrons."],
    ["Size", "An atom has a radius of about 0.1 nm, which is 1 × 10⁻¹⁰ m. The nucleus has a radius of about one ten-thousandth of that of the atom."]
   ],
   watch: "A model is replaced when new evidence does not fit it. The plum pudding model could not explain why alpha particles bounced back.",
@@ -48,7 +48,7 @@ export const gcseLearnTextC1 = {
   parts: [
    ["Filling the shells", "Electrons fill the lowest energy level (the shell closest to the nucleus) first. The first shell holds up to 2 electrons. The second and third shells each hold up to 8 electrons, for the first 20 elements."],
    ["Writing it down", "You can show the electronic structure as numbers or as a diagram. Sodium has 11 electrons. It has 2 in the first shell, 8 in the second and 1 in the third, so its electronic structure is 2,8,1."],
-   ["Link to the periodic table", "The number of the group is the number of electrons in the outer shell. The number of the period is the number of occupied shells. So sodium, in Group 1 and Period 3, has 1 electron in its outer shell and 3 shells. Elements in the same group have similar chemical properties, because they have the same number of outer shell electrons."]
+   ["Link to the periodic table", "The number of the group is the number of electrons in the outer shell. The number of the period is the number of occupied shells. So sodium, in Group 1 and Period 3, has 1 electron in its outer shell and 3 shells. Elements in the same group have similar chemical properties, because they have the same number of outer shell electrons. The photo below shows a reaction of a Group 1 element."]
   ],
   watch: "Count the outer shell electrons, not the total number of electrons, to decide the group.",
   take: [
@@ -74,7 +74,7 @@ export const gcseLearnTextC1 = {
  "c1-g0": {
   idea: "The noble gases in Group 0 are unreactive, because their outer shells are full.",
   parts: [
-   ["Unreactive", "The noble gases are helium, neon, argon, krypton, xenon and radon. They have full outer shells of electrons. This is a stable arrangement, so they do not easily gain, lose or share electrons. They do not form molecules, and they exist as single atoms."],
+   ["Unreactive", "The noble gases are helium, neon, argon, krypton, xenon and radon. They have full outer shells of electrons. This is a stable arrangement, so they do not easily gain, lose or share electrons. They do not form molecules, and they exist as single atoms. The photo below shows five of them."],
    ["Trends", "The boiling points of the noble gases increase down the group. This goes with the increase in relative atomic mass."],
    ["Why this matters", "Helium has two outer electrons, which is a full first shell. The other noble gases have eight. This explains why they are used where a gas that does not react is needed."]
   ],
@@ -134,7 +134,7 @@ export const gcseLearnTextC1 = {
   parts: [
    ["The particle model", "In a solid, the particles are close together in a fixed pattern and vibrate in place. In a liquid, the particles are close together but can move past each other. In a gas, the particles are far apart and move quickly in all directions."],
    ["State symbols", "In equations, (s) means solid, (l) means liquid, (g) means gas and (aq) means aqueous, which is dissolved in water."],
-   ["Changes of state", "Melting, boiling, freezing and condensing are changes of state. When a substance melts or boils, the particles gain enough energy to overcome the forces between them. The stronger the forces between the particles, the more energy is needed, so the higher the melting point or boiling point."],
+   ["Changes of state", "Melting, boiling, freezing and condensing are changes of state. When a substance melts or boils, the particles gain enough energy to overcome the forces between them. The stronger the forces between the particles, the more energy is needed, so the higher the melting point or boiling point. The photo below shows a change of state."],
    ["Limits of the model", "The particle model shows the particles as solid spheres, and it does not show the forces between them, or the sizes of the spaces."]
   ],
   watch: "When a substance melts or boils, the forces between particles are overcome. The bonds inside the molecules stay the same.",
@@ -150,20 +150,21 @@ export const gcseLearnTextC1 = {
    ["Making ions", "An atom becomes an ion when it loses or gains electrons. Metal atoms lose electrons and form positive ions. Non-metal atoms gain electrons and form negative ions. A sodium atom (2,8,1) loses one electron to become Na⁺ (2,8). A chlorine atom (2,8,7) gains one electron to become Cl⁻ (2,8,8). Both ions have a full outer shell."],
    ["Charges in the groups", "The group number tells you the usual charge. Group 1 metals form 1+ ions, and Group 2 metals form 2+ ions. Group 6 non-metals form 2− ions, and Group 7 non-metals form 1− ions."],
    ["The giant lattice", "In an ionic compound, the ions are arranged in a regular, repeating pattern that is called a giant ionic lattice. Strong electrostatic forces of attraction act between the oppositely charged ions in all directions. This is the ionic bond."],
-   ["Formulae", "The total positive charge equals the total negative charge. Magnesium chloride has Mg²⁺ and Cl⁻ ions, so there are two chloride ions for each magnesium ion, and the formula is MgCl₂."]
+   ["Formulae", "The total positive charge equals the total negative charge. Magnesium chloride has Mg²⁺ and Cl⁻ ions, so there are two chloride ions for each magnesium ion, and the formula is MgCl₂."],
+   ["Properties", "Ionic compounds have high melting points and high boiling points, because a lot of energy is needed to break the many strong bonds. A solid ionic compound does not conduct electricity, because its ions are in fixed positions. When it is melted or dissolved in water, the ions are free to move, so it conducts. The images below show solid salt, a test of whether salt conducts, and another salt that has been melted."]
   ],
   watch: "A dot and cross diagram shows electrons moving from the metal to the non-metal. Show the charge of each ion, and give each ion a full outer shell.",
   take: [
-   "Metal atoms lose electrons to form positive ions. Non-metal atoms gain electrons to form negative ions.",
-   "An ionic compound is a giant lattice with strong electrostatic forces between oppositely charged ions.",
-   "Balance the charges to get the formula, for example MgCl₂ from Mg²⁺ and Cl⁻."
+   "Metal atoms lose electrons to form positive ions. Non-metal atoms gain electrons to form negative ions. Balance the charges to get the formula, for example MgCl₂.",
+   "An ionic compound is a giant lattice with strong electrostatic forces between oppositely charged ions, so it has a high melting point.",
+   "Ionic compounds conduct electricity when melted or dissolved in water, but not when solid."
   ]
  },
  "c2-covalent2": {
   idea: "Small covalent molecules have low melting and boiling points and do not conduct electricity.",
   parts: [
    ["Two kinds of force", "In a small molecule, such as water or methane, the atoms are joined by strong covalent bonds. Between the molecules, there are only weak forces, called intermolecular forces."],
-   ["Melting and boiling", "When a small molecular substance melts or boils, the weak intermolecular forces are overcome. The covalent bonds do not break. Little energy is needed, so the melting and boiling points are low, and many are gases or liquids at room temperature. The larger the molecule, the stronger the intermolecular forces, so the higher the melting and boiling points."],
+   ["Melting and boiling", "When a small molecular substance melts or boils, the weak intermolecular forces are overcome. The covalent bonds do not break. Little energy is needed, so the melting and boiling points are low, and many are gases or liquids at room temperature. The larger the molecule, the stronger the intermolecular forces, so the higher the melting and boiling points. The photo below shows a substance made of small molecules turning into a gas."],
    ["Conducting", "Small molecules do not conduct electricity. They have no overall electric charge, so there are no charged particles that can move."],
    ["Examples", "Examples of small molecules are hydrogen (H₂), oxygen (O₂), nitrogen (N₂), chlorine (Cl₂), hydrogen chloride (HCl), water (H₂O), ammonia (NH₃) and methane (CH₄)."]
   ],
@@ -191,7 +192,7 @@ export const gcseLearnTextC1 = {
  "c2-giantcov": {
   idea: "In giant covalent structures, atoms are joined by strong covalent bonds in a huge network, and carbon forms several of them.",
   parts: [
-   ["Diamond", "In diamond, each carbon atom forms four covalent bonds in a rigid network. Diamond is very hard and has a very high melting point. It does not conduct electricity, because there are no free electrons."],
+   ["Diamond", "In diamond, each carbon atom forms four covalent bonds in a rigid network. Diamond is very hard. It has a very high melting point, because a lot of energy is needed to break the many strong covalent bonds. It does not conduct electricity, because there are no free electrons."],
    ["Graphite", "In graphite, each carbon atom forms three covalent bonds, in layers of hexagons. One electron from each atom is delocalised, so graphite conducts electricity. The layers are held by weak forces, so they can slide, and graphite is soft and slippery. The photo below shows graphite next to a diamond."],
    ["Silicon dioxide", "Silicon dioxide (silica, the main part of sand) is also a giant covalent structure. It has a high melting point and is hard."],
    ["Graphene and fullerenes", "Graphene is a single layer of graphite. It is very strong and conducts electricity. Fullerenes are molecules of carbon that form hollow shapes. The first fullerene was buckminsterfullerene (C₆₀), a ball of 60 carbon atoms. Carbon nanotubes are cylinders of carbon. They are very strong, and they conduct electricity."]
@@ -207,7 +208,7 @@ export const gcseLearnTextC1 = {
   idea: "Polymers are very large molecules made of long chains of atoms joined by strong covalent bonds.",
   parts: [
    ["The structure", "In a polymer, the atoms are joined in very long chains. The atoms in each chain are held by strong covalent bonds. Poly(ethene) is an example."],
-   ["Why they are solid", "Between the long chains, the intermolecular forces are relatively strong, because the molecules are so large. More energy is needed to overcome them than for small molecules. So polymers are solids at room temperature."],
+   ["Why they are solid", "Between the long chains, the intermolecular forces are relatively strong, because the molecules are so large. More energy is needed to overcome them than for small molecules. So polymers are solids at room temperature. The photo below shows a polymer used as packaging."],
    ["Where they come from", "Many polymers are made from small molecules that join together in a process called polymerisation. You can learn how addition polymers are made in the hydrocarbons topic."]
   ],
   watch: "Within a chain the bonds are strong covalent bonds. Between the chains, the forces are intermolecular forces, which are weaker, but still stronger than between small molecules.",

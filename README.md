@@ -71,8 +71,9 @@ These checks are not a replacement for browser testing.
 ### CI scope and browser environment
 
 The 21 December 2026 CI commission keeps the existing browser tests for code
-changes. Prose/docs-only PRs retain the separate **Browser checks gate** fast path.
-For PRs that trigger the browser workflow, a cheap scope check can also approve
+changes. Prose/docs-only PRs keep their fast path: the scope job skips the browser
+jobs and the **Browser checks gate** job passes within about a minute.
+For PRs that touch `public/` or `scripts/`, a cheap scope check can also approve
 **new, unreferenced bank assets** plus documentation. This is limited to newly
 added numbered WebP photos and inert SVGs in the two bank directories. Modifying,
 deleting or renaming an asset, changing runtime data/code/tests/workflows, finding
@@ -83,9 +84,30 @@ lesson.
 
 The scope decision and the final Chromium result check fail closed. A failed or
 missing scope result, missing suite, unexpected skip, cancellation or test failure
-cannot be treated as an approved skip. The existing **Browser checks gate** still
-reads the overall browser workflow result; its workflow and main-protection
-settings are maintained separately and are not replaced by this selection logic.
+cannot be treated as an approved skip.
+
+**Browser checks gate** is the check the main-branch rule requires. Since
+22 December 2026 (owner decision) it is the last job of `browser-smoke.yml` itself:
+it needs every other job in that workflow and passes only if each one passed, or was
+skipped for a reason `scripts/browser-job-results.mjs` approves (`docs`,
+`unused-bank`, or `not-covered` when nothing under `public/` or `scripts/` changed).
+The workflow therefore starts on every pull request. Before that date a separate
+workflow polled for the result for up to 90 minutes on a machine of its own, which
+held one of the account's machines for every pull request with checks in flight.
+Re-running the failed jobs of a browser run now re-runs the gate with them. A job
+added to `browser-smoke.yml` must be added to the gate's `needs` list;
+`scripts/check-browser-change-scope.mjs` fails if one is missing. The main-protection
+rule itself is unchanged and still names **Browser checks gate**.
+
+A browser check step that fails is run once more (owner decision, 22 December 2026).
+The browser jobs use `node scripts/run-check.mjs --step {0}` as their default shell, so
+every `run:` step in them is covered and a new step needs nothing extra. A real fault
+fails twice and fails the job as before. A step that passes only on its second attempt
+raises a warning on the run that names the check and its first error;
+`node scripts/list-second-attempts.mjs` tallies those warnings over recent runs, and a
+check that appears there repeatedly should be fixed properly. A first attempt longer
+than eight minutes is not repeated. The scope job and the final result check are not
+wrapped. `scripts/check-run-check-test.mjs` tests the wrapper.
 
 Browser jobs use the official Playwright 1.57.0 Ubuntu Noble image pinned by digest,
 Node 22, Playwright 1.57.0 and axe-core 4.10.3. The image contains full Chromium

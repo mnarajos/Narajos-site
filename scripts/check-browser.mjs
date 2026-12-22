@@ -454,7 +454,7 @@ try{
   "/alevel/muscle-contraction/", "/alevel/water-potential/", "/alevel/species-distribution/", "/teaching/simulations/cardiac-cycle/",
   "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
   "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
-  "/alevel/glucose-calibration/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/",
+  "/alevel/glucose-calibration/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
   "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
  ];
  assert.equal(await desktop.locator('.simulation-list .sim-card').count(),await simulationCards.count(),"Each simulation card must be a link");
@@ -984,7 +984,7 @@ try{
  await screen(fq,"focused-questions-mobile");
  await fq.close();
 
- for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['bioenergetics','cardiac-cycle','enzyme-inhibition','enzyme-kinetics','gene-expression-mutation','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
+ for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['bioenergetics','cardiac-cycle','enzyme-inhibition','enzyme-kinetics','gene-expression-mutation','gene-technologies','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
   await navPage.goto(base+path,{waitUntil:"load"});
   const control=navPage.locator("#site-home");assert(await control.isVisible(),"Missing homepage control: "+path);
   assert.equal(await control.getAttribute("href"),"/");assert.equal(await control.innerText(),"narajos");
@@ -2027,11 +2027,19 @@ try{
  const tch=touchLabels.getByRole("button",{name:"Cathode",exact:true});
  const dst=touchLabels.getByRole("button",{name:/^A\./});
  await touch.evaluate(()=>document.fonts.ready);
+ // The page can still be moving at this point. Measured on CI on 22 December 2026: it shifted 34 px after the
+ // chip had been measured, the touch landed on the diagram, and the browser scrolled the page and cancelled
+ // the drag (109 of 120 drags lost; 0 of 120 once the page was still). So measure only after the scroll
+ // position and page height have held for 15 frames, and confirm the chip is under the touch point.
+ const still=()=>touch.evaluate(()=>new Promise(done=>{let last="",same=0;const end=performance.now()+5000;const tick=()=>{const now=[scrollY,document.documentElement.scrollHeight].join();same=now===last?same+1:0;last=now;if(same>=15||performance.now()>end)done();else requestAnimationFrame(tick);};requestAnimationFrame(tick);}));
+ await still();
  await tch.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+ await still();
  const t1=await tch.boundingBox(),t2=await dst.boundingBox();
  assert(t2.y>=0 && t2.y+t2.height<=touch.viewportSize().height,"Touch drag target must be visible");
  const device=await touch.context().newCDPSession(touch);
  const center=rect=>({x:rect.x+rect.width/2,y:rect.y+rect.height/2});
+ assert(await touch.evaluate(({x,y})=>!!document.elementFromPoint(x,y)?.closest(".dp-chip"),center(t1)),"Touch drag must start on the label chip");
  await device.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[center(t1)]});
  await device.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[center(t2)]});
  await device.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});

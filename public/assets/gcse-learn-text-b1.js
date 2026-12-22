@@ -37,7 +37,7 @@ export const gcseLearnTextB1 = {
   parts: [
    ["The equation", "magnification = ⟦size of image|size of real object⟧. Written as a triangle, the image size is on top, and the magnification and the real size are on the bottom. Cover the quantity you want, and the triangle shows what to do."],
    ["Make the units match", "Measure the image with a ruler, usually in millimetres. Convert the image size to micrometres by multiplying by 1000. Then both sizes are in the same unit, and you can divide."],
-   ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. First change 30 mm into micrometres: 30 × 1000 = 30 000 µm. Real size = ⟦image size|magnification⟧ = ⟦30 000|600⟧ = 50 µm."],
+   ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. First change 30 mm into micrometres: 30 × 1000 = 30 000 µm. Real size = ⟦image size|magnification⟧ = ⟦30 000|600⟧ = 50 µm. The photo below shows why you need to know the magnification."],
    ["Order of magnitude", "To compare sizes, find how many times larger one is than the other. Writing each size in standard form shows the difference in powers of ten. So you can say that one is about ten, one hundred or one thousand times bigger."]
   ],
   watch: "Do not divide until both lengths are in the same unit. Millimetres and micrometres are the most common mix-up.",
@@ -120,8 +120,8 @@ export const gcseLearnTextB1 = {
  "b1-sav": {
   idea: "Larger organisms need exchange surfaces and transport systems, because their surface area to volume ratio is small.",
   parts: [
-   ["Calculating the ratio", "Surface area to volume ratio = ⟦surface area|volume⟧. A cube with sides of 1 cm has a surface area of 6 cm² and a volume of 1 cm³, so the ratio is 6 : 1. A cube with sides of 2 cm has a surface area of 24 cm² and a volume of 8 cm³, so the ratio is 3 : 1. As an object gets larger, the ratio gets smaller."],
-   ["Why it matters", "A single-celled organism has a large surface area compared with its volume. Enough oxygen and nutrients can diffuse in across its surface to reach the whole cell. A multicellular organism has a smaller ratio, so diffusion across the outside surface alone is too slow to supply every cell."],
+   ["Calculating the ratio", "Surface area to volume ratio = ⟦surface area|volume⟧. A cube with sides of 1 cm has a surface area of 6 cm² and a volume of 1 cm³, so the ratio is 6 : 1. A cube with sides of 2 cm has a surface area of 24 cm² and a volume of 8 cm³, so the ratio is 3 : 1. As an object gets larger, the ratio gets smaller. The diagram below uses cubes of agar jelly to show why this matters."],
+   ["Why it matters", "A single-celled organism, such as the amoeba in the photo below, has a large surface area compared with its volume. Enough oxygen and nutrients can diffuse in across its surface to reach the whole cell. A multicellular organism has a smaller ratio, so diffusion across the outside surface alone is too slow to supply every cell."],
    ["The solution", "Multicellular organisms have special exchange surfaces. A good exchange surface has a large surface area, a thin membrane, an efficient blood supply and, for gas exchange, ventilation. Examples are the villi in the small intestine, the alveoli in the lungs, the gills of fish, and the roots and leaves of plants. The photo below shows villi, which give the small intestine a large surface area. Multicellular organisms also have transport systems, such as the blood circulation, to move substances around the body."]
   ],
   watch: "A bigger object has a bigger surface area, but its volume grows faster, so the ratio falls.",

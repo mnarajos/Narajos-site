@@ -138,6 +138,8 @@ const photos = {
     "A dark, shiny lump of graphite on the left and a small, clear, eight-faced diamond crystal on the right, with a 5 millimetre scale bar."],
   "neurons-from-embryonic-stem-cells": ["Neurons derived from ES cells", "Steven Pollard", "by/4.0", 640, 478,
     "Fluorescence micrograph on a black background. Many long, thin green threads branch and cross each other. Small round blue dots, the cell nuclei, are scattered between them.", {url: "https://wellcomecollection.org/works/wzqvaqqu", label: "Wellcome Collection"}],
+  "amoeba-proteus-pseudopodia": ["Amoeba proteus with many pseudopodia.jpg", "SmallRex", "by-sa/4.0", 960, 737,
+    "A light-microscope photograph of one amoeba on a grey background. The cell has an irregular shape with about eight finger-like projections, and its cytoplasm looks grainy."],
   "villi-human-small-intestine": ["Villi from the small intestine", "S. Schuller", "by/4.0", 640, 663,
     "Coloured micrograph on a black background. Several tall, finger-shaped projections with blue edges point upwards, with gaps between them. Many small red nuclei fill the projections and the layer below.", {url: "https://wellcomecollection.org/works/s8aw7rxq", label: "Wellcome Collection"}],
   "astronaut-leaping-on-moon": ["AS16-113-18339", "NASA", "pd", 960, 720,
@@ -164,6 +166,97 @@ const photos = {
     "A metal catalytic converter from a car, shaped like a wide tube, with a section of its case cut away. Inside is a honeycomb of many tiny metal channels."],
   "oil-refinery-columns": ["ShellMartinez-refi.jpg", "Leonard G.", "sa/1.0", 800, 480,
     "An oil refinery under a blue sky. Three very tall, plain chimneys stand above many shorter metal towers with pipes, ladders and platforms."],
+  "lamb-heart-outside": ["", "", "meade", 750, 1000,
+    "A whole dark red lamb heart on a white tray, wide at the top and pointed at the bottom. Pale fat covers part of the surface, with thin branching lines of blood vessels across it."],
+  "lamb-heart-opened-valve": ["", "", "meade", 750, 1000,
+    "A lamb heart cut open and held in blue gloves. Inside is a deep chamber with a thick, dark red wall. Thin white cords stretch from the wall to a pale, thin flap of tissue."],
+  "heart-large-vessel-openings": ["", "", "meade", 750, 1000,
+    "A lamb heart held in blue gloves, seen from above. Two large blood vessels are cut across at the top. Each opening is held open by a thick, pale wall."],
+  "limewater-turned-cloudy": ["", "", "meade", 750, 1000,
+    "Test tubes in a wooden rack. A tube labelled Na2CO3 has a bung and a delivery tube, which leads into a tube labelled limewater. The limewater is cloudy white."],
+  "spring-stretched-by-masses": ["", "", "meade", 430, 571,
+    "A coiled metal spring hangs from a clamp beside a wooden ruler. A stack of slotted masses hangs from the spring, and a wooden pointer marks a position on the ruler."],
+  "transverse-wave-on-a-string": ["", "", "meade", 960, 720,
+    "A thin yellow string stretched across a bench is vibrating. Its fast movement makes a blurred, twisted shape that is wide in some places and narrow in others."],
+  "hydrochloric-acid-bottle-hazards": ["", "", "meade", 548, 620,
+    "A plastic bottle of colourless liquid labelled hydrochloric acid 2M, with two red-bordered hazard symbols: one for corrosive and one with an exclamation mark."],
+  "broccoli-in-plastic-film": ["", "", "author", 615, 563,
+    "A head of broccoli held in a hand and wrapped in thin, clear plastic film."],
+  "household-recycling-boxes": ["", "", "author", 960, 720,
+    "Red recycling boxes, woven recycling bags and a black wheelie bin stand beside a hedge at the side of a road."],
+  "coronary-artery-before-after-stent": ["LAD occlusion with successful percutaneous intervention", "Stefan Tigges (rID 179591)", "by-nc-sa/3.0", 704, 1286,
+    "Two black and white X-ray images of arteries on the heart, with the blood vessels showing as dark lines. Image A, before treatment, has a label where one artery is blocked, and the area to its right has almost no vessels showing. Image B, after treatment, has a label at the stent, and long branching vessels now show in that area.",
+    {url: "https://radiopaedia.org/cases/179591", label: "LAD occlusion with successful percutaneous intervention, Radiopaedia.org", change: "cropped, joined, labelled and converted to WebP"}],
+  "noble-gases-glowing": ["Glowing noble gases.jpg", "Alchemist-hp and Jurii", "by/3.0", 960, 640,
+    "Five sealed glass tubes on a black background, each glowing. The top row is labelled He, pale purple; Ne, orange-red; and Ar, violet. The bottom row is labelled Kr, white; and Xe, blue.",
+    {url: "https://commons.wikimedia.org/wiki/File:Glowing_noble_gases.jpg", label: "Wikimedia Commons", change: "rearranged into two rows, resized and converted to WebP"}],
+  "aluminium-smelter-pouring": ["Bratsk Aluminium Smelter (34145098244).jpg", "UC Rusal Photo Gallery", "by/2.0", 960, 641,
+    "A worker in a red helmet, seen from behind, stands beside a very large metal container. Glowing orange molten metal pours from the container into a tank below."],
+  "lifting-magnet-railway-rails": ["Loading Machine Scrap 01.jpg", "Zwergelstern", "by-sa/3.0", 960, 720,
+    "A blue loading machine with a long arm. At the end of the arm, a flat round magnet holds several long steel rails above an open truck."],
+  "skydivers-in-freefall": ["Group of Skydivers in Freefall Formation at Sunset.jpg", "Rstpch", "by-sa/4.0", 960, 1023,
+    "Three skydivers falling through a clear sky with their parachutes still packed on their backs. One is upright with arms spread wide, and two are close together further away."],
+  "water-treatment-sand-filters": ["Sand filter.jpg", "Alain Manceau", "by-sa/3.0", 960, 630,
+    "Large rectangular outdoor tanks of water, separated by walls with walkways and railings. A tank at the back has no water covering its brown surface."],
+  "salt-crystals-cubes": ["Halite crystals (four).jpg", "James St. John", "by/2.0", 960, 882,
+    "Four clear, colourless salt crystals on a pale surface. Each is close to a cube, with flat faces and straight edges."],
+  "dry-ice-turning-to-gas": ["DryIceSublimation.JPG", "Sarathtly", "pd", 960, 720,
+    "A white bowl with thick white fog pouring over its sides and spreading across a dark table."],
+  "magnesium-ribbon-burning": ["Magnesium ribbon burning.jpg", "Capt. John Yossarian", "by-sa/3.0", 960, 640,
+    "A curled strip of magnesium ribbon burning in the dark with a very bright white flame. Pale smoke rises from it."],
+  "thermite-reaction": ["ThermiteReaction.jpg", "Nikthestunned", "by-sa/3.0", 750, 831,
+    "A tall, very bright yellow-white flame at night, with orange sparks flying out in all directions."],
+  "copper-on-iron-wire": ["Displaced copper crystal.jpg", "2x910", "by-sa/4.0", 750, 1358,
+    "A coil of wire in a tube of green solution. The wire is covered in rough, orange-brown copper crystals, and more copper lies at the bottom."],
+  "gold-leaf-on-a-frame": ["Goldleaf.jpg", "Juangonzalez64", "pd", 699, 591,
+    "A person's hands holding a very thin, crinkled sheet of gold above a carved frame that is partly covered in gold."],
+  "copper-sulfate-water-added": ["Hydrating-copper(II)-sulfate.jpg", "Benjah-bmm27", "pd", 960, 638,
+    "A hand holding a round glass dish of white powder. Part of the powder has turned bright blue."],
+  "nitrogen-dioxide-five-temperatures": ["Nitrogen dioxide at different temperatures.jpg", "Efram Goldberg", "by-sa/3.0", 960, 761,
+    "Five sealed glass tubes in a row. From left to right, the contents change from white, to yellow, to orange-brown, to dark red-brown."],
+  "racing-car-hot-brakes": ["Mercedes - Hot Brakes (30385612727) (cropped).jpg", "Osajus", "by/2.0", 717, 533,
+    "The front half of a racing car on a track. Inside the front wheel, the brake disc is glowing bright red.",
+    {url: "https://commons.wikimedia.org/wiki/File:Mercedes_-_Hot_Brakes_%2830385612727%29_%28cropped%29.jpg", label: "Mercedes - Hot Brakes (30385612727) (cropped)", change: "cropped, resized and converted to WebP"}],
+  "newtons-cradle": ["Newtons Cradle.jpg", "The Dean of Physics", "by-sa/4.0", 960, 855,
+    "A row of shiny metal balls hanging from strings on a frame. The ball on the left is blurred because it is swinging towards the others."],
+  "crash-test-belt-and-airbag": ["Crash-test-with-airbag-and-safty-belt.jpg", "Transport for NSW", "by-sa/4.0", 960, 651,
+    "Side view into a car during a crash test. Two crash test dummies are leaning forward. The front one is pressed into an inflated airbag."],
+  "ring-magnets-repelling": ["Repulsive-ring-magnets-hand.jpg", "MikeRun", "by-sa/4.0", 960, 640,
+    "Two flat ring magnets on a wooden post. A hand pushes the top magnet down, but a gap remains between the two magnets."],
+  "sunscreen-in-ultraviolet": ["Sunscreen on back under normal and UV light.jpg", "Andrew Steele", "cc0", 960, 720,
+    "Two photos of the same person's back. In the colour photo the skin looks plain. In the grey ultraviolet photo, a dark smiling sun drawn in sun cream can be seen."],
+  "pencil-refraction-in-water": ["Pencil in glass of water showing refraction.JPG", "Meganbeckett27", "by-sa/3.0", 750, 1000,
+    "A red pencil standing in a glass of water. At the surface of the water, the pencil looks broken, and the part under water does not line up with the part above."],
+  "human-insulin-vial": ["Human insulin 100IU-ml vial yellow background.jpg", "Wesalius", "by/4.0", 750, 1188,
+    "A small glass bottle of clear liquid with an orange cap, on a yellow background. The label says Humulin R and insulinum humanum."],
+  "quadrat-counting-on-grass": ["Counting in a quadrat", "Mr R Meade", "meade", 792, 393,
+    "A person kneels on grass with fallen leaves and points into a square frame that is divided into smaller squares by a grid."],
+  "rice-terraces-in-valley": ["Rice fields on a hillside", "Author", "author", 960, 720,
+    "Bright green rice fields cut into steps on the side of a steep valley, with small groups of houses and hills behind."],
+  "ewes-with-and-without-fleece": ["Two ewes", "Author", "author", 960, 720,
+    "Two sheep beside a wire fence. The one standing has very short wool. The one lying down has a thicker white coat."],
+  "root-tip-cells-no-scale": ["Root tip cells", "Author", "author", 750, 1000,
+    "A microscope image of many box-shaped plant cells in rows. Most have a dark, round nucleus."],
+  "rainbow-in-waterfall-spray": ["Rainbow in the spray of a waterfall", "Author", "author", 595, 303,
+    "A wide, shallow rainbow arches through pale spray in front of green, tree-covered hillsides."],
+  // The owner's images made with Canva AI (22 December 2026); the power pack symbols and one label were corrected, and the two images joined.
+  "salt-conducts-only-in-solution": ["", "", "own", 960, 1218,
+    "Two circuits, each with a power pack, a bulb and two black rods in a beaker. In A, the beaker holds solid salt and the bulb is off. In B, the beaker holds salt solution, the bulb is lit, and small bubbles cover the parts of the rods that are under the solution."],
+  "crude-oil-samples": ["Petroleum sample.jpg", "Nefronus", "cc0", 960, 960,
+    "A brown glass bottle nearly full of black liquid, next to a small beaker with a little of the same liquid. Where the liquid is thin on the glass, it looks orange-brown."],
+  "potassium-permanganate-concentrations": ["Potassium permanganate solutions 2.JPG", "Leiem", "by-sa/4.0", 960, 446,
+    "Seven test tubes in a white rack, each holding the same depth of liquid. From left to right, the colour changes from almost colourless, through pale pink, to deep purple.",
+    {url: "https://commons.wikimedia.org/wiki/File:Potassium_permanganate_solutions_2.JPG", label: "Potassium permanganate solutions 2", change: "cropped, resized and converted to WebP"}],
+  "open-pit-copper-mine": ["Chuquicamata copper mine chile.jpg", "Owen Cliffe", "by-sa/3.0", 960, 720,
+    "A view from an aeroplane of a very large open pit in bare, orange-brown ground. The sides are cut into steps, and roads and piles of rock surround the pit."],
+  "melting-ice-at-zero": ["Melting ice thermometer.jpg", "Ulflund", "cc0", 960, 834,
+    "A thermometer standing in a glass of water and ice cubes. The top of its red liquid is level with the line under the number 0."],
+  "magnesium-in-hydrochloric-acid": ["HCl & magnesium.jpg", "Dr.T", "by-sa/3.0", 750, 1188,
+    "A test tube almost filled with foam. Hundreds of small bubbles are packed together above a little clear liquid.",
+    {url: "https://commons.wikimedia.org/wiki/File:HCl_%26_magnesium.jpg", label: "HCl & magnesium", change: "cropped, resized and converted to WebP"}],
+  "iron-and-copper-in-acid": ["The influence of acetic acid on the metals.jpg", "Amangeldyurazov", "by-sa/4.0", 960, 770,
+    "Two test tubes of clear acid, labelled A and B. In A, small bubbles cover a paper clip. In B, a strip of copper has no bubbles on it.",
+    {url: "https://commons.wikimedia.org/wiki/File:The_influence_of_acetic_acid_on_the_metals.jpg", label: "The influence of acetic acid on the metals", change: "two tubes cropped, joined and labelled, resized and converted to WebP"}],
   "e-coli-sem": ["E. coli Bacteria (7316101966).jpg", "NIAID", "pd", 720, 605,
     "A scanning electron micrograph of many rod-shaped E. coli bacteria lying across each other. The bar at the bottom reads 2 micrometres."],
   "activated-sludge-tank": ["Beckton STP, Activated Sludge Tank - geograph.org.uk - 1481906.jpg", "John Rostron", "by-sa/2.0", 494, 640,
@@ -225,7 +318,7 @@ export function photo(id, title, note, tile = false) {
   const [source, author, licence, width, height, alt, origin] = photos[id];
   const figure = node("figure", "", "catchup-picture");
   const image = node("img", "", "catchup-photo" + (tile ? " catchup-photo-tile" : ""));
-  image.src = (licence === "own" ? "/assets/clinical-photos/" : licence === "author" ? "/assets/own-photos/" : licence === "meade" ? "/assets/contributed-photos/" : "/assets/catchup-photos/") + id + ".webp";
+  image.src = (licence === "own" ? "/assets/clinical-photos/" : licence === "author" ? "/assets/own-photos/" : licence === "meade" || licence === "gray" ? "/assets/contributed-photos/" : "/assets/catchup-photos/") + id + ".webp";
   image.width = width;
   image.height = height;
   image.alt = alt;
@@ -240,8 +333,8 @@ export function photo(id, title, note, tile = false) {
     figure.append(image, caption);
     return figure;
   }
-  if (licence === "meade") {
-    const credit = node("small", "Mr R Meade, with permission");
+  if (licence === "meade" || licence === "gray") {
+    const credit = node("small", licence === "gray" ? "Miss Gray, with permission" : "Mr R Meade, with permission");
     caption.append(node("strong", title), node("span", note), credit);
     figure.append(image, caption);
     return figure;
@@ -251,7 +344,9 @@ export function photo(id, title, note, tile = false) {
   credit.append(origin ? link(origin.label, origin.url) : link(assetTitle, "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(source.replaceAll(" ", "_"))),
     " · " + author + " · ",
     licence === "pd" ? "Public domain" :
+    licence === "cc0" ? link("Public domain (CC0 1.0)", "https://creativecommons.org/publicdomain/zero/1.0/") :
       link("CC " + licence.replace("/", " ").toUpperCase(), "https://creativecommons.org/licenses/" + licence + "/"),
+    origin && origin.change ? " · " + origin.change :
     (id === "copper-deposit" ? " · still from the video, converted to WebP" :
       id === "granite" ? " · converted to WebP" : id === "blood-film-neutrophil" ? " · cropped to one cell, resized and converted to WebP" : id === "molten-salt" ? " · cropped, resized and converted to WebP" : " · resized and converted to WebP"));
   caption.append(node("strong", title), node("span", note), credit);

@@ -153,8 +153,8 @@
         model: 'The biconcave shape gives a larger surface area for its volume, so more oxygen can diffuse in per second; it also shortens the distance to the centre of the cell.'},
       {id: 'di-evaluate', title: 'Evaluate the claim', intro: `${glut}<p>Each value is a single reading from one sample of blood.</p>`, prompt: 'A student concludes: “The rate of glucose uptake is always proportional to glucose concentration.” Evaluate this conclusion. (3 marks)', kind: 'written',
         hints: ['Is it proportional across the whole range?'],
-        criteria: marks(['For: from 1 to 2 mmol dm⁻³ the rate doubles (10 to 20), so it is proportional at low concentration.', 'Against: above 5 mmol dm⁻³ the rate levels off (48 to 50), so it is not always proportional.', 'Single readings from one sample / no repeats, so reliability unknown.'], 'Any three.'),
-        model: 'At low concentrations the rate is proportional: 10 to 20 units as glucose doubles from 1 to 2. But above 5 mmol dm⁻³ the rate levels off, reaching only 50 at 20 mmol dm⁻³, because carriers are saturated. The data are single readings, so the conclusion is not supported.'}
+        criteria: marks(['For: from 1 to 2 mmol dm⁻³ the rate doubles (10 to 20), so it is proportional at low concentration.', 'Against: above 5 mmol dm⁻³ the rate levels off (48 to 50), so it is not always proportional.', 'Each value is a single reading from one sample, so an anomalous result could not be identified and no mean could be calculated.'], 'Any three.'),
+        model: 'At low concentrations the rate is proportional: 10 to 20 units as glucose doubles from 1 to 2. But above 5 mmol dm⁻³ the rate levels off, reaching only 50 at 20 mmol dm⁻³, because carriers are saturated. Each value is a single reading, so an anomalous result could not be identified. The conclusion is not supported.'}
     ]
   });
 

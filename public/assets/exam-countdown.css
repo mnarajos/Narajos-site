@@ -2,10 +2,7 @@ exam-countdown {
   --countdown-face: #163a3a;
   --countdown-edge: #37625e;
   --countdown-label: #b9dfda;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: start;
-  gap: .55rem;
+  display: block;
   margin: .5rem 0 .875rem;
 }
 
@@ -36,16 +33,29 @@ exam-countdown [data-science="p"] {
 exam-countdown[hidden],
 .exam-countdown-date[hidden] { display: none; }
 
+.exam-countdown-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: .55rem;
+}
+
 .exam-countdown-item {
   display: grid;
   justify-items: center;
   gap: .2rem;
 }
 
-exam-countdown[data-course="gcse"]:not([data-paper], [data-subject]) .exam-countdown-item {
-  flex: 0 1 min(7.5rem, calc((100% - 1.1rem) / 3));
-  min-width: 0;
+exam-countdown[data-course="gcse"]:not([data-paper], [data-subject]) .exam-countdown-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 7rem));
 }
+
+.exam-countdown-items > [data-science="b"] { grid-column: 1; }
+.exam-countdown-items > [data-science="c"] { grid-column: 2; }
+.exam-countdown-items > [data-science="p"] { grid-column: 3; }
+.exam-countdown-items > [data-paper-number] { grid-row: 1; }
+.exam-countdown-items:has(> [data-paper-number="1"]) > [data-paper-number="2"] { grid-row: 2; }
 
 .exam-countdown-name {
   font-size: .9rem;
@@ -56,14 +66,13 @@ exam-countdown[data-course="gcse"]:not([data-paper], [data-subject]) .exam-count
 
 exam-countdown[data-course="gcse"] .exam-countdown-name { line-height: 1.15; }
 
-.exam-countdown-trigger { position: relative; }
-
 exam-countdown .exam-countdown-clock {
   display: inline-grid;
-  grid-template-columns: 1fr 1fr;
-  gap: .2rem;
+  grid-template-columns: 1fr;
+  gap: .15rem;
+  text-align: start;
   box-sizing: border-box;
-  min-width: 4.9rem;
+  min-width: 5rem;
   min-height: 44px;
   padding: .36rem .52rem .43rem;
   border: 1px solid var(--countdown-edge);
@@ -80,42 +89,45 @@ exam-countdown .exam-countdown-clock[aria-expanded="true"] {
   outline-offset: 2px;
 }
 
-.exam-countdown-unit { display: grid; justify-items: center; gap: .02rem; }
+.exam-countdown-unit {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .22rem;
+  white-space: nowrap;
+}
 
 .exam-countdown-unit b {
-  font: 650 1.58rem/.95 system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.1;
+  min-inline-size: 2ch;
+  text-align: end;
   font-variant-numeric: tabular-nums;
 }
 
-.exam-countdown-unit small,
+.exam-countdown-unit small { font-size: .82rem; }
+
 .exam-countdown-caption {
+  justify-self: end;
+  margin-top: .08rem;
   color: var(--countdown-label);
   font-size: .74rem;
   line-height: 1.15;
 }
 
-.exam-countdown-caption { grid-column: 1 / -1; margin-top: .14rem; }
+.exam-countdown-date-slot:empty { display: none; }
 
-.exam-countdown-date {
-  position: absolute;
-  z-index: 2;
-  inset-block-start: 50%;
-  inset-inline-start: calc(100% + .5rem);
-  transform: translateY(-50%);
-  width: max-content;
-  padding: .4rem .55rem;
-  border: 1px solid var(--countdown-edge);
-  border-radius: .4rem;
-  background: var(--skin-panel, #fff);
-  color: var(--skin-ink, #24323e);
-  font-size: .85rem;
-  box-shadow: 0 3px 8px #0002;
+.exam-countdown-date-slot {
+  margin-block-start: .45rem;
 }
 
-.exam-countdown-date-row {
-  position: static;
-  transform: none;
-  flex-basis: 100%;
-  width: fit-content;
-  max-width: 100%;
+.exam-countdown-date {
+  display: inline-block;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  padding: .2rem .5rem;
+  border-inline-start: 3px solid var(--countdown-edge);
+  color: var(--skin-ink, currentColor);
+  font-size: .875rem;
+  line-height: 1.25;
 }

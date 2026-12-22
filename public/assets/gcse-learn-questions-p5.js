@@ -351,7 +351,7 @@ export const gcseLearnQuestionsP5 = {
     ["Use a longer string", "That does not reduce friction."],
     ["Use a stopwatch instead of a light gate", "That does not reduce friction."]]
   ],
-  apply: ["Why are light gates better than a stopwatch?", "They reduce human error", "A light gate times the trolley without reaction time.",
+  apply: ["Why are light gates better than a stopwatch?", "They remove reaction time error", "A light gate times the trolley automatically, so reaction time does not affect the result.",
    ["They increase the friction", "They do not change friction."],
    ["They make the force larger", "They do not change the force."],
    ["They remove the need for a trolley", "A trolley is still used."]]

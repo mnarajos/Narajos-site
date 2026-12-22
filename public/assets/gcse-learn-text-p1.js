@@ -1,7 +1,7 @@
 // Learn text for unfinished GCSE Physics lessons, P1 Energy, P4 Atomic structure and P5 Forces. Text only: diagrams and questions are added later. Written to the AQA Combined Science: Trilogy (8464) specification.
 export const gcseLearnTextP1 = {
  "p1-ke": {
-  idea: "Kinetic energy is the energy stored in a moving object. The faster and heavier the object, the more kinetic energy it has.",
+  idea: "Kinetic energy is the energy stored in a moving object. The greater its mass and the faster it moves, the more kinetic energy it has.",
   parts: [
    ["What kinetic energy depends on", "Any moving object has energy in its kinetic energy store. The store gets bigger when the mass is bigger. It gets much bigger when the speed is bigger."],
    ["The equation", "kinetic energy = 0.5 × mass × speed². In symbols, Ek = ½ m v². Kinetic energy is in joules (J), mass is in kilograms (kg) and speed is in metres per second (m/s)."],
@@ -16,10 +16,10 @@ export const gcseLearnTextP1 = {
   ]
  },
  "p1-gpe": {
-  idea: "An object lifted above the ground gains energy in its gravitational potential store. The higher and heavier it is, the bigger the store.",
+  idea: "An object lifted above the ground gains energy in its gravitational potential store. The higher it is and the greater its mass, the bigger the store.",
   parts: [
    ["What it depends on", "The gravitational potential energy depends on the mass of the object, the strength of gravity, and the height above the ground. The photo below shows water falling from a height."],
-   ["The equation", "gravitational potential energy = mass × gravitational field strength × height. In symbols, Ep = m g h. Mass is in kg, height is in metres and energy is in joules. Gravitational field strength on Earth is 10 N/kg, unless the question gives a different value."],
+   ["The equation", "gravitational potential energy = mass × gravitational field strength × height. In symbols, Ep = m g h. Mass is in kg, height is in metres and energy is in joules. Gravitational field strength on Earth is about 9.8 N/kg. An exam question gives you the value to use. The examples here use 10 N/kg to keep the numbers simple."],
    ["Worked example", "A 3 kg book is lifted 2 m. Ep = 3 × 10 × 2 = 60 J."]
   ],
   watch: "Use the height above the starting level, in metres. Do not use the distance travelled along a slope.",
@@ -32,7 +32,7 @@ export const gcseLearnTextP1 = {
  "p1-epe": {
   idea: "A stretched or squashed spring stores energy in its elastic potential store. The bigger the extension, the more energy is stored.",
   parts: [
-   ["Stretching a spring", "When you stretch or compress an elastic object, you do work on it. The work done is stored as elastic potential energy, as long as the object is not stretched too far."],
+   ["Stretching a spring", "When you stretch or compress an elastic object, you do work on it. The work done is stored as elastic potential energy, as long as the object is not stretched too far. The photo below shows a stretched spring."],
    ["The equation", "elastic potential energy = 0.5 × spring constant × extension². In symbols, Ee = ½ k e². The spring constant is in N/m and the extension is in metres."],
    ["Worked example", "A spring has a spring constant of 40 N/m and is stretched by 0.1 m. Ee = 0.5 × 40 × 0.1² = 0.5 × 40 × 0.01 = 0.2 J."]
   ],
@@ -78,7 +78,7 @@ export const gcseLearnTextP1 = {
   idea: "Energy resources are renewable or non-renewable. Each has advantages and disadvantages, such as cost, reliability and effects on the environment.",
   parts: [
    ["Non-renewable", "Fossil fuels (coal, oil and gas) and nuclear fuel will run out. Burning fossil fuels releases carbon dioxide, and coal and oil also release sulfur dioxide. Nuclear power does not release carbon dioxide, but it makes radioactive waste."],
-   ["Renewable", "Renewable resources will not run out. They include the Sun (solar), wind, water waves, tides, hydroelectricity, geothermal energy, and biofuel. Most do not release carbon dioxide when they generate electricity. The photo below shows a wind farm at sea."],
+   ["Renewable", "Renewable resources are replenished (replaced) as they are used, so they will not run out. They include the Sun (solar), wind, water waves, tides, hydroelectricity, geothermal energy, and biofuel. Most do not release carbon dioxide when they generate electricity. The photo below shows a wind farm at sea."],
    ["Reliability", "Some renewable resources depend on the weather or the time of day. Wind turbines work only when there is wind, and solar cells work only in daylight. Tides are predictable, so they are reliable."],
    ["Comparing", "When comparing, think about reliability, cost and how much pollution is caused. Also think about the effect on wildlife and the landscape, and how quickly the power can be turned on and off."]
   ],
@@ -109,7 +109,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Early ideas", "Before the electron was discovered, atoms were thought to be tiny spheres that could not be divided."],
    ["Plum pudding model", "The discovery of the electron led to the plum pudding model. It said that the atom is a ball of positive charge with negative electrons embedded in it."],
-   ["Alpha scattering", "In the alpha particle scattering experiment, most alpha particles went straight through a thin gold foil. A few were deflected and a very few bounced back. This showed that the mass of the atom is concentrated at the centre, in a small nucleus, and that the nucleus is positively charged. This nuclear model replaced the plum pudding model."],
+   ["Alpha scattering", "In the alpha particle scattering experiment, most alpha particles went straight through a thin gold foil. A few were deflected and a very few bounced back. This showed that the mass of the atom is concentrated at the centre, in a small nucleus, and that the nucleus is positively charged. This nuclear model replaced the plum pudding model. The photo below shows evidence of alpha particles."],
    ["Later changes", "Niels Bohr suggested that electrons orbit the nucleus at specific distances. Later experiments showed that the nucleus contains protons. James Chadwick provided evidence for neutrons in the nucleus."],
    ["Why models change", "Scientists change a model when new evidence does not fit it. New models are tested by experiments."]
   ],
@@ -187,7 +187,7 @@ export const gcseLearnTextP1 = {
    ["The idea", "When a force makes an object move, energy is transferred. The work done is equal to the energy transferred."],
    ["The equation", "work done = force × distance moved along the line of action of the force. In symbols, W = F s. Work is in joules (J), force is in newtons (N) and distance is in metres (m). One joule is the work done when a force of one newton moves an object one metre."],
    ["Worked example", "A force of 20 N pushes a box 3 m. Work done = 20 × 3 = 60 J."],
-   ["Friction", "When you do work against friction, the energy is transferred to the thermal store of the object and the surroundings. This is why surfaces get warm when they rub together."]
+   ["Friction", "When you do work against friction, the energy is transferred to the thermal store of the object and the surroundings. This is why surfaces get warm when they rub together. The photo below shows how hot brakes can get."]
   ],
   watch: "Use the distance moved in the direction of the force. If the object does not move, no work is done.",
   take: [
@@ -247,9 +247,9 @@ export const gcseLearnTextP1 = {
  "p5-terminal": {
   idea: "A falling object speeds up until air resistance equals its weight. Then the resultant force is zero and it falls at terminal velocity.",
   parts: [
-   ["Starting to fall", "At first, the only big force is weight, so the object accelerates downwards at about 10 m/s²."],
+   ["Starting to fall", "At first, the only big force is weight, so the object accelerates downwards at about 9.8 m/s²."],
    ["Air resistance increases", "As the object speeds up, the air resistance increases. So the resultant force gets smaller, and the acceleration gets smaller."],
-   ["Terminal velocity", "Eventually, the air resistance equals the weight. The resultant force is zero, so the object stops accelerating and falls at a constant speed. This is terminal velocity."],
+   ["Terminal velocity", "Eventually, the air resistance equals the weight. The resultant force is zero, so the object stops accelerating and falls at a constant speed. This is terminal velocity. The photo below shows skydivers falling before their parachutes open."],
    ["Parachutes", "When a parachute opens, the air resistance becomes much bigger than the weight. The skydiver slows down. As the speed falls, so does air resistance, until the forces balance again at a smaller terminal velocity."]
   ],
   watch: "At terminal velocity the object is still falling. It has stopped accelerating, not stopped moving.",
@@ -264,7 +264,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["The law", "If the resultant force on an object is zero, a stationary object stays stationary. A moving object keeps moving at the same speed in a straight line."],
    ["Inertia", "This tendency to keep the same motion is called inertia. A bigger mass has more inertia, so it is harder to change its motion."],
-   ["Everyday examples", "A car travelling at a steady speed has a driving force equal to the resistive forces. A passenger moves forward when the car brakes suddenly because their body tends to keep moving."],
+   ["Everyday examples", "A car travelling at a steady speed has a driving force equal to the resistive forces. A passenger moves forward when the car brakes suddenly because their body tends to keep moving. The photo below shows this in a crash test."],
    ["Higher tier", "This is Higher tier content. Inertia is a measure of how difficult it is to change the velocity of an object. The mass of an object is a measure of its inertia."]
   ],
   watch: "A constant speed does not need a resultant force. A resultant force is needed to change the speed or direction.",
@@ -296,7 +296,7 @@ export const gcseLearnTextP1 = {
    ["Changing the force", "To investigate force, keep the mass of the whole system the same by moving masses from the trolley to the hanging weight. Measure the acceleration for each force."],
    ["Changing the mass", "To investigate mass, keep the force the same and add masses to the trolley. Measure the acceleration for each mass."],
    ["Results", "Acceleration is directly proportional to force when the mass is constant. Acceleration is inversely proportional to mass when the force is constant."],
-   ["Improving accuracy", "Repeat the measurements and calculate a mean. Reduce friction by tilting the runway slightly. Use light gates instead of a stopwatch to reduce human error."]
+   ["Improving accuracy", "Repeat the measurements and calculate a mean. Reduce friction by tilting the runway slightly. Use light gates instead of a stopwatch, so that reaction time does not affect the timing."]
   ],
   watch: "Only change one variable at a time, and keep the other the same.",
   take: [
@@ -339,7 +339,7 @@ export const gcseLearnTextP1 = {
   idea: "Braking distance depends on speed, the condition of the brakes and tyres, and the road surface. Braking transfers kinetic energy to thermal energy.",
   parts: [
    ["Braking distance", "When the brakes are applied, a force is applied to the wheels. Friction between the brakes and wheels transfers kinetic energy to the thermal store of the brakes. The temperature of the brakes rises."],
-   ["Factors", "The braking distance is longer if the car is going faster or if the brakes or tyres are worn. It is also longer if the road is wet or icy, because there is less friction. The first photo shows a parked motorbike on a snowy street. The rider had to stop because the ice made the road too slippery to ride on. The second photo shows tyre tracks on a snowy drive. A heavier car also needs a larger braking force."],
+   ["Factors", "The braking distance is longer if the car is going faster or if the brakes or tyres are worn. It is also longer if the road is wet or icy, because there is less friction. The first photo shows a parked motorbike on a snowy street. The rider had to stop because the ice made the road too slippery to ride on. The second photo shows tyre tracks on a snowy drive. A car with a greater mass also needs a larger braking force."],
    ["Large decelerations", "A large braking force produces a large deceleration. This can cause brakes to overheat and the car to skid. It can also be dangerous for the people in the car."],
    ["Speed", "If the speed doubles, the braking distance is about four times bigger, because kinetic energy depends on speed squared."],
    ["Higher tier", "This is Higher tier content. You can estimate the forces involved in the deceleration of road vehicles in typical situations."]
@@ -356,7 +356,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["What momentum is", "This is Higher tier content. Momentum is a property of moving objects. momentum = mass × velocity. In symbols, p = m v. It is measured in kilogram metres per second (kg m/s). Momentum is a vector, so it has a direction."],
    ["Worked example", "A 2 kg trolley moves at 3 m/s. Momentum = 2 × 3 = 6 kg m/s."],
-   ["Conservation", "In a closed system, the total momentum before an event is equal to the total momentum after the event. This is called conservation of momentum."],
+   ["Conservation", "In a closed system, the total momentum before an event is equal to the total momentum after the event. This is called conservation of momentum. The photo below shows an example."],
    ["Collisions", "A 1 kg trolley moving at 4 m/s hits a stationary 1 kg trolley and they stick together. Momentum before = 1 × 4 = 4 kg m/s. After, the combined mass is 2 kg, so 2 × v = 4, so v = 2 m/s."]
   ],
   watch: "Momentum has a direction. Choose one direction as positive, and give the other direction a negative sign.",

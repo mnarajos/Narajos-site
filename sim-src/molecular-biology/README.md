@@ -39,3 +39,17 @@ link to `molecular-biology/?tab=genex&view=…` is sent on to the same view on t
   points and a full-mark answer for self-review; 1 at Year 12). Written answers are never marked automatically. Nothing is
   saved on the device.
 - **Check:** `scripts/check-gene-mutations.mjs`.
+
+## Sister page: Gene technologies
+
+`public/teaching/simulations/gene-technologies/index.html` is a separate, hand-written page (it is not built from this
+source). Its first model is the polymerase chain reaction (AQA 3.8.4.1). The fragment is twelve base pairs of the same
+beta-globin gene used in the Gene mutations section (triplets 5 to 8). Wording follows AQA's mark scheme for Paper 2,
+June 2021 question paper (autumn 2021 series), question 08. Its browser check is `scripts/check-gene-technologies.mjs`.
+
+Its second model, on the tab "Gel electrophoresis and genetic fingerprinting" (`?tab=gel`, AQA 3.8.4.3), runs a gel
+for four sets of samples: one VNTR in three people, a family, a crime scene, and two populations. The people and
+fragment lengths are invented. The fragments are VNTRs copied by PCR, as the specification describes, so no restriction
+enzymes are shown. Wording basis: the specification, and AQA's mark scheme for Paper 2, June 2024, question 07
+(fragments or a ladder of known lengths; compare the position of the bands). Both models share one task panel
+(`TaskPanel` in the page script).

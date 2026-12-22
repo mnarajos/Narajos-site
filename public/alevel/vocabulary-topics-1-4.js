@@ -92,11 +92,11 @@
 
   group(1, "proteins", ["monopoly"], [biology + "3-4-proteins"], [
     word("amino-acid", "Amino acid", "A small molecule that can be joined to others to build proteins.", { variants: ["amino acids"], topics: [1, 3, 4, 8] }),
-    word("peptide-bond", "Peptide bond", "The chemical bond that joins amino acids in a protein chain.", { variants: ["peptide bonds", "peptide link", "peptide links"], topics: [1, 3, 4] }),
+    word("peptide-bond", "Peptide bond", "A bond that forms between two amino acids in a condensation reaction.", { here: "Peptide bonds are covalent.", variants: ["peptide bonds", "peptide link", "peptide links"], topics: [1, 3, 4] }),
     word("dipeptide", "Dipeptide", "Two amino acids linked by one peptide bond.", { variants: ["dipeptides"], topics: [1, 3] }),
     word("polypeptide", "Polypeptide", "A chain of many amino acids joined by peptide bonds. One or more of these chains make up a protein.", { support: "selective", variants: ["polypeptides", "polypeptide chain", "polypeptide chains"], topics: [1, 3, 4, 8] }),
     word("r-group", "R group (amino acid)", "The part of an amino acid that varies between different amino acids.", { variants: ["R group", "R groups", "R-group", "R-groups"], match: { cue: "amino acid|protein|peptide|fold" }, synonyms: ["side chain"] }),
-    word("primary-structure", "Primary structure", "The order of amino acids along a protein chain.", { variants: ["primary protein structure"] }),
+    word("primary-structure", "Primary structure", "The sequence of amino acids in a polypeptide joined together by peptide bonds.", { variants: ["primary protein structure"] }),
     word("secondary-structure", "Secondary structure", "Regular shapes formed in parts of a protein chain, such as coils or folded sheets held by hydrogen bonds."),
     word("tertiary-structure", "Tertiary structure", "The overall three-dimensional shape of one protein chain after it folds.", { topics: [1, 4, 6, 8] }),
     word("quaternary-structure", "Quaternary structure", "The way two or more protein chains fit together to form a working protein.", { topics: [1, 3], example: "Haemoglobin contains four protein chains." }),
@@ -125,7 +125,7 @@
     word("rna", "RNA", "A molecule made of a chain of units containing ribose. Different forms of RNA have different jobs in cells.", { variants: ["ribonucleic acid"], topics: [1, 4, 8] }),
     word("nucleotide", "Nucleotide", "A building block of DNA or RNA. It has a sugar, a phosphate group and a base.", { variants: ["nucleotides"], topics: [1, 4, 8] }),
     word("nitrogenous-base", "Nitrogenous base", "The part of a nucleotide that can pair with a matching base on another DNA or RNA strand.", { variants: ["nitrogenous bases", "organic base", "organic bases", "nitrogen-containing base"], synonyms: ["DNA base", "RNA base"] }),
-    word("phosphodiester-bond", "Phosphodiester bond", "A strong bond that links the sugar of one nucleotide to the phosphate of the next along a DNA or RNA strand.", { variants: ["phosphodiester bonds"], support: "selective", topics: [1, 4, 8] }),
+    word("phosphodiester-bond", "Phosphodiester bond", "A covalent bond that forms between the phosphate group of one nucleotide and the pentose of another in a condensation reaction.", { variants: ["phosphodiester bonds"], support: "selective", topics: [1, 4, 8] }),
     word("antiparallel", "Antiparallel", "Side by side and running in opposite directions.", { support: "selective", here: "One strand of the DNA double helix runs 5′ to 3′ while the other runs 3′ to 5′." }),
     word("complementary-base-pairing", "Complementary base pairing", "The matching of particular bases between nucleic acid strands.", { variants: ["complementary base pairs", "complementary bases"], example: "In DNA, A pairs with T and C pairs with G.", topics: [1, 4, 8] }),
   ]);
@@ -145,7 +145,7 @@
   ]);
 
   group(1, "water", ["monopoly"], [biology + "2-2-water", biology + "6-1-energy-and-metabolism"], [
-    word("metabolite", "Metabolite", "A substance made or used in a chemical reaction in a living organism.", { support: "selective", variants: ["metabolites"] }),
+    word("metabolite", "Metabolite", "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis.", { support: "selective", variants: ["metabolites"] }),
     word("metabolism", "Metabolism", "All the chemical reactions occurring in a cell or organism.", { status: "prerequisite", variants: ["metabolic reactions", "metabolic reaction"], topics: [1, 5, 6] }),
     word("solute", "Solute", "A substance dissolved in a liquid.", { status: "prerequisite", support: "selective", variants: ["solutes"], topics: [1, 2, 3, 6] }),
     word("solvent", "Solvent", "A substance that dissolves another substance. Water is the main solvent in cells.", { status: "prerequisite", variants: ["solvents"], topics: [1, 2, 5] }),
@@ -239,7 +239,7 @@
     word("concentration-gradient", "Concentration gradient", "A difference in concentration between two places.", { variants: ["concentration gradients"], topics: [2, 3, 5, 6], here: "Down the gradient means from the higher concentration towards the lower one." }),
     word("diffusion", "Diffusion", "The net movement of particles from higher to lower concentration due to their random motion.", { variants: ["simple diffusion", "diffuse", "diffuses", "diffused", "diffusing"], topics: [2, 3, 5, 6] }),
     word("facilitated-diffusion", "Facilitated diffusion", "Net movement of a substance down its concentration gradient through a membrane protein.", { here: "Ions can pass through channel proteins this way, without ATP being used for the movement.", topics: [2, 3, 6] }),
-    word("carrier-protein", "Carrier protein", "A membrane protein that binds a substance and changes shape to move it across the membrane.", { variants: ["carrier proteins"], topics: [2, 3, 6] }),
+    word("carrier-protein", "Carrier protein", "A membrane protein that changes shape to move particular substances across a membrane.", { here: "It binds the substance it transports.", variants: ["carrier proteins"], topics: [2, 3, 6] }),
   ]);
 
   group(2, "osmosis", ["diffusion", "water"], [biology + "30-5-transport-of-water-and-solutes-in-plants", practical], [
@@ -478,7 +478,7 @@
   group(4, "taxonomy", ["species", "natsel"], [biology + "20-1-organizing-life-on-earth", biology + "20-2-determining-evolutionary-relationships"], [
     word("taxonomy", "Taxonomy", "The study of naming and classifying organisms.", { support: "selective" }),
     word("taxon", "Taxon", "A named group in a system that classifies organisms.", { variants: ["taxa"], support: "selective", example: "A species or a family can be a taxon." }),
-    word("phylogeny", "Phylogeny", "The evolutionary history and relationships of an organism or group of organisms.", { support: "selective" }),
+    word("phylogeny", "Phylogeny", "The evolutionary history and relationships of a group of organisms.", { support: "selective" }),
     word("phylogenetic-tree", "Phylogenetic tree", "A branching diagram showing how groups of organisms are thought to be related through common ancestors.", { variants: ["phylogenetic trees"] }),
     word("phylogenetic-classification", "Phylogenetic classification", "Grouping organisms by their evolutionary relationships.", { support: "selective" }),
     word("binomial-name", "Binomial name", "A scientific name made of two parts. The first is the genus name and the second identifies the species within that genus.", { variants: ["binomial names", "binomial system", "binomial nomenclature"] }),

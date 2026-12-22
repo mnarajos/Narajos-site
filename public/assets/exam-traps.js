@@ -1,10 +1,13 @@
-/* Exam traps: a small panel near the end of an A-level Learn page. One exam-style question at a time.
+/* Exam traps: a small panel near the end of a Learn page, shared by A-level and GCSE. One exam-style question at a time.
+   A-level finds the lesson from the address after #; GCSE lesson pages load window.GcseExamTraps and use ?topic=.
    Step-by-step lessons show it once the learner reaches the questions, or opens it from Contents. */
 (function () {
   "use strict";
-  var data = window.ALevelExamTraps = window.ALevelExamTraps || {}, state = {}, wanted = null;
+  var gcse = window.GcseExamTraps, data = gcse || (window.ALevelExamTraps = window.ALevelExamTraps || {}), state = {}, wanted = null;
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-  function key() { var m = /^#catchup-([a-z0-9]+-[a-z0-9]+)/.exec(location.hash || ""); return m && data[m[1]] ? m[1] : null; }
+  function key() {
+    if (gcse) { var q = new URLSearchParams(location.search), t = q.get("topic"); return Object.prototype.hasOwnProperty.call(data, t) && /^(learn)?$/.test(q.get("route") || "") && q.get("returnToQuestion") !== "1" ? t : null; }
+    var m = /^#catchup-([a-z0-9]+-[a-z0-9]+)/.exec(location.hash || ""); return m && data[m[1]] ? m[1] : null; }
   function shuffled(q) {
     var o = q.opts.map(function (_, i) { return i; });
     if (!q.fixed) for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = o[i]; o[i] = o[j]; o[j] = t; }
@@ -23,7 +26,7 @@
     if (q.pupil) h += '<blockquote class="et-pupil"><p><strong>A student’s answer:</strong> ' + esc(q.pupil) + "</p></blockquote>";
     h += '<fieldset class="et-opts"' + (r.done ? " disabled" : "") + "><legend>" + esc(q.ask) + "</legend>" + r.order.map(function (i) {
       return '<label class="' + (r.done && i === q.a ? "et-right" : "") + '"><input type="radio" name="et" value="' + i + '"' + (r.pick === i ? " checked" : "") + "><span>" + esc(q.opts[i]) + "</span></label>"; }).join("") + "</fieldset>";
-    if (!r.done) h += '<div class="et-row"><button type="button" class="btn primary" data-et="check">Check</button><button type="button" class="btn" data-et="hint">Hint</button>' +
+    if (!r.done) h += '<div class="et-row"><button type="button" class="btn primary btn-primary" data-et="check">Check</button><button type="button" class="btn" data-et="hint">Hint</button>' +
       (r.wrong > 1 ? '<button type="button" class="btn" data-et="show">Show answer</button>' : "") + "</div>";
     if (r.hint && !r.done) h += '<p class="et-hint"><strong>Hint:</strong> ' + esc(q.hint) + "</p>";
     h += '<div class="et-fb" role="status" tabindex="-1">';
@@ -41,7 +44,15 @@
     var journey = document.querySelector("main .al-catchup-journey");
     return !journey || wanted === k || !!journey.querySelector(".al-practice") || !!journey.querySelector(".al-scroll-finish:not([hidden])");
   }
+  function placeGcse() {
+    var k = key(), end = document.querySelector("[data-catchup-lesson] .school-completion");
+    if (!k || !end || document.querySelector(".exam-traps")) return;
+    var box = document.createElement("section");
+    box.className = "exam-traps et-gcse"; box.setAttribute("data-traps", k); box.setAttribute("aria-labelledby", "et-h");
+    end.before(box); draw(box);
+  }
   function place() {
+    if (gcse) { placeGcse(); return; }
     var k = key(), main = document.querySelector("main"), box = document.querySelector(".exam-traps");
     if (box && box.getAttribute("data-traps") !== k) { box.remove(); box = null; }
     if (!k || !main || !main.querySelector("h1")) return;

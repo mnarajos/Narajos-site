@@ -277,7 +277,11 @@ export const gcseLearnQuestionsC1 = {
    ["What is the formula of magnesium chloride?", "MgCl₂", "Mg²⁺ needs two Cl⁻ ions to balance the charge, so the formula is MgCl₂.",
     ["MgCl", "The charges do not balance. 2+ and 1− do not cancel."],
     ["Mg₂Cl", "That has two magnesium ions for one chloride ion."],
-    ["Mg₂Cl₂", "That is the same ratio as MgCl, which does not balance."]]
+    ["Mg₂Cl₂", "That is the same ratio as MgCl, which does not balance."]],
+   ["Why does sodium chloride solution conduct electricity, when solid sodium chloride does not?", "Its ions are free to move in the solution", "In the solid, the ions are held in fixed positions. When it dissolves, the ions can move and carry charge.",
+    ["Its electrons are free to move in the solution", "Ions carry the charge here. Delocalised electrons carry it in metals."],
+    ["Its ions form only when it is added to the water", "The ions are already in the solid, but they are in fixed positions."],
+    ["Its molecules are free to move in the solution", "Sodium chloride is made of ions, not molecules."]]
   ],
   apply: ["Calcium forms Ca²⁺ and oxygen forms O²⁻. What is the formula of calcium oxide?", "CaO", "The charges are 2+ and 2−, so one of each ion balances.",
    ["CaO₂", "That would need two oxide ions, giving a total of 4−."],
