@@ -8,7 +8,7 @@
   if (!window.KeystoneGapLessons) return;
   const F = window.KeystoneGapFigure, hb = "/human-biology/", bank = "/assets/diagram-bank/", clin = "/assets/clinical-photos/";
   window.KeystoneGapLessons([
-    { k: "f170/1.1.5.inheritance", p: "1.1.5", t: "How are characteristics inherited?",
+    { k: "f170/1.1.5.inheritance", p: false, t: "How are characteristics inherited?",
       g: "Use alleles, genotype and phenotype to predict offspring with a Punnett square, and explain mitochondrial inheritance.",
       h: ["Genotype is the alleles a person has; phenotype is the characteristic that results.",
           "A recessive allele shows only when both alleles are recessive.",
@@ -43,7 +43,7 @@
           ["Nuclear DNA comes from the mother and the father.", "Mitochondrial DNA comes from the donor of the egg.", "So the child has DNA from three people."],
           "The child's nuclear DNA comes from the mother and the father. The mitochondria, with their mtDNA, come from the donor egg. The child therefore has DNA from three people.", "Where does each kind of DNA come from?"]
       ] },
-    { k: "f170/1.2.2.nervousblood", p: "1.2.2", t: "How are nervous tissue and blood organised?",
+    { k: "f170/1.2.2.nervousblood", p: false, t: "How are nervous tissue and blood organised?",
       g: "Explain why sensory, relay and motor neurones differ in function, and why blood is a special tissue.",
       h: ["A cell is the smallest living unit; a tissue is a group of cells working together.",
           "Sensory neurones carry impulses to the CNS, relay neurones link neurones in it, motor neurones carry impulses to effectors.",
@@ -51,7 +51,8 @@
       s: [
         ["i", "nervous", "Nervous tissue", [
           "A cell is the smallest unit that can carry out the processes of life. A tissue is a group of similar cells that work together. Nervous tissue is made of neurones (nerve cells), which carry electrical impulses, and supporting cells that protect and insulate them.",
-          "A sensory neurone carries impulses from a receptor towards the central nervous system (the brain and spinal cord). A relay neurone lies inside the central nervous system and links neurones together. A motor neurone carries impulses from the central nervous system to an effector, which is a muscle or a gland. Long fibres carry impulses over a distance, and many branches make connections with other cells."]],
+          "A sensory neurone carries impulses from a receptor towards the central nervous system (the brain and spinal cord). A relay neurone lies inside the central nervous system and links neurones together. A motor neurone carries impulses from the central nervous system to an effector, which is a muscle or a gland. Long fibres carry impulses over a distance, and many branches make connections with other cells."],
+          [F(hb + "reflex-pathway.svg", 220, 320, "A withdrawal pathway. A receptor connects by a sensory neurone to the spinal cord, where a relay neurone links through synapses to a motor neurone, which runs to a muscle effector.", "Sensory, relay and motor neurones in a withdrawal reflex.")]],
         ["c", "motor", "Which neurone carries impulses from the spinal cord to a muscle?", "A motor neurone.",
           [["A sensory neurone.", "A sensory neurone carries impulses from a receptor towards the central nervous system."], ["A relay neurone.", "A relay neurone links neurones inside the central nervous system."], ["A receptor cell.", "A receptor detects a stimulus. It does not carry impulses to a muscle."]],
           "Motor neurones carry impulses out of the central nervous system to effectors.", "Which neurone ends at an effector?"],
@@ -65,7 +66,7 @@
           ["A tissue is a group of cells that work together for a function.", "Blood contains red blood cells, white blood cells and platelets in plasma.", "Together they transport substances and defend the body."],
           "A tissue is a group of cells that work together. Blood contains red blood cells, white blood cells and platelets carried in plasma, and together they transport substances and defend the body.", "Start with what a tissue is."]
       ] },
-    { k: "f170/2.1.2.vessels", p: "2.1.2", t: "How does the structure of a blood vessel suit its function?",
+    { k: "f170/2.1.2.vessels", p: false, t: "How does the structure of a blood vessel suit its function?",
       g: "Compare arteries, veins and capillaries and link each structure to its function.",
       h: ["Arteries: thick, elastic walls for blood at high pressure.", "Veins: thin walls, wide lumen and valves for blood at low pressure.", "Capillaries: walls one cell thick for exchange."],
       s: [
@@ -84,7 +85,7 @@
           ["An artery carries blood away from the heart at high pressure.", "The thick wall withstands the pressure.", "Elastic tissue stretches and recoils, which keeps the blood flowing."],
           "An artery carries blood away from the heart at high pressure. Its thick wall withstands this pressure, and its elastic tissue stretches and then recoils, which helps to keep the blood flowing.", "Think about pressure."]
       ] },
-    { k: "f170/2.1.2.liver", p: "2.1.2", t: "How is the liver built to process blood?",
+    { k: "f170/2.1.2.liver", p: false, t: "How is the liver built to process blood?",
       g: "Describe the liver's two blood supplies and how hepatocytes are arranged around sinusoids and canaliculi.",
       h: ["Hepatic artery: oxygenated blood. Hepatic portal vein: blood from the gut.", "Blood flows through sinusoids past hepatocytes.", "Bile leaves in canaliculi, separate from the blood."],
       s: [
@@ -104,7 +105,7 @@
           ["Hepatocytes can take up and store absorbed nutrients, such as glucose as glycogen.", "Toxins can be broken down before they reach other organs.", "This helps to control the concentration of substances in the blood."],
           "Blood from the gut passes the hepatocytes first, so they can take up absorbed glucose and store it as glycogen, and break down toxins before these reach other organs. This helps to control what is in the blood.", "What do hepatocytes do to substances in the blood?"]
       ] },
-    { k: "f170/2.1.2.gut", p: "2.1.2", t: "What happens in each part of the gut?",
+    { k: "f170/2.1.2.gut", p: false, t: "What happens in each part of the gut?",
       g: "Give the order of the parts of the gastrointestinal system and link the structure of the stomach and intestines to their functions.",
       h: ["Order: buccal cavity, oesophagus, stomach, small intestine, large intestine.", "Stomach: sphincters at each end; gastric pits release acid, enzyme and mucus.", "Ileum absorbs digested food; colon reabsorbs water."],
       s: [
@@ -128,7 +129,7 @@
           ["The lining is folded into villi, which give a large surface area.", "The lining is thin, so the diffusion distance is short.", "A good blood supply carries absorbed food away."],
           "The lining of the ileum is folded into villi, which give a large surface area. The lining is thin, so substances move only a short distance, and a good blood supply carries the absorbed food away.", "Think about surface area, distance and blood supply."]
       ] },
-    { k: "f170/2.1.2.kidney", p: "2.1.2", t: "How does a kidney make urine?",
+    { k: "f170/2.1.2.kidney", p: false, t: "How does a kidney make urine?",
       g: "Name the layers of the kidney, explain ultrafiltration and reabsorption, and explain the effects of kidney failure.",
       h: ["Cortex filters, medulla reabsorbs much water, renal pelvis collects urine.", "Ultrafiltration forces small molecules out of the blood; useful ones are reabsorbed.", "In kidney failure urea and fluid build up in the blood."],
       s: [
@@ -151,7 +152,7 @@
           ["Proteins are too large to pass out of the blood during ultrafiltration.", "So they stay in the blood.", "Protein in urine suggests that the filter is damaged."],
           "Proteins are too large to be forced out of the blood during ultrafiltration, so they stay in the blood. Protein in the urine suggests that the filter has been damaged.", "Think about the size of protein molecules."]
       ] },
-    { k: "f170/2.1.2.airways", p: "2.1.2", t: "How does air reach the alveoli?",
+    { k: "f170/2.1.2.airways", p: false, t: "How does air reach the alveoli?",
       g: "Trace the route of air to the alveoli and explain inspiration and expiration.",
       h: ["Route: trachea, bronchi, bronchioles, alveoli.", "Inspiration: diaphragm and intercostal muscles contract, volume rises, pressure falls, air enters.", "Millions of alveoli give a large surface area."],
       s: [
@@ -171,7 +172,7 @@
           ["The volume of the chest increases.", "The pressure in the lungs falls below the pressure outside.", "Air moves in, from higher pressure to lower pressure."],
           "When these muscles contract, the volume of the chest increases. The pressure in the lungs falls below the pressure outside, so air moves into the lungs.", "Link volume to pressure."]
       ] },
-    { k: "f170/2.1.2.bonemuscle", p: "2.1.2", t: "How do muscle and bone work as organs?",
+    { k: "f170/2.1.2.bonemuscle", p: false, t: "How do muscle and bone work as organs?",
       g: "Describe muscle and bone as organs, explain how bone repairs, and explain the effects of muscle deterioration.",
       h: ["A muscle is an organ; tendons attach it to bone.", "Bone repair needs calcium and glucose brought by the blood.", "Deteriorating muscle makes less force."],
       s: [
@@ -193,7 +194,7 @@
           ["The tendon attaches the muscle to the bone.", "The muscle contracts and shortens.", "This pulls on the tendon, which pulls the bone."],
           "A tendon attaches the muscle to the bone. When the muscle contracts it shortens and pulls on the tendon, and the tendon pulls the bone.", "What joins muscle to bone?"]
       ] },
-    { k: "f170/2.1.4.artificial", p: "2.1.4", t: "What can artificial organs and corrective surgery do?",
+    { k: "f170/2.1.4.artificial", p: false, t: "What can artificial organs and corrective surgery do?",
       g: "Give examples of repair, support and replacement for failing organs and compare artificial organs with transplants.",
       h: ["A failing organ may be repaired, supported by a device or replaced.", "Devices avoid rejection but usually do only part of the organ's job.", "Transplants can restore function but can be rejected."],
       s: [
@@ -214,7 +215,7 @@
           ["Transplant: restores full kidney function, with no regular sessions.", "Dialysis: no wait for a donor, or no rejection and no immunosuppressant drugs."],
           "A transplant restores full kidney function, so the person no longer needs regular sessions on a machine. Dialysis does not need a donor and cannot be rejected, so immunosuppressant drugs are not needed.", "Think about function and rejection."]
       ] },
-    { k: "f170/2.2.2.transport", p: "2.2.2", t: "How do the blood and lymphatic systems serve the body?",
+    { k: "f170/2.2.2.transport", p: false, t: "How do the blood and lymphatic systems serve the body?",
       g: "Say what the blood circulatory system transports, how it and the nervous system support other systems, and how the lymphatic system differs.",
       h: ["Blood transports cells, gases, glucose, hormones and antibodies, and helps control temperature.", "The nervous system coordinates other systems with fast impulses.", "Lymph flows one way, with no pump, and returns leaked fluid to the blood."],
       s: [
@@ -226,7 +227,8 @@
           "Hormones are released into the blood, which carries them to their target organs.", "What do glands release hormones into?"],
         ["i", "lymph", "The lymphatic system", [
           "The lymphatic system is a second set of vessels. Some fluid leaks out of blood capillaries into the tissues. Lymph vessels collect this fluid, now called lymph, and return it to the blood near the heart.",
-          "Unlike the blood system, it has no pump. Lymph is moved by the squeezing of nearby muscles, and valves keep it flowing one way. Its vessels begin as closed-ended tubes in the tissues, so lymph flows in one direction and does not go round in a circuit. Lymph contains white blood cells but no red blood cells. Lymph nodes along the vessels filter the lymph, and white blood cells respond to infection there."]],
+          "Unlike the blood system, it has no pump. Lymph is moved by the squeezing of nearby muscles, and valves keep it flowing one way. Its vessels begin as closed-ended tubes in the tissues, so lymph flows in one direction and does not go round in a circuit. Lymph contains white blood cells but no red blood cells. Lymph nodes along the vessels filter the lymph, and white blood cells respond to infection there."],
+          [F(bank + "blood-circuit-and-lymph-return.svg", 380, 344, "Blood is pumped from the heart along an artery to capillaries in a tissue and returns along a vein, in a circuit. A lymph vessel starts with a closed end in the tissue, passes through a lymph node and joins the vein near the heart, so lymph flows one way.", "Blood flows round a circuit. Lymph flows one way, from the tissues back to the blood.")]],
         ["c", "difference", "Which statement is true of the lymphatic system but not of the blood circulatory system?", "It has no pump of its own.",
           [["Some vessels have valves.", "Veins in the blood system have valves too."], ["It carries white blood cells.", "Blood carries white blood cells too."], ["It carries red blood cells.", "Lymph does not contain red blood cells."]],
           "The heart pumps blood. Lymph is moved by the squeezing of nearby muscles.", "What moves each fluid?"],
@@ -234,7 +236,7 @@
           ["The lymphatic system has no pump; the blood system has the heart.", "Lymph flows one way, from the tissues; blood flows round a circuit.", "Lymph has no red blood cells; blood has them."],
           "The blood system has a pump, the heart, and the lymphatic system has none. Blood flows round a circuit, but lymph flows one way from the tissues back to the blood.", "Compare the pump and the direction of flow."]
       ] },
-    { k: "f170/2.2.3.heartchecks", p: "2.2.3", t: "What do blood pressure and an ECG show?",
+    { k: "f170/2.2.3.heartchecks", p: false, t: "What do blood pressure and an ECG show?",
       g: "Describe how a sphygmomanometer and an ECG are used, what each shows, and a benefit and a limit of each.",
       h: ["Systolic: ventricles contract. Diastolic: heart relaxes.", "An ECG records the heart's electrical activity, not blood flow.", "Repeat readings at rest before drawing a conclusion."],
       s: [
@@ -256,7 +258,7 @@
           ["A single reading can be raised by stress, exercise or caffeine.", "Repeated readings at rest show whether the pressure stays high.", "This makes the conclusion more reliable."],
           "One reading can be raised by stress, exercise or caffeine. Repeated readings taken at rest show whether the pressure stays high, so the diagnosis is more reliable.", "What can change a single reading?"]
       ] },
-    { k: "f170/2.2.3.othertests", p: "2.2.3", t: "What can ultrasound, urinalysis, spirometry and a FeNO test show?",
+    { k: "f170/2.2.3.othertests", p: false, t: "What can ultrasound, urinalysis, spirometry and a FeNO test show?",
       g: "Say what each tool shows, how it helps diagnosis, and a benefit and a limit of each.",
       h: ["Ultrasound: images from echoes, no ionising radiation.", "Urinalysis: a quick screen that needs confirming.", "Spirometry measures volumes of air; FeNO points to inflamed airways."],
       s: [
@@ -285,7 +287,7 @@
           ["Benefit: it measures air volumes and flow without harm, which helps to diagnose or monitor asthma or COPD.", "Limitation: the result depends on effort and technique, or it does not show the cause on its own."],
           "A spirometer measures volumes and flow of air without harm, which helps to diagnose and monitor asthma or COPD. However, the result depends on the person's effort and technique.", "Think about what it measures and what the person must do."]
       ] },
-    { k: "f170/3.2.1.divisions", p: "3.2.1", t: "How is the nervous system organised, and how does it differ from hormonal control?",
+    { k: "f170/3.2.1.divisions", p: false, t: "How is the nervous system organised, and how does it differ from hormonal control?",
       g: "Relate the central and autonomic nervous systems, and compare nervous with hormonal control.",
       h: ["CNS: brain and spinal cord. Autonomic nervous system: control without conscious thought.", "Nervous control is fast and short-lived; hormonal control is slower and longer-lasting.", "Both use receptors, a coordination centre and effectors."],
       s: [
@@ -305,7 +307,7 @@
           ["Adrenaline is a chemical; an impulse is electrical.", "Adrenaline is carried in the blood; an impulse travels along a neurone.", "Adrenaline arrives more slowly than an impulse."],
           "Adrenaline is a chemical carried in the blood, so it arrives more slowly. A nerve impulse is electrical and travels along a neurone, so it arrives in a fraction of a second.", "Compare the type of signal and how it travels."]
       ] },
-    { k: "f170/4.1.4.cultures", p: "4.1.4", t: "What can plates and broths show, and how is the work kept safe?",
+    { k: "f170/4.1.4.cultures", p: false, t: "What can plates and broths show, and how is the work kept safe?",
       g: "Recognise bacterial shapes, describe the features of cultures on agar and in broth, and say what a health and safety record contains.",
       h: ["Cocci are spherical, bacilli are rods, spirilla are spirals.", "A colony grows from one cell; a cloudy broth shows growth but not how many kinds.", "A health and safety record lists hazards, risks and control measures."],
       s: [
@@ -331,7 +333,7 @@
           "At 25 °C, which is below body temperature, microbes that cause disease in humans are less likely to grow. Keeping the plates sealed stops microbes escaping and stops others getting in.", "Compare 25 °C with body temperature."]
       ] }
 ,
-    { k: "f170/3.3.2.timing", p: "3.3.2", t: "Why is ovulation periodic but sperm production continuous?",
+    { k: "f170/3.3.2.timing", p: false, t: "Why is ovulation periodic but sperm production continuous?",
       g: "Explain how hormone patterns make ovulation happen about once a cycle while sperm are made all the time.",
       h: ["Ovulation needs a surge of LH, which happens about once in each menstrual cycle.", "Oestrogen and progesterone feed back on FSH and LH, so their levels rise and fall.", "In males FSH, LH and testosterone stay fairly steady, so sperm are made continuously."],
       s: [
@@ -343,7 +345,8 @@
           "High oestrogen triggers a surge of LH, and the LH surge causes the egg to be released.", "Which hormone rises sharply at mid-cycle?"],
         ["i", "continuous", "Sperm production is continuous", [
           "In the testes, FSH supports sperm production and LH makes cells in the testes release testosterone, which is also needed to make sperm. Testosterone feeds back on the pituitary gland so that FSH and LH stay at fairly steady levels, with no monthly surge.",
-          "Because the hormone levels stay steady, sperm are made all the time from puberty onwards. Sperm production is continuous."]],
+          "Because the hormone levels stay steady, sperm are made all the time from puberty onwards. Sperm production is continuous."],
+          [F("/assets/contributed-photos/lh-pattern-female-and-male.webp", 740, 580, "A graph of the concentration of LH in blood against the day of a 28-day cycle. The line for a female is low except for one sharp peak at about day 14, labelled ovulation follows. The dashed line for a male stays at a fairly steady level.", "A sketch, not measured data: LH surges once in a cycle in a female and stays fairly steady in a male.", "drawn")]],
         ["c", "steady", "Why is sperm production continuous?", "FSH, LH and testosterone stay fairly steady.",
           [["An LH surge happens once a month.", "A monthly LH surge is the pattern in females."], ["Progesterone blocks FSH for two weeks.", "That happens in the menstrual cycle, not in males."], ["Sperm are all made before birth.", "Sperm are made from puberty onwards."]],
           "With no cycle of rising and falling hormones, sperm are made all the time.", "Do male hormone levels cycle each month?"],
