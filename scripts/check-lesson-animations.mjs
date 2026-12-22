@@ -42,6 +42,12 @@ const state = animation => animation.locator("video").first().evaluate(video => 
   paused: video.paused, loop: video.loop, muted: video.muted, src: video.getAttribute("src"), time: video.currentTime
 }));
 
+// The browser can report a key press or tap as sent before the page has handled it, so allow a
+// moment for the pause. An animation that never pauses still fails.
+const pausesSoon = async animation => animation.page().waitForFunction(
+  el => el.querySelector("video").paused, await animation.elementHandle(), {timeout: 5000}
+).then(() => true, () => false);
+
 try {
   for (const [width, mobile] of [[1280, false], [390, true], [320, true]]) {
     const context = await browser.newContext({viewport: {width, height: 844}, isMobile: mobile, hasTouch: mobile});
@@ -106,7 +112,7 @@ try {
 
       // Tap the animation again to pause.
       await press(picture);
-      assert.equal((await state(first)).paused, true, `${label}: tapping the animation pauses it`);
+      assert.equal(await pausesSoon(first), true, `${label}: tapping the animation pauses it`);
       assert.match(await picture.getAttribute("aria-label"), /^Play animation: /);
 
       // The keyboard can do the same.
@@ -114,7 +120,7 @@ try {
       await page.keyboard.press("Enter");
       await page.waitForFunction(el => !el.querySelector("video").paused, await first.elementHandle(), {timeout: 5000});
       await page.keyboard.press("Space");
-      assert.equal((await state(first)).paused, true, `${label}: keyboard pauses`);
+      assert.equal(await pausesSoon(first), true, `${label}: keyboard pauses`);
 
       // Tapping resumes from where it stopped (it loops, so time stays in range).
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), true, `${label}: no sideways page scroll`);
