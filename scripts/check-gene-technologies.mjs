@@ -195,6 +195,19 @@ try {
   await page.getByRole('heading', { level: 1, name: 'Gene technologies' }).waitFor();
   await page.close();
 
+  // ---- the two Topic 8 simulations point to each other, and catch-up and the lesson hub know the page ----
+  page = await browser.newPage();
+  await page.goto(site.base + '/teaching/simulations/gene-expression-mutation/');
+  await page.locator('.related-note a').click();
+  await page.getByRole('heading', { level: 1, name: 'Gene technologies' }).waitFor();
+  await page.locator('.related-note a').click();
+  await page.getByRole('heading', { level: 1, name: 'Gene expression and mutation' }).waitFor();
+  for (const file of ['/alevel/lesson-hub.js', '/assets/catchup-visuals.js']) {
+    const text = await (await page.request.get(site.base + file)).text();
+    assert.match(text, /\/teaching\/simulations\/gene-technologies\//, file + ' links to the model');
+  }
+  await page.close();
+
   assert.deepEqual(errors, [], 'no console errors');
   console.log('Gene technologies: PCR tube contents, temperature order, one cycle, doubling and levelling off, missing ingredients, 17 tasks, keyboard, reduced motion, 1280 px and 320 px passed.');
 } finally {
