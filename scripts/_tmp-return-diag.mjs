@@ -84,7 +84,7 @@ try {
       await page.locator('.q-reteach').press('Enter');
       await page.locator('#immunity-pilot #osm-task-heading').waitFor();
       await mark('onTeaching');
-      await page.clock.fastForward(5000);
+      await page.clock.runFor(5000);
       await mark('afterFF');
       await page.getByRole('link', { name: 'Return to your question', exact: true }).press('Enter');
       await page.locator('#qf').waitFor();
