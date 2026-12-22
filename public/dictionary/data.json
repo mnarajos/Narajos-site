@@ -16674,12 +16674,12 @@
       "id": "SCI-1146",
       "term": "aqueous (aq)",
       "sense": "chemical state symbols",
-      "definition": "Dissolved in water. The state symbol (aq) shows that a substance is in aqueous solution.",
+      "definition": "Dissolved in water.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "The state symbol (aq) shows that a substance is in aqueous solution.",
       "source": "https://cdn.sanity.io/files/p28bar15/green/3e162af89b21f261094f0eda4d8001ab57b64a0f.pdf",
       "aliases": [],
       "links": []

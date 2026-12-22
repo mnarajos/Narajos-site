@@ -133,6 +133,15 @@ have other course flags that this AQA-specific check does not validate.
   from a dosing schedule in its note. On 22 December 2026 the owner chose the more specific specimen wording; the
   explanatory distinction remains in the note. [Specimen question](https://cdn.sanity.io/files/p28bar15/green/5ed0c2d076d3c04cc2e01c7ef8315b748d8f1333.pdf) · [2025 scheme](https://cdn.sanity.io/files/p28bar15/green/a8c7038293db49e87642a9e763638727fbae1286.pdf)
 
+## Flashcard answer cue check
+
+In `SCI-1146` the previous definition repeated both “aqueous” and “(aq)”,
+which exposed the answer in a term-recall flashcard. The definition is now
+“Dissolved in water”, the point credited in the cited GCSE Trilogy scheme.
+The state-symbol explanation is retained as the dictionary note. Other matches
+in this batch include general words such as “chromosomes” in a clue for
+“homologous chromosomes”; those do not give the complete term away.
+
 ## Owner sample for the current-course batch
 
 The 10 IDs below were selected from the 24 eligible changed entries excluding the shared-row flag change and three entries requiring review using Python
