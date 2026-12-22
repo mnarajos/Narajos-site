@@ -95,7 +95,7 @@ try {
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Revise reflows');
 
     for(const [id, path, section, review, feedback, returnLabel] of [
-      ['fish','haemoglobin-evidence','fish-exchange','Review answer 9',/Each gradient is 3 kPa/,'Gas exchange in fish'],
+      ['fish','haemoglobin-evidence','fish-exchange','Review answer 9',/The difference is 3 kPa at each position/,'Gas exchange in fish'],
       ['heart','heart-dissection-evidence','function','Review answer 5',/Rising ventricular pressure above atrial pressure/,'The heart and the cardiac cycle']
     ]){
       await p.goto(app+'#catchup-a3-'+id);
