@@ -239,7 +239,7 @@ const photos = {
     "A wide, shallow rainbow arches through pale spray in front of green, tree-covered hillsides."],
   // The owner's images made with Canva AI (22 December 2026); the power pack symbols and one label were corrected, and the two images joined.
   "salt-conducts-only-in-solution": ["", "", "own", 960, 1218,
-    "Two circuits, each with a power pack, a bulb and two black rods in a beaker. In A, the beaker holds solid salt and the bulb is off. In B, the beaker holds salt solution and the bulb is lit."],
+    "Two circuits, each with a power pack, a bulb and two black rods in a beaker. In A, the beaker holds solid salt and the bulb is off. In B, the beaker holds salt solution, the bulb is lit, and small bubbles cover the parts of the rods that are under the solution."],
   "e-coli-sem": ["E. coli Bacteria (7316101966).jpg", "NIAID", "pd", 720, 605,
     "A scanning electron micrograph of many rod-shaped E. coli bacteria lying across each other. The bar at the bottom reads 2 micrometres."],
   "activated-sludge-tank": ["Beckton STP, Activated Sludge Tank - geograph.org.uk - 1481906.jpg", "John Rostron", "by-sa/2.0", 494, 640,
