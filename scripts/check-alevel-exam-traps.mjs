@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+import { servePublic } from './browser-test-site.mjs';
+
+// Data: every trap is exam-style, has four options with feedback on each wrong one, and names its AQA source.
+const window = {};
+new Function('window', readFileSync(new URL('../public/alevel/exam-traps-data.js', import.meta.url), 'utf8'))(window);
+const data = window.ALevelExamTraps;
+for (const [key, traps] of Object.entries(data)) {
+  assert(traps.length >= 1 && traps.length <= 3, `${key}: one to three traps`);
+  for (const q of traps) {
+    assert.equal(q.opts.length, 4, key); assert.equal(new Set(q.opts).size, 4, key);
+    assert.equal(q.fb[q.a], null, key); assert(q.fb.every((f, i) => i === q.a || f?.length > 15), `${key}: feedback on each wrong option`);
+    for (const field of ['exam', 'ask', 'hint', 'why', 'write', 'from']) assert(q[field]?.length > 10, `${key}: ${field}`);
+    assert.match(q.from, /AQA .*(20\d\d)/, `${key}: names its source`); assert(q.marks >= 1, key);
+  }
+}
+const { server, base } = await servePublic();
+const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? { executablePath: '/usr/bin/chromium' } : {});
+try {
+  for (const width of [320, 1280]) for (const [key, traps] of Object.entries(data)) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.goto(`${base}/alevel/#catchup-${key}`);
+    const box = page.locator('.exam-traps'), skip = page.getByRole('button', { name: 'Go straight to questions', exact: true });
+    await box.waitFor({ state: 'attached' });
+    if (await skip.count()) {
+      assert.equal(await box.isVisible(), false, `${key}: waits until the teaching is done`);
+      await page.locator('.al-contents > summary').first().click();
+      await page.locator('.al-contents').getByRole('button', { name: 'Exam traps', exact: true }).click();
+    }
+    await box.waitFor({ state: 'visible' });
+    for (const [n, q] of traps.entries()) {
+      assert.equal(await box.locator('.et-count').innerText(), `Question ${n + 1} of ${traps.length}`);
+      await box.getByRole('button', { name: 'Check', exact: true }).click();
+      assert.match(await box.locator('.et-fb').innerText(), /Choose an answer first/);
+      const wrong = (q.a + 1) % 4;
+      await box.locator(`input[value="${wrong}"]`).check();
+      await box.getByRole('button', { name: 'Check', exact: true }).click();
+      assert((await box.locator('.et-fb').innerText()).includes(q.fb[wrong]), `${key} ${n}: specific feedback`);
+      await box.getByRole('button', { name: 'Hint', exact: true }).click();
+      assert(await box.locator('.et-hint').isVisible());
+      await box.locator(`input[value="${q.a}"]`).check();
+      await box.getByRole('button', { name: 'Check', exact: true }).press('Enter');
+      const done = await box.locator('.et-fb').innerText();
+      assert.match(done, /Correct\./); assert(done.includes(q.write) && done.includes(q.from), `${key} ${n}: wording and source`);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${key} ${n}: fits ${width}px`);
+      if (n < traps.length - 1) await box.getByRole('button', { name: 'Next question', exact: true }).click();
+    }
+    await box.getByRole('button', { name: 'Previous question', exact: true }).click();
+    assert.match(await box.locator('.et-fb').innerText(), /Correct/, 'answers are kept when going back');
+    await page.evaluate(() => { location.hash = '#catchup-a1-water'; });
+    await page.waitForFunction(() => !document.querySelector('.exam-traps'));
+    assert.deepEqual(errors, []); await page.close();
+  }
+  console.log(`Exam traps: ${Object.values(data).flat().length} questions in ${Object.keys(data).length} lessons checked at phone and desktop widths.`);
+} finally { await browser.close(); server.close(); }
