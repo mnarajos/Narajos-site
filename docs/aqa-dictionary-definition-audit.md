@@ -1,6 +1,6 @@
 # AQA definition audit and dictionary corrections
 
-This pass covers AQA AS Biology (7401), A-level Biology (7402), Combined Science: Trilogy (8464) and Separate Biology (8461), Chemistry (8462) and Physics (8463). Both GCSE tiers are in scope. The [paper inventory](aqa-dictionary-paper-inventory.csv) records the expected current-specification paper slots and the public copies of AQA PDFs located for each. Normal summer examinations in 2020 and 2021 were cancelled. Fifty-eight mark schemes originally catalogued as autumn papers have June covers and are retained as released June-labelled assessment material, not evidence of a summer sitting. Autumn entries are listed separately.
+This pass covers AQA AS Biology (7401), A-level Biology (7402), Combined Science: Trilogy (8464) and Separate Biology (8461), Chemistry (8462) and Physics (8463). Both GCSE tiers are in scope. The [paper inventory](aqa-dictionary-paper-inventory.csv) records the expected current-specification paper slots and the public copies of AQA PDFs located for each. Normal summer examinations in 2020 and 2021 were cancelled. Autumn papers are listed separately. The mark schemes in 58 autumn slots have June dates on their covers. Each was verified byte for byte against the corresponding November-labelled AQA file; the June cover alone is not evidence of a wrongly catalogued series.
 
 | Qualification | Paired papers screened | Earliest summer series with at least one pair |
 | --- | ---: | --- |
@@ -13,7 +13,7 @@ This pass covers AQA AS Biology (7401), A-level Biology (7402), Combined Science
 
 Question papers were screened from extracted PDF text for definition commands and close equivalents, including questions that ask what a term means. The edits below were checked against the matching mark schemes. Definition wording is written in our own words and preserves the credited scientific ideas. A contextual example or additional explanation mark is only included when it helps capture the assessed sense. A wording difference alone is not grounds for editing.
 
-This is a first pass. The screen can miss prompts split across lines, image-only material, and definitions embedded in longer questions. Earlier papers frequently lack a public paired scheme in the sources checked. The AQA assessment resource indexes were searched first. Public mirror copies were checked against their paper codes. The June 2018 Separate Chemistry Foundation Paper 2 was image-only, so it was screened using OCR. The second pass also paired AQA files named `W-MS` with their question papers and screened adjacent lines for split definition prompts. Separately published resits beyond the listed series and restricted papers remain unverified. A further screen covered 27 public specimen pairs, comprising all three A-level Biology papers and both tiers of all 24 GCSE papers. AS Biology specimen materials remain unverified. Specimens are listed separately in the inventory and do not fill exam-series gaps. The previous inventory counted 224 screened pairs and 44 outstanding slots. A cover check found 58 mark schemes labelled June 2020 or June 2021 in slots catalogued as November. Four were identified in the initial definition review and a further 54 among the 220 remaining records labelled paired and screened. The intended November slots are unverified; do not treat these as confirmed November pairs. The check compared the mark-scheme covers and did not establish that the linked question papers and mark schemes match in all records. The previous overall screening totals therefore cannot be relied upon. Blank URLs identify other gaps in this audit.
+This is a first pass. The screen can miss prompts split across lines, image-only material, and definitions embedded in longer questions. Earlier papers frequently lack a public paired scheme in the sources checked. The AQA assessment resource indexes were searched first. Public mirror copies were checked against their paper codes. The June 2018 Separate Chemistry Foundation Paper 2 was image-only, so it was screened using OCR. The second pass also paired AQA files named `W-MS` with their question papers and screened adjacent lines for split definition prompts. Separately published resits beyond the listed series and restricted papers remain unverified. A further screen covered 27 public specimen pairs, comprising all three A-level Biology papers and both tiers of all 24 GCSE papers. AS Biology specimen materials remain unverified. Specimens are listed separately in the inventory and do not fill exam-series gaps. The exam-series inventory records 224 screened pairs and 44 outstanding slots. A follow-up cover check found 58 November 2020/2021 mark schemes with June dates on the PDF cover. All 58 downloaded files matched their November-labelled official AQA files byte for byte. This verifies those mark-scheme file identities; it does not independently verify every question-paper pairing. The assessment inventory and scope remain subject to the original screening limitations. Blank URLs identify other gaps in this audit.
 
 The dictionary currently groups AS content in the A-level Biology filter and uses a shared GCSE science filter. Course-specific notes distinguish assessment conventions where needed. No lesson or assessment answers were changed. The mechanics entry for *closed system* has its own ID so the existing chemistry card keeps its intended meaning.
 
@@ -46,10 +46,10 @@ instruction. The wider batch remains under review and unmerged.
 
 | Entry and course | Updated candidate wording | Source |
 | --- | --- | --- |
-| Population `SCI-0688` — AQA A-level Biology | A group of organisms of the same species living in the same area at the same time that can potentially interbreed. | 7402/3 June 2024 Q06.1. [Mark scheme](https://cdn.sanity.io/files/p28bar15/green/997ee8c2f03cbd77a901d54863e5bad2ebdb944b.pdf) |
+| Population — proposed separate AQA A-level Biology entry | A group of organisms of the same species living in the same area at the same time that can potentially interbreed. | 7402/3 June 2024 Q06.1. [Mark scheme](https://cdn.sanity.io/files/p28bar15/green/997ee8c2f03cbd77a901d54863e5bad2ebdb944b.pdf) |
 | Genetic diversity `SCI-1148` — AQA A-level Biology | The number of different alleles of each gene in a population. | 7402/1 specimen Q06.2. [Mark scheme](https://cdn.sanity.io/files/p28bar15/green/51b894653e3a5c407b99c38b1078a53527edbac2.pdf) |
 
-The candidate entries remain in the existing importer manifest so the unmerged
+The genetic-diversity candidate remains in the existing importer manifest so the unmerged
 branch can be tested with the complete dictionary. The owner's decision on the
 mark-scheme principle is recorded here; it is not approval of the full batch.
 
@@ -63,9 +63,9 @@ cited question are represented. It is not owner approval or independent review.
 
 | Course and status | Entries and evidence |
 | --- | --- |
-| AQA AS Biology 7401 — sure | `SCI-0388` gene, `SCI-1037` exon, `SCI-1123` tumour, `SCI-1124` mutagenic agent, `SCI-1125` locus, `SCI-1126` universal code, `SCI-1127` non-overlapping code, `SCI-1128` degenerate code. Paper and question links are in the table below. The mutagenic-agent pair is June-labelled 2021 material, rather than the autumn paper previously recorded. |
-| AQA A-level Biology 7402 — sure | `SCI-0688` population, `SCI-1129` proteome, `SCI-1130` DNA probe, `SCI-1132` all-or-nothing principle, `SCI-1141` homologous chromosomes, `SCI-1144` gene pool, `SCI-1145` non-coding DNA and `SCI-1038` gene mutation. Population, genetic diversity and gene mutation now include the relevant credited points. Gene mutation and non-coding DNA use June-labelled 2020 material, rather than the autumn paper previously recorded. |
-| AQA GCSE Trilogy 8464 — sure | `SCI-0521` malignant tumour, `SCI-1133` double circulation, `SCI-1134` dilute aqueous solution, `SCI-1138` inelastic deformation, `SCI-1146` aqueous, `SCI-1147` vaporisation, `SCI-1151` efficacy and `SCI-1152` toxicity. Vaporisation uses June-labelled 2020 material, rather than the autumn paper previously recorded.  |
+| AQA AS Biology 7401 — sure | `SCI-1037` exon, `SCI-1123` tumour, `SCI-1124` mutagenic agent, `SCI-1125` locus, `SCI-1126` universal code, `SCI-1127` non-overlapping code, `SCI-1128` degenerate code. Paper and question links are in the table below. The mutagenic-agent scheme has a June 2021 cover and matches AQA’s November-labelled file. |
+| AQA A-level Biology 7402 — sure | `SCI-1129` proteome, `SCI-1130` DNA probe, `SCI-1132` all-or-nothing principle, `SCI-1141` homologous chromosomes, `SCI-1144` gene pool, `SCI-1145` non-coding DNA and `SCI-1038` gene mutation. Genetic diversity and gene mutation now include the relevant credited points. The population row is restored to main while saved-card migration is coordinated. Gene mutation and non-coding DNA use a June 2020 cover that matches AQA’s November-labelled file. |
+| AQA GCSE Trilogy 8464 — sure | `SCI-0521` malignant tumour, `SCI-1133` double circulation, `SCI-1134` dilute aqueous solution, `SCI-1138` inelastic deformation, `SCI-1146` aqueous, `SCI-1147` vaporisation, `SCI-1151` efficacy and `SCI-1152` toxicity. The vaporisation scheme has a June 2020 cover and matches AQA’s November-labelled file.  |
 | AQA A-level Biology 7402 — requires review | `SCI-1131` autosomal linkage and `SCI-1148` genetic diversity. The linkage question asks pupils to explain the results of a genetic cross, and does not directly ask for a definition. The genetic-diversity question asks for the meaning in a specific investigation; its general wording needs further confirmation. |
 | AQA GCSE Trilogy 8464 — requires review | `SCI-1149` reaction time and `SCI-1150` dose. The reaction-time question is a context-specific example, not an explicitly stated general definition. The specimen question's matching answer describes the concentration to use and how often to give the drug. The entry now explicitly presents that as the AQA drug-testing context and retains a note distinguishing an individual dose from a dosing schedule. |
 | Deferred — GCSE Separate Sciences | The remaining 18 entries are sourced from 8461/8462/8463 papers and have not been re-reviewed in this pass. Their proposed changes are excluded from publication in this PR. Some topics may overlap Trilogy, but the separate-paper source alone does not establish that they belong in the current GCSE Trilogy filter. `SCI-0323` enzyme is included in the existing course data and was cross-checked against PMT A-level notes above; its cited GCSE paper is Separate Biology. |
@@ -75,9 +75,20 @@ The question and scheme were inspected as rendered PDF pages because text
 extraction omits their labels and connecting lines. All changes and source
 classifications remain subject to the independent review and owner batch check.
 
+## Shared-entry split and saved-card migration
+
+The owner chose an AQA AS/A-level-only gene entry while retaining the existing
+wording for other courses. The existing `SCI-0388` gene and `SCI-0688`
+population rows have been restored to main on this branch. A-level splits are
+pending an engine migration that keeps already-saved cards and review history.
+Applying the same split to population is Claude's interpretation of the owner's
+gene decision, rather than an explicit population-specific decision. No new ID
+has been assigned yet. `SCI-1037` exon now uses the owner's chosen AQA wording;
+the mature-RNA and untranslated-region qualification is in the note.
+
 ## Evidence hierarchy classification
 
-The 28 current-course entries were reviewed against their cited definition
+The original 28 current-course entries were reviewed; two shared rows are restored pending migration, leaving 26 proposed changed entries. The remainder were reviewed against their cited definition
 questions and mark schemes (evidence level 1), except `SCI-1131` autosomal linkage, which comes from an application question,
 and `SCI-1148` genetic diversity and `SCI-1149` reaction time, which come from
 context-specific questions. Their general wording needs further source review
@@ -118,7 +129,7 @@ have other course flags that this AQA-specific check does not validate.
 
 ## Owner sample for the current-course batch
 
-The 10 IDs below were selected from the 24 entries marked sure using Python
+The 10 IDs below were selected from the 22 entries marked sure using Python
 `random.sample`, seed `1244856`, in the order of the generated dictionary. The
 four remaining entries, `SCI-1131` autosomal linkage, `SCI-1148` genetic
 diversity, `SCI-1149` reaction time and `SCI-1150` dose, are also presented
@@ -129,8 +140,8 @@ changes; a changed entry requires its review to be recorded against the new text
 
 | Course | IDs |
 | --- | --- |
-| AQA GCSE Combined Science: Trilogy | `SCI-1151`, `SCI-1134`, `SCI-1133`, `SCI-1152`, `SCI-1146` |
-| AQA AS and A-level Biology | `SCI-1132`, `SCI-1130`, `SCI-1038`, `SCI-1126`, `SCI-1129` |
+| AQA GCSE Combined Science: Trilogy | `SCI-1134`, `SCI-1133`, `SCI-1138`, `SCI-0521`, `SCI-1152` |
+| AQA AS and A-level Biology | `SCI-1141`, `SCI-1128`, `SCI-1144`, `SCI-1126`, `SCI-1132` |
 | AQA A-level Biology — unsure | `SCI-1131`, `SCI-1148` |
 | AQA GCSE Combined Science: Trilogy — unsure | `SCI-1149`, `SCI-1150` |
 
@@ -146,20 +157,20 @@ audit and are deferred, not part of the current-course review.
 
 | Term and ID | Paper, question | Dictionary decision |
 | --- | --- | --- |
-| gene `SCI-0388` | 74012 JUN22 Q01.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/fa69aeada9c43365b2b040673cf2c1028e860642.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/d3e81bab7e9d8c6c8990ae174e85221615a2815a.pdf)) | Wording aligned |
+| gene `SCI-0388` | 74012 JUN22 Q01.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/fa69aeada9c43365b2b040673cf2c1028e860642.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/d3e81bab7e9d8c6c8990ae174e85221615a2815a.pdf)) | Shared row restored; A-level split and saved-card migration pending |
 | exon `SCI-1037` | 74011 JUN25 Q04.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/b062403fd05ff5a7d6acef675db1255b93a8660e.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/111ff6b5f53d4c963a7b6d29756773cb42de48cb.pdf)) | Wording aligned |
-| population `SCI-0688` | 74023 JUN24 Q06.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/a93e8b6c8f5d37af7aad8b6c389611ab5b9879d0.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/997ee8c2f03cbd77a901d54863e5bad2ebdb944b.pdf)) | Wording aligned |
+| population `SCI-0688` | 74023 JUN24 Q06.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/a93e8b6c8f5d37af7aad8b6c389611ab5b9879d0.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/997ee8c2f03cbd77a901d54863e5bad2ebdb944b.pdf)) | Shared row restored; A-level split and saved-card migration pending |
 | homeostasis `SCI-0430` | 84612H JUN24 Q08.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/dfafe238a1ff1ec7e60abaa5bed6107cecc4e382.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/923aa377ee5618115b99b54d437b51c0ac99453b.pdf)) | Wording aligned |
 | malignant tumour `SCI-0521` | 8464B1H JUN24 Q06.2 ([paper](https://cdn.sanity.io/files/p28bar15/green/6096e5f6035fb604a7ed66fdcccf6a7e3ceec505.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/8fc71395d1f56c970f944e7d19868f60431eb24b.pdf)) | Wording aligned |
 | tissue `SCI-0917` | 84611F JUN23 Q06.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/822500b30d5cb586689ef6d3acb85deccb4a00da.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/2c75e27e9960556ada5402dc8588a939eb1db07c.pdf)) | Existing definition matches. GCSE assignment added. |
 | beta particle `SCI-0087` | 84631F JUN22 Q04.2 ([paper](https://cdn.sanity.io/files/p28bar15/green/f401a68d9b02fd50a5edb088c326069e35bbe195.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/d6ec46d0166c30069076d0a5e010989899cbd24f.pdf)) | GCSE answer cue added alongside the general definition. |
-| elastic deformation `SCI-0284` | 84632F JUN21 (released paper) Q09.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/56d200c856afc2d41d0a6672fd5abe06ca6468e7.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/ed0e87cc551e5ed7d456bee48e927c25fced5ec5.pdf)) | Existing definition matches. GCSE assignment added. |
+| elastic deformation `SCI-0284` | 84632F NOV21 Q09.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/56d200c856afc2d41d0a6672fd5abe06ca6468e7.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/ed0e87cc551e5ed7d456bee48e927c25fced5ec5.pdf)) | Existing definition matches. GCSE assignment added. |
 | redshift `SCI-0760` | 84632H JUN22 Q06.2 ([paper](https://cdn.sanity.io/files/p28bar15/green/8ad5a83b6a44f298c4dcf4707cf68eb036c9e213.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/3fac4847ee3e0e6b4aaece44ee022991cfb302b9.pdf)) | Wording aligned |
 | Moments `SCI-0558` | 84632F JUN25 Q07.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/ca4b44fab62012a77816f6ba1c0c06010bc9621d.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/5bb94eb3c10a0175e9748b4573e86c939a7badf4.pdf)) | Wording aligned |
 | closed system `SCI-0168` | 84632H JUN23 Q05.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/a3d5ef539ca38e622dffd5367814d4f27a01ca6f.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/b467a8fbdf62462b5b5d6fdd717261be60920967.pdf)) | Distinguished the existing chemistry sense. |
 | closed system `SCI-1122` | 84632H JUN23 Q05.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/a3d5ef539ca38e622dffd5367814d4f27a01ca6f.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/b467a8fbdf62462b5b5d6fdd717261be60920967.pdf)) | Added missing assessed sense |
 | tumour `SCI-1123` | 74011 JUN22 Q07.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/834cb515aef72480d4e3e708a43a8dc93b9f9aba.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/1cb18b1577c3a68737742f0fc171ad140f07c32e.pdf)) | Added missing assessed sense |
-| mutagenic agent `SCI-1124` | 74012 JUN21 (released paper) Q03.2 ([paper](https://cdn.sanity.io/files/p28bar15/green/b8c0caa00498729c70414d9b6f05022fbddd8a9a.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/d27eb3053110af21b067506deafc043397441660.pdf)) | Added missing assessed sense |
+| mutagenic agent `SCI-1124` | 74012 NOV21 Q03.2 ([paper](https://cdn.sanity.io/files/p28bar15/green/b8c0caa00498729c70414d9b6f05022fbddd8a9a.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/d27eb3053110af21b067506deafc043397441660.pdf)) | Added missing assessed sense |
 | locus `SCI-1125` | 74011 JUN25 Q04.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/b062403fd05ff5a7d6acef675db1255b93a8660e.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/111ff6b5f53d4c963a7b6d29756773cb42de48cb.pdf)) | Added missing assessed sense |
 | universal genetic code `SCI-1126` | 74011 JUN25 Q04.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/b062403fd05ff5a7d6acef675db1255b93a8660e.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/111ff6b5f53d4c963a7b6d29756773cb42de48cb.pdf)) | Added missing assessed sense |
 | non-overlapping genetic code `SCI-1127` | 74011 JUN23 Q01.2 ([paper](https://cdn.sanity.io/files/p28bar15/green/ab986e78804a78b0bb2ebf8805d2fd8a6ab45d51.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/c25479b08798b134ac73f228398b9cde49d50555.pdf)) | Added missing assessed sense |
@@ -183,10 +194,10 @@ audit and are deferred, not part of the current-course review.
 | system `SCI-1142` | 84632F JUN18 Q10.3 ([paper](https://cdn.sanity.io/files/p28bar15/green/8b94336dbf0036551bfebf0b71b651de40b09ef7.pdf) · [scheme](https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/AQA/Paper-2F/MS/June%202018%20MS.pdf)) | Added missing assessed sense |
 | power input `SCI-1143` | 84631F JUN19 Q09.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/06ecda03a98a51575bcc6d3d6fb664eee228e946.pdf) · [scheme](https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/AQA/Paper-1F/MS/June%202019%20MS.pdf)) | Added missing assessed sense |
 | gene pool `SCI-1144` | 74022 JUN17 Q09.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/88aa5e4eed79366261e07c862c3d70d800c98e69.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/4235e1401b041bcb3c191eace986e79c5415a11b.pdf)) | Added missing assessed sense |
-| non-coding DNA `SCI-1145` | 74021 JUN20 (released paper) Q08.2 ([paper](https://cdn.sanity.io/files/p28bar15/green/b545daf848e33f6129ed8b5dfe254f1894c3ba4a.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/3ac3a80ac3ea8b8b5773cb57cd3590804676633f.pdf)) | Added missing assessed sense |
+| non-coding DNA `SCI-1145` | 74021 NOV20 Q08.2 ([paper](https://cdn.sanity.io/files/p28bar15/green/b545daf848e33f6129ed8b5dfe254f1894c3ba4a.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/3ac3a80ac3ea8b8b5773cb57cd3590804676633f.pdf)) | Added missing assessed sense |
 | aqueous (aq) `SCI-1146` | 8464C1F JUN18 Q03.3 ([paper](https://cdn.sanity.io/files/p28bar15/green/4cd959a9001fdc1920b5539abe77c019f4f8c5d2.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/3e162af89b21f261094f0eda4d8001ab57b64a0f.pdf)) | Added missing assessed sense |
-| vaporisation `SCI-1147` | 8464P1F JUN20 (released paper) Q04.7 ([paper](https://cdn.sanity.io/files/p28bar15/green/2282a969b76d3c5797cbff5158399016df070696.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/1140303f78f9b9cc62cddcb73c6eacb41ee0a470.pdf)) | Added missing assessed sense |
-| gene mutation `SCI-1038` | 74021 JUN20 (released paper) Q10.3 ([paper](https://cdn.sanity.io/files/p28bar15/green/b545daf848e33f6129ed8b5dfe254f1894c3ba4a.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/3ac3a80ac3ea8b8b5773cb57cd3590804676633f.pdf)) | Wording aligned |
+| vaporisation `SCI-1147` | 8464P1F NOV20 Q04.7 ([paper](https://cdn.sanity.io/files/p28bar15/green/2282a969b76d3c5797cbff5158399016df070696.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/1140303f78f9b9cc62cddcb73c6eacb41ee0a470.pdf)) | Added missing assessed sense |
+| gene mutation `SCI-1038` | 74021 NOV20 Q10.3 ([paper](https://cdn.sanity.io/files/p28bar15/green/b545daf848e33f6129ed8b5dfe254f1894c3ba4a.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/3ac3a80ac3ea8b8b5773cb57cd3590804676633f.pdf)) | Wording aligned |
 | genetic diversity `SCI-1148` | 74021 specimen Q06.2 ([paper](https://cdn.sanity.io/files/p28bar15/green/2bd03d882d7f20e002de603cb20bc8b0d89473c7.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/51b894653e3a5c407b99c38b1078a53527edbac2.pdf)) | Added missing assessed sense |
 | reaction time `SCI-1149` | 84646P2H specimen Q01.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/97f1d201c9a5539c54c32417177f744cfb45dd82.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/0055f8f1d01dad14f4d7ea73bc56fa7dece322a5.pdf)) | Added missing assessed sense |
 | dose `SCI-1150` | 84641B1F specimen Q09.3 ([paper](https://cdn.sanity.io/files/p28bar15/green/5ed0c2d076d3c04cc2e01c7ef8315b748d8f1333.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/77037ca9cde84149f1174b4909e0f43ff44f75ea.pdf)) | Added missing assessed sense |
