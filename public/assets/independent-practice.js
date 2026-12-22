@@ -194,7 +194,8 @@
     var r = qState(q).r;
     if (p.answer && r[p.id + ':answer'] === 'yes') return p.marks;
     if (p.pick) return Math.min(Number(r[p.id + ':pick']) || 0, p.marks);
-    var met = (p.points || []).filter(function (_, i) { return r[p.id + ':' + i] === 'met'; }).length;
+    // A point is worth 1 mark unless it says otherwise, for example a whole method carried forward.
+    var met = (p.points || []).reduce(function (t, pt, i) { return t + (r[p.id + ':' + i] === 'met' ? pt.worth || 1 : 0); }, 0);
     var limit = p.needs && r[p.id + ':' + p.needs.point] !== 'met' ? p.needs.otherwiseMax : p.marks;
     return Math.min(met, limit);
   }

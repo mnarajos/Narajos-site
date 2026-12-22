@@ -13,7 +13,7 @@ import { chromium } from 'playwright';
 import axe from 'axe-core';
 import { servePublic } from './browser-test-site.mjs';
 
-const PAGES = ['antimicrobial-evidence', 'co-transport'].map(name => ({
+const PAGES = ['antimicrobial-evidence', 'co-transport', 'lung-function', 'recombinant-dna'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
 async function loadConfig(page) {
@@ -77,12 +77,36 @@ for (const page of PAGES) {
       assert.ok(t < 2.306, `${set}: a t-test agrees that the difference is not significant`);
       assert.ok(str[1] > pen[1] && pen[3] === str[3] && [0, 2, 4].every(i => pen[i] > str[i]), `${set}: plates 2 and 4 fit the Q6 mark points`);
       for (const wrong of ['areaP1', 'diamP']) assert.notEqual(values[wrong], values.areaP);
-      if (set === 'A') {
-        // Without JavaScript the page shows set A and a plain review: keep it in step with marking.js.
-        for (const m of html.matchAll(/data-ip-v="(\w+)">([^<]*)</g)) assert.equal(m[2], values[m[1]], `page value ${m[1]}`);
-        const review = plain(html);
-        for (const q of cfg.questions) for (const p of q.parts) for (const pt of p.points || []) assert.ok(review.includes(fill(pt.text, values).replace(/\?$/, '')), `no-JavaScript review has "${pt.text}"`);
-      }
+    }
+    if (set === 'A') {
+      // Without JavaScript the page shows set A and a plain review: keep it in step with marking.js.
+      for (const m of html.matchAll(/data-ip-v="(\w+)">([^<]*)</g)) assert.equal(m[2], values[m[1]], `${cfg.id} page value ${m[1]}`);
+      const review = plain(html);
+      for (const q of cfg.questions) for (const p of q.parts) for (const pt of p.points || []) assert.ok(review.includes(fill(pt.text, values).replace(/\?$/, '')), `${cfg.id}: no-JavaScript review has "${pt.text}"`);
+    }
+    if (cfg.id === 'alevel/lung-function') {
+      // Recalculated here from the values the page shows.
+      const n = k => Number(values[k]), sf3 = x => Number(x.toPrecision(3));
+      assert.equal(n('pvr'), +(n('tv') * n('br')).toFixed(1));
+      assert.equal(n('tvEx'), +(n('pvrEx') / n('brEx')).toFixed(1));
+      const close = (a, b) => Math.abs(a - b) < 1e-9;
+      assert.ok(close(n('pvrEx') / n('brEx'), n('tvEx')), `${set}: the tidal volume is exact`);
+      assert.ok(close((n('pvrEx') - n('pvr')) / n('pvr') * 100, n('inc')), `${set}: a whole-number percentage increase`);
+      assert.equal(n('dec'), sf3((n('hF') - n('pF')) / n('hF') * 100));
+      assert.equal(n('pP'), sf3(n('pF') / n('pV') * 100)); assert.equal(n('qP'), sf3(n('qF') / n('qV') * 100)); assert.equal(n('hP'), sf3(n('hF') / n('hV') * 100));
+      // The data must support the answer: Q has the low FVC and a near-normal percentage; P has a low percentage.
+      assert.ok(n('qV') < 0.75 * n('hV') && Math.abs(n('qP') - n('hP')) < 3 && n('pP') < 50 && n('pV') > 0.9 * n('hV'), `${set}: P fits asthma and Q fits fibrosis`);
+      for (const wrong of ['wrongInc', 'wrongInc2']) assert.notEqual(values[wrong], values.inc);
+      assert.notEqual(values.wrongDec, values.dec);
+    }
+    if (cfg.id === 'alevel/recombinant-dna') {
+      const n = k => Number(values[k]), total = n('start') * 2 ** n('cycles');
+      const [mantissa, exponent] = total.toExponential(2).split('e+');
+      const sup = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+      assert.equal(values.total, `${mantissa} × 10${[...exponent].map(d => sup[d]).join('')}`);
+      assert.equal(values.plain.replace(/\u202f/g, ''), String(total)); assert.equal(values.powVal.replace(/\u202f/g, ''), String(2 ** n('cycles')));
+      assert.equal(n('colG') + n('colN'), n('colT')); assert.equal(n('pct'), +(n('colN') / n('colT') * 100).toFixed(1));
+      assert.notEqual(values.wrongPct, values.pct);
     }
   }
   if (cfg.problemSets) assert.equal(new Set([...cfg.problemSets].map(s => JSON.stringify(cfg.derive(s)))).size, cfg.problemSets.length, `${cfg.id}: problem sets differ`);
@@ -131,7 +155,8 @@ try {
     assert.match(await page.locator('.ip-title-line').innerText(), new RegExp(`^${cfg.title}${set ? ', problem set ' + set : ''} · \\d\\d/\\d\\d/\\d\\d$`));
     assert.equal(await page.locator('.ip-legacy:visible').count(), 0, 'no-JavaScript instructions hidden');
     assert.equal(await page.locator('details.answer').count(), 0, 'no-JavaScript reviews replaced');
-    if (set) {
+    for (const cell of await page.locator('[data-ip-v]').all()) assert.equal(await cell.textContent(), values[await cell.getAttribute('data-ip-v')], 'the page shows the chosen set');
+    if (cfg.id === 'alevel/antimicrobial-evidence') {
       assert.deepEqual(await page.locator('#q2 table tbody td').allTextContents(), [values.P, values.S, '0']);
       assert.equal(await page.locator('#plate-p').getAttribute('r'), String(Number(values.P) * 2), 'the figure is redrawn to scale');
       assert.equal(await page.locator('#plate-s-mm').textContent(), values.S + ' mm');
@@ -224,6 +249,16 @@ try {
   assert.equal(await page.locator('#q2 .ip-summary strong').innerText(), 'Q2a: 1/2, Q2b: 1/1, Q2c: 1/1');
   assert.match(await page.locator('#q2 .model-answer').innerText(), new RegExp(values.areaP + ' mm²'));
   assert.equal(await page.locator('#q2 .model-answer .frac').count(), 1, 'division is a stacked fraction');
+  // A whole method carried forward is worth both marks; the lungs page uses this.
+  {
+    const lungs = await loadConfig(PAGES[2]), p2 = await (await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })).newPage();
+    await quiet(p2); await p2.goto(base + PAGES[2].path);
+    await markQuestion(p2, lungs.questions[0], lungs.derive('A'), true); await p2.locator('#q1 .ip-block-end button').click();
+    await openScheme(p2.locator('#q2'));
+    for (const name of ['No', 'Yes', 'No', "I didn't get that", 'I got that']) await p2.locator('#q2 .ip-point-current').getByRole('button', { name, exact: true }).click();
+    assert.equal(await p2.locator('#q2 .ip-summary strong').innerText(), 'Q2a: 0/1, Q2b: 2/2, Q2c: 2/2');
+    await p2.context().close();
+  }
   for (const n of [2, 3, 4, 5]) {
     if (n > 2) await markQuestion(page, cfg.questions[n - 1], values, true);
     await page.locator(`#q${n} .ip-block-end button`).click();

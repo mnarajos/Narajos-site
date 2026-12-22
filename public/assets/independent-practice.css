@@ -25,6 +25,7 @@
 .ip-q .ip-marks{font-weight:400;font-size:1rem;letter-spacing:normal}
 .ip-frame{margin:.35rem 0;padding-left:.9rem;border-left:3px solid var(--skin-line,#c9d6d3)}
 .ip-nowrap{white-space:nowrap}
+.ip-note{background:#fff4d6;border-radius:10px;padding:.65rem .85rem;margin:1rem 0}
 .ip-review{margin-top:1rem}
 .ip-pen{font:inherit;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;min-height:44px;margin:0 0 .75rem;padding:.55rem 1rem;text-align:left;cursor:pointer;color:#17303d;background:#fff6d6;border:2px solid #a67c00;border-radius:var(--skin-radius-control,8px)}
 .ip-pen::after{content:"\00d7";font-size:1.3rem;line-height:1}
