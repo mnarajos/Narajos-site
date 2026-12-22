@@ -1025,7 +1025,8 @@ try{
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.getByRole("link",{name:"Control of gene expression",exact:true}).click();
  await navPage.waitForURL(u=>u.pathname==="/teaching/simulations/gene-expression-mutation/");
- await navPage.getByRole("heading",{level:1,name:"Control of gene expression"}).waitFor();
+ await navPage.getByRole("heading",{level:1,name:"Gene expression and mutation"}).waitFor();
+ assert.equal(await navPage.locator("#tabs .on").innerText(),"Control of gene expression");
  const overview=navPage.getByRole("region",{name:"Explore the gene expression diagram"});
  await overview.getByRole("button",{name:"1. Epigenetic control",exact:true}).press("Enter");
  assert.equal(await overview.getByRole("button",{name:"1. Epigenetic control",exact:true}).getAttribute("aria-pressed"),"true");
@@ -1037,6 +1038,8 @@ try{
  await overview.getByRole("status").filter({hasText:"Where mRNA is translated into a polypeptide."}).waitFor();
  await navPage.setViewportSize({width:320,height:800});
  await checkReadingSpacing(navPage,"Control of gene expression");
+ await navPage.locator("#tabs").getByRole("button",{name:"Gene mutations"}).click();
+ await checkReadingSpacing(navPage,"Gene mutations");
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/teaching/simulations/enzyme-inhibition/");
  await navPage.locator('button[data-level="3"]').click();
