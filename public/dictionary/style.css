@@ -71,7 +71,8 @@
 .dictionary details.flashcard-chooser > summary::-webkit-details-marker { display: none; }
 .dictionary details.flashcard-chooser > summary.is-saved { background: #203b5d; border-color: #203b5d; color: #fff; }
 .dictionary details.flashcard-chooser[open] > summary { margin-bottom: 6px; }
-.dictionary details.flashcard-chooser > button.flashcard-toggle { margin: 4px 6px 4px 0; }
+.dictionary .flashcard-levels { display: grid; grid-template-columns: repeat(2, minmax(0, 9rem)); gap: 8px; }
+.dictionary .flashcard-levels > button.flashcard-toggle { width: 100%; margin: 0; justify-content: center; }
 /* My flashcards: the shared review panel and screens. */
 .dictionary .kr-entry, .dictionary .kr-review-card { margin: 1rem 0; }
 .dictionary .kr-entry [hidden], .dictionary .kr-review-card [hidden], .dictionary .kr-actions [hidden] { display: none !important; }

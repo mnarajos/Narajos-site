@@ -100,8 +100,9 @@
     if (e.note) a.append(node('p',e.note));
     (e.links || []).forEach(link => { if ((course.value === 'all' || !link.course || link.course === course.value) && typeof link.href === 'string' && link.href.startsWith('/') && !link.href.startsWith('//')) { const p = node('p'), l = node('a',link.label); l.href = link.href; p.append(l); a.append(p); } });
     const choices = course.value === 'all' ? e.courses : [course.value];
-    const holder = choices.length > 1 ? node('details') : a;
-    if (holder !== a) { holder.className = 'flashcard-chooser'; holder.append(node('summary')); a.append(holder); }
+    const chooser = choices.length > 1 ? node('details') : null, holder = chooser ? node('div') : a;
+    // Equal-width level buttons, two to a row.
+    if (chooser) { chooser.className = 'flashcard-chooser'; holder.className = 'flashcard-levels'; chooser.append(node('summary'), holder); a.append(chooser); }
     choices.forEach(c => {
       const suffix = choices.length > 1 ? ` · ${level(c, choices)}` : '';
       const action = button('', () => toggle(e, c, !findCard(e.id, c)));
@@ -111,7 +112,7 @@
       updateFlashcardButton(action, Boolean(findCard(e.id, c)), suffix);
       holder.append(action);
     });
-    if (holder !== a) updateChooser(holder);
+    if (chooser) updateChooser(chooser);
     return a;
   }
   function render() {
