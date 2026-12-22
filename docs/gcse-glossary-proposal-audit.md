@@ -23,7 +23,7 @@ AQA source used for initial triage: [GCSE Combined Science: Trilogy biology subj
 | gcse-carbon-cycle | SCI-0118 | Awaiting course and evidence review. |
 | gcse-electron-microscope | SCI-0302 | Awaiting course and evidence review. |
 | gcse-cell-differentiation | SCI-0135 | Awaiting course and evidence review. |
-| gcse-genome | SCI-0393 | Specification 4.6.1.3 describes an organism's genome as its entire genetic material. Check the proposal's extra wording about cells against the intended scope and a definition-question mark scheme. |
+| gcse-genome | SCI-0393 | AQA Trilogy Biology 8464/B/2H November 2020 Q01.4 asks what genome means; its [mark scheme](https://cdn.sanity.io/files/p28bar15/green/297154f1bec71831c2f78b0c3e0e3c9040c41b7a.pdf) credits “all the genetic material (of an organism)”. The [question paper](https://cdn.sanity.io/files/p28bar15/green/145d95e26af7a3aaf922651054006b09d40528a2.pdf) and mark scheme both have June covers; the paper was checked byte for byte against the November-linked file. SCI-0393 already contains the credited idea; the proposal adds location and examples. Check the added scope before aligning. |
 | gcse-glycogen | SCI-0400 | Awaiting course and evidence review. |
 | gcse-biomass | SCI-0095 | Check distinct contexts: proposal includes dead organisms; shared dictionary limits this to living material. The AQA Trilogy Chemistry Paper 2F dated June 2020, Q01.1, refers to biomass buried millions of years ago in the formation of crude oil; this is contextual evidence, not a definition mark scheme (the 2020 summer exams were cancelled). Do not assume the same meaning as ecological biomass. |
 | gcse-coronary-heart-disease | SCI-0218 | Awaiting course and evidence review. |
