@@ -63,7 +63,7 @@ export const gcseLearnTextC5 = {
   parts: [
    ["The theory", "Particles must collide to react. They also need at least the activation energy. A collision that has enough energy is a successful collision. The rate of reaction depends on the frequency of collisions, and on how many of them are successful."],
    ["Temperature", "At a higher temperature, the particles move faster. They collide more often, and a bigger fraction of the collisions have enough energy to react. So the rate increases."],
-   ["Concentration, pressure and surface area", "In a more concentrated solution, or at a higher pressure of a gas, there are more particles in the same volume. They collide more often, so the rate increases. A larger surface area of a solid means that more particles are exposed to collisions, so the rate increases."]
+   ["Concentration, pressure and surface area", "In a more concentrated solution, or at a higher pressure of a gas, there are more particles in the same volume. They collide more often, so the rate increases. A larger surface area of a solid means that more particles are exposed, so collisions are more frequent and the rate increases."]
   ],
   watch: "A good explanation says that collisions are more frequent, and for temperature it also says that more collisions have enough energy.",
   take: [
@@ -75,7 +75,7 @@ export const gcseLearnTextC5 = {
  "c6-catalysts": {
   idea: "A catalyst speeds up a reaction by giving a different pathway with a lower activation energy, and it is not used up.",
   parts: [
-   ["What a catalyst does", "A catalyst increases the rate of a reaction without being used up. It provides an alternative reaction pathway, which has a lower activation energy. More collisions are then successful, so the reaction is faster."],
+   ["What a catalyst does", "A catalyst increases the rate of a reaction without being used up. It provides an alternative reaction pathway, which has a lower activation energy. A greater proportion of the collisions are then successful, so the reaction is faster."],
    ["Reaction profile", "On a reaction profile, the curve with a catalyst has a lower peak than the curve without one. The reactants and the products stay at the same energy levels."],
    ["Using catalysts", "Enzymes are biological catalysts. Different reactions need different catalysts. In industry, catalysts allow a lower temperature to be used, which saves energy and money. Cars use catalysts too, as the photo below shows."]
   ],

@@ -79,7 +79,7 @@ export const gcseLearnTextP6 = {
    ["Emitting and absorbing", "All objects emit and absorb infrared radiation. The hotter an object is, the more infrared radiation it emits in a given time. The photo below shows a hot object that also glows."],
    ["Surfaces", "A dark, matt surface is a good absorber and a good emitter of infrared radiation. A light, shiny surface is a poor absorber and a poor emitter, and it reflects more."],
    ["Required practical", "In the practical, you investigate how the amount of infrared radiation emitted depends on the surface. Use a Leslie cube, which has four different surfaces and is filled with hot water. Use an infrared detector at the same distance from each surface and compare the readings."],
-   ["Keeping the test fair", "Keep the temperature of the cube, the distance and the detector the same. Only the surface should change."]
+   ["Control variables", "Keep the temperature of the cube, the distance and the detector the same. Only the surface should change."]
   ],
   watch: "The surface colour and finish affect the radiation emitted. The hotter the object, the more it emits, but that is a different variable.",
   take: [
