@@ -131,6 +131,37 @@ All paths in this table are under `public/assets/ks3-diagrams/`. Cell review: th
 
 The figure is a separate source, now visually identical to the reviewed KS3 ramp illustration. Inspected the worked-example figure at 320, 768 and 1280 px; the two labelled heights and same car are clear, with an equivalent text alternative. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. No source change. See Git history for this review.
 
+## Practical and Human Biology sources reconciled in PR #422
+
+Reviewed against main `2be34a6d`. The entries below describe the illustrations still used in these lessons. The original audit history is retained in `d63834b2`. The cumulative historical inventory is in #485.
+
+| Source and actual lesson | Outcome and reason |
+| --- | --- |
+| `public/human-biology/f173-reference-range.svg` · F173/a1 Biomedical laboratories | **Updated and verified · P1.** Widened the dashed limits and matching bracket. They now enclose approximately the middle 95% of the illustrated distribution. The caption still explains that a result outside the interval alone cannot establish a diagnosis. |
+| `public/human-biology/f172-pedigree-patterns.svg` · F172/a2 | **Updated and verified · P1.** “Both parents can be carriers” describes an inheritance pattern compatible with the example family. The following question supplies its assumptions about expression and new variants. |
+| `public/human-biology/f173-food-tests.svg` · F173/a3 | **Updated and verified · P2.** The key now describes what the test detects. A negative test does not prove the molecule is absent. Names alongside the swatches convey the results without colour. |
+| `public/human-biology/f173-gel-electrophoresis.svg` · F173/a3 | **Updated and verified · P2.** Sample lanes A/B distinguish whole samples from the question's individual fragments X/Y. The alternative and visible labels agree. |
+| `public/alevel/catchup-cell-figures.js` · `mitindex/2`, A-level RP2 mitotic index | **Updated and verified · P1.** The caption states the sampling and cell-cycle assumptions needed to estimate a time fraction from the fraction of cells in mitosis. The hypothetical sample, calculation and question are preserved. |
+| `public/alevel/practical-methods.js` · shared plot in RP3 and RP11 Independent Practice | **Updated and verified · P1, partial.** Enlarged ticks and horizontal titles. Offset the vertical title from the lowest tick. These plots still support reading the zero crossing and interpolating glucose concentration from the supplied data. |
+| `public/assets/required-practicals/rp3-apparatus.svg` · RP3 Independent Practice | **Updated and verified · P1, partial.** Larger tube letters and before/after readings help learners relate concentrations to the recorded masses. |
+| `rp11-apparatus.svg` in the same directory · RP11 Independent Practice | **Updated and verified · P1, partial.** Larger stage headings and 680 display help distinguish preparation, heating and instrument reading. |
+| `rp8-hill.svg` · RP8 Independent Practice | **Updated and verified · P1, partial.** Enlarged setup labels for comparing illuminated and foil-wrapped tubes. |
+| `rp9-yeast.svg` · RP9 Independent Practice | **Updated and verified · P1, partial.** Enlarged temperature and tube labels while retaining identification of the heat-killed control. |
+| `rp9-respirometer.svg` · RP9 Independent Practice | **Updated and verified · P1, partial.** Extended the seed leader to its target and enlarged labels on the water bath, marker and capillary. Retained the soda-lime separation and matched glass-bead control. |
+
+**Verification and limits.** Compared actual lesson renders at 320, 390, 768 and 1280 CSS px in light and dark themes, including both shared plots and the surrounding explanation. Checked the mitotic-index figure, arithmetic, units and keyboard answers using the repository test. Some dense practical drawings still have small text at 320 px. A layout that gives those labels more space is deferred. The static representations support comparisons of positions, values, equipment and controls. A GIF would not address the remaining text-size issues.
+
+**Follow-up on the #1125 drawings.** Compared three lesson placements before and after at 320, 390, 768 and 1280 CSS px in both themes. Retained the teacher’s plant-cell drawing, both tubes, the instrument, the chromatography plate, the faint front, baseline and spots.
+
+| Source and use | Outcome and GIF decision |
+| --- | --- |
+| `public/assets/required-practicals/rp4-apparatus.svg` · RP4 Independent Practice | **Updated and verified · P1, partial.** The two temperatures, short headings and 530 display were about 10.5–11.2 CSS px at a 320 px viewport. Enlarged them and separated the two temperature labels beneath their corresponding tubes. The smallest labels are now about 12.6–13.5 px there. Further enlargement on the narrowest layout would need more display space. Keep static so the pupil can compare the two baths and read the instrument setting. |
+| `public/assets/required-practicals/rp7-tlc.svg` · RP7 Learn setup and Independent Practice setup disclosure | **Updated and verified · P1.** Enlarged the five labels from 22 to 33 SVG units (about 9.5–10.2 to 14.2–15.3 CSS px at a 320 px viewport). Wrapped the plate label and changed the lid leader’s angle to keep the callouts distinct. Inspected the baseline above the solvent, the two sample spots and the separate rising-solvent arrow. The Learn origin-line question gave correct feedback. Opened, closed and reopened the practice disclosure by keyboard. Keep static for direct comparison of the sample and liquid levels. |
+
+Checked grayscale phone renders, text ink bounds, page reflow, site links and catch-up visual integrity. The lesson alternatives and questions retain their original wording.
+
+**Preserved concurrent work.** The milk-clearing endpoint belongs to #543. The three cell-figure scrolling prompts from the historical branch conflict with the current inline-diagram standard and were omitted. These figures require a fresh review against their current lesson if their small-screen clarity is revisited.
+
 ## Confirmed diagrams: A-level required practicals
 
 These site-authored schematics were added in `942b2c9`; the TLC provenance is also documented in `docs/required-practicals-chromatography.md`. Each asset is listed once with known uses; further references should still be checked. The static diagrams are distinct from simulation behaviour.
