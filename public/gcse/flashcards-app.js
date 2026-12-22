@@ -176,7 +176,7 @@ function create(env){
   menu();
  }
  function isActive(){return !!(active&&!active.over);}
- return {route:route,leave:function(){active=null;},isActive:isActive,stats:stats,hasContent:function(){return cards.length>0;},count:function(){return cards.length;}};
+ return {route:route,leave:function(){active=null;},isActive:isActive,stats:stats,topicButton:function(t){return topics?topics.button(t,E.esc):"";},hasContent:function(){return cards.length>0;},count:function(){return cards.length;}};
 }
 root.KeystoneGcseFlash={create:create};
 })(window);

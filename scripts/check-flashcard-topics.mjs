@@ -67,8 +67,22 @@ try {
     await page.getByRole("link", { name: "Learn new cards" }).click(); await page.locator("#kr-input, #kr-reveal").first().waitFor();
     if (course.inTopic) { const ids = await page.evaluate(key => JSON.parse(localStorage.getItem(key)).original, course.active); assert(ids.length > 0 && ids.every(course.inTopic), "A-level: every new card is from the ticked topic"); }
     if (course.name === "GCSE") { const ids = await page.evaluate(key => JSON.parse(localStorage.getItem(key)).original, course.active); assert(ids.length > 0 && ids.every(x => x.startsWith(id + "-")), "GCSE: every new card is from the ticked topic"); }
+    // The topic's own page has one button that adds the topic or takes it out again.
+    const other = { "A-level": ["/alevel/#topic-a3", "a3"], "GCSE": ["/gcse/#topic-c1", "c1"], "Human Biology": ["/human-biology/#area/area-3", "area-3"] }[course.name];
+    await page.goto(base + other[0]); const add = page.locator(".kr-topic-add"); await add.waitFor();
+    assert.equal((await add.innerText()).trim(), "+ Add this topic to my flashcards", course.name);
+    assert.equal(await add.getAttribute("aria-pressed"), "false");
+    await add.focus(); await page.keyboard.press("Enter");
+    assert.equal((await add.innerText()).trim(), "\u2713 In my flashcards", course.name);
+    assert.equal(await add.getAttribute("aria-pressed"), "true");
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, course.name + ": topic page fits a phone");
+    await page.goto(base + course.url); await page.locator("#kr-topics summary").waitFor();
+    assert.match(await page.locator("#kr-topics summary").innerText(), /^My topics \(2 of \d+\)$/, course.name + ": the topic added from its page is ticked");
+    assert(await page.locator('#kr-topics input[data-krtopic="' + other[1] + '"]').isChecked());
+    await page.goto(base + other[0]); await add.waitFor(); assert.equal(await add.getAttribute("aria-pressed"), "true", course.name + ": the button remembers");
+    await add.click(); assert.equal(await add.getAttribute("aria-pressed"), "false", course.name + ": pressing again takes the topic out");
     assert.deepEqual(errors, [], course.name);
     await context.close();
   }
-  console.log("Flashcard topic checks passed: module, and choosing topics in A-level, GCSE and Human Biology at 390px with the keyboard.");
+  console.log("Flashcard topic checks passed: module, and choosing topics and the topic-page button in A-level, GCSE and Human Biology at 390px with the keyboard.");
 } finally { await browser.close(); server.close(); }

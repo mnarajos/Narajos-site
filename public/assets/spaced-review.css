@@ -126,3 +126,6 @@ body.course-dictionary{--skin-accent:#203b5d;--skin-accent-soft:#e6edf5;--kr-ora
 .kr-topic-group legend{padding:0;font-weight:700;font-size:.95rem}
 .kr-topic{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 0;cursor:pointer}
 .kr-topic input{width:22px;height:22px;flex:none;accent-color:var(--skin-accent,var(--acc,#0f766e))}
+.kr-topic-add-row{margin:10px 0 14px}
+.kr-topic-add{min-height:44px}
+.kr-topic-add[aria-pressed="true"]{font-weight:700}

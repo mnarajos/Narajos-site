@@ -39,7 +39,20 @@ function create(O){
    var same=again&&Array.prototype.filter.call(again.querySelectorAll("[data-krtopic]"),function(x){return x.getAttribute("data-krtopic")===id;})[0];if(same)same.focus();
   });
  }
- return {chosen:chosen,has:has,any:any,set:set,markup:markup,bind:bind,count:function(){return all.length;}};
+ /* On a topic's own page: one button that adds the topic to, or takes it out of, the student's flashcards. */
+ function label(on){return on?"\u2713 In my flashcards":"+ Add this topic to my flashcards";}
+ function button(id,esc){
+  if(all.indexOf(id)<0)return "";
+  var on=chosen().indexOf(id)>=0;
+  return '<p class="kr-topic-add-row"><button type="button" class="btn kr-topic-add" data-krtopic-add="'+esc(id)+'" data-krtopic-key="'+esc(key)+'" aria-pressed="'+on+'">'+label(on)+'</button></p>';
+ }
+ if(root.document&&root.document.addEventListener)root.document.addEventListener("click",function(ev){
+  var b=ev.target&&ev.target.closest?ev.target.closest("[data-krtopic-add]"):null;
+  if(!b||b.getAttribute("data-krtopic-key")!==key)return;
+  var id=b.getAttribute("data-krtopic-add"),on=chosen().indexOf(id)<0;
+  set(id,on);b.setAttribute("aria-pressed",String(on));b.textContent=label(on);
+ });
+ return {chosen:chosen,has:has,any:any,set:set,markup:markup,bind:bind,button:button,count:function(){return all.length;}};
 }
 root.KeystoneFlashTopics={create:create};
 })(typeof window!=="undefined"?window:globalThis);

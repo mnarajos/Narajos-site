@@ -7135,7 +7135,7 @@ function showTopic(t,focus,route="learn"){
  /* Lesson hub (docs/learning-and-ui-standards.md): a topic page has no Learn / Revise / Challenge tabs. Each lesson is
     one box that opens Learn, with Revise inside it. The earlier ?route=revise address shows the same page. */
  if(route==="revise")route="learn";
- if(route!=="challenge")h+='<nav class="hub-topic-actions" aria-label="Whole-topic revision"><a class="btn" href="#cards-'+t+'">'+hubIcon("cards")+'Flashcards</a>'+(pp?'<a class="btn" href="#mix-'+pp.id+'-'+t+'" aria-label="Revise the whole topic">'+hubIcon("revise")+'Revise</a>':'')+'</nav>';
+ if(route!=="challenge")h+='<nav class="hub-topic-actions" aria-label="Whole-topic revision"><a class="btn" href="#cards-'+t+'">'+hubIcon("cards")+'Flashcards</a>'+(pp?'<a class="btn" href="#mix-'+pp.id+'-'+t+'" aria-label="Revise the whole topic">'+hubIcon("revise")+'Revise</a>':'')+'</nav>'+(window.KGFC&&KGFC.topicButton?KGFC.topicButton(t):(typeof KGFC!=="undefined"&&KGFC.topicButton?KGFC.topicButton(t):""));
  else h+=gcseRouteNav(path,route,["learn","revise"]);
  if(route==="challenge"){
    h+=gcseDevelopment(T.title,"Challenge",path+"?route=revise");
