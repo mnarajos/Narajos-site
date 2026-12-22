@@ -29,6 +29,8 @@ try {
       await route.fulfill({ response, body: html });
     });
     await p.addInitScript(() => window.name = 'kstest');
+    // Hint wording is under test here, not the 10 s wait: switch the wait off (see hintWait in the app).
+    await p.addInitScript(() => window.__hintWaitOff = true);
     await p.clock.install();
     await p.goto(`${base}/alevel/${c.lesson ? '#lesson-a1-tests' : '#practice-dil'}`);
     const model = await p.evaluate(() => window.__dilutionAudit());

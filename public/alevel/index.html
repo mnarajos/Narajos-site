@@ -5203,8 +5203,12 @@ function hintRungs(q){
 }
 /* Hint wait (19 November, teacher): the Hint button is greyed out and fills up for 10 s when a question (or its next part) appears,
    and again for 10 s after each hint. "Show answer" is never delayed. */
-var HINT_WAIT=10;
+/* Test-only switch: a browser check that reads hint wording, not hint timing, turns the wait off
+   (window.name "kstest" and window.__hintWaitOff, both set before the page loads). Students always get 10 s;
+   the wait itself is still checked with the switch off. */
+var HINT_WAIT=(window.name==="kstest"&&window.__hintWaitOff===true)?0:10;
 function hintWait(resume){var b=$("#hint");if(!b||!L||!L.cur)return;var me=L.cur,now=Date.now();
+ if(!HINT_WAIT){clearInterval(me.hwI);b.disabled=false;b.classList.remove("wait");b.removeAttribute("aria-label");b.style.setProperty("--p","1.000");return;}
  if(!resume||!me.hwDeadline)me.hwDeadline=now+HINT_WAIT*1000;
  var t0=me.hwDeadline-HINT_WAIT*1000;clearInterval(me.hwI);
  b.disabled=true;b.classList.add("wait");b.setAttribute("aria-label",b.textContent+": available in "+HINT_WAIT+" seconds");
