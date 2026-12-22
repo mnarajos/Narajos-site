@@ -4019,7 +4019,7 @@
       "id": "SCI-0248",
       "term": "diabetes",
       "sense": "General",
-      "definition": "A condition where blood glucose regulation is impaired.",
+      "definition": "A disease where the body cannot control the level of glucose in the blood properly. Blood glucose levels are often too high.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -6465,7 +6465,7 @@
       "id": "SCI-0393",
       "term": "genome",
       "sense": "General",
-      "definition": "The complete genetic material of an organism.",
+      "definition": "All of the genetic material (DNA) that an organism has in its cells, including all its genes.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -15923,7 +15923,7 @@
       "id": "SCI-0956",
       "term": "vector",
       "sense": "disease transmission",
-      "definition": "An organism that carries and transmits a pathogen between hosts.",
+      "definition": "An organism that carries and transmits a pathogen between hosts. It is one of the ways that an infection can be transmitted.",
       "subject": "Biology",
       "courses": [
         "gcse"
