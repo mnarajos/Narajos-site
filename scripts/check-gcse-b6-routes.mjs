@@ -105,7 +105,7 @@ try {
     else assert(await feedback.isHidden());
     assert(await learn.evaluate(el => el === document.activeElement), 'Keyboard focus returns to the initiating button');
   }
-  await reach('alleles',15);
+  await reach('alleles',16);
   assert.match(await legend.innerText(),/Select every offspring box that shows a mouse with black fur/);
   await learn.tap();
   await frame.getByRole('heading',{name:'Inheritance and genetic crosses',exact:true}).waitFor();
