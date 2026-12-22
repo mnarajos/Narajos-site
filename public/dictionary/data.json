@@ -9342,14 +9342,14 @@
       "id": "SCI-0568",
       "term": "mutation",
       "sense": "General",
-      "definition": "A change in DNA sequence that may affect a characteristic.",
+      "definition": "A change in the DNA sequence.",
       "subject": "Biology",
       "courses": [
         "gcse",
         "alevel-biology",
         "aaq"
       ],
-      "note": "",
+      "note": "A mutation may affect a characteristic.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []

@@ -37,7 +37,7 @@ AQA source used for initial triage: [GCSE Combined Science: Trilogy biology subj
 | gcse-vector | SCI-0956, SCI-0957 | Awaiting course and evidence review. |
 | gcse-vector-gene | SCI-0956, SCI-0957 | The term matches existing disease and physics senses only; identify or add the genetic-engineering sense before mapping. |
 | gcse-light-intensity | SCI-0500 | Awaiting course and evidence review. |
-| gcse-mutation | SCI-0568 | Awaiting course and evidence review. |
+| gcse-mutation | SCI-0568 | AQA Trilogy Biology 8464/B/2H specimen Q06.1 asks “What is a mutation?”; its [mark scheme](https://cdn.sanity.io/files/p28bar15/green/249582f30c3ff8adc8245b178df4cd57c23a2d40.pdf) credits a change in DNA or a gene. The owner's “A change in the DNA sequence.” keeps that mark point and matches the GCSE glossary. Apply it to the existing shared entry without changing its ID or course flags; retain the previous statement that a mutation may affect a characteristic in the note. AQA A-level Biology section 3.4.3 describes gene mutations as changes to chromosome base sequence; the existing Human Biology F172 teaching also describes changes to DNA base sequence. The latter is a site cross-check, not an independent OCR mark scheme. |
 | gcse-white-blood-cell | SCI-0977 | Awaiting course and evidence review. |
 | gcse-communicable-disease | SCI-0176 | Awaiting course and evidence review. |
 | gcse-prokaryotic-cell | SCI-0716 | Specification 4.1.1.1 says bacterial genetic material is not enclosed in a nucleus. Check the proposal's cytoplasm wording and a definition-question mark scheme before changing the shared entry. |
