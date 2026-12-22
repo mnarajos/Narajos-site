@@ -25,7 +25,7 @@ AQA source used for initial triage: [GCSE Combined Science: Trilogy biology subj
 | gcse-cell-differentiation | SCI-0135 | Awaiting course and evidence review. |
 | gcse-genome | SCI-0393 | Specification 4.6.1.3 describes an organism's genome as its entire genetic material. Check the proposal's extra wording about cells against the intended scope and a definition-question mark scheme. |
 | gcse-glycogen | SCI-0400 | Awaiting course and evidence review. |
-| gcse-biomass | SCI-0095 | Check: proposal includes dead organisms; shared dictionary limits this to living material. |
+| gcse-biomass | SCI-0095 | Check distinct contexts: proposal includes dead organisms; shared dictionary limits this to living material. The AQA Trilogy Chemistry Paper 2F dated June 2020, Q01.1, refers to biomass buried millions of years ago in the formation of crude oil; this is contextual evidence, not a definition mark scheme (the 2020 summer exams were cancelled). Do not assume the same meaning as ecological biomass. |
 | gcse-coronary-heart-disease | SCI-0218 | Awaiting course and evidence review. |
 | gcse-decomposer | SCI-0235 | Awaiting course and evidence review. |
 | gcse-diabetes | SCI-0248 | Awaiting course and evidence review. |
