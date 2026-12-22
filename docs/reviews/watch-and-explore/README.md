@@ -33,6 +33,15 @@ GCSE C7 Cracking and alkenes ([AQA Trilogy 8464, 5.7.1.4](https://www.aqa.org.uk
 - **Reception.** Views and likes were not available when the page was read, so none are recorded.
 - **Limits.** The film shows a teacher demonstration, and each box tells learners not to try it. The lesson text and questions do not depend on the clips.
 
+## Diffusion time-lapse, added 22 December 2026
+
+GCSE B1 Diffusion ([AQA Trilogy 8464, 4.1.3.1](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content)) has one optional video after “What diffusion is”: [CCC Online Biology Lab Resources - diffusion of dye in agar time lapse · Dr. E](https://www.youtube.com/watch?v=VZ1Y_ecT34M) (ID VZ1Y_ecT34M). It plays in full, because it lasts under 40 seconds.
+
+- **What it adds.** Labelled dyes spread through dishes of agar beside a running timer. Agar is a gel, so the spreading is not caused by water currents. A photo of potassium permanganate in water was rejected for this lesson because it mainly showed bulk flow.
+- **Review.** The site owner, a science teacher, looked at the video and said that it needs no start or stop times. The person adding it saw the title and the thumbnail, in which potassium permanganate has spread furthest at about one hour, but could not play it.
+- **Reception.** Views and likes could not be read, so none are recorded.
+- **Limits.** Captions have not been checked. The lesson text and questions do not depend on the video.
+
 ## Exploring isotopes
 
 The [AQA Trilogy 5.1.1.5](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content) opening uses the existing sodium-23, sodium-24 and sodium-ion diagrams. Its optional link to [PhET Build an Atom](https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_all.html) lets learners independently vary particle counts and see atomic number, mass number and charge update together in nuclide notation. On the **Symbol** screen, adding one proton and one electron produced neutral hydrogen-1. Adding a neutron changed the mass number to 2, leaving the atomic number at 1 and charge at 0. The shell diagram compresses distances and enlarges particles. The starting screen retains access to Atom, Symbol and Game.
