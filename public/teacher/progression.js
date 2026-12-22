@@ -115,20 +115,16 @@ addSequence('fq-a8',13,'Control of gene expression',[
 ]);
 for(const y of [12,13]){
  const keys=LESSONS.filter(l=>l.y===y).map(l=>l.k);
- SEQ[y]=y===13?[...LESSONS.filter(l=>l.y===12).map(l=>l.k),...keys]:[...Y9,"inf","bio",...keys];
+ // A-level Biology draws only on biology: GCSE biology topics, then the A-level topics.
+ SEQ[y]=y===13?[...LESSONS.filter(l=>l.y===12).map(l=>l.k),...keys]:["b1","b2","inf","bio",...keys];
  TODAY[y]=keys;
 }
-TODAY[11]=['fq-bond','fq-cp1','c1','c2','c3','c4','c5',...TODAY[11]];
+// Taught lessons first; whole-topic and revision sets after them.
+TODAY[11]=[...TODAY[11],'c1','c2','c3','c4','c5','fq-bond','fq-cp1'];
 SEQ[11].push('fq-bond','fq-cp1');
 function courseOf(y){return y<=8?'KS3':y<=11?'GCSE':'A-level Biology';}
-function renderCourses(){
- const box=$('#courses');box.replaceChildren();
- for(const [name,year] of [['KS3',7],['GCSE',11],['A-level Biology',12]]){
-  const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=name;b.setAttribute('aria-pressed',String(courseOf(S.year)===name));
-  b.addEventListener('click',()=>{if(courseOf(S.year)===name)return;S.year=year;S.lesson=TODAY[year][0];S.sources=null;S.related=false;$('#source-search').value='';initYears();initLessons();regen();$('#courses [aria-pressed=true]').focus();});box.append(b);
- }
-}
-function sourceOptions(){return [...new Set([S.lesson,...LESSONS.filter(l=>courseOf(l.y)===courseOf(S.year)).map(l=>l.k)])].filter(k=>lessonOf(k)&&QS.some(q=>q.l===k&&modeOK(q)));}
+// The chosen topic first, then the rest of the course in year order.
+function sourceOptions(){const rest=LESSONS.filter(l=>courseOf(l.y)===courseOf(S.year)).map((l,i)=>[l,i]).sort((a,b)=>a[0].y-b[0].y||a[1]-b[1]).map(x=>x[0].k);return [...new Set([S.lesson,...rest])].filter(k=>lessonOf(k)&&QS.some(q=>q.l===k&&modeOK(q)));}
 function chosenSourceKeys(){const allowed=sourceOptions();const keys=Array.isArray(S.sources)?S.sources.filter(k=>allowed.includes(k)):[];return keys.length?[...new Set(keys)]:[S.lesson];}
 function relatedSourceKeys(){
  const chosen=chosenSourceKeys(),available=sourceOptions();
@@ -148,14 +144,14 @@ function filterSources(){
 function renderSources(){
  const selected=chosenSourceKeys();
  $("#include-related").checked=!!S.related;
- const related=relatedSourceKeys();$("#related-help").textContent=related.length?"Available related topics: "+related.map(k=>lessonOf(k).name).join(", ")+".":"No mapped related topics are available for this selection.";
- $('#source-count').textContent='· '+selected.length+' selected';
+ const related=relatedSourceKeys();$("#related-help").textContent=related.length?"From: "+related.map(k=>lessonOf(k).name).join(", ")+".":"";$("#include-related").parentElement.hidden=!related.length&&!S.related;
+ $('#source-count').textContent=selected.length>1?'· '+selected.length+' chosen':'';
  const box=$('#source-list');box.replaceChildren();
  for(const key of sourceOptions()){
   const lesson=lessonOf(key), label=document.createElement('label'),input=document.createElement('input');
   input.type='checkbox';input.checked=selected.includes(key);input.value=key;
   const used=sugg.filter(q=>q.l===key).length;
-  const text=document.createElement('span');text.textContent=`Year ${lesson.y} · ${lesson.sci} · ${lesson.name} (${sourceBank(key).length} available${input.checked?', '+used+' in quiz':''})`;
+  const text=document.createElement('span');text.textContent=`Year ${lesson.y} · ${lesson.sci} · ${lesson.name}`;
   input.addEventListener('change',()=>{
    const keys=chosenSourceKeys();
    if(!input.checked&&keys.length===1){input.checked=true;toast('Keep at least one question source.');return;}
@@ -190,5 +186,5 @@ function generateQuiz(){
   }
  }
  selected.sort((a,b)=>keys.length===1?a.index-b.index:(a.q.lv||2)-(b.q.lv||2)||a.source-b.source||a.index-b.index);
- return selected.map(({q})=>({...q,on:true,slot:'recent',reason:(keys.length===1&&FQ_SEQUENCES[keys[0]]?'Prepared progression · ':(S.related&&relatedSourceKeys().includes(q.l)?'Related · ':'Source · '))+lessonOf(q.l).name}));
+ return selected.map(({q})=>({...q,on:true,slot:'recent',reason:keys.length===1?'':(S.related&&relatedSourceKeys().includes(q.l)?'Prerequisite · ':'')+lessonOf(q.l).name}));
 }

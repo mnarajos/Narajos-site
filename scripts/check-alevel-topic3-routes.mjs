@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { waitForGood } from './alevel-test-waits.mjs';
 
 const ids=['sav','insects','fish','leafgas','lungs','ventilation','lungdata','dissect','digestion','absorption','haemo','bohr','circulation','heart','vessels','cvd','bwater'];
 const {server,base}=await servePublic();
@@ -128,7 +129,7 @@ try {
     const downGradient=p.getByRole('radio',{name:'Some blood flows from the left ventricle to the right ventricle',exact:true});
     await downGradient.press('Space');
     await p.locator('#act').press('Enter');
-    await p.locator('#fb.good').waitFor();
+    await waitForGood(p,30000);
     assert.match(await p.locator('#fb').innerText(),/extra blood through the lungs/);
     await p.goto(app+'#catchup-a3-circulation');
     await p.getByText(/from the higher-pressure ventricle to the lower-pressure one/).waitFor();

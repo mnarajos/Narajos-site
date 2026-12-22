@@ -235,7 +235,8 @@ async function review(page, task, { revise = false, zoomRepair = false, readStat
     }
     await form.getByText("Compare with a model explanation", { exact: true }).press("Enter");
     for (const paragraph of [].concat(task.modelAnswer)) {
-      await form.getByText(paragraph, { exact: true }).waitFor();
+      // A division in a model answer is drawn as a stacked fraction, whose parts are read with a space between them.
+      await form.getByText(paragraph.replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1 $2'), { exact: true }).waitFor();
     }
     await revisionSummary.press("Enter");
     await page.keyboard.press("Tab");
@@ -362,12 +363,14 @@ export async function checkALevelPaperPractice(browser, base) {
           const sequence = [...passage, data.modelQuestion, data.model[i]];
           let last = -1;
           for (const text of sequence) {
-            const here = presented.indexOf(text);
+            // A stacked fraction puts its parts on separate lines, so compare without spaces and line breaks.
+            const squash = (value) => value.replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1$2').replace(/\s+/g, '');
+            const here = squash(presented).indexOf(squash(text));
             assert(here > last, family + " model must show the stimulus, question and current reasoning in order");
             last = here;
           }
           await example.getByRole("heading", { name: data.modelQuestion, exact: true }).waitFor();
-          await example.locator(".al-step").getByText(data.model[i], { exact: true }).waitFor();
+          await example.locator(".al-step").getByText(data.model[i].replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1 $2'), { exact: true }).waitFor();
         }
         await guided.getByRole("button", { name: "Try with support", exact: true }).press("Enter");
         for (const [i, task] of data.tasks.slice(0, 2).entries()) {

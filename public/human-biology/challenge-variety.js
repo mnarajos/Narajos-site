@@ -334,20 +334,20 @@ var additions=[
  cras:"Strategy: rearrange the magnification equation and convert units.",
  stem:"A mitochondrion is 15 mm long in an image. The magnification is ×10 000. Calculate its actual length in µm.",
  correct:1.5,tolerance:0,answerUnit:"µm",
- numberFeedback:[[0.0015,"That is the length in mm. Multiply by 1000 to convert mm to µm."],[150000,"You multiplied. Actual size = image size ÷ magnification."]],
+ numberFeedback:[[0.0015,"That is the length in mm. Multiply by 1000 to convert mm to µm."],[150000,"You multiplied. Actual size = ⟦image size|magnification⟧."]],
  model:"1.5 µm",
- explain:"Convert the image size: 15 mm = 15 000 µm. Actual size = image size ÷ magnification = 15 000 ÷ 10 000 = 1.5 µm.",
+ explain:"Convert the image size: 15 mm = 15 000 µm. Actual size = ⟦image size|magnification⟧ = ⟦15 000|10 000⟧ = 1.5 µm.",
  misconception:"Divide by the magnification to find the actual size; multiplying makes it bigger.",
- hintCue:"Actual size = image size ÷ magnification. Change mm into µm first."
+ hintCue:"Actual size = ⟦image size|magnification⟧. Change mm into µm first."
 },
 {
  id:"var-f170-scale-bar",unit:"f170",area:1,section:"1.1.2",type:"number",level:"apply",
  cras:"Resources and Strategy: choose the scale bar as the measurement and decide the method.",
  stem:"On a micrograph, a scale bar labelled 5 µm is 20 mm long. Calculate the magnification of the micrograph.",
  correct:4000,tolerance:0,answerUnit:"×",
- numberFeedback:[[4,"Convert 20 mm to µm before dividing."],[0.00025,"You divided the wrong way round. Magnification = image size ÷ actual size."]],
+ numberFeedback:[[4,"Convert 20 mm to µm before dividing."],[0.00025,"You divided the wrong way round. Magnification = ⟦image size|actual size⟧."]],
  model:"×4000",
- explain:"The scale bar's image size is 20 mm = 20 000 µm and its actual size is 5 µm. Magnification = 20 000 ÷ 5 = 4000.",
+ explain:"The scale bar's image size is 20 mm = 20 000 µm and its actual size is 5 µm. Magnification = ⟦20 000|5⟧ = 4000.",
  misconception:"A scale bar works just like any object: measure it on the image and compare with its labelled real size.",
  hintCue:"Treat the scale bar as the object. Its real size is written on it."
 },

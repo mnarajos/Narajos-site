@@ -37,7 +37,7 @@ for (const [id, group] of [['sav',0],['insects',0],['leafgas',0],['haemo',1],['b
  assert.match(figure, /<figcaption>.{20,}<\/figcaption>/);
 }
 vm.runInNewContext(readFileSync(new URL('../public/alevel/catchup-genetics-figures.js', import.meta.url), 'utf8'), context);
-for (const [id, group] of [['dnachrom',0],['code',0],['rnas',1],['chromut',0],['meiosis',0],['meiosis',1],['meiosisvar',0],['taxonomy',2],['dnachrom',1],['chromut',1],['meiosisvar',1],['natsel',0],['natsel',1],['selection',0],['investdiv',0],['biodiv',0],['aseptic',0],['aseptic',1],['traps4',0],['traps4',1],['traps4',2],['traps4',3],['linkp1',0],['ctx4',0],['ctx4',1],['ctx4',2],['code',1],['translation',1],['translation',2],['mutation',2],['aseptic',2],['taxonomy',0],['taxonomy',1],['dnachrom',2],['rnas',0],['sampling',0],['sampling',1]]) {
+for (const [id, group] of [['dnachrom',0],['code',0],['rnas',1],['chromut',0],['meiosis',0],['meiosis',1],['meiosisvar',0],['taxonomy',2],['dnachrom',1],['chromut',1],['meiosisvar',1],['natsel',0],['natsel',1],['selection',0],['investdiv',0],['biodiv',0],['aseptic',0],['aseptic',1],['linkp1',0],['ctx4',0],['ctx4',1],['ctx4',2],['code',1],['translation',1],['translation',2],['mutation',2],['aseptic',2],['taxonomy',0],['taxonomy',1],['dnachrom',2],['rnas',0],['sampling',0],['sampling',1]]) {
  const figure = context.window.ALevelCatchupFigures.render('a4',id,group);
  assert.match(figure, /<svg[^>]+role="img"[^>]+aria-label="[^"]{20,}"/);
  assert.match(figure, /<figcaption>.{20,}<\/figcaption>/);
@@ -67,7 +67,7 @@ for (const [file,global,rows] of [
  ['catchup-response-figures.js','ALevelResponseFigures', [['a6','pacinian',0],['a6','pacinian',1],['a6','eye',0],['a6','eye',1],['a6','resting',0],['a6','tropisms',1],['a6','glucose',0]]],
  ['catchup-synapse-figures.js','ALevelSynapseFigures', [['a6','synapse',0],['a6','synapse',1],['a6','synapse',2],['a6','synapse',3]]],
  ['catchup-practicals-figures.js','ALevelPracticalsFigures', [['a5','limiting',0],['a5','chromat',0],['a5','chromat',1],['a5','dcpip',1],['a5','oxphos',0],['a5','oxphos',1],['a5','respiro',1],['a5','biomass',1],['a5','productivity',0],['a5','fertil',1],['a6','loop',0],['a6','loop',1]]],
- ['catchup-biomolecule-extra-figures.js','ALevelBiomoleculeExtraFigures', [['a1','monopoly',0],['a1','monopoly',2],['a1','enzymes',0],['a1','replication',2],['a1','sugars',1],['a1','polysac',0],['a1','lipids',0],['a1','enzfactors',1],['a1','enzfactors2',1],['a1','tests',1],['a1','water',0],['a1','traps1',0],['a1','traps1',1],['a1','traps1',2]]],
+ ['catchup-biomolecule-extra-figures.js','ALevelBiomoleculeExtraFigures', [['a1','monopoly',0],['a1','monopoly',2],['a1','enzymes',0],['a1','replication',2],['a1','sugars',1],['a1','polysac',0],['a1','lipids',0],['a1','enzfactors',1],['a1','enzfactors2',1],['a1','tests',1],['a1','water',0]]],
  ['catchup-regulation-figures.js','ALevelRegulationFigures', [['a6','homeo',1],['a6','actionpot',2],['a6','glucose',1],['a6','glucose',2],['a6','secondmsg',0],['a6','secondmsg',1],['a6','diabetes',0],['a6','loop',2]]],
  ['catchup-population-processes.js','ALevelPopulationProcesses', [['a7','hardy',1],['a7','hardy',2],['a7','linkage',0],['a7','linkage',1],['a7','speciation',0],['a7','speciation',1],['a7','ecosys',0],['a7','interact',0],['a7','mrrc',1],['a7','varsel',1]]],
  ['catchup-metabolism-practicals.js','ALevelMetabolismPracticals', [['a5','dcpip',0],['a5','respiro',0],['a5','substrates',0],['a5','substrates',1],['a5','biomass',0],['a5','productivity',1],['a5','fertil',0],['a6','glucal',0],['a6','glucal',1]]],
@@ -77,17 +77,17 @@ for (const [file,global,rows] of [
  ['catchup-cardiac-figures.js','ALevelCardiacFigures', [['a6','heartrate',0],['a6','heartrate',1],['a6','hrcontrol',1]]],
  ['catchup-exchange-disease-figures.js','ALevelExchangeDiseaseFigures', [['a2','membrane',1],['a3','lungdata',1]]],
  ['catchup-farming-figures.js','ALevelFarmingFigures', [['a5','farming',0],['a5','farming',1]]],
- ['catchup-energy-recap-figures.js','ALevelEnergyRecapFigures', [['a5','traps5',0],['a5','traps5',1],['a5','traps5',2],['a5','traps5',3],['a5','ctx5',1],['a5','ctx5',2],['a5','limiting',1],['a5','anaerobic',1]]],
+ ['catchup-energy-recap-figures.js','ALevelEnergyRecapFigures', [['a5','carriers',0],['a5','ctx5',1],['a5','ctx5',2],['a5','limiting',1],['a5','anaerobic',1]]],
  ['catchup-risk-surface-figures.js','ALevelRiskSurfaceFigures', [['a3','sav',2],['a3','cvd',0],['a3','cvd',1]]],
- ['catchup-response-recap-figures.js','ALevelResponseRecapFigures', [['a6','eye',1],['a6','reflex',0],['a6','tropisms',0],['a6','homeo',0],['a6','hrcontrol',0],['a6','kidney',1],['a6','traps6',0],['a6','traps6',1],['a6','traps6',2],['a6','traps6',3],['a6','ctx6',0],['a6','ctx6',1],['a6','ctx6',2]]],
+ ['catchup-response-recap-figures.js','ALevelResponseRecapFigures', [['a6','eye',1],['a6','reflex',0],['a6','tropisms',0],['a6','homeo',0],['a6','hrcontrol',0],['a6','kidney',1],['a6','ctx6',0],['a6','ctx6',1],['a6','ctx6',2]]],
  ['catchup-inheritance-details.js','ALevelInheritanceDetails', [['a7','genterms',0],['a7','codom',0],['a7','sexlink',0],['a7','sexlink',1],['a7','dihybrid',0],['a7','dihybrid',1],['a7','dihybrid',2]]],
  ['catchup-context-molecules.js','ALevelContextMolecules', [['a1','ctx1',1],['a1','ctx1',2]]],
  ['catchup-pedigree-figures.js','ALevelPedigreeFigures', [['a7','pedigree',0],['a7','pedigree',1],['a7','pedigree',2]]],
  ['catchup-response-core-figures.js','ALevelResponseCoreFigures', [['a6','taxes',0],['a6','taxes',1],['a6','speed',1],['a6','summation',1]]],
  ['catchup-conservation-details.js','ALevelConservationDetails', [['a7','speciation',2],['a7','ecosys',1],['a7','conserve',0],['a7','conserve',1]]],
- ['catchup-gene-recap-figures.js','ALevelGeneRecapFigures', [['a8','ctx8',0],['a8','ctx8',1],['a8','ctx8',2],['a8','traps8',0],['a8','traps8',1],['a8','traps8',2]]],
+ ['catchup-gene-recap-figures.js','ALevelGeneRecapFigures', [['a8','ctx8',0],['a8','ctx8',1],['a8','ctx8',2]]],
  ['catchup-chisq-figures.js','ALevelChiSquaredFigures', [['a7','chisq',0],['a7','chisq',1],['a7','chisq',2]]],
- ['catchup-population-recap.js','ALevelPopulationRecap', [['a7','traps7',0],['a7','traps7',1],['a7','traps7',2],['a7','traps7',3],['a7','ctx7',0],['a7','ctx7',1],['a7','ctx7',2]]],
+ ['catchup-population-recap.js','ALevelPopulationRecap', [['a7','ctx7',0],['a7','ctx7',1],['a7','ctx7',2]]],
  ['catchup-paper2-links.js','ALevelPaper2Links', [['a8','linkp2',0],['a8','linkp2',1],['a8','wordp2',0],['a8','wordp2',1]]],
  ['catchup-genome-context.js','ALevelGenomeContext', [['a8','genome',0],['a8','genome',1],['a8','invivo',2],['a8','probes',1]]],
  ['catchup-variation-pool.js','ALevelVariationPool', [['a7','varsel',0],['a7','hardy',0]]],
@@ -99,13 +99,13 @@ for (const [file,global,rows] of [
 }
 vm.runInNewContext(readFileSync(new URL('../public/alevel/catchup-guided-figures.js', import.meta.url), 'utf8'), context);
 vm.runInNewContext(readFileSync(new URL('../public/alevel/catchup-cell-reuse-figures.js', import.meta.url), 'utf8'), context);
-for (const [id,group] of [['prok',2],['active',0],['ctx2',1],['ctx2',2],['osmchain',0],['osmchain',1],['osmchain',2],['osmosis',0],['osmosis',1],['phago',0],['diffusion',1],['traps2',0],['traps2',1],['traps2',2]]) {
+for (const [id,group] of [['prok',2],['active',0],['ctx2',1],['ctx2',2],['osmchain',0],['osmchain',1],['osmchain',2],['osmosis',0],['osmosis',1],['phago',0],['diffusion',1]]) {
  const figure=context.window.ALevelCellReuseFigures.render('a2',id,group);
  assert.match(figure, /<svg[^>]+role="img"[^>]+aria-label="[^"]{20,}"/);
  assert.match(figure, /<figcaption>.{20,}<\/figcaption>/);
 }
 vm.runInNewContext(readFileSync(new URL('../public/alevel/catchup-transport-figures.js', import.meta.url), 'utf8'), context);
-for (const [id,group] of [['traps3',0],['traps3',1],['traps3',2],['ctx3',1],['ctx3',2],['bwater',0],['bwater',1],['bwater',2]]) {
+for (const [id,group] of [['ctx3',1],['ctx3',2],['bwater',0],['bwater',1],['bwater',2]]) {
  const figure=context.window.ALevelExchangeExtraFigures.render('a3',id,group);
  assert.match(figure, /<svg[^>]+role="img"[^>]+aria-label="[^"]{20,}"/);
  assert.match(figure, /<figcaption>.{20,}<\/figcaption>/);
@@ -175,14 +175,12 @@ for (const [file,global,topic,id,group] of [
  ['catchup-ileum-adaptations.js','ALevelIleumAdaptations','a2','active',1],
  ['catchup-plant-fungus.js','ALevelPlantFungus','a2','euk',2],
  ['catchup-microscope-comparison.js','ALevelMicroscopeComparison','a2','micro',1],
- ['catchup-neural-reuse.js','ALevelNeuralReuse','a6','traps6',3],
  ['catchup-antagonistic-muscles.js','ALevelAntagonisticMuscles','a6','muscle',0],
  ['catchup-context-reuse.js','ALevelContextReuse','a2','phago',1],
  ['catchup-context-reuse.js','ALevelContextReuse','a3','absorption',2],
  ['catchup-context-reuse.js','ALevelContextReuse','a7','varsel',1],
  ['catchup-context-reuse.js','ALevelContextReuse','a8','fragments',0],
  ['catchup-context-reuse.js','ALevelContextReuse','a8','cancer',1],
- ['catchup-context-reuse.js','ALevelContextReuse','a7','traps7',1],
  ['catchup-ultrafiltration.js','ALevelUltrafiltration','a6','kidney',0],
  ['catchup-sticky-ends.js','ALevelStickyEnds','a8','invivo',0],
  ['catchup-diabetes-treatment.js','ALevelDiabetesTreatment','a6','diabetes',0],

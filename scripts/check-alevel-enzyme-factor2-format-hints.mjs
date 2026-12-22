@@ -18,6 +18,8 @@ try {
       await route.fulfill({ response, body: html });
     });
     await p.addInitScript(() => window.name = 'kstest');
+    // Hint wording is under test here, not the 10 s wait: switch the wait off (see hintWait in the app).
+    await p.addInitScript(() => window.__hintWaitOff = true);
     await p.clock.install();
     await p.goto(`${base}/alevel/#lesson-a1-enzfactors2`);
     const q = await p.evaluate(() => window.__lipidFormatAudit());

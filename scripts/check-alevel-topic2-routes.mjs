@@ -14,8 +14,8 @@ try {
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(app+'#topic-a2');
-  // Lesson hub: the row's title opens Learn and the shortcut beside it opens Revise. Common exam traps is also a lesson now; it is checked in check-alevel-lesson-hub.
-  const rendered = await page.locator('.lesson-row').evaluateAll(rows => rows.filter(row => (row.querySelector('.lesson-row-revise')?.textContent.trim()||'').startsWith('Revise')).map(row => row.querySelector('.lesson-row-title').getAttribute('href')).filter(href => href !== '#theory-a2-osmosis' && !/^#catchup-a2-(traps2|ctx2)$/.test(href) && !/^#lesson-a2-pass/.test(href)).sort());
+  // Lesson hub: the row's title opens Learn and the shortcut beside it opens Revise. Unfamiliar contexts is also a lesson; it is checked in check-alevel-lesson-hub.
+  const rendered = await page.locator('.lesson-row').evaluateAll(rows => rows.filter(row => (row.querySelector('.lesson-row-revise')?.textContent.trim()||'').startsWith('Revise')).map(row => row.querySelector('.lesson-row-title').getAttribute('href')).filter(href => href !== '#theory-a2-osmosis' && !/^#catchup-a2-ctx2$/.test(href) && !/^#lesson-a2-pass/.test(href)).sort());
   assert.deepEqual(rendered,ids.map(learnHref).sort(),'all ordinary Learn mappings are covered');
   assert(await page.locator('.stage').filter({has:page.getByRole('heading',{name:'Mixed revision'})}).locator('a[href="#lesson-a2-ctx2"]').count()>0,'mixed context questions are in topic revision');
   await page.goto(app+'#lesson-a2-ctx2');

@@ -85,7 +85,7 @@ try {
   await fits();
 
   await open("/alevel/?exam-check=1#exam-osmosis");
-  await page.getByRole("button", { name: "Skip the worked example", exact: true }).press("Enter");
+  await page.getByRole("button", { name: "Go straight to questions", exact: true }).press("Enter");
   const numeric = page.locator(".al-practice input[name=number]");
   await numeric.fill("−500");
   await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
@@ -169,8 +169,8 @@ try {
   await fits();
 
   await open("/teacher/");
+  await page.getByRole("button", { name: "Year 9", exact: true }).click(); // a first visit asks for the year group
   await page.getByRole("button", { name: "Do Now", exact: true }).click();
-  await page.getByRole("button", { name: "Year 9", exact: true }).click();
   const topic = page.locator("#lesson");
   await topic.selectOption({ index: 2 });
   const start = page.getByRole("button", { name: "Start Do Now", exact: true });

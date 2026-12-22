@@ -1,0 +1,48 @@
+# Molecular simulations: shared source
+
+`page.html` is the single source for two published pages:
+
+| Page | Address | Holds |
+|---|---|---|
+| Molecular biology | `/teaching/simulations/molecular-biology/` | DNA replication, Meselson–Stahl, transcription, splicing, translation (Topics 1 and 4) |
+| Gene expression and mutation | `/teaching/simulations/gene-expression-mutation/` | Two tabs (Topic 8). **Gene mutations**: a text-based model of the first 24 triplets of the human beta-globin gene, with tasks. **Control of gene expression**: overview, epigenetic control, transcription factors, oestrogen, RNA interference. |
+
+Edit `page.html`, then run `node scripts/build-molecular-sims.mjs`. Never edit the built pages: the site check runs
+`node scripts/build-molecular-sims.mjs --check` and fails if they differ from a fresh build.
+
+Lines for one page only sit between `//@@ mol` or `//@@ gx` and `//@@ end` (`<!--@@ mol -->` in HTML). Everything else,
+including the engine, the drawing code and every section's code, is in both pages, so a fix is made once.
+
+Links: Molecular biology opens a section with `?tab=replication|meselson|transcription|splicing|translation`. The Topic 8
+page opens on Gene mutations; `?tab=mutation&year=12` opens it with the Year 12 mutations only (substitution and deletion),
+`?tab=genex` opens the gene expression overview and `?view=over|epi|tf|oest|si` opens one gene expression view. An old
+link to `molecular-biology/?tab=genex&view=…` is sent on to the same view on the Topic 8 page.
+
+## Gene mutations section (`MU` in the source, `//@@ gx` only)
+
+- **Gene:** first 24 triplets of the human beta-globin gene (HBB). The DNA row is the template strand, so the mRNA row is
+  complementary to it; AQA's June 2024 Paper 1 question 06.3 expected the DNA change in DNA bases, not mRNA bases.
+- **Task mutations are recorded in people** (Globin Gene Server / HbVar lists, OMIM entry for HBB): codon 2 CAC to CAT
+  (same amino acid); codon 6 GAG to GTG (sickle cell haemoglobin); codon 15 TGG to TAG or TGA (stop); codon 6 minus A
+  (frame shift, stop at triplet 19); codons 8/9 plus G (frame shift, stop at triplet 23); loss of GAG at codon 6 or 7
+  (haemoglobin Leiden, one amino acid fewer). Research codon numbers leave out the first Met, so codon 6 is triplet 7 in
+  the model. Inversion, duplication and translocation are changes made in the model, not recorded mutations.
+- **Wording follows AQA mark schemes and reports:** a frame shift is always followed through to the triplets and the
+  sequence of amino acids (June 2024 Paper 3 report: stating that a frame shift occurs was not enough); the model never
+  says an amino acid is "formed" (June 2019 Paper 2 report); tertiary structure is tied to hydrogen, ionic and disulfide
+  bonds; a base count shows that inversion and substitution do not change the number of bases (June 2018 Paper 2, 02.1).
+  Terms outside the specification (missense, nonsense, silent) are not used.
+- **Cognitive load:** only one line of the gene is on screen (3 to 6 triplets, as many as fit), original above mutated,
+  each line starting with its row labels (Template DNA, mRNA, Amino acid). Each task brings its own triplet into view with
+  one unchanged triplet before it. Arrow buttons and the arrow keys move along the gene; the whole gene opens on request.
+- **Tasks:** Core (10; 9 at Year 12), Investigate further (7; 3 at Year 12), Apply (2 written questions with marking
+  points and a full-mark answer for self-review; 1 at Year 12). Written answers are never marked automatically. Nothing is
+  saved on the device.
+- **Check:** `scripts/check-gene-mutations.mjs`.
+
+## Sister page: Gene technologies
+
+`public/teaching/simulations/gene-technologies/index.html` is a separate, hand-written page (it is not built from this
+source). Its first model is the polymerase chain reaction (AQA 3.8.4.1). The fragment is twelve base pairs of the same
+beta-globin gene used in the Gene mutations section (triplets 5 to 8). Wording follows AQA's mark scheme for Paper 2,
+June 2021 question paper (autumn 2021 series), question 08. Its browser check is `scripts/check-gene-technologies.mjs`.

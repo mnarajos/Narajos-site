@@ -14,7 +14,11 @@ const pages = [
   ["GCSE Metallic bonding Learn", "/gcse/?tier=foundation#subtopic-c2-metallic?route=learn", ["current-metal-wire"]],
   ["KS3 Forces (own clip)", "/ks3/lesson/?topic=forces&guided=1", ["own-slinky-drop"]],
   ["KS3 Reproduction (own clip)", "/ks3/lesson/?topic=reproduction&guided=1", ["own-bumblebee-on-blossom"]],
-  ["KS3 Light and sound (own clip)", "/ks3/lesson/?topic=light-and-sound&guided=1", ["own-marmore-falls-rainbow-valley"]],
+  ["KS3 Light and sound (own clip)", "/ks3/lesson/?topic=light-and-sound&guided=1", ["own-marmore-falls-rainbow-valley", "own-crowd-shadows-stage-lights", "own-fish-tank-surface-reflection"]],
+  ["GCSE Chemistry recycling (own clip)", "/science-catch-up/lesson/?generic=1&topic=c10-recycle", ["own-paper-recycling-bin"]],
+  ["GCSE Physics stopping distance (own clip)", "/science-catch-up/lesson/?generic=1&topic=p5-stopping", ["own-snowy-road-at-dusk"]],
+  ["GCSE Energy transfers falling and rising (own clips)", "/science-catch-up/lesson/?generic=1&topic=p1-kegpe", ["own-zip-wire-ride", "own-rope-lift-and-swing-by-net"]],
+  ["GCSE Uses of electromagnetic waves (own clip)", "/science-catch-up/lesson/?generic=1&topic=p6-uses", ["own-uv-torch-fluorescence-in-tub"]],
   ["KS3 Electricity", "/ks3/lesson/?topic=electricity&guided=1", ["circuit-single"]],
   ["Year 9 Osmosis", "/science-catch-up/lesson/?topic=osmosis&year=9", ["osmosis-utube"]],
   // A-level and Human Biology: each animation is stacked directly above the still
@@ -107,8 +111,11 @@ try {
 
       // The keyboard can do the same.
       await picture.focus();
+      const timeBeforeEnter = (await state(first)).time;
       await page.keyboard.press("Enter");
-      await page.waitForFunction(el => !el.querySelector("video").paused, await first.elementHandle(), {timeout: 5000});
+      // Wait until the picture is really moving again. "Not paused" is true the instant
+      // play is asked for, and a Space pressed a few milliseconds later is not acted on.
+      await page.waitForFunction(([el, t]) => { const v = el.querySelector("video"); return !v.paused && v.currentTime > t + 0.05; }, [await first.elementHandle(), timeBeforeEnter], {timeout: 15000});
       await page.keyboard.press("Space");
       assert.equal((await state(first)).paused, true, `${label}: keyboard pauses`);
 

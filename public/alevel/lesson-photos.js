@@ -48,6 +48,46 @@
    alt: "Three brown-shelled snails on a stone surface. Each has a small white dot stuck on its shell.",
    caption: "Marked individuals: each snail carries a small mark that does not harm it and stays visible."
   },
+  "succulent-toward-window": {
+   dir: "own-photos", file: "succulent-bent-toward-window", width: 960, height: 1280, own: true,
+   alt: "A dark purple-green succulent in a terracotta pot on a windowsill. Its stem curves over towards the window, and the rosette of pointed leaves at the top faces the light.",
+   caption: "A shoot growing towards the light from a window: positive phototropism. More IAA on the shaded side makes those cells elongate more."
+  },
+  "dcpip-solutions": {
+   dir: "contributed-photos", file: "dcpip-and-isolation-medium", width: 1280, height: 960, credit: "Miss Gray, with permission",
+   alt: "A white tray with a beaker of colourless liquid labelled isolation medium and a beaker of dark blue liquid, each with a glass rod.",
+   caption: "Ready for the investigation: colourless isolation medium and DCPIP, which starts blue."
+  },
+  "respirometer-set-up": {
+   dir: "contributed-photos", file: "respirometer-with-larvae-and-beans", width: 820, height: 900, credit: "Miss Gray, with permission",
+   alt: "A clamped tube containing insect larvae, joined to a horizontal graduated capillary tube with red liquid near its end and to a syringe. Below are a beaker of larvae and a beaker of mung beans.",
+   caption: "A simple respirometer. Movement of the liquid along the capillary tube shows the change in gas volume. The syringe resets it."
+  },
+  "potometer-ruler": {
+   dir: "own-photos", file: "potometer-set-up-with-ruler", width: 960, height: 1280, own: true,
+   alt: "A leafy cutting held to a wooden board with rubber bands. A bent glass tube with a water-filled reservoir runs from the cutting, with a clip on the tube and a metal ruler beside it for measuring the movement of an air bubble.",
+   caption: "A potometer set up with a leafy cutting. The ruler measures how far the air bubble moves as the shoot takes up water."
+  },
+  "clinostat-side": {
+   dir: "own-photos", file: "clinostat-seedlings-side-view", width: 960, height: 720, own: true,
+   alt: "A clinostat on a laboratory bench, seen from the side: a grey motor box on a black base with a blue disc on its shaft, a cork block against the disc and a dish of watercress seedlings held by a rubber band. The seedlings point outwards, at right angles to the dish.",
+   caption: "Rotating clinostat: a small motor turns the disc, so gravity acts on the seedlings from all sides in turn. The watercress seedlings grow outwards, at right angles to the dish, instead of upwards."
+  },
+  "clinostat-tap": {
+   dir: "own-photos", file: "clinostat-seedlings-and-tap", width: 960, height: 720, own: true,
+   alt: "The same clinostat from the other side, beside a laboratory sink. The disc is held still and the watercress seedlings on the dish point straight up, towards the ceiling.",
+   caption: "Stationary clinostat: gravity always acts from one direction, so the watercress shoots grow straight up, away from the pull of gravity (negative gravitropism)."
+  },
+  "lichen-granite": {
+   dir: "own-photos", file: "lichen-on-granite", width: 960, height: 1280, own: true,
+   alt: "A wet grey granite boulder with pale, crusty patches of lichen spread over bare rock and a small cushion of moss. There is no soil.",
+   caption: "Lichens growing on bare rock, with no soil."
+  },
+  "colorimeter-red-green": {
+   dir: "own-photos", file: "colorimeter-red-and-green-readings", width: 1136, height: 720, own: true,
+   alt: "Two views of one handheld colorimeter. On the left, red light shines on the sample and the screen shows R, 97.5 T. On the right, green light shines on the sample and the screen shows G, 74.0 T.",
+   caption: "One sample of beetroot pigment, two colours of light. R is red, G is green, and T is the percentage of light that passes through."
+  },
   "oral-polio": {
    file: "oral-polio-vaccine", width: 640, height: 640,
    alt: "A health worker drops a vaccine from a dropper into the open mouth of a toddler held by his mother.",
@@ -63,15 +103,23 @@
   "a2/vaccines/0": ["vaccination-injection", "oral-polio"],
   "a7/genterms/0": ["pea-flowers"],
   "a7/succession/0": ["lichen-rock"],
-  "a7/mrrc/0": ["marked-snails"]
+  "a7/mrrc/0": ["marked-snails"],
+  "a6/tropisms/0": ["succulent-toward-window"],
+  "a3/xylem/1": ["potometer-ruler"],
+  "a5/dcpip/1": ["dcpip-solutions"],
+  "a5/respiro/1": ["respirometer-set-up"],
+  "a6/tropisms/1": ["clinostat-side", "clinostat-tap"]
  };
+ function figure(name) {
+  const p = photos[name];
+  return `<figure class="kc-visual"><div class="kc-visual-art kc-visual-art-compact"><img src="/assets/${p.dir || "clinical-photos"}/${p.file}.webp" width="${p.width}" height="${p.height}" alt="${p.alt}" loading="lazy" decoding="async" style="display:block;max-width:min(320px,100%);height:auto;margin:0 auto;border-radius:8px"></div><figcaption>${p.caption ? p.caption + " " : ""}<small>${p.credit || `<a class="own-work-credit" href="/terms/">${p.own ? "Author\u2019s own photograph" : "Image generated by author"}</a>`}</small></figcaption></figure>`;
+ }
  window.ALevelLessonPhotos = {
+  // One photograph inside a step of a step-by-step lesson (`stepPhotos` in the lesson data).
+  figure(name) { return photos[name] ? figure(name) : ""; },
   render(topic, concept, group) {
    const names = placements[topic + "/" + concept + "/" + group];
-   return names ? names.map(name => {
-    const p = photos[name];
-    return `<figure class="kc-visual"><div class="kc-visual-art kc-visual-art-compact"><img src="/assets/${p.dir || "clinical-photos"}/${p.file}.webp" width="${p.width}" height="${p.height}" alt="${p.alt}" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px"></div><figcaption>${p.caption ? p.caption + " " : ""}<small><a class="own-work-credit" href="/terms/">${p.own ? "Author\u2019s own photograph" : "Image generated by author"}</a></small></figcaption></figure>`;
-   }).join("") : "";
+   return names ? names.map(name => figure(name).replace("max-width:min(320px,100%)", "max-width:100%")).join("") : "";
   }
  };
 })();
