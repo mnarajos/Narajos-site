@@ -102,7 +102,7 @@ ul.facts li{margin-bottom:5px}
   <p class="sub">AQA A-level Biology · interactive molecular models</p>
 
   <div class="tabs" id="tabs"></div>
-  <p class="moved-note">Year 13: <a href="/teaching/simulations/gene-expression-mutation/">Control of gene expression</a> now has its own simulation.</p>
+  <p class="moved-note">Year 13: <a href="/teaching/simulations/gene-expression-mutation/?tab=genex">Control of gene expression</a> now has its own simulation.</p>
 
   <div class="main">
     <div>
@@ -1991,7 +1991,7 @@ const STAGES={
       "Only the exons code for part of the polypeptide.",
       "Prokaryotes have no introns, so no splicing is needed."],
     note:"Four views: splicing alone, or with the 5\u2032 cap and poly(A) tail, alternative splicing, or both." },
-  genex:{ name:"Gene expression", type:"gx",
+  genex:{ name:"Control of gene expression", type:"gx",
     facts:["A transcription factor binds the promoter region so RNA polymerase can start transcription.",
       "Oestrogen is lipid-soluble; it binds a receptor site on a transcription factor.",
       "Increased DNA methylation or decreased histone acetylation switches a gene off.",
@@ -2024,8 +2024,12 @@ ORDER.forEach(k=>{ const b=document.createElement("button");
   b.addEventListener("click",()=>select(k)); tabsEl.appendChild(b); });
 tabsEl.hidden=ORDER.length<2;   // a page with one section needs no tab bar
 
+// The gene mutations section is a text panel, not a canvas view: show it in place of the canvas and stop there.
+function showMutation(k){ const m=document.getElementById("mut"); if(!m) return false;
+  const on=k==="mutation"; m.hidden=!on; document.querySelector(".main").hidden=on; if(on){ setRun(false); MU.shown(); } return on; }
 function select(k){ S.sub=k;
   [...tabsEl.children].forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+  if(showMutation(k)) return;
   if(k==="replication") RPS=null; else if(k==="transcription") TRS=null;
   else if(k==="translation") TLS=null; else if(k==="splicing") SPS=null;
   else if(k==="genex") GXS=null; else MSS=null;
@@ -2160,6 +2164,7 @@ function showStepText(id,value){
 }
 let last=performance.now();
 function frame(now){
+  if(S.sub==="mutation"){ last=now; requestAnimationFrame(frame); return; }
   let dt=(now-last)/1000; last=now;
   if(dt>0.12) dt=0.12;
   dt*=0.5;                                  // everything runs at half the old pace
@@ -2193,7 +2198,7 @@ const GX_VIEW_KEYS=["over","epi","tf","oest","si"];
     const q=new URLSearchParams(location.search);
     if(q.get("tab")==="genex"){
       const v=GX_VIEW_KEYS.indexOf(q.get("view"))>-1?"?view="+q.get("view"):"";
-      location.replace("/teaching/simulations/gene-expression-mutation/"+v);
+      location.replace("/teaching/simulations/gene-expression-mutation/"+(v||"?tab=genex"));
       return;
     }
     if(ORDER.indexOf(q.get("tab"))>-1) tab=q.get("tab");

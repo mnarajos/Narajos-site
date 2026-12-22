@@ -52,10 +52,21 @@ try {
     await page.locator('#kr-input').fill('active transport'); await page.locator('#kr-input').press('Enter');
     assert.equal((await page.locator('.kr-answer').innerText()).trim(), 'diffusion');
     await page.getByRole('button', {name:'my answer was right too'}).waitFor();
+    // After a miss the term is typed once before moving on: focus is in the box, a near spelling is not enough,
+    // and there is no way past.
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'kr-retype');
     await page.getByRole('button', {name:'Next', exact:true}).click();
+    await page.getByText('Type the answer shown above: diffusion.').waitFor();
+    assert.equal(await page.getByRole('button', {name:'Continue without typing'}).count(), 0, 'there is no way past typing the term');
+    await page.locator('#kr-retype').fill('difusion'); await page.locator('#kr-retype').press('Enter');
+    await page.getByText('Not quite. Copy the answer shown above: diffusion.').waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await page.locator('#kr-retype').fill('Diffusion'); await page.locator('#kr-retype').press('Enter');
+    await page.locator('#kr-input:not([readonly])').waitFor();
     // A spelling slip is counted as right, with a note.
     await page.locator('#kr-input').fill('difusion'); await page.locator('#kr-input').press('Enter');
     await page.getByText('Check the spelling', {exact:false}).waitFor();
+    assert.equal(await page.locator('#kr-retype-form').isVisible(), false, 'a right answer is not typed again');
     await page.getByRole('button', {name:'Next', exact:true}).click();
     await page.getByRole('heading', {name:'Review complete', exact:false}).waitFor();
     await page.getByRole('link', {name:'Back to review'}).click();
