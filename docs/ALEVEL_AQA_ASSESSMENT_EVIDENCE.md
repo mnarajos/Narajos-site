@@ -60,6 +60,19 @@ Pilot lessons: Prokaryotic cells and viruses, Genetic diversity and natural sele
 - [June 2023 Paper 1 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74021-WRE-JUN23.PDF): three features of all viruses, "resistance gene" and "immunity" in a natural selection answer.
 - [June 2023 Paper 2 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-WRE-JUN23.PDF): isolation not linked to altitude. [November 2020 Paper 3 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74023-WRE-NOV20.PDF): the main idea of sympatric speciation, and genetic drift. June 2024 Paper 3 mark scheme, question 05.3: genetic drift.
 
+### Paper 1 topics (added later on 22 December 2026)
+
+48 more lessons in Topics 1 to 4. The owner's rule: examiners' reports set the level of difficulty. Each trap names its series on the page. Errors come from the 7402/1 reports, and credit was checked in the mark schemes:
+
+- June 2018: [report](https://cienotes.com/wp-content/uploads/2020/01/AQA-74021-WRE-JUN18.pdf) and [mark scheme](https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-1/MS/June%202018%20MS.pdf).
+- June 2019: [report](https://pastpapers.co/aqa/A-Level/Biology-7401-7402/AQA-74021-WRE-JUN19.pdf) and [mark scheme](https://mmerevise.co.uk/app/uploads/2021/09/AQA-A-Level-Biology-Paper-1-MS.pdf).
+- November 2020: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74021-WRE-NOV20.PDF).
+- June 2022: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74021-WRE-JUN22.PDF) and mark scheme (above).
+- June 2023: report (above) and [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74021-MS-JUN23.PDF).
+- June 2024: [report](https://examsolutions.s3.eu-west-2.amazonaws.com/exam+papers/biology/June+2024/AQA-74021-WRE-JUN24.PDF) and [mark scheme](https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-74021-MS-JUN24_PDF/c8b7a7f1dfbb9ffdf576b17d5881b48f646ee0fb.pdf).
+
+A lesson has no panel where these reports gave no clear evidence for its content.
+
 [spec]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification
 [assessment]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/scheme-of-assessment
 [resources]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/assessment-resources

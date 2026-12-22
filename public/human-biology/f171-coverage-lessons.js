@@ -5,8 +5,9 @@
 (function () {
   "use strict";
   if (!window.KeystoneGapLessons) return;
+  const F = window.KeystoneGapFigure, hb = "/human-biology/";
   window.KeystoneGapLessons([
-    { k: "f171/1.2.2.causes", p: "a1", t: "Why do physiological disorders develop?",
+    { k: "f171/1.2.2.causes", p: false, t: "Why do physiological disorders develop?",
       g: "Match named disorders to their causes, explain why occupation matters, and weigh the benefits and limits of polypharmacy.",
       h: ["Most disorders have more than one cause.", "Occupation is a major cause of injury, disease and economic loss.", "Polypharmacy treats several conditions but raises the risk of adverse drug reactions."],
       s: [
@@ -32,7 +33,7 @@
           ["Benefit: each condition is treated, so health or length of life can improve.", "Limitation: a higher risk of adverse drug reactions, because medicines interact or side effects add together."],
           "Each of the person's conditions is treated, which can improve their health. However, taking several medicines raises the risk of an adverse drug reaction, because the medicines can interact.", "Think about treating each condition, and about medicines interacting."]
       ] },
-    { k: "f171/2.1.transplants", p: "a2", t: "What can gene, cell and organ transplants treat?",
+    { k: "f171/2.1.transplants", p: false, t: "What can gene, cell and organ transplants treat?",
       g: "Distinguish organ, cell and gene therapies and judge which is suitable for a given fault.",
       h: ["Organ transplant replaces a failing organ; cell therapy replaces faulty cells; gene therapy supplies a working gene.", "Match the therapy to the level of the fault.", "Donor organs and cells can be rejected."],
       s: [
@@ -52,13 +53,14 @@
           ["The organ can be rejected, because the immune system recognises the donor's antigens as foreign.", "Immunosuppressant drugs are needed, and these raise the risk of infection.", "Or: donor organs are scarce, so patients wait."],
           "A transplanted organ can be rejected, because the recipient's immune system recognises the antigens on the donor cells as foreign. Immunosuppressant drugs reduce this, but they raise the risk of infection.", "How does the immune system respond to donor cells?"]
       ] },
-    { k: "f171/2.2.autoimmune", p: "a2", t: "How are multiple sclerosis and rheumatoid arthritis managed?",
+    { k: "f171/2.2.autoimmune", p: false, t: "How are multiple sclerosis and rheumatoid arthritis managed?",
       g: "Explain why these autoimmune diseases are managed and not cured, and what each kind of management does.",
       h: ["Neither disease can be cured at present; management relieves symptoms and slows damage.", "Medication reduces the immune attack or the inflammation.", "Physiotherapy and occupational therapy keep people moving and independent."],
       s: [
         ["i", "why", "Why management, not cure", [
           "Multiple sclerosis (MS) and rheumatoid arthritis are autoimmune diseases. In MS the immune system damages the myelin around nerve fibres in the brain and spinal cord, so impulses travel more slowly. In rheumatoid arthritis it attacks the lining of joints, which become swollen, painful and stiff.",
-          "Neither can be cured at present, because the cause, the immune system attacking the body's own tissue, cannot yet be switched off for good. Management aims to relieve symptoms, improve quality of life and slow further damage. Both diseases can go into remission, a period when symptoms ease or disappear, and then return."]],
+          "Neither can be cured at present, because the cause, the immune system attacking the body's own tissue, cannot yet be switched off for good. Management aims to relieve symptoms, improve quality of life and slow further damage. Both diseases can go into remission, a period when symptoms ease or disappear, and then return."],
+          [F(hb + "f171-myelin-change.svg", 280, 305, "Two nerve fibres. On the first, intact segments of myelin cover the fibre and the signal arrow is unbroken. On the second, one segment of myelin is damaged and the signal arrow is broken.", "Multiple sclerosis: where myelin is damaged, impulses may slow or be blocked."), F(hb + "f171-inflamed-joint.svg", 280, 300, "A simplified section of a joint. Two bone ends face each other across a joint space, surrounded by an inflamed lining.", "Rheumatoid arthritis: the lining of the joint is inflamed, so the joint swells and stiffens.")]],
         ["c", "remission", "A person with MS has had no symptoms for a year. Which term describes this?", "Remission, as symptoms may return.",
           [["Cure, as the disease has gone.", "MS cannot be cured at present, and symptoms can return."], ["Palliation, at the end of life.", "Palliative care relieves symptoms when a disease cannot be cured; this is a symptom-free period."], ["Infection, from a pathogen.", "MS is an autoimmune disease, not an infection."]],
           "Remission is a period when symptoms ease or disappear. The disease is still present.", "Could the symptoms come back?"],
@@ -72,7 +74,7 @@
           ["Physiotherapy keeps muscles strong and helps movement and balance.", "It improves quality of life or independence.", "It does not stop the immune system damaging myelin, so the cause remains."],
           "Physiotherapy keeps muscles strong and helps with movement and balance, which improves quality of life. It does not stop the immune system damaging myelin, so the cause of the disease remains and it is not a cure.", "Does physiotherapy change the cause?"]
       ] },
-    { k: "f171/2.3.promotion", p: "a2", t: "How do preventive strategies protect health?",
+    { k: "f171/2.3.promotion", p: false, t: "How do preventive strategies protect health?",
       g: "State the aims of preventive care and give the reason for each strategy, including health education programmes.",
       h: ["Preventive care promotes wellbeing and prevents disease, disability and death.", "Early detection of long-term disease improves outcomes.", "Each strategy has its own purpose: educate, protect, detect or support."],
       s: [
@@ -91,13 +93,14 @@
           ["Education aims to prevent diabetes by changing diet and activity; it reaches many people cheaply but depends on people acting.", "Screening finds people with early disease or at high risk, so support can start early; it does not prevent disease on its own."],
           "A health education campaign aims to prevent diabetes by helping people to change their diet and activity. It reaches many people cheaply but works only if they act. Screening finds people who already have early disease or a high risk, so that support starts early, but it does not prevent the disease on its own.", "One prevents, one detects."]
       ] },
-    { k: "f171/3.2.2.classes", p: "a3", t: "How do subunit, toxoid and viral vector vaccines work, and why are boosters given?",
+    { k: "f171/3.2.2.classes", p: false, t: "How do subunit, toxoid and viral vector vaccines work, and why are boosters given?",
       g: "Distinguish the vaccine types, give an advantage and a disadvantage of each, and explain priming and boosting.",
       h: ["Subunit: chosen antigens only (protein, polysaccharide or conjugate). Toxoid: a toxin made harmless.", "Vaccines that are not live cannot cause the disease but may need boosters.", "The first dose primes; a booster activates memory cells."],
       s: [
         ["i", "types", "Vaccines that contain part of a pathogen", [
           "A subunit vaccine contains chosen antigens, not whole organisms. The subunit may be a protein, a polysaccharide (a sugar chain from the coat of a bacterium) or a conjugate. In a conjugate vaccine, a polysaccharide is joined to a protein, so the immune system responds more strongly, especially in young children.",
-          "A toxoid vaccine contains a bacterial toxin that has been made harmless. The body makes antibodies against the toxin, as with the tetanus vaccine. A viral vector vaccine uses a harmless virus to carry genetic instructions into cells, which then make the antigen."]],
+          "A toxoid vaccine contains a bacterial toxin that has been made harmless. The body makes antibodies against the toxin, as with the tetanus vaccine. A viral vector vaccine uses a harmless virus to carry genetic instructions into cells, which then make the antigen."],
+          [F(hb + "f171-conjugate-vaccine.svg", 280, 410, "In a conjugate vaccine a polysaccharide antigen is linked to a carrier protein. A B cell that binds the polysaccharide presents part of the carrier protein to a helper T cell, and the helper T cell's signals strengthen the response to the polysaccharide.", "A conjugate vaccine: joining the polysaccharide to a protein gives a stronger response.")]],
         ["c", "toxoid", "What does a toxoid vaccine contain?", "A toxin that has been made harmless.",
           [["A live but weakened pathogen.", "That is a live attenuated vaccine."], ["mRNA coding for one antigen.", "That is an mRNA vaccine."], ["A whole pathogen that was killed.", "That is an inactivated vaccine."]],
           "A toxoid is a toxin made harmless, so antibodies form against the toxin.", "The name contains the word toxin."],
@@ -114,7 +117,7 @@
           ["Babies respond weakly to a polysaccharide on its own.", "Joining the polysaccharide to a protein gives a stronger immune response.", "So memory cells form and protection lasts longer."],
           "A baby's immune system responds weakly to a polysaccharide alone. In a conjugate vaccine the polysaccharide is joined to a protein, which gives a stronger response, so memory cells form and protection lasts.", "What is added to the polysaccharide?"]
       ] },
-    { k: "f171/4.1.practitioners", p: "a4", t: "Who does what in a diagnosis?",
+    { k: "f171/4.1.practitioners", p: false, t: "Who does what in a diagnosis?",
       g: "Describe the roles of a GP, nurse, pathologist, radiologist and dermatologist, and explain how interpersonal skills help diagnosis.",
       h: ["GP: first contact and referral. Nurse: measurements, samples and advice.", "Pathologist: samples. Radiologist: images. Dermatologist: skin.", "Good interpersonal skills lead to a fuller history."],
       s: [
