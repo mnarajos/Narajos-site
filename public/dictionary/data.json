@@ -12206,7 +12206,7 @@
       "id": "SCI-0738",
       "term": "random sampling",
       "sense": "General",
-      "definition": "Selecting sample positions by chance so each possible location has an equal opportunity to be chosen.",
+      "definition": "Choosing where to take samples by chance, so that every possible choice has an equal chance of being picked.",
       "subject": "Biology",
       "courses": [
         "ks3",
