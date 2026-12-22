@@ -11,6 +11,8 @@
 // ticking in real time, and Playwright 1.56.1 can lose a fastForward or runFor that lands while one of
 // those ticks is in flight. The page's Date.now() then falls back by the amount just added. A check of
 // the wait itself should therefore use real time, as check-alevel-mixed-memory-return.mjs does.
+// Playwright 1.57.0 fixed this (its clock no longer moves backwards), so the checks now run on 1.57.0.
+// Do not pin the browser checks below 1.57.0.
 export async function pageState(page) {
   return page.evaluate(() => {
     const q = s => document.querySelector(s);

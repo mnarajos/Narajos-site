@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # Kept apart from chromium-checks so that job stays inside its time limit.
     timeout-minutes: 20
     steps:
@@ -64,7 +64,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # A-level, GCSE and KS3 skins. Kept apart so chromium-checks stays inside its time limit.
     # One job per course (22 December 2026): as a single job the crawl took 14 to 22 minutes and was
     # cancelled at the 30-minute limit on slow runs. Measured apart: A-level 9 min, GCSE 5 min, Learn 3 min.
@@ -102,7 +102,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
@@ -220,7 +220,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
@@ -283,7 +283,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
@@ -359,7 +359,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
@@ -514,7 +514,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -550,7 +550,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -607,7 +607,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # Keep lesson support and hub tests off the 45-minute route-check critical path.
     timeout-minutes: 20
     steps:
@@ -667,7 +667,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # Browser binaries and OS dependencies are preinstalled in the pinned image.
     timeout-minutes: 30
     strategy:
@@ -699,7 +699,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # Allow for the full accessibility audit.
     timeout-minutes: 25
     steps:
@@ -725,7 +725,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4

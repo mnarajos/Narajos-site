@@ -5,7 +5,7 @@ import {chromium,firefox,webkit} from 'playwright';
 
 const require=createRequire(import.meta.url);
 const version=JSON.parse(readFileSync(require.resolve('playwright/package.json'),'utf8')).version;
-if(version!=='1.56.1')throw Error(`Expected Playwright 1.56.1, got ${version}; keep the runner and browser image aligned.`);
+if(version!=='1.57.0')throw Error(`Expected Playwright 1.57.0, got ${version}; keep the runner and browser image aligned.`);
 const engine=process.argv[2]||'chromium';
 if(!['chromium','firefox','webkit'].includes(engine))throw Error('Unknown browser engine');
 if(Number(process.versions.node.split('.')[0])<22)throw Error('Browser checks require Node 22 or newer.');
