@@ -40,6 +40,7 @@
   for (const [deck, list] of Object.entries(window.KeystoneGcseDecks || {})) list.forEach((c, i) => card('gcse', 'GCSE deck ' + deck + ', card ' + (i + 1), c[0], c[1]));
   for (const group of window.KeystoneF171Recall || []) (group[2] || []).forEach((c, i) => card('aaq', 'Human Biology ' + group[0] + ' ' + group[1] + ', card ' + (i + 1), c[0], c[1]));
 
+  const hash = text => { let x = 2166136261; for (let i = 0; i < text.length; i++) { x ^= text.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36); };
   // One unit = one term in one course level with two or more different wordings. Identical wordings are merged.
   const order = { Dictionary: 0, Glossary: 1, Flashcard: 2 }, units = [];
   for (const key of [...terms.keys()].sort()) {
@@ -52,7 +53,8 @@
         if (!w.where.includes(r.where)) w.where.push(r.where);
         if (r.ref) w.refs.push(r.where + ' ' + r.ref);
       }
-      if (wordings.length > 1) units.push({ term: t.term, level, wordings });
+      // The id changes when any wording changes, so a term comes back for review if its wording is edited later.
+      if (wordings.length > 1) units.push({ term: t.term, level, wordings, id: key + '|' + level + '|' + hash(wordings.map(w => same(w.text)).sort().join('|')) });
     }
   }
 
@@ -73,14 +75,23 @@
     return out;
   }
 
-  let shown = [], set = 0, at = 0, answers = [], pool = 0;
+  let shown = [], set = 0, at = 0, answers = [], pool = 0, total = 0;
   const key = () => 'narajos-wording-review-' + set + '-' + course.value;
-  const save = () => { try { sessionStorage.setItem(key(), JSON.stringify(answers)); } catch (error) { /* decisions then last until the page closes */ } };
-  const load = () => { try { const a = JSON.parse(sessionStorage.getItem(key()) || '[]'); return Array.isArray(a) ? a : []; } catch (error) { return []; } };
+  const save = () => { try { sessionStorage.setItem(key(), JSON.stringify({ ids: shown.map(u => u.id), answers })); } catch (error) { /* decisions then last until the page closes */ } };
+  const load = () => { try { const a = JSON.parse(sessionStorage.getItem(key()) || 'null'); return a && Array.isArray(a.ids) && Array.isArray(a.answers) ? a : null; } catch (error) { return null; } };
+  // Terms already decided are remembered in this browser, so a new set only brings terms not yet decided.
+  const DONE = 'narajos-wording-review-done-v1';
+  const done = () => { try { const a = JSON.parse(localStorage.getItem(DONE) || '[]'); return new Set(Array.isArray(a) ? a : []); } catch (error) { return new Set(); } };
+  const remember = () => { try { const d = done(); shown.forEach((u, i) => { if (answers[i] && answers[i].choice) d.add(u.id); }); localStorage.setItem(DONE, JSON.stringify([...d])); } catch (error) { /* without storage, decided terms can come round again */ } };
 
   function start() {
-    const list = units.filter(u => course.value === 'all' || u.level === course.value);
-    pool = list.length; shown = pick(list, set); answers = load(); at = 0;
+    const decided = done(), inCourse = units.filter(u => course.value === 'all' || u.level === course.value);
+    const list = inCourse.filter(u => !decided.has(u.id)), kept = load();
+    pool = list.length; total = inCourse.length;
+    // A set in progress in this tab is kept as it was, so a reload does not lose or reshuffle it.
+    const again = kept ? kept.ids.map(id => units.find(u => u.id === id)) : [];
+    if (kept && again.length && again.every(Boolean)) { shown = again; answers = kept.answers; } else { shown = pick(list, set); answers = []; }
+    at = 0;
     const url = new URL(location.href); url.searchParams.set('set', set); if (course.value === 'all') url.searchParams.delete('course'); else url.searchParams.set('course', course.value);
     history.replaceState(null, '', url);
     render(false);
@@ -88,10 +99,10 @@
 
   function render(focus) {
     step.replaceChildren();
-    if (!shown.length) { status.textContent = 'No terms have more than one wording for this course.'; return; }
+    if (!shown.length) { status.textContent = total ? 'You have decided all ' + total + ' terms with more than one wording for this course.' : 'No terms have more than one wording for this course.'; return; }
     if (at >= shown.length) return finish(focus);
     const u = shown[at], a = answers[at] || {}, box = node('section', '', 'wr-card');
-    status.textContent = 'Term ' + (at + 1) + ' of ' + shown.length + ' · set ' + set + ' · ' + pool + ' terms have more than one wording';
+    status.textContent = 'Term ' + (at + 1) + ' of ' + shown.length + ' · set ' + set + ' · ' + pool + ' of ' + total + ' terms still to decide';
     box.append(node('h2', u.term), node('p', names[u.level], 'wr-level'));
     const field = node('fieldset'); field.append(node('legend', 'Which should we use?'));
     const option = (value, content) => { const label = node('label', '', 'wr-choice'), input = node('input'); input.type = 'radio'; input.name = 'choice'; input.value = value; input.checked = a.choice === value;
@@ -123,8 +134,9 @@
   }
 
   function finish(focus) {
-    const done = shown.filter((u, i) => answers[i] && answers[i].choice).length, box = node('section', '', 'wr-card');
-    status.textContent = 'Set ' + set + ' finished: ' + done + ' of ' + shown.length + ' decided.';
+    const count = shown.filter((u, i) => answers[i] && answers[i].choice).length, box = node('section', '', 'wr-card');
+    remember();
+    status.textContent = 'Set ' + set + ' finished: ' + count + ' of ' + shown.length + ' decided. Decided terms will not come up again.';
     box.append(node('h2', 'Your decisions'), node('p', 'Copy this and paste it into your chat with Codex.'));
     const out = node('textarea', '', 'wr-out'); out.readOnly = true; out.value = report(); out.setAttribute('aria-label', 'Your decisions as text');
     const nav = node('div', '', 'wr-nav'), back = node('button', 'Back', 'wr-btn'), copy = node('button', 'Copy my decisions', 'wr-btn primary'); back.type = copy.type = 'button';
@@ -141,7 +153,8 @@
   const params = new URLSearchParams(location.search);
   if ([...course.options].some(o => o.value === params.get('course'))) course.value = params.get('course');
   set = /^\d{1,9}$/.test(params.get('set') || '') ? Number(params.get('set')) : fresh();
-  course.addEventListener('change', start);
-  $('another').addEventListener('click', () => { set = fresh(); start(); });
+  course.addEventListener('change', () => { remember(); start(); });
+  $('reset').addEventListener('click', () => { try { localStorage.removeItem(DONE); } catch (error) { /* nothing was stored */ } set = fresh(); start(); status.textContent = 'Decided terms are back. ' + status.textContent; });
+  $('another').addEventListener('click', () => { remember(); set = fresh(); start(); });
   start();
 })();

@@ -28,3 +28,6 @@
 .wr-refs { margin-top: 12px; font-size: .85rem; color: #3d4852; overflow-wrap: anywhere; }
 .wr-refs summary { cursor: pointer; }
 .wr-out { width: 100%; min-height: 14rem; padding: 8px; border: 1.5px solid #8793a0; border-radius: 8px; font: inherit; font-size: .9rem; box-sizing: border-box; margin: 8px 0; }
+.wr-note { margin-top: 1rem; color: #3d4852; font-size: .9rem; }
+.wr-link { background: none; border: 0; padding: 10px 2px; min-height: 44px; color: #203b5d; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.wr-link:focus-visible { outline: 3px solid #c46e32; outline-offset: 2px; }

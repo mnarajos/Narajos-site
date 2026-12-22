@@ -28,7 +28,7 @@ try {
   assert.equal(new Set(texts.map(t => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim())).size, texts.length, "identical wordings are merged");
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "no sideways scroll at 320px");
   assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), "noindex");
-  assert(await page.getByRole("button", { name: "Back" }).isDisabled());
+  assert(await page.getByRole("button", { name: "Back", exact: true }).isDisabled());
   await accessible();
 
   // Keyboard: choose the second wording, add a note, move on.
@@ -38,7 +38,7 @@ try {
   assert.match(await page.locator("#status").innerText(), /^Term 2 of 10/);
   assert.equal(await page.evaluate(() => document.activeElement.id), "step", "focus moves to the new term");
   await page.getByLabel("Fine as they are").check();
-  await page.getByRole("button", { name: "Back" }).click();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
   assert.equal(await page.locator(".wr-card h2").innerText(), first);
   assert(await page.locator('.wr-choice input').nth(1).isChecked(), "a choice is kept when going back");
   assert.equal(await page.locator("#note").inputValue(), "Prefer the shorter one.");
@@ -57,9 +57,28 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await accessible();
 
+  // Decided terms are left out of new sets, so the amount left to review only goes down.
+  const decided = report.split("\n").filter(line => /^\d+\. .*\((GCSE)\): (Use this one|Fine as they are)/.test(line)).map(line => line.replace(/^\d+\. /, "").replace(/ \(GCSE\):.*/, ""));
+  assert.equal(decided.length, 2);
+  const left = async () => Number(/· (\d+) of \d+ terms still to decide/.exec(await page.locator("#status").innerText())[1]);
+  await page.getByRole("button", { name: "New set" }).click(); await page.locator(".wr-choice").first().waitFor();
+  const remaining = await left();
+  for (let set = 1; set <= 12; set++) {
+    await open("?set=" + set + "&course=gcse");
+    for (let i = 0; i < 10; i++) { assert(!decided.includes(await page.locator(".wr-card h2").innerText()), "a decided term does not come back"); await page.locator(".wr-nav .primary").click(); }
+  }
+  // Leaving a set half way also counts what was decided in it.
+  await open("?set=77&course=gcse"); await page.getByLabel("Not sure, discuss").check();
+  await page.getByRole("button", { name: "New set" }).click(); await page.locator(".wr-choice").first().waitFor();
+  assert.equal(await left(), remaining - 1, "one more decision leaves one fewer to decide");
+  await page.getByRole("button", { name: "Bring back decided terms" }).press("Enter"); await page.locator(".wr-choice").first().waitFor();
+  assert.equal(await left(), remaining + 2, "decided terms can be brought back");
+  assert.match(await page.locator("#status").innerText(), /^Decided terms are back\./);
+  await accessible();
+
   for (const course of ["ks3", "alevel", "aaq"]) { await open("?set=7&course=" + course); assert.match(await page.locator("#status").innerText(), /^Term 1 of 10/, course); }
   await open("?set=7"); await page.getByRole("button", { name: "New set" }).click();
   assert.match(await page.locator("#status").innerText(), /^Term 1 of 10 · set \d{4}/);
   assert.deepEqual(errors, []);
-  console.log("Wording review checks passed: one term per screen, choices kept, report text, each course, 320px, keyboard, accessibility.");
+  console.log("Wording review checks passed: one term per screen, choices kept, decided terms left out of new sets, report text, each course, 320px, keyboard, accessibility.");
 } finally { await browser.close(); server.close(); }
