@@ -115,12 +115,24 @@ try {
       assert.equal(await pausesSoon(first), true, `${label}: tapping the animation pauses it`);
       assert.match(await picture.getAttribute("aria-label"), /^Play animation: /);
 
-      // The keyboard can do the same.
+      // The keyboard can do the same. Record what happens, so that a failure says why.
+      await first.evaluate(el => {
+        const video = el.querySelector("video"), log = window.__animationLog = [], at = () => "@" + Math.round(performance.now());
+        for (const type of ["play", "pause", "playing", "waiting", "stalled", "error", "ended"]) video.addEventListener(type, () => log.push(type + at()));
+        for (const type of ["keydown", "keyup", "click"]) document.addEventListener(type, event => log.push(type + ":" + (event.code || "") + ":" + event.target.tagName + "." + event.target.className + (event.defaultPrevented ? ":prevented" : "") + at()), true);
+        document.addEventListener("focusin", event => log.push("focusin:" + event.target.tagName + "." + event.target.className + at()), true);
+        document.addEventListener("focusout", event => log.push("focusout:" + event.target.tagName + at()), true);
+      });
       await picture.focus();
       await page.keyboard.press("Enter");
       await page.waitForFunction(el => !el.querySelector("video").paused, await first.elementHandle(), {timeout: 5000});
       await page.keyboard.press("Space");
-      assert.equal(await pausesSoon(first), true, `${label}: keyboard pauses`);
+      const keyboardPaused = await pausesSoon(first);
+      const evidence = keyboardPaused ? "" : await first.evaluate(el => JSON.stringify({
+        log: window.__animationLog, focus: document.activeElement.tagName + "." + document.activeElement.className, connected: el.isConnected,
+        time: el.querySelector("video").currentTime, ready: el.querySelector("video").readyState, scroll: Math.round(scrollY)
+      }));
+      assert.equal(keyboardPaused, true, `${label}: keyboard pauses. Evidence: ${evidence}`);
 
       // Tapping resumes from where it stopped (it loops, so time stays in range).
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), true, `${label}: no sideways page scroll`);
