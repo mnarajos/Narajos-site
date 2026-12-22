@@ -56,6 +56,16 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 | f173-r-a3-strip-limit-other | 3 | single | produce | C:M R:M A:M S:M | f173/3.1.strips#other |
 | f173-r-a3-gc-suitable | 3 | single | produce | C:M R:M A:M S:M | f173/3.3.2.gcms#separate |
 | f173-r-a3-lcms-order | 3 | single | produce | C:M R:M A:M S:M | f173/3.3.2.gcms#identify |
+| f173-r-a1-null-hypothesis | 1 | single | produce | C:M R:M A:M S:M | f173/4.2.skills#hypothesis |
+| f173-r-a1-support-not-proof | 1 | single | produce | C:M R:M A:M S:M | f173/4.2.skills#hypothesis |
+| f173-r-a1-contamination-false | 1 | single | produce | C:M R:M A:M S:M | f173/4.2.skills#method |
+| f173-r-a1-hazard-risk | 1 | single | produce | C:M R:M A:M S:M | f173/4.2.skills#method |
+| f173-r-a1-hazard-symbol | 1 | single | produce | C:M R:M A:M S:M | f173/4.2.skills#method |
+| f173-r-a1-data-continuous | 1 | single | produce | C:M R:M A:M S:M | f173/4.3.recording#types |
+| f173-r-a1-table-precision | 1 | single | produce | C:M R:M A:M S:M | f173/4.3.recording#tables |
+| f173-r-a1-graph-choice | 1 | single | produce | C:M R:M A:M S:M | f173/5.1.errors#errors |
+| f173-r-a1-anomaly-treat | 1 | single | produce | C:M R:M A:M S:M | f173/5.1.errors#errors |
+| f173-r-a1-valid-repeatable | 1 | single | produce | C:M R:M A:M S:M | f173/5.1.errors#terms |
 
 ## Diagrams for the added teaching
 

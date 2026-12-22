@@ -285,6 +285,7 @@ Marking points and working already use the stacked fraction (see "Marking points
 - Year 9 to 11 Learn lessons have no "Start here" line. A lesson that builds on another starts with a prior-learning check question, not a "Revisit an earlier idea" disclosure.
 - Every Year 9 to 11 lesson ends with Revise, Previous and Next buttons, where there is a previous or next lesson in the same topic.
 - On a question card, Hint is on the left and Reteach is on the same line, aligned right.
+- A-level step-by-step lessons (decided 22 December 2026): **Previous step** is on the left and **Next step** on the right of one row. A closed **Contents** fold-out under the lesson heading says "step 3 of 8" and opens to a list of the key idea, every step and the questions, so a student can go straight to any of them. A one-page lesson has the Contents list but no Previous or Next.
 
 ### Marking points and model answers for written self-review (decided 17 December 2026)
 
