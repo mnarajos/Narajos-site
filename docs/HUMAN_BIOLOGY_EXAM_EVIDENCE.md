@@ -63,3 +63,12 @@ Normal new sets select one variant of a family, and recent local selection histo
 ## Subsequent scaffolded expansion
 
 The next release adds 46 selected teaching-idea progressions and 144 questions (138 foundation/diagnostic/challenge tasks and six additional core alternatives). The current fixed bank is 508 questions, with 88 rotating core families. See [the coverage and progression audit](HUMAN_BIOLOGY_QUESTION_COVERAGE.md) for the exact ideas covered and remaining scope. Every listed subtopic has one sequence; this remains different from complete coverage of its teaching statements.
+
+## Exam traps in Learn (22 December 2026)
+
+Seventeen F170 and F171 Learn lessons end with an "Exam traps" panel (18 questions; `public/human-biology/exam-traps-data.js`). It is the panel used in A-level and GCSE Learn: an exam-style question, usually a typical student's answer, and a decision about what gains credit.
+
+- **Evidence.** The questions are built on the precision points already recorded from the supplied 2026 F170 (January and June) and F171 (June) examiners' reports and mark schemes: see `docs/human-biology-exam-precision-batch.md` and `public/human-biology/exam-precision-questions.js`. The reports themselves were not re-read for this batch, so each question names the unit and year but gives no frequency figure.
+- **Source independence.** Stems, contexts and numbers are our own. No live-paper stem, data, diagram or mark-scheme wording is reproduced.
+- **Points used.** F170: a flagellum is not unique to bacteria; mitochondria release energy (not produce or create); the nucleolus makes ribosomes; carbohydrate chains mark the outside of a membrane; evidence for meiosis I must be true only of meiosis I; maintenance of the cardiac cycle is its electrical control; name the intercostal muscles; the patient's immune system attacks a transplant; tidal volume needs a unit of volume; the pancreas detects high blood glucose; ADH changes the permeability of the collecting duct; HRT treats symptoms; features of all living cells must include bacteria. F171: resistant, not immune; increased risk of side effects; rickets and vitamin D; inflammation in Crohn's disease; immunosuppressants reduce, not stop, immune activity.
+- **Not included.** Comparing a result with a reference range (taught in Skills practice, not in a Learn lesson); athlete's foot advice and the limits of treatment for polycystic kidney disease (the Learn pages do not teach these points directly). The coursework units F172 to F175 have no examiners' reports.

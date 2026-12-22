@@ -1,12 +1,14 @@
-/* Exam traps: a small panel near the end of a Learn page, shared by A-level and GCSE. One exam-style question at a time.
-   A-level finds the lesson from the address after #; GCSE lesson pages load window.GcseExamTraps and use ?topic=.
+/* Exam traps: a small panel near the end of a Learn page, shared by A-level, GCSE and Human Biology. One exam-style question at a time.
+   A-level finds the lesson from the address after #; GCSE lesson pages load window.GcseExamTraps and use ?topic=;
+   Human Biology loads window.HumanExamTraps, keyed by the lesson address after #catchup/ (for example f170/1.1.3).
    Step-by-step lessons show it once the learner reaches the questions, or opens it from Contents. */
 (function () {
   "use strict";
-  var gcse = window.GcseExamTraps, data = gcse || (window.ALevelExamTraps = window.ALevelExamTraps || {}), state = {}, wanted = null;
+  var gcse = window.GcseExamTraps, human = window.HumanExamTraps, B = human ? "button" : "btn", S = human ? " secondary" : "", data = gcse || human || (window.ALevelExamTraps = window.ALevelExamTraps || {}), state = {}, wanted = null;
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function key() {
     if (gcse) { var q = new URLSearchParams(location.search), t = q.get("topic"); return Object.prototype.hasOwnProperty.call(data, t) && /^(learn)?$/.test(q.get("route") || "") && q.get("returnToQuestion") !== "1" ? t : null; }
+    if (human) { var u = /^#catchup\/(f17\d\/[a-z0-9.]+)$/.exec(location.hash || ""); return u && Object.prototype.hasOwnProperty.call(data, u[1]) ? u[1] : null; }
     var m = /^#catchup-([a-z0-9]+-[a-z0-9]+)/.exec(location.hash || ""); return m && data[m[1]] ? m[1] : null; }
   function shuffled(q) {
     var o = q.opts.map(function (_, i) { return i; });
@@ -19,21 +21,21 @@
   function body(k) {
     var s = saved(k), q = data[k][s.at], r = s.q[s.at], n = data[k].length;
     var h = '<div class="et-head"><h2 id="et-h">Exam traps</h2><p class="et-count">Question ' + (s.at + 1) + " of " + n + "</p></div>";
-    if (s.at === 0) h += '<p class="et-intro">' + (n > 1 ? "Each one" : "This question") + ' is based on an error that AQA examiners have reported. Decide what gains the marks.</p>';
+    if (s.at === 0) h += '<p class="et-intro">' + (n > 1 ? "Each one" : "This question") + ' is based on an error that ' + (human ? "OCR" : "AQA") + ' examiners have reported. Decide what gains the marks.</p>';
     h += '<p class="et-exam" id="et-q" tabindex="-1"><strong>Exam-style question:</strong> ' + esc(q.exam) + ' <span class="et-marks">(' + q.marks + (q.marks === 1 ? " mark)" : " marks)") + "</span></p>";
     if (q.table) h += '<div class="et-table"><table><thead><tr>' + q.table.head.map(function (c) { return '<th scope="col">' + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       q.table.rows.map(function (row) { return "<tr>" + row.map(function (c, i) { return i ? "<td>" + esc(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
     if (q.pupil) h += '<blockquote class="et-pupil"><p><strong>A student’s answer:</strong> ' + esc(q.pupil) + "</p></blockquote>";
     h += '<fieldset class="et-opts"' + (r.done ? " disabled" : "") + "><legend>" + esc(q.ask) + "</legend>" + r.order.map(function (i) {
       return '<label class="' + (r.done && i === q.a ? "et-right" : "") + '"><input type="radio" name="et" value="' + i + '"' + (r.pick === i ? " checked" : "") + "><span>" + esc(q.opts[i]) + "</span></label>"; }).join("") + "</fieldset>";
-    if (!r.done) h += '<div class="et-row"><button type="button" class="btn primary btn-primary" data-et="check">Check</button><button type="button" class="btn" data-et="hint">Hint</button>' +
-      (r.wrong > 1 ? '<button type="button" class="btn" data-et="show">Show answer</button>' : "") + "</div>";
+    if (!r.done) h += '<div class="et-row"><button type="button" class="' + B + ' primary btn-primary" data-et="check">Check</button><button type="button" class="' + B + S + '" data-et="hint">Hint</button>' +
+      (r.wrong > 1 ? '<button type="button" class="' + B + S + '" data-et="show">Show answer</button>' : "") + "</div>";
     if (r.hint && !r.done) h += '<p class="et-hint"><strong>Hint:</strong> ' + esc(q.hint) + "</p>";
     h += '<div class="et-fb" role="status" tabindex="-1">';
     if (r.done) h += "<p><strong>" + (r.shown ? "Answer: " + esc(q.opts[q.a]) + "." : "Correct.") + "</strong> " + esc(q.why) + '</p><p class="et-write"><strong>Write this in the exam:</strong> ' + esc(q.write) + '</p><p class="et-from">' + esc(q.from) + "</p>";
     else if (r.checked) h += "<p>" + (r.pick === null ? "Choose an answer first." : "<strong>Not quite.</strong> " + esc(q.fb[r.pick]) + " Try again.") + "</p>";
     h += "</div>";
-    if (n > 1) h += '<div class="et-row et-nav">' + (s.at ? '<button type="button" class="btn" data-et="prev">Previous question</button>' : "") + (s.at < n - 1 ? '<button type="button" class="btn et-next" data-et="next">Next question</button>' : "") + "</div>";
+    if (n > 1) h += '<div class="et-row et-nav">' + (s.at ? '<button type="button" class="' + B + S + '" data-et="prev">Previous question</button>' : "") + (s.at < n - 1 ? '<button type="button" class="' + B + S + ' et-next" data-et="next">Next question</button>' : "") + "</div>";
     return h;
   }
   function draw(box, focusOn) {
@@ -51,8 +53,18 @@
     box.className = "exam-traps et-gcse"; box.setAttribute("data-traps", k); box.setAttribute("aria-labelledby", "et-h");
     end.before(box); draw(box);
   }
+  /* Human Biology redraws the whole page on each address change, so the panel is checked against the address each time. */
+  function placeHuman() {
+    var k = key(), end = document.querySelector("main .hb-next-steps"), box = document.querySelector(".exam-traps");
+    if (box && (box.getAttribute("data-traps") !== k || !end)) { box.remove(); box = null; }
+    if (!k || !end || box) return;
+    box = document.createElement("section");
+    box.className = "exam-traps et-human"; box.setAttribute("data-traps", k); box.setAttribute("aria-labelledby", "et-h");
+    end.before(box); draw(box);
+  }
   function place() {
     if (gcse) { placeGcse(); return; }
+    if (human) { placeHuman(); return; }
     var k = key(), main = document.querySelector("main"), box = document.querySelector(".exam-traps");
     if (box && box.getAttribute("data-traps") !== k) { box.remove(); box = null; }
     if (!k || !main || !main.querySelector("h1")) return;
