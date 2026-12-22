@@ -1,0 +1,29 @@
+# TEMPORARY trial on a scratch branch. Never merge.
+name: Temporary Playwright 1.57 trial
+on:
+  push:
+    branches: [ci/pw157-trial]
+permissions:
+  contents: read
+jobs:
+  old-return-check:
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.57.0-noble
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
+      - name: Repeat the old fake-clock return check on Playwright 1.57.0
+        shell: bash
+        run: |
+          fails=0
+          for rep in 1 2 3; do
+            if node scripts/_tmp-old-return.mjs > out.log 2>&1; then echo "EVIDENCE pass"; else fails=$((fails+1)); echo "EVIDENCE FAIL"; grep -E "Error|Timeout" out.log | cut -c1-400 | head -4; fi
+          done
+          exit $fails
