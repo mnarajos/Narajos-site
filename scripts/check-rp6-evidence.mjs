@@ -122,19 +122,19 @@ try {
     const [assignment]=await Promise.all([page.waitForEvent('popup'),link.press('Enter')]);
     await assignment.getByRole('heading', { name: 'Antimicrobial evidence' }).waitFor();
     assert.match(assignment.url(), /\/alevel\/independent-practice\/antimicrobial-evidence\/$/);
-    assert.match(await assignment.locator('.page-hero').innerText(), /data below are simulated/i);
-    assert.match(await assignment.locator('#measure figcaption').innerText(), /illustrative schematic/i);
-    for(const caption of await assignment.locator('.data-table caption').all())assert.match(await caption.innerText(),/simulated/i);
+    assert.match(await assignment.locator('#measure figcaption').innerText(), /drawn to scale.*invented for practice/i);
     assert.equal(await assignment.locator('details.answer[open]').count(), 0);
-    assert.equal(await assignment.locator('#measure table tbody td').allTextContents().then(a => a.join(',')), '24,20,8');
+    // The page opens on problem set A.
+    assert.deepEqual(await assignment.locator('#q2 table tbody td').allTextContents(), ['24', '20', '0']);
     for(const table of await assignment.locator('.data-table').all())assert.equal(await table.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true,`Assignment data must fit at ${width}px`);
     if(width===320){
       await assignment.addScriptTag({content:axe.source});
       const violations=await assignment.evaluate(async()=>(await window.axe.run(document.querySelector('#main'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.filter(v=>['critical','serious'].includes(v.impact)).map(v=>v.id+': '+v.help));
       assert.deepEqual(violations,[]);
     }
-    await assignment.getByText('Check and improve · questions 1–2', { exact: true }).press('Enter');
-    assert.match(await assignment.locator('#measure details').innerText(), /402 mm².*264 mm².*1\.52/s);
+    // Self-marking opens only after the learner says the answers are written, one point at a time.
+    await assignment.locator('#measure').getByRole('button', { name: "I've written my answers" }).press('Enter');
+    assert.match(await assignment.locator('#measure .model-points-check').innerText(), /Tick each point you made[\s\S]*Clear zone around the penicillin disc/);
     assert.equal(await assignment.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), true, `Independent Practice overflow at ${width}px`);
     assert.equal(await oldFeedback.getAttribute('data-outcome'),'independent','assignment must not discard the open practical answer');
     await assignment.getByRole('link', { name: /Return to required practical 6/ }).click();

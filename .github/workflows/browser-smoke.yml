@@ -371,6 +371,7 @@ jobs:
           node scripts/check-ks3-take-home.mjs
           node scripts/check-practical-navigation.mjs
           node scripts/check-rp6-evidence.mjs
+          node scripts/check-independent-practice.mjs
       - name: Retain viewport screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
