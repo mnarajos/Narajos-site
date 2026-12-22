@@ -29,6 +29,24 @@ function muscleCell() {
     "Protein fibres shorten to make the cell contract, and the many mitochondria release the energy for this. The tiny dots are ribosomes, which make proteins.");
 }
 
+// Three agar cubes cut in half: flat cut faces only, because 3D shading adds load without teaching.
+// 44 units = 1 cm. The acid has moved 0.5 cm (22 units) in from every face of every cube.
+export function agarCubes() {
+  const CLEAR = "#f5f2ea", PINK = "#e9a6c6", EDGE = "#7f8791";
+  // 19 units keeps the labels at 14px or more on a 320px screen.
+  const big = (x, y, value, anchor = "middle") => lab(x, y, value, anchor).replace('font-size="17"', 'font-size="19"');
+  const cube = (x, side) => `<rect x="${x}" y="${200 - side}" width="${side}" height="${side}" fill="${CLEAR}" stroke="${EDGE}" stroke-width="1.6"/>` +
+    (side > 44 ? `<rect x="${x + 22}" y="${222 - side}" width="${side - 44}" height="${side - 44}" fill="${PINK}"/>` : "");
+  return picture("Agar cubes cut in half after the same time in acid",
+    diagram("The cut faces of three agar cubes with sides of 1 centimetre, 2 centimetres and 3 centimetres. Each has a colourless outer layer of the same thickness. The 1 centimetre cube is colourless all the way through. The 2 centimetre cube has a small pink centre. The 3 centimetre cube has a large pink centre.", `
+      ${cube(12, 44)}${cube(72, 88)}${cube(176, 132)}
+      ${big(12, 84, "Colourless", "start")}${lead(58, 92, 83, 142)}
+      ${big(242, 28, "Pink")}${lead(242, 36, 242, 112)}
+      ${big(34, 224, "1 cm")}${big(116, 224, "2 cm")}${big(242, 224, "3 cm")}
+      `, 320, 236),
+    "The agar is pink until acid reaches it. The acid diffuses in from every surface and has moved the same distance into each cube. Only the smallest cube, which has the largest surface area to volume ratio, is colourless all the way through.");
+}
+
 export const gcseLearnFigures = {
   "b1-spec": {after: 1, build: muscleCell}
 };

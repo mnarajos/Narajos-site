@@ -13,7 +13,7 @@ Read this before using any photo in `public/assets/contributed-photos/bank/`. Th
 
 ## Already used in lessons (as edited composites, listed in `docs/catchup-visual-asset-sources.md`)
 
-First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chromatography and pure substances. Second zip: P1 specific heat capacity (b2-001, b2-047, b2-066), P5 springs (b2-003, b2-004), P6 waves (b2-016, b2-067). The third zip is unused so far.
+First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chromatography and pure substances. Second zip: P1 specific heat capacity (b2-001, b2-047, b2-066), P5 springs (b2-003, b2-004), P6 waves (b2-016, b2-067). The third zip is used in later lessons listed in the same document. On 22 December 2026, GCSE Learn also took b1-007, b1-022, b2-006, b2-049, b3-007, b3-008 and b3-039. The heart dissection photographs in this zip are of lamb hearts (Dr Narajos, 22 December 2026).
 
 ## Files (331)
 
@@ -36,7 +36,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-015.webp` | 750 x 1000 | two electrodes in a clear solution in a beaker |
 | `meade-b1-016.webp` | 750 x 1000 | pink solution in a conical flask on a white tile |
 | `meade-b1-017.webp` | 948 x 401 | two panels: hands with a tube; spatula and white powder bottle |
-| `meade-b1-018.webp` | 457 x 658 | three test tubes labelled Q, R, S with coloured contents |
+| `meade-b1-018.webp` | 457 x 658 | A-LEVEL CHEMISTRY, not Biology or GCSE: three test tubes labelled Q, R, S with coloured contents |
 | `meade-b1-019.webp` | 465 x 620 | blue solution with two electrodes clipped in a beaker |
 | `meade-b1-020.webp` | 750 x 1000 | tall measuring cylinder, scale readable, lab behind |
 | `meade-b1-021.webp` | 423 x 1000 | test tube in a rack holding a clear liquid and a dark strip |
@@ -53,7 +53,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-032.webp` | 1000 x 716 | four panels: bottles, dropper and tubes in a rack, a white precipitate |
 | `meade-b1-033.webp` | 750 x 1000 | gas collected over water in a measuring cylinder, stop-clock beside it |
 | `meade-b1-034.webp` | 750 x 1000 | chromatogram of inks on a strip clipped to a rod |
-| `meade-b1-035.webp` | 463 x 694 | three tubes Q, R, S with orange, blue and green solutions |
+| `meade-b1-035.webp` | 463 x 694 | A-LEVEL CHEMISTRY, not Biology or GCSE: three tubes Q, R, S with orange, blue and green solutions |
 | `meade-b1-036.webp` | 750 x 1000 | six numbered tubes 0 to 10 with blue-to-green solutions on polystyrene |
 | `meade-b1-037.webp` | 750 x 1000 | hand swirling a pink solution in a flask under a burette tip |
 | `meade-b1-038.webp` | 901 x 678 | four panels: apparatus and a white solid weighed on a balance |
@@ -106,12 +106,12 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-085.webp` | 1000 x 750 | gas syringe, flask, measuring cylinder and stop-clock |
 | `meade-b1-086.webp` | 881 x 1000 | paper strip inside a large beaker |
 | `meade-b1-087.webp` | 563 x 751 | thermometer through the lid of an insulated cup |
-| `meade-b1-088.webp` | 421 x 699 | three tubes Q, R, S with yellow, blue and cream solutions |
+| `meade-b1-088.webp` | 421 x 699 | A-LEVEL CHEMISTRY, not Biology or GCSE: three tubes Q, R, S with yellow, blue and cream solutions |
 | `meade-b1-089.webp` | 899 x 657 | four panels: weighing, bottle, beaker mixing |
 | `meade-b1-090.webp` | 1000 x 750 | heating mantle apparatus on a bench with a bottle of cola and a brown bottle |
 | `meade-b1-091.webp` | 610 x 1000 | Bunsen burner with a yellow safety flame |
 | `meade-b1-092.webp` | 1000 x 734 | four panels: kettle, measuring cylinders, flask |
-| `meade-b1-093.webp` | 448 x 687 | three tubes Q, R, S with precipitates |
+| `meade-b1-093.webp` | 448 x 687 | A-LEVEL CHEMISTRY, not Biology or GCSE: three tubes Q, R, S with precipitates |
 | `meade-b1-094.webp` | 750 x 1000 | pipette and bottle with hazard label |
 | `meade-b1-095.webp` | 619 x 826 | hydrochloric acid bottle and measuring cylinder |
 | `meade-b1-096.webp` | 750 x 802 | white powder in a weighing boat on a balance |
@@ -350,3 +350,10 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b3-131.webp` | 750 x 1000 | compound microscope on a blue sheet |
 | `meade-b3-132.webp` | 1000 x 760 | three panels: tubes and small bottles |
 | `meade-b3-133.webp` | 750 x 1000 | water bath at 90 C with a tube rack and stop-clock |
+
+## Identified by Dr Narajos (19 December 2026)
+- b3-047: four positive food tests (iodine blue-black, Benedict's yellow-brown, biuret purple, ethanol emulsion cloudy white). Used in GCSE Food tests.
+- b3-037 and b1-036: Benedict's test on a glucose series numbered 0, 2, 4, 6, 8, 10 (0 = no glucose, units unknown). b3-037 used in GCSE Food tests; b1-036 is for the A-level Biology required practical 11 (dilution series and calibration curve).
+- b3-036: an incubator, a microbiology practical. TRIPLE SCIENCE (AQA GCSE Biology) ONLY. Do not use in Combined Science Trilogy. Use when the separate-science material is added.
+- b3-096: potato osmosis (GCSE or A-level) with sodium chloride 0.0 to 1.0 mol/dm3. The cream blocks in the tubes are the potato cylinders. Not yet used.
+- b1-018, b1-035, b1-088, b1-093: LABELLED AQA A-LEVEL CHEMISTRY (agreed by Dr Narajos, 20 December 2026). Tubes labelled Q, R and S: unknown solutions in an ion or transition-metal test. Do not use in GCSE Combined Science or A-level Biology. The file names keep their bank codes. Believed to be an A-level Chemistry transition-metal ion test (unknown solutions Q, R and S). Not confirmed in AQA's own documents (only in a third-party write-up). Banked, unused.

@@ -1,9 +1,24 @@
 // Learn text for unfinished GCSE Biology lessons, B2 Organisation. Text only: diagrams and questions are added later.
 export const gcseLearnTextB2 = {
+ "b2-foodtests": {
+  idea: "Food tests use a chemical reagent that changes colour when a nutrient is present. Each test is for one nutrient, so you choose the test that matches what you want to find. This shows which nutrients a food contains before it is digested.",
+  parts: [
+   ["Benedict’s test for reducing sugars", "Reducing sugars include glucose. Add a few drops of Benedict’s solution to the sample in a test tube, then heat it in a hot water bath for about five minutes. The solution starts blue. If a reducing sugar is present, it changes colour. The more sugar there is, the further the colour moves along this order: blue, green, yellow, orange and brick red. A sample that stays blue contains no reducing sugar that the test can detect. The photo below shows a series of tubes after the test. The tube numbered 0 is still blue, and the colour moves towards olive green in the tubes with increasing glucose concentration."],
+   ["Iodine test for starch", "Add a few drops of iodine solution to the sample. Iodine solution is orange-brown. If starch is present, it turns blue-black. If there is no starch, it stays orange-brown."],
+   ["Biuret test for protein", "Add biuret solution to the sample. Biuret solution is blue. If protein is present, it turns purple. If there is no protein, it stays blue. Biuret solution contains copper sulfate and sodium hydroxide, so wear eye protection and wash it off at once if it touches your skin."],
+   ["Ethanol emulsion test for lipids", "Shake the sample with ethanol, then add water. If a lipid is present, a cloudy white emulsion forms. If there is no lipid, the liquid stays clear. Ethanol is highly flammable, so keep it away from flames. The photo below shows four positive results side by side: the blue-black of the iodine test, the yellow-brown of a Benedict’s test, the purple of the biuret test and the cloudy white emulsion of the lipid test."]
+  ],
+  watch: "A colour change is the evidence. Say what the colour was before and after, and name the nutrient, not just the test.",
+  take: [
+   "Benedict’s solution is heated and goes from blue to green, yellow, orange or brick red for a reducing sugar such as glucose. A higher concentration of sugar gives a colour further along this order.",
+   "Iodine solution turns from orange-brown to blue-black for starch. Biuret solution turns from blue to purple for protein.",
+   "The ethanol emulsion test gives a cloudy white emulsion for a lipid. Ethanol is highly flammable."
+  ]
+ },
  "b2-levels": {
   idea: "Cells are organised into tissues, tissues into organs, and organs into organ systems that work together in an organism.",
   parts: [
-   ["The levels", "A tissue is a group of cells with a similar structure and function. An organ is a group of different tissues that work together to do a job. An organ system is a group of organs that work together to do a bigger job. Organ systems work together to make a whole organism."],
+   ["The levels", "A tissue is a group of cells with a similar structure and function. An organ is a group of different tissues that work together to do a job. For example, a plant stem is an organ, and the photo below shows some of its tissues. An organ system is a group of organs that work together to do a bigger job. Organ systems work together to make a whole organism."],
    ["Example: the digestive system", "The digestive system digests and absorbs food. Its organs include the glands (such as the pancreas and salivary glands), the stomach, the liver and the small and large intestines. The glands make digestive juices, and the small intestine absorbs the soluble food molecules."],
    ["Example: the stomach", "The stomach is an organ made of different tissues. Muscular tissue churns the food and digestive juices. Glandular tissue makes the digestive juices, including enzymes and acid. Epithelial tissue covers the inside and outside surfaces."]
   ],
@@ -18,8 +33,8 @@ export const gcseLearnTextB2 = {
   idea: "The heart is a double pump: the right side sends blood to the lungs and the left side sends blood to the body.",
   parts: [
    ["Two circuits", "The circulatory system is a double circulatory system. In the first circuit, the right ventricle pumps deoxygenated blood to the lungs through the pulmonary artery. Blood picks up oxygen in the lungs and returns to the left atrium through the pulmonary vein. In the second circuit, the left ventricle pumps oxygenated blood to the body through the aorta."],
-   ["Chambers and valves", "The atria receive blood from the veins and pass it to the ventricles. The ventricles pump blood out of the heart into the arteries. Valves between the chambers and in the arteries stop blood flowing backwards. The wall of the left ventricle is thicker than the right, because it pumps blood at a higher pressure around the whole body."],
-   ["The heart muscle and its rhythm", "The heart is made of muscle tissue, and it needs its own blood supply. The coronary arteries on the surface of the heart supply it with oxygen and glucose. A group of cells in the right atrium acts as the natural pacemaker. It controls the resting heart rate. An artificial pacemaker can correct an irregular heart rate."]
+   ["Chambers and valves", "The atria receive blood from the veins and pass it to the ventricles. The ventricles pump blood out of the heart into the arteries. Valves between the chambers and in the arteries stop blood flowing backwards. The wall of the left ventricle is thicker than the right, because it pumps blood at a higher pressure around the whole body. The photo below shows part of a valve inside a heart."],
+   ["The heart muscle and its rhythm", "The heart is made of muscle tissue, and it needs its own blood supply. The coronary arteries on the surface of the heart supply it with oxygen and glucose. A group of cells in the right atrium acts as the natural pacemaker. It controls the resting heart rate. An artificial pacemaker can correct an irregular heart rate. The photo below shows the outside of a heart."]
   ],
   watch: "Do not mix up the sides. Remember that the right side sends blood to the lungs, and the left side sends it to the rest of the body.",
   take: [
@@ -31,7 +46,7 @@ export const gcseLearnTextB2 = {
  "b2-vessels": {
   idea: "Arteries, veins and capillaries have different structures that suit their different jobs.",
   parts: [
-   ["Arteries", "Arteries carry blood away from the heart. The blood is at high pressure. The walls are thick and contain muscle and elastic fibres, so they can withstand the pressure and stretch and recoil. The lumen, the space in the middle, is narrow."],
+   ["Arteries", "Arteries carry blood away from the heart. The blood is at high pressure. The walls are thick and contain muscle and elastic fibres, so they can withstand the pressure and stretch and recoil. The lumen, the space in the middle, is narrow. The photo below shows large blood vessels with thick walls."],
    ["Veins", "Veins carry blood to the heart. The blood is at lower pressure. The walls are thinner and the lumen is larger, so blood flows easily. Veins have valves that stop the blood flowing backwards."],
    ["Capillaries", "Capillaries are very small vessels that connect arteries to veins. They carry blood close to every cell. Their walls are only one cell thick and are permeable, so substances such as oxygen and glucose can diffuse in and out quickly."]
   ],
@@ -60,7 +75,7 @@ export const gcseLearnTextB2 = {
   idea: "Coronary heart disease happens when the coronary arteries are narrowed, so less blood reaches the heart muscle.",
   parts: [
    ["What goes wrong", "In coronary heart disease, layers of fatty material build up inside the coronary arteries. This narrows them and reduces the blood flow to the heart muscle. The muscle then gets less oxygen, so it cannot work as well."],
-   ["Treatments for narrowed arteries", "A stent is a tube that is put into an artery to keep it open, so blood can flow. Statins are drugs that reduce the amount of cholesterol in the blood. This slows down the build-up of fatty material. Statins can have side effects, which may include effects on the liver or the muscles."],
+   ["Treatments for narrowed arteries", "A stent is a tube that is put into an artery to keep it open, so blood can flow. The images below show the blood flow before and after a stent was put in. Statins are drugs that reduce the amount of cholesterol in the blood. This slows down the build-up of fatty material. Statins can have side effects, which may include effects on the liver or the muscles."],
    ["Heart failure and faulty valves", "In heart failure, the heart cannot pump enough blood. A donor heart can be transplanted, and artificial hearts are sometimes used to keep a patient alive while they wait for a donor. Faulty heart valves can be replaced with biological valves (from animals) or mechanical valves."]
   ],
   watch: "A stent is put inside the artery to open it. A statin is a drug that lowers blood cholesterol. They are different treatments.",

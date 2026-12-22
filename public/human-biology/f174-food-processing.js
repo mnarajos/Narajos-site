@@ -26,13 +26,13 @@
     ]},
     {type: "input", key: "portion", heading: "How can less protein per 100 g mean the same amount per portion?", paragraphs: [
       "Suppose 50 g of dry pasta contains 6 g of protein. It absorbs water and weighs 150 g after cooking. Assume the whole portion is eaten and no protein is lost. The whole cooked portion still provides 6 g.",
-      "Per 100 g cooked, that is 6 ÷ 150 × 100 = 4 g. The dry pasta contained 6 ÷ 50 × 100 = 12 g per 100 g. Added water explains the smaller value per 100 g."
+      "Per 100 g cooked, that is ⟦6|150⟧ × 100 = 4 g. The dry pasta contained ⟦6|50⟧ × 100 = 12 g per 100 g. Added water explains the smaller value per 100 g."
     ]},
     {type: "ask", id: "water", q: kit.choice("water", "Compare", "A cooked portion weighs 200 g and the label gives 3 g protein per 100 g. How much protein is in the whole portion?", 1, [
       ["3 g", "That is the amount in half this portion."],
       ["6 g", ""],
       ["1.5 g", "The portion weighs twice the reference mass, so multiply by two."]
-    ], "200 ÷ 100 × 3 = 6 g. Check the mass to which the label value refers.", ["How many 100 g amounts will be eaten?"], "Return to the pasta example.")},
+    ], "⟦200|100⟧ × 3 = 6 g. Check the mass to which the label value refers.", ["How many 100 g amounts will be eaten?"], "Return to the pasta example.")},
     {type: "ask", id: "soup", heading: "Try it yourself", q: window.KeystoneHumanTeaching.written(
       "Two cooks boil equal portions of the same vegetables in equal volumes of water for the same time. One serves the vegetables with the cooking water as soup. The other drains them. Compare the mineral intake if each whole serving is eaten. Could the soup be assumed to retain all the original vitamin C?",
       ["Both servings start with the same minerals. Some may move into the water.", "Eating the liquid can retain minerals that would be lost on draining.", "Some vitamin C can be destroyed during heating. Including the liquid alone does not establish complete retention."],

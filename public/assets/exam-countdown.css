@@ -1,0 +1,133 @@
+exam-countdown {
+  --countdown-face: #163a3a;
+  --countdown-edge: #37625e;
+  --countdown-label: #b9dfda;
+  display: block;
+  margin: .5rem 0 .875rem;
+}
+
+exam-countdown[data-course="human"] {
+  --countdown-face: #233e60;
+  --countdown-edge: #496589;
+  --countdown-label: #d2def1;
+}
+
+exam-countdown[data-course="gcse"] {
+  --countdown-face: #234332;
+  --countdown-edge: #527461;
+  --countdown-label: #c5e3cc;
+}
+
+exam-countdown [data-science="c"] {
+  --countdown-face: var(--chem-sd, #4e2c93);
+  --countdown-edge: var(--chem-s, #6a3fc0);
+  --countdown-label: #e5d9ff;
+}
+
+exam-countdown [data-science="p"] {
+  --countdown-face: var(--phys-sd, #124c93);
+  --countdown-edge: var(--phys-s, #1a66c2);
+  --countdown-label: #dbeaff;
+}
+
+exam-countdown[hidden],
+.exam-countdown-date[hidden] { display: none; }
+
+.exam-countdown-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: .55rem;
+}
+
+.exam-countdown-item {
+  display: grid;
+  justify-items: center;
+  gap: .2rem;
+}
+
+exam-countdown[data-course="gcse"]:not([data-paper], [data-subject]) .exam-countdown-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 7rem));
+}
+
+.exam-countdown-items > [data-science="b"] { grid-column: 1; }
+.exam-countdown-items > [data-science="c"] { grid-column: 2; }
+.exam-countdown-items > [data-science="p"] { grid-column: 3; }
+.exam-countdown-items > [data-paper-number] { grid-row: 1; }
+.exam-countdown-items:has(> [data-paper-number="1"]) > [data-paper-number="2"] { grid-row: 2; }
+
+.exam-countdown-name {
+  font-size: .9rem;
+  font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
+}
+
+exam-countdown[data-course="gcse"] .exam-countdown-name { line-height: 1.15; }
+
+exam-countdown .exam-countdown-clock {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+  gap: .15rem;
+  text-align: start;
+  box-sizing: border-box;
+  min-width: 5rem;
+  min-height: 44px;
+  padding: .36rem .52rem .43rem;
+  border: 1px solid var(--countdown-edge);
+  border-radius: .55rem;
+  background: var(--countdown-face);
+  color: #f7fffe;
+  cursor: pointer;
+  font: inherit;
+}
+
+exam-countdown .exam-countdown-clock:focus-visible,
+exam-countdown .exam-countdown-clock[aria-expanded="true"] {
+  outline: 2px solid var(--skin-accent, var(--countdown-edge));
+  outline-offset: 2px;
+}
+
+.exam-countdown-unit {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .22rem;
+  white-space: nowrap;
+}
+
+.exam-countdown-unit b {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.1;
+  min-inline-size: 2ch;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-countdown-unit small { font-size: .82rem; }
+
+.exam-countdown-caption {
+  justify-self: end;
+  margin-top: .08rem;
+  color: var(--countdown-label);
+  font-size: .74rem;
+  line-height: 1.15;
+}
+
+.exam-countdown-date-slot:empty { display: none; }
+
+.exam-countdown-date-slot {
+  margin-block-start: .45rem;
+}
+
+.exam-countdown-date {
+  display: inline-block;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  padding: .2rem .5rem;
+  border-inline-start: 3px solid var(--countdown-edge);
+  color: var(--skin-ink, currentColor);
+  font-size: .875rem;
+  line-height: 1.25;
+}

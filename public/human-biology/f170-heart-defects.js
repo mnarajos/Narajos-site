@@ -23,6 +23,7 @@
     ]},
     {type: "input", key: "pressure", heading: "Why can more blood reach the lungs?", paragraphs: [
       "Imagine a sizeable VSD after birth. During contraction, pressure in the left ventricle is higher than in the right. Some blood passes through the opening into the right ventricle. It then goes to the lungs again instead of going straight to the body.",
+      "Blood moving from the left side of the heart to the right side through a hole like this is called a left-to-right shunt. It increases pulmonary blood flow, which means more blood flows through the lungs.",
       "Extra flow through the lungs returns to the left side. The heart must handle this extra volume. Breathlessness or fatigue can result when the defect is large. A small defect may produce few symptoms."
     ]},
     {type: "ask", id: "chambers", q: kit.choice("chambers", "Locate", "A scan shows blood crossing from the left atrium to the right atrium. Which structure has the abnormal opening?", 1, [

@@ -12,7 +12,9 @@ export async function completeInlineLesson(surface, answers = []) {
   for (let i = 0; i < count; i++) {
     const card = cards.nth(i);
     const correct = card.locator('button[data-correct]');
-    if (answers[i]) assert.equal((await correct.innerText()).trim(), answers[i], `question ${i + 1} correct answer`);
+    // A division shows as a stacked fraction, so its text has line breaks and no division sign.
+    const plain = (text) => text.replace(/÷/g, '').replace(/\s+/g, ' ').trim();
+    if (answers[i]) assert.equal(plain(await correct.innerText()), plain(answers[i]), `question ${i + 1} correct answer`);
     await correct.press('Space');
     await card.getByRole('button', {name: 'Check', exact: true}).press('Enter');
     await card.locator('.ks3-feedback').filter({hasText: /\S/}).waitFor();

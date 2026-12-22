@@ -17,7 +17,7 @@ export const gcseLearnTextC9 = {
  "c9-early": {
   idea: "The early atmosphere was mostly carbon dioxide. Plants and algae, the oceans and the formation of rocks and fossil fuels slowly lowered the carbon dioxide and raised the oxygen.",
   parts: [
-   ["The early atmosphere", "The Earth is about 4.6 billion years old, so the evidence for the early atmosphere is limited. One theory says that in the first billion years there was a lot of volcanic activity. The volcanoes released gases that formed the early atmosphere, and water vapour that condensed to form the oceans."],
+   ["The early atmosphere", "The Earth is about 4.6 billion years old, so the evidence for the early atmosphere is limited. One theory says that in the first billion years there was a lot of volcanic activity. The volcanoes released gases that formed the early atmosphere, and water vapour that condensed to form the oceans. The photo below shows a volcano erupting today."],
    ["What the early air may have contained", "The early atmosphere may have been like the atmospheres of Mars and Venus today. These are mostly carbon dioxide, with little or no oxygen. Volcanoes also released nitrogen, which gradually built up. There may have been small amounts of methane and ammonia."],
    ["How carbon dioxide decreased", "When the oceans formed, carbon dioxide dissolved in the water. Carbonates were precipitated and formed sediments, so the amount of carbon dioxide in the air went down. Algae and plants also took in carbon dioxide for photosynthesis. Carbon dioxide was also locked away in sedimentary rocks such as limestone, and in fossil fuels such as coal, crude oil and natural gas."],
    ["How oxygen increased", "Algae first made oxygen by photosynthesis about 2.7 billion years ago. Over the next billion years plants evolved and the percentage of oxygen slowly rose. This allowed animals to evolve. Photosynthesis is: carbon dioxide + water → glucose + oxygen."],
@@ -34,9 +34,9 @@ export const gcseLearnTextC9 = {
   idea: "Greenhouse gases keep the Earth warm enough for life. Human activities are increasing them, which many scientists think is causing the Earth to warm and the climate to change.",
   parts: [
    ["The greenhouse effect", "Water vapour, carbon dioxide and methane are greenhouse gases. Radiation from the Sun passes through the atmosphere and warms the Earth's surface. The Earth then gives out longer wavelength infrared radiation. Greenhouse gases absorb some of this and send it back out in all directions, so the Earth stays warm enough for life."],
-   ["Human activities", "Some human activities increase the greenhouse gases. Burning fossil fuels and deforestation increase carbon dioxide. Farming cattle and rice, and landfill waste, increase methane."],
+   ["Human activities", "Some human activities increase the greenhouse gases. Burning fossil fuels and deforestation increase carbon dioxide. Farming cattle and rice, and landfill waste, increase methane. The photo below shows rice fields."],
    ["Global climate change", "Many scientists believe that more greenhouse gases will make the Earth's surface warmer. This is a cause of climate change. Possible effects include rising sea levels, more flooding, more extreme weather, changes to where food can be grown, and changes to the habitats of animals and plants."],
-   ["Judging the evidence", "Climate is very complex, so it is hard to model. Models are simplified, so some opinions in the media may use only part of the evidence and may be biased. Peer review, where other scientists check the work, helps to make results reliable."]
+   ["Judging the evidence", "Climate is very complex, so it is hard to model. Models are simplified, so some opinions in the media may use only part of the evidence and may be biased. Peer review, where other scientists check the work, helps to check that the results and conclusions are valid."]
   ],
   watch: "Greenhouse gases do not trap the Sun's light. They absorb the long wavelength infrared radiation that the Earth gives out.",
   take: [
@@ -49,7 +49,7 @@ export const gcseLearnTextC9 = {
   idea: "A carbon footprint is the total amount of carbon dioxide and other greenhouse gases given out over the whole life of a product, service or event. It can be reduced by cutting emissions of carbon dioxide and methane.",
   parts: [
    ["What a carbon footprint is", "The carbon footprint counts the greenhouse gases given out at every stage of a product's life cycle. For example, making, transporting and using a product all add to its footprint."],
-   ["Reducing the footprint", "To reduce the carbon footprint we can use less fossil fuel and more renewable energy. We can also improve energy efficiency, use less transport, and cut down on waste. Reducing methane means reducing the amount of waste sent to landfill and the number of cattle farmed for food."],
+   ["Reducing the footprint", "To reduce the carbon footprint we can use less fossil fuel and more renewable energy. We can also improve energy efficiency, use less transport, and cut down on waste. Reducing methane means reducing the amount of waste sent to landfill and the number of cattle farmed for food. The photo below shows household recycling."],
    ["Why actions are limited", "Actions may be limited because they cost money or the technology may not be ready. Some people do not agree or do not want to change how they live. Countries also have different needs and priorities. Some actions also need countries to work together."]
   ],
   watch: "The carbon footprint is not just carbon dioxide. It includes other greenhouse gases such as methane.",
@@ -65,7 +65,7 @@ export const gcseLearnTextC9 = {
    ["What fuels contain", "Most fuels contain carbon, hydrogen or both. Some, such as coal, also contain sulfur. When a fuel burns with plenty of oxygen, the products are carbon dioxide and water vapour."],
    ["Carbon monoxide and soot", "If there is not enough oxygen, the burning is incomplete. This makes carbon monoxide, and tiny solid carbon particles called soot. Unburned hydrocarbons may also be released. Carbon monoxide is a toxic gas. It is colourless and odourless, so it is hard to detect."],
    ["Sulfur dioxide and oxides of nitrogen", "Sulfur in a fuel burns to make sulfur dioxide. At the high temperatures inside engines, nitrogen and oxygen from the air react to make oxides of nitrogen. Both gases cause breathing problems and cause acid rain."],
-   ["Particulates", "Solid particles in the air are called particulates. They cause health problems for humans, and they cause global dimming, which means less sunlight reaches the Earth's surface."]
+   ["Particulates", "Solid particles in the air are called particulates. They cause health problems for humans, and they cause global dimming, which means less sunlight reaches the Earth's surface. The photo below shows haze that contains particulates."]
   ],
   watch: "Carbon monoxide is made by incomplete combustion, when there is not enough oxygen. Do not say it is made by complete combustion.",
   take: [
@@ -78,7 +78,7 @@ export const gcseLearnTextC9 = {
   idea: "Humans use the Earth's resources for warmth, shelter, food and transport. Finite resources will run out, but renewable resources can be replaced as quickly as we use them.",
   parts: [
    ["Natural and made products", "Natural resources provide food, timber, clothing and fuels. Agriculture adds to these. Some natural products are replaced by synthetic ones. For example, synthetic fibres can replace cotton and wool, and plastics can replace wood."],
-   ["Finite and renewable", "A finite resource, such as crude oil or a metal ore, will run out because it takes millions of years to form. A renewable resource, such as wood from a managed forest, can be replaced as fast as it is used."],
+   ["Finite and renewable", "A finite resource, such as crude oil or a metal ore, will run out because it takes millions of years to form. A renewable resource, such as wood from a managed forest, can be replaced as fast as it is used. The photo below shows the source of another renewable resource, wool."],
    ["Sustainable development", "Sustainable development meets the needs of people today without stopping future generations from meeting their own needs. Chemists help by improving farming and industrial processes and by making new products."]
   ],
   watch: "Renewable does not mean it can never run out. A resource is only renewable if it is replaced as fast as it is used.",
@@ -92,7 +92,7 @@ export const gcseLearnTextC9 = {
   idea: "Potable water is water that is safe to drink. It is not pure water, because it still contains some dissolved substances.",
   parts: [
    ["Potable and pure", "Potable water has low levels of dissolved salts and microbes. It is not chemically pure, because it contains dissolved substances. Pure water contains only water molecules."],
-   ["Making potable water in the UK", "In the UK, rain fills lakes, rivers and underground sources with fresh water. To make it potable, we choose a suitable source of fresh water. Then we pass it through filter beds to remove solid particles. Then we sterilise it to kill microbes, using chlorine, ozone or ultraviolet light."],
+   ["Making potable water in the UK", "In the UK, rain fills lakes, rivers and underground sources with fresh water. To make it potable, we choose a suitable source of fresh water. Then we pass it through filter beds to remove solid particles. The photo below shows filter beds. Then we sterilise it to kill microbes, using chlorine, ozone or ultraviolet light."],
    ["When fresh water is limited", "If there is not enough fresh water, salty water or sea water can be used. Desalination removes the salt. It can be done by distillation, or by reverse osmosis, which uses membranes. Both need large amounts of energy, so they are expensive."],
    ["Testing water", "In the required practical, you test water samples for pH and dissolved solids, and purify water by distillation."]
   ],
@@ -120,7 +120,7 @@ export const gcseLearnTextC9 = {
  "c10-metals": {
   idea: "This is Higher tier content. Copper ores are running low, so new methods such as phytomining and bioleaching are used to get copper from low-grade ores.",
   parts: [
-   ["The problem", "This is Higher tier content. The Earth's resources of metal ores are limited. Copper ores are becoming scarce. Traditional mining digs up and moves huge amounts of rock, which harms the environment."],
+   ["The problem", "This is Higher tier content. The Earth's resources of metal ores are limited. Copper ores are becoming scarce. Traditional mining digs up and moves huge amounts of rock, which harms the environment. The photo below shows a traditional copper mine."],
    ["Phytomining", "Plants grow on soil that contains copper compounds. The plants absorb the copper compounds. The plants are harvested and burned, and the ash contains the metal compounds."],
    ["Bioleaching", "Bacteria feed on low-grade ore and make a leachate, a solution that contains copper compounds."],
    ["Getting the copper", "The copper can be obtained from the solutions by displacement using scrap iron, or by electrolysis. Iron is more reactive than copper, so iron displaces copper from the solution."],
@@ -136,7 +136,7 @@ export const gcseLearnTextC9 = {
  "c10-lca": {
   idea: "A life cycle assessment (LCA) looks at the environmental impact of a product at every stage of its life.",
   parts: [
-   ["The four stages", "An LCA looks at extracting and processing raw materials, manufacturing and packaging, use during the product's lifetime, and disposal at the end of its life. Transport and distribution at each stage are included."],
+   ["The four stages", "An LCA looks at extracting and processing raw materials, manufacturing and packaging (the photo shows a cardboard box used as packaging), use during the product's lifetime, and disposal at the end of its life. Transport and distribution at each stage are included."],
    ["What can be measured", "The use of water, resources and energy, and the amount of some wastes, can be measured fairly easily. Giving numbers to the effects of pollution is harder, because it needs value judgements. This means an LCA is not purely objective."],
    ["Misuse", "A selective or shortened LCA can be used to reach a conclusion that was decided in advance, for example in an advertisement."],
    ["Comparing bags", "You may compare shopping bags made from plastic and from paper. Compare each stage, such as the energy and water used to make them, how many times they can be reused, and how they are disposed of."]
@@ -152,8 +152,8 @@ export const gcseLearnTextC9 = {
   idea: "Reducing, reusing and recycling materials saves limited resources and energy, and reduces waste and damage to the environment.",
   parts: [
    ["Why reduce use", "Metals, glass, building materials, clay ceramics and most plastics are made from limited raw materials. Much of the energy used to make them comes from limited resources. Quarrying and mining also damage the environment."],
-   ["Reuse and recycle", "Some products can be reused. Glass bottles can be washed and reused. Glass bottles can also be crushed and melted to make different glass products. Metals can be melted and made into new products."],
-   ["Benefits and limits", "Recycling saves raw materials and energy and reduces waste. However, it takes energy to collect, sort and transport the materials. Some materials are hard to separate."]
+   ["Reuse and recycle", "Some products can be reused. Glass bottles can be washed and reused. The photo shows a shelf with a notice that asks people to reduce their impact, reuse a bread bag for their lunch, and recycle it with soft plastics when it can no longer be reused. Paper can be collected in a bin like the one in the video and recycled. Glass bottles can also be crushed and melted to make different glass products. Metals can be melted and made into new products."],
+   ["Benefits and limits", "Recycling saves raw materials and energy and reduces waste. However, it takes energy to collect, sort and transport the materials. The photo shows boxes and bags of recycling left at the kerb for collection. Some materials are hard to separate."]
   ],
   watch: "Reuse and recycle are different. Reusing keeps the same product. Recycling processes the material into something new.",
   take: [

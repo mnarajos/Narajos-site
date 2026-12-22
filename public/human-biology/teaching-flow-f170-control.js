@@ -264,7 +264,7 @@
          ["About 56 s longer.", "That subtracts the speeds. Time is distance divided by speed."],
          ["About 0.225 s longer.", "That is the time in the demyelinated axon, not the extra time."],
          ["About 0.21 s longer.", ""]],
-        "Time is distance divided by speed: 0.9 ÷ 60 = 0.015 s and 0.9 ÷ 4 = 0.225 s. The difference is 0.225 − 0.015 = 0.21 s.",
+        "Time is distance divided by speed: ⟦0.9|60⟧ = 0.015 s and ⟦0.9|4⟧ = 0.225 s. The difference is 0.225 − 0.015 = 0.21 s.",
         ["Work out each time, then subtract."], "Go back to the paragraph on myelin and conduction speed.")
     ];
 

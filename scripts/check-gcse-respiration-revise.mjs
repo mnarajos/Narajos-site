@@ -96,7 +96,7 @@ try {
   assert(await task.getByRole('radio', {name: 'Oxygen', exact: true}).isChecked());
   await task.getByRole('button', {name: 'Try again', exact: true}).press('Enter');
   assert(await task.getByRole('radio', {name: 'Oxygen', exact: true}).isChecked());
-  await page.goto(url + '&task=5');
+  await page.goto(url + '&task=6');
   await task.getByRole('heading', {name: /During a fast run/}).waitFor();
   await task.getByRole('radio', {name: 'To deliver more oxygen to working muscles'}).check();
   await task.getByRole('button', {name: 'Check', exact: true}).press('Enter');
@@ -131,7 +131,7 @@ try {
 
   // Completing Revise must not report the distinct Learn checks as complete.
   const completion = await browser.newPage();
-  const answers = ['Oxygen', 'Lactic acid', 'Carbon dioxide', 'Glucose is only partly broken down.', 'To deliver more oxygen to working muscles'];
+  const answers = ['Oxygen', 'Lactic acid', 'Ethanol and carbon dioxide', 'Carbon dioxide', 'Glucose is only partly broken down.', 'To deliver more oxygen to working muscles'];
   for (let index = 0; index < answers.length; index++) {
     await completion.goto(url + '&task=' + (index + 1));
     const card = completion.locator('.school-check');
@@ -242,7 +242,7 @@ try {
     await capture.close();
   }
   const glossary = await browser.newPage({viewport: {width: 390, height: 844}});
-  for (const n of [3, 4]) {
+  for (const n of [3, 4, 5]) {
     await glossary.goto(url + '&task=' + n);
     const card = glossary.locator('.school-check');
     await card.getByRole('button', {name: 'Hint', exact: true}).press('Enter');

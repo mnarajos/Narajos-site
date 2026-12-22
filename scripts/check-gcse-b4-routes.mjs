@@ -29,7 +29,7 @@ const excluded=[
  ['rate',14,'two','Required practical: the bubbles come out too fast to count. Which improvement is best?','F']
 ];
 const photoTasks=['Which gas does photosynthesis produce?','What does the rate do from medium to high light?','Which result would support carbon dioxide being limiting?','Pondweed under a bright lamp produces oxygen faster after it is warmed slightly. Light and carbon dioxide stay the same. Which factor could have been limiting before warming?','Increasing light leaves a positive oxygen production rate unchanged. What should you test next?'];
-const respTasks=['Which substance is used in aerobic respiration and is not needed for anaerobic respiration?','Which anaerobic product is formed by muscles?','Yeast makes bubbles in bread dough without an oxygen supply. What gas is in the bubbles?','Why is less energy transferred per glucose molecule in anaerobic respiration?','During a fast run, why do breathing rate and heart rate increase?'];
+const respTasks=['Which substance is used in aerobic respiration and is not needed for anaerobic respiration?','Which anaerobic product is formed by muscles?','Which products does yeast make when it respires anaerobically?','Yeast makes bubbles in bread dough without an oxygen supply. What gas is in the bubbles?','Why is less energy transferred per glucose molecule in anaerobic respiration?','During a fast run, why do breathing rate and heart rate increase?'];
 const photo='/science-catch-up/lesson/?topic=photosynthesis-limits&year=10';
 const respiration='/science-catch-up/lesson/?topic=respiration-exercise&year=10';
 const {server,base}=await servePublic();let browser;
@@ -58,8 +58,8 @@ try{
  assert(await page.getByRole('heading',{name:'Site in development'}).isVisible());
  await page.getByRole('link',{name:'Back to Revise'}).press('Enter');await page.locator('.school-check').waitFor();
  // Direct pilot completion remains a path back to B4, not a nested or lost task.
- for(const [path,answer] of [[photo,'Change one other potential limiting factor.'],[respiration,'To deliver more oxygen to working muscles']]){
-  await page.goto(base+path+'&task=5');const task=page.locator('.school-check');await task.getByRole('radio',{name:answer,exact:true}).check();await task.getByRole('button',{name:'Check',exact:true}).press('Enter');
+ for(const [path,answer,n] of [[photo,'Change one other potential limiting factor.',5],[respiration,'To deliver more oxygen to working muscles',6]]){
+  await page.goto(base+path+'&task='+n);const task=page.locator('.school-check');await task.getByRole('radio',{name:answer,exact:true}).check();await task.getByRole('button',{name:'Check',exact:true}).press('Enter');
   await task.getByRole('button',{name:'Return to B4 revision',exact:true}).press('Enter');await page.waitForURL('**/gcse/#topic-b4');
  }
  const respiratory=[
