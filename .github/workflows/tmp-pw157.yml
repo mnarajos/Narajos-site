@@ -15,15 +15,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
-      - name: Repeat the old fake-clock return check on Playwright 1.57.0
+      - name: Repeat the Human Biology challenge support check on Playwright 1.57.0
         shell: bash
         run: |
           fails=0
-          for rep in 1 2 3; do
-            if node scripts/_tmp-old-return.mjs > out.log 2>&1; then echo "EVIDENCE pass"; else fails=$((fails+1)); echo "EVIDENCE FAIL"; grep -E "Error|Timeout" out.log | cut -c1-400 | head -4; fi
+          for rep in 1 2 3 4 5; do
+            if node scripts/_tmp-hcs.mjs > out.log 2>&1; then echo "EVIDENCE pass"; else fails=$((fails+1)); echo "EVIDENCE FAIL"; grep -E "Error|Timeout" out.log | cut -c1-400 | head -4; fi
           done
           exit $fails
