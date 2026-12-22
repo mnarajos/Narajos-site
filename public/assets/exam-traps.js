@@ -20,7 +20,7 @@
   }
   function body(k) {
     var s = saved(k), q = data[k][s.at], r = s.q[s.at], n = data[k].length;
-    var h = '<div class="et-head"><h2 id="et-h">Exam traps</h2><p class="et-count">Question ' + (s.at + 1) + " of " + n + "</p></div>";
+    var h = '<div class="et-head"><h2 id="et-h">Exam traps</h2>' + (human ? "" : '<p class="et-count">Question ' + (s.at + 1) + " of " + n + "</p>") + "</div>"; /* Human Biology lessons show no question counters. */
     if (s.at === 0) h += '<p class="et-intro">' + (n > 1 ? "Each one" : "This question") + ' is based on an error that ' + (human ? "OCR" : "AQA") + ' examiners have reported. Decide what gains the marks.</p>';
     h += '<p class="et-exam" id="et-q" tabindex="-1"><strong>Exam-style question:</strong> ' + esc(q.exam) + ' <span class="et-marks">(' + q.marks + (q.marks === 1 ? " mark)" : " marks)") + "</span></p>";
     if (q.table) h += '<div class="et-table"><table><thead><tr>' + q.table.head.map(function (c) { return '<th scope="col">' + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +

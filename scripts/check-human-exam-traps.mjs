@@ -30,7 +30,8 @@ try {
     assert(await box.evaluate(el => el.nextElementSibling?.classList.contains('hb-next-steps')), `${key}: just before Next steps`);
     assert.match(await box.locator('.et-intro').innerText(), /OCR examiners/);
     for (const [n, q] of traps.entries()) {
-      assert.equal(await box.locator('.et-count').innerText(), `Question ${n + 1} of ${traps.length}`);
+      assert.equal(await page.getByText(/Question \d+ of \d+/).count(), 0, `${key}: Human Biology lessons show no question counter`);
+      assert((await box.locator('.et-exam').innerText()).includes(q.exam.split('÷')[0].slice(0, 40)), `${key} ${n}: shows this question`);
       const wrong = (q.a + 1) % 4;
       await box.locator(`input[value="${wrong}"]`).check();
       await box.getByRole('button', { name: 'Check', exact: true }).click();
