@@ -14,9 +14,15 @@ on:
   workflow_dispatch:
 
 # A newer push to a pull request cancels that pull request's older run of this workflow.
-# Runs on main are grouped by commit, so they are never cancelled.
+# Runs on main take turns (22 December 2026): all pushes to main share one group, so one run
+# is in progress at a time, and a run still waiting its turn is cancelled when a newer merge
+# arrives. A run on main that has started is never cancelled. Every run on main is the full
+# suite on its commit (scripts/browser-change-scope.mjs), and that commit contains every
+# earlier merge, so a replaced run loses no coverage: the newer run tests the same changes.
+# Before this, every merge had its own run: 61 runs on main on 22 December 2026, a quarter of
+# the day's machine time. Do not add `queue: max` here; it would bring that back.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref) || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:

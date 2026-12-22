@@ -156,6 +156,10 @@ The owner does not check every item. Each session makes review quick:
 - Run applicable repository checks and inspect relevant rendered states. Diagnose
   failures before rerunning. Review the final head and overlap with main; release
   only under existing authorisation and applicable protections, then verify production.
+- Browser runs on main take turns (owner decision, 22 December 2026; README, "Runs of
+  the browser workflow on `main` take turns"). A browser run on main shown as
+  cancelled, with no job started, was replaced by a newer merge's run and needs no
+  action. Judge main by its latest finished browser run, not by your own commit's.
 - Guidance from the browser-checks work (22 December 2026; evidence in the pull
   requests named). When a browser check fails for a reason outside your change,
   update the branch from main and let the checks run afresh. Re-running the failed
