@@ -5,7 +5,7 @@
       "id": "SCI-0001",
       "term": "abiotic factor",
       "sense": "General",
-      "definition": "A non-living environmental factor, such as light, temperature or moisture.",
+      "definition": "A non-living factor that affects organisms, such as light, temperature, or water.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -1545,7 +1545,7 @@
       "id": "SCI-0097",
       "term": "biotic factor",
       "sense": "General",
-      "definition": "A living component or biological interaction affecting organisms, such as predators or competition.",
+      "definition": "A living factor that can affect the population of an organism, such as food, predators, competitors, and disease.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -1891,7 +1891,7 @@
       "id": "SCI-0118",
       "term": "carbon cycle",
       "sense": "General",
-      "definition": "Movement of carbon among living organisms, air, water and Earth materials.",
+      "definition": "The way carbon atoms move between living things, the atmosphere, and the rest of the environment.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -2851,7 +2851,7 @@
       "id": "SCI-0176",
       "term": "communicable disease",
       "sense": "General",
-      "definition": "A disease that can spread from one organism to another.",
+      "definition": "A disease that can spread from one organism to another by infection.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -7662,7 +7662,7 @@
       "id": "SCI-0467",
       "term": "interdependence",
       "sense": "General",
-      "definition": "A relationship in which organisms depend on one another for resources or survival.",
+      "definition": "The idea that all organisms rely on other living things for food, shelter, or other needs.",
       "subject": "Biology",
       "courses": [
         "gcse"
