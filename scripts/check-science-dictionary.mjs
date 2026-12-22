@@ -171,5 +171,35 @@ try {
   await wordPanel.getByText('Flashcard could not be saved on this device.').waitFor();
   assert.equal(await wordPanel.getByRole('button',{name:'Add to flashcards',exact:true}).count(),1);
   await wordFailure.close();
-  console.log('Science dictionary checks passed: search, senses, persistence, shared review, retry, layouts, accessibility and storage failure.');
+  // A course gets its own entry for a term: a saved card follows the term to the new entry and keeps its history.
+  {
+    const diffusion = data.entries.find(e => e.id === 'SCI-0253'), osmosis = data.entries.find(e => e.id === 'SCI-0622'), enzyme = data.entries.find(e => e.id === 'SCI-0323');
+    for (const e of [diffusion, osmosis, enzyme]) assert(e.courses.includes('gcse'));
+    const strip = e => ({...e, courses: e.courses.filter(c => c !== 'gcse')});
+    const split = {version: 1, entries: data.entries.map(e => [diffusion, osmosis, enzyme].includes(e) ? strip(e) : e).concat([
+      {...diffusion, id: 'SCI-T001', courses: ['gcse'], definition: 'New GCSE wording for diffusion.'},
+      {...osmosis, id: 'SCI-T002', courses: ['gcse']},
+      {...enzyme, id: 'SCI-T003', courses: ['gcse']}, {...enzyme, id: 'SCI-T004', courses: ['gcse'], sense: 'a second meaning'}])};
+    const moved = await browser.newContext({viewport: {width: 390, height: 844}}), tab = await moved.newPage();
+    const errors = []; tab.on('pageerror', error => errors.push(error.message));
+    await tab.route('**/dictionary/data.json', route => route.fulfill({contentType: 'application/json', body: JSON.stringify(split)}));
+    await tab.addInitScript(() => { if (!localStorage.getItem('narajos-dictionary-cards-v1')) localStorage.setItem('narajos-dictionary-cards-v1', JSON.stringify({version: 1, cards: [
+      {id: 'SCI-0253', course: 'gcse', review: {seen: 3, stage: 2, due: 1}},
+      {id: 'SCI-0622', course: 'gcse', review: {seen: 5, stage: 3, due: 1}}, {id: 'SCI-T002', course: 'gcse', review: {seen: 1, stage: 1, due: 1}},
+      {id: 'SCI-0323', course: 'gcse', review: {seen: 2, stage: 1, due: 1}},
+      {id: 'SCI-0253', course: 'ks3', review: {seen: 7, stage: 3, due: 1}}]})); });
+    await tab.goto(base + '/dictionary/?course=gcse#saved');
+    await tab.getByRole('heading', {name: 'Saved cards'}).waitFor();
+    const after = await tab.evaluate(() => JSON.parse(localStorage.getItem('narajos-dictionary-cards-v1')).cards);
+    assert.deepEqual(after.find(c => c.id === 'SCI-T001' && c.course === 'gcse').review, {seen: 3, stage: 2, due: 1}, 'the card moves to the new entry with its history');
+    assert(!after.some(c => c.id === 'SCI-0253' && c.course === 'gcse'));
+    assert.equal(after.filter(c => c.course === 'gcse' && ['SCI-0622', 'SCI-T002'].includes(c.id)).length, 1, 'already saved under the new entry: one card is kept');
+    assert.equal(after.find(c => c.id === 'SCI-T002').review.seen, 5, 'the history with more reviews is kept');
+    assert(after.some(c => c.id === 'SCI-0323' && c.course === 'gcse'), 'two possible new entries: the card is left alone');
+    assert.equal(after.find(c => c.id === 'SCI-0253' && c.course === 'ks3').review.seen, 7, 'other courses are untouched');
+    assert.equal(await tab.getByRole('heading', {name: 'Unavailable flashcard'}).count(), 1, 'only the unclear one shows as unavailable');
+    assert.deepEqual(errors, []);
+    await moved.close();
+  }
+  console.log('Science dictionary checks passed: search, senses, persistence, shared review, retry, layouts, accessibility, storage failure and saved cards following a term to its new entry.');
 } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
