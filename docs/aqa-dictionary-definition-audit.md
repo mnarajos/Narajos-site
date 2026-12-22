@@ -73,8 +73,9 @@ cited question are represented. It is not owner approval or independent review.
 
 Three drug-testing answers in the specimen mark scheme are a matching diagram.
 The question and scheme were inspected as rendered PDF pages because text
-extraction omits their labels and connecting lines. All changes and source
-classifications remain subject to the independent review and owner batch check.
+extraction omits their labels and connecting lines. Claude's initial independent
+review is recorded in issue #1244; further review of the three contextual entries
+and the owner's batch check remain outstanding.
 
 ## Course-specific gene and existing saved cards
 
@@ -152,8 +153,8 @@ three remaining entries, `SCI-1131` autosomal linkage, `SCI-1148` genetic
 diversity and `SCI-1149` reaction time, are also presented because their
 source and course wording need review. The owner selected the specimen wording
 for `SCI-1150` dose on 22 December 2026. Definitions and course flags are in the workbook and generated dictionary.
-The owner's verdicts and independent review remain outstanding. Selection does
-not approve any item. The sample is reproducible on this branch before wording
+The owner's verdicts and follow-up on the three contextual entries remain
+outstanding. Selection does not approve any item. The sample is reproducible on this branch before wording
 changes; a changed entry requires its review to be recorded against the new text.
 
 | Course | IDs |
