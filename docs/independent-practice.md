@@ -1,6 +1,6 @@
 # Independent Practice model
 
-Status: live on four A-level pages (antimicrobial evidence, co-transport, ventilation and lung disease, recombinant DNA and PCR), December 2026. The research behind the model, the sort of the existing pages and the approved pilot wording are kept in the teacher's project documents.
+Status: live on six A-level pages (antimicrobial evidence, co-transport, ventilation and lung disease, recombinant DNA and PCR, control of gene expression, xylem and phloem), December 2026. The research behind the model, the sort of the existing pages and the approved pilot wording are kept in the teacher's project documents.
 
 ## What Independent Practice is
 
