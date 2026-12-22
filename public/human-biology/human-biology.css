@@ -652,3 +652,5 @@ body.course-human-biology{--card:var(--paper,#fff)}
 .btn.primary{background:var(--hb-primary-bg,var(--brand));color:var(--hb-primary-ink,#fff);border-color:var(--hb-primary-bg,var(--brand))}
 .btn:hover{filter:brightness(.97);text-decoration:none}
 .kr-review-card [hidden],.kr-entry [hidden],.kr-actions [hidden]{display:none!important}
+.hb-home-flash{margin:-10px 0 32px}
+.hb-home-flash .btn{display:flex;justify-content:center;width:100%;box-sizing:border-box;min-height:48px;align-items:center}

@@ -118,7 +118,9 @@ function unitLinks(units){
  return '<div class="hb-unit-list" id="hb-units" tabindex="-1"><section aria-labelledby="hb-exams-heading"><h2 id="hb-exams-heading">Externally assessed units</h2><div class="k-home-units">'+
   exams.map((unit,i)=>'<a class="k-home-unit '+(i?"blue":"teal")+'" href="#challenge/'+unit.id+'"><span class="k-unit-symbol">'+
    kIcon(i?"flask":"brain")+'</span><span class="k-unit-copy"><small>'+unit.id.toUpperCase()+'</small><strong>'+esc(unit.title)+
-   '</strong></span><span class="k-unit-chev" aria-hidden="true">›</span></a>').join("")+'</div></section>'+
+   '</strong></span><span class="k-unit-chev" aria-hidden="true">›</span></a>').join("")+'</div>'+
+  // Flashcards were only reachable from inside a unit; one tap from the course home, as in A-level and GCSE.
+  '<p class="hb-home-flash"><a class="btn" href="#flashcards">Flashcards</a></p></section>'+
   (nea.length?'<section aria-labelledby="hb-nea-heading"><h2 id="hb-nea-heading">NEA units <span class="hb-heading-note">Knowledge support</span></h2>'+
    '<p class="hb-section-note">Study the biology behind your NEA units. For assessed coursework, follow your school or college’s guidance.</p>'+
    '<ul class="hb-link-list hb-nea-list">'+nea.map(unit=>'<li><a href="#challenge/'+unit.id+'"><span class="hb-unit-code">'+
