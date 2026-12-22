@@ -63,8 +63,8 @@ cited question are represented. It is not owner approval or independent review.
 
 | Course and status | Entries and evidence |
 | --- | --- |
-| AQA AS Biology 7401 — sure | `SCI-1037` exon, `SCI-1123` tumour, `SCI-1124` mutagenic agent, `SCI-1125` locus, `SCI-1126` universal code, `SCI-1127` non-overlapping code, `SCI-1128` degenerate code. Paper and question links are in the table below. The mutagenic-agent scheme has a June 2021 cover and matches AQA’s November-labelled file. |
-| AQA A-level Biology 7402 — sure | `SCI-1129` proteome, `SCI-1130` DNA probe, `SCI-1132` all-or-nothing principle, `SCI-1141` homologous chromosomes, `SCI-1144` gene pool, `SCI-1145` non-coding DNA and `SCI-1038` gene mutation. Genetic diversity and gene mutation now include the relevant credited points. The population row is restored to main while saved-card migration is coordinated. Gene mutation and non-coding DNA use a June 2020 cover that matches AQA’s November-labelled file. |
+| AQA AS Biology 7401 — sure | `SCI-1153` gene, `SCI-1037` exon, `SCI-1123` tumour, `SCI-1124` mutagenic agent, `SCI-1125` locus, `SCI-1126` universal code, `SCI-1127` non-overlapping code, `SCI-1128` degenerate code. Paper and question links are in the table below. The mutagenic-agent scheme has a June 2021 cover and matches AQA’s November-labelled file. |
+| AQA A-level Biology 7402 — sure | `SCI-1129` proteome, `SCI-1130` DNA probe, `SCI-1132` all-or-nothing principle, `SCI-1141` homologous chromosomes, `SCI-1144` gene pool, `SCI-1145` non-coding DNA and `SCI-1038` gene mutation. Genetic diversity and gene mutation now include the relevant credited points. The population row is restored to main pending review of a possible course-specific split. Gene mutation and non-coding DNA use a June 2020 cover that matches AQA’s November-labelled file. |
 | AQA GCSE Trilogy 8464 — sure | `SCI-0521` malignant tumour, `SCI-1133` double circulation, `SCI-1134` dilute aqueous solution, `SCI-1138` inelastic deformation, `SCI-1146` aqueous, `SCI-1147` vaporisation, `SCI-1151` efficacy and `SCI-1152` toxicity. The vaporisation scheme has a June 2020 cover and matches AQA’s November-labelled file.  |
 | AQA A-level Biology 7402 — requires review | `SCI-1131` autosomal linkage and `SCI-1148` genetic diversity. The linkage question asks pupils to explain the results of a genetic cross, and does not directly ask for a definition. The genetic-diversity question asks for the meaning in a specific investigation; its general wording needs further confirmation. |
 | AQA GCSE Trilogy 8464 — requires review | `SCI-1149` reaction time. The question is a context-specific example, not an explicitly stated general definition. |
@@ -76,20 +76,25 @@ The question and scheme were inspected as rendered PDF pages because text
 extraction omits their labels and connecting lines. All changes and source
 classifications remain subject to the independent review and owner batch check.
 
-## Shared-entry split and saved-card migration
+## Course-specific gene and existing saved cards
 
-The owner chose an AQA AS/A-level-only gene entry while retaining the existing
-wording for other courses. The existing `SCI-0388` gene and `SCI-0688`
-population rows have been restored to main on this branch. A-level splits are
-pending an engine migration that keeps already-saved cards and review history.
-Applying the same split to population is Claude's interpretation of the owner's
-gene decision, rather than an explicit population-specific decision. No new ID
-has been assigned yet. `SCI-1037` exon now uses the owner's chosen AQA wording;
-the mature-RNA and untranslated-region qualification is in the note.
+The owner selected a separate AQA AS/A-level gene definition. The original
+`SCI-0388` wording remains for KS3, GCSE and Human Biology. The A-level-only
+entry is `SCI-1153`, sourced to 7401/2 June 2022 Q01.1. The owner told Claude
+on 22 December 2026 that changes to existing students' flashcards are acceptable.
+There is no migration: an existing A-level card for `SCI-0388` becomes
+unavailable for review, and the pupil can remove it and save `SCI-1153`.
+Its previous review history is not transferred.
+
+`SCI-0688` population remains at its existing main-branch wording and flags.
+Claude suggested a similar split, but the owner decision explicitly addressed
+gene. It is held for further review. The exon entry `SCI-1037` uses the owner's
+chosen AQA wording; the mature-RNA and untranslated-region qualification is in
+the note.
 
 ## Evidence hierarchy classification
 
-The original 28 current-course entries were reviewed; two shared rows are restored pending migration, leaving 26 proposed changed entries. The remainder were reviewed against their cited definition
+The original 28 current-course entries were reviewed. Gene has been split into a new A-level-only entry and its existing shared row, while population remains unchanged pending review. The remaining changed entries were reviewed against their cited definition
 questions and mark schemes (evidence level 1), except `SCI-1131` autosomal linkage, which comes from an application question,
 and `SCI-1148` genetic diversity and `SCI-1149` reaction time, which come from
 context-specific questions. Their general wording needs further source review
@@ -130,7 +135,7 @@ have other course flags that this AQA-specific check does not validate.
 
 ## Owner sample for the current-course batch
 
-The 10 IDs below were selected from the 23 entries marked sure using Python
+The 10 IDs below were selected from the 24 eligible changed entries excluding the shared-row flag change and three entries requiring review using Python
 `random.sample`, seed `1244856`, in the order of the generated dictionary. The
 three remaining entries, `SCI-1131` autosomal linkage, `SCI-1148` genetic
 diversity and `SCI-1149` reaction time, are also presented because their
@@ -142,8 +147,8 @@ changes; a changed entry requires its review to be recorded against the new text
 
 | Course | IDs |
 | --- | --- |
-| AQA GCSE Combined Science: Trilogy | `SCI-1152`, `SCI-1134`, `SCI-1133`, `SCI-1138`, `SCI-0521`, `SCI-1151` |
-| AQA AS and A-level Biology | `SCI-1141`, `SCI-1128`, `SCI-1144`, `SCI-1126` |
+| AQA GCSE Combined Science: Trilogy | `SCI-1152`, `SCI-1134`, `SCI-1133`, `SCI-1138`, `SCI-0521`, `SCI-1150` |
+| AQA AS and A-level Biology | `SCI-1141`, `SCI-1128`, `SCI-1153`, `SCI-1132` |
 | AQA A-level Biology — unsure | `SCI-1131`, `SCI-1148` |
 | AQA GCSE Combined Science: Trilogy — unsure | `SCI-1149` |
 
@@ -159,9 +164,9 @@ audit and are deferred, not part of the current-course review.
 
 | Term and ID | Paper, question | Dictionary decision |
 | --- | --- | --- |
-| gene `SCI-0388` | 74012 JUN22 Q01.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/fa69aeada9c43365b2b040673cf2c1028e860642.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/d3e81bab7e9d8c6c8990ae174e85221615a2815a.pdf)) | Shared row restored; A-level split and saved-card migration pending |
+| gene `SCI-1153` | 74012 JUN22 Q01.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/fa69aeada9c43365b2b040673cf2c1028e860642.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/d3e81bab7e9d8c6c8990ae174e85221615a2815a.pdf)) | A-level-only entry; existing shared row retains other-course wording |
 | exon `SCI-1037` | 74011 JUN25 Q04.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/b062403fd05ff5a7d6acef675db1255b93a8660e.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/111ff6b5f53d4c963a7b6d29756773cb42de48cb.pdf)) | Wording aligned |
-| population `SCI-0688` | 74023 JUN24 Q06.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/a93e8b6c8f5d37af7aad8b6c389611ab5b9879d0.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/997ee8c2f03cbd77a901d54863e5bad2ebdb944b.pdf)) | Shared row restored; A-level split and saved-card migration pending |
+| population `SCI-0688` | 74023 JUN24 Q06.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/a93e8b6c8f5d37af7aad8b6c389611ab5b9879d0.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/997ee8c2f03cbd77a901d54863e5bad2ebdb944b.pdf)) | Shared row restored; possible A-level split pending review |
 | homeostasis `SCI-0430` | 84612H JUN24 Q08.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/dfafe238a1ff1ec7e60abaa5bed6107cecc4e382.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/923aa377ee5618115b99b54d437b51c0ac99453b.pdf)) | Wording aligned |
 | malignant tumour `SCI-0521` | 8464B1H JUN24 Q06.2 ([paper](https://cdn.sanity.io/files/p28bar15/green/6096e5f6035fb604a7ed66fdcccf6a7e3ceec505.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/8fc71395d1f56c970f944e7d19868f60431eb24b.pdf)) | Wording aligned |
 | tissue `SCI-0917` | 84611F JUN23 Q06.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/822500b30d5cb586689ef6d3acb85deccb4a00da.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/2c75e27e9960556ada5402dc8588a939eb1db07c.pdf)) | Existing definition matches. GCSE assignment added. |
