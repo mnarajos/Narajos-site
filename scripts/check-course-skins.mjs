@@ -23,10 +23,15 @@ assert.equal(readFileSync("public/assets/course-skin-learn-generated.css", "utf8
   "public/assets/course-skin-learn-generated.css is out of date. Run: sh scripts/generate-course-skin-learn.sh");
 
 const COURSES = [
-  { name: "A-level app", start: ["/alevel/"], allow: /^\/alevel\/$/, depth: 3, every: 6, minimum: 300 },
-  { name: "GCSE app", start: ["/gcse/"], allow: /^\/gcse\/$/, depth: 4, every: 6, minimum: 300 },
-  { name: "KS3 and GCSE Learn pages", start: ["/ks3/", "/science-catch-up/", "/science-catch-up/?year=7", "/science-catch-up/?year=8", "/science-catch-up/?year=9", "/science-catch-up/?year=10", "/science-catch-up/?year=11"], allow: /^\/(?:ks3|science-catch-up)\//, depth: 1, every: 1, minimum: 80 }
+  { key: "alevel", name: "A-level app", start: ["/alevel/"], allow: /^\/alevel\/$/, depth: 3, every: 6, minimum: 300 },
+  { key: "gcse", name: "GCSE app", start: ["/gcse/"], allow: /^\/gcse\/$/, depth: 4, every: 6, minimum: 300 },
+  { key: "learn", name: "KS3 and GCSE Learn pages", start: ["/ks3/", "/science-catch-up/", "/science-catch-up/?year=7", "/science-catch-up/?year=8", "/science-catch-up/?year=9", "/science-catch-up/?year=10", "/science-catch-up/?year=11"], allow: /^\/(?:ks3|science-catch-up)\//, depth: 1, every: 1, minimum: 80 }
 ];
+/* SKIN_COURSE=alevel|gcse|learn checks one course, so the three can run side by side on CI.
+   With no value every course is checked, as before. */
+const ONLY = process.env.SKIN_COURSE || "";
+const SELECTED = ONLY ? COURSES.filter(course => course.key === ONLY) : COURSES;
+assert(SELECTED.length > 0, `Unknown SKIN_COURSE "${ONLY}". Use one of: ${COURSES.map(course => course.key).join(", ")}.`);
 const LIGHT_EVERY = 6;     // of the measured routes
 const INTERACT_EVERY = 8;  // of the measured routes
 const WORKERS = 2;
@@ -74,7 +79,7 @@ try {
   const issues = [];
   const summary = [];
 
-  for (const course of COURSES) {
+  for (const course of SELECTED) {
     const depth = new Map(course.start.map(route => [route, 0]));
     const queue = [...course.start];
     const pages = new Map();
