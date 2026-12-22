@@ -10,6 +10,27 @@ assert.equal(new Set(data.entries.map(e => e.id)).size, data.entries.length);
 // may be added but never lost. (The exact regenerated output is verified by check-science-dictionary-source.py.)
 assert(data.entries.length >= 1121, `The dictionary must not lose entries: ${data.entries.length}`);
 for (const e of data.entries) assert(e.term && e.definition && e.sense && e.courses.length);
+// Saved-card moves (MOVED in public/dictionary/app.js): every listed pair must be a real split of one term.
+// A pair whose new entry is not in the data yet is allowed (the page ignores it until the data changes), but once
+// the new entry exists it must be for that course, carry the same term, and the old entry must have lost the course.
+{
+  const app = readFileSync(new URL('../public/dictionary/app.js', import.meta.url), 'utf8');
+  const table = /const MOVED = \{([\s\S]*?)\n  \};/.exec(app);
+  assert(table, 'the MOVED table is missing from the dictionary page');
+  const pairs = [...table[1].matchAll(/'(SCI-\d{4})\|([a-z0-9-]+)':\s*'(SCI-\d{4})'/g)].map(m => ({from: m[1], course: m[2], to: m[3]}));
+  assert(pairs.length >= 2 && pairs.length === (table[1].match(/SCI-\d{4}\|/g) || []).length, 'every MOVED line must be readable');
+  const byId = new Map(data.entries.map(e => [e.id, e])), same = t => String(t).toLowerCase().replace(/\s+/g, ' ').trim();
+  assert.equal(new Set(pairs.map(p => p.from + '|' + p.course)).size, pairs.length, 'a card can only move to one entry');
+  for (const p of pairs) {
+    const from = byId.get(p.from), to = byId.get(p.to), name = p.from + '|' + p.course + ' -> ' + p.to;
+    assert(from, name + ': the old entry must stay in the dictionary (IDs are never removed)');
+    assert.notEqual(p.from, p.to, name);
+    if (!to) continue;
+    assert(to.courses.includes(p.course), name + ': the new entry must be for that course');
+    assert.equal(same(to.term), same(from.term), name + ': both entries must be the same term');
+    assert(!from.courses.includes(p.course), name + ': the old entry must no longer be for that course');
+  }
+}
 const browser = await chromium.launch();
 const { server, base } = await servePublic();
 try {
