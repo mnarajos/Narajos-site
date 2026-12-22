@@ -261,7 +261,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Xerophyte adaptations reduce water loss: a thick waxy cuticle, sunken stomata in pits, hairs, rolled leaves and fewer stomata. Pits, hairs and rolled leaves trap moist air, which reduces the water potential gradient so less water evaporates."
 ],
 "a3-lungdata": [
-"Tidal volume is the volume breathed in or out in each resting breath; pulmonary ventilation = tidal volume × ventilation rate (dm³ min⁻¹).",
+"Tidal volume is the volume breathed in or out in each resting breath; pulmonary ventilation rate = tidal volume × breathing rate (dm³ min⁻¹).",
 "A spirometer records lung volume against time.",
 "Fibrosis thickens the alveolar walls (longer diffusion distance); emphysema breaks down alveolar walls (smaller surface area, less elastic recoil); asthma narrows the bronchioles (less airflow).",
 "When interpreting risk-factor data, describe the pattern first; a correlation is not the same as a causal relationship."

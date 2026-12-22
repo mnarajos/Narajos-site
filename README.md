@@ -87,8 +87,8 @@ cannot be treated as an approved skip. The existing **Browser checks gate** stil
 reads the overall browser workflow result; its workflow and main-protection
 settings are maintained separately and are not replaced by this selection logic.
 
-Browser jobs use the official Playwright 1.56.1 Ubuntu Noble image pinned by digest,
-Node 22, Playwright 1.56.1 and axe-core 4.10.3. The image contains full Chromium
+Browser jobs use the official Playwright 1.57.0 Ubuntu Noble image pinned by digest,
+Node 22, Playwright 1.57.0 and axe-core 4.10.3. The image contains full Chromium
 (including the binary used by real browser zoom), headless Chromium, Firefox,
 WebKit and their system dependencies. Jobs check readiness before long tests.
 The image is large and needs pulling on a fresh runner; it trades repeated APT
@@ -111,10 +111,10 @@ and generated files alone:
 
 ```sh
 docker run --rm --ipc=host --mount "type=bind,src=$PWD,dst=/source,readonly" \
-  mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2 \
+  mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd \
   bash -lc 'mkdir /work; tar -C /source --exclude=.git --exclude=node_modules -cf - . | tar -C /work -xf -
     cd /work
-    npm install --no-save playwright@1.56.1 axe-core@4.10.3
+    npm install --no-save playwright@1.57.0 axe-core@4.10.3
     node scripts/check-browser-environment.mjs chromium
     node scripts/check-browser.mjs'
 ```

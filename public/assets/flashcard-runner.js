@@ -5,7 +5,8 @@
 function hintPattern(answer){return String(answer).replace(/[A-Za-z]+/g,function(w){return w.charAt(0)+new Array(w.length).join("_");});}
 function hintLabel(answer){var w=String(answer).match(/[A-Za-z]+/g)||[];return "Hint: "+w.length+(w.length===1?" word, starting with ":" words, starting with ")+w.map(function(x){return x.charAt(0);}).join(", ");}
 function create(E){
- var engine=root.KeystoneReview.open(E.engineId||"aqa-alevel-biology-7402");
+ /* A host may supply its own record store (the Science Dictionary keeps review history with each saved card). */
+ var engine=E.engine||root.KeystoneReview.open(E.engineId||"aqa-alevel-biology-7402");
  var storageKey=E.storageKey||"narajos-alevel-spaced-active-v1", cards=[],byId={},byRef=new WeakMap(),active=null;
  function hash(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619);}return(x>>>0).toString(36);}
  Object.keys(E.CARDS||{}).forEach(function(deck){

@@ -2194,6 +2194,40 @@ additions.push({
  misconception:"The design of the room and the practitioner's interpersonal skills both affect what a patient is willing to say.",
  correctionHint:"Where would you feel able to talk about something private?",
  hintCue:"Think about privacy and attention."
+},{
+ id:"f171-ms-ra-management-aim",
+ unit:"f171",
+ area:2,
+ section:"2.2",
+ catchup:"2.2.autoimmune",
+ type:"single",
+ level:"core",
+ stem:"What is the main aim of treatment for multiple sclerosis and rheumatoid arthritis at present?",
+ options:["To cure the disease completely", "To relieve symptoms and slow damage", "To remove the immune system", "To prevent infection by a pathogen"],
+ correct:1,
+ model:"To relieve symptoms, improve quality of life and slow further damage, because neither disease can be cured at present.",
+ explain:"Both are autoimmune diseases that cannot yet be cured. Medication and supportive therapies manage them.",
+ optionFeedback:["Neither disease can be cured at present.", "", "The immune system is needed for defence; medicines only lower its activity.", "These are autoimmune diseases, not infections."],
+ misconception:"Management relieves symptoms and slows damage; it does not remove the cause.",
+ correctionHint:"Can these diseases be cured at present?",
+ hintCue:"Ask whether the cause can be removed."
+},{
+ id:"f171-retinal-management",
+ unit:"f171",
+ area:2,
+ section:"2.2",
+ catchup:"2.2",
+ type:"single",
+ level:"core",
+ stem:"Why are diabetic retinopathy and macular degeneration managed and monitored, and not cured?",
+ options:["Damaged cells of the retina cannot be replaced", "The retina is infected by a virus", "Glasses fully correct both conditions", "Both conditions always clear up alone"],
+ correct:0,
+ model:"Damage to the retina cannot be reversed at present, so treatment aims to slow further loss of sight.",
+ explain:"Treatment such as laser therapy or injections can slow damage, and regular eye checks find changes early. Lost retinal cells are not replaced.",
+ optionFeedback:["", "Neither condition is an infection.", "Glasses correct focusing; they do not repair the retina.", "Without treatment both tend to get worse."],
+ misconception:"Management slows further damage to the retina; it does not restore lost cells.",
+ correctionHint:"Can the retina repair itself?",
+ hintCue:"Ask whether the damage can be reversed."
 });
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});

@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # Kept apart from chromium-checks so that job stays inside its time limit.
     timeout-minutes: 20
     steps:
@@ -64,24 +64,36 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # A-level, GCSE and KS3 skins. Kept apart so chromium-checks stays inside its time limit.
+    # One job per course (22 December 2026): as a single job the crawl took 14 to 22 minutes and was
+    # cancelled at the 30-minute limit on slow runs. Measured apart: A-level 9 min, GCSE 5 min, Learn 3 min.
+    strategy:
+      fail-fast: false
+      matrix:
+        course: [alevel, gcse, learn]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
-      - name: Check A-level, GCSE and KS3 skin contrast in dark and light
+      - name: Check skin contrast in dark and light for one course
+        env:
+          SKIN_COURSE: ${{ matrix.course }}
         run: node scripts/check-course-skins.mjs
       # Owner decision, 18 December 2026: these three existed but were never run on pull requests.
       # They share this job's browser install; together they take under two minutes.
       - name: Check Year 9 to 11 lesson layout, controls and language
+        if: matrix.course == 'learn'
         run: node scripts/check-senior-language.mjs
       - name: Check Key Stage 3 lesson layout, labels and control names
+        if: matrix.course == 'learn'
         run: node scripts/check-ks3-language.mjs
       - name: Check contrast in device dark mode
+        if: matrix.course == 'learn'
         run: node scripts/check-dark-mode.mjs
       # Owner decision, 19 December 2026: a number never splits from its unit (docs/visual-conventions.md).
       - name: Check numbers stay with their units
+        if: matrix.course == 'learn'
         run: node scripts/check-units-together.mjs
 
   chromium-checks-1:
@@ -90,7 +102,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
@@ -208,7 +220,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
@@ -271,7 +283,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
@@ -347,7 +359,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
@@ -502,7 +514,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -538,7 +550,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -595,7 +607,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # Keep lesson support and hub tests off the 45-minute route-check critical path.
     timeout-minutes: 20
     steps:
@@ -655,7 +667,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # Browser binaries and OS dependencies are preinstalled in the pinned image.
     timeout-minutes: 30
     strategy:
@@ -687,7 +699,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # Allow for the full accessibility audit.
     timeout-minutes: 25
     steps:
@@ -713,7 +725,7 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --ipc=host --user 1001:1001
-      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4

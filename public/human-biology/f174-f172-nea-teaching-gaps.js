@@ -32,7 +32,7 @@
         ["Transamination, which makes new proteins from urea.", "Transamination does not make urea, and urea is not used to build protein."],
         ["Deamination, which removes amino groups to make urea.", ""],
         ["Glycogen storage, which turns spare protein into glycogen.", "Glycogen is made from glucose, not from amino groups."]
-      ], "Extra amino acids are deaminated, and the ammonia released is converted to urea, which then rises in blood.", ["Which process removes the amino group?"], "Revisit the paragraph on deamination.") },
+      , ["Bile production, which turns amino acids into fats.", "Bile helps to digest fats; it is not made from amino groups."]], "Extra amino acids are deaminated, and the ammonia released is converted to urea, which then rises in blood.", ["Which process removes the amino group?"], "Revisit the paragraph on deamination.") },
       { type: "ask", id: "why-urea", heading: "Try it yourself", q: T.written(
         "Explain why the liver converts ammonia to urea before it is excreted.",
         ["Ammonia is toxic.", "Urea is much less harmful and can be carried in the blood.", "Urea is lost in urine through the kidneys."],
@@ -68,7 +68,7 @@
         ["As soon as it arises, because the person's genes have evolved.", "An individual does not evolve. Evolution is a change in the population."],
         ["Only if the environment changes it into a useful allele.", "Alleles arise by chance and are not changed to suit the environment."],
         ["When its frequency in the population changes over generations.", ""]
-      ], "Evolution is a change in allele frequency across generations. A new allele only contributes if it is inherited and becomes more or less common.", ["Is evolution a change in a person, or in a population?"], "Revisit the paragraph on evolution.") },
+      , ["Never, because one allele is too small a change.", "A single allele can spread through a population over generations."]], "Evolution is a change in allele frequency across generations. A new allele only contributes if it is inherited and becomes more or less common.", ["Is evolution a change in a person, or in a population?"], "Revisit the paragraph on evolution.") },
       { type: "ask", id: "population", heading: "Try it yourself", q: T.written(
         "Explain why a population can evolve but one person cannot.",
         ["An individual keeps the same alleles through life.", "Evolution is a change in allele frequency in a population over generations.", "People with some alleles may survive or reproduce more, so the allele becomes more common in the next generation."],
@@ -104,7 +104,7 @@
         ["The groups may differ in age, sex or ethnicity.", ""],
         ["National data cannot be used to compare small groups.", "National data can be used, but the groups must be compared with care."],
         ["Height is not affected by diet or any other environment.", "Environment such as diet can affect height."]
-      ], "A comparison is only as fair as the match between the groups. Age, sex, ethnicity and environment can each change the values.", ["How alike are the two groups?"], "Revisit the paragraph on limits of comparison.") },
+      , ["The class measured height in centimetres, not metres.", "Units can be converted, so they do not limit the comparison."]], "A comparison is only as fair as the match between the groups. Age, sex, ethnicity and environment can each change the values.", ["How alike are the two groups?"], "Revisit the paragraph on limits of comparison.") },
       { type: "ask", id: "fairer", heading: "Try it yourself", q: T.written(
         "A Year 13 class wants a fairer comparison of its mean height with national figures. Suggest two changes to the plan.",
         ["Use national data for the same age and sex.", "Measure every student in the same way, for example with the same equipment and shoes off.", "Ethnicity and environment can still differ, so the comparison keeps some limits."],

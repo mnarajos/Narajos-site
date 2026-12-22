@@ -375,6 +375,8 @@ const focusedLessons={
  "f171/2.3.promotion":{area:"a2",title:"How do preventive strategies protect health?",practice:"a2",lines:["Give the reason for each preventive strategy."]},
  "f171/3.2.2.classes":{area:"a3",title:"How do subunit, toxoid and viral vector vaccines work, and why are boosters given?",practice:"a3",lines:["Compare vaccine types and explain boosters."]},
  "f171/4.1.practitioners":{area:"a4",title:"Who does what in a diagnosis?",practice:"a4",lines:["Describe five practitioners' roles and interpersonal skills."]},
+ "f170/3.3.2.timing":{area:"a3",section:"3.3.2",title:"Why is ovulation periodic but sperm production continuous?",practice:"3.3.2",lines:["Explain how hormone patterns set the timing of egg release and sperm production."]},
+ "f171/2.2.autoimmune":{area:"a2",title:"How are multiple sclerosis and rheumatoid arthritis managed?",practice:"a2",lines:["Explain why these diseases are managed, and what each kind of management does."]},
  "f170/3.3.1.variation":{area:"a3",section:"3.3.1",title:"Why can a reproductive system differ from the typical male or female pattern?",practice:"3.3.1",lines:["Explain how differences in hormone levels during development can lead to variations in sex traits."]},
  "f170/3.3.2.pregnancy":{area:"a3",section:"3.3.2",title:"What do hormones do in pregnancy and at birth?",practice:"3.3.2",lines:["Describe how oestrogen and progesterone support a pregnancy and how hormone changes help to start birth."]},
  "f171/2.1.diet":{area:"a2",title:"Why is a dietary programme introduced?",practice:"a2",lines:["Give reasons for introducing a dietary programme and say what it can and cannot do."]},
