@@ -3524,7 +3524,7 @@
       "id": "SCI-0218",
       "term": "coronary heart disease",
       "sense": "General",
-      "definition": "Reduced blood supply to heart muscle caused by narrowed coronary arteries.",
+      "definition": "A disease where coronary arteries narrow, so less oxygenated blood reaches the heart muscle. This can lead to a heart attack.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -9431,7 +9431,6 @@
       "definition": "A control process in which a change triggers responses that reduce that change.",
       "subject": "Biology",
       "courses": [
-        "gcse",
         "alevel-biology",
         "aaq"
       ],
@@ -16901,6 +16900,20 @@
         "gcse"
       ],
       "note": "Glycogen is a storage carbohydrate made from glucose.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1164",
+      "term": "negative feedback",
+      "sense": "AQA GCSE Biology",
+      "definition": "Describes a system that tends to return any changes back towards a set-point, keeping levels in a narrow range.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Negative feedback can also operate in other control contexts.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
