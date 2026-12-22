@@ -19,14 +19,21 @@ for (const [key, traps] of Object.entries(data)) {
 const { server, base } = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? { executablePath: '/usr/bin/chromium' } : {});
 try {
-  for (const width of [320, 1280]) for (const [key, traps] of Object.entries(data)) {
+  // Four pages at a time: the list covers more than a hundred lessons at two widths.
+  const jobs = [320, 1280].flatMap(width => Object.entries(data).map(([key, traps]) => [width, key, traps]));
+  const run = async () => { for (let job; (job = jobs.shift());) {
+    const [width, key, traps] = job;
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(`${base}/alevel/#catchup-${key}`);
     const box = page.locator('.exam-traps'), skip = page.getByRole('button', { name: 'Go straight to questions', exact: true });
-    await box.waitFor({ state: 'attached' }); await page.waitForTimeout(150);
+    await box.waitFor({ state: 'attached' }); 
+    // The panel shows at once, or waits behind the lesson's own controls: wait for whichever this lesson has.
+    await page.waitForFunction(() => !document.querySelector('.exam-traps')?.hidden || document.querySelector('.al-contents') ||
+      [...document.querySelectorAll('button')].some(b => /^(Go straight to questions|Skip the worked example)$/.test(b.textContent)));
     const example = page.getByRole('button', { name: 'Skip the worked example', exact: true });
-    if (await skip.count()) {
+    const contents = page.locator('.al-contents').getByRole('button', { name: 'Exam traps', exact: true, includeHidden: true });
+    if (await skip.count() || (await box.isHidden() && await contents.count())) {
       assert.equal(await box.isVisible(), false, `${key}: waits until the teaching is done`);
       await page.locator('.al-contents > summary').first().click();
       await page.locator('.al-contents').getByRole('button', { name: 'Exam traps', exact: true }).click();
@@ -64,6 +71,7 @@ try {
     await page.evaluate(() => { location.hash = '#flashcards'; });
     await page.waitForFunction(() => !document.querySelector('.exam-traps'));
     assert.deepEqual(errors, []); await page.close();
-  }
+  } };
+  await Promise.all([run(), run(), run(), run()]);
   console.log(`Exam traps: ${Object.values(data).flat().length} questions in ${Object.keys(data).length} lessons checked at phone and desktop widths.`);
 } finally { await browser.close(); server.close(); }
