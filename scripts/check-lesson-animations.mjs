@@ -114,7 +114,9 @@ try {
       await page.keyboard.press("Enter");
       await page.waitForFunction(el => !el.querySelector("video").paused, await first.elementHandle(), {timeout: 5000});
       await page.keyboard.press("Space");
-      assert.equal((await state(first)).paused, true, `${label}: keyboard pauses`);
+      // Wait for the pause: on a busy machine the key press is handled a moment after press() returns.
+      await page.waitForFunction(el => el.querySelector("video").paused, await first.elementHandle(), {timeout: 5000})
+        .catch(() => assert.fail(`${label}: keyboard pauses`));
 
       // Tapping resumes from where it stopped (it loops, so time stays in range).
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), true, `${label}: no sideways page scroll`);
