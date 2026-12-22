@@ -13,7 +13,7 @@ Read this before using any photo in `public/assets/contributed-photos/bank/`. Th
 
 ## Already used in lessons (as edited composites, listed in `docs/catchup-visual-asset-sources.md`)
 
-First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chromatography and pure substances. Second zip: P1 specific heat capacity (b2-001, b2-047, b2-066), P5 springs (b2-003, b2-004), P6 waves (b2-016, b2-067). The third zip is unused so far.
+First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chromatography and pure substances. Second zip: P1 specific heat capacity (b2-001, b2-047, b2-066), P5 springs (b2-003, b2-004), P6 waves (b2-016, b2-067). The third zip is used in later lessons listed in the same document. On 22 December 2026, GCSE Learn also took b1-007, b1-022, b2-006, b2-049, b3-007, b3-008 and b3-039. The heart dissection photographs in this zip are of lamb hearts (Dr Narajos, 22 December 2026).
 
 ## Files (331)
 

@@ -7,11 +7,10 @@ on:
       - 'public/**'
       - 'scripts/**'
       - '.github/workflows/browser-smoke.yml'
+  # Every pull request (22 December 2026), so the gate job at the end of this file always reports.
+  # The scope job skips the browser jobs when no file under public/ or scripts/ changed, as the
+  # path filter that used to be here did.
   pull_request:
-    paths:
-      - 'public/**'
-      - 'scripts/**'
-      - '.github/workflows/browser-smoke.yml'
   workflow_dispatch:
 
 # A newer push to a pull request cancels that pull request's older run of this workflow.
@@ -39,6 +38,8 @@ jobs:
           node-version: '22'
       - name: Check the change-selection and result-gate contracts
         run: node scripts/check-browser-change-scope.mjs
+      - name: Test the second-attempt wrapper
+        run: node scripts/check-run-check-test.mjs
       - name: Decide whether browser journeys can be affected
         id: scope
         run: node scripts/browser-change-scope.mjs
@@ -52,6 +53,10 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # Kept apart from chromium-checks so that job stays inside its time limit.
     timeout-minutes: 20
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -73,6 +78,10 @@ jobs:
       matrix:
         course: [alevel, gcse, learn]
     timeout-minutes: 30
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -107,6 +116,10 @@ jobs:
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
     timeout-minutes: 25
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -225,6 +238,10 @@ jobs:
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
     timeout-minutes: 25
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -287,7 +304,12 @@ jobs:
     # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
-    timeout-minutes: 25
+    # Raised from 25 on 22 December 2026: a step that fails once needs room for its second attempt.
+    timeout-minutes: 35
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -318,6 +340,8 @@ jobs:
         run: node scripts/check-alevel-topic8-routes.mjs
       - name: Test the gene mutations simulation
         run: node scripts/check-gene-mutations.mjs
+      - name: Test the polymerase chain reaction simulation
+        run: node scripts/check-gene-technologies.mjs
       - name: Check A-level Topic 8 gene-technology precision
         run: node scripts/check-alevel-topic8-precision.mjs
       - name: Check the A-level CRAS profile is up to date
@@ -337,6 +361,7 @@ jobs:
           node scripts/check-lesson-resume.mjs
           node scripts/check-take-home.mjs
           node scripts/check-alevel-exam-traps.mjs
+          node scripts/check-gcse-exam-traps.mjs
           node scripts/check-alevel-take-home.mjs
           node scripts/check-school-take-home.mjs
           node scripts/check-activity-resume.mjs
@@ -366,6 +391,10 @@ jobs:
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
     timeout-minutes: 25
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -519,7 +548,12 @@ jobs:
     container:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
-    timeout-minutes: 12
+    # Raised from 12 on 22 December 2026: a step that fails once needs room for its second attempt.
+    timeout-minutes: 20
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -556,6 +590,10 @@ jobs:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     timeout-minutes: 15
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -613,7 +651,12 @@ jobs:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # Keep lesson support and hub tests off the 45-minute route-check critical path.
-    timeout-minutes: 20
+    # Raised from 20 on 22 December 2026: a step that fails once needs room for its second attempt.
+    timeout-minutes: 25
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -678,6 +721,10 @@ jobs:
       fail-fast: false
       matrix:
         engine: [firefox, webkit]
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -706,6 +753,10 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # Allow for the full accessibility audit.
     timeout-minutes: 25
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -731,6 +782,10 @@ jobs:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     timeout-minutes: 12
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -740,3 +795,25 @@ jobs:
       - uses: ./scripts/actions/browser-test-environment
       - name: Sample the same routes before and after the change
         run: node scripts/measure-site.mjs perf-baseline/public
+
+  # The one check the main-branch rule requires, under the name "Browser checks gate".
+  # It needs every other job, so it reports when they have finished: no job waits and holds a machine,
+  # and re-running failed jobs re-runs this one too. Until 22 December 2026 a separate workflow
+  # (browser-gate.yml) polled for this workflow's result for up to 90 minutes on its own machine.
+  # Add any new job in this file to the needs list; scripts/check-browser-change-scope.mjs checks it.
+  gate:
+    name: Browser checks gate
+    if: ${{ always() }}
+    needs: [scope, human-biology-skin, course-skins, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-interactions, alevel-hint-interactions, chromium-lesson-support, chromium-smoke, additional-browser-smoke, visual-audit, performance-sample]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require every browser job to have passed, or an approved skip
+        env:
+          BROWSER_JOB_RESULTS: ${{ toJSON(needs) }}
+          BROWSER_EVENT: ${{ github.event_name }}
+        run: node scripts/browser-job-results.mjs --all

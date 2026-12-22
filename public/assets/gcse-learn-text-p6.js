@@ -4,7 +4,7 @@ export const gcseLearnTextP6 = {
   idea: "Waves transfer energy and information without transferring matter. In transverse waves the oscillations are perpendicular to the direction of energy transfer, and in longitudinal waves they are parallel to it.",
   parts: [
    ["Waves transfer energy", "Waves transfer energy from one place to another. The particles of the material vibrate but do not travel with the wave. For example, a ripple on a pond moves outwards, but a floating cork only moves up and down."],
-   ["Transverse waves", "In a transverse wave, the oscillations (vibrations) are perpendicular, which means at right angles, to the direction of energy transfer. Examples are ripples on water, light and other electromagnetic waves, and waves on a rope."],
+   ["Transverse waves", "In a transverse wave, the oscillations (vibrations) are perpendicular, which means at right angles, to the direction of energy transfer. Examples are ripples on water, light and other electromagnetic waves, and waves on a rope. The photo below shows a transverse wave on a string."],
    ["Longitudinal waves", "In a longitudinal wave, the oscillations are parallel to the direction of energy transfer. They have compressions, where the particles are close together, and rarefactions, where they are spread out. Sound waves in air are longitudinal."]
   ],
   watch: "Waves do not carry matter. The particles only vibrate about a fixed position.",
@@ -63,7 +63,7 @@ export const gcseLearnTextP6 = {
   parts: [
    ["The spectrum", "In order of increasing frequency, the groups are: radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays. In order of increasing wavelength, the order is reversed."],
    ["Same speed", "All electromagnetic waves travel at the same speed through a vacuum, which is also about the same in air. They are transverse waves."],
-   ["Continuous range", "The groups form a continuous spectrum. Our eyes can only detect a small part, which is visible light. Different colours of light have different wavelengths and frequencies."],
+   ["Continuous range", "The groups form a continuous spectrum. Our eyes can only detect a small part, which is visible light. Different colours of light have different wavelengths and frequencies. The photo below shows these colours."],
    ["Remembering the order", "A memory aid for the order from long wavelength to short wavelength is Radio, Microwave, Infrared, Visible, Ultraviolet, X-ray, Gamma."]
   ],
   watch: "Radio waves have the longest wavelength and lowest frequency. Gamma rays have the shortest wavelength and highest frequency.",
@@ -79,7 +79,7 @@ export const gcseLearnTextP6 = {
    ["Emitting and absorbing", "All objects emit and absorb infrared radiation. The hotter an object is, the more infrared radiation it emits in a given time. The photo below shows a hot object that also glows."],
    ["Surfaces", "A dark, matt surface is a good absorber and a good emitter of infrared radiation. A light, shiny surface is a poor absorber and a poor emitter, and it reflects more."],
    ["Required practical", "In the practical, you investigate how the amount of infrared radiation emitted depends on the surface. Use a Leslie cube, which has four different surfaces and is filled with hot water. Use an infrared detector at the same distance from each surface and compare the readings."],
-   ["Keeping the test fair", "Keep the temperature of the cube, the distance and the detector the same. Only the surface should change."]
+   ["Control variables", "Keep the temperature of the cube, the distance and the detector the same. Only the surface should change."]
   ],
   watch: "The surface colour and finish affect the radiation emitted. The hotter the object, the more it emits, but that is a different variable.",
   take: [
@@ -92,7 +92,7 @@ export const gcseLearnTextP6 = {
   idea: "When electromagnetic waves meet a surface or a new material, they can be reflected, absorbed, transmitted or refracted. Refraction happens because the wave speed changes.",
   parts: [
    ["What can happen", "When a wave meets a boundary, it can be reflected, absorbed or transmitted. What happens depends on the wavelength and on the substance."],
-   ["Higher tier: refraction", "This is Higher tier content. Refraction happens because waves change speed when they go from one material into another. The change of speed makes the wave change direction, unless it hits the boundary at 90 degrees. You can use wave front diagrams to show this."],
+   ["Higher tier: refraction", "This is Higher tier content. Refraction happens because waves change speed when they go from one material into another. The change of speed makes the wave change direction, unless it hits the boundary at 90 degrees. You can use wave front diagrams to show this. The photo below shows an effect of refraction."],
    ["Higher tier: radio waves", "This is Higher tier content. Radio waves can be made by oscillations in electrical circuits. When radio waves are absorbed, they can make an alternating current with the same frequency as the radio wave. So radio waves can produce oscillations in an electrical circuit."]
   ],
   watch: "Refraction is a change of direction caused by a change of speed. A wave that travels along the normal (at 90° to the boundary) does not change direction, even though its speed changes.",
@@ -108,7 +108,7 @@ export const gcseLearnTextP6 = {
    ["Ultraviolet", "Ultraviolet waves can damage the skin and the eyes. They can cause skin to age and can increase the risk of skin cancer."],
    ["X-rays and gamma rays", "X-rays and gamma rays are ionising radiation. They can cause mutations in the genes in our cells. This can cause cancer."],
    ["Radiation dose", "The risk depends on the dose. Radiation dose is measured in sieverts (Sv). It is a measure of the risk of harm from an exposure to radiation. Typical doses are measured in millisieverts."],
-   ["Staying safe", "We reduce the risk by limiting the time of exposure, wearing sun cream, and using lead shielding and protective clothing where needed."]
+   ["Staying safe", "We reduce the risk by limiting the time of exposure, wearing sun cream, and using lead shielding and protective clothing where needed. The photos below show how sun cream works."]
   ],
   watch: "Ionising radiation, not all electromagnetic radiation, damages genes. Radio waves and visible light are not ionising.",
   take: [
@@ -138,7 +138,7 @@ export const gcseLearnTextP6 = {
  "p7-poles": {
   idea: "A magnet has two poles. Like poles repel and unlike poles attract. Magnetic materials are attracted to a magnet.",
   parts: [
-   ["Poles", "The poles of a magnet are where the magnetic forces are strongest. Two like poles repel each other. Two unlike poles attract each other. These are non-contact forces."],
+   ["Poles", "The poles of a magnet are where the magnetic forces are strongest. Two like poles repel each other. Two unlike poles attract each other. These are non-contact forces. The photo below shows two magnets repelling."],
    ["Permanent and induced magnets", "A permanent magnet has its own magnetic field. An induced magnet becomes magnetic only while it is in a magnetic field. It always attracts the pole of the magnet and loses most of its magnetism when removed from the field."],
    ["Magnetic materials", "Iron, steel, cobalt and nickel are magnetic materials."]
   ],
@@ -167,7 +167,7 @@ export const gcseLearnTextP6 = {
   idea: "An electric current in a wire produces a magnetic field around it. A solenoid makes the field stronger. In a magnetic field, a wire with a current can experience a force.",
   parts: [
    ["Field around a wire", "When a current flows through a conducting wire, a magnetic field is produced around the wire. The field is made of circles around the wire. The bigger the current, or the closer to the wire, the stronger the field."],
-   ["Solenoids", "Shaping the wire into a coil, called a solenoid, adds the fields together and makes a stronger field inside. The field outside a solenoid looks like the field of a bar magnet. Adding an iron core makes the field even stronger. This is an electromagnet. It can be switched on and off."],
+   ["Solenoids", "Shaping the wire into a coil, called a solenoid, adds the fields together and makes a stronger field inside. The field outside a solenoid looks like the field of a bar magnet. Adding an iron core makes the field even stronger. This is an electromagnet. It can be switched on and off. The photo below shows one use of a magnet that can be switched off."],
    ["The motor effect", "When a wire carrying a current is put in a magnetic field, it experiences a force. This is the motor effect. The force is bigger if the current, the magnetic field strength or the length of wire in the field is bigger."],
    ["Higher tier: Fleming's left-hand rule", "This is Higher tier content. Fleming's left-hand rule shows the direction of the force. The first finger points in the direction of the field, the second finger points in the direction of the current, and the thumb shows the direction of the force. The equation is force = magnetic flux density × current × length, or F = B I l."],
    ["Higher tier: electric motors", "This is Higher tier content. A coil of wire in a magnetic field turns because the forces on the two sides of the coil are in opposite directions. This is how a simple electric motor works."]

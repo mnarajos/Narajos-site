@@ -5,7 +5,7 @@
   const lesson = {
     title: "How do narrowing and widening affect an artery?",
     goal: "Use the shape and location of an artery change to explain its possible consequences.",
-    practice: "2.1.3", revision: 1,
+    practice: "2.1.3", revision: 2,
     explain: ["An artery carries blood away from the heart. Its wall withstands pressure and its lumen is the space through which blood flows. The aorta receives blood from the left ventricle for the body. The pulmonary arteries carry blood from the right side of the heart towards the lungs."],
     takeHome: [
       "An atherosclerotic plaque can narrow an artery’s lumen and limit the blood supply to tissue beyond it.",
@@ -20,6 +20,14 @@
       ...lesson.explain,
       "In atherosclerosis, a plaque forms in the artery wall and can project into the lumen. If a coronary artery narrows, it may supply enough oxygen to heart muscle at rest but be unable to meet a rise in demand during exercise. The person may experience chest pain during exertion."
     ], figures: [{src:"/human-biology/artery-plaque-comparison.svg",width:280,height:290,compact:true,alt:"Two schematic artery cross-sections. Plaque projects from one wall into the lumen, leaving less room for blood to pass.",caption:"Compare the open space inside each artery. The outer diameter alone would miss this narrowing."}]},
+    {type: "input", key: "angiogram", heading: "What does a blocked coronary artery look like?", paragraphs: [
+      "A coronary angiogram is an X-ray image of the coronary arteries. A dye is put into the blood so that the inside of the arteries shows up. If an artery is blocked, little or no dye passes the blockage, so the artery beyond it does not show.",
+      "A stent is a small tube that holds an artery open. In the images below, compare the area beyond the blockage before and after a stent was put in."
+    ], figures: [{src:"/assets/catchup-photos/coronary-artery-before-after-stent.webp",width:704,height:1286,
+      alt:"Two black and white X-ray images of coronary arteries, which show as dark lines. Image A, before treatment, has a label where one artery is blocked, and the area to its right has almost no vessels showing. Image B, after treatment, has a label at the stent, and long branching vessels now show in that area.",
+      caption:"Coronary angiograms (X-ray images) of arteries in one patient's heart. They show where the dye flows. They do not show the plaque or the heart muscle directly.",
+      credit:"Case courtesy of Stefan Tigges, rID 179591",licenceName:"CC BY-NC-SA 3.0",adaptation:"Cropped, joined, labelled and converted to WebP",site:"https://radiopaedia.org/",siteName:"Radiopaedia.org",
+      source:"https://radiopaedia.org/cases/179591",licence:"https://radiopaedia.org/licence"}]},
     {type: "input", key: "bulge", heading: "Why can a wider artery be dangerous?", paragraphs: [
       "An aneurysm is a local widening of the vessel. A weakened area of wall bulges out under the pressure of blood. An aneurysm may cause no symptoms while intact. If it ruptures, blood escapes from the vessel and severe internal bleeding can follow.",
       "In the figure the vessel is the aorta. A similar local widening in an artery carrying blood from the right ventricle to the lungs would be a pulmonary artery aneurysm. Trace where the blood is going before naming the vessel."

@@ -1,0 +1,23 @@
+# GCSE Combined Science: AQA assessment evidence
+
+Sources for the exam traps in GCSE Learn (`public/assets/gcse-exam-traps-data.js`). The questions are written for this site. The errors come from AQA's reports on Combined Science: Trilogy (8464), and credit was checked in the mark schemes.
+
+## Pilot lessons (22 December 2026)
+
+- **Mitosis.** June 2022 Biology Paper 1H, questions 02.5 and 02.7: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8464B1H-WRE-JUN22.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8464B1H-MS-JUN22.PDF). Two identical cells are needed, not only two cells. Repair of tissues or replacement of cells gains credit; growth and repair of cells do not. June 2024 Biology Paper 1H, question 06.1: [report](https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8464B1H-WRE-JUN24_PDF/46ad8c1faf760d189f441770ddda5e70efbf0657.pdf), [mark scheme](https://mmerevise.co.uk/app/uploads/2025/10/AQA-8464B1H-MS-JUN241.pdf). "Chromosomes splitting" is unclear; one set of chromosomes moves to each end of the cell.
+- **Ionic compounds and conductivity.** June 2023 Chemistry Paper 1H, question 05.1: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464C1H-WRE-JUN23.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464C1H-MS-JUN23.PDF). June 2022 Chemistry Paper 1H, question 07.6: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8464C1H-WRE-JUN22.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8464C1H-MS-JUN22.PDF).
+- **Why the National Grid uses high voltage.** June 2022 Physics Paper 1H, question 01.4: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8464P1H-WRE-JUN22.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8464P1H-MS-JUN22.PDF). "No energy loss" is not allowed.
+
+## Biology lessons (22 December 2026)
+
+Eighteen more Biology lessons. Each trap names its series on the page. Reports and mark schemes used, Combined Science: Trilogy Biology:
+
+- June 2018: Paper 1H [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-8464B1H-WRE-JUN18.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-8464B1H-W-MS-JUN18.PDF); Paper 2H [report](https://www.cienotes.com/wp-content/uploads/2020/02/AQA-8464B2H-WRE-JUN18.pdf), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-8464B2H-W-MS-JUN18.PDF).
+- June 2019: Paper 1H [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-8464B1H-WRE-JUN19.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-8464B1H-W-MS-JUN19.PDF); Paper 2H [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-8464B2H-WRE-JUN19.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-8464B2H-W-MS-JUN19.PDF).
+- November 2021: Paper 2H [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-8464B2H-WRE-NOV21.PDF) (report only).
+- June 2022: Paper 1H and 1F reports and the 1H mark scheme (above).
+- June 2023: Paper 1H [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464B1H-WRE-JUN23.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464B1H-MS-JUN23.PDF); Paper 2H [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464B2H-WRE-JUN23.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464B2H-MS-JUN23.PDF).
+- June 2024: Paper 1H report and mark scheme (above).
+- June 2025: Paper 1H [report](https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoL6aim/cb8e6736869d8a46667bc73b2be3abe6488dee0a.pdf), [mark scheme](https://pmt.physicsandmathstutor.com/download/Science/GCSE/Past-Papers/AQA/Biology-1H/MS/June%202025%20MS.pdf); Paper 1F [report](https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoL6Y1l/b1ca7cc2f50a2196f8cdc2e754e3146850afc504.pdf).
+
+Not yet placed: Photosynthesis and limiting factors, and Respiration in muscles and yeast. These two lessons use a different page layout with no "What next?" section; their traps are drafted and held.

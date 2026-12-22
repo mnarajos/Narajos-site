@@ -46,6 +46,32 @@ Registered in `public/assets/catchup-photos.js` and placed by `public/assets/gcs
 | --- | --- | --- | --- | --- |
 | `diamond-graphite.webp` (720 x 421) | [Graphite-and-diamond-with-scale.jpg](https://commons.wikimedia.org/wiki/File:Graphite-and-diamond-with-scale.jpg) | Robert M. Lavinsky | CC BY-SA 3.0 | GCSE C2, Giant covalent structures, after Graphite |
 | `e-coli-sem.webp` (720 x 605) | [E. coli Bacteria (7316101966).jpg](https://commons.wikimedia.org/wiki/File:E._coli_Bacteria_(7316101966).jpg) | NIAID | Public domain | GCSE B1, Eukaryotes, prokaryotes and cell size, after Prokaryotic cells |
+| `melting-ice-at-zero.webp` (960 x 834) | [Melting ice thermometer.jpg](https://commons.wikimedia.org/wiki/File:Melting_ice_thermometer.jpg) | Ulflund | CC0 (checked from the site owner's screenshots of the file page, 22 December 2026) | GCSE Learn `c2-states`, after part 3 |
+| `magnesium-in-hydrochloric-acid.webp` (750 x 1188, cropped) | [HCl & magnesium.jpg](https://commons.wikimedia.org/wiki/File:HCl_%26_magnesium.jpg) | Dr.T | CC BY-SA 3.0 (checked from the site owner's screenshots of the file page, 22 December 2026) | GCSE Learn `c4-acidmetal`, after part 1 |
+| `iron-and-copper-in-acid.webp` (960 x 770, cropped) | [The influence of acetic acid on the metals.jpg](https://commons.wikimedia.org/wiki/File:The_influence_of_acetic_acid_on_the_metals.jpg) | Amangeldyurazov | CC BY-SA 4.0 (checked from the site owner's screenshots of the file page, 22 December 2026) | GCSE Learn `c4-acidmetal`, after part 4 |
+| `crude-oil-samples.webp` (960 x 960) | [Petroleum sample.jpg](https://commons.wikimedia.org/wiki/File:Petroleum_sample.jpg) | Nefronus | CC0 (checked from the site owner's screenshots of the file page, 22 December 2026) | GCSE Learn `c7-crude`, after part 1 |
+| `potassium-permanganate-concentrations.webp` (960 x 446, cropped) | [Potassium permanganate solutions 2.JPG](https://commons.wikimedia.org/wiki/File:Potassium_permanganate_solutions_2.JPG) | Leiem | CC BY-SA 4.0 (checked from the site owner's screenshots of the file page, 22 December 2026) | GCSE Learn `c3-conc`, after part 1 |
+| `open-pit-copper-mine.webp` (960 x 720) | [Chuquicamata copper mine chile.jpg](https://commons.wikimedia.org/wiki/File:Chuquicamata_copper_mine_chile.jpg) | Owen Cliffe | CC BY-SA 3.0 (checked from the site owner's screenshots of the file page, 22 December 2026) | GCSE Learn `c10-metals`, after part 1 |
+| `salt-crystals-cubes.webp` (960 x 882) | [Halite crystals (four).jpg](https://commons.wikimedia.org/wiki/File:Halite_crystals_%28four%29.jpg) | James St. John | CC BY 2.0 (checked from the Commons file record, 22 December 2026) | GCSE Learn `c2-ionic`, after part 5 |
+| `dry-ice-turning-to-gas.webp` (960 x 720) | [DryIceSublimation.JPG](https://commons.wikimedia.org/wiki/File:DryIceSublimation.JPG) | Sarathtly | Public domain (checked from the Commons file record, 22 December 2026) | GCSE Learn `c2-covalent2`, after part 2 |
+| `magnesium-ribbon-burning.webp` (960 x 640) | [Magnesium ribbon burning.jpg](https://commons.wikimedia.org/wiki/File:Magnesium_ribbon_burning.jpg) | Capt. John Yossarian | CC BY-SA 3.0 (checked from the Commons file record, 22 December 2026) | GCSE Learn `c3-eqmoles`, after part 1 |
+| `thermite-reaction.webp` (750 x 831) | [ThermiteReaction.jpg](https://commons.wikimedia.org/wiki/File:ThermiteReaction.jpg) | Nikthestunned | CC BY-SA 3.0 (checked from the Commons file record, 22 December 2026) | GCSE Learn `c4-oxides`, after part 3 |
+| `copper-on-iron-wire.webp` (750 x 1358) | [Displaced copper crystal.jpg](https://commons.wikimedia.org/wiki/File:Displaced_copper_crystal.jpg) | 2x910 | CC BY-SA 4.0 (checked from the Commons file record, 22 December 2026) | GCSE Learn `c4-redoxe`, after part 2 |
+| `gold-leaf-on-a-frame.webp` (699 x 591) | [Goldleaf.jpg](https://commons.wikimedia.org/wiki/File:Goldleaf.jpg) | Juangonzalez64 | Public domain (checked from the Commons file record, 22 December 2026) | GCSE Learn `c1-model`, after part 2 |
+| `copper-sulfate-water-added.webp` (960 x 638) | [Hydrating-copper(II)-sulfate.jpg](https://commons.wikimedia.org/wiki/File:Hydrating-copper%28II%29-sulfate.jpg) | Benjah-bmm27 | Public domain (checked from the Commons file record, 22 December 2026) | GCSE Learn `c6-reversible`, after part 1 |
+| `nitrogen-dioxide-five-temperatures.webp` (960 x 761) | [Nitrogen dioxide at different temperatures.jpg](https://commons.wikimedia.org/wiki/File:Nitrogen_dioxide_at_different_temperatures.jpg) | Efram Goldberg | CC BY-SA 3.0 (checked from the Commons file record, 22 December 2026) | GCSE Learn `c6-lechat`, after part 3 |
+| `racing-car-hot-brakes.webp` (717 x 533, cropped) | [Mercedes - Hot Brakes (30385612727) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Mercedes_-_Hot_Brakes_%2830385612727%29_%28cropped%29.jpg) | Osajus | CC BY 2.0 (checked from the Commons file record, 22 December 2026) | GCSE Learn `p5-work`, after part 4 |
+| `newtons-cradle.webp` (960 x 855) | [Newtons Cradle.jpg](https://commons.wikimedia.org/wiki/File:Newtons_Cradle.jpg) | The Dean of Physics | CC BY-SA 4.0 (checked from the Commons file record, 22 December 2026) | GCSE Learn `p5-momentum`, after part 3 |
+| `crash-test-belt-and-airbag.webp` (960 x 651) | [Crash-test-with-airbag-and-safty-belt.jpg](https://commons.wikimedia.org/wiki/File:Crash-test-with-airbag-and-safty-belt.jpg) | Transport for NSW | CC BY-SA 4.0 (checked from the Commons file record, 22 December 2026) | GCSE Learn `p5-newton1`, after part 3 |
+| `ring-magnets-repelling.webp` (960 x 640) | [Repulsive-ring-magnets-hand.jpg](https://commons.wikimedia.org/wiki/File:Repulsive-ring-magnets-hand.jpg) | MikeRun | CC BY-SA 4.0 (checked from the Commons file record, 22 December 2026) | GCSE Learn `p7-poles`, after part 1 |
+| `sunscreen-in-ultraviolet.webp` (960 x 720) | [Sunscreen on back under normal and UV light.jpg](https://commons.wikimedia.org/wiki/File:Sunscreen_on_back_under_normal_and_UV_light.jpg) | Andrew Steele | CC0 (checked from the Commons file record, 22 December 2026) | GCSE Learn `p6-hazards`, after part 4 |
+| `pencil-refraction-in-water.webp` (750 x 1000) | [Pencil in glass of water showing refraction.JPG](https://commons.wikimedia.org/wiki/File:Pencil_in_glass_of_water_showing_refraction.JPG) | Meganbeckett27 | CC BY-SA 3.0 (checked from the Commons file record, 22 December 2026) | GCSE Learn `p6-emprops`, after part 2 |
+| `human-insulin-vial.webp` (750 x 1188) | [Human insulin 100IU-ml vial yellow background.jpg](https://commons.wikimedia.org/wiki/File:Human_insulin_100IU-ml_vial_yellow_background.jpg) | Wesalius | CC BY 4.0 (checked from the Commons file record, 22 December 2026) | GCSE Learn `b6-geneng`, after part 3 |
+| `noble-gases-glowing.webp` (960 x 640, rearranged into two rows) | [Glowing noble gases.jpg](https://commons.wikimedia.org/wiki/File:Glowing_noble_gases.jpg) | Alchemist-hp and Jurii | CC BY 3.0 (checked from the site owner's screenshots of the file page, 22 December 2026) | GCSE Learn `c1-g0`, after part 1 |
+| `aluminium-smelter-pouring.webp` (960 x 641) | [Bratsk Aluminium Smelter (34145098244).jpg](https://commons.wikimedia.org/wiki/File:Bratsk_Aluminium_Smelter_%2834145098244%29.jpg) | UC Rusal Photo Gallery | CC BY 2.0 (checked from the site owner's screenshots of the file page, 22 December 2026) | GCSE Learn `c4-alu`, after part 2 |
+| `lifting-magnet-railway-rails.webp` (960 x 720) | [Loading Machine Scrap 01.jpg](https://commons.wikimedia.org/wiki/File:Loading_Machine_Scrap_01.jpg) | Zwergelstern | CC BY-SA 3.0 (checked from the site owner's screenshots of the file page, 22 December 2026) | GCSE Learn `p7-electro`, after part 2 |
+| `skydivers-in-freefall.webp` (960 x 1023) | [Group of Skydivers in Freefall Formation at Sunset.jpg](https://commons.wikimedia.org/wiki/File:Group_of_Skydivers_in_Freefall_Formation_at_Sunset.jpg) | Rstpch | CC BY-SA 4.0 (checked from the Commons file record, 22 December 2026) | GCSE Learn `p5-terminal`, after part 3 |
+| `water-treatment-sand-filters.webp` (960 x 630) | [Sand filter.jpg](https://commons.wikimedia.org/wiki/File:Sand_filter.jpg) | Alain Manceau | CC BY-SA 3.0 (checked from the Commons file record, 22 December 2026) | GCSE Learn `c10-potable`, after part 2 |
 | `one-mole-of-four-substances.webp` (960 x 543) | [Becher con una mole di diverse sostanze.jpg](https://commons.wikimedia.org/wiki/File:Becher_con_una_mole_di_diverse_sostanze.jpg) | GloriaBo | CC BY-SA 4.0 (checked from the site owner's screenshots of the file page, 22 December 2026) | GCSE Learn `c3-moles`, after part 2 |
 | `potassium-under-oil.webp` (960 x 960) | [Potassium.jpg](https://commons.wikimedia.org/wiki/File:Potassium.jpg) | Jurii | CC BY 3.0 (checked from the site owner's screenshots of the file page, 22 December 2026) | GCSE Learn `c1-g1`, after part 1 |
 | `chlorine-bromine-iodine-bulbs.webp` (800 x 350) | [Halogens.jpg](https://commons.wikimedia.org/wiki/File:Halogens.jpg) | W. Oelen | CC BY-SA 3.0 (checked from the site owner's screenshots of the file page, 22 December 2026) | GCSE Learn `c1-g7`, after part 1 |
@@ -112,6 +138,33 @@ Owner decision, 20 December 2026: narajos.com is a free, not-for-profit teaching
 Supplied but not yet placed: sagittal normal cervical spine MRI (Bruno Di Muzio, rID 38418).
 
 Changes: converted to WebP, no other changes. The case number (rID) is not shown in the credit because it was not confirmed from the case page.
+
+## GCSE Learn photographs from the banks (22 December 2026)
+
+Chosen from Mr R Meade's bank (credited "Mr R Meade, with permission") and Dr Narajos' own bank ("Author's own photograph"). Dr Narajos confirmed on 22 December 2026 that the hearts are lamb hearts.
+
+| File | Bank source | GCSE Learn lesson |
+| --- | --- | --- |
+| `lamb-heart-outside.webp` (750 x 1000) | `meade-b3-039`, resized | `b2-heart`, after part 3 |
+| `lamb-heart-opened-valve.webp` (750 x 1000) | `meade-b3-007`, resized | `b2-heart`, after part 2 |
+| `heart-large-vessel-openings.webp` (750 x 1000) | `meade-b3-008`, resized | `b2-vessels`, after part 1 |
+| `limewater-turned-cloudy.webp` (750 x 1000) | `meade-b1-007`, resized | `c8-gases`, after part 3 |
+| `spring-stretched-by-masses.webp` (430 x 571) | `meade-b2-006`, cropped | `p1-epe`, after part 1 |
+| `transverse-wave-on-a-string.webp` (960 x 720) | `meade-b2-049`, resized | `p6-types`, after part 2 |
+| `hydrochloric-acid-bottle-hazards.webp` (548 x 620) | `meade-b1-022`, resized | `c4-strong`, after part 1 |
+| `broccoli-in-plastic-film.webp` (615 x 563) | `own-195`, cropped | `c2-polymers`, after part 2 |
+| `household-recycling-boxes.webp` (960 x 720) | `own-201`, resized | `c9-footprint`, after part 2 |
+| `quadrat-counting-on-grass.webp` (792 x 393) | `meade-b1-030`, cropped | `b7-chains2`, after part 1 |
+| `rice-terraces-in-valley.webp` (960 x 720) | `own-017`, resized | `c9-greenhouse`, after part 2 |
+| `ewes-with-and-without-fleece.webp` (960 x 720) | `own-190`, resized | `c10-resources`, after part 2 |
+| `root-tip-cells-no-scale.webp` (750 x 1000) | `own-152`, resized | `b1-micro2`, after part 3 |
+| `rainbow-in-waterfall-spray.webp` (595 x 303) | `own-marmore-falls-rainbow-valley` (video still), cropped | `p6-em`, after part 3 |
+
+Radiopaedia image, used under the owner decision of 20 December 2026 recorded above: `coronary-artery-before-after-stent.webp` (704 x 1286), from [LAD occlusion with successful percutaneous intervention](https://radiopaedia.org/cases/179591), Stefan Tigges, Radiopaedia.org, rID 179591, CC BY-NC-SA 3.0. Two images downloaded by Dr Narajos, cropped, joined and labelled (blockage and stent positions follow the case's own marker and findings). GCSE Learn `b2-chd`, after part 2, and Human Biology F170 `2.1.3.arteries`. The adapted image stays under the same licence.
+
+Image generated by author: `clinical-photos/salt-conducts-only-in-solution.webp` (960 x 1218), GCSE Learn `c2-ionic`, after part 5. Two images made by the owner with Canva AI, 22 December 2026, cropped, joined and labelled A and B. Corrected before use: the minus sign was moved to the socket that the black lead uses, a stray circle was removed, bubbles above the surface of the solution were removed, and the solid salt label was reset in capitals to match the other image. The circuit was checked: it is complete in both, the rods reach the salt, and the bulb is lit only for the solution.
+
+Rejected, 22 December 2026: "Difuzija KMN04-4.jpg" (potassium permanganate in water). It is offered as diffusion, but it mainly shows bulk flow: trails from sinking crystals, and denser solution collecting at the bottom. Do not use dye or crystals moving through still water as evidence of diffusion. A gel, such as agar, prevents bulk flow. Also rejected: "Gallium Pellets.jpg" (all the pieces look solid, so it does not show melting) and "Zn reaction with HCl.JPG" (the bubbles are hard to see). The owner also decided against the antibiotic disc plate (`meade-b3-012`) for the GCSE diffusion lesson `b1-diffusion`, which stays without a photo for now.
 
 ## Dr Narajos' own photographs, batch 1 (18 December 2026)
 

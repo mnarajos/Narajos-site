@@ -63,7 +63,7 @@ export const gcseLearnTextC5 = {
   parts: [
    ["The theory", "Particles must collide to react. They also need at least the activation energy. A collision that has enough energy is a successful collision. The rate of reaction depends on the frequency of collisions, and on how many of them are successful."],
    ["Temperature", "At a higher temperature, the particles move faster. They collide more often, and a bigger fraction of the collisions have enough energy to react. So the rate increases."],
-   ["Concentration, pressure and surface area", "In a more concentrated solution, or at a higher pressure of a gas, there are more particles in the same volume. They collide more often, so the rate increases. A larger surface area of a solid means that more particles are exposed to collisions, so the rate increases."]
+   ["Concentration, pressure and surface area", "In a more concentrated solution, or at a higher pressure of a gas, there are more particles in the same volume. They collide more often, so the rate increases. A larger surface area of a solid means that more particles are exposed, so collisions are more frequent and the rate increases."]
   ],
   watch: "A good explanation says that collisions are more frequent, and for temperature it also says that more collisions have enough energy.",
   take: [
@@ -75,7 +75,7 @@ export const gcseLearnTextC5 = {
  "c6-catalysts": {
   idea: "A catalyst speeds up a reaction by giving a different pathway with a lower activation energy, and it is not used up.",
   parts: [
-   ["What a catalyst does", "A catalyst increases the rate of a reaction without being used up. It provides an alternative reaction pathway, which has a lower activation energy. More collisions are then successful, so the reaction is faster."],
+   ["What a catalyst does", "A catalyst increases the rate of a reaction without being used up. It provides an alternative reaction pathway, which has a lower activation energy. A greater proportion of the collisions are then successful, so the reaction is faster."],
    ["Reaction profile", "On a reaction profile, the curve with a catalyst has a lower peak than the curve without one. The reactants and the products stay at the same energy levels."],
    ["Using catalysts", "Enzymes are biological catalysts. Different reactions need different catalysts. In industry, catalysts allow a lower temperature to be used, which saves energy and money. Cars use catalysts too, as the photo below shows."]
   ],
@@ -89,7 +89,7 @@ export const gcseLearnTextC5 = {
  "c6-reversible": {
   idea: "In a reversible reaction, the products can react to make the reactants again. In a closed system, it reaches equilibrium.",
   parts: [
-   ["Reversible reactions", "A reversible reaction is shown with the symbol ⇌. The forward reaction makes the products and the reverse reaction makes the reactants. For example, ammonium chloride ⇌ ammonia + hydrogen chloride. Blue hydrated copper sulfate ⇌ white anhydrous copper sulfate + water."],
+   ["Reversible reactions", "A reversible reaction is shown with the symbol ⇌. The forward reaction makes the products and the reverse reaction makes the reactants. For example, ammonium chloride ⇌ ammonia + hydrogen chloride. Blue hydrated copper sulfate ⇌ white anhydrous copper sulfate + water. The photo below shows both substances."],
    ["Energy", "If the forward reaction is exothermic, the reverse reaction is endothermic. The same amount of energy is transferred in each direction."],
    ["Equilibrium", "In a closed system, where nothing can get in or out, a reversible reaction reaches equilibrium. At equilibrium, the forward and reverse reactions happen at exactly the same rate. The amounts of reactants and products stay constant, but the reactions have not stopped."]
   ],
@@ -105,7 +105,7 @@ export const gcseLearnTextC5 = {
   parts: [
    ["The rule", "Le Chatelier's principle says that if a change is made to a system at equilibrium, the system moves to counteract the change."],
    ["Concentration", "Increasing the concentration of a reactant makes the system move to make more products. Reducing the concentration of a product has the same effect."],
-   ["Temperature", "If the temperature is raised, the equilibrium moves in the endothermic direction, which takes in energy. If the temperature is lowered, it moves in the exothermic direction."],
+   ["Temperature", "If the temperature is raised, the equilibrium moves in the endothermic direction, which takes in energy. If the temperature is lowered, it moves in the exothermic direction. The photo below shows this happening."],
    ["Pressure", "For gases, if the pressure is increased, the equilibrium moves to the side with fewer gas molecules. If the pressure is decreased, it moves to the side with more gas molecules."],
    ["Worked example", "N₂ + 3H₂ ⇌ 2NH₃. The forward reaction is exothermic. There are 4 gas molecules on the left and 2 on the right. A high pressure moves the equilibrium to the right, so more ammonia forms. A higher temperature moves it to the left, so less ammonia forms."]
   ],
@@ -119,7 +119,7 @@ export const gcseLearnTextC5 = {
  "c7-crude": {
   idea: "Crude oil is a mixture of hydrocarbons, and most of them are alkanes.",
   parts: [
-   ["Where it comes from", "Crude oil is a finite resource. It formed from the remains of ancient marine organisms, mainly plankton, that were buried in mud and changed over millions of years."],
+   ["Where it comes from", "Crude oil is a finite resource. It formed from the remains of ancient marine organisms, mainly plankton, that were buried in mud and changed over millions of years. The photo below shows crude oil."],
    ["Hydrocarbons", "A hydrocarbon is a molecule that contains hydrogen and carbon atoms only. Most of the hydrocarbons in crude oil are alkanes. Alkanes are saturated, which means that all the bonds between the carbon atoms are single bonds."],
    ["The alkanes", "The general formula of the alkanes is CₙH₂ₙ₊₂. Methane is CH₄, ethane is C₂H₆, propane is C₃H₈ and butane is C₄H₁₀. Each alkane has one more carbon atom than the one before."]
   ],
@@ -208,7 +208,7 @@ export const gcseLearnTextC5 = {
   parts: [
    ["Hydrogen", "Hold a lit splint at the mouth of the test tube. Hydrogen burns with a squeaky pop."],
    ["Oxygen", "Hold a glowing splint in the gas. Oxygen relights the splint."],
-   ["Carbon dioxide", "Bubble the gas through limewater. Carbon dioxide turns limewater cloudy (milky)."],
+   ["Carbon dioxide", "Bubble the gas through limewater. Carbon dioxide turns limewater cloudy (milky). The photo below shows this test."],
    ["Chlorine", "Hold damp litmus paper in the gas. Chlorine bleaches the litmus paper white. It may turn red briefly first, because chlorine solution is acidic."]
   ],
   watch: "A glowing splint relights in oxygen. A lit splint pops in hydrogen. Do not mix the two up.",

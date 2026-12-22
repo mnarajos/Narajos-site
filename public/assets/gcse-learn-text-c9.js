@@ -34,7 +34,7 @@ export const gcseLearnTextC9 = {
   idea: "Greenhouse gases keep the Earth warm enough for life. Human activities are increasing them, which many scientists think is causing the Earth to warm and the climate to change.",
   parts: [
    ["The greenhouse effect", "Water vapour, carbon dioxide and methane are greenhouse gases. Radiation from the Sun passes through the atmosphere and warms the Earth's surface. The Earth then gives out longer wavelength infrared radiation. Greenhouse gases absorb some of this and send it back out in all directions, so the Earth stays warm enough for life."],
-   ["Human activities", "Some human activities increase the greenhouse gases. Burning fossil fuels and deforestation increase carbon dioxide. Farming cattle and rice, and landfill waste, increase methane."],
+   ["Human activities", "Some human activities increase the greenhouse gases. Burning fossil fuels and deforestation increase carbon dioxide. Farming cattle and rice, and landfill waste, increase methane. The photo below shows rice fields."],
    ["Global climate change", "Many scientists believe that more greenhouse gases will make the Earth's surface warmer. This is a cause of climate change. Possible effects include rising sea levels, more flooding, more extreme weather, changes to where food can be grown, and changes to the habitats of animals and plants."],
    ["Judging the evidence", "Climate is very complex, so it is hard to model. Models are simplified, so some opinions in the media may use only part of the evidence and may be biased. Peer review, where other scientists check the work, helps to check that the results and conclusions are valid."]
   ],
@@ -49,7 +49,7 @@ export const gcseLearnTextC9 = {
   idea: "A carbon footprint is the total amount of carbon dioxide and other greenhouse gases given out over the whole life of a product, service or event. It can be reduced by cutting emissions of carbon dioxide and methane.",
   parts: [
    ["What a carbon footprint is", "The carbon footprint counts the greenhouse gases given out at every stage of a product's life cycle. For example, making, transporting and using a product all add to its footprint."],
-   ["Reducing the footprint", "To reduce the carbon footprint we can use less fossil fuel and more renewable energy. We can also improve energy efficiency, use less transport, and cut down on waste. Reducing methane means reducing the amount of waste sent to landfill and the number of cattle farmed for food."],
+   ["Reducing the footprint", "To reduce the carbon footprint we can use less fossil fuel and more renewable energy. We can also improve energy efficiency, use less transport, and cut down on waste. Reducing methane means reducing the amount of waste sent to landfill and the number of cattle farmed for food. The photo below shows household recycling."],
    ["Why actions are limited", "Actions may be limited because they cost money or the technology may not be ready. Some people do not agree or do not want to change how they live. Countries also have different needs and priorities. Some actions also need countries to work together."]
   ],
   watch: "The carbon footprint is not just carbon dioxide. It includes other greenhouse gases such as methane.",
@@ -78,7 +78,7 @@ export const gcseLearnTextC9 = {
   idea: "Humans use the Earth's resources for warmth, shelter, food and transport. Finite resources will run out, but renewable resources can be replaced as quickly as we use them.",
   parts: [
    ["Natural and made products", "Natural resources provide food, timber, clothing and fuels. Agriculture adds to these. Some natural products are replaced by synthetic ones. For example, synthetic fibres can replace cotton and wool, and plastics can replace wood."],
-   ["Finite and renewable", "A finite resource, such as crude oil or a metal ore, will run out because it takes millions of years to form. A renewable resource, such as wood from a managed forest, can be replaced as fast as it is used."],
+   ["Finite and renewable", "A finite resource, such as crude oil or a metal ore, will run out because it takes millions of years to form. A renewable resource, such as wood from a managed forest, can be replaced as fast as it is used. The photo below shows the source of another renewable resource, wool."],
    ["Sustainable development", "Sustainable development meets the needs of people today without stopping future generations from meeting their own needs. Chemists help by improving farming and industrial processes and by making new products."]
   ],
   watch: "Renewable does not mean it can never run out. A resource is only renewable if it is replaced as fast as it is used.",
@@ -92,7 +92,7 @@ export const gcseLearnTextC9 = {
   idea: "Potable water is water that is safe to drink. It is not pure water, because it still contains some dissolved substances.",
   parts: [
    ["Potable and pure", "Potable water has low levels of dissolved salts and microbes. It is not chemically pure, because it contains dissolved substances. Pure water contains only water molecules."],
-   ["Making potable water in the UK", "In the UK, rain fills lakes, rivers and underground sources with fresh water. To make it potable, we choose a suitable source of fresh water. Then we pass it through filter beds to remove solid particles. Then we sterilise it to kill microbes, using chlorine, ozone or ultraviolet light."],
+   ["Making potable water in the UK", "In the UK, rain fills lakes, rivers and underground sources with fresh water. To make it potable, we choose a suitable source of fresh water. Then we pass it through filter beds to remove solid particles. The photo below shows filter beds. Then we sterilise it to kill microbes, using chlorine, ozone or ultraviolet light."],
    ["When fresh water is limited", "If there is not enough fresh water, salty water or sea water can be used. Desalination removes the salt. It can be done by distillation, or by reverse osmosis, which uses membranes. Both need large amounts of energy, so they are expensive."],
    ["Testing water", "In the required practical, you test water samples for pH and dissolved solids, and purify water by distillation."]
   ],
@@ -120,7 +120,7 @@ export const gcseLearnTextC9 = {
  "c10-metals": {
   idea: "This is Higher tier content. Copper ores are running low, so new methods such as phytomining and bioleaching are used to get copper from low-grade ores.",
   parts: [
-   ["The problem", "This is Higher tier content. The Earth's resources of metal ores are limited. Copper ores are becoming scarce. Traditional mining digs up and moves huge amounts of rock, which harms the environment."],
+   ["The problem", "This is Higher tier content. The Earth's resources of metal ores are limited. Copper ores are becoming scarce. Traditional mining digs up and moves huge amounts of rock, which harms the environment. The photo below shows a traditional copper mine."],
    ["Phytomining", "Plants grow on soil that contains copper compounds. The plants absorb the copper compounds. The plants are harvested and burned, and the ash contains the metal compounds."],
    ["Bioleaching", "Bacteria feed on low-grade ore and make a leachate, a solution that contains copper compounds."],
    ["Getting the copper", "The copper can be obtained from the solutions by displacement using scrap iron, or by electrolysis. Iron is more reactive than copper, so iron displaces copper from the solution."],

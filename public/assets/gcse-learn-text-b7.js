@@ -59,7 +59,7 @@ export const gcseLearnTextB7 = {
  "b7-chains2": {
   idea: "You can estimate population size with quadrats and study how organisms are distributed with a transect.",
   parts: [
-   ["Estimating population size", "Count the organisms in each quadrat and work out the mean number per quadrat. Then multiply the mean by the number of quadrats that would fit in the whole area. For example, a mean of 4 daisies in a 1 m² quadrat, in a field of 500 m², gives about 4 × 500 = 2000 daisies."],
+   ["Estimating population size", "Count the organisms in each quadrat and work out the mean number per quadrat. Then multiply the mean by the number of quadrats that would fit in the whole area. For example, a mean of 4 daisies in a 1 m² quadrat, in a field of 500 m², gives about 4 × 500 = 2000 daisies. The photo below shows a quadrat in use."],
    ["Random sampling", "Use random sampling to avoid bias. One method is to lay out two tape measures at right angles to make a grid, and use random numbers as coordinates to place each quadrat. Use a large number of quadrats, so that the mean is representative of the whole area."],
    ["Transects", "Use a transect when conditions change across the habitat, for example from the edge of a path to under a tree. Lay a tape measure across the habitat and place a quadrat at regular intervals along it. This shows how the organisms change as the conditions change, such as light level."],
    ["Required practical", "In the required practical, you measure the population size of a common species in a habitat, or you investigate how a factor affects its distribution. Say what you measure, how many quadrats you use and how you place them without bias."]
