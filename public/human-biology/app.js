@@ -127,7 +127,7 @@ function unitLinks(units){
 function showHome(section){
  const units=window.KeystoneHumanCatchup?.unitList||[
   {id:"f170",title:"Fundamentals of human biology"},{id:"f171",title:"Health and disease"}];
- var h='<div class="k-wrap hb-overview">'+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<section class="k-home-hero"><span class="k-eyebrow">Cambridge OCR AAQ</span><h1>Human Biology</h1></section><exam-countdown data-course="human" hidden></exam-countdown>';
+ var h='<div class="k-wrap hb-overview">'+fcRemind()+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<section class="k-home-hero"><span class="k-eyebrow">Cambridge OCR AAQ</span><h1>Human Biology</h1></section><exam-countdown data-course="human" hidden></exam-countdown>';
  h+=continueLearning()+unitLinks(units);
  h+='<section class="hb-skills-home" aria-labelledby="hb-skills-heading"><h2 id="hb-skills-heading">Skills practice</h2><p class="hb-section-note">Maths, data and exam-answer skills for F170 and F171: calculations, comparing results, command words and precise wording.</p><ul class="hb-link-list"><li><a href="#skills/f170"><span class="hb-unit-code">F170</span><strong>Fundamentals skills</strong>'+kIcon("chevron")+'</a></li><li><a href="#skills/f171"><span class="hb-unit-code">F171</span><strong>Health and disease skills</strong>'+kIcon("chevron")+'</a></li></ul></section>';
  h+='<p class="k-privacy-small">Your progress stays in this browser.</p></div>';
@@ -156,9 +156,14 @@ function mountStudyFinder(){
  finder.mount(main,{groups,entries});
 }
 function showTopics(){render(crumb("home","Overview")+'<div class="hero"><div class="eyebrow">F170 topic map</div><h1>Explore the specification</h1><p class="lead">Select an area to study its learning sections. This pilot does not yet cover every individual breadth-and-depth statement.</p></div><div class="grid">'+areas.map(areaHtml).join("")+'</div>'+sourceNote());}
+function fcRemind(){
+ if(!window.KeystoneFlashReminder)return "";
+ var d170=cards.filter(function(c){return review.due(c.id)&&!review.secure(c.id);}).length,d171=f171Cards.filter(function(c){return review.due(c.id)&&!review.secure(c.id);}).length;
+ return KeystoneFlashReminder.markup({count:d170+d171,href:d170?"#cards/due":"#cards/f171-due",key:"narajos-human-biology-flashcard-reminder-hidden-v1",esc:esc});
+}
 function showArea(id){
  var a=areaById[id];if(!a)return notFound();
- var h=crumb("topics","All topic areas")+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<div class="k-compact-hero"><div class="eyebrow">F170 · Topic Area '+a.number+'</div><h1>'+esc(a.title)+'</h1></div>';
+ var h=fcRemind()+crumb("topics","All topic areas")+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<div class="k-compact-hero"><div class="eyebrow">F170 · Topic Area '+a.number+'</div><h1>'+esc(a.title)+'</h1></div>';
  h+='<div class="k-quick-buttons"><a class="k-shortcut primary" href="#challenge/f170/a'+a.number+'"><span class="k-mini-symbol">'+kIcon("bolt")+'</span><span><strong>Practise questions</strong><small>Different formats and feedback</small></span></a><a class="k-shortcut secondary" href="#cards/'+a.id+'"><span class="k-mini-symbol">▤</span><span><strong>Flashcards</strong><small>Active recall</small></span></a></div>';
  if(flashTopics)h+=flashTopics.button(a.id,esc);
  h+='<h2 class="k-subhead">Learn a specific topic</h2><div class="lesson-list">';

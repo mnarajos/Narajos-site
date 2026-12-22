@@ -260,7 +260,7 @@ function create(E){
  function route(hash){if(hash==="spaced")return menu();if(/^spaced-(?:due|new|weak|secure|resume)$/.test(hash))return start(hash);menu();}
  function isActive(){return !!(active&&!active.over);}
  function adopt(session){active=session;if(E.guardOn)E.guardOn();return show();}
- return {route:route,isActive:isActive,adopt:adopt,topics:topics,getMode:getMode,setMode:setMode,modeButtons:modeButtons,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
+ return {route:route,isActive:isActive,adopt:adopt,topics:topics,dueCount:function(){return dueCards().length;},getMode:getMode,setMode:setMode,modeButtons:modeButtons,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
 }
 root.KeystoneAlevelReview=root.KeystoneFlashRunner={create:create,hintPattern:hintPattern,keyboardable:keyboardable};
 })(window);
