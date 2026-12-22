@@ -183,6 +183,34 @@
   const reviewId = c => c.id + '@' + c.course;
   function cardFor(id) { const at = String(id).lastIndexOf('@'); return at < 0 ? null : findCard(id.slice(0, at), id.slice(at + 1)) || null; }
   const entryFor = c => c ? entries.find(e => e.id === c.id && e.courses.includes(c.course)) : null;
+  // When a course gets its own entry for a term, the old entry loses that course. A saved card then moves to the
+  // new entry and keeps its review history, but only for the reviewed pairs listed here: matching by term alone
+  // could move a card to a different meaning (an electrical cell to a living cell). One line per split:
+  // 'old ID|course': 'new ID'. A line does nothing until the data has made the change.
+  const MOVED = {
+    'SCI-0388|alevel-biology': 'SCI-1153', // gene
+    'SCI-0058|alevel-biology': 'SCI-1155', // antigen
+  };
+  function successor(c) {
+    if (entryFor(c)) return null;
+    const id = MOVED[c.id + '|' + c.course];
+    return id ? entries.find(e => e.id === id && e.courses.includes(c.course)) || null : null;
+  }
+  async function carryOver() {
+    if (!cards.some(successor)) return;
+    await change(latest => {
+      let moved = false;
+      for (const c of latest.slice()) {
+        const next = successor(c); if (!next) continue;
+        const there = latest.find(x => x.id === next.id && x.course === c.course);
+        // Already saved under the new entry as well: keep one card, with whichever history has more reviews.
+        if (there) { if (((c.review && c.review.seen) || 0) > ((there.review && there.review.seen) || 0)) there.review = c.review; latest.splice(latest.indexOf(c), 1); }
+        else c.id = next.id;
+        moved = true;
+      }
+      return moved ? undefined : false;
+    });
+  }
   const esc = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const engine = {
     get: id => cardFor(id)?.review || null,
@@ -324,6 +352,6 @@
   const options = [...course.options].map(o => o.value), requested = new URLSearchParams(location.search).get('course');
   let remembered = ''; try { remembered = localStorage.getItem(courseKey) || ''; } catch (_) {}
   if (options.includes(requested)) course.value = requested; else if (remembered && options.includes(remembered)) course.value = remembered;
-  fetch('/dictionary/data.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.version!==1 || !Array.isArray(data.entries))throw Error();entries=data.entries;route(true);}).catch(()=>{loadFailed=true;render();});
+  fetch('/dictionary/data.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.version!==1 || !Array.isArray(data.entries))throw Error();entries=data.entries;return carryOver();}).then(()=>{route(true);}).catch(()=>{loadFailed=true;render();});
 })();
 
