@@ -2306,7 +2306,7 @@ const MU=(function(){
         +`<details><summary>Compare with the marking points</summary><ol>${t.points.map(p=>"<li>"+esc(p)+"</li>").join("")}</ol><p><b>An answer that gains full marks:</b> ${esc(t.model)}</p></details>`;
     } else {
       if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${t.opts.map((o,j)=>`<label><input type="radio" name="mu-o" value="${j}"${M.pick[t.id]===j?" checked":""}${M.done[t.id]?" disabled":""}><span>${esc(o.t)}</span></label>`).join("")}</fieldset>`;
-      else h+=`<p><b>${esc(t.q)}</b></p><p class="mu-note">Make the change in the model above, then press Check.</p>`;
+      else h+=`<p><b>${esc(t.q)}</b></p><p class="mu-note">Make the change in the model, then press Check.</p>`;
       if(t.mystery&&!M.done[t.id]) h+=`<div class="mu-row"><button type="button" class="act" id="mu-myst">Show the mutated gene</button></div>`;
       if(M.hint[t.id]&&!M.done[t.id]) h+=`<p class="mu-fb" id="mu-hint" tabindex="-1"><b>Hint:</b> ${esc(t.hint)}</p>`;
       if(M.done[t.id]) h+=`<p class="mu-fb ok" id="mu-fb" tabindex="-1"><b>Correct.</b> ${esc(t.ok)}</p>`;
