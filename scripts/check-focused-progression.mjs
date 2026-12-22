@@ -7,6 +7,10 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(
 try{
  const page=await browser.newPage({viewport:{width:375,height:812}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/teacher/');
+ // A first visit asks only for the year group; revision sets come after the taught lessons.
+ assert(await page.locator('#first-hint').isVisible());assert(await page.locator('#lesson-step').isHidden());
+ await page.getByRole('button',{name:'Year 11',exact:true}).click();assert(await page.locator('#first-hint').isHidden());
+ assert.equal(await page.locator('#lesson').inputValue(),'o1');await page.selectOption('#lesson','fq-bond');
  // One set-up for both activities: Year and Topic stay in view; other topics sit behind Add topics.
  assert(await page.locator('#year-step').isVisible());assert(await page.locator('#lesson-step').isVisible());
  assert.equal(await page.locator('#courses').count(),0);
@@ -55,6 +59,11 @@ try{
  assert(await page.evaluate(()=>['f71','sp1','pe1','wv9'].every(k=>Object.values(TODAY).flat().includes(k))));
  // Teacher view lists answers; a board link opens on the board without showing the answer page; a settings link restores the choice.
  await page.click('#teacherview');assert.match(await page.locator('#where').textContent(),/Teacher view/);assert(await page.locator('.tv .tv-a').count()>0);await page.keyboard.press('Escape');
+ // An A-level Do Now uses biology only; a Do Now link reopens with the same questions ticked.
+ await page.getByRole('button',{name:'Year 12 · A-level Biology',exact:true}).click();assert(await page.evaluate(()=>sugg.every(q=>lessonOf(q.l).sci==='Biology')));
+ await page.getByRole('button',{name:'Year 10',exact:true}).click();await page.selectOption('#lesson','el2');
+ const ticked=await page.evaluate(()=>chosen().filter(q=>!q.gen).map(q=>q.q));const dn=await page.evaluate(()=>settingsLink(false));
+ await page.goto(dn);assert.deepEqual(await page.evaluate(()=>chosen().filter(q=>!q.gen).map(q=>q.q)),ticked);
  const link=await page.evaluate(()=>{S.year=11;S.lesson='wv5';S.mode='quiz';S.count=10;S.sources=null;return settingsLink(true);});
  await page.goto(link);assert(await page.locator('#stage').evaluate(e=>e.classList.contains('open')));assert.match(await page.locator('#where').textContent(),/MWB quiz/);
  assert.equal(await page.evaluate(()=>location.search),'');assert.deepEqual(await page.evaluate(()=>[S.year,S.lesson,S.mode,S.count]),[11,'wv5','quiz',10]);

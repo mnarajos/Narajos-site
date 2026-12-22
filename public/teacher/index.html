@@ -245,6 +245,8 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
   .q .more{min-height:44px}
 }
 @media(max-width:360px){.types{grid-template-columns:minmax(0,1fr)}}
+#first-hint{display:none;margin:0;padding:18px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:1.05rem}
+.first #first-hint{display:block}.first .panel>*:not(#year-step),.first .results>*:not(#first-hint){display:none!important}
 .actions #teacherview{display:none}
 .tv{margin:0 auto;padding:0 0 4vh 1.6em;max-width:46rem;font-size:1.05rem;text-align:left}
 .tv>li{padding:12px 0;border-bottom:1px solid var(--line)}.tv>li::marker{color:var(--brand);font-weight:700}
@@ -367,6 +369,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
   </section>
 
   <section class="results" aria-label="Questions">
+    <p id="first-hint">Choose a year group to see questions.</p>
     <p id="draft-status" class="hint" role="status" hidden></p>
     
     <div class="sumbar" id="sumbar" hidden>
@@ -3137,6 +3140,7 @@ const S={last:{},related:false,sources:null,timed:false,count:5,year:11,lesson:n
 let sugg=[];      // current suggestions
 let extQ=null;    // current extension question
 let customised=false;
+let firstVisit=false; // nothing saved and no link: ask for the year group before showing a set
 const FQ_STORAGE_KEY="narajos-focused-questions-current-v1";
 function saveDraft(){try{localStorage.setItem(FQ_STORAGE_KEY,JSON.stringify({config:S,questions:sugg,extension:extQ,customised}));$("#draft-status").hidden=true;}catch(_){$("#draft-status").hidden=false;$("#draft-status").textContent="Changes cannot be saved in this browser. Copy or print your questions before leaving.";}}
 function restoreDraft(){
@@ -3164,9 +3168,9 @@ const isNeed=q=>S.mode==="donow"&&needRank(q)>=0;
 function initYears(){
   const box=$("#years");
   box.innerHTML="";
-  [7,8,9,10,11,12,13].forEach(y=>{const b=document.createElement("button");b.className="pill";b.textContent=y;b.setAttribute("aria-label","Year "+y+(y>=12?" · A-level Biology":""));b.setAttribute("aria-pressed",y===S.year);
+  [7,8,9,10,11,12,13].forEach(y=>{const b=document.createElement("button");b.className="pill";b.textContent=y;b.setAttribute("aria-label","Year "+y+(y>=12?" · A-level Biology":""));b.setAttribute("aria-pressed",y===S.year&&!firstVisit);
     if(!TODAY[y]){b.disabled=true;b.title="Coming soon";}
-    b.addEventListener("click",()=>{if(S.year===y)return;S.year=y;S.lesson=S.last[y]||null;S.sources=null;$("#source-search").value="";initYears();initLessons();regen();$("#years [aria-pressed=true]").focus();});box.appendChild(b);});
+    b.addEventListener("click",()=>{if(S.year===y&&!firstVisit)return;if(firstVisit){firstVisit=false;document.body.classList.remove("first");}S.year=y;S.lesson=S.last[y]||null;S.sources=null;$("#source-search").value="";initYears();initLessons();regen();$("#years [aria-pressed=true]").focus();});box.appendChild(b);});
 }
 function suggestedLesson(){return TODAY[S.year][0];} // No assumption about another school’s current timetable
 function initLessons(){
@@ -3634,7 +3638,7 @@ function teacherView(){
   $("#sbody").innerHTML=`<ol class="tv">${list.map(q=>{const c=reteachFor(q)||{};const watch=q.w||c.slip;
     return `<li><div class="tv-q">${esc(q.q)}</div>${q.o?`<ul class="opts">${q.o.map((o,k)=>`<li>${"ABCD"[k]} ${esc(o)}</li>`).join("")}</ul>`:""}
       <div class="tv-a">${esc(ansText(q))}${q.acc?` <span class="acc">(accept ${esc(q.acc)})</span>`:""}</div>
-      ${watch?`<div class="tv-n"><b>Watch for:</b> ${esc(watch)}</div>`:""}${c.say?`<div class="tv-n"><b>Say:</b> ${esc(c.say)}</div>`:""}</li>`;}).join("")}</ol>`;
+      ${q.gen?(q.steps&&q.steps.length?`<div class="tv-n"><b>Working:</b> ${q.steps.map(esc).join(" → ")}</div>`:(q.why?`<div class="tv-n"><b>Working:</b> ${esc(q.why)}</div>`:"")):(watch?`<div class="tv-n"><b>Watch for:</b> ${esc(watch)}</div>`:"")+(c.say?`<div class="tv-n"><b>Say:</b> ${esc(c.say)}</div>`:"")}</li>`;}).join("")}</ol>`;
   ctrls([]);
 }
 // A link carries the year, topic and activity, so a set chosen on one device opens on another.
@@ -3644,8 +3648,24 @@ function settingsLink(board){
   u.searchParams.set("y",S.year);u.searchParams.set("t",S.lesson);u.searchParams.set("a",S.mode);
   if(S.mode==="quiz"){u.searchParams.set("n",S.count);const k=chosenSourceKeys();if(k.length>1||k[0]!==S.lesson)u.searchParams.set("s",k.join("."));}
   if(S.types.length<4)u.searchParams.set("p",S.types.join(""));
+  if(S.mode==="donow")u.searchParams.set("q",chosen().map(q=>q.gen?"g:"+q.gen:q.id).join("."));
   if(board)u.searchParams.set("board","1");
   return u.toString();
+}
+let linkedQuestions=[];
+// A Do Now link names its questions, so the set checked on one device is the set that opens on another.
+// Calculations are named by skill and get fresh numbers.
+function useLinkedQuestions(){
+  const nq=s=>s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const picked=linkedQuestions.map(id=>{
+    if(id.startsWith("g:")){const g=GENS.find(x=>x.id===id.slice(2));if(!g||!seqOf().includes(g.l))return null;const q=makeGen(g),slot=slotOf(g.l);return {...q,slot,reason:reasonFor(q,slot)};}
+    const q=QS.find(x=>x.id===id);if(!q||!seqOf().includes(q.l))return null;const slot=slotOf(q.l);return {...q,slot,reason:reasonFor(q,slot)};
+  }).filter(Boolean);
+  linkedQuestions=[];
+  if(!picked.length)return;
+  const seen=new Set(picked.map(q=>nq(q.q)));
+  sugg=[...picked.map(q=>({...q,on:true})),...sugg.filter(q=>!seen.has(nq(q.q))).map(q=>({...q,on:false,flag:false}))].slice(0,Math.max(10,picked.length));
+  customised=true;
 }
 function applyLink(){
   const p=new URLSearchParams(location.search), y=Number(p.get("y")), t=p.get("t");
@@ -3654,6 +3674,7 @@ function applyLink(){
   S.count=[5,10,15,20].includes(Number(p.get("n")))?Number(p.get("n")):5;
   const src=(p.get("s")||"").split(".").filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(y)));S.sources=src.length?src:null;
   const ty=[...(p.get("p")||"")].filter(c=>"RPCA".includes(c));S.types=ty.length?[...new Set(ty)]:["R","P","C","A"];
+  linkedQuestions=S.mode==="donow"?(p.get("q")||"").split(".").filter(Boolean).slice(0,12):[];
   try{history.replaceState(null,"",location.pathname);}catch(_){}
   return p.get("board")==="1";
 }
@@ -3810,6 +3831,8 @@ function syncMode(){
 }
 let recovered=restoreDraft();
 const linkBoard=applyLink(); if(linkBoard!==null) recovered=false;
+try{firstVisit=linkBoard===null&&!recovered&&localStorage.getItem(FQ_STORAGE_KEY)===null;}catch(_){firstVisit=false;}
+document.body.classList.toggle("first",firstVisit);
 initYears(); initLessons(); bindTypes();
 setPill("modes",S.mode);setPill("know",S.know);setPill("cls",S.cls);
 document.querySelectorAll("#types [data-v]").forEach(b=>b.setAttribute("aria-pressed",S.types.includes(b.dataset.v)));
@@ -3865,7 +3888,7 @@ $("#fullscreen").hidden=!document.documentElement.requestFullscreen;
 $("#fullscreen").addEventListener("click",()=>{if(document.fullscreenElement)document.exitFullscreen();else $("#stage").requestFullscreen?.().catch(()=>{});});
 document.addEventListener("fullscreenchange",()=>{$("#fullscreen").textContent=document.fullscreenElement?"Exit full screen":"Full screen";});
 // Recover the last locally saved question set, or offer a new one.
-if(!recovered)sugg=generate(); render();
+if(!recovered)sugg=generate(); if(linkedQuestions.length)useLinkedQuestions(); render();
 if(linkBoard&&chosen().length) start();
 </script>
 <script src="/teacher/saved-sets.js"></script>
