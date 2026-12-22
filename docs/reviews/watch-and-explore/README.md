@@ -71,6 +71,20 @@ The site owner asked for more demonstration videos for GCSE Learn lessons withou
 - **Reception.** Views and likes could not be read, so none are recorded.
 - **Limits.** The sodium and copper oxide films show teacher demonstrations, and each box says not to try them. The iron and sulfur prompt asks only what the stills and description confirm.
 
+## Four longer demonstrations played whole, added 22 December 2026
+
+The owner decided that longer demonstrations should also play whole, without start and stop times, and that these closed boxes should be labelled "Demonstration video" instead of "Optional video". TED-Ed animations keep "Optional video".
+
+| Course and placement | Video | Length | What it adds |
+| --- | --- | --- | --- |
+| GCSE P5 Acceleration required practical, after “The set-up” | [Required Practical AQA P10.1 Acceleration · Moseley School](https://www.youtube.com/watch?v=_0oDbrVYePc) (ID _0oDbrVYePc) | 12:35 | Two teachers do the practical on an air track, with results on a screen. |
+| GCSE C5 Bond energies, after “Two steps” | [Hydrogen Explosions (slow motion) · Periodic Videos](https://www.youtube.com/watch?v=qOTgeeTB_kA) (ID qOTgeeTB_kA) | 5:34 | Hydrogen balloons exploded and filmed in slow motion. |
+| GCSE C7 Properties of hydrocarbons, after “Chain length” | [burning fractions of crude oil · AQA Chemistry Videos By Mrs Roberts](https://www.youtube.com/watch?v=nXNCelwqUYw) (ID nXNCelwqUYw) | 6:54 | Colour, viscosity, ease of ignition and smokiness of flame compared across fractions. |
+| GCSE P5 Newton's second law, after “The law” | [Newton's Second Law · The Physics Classroom](https://www.youtube.com/watch?v=kAWB772aM-0) (ID kAWB772aM-0) | 3:24 | A cart on a track with a live graph of acceleration against force. |
+
+- **Review.** Chosen from titles, descriptions and stills; not played by the person adding them. The owner chose to use them whole.
+- **Limits.** The hydrogen film is made for a general audience and may go beyond GCSE. Sound and captions are unchecked.
+
 ## Exploring isotopes
 
 The [AQA Trilogy 5.1.1.5](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content) opening uses the existing sodium-23, sodium-24 and sodium-ion diagrams. Its optional link to [PhET Build an Atom](https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_all.html) lets learners independently vary particle counts and see atomic number, mass number and charge update together in nuclide notation. On the **Symbol** screen, adding one proton and one electron produced neutral hydrogen-1. Adding a neutron changed the mass number to 2, leaving the atomic number at 1 and charge at 0. The shell diagram compresses distances and enlarges particles. The starting screen retains access to Atom, Symbol and Game.
