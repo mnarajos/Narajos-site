@@ -2753,7 +2753,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "It is fluid because the phospholipids move around. It is a mosaic because proteins are scattered through it, like tiles.",
       "Glycoproteins and glycolipids act as receptors and for cell recognition. Cholesterol restricts the movement of phospholipids, making the membrane more stable.",
       "Beetroot cells contain a red pigment. If the membranes are damaged, more pigment leaks into the water. A colorimeter measures how much: more absorbance means more leakage.",
-      "For a fair test, keep everything else the same: disc size and number, volume of water, time and the source of the beetroot. Rinse the discs first to remove pigment from cut cells.",
+      "Control the other variables by keeping them the same: disc size and number, volume of water, time and the source of the beetroot. Rinse the discs first to remove pigment from cut cells.",
       "Beetroot pigment is red: it lets most red light through and absorbs more green light. So use green light (a green filter). The reading then changes more as more pigment leaks out.",
     ],
     checks: [
@@ -4132,7 +4132,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "prompt": "In a choice chamber experiment on humidity, which of these should be kept the same on both sides?",
         "options": [
           [
-            "The temperature and the light level",
+            "The temperature and the light intensity",
             ""
           ],
           [
