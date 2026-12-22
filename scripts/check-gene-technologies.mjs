@@ -395,7 +395,7 @@ try {
   // Step 4
   await rclick(page, '#rc-mix'); await rres(page, /A few cells take up a plasmid: these are transformed/);
   assert.equal(await page.locator('#rc-cells .rc-cell').count(), 12); assert.equal(await page.locator('#rc-cells .rc-cell.has').count(), 3);
-  await rclick(page, '#rc-select'); await rres(page, /Only the transformed bacteria grow.*marker gene.*make human insulin.*genetic code is universal.*amplified in vivo/);
+  await rclick(page, '#rc-select'); await rres(page, /agar containing the antibiotic.*Only the transformed bacteria grow.*marker gene.*make human insulin.*genetic code is universal.*amplified in vivo/);
   assert.equal(await page.locator('#rc-cells .rc-cell.dead').count(), 9);
   // what goes wrong: introns, no promoter, no terminator
   const through = async (method, regs) => { await startAgain(page); await rclick(page, `[data-method="${method}"]`); for (const r of regs) await rclick(page, `[data-reg="${r}"]`);
@@ -408,33 +408,35 @@ try {
 
   // ---- tasks ----
   page = await rec();
-  await rcheck(page); await until(page, '#rc-fb', /Not yet\. Choose a method in Step 1/);
+  await rcheck(page); await until(page, '#rc-fb', /Not yet\. Choose a way of making the fragment/);
   await page.locator('#rc-hintb').click(); await until(page, '#rc-hint', /Hint:/);
-  const rdo = { 1: () => rclick(page, '[data-method="rt"]'), 4: () => rclick(page, '[data-cut="A"]'), 6: () => rclick(page, '#rc-ligase'),
-    8: async () => { await rclick(page, '#rc-mix'); await rres(page, /transformed/); await rclick(page, '#rc-select'); await rres(page, /Only the transformed/); } };
-  const rans = { 2: 'It makes cDNA from mRNA.', 3: 'It cuts DNA at a specific base sequence', 5: 'It produces sticky ends that are complementary', 7: 'It joins the fragment to the plasmid', 9: 'To detect the cells', 10: 'The genetic code is universal' };
-  for (let n = 1; n <= 10; n++) {
-    await until(page, '#rc-task', new RegExp(`Task ${n} of 10`, 'i'));
+  // task 1 poses a problem: a fragment with introns is refused, either of the other two is accepted
+  await rclick(page, '[data-method="re"]'); await rcheck(page); await until(page, '#rc-fb', /Not yet\. This fragment contains introns/);
+  const rdo = { 1: () => rclick(page, '[data-method="gm"]'), 5: () => rclick(page, '[data-cut="A"]'), 7: () => rclick(page, '#rc-ligase'),
+    9: async () => { await rclick(page, '#rc-mix'); await rres(page, /transformed/); await rclick(page, '#rc-select'); await rres(page, /Only the transformed/); } };
+  const rans = { 2: 'The gene contains introns, and bacteria cannot remove introns.', 3: 'It makes cDNA from mRNA.', 4: 'It cuts DNA at a specific base sequence', 6: 'It produces sticky ends that are complementary', 8: 'It joins the fragment to the plasmid', 10: 'To detect the cells', 11: 'The genetic code is universal' };
+  for (let n = 1; n <= 11; n++) {
+    await until(page, '#rc-task', new RegExp(`Task ${n} of 11`, 'i'));
     if (rans[n]) {
       assert.equal(await page.locator('#rc-task input[type=radio]').count(), 4, 'four options in recombinant task ' + n);
-      if (n === 7) { await rchoose(page, 'It forms hydrogen bonds'); await rcheck(page); await until(page, '#rc-fb', /Not yet\..*without an enzyme/); }
+      if (n === 8) { await rchoose(page, 'It forms hydrogen bonds'); await rcheck(page); await until(page, '#rc-fb', /Not yet\..*without an enzyme/); }
       await rchoose(page, rans[n]);
     } else await rdo[n]();
     await rcheck(page); await until(page, '#rc-fb', /^Correct\./);
-    if (n < 10) await page.locator('#rc-next').click();
+    if (n < 11) await page.locator('#rc-next').click();
   }
   await page.locator('#rc-areas').getByRole('button', { name: 'Investigate further' }).click();
-  await until(page, '#rc-task', /Task 1 of 5/i);
-  await rcheck(page); await until(page, '#rc-fb', /Not yet\. Cut the plasmid with Restriction endonuclease 2/);
+  await until(page, '#rc-task', /Task 1 of 4/i);
+  await rcheck(page); await until(page, '#rc-fb', /Not yet\. Cut the plasmid at recognition site 2/);
   await startAgain(page); await rclick(page, '[data-method="re"]'); await rclick(page, '[data-cut="B"]'); await rclick(page, '#rc-ligase'); await rres(page, /does not join/);
   await rcheck(page); await until(page, '#rc-fb', /^Correct\./);
-  await page.locator('#rc-next').click(); await until(page, '#rc-task', /Task 2 of 5/i);
+  await page.locator('#rc-next').click(); await until(page, '#rc-task', /Task 2 of 4/i);
   await rclick(page, '[data-cut="A"]'); await rclick(page, '#rc-ligase'); await rres(page, /Recombinant DNA/); await rclick(page, '#rc-mix'); await rres(page, /transformed/); await rclick(page, '#rc-select'); await rres(page, /introns/);
   await rcheck(page); await until(page, '#rc-fb', /^Correct\./);
-  await page.locator('#rc-next').click(); await until(page, '#rc-task', /Task 3 of 5/i);
+  await page.locator('#rc-next').click(); await until(page, '#rc-task', /Task 3 of 4/i);
   await startAgain(page); await rclick(page, '[data-method="gm"]'); await rclick(page, '[data-cut="A"]'); await rclick(page, '#rc-ligase'); await rres(page, /Recombinant DNA/); await rclick(page, '#rc-mix'); await rres(page, /transformed/); await rclick(page, '#rc-select'); await rres(page, /no promoter/);
   await rcheck(page); await until(page, '#rc-fb', /^Correct\./);
-  for (const a of ['Amplifying the DNA in vivo.', 'mRNA has no introns']) {
+  for (const a of ['Amplifying the DNA in vivo.']) {
     await page.locator('#rc-next').click(); await page.locator('#rc-task input[type=radio]').first().waitFor();
     assert.equal(await page.locator('#rc-task input[type=radio]').count(), 4);
     await rchoose(page, a); await rcheck(page); await until(page, '#rc-fb', /^Correct\./);
@@ -468,6 +470,8 @@ try {
   await rclick(page, '[data-method="re"]'); await rclick(page, '[data-reg="promoter"]'); await rclick(page, '[data-reg="terminator"]'); await rclick(page, '[data-cut="B"]'); await rres(page, /GGATCC/); await fits('cut');
   await rclick(page, '[data-cut="A"]'); await rclick(page, '#rc-ligase'); await rres(page, /Recombinant DNA/); await fits('joined');
   await rclick(page, '#rc-mix'); await rres(page, /transformed/); await rclick(page, '#rc-select'); await rres(page, /introns/); await fits('end');
+  assert.deepEqual(await page.locator('#rc-methods button, #rc-cuts button, #rc-mix, #rc-select').allInnerTexts(), ['Reverse transcriptase', 'Restriction endonuclease', 'Gene machine', 'Recognition site 1', 'Recognition site 2', 'Add bacteria', 'Add the antibiotic']);
+  assert.deepEqual(await page.locator('#rc-methods button, #rc-cuts button, #rc-mix, #rc-select').evaluateAll(els => els.filter(e => e.getBoundingClientRect().height > 50).map(e => e.textContent)), [], 'no button wraps onto two lines at 320 px');
   const rsmall = await page.locator('#rc button:visible').evaluateAll(els => els.filter(e => e.getBoundingClientRect().height < 44).map(e => e.textContent));
   assert.deepEqual(rsmall, [], 'every recombinant DNA button is at least 44 px tall');
   await page.close();

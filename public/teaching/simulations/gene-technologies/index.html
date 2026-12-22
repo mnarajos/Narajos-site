@@ -230,10 +230,10 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
       <p class="gt-now" id="rc-now" aria-hidden="true" hidden></p>
 
       <h3 class="gt-h"><span class="stepnum">Step 1</span> Make the DNA fragment</h3>
-      <div class="gt-row" id="rc-methods" role="group" aria-label="How to make the fragment">
-        <button type="button" class="act" data-method="rt">From mRNA, using reverse transcriptase</button>
-        <button type="button" class="act" data-method="re">Cut from human DNA, using a restriction endonuclease</button>
-        <button type="button" class="act" data-method="gm">Make it in a gene machine</button></div>
+      <div class="gt-row" id="rc-methods" role="group" aria-label="Make it using"><span class="gt-lab">Make it using</span>
+        <button type="button" class="act" data-method="rt">Reverse transcriptase</button>
+        <button type="button" class="act" data-method="re">Restriction endonuclease</button>
+        <button type="button" class="act" data-method="gm">Gene machine</button></div>
       <div class="gt-panel" id="rc-fragview" hidden></div>
 
       <h3 class="gt-h"><span class="stepnum">Step 2</span> Add to the fragment</h3>
@@ -243,15 +243,15 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 
       <h3 class="gt-h"><span class="stepnum">Step 3</span> Put the fragment into a plasmid</h3>
       <p class="gt-note">A plasmid is a small circle of DNA from a bacterium. This one carries a marker gene: a gene for resistance to an antibiotic.</p>
-      <div class="gt-row" id="rc-cuts" role="group" aria-label="Cut the plasmid with"><span class="gt-lab">Cut the plasmid with</span>
-        <button type="button" class="act" data-cut="A">Restriction endonuclease 1</button>
-        <button type="button" class="act" data-cut="B">Restriction endonuclease 2</button></div>
+      <div class="gt-row" id="rc-cuts" role="group" aria-label="Cut the plasmid at"><span class="gt-lab">Cut the plasmid at</span>
+        <button type="button" class="act" data-cut="A">Recognition site 1</button>
+        <button type="button" class="act" data-cut="B">Recognition site 2</button></div>
       <div class="gt-row"><button type="button" class="act" id="rc-ligase">Add ligase</button></div>
       <div class="gt-panel" id="rc-view"></div>
 
       <h3 class="gt-h"><span class="stepnum">Step 4</span> Put the plasmid into bacteria</h3>
-      <div class="gt-row"><button type="button" class="act" id="rc-mix">Mix the plasmids with bacteria</button>
-        <button type="button" class="act" id="rc-select">Grow them on agar with the antibiotic</button></div>
+      <div class="gt-row"><button type="button" class="act" id="rc-mix">Add bacteria</button>
+        <button type="button" class="act" id="rc-select">Add the antibiotic</button></div>
       <div class="gt-panel" id="rc-cells"></div>
 
       <div class="gt-result" id="rc-result" role="status" aria-live="polite"></div>
@@ -725,7 +725,7 @@ const REC=(function(){
     if(!R.method) return '<p class="ge-key">Make a DNA fragment first.</p>';
     let h=mapHTML();
     if(R.joined) return h+'<p class="rc-h">Close-up of one join</p><div class="rc-pieces close">'+piece("Plasmid and fragment, joined",cols(JOIN))+'</div><p class="ge-key">The fragment and the plasmid are now one molecule of DNA.</p>';
-    if(!R.cut) h+='<p class="rc-h">The plasmid, before cutting</p><div class="rc-pieces close">'+piece("Recognition site 1",cols([D,...SITE.A,D]))+piece("Recognition site 2",cols([D,...SITE.B,D]))+`</div><p class="ge-key">${MARKS}</p>`;
+    if(!R.cut) h+='<p class="rc-h">The plasmid, before cutting</p><div class="rc-pieces close">'+piece("Recognition site 1",cols([D,...SITE.A,D]))+piece("Recognition site 2",cols([D,...SITE.B,D]))+`</div><p class="ge-key">Each recognition site is cut by a different restriction endonuclease. ${MARKS}</p>`;
     else h+=`<p class="rc-h">The plasmid, cut at recognition site ${R.cut==="A"?1:2}</p><div class="rc-pieces close">`+piece("One cut end",cols(PLAS[R.cut]))+piece("The other cut end",cols(PLASR[R.cut]))
       +`</div><p class="ge-key">Each strand was cut at a different point, so each cut end has a short single strand: a sticky end. Here its bases are ${R.cut==="A"?"TTAA":"CTAG"}.</p>`;
     h+='<p class="rc-h">One end of the fragment</p><div class="rc-pieces close">'+piece("Fragment",cols(FRAG))+"</div>";
@@ -768,7 +768,7 @@ const REC=(function(){
     say(k==="A"?"<b>The plasmid is cut at recognition site 1</b>, GAATTC. Its sticky ends are complementary to those of the fragment."
                :"<b>The plasmid is cut at recognition site 2</b>, GGATCC. Its sticky ends are not complementary to those of the fragment."); draw(); }
   function ligase(){
-    if(R.cut!=="A"){ R.seen.noJoin=true; say("<b>The fragment does not join the plasmid.</b> The sticky ends are not complementary, so their bases cannot pair. Ligase has nothing to join.","Cut the plasmid with the restriction endonuclease that made the fragment's sticky ends."); return draw(); }
+    if(R.cut!=="A"){ R.seen.noJoin=true; say("<b>The fragment does not join the plasmid.</b> The sticky ends are not complementary, so their bases cannot pair. Ligase has nothing to join.","Cut the plasmid at the recognition site that gives complementary sticky ends."); return draw(); }
     R.joined=true;
     say("<b>Recombinant DNA.</b> The complementary sticky ends pair, held by hydrogen bonds between the bases. Ligase then joins the fragment to the plasmid by forming phosphodiester bonds.","The plasmid is now a vector: it will carry the gene into a bacterium."); draw();
   }
@@ -779,26 +779,30 @@ const REC=(function(){
     if(!R.terminator){ R.seen.noTerminator=true; return "<b>The transformed bacteria do not make working insulin.</b> The fragment has no terminator, so transcription does not stop at the end of the gene."; }
     R.seen.success=true; return "<b>The transformed bacteria make human insulin.</b> The genetic code is universal, and so are the mechanisms of transcription and translation. As the bacteria divide they also copy the plasmid: the gene is amplified in vivo.";
   }
-  function select(){ R.selected=true; say("<b>Only the transformed bacteria grow.</b> The marker gene gives them resistance to the antibiotic. Cells with no plasmid are killed.",outcome()); draw(); }
+  function select(){ R.selected=true; say("<b>The bacteria are grown on agar containing the antibiotic. Only the transformed bacteria grow.</b> The marker gene gives them resistance to the antibiotic. Cells with no plasmid are killed.",outcome()); draw(); }
   function reset(){ Object.assign(R,{method:null,promoter:false,terminator:false,cut:null,joined:false,mixed:false,selected:false,msg:""}); draw(); }
 
   /* ---- tasks ---- */
   const TASKS={core:[
-    {id:"r1",type:"make",q:"Make the DNA fragment from mRNA.",
-     hint:"Which enzyme makes DNA using mRNA as the template?",
-     check:()=>R.method==="rt"?true:R.method?"That is a different way of making the fragment. Start again if the fragment is already in a plasmid.":"Choose a method in Step 1.",
-     ok:"Reverse transcriptase makes cDNA from mRNA. Cells that make insulin contain many molecules of its mRNA."},
+    {id:"r1",type:"make",q:"The bacteria need to make working insulin. Make a DNA fragment that has no introns.",
+     hint:"Try each way of making the fragment in Step 1 and read the result. Which fragments have no introns?",
+     check:()=>R.method==="re"?"This fragment contains introns. Try another way of making it.":R.method?true:"Choose a way of making the fragment in Step 1.",
+     ok:"A fragment made from mRNA, or made in a gene machine, has no introns. A gene cut from human DNA contains introns."},
+    {id:"r1b",type:"mcq",q:"Why would bacteria not make working insulin from a gene cut out of human DNA?",
+     hint:"Compare the results of the three ways of making the fragment in Step 1.",
+     opts:[K("The gene contains introns, and bacteria cannot remove introns."),X("Bacteria read the genetic code differently from human cells.","The genetic code is universal: the same triplets code for the same amino acids."),X("A gene cut out of human DNA has no sticky ends.","The restriction endonuclease leaves sticky ends when it cuts the gene out."),X("The restriction endonuclease cuts the gene into many pieces.","It cuts only at its recognition site, on each side of the gene.")],
+     ok:"mRNA has already had its introns removed, so cDNA made from it has none. This is why reverse transcriptase is often used."},
     {id:"r2",type:"mcq",q:"What does reverse transcriptase do?",
      hint:"Transcription makes mRNA from DNA. This enzyme works in reverse.",
      opts:[K("It makes cDNA from mRNA."),X("It makes mRNA from DNA.","That is transcription, carried out by RNA polymerase."),X("It cuts DNA at a specific base sequence.","That is what a restriction endonuclease does."),X("It joins the fragment to the plasmid.","That is what ligase does.")],
      ok:"Examiners report this enzyme being confused with DNA polymerase, RNA polymerase, restriction endonucleases, and helicase."},
     {id:"r3",type:"mcq",q:"What does a restriction endonuclease do?",
-     hint:"Look at where each plasmid was cut in Step 3.",
+     hint:"Look at where the plasmid is cut in Step 3.",
      opts:[K("It cuts DNA at a specific base sequence, its recognition site."),X("It cuts DNA at any base sequence.","Each restriction endonuclease cuts only at its own recognition site."),X("It breaks the hydrogen bonds between the two strands of DNA.","It cuts through each strand, breaking phosphodiester bonds."),X("It joins sticky ends together.","Ligase joins. A restriction endonuclease cuts.")],
      ok:"AQA credits: cuts DNA at a specific base sequence, or at a recognition site."},
     {id:"r4",type:"make",q:"Cut the plasmid so that the fragment can be joined to it.",
      hint:"The sticky ends of the plasmid must be complementary to the sticky ends of the fragment (AATT).",
-     check:()=>R.joined||R.cut==="A"?true:R.cut==="B"?"Compare the sticky ends. Those of the plasmid are not complementary to those of the fragment.":"Make a fragment, then choose a restriction endonuclease in Step 3.",
+     check:()=>R.joined||R.cut==="A"?true:R.cut==="B"?"Compare the sticky ends. Those of the plasmid are not complementary to those of the fragment.":"Make a fragment, then choose a recognition site in Step 3.",
      ok:"The plasmid is cut with the same restriction endonuclease, so its sticky ends are complementary to those of the fragment."},
     {id:"r5",type:"mcq",q:"Why is the plasmid cut with the same restriction endonuclease that made the fragment's sticky ends?",
      hint:"Compare the bases of the sticky ends after each enzyme.",
@@ -814,7 +818,7 @@ const REC=(function(){
      ok:"AQA credits: ligase joins the gene and the plasmid, or joins sticky ends, or forms phosphodiester bonds."},
     {id:"r8",type:"make",q:"Put the recombinant plasmid into bacteria, then find the transformed cells.",
      hint:"Use both buttons in Step 4, in order.",
-     check:()=>R.selected?true:R.mixed?"Some cells are transformed, but they have not been detected yet.":"Mix the plasmids with bacteria first.",
+     check:()=>R.selected?true:R.mixed?"Some cells are transformed, but they have not been detected yet.":"Add bacteria first.",
      ok:"Only cells that took up a plasmid have the marker gene, so only they survive the antibiotic."},
     {id:"r9",type:"mcq",q:"What is the marker gene for?",
      hint:"Most bacteria do not take up a plasmid.",
@@ -825,26 +829,22 @@ const REC=(function(){
      opts:[K("The genetic code is universal, and so are the mechanisms of transcription and translation."),X("Bacteria and humans have the same genes.","They have different genes. The same triplets code for the same amino acids in both."),X("The plasmid changes the bacterium's ribosomes into human ribosomes.","The bacterium's own ribosomes translate the mRNA."),X("The human gene replaces the bacterium's own DNA.","The plasmid is extra DNA. The bacterium keeps its own.")],
      ok:"This is why DNA transferred from one species can be translated in the cells of another, a transgenic organism."}
   ],more:[
-    {id:"s1",type:"make",q:"Cut the plasmid with the other restriction endonuclease, then add ligase. Find out what happens.",
-     hint:"Start again if needed. Make a fragment, choose Restriction endonuclease 2, then add ligase.",
-     check:()=>R.seen.noJoin?true:"Cut the plasmid with Restriction endonuclease 2, then press Add ligase.",
+    {id:"s1",type:"make",q:"Cut the plasmid at recognition site 2, then add ligase. Find out what happens.",
+     hint:"Start again if needed. Make a fragment, choose Recognition site 2, then add ligase.",
+     check:()=>R.seen.noJoin?true:"Cut the plasmid at recognition site 2, then press Add ligase.",
      ok:"The sticky ends are not complementary, so the fragment and the plasmid do not pair and cannot be joined."},
     {id:"s2",type:"make",q:"Use a fragment cut from human DNA, and take it all the way to Step 4. Find out what the bacteria make.",
-     hint:"Start again. In Step 1 choose the restriction endonuclease method, then complete every step.",
+     hint:"Start again. In Step 1 choose Restriction endonuclease, then complete every step.",
      check:()=>R.seen.introns?true:"Make the fragment by cutting it from human DNA, then complete Steps 2 to 4.",
      ok:"A gene cut from human DNA contains introns. Bacteria cannot remove introns, so the polypeptide is wrong."},
     {id:"s3",type:"make",q:"Leave out the promoter, and take the fragment all the way to Step 4. Find out what happens.",
-     hint:"Start again. Use mRNA or the gene machine, do not add a promoter, then complete every step.",
+     hint:"Start again. Use reverse transcriptase or the gene machine, do not add a promoter, then complete every step.",
      check:()=>R.seen.noPromoter?true:"Use a fragment with no introns and no promoter, then complete Steps 3 and 4.",
      ok:"With no promoter, RNA polymerase cannot bind, so the gene is not transcribed."},
     {id:"s4",type:"mcq",q:"Growing the transformed bacteria makes many copies of the gene. What is this called?",
      hint:"The copying happens inside living cells.",
      opts:[K("Amplifying the DNA in vivo."),X("Amplifying the DNA in vitro.","In vitro means outside a living cell, as in PCR."),X("Genetic fingerprinting.","Genetic fingerprinting compares the VNTRs of individuals."),X("Reverse transcription.","Reverse transcription makes cDNA from mRNA.")],
-     ok:"PCR amplifies DNA in vitro. Culturing transformed host cells amplifies it in vivo."},
-    {id:"s5",type:"mcq",q:"Why is a fragment made from mRNA better for this than the gene cut from human DNA?",
-     hint:"Compare the two results in Step 1.",
-     opts:[K("mRNA has no introns, so the cDNA has none, and bacteria cannot remove introns."),X("mRNA is double-stranded, so it is easier to join to a plasmid.","mRNA is single-stranded. It is used as a template to make cDNA."),X("mRNA already contains the promoter.","The promoter is not transcribed into mRNA. It is added to the fragment."),X("mRNA is cut by fewer restriction endonucleases.","Restriction endonucleases cut DNA.")],
-     ok:"Cells that make the protein also contain many molecules of its mRNA, which makes the mRNA easy to obtain."}
+     ok:"PCR amplifies DNA in vitro. Culturing transformed host cells amplifies it in vivo."}
   ],apply:[
     {id:"x1",type:"write",marks:4,q:"Describe how a DNA fragment is inserted into a plasmid, and how bacteria that have taken up the plasmid are detected.",
      points:["A restriction endonuclease cuts the plasmid (or: produces sticky ends).","Ligase joins the fragment and the plasmid (or: joins sticky ends; or: forms phosphodiester bonds).","The plasmid carries a marker gene, for example a gene for resistance to an antibiotic.","Grow the bacteria with the antibiotic: only cells that have taken up the plasmid survive."],

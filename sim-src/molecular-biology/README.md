@@ -57,8 +57,9 @@ enzymes are shown. Wording basis: the specification, and AQA's mark scheme for P
 Its third model, on the tab "Recombinant DNA" (`?tab=rec`, AQA 3.8.4.1), takes the human insulin gene into a plasmid and
 then into bacteria in four steps: make the fragment (reverse transcriptase, restriction endonuclease, or gene machine);
 add a promoter and a terminator; cut the plasmid and add ligase; mix with bacteria and grow with an antibiotic. The
-recognition sequences GAATTC and GGATCC are real, but the enzymes are called "Restriction endonuclease 1" and "2"
-because their names are beyond the specification. Step 3 uses two pictures to keep each simple: a left-to-right map of the fragment with no bases, and a close-up of
+recognition sequences GAATTC and GGATCC are real, but the enzymes are left unnamed because their names are beyond the
+specification: the student chooses "Recognition site 1" or "Recognition site 2". The first Core task poses a problem
+("make a DNA fragment that has no introns") instead of naming the method, so the three buttons are a real choice. Step 3 uses two pictures to keep each simple: a left-to-right map of the fragment with no bases, and a close-up of
 one join with bases. Simplifications: the fragment is shown with sticky ends whichever way
 it was made; twelve bacteria, three transformed. Wording basis: the specification, and AQA's mark scheme for Paper 2,
 June 2024, question 07.4 (restriction endonucleases cut the plasmid or produce sticky ends; ligase joins the gene and
