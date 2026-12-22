@@ -61,9 +61,9 @@ These 17 were unchanged on the historical branch. Their inclusion in the first 6
 | Term | GCSE dictionary candidate and courses | Glossary and dictionary |
 | --- | --- | --- |
 | Benign tumour | SCI-0085 (ks3, gcse) | Exact wording |
-| Cell cycle | SCI-0134 (ks3, gcse, alevel-biology) | Different wording or unresolved sense; evidence review needed |
-| Competition | SCI-0181 (ks3, gcse) | Different wording or unresolved sense; evidence review needed |
-| Conservation | SCI-0201 (gcse) | Different wording or unresolved sense; evidence review needed |
+| Cell cycle | SCI-0134 (ks3, gcse, alevel-biology) | Aligned shared SCI-0134 to the owner-retained glossary wording. AQA Trilogy Biology 4.1.2.2 describes cell growth, DNA replication and division. The note names replication; KS3/A-level flags and ID are retained pending independent review. |
+| Competition | SCI-0181 (ks3, gcse) | Aligned shared SCI-0181 to the owner-retained glossary wording. AQA Trilogy Biology 4.7.1.1 describes organisms competing for limited resources. KS3 flag and ID are retained pending independent review. |
+| Conservation | SCI-0201 (gcse) | Aligned GCSE-only SCI-0201 to the owner-retained glossary wording. AQA Trilogy Biology 4.7.3.6 describes protecting habitats and other biodiversity measures. The note preserves management and the separate physics meaning. |
 | Digestive system | SCI-0255 (ks3, gcse) | Exact wording |
 | Extinction | SCI-0345 (ks3, gcse) | Exact wording |
 | Fossil | SCI-0368 (gcse) | Exact wording |
@@ -71,12 +71,12 @@ These 17 were unchanged on the historical branch. Their inclusion in the first 6
 | Malignant tumour | SCI-0521 (ks3, gcse) | Aligned the GCSE glossary to the existing dictionary definition. [AQA Trilogy Biology 8464/B/1H June 2024 Q06.2](https://cdn.sanity.io/files/p28bar15/green/6096e5f6035fb604a7ed66fdcccf6a7e3ceec505.pdf) asks what a malignant tumour means; its [mark scheme](https://cdn.sanity.io/files/p28bar15/green/8fc71395d1f56c970f944e7d19868f60431eb24b.pdf) separately credits uncontrolled growth/division, invasion and spread in blood or lymph. Original dictionary ID and definition are retained. |
 | Metabolism | SCI-0540 (gcse) | Exact wording |
 | Non-communicable disease | SCI-0591 (gcse) | Exact wording |
-| Plasma | SCI-0676 (ks3, gcse) | Different wording or unresolved sense; evidence review needed |
+| Plasma | SCI-0676 (ks3, gcse) | Aligned shared SCI-0676 to the owner-retained glossary wording. AQA Trilogy Biology 4.2.2.3 describes blood as plasma with blood cells and platelets suspended. KS3 flag and ID are retained pending independent review. |
 | Plasmid | SCI-0678 (ks3, gcse, alevel-biology) | Exact wording |
-| Selective breeding | SCI-0822 (gcse) | Different wording or unresolved sense; evidence review needed |
+| Selective breeding | SCI-0822 (gcse) | Aligned GCSE-only SCI-0822 to the owner-retained glossary wording. AQA Trilogy Biology 4.6.2.3 describes choosing parents with desired characteristics and breeding over generations. |
 | Species | SCI-1094 (ks3, gcse, alevel-biology) | Different wording or unresolved sense; evidence review needed |
-| Statin | SCI-0864 (ks3, gcse) | Different wording or unresolved sense; evidence review needed |
-| Water cycle | SCI-0969 (gcse) | Different wording or unresolved sense; evidence review needed |
+| Statin | SCI-0864 (ks3, gcse) | Aligned shared SCI-0864 to the owner-retained glossary wording. AQA Trilogy Biology 4.2.2.4 says statins reduce blood cholesterol; the previous cardiovascular-risk qualification is retained as a note. KS3 flag and ID are retained pending independent review. |
+| Water cycle | SCI-0969 (gcse) | Aligned GCSE-only SCI-0969 to the owner-retained glossary wording. AQA Trilogy Biology 4.7.2.2 describes water moving through air, land and seas; the note retains living organisms as an additional component. |
 
 ## Next GCSE glossary review: batch 11
 

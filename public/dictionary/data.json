@@ -2161,14 +2161,14 @@
       "id": "SCI-0134",
       "term": "cell cycle",
       "sense": "General",
-      "definition": "The sequence of growth, DNA replication and division in a cell.",
+      "definition": "The series of stages in which a cell grows, copies its DNA and divides.",
       "subject": "Biology",
       "courses": [
         "ks3",
         "gcse",
         "alevel-biology"
       ],
-      "note": "",
+      "note": "DNA copying is called DNA replication.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -2927,7 +2927,7 @@
       "id": "SCI-0181",
       "term": "competition",
       "sense": "General",
-      "definition": "A struggle between organisms for limited resources.",
+      "definition": "When living things try to get the same limited resources, such as food, light or space.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -3264,12 +3264,12 @@
       "id": "SCI-0201",
       "term": "Conservation",
       "sense": "protecting biodiversity",
-      "definition": "The protection and management of living organisms, habitats and natural resources.",
+      "definition": "Protecting living things, their habitats and natural resources.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "Not the conservation law for a physical quantity.",
+      "note": "Not the conservation law for a physical quantity. Conservation can include managing habitats and species.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -11164,7 +11164,7 @@
       "id": "SCI-0676",
       "term": "plasma",
       "sense": "General",
-      "definition": "The liquid part of blood that carries cells and dissolved substances.",
+      "definition": "The pale yellow liquid part of the blood that carries blood cells and dissolved substances around the body.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -13653,7 +13653,7 @@
       "id": "SCI-0822",
       "term": "selective breeding",
       "sense": "General",
-      "definition": "Choosing organisms with desired traits to reproduce over generations.",
+      "definition": "Breeding only the organisms with the features we want, over many generations.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -14359,13 +14359,13 @@
       "id": "SCI-0864",
       "term": "statin",
       "sense": "General",
-      "definition": "A medicine that lowers blood cholesterol and can reduce cardiovascular risk.",
+      "definition": "A medicine that lowers the level of cholesterol in the blood.",
       "subject": "Biology",
       "courses": [
         "ks3",
         "gcse"
       ],
-      "note": "",
+      "note": "Lowering cholesterol can reduce cardiovascular risk.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -16126,12 +16126,12 @@
       "id": "SCI-0969",
       "term": "water cycle",
       "sense": "General",
-      "definition": "Movement of water between the atmosphere, land, living things and bodies of water.",
+      "definition": "The way water moves between the sea, the air and the land.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Water also moves through living organisms.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
