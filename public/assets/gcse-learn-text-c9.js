@@ -3,7 +3,7 @@ export const gcseLearnTextC9 = {
  "c9-today": {
   idea: "The air today is about four-fifths nitrogen and one-fifth oxygen, with small amounts of other gases. These proportions have stayed much the same for about 200 million years.",
   parts: [
-   ["What is in the air", "About 80% of the air is nitrogen. About 20% is oxygen. The rest is small amounts of other gases, including carbon dioxide, water vapour and the noble gases."],
+   ["What is in the air", "About 80% of the air is nitrogen. About 20% is oxygen. The rest is small amounts of other gases, including carbon dioxide, water vapour and the noble gases. The photo below shows how thin the atmosphere is, compared with the size of the Earth."],
    ["Why it matters", "Oxygen is needed for respiration and for burning. Carbon dioxide is needed by plants for photosynthesis. Water vapour and carbon dioxide also affect the temperature of the Earth, which you meet later in this topic."],
    ["Using the numbers", "You may be asked to use the proportions in a calculation. If a sample of air has a volume of 500 cm³, about one-fifth of it is oxygen, so there is about 100 cm³ of oxygen."]
   ],

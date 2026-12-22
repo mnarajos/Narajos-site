@@ -273,6 +273,15 @@ const photos = {
     "Three men in white shirts lean far back and pull on a thick rope on a grass field, with their heels dug into the ground. Spectators and parked cars are behind a fence.", {url: "https://commons.wikimedia.org/wiki/File:Tug-o-War_at_Kirkmichael_Highland_Games_-_geograph.org.uk_-_404511.jpg", label: "Tug-o-War at Kirkmichael Highland Games", change: "converted to WebP"}],
   "sulfur-crystals": ["Sulphur-38288.jpg", "Rob Lavinsky, iRocks.com", "by-sa/3.0", 600, 442,
     "A lump of rock covered in many small, bright yellow, glassy crystals, on a dark background.", {url: "https://commons.wikimedia.org/wiki/File:Sulphur-38288.jpg", label: "Sulphur-38288", change: "converted to WebP"}],
+  // DermNet images are CC BY-NC-ND: the original JPEG is served unaltered, with its watermark, and the credit links to the DermNet page.
+  "melanoma-with-ruler": ["Superficial spreading malignant melanoma", "DermNet", "by-nc-nd/4.0", 640, 480,
+    "Close-up of pale skin with one flat, dark brown patch. The patch has an uneven, notched edge and is darker on one side. A ruler with numbers lies below it.", {url: "https://dermnetnz.org/topics/melanoma", label: "Image sourced from DermNet", change: "not altered", file: "melanoma-with-ruler.jpg"}],
+  "sunburn-on-legs-sock-line": ["Sunburn after a day hiking", "Te Whatu Ora Health New Zealand, via DermNet", "by-nc-nd/4.0", 640, 480,
+    "The lower legs of a person standing, seen from behind. The calves are red, and the ankles and feet are pale, with a sharp line between the two colours.", {url: "https://dermnetnz.org/topics/sunburn", label: "Image sourced from DermNet", change: "not altered", file: "sunburn-on-legs-sock-line.jpg"}],
+  "newly-fertilised-human-egg": ["Newly fertilised human egg", "Alan Handyside", "cc0", 960, 624,
+    "Light microscope image with a blue tint. One large round cell sits inside a clear outer layer. Two small round shapes lie side by side near the middle of the cell.", {url: "https://wellcomecollection.org/works/bfsnpdbb", label: "Wellcome Collection"}],
+  "atmosphere-thin-layer-from-orbit": ["STS067-709-007", "NASA", "pd", 960, 364,
+    "View from orbit just after sunset. The Earth is black. Along its curved edge is a thin band of orange and red with a thin blue band above it, and black space above that.", {url: "https://images.nasa.gov/details/STS067-709-007", label: "NASA", change: "cropped, resized and converted to WebP"}],
   "e-coli-sem": ["E. coli Bacteria (7316101966).jpg", "NIAID", "pd", 720, 605,
     "A scanning electron micrograph of many rod-shaped E. coli bacteria lying across each other. The bar at the bottom reads 2 micrometres."],
   "activated-sludge-tank": ["Beckton STP, Activated Sludge Tank - geograph.org.uk - 1481906.jpg", "John Rostron", "by-sa/2.0", 494, 640,
@@ -334,7 +343,7 @@ export function photo(id, title, note, tile = false) {
   const [source, author, licence, width, height, alt, origin] = photos[id];
   const figure = node("figure", "", "catchup-picture");
   const image = node("img", "", "catchup-photo" + (tile ? " catchup-photo-tile" : ""));
-  image.src = (licence === "own" ? "/assets/clinical-photos/" : licence === "author" ? "/assets/own-photos/" : licence === "meade" || licence === "gray" ? "/assets/contributed-photos/" : "/assets/catchup-photos/") + id + ".webp";
+  image.src = (licence === "own" ? "/assets/clinical-photos/" : licence === "author" ? "/assets/own-photos/" : licence === "meade" || licence === "gray" ? "/assets/contributed-photos/" : "/assets/catchup-photos/") + (origin && origin.file ? origin.file : id + ".webp");
   image.width = width;
   image.height = height;
   image.alt = alt;
