@@ -1009,7 +1009,7 @@
       "id": "SCI-0064",
       "term": "artery",
       "sense": "General",
-      "definition": "A blood vessel that carries blood away from the heart.",
+      "definition": "A thick-walled blood vessel that carries blood away from the heart.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -5481,7 +5481,7 @@
       "id": "SCI-0334",
       "term": "eukaryotic cell",
       "sense": "General",
-      "definition": "A cell whose DNA is enclosed in a nucleus.",
+      "definition": "A cell belonging to a eukaryote, so its DNA is contained in a nucleus.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -10822,7 +10822,7 @@
       "id": "SCI-0659",
       "term": "phagocytosis",
       "sense": "General",
-      "definition": "The process in which certain white blood cells engulf and digest particles or pathogens.",
+      "definition": "The process in which certain white blood cells (phagocytes) engulf and digest particles or pathogens.",
       "subject": "Biology",
       "courses": [
         "gcse",
@@ -11238,7 +11238,7 @@
       "id": "SCI-0680",
       "term": "platelet",
       "sense": "General",
-      "definition": "A small cell fragment involved in blood clotting.",
+      "definition": "A small cell fragment found in blood involved in blood clotting.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -11859,7 +11859,7 @@
       "id": "SCI-0716",
       "term": "prokaryotic cell",
       "sense": "General",
-      "definition": "A cell without a nucleus; its DNA is not enclosed by a nuclear membrane.",
+      "definition": "A cell belonging to a prokaryote, so its DNA is found in the cytoplasm, not a nucleus.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -15980,7 +15980,7 @@
       "id": "SCI-0959",
       "term": "vein",
       "sense": "General",
-      "definition": "A blood vessel that carries blood towards the heart.",
+      "definition": "A thin-walled blood vessel that carries blood towards the heart.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -16259,7 +16259,7 @@
       "id": "SCI-0977",
       "term": "white blood cell",
       "sense": "General",
-      "definition": "A blood cell that helps defend the body against pathogens.",
+      "definition": "A cell found in blood that helps defend the body against pathogens.",
       "subject": "Biology",
       "courses": [
         "ks3",
