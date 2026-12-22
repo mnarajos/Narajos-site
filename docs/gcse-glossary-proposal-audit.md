@@ -60,19 +60,19 @@ These 17 were unchanged on the historical branch. Their inclusion in the first 6
 
 | Term | GCSE dictionary candidate and courses | Glossary and dictionary |
 | --- | --- | --- |
-| Benign tumour | SCI-0085 (ks3, gcse) | Exact wording |
+| Benign tumour | SCI-0085 (ks3, gcse) | Exact glossary/dictionary wording. AQA Trilogy Biology 4.2.2.7 says benign tumours are abnormal growths contained in one area and do not invade other parts. |
 | Cell cycle | SCI-0134 (ks3, gcse, alevel-biology) | Aligned shared SCI-0134 to the owner-retained glossary wording. AQA Trilogy Biology 4.1.2.2 describes cell growth, DNA replication and division. The note names replication; KS3/A-level flags and ID are retained pending independent review. |
 | Competition | SCI-0181 (ks3, gcse) | Aligned shared SCI-0181 to the owner-retained glossary wording. AQA Trilogy Biology 4.7.1.1 describes organisms competing for limited resources. KS3 flag and ID are retained pending independent review. |
 | Conservation | SCI-0201 (gcse) | Aligned GCSE-only SCI-0201 to the owner-retained glossary wording. AQA Trilogy Biology 4.7.3.6 describes protecting habitats and other biodiversity measures. The note preserves management and the separate physics meaning. |
-| Digestive system | SCI-0255 (ks3, gcse) | Exact wording |
-| Extinction | SCI-0345 (ks3, gcse) | Exact wording |
-| Fossil | SCI-0368 (gcse) | Exact wording |
-| Light microscope | SCI-0501 (ks3, gcse) | Exact wording |
+| Digestive system | SCI-0255 (ks3, gcse) | Exact glossary/dictionary wording. AQA Trilogy Biology 4.2.2.1 says digestive organs work together to digest and absorb food. |
+| Extinction | SCI-0345 (ks3, gcse) | Exact glossary/dictionary wording. AQA Trilogy Biology 4.6.3.3 says extinction occurs when no individuals of a species remain alive. |
+| Fossil | SCI-0368 (gcse) | Exact glossary/dictionary wording. AQA Trilogy Biology 4.6.3.2 describes fossils as remains and preserved traces or impressions from the past. |
+| Light microscope | SCI-0501 (ks3, gcse) | Exact glossary/dictionary wording. AQA Trilogy Biology 4.1.1.5 compares light and electron microscopy; the specification passage is contextual, not a standalone definition of a light microscope. |
 | Malignant tumour | SCI-0521 (ks3, gcse) | Aligned the GCSE glossary to the existing dictionary definition. [AQA Trilogy Biology 8464/B/1H June 2024 Q06.2](https://cdn.sanity.io/files/p28bar15/green/6096e5f6035fb604a7ed66fdcccf6a7e3ceec505.pdf) asks what a malignant tumour means; its [mark scheme](https://cdn.sanity.io/files/p28bar15/green/8fc71395d1f56c970f944e7d19868f60431eb24b.pdf) separately credits uncontrolled growth/division, invasion and spread in blood or lymph. Original dictionary ID and definition are retained. |
-| Metabolism | SCI-0540 (gcse) | Exact wording |
-| Non-communicable disease | SCI-0591 (gcse) | Exact wording |
+| Metabolism | SCI-0540 (gcse) | Exact glossary/dictionary wording. AQA Trilogy Biology 4.4.2.3 defines metabolism as the sum of all reactions in a cell or body. |
+| Non-communicable disease | SCI-0591 (gcse) | Exact glossary/dictionary wording. AQA Trilogy Biology 4.2.2.5 uses the communicable/non-communicable distinction, but this specification passage is not a standalone definition. |
 | Plasma | SCI-0676 (ks3, gcse) | Aligned shared SCI-0676 to the owner-retained glossary wording. AQA Trilogy Biology 4.2.2.3 describes blood as plasma with blood cells and platelets suspended. KS3 flag and ID are retained pending independent review. |
-| Plasmid | SCI-0678 (ks3, gcse, alevel-biology) | Exact wording |
+| Plasmid | SCI-0678 (ks3, gcse, alevel-biology) | Exact glossary/dictionary wording. AQA Trilogy Biology 4.1.1.1 describes plasmids as small rings of DNA in bacterial cells; the shared A-level and KS3 flags remain unchanged. |
 | Selective breeding | SCI-0822 (gcse) | Aligned GCSE-only SCI-0822 to the owner-retained glossary wording. AQA Trilogy Biology 4.6.2.3 describes choosing parents with desired characteristics and breeding over generations. |
 | Species | SCI-1160 (gcse); SCI-1094 (ks3, alevel-biology) | Added a GCSE Biology sense matching the owner-retained glossary wording. AQA Trilogy Biology 4.6.2.2 uses the ability to interbreed and produce fertile offspring when describing species formation. SCI-1094 retains the broader KS3/A-level definition; a note on SCI-1160 records that the interbreeding criterion is not suitable for every organism. The explicit ID-pair table migrates saved GCSE cards. This is contextual specification evidence, not a definition mark scheme. |
 | Statin | SCI-0864 (ks3, gcse) | Aligned shared SCI-0864 to the owner-retained glossary wording. AQA Trilogy Biology 4.2.2.4 says statins reduce blood cholesterol; the previous cardiovascular-risk qualification is retained as a note. KS3 flag and ID are retained pending independent review. |
