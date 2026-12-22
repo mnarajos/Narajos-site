@@ -64,8 +64,8 @@
       ] },
       { n: 2, model: [
         'Rate at rest = {tv} × {br} = **{pvr} dm³ min⁻¹**',
-        'Tidal volume = ⟦{pvrEx}|{brEx}⟧ = **{tvEx} dm³**',
-        'Increase = ⟦{pvrEx} − {pvr}|{pvr}⟧ × 100% = **{inc}%**'
+        'Tidal volume = ⟦{pvrEx}|{brEx}⟧ = {tvEx} dm³',
+        'Increase = ⟦{pvrEx} − {pvr}|{pvr}⟧ × 100% = {inc}%'
       ], parts: [
         { id: '2a', marks: 1, answer: { text: 'Is your answer {pvr} dm³ min⁻¹?', accept: ['{pvrWhole}'] },
           note: 'If you left out dm³ min⁻¹, add this as a correction.' },
@@ -80,7 +80,7 @@
         ] }
       ] },
       { n: 3, model: [
-        'Decrease = ⟦{hF} − {pF}|{hF}⟧ × 100% = **{dec}%**',
+        'Decrease = ⟦{hF} − {pF}|{hF}⟧ × 100% = {dec}%',
         'P: ⟦{pF}|{pV}⟧ × 100% = {pP}%',
         'Q: ⟦{qF}|{qV}⟧ × 100% = {qP}%',
         '**Person Q has fibrosis.** Q’s **FVC is much lower** than the healthy person’s, so Q’s lungs hold less air. Q breathes out a **similar percentage in the first second** to the healthy person, so Q’s bronchioles are not narrowed.'
