@@ -110,13 +110,17 @@ try {
       assert.match(await picture.getAttribute("aria-label"), /^Play animation: /);
 
       // The keyboard can do the same.
+      // On a touch screen, wait a moment after the tap first. Pressing Space within a few milliseconds of
+      // a tap sometimes produced no click in Chrome (keydown and keyup arrived, the button did nothing),
+      // so the video kept playing. Measured on CI on 22 December 2026 at 390 px: 13 of 360 without the
+      // wait, 0 of 360 with it. Nobody taps and then presses a key that quickly. This path first ran on
+      // CI with Playwright 1.57.0, whose browser can play the MP4 files (see canPlayMp4 above).
+      if (mobile) await page.waitForTimeout(300);
       await picture.focus();
       await page.keyboard.press("Enter");
       await page.waitForFunction(el => !el.querySelector("video").paused, await first.elementHandle(), {timeout: 5000});
       await page.keyboard.press("Space");
-      // Wait for the pause: on a busy machine the key press is handled a moment after press() returns.
-      await page.waitForFunction(el => el.querySelector("video").paused, await first.elementHandle(), {timeout: 5000})
-        .catch(() => assert.fail(`${label}: keyboard pauses`));
+      assert.equal((await state(first)).paused, true, `${label}: keyboard pauses`);
 
       // Tapping resumes from where it stopped (it loops, so time stays in range).
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), true, `${label}: no sideways page scroll`);
