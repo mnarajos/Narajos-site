@@ -1253,12 +1253,12 @@
       "id": "SCI-0078",
       "term": "bacterium",
       "sense": "General",
-      "definition": "A single-celled prokaryotic organism; some cause disease.",
+      "definition": "A single-celled (unicellular) living thing with no nucleus (prokaryotic). It belongs to a kingdom of life. Some bacteria cause disease (pathogenic).",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "In the three-domain system taught by AQA, Bacteria is a domain.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
