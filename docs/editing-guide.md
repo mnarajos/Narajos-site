@@ -168,6 +168,14 @@ The owner does not check every item. Each session makes review quick:
   loses fake-clock jumps (#1286). A check that fails now and then on unchanged code
   is diagnosed with a repeat run on a scratch branch, on unchanged code first and then
   with the fix, and the temporary workflow is left out of the pull request.
+- Guidance from measured check use (22 December 2026). Push to a pull request once
+  per finished change, not after each edit. Every push that touches `public/` or
+  `scripts/` starts about 20 browser jobs (about 2.3 machine-hours), and the account
+  runs 40 jobs at a time, shared by every chat. On 22 December 2026, 83 of 260 browser
+  runs were cancelled by a newer push to the same pull request, and they used 81 of
+  the day's 502 machine-hours. Run the relevant check scripts locally first, collect
+  follow-up edits into one push, and change a pull request's description by editing
+  it, not by pushing.
 - The [assessable rules](assessable-rules.md) page is the one permitted short list of rules (owner decision, 17 December 2026). It indexes the standards and adds no rule; where it differs from a standard, the standard governs and the list is corrected in the same change. Do not create another.
 - A handover should link this guide and the specific task/register/PR, not paste a
   new condensed set of rules that can drift from the sources.
