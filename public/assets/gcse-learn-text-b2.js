@@ -18,7 +18,7 @@ export const gcseLearnTextB2 = {
  "b2-levels": {
   idea: "Cells are organised into tissues, tissues into organs, and organs into organ systems that work together in an organism.",
   parts: [
-   ["The levels", "A tissue is a group of cells with a similar structure and function. An organ is a group of different tissues that work together to do a job. An organ system is a group of organs that work together to do a bigger job. Organ systems work together to make a whole organism."],
+   ["The levels", "A tissue is a group of cells with a similar structure and function. An organ is a group of different tissues that work together to do a job. For example, a plant stem is an organ, and the photo below shows some of its tissues. An organ system is a group of organs that work together to do a bigger job. Organ systems work together to make a whole organism."],
    ["Example: the digestive system", "The digestive system digests and absorbs food. Its organs include the glands (such as the pancreas and salivary glands), the stomach, the liver and the small and large intestines. The glands make digestive juices, and the small intestine absorbs the soluble food molecules."],
    ["Example: the stomach", "The stomach is an organ made of different tissues. Muscular tissue churns the food and digestive juices. Glandular tissue makes the digestive juices, including enzymes and acid. Epithelial tissue covers the inside and outside surfaces."]
   ],

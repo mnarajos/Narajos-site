@@ -1,0 +1,52 @@
+/* Shared typed-answer matcher for flashcards in every course.
+   Engine code: the per-course wording data (accepted answers, definite rejects, strict spellings, near twins)
+   lives beside each course's cards. See docs/flashcard-wording-instructions.md.
+
+   KeystoneFlashMatch.create(options) -> { match, note, reject, hintAuto, bank, norm, lev }
+   match(typed, answers) returns "exact", "near" (right, with a spelling note) or "" (wrong).
+   After a match, note() gives any message for the student and reject() says whether the miss is a
+   definite reject, for which "my answer was right too" must not be offered. */
+(function(root){
+"use strict";
+function norm(s){return String(s).normalize("NFKC").toLowerCase().replace(/<[^>]+>/g,"").replace(/α/g,"alpha").replace(/β/g,"beta").replace(/[’'`]/g,"").replace(/[^a-z0-9+]/g,"");}
+function lev(a,b){if(a===b)return 0;var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i];}for(j=1;j<=n;j++)d[0][j]=j;
+ for(i=1;i<=m;i++)for(j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}return d[m][n];}
+function create(options){
+ var o=options||{},alts=o.alts||{},ok=alts.ok||[],avoid=alts.avoid||[],rejects=alts.reject||[];
+ var strict=(o.strict||[]).map(norm),twins=o.twins||[],hints=(o.hintAuto||[]).map(norm),board=o.board||"The exam board";
+ var NOTE="",REJ=false,BANK=null,MARKED=null;
+ /* Words the wording data names as strict or as near twins. Typing one of these for a different answer is always a
+    definite reject. Any other real term is a definite reject too unless the course sets otherTermRejects:false,
+    which a course does until its accepted-answer lists have been filled in. */
+ var otherRejects=o.otherTermRejects!==false;
+ function marked(w){if(!MARKED){MARKED={};strict.forEach(function(x){MARKED[x]=1;});twins.forEach(function(g){g.forEach(function(x){MARKED[norm(x)]=1;});});}return !!MARKED[w];}
+ /* Every real term the course knows: a typed word that is one of these, but not this card's answer, is a different term, not a slip. */
+ function bank(){
+  if(BANK)return BANK;var t={};
+  (o.terms?o.terms():[]).forEach(function(w){var k=norm(w);if(k)t[k]=1;});
+  strict.forEach(function(w){t[w]=1;});twins.forEach(function(g){g.forEach(function(w){t[norm(w)]=1;});});
+  BANK=Object.keys(t);return BANK;
+ }
+ function listed(list,A,g){for(var i=0;i<list.length;i++){var k=list[i];if(A.indexOf(norm(k[0]))>=0&&k[1].some(function(x){return norm(x)===g;}))return k;}return null;}
+ function match(typed,answers){
+  NOTE="";REJ=false;var g=norm(typed);if(!g)return "";var A=answers.map(norm),k;
+  if((k=listed(rejects,A,g))){NOTE="Not accepted: "+board+" does not credit “"+String(typed).trim()+"”. Write "+k[0]+".";REJ=true;return "";}
+  if((k=listed(avoid,A,g))){NOTE="This card accepts that wording. Use “"+k[0]+"” in full when the question asks for the name.";return "exact";}
+  ok.forEach(function(k){if(A.indexOf(norm(k[0]))>=0)k[1].forEach(function(x){A.push(norm(x));});});
+  /* A course can settle special cases itself (for example ionic symbols, where case and charge matter). */
+  if(o.special){var s=o.special(typed,answers);if(s==="exact"||s==="near"||s==="")return s;}
+  if(A.indexOf(g)>=0)return "exact";
+  if(bank().indexOf(g)>=0){REJ=otherRejects||marked(g);return "";}
+  if(o.noNear&&o.noNear(typed,answers))return "";
+  var best=1e9,bi=-1;A.forEach(function(a,i){var d=lev(g,a);if(d<best){best=d;bi=i;}});
+  /* Short words and anything with a digit in it must be exact: one wrong character changes the meaning. */
+  var a=A[bi],tol=(a.length<=4||/\d/.test(a))?0:a.length<=7?1:2;
+  if(best>tol)return "";
+  if(strict.indexOf(a)>=0||strict.indexOf(g)>=0){REJ=true;return "";}
+  var b=bank();for(var n=0;n<b.length;n++){var w=b[n];if(A.indexOf(w)>=0)continue;if(w===g||lev(g,w)<=best){REJ=otherRejects||marked(w);return "";}}
+  return "near";
+ }
+ return {match:match,note:function(){return NOTE;},reject:function(){return REJ;},hintAuto:function(answer){return hints.indexOf(norm(answer))>=0;},bank:bank,norm:norm,lev:lev};
+}
+root.KeystoneFlashMatch={create:create,norm:norm,lev:lev};
+})(typeof window!=="undefined"?window:globalThis);

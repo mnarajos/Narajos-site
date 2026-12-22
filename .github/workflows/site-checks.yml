@@ -8,6 +8,7 @@ on:
       - 'scripts/check-site.mjs'
       - 'scripts/check-flashcards.mjs'
       - 'scripts/check-answer-reports-worker.mjs'
+      - 'scripts/check-flashcard-match.mjs'
       - 'workers/**'
       - 'scripts/check-alevel-topic1-key-terms.mjs'
       - 'scripts/check-alevel-flashcard-learn-links.mjs'
@@ -33,6 +34,7 @@ on:
       - 'scripts/check-site.mjs'
       - 'scripts/check-flashcards.mjs'
       - 'scripts/check-answer-reports-worker.mjs'
+      - 'scripts/check-flashcard-match.mjs'
       - 'workers/**'
       - 'scripts/check-alevel-topic1-key-terms.mjs'
       - 'scripts/check-alevel-flashcard-learn-links.mjs'
@@ -73,6 +75,7 @@ jobs:
           node scripts/check-site.mjs
           node scripts/check-flashcards.mjs
           node scripts/check-answer-reports-worker.mjs
+          node scripts/check-flashcard-match.mjs
           node scripts/check-alevel-topic1-key-terms.mjs
           node scripts/check-alevel-flashcard-learn-links.mjs
           node scripts/check-human-biology.mjs
