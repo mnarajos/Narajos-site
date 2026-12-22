@@ -1,0 +1,10 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "narajos-answer-reports",
+  "main": "index.js",
+  "compatibility_date": "2026-11-21",
+  "vars": { "FROM": "reports@narajos.com" },
+  "kv_namespaces": [{ "binding": "REPORTS", "id": "d079818bd5d84811a4ce7a7d90315e5b" }],
+  "send_email": [{ "name": "EMAIL" }],
+  "routes": [{ "pattern": "narajos.com/api/answer-reports", "zone_name": "narajos.com" }]
+}

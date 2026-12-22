@@ -20,9 +20,9 @@
       prompt: 'Calculate the mean fall in absorbance per minute in the bright tube over the first two minutes.',
       kind: 'number', answer: 0.10, tolerance: 0.0005, unitLabel: 'min⁻¹',
       hints: ['Use the difference between the readings at 0 and 2 minutes. Divide this fall by the time interval.'],
-      correct: '(0.80 − 0.60) ÷ 2 = 0.10 min⁻¹. This is a mean rate over the first two minutes.',
+      correct: '⟦0.80 − 0.60|2⟧ = 0.10 min⁻¹. This is a mean rate over the first two minutes.',
       retry: 'The fall in absorbance is 0.20. Divide by the elapsed time to obtain a rate.',
-      model: 'The mean fall in absorbance was (0.80 − 0.60) ÷ 2 = 0.10 min⁻¹.',
+      model: 'The mean fall in absorbance was ⟦0.80 − 0.60|2⟧ = 0.10 min⁻¹.',
       next: 'challenge-background'
     },
     'challenge-background': {

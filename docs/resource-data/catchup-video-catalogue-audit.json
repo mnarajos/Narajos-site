@@ -1,0 +1,3808 @@
+{
+  "scope": {
+    "gcse": "All 269 distinct videos returned by Cognito’s public AQA Higher/Triple catalogue compared with current Combined Science Learn objectives.",
+    "alevel": "Latest 200 long-form uploads returned by the confirmed Miss Estruch channel’s public playlist; not an exhaustive older channel-history claim.",
+    "selection": "Metadata and link checks, without watching each upload, as requested by owner. No popularity ranking claimed."
+  },
+  "gcse": [
+    {
+      "id": "qHkUOlC8Nbo",
+      "title": "GCSE Biology - Cell Types and Cell Structure (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/YU1EaHhZWk4/1.1-cell-structure",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "LNLz7mswPkQ",
+      "title": "GCSE Biology - Differentiation and Specialised Cells (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/U0NUeENsYU0/1.2-specialised-cells-differentiation",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "PB97svr7Ye8",
+      "title": "GCSE Biology - What is Microscopy? (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/QVJmcWZvWWU/1.3-microscopy",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "PAzs3Ooex5k",
+      "title": "GCSE Biology - What Is The Difference Between Light And Electron Microscopes? (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/QVJmcWZvWWU/1.3-microscopy",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "rJJrR8h-DtA",
+      "title": "GCSE Biology - How to convert between nm, um, mm, m and km (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/eVRFcUFodmc/1.4-magnification-units",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "UsovRxQAUZ4",
+      "title": "GCSE Biology - Mitosis | Chromosomes | Cell Division | Cytokinesis (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/amlQWU9xbko/1.5-mitosis",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "fp5H3SslskQ",
+      "title": "GCSE Biology - What are Stem Cells? Difference Between Embryonic and Adult Stem Cells",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/enJLR3lSQ3U/1.6-stem-cells",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "5IN2NrGBOYY",
+      "title": "GCSE Biology - Stem Cells in Medicine (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/alFXbkh5WnM/1.7-stem-cells-in-medicine",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "kKiz8Wzcfc8",
+      "title": "Binary Fission - How Do Bacteria Divide? (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/QUx2c1R0Vlk/1.8-binary-fission",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "lxHMJaXOzP4",
+      "title": "What is Diffusion? How Does it Work? What Factors Affect it? (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/WE1wZVJSZ3I/1.10-diffusion",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "vCJVXYmXkzM",
+      "title": "GCSE Biology - Osmosis (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/dlhIa1VyTFM/1.11-osmosis",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "tM0bGaaQ2jY",
+      "title": "GCSE Biology - Active Transport (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/Wm1mWXR0Zlk/1.12-active-transport",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "GC7phTfotpE",
+      "title": "GCSE Biology - Surface Area to Volume Ratio (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/RUNkd0dLUWk/1.13-surface-area-to-volume-ratio",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "GXGNR1NCPjE",
+      "title": "GCSE Biology - Specialised Exchange Surfaces (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/SU1hT3psQlQ/1.14-exchange-surfaces",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "MB6mE6weCS4",
+      "title": "GCSE Biology - Levels of Organisation  - Cells, Tissues, Organs and Organ Systems (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/aFpQaEVadGQ/2.1-levels-of-organisation",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "eSGRpPcJGlA",
+      "title": "The Digestive System (2027/28 Exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/aWlVc3hnYWE/2.3-the-digestive-system",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "gUncqL1ul8Q",
+      "title": "GCSE Biology - What are Enzymes? (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/ZnJYbHBuc2o/2.4-enzymes",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "n9He_FK6nao",
+      "title": "GCSE Biology - Enzymes - How Temperature and pH Affect Rate of Reaction (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/ZnJYbHBuc2o/2.4-enzymes",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "G2y6_VShnwc",
+      "title": "GCSE Biology - Digestive Enzymes (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/a0Vzd3JiU3Q/2.5-digestive-enzymes",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "2fPwfvbBRT0",
+      "title": "GCSE Biology - Food Tests Practicals (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/cUVkcXduZGs/2.6-food-tests",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "Nn4ke02sW8Q",
+      "title": "GCSE Biology - The Lungs & Gas Exchange (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/ZXJoTWdWbGg/2.7-lungs-gas-exchange",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "31nyaBdC-q8",
+      "title": "The Circulatory System & The Heart (2027/28 Exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/Sk1TaGlzQmo/2.8-the-heart-circulatory-system",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "AlSQEs694qY",
+      "title": "GCSE Biology - Blood Vessels (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/ZVBqWGpzc3E/2.9-blood-vessels",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "c-6ZhcHkB4s",
+      "title": "GCSE Biology - The Circulatory System | The Blood (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/U1lOTHFxY3k/2.10-blood",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "XprmCVflDTY",
+      "title": "GCSE Biology - Cardiovascular Disease & Treatments (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/dGJPRGV1S2E/2.11-cardiovascular-disease",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "jRzIhanvvVU",
+      "title": "GCSE Biology - Health & Disease (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/Q1BvcmlCZUw/2.12-health-disease",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "sz1ZckN2kJM",
+      "title": "GCSE Biology - Risk Factors for Non-Communicable Disease | How Disease Affects Others in Society",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/amJ1elh1Uk8/2.13-non-communicable-disease",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "hS00-J7T_TA",
+      "title": "GCSE Biology - Cancer | Benign & Malignant Tumours (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/c1dlUnRKeUc/2.14-cancer",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "c9aUWHleZ_k",
+      "title": "GCSE Biology - Structure of a Leaf | Plant Cell Organisation (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/UUpCYmxid3Y/2.15-leaf-structure",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "s06FvGH3QJo",
+      "title": "GCSE Biology - Transpiration & Translocation (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/dmN6bXN6QVQ/2.16-transport-in-plants",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "coYwh7fdTh8",
+      "title": "GCSE Biology - Communicable Disease (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/TXpEeGtBU3Y/3.1-communicable-disease-pathogens",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "RO1zgLcWCGI",
+      "title": "GCSE Biology - Communicable Disease | Viruses (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/S3B0Z2VxRkU/3.3-viral-diseases",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "-30_21Juyek",
+      "title": "GCSE Biology - Communicable Disease | Bacterial Disease (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/dnNzaU5zQUI/3.4-bacterial-protist-fungal-diseases",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "_DfTkFzQCG8",
+      "title": "GCSE Biology - Communicable Disease | Protist & Fungal Disease (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/dnNzaU5zQUI/3.4-bacterial-protist-fungal-diseases",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "k1oCiR9Y2zQ",
+      "title": "GCSE Biology - Immune System & Defences | Types of White Blood Cell (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/enJJZVl2T1c/3.5-the-immune-system",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "Rz5RxEFo2CM",
+      "title": "GCSE Biology - Vaccinations | How Vaccines Work (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/SHpIZXFoZGw/3.6-vaccination",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "r_5GM3_u0Wo",
+      "title": "GCSE Biology - Drugs - Painkillers vs Antibiotics - Relief vs Treatment (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/Z29JUlZvdVg/3.7-antibiotics-painkillers",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "w3ykU52K-Hw",
+      "title": "GCSE Biology - Drug Development and Testing - Clinical Trials (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/bXB0bkRrQnY/3.8-developing-new-medicines",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "XrUW54Ea598",
+      "title": "GCSE Biology - Monoclonal Antibodies",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/TEdPZmNmWVE/3.9-monoclonal-antibodies",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "umRe7GBJ5GE",
+      "title": "GCSE Biology - How do Pregnancy Tests Work?",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/ekprT3VyRmw/3.10-pregnancy-testing",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "oVg6ycY3eXQ",
+      "title": "GCSE Biology - Plant Disease and Defences",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/RWpsRFF6VFc/3.11-plant-diseases-defences",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "cucQtak-jco",
+      "title": "GCSE Biology - Photosynthesis (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/RXB1Z3hmYWc/4.1-photosynthesis",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "6sLrh-SDv_Y",
+      "title": "GCSE Biology - Factors Affecting the Rate of Photosynthesis | Limiting Factor Graphs (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/QXBzVm1xU2E/4.2-rate-of-photosynthesis",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "xzDAZUZido0",
+      "title": "Aerobic & Anaerobic Respiration (2027/28 Exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/c3dNQVRuUW8/4.3-aerobic-anaerobic-respiration",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "3QIvixsepLI",
+      "title": "GCSE Biology - Exercise & Oxygen Debt (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/aVRTR29HWVA/4.4-response-to-exercise",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "zvDwNd_aKsk",
+      "title": "GCSE Biology - Homeostasis | Receptors, Coordination Centres, Effectors | Negative Feedback",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/d3J5dG5rcW4/5.1-homeostasis",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "BnsZo4j1YvU",
+      "title": "GCSE Biology - The Nervous System | Reflex Arcs Explained (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/a3lqRE5sUXg/5.2-the-nervous-system-reflexes",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "jvIr7b0roYI",
+      "title": "GCSE Biology - The Brain",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/R2hUYU1qY1k/5.3-the-brain",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "9SGAicn9rXY",
+      "title": "GCSE Biology - How the Eye Works (Part 1) - Structure of the Eye & Iris Reflex",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/ZldBWVNaWmE/5.4-the-eye-structure-iris-reflex",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "-BqvOucCTYg",
+      "title": "GCSE Biology - How the Eye Works (Part 2) - Accommodation",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/SFFzb0lRY3o/5.5-the-eye-accommodation-defects",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "IGsQi0JZUTw",
+      "title": "GCSE Biology - How We Control Our Body Temperature",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/aXBxV2pIR0o/5.6-thermoregulation",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "2fctpbrN0s8",
+      "title": "GCSE Biology - The Endocrine System (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/eHBIeGNTQmQ/5.7-the-endocrine-system",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "r8zVXKbtbFs",
+      "title": "GCSE Biology - Regulating Glucose | Glucose & Glycogen & Glucagon | Blood Glucose Graphs",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/VkpTd1JWY0s/5.8-regulating-blood-glucose",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "L8_n6_1e-M8",
+      "title": "GCSE Biology - Diabetes | Type 1 & Type 2 Diabetes (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/eFJiWEpUdFk/5.9-diabetes",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "gWnIFIdDeto",
+      "title": "GCSE Biology - How the Kidneys Work - (Kidneys Part 1/3)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/eXBxZHJseW4/5.10-kidneys-excretion-water-balance",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "zg1GZ0kj878",
+      "title": "GCSE Biology - Kidney Failure (Kidneys Part 3/3)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/VFVwb3RYZnE/5.11-kidney-failure",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "oGZMIQ8Oa9M",
+      "title": "GCSE Biology - The Menstrual Cycle & Puberty (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/c0RVRlhnSnM/5.12-puberty-the-menstrual-cycle",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "dqy7B9pxnNU",
+      "title": "GCSE Biology - Contraception | Hormonal vs Non-Hormonal Contraception (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/Y1p1U1FEckw/5.13-contraception",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "ow6GIfvhTbs",
+      "title": "GCSE Biology - Fertility Treatments | IVF (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/THZnVXJBbGs/5.14-fertility-treatment",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "rKHIfsHX1aA",
+      "title": "GCSE Biology - Plant Hormones - Tropisms & Auxins",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/WFd2dmFtT3I/5.16-plant-hormones-tropisms",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "0GTVp0iaes8",
+      "title": "GCSE Biology - Plant Hormones - Uses of Auxin, Gibberellin and Ethene",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/RlNYVkVUY2E/5.17-uses-of-plant-hormones",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "fy2F8yFxqOI",
+      "title": "GCSE Biology - DNA Part 1 | Chromosomes & Genome (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/ZGduV0lqa3U/6.1-dna-chromosomes-the-genome",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "T6_wKPAbf2k",
+      "title": "GCSE Biology - What is DNA? (Structure and Function of DNA)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/SWVkSkZMQ0c/6.2-structure-of-dna",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "ubdoUqmNF98",
+      "title": "How are Proteins Made? Transcription & Translation",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/U0t6bXhDeHk/6.3-protein-synthesis",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "3jwDl7nYBPM",
+      "title": "GCSE Biology - What are DNA Mutations? (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/TVhBbkxKaVc/6.4-mutations",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "kSVKUNCDcPk",
+      "title": "GCSE Biology - Sexual & Asexual Reproduction | Gametes (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/Y1pZVG1YQkI/6.6-sexual-asexual-reproduction",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "nRAwve3OVp4",
+      "title": "GCSE Biology - Meiosis (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/S2JzZGRPWXU/6.7-meiosis",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "mtYCd2LAr_w",
+      "title": "GCSE Biology - Pros and Cons of Sexual and Asexual Reproduction (Part 2) (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/dE5HRXlBZ0g/6.8-advantages-of-sexual-asexual-reproduction",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "zOIV9IrMPH4",
+      "title": "GCSE Biology - DNA Part 2 | Alleles | Phenotype vs Genotype (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/YlVVZkNJbm4/6.10-alleles-phenotype",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "BtPo9F-nkho",
+      "title": "GCSE Biology - Genetic Diagrams | Punett Squares (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/T0t6UVhIcks/6.11-genetic-diagrams",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "uhKqmNOiPR8",
+      "title": "GCSE Biology - Family Trees / Family Pedigrees (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/emt1SUt0cXA/6.12-family-pedigrees",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "3XhzsN8TpTI",
+      "title": "GCSE Biology - Inherited Disorders | Polydactyly | Cystic Fibrosis (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/eEFFblRDU2w/6.13-inherited-disorders-screening",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "SOgVM904cPc",
+      "title": "GCSE Biology - Gregor Mendel and the History of Genetics (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/ZmRIUElHbVI/6.14-the-work-of-mendel",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "4PtOgToaKP8",
+      "title": "GCSE Biology - Variation and Evolution (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/eXhKaFN5WnE/6.15-variation",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "8NFk2WhG2eY",
+      "title": "GCSE Biology - Antibiotic Resistance (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/SVRaSFZ5TWk/6.19-antibiotic-resistance",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "_AkfWlXK20A",
+      "title": "GCSE Biology - Fossils & Extinction (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/RU5kTnhacm8/6.20-fossils-extinction",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "In6Rl3Q2THQ",
+      "title": "GCSE Biology - Selective Breeding (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/SmdmeVFJQlc/6.21-selective-breeding",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "4Wu86ACPTKY",
+      "title": "GCSE Biology - Genetic Engineering | GMO (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/dXd3eW1RSm0/6.22-genetic-engineering",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "qRqa454ZIro",
+      "title": "GCSE Biology - Classification Systems | Linnaean System (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/U29XV0V2eU0/6.26-classification-naming",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "IwVdrk_M1hU",
+      "title": "GCSE Biology - Competition & Interdependence (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/Z2JzVWRGdW4/7.1-ecosystems-competition",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "KtsWPiG_0HM",
+      "title": "GCSE Biology - Abiotic & Biotic Factors (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/VVV3WXBSS2g/7.2-abiotic-biotic-factors",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "DycQKyb5IP4",
+      "title": "GCSE Biology - Adaptations | Structural | Behavioural | Functional (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/T25SYkJWWEY/7.3-adaptations",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "e8vzQWjzjm0",
+      "title": "GCSE Biology - Food Chains & Predator-Prey Cycles (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/b3VzUkFnaUk/7.4-food-chains-food-webs",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "wSNSGcOqb38",
+      "title": "GCSE Biology - Carbon Cycle & Water Cycle (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/TU1DQW5CZ28/7.5-the-water-cycle",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "cickRHnPKvc",
+      "title": "GCSE Biology - How Humans Reduce Biodiversity (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/R2p6cVB5dVY/7.8-human-impact-on-biodiversity",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "40o6Py7W1rs",
+      "title": "GCSE Biology -  Deforestation & Land Use (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/bXhmSnJrZ0k/7.9-land-use-deforestation",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "rqWzK_DehcY",
+      "title": "GCSE Biology - Global Warming | Greenhouse Effect Explained (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/SHFyWWRTR1M/7.10-global-warming",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "g2QtHxpK0i4",
+      "title": "GCSE Biology - Maintaining Biodiversity | Reducing Environment Impact (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/c0RPQ0pmVmY/7.11-maintaining-biodiversity",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "D1In8W2qev4",
+      "title": "GCSE Biology - Trophic Levels - Producers, Consumers, Herbivores & Carnivores (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/UUt5S2lPekI/7.12-trophic-levels",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "Tn0_L-8amjM",
+      "title": "GCSE Biology - Pyramids of Biomass (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/c1ZMeFBoQWI/7.13-biomass-transfer-pyramids",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "SX6mow1AExI",
+      "title": "Microscopy - How to use a microscope - GCSE Science Required Practical",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/bGl3RlhvVlk/8.1-using-a-light-microscope",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "oieXYuQm_xE",
+      "title": "Osmosis - GCSE Science Required Practical",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/Sk55c0FpV1k/8.2-osmosis-in-plant-tissue",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "8Yqbu56ImXk",
+      "title": "Enzymes - GCSE Science Required Practical",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/b1lLcmVKZVk/8.4-effect-of-ph-temperature-concentration-on-enzyme-activity",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "id0aO_OdFwA",
+      "title": "Rates Of Photosynthesis - GCSE Science Required Practical",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/RHhrZHh1cnI/8.6-rate-of-photosynthesis",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "Ws5qVXYHRnQ",
+      "title": "Reaction Time - GCSE Science Required Practical",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/WW1FSUFKZ2g/8.8-reaction-time",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "RhMOCxXcDrQ",
+      "title": "Sampling with Quadrats - GCSE Biology Required Practical",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/S0NkdUJaRWg/8.9-field-sampling-with-quadrats",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "zSx83-D-LYE",
+      "title": "Decay - GCSE Biology Required Practical",
+      "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/dUt2TkdpR1Y/8.11-effect-of-temperature-on-the-rate-of-decay",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "zuQ469vjwgo",
+      "title": "Atoms & Ions | Protons, Neutrons, Electrons (2027/28 Exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/T0ZDUHdpQ0w/1.1-atoms-subatomic-particles",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "-FBk8cNvJds",
+      "title": "GCSE Chemistry - Elements, Isotopes & Relative Atomic Mass (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/TXRmZW1jY2M/1.2-isotopes-relative-atomic-mass",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "E15yF8dNGr8",
+      "title": "GCSE Chemistry - Compounds, Molecules & Mixtures (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/T2pCRmZTc3A/1.4-elements-compounds-mixtures",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "oQalH_mfOfg",
+      "title": "GCSE Chemistry - Balancing Equations | Writing Word & Symbol Equations (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/YUxsdUFXanQ/1.5-chemical-equations",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "29Rd-Lly-fw",
+      "title": "GCSE Chemistry - Separation Techniques - Filtration | Evaporation | Crystallisation",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/dmNWdnR2dVI/1.6-filtration-crystallisation",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "wFZrm7CAg0M",
+      "title": "GCSE Chemistry - Distillation - Simple & Fractional Distillation (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/WXV5b09SY2U/1.7-distillation",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "9WNFwOqb_24",
+      "title": "GCSE Chemistry - The History of the Atom | Models & Theories (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/c1RncVBUa3I/1.8-development-of-the-atomic-model",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "kvTzdD1eGUQ",
+      "title": "GCSE Chemistry - Electronic Structure (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/Rm5XUUdoVWE/1.9-electronic-structure",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "NVnnIjUbXNQ",
+      "title": "GCSE Chemistry - Development of the Periodic Table (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/TXdtTG9PbWM/1.11-the-modern-periodic-table",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "DOB_fJO6-uA",
+      "title": "GCSE Chemistry - Metals & Non-metals: Electron Arrangement & Properties (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/b1J0aUNSSVA/1.12-metals-non-metals",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "TGZs93DzMDY",
+      "title": "GCSE Chemistry - Group 1 Elements - Alkali Metals | Properties | Reactivity (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/Q3lRa3hSdHM/1.13-group-1-the-alkali-metals",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "uYubwlPRdCs",
+      "title": "GCSE Chemistry - Group 7 & Group 0 Elements - Halogens & Noble Gases | Properties | Trends",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/R2FES3R6VnU/1.14-group-7-the-halogens",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "hkBrw2fG75U",
+      "title": "GCSE Chemistry - States of Matter & Changing State",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/UFJRRHluWEk/2.1-states-of-matter-changing-state",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "V1OXjdN9QoU",
+      "title": "GCSE Chemistry - Formation of Ions - Electrons | Charge | Equations (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/dUFDakZ0WFk/2.2-formation-of-ions",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "MdU44WeiLps",
+      "title": "GCSE Chemistry - Ionic Bonding - Formation | Dot and Cross Diagrams (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/ZnlpSnlKRUI/2.3-ionic-bonding",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "ybi6kQHKVws",
+      "title": "GCSE Chemistry - Ionic Compounds - Structure | Properties | Formula (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/SERBbmhhZ3U/2.4-ionic-compounds",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "7IkYm7ZgiAw",
+      "title": "GCSE Chemistry - Covalent Bonding - Formation | Drawing Covalent Bonds (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/VU1wbGRQd1M/2.5-covalent-bonding",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "SxuldWdqFB0",
+      "title": "GCSE Chemistry - Types of Covalent Structures: Simple Molecular & Giant Covalent Structures",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/bnduY1ByeFI/2.6-simple-giant-covalent-structures",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "tRKkGRBndto",
+      "title": "GCSE Chemistry - Metallic Bonding - Properties of Metals | Alloys & Pure Metals (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/YkNodHlrdmE/2.7-metallic-bonding-alloys",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "RVV8pncaA7A",
+      "title": "GCSE Chemistry - Diamond & Graphite - Structure | Properties (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/U0FnaGFpcm4/2.8-diamond-graphite",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "ZeJubj0KWdM",
+      "title": "GCSE Chemistry - Graphene & Fullerenes - Structure | Properties | Uses (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/SEx2dEZURXU/2.9-graphene-fullerenes",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "NtRgKuNiQ-Y",
+      "title": "GCSE Chemistry - Nanoparticles - Uses | Risks (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/RW16dEhXRGE/2.10-nanoparticles",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "YZi5DnMX0XM",
+      "title": "GCSE Chemistry - Conservation of Mass (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/ZW1xUFpvS2g/3.1-conservation-of-mass",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "-I2mwJH6MhA",
+      "title": "GCSE Chemistry - Relative Formula Mass | Mr & Percentage Mass Calculations (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/aXNVZVNla3E/3.2-relative-formula-mass",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "kBlmEfS_P00",
+      "title": "GCSE Chemistry - Moles & Mass - Avogadro's Constant | Formula for Moles, Mass & Mr (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/cGRMelFkdHg/3.3-the-mole",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "LTnhZvyOvFU",
+      "title": "GCSE Chemistry - Limiting Reactants & Balanced Equations (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/cWZwTWlBeFQ/3.5-limiting-reactants",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "rluAIfmi7x8",
+      "title": "GCSE Chemistry - Concentration Calculations (grams per dm³) (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/RnppVVFrZW8/3.6-concentration-of-solutions",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "MEQ1YGxfAQ4",
+      "title": "GCSE Chemistry - Moles, Concentration & Volume Calculations",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/RnppVVFrZW8/3.6-concentration-of-solutions",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "DIird9oZVII",
+      "title": "GCSE Chemistry - Percentage Yield - Theoretical & Actual Yield | Calculations (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/d2JuaHd6Z1Q/3.7-percentage-yield",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "eZCtGJwns0Q",
+      "title": "GCSE Chemistry - Atom Economy - Calculations | Why it's Important (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/aXhuS3JWTU4/3.8-atom-economy",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "Xx9xrkbDLog",
+      "title": "GCSE Chemistry - Gas Calculations - Volume & Moles | Mass, Moles & Mr (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/QXZmenVtR3g/3.9-gas-volume-calculations",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "NBw5s7cuwMc",
+      "title": "GCSE Chemistry - The Reactivity Series - Metal Reactions | Displacement Reactions (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/dkpXUGV1Wmo/4.1-the-reactivity-series",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "QlG9Kt-9yTI",
+      "title": "GCSE Chemistry - Redox Reactions - Displacement Reactions | Ionic Equations | Half Equations",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/SFFJQXZCaUE/4.2-redox",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "lvEJiiUkrWg",
+      "title": "GCSE Chemistry - Separating Metals from Metal Oxides | Extraction of Metals & Reduction",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/YW1PcE9lVE0/4.3-extracting-metals-from-their-ores",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "Yrf3Z_TQu_k",
+      "title": "GCSE Chemistry - Acids & Bases - pH | Features | Neutralisation Reactions (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/TVVZYVVZVGI/4.5-acids-bases-the-ph-scale",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "FOgZgMBbnXM",
+      "title": "GCSE Chemistry - Strong Acids & Weak Acids | pH & Concentration of Hydrogen Ions (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/cVB4Y2VySkY/4.8-strong-weak-acids",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "vcxlISVJ6Os",
+      "title": "GCSE Chemistry - Neutralisation Reactions | Reactions of Acids (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/Q05rQm1DVWs/4.9-reactions-of-acids",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "RAEm-kJ_QkU",
+      "title": "Electrolysis Part 1/3 - Basics and Molten Compounds (2027/28 Exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/eFhMWG1vaWk/4.11-electrolysis-molten-compounds",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "t11ViUTDNzE",
+      "title": "Electrolysis Part 2/3 - Electrolysis to Extract Metals From Oxides (2027/28 Exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/U2JOV3ZWV1U/4.12-extracting-aluminium-by-electrolysis",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "me19WmGg8Dw",
+      "title": "Electrolysis Part 3/3 - Aqueous Solutions (2027/28 Exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/YUhsdUJCSUk/4.13-electrolysis-aqueous-solutions",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "hNNvIsQLSV8",
+      "title": "GCSE Chemistry - Exothermic & Endothermic Reactions - Reaction Profiles | Activation Energy",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/c2RuQ05kUFc/5.1-exothermic-endothermic-reactions",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "CegXaqWMyr4",
+      "title": "GCSE Chemistry - Bond Energies - Determining if Reactions are Exothermic or Endothermic",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/TGNqZGRhbHo/5.2-bond-energy-calculations",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "NAYCRPyd4xU",
+      "title": "GCSE Chemistry - Fuel Cells - Structure | How they Work | Half Equations | Pros & Cons",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/eUJ0cWtrVG0/5.4-fuel-cells",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "HaQm4pNMZug",
+      "title": "GCSE Chemistry -  Rates of Reaction - How to Measure it | How to Show it on Graphs (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/dUdmUHJuZk4/6.1-rate-of-reaction-measuring-it",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "aanZzrUPEDw",
+      "title": "GCSE Chemistry -  Measuring Rates of Reaction from Graphs - Mean Rate & Rate at a Specific Time",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/eEVkeFNvT1c/6.2-calculating-rate-from-graphs",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "JK7yPzO9POU",
+      "title": "GCSE Chemistry - Factors Affecting Rate of Reaction & Collision Theory (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/b1VGUVNwSW0/6.3-rate-factors-collision-theory",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "5rC6f_P_A48",
+      "title": "GCSE Chemistry - Reversible Reactions & Dynamic Equilibrium (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/QW5jamtlTnA/6.4-reversible-reactions-equilibrium",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "KZPO23kia_o",
+      "title": "GCSE Chemistry - Le Chatelier's Principle - Position of Equilibrium in Reversible Reactions",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/cmNCcXRrU0I/6.5-changing-the-position-of-equilibrium",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "2ATXC_weN7s",
+      "title": "GCSE Chemistry - Hydrocarbons - Alkanes & Homologous Series (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/ZGRkVHVramU/7.1-hydrocarbons-homologous-series",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "-qxeVFJh4e4",
+      "title": "GCSE Chemistry - Fractional Distillation - Crude Oil | Hydrocarbons (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/a3dNdm5Nb2o/7.2-fractional-distillation-of-crude-oil",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "MvC2nieIv3A",
+      "title": "GCSE Chemistry - Alkanes - Properties & Combustion (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/WUlNRnNEcEE/7.3-alkane-properties-combustion",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "LfweGr7Y8L4",
+      "title": "GCSE Chemistry - Cracking & Alkenes - Catalytic & Steam Cracking | Equations (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/b0hrdlVtbU4/7.4-cracking",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "83Is-rouV-U",
+      "title": "GCSE Chemistry - Addition Reactions of Alkenes",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/aUdmTVlacXo/7.5-reactions-of-alkenes",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "1ZUg6ZC3ltA",
+      "title": "GCSE Chemistry - Addition Polymers & Polymerisation (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/eHNVcXd5b3Y/7.6-addition-polymers",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "vVwLa1fRsVY",
+      "title": "GCSE Chemistry - Alcohols",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/d0d2WFhWakM/7.7-alcohols",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "ED9EU3FfzyU",
+      "title": "GCSE Chemistry - Carboxylic Acids (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/VE11bEFDZnI/7.8-carboxylic-acids",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "cYgRd4rXY6I",
+      "title": "GCSE Chemistry - Esters (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/UVdNRUZFZng/7.9-esters",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "U-eCXeFwTgY",
+      "title": "GCSE Chemistry - Condensation Polymers (Polyesters) (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/bWFLTURTRWg/7.10-condensation-polymers",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "7o27fhO_nm0",
+      "title": "GCSE Chemistry - Naturally Occurring Polymers - Polypeptides, DNA, and Carbohydrates (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/V1RzRGNCcUo/7.11-naturally-occurring-polymers",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "X1zptKXIEfY",
+      "title": "GCSE Chemistry - Purity & Formulations (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/a3JTUUhQVWs/8.1-purity-formulations",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "TdJ57SQ6GAQ",
+      "title": "GCSE Chemistry - Paper Chromatography",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/eURiTmJNeHk/8.2-chromatography-rf-values",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "QH-7X5STCO4",
+      "title": "GCSE Chemistry - Testing for Gases - Hydrogen/Chlorine/Oxygen/CO2 (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/bU5wSmtOY0E/8.3-tests-for-gases",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "mWTgHjdea4Y",
+      "title": "GCSE Chemistry - Tests for Anions - Carbonate, Sulfate and Halide Ions (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/QW9WSlhZQ3g/8.5-tests-for-anions",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "1BCc_RrrSSw",
+      "title": "GCSE Chemistry - Flame Emission Spectroscopy (Flame Photometry) (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/aEFWbnlHaE8/8.6-instrumental-methods-of-analysis",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "DnFcyhsSVGg",
+      "title": "GCSE Chemistry - Evolution of the Atmosphere | How the Atmosphere Changed Over Time (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/VHZwRll1S3k/9.1-the-earth-s-atmosphere",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "5ZzDxYY48HQ",
+      "title": "GCSE Chemistry - Greenhouse Gases & Climate Change (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/R3dHS09tSHk/9.2-greenhouse-gases-climate-change",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "A74Sf8U3v_E",
+      "title": "GCSE Chemistry - Carbon Footprints - Measuring Footprints | Reducing Emissions (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/VHRnbFR6REE/9.3-carbon-footprints",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "H0Z_R6GLo9A",
+      "title": "GCSE Chemistry - Air Pollution - How Pollutants are Made | Why They're Harmful (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/Zk9EQ0tQUUQ/9.4-air-pollution",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "pKOf6WvYgMQ",
+      "title": "GCSE Chemistry - Sustainable Development - Reuse & Recycling (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/a1lHTGFGeWU/10.1-finite-resources-sustainability",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "td8WR_FOQc0",
+      "title": "GCSE Chemistry - Potable Water - Treating Freshwater | Desalinating Seawater (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/TmliRmtEVEQ/10.2-potable-water",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "mR3GI7SXNqA",
+      "title": "GCSE Chemistry - Waste Water Treatment - Sources of Waste Water | How to Treat it (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/R2N5T1dNWW4/10.3-waste-water-treatment",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "-i_Eug83uzo",
+      "title": "GCSE Chemistry - Lifecycle Assessments (LCAs) - Stages | Examples | Limitations (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/QXBqb3RuZWM/10.5-life-cycle-assessments",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "q0CAfXV-YdY",
+      "title": "GCSE Chemistry - What is Corrosion and How to Stop it (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/T0dUWGVPSkc/10.7-corrosion-rusting",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "1_HoWz5Kxfk",
+      "title": "GCSE Chemistry - The Haber Process Explained (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/ZU1QaFp0alY/10.10-the-haber-process",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "pnTGNAfu6GE",
+      "title": "Chromatography - GCSE Science Required Practical",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/WWljWkpJWWQ/11.1-paper-chromatography-rf-values",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "tCHE_7QeRUc",
+      "title": "Electrolysis - GCSE Science Required Practical",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/TUFoWE1DeWM/11.4-electrolysis-of-aqueous-solutions",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "tKxcQYZ2YH8",
+      "title": "Temperature Changes - GCSE Science Required Practical",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/YWxoRHdERlQ/11.5-temperature-changes-in-reacting-solutions",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "ssa3wh3RNt0",
+      "title": "Rates Of Reaction 2 (Collecting Gas) - GCSE Science Required Practical",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/b1lzd1lYSU4/11.6-rate-of-reaction-by-gas-collection-or-mass-loss",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "Gl6LVl7oAlU",
+      "title": "Rates Of Reaction - GCSE Science Required Practical",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/aW5ERE9LbGE/11.7-rate-of-reaction-by-timing-to-an-end-point",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "fCZztwJmAl0",
+      "title": "Identifying Ions - GCSE Science Required Practical",
+      "source": "https://cognito.org/courses/gcse/chemistry-triple/aqa/higher/notes/S3Vqb0p5UUI/11.8-identifying-ions-in-an-unknown-compound",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "JGwcDCeYRYo",
+      "title": "GCSE Physics - Energy Stores, Transferring Energy & Work Done",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/ekprZ2p0dXo/1.1-energy-stores-systems",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "244-42IQGYU",
+      "title": "GCSE Physics - Kinetic Energy | How to Calculate it (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/dnNDaVpOT3g/1.3-kinetic-energy",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "hSzEdvFEVq8",
+      "title": "GCSE Physics - Gravitational Potential Energy & Gravity | How to Calculate Weight (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/ZnJRRWd5ZUM/1.4-gravitational-potential-energy",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "nbFjz4eiJHQ",
+      "title": "GCSE Physics - Elastic Potential Energy & F = ke Equations (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/RFBPSFBsVXY/1.6-elastic-potential-energy",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "LUHGFLR2p8k",
+      "title": "GCSE Physics - Specific Heat Capacity | Internal Energy & Temperature (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/ZW9ZSllaZkk/1.7-specific-heat-capacity",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "ROBkMqJQLr4",
+      "title": "GCSE Physics - Conservation of Energy | Open & Closed Systems (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/TXBwb3FTYUc/1.8-conservation-of-energy",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "Pf5EHVxc4XI",
+      "title": "GCSE Physics - Power & Work Done - Equations | Calculations (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/T092Vlladlo/1.9-power",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "rUnABMRPzvg",
+      "title": "GCSE Physics - Conduction, Convection & Radiation | How Heat Energy is Transferred (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/RUhwQ2pJZmE/1.10-conduction-convection-radiation",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "vwZ2u3qn5pM",
+      "title": "GCSE Physics - Reducing Unwanted Energy Transfers - Thermal Insulation | Lubrication (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/S1hWdm1CUks/1.11-reducing-unwanted-energy-transfers",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "KbrqbW0um0Y",
+      "title": "GCSE Physics - Efficiency | Energy & Power (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/V2JQWERTYUw/1.12-efficiency",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "N5mHKqcit9I",
+      "title": "GCSE Physics - Energy Resources - Renewables & Non-renewables | Uses | Sources of Electricity",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/Q2V4RmNrSHo/1.13-energy-resources-introduction",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "patAsiGEfGc",
+      "title": "GCSE Physics - Wind & Solar Power - How they Work | Pros & Cons (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/cVptYWdlTUw/1.15-wind-solar",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "Q5CqN-vbetM",
+      "title": "GCSE Physics - Geothermal Power - How it Works | Pros & Cons (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/Z3pMaXNoT0k/1.16-geothermal-power",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "mIxhW8JfRrQ",
+      "title": "GCSE Physics - Hydroelectricity & Tidal Barrages - How they Work | Pros & Cons (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/SmNRckxZUlo/1.17-hydroelectricity-tidal-barrages",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "pL_lR-VcDT8",
+      "title": "GCSE Physics - Biofuels - How they Work | Pros & Cons (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/d0RmWE1nUks/1.18-biofuels",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "rFd-vzU4_pg",
+      "title": "GCSE Physics - Circuits: Introduction - Potential Difference | Current | Resistance (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/RUNQQkFtYUQ/2.1-circuits-introduction",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "XMhOKC34tvs",
+      "title": "GCSE Physics - Charge / Current / Time (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/T1lmcGdOWk0/2.2-charge-current-time",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "BbizKa6eywo",
+      "title": "GCSE Physics - Voltage, Current & Resistance | V = IR Equation | IV Graphs (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/QXN3SnlRb0w/2.3-v-ir-equation-i-v-graphs",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "wfsvM1Obfu8",
+      "title": "GCSE Physics - Components - Symbols | Measurements in Circuits | Resistors (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/aW5wcGZUY1E/2.4-components",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "Hk4JEB5DITw",
+      "title": "GCSE Physics - Series Circuits (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/WlBncVJzT3o/2.5-series-circuits",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "GIvE5Zlpea8",
+      "title": "GCSE Physics - Parallel Circuits (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/RlhPVWxObm0/2.6-parallel-circuits",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "B1XiX3sNV-c",
+      "title": "GCSE Physics - Alternating Current & Direct Current | AC & DC (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/Z0huUGdNU1Y/2.7-ac-dc-current",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "tb8mW-FiexA",
+      "title": "GCSE Physics - Plugs & Wires - Earth Wire | Neutral Wire | Live Wire (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/dlZIQnNjTmo/2.8-mains-wiring-safety",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "u3isbsyDtL0",
+      "title": "GCSE Physics - National Grid - How we Generate & Transmit Electricity | Transformers (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/bXFSb2RtWkc/2.11-national-grid",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "d7_dMHwqpgM",
+      "title": "GCSE Physics - Static Electricity | Build-up of Charge on Insulating Materials (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/YnZFR09PQUo/2.12-static-electricity-charging",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "_lP3Nd_JLLU",
+      "title": "GCSE Physics - Electric Fields - Field Lines | Ionisation of Air (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/V01iU1lCbkI/2.13-electric-fields",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "m2P2DdfebiU",
+      "title": "GCSE Physics - Density - Equation | How to Calculate Density Experimentally (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/TlFMeVVFYUU/3.1-density",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "zjkBMk5d3tM",
+      "title": "GCSE Physics - Particle Theory & States of Matter | Solids, Liquids & Gases (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/S3NmeVlQUUw/3.2-the-particle-model",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "VFwf1JldiJA",
+      "title": "GCSE Physics - Specific Latent Heat - Vaporisation & Fusion | Equation (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/ckZyV3JyeHo/3.4-specific-latent-heat",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "eHizt31t1rs",
+      "title": "GCSE Physics - Factors Affecting Gas Pressure | How Gas Particles Create Pressure (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/UVFPQVFUeW8/3.5-factors-affecting-gas-pressure",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "NxD7L4B7fRE",
+      "title": "GCSE Physics - Pressure & Volume | pV = Constant Equation (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/V3dOdlJpVWU/3.6-pressure-volume",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "GTpo1nAZqFE",
+      "title": "GCSE Physics - Atomic Structure, Isotopes & Electron Shells (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/a0VtYlRvaG8/4.1-atomic-structure-isotopes",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "Q8y4x5EElm8",
+      "title": "GCSE Physics - Development of the model of the atom",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/blhYam5qU0I/4.2-developing-the-model-of-the-atom",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "1ui5YnYkYpc",
+      "title": "GCSE Physics - Alpha, Beta & Gamma Radiation | How Ionising & Penetrating They Are (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/UUlqVUlxWVE/4.3-alpha-beta-gamma-radiation",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "v7_9DoCLRKk",
+      "title": "GCSE Physics - Nuclear Decay Equations - Alpha, Beta & Gamma Radiation (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/SWxCQU9kVk0/4.4-nuclear-decay-equations",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "wvgT52mwM3Y",
+      "title": "GCSE Physics - Radioactive Decay & Half-life | How to Calculate Activity & Half-life (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/UXlGc3hLcWY/4.5-radioactive-decay-half-life",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "_5xzIfB_cbM",
+      "title": "GCSE Physics - Why Radiation is Harmful - Irradiation | Contamination (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/SWdyQVpXV1g/4.6-why-radiation-is-harmful",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "qlvKhMJibPY",
+      "title": "GCSE Physics - Using Radiation in Medicine - Radiotherapy | Medical Tracers (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/b1VxZXFWRlE/4.7-using-radiation-in-medicine",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "JQEZaJX7NVQ",
+      "title": "GCSE Physics - Nuclear Fission - How it Works | Nuclear Reactors | Pros & Cons (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/Qkp5SnJKbHo/4.8-nuclear-fission",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "Elv4bsa7TIA",
+      "title": "GCSE Physics - Nuclear Fusion - How it Works | Pros & Cons (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/V01TZHBkZk8/4.9-nuclear-fusion",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "D0Hkd5TaaTQ",
+      "title": "GCSE Physics - Scalar & Vector Quantities - What They Are | Examples | How to Represent Vectors",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/TlVXVUt1RVA/5.1-scalar-vector-quantities",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "xdrE0kP8GTM",
+      "title": "GCSE Physics - Contact & Non-contact Forces (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/TVBPYmhzRkE/5.2-contact-non-contact-forces",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "SYU1TKQru1c",
+      "title": "GCSE Physics - Free Body Diagrams & How to Calculate Resultant Forces (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/bUNRTnFtT1I/5.5-resultant-forces",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "Ry5-WEiTUs4",
+      "title": "GCSE Physics - Resolving Vectors & Scale Drawing | How to Find Resultant Forces (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/S2xDYlNVUnI/5.6-resolving-vectors",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "abWi5y6bJ9k",
+      "title": "GCSE Physics - Elasticity, Spring Constant & Hooke's Law | Force Extension Graphs (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/SHlQT1ZOTEo/5.8-hooke-s-law-spring-constant",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "p7QS4cz-Avs",
+      "title": "GCSE Physics - How Moments Work - Spanners and Seesaws",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/SGdUbWtFYUg/5.9-moments-the-turning-effect",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "pqbPcLTz-tE",
+      "title": "GCSE Physics - Moments - Seesaws & Gears (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/V0NER1dleEE/5.10-moments-seesaws-gears",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "sfnsuS0-o58",
+      "title": "GCSE Physics - Pressure - Equation & How it Works (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/TGFNd1VLRUI/5.11-pressure-equation-how-it-works",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "OIpvOIb3GAg",
+      "title": "GCSE Physics - Liquid Pressure & Upthrust - Calculating Liquid Pressure | How it Varies With Depth",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/amlCaXJPYVE/5.12-liquid-pressure-upthrust",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "s8C2RktZtbM",
+      "title": "GCSE Physics - Atmospheric Pressure",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/Tm9ReWpJbGs/5.13-atmospheric-pressure",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "NZvMXcIztuU",
+      "title": "GCSE Physics - Speed, Velocity, Distance & Displacement | Scalar & Vector Quantities (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/T1hYdkRMWEI/5.14-speed-velocity-displacement",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "RM02SnuJ0MY",
+      "title": "GCSE Physics - Distance-Time Graphs",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/S2hQb1R4YVI/5.15-distance-time-graphs",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "ysda01Y8PgE",
+      "title": "GCSE Physics - Acceleration - Rate of Change in Velocity | Equations (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/ZFdSeU5ualM/5.16-acceleration",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "VJefeYJL3uE",
+      "title": "GCSE Physics - Velocity-Time Graphs - How to Find Acceleration & Distance Travelled (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/VHJEV1N2ank/5.17-velocity-time-graphs",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "k3AYX5INJ_4",
+      "title": "GCSE Physics - Terminal Velocity - What Affects Air Resistance | Resultant Force & Acceleration",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/RktiUnNRQk4/5.18-terminal-velocity",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "D8XOm4swxOU",
+      "title": "GCSE Physics - Newton's 1st & 2nd Laws | Circular Motion | Inertia (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/dmZMaFN2Q0k/5.19-newton-s-1st-2nd-laws",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "A_Dh7EstGwU",
+      "title": "GCSE Physics - Newton's 3rd Law | How it Relates to F = ma (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/TnRQRWhoSE8/5.20-newton-s-3rd-law",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "q0yjYZdTS3I",
+      "title": "GCSE Physics - Stopping Distances - Thinking Distance | Braking Distance (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/eVhOVEpMQ0I/5.21-stopping-distances",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "mjeOuh0G-gw",
+      "title": "GCSE Physics - Momentum (Part 1 of 2) | Conservation of Momentum (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/ZmNlSXh1U0Y/5.23-momentum-conservation",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "KjFA2Zvdn6I",
+      "title": "GCSE Physics - Momentum (Part 2 of 2) - Changes in Momentum (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/dHlhVGJ5bXI/5.24-momentum-force",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "1DFAy8MXkMA",
+      "title": "GCSE Physics - Longitudinal & Transverse Waves - Labelling & Calculating Wave Speed (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/RFFFd2FRU1g/6.1-longitudinal-transverse-waves",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "WDBtOeXUdWQ",
+      "title": "GCSE Physics - Reflection",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/TldrdXRtcFc/6.3-reflection",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "UUc44Vg5pCI",
+      "title": "GCSE Physics - Refraction of waves",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/VEhYd0FZa0M/6.4-refraction",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "s9wZkP64rAc",
+      "title": "GCSE Physics - Sound Waves and Hearing",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/Rlp0TG9FZFc/6.5-sound-waves-hearing",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "0_hd08yYoXY",
+      "title": "GCSE Physics - Ultrasound - Prenatal Scanning | Industrial Imaging | Sonar (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/TE9Bem9telc/6.6-ultrasound",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "6G7glidXTcQ",
+      "title": "GCSE Physics -  Seismic Waves - P-waves & S-waves (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/d3lKcHFOQlQ/6.7-seismic-waves",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "zx0UIMA2-bA",
+      "title": "GCSE Physics - Electromagnetic Waves - Frequency | Wavelength | Where They Come From (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/RElGQmxXZ2I/6.8-electromagnetic-waves",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "a272XhMzzCI",
+      "title": "GCSE Physics - Radio Waves - Different Types | How They're Used for Communication (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/T0l4cWdvdnU/6.9-radio-waves",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "JUWfr251540",
+      "title": "GCSE Physics - Microwaves & Infrared - Characteristics | Uses (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/SVVtVWtJeFo/6.10-microwaves-infrared",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "N9yEWOlkDzI",
+      "title": "GCSE Physics - Visible & Ultraviolet Light - Characteristics | Uses (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/T0lJemdCYm8/6.11-uv-light",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "kp8sBmEqY28",
+      "title": "GCSE Physics - X-Rays & Gamma Rays - Characteristics | Uses (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/SkZDUHloeGI/6.12-x-rays-gamma-rays",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "0O3NdG0uWM4",
+      "title": "GCSE Physics - How Lenses Work - Convex & Concave Lenses | Real & Virtual Images (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/VW9qS0RGYlY/6.14-how-lenses-work",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "9mF21_QDpxY",
+      "title": "GCSE Physics - How to Draw Ray Diagrams - Concave & Convex Lenses (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/Ym14UXNNY2o/6.15-how-to-draw-ray-diagrams",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "LWQE68YRyGg",
+      "title": "GCSE Physics - Visible Light & Colour - Colour Spectrum | Colour Filters (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/ckhkTWhWT2E/6.16-visible-light-colour",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "je-qc7sxYzU",
+      "title": "GCSE Physics - How Radiation Affects Temperature",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/d2dVZmVyQlc/6.17-absorbing-emitting-radiation",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "3elpPfyHV0E",
+      "title": "GCSE Physics - What Are Magnets? How to Draw Magnetic Field Lines",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/eEVMZWZQc2I/7.1-magnets-magnetic-fields",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "bHLsHjRMAsU",
+      "title": "GCSE Physics - Permanent & Induced Magnets (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/WFRyVFFuQUI/7.2-permanent-induced-magnets",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "LTfP8yPAVFw",
+      "title": "GCSE Physics - Electromagnetism - Wires | Coils | Solenoids | Electromagnets (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/eGhDckZRT20/7.3-electromagnetism",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "XWL8963-AuQ",
+      "title": "GCSE Physics - Motor Effect - How to Find Force Direction & Strength (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/VGVpRmVZbEk/7.4-motor-effect",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "evWpDrRAyCc",
+      "title": "GCSE Physics - How the Electric Motor Works (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/aUloS0NWc2c/7.5-how-the-electric-motor-works",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "pkzY7QfTowM",
+      "title": "GCSE Physics - Generator Effect / Electromagnetic Induction (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/UHB2QmNxTEs/7.6-the-generator-effect",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "7RtBUEZbKmI",
+      "title": "GCSE Physics - How Transformers Work (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/VEJoU3dQVWI/7.9-how-transformers-work",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "IxqUjM8cOcU",
+      "title": "GCSE Physics - Transformer Calculations (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/QlVQZnJoQlg/7.10-transformer-calculation",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "gNNH7ctGDh0",
+      "title": "The Sun, Stars & Universe | What Light Years Are",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/cG1ZaExoT3Y/8.1-the-solar-system-the-universe",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "V69KZun35K8",
+      "title": "GCSE Physics - Life Cycle of Stars | How Stars are Formed & Destroyed (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/U1BDVERlTUQ/8.2-life-cycle-of-stars",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "hH8FLOhxKks",
+      "title": "GCSE Physics - Orbits - What They Are | How Orbit Size Relates to an Object's Speed (2027/28 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/TVRlcUdiYm4/8.3-orbits",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "bWEtm-7cYzM",
+      "title": "GCSE Physics - What is Red Shift? (2026/27 exams)",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/T0hvYWdEaUU/8.4-red-shift",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "CpEdfQUAxZ4",
+      "title": "SHC - Science GCSE Physics Required Practical - Specific Heat Capacity",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/eU9lclV6cHg/9.1-specific-heat-capacity",
+      "decision": "added",
+      "reason": "Direct match to a current Combined Science Learn objective."
+    },
+    {
+      "id": "PRX_LXyCSWk",
+      "title": "INSULATION - Science GCSE Physics Required Practical",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/U01UdnB4eW8/9.2-thermal-insulation",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "m_3JrA-sDEg",
+      "title": "Resistance of a Wire - GCSE Science Required Practical",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/TGlkd1RmQWM/9.6-resistance-of-a-wire",
+      "decision": "already-linked",
+      "reason": "Existing selected resource retained."
+    },
+    {
+      "id": "51mSWRfAsAw",
+      "title": "Resistors in Series & Parallel - GCSE Science Required Practical",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/UUpMVWZmQUE/9.7-series-parallel-circuits",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    },
+    {
+      "id": "JNZTA76NOrc",
+      "title": "REFRACTION - Science GCSE Physics Required Practical",
+      "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/cFdHRVBWcEU/9.11-reflection-refraction-of-light",
+      "decision": "not-added",
+      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+    }
+  ],
+  "alevel": [
+    {
+      "id": "KV3bzyVEavM",
+      "title": "How to Revise Over Christmas (and Still Enjoy It) | A-level Study With Me Ep 2",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "kNMKowgsmXo",
+      "title": "AP Biology Midterm Review - Units 1-4 (+ FREE Practice Test)",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "S_N2tq5u7Js",
+      "title": "OCR A-level Biology Paper 1 2026 Full Video Walkthrough of my Practice Papers.",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "cmFh1MMjHps",
+      "title": "AP Biology UNIT 6 - Gene Expression and Regulation Summary (DNA & RNA structure, transcription,)",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "fjJFSVn5Ip4",
+      "title": "Revising for A-level Biology 2027 With You | Study With Me Ep 1",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "q5j6dSl_jxc",
+      "title": "Student Christmas Gift Guide 2026 🎄 18 Gifts from £4 to £1000",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "lY5CBg2ejVk",
+      "title": "AQA A-level Biology Paper 1 2026 - Full Practice Paper Walkthrough",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "5vBbnx6ovmc",
+      "title": "Why Bats Don't Get Cancer: Telomeres & Longevity | Dissect the Biology Ep 3",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "JwYfXjjKNMU",
+      "title": "AP Biology UNIT 5 - Heredity Summary (Meiosis, Mendelian Genetics and Genetic Diversity)",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "R8mQf3BC-U8",
+      "title": "I Am Sitting AQA A-Level Biology in 2027",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "wcl8SAQEZSg",
+      "title": "AP Biology UNIT 4 - Cell Communication & Cell Cycle Summary",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "7GzQwRVNLNQ",
+      "title": "AQA Changed the Mark Scheme (And Didn't Tell You)",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "JNxCIOhzH2M",
+      "title": "AP Biology UNIT 3 - Cellular Energetics Entire Unit Summary",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "KE7k6ei7ufQ",
+      "title": "Arsenic-Life Debunked: Transport Proteins & Exam Practice | Dissecting the Biology Ep 2",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "z5zifv0zDrM",
+      "title": "The 2026 Exam Traps That Cost Students an A*",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "2n-rcH3TA3U",
+      "title": "I sat A-level Biology 2026... I can't believe I made this BIG mistake.",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "mlXkKgiIEEU",
+      "title": "AP Biology UNIT 2 : Cells Summary  - Entire UNIT video to help score a 5",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "DMDmkzt4sGo",
+      "title": "How to Answer ANY Natural Selection Exam Question (Real Study Breakdown) | Dissect the Biology E1",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "4xs5pit7T7E",
+      "title": "AP Biology Unit 1: Chemistry of Life FULL SUMMARY | All the theory to get a score 5",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "K_xGq8n6xjQ",
+      "title": "9 Months to A-Level Success: Your Full Plan for the Year Ahead",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "Wq-3D5iDDgo",
+      "title": "How to Start A-Level Biology Strong (Y12 & Y13 Plan for 2026/27)",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "H-HAAEZqE0A",
+      "title": "EVERY AQA Required Practical- how to revise the practicals | Key techniques",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "nKRT0zWEEGw",
+      "title": "Mitosis root tip squash - Required practical A level Biology. Method explained & exam questions",
+      "decision": "added",
+      "reason": "Direct root-tip-squash/mitotic-index practical teaching match; video-only shortcut added on the maintained RP2 Learn page."
+    },
+    {
+      "id": "1WYkNkf-5Ss",
+      "title": "Results & UCAS Clearing 2026 Explained: What to Do if You Didn't Get Your Offers",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "2otL-mITjcg",
+      "title": "Entire Topic 5 AQA A-level Biology - Review Photosynthesis, Respiration & Energy Transfer",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "k13iTtVNdCA",
+      "title": "Entire Topic 3 AQA A-level Biology - Review Gas Exchange, Digestion and Mass Transport",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "Zpzhwdt-uWs",
+      "title": "Gas Exchange in Terrestrial Insects AQA A-level: Tracheal System & How Insects Reduce Water Loss",
+      "decision": "added",
+      "reason": "Specific teaching-video match to maintained AQA lesson(s)."
+    },
+    {
+      "id": "La5SCyNpZnE",
+      "title": "Entire Paper 3 AQA A-level Biology - Learn All Of Topics 1-8",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "Xqsq1h4qRLM",
+      "title": "Entire Paper 2 A-level Biology 2027 - All of Topics 5-8",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "O2uU8NI-XOc",
+      "title": "Entire Paper 1 A-level/AS Biology 2027 - All of topics 1-4",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "JcJ5ufHYOZY",
+      "title": "Module 5 OCR A-level Biology: Nervous and hormonal response | Responses| Respiration | & More",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "zE-Vl-iVceQ",
+      "title": "ENTIRE OCR A-level - OCR paper 3 2027 | All the theory for topics 2-6 to learn or revise everything",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "mZ68VX05vN0",
+      "title": "OCR paper 1 - 2027 Exams - Learn all the theory for Topics 2, 3 and 5",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "eZUQC_AKvBc",
+      "title": "What comes after exams... Here is what is next 👀",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "MHuN_eLKK0E",
+      "title": "Paper 3 UPDATE - ESSAY and TOPICS update based on analysing paper 1 and paper 2 for AQA A-level Bio",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "BwSTalxpuQE",
+      "title": "Paper 3 Final Advice | Must Watch Before the Exam",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "bDsRueXELbc",
+      "title": "The Science of the World Cup | World Cup 2026 Biology Explained",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "3TAQCy3icDM",
+      "title": "AQA Biology Essay PAPER 3 | How to write at 'A-LEVEL standard' and the perfect 'IMPORTANCE OF'",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "lPfXPwcnJhE",
+      "title": "I completed AQA A-level Biology Paper 1",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "DsMAGHCQ9EM",
+      "title": "My reaction to AQA Biology Paper 1 (A-level 2026)",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "Xr-Fea5gCRo",
+      "title": "2026 | A-level Biology Paper 2 | MUST WATCH Final Advice",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "SV204wKBXGY",
+      "title": "2026 | A-level Biology Paper 1 | MUST WATCH Final Advice",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "aGfRTgcS-Bc",
+      "title": "I Haven’t Done GCSE Maths in 20 Years… Could I Still Pass? | With Tom Rocks Maths",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "4Z2gbmO1zBg",
+      "title": "A-Level Biology Practicals 2026: What You ACTUALLY Need to Revise",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "V3kxePdTc9Q",
+      "title": "The A Level Biology Maths Skills You MUST Know for 2026",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "tx8snScWdLk",
+      "title": "OCR Biology Paper 3 2026: The Topics Most Likely to Come Up",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "PhieSaCCnlk",
+      "title": "AQA Biology Paper 3 Explained Properly (Nobody Tells You This)",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "sP1lDUAWq4Q",
+      "title": "YouTube Creator Summit 2026 || Vlog ||  So Many YouTubers and so much Swag!",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "rgdFMknI0K8",
+      "title": "OCR A Level Biology Paper 2 2026 | Topics You MUST Revise",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "TGVPchlueeE",
+      "title": "AQA A Level Biology Paper 2 2026 | Topics You MUST Revise",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "oQjMkZQqSvQ",
+      "title": "2 Essay Topics That Are VERY Likely for AQA Biology 2026… (+ 2 Wildcards)",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "TVERwpKqLmw",
+      "title": "OCR A Level Biology Paper 1 2026 Predictions | Topics You MUST Revise",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "Du8grrEDUco",
+      "title": "A Level Biology 2026: Topics Most Likely to Appear (AQA A-level Biology Paper 1).",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "5GRMQSpGC70",
+      "title": "The Perfect 3 Month A Level Revision Plan (Start Now)",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "Ad6BLNcd_uI",
+      "title": "New A Level Biology Practice Papers for 2026 | AQA and OCR",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "lSgLa6-nvRQ",
+      "title": "The Revision Mistake 90% of Students Make | Best Revision Method Based on How Your Brain Works",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "dfXiHsgrpvU",
+      "title": "STOP Making These 5 A-Level Biology Exam Mistakes (2026)",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "92Wqb4ihJlo",
+      "title": "How to Use Past Papers Effectively | A Level Biology Exam Revision Guide",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "BK4DQ18tj3I",
+      "title": "The back story",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "Bgqof-VOu3Q",
+      "title": "Should Social Media Be Banned for Under-16s? The UK Debate Explained",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "m0sJYX7JOD0",
+      "title": "Immunity for A-level Biology | All the theory, exam questions, key terms and examiner tips! | Revise",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "-xiLF3zmDOg",
+      "title": "Why You Can’t Focus When Revising (The Real Science Explained)",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "8mqaYvuNlpE",
+      "title": "How to Turn Bad Biology Mocks Into Top Grades (Step by Step)",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "XVV4HlPlP4w",
+      "title": "Your 5-Month A-Level Biology Plan (Start Today + Boost Your Grades Fast!)",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "DDIG2tG6mIs",
+      "title": "The Exact Christmas Revision Timetable I Used To Get A* Grades - Christmas Holiday Plan",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "MLEY3dwOLlA",
+      "title": "A-level Biology Every Statistic | Chi-squared, T Test, Correlation coefficient, Standard Deviation",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "geEiXzQWQ8k",
+      "title": "Why Doctors Are Running Out Of Options: The Biology Behind AMR",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "N_lSfUqeVjc",
+      "title": "A-level Biology Exam Technique | Application, Evaluate, Graphs, Comprehension, Long answer",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "-b_6fK74Y2o",
+      "title": "Stop Wasting Time! The Right Way to Revise for Mocks (GCSE & A-level)",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "e7bBP-IiwmA",
+      "title": "I Completed Every AQA A-Level Biology Paper (2017–2024) | Here’s What I Learned",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "qYupmxDSwwQ",
+      "title": "What You Can and Can’t Abbreviate in AQA A-Level Biology | Avoid Losing Marks!",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "y9BLXMhF0S0",
+      "title": "Stop Wasting Revision Time — The Secret Hiding in Your Specification",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "7DcQ3RV3WkQ",
+      "title": "The Easiest Way to Boost Your Biology Marks (That No One Uses!)",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "bvQO9tuEBaE",
+      "title": "Master the Maths in AQA Biology Paper 2 | Maths Skills You Need to Know",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "v03UyTL-E6U",
+      "title": "Stop Losing Marks: Master the Maths in AQA Biology Paper 1/AS",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "X0JhFA7Hdns",
+      "title": "Entire Paper 3 A-level Biology - Topics 1-8 - OLD VERSION - Link to UPDATED video in description",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "aT1mvMTtLKw",
+      "title": "I Rushed AQA Paper 1. Here Is What It Cost Me | The grade I got in the A-level biology this year?",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "HTpUn8FXL98",
+      "title": "Best AI Tool for School & Uni Students to create Presentations in minutes | AiPPT.com Review",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "poz0qtwUlkA",
+      "title": "ENITRE OCR A-level - OCR paper 3 | OLD VERSION - Link to UPDATED video in description",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "aeyH-d5f81o",
+      "title": "OCR Biology A-level Paper 2 Exams 2027 - Learn all the theory for Topics 2, 4, and 6",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "PK071wugfHM",
+      "title": "Entire Paper 2 A-level Biology - OLD VERSION - Link to UPDATED video in description",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "ObPEXWar3Os",
+      "title": "OCR paper 1 exam. Exams 2026 - OLD VERSION - Link to UPDATED video in description",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "OATz1qUvY38",
+      "title": "TOPIC 8 AQA A-level Biology - Learn the entire topic | Gene Expression, Genome Projects, Gene Tech",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "DWNCyeBPNyM",
+      "title": "Entire Paper 1 A-level/ AS Biology - OLD VERSION - Link to UPDATED video in description",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "DJmbu0JuqHc",
+      "title": "Year 13 Biology: What You MUST Do Before Term Starts | 6 Tips to Smash Year 13 Biology from Day One",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "mXzZX4pqP14",
+      "title": "How to Get Ahead in A-Level Biology (Before Lessons Begin)",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "_dWbdNWvk-E",
+      "title": "GCSE Results Day: What You Need to Know",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "DVqHoZTZedw",
+      "title": "TOPIC 6 AQA A-level Biology - Learn the entire topic. Nervous System, Muscles, Homeostasis",
+      "decision": "already-linked",
+      "reason": "Existing teaching link retained."
+    },
+    {
+      "id": "HETAfQmB-R0",
+      "title": "TOPIC 7 AQA A-level Biology - Learn the entire topic. Inheritance, Speciation, Sampling, Succession",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "LLNAiwZEq4A",
+      "title": "Module 2 ENTIRE TOPIC OCR A: cells, biological molecules, enzymes, membranes cell division.",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "QNPXixNZTTI",
+      "title": "Module 5 OCR A level Biology OLD VERSION - Link to UPDATED video in description",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "R0EJrVIqGNQ",
+      "title": "A-level Results Day and UCAS Clearing 2025:  Everything you need to know",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "_RbakvoaGNE",
+      "title": "£1 Tomato Pasta Recipe Every Student NEEDS to Know| Learn to Cook for Uni| Healthy Meals on a Budget",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "_nh0kYjUDI4",
+      "title": "TOPIC 5 AQA A-level Biology - OLD VERSION - Link to UPDATED video in description",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "4zS1XjdSf70",
+      "title": "Topic 4 AQA A-level Biology The entire topic.Genetic Code, Meiosis, Biodiversity, Natural Selection",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "PJ3gDB4cVwo",
+      "title": "TOPIC 3 AQA A-level Biology - Learn entire topic - OLD VERSION Link to UPDATED video in description",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "c3lKDIpYVd0",
+      "title": "TOPIC 2 in 1 hour! AQA A-level Biology entire TOPIC 2. Cells, Immunity, Mitosis, Transport",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "7ghUcw1c9ws",
+      "title": "PROTEIN SYNTHESIS: A-level Biology.  Transcription, translation and pre-mRNA modifications",
+      "decision": "added",
+      "reason": "Specific teaching-video match to maintained AQA lesson(s)."
+    },
+    {
+      "id": "uUsNB0csI8s",
+      "title": "Learn the ENITRE Topic in 1 hour! AQA A level Biology entire TOPIC 1. Biological Molecules Revision",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "53lF5xi-eWk",
+      "title": "Factors Affecting Enzymes: Temperature, pH, substrate & Enzymes concentration and Inhibitors.",
+      "decision": "added",
+      "reason": "Specific teaching-video match to maintained AQA lesson(s)."
+    },
+    {
+      "id": "d8ZRi7mnCyo",
+      "title": "Surface area:Volume ratio calculation & the relevance in Biology.The importance in exchange surfaces",
+      "decision": "added",
+      "reason": "Specific teaching-video match to maintained AQA lesson(s)."
+    },
+    {
+      "id": "zltEwcWTJdk",
+      "title": "A/A* in A-Level Biology - Let get those grades!",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "oCgwmvZYzT0",
+      "title": "What is next...?",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "OYYVWyuhRdc",
+      "title": "A-level Biology Paper 3 2025 | MUST WATCH Final advice for CRITICAL ANALYSIS and ESSAY | Good luck!!",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "ud5Fd8h0tDI",
+      "title": "I completed paper 1 AQA Biology 2025 - here is what I thought....",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "ew7qjIbE6mA",
+      "title": "A-level Biology Paper 2 2025 | MUST WATCH Final advice | Good luck!!!",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "zc7pV8V_LKs",
+      "title": "Final Tips for AQA GCSE Biology Paper 2 | Last-Minute Exam Advice",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "kQwkOKF7s_4",
+      "title": "A-level Biology Paper 1 2025 | MUST WATCH Final advice | Good luck!!!",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "iGDg5aB6qjI",
+      "title": "Uncertainty Explained! A-Level Biology & Physics Maths Skills | Miss Estruch x PhysicsOnline",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "LQ4Vh1zMPtw",
+      "title": "Will Grade Boundaries Go Up AGAIN in 2025? AQA Biology Explained",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "P0H6CQR6L0g",
+      "title": "AQA A-Level Biology Paper 1 2025: What to Expect! 📢",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "9O6adSAQK48",
+      "title": "AQA A-level Biology Paper 3 | What to Revise + Essay Themes (2025)",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "Siyb2PRc40E",
+      "title": "Final Tips for AQA GCSE Biology Paper 1 | Last-Minute Exam Advice Before Paper 1",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "WhguO3AziC0",
+      "title": "OCR paper 3 2025 - commonly assessed topics that MIGHT come up in 2025.",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "doDkSUqUfH8",
+      "title": "OCR paper 2 2025 - Commonly assessed topics that MIGHT come up this year.",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "5juqo4VKb2A",
+      "title": "GCSE Practicals for 2025 - which might come up for Biology (triple) and combined science",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "3VaCEBfA1fc",
+      "title": "Meiosis for A-level Biology - Try these questions with me!",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "4dZmROszsOI",
+      "title": "AQA GCSE Biology Paper 2 - EVERYTHING You Need for 2027 (Topics 5-7) | Grade 9 Revision",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "3WfxBjViO90",
+      "title": "OCR Biology Paper 1 (2025) What to Expect | Past Paper Trends & Smart Revision Tips",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "h2Izu1Ug9_E",
+      "title": "ONE MONTH until EXAMS | Plan for the final 4 weeks| A*/9 strategy & revision plan for A-LEVEL & GCSE",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "7UMyPeyB4T0",
+      "title": "AQA GCSE Biology Topic 7: Ecology - ENTIRE Topic in One Video | 2027 Exam Revision",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "XdRZ6D5nLzE",
+      "title": "3 Essay Titles You Should Plan 2025 - AQA A-level Biology paper 3 | Biology essay plans PART 1",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "WVYzHGsAkg0",
+      "title": "AQA GCSE Biology Topic 5: Homeostasis and Response - ENTIRE Topic | 2027 Exam Revision",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "ugL59n0369M",
+      "title": "AQA GCSE Biology Topic 6: Inheritance, Variation & Evolution - ENTIRE Topic | 2027 Revision",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "u89V1vNCshI",
+      "title": "Revise With Me for 50 Minutes | GCSE & A-Level Exam Prep (Pomodoro Style) | Silent study",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "Ds_1ADeULog",
+      "title": "AQA A-Level Biology Paper 2 2025: What to Expect! 📢",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "aoGQzUd6dYE",
+      "title": "5 Tips to Get FULL Marks on 6-Marker Questions in GCSE Biology!",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "LuVJoM-lc6E",
+      "title": "AQA GCSE Biology Paper 1 - EVERYTHING You Need for 2027 (Topics 1-4) | Grade 9 Revision",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "q4EzsNA_Ujw",
+      "title": "AQA GCSE Biology Topic 4: Bioenergetics - ENTIRE Topic in One Video | 2027 Exam Revision",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "lguUZgWp3SE",
+      "title": "AQA GCSE Biology Topic 3: Infection and Response - ENTIRE Topic | 2027 Exam Revision",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "_9slpKP_5kM",
+      "title": "Neuromuscular Junction & Muscle Contraction EXPLAINED (AQA A-Level Biology)| Exam Mistakes to Avoid!",
+      "decision": "added",
+      "reason": "Specific teaching-video match to maintained AQA lesson(s)."
+    },
+    {
+      "id": "377i0RUOijk",
+      "title": "Mastering OCR 6-Mark Questions: A Simple Strategy for Full Marks in Biology",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "Xn6VCOkxgmM",
+      "title": "AQA GCSE Biology Topic 2: Organisation - ENTIRE Topic in One Video | 2027 Exam Revision",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "9G-H-AvzjG0",
+      "title": "5 Months to A-Level Success: 2+ Grade Progress Plan | Only 5 months until exams, try this strategy.",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "v_caR0MN77c",
+      "title": "AQA GCSE Biology Topic 1: Cell Biology - ENTIRE Topic in One Video | 2027 Exam Revision",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "a1gDU7s9tAs",
+      "title": "Mock Exam Results: How to Improve FAST for A-Level Biology",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "7AepKTembOo",
+      "title": "My Journey Through Illness, School Struggles, and Finding Hope",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "_lZah2-42j4",
+      "title": "2025 Study Goals: How to Crush Your Exams & Get Top Marks!",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "EoA82wF_dhQ",
+      "title": "Meiosis A-level Biology - Everything you need to know | Revise Meiosis with me",
+      "decision": "added",
+      "reason": "Specific teaching-video match to maintained AQA lesson(s)."
+    },
+    {
+      "id": "28Zg7BIpBHQ",
+      "title": "How to Revise for a Test in 1 week | What type of revision to do AND a timetable to follow",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "2fBaGUzO8UQ",
+      "title": "Biology Christmas Gift 2024 - presents for biology students & teachers | science secret Santa!",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "dPbY7dDixP8",
+      "title": "Digestion & Absorption Live Lesson | A-level Biology exam questions and modelled answers",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "kO4Pjja7a_c",
+      "title": "ChatGPT for Students | How to use ChatGPT to increase your grade. This will transform your revision",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "zIhWfkMLbEg",
+      "title": "Proteins & Enzymes Live Lesson | A-level Biology exam questions and modelled answers",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "h1RaxEQ45G8",
+      "title": "Mock Exams | How to prepare and revise to get an A/A*",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "GssARNefos4",
+      "title": "Inheritance for A-level Biology:  Revise inheritance to prepare for a test.",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "s0IoZZtf7ng",
+      "title": "Cells Live Lesson",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "UlRZXsKg_3A",
+      "title": "Common exam mistakes in photosynthesis & respiration | exam mistakes and misconceptions",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "8w3tbWJr1TY",
+      "title": "A-level Biology | Immunity Live Biology Lesson",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "B_6OOgPT8v8",
+      "title": "You need to know this about the mark scheme!  How to use it properly to help improve your Bio Grade",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "R9nhfVkLkT8",
+      "title": "ENITRE OCR A-level - THIS IS AN OLD VERSION.  SEE DESCRIPTION FOR NEW VIDEO",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "4O8RlVWuR8g",
+      "title": "Exams 2025 - THIS IS AN OLD VERSION.  PLEASE SEE DESCRIPTION FOR LATEST VERSION",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "zhKJBKvNFm4",
+      "title": "How to Revise A-level Biology: Revise with me as I revise for a cells test.",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "-Vb1Pmy0g7o",
+      "title": "Exams 2025 - Learn all the theory for the OCR paper 1 exam - OLD VERSION - NEW LINK IN BIO",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "g3gU9kMdbVY",
+      "title": "Module 5 OCR THIS IS AN OLD VIDEO - SEE DESCRIPTION FOR NEW VERSION",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "-QZWNgpK5Tc",
+      "title": "Module 4 OCR A-level Biology - Entire topic! Immunity | Biodiversity | Classification | Evolution",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "CFzxwdLRB9g",
+      "title": "OCR module 6 - The Entire module!  Cloning, inheritance, genetic control, ecology, sustainability.",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "fbqaGyUwotQ",
+      "title": "Module 2 OCR A: OLD VIDEO- SEE DESCRIPTION FOR NEW VERSION",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "Gs8Bs_ocrCs",
+      "title": "OCR A-Level Biology Module 3: Exchange Surfaces, Transport in Animals and Plants - Complete Guide",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "p-0tqXmQsnw",
+      "title": "Cell Structure Topic: 2.1.1 OCR A A-level Biology | Cell Structure & Function | Microscopes",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "ZNgCuTe_sKA",
+      "title": "How to make and use flashcards to get an A/A* | how to use flashcards | A-level biology flashcards",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "YcLHUjDDNhU",
+      "title": "How to Improve After a Test | A* strategies to improve | Setting SMART targets and goals to improve",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "w6DSe2SUuBY",
+      "title": "Balancing A-Level work and UCAS Applications (2024 Edition)",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "nrGpc9BEZHg",
+      "title": "How to Revise for Your FIRST A-level Test | A-level revision strategies | Revision for biology",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "O6l-51w7IYo",
+      "title": "How to Take Effective Notes for A-Level Biology + A Secret Weapon for Success!",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "owZqHFkPaAs",
+      "title": "Entire Paper 4 for 2027- CIE A-level Biology.  Topics 12-19| All the theory in one video",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "zadnoP3v-z8",
+      "title": "University Packing List - What to bring? Essentials lists.",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "8Nb_TgqKqOo",
+      "title": "Genetic Technologies 2027. ENTIRE Topic 19  for CIE A-level",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "0YydNRcZVxs",
+      "title": "Classification, Biodiversity & Conservation. ENTIRE Topic 18  for CIE A-level 2027",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "fTlyHMGZmfQ",
+      "title": "Y12 into Y13: HOW TO SUCCEED and SURVIVE. Advice & top tips",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "-G2MgC6QQTE",
+      "title": "Variation, Natural Selection, Evolution 2027. Topic 17 ENTIRE topic for CIE A-level",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "WNA25qrrrvA",
+      "title": "Inheritance & Meiosis 2027 | Topic 16 ENTIRE topic for CIE A-level",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "w3TD0MXsQX0",
+      "title": "Prepare for A-level Biology in 1 Week:  3 tips to help you at the start of the course",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "o-Bjv5LRQOk",
+      "title": "Control & Coordination 2027  (NERVOUS SYSTEM). ENTIRE Topic 15  for CIE A-level",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "nOhES2G3_ks",
+      "title": "A-LEVEL Biology 2025 exam -AQA paper 3 | theory for topics 1-8 - OLD VIDEO - NEW LINK IN DESCRIPTION",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "aBgxx6J-7ug",
+      "title": "Biology A-level 2025 exams - EVERYTHING for paper 2 AQA| Learn topics 5-8",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "zve2oxUWLaQ",
+      "title": "Photosynthesis 2027 | Topic 13 ENTIRE topic for CIE",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "scqcjFk-6dI",
+      "title": "GCSE to A-LEVEL: HOW TO SUCCEED and SURVIVE the JUMP. Advice & top tips for a teacher of 14+ years",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "R8w7ALpBh34",
+      "title": "ENERGY TRANSFER & PRODUCTIVITY: A-level Biology.  NPP = GPP-R",
+      "decision": "added",
+      "reason": "Specific teaching-video match to maintained AQA lesson(s)."
+    },
+    {
+      "id": "-9RvAzE3uUc",
+      "title": "Homeostasis 2027 ENTIRE Topic 14 for CIE. Blood glucose control. Control of blood water potential",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "ckodXgQqWGc",
+      "title": "Results Day 2024:  Everything you need to know",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "vLcKRiE6sHE",
+      "title": "PHOTOSYNTHESIS -Light Dependent Reaction:A-level Biology. Photolysis, photoionisation & chemiosmosis",
+      "decision": "already-linked",
+      "reason": "Existing teaching link retained."
+    },
+    {
+      "id": "2BGREVgnkIM",
+      "title": "ENTIRE topic 5 - THIS IS AN OLD VERSION.  SEE DESCRIPTION FOR NEW LINK",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "JcMEs7G8NXk",
+      "title": "Clearing 2024 - A step-by-step guide | COmplete guide to UCAS CLEARING",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "95lhjj7UdJM",
+      "title": "ENTIRE topic 6: THIS IS THE OLD VERSION. NEW VERSION LINKED IN DESCRIPTION",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "nSTR2PEbvDw",
+      "title": "Energy & Respiration 2027 Topic 12 ENTIRE topic for CIE A-level",
+      "decision": "not-added",
+      "reason": "Different qualification or exam board."
+    },
+    {
+      "id": "5m9SPgedhNc",
+      "title": "Topic 7 - THIS IS THE OLD VERSION.  LINK TO NEW VIDEO IN THE DESCRIPTION",
+      "decision": "not-added",
+      "reason": "Superseded upload: newer version indicated."
+    },
+    {
+      "id": "4V83xLUxCWg",
+      "title": "Control of BLOOD GLUCOSE: The role of insulin, glucagon and adrenaline. The second messenger model",
+      "decision": "added",
+      "reason": "Specific teaching-video match to maintained AQA lesson(s)."
+    },
+    {
+      "id": "g0QoqPGBEkk",
+      "title": "POPULATIONS: Abiotic and Biotic factors A-level Biology. Competition and predator-prey relationships",
+      "decision": "added",
+      "reason": "Specific teaching-video match to maintained AQA lesson(s)."
+    },
+    {
+      "id": "74NxR7EofPo",
+      "title": "EXAMS are DONE! What happens next?",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "0hJ1_jbqfNM",
+      "title": "FINAL ADVICE for Paper 3 Essay. Strategy to gain more marks",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "50YhJL37oYA",
+      "title": "Paper 3 Essay. Here's why most students don't get over 14 marks!",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "lAHwCRD-Z28",
+      "title": "Paper 2 Final Advice | strategy tips and tricks | Good luck",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "5muH6sGJVgA",
+      "title": "AQA Biology (Y13 PAPER 2 version)  How to get 15 marks on the COMPREHENSION",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "m5ujfgY2nuc",
+      "title": "AQA Biology (AS version)  How to get 15 marks on the COMPREHENSION",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "tV2S3ZVgMS8",
+      "title": "FINAL ADVICE and STRATEGIES 2024.  Biology Paper 1 | Final advice | Good luck",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "vNxxWLrOuxk",
+      "title": "EXAMS 2024 - Mistakes to avoid! Do not make these mistakes in the exam!!! Mistakes that cost grades",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "9R-Cc5QP_qU",
+      "title": "How to calculate UNCERTAINTY -percentage uncertainty, uncertainty of a value & reducing uncertainty.",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "1zaQJG8oIX8",
+      "title": "Exam Stress - How to cope with exam stress and anxiety",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    },
+    {
+      "id": "u8s3e1A9tOk",
+      "title": "3 obscure Essays You Should Plan - EXAMS 2024 AQA A-level Biology paper 3 | Biology essay Part 2",
+      "decision": "not-added",
+      "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
+    }
+  ],
+  "unfilledGcseObjectives": [
+    {
+      "lesson": "p1-kegpe",
+      "reason": "No sufficiently specific video for the falling/rising transfer task; general conservation and separate equation videos are not substituted."
+    },
+    {
+      "lesson": "c2-polymers",
+      "reason": "Available addition-polymerisation video focuses on separate-science reactions rather than this Combined Science bonding/properties objective."
+    },
+    {
+      "lesson": "c3-measure",
+      "reason": "No directly matching video identified for the local measurement/uncertainty task."
+    },
+    {
+      "lesson": "b4-metab",
+      "reason": "Photosynthesis and respiration links do not cover the complete metabolism objective."
+    },
+    {
+      "lesson": "b5-feedback",
+      "reason": "The precise adrenaline/thyroxine catalogue entry has no video metadata; general endocrine teaching is not substituted."
+    },
+    {
+      "lesson": "c10-metals",
+      "reason": "The alternative-extraction entry has no video metadata; carbon reduction/electrolysis is a different objective."
+    },
+    {
+      "lesson": "p5-work",
+      "reason": "The exact work-done catalogue entry has no video metadata."
+    },
+    {
+      "lesson": "p6-uses",
+      "reason": "Relevant applications are split across several spectrum videos; no single concise match selected for this overview."
+    }
+  ],
+  "gcseAddedMappings": {
+    "b1-pro": [
+      {
+        "id": "qHkUOlC8Nbo",
+        "name": "Cell structure"
+      },
+      {
+        "id": "rJJrR8h-DtA",
+        "name": "Magnification & units"
+      }
+    ],
+    "b1-micro": [
+      {
+        "id": "PB97svr7Ye8",
+        "name": "Microscopy"
+      },
+      {
+        "id": "SX6mow1AExI",
+        "name": "Using a light microscope"
+      }
+    ],
+    "b1-micro2": [
+      {
+        "id": "rJJrR8h-DtA",
+        "name": "Magnification & units"
+      }
+    ],
+    "b1-spec": [
+      {
+        "id": "LNLz7mswPkQ",
+        "name": "Specialised cells & differentiation"
+      }
+    ],
+    "b1-diff": [
+      {
+        "id": "LNLz7mswPkQ",
+        "name": "Specialised cells & differentiation"
+      }
+    ],
+    "b1-chrom": [
+      {
+        "id": "fy2F8yFxqOI",
+        "name": "DNA, chromosomes & the genome"
+      }
+    ],
+    "b1-stem": [
+      {
+        "id": "fp5H3SslskQ",
+        "name": "Stem cells"
+      },
+      {
+        "id": "5IN2NrGBOYY",
+        "name": "Stem cells in medicine"
+      }
+    ],
+    "b1-diffusion": [
+      {
+        "id": "lxHMJaXOzP4",
+        "name": "Diffusion"
+      }
+    ],
+    "b1-sav": [
+      {
+        "id": "GC7phTfotpE",
+        "name": "Surface area to volume ratio"
+      }
+    ],
+    "b1-osmosis2": [
+      {
+        "id": "vCJVXYmXkzM",
+        "name": "Osmosis"
+      }
+    ],
+    "c1-atoms": [
+      {
+        "id": "E15yF8dNGr8",
+        "name": "Elements, compounds & mixtures"
+      }
+    ],
+    "c1-mixtures": [
+      {
+        "id": "29Rd-Lly-fw",
+        "name": "Filtration & crystallisation"
+      },
+      {
+        "id": "wFZrm7CAg0M",
+        "name": "Distillation"
+      }
+    ],
+    "c1-model": [
+      {
+        "id": "9WNFwOqb_24",
+        "name": "Development of the atomic model"
+      }
+    ],
+    "c1-shells": [
+      {
+        "id": "kvTzdD1eGUQ",
+        "name": "Electronic structure"
+      }
+    ],
+    "c1-metals": [
+      {
+        "id": "DOB_fJO6-uA",
+        "name": "Metals & Non-Metals"
+      }
+    ],
+    "c1-g0": [
+      {
+        "id": "uYubwlPRdCs",
+        "name": "Group 0 - the noble gases"
+      }
+    ],
+    "c1-g1": [
+      {
+        "id": "TGZs93DzMDY",
+        "name": "Group 1 - the alkali metals"
+      }
+    ],
+    "c1-g7": [
+      {
+        "id": "uYubwlPRdCs",
+        "name": "Group 7 - the halogens"
+      }
+    ],
+    "p1-ke": [
+      {
+        "id": "244-42IQGYU",
+        "name": "Kinetic energy"
+      }
+    ],
+    "p1-gpe": [
+      {
+        "id": "hSzEdvFEVq8",
+        "name": "Gravitational potential energy"
+      }
+    ],
+    "p1-epe": [
+      {
+        "id": "nbFjz4eiJHQ",
+        "name": "Elastic potential energy"
+      }
+    ],
+    "p1-shc": [
+      {
+        "id": "LUHGFLR2p8k",
+        "name": "Specific heat capacity"
+      },
+      {
+        "id": "CpEdfQUAxZ4",
+        "name": "Specific heat capacity"
+      }
+    ],
+    "p1-resources": [
+      {
+        "id": "N5mHKqcit9I",
+        "name": "Energy resources introduction"
+      }
+    ],
+    "c2-bonds": [
+      {
+        "id": "MdU44WeiLps",
+        "name": "Ionic bonding"
+      },
+      {
+        "id": "7IkYm7ZgiAw",
+        "name": "Covalent bonding"
+      },
+      {
+        "id": "tRKkGRBndto",
+        "name": "Metallic bonding & alloys"
+      }
+    ],
+    "c2-states": [
+      {
+        "id": "hkBrw2fG75U",
+        "name": "States of matter & changing state"
+      }
+    ],
+    "c2-ionic": [
+      {
+        "id": "MdU44WeiLps",
+        "name": "Ionic bonding"
+      }
+    ],
+    "c2-covalent2": [
+      {
+        "id": "7IkYm7ZgiAw",
+        "name": "Covalent bonding"
+      }
+    ],
+    "c2-metallic": [
+      {
+        "id": "tRKkGRBndto",
+        "name": "Metallic bonding & alloys"
+      }
+    ],
+    "c2-giantcov": [
+      {
+        "id": "RVV8pncaA7A",
+        "name": "Diamond & graphite"
+      },
+      {
+        "id": "ZeJubj0KWdM",
+        "name": "Graphene & fullerenes"
+      }
+    ],
+    "c4-oxides": [
+      {
+        "id": "QlG9Kt-9yTI",
+        "name": "Oxidation and reduction: oxygen (0:07–0:46)",
+        "start": 7
+      }
+    ],
+    "c4-extraction": [
+      {
+        "id": "lvEJiiUkrWg",
+        "name": "Extracting metals from their ores"
+      }
+    ],
+    "c4-redoxe": [
+      {
+        "id": "QlG9Kt-9yTI",
+        "name": "Redox: electron transfer",
+        "higher": true,
+        "start": 46
+      }
+    ],
+    "c4-acidmetal": [
+      {
+        "id": "NBw5s7cuwMc",
+        "name": "The reactivity series"
+      }
+    ],
+    "c4-ph": [
+      {
+        "id": "Yrf3Z_TQu_k",
+        "name": "Acids, bases & the pH scale"
+      }
+    ],
+    "c4-strong": [
+      {
+        "id": "FOgZgMBbnXM",
+        "name": "Strong & weak acids",
+        "higher": true
+      }
+    ],
+    "c4-alu": [
+      {
+        "id": "t11ViUTDNzE",
+        "name": "Extracting aluminium by electrolysis"
+      }
+    ],
+    "c4-halfeq": [
+      {
+        "id": "QlG9Kt-9yTI",
+        "name": "Half equations",
+        "higher": true,
+        "start": 198
+      }
+    ],
+    "b2-levels": [
+      {
+        "id": "MB6mE6weCS4",
+        "name": "Levels of organisation"
+      }
+    ],
+    "b2-digestion": [
+      {
+        "id": "G2y6_VShnwc",
+        "name": "Digestive enzymes"
+      }
+    ],
+    "b2-foodtests": [
+      {
+        "id": "2fPwfvbBRT0",
+        "name": "Food tests"
+      }
+    ],
+    "b2-lungs2": [
+      {
+        "id": "Nn4ke02sW8Q",
+        "name": "Lungs & gas exchange"
+      }
+    ],
+    "b2-heart": [
+      {
+        "id": "31nyaBdC-q8",
+        "name": "The heart & circulatory system"
+      }
+    ],
+    "b2-vessels": [
+      {
+        "id": "AlSQEs694qY",
+        "name": "Blood vessels"
+      }
+    ],
+    "b2-blood": [
+      {
+        "id": "c-6ZhcHkB4s",
+        "name": "Blood"
+      }
+    ],
+    "b2-chd": [
+      {
+        "id": "XprmCVflDTY",
+        "name": "Cardiovascular disease"
+      }
+    ],
+    "b2-health": [
+      {
+        "id": "jRzIhanvvVU",
+        "name": "Health & disease"
+      },
+      {
+        "id": "sz1ZckN2kJM",
+        "name": "Non-Communicable disease"
+      }
+    ],
+    "b2-cancer": [
+      {
+        "id": "hS00-J7T_TA",
+        "name": "Cancer"
+      }
+    ],
+    "b2-ptissues": [
+      {
+        "id": "c9aUWHleZ_k",
+        "name": "Leaf structure"
+      }
+    ],
+    "b2-transpiration2": [
+      {
+        "id": "s06FvGH3QJo",
+        "name": "Transpiration"
+      }
+    ],
+    "b3-defence": [
+      {
+        "id": "k1oCiR9Y2zQ",
+        "name": "The immune system"
+      }
+    ],
+    "b4-glucose": [
+      {
+        "id": "cucQtak-jco",
+        "name": "Uses of glucose",
+        "start": 90
+      }
+    ],
+    "b6-repro": [
+      {
+        "id": "kSVKUNCDcPk",
+        "name": "Sexual & asexual reproduction"
+      }
+    ],
+    "b6-meiosis": [
+      {
+        "id": "nRAwve3OVp4",
+        "name": "Meiosis"
+      }
+    ],
+    "b6-dna": [
+      {
+        "id": "fy2F8yFxqOI",
+        "name": "DNA, chromosomes & the genome"
+      }
+    ],
+    "b6-variation": [
+      {
+        "id": "4PtOgToaKP8",
+        "name": "Variation"
+      },
+      {
+        "id": "3jwDl7nYBPM",
+        "name": "Mutations"
+      }
+    ],
+    "b6-geneng": [
+      {
+        "id": "4Wu86ACPTKY",
+        "name": "Genetic engineering"
+      }
+    ],
+    "b6-fossils": [
+      {
+        "id": "_AkfWlXK20A",
+        "name": "Fossils & extinction"
+      }
+    ],
+    "b6-classify": [
+      {
+        "id": "qRqa454ZIro",
+        "name": "Classification & naming"
+      }
+    ],
+    "b7-communities": [
+      {
+        "id": "IwVdrk_M1hU",
+        "name": "Ecosystems & competition"
+      }
+    ],
+    "b7-factors": [
+      {
+        "id": "KtsWPiG_0HM",
+        "name": "Abiotic & biotic factors"
+      }
+    ],
+    "b7-adapt": [
+      {
+        "id": "DycQKyb5IP4",
+        "name": "Adaptations"
+      }
+    ],
+    "b7-land": [
+      {
+        "id": "40o6Py7W1rs",
+        "name": "Land use & deforestation"
+      }
+    ],
+    "b7-warming": [
+      {
+        "id": "rqWzK_DehcY",
+        "name": "Global warming"
+      }
+    ],
+    "c5-exoendo2": [
+      {
+        "id": "hNNvIsQLSV8",
+        "name": "Exothermic & endothermic reactions"
+      }
+    ],
+    "c5-bonds": [
+      {
+        "id": "CegXaqWMyr4",
+        "name": "Bond energy calculations",
+        "higher": true
+      }
+    ],
+    "c8-pure": [
+      {
+        "id": "X1zptKXIEfY",
+        "name": "Purity & formulations"
+      }
+    ],
+    "c8-gases": [
+      {
+        "id": "QH-7X5STCO4",
+        "name": "Tests for gases"
+      }
+    ],
+    "c9-today": [
+      {
+        "id": "DnFcyhsSVGg",
+        "name": "Today’s atmosphere (0:07–1:03)",
+        "start": 7
+      }
+    ],
+    "c9-early": [
+      {
+        "id": "DnFcyhsSVGg",
+        "name": "Evolution of the atmosphere",
+        "start": 63
+      }
+    ],
+    "c9-footprint": [
+      {
+        "id": "A74Sf8U3v_E",
+        "name": "Carbon footprints"
+      }
+    ],
+    "c9-pollute": [
+      {
+        "id": "H0Z_R6GLo9A",
+        "name": "Air pollution"
+      }
+    ],
+    "c10-waste": [
+      {
+        "id": "mR3GI7SXNqA",
+        "name": "Waste water treatment"
+      }
+    ],
+    "c10-lca": [
+      {
+        "id": "-i_Eug83uzo",
+        "name": "Life cycle assessments"
+      }
+    ],
+    "p4-atom": [
+      {
+        "id": "GTpo1nAZqFE",
+        "name": "Atomic structure & isotopes"
+      }
+    ],
+    "p4-model": [
+      {
+        "id": "Q8y4x5EElm8",
+        "name": "Developing the model of the atom"
+      }
+    ],
+    "p5-vectors": [
+      {
+        "id": "D0Hkd5TaaTQ",
+        "name": "Scalar & vector quantities"
+      },
+      {
+        "id": "xdrE0kP8GTM",
+        "name": "Contact & Non-Contact forces"
+      }
+    ],
+    "p5-weight": [
+      {
+        "id": "hSzEdvFEVq8",
+        "name": "Gravity and weight (0:07–4:30)",
+        "start": 7
+      }
+    ],
+    "p5-freebody": [
+      {
+        "id": "Ry5-WEiTUs4",
+        "name": "Resolving vectors",
+        "higher": true
+      }
+    ],
+    "p5-speed": [
+      {
+        "id": "NZvMXcIztuU",
+        "name": "Speed, velocity & displacement"
+      }
+    ],
+    "p5-accel": [
+      {
+        "id": "ysda01Y8PgE",
+        "name": "Acceleration"
+      }
+    ],
+    "p5-terminal": [
+      {
+        "id": "k3AYX5INJ_4",
+        "name": "Terminal velocity"
+      }
+    ],
+    "p5-newton3": [
+      {
+        "id": "A_Dh7EstGwU",
+        "name": "Newton's 3rd law"
+      }
+    ],
+    "p5-stopping": [
+      {
+        "id": "q0yjYZdTS3I",
+        "name": "Stopping distances"
+      }
+    ],
+    "p5-braking": [
+      {
+        "id": "q0yjYZdTS3I",
+        "name": "Stopping distances"
+      }
+    ],
+    "p5-momentum": [
+      {
+        "id": "mjeOuh0G-gw",
+        "name": "Momentum - conservation",
+        "higher": true
+      },
+      {
+        "id": "KjFA2Zvdn6I",
+        "name": "Momentum & force",
+        "higher": true
+      }
+    ],
+    "p6-emprops": [
+      {
+        "id": "zx0UIMA2-bA",
+        "name": "Electromagnetic waves"
+      }
+    ],
+    "p6-hazards": [
+      {
+        "id": "JUWfr251540",
+        "name": "Microwave and infrared hazards",
+        "start": 242
+      },
+      {
+        "id": "kp8sBmEqY28",
+        "name": "X-ray and gamma-ray risks",
+        "start": 212
+      }
+    ],
+    "p7-poles": [
+      {
+        "id": "3elpPfyHV0E",
+        "name": "Magnets & magnetic fields"
+      }
+    ],
+    "p7-fields": [
+      {
+        "id": "3elpPfyHV0E",
+        "name": "Magnets & magnetic fields"
+      },
+      {
+        "id": "bHLsHjRMAsU",
+        "name": "Permanent & induced magnets"
+      }
+    ],
+    "p7-electro": [
+      {
+        "id": "LTfP8yPAVFw",
+        "name": "Electromagnetism"
+      }
+    ]
+  },
+  "alevelAddedMappings": {
+    "a1/enzfactors": {
+      "id": "53lF5xi-eWk",
+      "name": "Factors affecting enzyme activity"
+    },
+    "a1/enzfactors2": {
+      "id": "53lF5xi-eWk",
+      "name": "Enzyme concentrations and inhibitors"
+    },
+    "a3/sav": {
+      "id": "d8ZRi7mnCyo",
+      "name": "Surface area to volume ratio"
+    },
+    "a3/insects": {
+      "id": "Zpzhwdt-uWs",
+      "name": "Gas exchange in insects"
+    },
+    "a4/transcription": {
+      "id": "7ghUcw1c9ws",
+      "name": "Transcription and RNA processing"
+    },
+    "a4/translation": {
+      "id": "7ghUcw1c9ws",
+      "name": "Protein synthesis"
+    },
+    "a4/meiosis": {
+      "id": "EoA82wF_dhQ",
+      "name": "Meiosis"
+    },
+    "a4/meiosisvar": {
+      "id": "EoA82wF_dhQ",
+      "name": "Meiosis and genetic variation"
+    },
+    "a5/productivity": {
+      "id": "R8w7ALpBh34",
+      "name": "Energy transfer and productivity"
+    },
+    "a6/glucose": {
+      "id": "4V83xLUxCWg",
+      "name": "Control of blood glucose"
+    },
+    "a6/secondmsg": {
+      "id": "4V83xLUxCWg",
+      "name": "Hormones and the second messenger model"
+    },
+    "a6/sliding": {
+      "id": "_9slpKP_5kM",
+      "name": "Neuromuscular junction and contraction"
+    },
+    "a6/sliding2": {
+      "id": "_9slpKP_5kM",
+      "name": "Neuromuscular junction and contraction"
+    },
+    "a7/ecosys": {
+      "id": "g0QoqPGBEkk",
+      "name": "Populations and environmental factors"
+    },
+    "a7/interact": {
+      "id": "g0QoqPGBEkk",
+      "name": "Competition and predation"
+    },
+    "a2/mitindex": {
+      "id": "nKRT0zWEEGw",
+      "name": "Root-tip squash and mitotic index"
+    }
+  }
+}

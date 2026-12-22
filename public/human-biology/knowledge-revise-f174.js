@@ -228,7 +228,7 @@
   X("a4-bmi", "4.2.1", "warmup", "produce", "f174/a4#bmi", "C:L R:M A:L S:L", {
     type: "number", stem: "Calculate the BMI of an adult with mass 81 kg and height 1.8 m. Give your answer to 1 decimal place.",
     correct: 25, tolerance: 0.05, answerUnit: "kg/m²", model: "25.0 kg/m²",
-    explain: "1.8² = 3.24, and 81 ÷ 3.24 = 25.0.",
+    explain: "1.8² = 3.24, and ⟦81|3.24⟧ = 25.0.",
     misconception: "Dividing by 1.8 instead of 1.8² gives 45.",
     hintCue: "Square the height first." });
   S("a4-athlete", "4.2.1", "core", "recognise", "f174/a4#bmi", "C:M R:M A:M S:L",
@@ -303,4 +303,51 @@
      ["A low-phenylalanine diet", "That is for PKU."],
      ["Iron supplements", "Iron treats iron deficiency, not fatty liver."]],
     "Losing excess fat by changing energy balance can reduce fat in the liver.", "What caused the excess fat?");
+
+  // ---- NEA gap fix (21 Dec): deamination and transamination (specification 3.2.1)
+  S("a3-transamination", "3.2.1", "apply", "produce", "f174/3.2.1.aminogroups#two", "C:H R:M A:H S:M",
+    "Which statement correctly separates transamination from deamination in the liver?",
+    [["Transamination moves an amino group to another molecule; deamination removes it, leading to urea", ""],
+     ["Transamination makes urea; deamination makes glucose", "Urea comes from the amino group removed by deamination."],
+     ["Both processes release the amino group as free protein", "Neither process makes protein from the amino group."],
+     ["Transamination removes the amino group from fats", "Both processes act on amino acids, not fats."]],
+    "Transamination passes an amino group to a keto acid, making a different amino acid. Deamination removes it, and it is converted to urea for excretion.", "Is the amino group moved on or removed?");
+
+  // ---- Specification coverage questions, added 22 Dec
+  S("a3-cholesterol-liver", "3.2.1", "core", "produce", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M",
+    "Which statement about cholesterol is correct?",
+    [["The liver makes it, and cells need some", ""], ["It is only harmful and has no use", "Cholesterol is needed for cell membranes."], ["It is a vitamin stored in bones", "Cholesterol is a lipid, not a vitamin."], ["It is made only in the kidneys", "The liver makes cholesterol."]],
+    "Cholesterol is needed for membranes and some hormones, but too much in the blood raises the risk of heart disease.", "Where is cholesterol made?");
+  S("a3-liver-store", "3.2.2", "core", "produce", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M",
+    "Why can taking too much vitamin A over time be harmful?",
+    [["It is stored in the liver and builds up", ""], ["It is excreted in urine each day", "Fat-soluble vitamins are stored, not quickly excreted."], ["It is turned straight into glucose", "Vitamin A is not converted to glucose."], ["It cannot be absorbed from food", "Vitamin A is absorbed from food."]],
+    "Fat-soluble vitamins are stored in the liver, so an excess can build up.", "Is vitamin A stored or excreted?");
+  S("a3-detox-drugs", "3.2.3", "core", "produce", "f174/3.2.2.liverjobs#detox", "C:M R:M A:M S:M",
+    "How does the liver deal with many drugs?",
+    [["It makes them non-toxic", ""], ["It stores them as glycogen", "Glycogen is a store of glucose."], ["It turns them into bile salts", "Drugs are not made into bile salts."], ["It passes them to the lungs", "The liver changes drugs chemically."]],
+    "The liver converts drugs into products that are not toxic and can be excreted.", "What does detoxification mean?");
+  S("a3-salt-limit", "3.3.3", "core", "produce", "f174/3.3.3.saltwater#needs", "C:M R:M A:M S:M",
+    "A person eats 9 g of salt a day. The limit is 6 g. By what percentage is their intake above the limit?",
+    [["50%", ""], ["33%", "Divide the extra 3 g by the limit of 6 g, not by 9 g."], ["150%", "150% is their intake as a percentage of the limit."], ["3%", "3 is the extra in grams, not a percentage."]],
+    "The extra is 3 g. 3 ÷ 6 × 100% = 50%.", "Divide the extra by the limit.");
+  S("a4-staff-info", "4.1.1", "core", "produce", "f174/4.3.1.management#people", "C:M R:M A:M S:M",
+    "Which information would a dietitian collect with a food diary?",
+    [["What a person eats and drinks each day", ""], ["The detailed structure of the person's liver", "A scan or biopsy shows liver structure."], ["The person's blood group", "Blood typing finds the blood group."], ["The pressure in the arteries", "A cuff measures blood pressure."]],
+    "A food diary records dietary information over time.", "What is written in a food diary?");
+  S("a4-hba1c", "4.2.2", "core", "produce", "f174/4.2.2.biomarkers#markers", "C:M R:M A:M S:M",
+    "What does an HbA1c result show?",
+    [["Average blood glucose over recent months", ""], ["Blood glucose at that moment only", "A single glucose reading shows that."], ["The amount of insulin in the blood that day", "HbA1c is haemoglobin with glucose attached."], ["The level of cholesterol in blood", "Cholesterol is measured separately."]],
+    "Glucose attaches to haemoglobin over the life of red cells, so HbA1c reflects the average.", "Does HbA1c show a moment or an average?");
+  S("a4-saliva-sample", "4.2.2", "core", "produce", "f174/4.2.2.biomarkers#samples", "C:M R:M A:M S:M",
+    "What is one advantage of a saliva sample for measuring a hormone?",
+    [["It is easy and painless to collect", ""], ["It contains the highest hormone levels", "Hormone levels in saliva are low."], ["It never varies through the day", "Levels vary through the day."], ["It shows the lining of the gut", "A biopsy shows the gut lining."]],
+    "Saliva can be collected without a needle, though levels are low and vary.", "Think about collecting the sample.");
+  S("a4-nafld-plan", "4.3.1", "core", "produce", "f174/4.3.1.management#treat", "C:M R:M A:M S:M",
+    "What is the first step in managing non-alcoholic fatty liver disease?",
+    [["Changes to diet and activity", ""], ["Insulin injections every day", "Insulin is the treatment for type 1 diabetes."], ["A high-energy feeding plan with supplements", "That is used for malnutrition."], ["Removing the liver by surgery", "That is not a treatment for fatty liver."]],
+    "Fatty liver disease is managed first by a healthier diet and more activity.", "What causes fat to build up?");
+  S("a4-specialist-nurse", "4.3.2", "core", "produce", "f174/4.3.1.management#people", "C:M R:M A:M S:M",
+    "What is the role of a diabetes specialist nurse?",
+    [["Teaching self-care and doing check-ups", ""], ["Interpreting X-ray images", "A radiologist does that."], ["Studying biopsies in a hospital laboratory", "A pathologist does that."], ["Performing bariatric surgery", "A surgeon does that."]],
+    "A specialist nurse educates, advises and reviews the person regularly.", "Who sees the person regularly?");
 })();

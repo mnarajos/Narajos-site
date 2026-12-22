@@ -1951,7 +1951,7 @@ window.SiteVocabularyData.push({
 
   group("physics", ["p3"], "/science-catch-up/lesson/?topic=density-and-gas-pressure", [
     {id:"gcse-density", term:"Density",
-      meaning:"Mass per unit volume.", here:"Density = mass ÷ volume."},
+      meaning:"Mass per unit volume.", here:"Density = ⟦mass|volume⟧."},
     {id:"gcse-specific-latent-heat", term:"Specific latent heat", support:"selective",
       meaning:"The energy needed to change the state of one kilogram of a substance without changing its temperature."},
     {id:"gcse-internal-energy", term:"Internal energy",

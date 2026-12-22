@@ -182,7 +182,7 @@ async function numericVariant(width,index){
   await next(page);assert.equal(await page.locator('#qf legend').innerText(),rotated);
   assert.equal(await page.locator('#numin').inputValue(),expected);assert(await page.locator('#fb').isHidden());
   await check(page);assert(await page.locator('#fb [data-learning-feedback="corrected"]').count(),'rotated retry is accepted');
-  assert.match(await page.locator('#fb').innerText(),index===0?/36\s+48\s*× 100 = 75%/:/41\s+60\s*× 100 = 68\.3%/);
+  assert.match(await page.locator('#fb').innerText(),index===0?/36\s+48\s*× 100% = 75%/:/41\s+60\s*× 100% = 68\.3%/);
   await noOverflow(page);await preservedProgress(page);
   await page.screenshot({path:`/tmp/a6-answer-numeric-${index+1}-${width}.png`,fullPage:true});
  }finally{await context.close();}

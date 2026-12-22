@@ -113,7 +113,7 @@ export const year10Catchup = {
     ],
     ["A heated metal gains mass as it reacts with air. How can mass still be conserved?","Oxygen from the air has become part of the measured solid.","Include the oxygen from the air in the before measurement to compare the whole system.","The metal creates new atoms when heated.","Heating increases the mass of each atom."],
     ["Why is the mass unchanged when a gas-producing reaction runs in a sealed flask?","The gas remains in the flask and is weighed.","All the products are still on the balance.","The reaction made no products.","Only solids contribute to mass."],
-    "Higher Tier · Amount in moles = mass ÷ relative formula mass. Use the balanced equation ratio to identify which reactant runs out."),
+    "Higher Tier · Amount in moles = ⟦mass|relative formula mass⟧. Use the balanced equation ratio to identify which reactant runs out."),
 
   "salt-electrolysis": lesson(10,"C4","Electrolysis of molten salt and salt solution",
     "Why does dissolved salt give a different product from molten salt?",
@@ -365,7 +365,9 @@ const complementary = {
       ["Aerobic respiration","Glucose reacts with oxygen to produce carbon dioxide and water, transferring energy for cellular processes.",
         "Which substance is used in aerobic respiration and is not needed for anaerobic respiration?","Oxygen","Aerobic respiration uses oxygen.","Glucose","Carbon dioxide"],
       ["During a sprint","If oxygen supply cannot meet demand, muscle cells also respire anaerobically. They produce lactic acid in the GCSE model.",
-        "Which anaerobic product is formed by muscles?","Lactic acid","Yeast produces different products during fermentation.","Ethanol","Oxygen"]
+        "Which anaerobic product is formed by muscles?","Lactic acid","Yeast produces different products during fermentation.","Ethanol","Oxygen"],
+      ["Yeast and fermentation","Yeast cells can also respire anaerobically. Glucose is converted to ethanol and carbon dioxide. Anaerobic respiration in yeast cells is called fermentation. It is used to make bread and alcoholic drinks.",
+        "Which products does yeast make when it respires anaerobically?","Ethanol and carbon dioxide","Fermentation in yeast produces ethanol and carbon dioxide.",["Lactic acid","Lactic acid is the product of anaerobic respiration in muscle cells."],["Oxygen and water","Oxygen is not a product of respiration. Water is a product of aerobic respiration."]]
     ],
     ["Yeast makes bubbles in bread dough without an oxygen supply. What gas is in the bubbles?","Carbon dioxide","Carbon dioxide is a product of fermentation in yeast.","Oxygen","Hydrogen"],
     ["Why is less energy transferred per glucose molecule in anaerobic respiration?","Glucose is only partly broken down.","Anaerobic products retain some of the energy available from glucose.","The glucose disappears.","Muscle cells stop using glucose."],
@@ -379,7 +381,7 @@ const complementary = {
       ["Cool gas","Slow particles → fewer wall hits","The particles have lower average kinetic energy."],
       ["Warmer gas","Faster particles → more wall hits","Collisions with the walls are also harder."]]],
     [
-      ["Compare mass per volume","Density = mass ÷ volume. Equal volumes of different substances can have different masses.",
+      ["Compare mass per volume","Density = ⟦mass|volume⟧. Equal volumes of different substances can have different masses.",
         "Which has greater density if both occupy 10 cm³?","The sample with greater mass.","For a fixed volume, a greater mass means greater density.","The sample with lower mass.","Both must have the same density."],
       ["Explain a pressure rise","At fixed volume, heating increases average molecular speed. Particles hit the walls more often and transfer more momentum per collision.",
         "What causes pressure on the inside walls?","Collisions of gas particles with the walls.","The particles push on the walls during impacts.","Collisions only between two gas particles.","Gas particles expand to fill the gaps."]
@@ -398,7 +400,9 @@ const complementary = {
       ["Choose the acid and base","The acid supplies part of the salt name. Sulfuric acid produces sulfates. Copper oxide provides the copper ions.",
         "Which acid makes copper sulfate with copper oxide?","Sulfuric acid","Sulfuric acid supplies sulfate ions.","Hydrochloric acid","Nitric acid"],
       ["Finish the salt practical","An excess of insoluble base helps use up the acid. Filter the excess solid, concentrate the filtrate and cool so crystals form.",
-        "Why is copper oxide filtered off?","Some was added in excess to use up the acid.","The dissolved salt passes through the filter.","Filtering removes the dissolved sulfate.","Copper oxide is the only product."]
+        "Why is copper oxide filtered off?","Some was added in excess to use up the acid.","The dissolved salt passes through the filter.","Filtering removes the dissolved sulfate.","Copper oxide is the only product."],
+      ["Compare metal reactivity","Metals can be placed in order of reactivity in the reactivity series. A more reactive metal displaces a less reactive metal from a solution of its compound. Zinc is more reactive than copper, so zinc placed in copper sulfate solution becomes coated with copper.",
+        "Which metal could displace copper from copper sulfate solution?","Magnesium","Magnesium is more reactive than copper, so it displaces copper from its compound.",["Silver","Silver is less reactive than copper, so it cannot displace copper."],["Gold","Gold is less reactive than copper, so it cannot displace copper."]]
     ],
     ["Iron placed in copper sulfate solution forms a copper coating. What does this show about reactivity?","Iron is more reactive than copper.","Iron displaces copper from its compound in solution.","Copper displaces iron.","Iron and copper have identical reactivity."],
     ["Which observation tells you some dissolved salt has separated as a solid?","Crystals appear on cooling.","Crystallisation separates solid salt from the solution.","The solution remains clear after filtering.","Exactly the same volume is measured."],
@@ -638,7 +642,7 @@ year10Catchup["photosynthesis-limits"].higher = [
 scaffold(year11Catchup["chromatography"], "Set up the paper and measure both distances", [
   "Draw a pencil baseline and place the sample there. Start with the solvent below the baseline so the samples stay on the paper.",
   "Mark the solvent front as soon as you remove the paper. Measure from the baseline to the centre of the spot, then from the baseline to the front.",
-  "For a spot at 4 cm and a front at 8 cm, Rf = 4 ÷ 8 = 0.50. The two distances have the same units, so the ratio has no unit."
+  "For a spot at 4 cm and a front at 8 cm, Rf = ⟦4|8⟧ = 0.50. The two distances have the same units, so the ratio has no unit."
 ], "Put the distance travelled by the spot on top and the distance travelled by the solvent on the bottom.");
 
 scaffold(year11Catchup["inheritance-cross"], "Build a genetic cross", [
@@ -815,6 +819,7 @@ const respirationRevise = complementary["respiration-exercise"];
 const respirationSupport = [
   ["Compare the inputs of the two types of respiration.", "Aerobic respiration uses glucose and oxygen. Anaerobic respiration does not require oxygen.", ["Glucose is used in both types of respiration.", "Carbon dioxide is a product of aerobic respiration, not an input."]],
   ["Recall the muscle equation rather than the yeast equation.", "In muscle cells, anaerobic respiration converts glucose to lactic acid. Aerobic respiration can continue alongside it.", ["Ethanol is a product of anaerobic respiration in yeast.", "Oxygen is not a product of anaerobic respiration in muscles."]],
+  ["Reread “Yeast and fermentation”. Which two products does yeast make in anaerobic respiration?", "Anaerobic respiration in yeast cells is called fermentation: glucose is converted to ethanol and carbon dioxide.", ["Lactic acid is the product of anaerobic respiration in muscle cells.", "Oxygen is not a product of respiration. Water is a product of aerobic respiration."]],
   ["Recall what happens during anaerobic respiration in yeast.", "Yeast can respire anaerobically: glucose is converted to ethanol and carbon dioxide.", ["Oxygen is not a product of fermentation.", "Hydrogen is not a product of fermentation in yeast."]],
   ["Compare how completely glucose is broken down during anaerobic respiration.", "Anaerobic respiration breaks glucose down incompletely; its products retain some energy.", ["Glucose is converted into products rather than disappearing.", "Muscle cells still use glucose during anaerobic respiration."]]
 ];
@@ -822,8 +827,9 @@ const respirationSupport = [
   const [hint, supportTeaching, feedback] = respirationSupport[i];
   Object.assign(q, {hint, supportTeaching});
   // These definitions support the question without exposing its answer. The
-  // aerobic and anaerobic definitions reveal the answers to tasks 1 and 2.
-  if (i === 2 || i === 3) q.hintTerm = {id: "gcse-anaerobic-respiration", label: "anaerobic respiration"};
+  // aerobic and anaerobic definitions reveal the answers to tasks 1 and 2; the
+  // anaerobic term supports the yeast tasks and the energy comparison.
+  if (i >= 2 && i <= 4) q.hintTerm = {id: "gcse-anaerobic-respiration", label: "anaerobic respiration"};
   q.options.forEach((option, n) => { option.feedback = feedback[n]; });
 });
 respirationRevise.exerciseApplication = {
@@ -925,7 +931,7 @@ modelLayout("decay-half-life", {
   worked: {title: "Find a half-life from two readings", lines: [
     "A source falls from 80 Bq to 20 Bq in 6 hours.",
     "80 → 40 → 20 is two halvings, so two half-lives have passed.",
-    "The half-life is 6 hours ÷ 2 = 3 hours."]}});
+    "The half-life is ⟦6 hours|2⟧ = 3 hours."]}});
 modelLayout("reaction-profiles", {
   together: "On a reaction profile, compare the energy of the products with the energy of the reactants. Products lower than reactants means energy is transferred to the surroundings (exothermic). Products higher than reactants means energy is transferred in from the surroundings (endothermic). Activation energy is read from the reactants to the peak.",
   worked: {title: "Classify a reaction from its profile", lines: [
@@ -955,7 +961,7 @@ modelLayout("reaction-rate", {
   worked: {title: "Compare two trials", lines: [
     "Trial A makes 9 cm³ of gas in 3 s. Trial B makes 9 cm³ of gas in 5 s.",
     "Both make the same total volume, so the amount of reactant used up is the same.",
-    "Mean rate for A = 9 ÷ 3 = 3 cm³/s. Mean rate for B = 9 ÷ 5 = 1.8 cm³/s. Trial A is faster."]}});
+    "Mean rate for A = ⟦9|3⟧ = 3 cm³/s. Mean rate for B = ⟦9|5⟧ = 1.8 cm³/s. Trial A is faster."]}});
 modelLayout("crude-oil", {
   together: "Fractional distillation separates crude oil into fractions by boiling point, which is a physical change: the molecules stay the same. Cracking is a chemical change: long-chain hydrocarbons are broken into shorter alkanes and alkenes. Alkenes turn bromine water from orange to colourless.",
   worked: {title: "Crack a long hydrocarbon", lines: [
@@ -963,10 +969,10 @@ modelLayout("crude-oil", {
     "One possible change is C₁₀H₂₂ → C₈H₁₈ + C₂H₄. The carbon and hydrogen atoms balance on both sides.",
     "C₂H₄ is ethene, an alkene, so it turns bromine water from orange to colourless. C₈H₁₈ is a shorter alkane."]}});
 modelLayout("chromatography", {
-  together: "Measure from the baseline to the centre of each spot and to the solvent front. Rf = distance moved by the spot ÷ distance moved by the solvent front. Matching Rf values, or spots at the same height in the same run, suggest the same substance.",
+  together: "Measure from the baseline to the centre of each spot and to the solvent front. Rf = ⟦distance moved by the spot|distance moved by the solvent front⟧. Matching Rf values, or spots at the same height in the same run, suggest the same substance.",
   worked: {title: "Calculate and use an Rf value", lines: [
     "A spot moves 2.4 cm and the solvent front moves 8.0 cm.",
-    "Rf = 2.4 ÷ 8.0 = 0.30.",
+    "Rf = ⟦2.4|8.0⟧ = 0.30.",
     "A reference dye run on the same paper has an Rf of 0.30, so the ink may contain that dye."]}});
 modelLayout("greenhouse", {
   together: "The Earth’s surface absorbs radiation from the Sun and emits infrared radiation. Greenhouse gases such as carbon dioxide and methane absorb some of that infrared and re-emit it in all directions, including back towards the surface. More greenhouse gas means more energy is returned to the surface, so the surface warms.",
@@ -981,11 +987,11 @@ modelLayout("potable-water", {
     "Seawater also contains dissolved salts, which pass through a filter.",
     "Seawater needs desalination, for example by distillation or reverse osmosis, and sterilisation as well."]}});
 modelLayout("forces-motion", {
-  together: "Find the resultant force by subtracting opposite forces along the same line. A resultant of zero means constant velocity, so no acceleration. A resultant against the motion makes the object slow down. Acceleration = resultant force ÷ mass.",
+  together: "Find the resultant force by subtracting opposite forces along the same line. A resultant of zero means constant velocity, so no acceleration. A resultant against the motion makes the object slow down. Acceleration = ⟦resultant force|mass⟧.",
   worked: {title: "Resultant force and acceleration", lines: [
     "A cyclist and bike of total mass 80 kg move right. The driving force is 60 N right and the resistive force is 60 N left. The resultant is 0 N, so the velocity is constant.",
     "The cyclist stops pedalling and the resultant becomes 20 N left.",
-    "a = 20 ÷ 80 = 0.25 m/s². The acceleration is to the left, opposite to the motion, so the cyclist slows down."]}});
+    "a = ⟦20|80⟧ = 0.25 m/s². The acceleration is to the left, opposite to the motion, so the cyclist slows down."]}});
 modelLayout("wave-motion", {
   together: "A wave transfers energy without transferring matter: the particles oscillate about fixed positions while the wave travels. Wave speed = frequency × wavelength. In a transverse wave the oscillation is perpendicular to the direction of travel. In a longitudinal wave it is parallel.",
   worked: {title: "Calculate a wave speed", lines: [
@@ -1005,9 +1011,9 @@ modelLayout("inheritance-cross", {
     "The possible offspring are Aa, Aa, aa and aa.",
     "The probability of aa is 2 in 4, which is 1 in 2. The probability is the same for every child."]}});
 modelLayout("density-and-gas-pressure", {
-  together: "Density = mass ÷ volume. Gas pressure comes from particles colliding with the walls of the container. Heating a gas in a sealed rigid container increases the average speed of the particles, so they collide with the walls more often and with more force, and the pressure rises.",
+  together: "Density = ⟦mass|volume⟧. Gas pressure comes from particles colliding with the walls of the container. Heating a gas in a sealed rigid container increases the average speed of the particles, so they collide with the walls more often and with more force, and the pressure rises.",
   worked: {title: "Calculate a density and explain a pressure change", lines: [
-    "A metal block has a mass of 135 g and a volume of 50 cm³. Density = 135 ÷ 50 = 2.7 g/cm³.",
+    "A metal block has a mass of 135 g and a volume of 50 cm³. Density = ⟦135|50⟧ = 2.7 g/cm³.",
     "A sealed rigid bottle of gas is heated. The number of particles and the volume stay the same.",
     "The particles move faster, so they hit the walls more often and with more force. The pressure increases."]}});
 modelLayout("salts-and-reactivity", {
@@ -1029,10 +1035,10 @@ modelLayout("radiation-types", {
     "The mass number falls by 4 to 234. The atomic number falls by 2 to 90.",
     "The new nucleus is thorium-234, written ²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He."]}});
 modelLayout("circuit-resistance", {
-  together: "Resistance = potential difference ÷ current. If the same rise in potential difference gives a smaller rise in current, the resistance has increased. Electrical power = potential difference × current, and energy transferred = power × time.",
+  together: "Resistance = ⟦potential difference|current⟧. If the same rise in potential difference gives a smaller rise in current, the resistance has increased. Electrical power = potential difference × current, and energy transferred = power × time.",
   worked: {title: "Use the filament lamp graph", lines: [
-    "On the graph, the filament lamp carries 2 A at 1 V. Its resistance is 1 ÷ 2 = 0.5 Ω.",
-    "At 4 V the current is 4.2 A, so the resistance is 4 ÷ 4.2 ≈ 0.95 Ω. The filament has warmed, so its resistance has increased.",
+    "On the graph, the filament lamp carries 2 A at 1 V. Its resistance is ⟦1|2⟧ = 0.5 Ω.",
+    "At 4 V the current is 4.2 A, so the resistance is ⟦4|4.2⟧ ≈ 0.95 Ω. The filament has warmed, so its resistance has increased.",
     "At 4 V the power is 4 × 4.2 = 16.8 W. In 5 s the energy transferred is 16.8 × 5 = 84 J."]}});
 modelLayout("electromagnetic-spectrum", {
   together: "From long to short wavelength the bands are radio, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays. Shorter wavelength means higher frequency. All electromagnetic waves are transverse and travel at the same speed in a vacuum. Ultraviolet, X-rays and gamma rays are ionising, so exposure is limited.",

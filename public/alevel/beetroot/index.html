@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Membrane permeability in beetroot – Narajos Keystone"><meta name="twitter:description" content="Explore beetroot membrane permeability using a guided practical simulation."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
 <style>
 /* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -243,6 +244,9 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 <link rel="stylesheet" href="./investigation.css">
 <script src="/assets/learning-feedback.js"></script>
 <link rel="stylesheet" href="/alevel/practical-route-shell.css">
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
 </head>
 <body data-tc="a2"><a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -364,7 +368,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
     </ul>
   </details>
 </main>
-<footer class="wrap"><p>Completed runs use this device’s browser storage when available. An interrupted experiment must be started again. This is an unofficial revision tool and is not produced or endorsed by AQA.</p><div class="resource-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="resource-footer-links" aria-label="Footer navigation"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of Use</a> <a href="/about/">About</a> <a href="/about/#feedback">Feedback &amp; Suggestions</a></nav></div></footer>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><p>Completed runs use this device’s browser storage when available. An interrupted experiment must be started again.</p></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
 <script>
 {
@@ -601,13 +605,13 @@ function readE(r,A,type){const f=calFn(r,type);let pv=f(0)-A;if(Math.abs(pv)<1e-
 const curRun=()=>{if(cr&&cr.status==="measuring")return{live:true,id:"",s:cr.s,std:STDE.map((E,i)=>({c:E,A:cr.std[i]})).filter(p=>p.A!=null),samp:cr.tubes.map((t,i)=>({x:t.x,A:cr.read[i]})).filter(p=>p.A!=null)};return showRun;};
 let gN=0;
 function axes(o){const{x0,x1,y0,y1,xl,xh,xs,yl,yh,ys,xlab,ylab,mini}=o,X=v=>x0+(x1-x0)*(v-xl)/(xh-xl),Y=v=>y1-(y1-y0)*(v-yl)/(yh-yl);let g="";
- for(let k=0;k<=Math.round((xh-xl)/(xs/4));k++){const v=xl+k*xs/4,mj=k%4===0;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${X(v)}" y1="${y0}" x2="${X(v)}" y2="${y1}"/>`;if(mj)g+=`<text class="f-sm" style="font-size:${mini?9:10}px" x="${X(v)}" y="${y1+13}" text-anchor="middle">${+v.toFixed(1)}</text>`;}
- for(let k=0;k<=Math.round((yh-yl)/(ys/4));k++){const v=yl+k*ys/4,mj=k%4===0;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}"/>`;if(mj)g+=`<text class="f-sm" style="font-size:${mini?9:10}px" x="${x0-4}" y="${Y(v)+3}" text-anchor="end">${ys<1?v.toFixed(1):Math.round(v)}</text>`;}
+ for(let k=0;k<=Math.round((xh-xl)/(xs/4));k++){const v=xl+k*xs/4,mj=k%4===0;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${X(v)}" y1="${y0}" x2="${X(v)}" y2="${y1}"/>`;if(mj&&(!mini||X(v+xs)-X(v)>=30||Math.abs(v/(2*xs)-Math.round(v/(2*xs)))<1e-6))g+=`<text class="f-sm" style="font-size:${mini?13.5:10}px" x="${X(v)}" y="${y1+(mini?15:13)}" text-anchor="middle">${+v.toFixed(1)}</text>`;}
+ for(let k=0;k<=Math.round((yh-yl)/(ys/4));k++){const v=yl+k*ys/4,mj=k%4===0;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}"/>`;if(mj)g+=`<text class="f-sm" style="font-size:${mini?13.5:10}px" x="${x0-4}" y="${Y(v)+(mini?5:3)}" text-anchor="end">${ys<1?v.toFixed(1):Math.round(v)}</text>`;}
  g+=`<line class="f-axis" x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}"/><line class="f-axis" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}"/>`;
- g+=`<text class="f-sm" style="font-size:${mini?9:11}px" x="${(x0+x1)/2}" y="${y1+(mini?26:30)}" text-anchor="middle">${xlab}</text><text class="f-sm" style="font-size:${mini?9:11}px" transform="translate(${mini?10:14} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">${ylab}</text>`;return{g,X,Y};}
+ g+=`<text class="f-sm" style="font-size:${mini?13.5:11}px" x="${(x0+x1)/2}" y="${y1+(mini?33:30)}" text-anchor="middle">${xlab}</text><text class="f-sm" style="font-size:${mini?13.5:11}px" transform="translate(14 ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">${ylab}</text>`;return{g,X,Y};}
 const cross=(x,y)=>`<path class="g-pt" d="M${x-4} ${y-4} L${x+4} ${y+4} M${x-4} ${y+4} L${x+4} ${y-4}"/>`;
 /* calibration graph: absorbance (y) against % extract (x); samples marked on the right with optional construction lines */
-function calSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,mini=o.mini,x0=mini?40:52,x1=W-(mini?16:64),y0=14,y1=H-(mini?36:44);
+function calSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,mini=o.mini,x0=mini?47:52,x1=W-(mini?16:64),y0=14,y1=H-(mini?42:44);
  const yh=Math.max(1.6,Math.ceil((Math.max(...r.std.map(p=>p.A),...(r.samp||[]).map(p=>p.A||0))+.05)/.4)*.4),A=axes({x0,x1,y0,y1,xl:0,xh:100,xs:20,yl:r.std.concat(r.samp||[]).some(p=>p.A<0)?-.4:0,yh,ys:.4,xlab:"Extract / %",ylab:"Absorbance",mini});
  const cid="rc"+(++gN);let g=A.g+`<clipPath id="${cid}"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/></clipPath>`;
  const line=o.line||"curve",f=r.std.length>=3&&line!=="none"?calFn(r,line):null;
@@ -620,12 +624,12 @@ function calSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,mini=o.mini,x0=mini?40:
 function spread(items,gap,max){const a=items.map(o=>({...o,ly:o.y})).sort((p,q)=>p.y-q.y);for(let i=1;i<a.length;i++)if(a[i].ly-a[i-1].ly<gap)a[i].ly=a[i-1].ly+gap;
  if(max!=null&&a.length&&a[a.length-1].ly>max){a[a.length-1].ly=max;for(let i=a.length-2;i>=0;i--)if(a[i+1].ly-a[i].ly<gap)a[i].ly=a[i+1].ly-gap;}return a;}
 /* results graph: absorbance or % extract (read from the calibration) against the independent variable, points joined */
-function resSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,mini=o.mini,x0=mini?40:52,x1=W-(mini?14:24),y0=14,y1=H-(mini?36:44),iv=r.s.iv,xs=xsOf(r.s),Y=o.Y||"E";
+function resSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,mini=o.mini,x0=mini?47:52,x1=W-(mini?14:24),y0=14,y1=H-(mini?42:44),iv=r.s.iv,xs=xsOf(r.s),Y=o.Y||"E";
  const xl=iv==="temp"?(r.s.range==="fine"?40:10):0,xh=iv==="temp"?(r.s.range==="fine"?60:80):100,xst=iv==="temp"?(r.s.range==="fine"?4:10):20;
  const val=p=>Y==="A"?p.A:readE(r,p.A,o.line),vs=r.samp.filter(p=>p.A!=null).map(p=>[p.x,val(p)]);
  const yh=Y==="A"?Math.max(1.6,Math.ceil((Math.max(0,...vs.map(v=>v[1]||0))+.05)/.4)*.4):100,A=axes({x0,x1,y0,y1,xl,xh,xs:xst,yl:Y==="A"&&vs.some(v=>v[1]<0)?-.4:0,yh,ys:Y==="A"?.4:20,xlab:IV[iv].ax,ylab:Y==="A"?"Absorbance at "+r.s.filt+" nm":"Extract / %",mini});
  let g=A.g,d="";vs.forEach(([x,v],i)=>{if(v==null)return;d+=(d?" L":"M")+A.X(x).toFixed(1)+" "+A.Y(v).toFixed(1);});
- if(vs.length>1)g+=`<path class="g-join" d="${d}"/>`;vs.forEach(([x,v])=>{if(v!=null)g+=cross(A.X(x),A.Y(v));else g+=`<text class="f-sm" x="${A.X(x)}" y="${y0+10}" text-anchor="middle">?</text>`;});
+ if(vs.length>1)g+=`<path class="g-join" d="${d}"/>`;vs.forEach(([x,v])=>{if(v!=null)g+=cross(A.X(x),A.Y(v));else g+=`<text class="f-sm" style="font-size:${mini?13.5:12}px" x="${A.X(x)}" y="${y0+(mini?12:10)}" text-anchor="middle">?</text>`;});
  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||"Results graph: "+(Y==="A"?"absorbance":"% extract")+" against "+IV[iv].n.toLowerCase())}">${g}</svg>`;}
 function gDraw(){const r=curRun();if(!r){$("#gsvg").innerHTML=`<text class="f-sm" x="180" y="140" text-anchor="middle">Measure the standards and samples to plot the graphs.</text>`;$("#gnote").textContent="";$("#gtitle").textContent="Graphs";return;}
  const gl=guidesLocked(),cal=gY==="cal";$("#gtitle").textContent=cal?"Calibration graph":"Results graph";
@@ -1211,7 +1215,7 @@ const SECTIONS=[
   v:[{q:"Describe how absorbance changes from 0 to 80 °C.",opts:[K("Little change up to 40 °C, then a steep rise"),O("A steady rise in a straight line throughout","The change from 20 to 40 °C is much smaller than from 40 to 60 °C."),O("A rise to a peak at 60 °C, then a fall","The value keeps rising to 80 °C."),O("No clear pattern across the temperatures","Do the absorbance values change equally between successive temperature intervals?")],
     why:"Absorbance stays low (0.06 to 0.15) up to 40 °C, then rises steeply to 0.85 at 60 °C and 1.12 at 80 °C."}]},
   {id:"a2",type:"num",panel:{diag:"tdata"},title:"Percentage increase",skill:"Calculate a percentage change from given data",unit:"%",rel:.01,
-  v:[{q:"Calculate the percentage increase in absorbance from 40 °C to 60 °C. Whole number.",ans:()=>(.85-.15)/.15*100,errs:()=>[[(.85-.15)/.85*100,"Divide by the original value, 0.15."],[(.85-.15)/.15,"Multiply by 100."]],why:()=>"(0.85 − 0.15) ÷ 0.15 × 100 = 467%."}]},
+  v:[{q:"Calculate the percentage increase in absorbance from 40 °C to 60 °C. Whole number.",ans:()=>(.85-.15)/.15*100,errs:()=>[[(.85-.15)/.85*100,"Divide by the original value, 0.15."],[(.85-.15)/.15,"Multiply by 100."]],why:()=>"⟦0.85 − 0.15|0.15⟧ × 100% = 467%."}]},
   {id:"a3",type:"mcq",panel:{diag:"tdata"},title:"The frozen discs",skill:"Explain an unexpected result",
   v:[{q:"The discs were frozen at −20 °C, then thawed before measurement. Which mechanism could explain the high reading?",opts:[K("Ice crystals formed and damaged the membranes"),O("Membrane proteins denatured in the cold","Cold does not denature them in this way."),O("The pigment became darker in the freezer","The colour of the pigment did not change."),O("Cold made the bilayer more fluid than heat does","Cold makes the bilayer less fluid.")],
     why:"Ice crystals formed during freezing can disrupt membranes. Pigment can then leak during thawing. The absorbance alone does not establish that mechanism."}],
@@ -1223,10 +1227,10 @@ const SECTIONS=[
  ]},
  {id:"change",name:"Percentage change in your run",area:"Independent Practice",intro:"Use your measured absorbances from the standard temperature investigation.",start:N({}),model:"lab",tasks:[
   {id:"c8",type:"num",m:"lab",need:N({}),filt:full,title:"Percentage increase",skill:"Calculate a percentage change",missing:"You need a run with the standard set-up.",unit:"%",rel:.03,
-  worked:"<p>Percentage increase = (new − original) ÷ original × 100.</p>",
+  worked:"<p>Percentage increase = ⟦new − original|original⟧ × 100.</p>",
   q:r=>`Absorbance was ${f2(aAt(r,40))} at 40 °C and ${f2(aAt(r,60))} at 60 °C. Calculate the percentage increase. Give a whole number.`,
   ans:r=>(aAt(r,60)-aAt(r,40))/aAt(r,40)*100,errs:r=>{const a=aAt(r,40),b=aAt(r,60);return[[(b-a)/b*100,"Have you divided the change by the starting reading and converted the result to a percentage?"],[(b-a)/a,"Multiply by 100 to give a percentage."],[b/a*100,"That is the new value as a percentage of the old. Subtract the original first."]];},
-  help:"Which reading is the starting value, and how does the change compare with it?",why:r=>{const a=aAt(r,40),b=aAt(r,60);return`(${f2(b)} − ${f2(a)}) ÷ ${f2(a)} × 100 = ${Math.round((b-a)/a*100)}%.`;}}
+  help:"Which reading is the starting value, and how does the change compare with it?",why:r=>{const a=aAt(r,40),b=aAt(r,60);return`(${f2(b)} − ${f2(a)}) ÷ ${f2(a)} × 100% = ${Math.round((b-a)/a*100)}%.`;}}
  ]},
  {id:"design",name:"Design a pH investigation",area:"Challenge",intro:"Decide how to compare pigment release across buffers.",start:null,model:"lab",tasks:[
   {id:"a6",type:"multi",title:"Plan an investigation",skill:"Plan a valid investigation into a new variable",
