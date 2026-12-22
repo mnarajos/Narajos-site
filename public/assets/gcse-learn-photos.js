@@ -1,6 +1,8 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
 export const gcseLearnPhotos = {
+  "p5-speed": {after: 2, id: "carousel-horses-at-night", title: "Same speed, different velocities",
+    note: "Horses on opposite sides of a turning carousel move in opposite directions. Even at the same speed, their velocities are different."},
   "b2-foodtests": [
     {after: 0, id: "benedicts-glucose-series-0-to-10", title: "Benedict’s test on a series of glucose solutions",
     note: "Six tubes after the Benedict’s test, numbered 0, 2, 4, 6, 8 and 10. The colour changes from bright blue in the first tube, through green, to olive green in the last. The glucose concentration increases from left to right, and the tube numbered 0 has no glucose."},
@@ -66,7 +68,9 @@ export const gcseLearnPhotos = {
     {after: 0, id: "insect-and-wind-pollination", title: "Two ways pollen is moved",
     note: "A: a hoverfly on a coneflower. Insects visit flowers and can carry pollen on their bodies. B: oak twigs in spring with small catkins opening among new leaves. Oak flowers are wind-pollinated, so the wind carries the pollen from flower to flower."},
     {after: 1, id: "asexual-reproduction-plants", title: "Three ways plants make clones",
-    note: "A: plantlets grow along the edge of a leaf, then drop off and grow into new plants. B: cut stems stood in water can grow roots and become new plants; gardeners use this method. C: side shoots grow from the base of a cactus. In each case, the new plants have the same genes as the parent."}
+    note: "A: plantlets grow along the edge of a leaf, then drop off and grow into new plants. B: cut stems stood in water can grow roots and become new plants; gardeners use this method. C: side shoots grow from the base of a cactus. In each case, the new plants have the same genes as the parent."},
+    {after: 1, id: "garlic-bulb-with-shoots", title: "A sprouting garlic bulb",
+    note: "Shoots are growing from the cloves of this garlic bulb. A clove planted in soil can grow into a new plant that is a clone of its parent."}
   ],
   "b6-classify": {after: 0, id: "echinoderms-and-cnidarian", title: "Same phylum or different?",
     note: "The sea star (A) and the fossil crinoids (B) belong to the same phylum, the echinoderms, even though crinoids look rather like plants. The sea anemone (C) belongs to a different phylum, the cnidarians."},
@@ -80,7 +84,9 @@ export const gcseLearnPhotos = {
     {after: 0, id: "bird-feet-lobed-webbed", title: "Two feet for swimming",
       note: "The coot (A) has a flat lobe along each toe. The goose (B) has skin joining its toes. Both make the foot a wider paddle that pushes against the water: two different structural adaptations for the same job."},
     {after: 0, id: "sheep-resting-in-shade", title: "Sheep resting in the shade",
-      note: "Shorn sheep and lambs rest together in the shade of a hedge, with sunshine on the grass beyond. Staying in the shade helps animals to avoid overheating."}
+      note: "Shorn sheep and lambs rest together in the shade of a hedge, with sunshine on the grass beyond. Staying in the shade helps animals to avoid overheating."},
+    {after: 2, id: "cacti-and-succulents-on-windowsill", title: "Plants adapted to dry places",
+    note: "Cacti and other succulents. Their thick, fleshy stems or leaves store water, which helps them survive where water is scarce."}
   ],
   "p1-kegpe": [
     {after: 0, animation: "own-zip-wire-ride"},

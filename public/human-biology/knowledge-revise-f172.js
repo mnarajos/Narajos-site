@@ -414,4 +414,34 @@
      ["Height is never affected by environment", "Environment, such as diet, can affect height."],
      ["A larger national sample makes the class result invalid", "A large national sample is a strength; the issue is whether the groups are comparable."]],
     "Results should be compared with suitable national data, but age, sex, ethnicity and environment can all change the values.", "Is the class like the national group?");
+
+  // ---- Genetics gaps (2.1.2, 2.2, 2.3.1), added 21 Dec
+  S("a2-chi-expected", "2.1.2", "core", "produce", "f172/2.1.2.chisquare#expected", "C:M R:M A:M S:M",
+    "A 9:3:3:1 cross gives 480 offspring. How many are expected in the group with 1 part?",
+    [["30 offspring", ""], ["90 offspring", "90 is the number for a group with 3 parts."], ["48 offspring", "There are 16 parts, not 10."], ["1 offspring", "1 is the number of parts."]],
+    "480 \u00f7 16 = 30 for one part.", "How many parts are there altogether?");
+  S("a2-chi-conclude", "2.1.2", "core", "produce", "f172/2.1.2.chisquare#test", "C:M R:M A:M S:M",
+    "A chi-squared value is 3.1 and the critical value at p = 0.05 is 7.82. What is the conclusion?",
+    [["No significant difference from the ratio", ""], ["The ratio has been proved wrong", "A value below the critical value does not reject the ratio."], ["The difference is highly significant", "3.1 is well below 7.82."], ["The counts were recorded wrongly", "The test says nothing about recording errors."]],
+    "3.1 is below 7.82, so chance can explain the difference.", "Is the value above or below the critical value?");
+  S("a2-mutation-type", "2.2.1", "core", "produce", "f172/2.2.1.genemutations#types", "C:M R:M A:M S:M",
+    "A DNA sequence AAT CGC becomes AAT CGC CGC. Which mutation is this?",
+    [["Duplication", ""], ["Deletion", "Nothing has been lost."], ["Substitution", "No single base has been swapped."], ["Inversion", "No section is reversed."]],
+    "The section CGC has been repeated.", "What has happened to CGC?");
+  S("a2-mutation-frameshift", "2.2.1", "core", "produce", "f172/2.2.1.genemutations#effects", "C:M R:M A:M S:M",
+    "Why can deleting one base change many amino acids?",
+    [["Every later triplet is read differently", ""], ["Every later base is destroyed", "Later bases remain, but they are grouped differently."], ["The cell stops reading the gene forever", "One deletion does not stop all reading."], ["The amino acids become DNA bases", "Amino acids are not turned into bases."]],
+    "The triplets after the deletion shift along by one base.", "How are bases grouped?");
+  S("a2-acquired-cell", "2.2.2", "core", "produce", "f172/2.2.2.acquired#kinds", "C:M R:M A:M S:M",
+    "Which mutation could be passed to a child?",
+    [["One in a sperm cell", ""], ["One in a skin cell", "Skin cells are body cells."], ["One in a lung cell", "Lung cells are body cells."], ["One in a muscle cell", "Muscle cells are body cells."]],
+    "Only mutations in gametes, or the cells that make them, can be inherited.", "Which cells pass DNA to a child?");
+  S("a2-disorder-class", "2.3.1", "core", "produce", "f172/2.3.1.pedigrees#classes", "C:M R:M A:M S:M",
+    "Which is a complex disorder, involving several genes and the environment?",
+    [["Type 2 diabetes", ""], ["Cystic fibrosis", "Cystic fibrosis is caused by a single gene."], ["Down syndrome", "Down syndrome is chromosomal."], ["Huntington's disease", "Huntington's disease is caused by a single gene."]],
+    "Type 2 diabetes is affected by many genes and by lifestyle.", "Which one depends partly on lifestyle?");
+  S("a2-xlinked-dominant", "2.3.1", "core", "produce", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M",
+    "A man with an X-linked dominant condition and an unaffected woman have children. Who is expected to be affected?",
+    [["All daughters and no sons", ""], ["All sons and no daughters", "Sons receive his Y, not his X."], ["Every child of either sex", "Sons do not receive the affected X."], ["No children at all", "Daughters receive the affected X."]],
+    "Daughters receive the father's X and sons receive his Y.", "Which chromosome does a son get from his father?");
 })();
