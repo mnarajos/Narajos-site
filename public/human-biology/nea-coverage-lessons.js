@@ -1,0 +1,231 @@
+/* Lessons for OCR v8 statements in the coursework units F172 to F175 that had no Learn teaching (added 22 December 2026).
+   F172 2.1.1 incomplete dominance. F173 2.3 haematology, 2.4 microbiology, 2.5 immunoassays, 3.3.2 GC, LC and MS.
+   F174 3.2 liver, 3.3.3 salt and water,
+   4.2.2 biomarkers, 4.3 treatment and support. F175 3.3 preconception care and tests, 4.1 and 4.3 assisted reproduction.
+   Drafts for teacher review. Assessed coursework itself is centre-led. */
+(function () {
+  "use strict";
+  if (!window.KeystoneGapLessons) return;
+  window.KeystoneGapLessons([
+    { k: "f172/2.1.1.incomplete", p: "a2", t: "What happens when neither allele is dominant?",
+      g: "Distinguish incomplete dominance from codominance and predict the offspring of a cross.",
+      h: ["Incomplete dominance: the heterozygote has an in-between phenotype.", "Codominance: both alleles show fully in the heterozygote.", "A cross of two heterozygotes gives a 1 : 2 : 1 ratio of phenotypes."],
+      s: [
+        ["i", "blend", "An in-between phenotype", [
+          "With a dominant and a recessive allele, a heterozygote looks the same as a person with two dominant alleles. In incomplete dominance, neither allele is dominant, and the heterozygote has a phenotype in between the two homozygotes.",
+          "An example is hair shape in some families: two alleles for curly hair give curly hair, two alleles for straight hair give straight hair, and one of each gives wavy hair. This differs from codominance, where both alleles show fully, as in blood group AB."]],
+        ["c", "wavy", "In this example, what phenotype does a person with one curly allele and one straight allele have?", "Wavy hair, in between the two.",
+          [["Curly hair, as curly is dominant.", "Neither allele is dominant in incomplete dominance."], ["Straight hair, as it is recessive.", "Neither allele is recessive in incomplete dominance."], ["Patches of curly and straight hair.", "Both phenotypes showing fully would be codominance."]],
+          "The heterozygote is intermediate between the two homozygotes.", "Is either allele dominant here?"],
+        ["i", "cross", "Predicting a cross", [
+          "Write the alleles with two different capital letters, such as C for curly and S for straight, because neither is recessive. A cross between two wavy-haired parents is CS × CS. The Punnett square gives 1 CC, 2 CS and 1 SS.",
+          "So the expected ratio of phenotypes is 1 curly : 2 wavy : 1 straight. With incomplete dominance, the genotype can be read directly from the phenotype."]],
+        ["c", "ratio", "Two parents with wavy hair (CS) have a child. What is the chance that the child has straight hair?", "1 in 4.",
+          [["1 in 2.", "1 in 2 is the chance of wavy hair (CS)."], ["3 in 4.", "The 3 : 1 ratio applies when one allele is dominant."], ["0 in 4.", "Each parent can pass on S, so SS is possible."]],
+          "CS × CS gives 1 CC, 2 CS and 1 SS, so 1 in 4 are SS.", "Draw the Punnett square for CS × CS."],
+        ["w", "incomplete-written", "Explain how incomplete dominance differs from codominance.",
+          ["Incomplete dominance: the heterozygote has an intermediate phenotype.", "Codominance: both alleles are fully expressed in the heterozygote, such as blood group AB."],
+          "In incomplete dominance the heterozygote has a phenotype in between the two homozygotes. In codominance both alleles are fully expressed, so both characteristics show, as in blood group AB.", "Compare what the heterozygote looks like."]
+      ] },
+    { k: "f173/2.3.haematology", p: "a2", t: "What can blood tests in haematology show?",
+      g: "Describe blood cell counts, blood films, iron levels and blood typing, and choose a test for a question.",
+      h: ["A blood count is compared with a reference range.", "A blood film shows the size and shape of cells.", "Blood typing prevents a transfusion reaction."],
+      s: [
+        ["i", "counts", "Blood counts, blood films and iron", [
+          "A full blood count gives the number of red blood cells, white blood cells and platelets in a volume of blood, and the haemoglobin concentration. Each value is compared with a reference range for a person of that age and sex. A low haemoglobin concentration shows anaemia. A high white cell count can point to infection or leukaemia.",
+          "A blood film is a thin smear of blood on a slide, stained so that the cells can be seen with a microscope. It shows the size, shape and colour of the cells, for example the small, pale red cells of iron deficiency or the curved cells of sickle cell disease. Iron levels in the blood help to find the cause of an anaemia. Samples are a biological hazard: gloves are worn, and blood and sharps go into the correct waste containers."]],
+        ["c", "film", "A count shows anaemia. Which test shows whether the red blood cells are small and pale?", "A stained blood film.",
+          [["A blood typing test.", "Blood typing finds the blood group."], ["A white cell count.", "A white cell count does not show the shape of red cells."], ["A urine test strip.", "A urine strip does not show blood cells' shape."]],
+          "A blood film lets the cells themselves be seen.", "Which test lets you look at the cells?"],
+        ["i", "typing", "Blood typing", [
+          "Red blood cells carry antigens on their surface. In the ABO system a person may have antigen A, antigen B, both (group AB) or neither (group O). To find the group, blood is mixed with antibodies against A and against B. If the cells clump together (agglutinate) with anti-A, antigen A is present.",
+          "Blood is typed before a transfusion. If a patient is given blood with an antigen that their own antibodies recognise, the donated cells clump and are destroyed, which can be fatal."]],
+        ["c", "group", "A blood sample clumps with anti-A but not with anti-B. What is the blood group?", "Group A.",
+          [["Group B.", "Group B cells would clump with anti-B."], ["Group AB.", "Group AB cells would clump with both."], ["Group O.", "Group O cells would clump with neither."]],
+          "Clumping with anti-A shows that antigen A is on the cells.", "Which antigen did the antibody find?"],
+        ["w", "typing-written", "Explain why blood is typed before a transfusion.",
+          ["Red blood cells carry antigens.", "The patient's antibodies would bind to antigens that they recognise as foreign.", "The donated cells would clump and be destroyed, which harms the patient."],
+          "Red blood cells carry antigens. If donated cells carry an antigen that the patient's antibodies recognise, the antibodies bind to them and the cells clump and are destroyed, which can be fatal.", "What do the patient's antibodies do?"]
+      ] },
+    { k: "f173/2.4.microbiology", p: "a2", t: "How are bacteria and fungi cultured and identified safely?",
+      g: "Describe safe culturing, three ways to inoculate a plate, and how growth media and stains help to identify microbes.",
+      h: ["Sterilise equipment and media; dispose of cultures by autoclaving.", "Streak plates give separate colonies; lawn plates give even growth.", "Selective media let only some microbes grow; differential media make them look different."],
+      s: [
+        ["i", "safe", "Safe culturing", [
+          "Agar plates and nutrient media are sterilised before use, usually in an autoclave, which heats them under pressure. Aseptic technique stops other microbes getting into the culture and stops the culture getting out: the loop is flamed, the lid is lifted as little as possible, and work is done near a flame. Benches are wiped with disinfectant.",
+          "Plates are taped, labelled and incubated at 25 °C in schools. Used cultures are autoclaved before disposal. Sterilisation kills all microbes. Disinfection reduces them to a safe level."]],
+        ["i", "plates", "Inoculating and identifying", [
+          "A streak plate spreads a sample thinner and thinner across the agar, so that single, separate colonies grow. A lawn plate spreads the sample evenly over the whole surface, which suits testing antibiotic discs. In a pour plate the sample is mixed into melted agar, so colonies grow through the agar and can be counted.",
+          "Microbes are identified from the shape of their cells under a microscope, from staining such as the Gram stain, and from the appearance of their colonies. A selective medium lets only certain microbes grow. A differential medium makes different microbes look different, for example by a change of colour."]],
+        ["c", "streak", "Which method is used to obtain single, separate colonies from a mixed sample?", "A streak plate.",
+          [["A lawn plate.", "A lawn plate gives even growth over the whole surface."], ["A nutrient broth.", "A broth does not give separate colonies."], ["A blood film.", "A blood film is a haematology method."]],
+          "Streaking thins out the sample until single cells are left to grow into colonies.", "Which method spreads the cells further apart?"],
+        ["c", "selective", "What does a selective medium do?", "Lets only certain microbes grow.",
+          [["Makes every microbe grow faster.", "It favours some microbes and stops others."], ["Stains bacteria purple or pink.", "That describes the Gram stain."], ["Sterilises the loop before use.", "A flame sterilises the loop."]],
+          "A selective medium contains substances that stop unwanted microbes growing.", "What does the word selective suggest?"],
+        ["w", "autoclave", "Explain why used agar plates are autoclaved before they are thrown away.",
+          ["The plates may contain large numbers of microbes, some of which could cause disease.", "Autoclaving kills all the microbes (sterilises).", "So they cannot infect people or contaminate the environment."],
+          "Used plates contain very large numbers of microbes, and some could cause disease. Autoclaving sterilises the plates, killing all the microbes, so they cannot infect anyone after disposal.", "What might be growing on the plate?"]
+      ] },
+    { k: "f173/2.5.immunoassays", p: "a2", t: "How do immunoassays detect a substance?",
+      g: "Explain the principle of an immunoassay, distinguish qualitative from quantitative results, and weigh advantages and limits.",
+      h: ["An antibody binds only its own antigen, so the test is specific.", "A label, such as a colour or an enzyme, shows that binding happened.", "Qualitative: present or not. Quantitative: how much."],
+      s: [
+        ["i", "principle", "Antibodies and labels", [
+          "An immunoassay uses antibodies to detect a substance. An antibody binds only to the antigen that fits it, so the test is specific to one substance. A label attached to an antibody shows that binding has happened. The label may be a coloured particle, an enzyme that makes a coloured product, or a fluorescent dye.",
+          "A pregnancy test is an immunoassay for the hormone hCG in urine. Other immunoassays detect antibodies against a pathogen to diagnose an infection, the protein PSA in blood to help detect prostate cancer, the antibodies involved in an allergy, and toxins or drugs."]],
+        ["c", "specific", "Why does a pregnancy test not respond to other hormones in urine?", "Its antibodies bind only hCG.",
+          [["Urine contains only one hormone.", "Urine contains several hormones."], ["The label reacts with any protein.", "The label only shows where the antibody has bound."], ["Other hormones are too small to see.", "The test depends on binding, not on seeing molecules."]],
+          "Each antibody has a binding site that fits one antigen.", "What decides what an antibody binds to?"],
+        ["i", "results", "Reading the result", [
+          "A qualitative result says whether the substance is present, as in the line on a pregnancy test. A quantitative result gives a concentration, as in an ELISA, where a deeper colour means more of the substance. A control shows that the test has worked: a pregnancy test with no control line is invalid.",
+          "Immunoassays are very sensitive and specific, and many are quick. Limits: a very low concentration, for example very early in pregnancy, can give a false negative, and a similar molecule can sometimes bind and give a false positive. Important results are confirmed by another test."]],
+        ["c", "quantitative", "Which result is quantitative?", "PSA is 6.2 ng/cm³ of blood.",
+          [["A second line appears on the strip.", "A line shows presence only, so it is qualitative."], ["The control line is clearly visible.", "The control line shows that the test worked."], ["The sample tests positive for hCG.", "Positive or negative is a qualitative result."]],
+          "A quantitative result is a number with a unit.", "Which result gives an amount?"],
+        ["w", "control", "A pregnancy test shows no control line. Explain what should be concluded.",
+          ["The control line shows that the test has worked.", "With no control line the result is invalid, whatever the test line shows.", "The test should be repeated with a new strip."],
+          "The control line shows that the strip has worked properly. Without it the result is invalid, so nothing can be concluded and the test should be repeated with a new strip.", "What is the control line for?"]
+      ] },
+    { k: "f173/3.3.2.gcms", p: "a3", t: "How do GC, LC and mass spectrometry identify substances?",
+      g: "Explain the principle of each technique, why they are combined, and which samples each suits.",
+      h: ["Chromatography separates; mass spectrometry identifies by mass.", "GC suits substances that can be turned into a gas; LC suits those that cannot.", "Combined, they identify and measure each substance in a mixture."],
+      s: [
+        ["i", "separate", "Separating with GC and LC", [
+          "In gas chromatography (GC) the sample is heated until it is a gas, and a carrier gas moves it through a long, thin column. In liquid chromatography (LC) a liquid carries the sample through a packed column. In both, substances that are held more strongly in the column take longer to come out, so each has its own retention time.",
+          "GC suits small molecules that turn into a gas without breaking down, such as alcohol in blood. LC suits larger molecules or those damaged by heat, such as many drugs, vitamins and proteins."]],
+        ["c", "choose", "Which technique suits a large molecule that is destroyed by heating?", "Liquid chromatography.",
+          [["Gas chromatography.", "GC heats the sample until it is a gas."], ["A flame test.", "A flame test is for some metal ions."], ["Blood typing.", "Blood typing finds a blood group."]],
+          "LC does not need the sample to be turned into a gas.", "Which technique avoids strong heating?"],
+        ["i", "identify", "Identifying with mass spectrometry", [
+          "A mass spectrometer (MS) turns molecules into ions and sorts them by mass. The pattern of masses is like a fingerprint that identifies the substance, and the size of the signal shows how much is present. It is extremely sensitive.",
+          "The techniques are often combined, as GC-MS or LC-MS. Chromatography first separates the mixture, and the mass spectrometer then identifies and measures each substance as it leaves the column. This is used to test for drugs and to screen newborn babies for some disorders. The equipment is expensive and needs trained staff."]],
+        ["c", "combine", "Why is chromatography combined with mass spectrometry?", "One separates, the other identifies.",
+          [["Both only separate mixtures.", "Mass spectrometry identifies substances by mass."], ["It makes the equipment cheaper.", "Combined instruments are expensive."], ["Neither works on its own.", "Each works alone, but together they give more information."]],
+          "Separation first means that each substance reaches the mass spectrometer on its own.", "What does each technique do best?"],
+        ["w", "gcms-written", "A laboratory must find out which drugs are in a blood sample and how much of each. Explain why LC-MS is suitable.",
+          ["LC separates the substances in the mixture.", "MS identifies each one from its pattern of masses.", "The size of the signal shows the amount, and the method is very sensitive."],
+          "LC separates the drugs in the mixture. The mass spectrometer identifies each one from its pattern of masses, and the size of the signal shows how much is present. The method is sensitive enough to detect small amounts.", "Separate, identify, then measure."]
+      ] },
+    { k: "f174/3.2.2.liverjobs", p: "a3", t: "What does the liver do with fats, stores and toxins?",
+      g: "Describe the liver's roles in fat metabolism, storage of nutrients and detoxification.",
+      h: ["The liver makes fatty acids and cholesterol.", "It stores glycogen, fat-soluble vitamins and iron.", "It makes ammonia, alcohol and drugs safe, and makes bile."],
+      s: [
+        ["i", "fats", "Fats and stores", [
+          "When more carbohydrate is eaten than the body needs, the liver can convert the excess into fatty acids, which are stored as fat. The liver also makes cholesterol, which is needed for cell membranes and to make some hormones. Too much cholesterol in the blood raises the risk of heart disease.",
+          "The liver is a store. It keeps glucose as glycogen. It stores fat-soluble vitamins, such as vitamin A, and minerals, such as iron. Because these are stored and not quickly excreted, taking too much over time can be harmful."]],
+        ["c", "store", "Which nutrient does the liver store for long periods?", "Vitamin A, which is fat-soluble.",
+          [["Vitamin C, which is water-soluble.", "Water-soluble vitamins are not stored in large amounts."], ["Fibre, which is not digested.", "Fibre is not absorbed, so it is not stored."], ["Water, held in liver cells.", "The liver is not a water store."]],
+          "Fat-soluble vitamins, such as vitamin A, are stored in the liver.", "Which vitamins dissolve in fat?"],
+        ["i", "detox", "Detoxification and bile", [
+          "Detoxification means changing a harmful substance into a less harmful one. Ammonia, from the breakdown of excess amino acids, is toxic, and the liver converts it to urea. The liver breaks down alcohol and converts many drugs into products that are not toxic and can be excreted. This is why a dose of a medicine wears off.",
+          "The liver also removes worn-out red blood cells. Some of the products go into bile. Bile is made by the liver and passes into the small intestine, where it helps to digest fats."]],
+        ["c", "ammonia", "What does the liver do with toxic ammonia?", "Converts it to urea.",
+          [["Stores it as glycogen.", "Glycogen is a store of glucose."], ["Releases it into bile only.", "Ammonia is converted to urea, which leaves in urine."], ["Turns it into cholesterol.", "Cholesterol is not made from ammonia."]],
+          "Urea is much less toxic than ammonia and is excreted by the kidneys.", "Which less harmful substance leaves in urine?"],
+        ["w", "liver-damage", "A person has severe liver damage. Suggest why a normal dose of a medicine could be harmful for them.",
+          ["The liver normally converts drugs to non-toxic products.", "A damaged liver does this more slowly.", "So the drug stays in the body for longer and builds up to a harmful level."],
+          "The liver normally converts drugs into non-toxic products. A damaged liver does this more slowly, so the medicine stays in the blood for longer and can build up to a harmful level.", "What does a healthy liver do to a drug?"]
+      ] },
+    { k: "f174/3.3.3.saltwater", p: "a3", t: "Why must salt and water be kept in balance?",
+      g: "Explain why sodium chloride and water potential are controlled, and how salt intake and activity change a person's needs.",
+      h: ["Salt in the blood affects its water potential.", "Too much salt over time raises blood pressure.", "Sweating loses water and salt, so needs rise with activity and heat."],
+      s: [
+        ["i", "why", "Salt and water potential", [
+          "Sodium chloride (salt) dissolved in the blood lowers its water potential. If the water potential of the blood is too low, water leaves the body's cells by osmosis and they shrink. If it is too high, water enters cells and they swell. Either change stops cells working properly, so the kidneys control how much water and salt leave in urine.",
+          "Sodium ions are also needed for nerve impulses and muscle contraction. Eating too much salt over time tends to hold more water in the blood, which raises blood pressure and the risk of heart disease and stroke. UK guidance is that adults should eat no more than 6 g of salt a day."]],
+        ["c", "pressure", "What is the main long-term health effect of eating too much salt?", "Higher blood pressure.",
+          [["Lower blood pressure.", "Extra salt tends to raise blood pressure."], ["Weaker bones from less calcium.", "That is not the main effect of too much salt."], ["More glucose in the urine.", "Glucose in urine is linked to diabetes."]],
+          "More salt holds more water in the blood, which raises blood pressure.", "What does salt do to the volume of blood?"],
+        ["i", "needs", "Activity, lifestyle and comparing intakes", [
+          "Needs change with activity and lifestyle. A person who exercises hard or works in the heat loses water and salt in sweat, so they need to replace both. A person who eats many processed foods can take in far more salt than they need without noticing.",
+          "To compare a person's intake with the guidance, add up the salt in each food. For example, 1.5 g at breakfast, 2.6 g at lunch and 3.4 g in the evening is 7.5 g, which is 1.5 g above the 6 g limit."]],
+        ["c", "intake", "A person eats 2.2 g, 3.1 g and 2.9 g of salt in three meals. How does this compare with a 6 g daily limit?", "8.2 g, which is 2.2 g over.",
+          [["8.2 g, which is 2.2 g under.", "8.2 g is more than 6 g."], ["6.0 g, which is on the limit.", "Add the three values: 2.2 + 3.1 + 2.9 = 8.2."], ["2.9 g, which is well under.", "Add all three meals, not only the last."]],
+          "2.2 + 3.1 + 2.9 = 8.2 g, and 8.2 − 6 = 2.2 g over the limit.", "Add the three values first."],
+        ["w", "sweat", "Explain why a runner in hot weather needs more water and salt than usual.",
+          ["Sweating increases to cool the body.", "Sweat contains water and salt, so both are lost.", "They must be replaced to keep the water potential of the blood within its normal range."],
+          "In hot weather a runner sweats more to cool down. Sweat contains water and salt, so both are lost and must be replaced to keep the water potential of the blood within its normal range.", "What does sweat contain?"]
+      ] },
+    { k: "f174/4.2.2.biomarkers", p: "a4", t: "What can biomarkers in blood, urine, saliva and tissue show?",
+      g: "Name the biomarkers used in nutrition and compare the samples they are measured in.",
+      h: ["A biomarker is a measurable sign of what is happening in the body.", "Blood gives the widest range of measurements.", "Urine and saliva are easy to collect but vary more."],
+      s: [
+        ["i", "markers", "Biomarkers in blood", [
+          "A biomarker is something that can be measured to show what is happening in the body. Blood tests measure blood sugar (glucose), cholesterol and triglycerides (fats), vitamin levels, electrolytes (ions such as sodium and potassium) and hormones.",
+          "A fasting sample is often used for glucose and fats, because a recent meal would raise them. One blood glucose reading shows that moment only. HbA1c, haemoglobin with glucose attached, shows the average glucose over the past two to three months."]],
+        ["c", "fasting", "Why is a fasting blood sample used to measure triglycerides?", "A recent meal would raise the level.",
+          [["Fasting makes the blood easier to take.", "Fasting does not change how the sample is taken."], ["Triglycerides are only made at night.", "Triglycerides are in the blood throughout the day."], ["Food removes fats from the blood.", "A meal adds fats to the blood."]],
+          "Fats from a meal enter the blood, so a fasting sample gives a fair baseline.", "What does a meal add to the blood?"],
+        ["i", "samples", "Comparing samples", [
+          "Blood gives accurate values for many biomarkers, but taking it needs a trained person and a needle. Urine is easy and painless to collect and can show glucose or ketones, but its concentration changes with how much the person has drunk. Saliva is easy to collect and can be used for some hormones, though the levels are low and vary through the day.",
+          "A tissue biopsy is a small piece of tissue removed for examination, for example from the lining of the small intestine in suspected coeliac disease. It gives direct evidence of damage but is invasive, so it carries a small risk."]],
+        ["c", "biopsy", "Which sample gives direct evidence of damage to the lining of the small intestine?", "A tissue biopsy.",
+          [["A saliva sample.", "Saliva does not show the intestinal lining."], ["A urine sample.", "Urine does not show the intestinal lining."], ["A finger-prick blood test.", "A blood test may suggest a problem but does not show the lining."]],
+          "A biopsy lets the tissue itself be examined.", "Which sample is a piece of the tissue?"],
+        ["w", "urine-blood", "Give one advantage and one disadvantage of a urine test compared with a blood test.",
+          ["Advantage: painless, easy to collect, no needle or trained person needed.", "Disadvantage: concentration varies with fluid intake, or fewer biomarkers can be measured accurately."],
+          "A urine sample is painless and easy to collect without a needle. However, its concentration changes with how much the person has drunk, so it is less accurate than a blood test.", "Think about collecting the sample, then accuracy."]
+      ] },
+    { k: "f174/4.3.1.management", p: "a4", t: "How are nutritional disorders treated, and who helps?",
+      g: "Describe treatments for malnutrition, diabetes, obesity and fatty liver disease, and the roles of staff, clinics and support groups.",
+      h: ["Type 1 diabetes always needs insulin; type 2 starts with diet and activity.", "Obesity and fatty liver disease are managed first by lifestyle changes.", "Specialist staff, support groups and food agencies help people keep to a plan."],
+      s: [
+        ["i", "treat", "Matching treatment to the disorder", [
+          "A balanced diet prevents malnutrition. Malnutrition is treated by bringing back energy, protein, vitamins and minerals gradually, with supplements if needed. In type 1 diabetes the pancreas makes no insulin, so insulin is injected or pumped and blood glucose is checked many times a day. In type 2 diabetes insulin is made but works less well, so treatment starts with diet, activity and weight loss, then tablets, and glucose is monitored less often.",
+          "Obesity and non-alcoholic fatty liver disease (NAFLD), in which fat builds up in the liver, are managed with a plan of lifestyle changes: a healthier diet and more activity. Some people are also given cholesterol-lowering medication. Bariatric surgery, which reduces the size of the stomach, is offered to certain people with severe obesity."]],
+        ["c", "type1", "Why does type 1 diabetes always need insulin treatment?", "The pancreas makes no insulin.",
+          [["The body's cells ignore insulin.", "That describes type 2 diabetes."], ["Diet alone removes blood glucose.", "Diet cannot replace missing insulin."], ["The liver stores too much insulin.", "The liver does not store insulin."]],
+          "With no insulin of their own, a person with type 1 diabetes must be given it.", "What is missing in type 1 diabetes?"],
+        ["i", "people", "Staff, clinics, support groups and agencies", [
+          "Health care staff gather information about lifestyle, family history, symptoms and diet, often using a food diary or a survey. A GP assesses and refers. A dietitian designs the diet plan. A specialist nurse, such as a diabetes nurse, teaches the person to manage their condition and carries out check-ups. Specialist clinics bring these staff together, and they share information so that the plan is consistent.",
+          "Support groups, such as weight loss groups, give encouragement from people in the same position, which helps people to keep to a plan. Food agencies and government campaigns give advice on healthy eating, and food banks help people who cannot afford enough food."]],
+        ["c", "dietitian", "Which professional designs a diet plan for a person with a nutritional disorder?", "A dietitian.",
+          [["A radiologist.", "A radiologist interprets images."], ["A pathologist.", "A pathologist studies samples in the laboratory."], ["A sonographer.", "A sonographer carries out ultrasound scans."]],
+          "Dietitians are trained to plan diets for health conditions.", "Whose job title contains the word diet?"],
+        ["w", "support-group", "Explain how a weight loss support group can help a person with obesity.",
+          ["Members encourage one another and share experience.", "Regular meetings or weigh-ins keep the person motivated and accountable.", "So the person is more likely to keep to the diet and activity plan."],
+          "In a support group, people in the same position encourage one another and share what works. Regular meetings keep the person motivated, so they are more likely to keep to their diet and activity plan.", "Why is it hard to keep to a plan alone?"]
+      ] },
+    { k: "f175/3.3.preconception", p: "a3", t: "How can preconception care and fertility tests help?",
+      g: "Describe preconception care, complementary therapies and the main fertility tests, and what each can and cannot show.",
+      h: ["Preconception care improves health before pregnancy, for example folic acid and a healthy BMI.", "Semen analysis and hormone profiles are simple first tests.", "Evidence for complementary therapies is limited."],
+      s: [
+        ["i", "care", "Preconception care and complementary therapies", [
+          "Preconception care is advice and checks before a couple try for a baby. It covers complications in any earlier pregnancy, BMI, diet, exposure to toxins such as tobacco smoke and alcohol, medical conditions and their medicines, and immunity to rubella. Taking folic acid before conception and in early pregnancy lowers the risk of spina bifida. A very high or very low BMI can stop ovulation, so reaching a healthy BMI can improve fertility.",
+          "Some people use complementary therapies such as acupuncture or nutritional therapy. They may help people to feel less stressed, but the evidence that they improve fertility is limited. They are used alongside medical care, not in place of it."]],
+        ["c", "folic", "Why is folic acid advised before conception?", "It lowers the risk of spina bifida.",
+          [["It raises the chance of having twins.", "Folic acid does not cause twin pregnancies."], ["It stops the menstrual cycle.", "Folic acid does not stop the cycle."], ["It gives immunity to rubella.", "Immunity to rubella comes from vaccination or past infection."]],
+          "Folic acid is needed as the baby's spine and nervous system form, very early in pregnancy.", "Which condition affects the developing spine?"],
+        ["i", "tests", "Fertility tests", [
+          "Semen analysis counts the sperm and checks how well they move and their shape. A hormone profile is a set of blood tests, for example progesterone to show whether ovulation has happened. In hysterosalpingography, a dye that shows on X-rays is passed through the uterus to show whether the oviducts are blocked. In laparoscopy, a thin camera is passed through a small cut in the abdomen to look directly for problems such as endometriosis.",
+          "The simple tests come first. Laparoscopy gives the most direct view, but it is an operation under anaesthetic, so it carries more risk. In some couples no cause is found."]],
+        ["c", "tubes", "Which test shows whether the oviducts are blocked?", "Hysterosalpingography.",
+          [["Semen analysis.", "Semen analysis examines sperm."], ["A progesterone blood test.", "Progesterone shows whether ovulation happened."], ["A BMI measurement.", "BMI compares mass with height."]],
+          "The dye outlines the uterus and oviducts on an X-ray, so a blockage is seen.", "Which test uses a dye and X-rays?"],
+        ["w", "first-tests", "Explain why semen analysis and hormone tests are done before laparoscopy.",
+          ["They are simple and carry little or no risk.", "Laparoscopy is an operation under anaesthetic, so it carries more risk.", "If the simple tests find the cause, the operation is not needed."],
+          "Semen analysis and blood tests are simple and carry almost no risk. Laparoscopy is an operation under anaesthetic, so it carries more risk and is only needed if the simple tests do not find the cause.", "Compare the risks of the tests."]
+      ] },
+    { k: "f175/4.1.treatments", p: "a4", t: "Which treatment suits which cause of infertility?",
+      g: "Match medical treatment, surgery and donation to the cause of infertility, and describe how assisted reproduction is regulated.",
+      h: ["The treatment depends on the cause.", "Medicines can start ovulation; surgery can remove fibroids or unblock oviducts.", "The HFEA licenses clinics, and written consent is required."],
+      s: [
+        ["i", "options", "Medical treatment, surgery and donation", [
+          "The treatment depends on the cause of infertility. If ovulation is not happening, medicines such as clomiphene can start it, and gonadotrophins (hormones such as FSH) stimulate the ovaries directly. Metformin can help some women with polycystic ovary syndrome to ovulate.",
+          "Surgery can remove fibroids or tissue from endometriosis, or repair blocked oviducts. If a person makes no eggs or no sperm, donated eggs or sperm can be used. Medicines are less invasive than surgery, but they can lead to twins or triplets, because more than one egg may be released."]],
+        ["c", "ovulate", "A woman is not ovulating but her oviducts are open. Which treatment is tried first?", "Medicine to start ovulation.",
+          [["Surgery on the oviducts.", "The oviducts are open, so surgery is not needed."], ["Using donated sperm.", "The cause here is ovulation, not sperm."], ["Removing the uterus.", "That would make pregnancy impossible."]],
+          "The cause is a lack of ovulation, so a medicine such as clomiphene is tried first.", "What is the cause in this case?"],
+        ["i", "rules", "Regulation and ethics", [
+          "In the UK, the Human Fertilisation and Embryology Authority (HFEA) licenses and inspects fertility clinics, sets rules such as limits on the number of embryos transferred, and publishes each clinic's success rates so that patients can compare them. NICE recommends which treatments should be offered, and the local integrated care board (ICB) decides how many NHS cycles are funded.",
+          "The law requires written consent for the use and storage of eggs, sperm and embryos. Ethical questions include what happens to unused embryos, and the right of people born from donated eggs or sperm to find out who the donor was."]],
+        ["c", "hfea", "Which body licenses and inspects UK fertility clinics?", "The HFEA.",
+          [["NICE.", "NICE publishes guidance on treatments."], ["The ICB.", "The ICB decides local NHS funding."], ["The GP surgery.", "A GP refers patients but does not license clinics."]],
+          "The HFEA is the regulator for fertility treatment and embryo research.", "Which body's name includes fertilisation and embryology?"],
+        ["w", "success-rates", "Explain how published HFEA success rates help a couple who are choosing a clinic.",
+          ["They can compare clinics using the same measure.", "They can look at rates for people of a similar age or treatment.", "So their choice is informed, though a rate is an average and not a promise."],
+          "The HFEA publishes success rates for every licensed clinic, measured in the same way, so the couple can compare clinics fairly for people of their age and treatment. A rate is an average, so it guides the choice but does not promise an outcome.", "What can they compare?"]
+      ] }
+  ]);
+})();

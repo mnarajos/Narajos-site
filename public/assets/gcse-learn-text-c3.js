@@ -19,7 +19,7 @@ export const gcseLearnTextC3 = {
   idea: "A mole is a fixed number of particles, and you can convert between mass and moles using the relative formula mass. This is Higher tier content.",
   parts: [
    ["What a mole is", "Chemical amounts are measured in moles. One mole of a substance contains 6.02 × 10²³ particles. This number is the Avogadro constant. The particles may be atoms, molecules, ions or electrons."],
-   ["Link to mass", "The relative atomic mass or relative formula mass (Mr) of a substance, in grams, contains one mole. For carbon, the relative atomic mass is 12, so 12 g of carbon is one mole of carbon atoms. For carbon dioxide, Mr is 12 + 16 + 16 = 44, so 44 g is one mole of CO₂."],
+   ["Link to mass", "The relative atomic mass or relative formula mass (Mr) of a substance, in grams, contains one mole. For carbon, the relative atomic mass is 12, so 12 g of carbon is one mole of carbon atoms. For carbon dioxide, Mr is 12 + 16 + 16 = 44, so 44 g is one mole of CO₂. The photo below shows one mole of four different substances."],
    ["The equation", "number of moles = mass (g) ÷ relative formula mass (Mr). Rearranged: mass = number of moles × Mr."],
    ["Worked example", "How many moles are there in 4.4 g of carbon dioxide? Mr of CO₂ = 44. Moles = ⟦4.4|44⟧ = 0.1 mol. To find the number of molecules, multiply by the Avogadro constant: 0.1 × 6.02 × 10²³ = 6.02 × 10²² molecules."]
   ],
