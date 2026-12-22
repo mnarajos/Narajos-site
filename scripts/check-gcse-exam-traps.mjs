@@ -19,7 +19,9 @@ for (const [key, traps] of Object.entries(data)) {
 const { server, base } = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? { executablePath: '/usr/bin/chromium' } : {});
 try {
-  for (const width of [320, 1280]) for (const [key, traps] of Object.entries(data)) {
+  const jobs = [320, 1280].flatMap(width => Object.entries(data).map(([key, traps]) => [width, key, traps]));
+  const run = async () => { for (let job; (job = jobs.shift());) {
+    const [width, key, traps] = job;
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(`${base}/science-catch-up/lesson/?topic=${key}&from=gcse`);
@@ -46,10 +48,11 @@ try {
       if (n < traps.length - 1) await box.getByRole('button', { name: 'Next question', exact: true }).click();
     }
     assert.deepEqual(errors, []); await page.close();
-  }
+  } };
+  await Promise.all([run(), run(), run(), run()]);
   // The panel belongs to the Learn page: not to a question's Reteach window, and not to lessons without traps.
   const page = await browser.newPage();
-  for (const address of ['?topic=mitosis&from=gcse&route=revise', '?topic=vaccine-memory&from=gcse']) {
+  for (const address of ['?topic=mitosis&from=gcse&route=revise', '?topic=energy-stores&from=gcse']) {
     await page.goto(`${base}/science-catch-up/lesson/${address}`);
     await page.getByRole('heading', { level: 1 }).waitFor(); await page.waitForTimeout(400);
     assert.equal(await page.locator('.exam-traps').count(), 0, address);
