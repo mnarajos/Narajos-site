@@ -1,5 +1,5 @@
 .exam-traps{margin:1.75rem 0;padding:1rem 1.1rem 1.1rem;border:1px solid var(--line,#97aaa5);border-radius:12px;background:var(--card,#fff)}
-.exam-traps,.exam-traps .btn{overflow-wrap:break-word;hyphens:auto;max-width:100%;box-sizing:border-box}
+.exam-traps,.exam-traps .btn{overflow-wrap:break-word;hyphens:manual;max-width:100%;box-sizing:border-box}
 .et-opts label>span{min-width:0}
 .exam-traps[hidden]{display:none}
 .et-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem 1rem}

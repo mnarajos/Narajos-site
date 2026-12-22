@@ -138,6 +138,8 @@ const photos = {
     "A dark, shiny lump of graphite on the left and a small, clear, eight-faced diamond crystal on the right, with a 5 millimetre scale bar."],
   "neurons-from-embryonic-stem-cells": ["Neurons derived from ES cells", "Steven Pollard", "by/4.0", 640, 478,
     "Fluorescence micrograph on a black background. Many long, thin green threads branch and cross each other. Small round blue dots, the cell nuclei, are scattered between them.", {url: "https://wellcomecollection.org/works/wzqvaqqu", label: "Wellcome Collection"}],
+  "amoeba-proteus-pseudopodia": ["Amoeba proteus with many pseudopodia.jpg", "SmallRex", "by-sa/4.0", 960, 737,
+    "A light-microscope photograph of one amoeba on a grey background. The cell has an irregular shape with about eight finger-like projections, and its cytoplasm looks grainy."],
   "villi-human-small-intestine": ["Villi from the small intestine", "S. Schuller", "by/4.0", 640, 663,
     "Coloured micrograph on a black background. Several tall, finger-shaped projections with blue edges point upwards, with gaps between them. Many small red nuclei fill the projections and the layer below.", {url: "https://wellcomecollection.org/works/s8aw7rxq", label: "Wellcome Collection"}],
   "astronaut-leaping-on-moon": ["AS16-113-18339", "NASA", "pd", 960, 720,
@@ -225,7 +227,7 @@ export function photo(id, title, note, tile = false) {
   const [source, author, licence, width, height, alt, origin] = photos[id];
   const figure = node("figure", "", "catchup-picture");
   const image = node("img", "", "catchup-photo" + (tile ? " catchup-photo-tile" : ""));
-  image.src = (licence === "own" ? "/assets/clinical-photos/" : licence === "author" ? "/assets/own-photos/" : licence === "meade" ? "/assets/contributed-photos/" : "/assets/catchup-photos/") + id + ".webp";
+  image.src = (licence === "own" ? "/assets/clinical-photos/" : licence === "author" ? "/assets/own-photos/" : licence === "meade" || licence === "gray" ? "/assets/contributed-photos/" : "/assets/catchup-photos/") + id + ".webp";
   image.width = width;
   image.height = height;
   image.alt = alt;
@@ -240,8 +242,8 @@ export function photo(id, title, note, tile = false) {
     figure.append(image, caption);
     return figure;
   }
-  if (licence === "meade") {
-    const credit = node("small", "Mr R Meade, with permission");
+  if (licence === "meade" || licence === "gray") {
+    const credit = node("small", licence === "gray" ? "Miss Gray, with permission" : "Mr R Meade, with permission");
     caption.append(node("strong", title), node("span", note), credit);
     figure.append(image, caption);
     return figure;

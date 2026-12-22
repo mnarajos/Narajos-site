@@ -1025,7 +1025,8 @@ try{
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.getByRole("link",{name:"Control of gene expression",exact:true}).click();
  await navPage.waitForURL(u=>u.pathname==="/teaching/simulations/gene-expression-mutation/");
- await navPage.getByRole("heading",{level:1,name:"Control of gene expression"}).waitFor();
+ await navPage.getByRole("heading",{level:1,name:"Gene expression and mutation"}).waitFor();
+ assert.equal(await navPage.locator("#tabs .on").innerText(),"Control of gene expression");
  const overview=navPage.getByRole("region",{name:"Explore the gene expression diagram"});
  await overview.getByRole("button",{name:"1. Epigenetic control",exact:true}).press("Enter");
  assert.equal(await overview.getByRole("button",{name:"1. Epigenetic control",exact:true}).getAttribute("aria-pressed"),"true");
@@ -1037,6 +1038,8 @@ try{
  await overview.getByRole("status").filter({hasText:"Where mRNA is translated into a polypeptide."}).waitFor();
  await navPage.setViewportSize({width:320,height:800});
  await checkReadingSpacing(navPage,"Control of gene expression");
+ await navPage.locator("#tabs").getByRole("button",{name:"Gene mutations"}).click();
+ await checkReadingSpacing(navPage,"Gene mutations");
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/teaching/simulations/enzyme-inhibition/");
  await navPage.locator('button[data-level="3"]').click();
@@ -2024,11 +2027,19 @@ try{
  const tch=touchLabels.getByRole("button",{name:"Cathode",exact:true});
  const dst=touchLabels.getByRole("button",{name:/^A\./});
  await touch.evaluate(()=>document.fonts.ready);
+ // The page can still be moving at this point. Measured on CI on 22 December 2026: it shifted 34 px after the
+ // chip had been measured, the touch landed on the diagram, and the browser scrolled the page and cancelled
+ // the drag (109 of 120 drags lost; 0 of 120 once the page was still). So measure only after the scroll
+ // position and page height have held for 15 frames, and confirm the chip is under the touch point.
+ const still=()=>touch.evaluate(()=>new Promise(done=>{let last="",same=0;const end=performance.now()+5000;const tick=()=>{const now=[scrollY,document.documentElement.scrollHeight].join();same=now===last?same+1:0;last=now;if(same>=15||performance.now()>end)done();else requestAnimationFrame(tick);};requestAnimationFrame(tick);}));
+ await still();
  await tch.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+ await still();
  const t1=await tch.boundingBox(),t2=await dst.boundingBox();
  assert(t2.y>=0 && t2.y+t2.height<=touch.viewportSize().height,"Touch drag target must be visible");
  const device=await touch.context().newCDPSession(touch);
  const center=rect=>({x:rect.x+rect.width/2,y:rect.y+rect.height/2});
+ assert(await touch.evaluate(({x,y})=>!!document.elementFromPoint(x,y)?.closest(".dp-chip"),center(t1)),"Touch drag must start on the label chip");
  await device.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[center(t1)]});
  await device.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[center(t2)]});
  await device.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
