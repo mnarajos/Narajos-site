@@ -42,12 +42,6 @@ const state = animation => animation.locator("video").first().evaluate(video => 
   paused: video.paused, loop: video.loop, muted: video.muted, src: video.getAttribute("src"), time: video.currentTime
 }));
 
-// The browser can report a key press or tap as sent before the page has handled it, so allow a
-// moment for the pause. An animation that never pauses still fails.
-const pausesSoon = async animation => animation.page().waitForFunction(
-  el => el.querySelector("video").paused, await animation.elementHandle(), {timeout: 5000}
-).then(() => true, () => false);
-
 try {
   for (const [width, mobile] of [[1280, false], [390, true], [320, true]]) {
     const context = await browser.newContext({viewport: {width, height: 844}, isMobile: mobile, hasTouch: mobile});
@@ -112,27 +106,21 @@ try {
 
       // Tap the animation again to pause.
       await press(picture);
-      assert.equal(await pausesSoon(first), true, `${label}: tapping the animation pauses it`);
+      assert.equal((await state(first)).paused, true, `${label}: tapping the animation pauses it`);
       assert.match(await picture.getAttribute("aria-label"), /^Play animation: /);
 
-      // The keyboard can do the same. Record what happens, so that a failure says why.
-      await first.evaluate(el => {
-        const video = el.querySelector("video"), log = window.__animationLog = [], at = () => "@" + Math.round(performance.now());
-        for (const type of ["play", "pause", "playing", "waiting", "stalled", "error", "ended"]) video.addEventListener(type, () => log.push(type + at()));
-        for (const type of ["keydown", "keyup", "click"]) document.addEventListener(type, event => log.push(type + ":" + (event.code || "") + ":" + event.target.tagName + "." + event.target.className + (event.defaultPrevented ? ":prevented" : "") + at()), true);
-        document.addEventListener("focusin", event => log.push("focusin:" + event.target.tagName + "." + event.target.className + at()), true);
-        document.addEventListener("focusout", event => log.push("focusout:" + event.target.tagName + at()), true);
-      });
+      // The keyboard can do the same.
+      // On a touch screen, wait a moment after the tap first. Pressing Space within a few milliseconds of
+      // a tap sometimes produced no click in Chrome (keydown and keyup arrived, the button did nothing),
+      // so the video kept playing. Measured on CI on 22 December 2026 at 390 px: 13 of 360 without the
+      // wait, 0 of 360 with it. Nobody taps and then presses a key that quickly. This path first ran on
+      // CI with Playwright 1.57.0, whose browser can play the MP4 files (see canPlayMp4 above).
+      if (mobile) await page.waitForTimeout(300);
       await picture.focus();
       await page.keyboard.press("Enter");
       await page.waitForFunction(el => !el.querySelector("video").paused, await first.elementHandle(), {timeout: 5000});
       await page.keyboard.press("Space");
-      const keyboardPaused = await pausesSoon(first);
-      const evidence = keyboardPaused ? "" : await first.evaluate(el => JSON.stringify({
-        log: window.__animationLog, focus: document.activeElement.tagName + "." + document.activeElement.className, connected: el.isConnected,
-        time: el.querySelector("video").currentTime, ready: el.querySelector("video").readyState, scroll: Math.round(scrollY)
-      }));
-      assert.equal(keyboardPaused, true, `${label}: keyboard pauses. Evidence: ${evidence}`);
+      assert.equal((await state(first)).paused, true, `${label}: keyboard pauses`);
 
       // Tapping resumes from where it stopped (it loops, so time stays in range).
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), true, `${label}: no sideways page scroll`);
