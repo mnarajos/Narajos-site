@@ -51,6 +51,13 @@ Written to `claude/question-audit-checklist.md` (project doc). Each Revise quest
 | f172-r-a4-match | 4 | match | complete | C:M R:M A:M S:L | f172/a4#methods |
 | f172-r-a4-immune | 4 | single | produce | C:H R:H A:H S:M | f172/a4#delivery |
 | f172-r-a4-benefit-risk | 4 | sort | complete | C:M R:M A:H S:M | f172/a4#delivery |
+| f172-r-a2-chi-expected | 2 | single | produce | C:M R:M A:M S:M | f172/2.1.2.chisquare#expected |
+| f172-r-a2-chi-conclude | 2 | single | produce | C:M R:M A:M S:M | f172/2.1.2.chisquare#test |
+| f172-r-a2-mutation-type | 2 | single | produce | C:M R:M A:M S:M | f172/2.2.1.genemutations#types |
+| f172-r-a2-mutation-frameshift | 2 | single | produce | C:M R:M A:M S:M | f172/2.2.1.genemutations#effects |
+| f172-r-a2-acquired-cell | 2 | single | produce | C:M R:M A:M S:M | f172/2.2.2.acquired#kinds |
+| f172-r-a2-disorder-class | 2 | single | produce | C:M R:M A:M S:M | f172/2.3.1.pedigrees#classes |
+| f172-r-a2-xlinked-dominant | 2 | single | produce | C:M R:M A:M S:M | f172/2.3.1.pedigrees#xlinked |
 
 ## Diagrams for the added teaching
 
