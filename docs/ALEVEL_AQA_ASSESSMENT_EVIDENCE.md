@@ -73,6 +73,18 @@ Pilot lessons: Prokaryotic cells and viruses, Genetic diversity and natural sele
 
 A lesson has no panel where these reports gave no clear evidence for its content.
 
+### Paper 2 topics (added 22 December 2026)
+
+62 more lessons in Topics 5 to 8, from the 7402/2 reports. Credit was checked in the mark scheme for each series:
+
+- June 2018: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-74022-WRE-JUN18.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-74022-W-MS-JUN18.PDF).
+- June 2019: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-WRE-JUN19.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-W-MS-JUN19.PDF).
+- November 2020: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74022-WRE-NOV20.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74022-W-MS-NOV20.PDF).
+- November 2021: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74022-WRE-NOV21.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74022-MS-NOV21.PDF).
+- June 2022: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74022-WRE-JUN22.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74022-MS-JUN22.PDF).
+- June 2023: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-WRE-JUN23.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-MS-JUN23.PDF).
+- June 2024: [report](https://examsolutions.s3.eu-west-2.amazonaws.com/exam+papers/biology/June+2024/AQA-74022-WRE-JUN24.PDF), [mark scheme](https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-2/MS/June%202024%20MS.pdf).
+
 [spec]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification
 [assessment]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/scheme-of-assessment
 [resources]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/assessment-resources

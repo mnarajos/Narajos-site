@@ -139,11 +139,13 @@ await checkTopic({
   await p.goto(course + '#lesson-a8-linkp2');
   assert(await p.locator('#qf, #go').count(),'old linking URL opens the maintained questions');
   await p.goto(course + '#topic-a8');
-  const model = p.getByRole('link',{name:'Control of gene expression model',exact:true});
+  const model = p.getByRole('link',{name:'Gene expression and mutation model',exact:true});
   assert.equal(await model.getAttribute('href'),'/teaching/simulations/gene-expression-mutation/');
   await model.click();
-  assert.equal(await p.locator('h1').innerText(), 'Control of gene expression','Topic 8 page link opens the Topic 8 simulation');
-  assert.equal(await p.locator('#tabs').isHidden(), true, 'a page with one section shows no tab bar');
+  assert.equal(await p.locator('h1').innerText(), 'Gene expression and mutation','Topic 8 page link opens the Topic 8 simulation');
+  assert.deepEqual(await p.locator('#tabs .tab').allInnerTexts(), ['Gene mutations','Control of gene expression']);
+  assert.equal(await p.locator('#tabs .on').innerText(), 'Gene mutations', 'which opens on Gene mutations');
+  await p.locator('#tabs').getByRole('button',{name:'Control of gene expression'}).click();
   assert.equal(await p.locator('#sel-view').inputValue(),'1','and on the overview');
   const model8 = '/teaching/simulations/gene-expression-mutation/', model4 = '/teaching/simulations/molecular-biology/', base = new URL(course).origin;
   for (const [id,view,value] of [['transfac','tf','3'],['epigen','epi','2'],['rnai','si','5']]) {
@@ -160,6 +162,7 @@ await checkTopic({
   }
   await p.goto(base + model4 + '?tab=genex');
   await p.waitForURL(u => u.pathname === model8);
+  assert.equal(new URL(p.url()).search, '?tab=genex', 'an old link with no view opens the gene expression tab');
   assert.equal(await p.locator('#sel-view').inputValue(), '1', 'an old link with no view opens the overview');
   await p.goto(base + model8 + '?view=nonsense');
   assert.equal(await p.locator('#sel-view').inputValue(), '1', 'an unknown view opens the overview');
@@ -168,7 +171,7 @@ await checkTopic({
   await p.goto(base + model4);
   assert.equal(await p.locator('#tabs .on').innerText(), 'DNA replication', 'the plain address is unchanged');
   assert.deepEqual(await p.locator('#tabs .tab').allInnerTexts(), ['DNA replication','Meselson–Stahl','Transcription','Splicing','Translation'], 'Molecular biology keeps its five Year 12 sections');
-  assert.equal(await p.locator('.moved-note a').getAttribute('href'), model8, 'and points to the Topic 8 simulation');
+  assert.equal(await p.locator('.moved-note a').getAttribute('href'), model8 + '?tab=genex', 'and points to gene expression in the Topic 8 simulation');
   const uncertain = p.locator('#qf legend').filter({hasText:/carrot root/});
   await findQuestion(p,course + '#lesson-a8-stemcells',uncertain);
   await p.locator('#idk').press('Enter');
