@@ -86,7 +86,7 @@ GCSE.route("flashcards");
 assert(last.includes("Flashcard review")&&last.includes("paperflash-b1")&&last.includes("More ways to practise"),"GCSE review home uses the shared layout");
 assert(/<details class="kr-more">[\s\S]*Type it[\s\S]*Flip it[\s\S]*<\/details>/.test(last)&&last.includes('data-krmode="type" aria-pressed="true"'),"GCSE: modes sit under the disclosure and Type it is the default");
 assert(!last.includes("Type my answers")&&!last.includes("Review for today"),"GCSE: the old checkbox and heading are gone");
-const gNext=()=>{el("kr-result").hidden=true;el("kr-checkrow").hidden=false;el("kr-input").readOnly=false;el("kr-retype").value="";el("kr-retype-skip").hidden=true;};
+const gNext=()=>{el("kr-result").hidden=true;el("kr-checkrow").hidden=false;el("kr-input").readOnly=false;el("kr-retype").value="";};
 const gAnswer=()=>/class="kr-answer">([^<]*)</.exec(last)[1].replaceAll("&amp;","&").replaceAll("&lt;","<");
 const gFlipStep=()=>{el("kr-reveal").click();el("kr-good").click();};
 const gStep=()=>{if(last.includes('id="kr-reveal"'))return gFlipStep();el("kr-input").value=gAnswer();el("kr-form").onsubmit({preventDefault(){}});el("kr-next").click();gNext();};
@@ -102,7 +102,7 @@ assert.equal(el("kr-claim").hidden,false,"GCSE: a miss offers my answer was righ
 {const held=last,right=gAnswer();
  assert.equal(el("kr-retype-form").hidden,false,"GCSE: a miss asks for the answer to be typed");
  el("kr-next").click();assert.equal(last,held,"GCSE: Next does not move on until the answer is typed");
- assert(el("kr-retype-msg").textContent.includes(right)&&el("kr-retype-skip").hidden===false,"GCSE: an empty try names the answer and offers a way past");
+ assert(el("kr-retype-msg").textContent.includes(right),"GCSE: an empty try names the answer");
  el("kr-retype").value="definitely not an answer";el("kr-retype-form").onsubmit({preventDefault(){}});assert.equal(last,held,"GCSE: a wrong copy does not move on");
  el("kr-retype").value=right.toUpperCase();el("kr-next").click();assert.notEqual(last,held,"GCSE: typing the answer moves on; capitals do not matter");}
 gNext();
@@ -135,15 +135,24 @@ assert(/<details class="kr-more">[\s\S]*Type it[\s\S]*<\/details>/.test(last),"T
 assert(last.includes('data-krmode="type" aria-pressed="true"'),"Type it must be the default");
 // Type it (default): the site marks the answer, there is no self-rating.
 const ACTIVE="narajos-alevel-spaced-active-v1";
-const nextCard=()=>{el("kr-result").hidden=true;el("kr-checkrow").hidden=false;el("kr-input").readOnly=false;el("kr-retype").value="";el("kr-retype-skip").hidden=true;};
+const nextCard=()=>{el("kr-result").hidden=true;el("kr-checkrow").hidden=false;el("kr-input").readOnly=false;el("kr-retype").value="";};
 const shownAnswer=()=>/class="kr-answer">([^<]*)</.exec(last)[1];
 A.route("spaced-new");assert(A.isActive()&&last.includes("Type your answer")&&last.includes("Check")&&!last.includes("Reveal answer")&&!last.includes("I knew it"));
 el("kr-input").value="definitely not it";el("kr-form").onsubmit({preventDefault(){}});
 assert.equal(el("kr-result").hidden,false,"A wrong typed answer must show the expected answer");
 const missed=shownAnswer();
-// "Continue without typing" appears after one failed try and moves on; the card is still a miss.
-{const held=renders;el("kr-next").click();assert.equal(renders,held);el("kr-retype-skip").onclick();assert.equal(renders,held+1,"Continue without typing moves on");}
+// There is no way past the retype, and an accepted alternative counts.
+{const held=renders;el("kr-next").click();assert.equal(renders,held);assert(!last.includes("Continue without typing"),"There is no way past typing the answer");
+ el("kr-retype").value=missed;el("kr-next").click();assert.equal(renders,held+1,"Typing the answer moves on");}
 nextCard();
+// Only answers an ordinary keyboard can type are typed; symbols and equations use Flip it.
+{const kb=box.window.KeystoneFlashRunner.keyboardable;
+ for(const [a,al] of [["phosphorylation",[]],["glycerate 3-phosphate",["GP"]],["GLUT4",[]],["Hydrogen ions (H⁺)",["H+ ions","H+"]],["−1",["-1","negative 1"]],["50 Hz",[]],["78%",[]],["kg/m³",["kilograms per cubic metre"]]])assert(kb(a,al),a+" should be typed");
+ for(const [a,al] of [["Glucose → lactic acid",[]],["Ek = ½mv²",["0.5 × mass × speed²"]],["ΔE = mcΔθ",[]],["Density = ⟦mass|volume⟧",["ρ = m/V"]],["Power = ⟦energy transferred|time⟧",["P = E/t"]],["6.02 × 10²³ mol⁻¹",["6.02 x 10^23 per mol"]]])assert(!kb(a,al),a+" should use Flip it");
+ // Every typed card in every deck must be answerable from a keyboard: the retype step has no way past.
+ let typed=0;const plain=/^[A-Za-z0-9 \-'’,.()\/+%:;&]+$/;
+ for(const row of Object.values(decks).flat().concat(Object.values(new Function(read("alevel/flashcard-data.js")+";return CARDS;")()).flat()))if(kb(row[1],row[2])){typed++;assert([row[1]].concat(row[2]||[]).some(x=>plain.test(String(x).trim())),row[1]);}
+ assert(typed>200);}
 el("kr-input").value="";el("kr-form").onsubmit({preventDefault(){}});assert.equal(el("kr-result").hidden,true,"An empty answer must not be checked");
 el("kr-input").value=shownAnswer();el("kr-form").onsubmit({preventDefault(){}});assert.equal(el("kr-result").hidden,false);assert.equal(el("kr-retype-form").hidden,true,"A right answer is not typed again");el("kr-next").click();nextCard();
 assert.match(last,/data-learning-feedback="complete"[^>]*>.*Review complete/);
