@@ -1,5 +1,8 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
+import { agarCubes } from "./gcse-learn-figures.js";
+
+// An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
   "p5-speed": {after: 2, id: "carousel-horses-at-night", title: "Same speed, different velocities",
     note: "Horses on opposite sides of a turning carousel move in opposite directions. Even at the same speed, their velocities are different."},
@@ -19,8 +22,13 @@ export const gcseLearnPhotos = {
     note: "Each rod is one bacterial cell. The scale bar at the bottom is 2 micrometres, so these cells are very small."},
   "b1-stem": {after: 1, id: "neurons-from-embryonic-stem-cells", title: "Nerve cells grown from stem cells",
     note: "These nerve cells were grown from embryonic stem cells. The green threads are parts of the nerve cells and the blue dots are nuclei. The colours come from fluorescent stains."},
-  "b1-sav": {after: 2, id: "villi-human-small-intestine", title: "Villi in the human small intestine",
-    note: "Each finger-shaped projection is a villus. Together, the villi give the small intestine a large surface area for absorbing food. The colours come from stains."},
+  "b1-sav": [
+    {after: 0, build: agarCubes},
+    {after: 1, id: "amoeba-proteus-pseudopodia", title: "A single-celled organism: an amoeba",
+    note: "An amoeba is one cell, less than 1 mm long. Oxygen diffuses in across its cell membrane and reaches the whole cell."},
+    {after: 2, id: "villi-human-small-intestine", title: "Villi in the human small intestine",
+    note: "Each finger-shaped projection is a villus. Together, the villi give the small intestine a large surface area for absorbing food. The colours come from stains."}
+  ],
   "b2-levels": {after: 0, id: "plant-stem-tissues-low-power", title: "Tissues in a plant stem",
     note: "A thin slice of a plant stem seen through a light microscope. The stem is an organ. The round groups of thick-walled cells and the larger, paler cells between them belong to different tissues."},
   "p5-weight": {after: 2, id: "astronaut-leaping-on-moon", title: "Jumping on the Moon",
