@@ -38,6 +38,21 @@ PMT entry supports the catalyst and rate aspects. The cited GCSE Separate
 Biology mark scheme is the source recorded below; the PMT entry is A-level
 Biology material and does not independently establish GCSE mark-scheme wording.
 
+## AQA AS and A-level Biology recheck in progress
+
+The following entries need the owner's decision. They remain proposals in PR
+#855. The cited mark schemes are the sources used for the specific assessment;
+other valid scientific contexts may use a broader definition.
+
+| Entry and course | Proposed dictionary wording | Mark-scheme comparison | Status |
+| --- | --- | --- | --- |
+| Population `SCI-0688` — AQA A-level Biology (7402/3, June 2024, Q06.1) | All members of one species living in the same area at the same time. | The scheme also credits organisms that can potentially interbreed. The proposed wording omits that point. | Unsure; owner decision needed. [Mark scheme](https://cdn.sanity.io/files/p28bar15/green/997ee8c2f03cbd77a901d54863e5bad2ebdb944b.pdf) |
+| Genetic diversity `SCI-1148` — AQA A-level Biology (7402/1 specimen, Q06.2) | The number of different alleles present in a population. | The scheme specifies the number of different alleles of each gene. The proposed wording omits “of each gene”. | Unsure; owner decision needed. [Mark scheme](https://cdn.sanity.io/files/p28bar15/green/51b894653e3a5c407b99c38b1078a53527edbac2.pdf) |
+
+These are two issues found during the current recheck, not an exhaustive list.
+The full batch still requires an item-by-item source review and an independent
+review. The earlier mixed-course sample was not an approval of the batch.
+
 ## Applied changes
 
 | Term and ID | Paper, question | Dictionary decision |
