@@ -312,7 +312,7 @@
         ["i", "shapes", "Shapes of bacteria", [
           "Bacteria are grouped partly by shape. Cocci are spherical, bacilli are rod-shaped and spirilla are spiral. The shape is seen with a light microscope after staining and, with the result of the Gram stain, helps to narrow down which bacterium is present."]],
         ["c", "rods", "A stained slide shows rod-shaped bacteria. What are they called?", "Bacilli.",
-          [["Cocci.", "Cocci are spherical."], ["Spirilla.", "Spirilla are spiral."], ["Hyphae.", "Hyphae are the threads of a fungus."]],
+          [["Cocci.", "Cocci are spherical bacteria, not rods."], ["Spirilla.", "Spirilla are spiral bacteria, not rods."], ["Hyphae.", "Hyphae are the threads of a fungus."]],
           "Rod-shaped bacteria are bacilli.", "Which word means rod-shaped?"],
         ["i", "growth", "Agar plates and nutrient broths", [
           "Bacteria can be grown on solid agar in a plate or in a liquid nutrient broth. Agar suits culturing because it is a firm jelly that holds the nutrients and that most bacteria cannot digest. On a plate, each visible colony has grown from one cell or a small group, so colonies can be counted. Only bacteria that can grow on that agar and at that temperature appear, and colonies that merge are hard to count.",
