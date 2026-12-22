@@ -16,7 +16,7 @@ try {
       let html = await response.text();
       const marker = 'if(window.name==="kstest")window.__k=';
       assert(html.includes(marker));
-      html = html.replace(marker, `window.__mixedMemoryAudit=()=>{const c=DATA.a2.byId.humoral;startLesson('a2',c);L.queue=[c.qs.filter(q=>/immune memory/.test(q.q))[0],DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();return L.cur.q;};` + marker);
+      html = html.replace(marker, `window.__hwLog=[];var __hw0=hintWait;hintWait=function(r){var d0=L&&L.cur&&L.cur.hwDeadline;var out=__hw0(r);window.__hwLog.push({at:Date.now(),resume:!!r,before:d0,after:L&&L.cur&&L.cur.hwDeadline,phase:L&&L.phase});return out;};window.__diagL=()=>({now:Date.now(),phase:L&&L.phase,deadline:L&&L.cur&&L.cur.hwDeadline,hwI:L&&L.cur&&L.cur.hwI,log:window.__hwLog.slice(-5)});window.__mixedMemoryAudit=()=>{const c=DATA.a2.byId.humoral;startLesson('a2',c);L.queue=[c.qs.filter(q=>/immune memory/.test(q.q))[0],DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();return L.cur.q;};` + marker);
       await route.fulfill({ response, body: html });
     });
     await page.addInitScript(() => window.name = 'kstest');
@@ -77,24 +77,31 @@ try {
     }
     if (!viaRecap) {
       await page.evaluate(() => window.__mixedMemoryAudit());
+      const st = []; const mark = async label => st.push([label, await page.evaluate(() => window.__diagL())]);
+      await mark('afterAudit');
       await page.locator('input[name="a"][value="1"]').press('Space');
       assert(await page.locator('#hint').isDisabled());
       await page.locator('.q-reteach').press('Enter');
       await page.locator('#immunity-pilot #osm-task-heading').waitFor();
+      await mark('onTeaching');
       await page.clock.fastForward(5000);
+      await mark('afterFF');
       await page.getByRole('link', { name: 'Return to your question', exact: true }).press('Enter');
       await page.locator('#qf').waitFor();
+      await mark('returned');
       assert(await page.locator('input[name="a"][value="1"]').isChecked());
       assert(await page.locator('#hint').isDisabled());
       assert(!await page.locator('#hintbox').isVisible());
       await page.clock.runFor(5151); // Run each availability poll across the original deadline.
       {
         const probe = () => page.evaluate(() => { const h = document.querySelector('#hint'); return { now: Date.now(), disabled: h?.disabled, cls: h?.className, deadline: (typeof L !== 'undefined' && L && L.cur) ? L.cur.hwDeadline : null, phase: (typeof L !== 'undefined' && L) ? L.phase : null, interval: (typeof L !== 'undefined' && L && L.cur) ? L.cur.hwI : null, inDom: !!h && document.body.contains(h) }; });
+        await mark('afterRunFor');
         const first = await probe();
         if (first.disabled) {
           await new Promise(r => setTimeout(r, 400)); const later = await probe();
           await page.clock.runFor(300); const afterRun = await probe();
           console.log('DIAG ' + JSON.stringify({ width, first, later, afterRun }));
+          console.log('DIAGST ' + JSON.stringify(st));
         }
         assert(!first.disabled, 'Teaching return preserves the original silent-wait deadline');
       }
