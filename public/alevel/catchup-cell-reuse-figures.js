@@ -13,9 +13,7 @@
  function render(topic,id,group){if(topic!=='a2')return '';const key=id+'/'+group;const g=window.ALevelGuidedFigures;const shared=window.ALevelCatchupFigures;
   // The absorption group also has a micelle figure; only the first figure explains co-transport here.
   const cotransport=()=> (shared?.render('a3','absorption',0)||'').match(/<figure\b[\s\S]*?<\/figure>/)?.[0]||'';
-  if(key==='traps2/0')return shared?.render('a2','hiv',0)||'';
-  if(key==='traps2/1')return (shared?.render('a2','mitosis',0)||'')+cotransport();
-  if(key==='traps2/2')return (shared?.render('a2','micro',0)||'')+own('abstructure')+own('antibody');
+  if(key==='antibodies/0')return own('abstructure')+own('antibody');
   if(key==='phago/0')return own('antigen');
   if(key==='diffusion/1')return own('gradient');
   if(key==='prok/2')return shared?.render('a2','hiv',0)||'';

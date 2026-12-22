@@ -31,6 +31,33 @@ var review=scheduler.open("ocr-human-biology-f170");
 var sessionKey="narajos-human-biology-session-v1",practiceKey="narajos-human-biology-practice-v1";
 var progress={};try{var raw=JSON.parse(localStorage.getItem(practiceKey)||"null");if(raw&&typeof raw==="object"&&!Array.isArray(raw))progress=raw;}catch(_){}
 var active=null,previousRoute="",previousEntry=0,pending=null;
+function hbHash(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619);}return(x>>>0).toString(36);}
+/* The card screen, Type it / Flip it, hints, "my answer was right too" and the end screen are the shared flashcard runner. */
+/* Typed answers: the shared matcher, with this course's answer rules from /human-biology/flashcard-rules.js. */
+var flashRules=window.KeystoneHumanBiologyFlashRules||{},FM=window.KeystoneFlashMatch?window.KeystoneFlashMatch.create({alts:flashRules.ALTS,strict:flashRules.STRICT,twins:flashRules.TWINS,hintAuto:flashRules.FHINT_AUTO,board:"OCR",otherTermRejects:false,
+ terms:function(){var t=[];Object.keys(byCard).forEach(function(id){var c=byCard[id];[c.a].concat(c.aliases||[]).forEach(function(w){t.push(w);});});return t;}}):null;
+var runner=window.KeystoneFlashRunner?window.KeystoneFlashRunner.create({
+ engineId:"ocr-human-biology-f170",storageKey:sessionKey,modeKey:"narajos-human-biology-review-mode-v1",
+ render:render,esc:esc,fmt:esc,
+ lookup:function(id){var c=byCard[id];return c?{id:c.id,deck:"hbio",front:c.q,back:c.a,aliases:c.aliases||[],note:c.explain||""}:null;},
+ /* Long answers cannot be typed word for word, so those cards use Flip it even in Type it mode. */
+ typeable:function(base){return String(base.back).trim().split(/\s+/).length<=5;},
+ requireAttempt:function(base){return String(base.id).startsWith("f171-");},
+ get leaveHref(){return "#"+(active?flashcardReturn(active.scope)[0]:"flashcards");},
+ leaveLabel:"✕ Leave flashcards",
+ context:function(base){var c=byCard[base.id];return c?c.sectionId+" · "+(c.sectionTitle||(bySection[c.sectionId]||{}).title||""):"";},
+ fmatch:FM?FM.match:null,fnote:FM?FM.note:null,freject:FM?FM.reject:null,fhintAuto:FM?FM.hintAuto:null,
+ reportsUrl:function(){return "/api/answer-reports";},
+ reportRef:function(base){return {deck:"hbio",id:"hbio:"+hbHash(String(base.id))};},
+ quips:["Well done, future clinician! 🩺","Another set secured! 🌟","Recall power activated! ⚡","That is learning sticking! 🧠"],
+ finishLinks:function(ctx){
+  var back="#"+(active?flashcardReturn(active.scope)[0]:"flashcards");
+  var fresh=cards.filter(function(c){return !review.get(c.id);}).length;
+  return {back:back,more:ctx.good&&fresh>0?{href:"#cards/new",label:"Learn "+Math.min(12,fresh)+" new cards"}:null};
+ },
+ onFinish:function(){active=null;}
+}):null;
+function secureIds(){return cards.concat(f171Cards).filter(function(c){return review.secure(c.id);}).map(function(c){return c.id;});}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(x){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x];});}
 function slugArea(id){return id==="all"?"all":(id||"").replace(/^area-/,"");}
 function shuffle(input){var a=input.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),v=a[i];a[i]=a[j];a[j]=v;}return a;}
@@ -40,20 +67,14 @@ function restoreSession(){try{var old=JSON.parse(localStorage.getItem(sessionKey
  if(old.type==="cards"&&!old.queue.every(function(id){return !!byCard[id];}))return null;
  if(old.type==="practice"&&!old.queue.every(function(id){return !!bySection[id];}))return null;
  return old;}catch(_){return null;}}
-function render(html){main.innerHTML=html;window.scrollTo(0,0);main.focus({preventScroll:true});updateNav();}
-function updateNav(){
- document.querySelectorAll(".nav a").forEach(a=>{
-  if(a.getAttribute("href")==="#"+previousRoute)a.setAttribute("aria-current",previousRoute==="home"?"page":"location");
-  else a.removeAttribute("aria-current");
- });
-}
+function render(html){main.innerHTML=html;window.scrollTo(0,0);main.focus({preventScroll:true});}
 function link(h,label,cls){return '<a class="button '+(cls||"secondary")+'" href="#'+esc(h)+'">'+esc(label)+'</a>';}
 function metric(n,label){return '<div class="metric"><strong>'+esc(n)+'</strong><span>'+esc(label)+'</span></div>';}
 function stats(){var ids=cards.map(function(c){return c.id;}),r=review.stats(ids);var done=Object.keys(progress).filter(function(id){return progress[id]&&progress[id].good>0;}).length;
  return {cards:cards.length,areas:areas.length,sections:sections.length,done:done,due:r.due,weak:r.weak,seen:r.seen,newCards:r.new};}
 function topicLabel(s){return '<span class="tag">'+esc(s.id)+' · '+esc(s.areaTitle)+'</span>';}
 function crumb(dest,label){return '<p class="crumb"><a href="#'+esc(dest)+'">← '+esc(label)+'</a></p>';}
-function sourceNote(){return '<p class="source-note">Independent study content mapped to <a href="'+esc(D.specUrl)+'" target="_blank" rel="noopener">Cambridge OCR Human Biology specification, version 8 (October 2026)</a>. This app is not affiliated with or endorsed by Cambridge OCR.</p>';}
+function sourceNote(){return '<p class="source-note">Mapped to the <a href="'+esc(D.specUrl)+'" target="_blank" rel="noopener">Cambridge OCR Human Biology specification, version 8 (October 2026)</a>.</p>';}
 function scopeName(scope){
  if(scope==="all")return "All F170 topics";
  if(areaById[scope])return "Topic Area "+areaById[scope].number+": "+areaById[scope].title;
@@ -105,10 +126,10 @@ function unitLinks(units){
 function showHome(section){
  const units=window.KeystoneHumanCatchup?.unitList||[
   {id:"f170",title:"Fundamentals of human biology"},{id:"f171",title:"Health and disease"}];
- var h='<div class="k-wrap hb-overview">'+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<section class="k-home-hero"><span class="k-eyebrow">Cambridge OCR AAQ</span><h1>Human Biology</h1></section>';
+ var h='<div class="k-wrap hb-overview">'+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<section class="k-home-hero"><span class="k-eyebrow">Cambridge OCR AAQ</span><h1>Human Biology</h1></section><exam-countdown data-course="human" hidden></exam-countdown>';
  h+=continueLearning()+unitLinks(units);
  h+='<section class="hb-skills-home" aria-labelledby="hb-skills-heading"><h2 id="hb-skills-heading">Skills practice</h2><p class="hb-section-note">Maths, data and exam-answer skills for F170 and F171: calculations, comparing results, command words and precise wording.</p><ul class="hb-link-list"><li><a href="#skills/f170"><span class="hb-unit-code">F170</span><strong>Fundamentals skills</strong>'+kIcon("chevron")+'</a></li><li><a href="#skills/f171"><span class="hb-unit-code">F171</span><strong>Health and disease skills</strong>'+kIcon("chevron")+'</a></li></ul></section>';
- h+='<p class="k-privacy-small">Your progress stays in this browser. <button class="k-local-reset" id="clear-human-bio" type="button">Clear progress on this device</button></p></div>';
+ h+='<p class="k-privacy-small">Your progress stays in this browser.</p></div>';
  render(h);
  mountStudyFinder();
  const focus=section==="find"?main.querySelector("[data-topic-finder] input"):section==="units"?document.getElementById("hb-units"):null;
@@ -150,11 +171,12 @@ function showLearn(id){
 }
 function cardsFor(scope){
  if(scope==="f171")return f171Cards.slice();
- if(scope==="f171-due")return f171Cards.filter(c=>review.due(c.id));
+ if(scope==="f171-due")return f171Cards.filter(c=>review.due(c.id)&&!review.secure(c.id));
  const topic=f171CardTopic(scope);
  if(topic)return f171Cards.filter(c=>c.sectionId.startsWith(topic+"."));
  if(scope.startsWith("f171-"))return f171Cards.filter(c=>c.sectionId===scope.slice(5));
- if(scope==="due")return cards.filter(function(c){return review.due(c.id);});
+ if(scope==="due")return cards.filter(function(c){return review.due(c.id)&&!review.secure(c.id);});
+ if(scope==="secure")return cards.filter(function(c){return review.secure(c.id)&&review.due(c.id);});
  if(scope==="weak")return cards.filter(function(c){return review.weak(c.id);});
  if(scope==="new")return cards.filter(function(c){return !review.get(c.id);});
  if(scope==="all")return cards.slice();
@@ -172,13 +194,26 @@ function chooserOptions(mode){
  return '<div class="grid">'+areas.map(function(a){var n=mode==="cards"?cardsFor(a.id).length:a.sections.length;return '<div class="paper area-card"><span class="number">TOPIC AREA '+a.number+'</span><h3>'+esc(a.title)+'</h3><p>'+n+' '+(mode==="cards"?"cards":"practice prompts")+'</p><div class="area-actions">'+link((mode==="cards"?"cards/":"practice/")+a.id,mode==="cards"?"Start flashcards":"Start practice","primary")+'</div></div>';}).join("")+'</div>';
 }
 function showFlashMenu(){
- var st=stats();
+ var due=cards.filter(function(c){return review.due(c.id)&&!review.secure(c.id);}).length;
+ var secure=cards.filter(function(c){return review.secure(c.id);});
+ var secDue=secure.filter(function(c){return review.due(c.id);}).length;
+ var st=stats(),old=restoreSession(),acts=[];
+ if(old&&old.type==="cards")acts.push({id:"resume",href:"#resume",label:"Resume your review ("+old.queue.length+" left)"});
+ if(due)acts.push({id:"due",href:"#cards/due",label:"Start today’s review ("+due+" due)"});
+ if(st.newCards)acts.push({id:"new",href:"#cards/new",label:"Learn new cards"});
+ if(secDue)acts.push({id:"secure",href:"#cards/secure",label:"Check secure cards ("+secDue+" ready)"});
+ if(st.weak)acts.push({id:"weak",href:"#cards/weak",label:"My weak cards"});
+ var lead=acts[0],visible=acts.filter(function(a,k){return k>0&&a.id==="secure";}),more=acts.filter(function(a,k){return k>0&&a.id!=="secure";});
  var h=crumb("home","Overview")+'<div class="k-compact-hero"><div class="eyebrow">F170 · Active recall</div><h1>Flashcards</h1></div>';
- h+='<div class="k-mini-stats"><span><strong>'+st.due+'</strong> due today</span><span><strong>'+st.weak+'</strong> previously missed</span><span><strong>'+st.newCards+'</strong> new</span></div>';
- h+='<div class="k-action-grid"><a class="k-action teal" href="#cards/due"><span class="k-mini-symbol">↻</span><span><strong>Review due cards</strong><small>Spaced practice</small></span><span>›</span></a><a class="k-action orange" href="#cards/weak"><span class="k-mini-symbol">'+kIcon("alert")+'</span><span><strong>Weak cards</strong><small>Revisit errors</small></span><span>›</span></a><a class="k-action blue" href="#cards/new"><span class="k-mini-symbol">'+kIcon("layers")+'</span><span><strong>Learn new cards</strong><small>Try unfamiliar terms</small></span><span>›</span></a><a class="k-action purple" href="#cards/all"><span class="k-mini-symbol">▤</span><span><strong>Mixed revision</strong><small>Across F170</small></span><span>›</span></a></div>';
- h+='<p>'+(f171Cards.length?link("flashcards/f171","Open F171 flashcards")+" ":"")+link("keyterms/f170","Key-term rounds: Timed, Reverse and Quick 2 minutes","primary")+'</p>';
- h+='<h2 class="k-subhead">By topic</h2>'+chooserOptions("cards")+'<p class="k-small-note">Type first, reveal, then self-assess equivalent scientific wording. Your review progress remains in this browser.</p>';
+ h+='<section class="kr-entry kr-lively"><h2>Flashcard review</h2><p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+secure.length+'</strong> secure</span></p>'+
+  (lead?'<div class="kr-actions"><a href="'+lead.href+'" class="btn primary">'+esc(lead.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+esc(a.label)+'</a>';}).join("")+'</div>':'<p>You are all caught up. Come back tomorrow.</p>')+
+  '<details class="kr-more"><summary>More ways to practise</summary>'+(runner?runner.modeButtons():"")+
+  '<div class="kr-actions">'+more.map(function(a){return '<a href="'+a.href+'" class="btn">'+esc(a.label)+'</a>';}).join("")+'<a href="#cards/all" class="btn">Mixed revision across F170</a>'+(f171Cards.length?'<a href="#flashcards/f171" class="btn">F171 flashcards</a>':'')+'<a href="#keyterms/f170" class="btn">Key-term rounds: Timed and Quick 2 minutes</a></div>'+
+  '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review. Your progress stays in this browser.</p></details></section>';
+ h+='<h2 class="k-subhead">By topic</h2>'+chooserOptions("cards");
  render('<div class="k-wrap">'+h+'</div>');
+ var box=main.querySelector(".kr-mode");
+ if(box)box.onclick=function(ev){var b=ev.target.closest?ev.target.closest("[data-krmode]"):null;if(!b)return;runner.setMode(b.getAttribute("data-krmode"));showFlashMenu();var d=main.querySelector(".kr-more");if(d)d.open=true;};
 }
 function showF171FlashMenu(){
  const groups=f171TopicTitles.map((title,index)=>{
@@ -199,6 +234,7 @@ function createSession(type,scope){
  var n=(areaById[scope]||scope==="all")?10:12;
  selected=shuffle(selected).slice(0,n);
  active={type:type,scope:scope,queue:selected,initial:selected.length,completed:0,phase:"question",draft:"",first:{},correctFirst:0,started:Date.now()};
+ if(type==="cards"&&runner)Object.assign(active,{route:"hb-"+scope,original:selected.slice(),complete:0,over:false,phase:"front",mode:runner.getMode(),secureAtStart:secureIds()});
  saveSession();drawSession();
 }
 function showCard(){
@@ -259,7 +295,16 @@ function rate(success){
  if(success){active.completed++;}else{active.queue.push(id);}
  active.phase="question";active.draft="";delete active.retrievalAttempt;saveSession();drawSession();
 }
-function drawSession(){if(!active)return showHome();if(!active.queue.length)return finish();if(active.type==="cards")showCard();else showPractice();}
+function drawSession(){
+ if(!active)return showHome();
+ if(active.type==="cards"&&runner){
+  /* A set saved before the shared review screens existed is converted so it can be resumed. */
+  if(!Array.isArray(active.original)){active.original=active.queue.slice();active.complete=active.completed||0;active.over=false;active.phase="front";active.mode="flip";active.first=active.first||{};}
+  return runner.adopt(active);
+ }
+ if(!active.queue.length)return finish();
+ if(active.type==="cards")showCard();else showPractice();
+}
 function finish(){
  var old=active;if(!old)return showHome();active=null;saveSession();
  const cards=old.type==="cards";
@@ -323,15 +368,6 @@ function showLeave(callback,stay,reteachTo){
  keep.onclick=function(){modal.hidden=true;pending=null;if(stay)stay();if(returnFocus&&returnFocus.isConnected)returnFocus.focus();};
  go.onclick=function(){var cb=pending;pending=null;modal.hidden=true;active=null;if(window.KeystoneHumanChallenge){if(reteachTo)window.KeystoneHumanChallenge.prepareReteach(reteachTo);window.KeystoneHumanChallenge.pause();}if(cb)cb();};
 }
-document.addEventListener("click",function(e){
- var btn=e.target.closest("#clear-human-bio");if(!btn)return;
- if(!window.confirm("Clear all Human Biology revision progress and unfinished sets saved in this browser? This cannot be undone."))return;
- var keys=["narajos-human-challenge-v2-session","narajos-human-challenge-v2-progress","narajos-human-challenge-v2-rotation","narajos-human-biology-session-v1","narajos-human-biology-practice-v1","narajos-keystone-review-v1-ocr-human-biology-f170"];
- if(window.KeystoneHumanTeaching)keys.push(window.KeystoneHumanTeaching.storageKey);
- if(window.KeystoneHumanChallenge)keys.push(...window.KeystoneHumanChallenge.localSessionKeys());
- keys.forEach(function(k){try{localStorage.removeItem(k);}catch(_){}});
- location.reload();
-});
 document.addEventListener("keydown",function(e){
  var modal=document.getElementById("leave-dialog");
  if(!modal||modal.hidden)return;

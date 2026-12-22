@@ -14,7 +14,7 @@ export async function checkHumanSequencePilot(browser, base) {
     assert.equal(await page.getByText(/Question \d+ of \d+/).count(), 0, "no question counters");
     assert.equal(await page.getByRole("button", { name: "Review the key ideas" }).count(), 0);
     assert.equal(await page.locator("summary", { hasText: "Review the key ideas" }).count(), 0, "the recap disclosure is gone");
-    const headings = await page.locator(".hb-sequence h2").allInnerTexts();
+    const headings = await page.locator(".hb-sequence h2:not(.hb-contents h2)").allInnerTexts(); // the contents list heading is not a lesson section
     // The prior-understanding check comes first; Take home messages follow the final practice (learning-and-ui-standards.md, Opening and End).
     assert.deepEqual(headings.slice(0, 3), ["Check your prior understanding", "Red blood cells", "Recognise a white blood cell"]);
     assert(headings.indexOf("Take home messages") > headings.indexOf("Try it yourself"), "take home messages come after the final practice");
@@ -231,8 +231,10 @@ export async function checkHumanSequenceWalkthrough(browser, base) {
       assert.deepEqual(ids, plan.map(step => step.id), `${key}: the cards are the lesson's questions`);
       assert.equal(new Set(ids).size, ids.length, `${key}: question ids are unique`);
       const writtenSteps = plan.filter(step => step.written);
-      const expectedWritten = ["f171/2.2", "f175/2.1"].includes(key) ? 2 : 1;
-      assert.equal(writtenSteps.length, expectedWritten, `${key}: expected written applications`);
+      const minimumWritten = ["f171/1.2.1.movement", "f171/2.2", "f175/2.1"].includes(key) ? 2 : 1;
+      const disuseApplication = key === "f170/1.1.1.muscle" ? 1 : 0;
+      if (disuseApplication) assert(writtenSteps.some(step => step.id === "grip-after-disuse"), "Keep the independent grip explanation");
+      assert(writtenSteps.length >= minimumWritten + disuseApplication, `${key}: retain the existing written applications`);
       if (key === "f175/2.1") assert(writtenSteps.some(step => step.id === "booking-support-reason"), "Keep the booking follow-up explanation");
       if (key === "f171/2.2") assert(writtenSteps.some(step => step.id === "crohn-care-episode"), "Keep the independent care-episode application");
       assert(plan.at(-1).written, `${key}: the written question is last`);

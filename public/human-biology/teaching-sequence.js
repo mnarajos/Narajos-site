@@ -92,15 +92,27 @@
   // (`id: "q5"`), so inserting teaching earlier in the lesson never shifts answers.
   function itemId(item, at) { return item.id || "q" + at; }
 
+  const LONG_PAGE_PANELS = 14;
+
   function render(lesson, context) {
     let lastInput = "";
     const inputIds = {};
     lesson.flow.forEach((item, at) => { if (item.type === "input") inputIds[item.key || at] = "hb-seq-input-" + (item.key || at); });
+    // Long pages (14 or more panels of reading and questions) get a contents list, a clear rule between topics and a quiet link back to the contents.
+    const inputs = lesson.flow.filter(item => item.type === "input" && item.heading);
+    const long = inputs.length >= 4 && lesson.flow.length >= LONG_PAGE_PANELS;
+    let seenInput = false;
+    const contents = long
+      ? '<nav class="hb-contents" id="hb-contents" tabindex="-1" aria-label="Contents of this lesson"><h2>In this lesson</h2><ol>' +
+        lesson.flow.map((item, at) => item.type === "input" && item.heading ? '<li><a href="#' + inputIds[item.key || at] + '" data-hb-contents-link>' + esc(item.heading) + '</a></li>' : "").join("") + '</ol></nav>'
+      : "";
     const body = lesson.flow.map((item, at) => {
       const base = itemId(item, at);
       if (item.type === "input") {
         lastInput = inputIds[item.key || at];
-        return inputHTML(lesson, item, lastInput, context);
+        const divider = long && seenInput ? '<p class="hb-back-to-contents"><a href="#hb-contents" data-hb-back-to-contents>Back to contents</a></p><hr class="hb-seq-rule">' : "";
+        seenInput = true;
+        return divider + inputHTML(lesson, item, lastInput, context);
       }
       const back = item.reteachInput ? inputIds[item.reteachInput] : lastInput;
       if (item.type === "ask") {
@@ -113,7 +125,7 @@
     }).join("");
     // Lessons that set takeHomeAtEnd show the Take home messages after the final practice, so they do not answer the opening check early.
     const takeHome = window.KeystoneTakeHome(lesson, esc);
-    return '<div class="hb-teaching hb-sequence"><p class="lead hb-objective">' + esc(lesson.goal) + '</p>' + (lesson.takeHomeAtEnd ? "" : takeHome) + body +
+    return '<div class="hb-teaching hb-sequence"><p class="lead hb-objective">' + esc(lesson.goal) + '</p>' + contents + (lesson.takeHomeAtEnd ? "" : takeHome) + body +
       (lesson.takeHomeAtEnd ? takeHome : "") + (context.method || "") + (context.related || "") + '</div>';
   }
 
@@ -126,6 +138,19 @@
       if (item.type === "set") item.qs.forEach((q, i) => { questionById[q.id || base + "-" + i] = q; });
     });
     const save = () => store(key, record);
+
+    // The site uses hash routes, so contents links scroll in place instead of changing the address.
+    root.querySelectorAll("[data-hb-contents-link], [data-hb-back-to-contents]").forEach(link => {
+      link.addEventListener("click", event => {
+        const target = root.querySelector("#" + link.getAttribute("href").slice(1));
+        if (!target) return;
+        event.preventDefault();
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      });
+    });
 
     root.querySelectorAll("[data-hb-seq-card]").forEach(form => {
       const id = form.dataset.hbSeqCard, q = questionById[id], state = record[id] ||= {};

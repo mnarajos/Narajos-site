@@ -123,6 +123,10 @@ Teach the Single Paragraph Outline explicitly at KS3, GCSE, A-level and Human Bi
 - Label these roles in introductory examples. Introduce because, but and so after the basic structure is clear. Use more sophisticated syntax and qualifications where they sharpen the science.
 - Apply the structure to new extended model answers and feedback. In existing content, prioritise answers whose opening misses the point or whose steps obscure the scientific reasoning. Keep factual quiz feedback and concise exam responses proportionate.
 
+## Invented data
+
+Agreed by Dr Narajos, 20 December 2026. When new illustrative or simulated data is made up for a table, graph or question, give it realistic variation: repeats that differ, means that do not sit exactly on a line or curve, and steps that are not perfectly even. Data that is too neat does not read as genuine biological data, and small irregularities keep students attending to the detail. Keep the variation small enough that the intended trend, answer and mark scheme are still clear, and recheck every calculated value, such as a mean, standard deviation, gradient or read-off, against the varied numbers. Label the data as illustrative or simulated (rule S5). Existing data sets are not reworked for this alone.
+
 ## Visuals
 
 A visual can invite curiosity and discussion, show a scientific idea, or do both. Include the first type when it provides a worthwhile observation, puzzle or conversation. Include the second when pupils need to see a structure, process or comparison. Omit purely decorative images that compete for attention.

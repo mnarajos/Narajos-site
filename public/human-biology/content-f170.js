@@ -112,7 +112,7 @@ window.KeystoneHumanData={
             "A light microscope uses a light source, stage, objective lens, eyepiece and focus controls. It can examine suitable living cells; electron microscopes offer much greater resolution but require extensive specimen preparation.",
             "TEM reveals thin internal sections; SEM provides detailed images of surfaces.",
             "Preparation affects the evidence. Thin sections help transmitted light pass through and reduce overlap. Stains increase contrast. Observations of living motion need a preparation that preserves cell activity.",
-            "Magnification = image size ÷ actual size. Differential centrifugation separates components by sedimentation; a haemocytometer estimates cell concentration from a known chamber volume."
+            "Magnification = ⟦image size|actual size⟧. Differential centrifugation separates components by sedimentation; a haemocytometer estimates cell concentration from a known chamber volume."
           ],
           "cards": [
             {
@@ -136,7 +136,7 @@ window.KeystoneHumanData={
             {
               "id": "1.1.2-03",
               "q": "Formula linking magnification, image size, and actual size",
-              "a": "Magnification = image size ÷ actual size",
+              "a": "Magnification = ⟦image size|actual size⟧",
               "aliases": [
                 "Image size / actual size"
               ],
@@ -189,7 +189,7 @@ window.KeystoneHumanData={
           ],
           "scenario": {
             "prompt": "A cell is 40 mm long in a printed image and 20 µm long in reality. Calculate magnification.",
-            "answer": "40,000 µm ÷ 20 µm = ×2000.",
+            "answer": "⟦40,000 µm|20 µm⟧ = ×2000.",
             "explain": "Convert 40 mm into 40,000 µm before dividing."
           }
         },
@@ -1830,7 +1830,7 @@ window.KeystoneHumanData={
               "q": "A bacterium is 1.4 µm long and a virus is 70 nm across. How many times larger is the bacterium's stated dimension?",
               "a": "20 times.",
               "aliases": [],
-              "explain": "Convert to the same unit: 1.4 µm = 1400 nm. Divide 1400 nm by 70 nm to get 20. The ratio compares the stated dimensions, not volume; using 1.4 ÷ 70 without converting mixes units."
+              "explain": "Convert to the same unit: 1.4 µm = 1400 nm. Divide 1400 nm by 70 nm to get 20. The ratio compares the stated dimensions, not volume; using ⟦1.4|70⟧ without converting mixes units."
             }
           ],
           "scenario": {

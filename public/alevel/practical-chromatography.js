@@ -104,7 +104,7 @@
       </details>
       <details>
         <summary>See a worked Rf example</summary>
-        <p>The solvent front is the furthest point the solvent reached. Measure from the same baseline to the front and to the centre of the pigment spot. If a spot moved 24 mm and the solvent moved 40 mm, Rf = 24 ÷ 40 = 0.60. The distances use the same units, which cancel.</p>
+        <p>The solvent front is the furthest point the solvent reached. Measure from the same baseline to the front and to the centre of the pigment spot. If a spot moved 24 mm and the solvent moved 40 mm, Rf = ⟦24|40⟧ = 0.60. The distances use the same units, which cancel.</p>
       </details>`;
     const evidence = document.createElement("section");
     evidence.className = "rp-card";
@@ -118,7 +118,7 @@
       prompt: "Supported attempt. Find the Rf of the highest clearly separated spot in the basswood lane. Round to two decimal places.",
       answer: 0.74,
       tolerance: 0.02,
-      feedback: "The highest green spot is about 560 image units above the baseline, giving 560 ÷ 760 ≈ 0.74.",
+      feedback: "The highest green spot is about 560 image units above the baseline, giving ⟦560|760⟧ ≈ 0.74.",
       retry: "Find the centre of the uppermost well-defined spot in the left lane, then divide its distance above the baseline by the solvent distance.",
       hint: "Look for the green spot at the top of the group of three. The measuring line should pass through the middle of the spot. Both readings come from the same image scale.",
       independent: false
