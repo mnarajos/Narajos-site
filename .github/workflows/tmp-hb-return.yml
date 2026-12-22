@@ -1,0 +1,33 @@
+# TEMPORARY diagnosis on a scratch branch. Never merge.
+name: Temporary Human Biology return diagnosis
+on:
+  push:
+    branches: [ci/hb-return-diag]
+permissions:
+  contents: read
+jobs:
+  repeat:
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
+      - name: Repeat the Human Biology return checks
+        shell: bash
+        run: |
+          fails=0; runs=0
+          for rep in 1 2 3 4 5 6 7 8; do
+            for s in glucose tissue organ system area3; do
+              runs=$((runs+1))
+              if node scripts/check-human-f170-$s-links.mjs > out.log 2>&1; then :; else fails=$((fails+1)); echo "EVIDENCE FAIL $s rep $rep"; grep -E "HBDIAG|Error|Timeout|at .*scripts/" out.log | cut -c1-6000 | head -6; fi
+            done
+          done
+          echo "EVIDENCE shard ${{ matrix.shard }} failures=$fails of $runs"
+          exit $fails
