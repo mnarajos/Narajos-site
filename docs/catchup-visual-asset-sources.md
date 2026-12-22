@@ -268,7 +268,7 @@ Non-commercial licences are allowed by the owner's decision of 22 December 2026 
 | `catchup-photos/mycorrhizal-root-tips.webp` (600 x 446) | [Mycorrhizal root tips (amanita).jpg](https://commons.wikimedia.org/wiki/File:Mycorrhizal_root_tips_(amanita).jpg), from Nilsson et al. (2005), BMC Bioinformatics 6: 178 | Ellen Larsson | CC BY 2.5 (read from the Commons API) | WebP | A-level phosphorus cycle and mycorrhizae, notes |
 | `catchup-photos/algal-bloom-lake-surface.webp` (960 x 720) | [Algal Bloom](https://www.flickr.com/photos/48722974@N07/5120831456/), Flickr account "eutrophication&hypoxia"; described there as Lake Binder, Iowa | Dr Jennifer L. Graham, U.S. Geological Survey | CC BY 2.0 (read from the Flickr page) | Resized, WebP | A-level fertilisers, leaching and eutrophication, notes |
 
-Reused files already recorded for Human Biology: `hb-lung-mitochondrion-tem.webp` and `hb-blood-cells-sem.webp` (A-level microscopes, step "TEM and SEM") and `hb-gel-electrophoresis.webp` (A-level genetic fingerprinting notes).
+Reused files already recorded for Human Biology: `hb-lung-mitochondrion-tem.webp` and `hb-blood-cells-sem.webp` (A-level microscopes, step "TEM and SEM") and `hb-gel-electrophoresis.webp` (A-level genetic fingerprinting notes). `hb-coeliac-biopsy.webp` (Coeliac_path.jpg, Samir, English Wikipedia, CC BY-SA 3.0; already used in Human Biology coursework) is also shown in Human Biology F174 biomarkers, step "Comparing samples".
 
 ## Dr Narajos' own photograph bank
 
