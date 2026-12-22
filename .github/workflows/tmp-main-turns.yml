@@ -1,0 +1,16 @@
+# Temporary trial, not for main: do pushes to one branch take turns, with a waiting run replaced by a newer one?
+name: Trial main turns
+on:
+  push:
+    branches: [ci/second-attempt-trial]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref) || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  hold:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: echo "group member ${{ github.sha }}"; sleep 45
