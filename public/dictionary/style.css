@@ -61,3 +61,23 @@
   border-color: #203b5d;
   color: #fff;
 }
+
+/* One "Flashcard" control per word card; a term used by several courses opens its course choices. */
+.dictionary details.flashcard-chooser { margin: 4px 0; }
+.dictionary details.flashcard-chooser > summary {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; cursor: pointer;
+  border: 1px solid #9aabbb; border-radius: 8px; background: #f0f4f8; color: #15253a; font-weight: 600; list-style: none;
+}
+.dictionary details.flashcard-chooser > summary::-webkit-details-marker { display: none; }
+.dictionary details.flashcard-chooser > summary.is-saved { background: #203b5d; border-color: #203b5d; color: #fff; }
+.dictionary details.flashcard-chooser[open] > summary { margin-bottom: 6px; }
+.dictionary details.flashcard-chooser > button.flashcard-toggle { display: flex; width: 100%; margin: 4px 0; }
+/* My flashcards: the shared review panel and screens. */
+.dictionary .kr-entry, .dictionary .kr-review-card { margin: 1rem 0; }
+.dictionary .kr-entry [hidden], .dictionary .kr-review-card [hidden], .dictionary .kr-actions [hidden] { display: none !important; }
+.dictionary .controls[hidden] { display: none; }
+.dictionary a.btn { text-decoration: none; }
+.dictionary.is-reviewing > h1, .dictionary.is-reviewing > h1 + p, .dictionary.is-reviewing > .views { display: none; }
+.dictionary .btn { justify-content: center; min-height: 48px; border: 1px solid #9aabbb; background: #fff; color: #203b5d; font-size: 1rem; }
+.dictionary .btn.primary { background: #203b5d; border-color: #203b5d; color: #fff; }
+.dictionary .btn.primary:hover { background: #162c47; color: #fff; }
