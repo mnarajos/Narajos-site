@@ -209,3 +209,18 @@ New original figures: `blood-vessels-compared.svg`, `liver-sinusoid-canaliculus.
 ### Human Biology exam-unit lessons: figures added 22 December 2026
 
 New original figures: `blood-circuit-and-lymph-return.svg` (diagram bank) and `lh-pattern-female-and-male.webp` (a sketch graph, not measured data). Existing site diagrams reused: reflex pathway, conjugate vaccine, myelin change and inflamed joint.
+
+### Human Biology lesson pictures added 22 December 2026 (second set)
+
+Five photographs from Wikimedia Commons, in `public/assets/micrographs/`. Licences and creators were read from each Commons file page on 22 December 2026. The visible credit line is built by `KeystoneGapCommonsPhoto` in `public/human-biology/gap-lesson-kit.js`.
+
+| Local file | Commons file page | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `hb-agar-plate-colonies.webp` | [Colonies of Escherichia coli on agar plate.jpg](https://commons.wikimedia.org/wiki/File:Colonies_of_Escherichia_coli_on_agar_plate.jpg) | Gaurav | CC BY 4.0, credit shown | Cropped, resized, WebP | F170 growing microorganisms |
+| `hb-mechanical-heart-valves.webp` | [Mechanical heart valves.jpg](https://commons.wikimedia.org/wiki/File:Mechanical_heart_valves.jpg) | Z22 | CC BY-SA 4.0, credit shown | Resized, WebP | F170 artificial organs |
+| `hb-sickle-cell-blood-film.webp` | [Red Blood Cells in Sickle Cell Disease.jpg](https://commons.wikimedia.org/wiki/File:Red_Blood_Cells_in_Sickle_Cell_Disease.jpg) | Gregory Kato | CC BY-SA 4.0, credit shown | Resized, WebP | F173 haematology |
+| `hb-blood-group-card.webp` | [Bedside card.jpg](https://commons.wikimedia.org/wiki/File:Bedside_card.jpg) | Apers0n, English Wikipedia | CC BY 2.0, credit shown | Cropped to the anti-A and anti-B circles, WebP | F173 haematology |
+| `hb-elisa-plate-blue-wells.webp` | [ELISA TMB.jpg](https://commons.wikimedia.org/wiki/File:ELISA_TMB.jpg) | Ajpolino | CC0 1.0 | Resized, WebP | F173 immunoassays |
+
+New original figures in `public/assets/diagram-bank/`: `nervous-system-divisions.svg`, `gc-ms-separate-then-identify.svg`, `body-cell-and-blood-water-potential.svg`. Diagrams were chosen only where the content is a structure, a sequence or a comparison; four F171 lessons were left without a picture because a photograph would only decorate them. Not retrieved (Commons rate limit): a streak plate and a set of cloudy and clear broth tubes.
+
