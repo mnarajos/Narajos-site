@@ -16799,6 +16799,20 @@
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
       "aliases": [],
       "links": []
+    },
+    {
+      "id": "SCI-1156",
+      "term": "vector",
+      "sense": "genetic engineering",
+      "definition": "In genetic engineering, a plasmid or virus that carries a gene into another cell.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "AQA GCSE Trilogy Higher Tier: bacterial plasmids and viruses are common vectors. This is not a disease vector or a vector quantity.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
     }
   ]
 }
