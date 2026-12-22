@@ -23,11 +23,17 @@ jobs:
         shell: bash
         run: |
           fails=0; runs=0
-          for rep in 1 2 3 4 5 6 7 8; do
-            for s in glucose tissue organ system area3; do
+          for rep in 1 2 3 4 5 6; do
+            pids=""
+            for copy in a b; do for s in glucose tissue organ system area3; do
+              ( node scripts/check-human-f170-$s-links.mjs > out-$s-$copy.log 2>&1; echo $? > code-$s-$copy.txt ) &
+              pids="$pids $!"
+            done; done
+            wait $pids
+            for copy in a b; do for s in glucose tissue organ system area3; do
               runs=$((runs+1))
-              if node scripts/check-human-f170-$s-links.mjs > out.log 2>&1; then :; else fails=$((fails+1)); echo "EVIDENCE FAIL $s rep $rep"; grep -E "HBDIAG|Error|Timeout|at .*scripts/" out.log | cut -c1-6000 | head -6; fi
-            done
+              if [ "$(cat code-$s-$copy.txt)" != "0" ]; then fails=$((fails+1)); echo "EVIDENCE FAIL $s rep $rep copy $copy"; grep -E "HBDIAG|Error|Timeout|at .*scripts/" out-$s-$copy.log | cut -c1-6000 | head -6; fi
+            done; done
           done
-          echo "EVIDENCE shard ${{ matrix.shard }} failures=$fails of $runs"
+          echo "EVIDENCE shard ${{ matrix.shard }} failures=$fails of $runs (ten at a time)"
           exit $fails
