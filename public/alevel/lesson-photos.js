@@ -93,6 +93,18 @@
    alt: "A gel lit with ultraviolet light, with six vertical lanes of glowing pink DNA bands. The left lane has many evenly spaced bands. The other lanes have fewer bands at different positions.",
    caption: "A real gel under ultraviolet light. Each lane holds the DNA fragments from one sample. The left lane holds fragments of known lengths for comparison."
   },
+  "mycorrhiza-root-tips": {
+   dir: "catchup-photos", file: "mycorrhizal-root-tips", width: 600, height: 446,
+   credit: "<a href=\"https://commons.wikimedia.org/wiki/File:Mycorrhizal_root_tips_(amanita).jpg\">Mycorrhizal root tips (amanita)</a> · Ellen Larsson · <a href=\"https://creativecommons.org/licenses/by/2.5/\">CC BY 2.5</a> · WebP",
+   alt: "A close-up of short, swollen root tips covered in a pale, felt-like layer of fungus. A few very fine threads spread out from the roots.",
+   caption: "Root tips covered by a mycorrhizal fungus. The very fine threads are fungal hyphae, which increase the surface area for absorbing water and ions such as phosphate."
+  },
+  "algal-bloom": {
+   dir: "catchup-photos", file: "algal-bloom-lake-surface", width: 960, height: 720,
+   credit: "<a href=\"https://www.flickr.com/photos/48722974@N07/5120831456/\">Algal Bloom</a> · Dr Jennifer L. Graham, U.S. Geological Survey · <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a> · resized, WebP",
+   alt: "The surface of a lake covered with patches of bright green scum.",
+   caption: "An algal bloom on the surface of a lake. The layer of algae blocks light from the plants below."
+  },
   "potometer-ruler": {
    dir: "own-photos", file: "potometer-set-up-with-ruler", width: 960, height: 1280, own: true,
    alt: "A leafy cutting held to a wooden board with rubber bands. A bent glass tube with a water-filled reservoir runs from the cutting, with a clip on the tube and a metal ruler beside it for measuring the movement of an air bubble.",
@@ -138,6 +150,8 @@
   "a3/xylem/1": ["potometer-ruler"],
   "a5/dcpip/1": ["dcpip-solutions"],
   "a8/fingerprint/1": ["gel-uv"],
+  "a5/phosphorus/1": ["mycorrhiza-root-tips"],
+  "a5/fertil/1": ["algal-bloom"],
   "a5/respiro/1": ["respirometer-set-up"],
   "a6/tropisms/1": ["clinostat-side", "clinostat-tap"]
  };
