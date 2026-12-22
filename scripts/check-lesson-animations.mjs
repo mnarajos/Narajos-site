@@ -121,7 +121,6 @@ try {
       await picture.focus();
       await page.keyboard.press("Enter");
       await page.waitForFunction(el => !el.querySelector("video").paused, await first.elementHandle(), {timeout: 5000});
-      await page.evaluate(() => __ev.push("--space--@" + Math.round(performance.now())));
       await page.keyboard.press("Space");
       {
         const st = await state(first);
