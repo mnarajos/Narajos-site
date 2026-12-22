@@ -77,8 +77,8 @@
         intro: '<p>A eukaryotic gene is 1800 base pairs long. Its exons have a total length of 450 base pairs; the rest of the gene is introns.</p>',
         prompt: 'How many amino acids does this gene code for? Ignore any triplet that does not code for an amino acid.', kind: 'number', answer: 150, tolerance: 0,
         hints: ['Only the exons code for amino acids.'],
-        correct: 'Only exons code for amino acids: 450 ÷ 3 = 150.', retry: 'Introns do not code for amino acids. Use only the exons.',
-        model: '150 (450 ÷ 3).', next: 'code-evaluate'
+        correct: 'Only exons code for amino acids: ⟦450|3⟧ = 150.', retry: 'Introns do not code for amino acids. Use only the exons.',
+        model: '150 (⟦450|3⟧).', next: 'code-evaluate'
       },
       'code-evaluate': {
         route: 'challenge', title: 'Evaluate the claim',
@@ -146,8 +146,8 @@
         route: 'challenge', title: 'Calculate the effect',
         intro: amanitinTable,
         prompt: 'Calculate the percentage decrease in labelled RNA with α-amanitin.', unitLabel: '%', kind: 'number', answer: 88, tolerance: 0,
-        hints: ['(100 − 12) ÷ 100 × 100.'],
-        correct: '(100 − 12) ÷ 100 × 100 = 88%.', retry: 'Find the decrease, divide by the original value and multiply by 100.',
+        hints: ['⟦100 − 12|100⟧ × 100.'],
+        correct: '⟦100 − 12|100⟧ × 100% = 88%.', retry: 'Find the decrease, divide by the original value and multiply by 100.',
         model: '88%.', next: 'tr-evaluate'
       },
       'tr-evaluate': {
@@ -277,9 +277,9 @@
         route: 'challenge', title: 'Testing a chemical',
         intro: `<p>Researchers spread equal numbers of bacteria on plates with and without chemical X, then counted colonies with a particular mutation.</p>${mutagenTable}`,
         prompt: 'How many times more mutant colonies grew with chemical X?', kind: 'number', answer: 9, tolerance: 0,
-        hints: ['180 ÷ 20.'],
-        correct: '180 ÷ 20 = 9 times more.', retry: 'Divide the number with chemical X by the number without it.',
-        model: '9 times (180 ÷ 20).', next: 'mu-evaluate'
+        hints: ['⟦180|20⟧.'],
+        correct: '⟦180|20⟧ = 9 times more.', retry: 'Divide the number with chemical X by the number without it.',
+        model: '9 times (⟦180|20⟧).', next: 'mu-evaluate'
       },
       'mu-evaluate': {
         route: 'challenge', title: 'Evaluate the claim',

@@ -173,9 +173,9 @@
       route: 'challenge', title: 'Calculate a rate',
       intro: `<p>The enzyme was added to equal masses of inulin and agavin, at the same pH and temperature. A tube without the enzyme was set up for each carbohydrate. The table shows the fructose present after 10 minutes. These are simulated results.</p>${fructanTable}`,
       prompt: 'Subtract the no-enzyme result, then calculate the mean rate of fructose release from agavin.', unitLabel: 'µmol min⁻¹', kind: 'number', answer: 3, tolerance: 0.05,
-      hints: ['Agavin: (31 − 1) ÷ 10.'],
-      correct: '(31 − 1) ÷ 10 = 3.0 µmol min⁻¹. For inulin, (13 − 1) ÷ 10 = 1.2 µmol min⁻¹.', retry: 'Take away the no-enzyme value first, then divide by the time in minutes.',
-      model: '3.0 µmol min⁻¹: (31 − 1) ÷ 10. For inulin, (13 − 1) ÷ 10 = 1.2 µmol min⁻¹.', next: 'poly-challenge-evaluate'
+      hints: ['Agavin: ⟦31 − 1|10⟧.'],
+      correct: '⟦31 − 1|10⟧ = 3.0 µmol min⁻¹. For inulin, ⟦13 − 1|10⟧ = 1.2 µmol min⁻¹.', retry: 'Take away the no-enzyme value first, then divide by the time in minutes.',
+      model: '3.0 µmol min⁻¹: ⟦31 − 1|10⟧. For inulin, ⟦13 − 1|10⟧ = 1.2 µmol min⁻¹.', next: 'poly-challenge-evaluate'
     },
     'poly-challenge-evaluate': {
       route: 'challenge', title: 'Evaluate the conclusion',

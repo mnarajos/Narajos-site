@@ -9,7 +9,13 @@ const cases = [
   ["translation", "/alevel/#catchup-a4-translation", "gG7uCskUOrA", 108, 140],
   ["food-energy", "/ks3/lesson/?topic=health-and-lifestyle&guided=1", "VEQaH4LruUo", 51, 65],
   ["bile-route", "/gcse/?tier=foundation#subtopic-b2-digestion?route=learn", "wbh3SjzydnQ", 152, 160],
-  ["clotting-proteins", "/human-biology/#catchup/f170/2.1.3.cirrhosis", "wbh3SjzydnQ", 126, 133]
+  ["clotting-proteins", "/human-biology/#catchup/f170/2.1.3.cirrhosis", "wbh3SjzydnQ", 126, 133],
+  // No times: the whole video plays.
+  ["diffusion-agar", "/science-catch-up/lesson/?topic=b1-diffusion&generic=1", "VZ1Y_ecT34M", null, null],
+  ["limiting-balloons", "/science-catch-up/lesson/?topic=c3-limiting&generic=1", "nQ-uy2l5zCw", null, null],
+  ["glow-sticks-temperature", "/science-catch-up/lesson/?topic=c6-collision&generic=1", "cpWRf9xNJM8", null, null],
+  ["cracking-paraffin", "/science-catch-up/lesson/?topic=c7-cracking&generic=1", "ZYyKUePdC2Y", 193, 254],
+  ["cracking-bromine-test", "/science-catch-up/lesson/?topic=c7-cracking&generic=1", "ZYyKUePdC2Y", 369, 396]
 ];
 try {
   for (const width of [1280, 375, 320]) {
@@ -37,8 +43,8 @@ try {
       const src = new URL(await frame.getAttribute("src"));
       assert.equal(src.origin, "https://www.youtube-nocookie.com");
       assert.equal(src.pathname, "/embed/" + video);
-      assert.equal(src.searchParams.get("start"), String(start));
-      assert.equal(src.searchParams.get("end"), String(end));
+      assert.equal(src.searchParams.get("start"), start === null ? null : String(start));
+      assert.equal(src.searchParams.get("end"), end === null ? null : String(end));
       assert.equal(src.searchParams.get("playsinline"), "1");
       assert.notEqual(src.searchParams.get("autoplay"), "1");
       assert(await frame.evaluate(node => node.allowFullscreen && node.title.length > 0));
@@ -49,9 +55,10 @@ try {
       assert(box.width > 0 && box.width <= width);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       const fallback = media.getByRole("link");
-      assert.equal(await fallback.getAttribute("href"), "https://www.youtube.com/watch?v=" + video + "&t=" + start + "s");
+      assert.equal(await fallback.getAttribute("href"), "https://www.youtube.com/watch?v=" + video + (start === null ? "" : "&t=" + start + "s"));
+      if (end === null) assert.doesNotMatch(await fallback.locator("..").innerText(), /Stop at/);
       const endTime = Math.floor(end / 60) + ":" + String(end % 60).padStart(2, "0");
-      assert.match(await fallback.locator("..").innerText(), new RegExp("Stop at " + endTime + "; YouTube continues beyond the clip\\."));
+      if (end !== null) assert.match(await fallback.locator("..").innerText(), new RegExp("Stop at " + endTime + "; YouTube continues beyond the clip\\."));
       if (id !== "translation") {
         await summary.press("Enter");
         await frame.waitFor({state: "detached"});

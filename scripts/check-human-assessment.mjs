@@ -117,24 +117,26 @@ export async function checkHumanAssessment(browser, base) {
     assert(await stretchComplete.isVisible());
     assert.equal(await stretchComplete.getAttribute("data-feedback-animate"), null);
 
+    await page.addInitScript(() => localStorage.setItem("narajos-human-biology-review-mode-v1", "flip"));
     await page.goto(root + "?flash#cards/f171-2.1");
-    await page.getByRole("heading", { name: "Recall the biology" }).waitFor();
+    await page.getByRole("heading", { name: "Flashcard review" }).waitFor();
     const first = (await read(flash)).queue[0];
     await page.evaluate(([key, id]) => localStorage.setItem(key, JSON.stringify({
       v: 1, cards: { [id]: { seen: 8, good: 7, stage: 4, due: 9999999999999 } }
     })), [scheduler, first]);
     await page.reload();
-    const gotIt = page.getByRole("button", { name: "Got it", exact: true });
+    const gotIt = page.getByRole("button", { name: "I knew it", exact: true });
     await page.getByRole("button", { name: "Reveal answer", exact: true }).press("Enter");
     assert(await gotIt.isHidden(), "A blank reveal must not count as recall");
-    assert.equal(await page.locator("#comparison [data-learning-feedback]").count(), 0);
+    assert.equal(await page.locator("#kr-comparison [data-learning-feedback]").count(), 0);
     await page.reload();
     assert(await gotIt.isHidden(), "A refreshed blank reveal must not count as recall");
     assert.equal((await read(scheduler)).cards[first].good, 7);
-    await page.getByRole("button", { name: "Not yet · show again", exact: true }).press("Enter");
+    await page.getByRole("button", { name: "Not yet", exact: true }).press("Enter");
     const second = (await read(flash)).queue[0];
-    await page.getByRole("button", { name: "I recalled it without typing", exact: true }).press("Enter");
-    assert.equal(await page.locator("#comparison [data-learning-feedback]").count(), 0);
+    await page.locator("#kr-input").fill("my own attempt");
+    await page.getByRole("button", { name: "Reveal answer", exact: true }).press("Enter");
+    assert.equal(await page.locator("#kr-comparison [data-learning-feedback]").count(), 0);
     await gotIt.press("Enter");
     assert.equal((await read(scheduler)).cards[second].good, 1);
     const third = (await read(flash)).queue[0];
@@ -142,9 +144,9 @@ export async function checkHumanAssessment(browser, base) {
       const [, section, position] = id.split("-");
       return window.KeystoneF171Recall.find(([name]) => section === name)[2][Number(position) - 1][1];
     }, third);
-    await page.locator("#typed").fill(answer);
+    await page.locator("#kr-input").fill(answer);
     await page.getByRole("button", { name: "Reveal answer", exact: true }).press("Enter");
-    const match = page.locator('#comparison [data-learning-feedback="correct"]');
+    const match = page.locator('#kr-comparison [data-learning-feedback="correct"]');
     assert(await match.isVisible());
     assert.equal(await match.getAttribute("data-feedback-animate"), "");
     await page.reload();

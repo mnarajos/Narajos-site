@@ -11,6 +11,7 @@ import { ks3CatchupModel, sittingStill } from "./ks3-catchup-models.js";
 import { separationOrder } from "./separation-order.js";
 import { ks3ExplanationVisuals, ks3StepVisuals } from "./ks3-step-visuals.js";
 import { particleAnimations } from "./ks3-particle-animations.js";
+import { photo } from "./catchup-photos.js";
 
 const illustrations = {
   "fair-tests": ["ramps", "The same toy car on a low ramp and a higher ramp."],
@@ -181,7 +182,9 @@ function explanationVisual(lesson, index) {
       index === 3 ? particleAnimations(["gas"]) : null;
   }
   if (lesson.id === "health-and-lifestyle") {
-    return index === 0 ? ks3ExplanationVisuals["health-and-lifestyle"][0]() : null;
+    return index === 0 ? ks3ExplanationVisuals["health-and-lifestyle"][0]() :
+      index === 1 ? photo("broccoli-and-peppers", "Fruit and vegetables", "Broccoli and peppers. Fruit and vegetables supply vitamins, minerals and fibre.") :
+      index === 3 ? photo("yogurt-pot-nutrition-label", "Protein on a food label", "A nutrition label shows how much protein a food supplies. Find the protein in 100 g of this yogurt.") : null;
   }
   const at = {
     "atoms-and-compounds": {1: () => renderVisual({...lesson.visual, reference: true})},
@@ -203,7 +206,11 @@ function explanationVisual(lesson, index) {
       return figures;
     }},
     "chemical-reactions": {1: () => ks3CatchupModel("chemical-reactions")},
-    "light-and-sound": {0: () => ks3CatchupModel("light-and-sound"), 1: () => ks3CatchupModel("light-and-sound", true), 3: () => lessonAnimation("own-marmore-falls-rainbow-valley")},
+    "light-and-sound": {0: () => {
+      const figures = element("div");
+      figures.append(ks3CatchupModel("light-and-sound"), lessonAnimation("own-fireworks-display"));
+      return figures;
+    }, 1: () => ks3CatchupModel("light-and-sound", true), 3: () => lessonAnimation("own-marmore-falls-rainbow-valley"), 4: () => lessonAnimation("own-crowd-shadows-stage-lights"), 5: () => lessonAnimation("own-fish-tank-surface-reflection")},
     space: {0: () => renderVisual(lesson.visual)},
     "journey-speed": {1: () => renderVisual({...lesson.visual, reference: true})},
     "balanced-moments": {1: () => renderVisual(lesson.visual)},
