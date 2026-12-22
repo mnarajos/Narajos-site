@@ -1,0 +1,18 @@
+/* Wording review: a read-only page for checking wording side by side. */
+.wording-review { max-width: 46rem; padding-bottom: 3rem; }
+.wr-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 1rem 0 .5rem; }
+.wr-controls label { font-weight: 700; }
+.wr-controls select, .wr-btn { min-height: 44px; padding: 8px 14px; border: 1.5px solid #203b5d; border-radius: 8px; background: #fff; color: #203b5d; font: inherit; font-weight: 700; }
+.wr-btn { cursor: pointer; }
+.wr-btn.primary { background: #203b5d; color: #fff; }
+.wr-btn:focus-visible, .wr-controls select:focus-visible { outline: 3px solid #c46e32; outline-offset: 2px; }
+.wr-status { margin: .25rem 0 1rem; color: #3d4852; }
+.wr-item { border: 1px solid #cfd6de; border-top: 4px solid #203b5d; border-radius: 10px; background: #fff; padding: 14px 16px; margin: 0 0 14px; }
+.wr-item h2 { margin: 0 0 4px; font-size: 1.25rem; color: #203b5d; }
+.wr-tag { display: inline-block; margin: 0 0 8px; padding: 2px 8px; border-radius: 999px; font-size: .85rem; font-weight: 700; background: #eef1f5; color: #203b5d; }
+.wr-tag.differs { background: #fbe9dc; color: #7a3d12; }
+.wr-row { padding: 8px 0; border-top: 1px solid #e4e8ed; }
+.wr-row h3 { margin: 0; font-size: .95rem; color: #3d4852; }
+.wr-row p { margin: 2px 0 0; }
+.wr-row .wr-ref { font-size: .8rem; color: #5a6672; overflow-wrap: anywhere; }
+.wr-note { color: #3d4852; font-size: .9rem; }
