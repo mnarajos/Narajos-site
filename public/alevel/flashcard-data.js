@@ -152,7 +152,7 @@ var CARDS={
   ["The stage of aerobic respiration in which pyruvate is converted to acetylcoenzyme A","link reaction",[],3],
   ["Making ATP in mitochondria using energy from the electron transfer chain","oxidative phosphorylation",[],4],
   ["Oxygen’s role at the end of the electron transfer chain: the final …","electron acceptor",["final electron acceptor"],3],
-  ["The mass of living material","biomass",[],1],
+  ["The total mass of living biological material in a specified area or group","biomass",[],1],
   ["Gross primary production minus respiratory losses","net primary production",[],3],
   ["The chemical energy store in plant biomass, in a given area or volume","gross primary production",[],4],
   ["The process that converts nitrogen gas into ammonium compounds","nitrogen fixation",[],2],
@@ -416,7 +416,7 @@ var CARDS={
   ["Nitrification or denitrification? Nitrates are converted to nitrogen gas","denitrification"],
   ["Totipotent or pluripotent? Can divide and produce any type of body cell","totipotent"],
   ["Totipotent or pluripotent? Can divide and produce most types of body cell, but not all","pluripotent"],
-  ["Accurate or precise? Close to the true value","accurate"],
+  ["Describes a measured value close to the true or accepted value","accurate"],
   ["Accurate or precise? Repeat readings are close to each other","precise"]
  ]
 };

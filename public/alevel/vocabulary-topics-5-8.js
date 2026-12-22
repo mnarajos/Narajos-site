@@ -180,7 +180,7 @@
 
   add(5, "biomass", [], [biology + "46-2-energy-flow-through-ecosystems"], [
     {id: "biomass", term: "Biomass", topics: [5, 7],
-      meaning: "The mass of living material in an organism, group or area.", here: "Dry mass is often used so that differences in water content do not affect the comparison."},
+      meaning: "The total mass of living biological material in a specified area or group.", here: "Dry mass is often used so that differences in water content do not affect the comparison."},
     {id: "calorimetry", term: "Calorimetry", variants: ["calorimeter"], support: "selective",
       meaning: "Measuring energy transferred as heat.", here: "Burning a sample and measuring the rise in water temperature can estimate its chemical energy store."},
     {id: "photoautotroph", term: "Photoautotroph", variants: ["photoautotrophs", "photoautotrophic"], support: "selective",
@@ -735,7 +735,7 @@
 
   add(8, "epigen", ["a8-transfac"], [genomics, biology + "16-3-eukaryotic-epigenetic-gene-regulation"], [
     {id: "epigenetics", term: "Epigenetics", variants: ["epigenetic", "epigenetic change", "epigenetic changes"], support: "selective",
-      meaning: "Changes in how genes are used without changing the order of the DNA bases.", here: "Some of these changes can be passed on when cells divide."},
+      meaning: "Heritable changes in gene function without changes to the base sequence of DNA.", here: "Heritable changes can be passed on when cells divide; epigenetic mechanisms include DNA methylation and histone modification."},
     {id: "dna-methylation", term: "DNA methylation", variants: ["methylation", "methylated", "promoter methylation", "methyl group", "methyl groups"],
       meaning: "The addition of small chemical groups called methyl groups to DNA.", here: "Increased methylation in a promoter often decreases transcription of the gene."},
     {id: "histone-acetylation", term: "Histone acetylation", variants: ["acetylation", "acetylated", "acetyl group", "acetyl groups"],
