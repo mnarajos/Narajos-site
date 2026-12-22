@@ -739,11 +739,11 @@
       if (checks) art.replaceChildren(...(relevantVisual ? [relevantVisual] : stepGraph ? [stepGraph] : []));
       else art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
       art.hidden = checks ? !(relevantVisual || stepGraph) : false;
-      // A step-by-step lesson can show one photograph with the step it helps to explain.
+      // A step-by-step lesson can show a photograph (or a pair to compare) with the step it helps to explain.
       const stepPhoto = checks && family.stepPhotos?.[index];
       if (stepPhoto && window.ALevelLessonPhotos) {
         const photo = node("div", null, "al-guided-visual");
-        photo.innerHTML = window.ALevelLessonPhotos.figure(stepPhoto);
+        photo.innerHTML = [].concat(stepPhoto).map(name => window.ALevelLessonPhotos.figure(name)).join("");
         art.append(photo);
         art.hidden = false;
       }

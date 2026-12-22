@@ -257,6 +257,17 @@ Cleaned copies of Mr Meade's photographs that are not yet used on any page are k
 
 Supplied by Dr Narajos with Miss Gray's permission, on the same terms as Mr Meade's photographs (reported in chat; no written permission is on file). Credit: "Miss Gray, with permission". The bank, the edits and the two placed copies are listed in [gray-photo-bank.md](gray-photo-bank.md).
 
+## A-level step and note photographs added 22 December 2026 (evening)
+
+Non-commercial licences are allowed by the owner's decision of 22 December 2026 (no adverts, no charge, nothing sold). Credits are shown under each figure by `public/alevel/lesson-photos.js`.
+
+| Local file | Source page | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `micrographs/skeletal-muscle-sarcomeres-tem.webp` (960 x 1046) | [Relaxed skeletal muscle showing sarcomeres & nucleus](https://wellcomecollection.org/works/vxx33fzm) (image B0003817) | University of Edinburgh, Wellcome Collection | CC BY-NC 4.0 (read from the Wellcome catalogue API) | Resized, WebP | A-level skeletal muscle structure, step "Lengths from a micrograph" |
+| `catchup-photos/woodlouse-porcellio-scaber.webp` (960 x 720) | [iNaturalist observation 259880219](https://www.inaturalist.org/observations/259880219), photo 466596338, research grade *Porcellio scaber* | Rupert Lees | CC BY 4.0 (read from the iNaturalist API) | Resized, WebP | A-level taxes and kineses, step "Woodlice and kinesis" |
+
+Reused files already recorded for Human Biology: `hb-lung-mitochondrion-tem.webp` and `hb-blood-cells-sem.webp` (A-level microscopes, step "TEM and SEM") and `hb-gel-electrophoresis.webp` (A-level genetic fingerprinting notes).
+
 ## Dr Narajos' own photograph bank
 
 Cleaned copies of Dr Narajos' own photographs that are not yet used on any page are kept in `public/assets/own-photos/bank/`, listed in [own-photo-bank.md](own-photo-bank.md) with the rules for using them. Each use still carries the credit "Author's own photograph" (linked to `/terms/`) and a licence `author` registry entry.
