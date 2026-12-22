@@ -16681,7 +16681,11 @@
       ],
       "note": "The state symbol (aq) shows that a substance is in aqueous solution.",
       "source": "https://cdn.sanity.io/files/p28bar15/green/3e162af89b21f261094f0eda4d8001ab57b64a0f.pdf",
-      "aliases": [],
+      "aliases": [
+        "aqueous",
+        "(aq)",
+        "aq"
+      ],
       "links": []
     },
     {

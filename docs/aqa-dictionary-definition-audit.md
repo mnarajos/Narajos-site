@@ -138,7 +138,9 @@ have other course flags that this AQA-specific check does not validate.
 In `SCI-1146` the previous definition repeated both “aqueous” and “(aq)”,
 which exposed the answer in a term-recall flashcard. The definition is now
 “Dissolved in water”, the point credited in the cited GCSE Trilogy scheme.
-The state-symbol explanation is retained as the dictionary note. Other matches
+The state-symbol explanation is retained as the dictionary note. The aliases
+“aqueous”, “(aq)” and “aq” make the full term and symbol independently
+searchable and acceptable when practising. Other matches
 in this batch include general words such as “chromosomes” in a clue for
 “homologous chromosomes”; those do not give the complete term away.
 
