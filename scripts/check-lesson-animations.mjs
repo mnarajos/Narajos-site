@@ -119,8 +119,11 @@ try {
         document.addEventListener("visibilitychange", () => __ev.push("visibility:" + document.visibilityState + "@" + t()));
       });
       await picture.focus();
+      const timeBeforeEnter = (await state(first)).time;
       await page.keyboard.press("Enter");
-      await page.waitForFunction(el => !el.querySelector("video").paused, await first.elementHandle(), {timeout: 5000});
+      // Wait until the picture is really moving again. "Not paused" is true the instant
+      // play is asked for, and a Space pressed a few milliseconds later is not acted on.
+      await page.waitForFunction(([el, t]) => { const v = el.querySelector("video"); return !v.paused && v.currentTime > t + 0.05; }, [await first.elementHandle(), timeBeforeEnter], {timeout: 15000});
       await page.keyboard.press("Space");
       {
         const st = await state(first);
