@@ -78,6 +78,10 @@ These 17 were unchanged on the historical branch. Their inclusion in the first 6
 | Statin | SCI-0864 (ks3, gcse) | Aligned shared SCI-0864 to the owner-retained glossary wording. AQA Trilogy Biology 4.2.2.4 says statins reduce blood cholesterol; the previous cardiovascular-risk qualification is retained as a note. KS3 flag and ID are retained pending independent review. |
 | Water cycle | SCI-0969 (gcse) | Aligned GCSE-only SCI-0969 to the owner-retained glossary wording. AQA Trilogy Biology 4.7.2.2 describes water moving through air, land and seas; the note retains living organisms as an additional component. |
 
+## Integration with the earlier A-level draft
+
+A scratch three-way integration of task-2 head 2a48ceef and #1306 head c1286a0c required a semantic merge of the binary workbook and generated files. The two branches changed different workbook cells: the scratch merge had no conflicting cells, produced 1,164 source rows and 1,156 approved entries, and passed source regeneration and flashcard checks. It retained antigen SCI-1155, the task-2 IDs SCI-1156–SCI-1164, the owner’s later biomass wording and both reviewed word-help mappings. This is a rehearsal, not a merge into either PR; repeat against the actual final heads and rerun browser tests.
+
 ## Next GCSE glossary review: batch 11
 
 Initial comparison only; the exact subject and AQA evidence still need review.
