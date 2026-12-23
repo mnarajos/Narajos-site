@@ -1,6 +1,8 @@
-/* Clinical and laboratory photographs in the A-level Learn pages.
- * Each sits after the figures of the same note group. No visible credit line.
- * Key: topic/concept/note group. Files are in /assets/clinical-photos/.
+/* Photographs and micrographs in the A-level Learn pages.
+ * `placements` puts a photograph in the notes, before the drawn figures of the same
+ * note group (key: topic/concept/note group). `stepPhotos` in teaching-data.js puts one
+ * in a step of a step-by-step lesson. Files are in /assets/clinical-photos/ unless `dir`
+ * says otherwise. `max` limits the width (px) of a tall picture in the notes.
  */
 (function () {
  "use strict";
@@ -142,6 +144,40 @@
    alt: "Two views of one handheld colorimeter. On the left, red light shines on the sample and the screen shows R, 97.5 T. On the right, green light shines on the sample and the screen shows G, 74.0 T.",
    caption: "One sample of beetroot pigment, two colours of light. R is red, G is green, and T is the percentage of light that passes through."
   },
+  "barley-and-meadow": {
+   dir: "own-photos", file: "barley-field-and-meadow", width: 900, height: 1055, own: true,
+   alt: "Two photographs. A: a field of barley, with ears of barley in front and the crop stretching away behind. B: a meadow with tall grasses, purple knapweed flowers and other plants growing together.",
+   caption: "A: a barley field, where one species dominates. B: a meadow, where grasses, knapweed and other plants grow together. To find <i>d</i> for each, count the individuals of every species."
+  },
+  "goats-on-grassland": {
+   dir: "own-photos", file: "goats-on-grassland", width: 970, height: 652, own: true,
+   alt: "Two goats stand on short, rocky grassland. Behind them are taller grasses, shrubs and small trees.",
+   caption: "Goats on a grazed site, with shrubs behind. A fair comparison needs a similar site that is not grazed."
+  },
+  "pasqueflowers": {
+   dir: "catchup-photos", file: "pasqueflowers-on-grassland", width: 960, height: 720,
+   credit: "<a href=\"https://www.inaturalist.org/observations/112519299\">Pulsatilla vulgaris</a> · Jonathan Hughes · <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a> · resized, WebP",
+   alt: "Purple, bell-shaped pasqueflowers with hairy stems grow low down on an open, grassy slope. Trees stand in the distance.",
+   caption: "Pasqueflowers, which are rare in Britain. They grow low to the ground and need short, open grassland."
+  },
+  "galapagos-mockingbirds": {
+   dir: "catchup-photos", file: "galapagos-mockingbirds", width: 1092, height: 600,
+   credit: "A: <a href=\"https://www.inaturalist.org/observations/301067891\">Mimus melanotis</a> · Alex Reynolds · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a>. B: <a href=\"https://www.inaturalist.org/observations/72890461\">Mimus macdonaldi</a> · William Hull · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a> · cropped, WebP",
+   alt: "Two mockingbirds side by side, both grey-brown and white with a dark patch around the eye. Bird A has a shorter beak. Bird B has a longer, more curved beak.",
+   caption: "Two species of mockingbird. A lives only on San Cristóbal and B only on Española, two of the Galápagos Islands. The sea between the islands is a geographical barrier. B has a longer beak."
+  },
+  "elephant-seals": {
+   dir: "catchup-photos", file: "elephant-seal-colony", width: 1000, height: 608,
+   credit: "<a href=\"https://www.inaturalist.org/observations/117534137\">Mirounga angustirostris</a> · Max Roberts · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a> · cropped, WebP",
+   alt: "A large number of elephant seals lie packed closely together on a beach. Near the middle, two raise their heads.",
+   caption: "Northern elephant seals. Hunting left only about 20 by 1892, and many alleles were lost by chance. There are now over 200,000 seals, but their genetic diversity is still low."
+  },
+  "ileum-villi-microvilli": {
+   dir: "micrographs", file: "ileum-villi-and-microvilli", width: 960, height: 1544, max: 460,
+   credit: "A: <a href=\"https://wellcomecollection.org/works/rmkkq4qs\">Inner surface of ileum</a> · Giorgio Gabella, Wellcome Collection · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. B: <a href=\"https://wellcomecollection.org/works/khrr6mne\">Gut</a> · Kevin Mackenzie, University of Aberdeen, Wellcome Collection · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> · cropped, labels added, WebP",
+   alt: "Two electron micrographs. A: many long, leaf-shaped villi standing close together. B: the tops of three cells side by side. A dense layer of thin, parallel microvilli covers the top of each cell, and many small, dark mitochondria lie below it. Labels mark one cell, the microvilli and a mitochondrion.",
+   caption: "A (SEM): villi are folds of the ileum wall, covered by many epithelial cells. B (TEM): microvilli are folds of the cell-surface membrane of each epithelial cell. B is from a mouse and is magnified much more than A."
+  },
   "oral-polio": {
    file: "oral-polio-vaccine", width: 640, height: 640,
    alt: "A health worker drops a vaccine from a dropper into the open mouth of a toddler held by his mother.",
@@ -166,6 +202,7 @@
   "a5/fertil/1": ["algal-bloom"],
   "a5/nitrogen/1": ["root-nodules"],
   "a3/fish/0": ["tuna-gills"],
+  "a3/absorption/2": ["ileum-villi-microvilli"],
   "a5/respiro/1": ["respirometer-set-up"],
   "a6/tropisms/1": ["clinostat-side", "clinostat-tap"]
  };
@@ -178,7 +215,8 @@
   figure(name) { return photos[name] ? figure(name) : ""; },
   render(topic, concept, group) {
    const names = placements[topic + "/" + concept + "/" + group];
-   return names ? names.map(name => figure(name).replace("max-width:min(320px,100%)", "max-width:100%")).join("") : "";
+   return names ? names.map(name => figure(name).replace("max-width:min(320px,100%)",
+    photos[name].max ? `max-width:min(${photos[name].max}px,100%)` : "max-width:100%")).join("") : "";
   }
  };
 })();
