@@ -12,12 +12,20 @@ export const gcseLearnPhotos = {
     {after: 3, id: "food-tests-four-positive-results", title: "Four positive food tests",
     note: "Four tubes, left to right: blue-black (iodine test for starch), yellow-brown (Benedict’s test), purple (biuret test for protein) and cloudy white (ethanol emulsion test for lipid)."}
   ],
-  "b6-fossils": {after: 0, id: "ammonite", title: "A fossil ammonite",
+  "b6-fossils": [
+    {after: 0, id: "ammonite", title: "A fossil ammonite",
     note: "A coiled ammonite shell from Yorkshire. The hard shell was buried and preserved in rock, so its ribbed spiral shape can still be seen millions of years later."},
+    {after: 0, id: "dinosaur-footprints-colorado", title: "Dinosaur footprints",
+      note: "Footprints in rock in Colorado, USA. The ground was soft when the dinosaurs walked on it, and later it became rock. No part of a dinosaur is preserved here, only the marks that its feet made."}
+  ],
   "c2-giantcov": {after: 1, id: "diamond-graphite", title: "Graphite and diamond",
     note: "Both are pure carbon. Graphite (left) is dark, shiny and soft. A diamond (right) is clear and very hard. The difference is in how the atoms are bonded."},
-  "b2-blood": {after: 2, id: "blood-film-neutrophil", title: "A white blood cell among red blood cells",
-    note: "A stained blood film. The white blood cell in the middle has a purple nucleus split into lobes. The paler pink red blood cells around it have no nucleus."},
+  "b2-blood": [
+    {after: 1, id: "red-blood-cells-sem-close-up", title: "The shape of red blood cells",
+      note: "Red blood cells seen with a scanning electron microscope. The colour is added by computer. Look for the dip in the middle of each cell. There is one on each side, and this makes the biconcave disc shape."},
+    {after: 2, id: "blood-film-neutrophil", title: "A white blood cell among red blood cells",
+    note: "A stained blood film. The white blood cell in the middle has a purple nucleus split into lobes. The paler pink red blood cells around it have no nucleus."}
+  ],
   "b1-pro": {after: 1, id: "e-coli-sem", title: "A prokaryote: E. coli bacteria",
     note: "Each rod is one bacterial cell. The scale bar at the bottom is 2 micrometres, so these cells are very small."},
   "b1-stem": {after: 1, id: "neurons-from-embryonic-stem-cells", title: "Nerve cells grown from stem cells",
@@ -93,8 +101,12 @@ export const gcseLearnPhotos = {
     note: "Molten metal is poured at an aluminium smelter. The electrolysis itself takes place in separate cells, which are not shown here."},
   "p7-electro": {after: 1, id: "lifting-magnet-railway-rails", title: "Lifting steel with a magnet",
     note: "A magnet on the arm of this machine lifts old steel railway rails. An electromagnet is useful for this job. When the current is switched off, the load drops."},
-  "p5-terminal": {after: 2, id: "skydivers-in-freefall", title: "Skydivers before their parachutes open",
+  "p5-terminal": [
+    {after: 2, id: "skydivers-in-freefall", title: "Skydivers before their parachutes open",
     note: "Weight pulls each skydiver down, and air resistance pushes up. A photo cannot show whether they have reached terminal velocity, because it does not show their speed."},
+    {after: 3, id: "orion-capsule-three-parachutes", title: "A spacecraft under three parachutes",
+      note: "A test of the parachutes for NASA's Orion spacecraft. The three wide parachutes make the air resistance very large, so the capsule reaches a small terminal velocity and lands more slowly."}
+  ],
   "c10-potable": {after: 1, id: "water-treatment-sand-filters", title: "Filter beds at a water treatment plant",
     note: "In these large beds, water passes through sand, which removes solid particles. The water still has to be sterilised to kill microbes."},
   "c2-ionic": [{after: 4, id: "salt-crystals-cubes", title: "Salt crystals",
@@ -150,16 +162,24 @@ export const gcseLearnPhotos = {
     note: "Crude oil in a bottle and a beaker. It looks black where it is deep, and brown where it is a thin layer. It is a mixture of many different compounds, and most of them are hydrocarbons."},
   "c3-conc": {after: 0, id: "potassium-permanganate-concentrations", title: "One solute at different concentrations",
     note: "Solutions of potassium permanganate. The concentration increases from left to right. The volumes are about the same, so the tube on the right has the most solute, and its colour is the deepest."},
-  "c10-metals": {after: 0, id: "open-pit-copper-mine", title: "A copper mine from the air",
+  "c10-metals": [
+    {after: 0, id: "open-pit-copper-mine", title: "A copper mine from the air",
     note: "Part of the Chuquicamata copper mine in Chile. The steps are cut so that rock can be dug out from deeper and deeper. The piles around the pit show how much rock is moved."},
+    {after: 1, id: "alpine-penny-cress-lead-spoil", title: "A plant growing on mine waste",
+      note: "Alpine penny-cress growing on waste from an old lead mine in Derbyshire. It absorbs zinc compounds from the soil, and zinc builds up in its leaves. Phytomining for copper uses plants that absorb copper compounds in the same way."}
+  ],
   "c2-states": {after: 2, id: "melting-ice-at-zero", title: "Ice melting at 0 °C",
     note: "This glass holds solid and liquid water at the same time. The thermometer reads 0 °C, which is the melting point of ice. While the ice melts, energy is used to overcome the forces between the particles."},
   "c4-acidmetal": [{after: 0, id: "magnesium-in-hydrochloric-acid", title: "Magnesium reacting with hydrochloric acid",
     note: "The bubbles are hydrogen gas. They form so quickly that they fill the tube with foam. The other product is a salt, magnesium chloride, which is dissolved in the liquid."},
    {after: 3, id: "iron-and-copper-in-acid", title: "Iron and copper in the same acid",
     note: "A: an iron paper clip in ethanoic acid. Bubbles of hydrogen form on it. B: copper in the same acid. No bubbles form, because copper is less reactive than hydrogen."}],
-  "b7-warming": {after: 1, id: "upsala-glacier-from-space", title: "A glacier that is getting shorter",
+  "b7-warming": [
+    {after: 1, id: "upsala-glacier-from-space", title: "A glacier that is getting shorter",
     note: "The Upsala Glacier in Argentina, seen from the International Space Station in 2013. The glacier is the white mass on the left. It ends at a lake, where blocks of ice break off. NASA reports that the end of the glacier moved back by about 3.6 km between 2002 and 2013."},
+    {after: 1, id: "comma-butterfly-wales", title: "A butterfly that has spread north",
+      note: "A comma butterfly in Wales. Since the 1970s, this species has spread north through Britain and into Scotland. Scientists think that the warmer climate is one of the reasons."}
+  ],
   "p1-ke": {after: 3, id: "meteor-crater-from-space", title: "Meteor Crater, Arizona",
     note: "Seen from the International Space Station in 2026. The crater is about 1.2 km across. A meteorite made it about 50,000 years ago."},
   "p5-accel": {after: 0, id: "rocket-sled-demonstration-1956", title: "A rocket sled demonstration in 1956",
@@ -223,8 +243,12 @@ export const gcseLearnPhotos = {
   "p5-stopping": {after: 3, animation: "own-snowy-road-at-dusk"},
   "c10-waste": {after: 1, id: "activated-sludge-tank", title: "Aerobic treatment of effluent",
     note: "Air is mixed into a tank of effluent so that microbes can break down the organic matter. The churned, foamy surface shows the mixing."},
-  "p1-resources": {after: 1, id: "offshore-wind-farm", title: "An offshore wind farm",
+  "p1-resources": [
+    {after: 1, id: "offshore-wind-farm", title: "An offshore wind farm",
     note: "Turbines at sea off the coast of North Wales. They generate electricity without burning fuel, but only while the wind blows."},
+    {after: 2, id: "solar-panels-florida", title: "Solar panels in Florida",
+      note: "Solar panels generate electricity only when light falls on them. They generate none at night and less on a cloudy day, so they are not a reliable energy resource."}
+  ],
   "b1-chrom": {after: 1, id: "mitosis-three-stages", title: "Human cells during mitosis",
     note: "Three human cells caught at different stages of mitosis. The chromosomes are stained blue and the spindle fibres red. From left to right, the chromosomes line up, are pulled apart, and end up in two separate groups."},
   "b7-land": [
@@ -285,12 +309,22 @@ export const gcseLearnPhotos = {
     {after: 0, animation: "own-zip-wire-ride"},
     {after: 1, animation: "own-rope-lift-and-swing-by-net"}
   ],
-  "p6-uses": {after: 4, animation: "own-uv-torch-fluorescence-in-tub"},
+  "p6-uses": [
+    {after: 1, id: "goldstone-dish-antenna", title: "A dish that sends and receives microwaves",
+      note: "This NASA dish in California uses microwaves to communicate with spacecraft. Satellite dishes on houses also receive microwaves, but they are much smaller."},
+    {after: 2, id: "thermal-image-of-hand", title: "A hand seen by an infrared camera",
+      note: "The camera detects infrared radiation and shows it as colours. The warm skin emits more infrared, so it looks yellow, orange and red. The sleeve emits less, so it looks green and blue."},
+    {after: 4, animation: "own-uv-torch-fluorescence-in-tub"},
+    {after: 5, id: "rontgen-hand-x-ray-1895", title: "One of the first X-ray pictures",
+      note: "Wilhelm Röntgen made this X-ray of a hand in 1895. The bones and the ring absorb X-rays, but most of the X-rays pass through the soft tissue. On this old print the bones look dark. On a hospital X-ray they look white."}
+  ],
   "p5-resultant": [
     {after: 1, animation: "own-slinky-drop"},
     {after: 1, animation: "own-drone-hovering-and-descending"}
   ],
   "b7-communities": [
+    {after: 1, id: "coots-fighting", title: "Competition between two coots",
+      note: "Two coots fighting on the water in London. They are the same species, so they need the same food, mates and territory."},
     {after: 2, id: "hooked-fruits-dog-fur", title: "Seeds carried by an animal",
     note: "Wood avens fruits (A) have hooked tips (B) that catch in fur (C). The animal carries the seeds away from the parent plant, so the seedlings do not compete with it for light, water and mineral ions."},
     {after: 2, animation: "own-bumblebee-on-blossom"}
