@@ -2,11 +2,13 @@
 // finish, come back the next day from the reminder bar, leave and resume. Then the rules for marking fairly:
 // which cards are typed, undoing a wrong tap in Flip it, and what a miss does to a secure card.
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 import { servePublic } from "./browser-test-site.mjs";
 
 const { server, base } = await servePublic();
-const browser = await chromium.launch({ args: ["--no-sandbox"] });
+// "node <this file> webkit" runs it in Safari's engine, "firefox" in Firefox's.
+const engine = process.argv[2] || "chromium", type = { chromium, firefox, webkit }[engine]; assert(type, "Choose chromium, firefox or webkit");
+const browser = await type.launch(engine === "chromium" ? { args: ["--no-sandbox"] } : {});
 const DAY = 86400000;
 const courses = [
   { name: "A-level", root: "/alevel/", topic: "a2", engine: "aqa-alevel-biology-7402", active: "narajos-alevel-spaced-active-v1", resume: "#spaced-resume" },

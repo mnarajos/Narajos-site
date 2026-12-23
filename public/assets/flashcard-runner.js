@@ -96,10 +96,11 @@ function create(E){
    (main?'<div class="kr-actions"><a href="'+main.href+'" class="btn primary">'+E.esc(main.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':idle?'<p>'+idle+'</p>':'')+(t?t.markup(E.esc,{start:fresh?"#spaced-new":""}):'')+
    '<details class="kr-more"><summary>More ways to practise</summary>'+modeButtons()+
    (more.length?'<div class="kr-actions">'+more.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'')+
-   '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review.</p></details></section>';
+   '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review.</p>'+backup()+'</details></section>';
  }
+ function backup(redraw){var B=root.KeystoneFlashBackup;if(B&&redraw)B.bind(redraw);return B?B.markup():"";}
  function bindPanel(redraw){
-  if(topics())topics().bind(document,redraw);
+  backup(redraw);if(topics())topics().bind(document,redraw);
   var box=document.querySelector(".kr-mode");
   if(box)box.onclick=function(ev){var b=ev.target.closest?ev.target.closest("[data-krmode]"):null;if(!b)return;setMode(b.getAttribute("data-krmode"));redraw();var d=document.querySelector(".kr-more");if(d)d.open=true;};
  }
@@ -291,7 +292,7 @@ function create(E){
  function route(hash){if(hash==="spaced")return menu();if(/^spaced-(?:due|new|weak|secure|resume)$/.test(hash))return start(hash);menu();}
  function isActive(){return !!(active&&!active.over);}
  function adopt(session){active=session;if(E.guardOn)E.guardOn();return show();}
- return {route:route,isActive:isActive,adopt:adopt,panel:panel,bindPanel:bindPanel,topics:topics,dueCount:function(){return dueCards().length;},getMode:getMode,setMode:setMode,modeButtons:modeButtons,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
+ return {route:route,isActive:isActive,adopt:adopt,panel:panel,bindPanel:bindPanel,backup:backup,topics:topics,dueCount:function(){return dueCards().length;},getMode:getMode,setMode:setMode,modeButtons:modeButtons,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
 }
 function distinct(list,answer){var seen={};return list.filter(function(c){var k=String(answer(c)).toLowerCase();if(seen[k])return false;seen[k]=true;return true;});}
 root.KeystoneAlevelReview=root.KeystoneFlashRunner={create:create,hintPattern:hintPattern,keyboardable:keyboardable,distinct:distinct};
