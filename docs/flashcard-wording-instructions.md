@@ -28,7 +28,7 @@ Each course has its own wording file. These are data only: one entry per line, n
 | A card's own alternatives | the list after the answer in the card's row | Extra accepted answers for that one card. |
 | `ALTS.ok` | `[[answer, [accepted alternatives]], ...]` | Wordings accepted for every card whose answer is that term, for example `["antibody", ["antibodies", "immunoglobulin", "immunoglobulins"]]`. |
 | `ALTS.avoid` | `[[answer, [wordings]], ...]` | Accepted this time, with a note telling the student to use the full term when a question asks for the name. |
-| `ALTS.reject` | `[[answer, [wordings]], ...]` | Definite rejects: wordings the exam board does not credit. The claim button is hidden. |
+| `ALTS.reject` | `[[answer, [wordings]], ...]` or `[[answer, [wordings], source], ...]` | Definite rejects. The claim button is hidden. Add the source, for example `"Paper 2 June 2023 Q04.4"`, only when a mark scheme or examiners' report refuses that wording: the student is then told that the exam board does not credit it. Leave the source out for a plain wrong answer, such as "vein" for "artery". |
 | `STRICT` | `["glucose", ...]` | Words that must be spelt exactly. A near spelling is a definite reject. |
 | `TWINS` | `[["maltose", "maltase"], ...]` | Near-twin terms. Typing the twin is a definite reject, while an unambiguous slip ("moltose") is still accepted. |
 | `FHINT_AUTO` | `["clonal selection", ...]` | Answers whose card shows starting letters automatically ("c_____ s________") because several wordings are possible and one is wanted. |
@@ -45,7 +45,7 @@ Never reorder or delete cards in a deck: saved progress refers to a card by its 
 Work through the cards in topic order. For each one, decide:
 
 1. **Accepted wordings.** Which other wordings would an examiner credit? Include singular and plural, British and American spellings, standard abbreviations, and genuine synonyms. Examples: clonal selection and clonal division; antibody, antibodies, immunoglobulin, immunoglobulins; oestrogen and estrogen. Put a synonym that applies wherever the term appears in `ALTS.ok`; put one that only makes sense for a single card in that card's own alias list.
-2. **Definite rejects.** For each card, name at least one wrong wording that must never be creditable, such as a neighbouring term the student might confuse it with or a vague phrase the mark scheme does not credit. Put it in `ALTS.reject`. A student must not be able to press "my answer was right too" for these.
+2. **Definite rejects.** For each card, name at least one wrong wording that must never be creditable, such as a neighbouring term the student might confuse it with or a vague phrase the mark scheme does not credit. Put it in `ALTS.reject`, with a source only if the exam board refuses that wording. A student must not be able to press "my answer was right too" for these.
 3. **Spelling tier.** Follow the exam board rule: most words can be spelt phonetically provided the word could not be mistaken for another technical term. Words that must be exact go in `STRICT` (glucose, glycogen, mitosis, meiosis and similar). Pairs that differ by one or two letters go in `TWINS`.
 4. **Automatic starting-letter hint.** If the clue could have several correct answers and only one is wanted, add the answer to `FHINT_AUTO` so the student sees "c_____ d_______". If every sensible wording is already accepted, do not add it.
 5. **Clues that give the answer away.** If the clue contains the answer or offers it as a choice (for example "Ultrafiltration or selective reabsorption?"), reword the clue so a student must recall rather than copy.
@@ -56,7 +56,8 @@ Use AQA's own papers, mark schemes and examiners' reports for the terms and phra
 
 ## Pull requests
 
-- Keep each pull request to one topic's cards so the sample for review is small.
+- Cover a whole subject or unit in one pull request, because each one runs about 20 browser jobs. Say in the description how many cards changed in each topic.
+- Merge your own pull request, or leave it for Claude to read first, by the rules in [Working without waiting](flashcard-programme.md#working-without-waiting).
 - Do not touch `public/assets/flashcard-match.js`, `public/assets/flashcard-runner.js` or `public/assets/spaced-review.js`.
 - `node scripts/check-flashcard-match.mjs` and `node scripts/check-flashcards.mjs` must pass. The first fails if a rule makes a card reject its own answer.
 - In the pull request body give, under "Verification", the cards you typed answers into, with what was accepted, what showed a spelling note and what was a definite reject.
