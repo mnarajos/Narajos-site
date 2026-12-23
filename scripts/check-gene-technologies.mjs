@@ -340,6 +340,15 @@ try {
   assert.deepEqual(gsmall, [], 'every gel button and tab is at least 44 px tall');
   await page.close();
 
+  // Sequences that are to be compared sit one above the other, lined up base for base (Marco's review, 22 December 2026).
+  const linedUp = async (pg, sel, what) => {
+    const rows = await pg.locator(sel + ' .pq-row').evaluateAll(rs => rs.map(r => { const c = [...r.children].map(x => x.getBoundingClientRect()); return { text: [...r.children].map(x => x.textContent || ' ').join(''), xs: c.map(b => b.left), top: c[0].top, bottom: c[0].bottom }; }));
+    for (let i = 1; i < rows.length; i++) {
+      assert.ok(rows[i].xs.every((x, k) => Math.abs(x - rows[0].xs[k]) < 1), `${what}: row ${i + 1} is in the same columns as row 1`);
+      assert.ok(rows[i].top >= rows[i - 1].bottom, `${what}: row ${i + 1} is below row ${i}`);
+    }
+    return rows;
+  };
   // ================= Recombinant DNA =================
   const rec = async (viewport = { width: 1280, height: 900 }) => {
     const pg = await browser.newPage({ viewport });
@@ -367,10 +376,19 @@ try {
   assert.equal(await page.locator('#rc-fragview .pc-b.cut').count(), 4, 'one cut mark on each strand at each site');
   const fv = await page.locator('#rc-fragview .rc-piece').evaluateAll(ps => ps.map(p => [...p.querySelectorAll('.rc-col')].map(c => [...c.children].map(x => x.textContent || '-').join('/')).join(' ')));
   assert.equal(fv[0], '…/… G/C A/T A/T T/A T/A C/G G/C A/T A/T T/A T/A C/G …/…');
-  assert.equal(fv[1], 'A/- A/- T/- T/- C/G G/C -/T -/T -/A -/A');
+  assert.equal(fv[1], '-/- -/- A/- A/- T/- T/- C/G G/C -/T -/T -/A -/A');
+  // after cutting sits directly under before cutting, with every base in the column it came from
+  const moved = await page.locator('#rc-fragview .rc-piece').evaluateAll(([before, after]) => {
+    const list = el => [...el.querySelectorAll('.pc-b:not(.none):not(.dots)')].map(x => { const r = x.getBoundingClientRect(); return { b: x.textContent, x: r.left, row: x === x.parentElement.firstElementChild ? 'top' : 'bottom', y: r.top }; });
+    const was = list(before); return { below: after.getBoundingClientRect().top > before.getBoundingClientRect().bottom, stray: list(after).filter(n => !was.some(o => o.b === n.b && o.row === n.row && Math.abs(o.x - n.x) < 1)).length };
+  });
+  assert.deepEqual(moved, { below: true, stray: 0 }, 'the fragment is drawn under the place it was cut from');
+  assert.match(await page.locator('#rc-fragview').innerText(), /AATT at one end and TTAA at the other/);
   // the plasmid before cutting: both recognition sites, each strand marked where it will be cut
   assert.deepEqual(await strip(page), ['Recognition site 1: …/… G/C A/T A/T T/A T/A C/G …/…', 'Recognition site 2: …/… G/C G/C A/T T/A C/G C/G …/…', 'Fragment: A/- A/- T/- T/- C/G …/…']);
   assert.deepEqual(await page.locator('#rc-view .pc-b.cut').evaluateAll(xs => xs.map(x => x.textContent + (x === x.parentElement.firstElementChild ? ' top' : ' bottom'))), ['G top', 'A bottom', 'G top', 'G bottom']);
+  const [site1, site2] = await page.locator('#rc-view .rc-piece').evaluateAll(ps => ps.slice(0, 2).map(p => p.getBoundingClientRect()));
+  assert.ok(site2.top > site1.bottom && Math.abs(site2.left - site1.left) < 1, 'recognition site 2 is directly under recognition site 1');
   await rclick(page, '[data-method="gm"]'); await rres(page, /gene machine made the fragment from nucleotides.*no introns.*Sticky ends were then added/);
   assert.equal(await page.locator('#rc-fragview').isHidden(), true);
   await rclick(page, '[data-method="rt"]'); await rres(page, /Reverse transcriptase made cDNA from the mRNA.*no introns/);
@@ -378,18 +396,23 @@ try {
   await rclick(page, '[data-reg="promoter"]'); await rres(page, /RNA polymerase binds to the promoter/);
   await rclick(page, '[data-reg="terminator"]'); await rres(page, /Transcription stops at the terminator/);
   // Step 3: the wrong restriction endonuclease gives sticky ends that are not complementary
-  await rclick(page, '[data-cut="B"]'); await rres(page, /GGATCC.*not complementary/);
-  assert.deepEqual(await strip(page), ['One cut end: …/… G/C -/C -/T -/A -/G', 'The other cut end: G/- A/- T/- C/- C/G …/…', 'Fragment: A/- A/- T/- T/- C/G …/…']);
+  await rclick(page, '[data-cut="B"]'); await rres(page, /recognition site 2, GGATCC\. Compare its sticky end with the fragment's/);
+  assert.deepEqual(await strip(page), ['Before cutting: …/… G/C G/C A/T T/A C/G C/G …/…', 'After cutting: …/… G/C -/C -/T -/A -/G G/- A/- T/- C/- C/G …/…']);
+  assert.deepEqual((await linedUp(page, '#rc-view', 'sticky ends, site 2')).map(r => r.text), ['AATT', 'CTAG']);
+  assert.deepEqual(await page.locator('#rc-view .pq-row .diff').allInnerTexts(), ['A', 'T', 'C', 'G'], 'the first and last pairs are marked as not complementary');
+  await until(page, '#rc-view', /marked in white are not complementary, so these sticky ends do not pair/);
   await rclick(page, '#rc-ligase'); await rres(page, /does not join the plasmid.*not complementary/);
   assert.equal(await page.locator('#rc-mix').isDisabled(), true);
   // the same restriction endonuclease: every overhanging base of the plasmid pairs with the fragment's
-  await rclick(page, '[data-cut="A"]'); await rres(page, /recognition site 1, GAATTC\. Its sticky ends are complementary/);
-  await until(page, '#rc-view', /cut at recognition site 1.*different point.*sticky end.*TTAA.*complementary.*fit into the gap/i);
-  assert.deepEqual(await strip(page), ['One cut end: …/… G/C -/T -/T -/A -/A', 'The other cut end: A/- A/- T/- T/- C/G …/…', 'Fragment: A/- A/- T/- T/- C/G …/…']);
-  assert.equal(await page.locator('#rc-view .pc-b.cut').count(), 0, 'no cut marks once it is cut');
-  // the two cut ends sit side by side on one line, with the fragment end below them
-  const [pl, pr, fr] = await page.locator('#rc-view .rc-piece').evaluateAll(ps => ps.map(p => p.getBoundingClientRect()));
-  assert.ok(pr.left > pl.right && Math.abs(pr.top - pl.top) < 2 && fr.top > pl.bottom, 'cut ends on one line, fragment end below');
+  await rclick(page, '[data-cut="A"]'); await rres(page, /recognition site 1, GAATTC\. Compare its sticky end with the fragment's/);
+  await until(page, '#rc-view', /cut at recognition site 1.*not opposite each other.*sticky end.*Every base is complementary to the one below it/i);
+  assert.deepEqual(await strip(page), ['Before cutting: …/… G/C A/T A/T T/A T/A C/G …/…', 'After cutting: …/… G/C -/T -/T -/A -/A A/- A/- T/- T/- C/G …/…']);
+  assert.deepEqual(await page.locator('#rc-view .rc-piece').evaluateAll(ps => ps.map(p => p.querySelectorAll('.cut').length)), [2, 0], 'cut marks before, none after');
+  // before is directly above after; the left cut end is in the columns it came from, and the right cut end has moved away
+  const cutXs = await page.locator('#rc-view .rc-piece').evaluateAll(ps => ps.map(p => ({ top: p.getBoundingClientRect().top, xs: [...p.querySelectorAll('.rc-col')].map(c => c.getBoundingClientRect().left) })));
+  assert.ok(cutXs[1].top > cutXs[0].top && cutXs[1].xs.slice(0, 6).every((x, k) => Math.abs(x - cutXs[0].xs[k]) < 1) && cutXs[1].xs[6] > cutXs[0].xs[7], 'after cutting lines up under before cutting');
+  assert.deepEqual((await linedUp(page, '#rc-view', 'sticky ends, site 1')).map(r => r.text), ['AATT', 'TTAA']);
+  assert.equal(await page.locator('#rc-view .pq-row .diff').count(), 0, 'every base is complementary');
   assert.equal(await page.locator('#rc-view .rc-map').getAttribute('aria-label'), 'promoter, insulin gene, terminator');
   const segs = await page.locator('#rc-view .rc-map .rc-seg').evaluateAll(xs => xs.map(x => [x.textContent, Math.round(x.getBoundingClientRect().left), Math.round(x.getBoundingClientRect().top)]));
   assert.deepEqual(segs.map(x => x[0]), ['promoter', 'insulin gene', 'terminator']);
@@ -507,20 +530,32 @@ try {
   // the two alleles differ at one base; each probe button shows its own base sequence
   assert.deepEqual(await page.locator('#pq-alleles .pq-row').allInnerTexts().then(x => x.map(t => t.replace(/\s/g, ''))), ['CCTGAGGAG', 'CCTGTGGAG']);
   assert.deepEqual(await page.locator('#pq-alleles .pc-b.diff').allInnerTexts(), ['A', 'T']);
+  const two = await linedUp(page, '#pq-alleles', 'the two alleles');
+  assert.ok(two[1].top - two[0].bottom < 6, 'nothing comes between the two alleles');
+  const [chA, chT] = await page.locator('#pq-alleles .pc-b.diff').evaluateAll(xs => xs.map(x => x.getBoundingClientRect().left));
+  assert.ok(Math.abs(chA - chT) < 1, 'the changed base is in one column');
+  assert.deepEqual(await page.locator('#pq-alleles .sq > b').allInnerTexts(), ['Normal allele', 'Sickle cell allele'], 'each sequence is named');
   assert.deepEqual(await page.evaluate(() => PRB.PROBES), { same: 'CCTGTGGAG', S: 'GGACACCTC', N: 'GGACTCCTC', short: 'CAC' });
   assert.deepEqual(await page.locator('#pq-probes button').allInnerTexts(), ['CCTGTGGAG', 'GGACACCTC', 'GGACTCCTC', 'CAC']);
   assert.equal(await page.locator('#pq-add').isDisabled() && await page.locator('#pq-wash').isDisabled(), true);
   // DNA not heated: the probe cannot bind
-  await qclick(page, '[data-probe="S"]'); await qres(page, /Every base of the probe is complementary to the sickle cell allele/);
-  await until(page, '#pq-view', /Double-stranded: the bases are paired/);
+  await qclick(page, '[data-probe="S"]'); await qres(page, /Probe GGACACCTC chosen\. Compare it with each allele, base by base/);
+  assert.doesNotMatch(await page.locator('#pq-result').innerText(), /complementary/, 'choosing a probe does not give the answer away');
+  assert.deepEqual((await linedUp(page, '#pq-alleles', 'the alleles and the probe')).map(r => r.text), ['CCTGAGGAG', 'CCTGTGGAG', 'GGACACCTC']);
+  await until(page, '#pq-view', /double-stranded: the bases are paired with each other/);
+  const paired = await linedUp(page, '#pq-view', 'the two strands before heating');
   await qclick(page, '#pq-add'); await qres(page, /does not bind.*double-stranded.*not exposed/);
   assert.equal(await page.locator('#pq-wash').isDisabled(), true);
   await qclick(page, '#pq-heat'); await qres(page, /hydrogen bonds between its two strands break.*bases are exposed/);
-  await until(page, '#pq-view', /Single strands: the bases are exposed/);
+  await until(page, '#pq-view', /strands have separated, so the bases are exposed/);
+  const parted = await linedUp(page, '#pq-view', 'the two strands after heating');
+  assert.ok(parted[1].top - parted[0].bottom > paired[1].top - paired[0].bottom + 10, 'heating moves the strands apart, and both stay on screen');
   // the right probe, labelled
   await qclick(page, '#pq-label'); await qres(page, /Label added/);
   await qclick(page, '#pq-add'); await qres(page, /binds to the sickle cell allele only.*DNA hybridisation/);
-  await until(page, '#pq-view', /Sickle cell allele: the probe binds.*Normal allele: the probe does not bind.*not complementary/);
+  await until(page, '#pq-view', /The probe does not bind\. The bases marked in white are not complementary\..*Normal allele.*Your probe.*The probe binds\. All of its bases are complementary\..*Sickle cell allele.*Your probe/);
+  assert.deepEqual((await linedUp(page, '#pq-view', 'the probe under each allele')).map(r => r.text), ['CCTGAGGAG', 'GGACACCTC', 'CCTGTGGAG', 'GGACACCTC']);
+  assert.deepEqual(await page.locator('#pq-view .pc-b.diff').allInnerTexts(), ['A', 'A'], 'only the base that is not complementary is marked');
   assert.equal(await lit(page), '111 111 111', 'before washing, labelled probe is everywhere');
   await qclick(page, '#pq-wash'); await qres(page, /Person 1: no label\. Person 2: label on one allele\. Person 3: label on both alleles\./);
   assert.equal(await lit(page), '000 010 110');
@@ -530,7 +565,9 @@ try {
   await qres(page, /Person 1: label on both alleles\. Person 2: label on one allele\. Person 3: no label\./); assert.equal(await lit(page), '110 100 000');
   await screen(page, 'same'); await qres(page, /does not bind to either allele.*same as the sickle cell allele's, not complementary/); await qclick(page, '#pq-wash');
   await qres(page, /No label is seen in any of the three people/); assert.equal(await lit(page), '000 000 000');
-  await screen(page, 'short'); await qres(page, /many other places in the DNA.*three bases occurs many times/); await qclick(page, '#pq-wash');
+  assert.equal(await page.locator('#pq-view .pc-b.diff').count(), 34, 'identical probe: 8 pairs marked with the normal allele and 9 with the sickle cell allele');
+  await screen(page, 'short'); await qres(page, /many other places in the DNA.*three bases occurs many times/);
+  assert.deepEqual((await linedUp(page, '#pq-view', 'the three-base probe under each allele')).map(r => r.text), ['CCTGAGGAG', '   CAC', 'CCTGTGGAG', '   CAC']); await qclick(page, '#pq-wash');
   await qres(page, /label is seen in all three people.*cannot show who has the sickle cell allele/); assert.equal(await lit(page), '001 011 111');
   await screen(page, 'S', { label: false }); await qres(page, /binds to the sickle cell allele only/); await qclick(page, '#pq-wash');
   await qres(page, /Nothing can be seen.*no label/); assert.equal(await lit(page), '000 000 000');

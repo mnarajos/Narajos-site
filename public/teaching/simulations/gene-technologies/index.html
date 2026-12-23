@@ -118,15 +118,22 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 /* DNA probes */
 button.pq-seq{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px}
 .pq-row{display:inline-flex;gap:1px;align-items:center}
-.pq-row .pc-b{width:15px;height:24px;font-size:12.5px}
-.pq-row .pc-b.diff{box-shadow:0 0 0 2px #fff inset}
+.pq-row .pc-b{width:18px;height:26px;font-size:14px}
+.pq-row .pc-b.diff{position:relative;z-index:1;box-shadow:0 0 0 2px #fff}
+.sq{display:grid;grid-template-columns:minmax(0,max-content) max-content minmax(0,1fr);gap:3px 12px;align-items:center;margin:.6rem 0 0}
+.sq>b{grid-column:1;font-size:12px;line-height:1.1;font-weight:700;color:var(--txt)}
+.sq-s{grid-column:2;display:inline-flex;align-items:center}
+.sq>.apart{margin-top:10px}.sq>.far{margin-top:24px}
+.sq-t{grid-column:1/-1;margin:1.4rem 0 .45rem;font-size:13.5px;line-height:1.5;color:var(--txt)}
+.sq-t:first-child{margin-top:0}
 .pq-star{margin-left:5px;color:var(--accent);font-size:15px;line-height:1}
 .pq-people{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:9px 8px;align-items:center;margin:.5rem 0 0;max-width:420px}
 .pq-people b{font-size:12.5px}
 .pq-bar{display:flex;align-items:center;justify-content:center;gap:4px;min-height:30px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);font-size:11.5px;color:var(--txt);text-align:center;line-height:1.15;padding:2px 4px}
 .pq-bar.lit{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
 .pq-bar .pq-star{margin:0}
-@media(max-width:430px){.pq-row .pc-b{width:13px;font-size:11.5px}}
+@media(max-width:430px){.pq-row .pc-b{width:16px;font-size:13px}}
+@media(max-width:359px){.pq-row .pc-b{width:13px;font-size:11.5px}.sq{column-gap:8px}}
 /* recombinant DNA */
 .rc-pieces{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;align-items:flex-end;margin:.5rem 0 0}
 .rc-piece{display:inline-flex;flex-direction:column;gap:6px}
@@ -136,6 +143,8 @@ button.pq-seq{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.
 .rc-col .pc-b{width:15px;height:24px;font-size:12.5px}
 .rc-col .pc-b.dots{background:transparent;color:var(--dim)}
 .rc-pieces.close{flex-wrap:nowrap;gap:1.1rem}
+.rc-stack{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;margin:.5rem 0 0}
+.rc-gap{display:inline-block;width:18px}
 .rc-col .pc-b.cut{position:relative}
 .rc-col .pc-b.cut::after{content:"";position:absolute;right:-2px;top:-3px;bottom:-3px;width:3px;border-radius:2px;background:#fff}
 #rc-fragview[hidden]{display:none}
@@ -355,6 +364,14 @@ function TaskPanel(px,TASKS,root,onShow){
   return {draw,current};
 }
 const K=t=>({t,ok:true}), X=(t,fb)=>({t,fb});
+
+/* Sequences to be compared sit one above the other, lined up base for base, each named on its left (Marco, 22 December 2026).
+   marks: the columns to outline in white. A space in a sequence leaves that column empty.
+   In seqGrid a row is [name, html, class]; the class "apart" or "far" moves the row away from the one above it. */
+const COMPLEMENT={A:"T",T:"A",C:"G",G:"C"};
+const notPaired=(a,b)=>[...a].map((x,i)=>b[i]&&b[i]!==" "&&COMPLEMENT[x]!==b[i]?i:-1).filter(i=>i>=0);
+const seqRow=(seq,marks)=>`<span class="pq-row">${[...seq].map((b,i)=>b===" "?'<span class="pc-b none"></span>':`<span class="pc-b ${b}${marks&&marks.includes(i)?" diff":""}">${b}</span>`).join("")}</span>`;
+const seqGrid=rows=>`<div class="sq">${rows.map(r=>typeof r==="string"?`<p class="sq-t">${r}</p>`:`<b class="${r[2]||""}">${r[0]}</b><span class="sq-s ${r[2]||""}">${r[1]}</span>`).join("")}</div>`;
 
 const PCR=(function(){
   const S2="ACTCCTGAGGAG", COMP={A:"T",T:"A",C:"G",G:"C"};        // strand 2 as written; strand 1 is complementary to it
@@ -752,12 +769,14 @@ const REC=(function(){
   const piece=(name,inner)=>`<span class="rc-piece"><b>${name}</b><span class="rc-strip">${inner}</span></span>`;
   const seg=(t,cls)=>`<span class="rc-seg${cls?" "+cls:""}">${t}</span>`;
   const MARKS="The white marks show where the restriction endonuclease cuts each strand. The two cuts are not opposite each other.";
-  /* Step 1, only when the gene is cut from human DNA: the same before and after as for the plasmid. */
+  const stack=(...ps)=>`<div class="rc-stack">${ps.join("")}</div>`, NONE=["",""], GAP='<span class="rc-gap"></span>';
+  /* Step 1, only when the gene is cut from human DNA. After sits directly under before, with every base in the same column. */
   function fragHTML(){
-    return '<p class="rc-h">Human DNA, before cutting</p><div class="rc-pieces close">'+piece("A recognition site on each side of the gene",cols([D,...SITE.A])+seg("insulin<br>gene")+cols([...SITE.A,D]))+"</div>"
-      +`<p class="ge-key">${MARKS}</p>`
-      +'<p class="rc-h">The fragment, cut out</p><div class="rc-pieces close">'+piece("Each end has a short single strand",cols(FRAG.slice(0,5))+seg("insulin<br>gene")+cols(FRAGR.slice(1)))+"</div>"
-      +'<p class="ge-key">These single-stranded ends are called sticky ends. Here their bases are AATT.</p>';
+    return '<p class="rc-h">The gene, cut out of human DNA</p>'+stack(
+        piece("Before cutting",cols([D,...SITE.A])+seg("insulin<br>gene")+cols([...SITE.A,D])),
+        piece("After cutting",cols([NONE,NONE,...FRAG.slice(0,5)])+seg("insulin<br>gene")+cols(FRAGR.slice(1))))
+      +`<p class="ge-key">There is a recognition site on each side of the gene. ${MARKS}</p>`
+      +'<p class="ge-key">So each end of the fragment has a short single strand, called a sticky end: AATT at one end and TTAA at the other.</p>';
   }
   function mapHTML(){
     const parts=[R.promoter?"promoter":null,R.method==="re"?"insulin gene, with introns":"insulin gene",R.terminator?"terminator":null].filter(Boolean);
@@ -765,25 +784,29 @@ const REC=(function(){
     const ends=R.joined?[seg("plasmid","pl"),seg("plasmid","pl")]:["",""];
     return `<p class="rc-h">${R.joined?"The recombinant plasmid, in order":"The DNA fragment, in order"}</p><div class="rc-map" role="img" aria-label="${(R.joined?"plasmid, ":"")+parts.join(", ")+(R.joined?", plasmid":"")}">${ends[0]}${mid}${ends[1]}</div>`;
   }
-  /* Step 3: the plasmid row changes from marked to cut; the fragment row below it stays the same, so the two can be compared. */
+  /* Step 3. Before cutting: the two recognition sites, one above the other. After: the site before and after, one above the
+     other, then the two sticky ends lined up base for base, with any bases that are not complementary marked. */
+  const END={A:"TTAA",B:"CTAG"};
   function viewHTML(){
     if(!R.method) return '<p class="ge-key">Make a DNA fragment first.</p>';
     let h=mapHTML();
-    if(R.joined) return h+'<p class="rc-h">Close-up of one join</p><div class="rc-pieces close">'+piece("Plasmid and fragment, joined",cols(JOIN))+'</div><p class="ge-key">The fragment and the plasmid are now one molecule of DNA.</p>';
-    if(!R.cut) h+='<p class="rc-h">The plasmid, before cutting</p><div class="rc-pieces close">'+piece("Recognition site 1",cols([D,...SITE.A,D]))+piece("Recognition site 2",cols([D,...SITE.B,D]))+`</div><p class="ge-key">Each recognition site is cut by a different restriction endonuclease. ${MARKS}</p>`;
-    else h+=`<p class="rc-h">The plasmid, cut at recognition site ${R.cut==="A"?1:2}</p><div class="rc-pieces close">`+piece("One cut end",cols(PLAS[R.cut]))+piece("The other cut end",cols(PLASR[R.cut]))
-      +`</div><p class="ge-key">Each strand was cut at a different point, so each cut end has a short single strand: a sticky end. Here its bases are ${R.cut==="A"?"TTAA":"CTAG"}.</p>`;
-    h+='<p class="rc-h">One end of the fragment</p><div class="rc-pieces close">'+piece("Fragment",cols(FRAG))+"</div>";
-    h+=`<p class="ge-key">${!R.cut?"Each end of the fragment is a sticky end with the bases AATT."
-      :R.cut==="A"?"The fragment's sticky end (AATT) is complementary to the plasmid's (TTAA), so the fragment can fit into the gap."
-      :"The fragment's sticky end (AATT) is not complementary to the plasmid's (CTAG)."}</p>`;
-    return h;
+    if(R.joined) return h+'<p class="rc-h">Close-up of one join</p>'+stack(piece("Plasmid and fragment, joined",cols(JOIN)))+'<p class="ge-key">The fragment and the plasmid are now one molecule of DNA.</p>';
+    if(!R.cut) return h+'<p class="rc-h">The plasmid, before cutting</p>'+stack(piece("Recognition site 1",cols([D,...SITE.A,D])),piece("Recognition site 2",cols([D,...SITE.B,D])))
+      +`<p class="ge-key">Each recognition site is cut by a different restriction endonuclease. ${MARKS}</p>`
+      +'<p class="rc-h">One end of the fragment</p>'+stack(piece("Fragment",cols(FRAG)))+'<p class="ge-key">This end of the fragment has a sticky end with the bases AATT.</p>';
+    const m=notPaired("AATT",END[R.cut]);
+    return h+`<p class="rc-h">The plasmid, cut at recognition site ${R.cut==="A"?1:2}</p>`+stack(
+        piece("Before cutting",cols([D,...SITE[R.cut],D])),
+        piece("After cutting",cols(PLAS[R.cut])+GAP+cols(PLASR[R.cut])))
+      +'<p class="ge-key">The two cuts were not opposite each other, so each cut end has a short single strand: a sticky end.</p>'
+      +'<p class="rc-h">The two sticky ends, lined up</p>'+seqGrid([["Fragment",seqRow("AATT",m)],["Plasmid",seqRow(END[R.cut],m)]])
+      +`<p class="ge-key">${m.length?"The bases marked in white are not complementary, so these sticky ends do not pair.":"Every base is complementary to the one below it, so these sticky ends pair. The other end of the fragment is complementary to the other cut end in the same way."}</p>`;
   }
   function describe(){
     if(R.joined) return "The fragment is joined into the plasmid.";
     if(!R.method) return "No fragment yet.";
-    if(!R.cut) return "A fragment with sticky ends A A T T. The plasmid has not been cut. Restriction endonuclease 1 cuts G A A T T C after the G on one strand and, on the other strand, at the matching point four bases along. Restriction endonuclease 2 cuts G G A T C C in the same way.";
-    return R.cut==="A"?"The cut plasmid has sticky ends T T A A, complementary to the fragment's sticky ends A A T T.":"The cut plasmid has sticky ends C T A G, which are not complementary to the fragment's sticky ends A A T T.";
+    if(!R.cut) return "A fragment with a sticky end at each end: A A T T at one end and T T A A at the other. The plasmid has not been cut. Restriction endonuclease 1 cuts G A A T T C after the G on one strand, and four bases further along on the other strand. Restriction endonuclease 2 cuts G G A T C C in the same way.";
+    return R.cut==="A"?"Where the fragment has the sticky end A A T T, the cut plasmid has T T A A. Every base is complementary.":"Where the fragment has the sticky end A A T T, the cut plasmid has C T A G. The first and last bases are not complementary.";
   }
   function cellsHTML(){
     if(!R.mixed) return '<p class="ge-key">Twelve bacteria will be shown here.</p>';
@@ -810,8 +833,8 @@ const REC=(function(){
     say(k==="promoter"?(R.promoter?"<b>Promoter added.</b> RNA polymerase binds to the promoter, so the gene can be transcribed in the bacterium.":"Promoter removed.")
                       :(R.terminator?"<b>Terminator added.</b> Transcription stops at the terminator, at the end of the gene.":"Terminator removed.")); draw(); }
   function cut(k){ R.cut=k;
-    say(k==="A"?"<b>The plasmid is cut at recognition site 1</b>, GAATTC. Its sticky ends are complementary to those of the fragment."
-               :"<b>The plasmid is cut at recognition site 2</b>, GGATCC. Its sticky ends are not complementary to those of the fragment."); draw(); }
+    say(k==="A"?"<b>The plasmid is cut at recognition site 1</b>, GAATTC. Compare its sticky end with the fragment's."
+               :"<b>The plasmid is cut at recognition site 2</b>, GGATCC. Compare its sticky end with the fragment's."); draw(); }
   function ligase(){
     if(R.cut!=="A"){ R.seen.noJoin=true; say("<b>The fragment does not join the plasmid.</b> The sticky ends are not complementary, so their bases cannot pair. Ligase has nothing to join.","Cut the plasmid at the recognition site that gives complementary sticky ends."); return draw(); }
     R.joined=true;
@@ -846,7 +869,7 @@ const REC=(function(){
      opts:[K("It cuts DNA at a specific base sequence, its recognition site."),X("It cuts DNA at any base sequence.","Each restriction endonuclease cuts only at its own recognition site."),X("It breaks the hydrogen bonds between the two strands of DNA.","It cuts through each strand, breaking phosphodiester bonds."),X("It joins sticky ends together.","Ligase joins. A restriction endonuclease cuts.")],
      ok:"AQA credits: cuts DNA at a specific base sequence, or at a recognition site."},
     {id:"r4",type:"make",q:"Cut the plasmid so that the fragment can be joined to it.",
-     hint:"The sticky ends of the plasmid must be complementary to the sticky ends of the fragment (AATT).",
+     hint:"Each sticky end of the plasmid must be complementary to a sticky end of the fragment. Cut the plasmid, then compare the two sticky ends base by base.",
      check:()=>R.joined||R.cut==="A"?true:R.cut==="B"?"Compare the sticky ends. Those of the plasmid are not complementary to those of the fragment.":"Make a fragment, then choose a recognition site in Step 3.",
      ok:"The plasmid is cut with the same restriction endonuclease, so its sticky ends are complementary to those of the fragment."},
     {id:"r5",type:"mcq",q:"Why is the plasmid cut with the same restriction endonuclease that made the fragment's sticky ends?",
@@ -921,8 +944,8 @@ const REC=(function(){
 /* DNA probes and genetic screening (AQA 3.8.4.2). The two alleles are the normal and sickle cell alleles of the
    beta-globin gene used elsewhere on this page (triplets 6 to 8 of the coding strand: CCT GAG GAG and CCT GTG GAG). */
 const PRB=(function(){
-  const ALLELE={N:"CCTGAGGAG",S:"CCTGTGGAG"}, COMP={A:"T",T:"A",C:"G",G:"C"};
-  const comp=x=>[...x].map(b=>COMP[b]).join("");
+  const ALLELE={N:"CCTGAGGAG",S:"CCTGTGGAG"};
+  const comp=x=>[...x].map(b=>COMPLEMENT[b]).join("");
   const PROBES={same:ALLELE.S,S:comp(ALLELE.S),N:comp(ALLELE.N),short:"CAC"};
   const PEOPLE=[["Person 1","N","N"],["Person 2","N","S"],["Person 3","S","S"]];
   const Q={probe:null,label:false,heated:false,added:false,washed:false,msg:"",seen:{}};
@@ -930,25 +953,29 @@ const PRB=(function(){
   const say=(...ps)=>{ Q.msg=ps.map(x=>"<p>"+x+"</p>").join(""); };
   const binds=a=>Q.probe==="S"?a==="S":Q.probe==="N"?a==="N":Q.probe==="short"?a==="S":false;   // GTG is in the sickle cell allele only
   const elsewhere=()=>Q.probe==="short";                                                    // three bases occur in many places
-  const row=(seq,diff)=>`<span class="pq-row">${[...seq].map((b,i)=>b===" "?'<span class="pc-b none"></span>':`<span class="pc-b ${b}${i===diff?" diff":""}">${b}</span>`).join("")}</span>`;
-  const piece=(name,inner)=>`<span class="rc-piece"><b>${name}</b>${inner}</span>`;
   const star='<span class="pq-star" aria-hidden="true">★</span>';
+  const NAME={N:"Normal allele",S:"Sickle cell allele"};
+  /* The probe is always drawn under the alleles, lined up base for base. The three-base probe sits under the bases it could pair with. */
+  const lined=()=>Q.probe==="short"?"   CAC":PROBES[Q.probe];
+  const probeRow=(marks,cls)=>["Your probe",seqRow(lined(),marks)+(Q.label?star:""),cls];
   function allelesHTML(){
-    return '<p class="rc-h">The two alleles</p><div class="rc-pieces close">'+piece("Normal allele",row(ALLELE.N,4))+piece("Sickle cell allele",row(ALLELE.S,4))
-      +'</div><p class="ge-key">One strand of each allele is shown. The alleles differ by one base, marked in white.</p>'
-      +(Q.probe?'<p class="rc-h">Your probe</p><div class="rc-pieces close">'+piece(Q.label?"Probe, with a label":"Probe, no label",`<span class="pq-row">${row(PROBES[Q.probe])}${Q.label?star:""}</span>`)+'</div><p class="ge-key">A probe is a short single strand of DNA.'+(Q.label?" The star is its label, a fluorescent dye.":"")+"</p>":"");
+    const rows=[[NAME.N,seqRow(ALLELE.N,[4])],[NAME.S,seqRow(ALLELE.S,[4])]];
+    if(Q.probe) rows.push(probeRow([],"apart"));
+    return `<p class="rc-h">The two alleles${Q.probe?" and your probe":""}</p>`+seqGrid(rows)
+      +'<p class="ge-key">One strand of each allele is shown. The alleles differ by one base, marked in white.</p>'
+      +(Q.probe?'<p class="ge-key">A probe is a short single strand of DNA.'+(Q.label?" The star is its label, a fluorescent dye.":"")+"</p>":"");
   }
-  /* The probe is drawn under the allele, lined up base for base. For the three-base probe it sits under the bases it pairs with. */
-  function under(a){ const p=PROBES[Q.probe]; if(Q.probe!=="short") return p; const i=ALLELE[a].indexOf("GTG"); return i<0?null:" ".repeat(i)+p+" ".repeat(9-i-3); }
-  function pairHTML(a){
-    const name=a==="S"?"Sickle cell allele":"Normal allele", u=under(a), ok=binds(a);
-    const miss=!ok&&(Q.probe==="S"||Q.probe==="N");            // one base of the probe is not complementary to this allele
-    return piece(`${name}: the probe ${ok?"binds":"does not bind"}`,row(ALLELE[a],miss?4:-1)+(ok?row(u):u?`<span style="margin-top:9px">${row(u,miss?4:-1)}</span>`:""))
-      +(miss?'<p class="ge-key" style="margin-top:.5rem">The bases marked in white are not complementary, so the probe does not stay bound.</p>':"");
+  function closeHTML(){                                       // same order as the alleles above: normal, then sickle cell
+    return seqGrid(["N","S"].flatMap(a=>{
+      const ok=binds(a), m=ok?[]:notPaired(ALLELE[a],lined());
+      return [ok?"<b>The probe binds.</b> All of its bases are complementary.":"<b>The probe does not bind.</b> The bases marked in white are not complementary.",
+        [NAME[a],seqRow(ALLELE[a],m)],probeRow(m,ok?"":"apart")];
+    }));
   }
   function viewHTML(){
-    if(!Q.added) return `<p class="rc-h">The DNA from each person</p><div class="rc-pieces close">`+(Q.heated?piece("Single strands: the bases are exposed",row(ALLELE.S)):piece("Double-stranded: the bases are paired",row(ALLELE.S)+row(comp(ALLELE.S))))+"</div>";
-    let h='<p class="rc-h">Close-up of the probe and each allele</p><div class="rc-pieces">'+pairHTML("S")+"</div>"+'<div class="rc-pieces" style="margin-top:1.1rem">'+pairHTML("N")+"</div>";
+    if(!Q.added) return `<p class="rc-h">The DNA, ${Q.heated?"after":"before"} heating</p>`+seqGrid([["Strand 1",seqRow(ALLELE.S)],["Strand 2",seqRow(comp(ALLELE.S)),Q.heated?"far":""]])
+      +`<p class="ge-key">Both strands of the sickle cell allele are shown. ${Q.heated?"The strands have separated, so the bases are exposed.":"The DNA is double-stranded: the bases are paired with each other."}</p>`;
+    let h='<p class="rc-h">Close-up of the probe and each allele</p>'+closeHTML();
     h+='<p class="rc-h">The three people</p><div class="pq-people">';
     for(const [n,a,b] of PEOPLE){
       const cell=(txt,bound)=>{ const lit=Q.label&&(Q.washed?bound:true); return `<span class="pq-bar${lit?" lit":""}">${txt}${lit?star:""}<span class="sr-only">${lit?", label seen":", no label"}</span></span>`; };
@@ -965,14 +992,11 @@ const PRB=(function(){
     $("pq-alleles").innerHTML=allelesHTML(); $("pq-view").innerHTML=viewHTML();
     $("pq-result").innerHTML='<p class="stepnum">Result</p>'+(Q.msg||"<p>Start with Step 1: choose a probe.</p>");
   }
-  const WHY={same:"Its base sequence is the same as the sickle cell allele's, not complementary to it. Identical bases do not pair.",
-    S:"Every base of the probe is complementary to the sickle cell allele.",
-    N:"Every base of the probe is complementary to the normal allele. One base is not complementary to the sickle cell allele.",
-    short:"Its three bases are complementary to GTG, which is in the sickle cell allele. A sequence of three bases also occurs in many other places in a person's DNA."};
+  const WHY_SAME="Its base sequence is the same as the sickle cell allele's, not complementary to it. Identical bases do not pair.";
   function add(){
     if(!Q.heated){ Q.seen.noHeat=true; say("<b>The probe does not bind.</b> The DNA is double-stranded, so its bases are paired with each other and not exposed.","Heat the DNA to separate the strands, then add the probe."); return draw(); }
     Q.added=true;
-    say(Q.probe==="same"?"<b>The probe does not bind to either allele.</b> "+WHY.same
+    say(Q.probe==="same"?"<b>The probe does not bind to either allele.</b> "+WHY_SAME
        :Q.probe==="S"?"<b>The probe binds to the sickle cell allele only.</b> This binding of complementary single strands is DNA hybridisation."
        :Q.probe==="N"?"<b>The probe binds to the normal allele only.</b> This binding of complementary single strands is DNA hybridisation."
        :"<b>The probe binds to the sickle cell allele, and to many other places in the DNA.</b> A sequence of three bases occurs many times.");
@@ -992,7 +1016,7 @@ const PRB=(function(){
   const TASKS={core:[
     {id:"p1",type:"make",q:"Choose a probe that will show who has the sickle cell allele, and get it ready to use.",
      hint:"The probe must bind to the sickle cell allele and not to the normal allele. You also need to be able to see where it has bound.",
-     check:()=>!Q.probe?"Choose a probe in Step 1.":Q.probe==="same"?"Look at the bases. "+WHY.same:Q.probe==="N"?"This probe is complementary to the normal allele, not the sickle cell allele.":Q.probe==="short"?"Three bases are too few. That sequence occurs in many places in a person's DNA.":!Q.label?"The probe is right, but once it is bound there is no way to see it.":true,
+     check:()=>!Q.probe?"Choose a probe in Step 1.":Q.probe==="same"?"Look at the bases. "+WHY_SAME:Q.probe==="N"?"This probe is complementary to the normal allele, not the sickle cell allele.":Q.probe==="short"?"Three bases are too few. That sequence occurs in many places in a person's DNA.":!Q.label?"The probe is right, but once it is bound there is no way to see it.":true,
      ok:"The probe has a base sequence complementary to the sickle cell allele, and a label so that it can be detected."},
     {id:"p2",type:"mcq",q:"What is a DNA probe?",
      hint:"Look at the picture of your probe in Step 1.",
@@ -1056,7 +1080,7 @@ const PRB=(function(){
     root.addEventListener("click",e=>{
       const b=e.target.closest("button"); if(!b||b.disabled) return;
       const again=sel=>{ const f=root.querySelector(sel); if(f&&!f.disabled) f.focus(); else $("pq-result").focus(); };
-      if(b.dataset.probe){ Q.probe=b.dataset.probe; say("<b>Probe "+PROBES[Q.probe]+".</b> "+WHY[Q.probe]); draw(); return again(`[data-probe="${Q.probe}"]`); }
+      if(b.dataset.probe){ Q.probe=b.dataset.probe; say("<b>Probe "+PROBES[Q.probe]+" chosen.</b> Compare it with each allele, base by base."); draw(); return again(`[data-probe="${Q.probe}"]`); }
       if(b.id==="pq-label"){ Q.label=!Q.label; say(Q.label?"<b>Label added.</b> The label is a fluorescent dye attached to the probe.":"Label removed."); draw(); return again("#pq-label"); }
       if(b.id==="pq-heat"){ Q.heated=!Q.heated; say(Q.heated?"<b>The DNA is heated.</b> The hydrogen bonds between its two strands break, so the strands separate and the bases are exposed.":"The DNA is double-stranded again."); draw(); return again("#pq-heat"); }
       if(b.id==="pq-add"){ add(); return again(Q.added?"#pq-wash":"#pq-heat"); }

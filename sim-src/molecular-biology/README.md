@@ -75,5 +75,7 @@ bases, DNA treated to form single strands or expose bases, and the probe binding
 report notes that a short base sequence can occur in several places and that probes are confused with primers.
 
 Design rules used on this page since Marco's review of 22 December 2026: DNA reads left to right; one idea per picture,
-with space and a thin rule between pictures; show the action before and after; short buttons; a task that involves a
-choice poses the problem instead of naming the answer; the result does not repeat the caption.
+with space and a thin rule between pictures; sequences to be compared sit one above the other, lined up base for base,
+each named on its left, with any difference marked in white (`seqGrid` and `seqRow` in the page script); before sits
+directly above after, in the same columns; short buttons; a task that involves a choice poses the problem instead of
+naming the answer; the result does not repeat the caption.
