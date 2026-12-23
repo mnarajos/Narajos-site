@@ -1,5 +1,67 @@
 // Learn text for unfinished GCSE Biology lessons, B3 Infection and response, B4 Bioenergetics, B5 Homeostasis and response and B6 Inheritance, variation and evolution. Text only: diagrams and questions are added later.
 export const gcseLearnTextB3 = {
+ "b3-pathogens": {
+  idea: "A pathogen is a microorganism that causes infectious disease. Pathogens can spread by direct contact, by water or by air.",
+  parts: [
+   ["Four types of pathogen", "There are four types of pathogen: viruses, bacteria, protists and fungi. Some of them infect people and other animals. Others infect plants. The diseases that they cause can pass from one organism to another."],
+   ["How pathogens make you ill", "Bacteria and viruses can reproduce rapidly inside the body. Bacteria may produce poisons called toxins, which damage tissues. Viruses live and reproduce inside cells, and this damages the cells. The diagram below compares them."],
+   ["How pathogens spread", "Some pathogens spread by direct contact, for example when you touch an infected person. Some spread in water, for example in dirty drinking water. Others spread by air. A cough or a sneeze releases droplets, and other people breathe them in."],
+   ["Stopping the spread", "Washing your hands, as the photo below shows, removes pathogens before they reach your mouth or another person. Infected people can be isolated so that they do not pass the pathogen on. Vaccination protects people from infection. Organisms that carry pathogens, called vectors, can be destroyed."]
+  ],
+  watch: "The pathogen is the microorganism. The disease is the illness that it causes. Dirty water and mosquitoes can carry a pathogen, but they are not pathogens.",
+  take: [
+   "A pathogen is a microorganism that causes infectious disease. It can be a virus, a bacterium, a protist or a fungus.",
+   "Bacteria may produce toxins that damage tissues. Viruses live and reproduce inside cells, which damages the cells.",
+   "Hygiene, isolating infected people, destroying vectors and vaccination all reduce the spread of disease."
+  ]
+ },
+ "b3-viral": {
+  idea: "Measles, HIV and tobacco mosaic virus (TMV) are three viral diseases to know. Measles and HIV affect people. TMV affects plants.",
+  parts: [
+   ["Measles", "The symptoms of measles are a fever and a red skin rash. The photo below shows the rash. Measles can be fatal if there are complications, so most young children are vaccinated against it."],
+   ["How measles spreads", "An infected person coughs or sneezes. This releases droplets that contain the measles virus. Another person breathes in the droplets and can become infected. The virus spreads easily where people are close together, such as in a classroom."],
+   ["HIV", "HIV first causes a flu-like illness. The virus then attacks the body's immune cells. If it is not controlled, the immune system becomes so badly damaged that it cannot deal with other infections or cancers. This is called late-stage HIV, or AIDS."],
+   ["Spread and control of HIV", "HIV spreads by sexual contact, or when body fluids such as blood pass from one person to another. This can happen when drug users share needles. Antiretroviral drugs control HIV by stopping the virus from reproducing. They do not cure it."],
+   ["Tobacco mosaic virus", "TMV infects many species of plants, including tomatoes. It causes a mosaic pattern of discolouration on the leaves, as the diagram below shows. The discoloured parts carry out less photosynthesis. The plant makes less glucose, so it grows more slowly."]
+  ],
+  watch: "HIV is the virus. AIDS is the late stage, when the immune system is badly damaged. A person can have HIV without having AIDS.",
+  take: [
+   "Measles causes a fever and a red skin rash. It spreads when people breathe in droplets from coughs and sneezes.",
+   "HIV attacks immune cells. It spreads by sexual contact or in body fluids such as blood. Antiretroviral drugs control it.",
+   "TMV causes a mosaic pattern on leaves. The plant photosynthesises less, so it grows more slowly."
+  ]
+ },
+ "b3-bacterial": {
+  idea: "Salmonella food poisoning and gonorrhoea are both caused by bacteria. One spreads in food. The other spreads by sexual contact.",
+  parts: [
+   ["Salmonella food poisoning", "Salmonella bacteria cause food poisoning. The photo below shows some of them entering a human cell. The bacteria and the toxins that they produce cause fever, abdominal cramps, vomiting and diarrhoea."],
+   ["How Salmonella spreads", "People take in the bacteria with food, such as chicken that is not cooked all the way through. The bacteria also get onto food that is prepared in unhygienic conditions, for example with unwashed hands. In the UK, poultry are vaccinated against Salmonella to control the spread."],
+   ["Gonorrhoea", "Gonorrhoea is a sexually transmitted disease caused by a bacterium. The symptoms are a thick yellow or green discharge from the vagina or penis, and pain on urinating. Using a condom reduces the spread. Treating infected people with antibiotics also reduces it."],
+   ["Resistant strains", "Penicillin is an antibiotic. It used to cure gonorrhoea easily. Then many strains of the bacteria became resistant to penicillin, which means that it no longer kills them. Doctors now have to use other antibiotics."]
+  ],
+  watch: "People do not become resistant to antibiotics, and the medicine does not become weaker. Strains of bacteria become resistant.",
+  take: [
+   "Salmonella spreads in food. The bacteria and their toxins cause fever, abdominal cramps, vomiting and diarrhoea.",
+   "Gonorrhoea spreads by sexual contact. Using condoms and treating infected people with antibiotics reduce the spread.",
+   "Many strains of the bacteria that cause gonorrhoea are now resistant to penicillin."
+  ]
+ },
+ "b3-fungprot": {
+  idea: "A fungus causes rose black spot, which affects plants. A protist causes malaria, and mosquitoes carry it from person to person.",
+  parts: [
+   ["Rose black spot", "Rose black spot is caused by a fungus. Purple or black spots develop on the leaves. The leaves often turn yellow and drop early. Compare the leaves in the photo below."],
+   ["Why the plant grows more slowly", "Yellow leaves contain less chlorophyll, so they absorb less light. Leaves that have dropped off absorb none. The plant carries out less photosynthesis. It makes less glucose, so it grows more slowly."],
+   ["Spreading and treating black spot", "The fungus spreads from plant to plant by water or wind. Gardeners spray the plants with a fungicide, which is a chemical that kills fungi. They also remove the affected leaves and destroy them."],
+   ["Malaria", "Malaria is caused by a protist that some mosquitoes carry. The mosquito in the photo below is feeding on a person's blood. When an infected mosquito does this, the protist enters the person's body. Malaria causes episodes of fever that keep coming back, and it can be fatal."],
+   ["Breaking the chain", "The mosquito is a vector. It picks up the protist from an infected person and passes it to someone else, as the diagram below shows. Mosquito nets stop the bites. Draining still water stops mosquitoes breeding, so there are fewer vectors."]
+  ],
+  watch: "The mosquito does not cause malaria. It carries the protist that does. When you give a method, give its reason too: nets stop mosquitoes biting people.",
+  take: [
+   "Rose black spot is a fungal disease. It reduces photosynthesis, so the plant grows more slowly.",
+   "Rose black spot is treated with fungicides, and by removing and destroying the affected leaves.",
+   "Malaria is caused by a protist, and the mosquito is its vector. Nets stop the bites. Draining still water stops mosquitoes breeding."
+  ]
+ },
  "b3-defence": {
   idea: "The body has barriers that keep pathogens out, and the immune system destroys the pathogens that get in.",
   parts: [
@@ -12,6 +74,37 @@ export const gcseLearnTextB3 = {
    "The skin, nose, trachea and bronchi, and stomach acid all stop pathogens getting into or staying in the body.",
    "White blood cells engulf pathogens (phagocytosis), make antibodies and make antitoxins.",
    "Antibodies are specific: each one fits the antigens of one type of pathogen."
+  ]
+ },
+ "b3-drugs": {
+  idea: "Antibiotics kill bacteria but cannot kill viruses. Painkillers treat the symptoms of a disease but do not kill any pathogens.",
+  parts: [
+   ["Antibiotics kill bacteria", "Antibiotics, such as penicillin, are medicines that kill infective bacteria inside the body. The photo below shows the effect of penicillin on bacteria in tubes. Each type of bacterium needs a specific antibiotic. Antibiotics have greatly reduced deaths from bacterial diseases."],
+   ["Viruses need other drugs", "Colds, flu and measles are caused by viruses, so antibiotics do not help. Viruses live and reproduce inside body cells. This makes it difficult to develop drugs that kill viruses without also damaging the body's tissues."],
+   ["Resistant strains", "A random mutation can make a bacterium resistant to an antibiotic. The antibiotic kills the other bacteria, but the resistant one survives and reproduces. Soon most of the bacteria are resistant, as the diagram below shows. The infection is then hard to treat."],
+   ["Painkillers", "The medicine in the photo below contains paracetamol, which is a painkiller. Painkillers treat the symptoms of a disease, such as pain. They do not kill pathogens. A person can feel better while the pathogens are still in the body."]
+  ],
+  watch: "Write that the bacteria become resistant. The person does not become resistant, and nor does the antibiotic. Bacteria do not become immune.",
+  take: [
+   "Antibiotics, such as penicillin, kill bacteria inside the body. They cannot kill viruses.",
+   "Resistant bacteria survive an antibiotic and reproduce, so the infections that they cause become hard to treat.",
+   "Painkillers treat the symptoms of disease but do not kill pathogens."
+  ]
+ },
+ "b3-devel": {
+  idea: "New drugs are tested to check that they are safe and that they work. Laboratory tests come first, then tests on people.",
+  parts: [
+   ["Where drugs come from", "Many drugs were first extracted from plants and microorganisms. The heart drug digitalis comes from foxgloves, like the one in the photo below. The painkiller aspirin comes from willow. Alexander Fleming discovered penicillin from a mould. Chemists make most new drugs, but the starting point may still be a chemical from a plant."],
+   ["What drugs are tested for", "New drugs are tested for three things. Toxicity is how harmful the drug is. Efficacy is how well the drug works. Dose is how much of the drug should be given."],
+   ["Testing in the laboratory", "The first stage is preclinical testing. Scientists test the drug in a laboratory, using cells, tissues and live animals. This shows whether the drug is toxic, and whether it is likely to work, before any person takes it."],
+   ["Testing on people", "The next stage is clinical trials. Healthy volunteers take very low doses, to check that the drug is safe. If it is safe, the drug is tested on patients to find out how well it works and to find the optimum dose."],
+   ["Placebos and double-blind trials", "Some patients are given a placebo. It looks the same as the drug but contains no drug, as the diagram below shows. Scientists compare the two groups. In a double-blind trial, neither the patients nor the doctors know who has the drug until the end. This prevents bias."]
+  ],
+  watch: "Being toxic and having side effects are the same idea: the drug is harmful. For a second reason to test a drug, write that it might not work, or that the best dose is not known.",
+  take: [
+   "Digitalis comes from foxgloves, aspirin from willow and penicillin from a mould. Chemists now make most new drugs.",
+   "Drugs are tested for toxicity, efficacy and dose: first on cells, tissues and live animals, then on healthy volunteers and patients.",
+   "In a double-blind trial, neither the patients nor the doctors know who has the placebo. This prevents bias."
   ]
  },
  "b4-glucose": {

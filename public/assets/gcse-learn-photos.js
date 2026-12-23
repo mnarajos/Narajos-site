@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alveolusGases, breedingLargerFlowers, contraceptionSites, muscleCell, sexPunnettSquare, vapourGradient } from "./gcse-learn-figures.js";
+import { agarCubes, alveolusGases, breedingLargerFlowers, contraceptionSites, malariaVector, mosaicLeaf, muscleCell, pathogenDamage, placeboCapsules, resistantStrain, sexPunnettSquare, vapourGradient } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -61,6 +61,37 @@ export const gcseLearnPhotos = {
     note: "A car's catalytic converter, cut open. The honeycomb gives a large surface area for a thin coating of catalyst. Harmful exhaust gases react there to form less harmful ones, and the catalyst is not used up."},
   "c7-fractional": {after: 0, id: "oil-refinery-columns", title: "An oil refinery",
     note: "Most of the shorter towers with pipes and platforms are fractionating columns. The three tallest, plain towers are chimneys."},
+  "b3-pathogens": [
+    {after: 1, build: pathogenDamage},
+    {after: 3, id: "washing-hands-tippy-tap", title: "Washing hands to remove pathogens",
+    note: "A tippy tap in Zimbabwe. It lets people wash their hands with only a little water in a place without running water."}
+  ],
+  "b3-viral": [
+    {after: 0, id: "measles-rash-on-skin", title: "The rash of measles",
+    note: "Part of a person's back, from a medical book printed in 1908. The rash is red on pale skin. It can be harder to see on brown or black skin."},
+    {after: 4, build: mosaicLeaf}
+  ],
+  "b3-bacterial": {after: 0, id: "salmonella-entering-human-cell-sem", title: "Salmonella bacteria and a human cell",
+    note: "Seen with an electron microscope. The colours are added by computer. Each red rod is one bacterium. The blue shape is part of one human cell, which is much larger."},
+  "b3-fungprot": [
+    {after: 0, id: "rose-black-spot-leaves", title: "Leaves of a rose with black spot",
+    note: "Three leaves on the same plant. The dark patches are where the fungus is growing."},
+    {after: 3, id: "anopheles-mosquito-feeding", title: "A mosquito feeding on blood",
+    note: "An Anopheles mosquito on a person's skin in Australia. Its body is swollen and red with blood. Anopheles mosquitoes are the vectors of malaria in many warm countries."},
+    {after: 4, build: malariaVector}
+  ],
+  "b3-drugs": [
+    {after: 0, id: "penicillin-tubes-1940s", title: "Bacteria grown with different amounts of penicillin",
+    note: "Six tubes of liquid from the 1940s, all with bacteria added. The tube on the far left contains the most penicillin. Each tube to its right contains less, and the last one contains none. Many bacteria make the liquid cloudy, which looks pale here."},
+    {after: 2, build: resistantStrain},
+    {after: 3, id: "painkiller-box-paracetamol", title: "A medicine that contains a painkiller",
+    note: "The label says that the medicine contains paracetamol, and warns against taking anything else that contains it."}
+  ],
+  "b3-devel": [
+    {after: 0, id: "white-foxglove-flowers", title: "A foxglove",
+    note: "Digitalis was first extracted from foxgloves. The whole plant is poisonous, so the dose of the drug has to be exactly right."},
+    {after: 4, build: placeboCapsules}
+  ],
   "b2-lungs2": [
     {after: 0, id: "airways-3d-print", title: "A model of the airways in a person's lungs",
     note: "A 3D print made from hospital scans of one person. The trachea at the top divides into two bronchi, which divide into smaller and smaller tubes. The alveoli are too small to show."},
