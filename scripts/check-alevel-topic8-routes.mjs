@@ -92,12 +92,14 @@ await checkTopic({
   const assignment='independent-practice/stem-cell-evidence/#different-proteins';
   await p.locator('.lesson-more a[href="/alevel/'+assignment+'"]').press('Enter');
   await p.waitForURL(course+assignment);
-  const explanation=p.locator('#different-proteins');
-  assert.equal(await explanation.locator('details').getAttribute('open'),null);
-  await explanation.getByLabel('Review answer to question 2').press('Enter');
-  assert.match(await explanation.locator('details').innerText(),/without changing the DNA/);
+  // The link opens this question itself, before the questions ahead of it are marked.
+  const explanation=p.locator('#q2');
+  await explanation.getByRole('heading',{name:'Q2: Explain different proteins'}).waitFor();
+  assert.equal(await explanation.locator('.model-answer').count(),0);
+  await explanation.getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
+  assert.match(await explanation.locator('.model-answer').innerText(),/without changing the DNA/);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
-  await explanation.getByRole('link',{name:'Using genome projects',exact:true}).press('Enter');
+  await p.getByRole('link',{name:'Using genome projects',exact:true}).press('Enter');
   await p.waitForURL(course+'#catchup-a8-genome');
 
   const reteach = p.locator('#qf a:not([data-fallback])[href="#catchup-a8-epigen"]');
@@ -143,7 +145,7 @@ await checkTopic({
   assert.equal(await model.getAttribute('href'),'/teaching/simulations/gene-expression-mutation/');
   await model.click();
   assert.equal(await p.locator('h1').innerText(), 'Gene expression and mutation','Topic 8 page link opens the Topic 8 simulation');
-  assert.deepEqual(await p.locator('#tabs .tab').allInnerTexts(), ['Gene mutations','Control of gene expression']);
+  assert.deepEqual(await p.locator('#tabs .tab').allInnerTexts(), ['Gene mutations','Control of gene expression','Cancer']);
   assert.equal(await p.locator('#tabs .on').innerText(), 'Gene mutations', 'which opens on Gene mutations');
   await p.locator('#tabs').getByRole('button',{name:'Control of gene expression'}).click();
   assert.equal(await p.locator('#sel-view').inputValue(),'1','and on the overview');
@@ -196,9 +198,9 @@ await checkTopic({
 
   await p.goto(course+'independent-practice/stem-cell-evidence/');
   await p.getByRole('heading',{name:'Evidence of cell specialisation'}).waitFor();
-  const answer = p.locator('.model-answer').first();
-  assert.equal(await answer.isVisible(),false);
-  await p.getByLabel('Review answer to question 1').press('Enter');
+  const answer = p.locator('#q1 .model-answer');
+  assert.equal(await answer.count(),0);
+  await p.locator('#q1').getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
   assert.match(await answer.innerText(),/45%/);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
 

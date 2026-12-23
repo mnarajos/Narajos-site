@@ -346,6 +346,8 @@ jobs:
         run: node scripts/check-alevel-topic8-routes.mjs
       - name: Test the gene mutations simulation
         run: node scripts/check-gene-mutations.mjs
+      - name: Test the cancer simulation tab
+        run: node scripts/check-cancer-tab.mjs
       - name: Test the polymerase chain reaction simulation
         run: node scripts/check-gene-technologies.mjs
       - name: Check A-level Topic 8 gene-technology precision

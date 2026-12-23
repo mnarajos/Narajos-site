@@ -1,7 +1,7 @@
 /* Compact builder for short specification-gap lessons (Human Biology).
    Each lesson: {k:key, p:practice, t:title, g:goal, h:[take-home], s:[steps]}.
-   Steps: ["i", key, heading, [paragraphs], [figures]?]  input
-          ["c", id, stem, correct, [[wrong, feedback] x3], explanation, hint]  four-option check
+   Steps: ["i", key, heading, [paragraphs], [figures]?, table?]  input; table is {caption, head, rows}, one per lesson
+          ["c", id, stem, correct, [[wrong, feedback] x3], explanation, hint, photo?]  four-option check, with an optional picture to read
           ["w", id, stem, [marking points], model answer, hint]  written step
    The correct option's position varies from question to question (fixed by the question id), so it is not always first. */
 (function () {
@@ -17,8 +17,8 @@
       L[d.k] = { title: d.t, goal: d.g, revision: 1, practice: d.p, explain, takeHome: d.h };
       const kit = FK.begin(d.k);
       kit.finish(d.s.map(function (s) {
-        if (s[0] === "i") { const step = { type: "input", key: s[1], heading: s[2], paragraphs: s[3] }; if (s[4]) step.photos = () => s[4]; return step; }
-        if (s[0] === "c") return { type: "ask", id: s[1], q: kit.mc(s[1], "Choose", s[2], pos(d.k + s[1], s[4].length + 1), s[3], s[4], s[5], [s[6]], "Revisit the section above.") };
+        if (s[0] === "i") { const step = { type: "input", key: s[1], heading: s[2], paragraphs: s[3] }; if (s[4]) step.photos = () => s[4]; if (s[5]) { L[d.k].table = s[5]; step.dataTable = true; } return step; }
+        if (s[0] === "c") return { type: "ask", id: s[1], q: Object.assign(kit.mc(s[1], "Choose", s[2], pos(d.k + s[1], s[4].length + 1), s[3], s[4], s[5], [s[6]], "Revisit the section above."), s[7] ? { photo: s[7] } : {}) };
         return { type: "ask", id: s[1], heading: "Try it yourself", q: T.written(s[2], s[3], s[4], [s[5]]) };
       }));
     });
@@ -34,4 +34,8 @@
   // An openly licensed photograph from Wikimedia Commons: file is the Commons file name, lic is [name, url].
   window.KeystoneGapCommonsPhoto = (src, width, height, alt, caption, file, credit, lic, changes) =>
     ({ src, width, height, compact: true, alt, caption, source: "https://commons.wikimedia.org/wiki/File:" + file, credit, licence: lic[0], licenceUrl: lic[1], changes });
+  // A scan from Radiopaedia: rid is the case number. Its terms ask for the contributor, the case, Radiopaedia.org, the licence and any change.
+  window.KeystoneGapRadiopaedia = (src, width, height, alt, caption, rid, contributor, changes) =>
+    ({ src, width, height, compact: true, alt, caption, source: "https://radiopaedia.org/cases/" + rid, credit: "Case courtesy of " + contributor + ", rID " + rid,
+      site: "https://radiopaedia.org/", siteName: "Radiopaedia.org", licence: "CC BY-NC-SA 3.0", licenceUrl: "https://radiopaedia.org/licence", changes });
 })();

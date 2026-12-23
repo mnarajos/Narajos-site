@@ -3,9 +3,10 @@ import {existsSync, readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {servePublic} from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 
 const {server,base}=await servePublic();
-const browser=await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
+const browser=readPracticeContent(await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {}));
 const app=base+'/alevel/';
 const fontCSS=[600,700].map(weight=>`@font-face{font-family:Poppins;src:url(data:font/woff2;base64,${readFileSync(`scripts/fixtures/poppins/Poppins-${weight}-latin.woff2`).toString('base64')}) format('woff2');font-weight:${weight}}`).join('\n');
 const errors=[];
@@ -192,7 +193,7 @@ try {
         assert.equal(await review.count(),1);
         await review.press('Enter');
         assert.equal(await page.locator('details.answer[open]').count(),1,'reviews open independently');
-        assert.match(await review.locator('..').innerText(),/Mark your answer.*Model answer/s);
+        assert.match(await review.locator('..').innerText(),/Model answer/s);
         await review.press('Enter');
       }
       await page.getByLabel('Review answer 4',{exact:true}).press('Enter');

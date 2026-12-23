@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {servePublic} from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 import {checkQuestionReturns} from './alevel-pairs-route-checks.mjs';
-const {server,base}=await servePublic();const browser=await chromium.launch();
+const {server,base}=await servePublic();const browser=readPracticeContent(await chromium.launch());
 try{for(const width of [320,1280]){
 const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});await page.clock.install();
 await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
@@ -26,7 +27,7 @@ const returnPage=await browser.newPage({viewport:{width,height:900},reducedMotio
 try{await returnPage.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
 await returnPage.goto(base+'/alevel/#lesson-a3-absorption');await returnPage.locator('#qf').waitFor();await checkQuestionReturns(returnPage,{answer:async()=>returnPage.locator('#qf input[type=radio]').first().check(),readAnswer:()=>returnPage.locator('#qf input[type=radio]:checked').getAttribute('value'),detours:[async()=>{await returnPage.evaluate(()=>new Promise(resolve=>{addEventListener('hashchange',()=>resolve(),{once:true});location.hash='challenge-a3-absorption?task=locate';}));await host.waitFor();const changed=returnPage.evaluate(()=>new Promise(resolve=>addEventListener('hashchange',()=>resolve(),{once:true})));await returnPage.getByRole('link',{name:'Return to your question',exact:true}).click();await changed;}]});
 }finally{await returnPage.close();}
-await page.goto(base+'/alevel/independent-practice/lipid-evidence/');assert.equal(await page.locator('.question').count(),8);for(let n=1;n<=8;n++){const d=page.locator('#question-'+n+' details');await d.locator('summary').press('Enter');assert(await d.evaluate(e=>e.open));assert((await d.locator('div').first().innerText()).length>160);assert((await d.locator('.model-points-check label').count())>=3,'each review has model points to tick');assert.equal(await d.locator('.model-answer').count(),1);}
-assert.match(await page.locator('#question-2').innerText(),/150%/);assert.match(await page.locator('#question-6').innerText(),/75%/);assert.equal(await page.locator('input:not([type=checkbox]),textarea').count(),0);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+await page.goto(base+'/alevel/independent-practice/lipid-evidence/');assert.equal(await page.locator('.ip-q').count(),8);for(let n=1;n<=8;n++){const d=page.locator('#q'+n+' details');await d.locator('summary').press('Enter');assert(await d.evaluate(e=>e.open));assert((await d.locator('div').first().innerText()).length>160);assert((await d.locator('.model-points li').count())>=3,'each review has model points to tick');assert.equal(await d.locator('.model-answer').count(),1);}
+assert.match(await page.locator('#q2').innerText(),/150%/);assert.match(await page.locator('#q6').innerText(),/75%/);assert.equal(await page.locator('input:not([type=checkbox]),textarea').count(),0);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
 await page.screenshot({path:`/tmp/lipid-assignment-${width}.png`,fullPage:true});await page.close();console.log(width,'eight Challenge tasks, eight book-work reviews, support, retry/reload, table scrolling and question returns passed');
 }}finally{await browser.close();server.close();}

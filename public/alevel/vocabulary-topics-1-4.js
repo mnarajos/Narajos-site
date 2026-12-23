@@ -440,7 +440,7 @@
   ]);
 
   group(4, "meiosis", ["mitosis", "dnachrom"], [biology + "11-1-the-process-of-meiosis"], [
-    word("meiosis", "Meiosis", "Two divisions that produce nuclei with half the original number of chromosome sets.", { variants: ["meiotic"], topics: [4, 7], here: "In animals this process makes the cells that form gametes." }),
+    word("meiosis", "Meiosis", "Two nuclear divisions that usually produce four genetically different haploid daughter cells from one diploid parent cell.", { variants: ["meiotic"], topics: [4, 7], here: "In animals this process makes the cells that form gametes." }),
     word("gamete", "Gamete", "A reproductive cell with one set of chromosomes. Two gametes can fuse at fertilisation.", { variants: ["gametes"], topics: [4, 7], example: "Sperm cells and egg cells are gametes." }),
     word("haploid", "Haploid", "Having one complete set of chromosomes.", { topics: [4, 7] }),
     word("diploid", "Diploid", "Having two complete sets of chromosomes.", { topics: [4, 7] }),

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 
 const challenge = readFileSync('public/alevel/gene-expression-challenge/activity.js','utf8');
 const assignment = readFileSync('public/alevel/independent-practice/gene-expression-evidence/index.html','utf8');
@@ -18,7 +19,7 @@ assert.equal(translate(transcribe('TAC CTT CCG GAA TAC ATT')),'Met–Glu–Gly�
 assert.equal((30/45).toFixed(2),'0.67');assert.equal((9/20).toFixed(2),'0.45');
 for(const value of ['AUG GCU UUG AAG GUU AA','not every later amino acid must change','does not establish that it does']) assert(challenge.includes(value),value);
 for(const value of ['AUG GAA GGC CUU AGG UAA','Met–Glu–Gly–Leu–Arg','0.67','0.45','does not establish a person\'s phenotype']) assert(assignment.includes(value),value);
-const {server,base}=await servePublic();const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});const errors=[];
+const {server,base}=await servePublic();const browser=readPracticeContent(await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{}));const errors=[];
 try {for(const width of [320,1280]){
  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});page.on('pageerror',e=>errors.push(e.message));
  await page.goto(`${base}/alevel/gene-expression-challenge/`);await page.getByRole('heading',{name:'Read the strands'}).waitFor();

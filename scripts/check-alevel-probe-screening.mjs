@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 
 // The package is intentionally not wired into the shared course router yet.
 // Exercise the real pilot and site styles in a fixture on the same origin.
@@ -13,7 +14,7 @@ addEventListener('hashchange',show);show();</script></body></html>`;
 const {server,base}=await servePublic(); let browser;
 try {
   const systemChromium=!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium');
-  browser=await chromium.launch({headless:true,...(systemChromium?{executablePath:'/usr/bin/chromium'}:{})});
+  browser=readPracticeContent(await chromium.launch({headless:true,...(systemChromium?{executablePath:'/usr/bin/chromium'}:{})}));
   for (const width of [320,1280]) {
     const page=await browser.newPage({viewport:{width,height:880},reducedMotion:'reduce'});
     const errors=[];page.on('pageerror',error=>errors.push(error.message));

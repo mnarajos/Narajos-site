@@ -173,6 +173,9 @@
   const MOVED = {
     'SCI-0388|alevel-biology': 'SCI-1153', // gene
     'SCI-0058|alevel-biology': 'SCI-1155', // antigen
+    'SCI-0340|alevel-biology': 'SCI-1165', // evolution
+    'SCI-0534|alevel-biology': 'SCI-1166', // meiosis
+    'SCI-0568|alevel-biology': 'SCI-1167', // mutation
     'SCI-0391|gcse': 'SCI-1157', // genetic engineering
     'SCI-0870|gcse': 'SCI-1158', // stent
     'SCI-0793|gcse': 'SCI-1159', // resolving power
