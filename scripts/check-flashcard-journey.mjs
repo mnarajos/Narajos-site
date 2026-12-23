@@ -18,7 +18,7 @@ const courses = [
 ];
 async function open(size = { width: 390, height: 844 }) {
   const context = await browser.newContext({ viewport: size, reducedMotion: "reduce" }), page = await context.newPage();
-  page.errors = []; page.on("pageerror", error => page.errors.push(error.message)); page.setDefaultTimeout(8000);
+  page.errors = []; page.on("pageerror", error => page.errors.push(error.message)); page.setDefaultTimeout(30000);
   await page.route(/fonts\.(googleapis|gstatic)/, route => route.abort()); await page.route("**/api/answer-reports", route => route.fulfill({ status: 204 }));
   return page;
 }

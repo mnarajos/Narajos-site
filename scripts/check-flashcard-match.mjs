@@ -9,7 +9,7 @@ const {create,norm,lev,conceal}=ctx.window.KeystoneFlashMatch;
 assert.equal(norm(" α-Glucose "),"alphaglucose");assert.equal(lev("maltose","moltose"),1);assert.equal(lev("form","from"),1);
 
 const terms=["maltose","maltase","antibody","clonal selection","glucose","glycogen","haemoglobin","80S ribosome","70S ribosome","pH 7","cytokinesis"];
-const data={alts:{ok:[["antibody",["antibodies","immunoglobulin"]],["clonal selection",["clonal division"]]],avoid:[["haemoglobin",["Hb"]]],reject:[["antibody",["antigen"]]]},
+const data={alts:{ok:[["antibody",["antibodies","immunoglobulin"]],["clonal selection",["clonal division"]]],avoid:[["haemoglobin",["Hb"]]],reject:[["antibody",["antigen"]],["concentration",["amount"],"Paper 1 June 2023 Q04"]]},
  strict:["glucose","glycogen"],twins:[["maltose","maltase"]],hintAuto:["Clonal selection"],board:"AQA",terms:()=>terms};
 const m=create(data);
 const is=(typed,answers,result,reject,label)=>{assert.equal(m.match(typed,answers),result,label||typed);assert.equal(m.reject(),reject,(label||typed)+" reject flag");};
@@ -17,7 +17,8 @@ is("Antibody",["antibody"],"exact",false);
 is("immunoglobulin",["antibody"],"exact",false,"accepted alternative");
 is("clonal division",["clonal selection"],"exact",false);
 is("antibodey",["antibody"],"near",false,"a slip is right with a note");
-is("antigen",["antibody"],"",true,"listed definite reject");assert.match(m.note(),/AQA does not credit “antigen”/);
+is("antigen",["antibody"],"",true,"a listed wrong answer is a definite reject");assert.equal(m.note(),"","and is not called a wording AQA refuses");
+is("amount",["concentration"],"",true,"a wording with a source is a definite reject");assert.match(m.note(),/AQA does not credit “amount”\. Write concentration\./);
 is("Hb",["haemoglobin"],"exact",false,"avoided wording is accepted with a note");assert.match(m.note(),/in full/);
 is("maltase",["maltose"],"",true,"a near twin is a definite reject");
 is("moltose",["maltose"],"near",false,"an unambiguous slip is still right");
