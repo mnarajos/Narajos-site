@@ -100,10 +100,22 @@
    caption: "Root tips covered by a mycorrhizal fungus. The very fine threads are fungal hyphae, which increase the surface area for absorbing water and ions such as phosphate."
   },
   "algal-bloom": {
-   dir: "catchup-photos", file: "algal-bloom-lake-surface", width: 960, height: 720,
-   credit: "<a href=\"https://www.flickr.com/photos/48722974@N07/5120831456/\">Algal Bloom</a> · Dr Jennifer L. Graham, U.S. Geological Survey · <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a> · resized, WebP",
-   alt: "The surface of a lake covered with patches of bright green scum.",
-   caption: "An algal bloom on the surface of a lake. The layer of algae blocks light from the plants below."
+   dir: "catchup-photos", file: "algal-bloom-green-lake", width: 768, height: 720,
+   credit: "<a href=\"https://www.flickr.com/photos/hennake/55523867535/\">Cyanobacteria</a> · Henna K. · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a> · cropped, WebP",
+   alt: "A lake with trees along its shore. The water is green, and a streaky green layer covers the surface.",
+   caption: "An algal bloom of blue-green algae on a lake. The layer at the surface blocks light from the plants below."
+  },
+  "root-nodules": {
+   dir: "catchup-photos", file: "root-nodules-medicago", width: 730, height: 487,
+   credit: "<a href=\"https://commons.wikimedia.org/wiki/File:Medicago_italica_root_nodules_2.JPG\">Medicago italica root nodules 2</a> · Ninjatacoshell · <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a> · cropped, WebP",
+   alt: "A close-up of a pale root against a black background. Seven short, rounded, pink nodules grow from it, and thin side roots branch off below.",
+   caption: "Nodules (pink) on a root of <i>Medicago italica</i>, a legume. Nitrogen-fixing bacteria live inside the nodules."
+  },
+  "tuna-gills": {
+   dir: "catchup-photos", file: "tuna-gills", width: 765, height: 629,
+   credit: "<a href=\"https://commons.wikimedia.org/wiki/File:Tuna_Gills_in_Situ_cut.jpg\">Tuna Gills in Situ cut</a> · Chris 73 / Wikimedia Commons · <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a> · cropped, WebP",
+   alt: "The gills of a tuna on a white background. On each side are several overlapping layers of dark red gills. Each layer is made of many thin strips side by side, attached along a pale bar.",
+   caption: "The gills of a tuna, shown without the rest of the fish. Each thin strip is a gill filament. The lamellae on the filaments are too small to see here."
   },
   "potometer-ruler": {
    dir: "own-photos", file: "potometer-set-up-with-ruler", width: 960, height: 1280, own: true,
@@ -152,6 +164,8 @@
   "a8/fingerprint/1": ["gel-uv"],
   "a5/phosphorus/1": ["mycorrhiza-root-tips"],
   "a5/fertil/1": ["algal-bloom"],
+  "a5/nitrogen/1": ["root-nodules"],
+  "a3/fish/0": ["tuna-gills"],
   "a5/respiro/1": ["respirometer-set-up"],
   "a6/tropisms/1": ["clinostat-side", "clinostat-tap"]
  };
