@@ -24,8 +24,10 @@ try {
     const [width, key, traps] = job;
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [];
     page.on('pageerror', e => errors.push(e.message));
+    // Written lessons, such as c6-collision, open at the address that the GCSE topic page uses.
     // Without a route, respiration-exercise opens on Revise. The GCSE page links to its Learn route.
-    await page.goto(`${base}/science-catch-up/lesson/?topic=${key}&from=gcse${key === 'respiration-exercise' ? '&route=learn' : ''}`);
+    const written = /^[bcp]\d+-/.test(key);
+    await page.goto(`${base}/science-catch-up/lesson/?${written ? 'generic=1&' : ''}topic=${key}${written ? `&title=${key}&code=4.1&year=10` : ''}&from=gcse${key === 'respiration-exercise' ? '&route=learn' : ''}`);
     const box = page.locator('.exam-traps');
     await box.waitFor({ state: 'visible' });
     assert(await box.evaluate(el => el.nextElementSibling?.classList.contains('school-completion') ||
@@ -60,5 +62,5 @@ try {
     await page.getByRole('heading', { level: 1 }).waitFor(); await page.waitForTimeout(400);
     assert.equal(await page.locator('.exam-traps').count(), 0, address);
   }
-  console.log(`GCSE exam traps: ${Object.values(data).flat().length} questions in ${Object.keys(data).length} lessons checked at phone and desktop widths.`);
+  console.log(`GCSE exam traps: ${new Set(Object.values(data).flat()).size} questions in ${Object.keys(data).length} lessons checked at phone and desktop widths.`);
 } finally { await browser.close(); server.close(); }
