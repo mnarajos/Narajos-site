@@ -744,6 +744,15 @@ window.GcseExamTraps = {
   ],
   "p2-current": [
     {"exam":"The current in a circuit is 200 mA. Calculate the charge that flows in 30 s. Use: charge flow = current × time.","marks":3,"ask":"Which answer is correct?","opts":["6.0 C","6000 C","60 C","150 C"],"a":0,"fb":[null,"The current was left in milliamps. Change 200 mA into amps first.","200 mA is 0.200 A, not 2.00 A. Divide by 1000, not by 100.","Do not divide the time by the current. Multiply them."],"hint":"There are 1000 milliamps in one amp.","why":"The current must be in amps. 200 mA = 200 / 1000 = 0.200 A.","write":"200 mA = 0.200 A. Charge flow = 0.200 × 30 = 6.0 C","from":"AQA report, June 2023, Physics Paper 1: some students did not change milliamps to amps, or divided by 100."}
+  ],
+  "c1-particles": [
+    {"exam":"The mass of a proton is 1.673 × 10⁻²⁷ kg. The mass of an electron is 9.109 × 10⁻³¹ kg. Calculate how many times greater the mass of a proton is than the mass of an electron. Give your answer to 3 significant figures.","marks":3,"ask":"Which answer gains all three marks?","opts":["1836","0.000544","1840","1837"],"a":2,"fb":["This has been cut off at four figures. Round it to 3 significant figures.","The division is upside down. Divide the mass of the proton by the mass of the electron.",null,"This has four significant figures. The question asks for three."],"hint":"Divide the larger mass by the smaller mass. Then look at the fourth figure to round.","why":"The calculator shows 1836.6… The fourth figure is 6, so the third figure rounds up: 1840.","write":"1.673 × 10⁻²⁷ divided by 9.109 × 10⁻³¹ = 1836.6…, which is 1840 to 3 significant figures.","from":"AQA report, June 2023, Chemistry Paper 1: just over a third of students were correct. The most common error was to divide the wrong way round, and some cut the answer off at 1836."}
+  ],
+  "c1-isotopes": [
+    {"exam":"In a sample of rubidium, 72% of the atoms are rubidium-85 and 28% are rubidium-87. Calculate the relative atomic mass of rubidium. Give your answer to 2 decimal places.","marks":3,"ask":"Which answer gains all three marks?","opts":["85.6","85.56","86.00","86.44"],"a":1,"fb":["The working is right, but this has only 1 decimal place. The question asks for 2.",null,"This is halfway between the mass numbers. Use the percentages.","The percentages are the wrong way round. Most of the atoms are rubidium-85."],"hint":"Multiply each mass number by its percentage. Then check how many decimal places the question asks for.","why":"(85 × 72) + (87 × 28) = 8556. Divide by 100 to get 85.56. The answer must have 2 decimal places.","write":"(85 × 72) + (87 × 28) = 8556. Relative atomic mass = 85.56","from":"AQA report, June 2023, Chemistry Paper 1: just under a third of students gained all 3 marks. Some lost a mark because the answer was not given to 2 decimal places."}
+  ],
+  "c3-mr": [
+    {"exam":"Calculate the relative formula mass (Mr) of lithium sulfate, Li₂SO₄. Relative atomic masses (Ar): Li = 7, S = 32, O = 16.","marks":2,"ask":"Which answer is correct?","opts":["55","62","103","110"],"a":3,"fb":["This counts one atom of each element. Use the small numbers in the formula.","This counts only one oxygen atom. The formula has four.","This counts only one lithium atom. The formula has two.",null],"hint":"Count the atoms first: how many Li, how many S and how many O?","why":"The formula has 2 lithium atoms, 1 sulfur atom and 4 oxygen atoms.","write":"(2 × 7) + 32 + (4 × 16) = 14 + 32 + 64 = 110","from":"AQA report, June 2023, Chemistry Paper 1: in a calculation with lithium sulfate, a fifth of students lost a mark, and one cause was not counting the four oxygen atoms."}
   ]
 };
 
@@ -766,6 +775,9 @@ window.GcseExamTraps = {
     "c3-conc": [["solution-concentration", "0.30 g of a salt"]],
     "c3-limiting": [["reacting-masses", "2Mg + O₂"]],
     "c4-neutral": [["salts-and-reactivity", "Copper carbonate is added"]],
+    "c2-ionic2": [["c2-bonds", "Calcium reacts with chlorine"], ["c2-ionic", "Sodium reacts with oxygen"], ["atomic-number", "A bromine atom has 35 protons"]],
+    "c2-ioniccmp": [["ionic-conduction", "Why does solid sodium chloride"], ["ionic-conduction", "Explain why molten sodium chloride"], ["ionic-conduction", "State when sodium chloride"]],
+    "c3-gasmass": [["mass-conservation", "A reaction in an open flask"]],
     "p1-stores": [["energy-stores", "A ball falls from a shelf"]],
     "c4-aqueous": [["salt-electrolysis", "Sodium chloride solution is electrolysed"]],
     "c5-exoendo2": [["temperature-evidence", "A student adds a solid to water"]],

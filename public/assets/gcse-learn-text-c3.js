@@ -240,5 +240,53 @@ export const gcseLearnTextC3 = {
    "acid + metal carbonate → salt + water + carbon dioxide",
    "Hydrochloric acid makes chlorides, nitric acid makes nitrates and sulfuric acid makes sulfates."
   ]
+ },
+ "c3-conserve": {
+  idea: "In a chemical reaction, no atoms are lost or made. So the total mass stays the same.",
+  parts: [
+   ["The law of conservation of mass", "In a chemical reaction, the atoms are rearranged. No atoms are lost and no atoms are made. So the mass of the products equals the mass of the reactants. This is the law of conservation of mass."],
+   ["Using the law", "You can use the law to find a mass that is missing. For example, 12 g of magnesium reacts with 8 g of oxygen. Magnesium oxide is the only product. Its mass must be 12 + 8 = 20 g."],
+   ["Subtracting", "Sometimes you need to subtract. 100 g of calcium carbonate breaks down. It makes 56 g of calcium oxide and some carbon dioxide. The mass of carbon dioxide is 100 − 56 = 44 g."],
+   ["Balanced equations", "A balanced symbol equation shows the same number of atoms of each element on both sides. An example is 2Mg + O₂ → 2MgO. There are two magnesium atoms and two oxygen atoms on each side. The diagram below shows this."],
+   ["How to balance an equation", "Count the atoms of each element on each side. Then change the large numbers in front of the formulae. Never change the small numbers inside a formula. H₂O is water, but H₂O₂ is a different substance."]
+  ],
+  watch: "To balance an equation, change only the large numbers in front of the formulae. If you change a small number, you change the substance.",
+  take: [
+   "No atoms are lost or made in a chemical reaction.",
+   "The mass of the products equals the mass of the reactants.",
+   "A balanced equation has the same number of atoms of each element on both sides."
+  ]
+ },
+ "c3-mr": {
+  idea: "The relative formula mass of a compound is the sum of the relative atomic masses of the atoms in its formula.",
+  parts: [
+   ["What relative formula mass is", "Each element has a relative atomic mass (Aᵣ). You can find it in the periodic table. The relative formula mass (Mᵣ) of a compound is the sum of the relative atomic masses of all the atoms in its formula. It has no unit."],
+   ["A simple example", "The formula of water is H₂O. It has two hydrogen atoms and one oxygen atom. The Aᵣ of hydrogen is 1 and the Aᵣ of oxygen is 16. So the Mᵣ of water is (2 × 1) + 16 = 18."],
+   ["Small numbers", "A small number in a formula multiplies only the atom just before it. Carbon dioxide is CO₂. It has one carbon atom and two oxygen atoms. Its Mᵣ is 12 + (2 × 16) = 44. The diagram below shows this."],
+   ["Brackets", "A small number after a bracket multiplies everything inside the bracket. Calcium hydroxide is Ca(OH)₂. It has one calcium atom, two oxygen atoms and two hydrogen atoms. Its Mᵣ is 40 + (2 × 16) + (2 × 1) = 74."],
+   ["In an equation", "In a balanced equation, the sum of the relative formula masses of the reactants equals the sum of the relative formula masses of the products. Remember to use the large numbers. In 2Mg + O₂ → 2MgO, the reactants are (2 × 24) + 32 = 80. The products are 2 × 40 = 80."]
+  ],
+  watch: "Use the relative atomic mass, which is the larger number for each element in the periodic table. Do not use the atomic number.",
+  take: [
+   "Relative formula mass (Mᵣ) is the sum of the relative atomic masses of the atoms in the formula.",
+   "A small number multiplies the atom before it. After a bracket, it multiplies everything in the bracket.",
+   "In a balanced equation, the total Mᵣ of the reactants equals the total Mᵣ of the products."
+  ]
+ },
+ "c3-gasmass": {
+  idea: "The mass in an open container can seem to change during a reaction, because a gas enters or escapes.",
+  parts: [
+   ["Mass seems to change", "Mass is always conserved in a chemical reaction. But the reading on a balance can change if the container is open. This happens when one of the reactants or one of the products is a gas."],
+   ["When a gas is a reactant", "Magnesium is heated in an open crucible. It reacts with oxygen from the air and makes magnesium oxide. The mass of the solid increases, because oxygen atoms have been added to the magnesium. The photo below shows magnesium burning."],
+   ["When a gas is a product", "Calcium carbonate reacts with acid in an open flask. One of the products is carbon dioxide, which is a gas. The gas escapes into the air, so the mass in the flask decreases."],
+   ["When the reaction ends", "You can plot the mass of the flask against time. At first, the mass decreases quickly. Then it decreases more slowly. When the line becomes flat, the reaction has finished, because no more gas is being made."],
+   ["A sealed container", "If the container is sealed, no gas can enter or escape. The reading on the balance stays the same. This shows that mass is conserved. The diagram below compares an open flask with a sealed flask."]
+  ],
+  watch: "Do not write that mass was lost or made. Say that a gas escaped, or that a gas from the air was added. Name the gas if you can.",
+  take: [
+   "If a gas is a reactant, the mass of the solid increases. For example, a metal gains oxygen from the air.",
+   "If a gas is a product, the mass in an open container decreases as the gas escapes.",
+   "In a sealed container, the mass stays the same."
+  ]
  }
 };

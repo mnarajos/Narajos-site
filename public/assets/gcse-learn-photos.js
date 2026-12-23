@@ -1,9 +1,19 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alveolusGases, animalCellLabelled, aqueousRules, ballStores, breedingLargerFlowers, cellCycleThree, contraceptionSites, controlSystem, endocrineGlands, exoEndoCups, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, irradiationContamination, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, sameCurrentLoop, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
+import { agarCubes, alveolusGases, animalCellLabelled, aqueousRules, ballStores, breedingLargerFlowers, cellCycleThree, contraceptionSites, controlSystem, endocrineGlands, exoEndoCups, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionLattice, irradiationContamination, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, sameCurrentLoop, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
+  "c2-ioniccmp": [
+    {after: 0, build: ionLattice},
+    {after: 1, id: "salt-crystals-cubes", title: "Crystals of sodium chloride",
+      note: "Each crystal is close to a cube, with flat faces. The ions inside are in a regular pattern, which gives the crystal its shape."}
+  ],
+  "c3-gasmass": [
+    {after: 1, id: "magnesium-ribbon-burning", title: "Magnesium burning in air",
+      note: "The magnesium reacts with oxygen from the air and makes magnesium oxide, which is a white solid. The magnesium oxide has a greater mass than the magnesium."},
+    {after: 4, build: openSealedFlask}
+  ],
   "p5-speed": {after: 2, id: "carousel-horses-at-night", title: "Same speed, different velocities",
     note: "Horses on opposite sides of a turning carousel move in opposite directions. Even at the same speed, their velocities are different."},
   "b2-foodtests": [
