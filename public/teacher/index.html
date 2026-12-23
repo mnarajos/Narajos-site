@@ -3648,7 +3648,9 @@ function qHTML(q){
   return `<div class="bigq">${esc(q.q)}</div>${q.o?`<ul class="bigopts">${q.o.map((o,k)=>`<li><b>${"ABCD"[k]}</b> ${esc(o)}</li>`).join("")}</ul>`:""}`;
 }
 function ansHTML(q,showWhy){
-  return `<div class="bigans">${esc(ansText(q))}${q.acc?` <span style="color:var(--muted);font-size:.7em">(accept ${esc(q.acc)})</span>`:""}${showWhy&&(q.why||q.w)?`<span class="why">${esc(q.why||"")}${q.w?"<br>Watch for: "+esc(q.w):""}</span>`:""}</div>`;
+  // A step answer set out as working (parts joined by "; ") is shown one part to a line, so an equation is not split.
+  const text=q.step!==undefined&&ansText(q).includes("; ")?ansText(q).split("; ").map(esc).join("<br>"):esc(ansText(q));
+  return `<div class="bigans">${text}${q.acc?` <span style="color:var(--muted);font-size:.7em">(accept ${esc(q.acc)})</span>`:""}${showWhy&&(q.why||q.w)?`<span class="why">${esc(q.why||"")}${q.w?"<br>Watch for: "+esc(q.w):""}</span>`:""}</div>`;
 }
 // Teacher view: every chosen question with its answer, what to watch for and what to say.
 // It is for the teacher's own screen (a phone in the hand), never the board.

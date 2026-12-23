@@ -73,7 +73,8 @@ try{
  await page.getByRole('button',{name:'Step by step',exact:true}).click();
  assert.equal(await page.locator('#lesson').inputValue(),'fs-ions');assert(await page.locator('#quiz-settings').isHidden());
  assert.deepEqual(await page.evaluate(()=>[sugg.length,sugg.every((q,i)=>q.id==='fs-ions-step-'+i),sugg.every(q=>q.first&&q.w&&q.say&&q.again)]),[17,true,true]);
- assert.deepEqual(await page.locator('#lesson option').evaluateAll(o=>o.map(x=>x.value)),['fs-ions','fs-elec']);
+ assert.deepEqual(await page.locator('#lesson option').evaluateAll(o=>o.map(x=>x.value)),['fs-ions','fs-react','fs-acid','fs-elec','fs-calc','fs-units']);
+ assert(await page.evaluate(()=>Object.keys(FQ_SEQUENCES).filter(k=>k.startsWith('fs-')).every(k=>FQ_SEQUENCES[k].length>=10&&FQ_SEQUENCES[k].every(q=>q.first&&q.w&&q.say&&q.again&&q.again[0]!==q.q&&q.first!==q.a))));
  await page.click('#start');await page.getByRole('button',{name:'First step',exact:true}).click();
  assert.equal(await page.locator('#sbody .firststep').textContent(),'Protons are positive. What about electrons?');assert.equal(await page.locator('#sbody .bigans').count(),0);
  await page.keyboard.press('PageDown');await page.getByRole('button',{name:'Reveal answer',exact:true}).click();
