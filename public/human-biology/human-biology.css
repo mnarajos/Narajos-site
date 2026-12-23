@@ -438,6 +438,10 @@ header.top .nav a[aria-current]{background:var(--k-teal-soft);color:var(--brand)
 .hb-seq-card fieldset{border:0;margin:0;padding:0}
 .hb-seq-card legend{font-weight:600;margin-bottom:.6rem}
 .hb-seq-label{margin:0 0 .35rem;font-size:.85rem;font-weight:600;color:var(--muted,#5b6770)}
+/* Extract to read with a question picture, such as part of a scan report. */
+.hb-seq-extract{margin:.75rem 0;padding-inline-start:.75rem;border-inline-start:3px solid currentColor}
+.hb-seq-extract p{margin:0 0 .35rem}
+.hb-seq-extract ul{margin:0;padding-inline-start:1.15rem}
 .hb-seq-reteach{margin-top:.6rem}
 .hb-seq-praise{margin:.5rem 0 0}
 .hb-seq-card .hb-controls,.hb-seq-card .hb-seq-next{margin-top:.75rem}
