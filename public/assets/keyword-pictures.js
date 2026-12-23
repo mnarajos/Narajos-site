@@ -691,7 +691,7 @@ export const keywordPictures = [
     "aaq-microvilli microvillus"],
   ["micelle", "/assets/keyword-pictures/micelle.webp", 860, 590, "In the gut lumen bile salts form micelles with fatty acids and monoglycerides. The micelles bring these products close to an epithelial cell; the lipid products leave the micelles and diffuse across the cell-surface membrane. Bile salts remain in the lumen.", 0, 
     "micelle"],
-  ["universal-indicator-colour-chart", "/assets/contributed-photos/universal-indicator-colour-chart.webp", 585, 192, "A colour chart for universal indicator, from pH 1 to pH 14. The low numbers are pink and red, pH 6 is yellow, pH 7 and 8 are green, and the high numbers are blue and purple.", "meade", 
+  ["universal-indicator-colour-chart", "/assets/contributed-photos/universal-indicator-colour-chart.webp", 585, 182, "A colour chart for universal indicator, from pH 1 to pH 14. The low numbers are pink and red, pH 6 is yellow, pH 7 and 8 are green, and the high numbers are blue and purple.", "meade", 
     "SCI-0454@ks3 SCI-0658@gcse SCI-0658@ks3 ks3-ph ks3-universal-indicator"],
   ["titration-swirled-pink-flask-under-burette", "/assets/contributed-photos/titration-swirled-pink-flask-under-burette.webp", 720, 960, "A hand swirls a conical flask holding a pink solution on a white tile, under the tip of a burette.", "meade", 
     "SCI-0581@alevel-chemistry SCI-0581@gcse gcse-neutralisation"],
