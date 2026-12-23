@@ -8808,3 +8808,14 @@ In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on 
 - **`heartRateExercise`** (`b4-exercise`). One job: the heart rate rises during exercise and stays high for some minutes afterwards. The values are an example.
 - `b2-lungs` reuses `alveolusGases` and the photo `emphysema-lung-sem`. `b2-transpiration` reuses the photo `xylem-cells-thick-red-walls`.
 
+## 23 December 2026: figures for the nervous system, blood glucose, reproductive hormones, genetic cross and evolution Learn lessons
+
+In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on a 320px screen).
+
+- **`reflexArcFlow`** (`b5-nervous`). One job: the order of the five parts of a reflex arc.
+- **`synapseGap`** (`b5-nervous`). One job: a chemical, not the impulse, crosses the gap. A simplification: six dots stand for the chemical, and the gap is drawn much wider than it is.
+- **`glucoseAfterMeal`** (`b5-glucose`). One job: one line returns to normal and the other stays high. The two lines differ in dash pattern as well as colour. No values are given on the vertical axis.
+- **`menstrualHormoneRoles`** (`b5-repro`). One job: the role of each hormone, as a three-row table.
+- **`punnettHeterozygous`** (`b6-alleles`). One job: the four outcomes of Bb × Bb. Each box gives the genotype and the phenotype in words, so shading is not the only cue.
+- **`selectionSteps`** (`b6-evolution`). One job: the four steps of natural selection in order. `b6-evolution` also reuses the photo `peppered-moths-dark-and-pale`.
+

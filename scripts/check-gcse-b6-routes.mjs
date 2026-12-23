@@ -6,9 +6,11 @@ import { servePublic } from './browser-test-site.mjs';
 // Independent one-based audit positions, including the Punnett-square question added after the initial alleles array
 // (the two build-it squares are Q13 and Q14 and the written question is Q15, so it is Q16).
 const lessons = {
-  'inheritance-cross': {year:11, sets:{alleles:[2,3,4,6,7,10,11,16], traps:[2,3,12]}},
-  'selection-and-variation': {year:11, sets:{evolution:[1,2,3,5,6,8], traps:[5,6,11]}}
+  'inheritance-cross': {year:11, sets:{traps:[2,3,12]}},
+  'selection-and-variation': {year:11, sets:{traps:[5,6,11]}}
 };
+// Every B6 lesson has its own written Learn lesson. The Year 11 lesson still links to these question sets at its end.
+const endLinks = {'inheritance-cross':['alleles'], 'selection-and-variation':['evolution']};
 const {server, base} = await servePublic();
 let browser;
 try {
@@ -39,7 +41,7 @@ try {
   for (const [id,{year,sets}] of Object.entries(lessons)) {
     for (const [set, positions] of Object.entries(sets)) {
       for (const i of positions) {
-        const ht = (set === 'alleles' && i === 11) || (set === 'traps' && i === 3);
+        const ht = set === 'traps' && i === 3;
         expected.push([id,set,i,ht ? 'HT' : 'F']);
       }
       const path = '/science-catch-up/lesson/?topic=' + id + '&year=' + year;
@@ -65,7 +67,7 @@ try {
     await page.locator('.school-b1-routes').waitFor();
     await page.locator(`.school-breadcrumb[href="/science-catch-up/?year=${year}"]`).waitFor();
     assert.equal(await page.locator('.school-breadcrumb').getAttribute('href'), '/science-catch-up/?year='+year);
-    for (const set of Object.keys(sets).filter(set=>set!=='traps')) {
+    for (const set of endLinks[id]) {
       assert.equal(await page.locator(`.school-b1-routes a[href="/gcse/#lesson-b6-${set}"]`).count(),1);
     }
   }
@@ -78,7 +80,7 @@ try {
   await page.waitForURL('**/gcse/#lesson-b6-resist');
 
   // Inherited disorders, Selective breeding and Resistant bacteria have their own written Learn lessons: the topic row and Reteach open them.
-  for (const [set, title] of [['disorders', 'Inherited disorders and sex determination'], ['breeding', 'Selective breeding'], ['resist', 'Resistant bacteria']]) {
+  for (const [set, title] of [['disorders', 'Inherited disorders and sex determination'], ['breeding', 'Selective breeding'], ['resist', 'Resistant bacteria'], ['alleles', 'Genes, alleles, and genetic crosses'], ['evolution', 'Evolution by natural selection']]) {
     await page.goto(base + '/gcse/#topic-b6');
     assert.match(await page.locator(`[data-lesson="b6-${set}"] a.hub-row-title`).getAttribute('href'), new RegExp('generic=1&topic=b6-' + set + '&'));
     await reach(set, 1);
@@ -105,9 +107,9 @@ try {
     const before = checked ? await feedback.innerText() : '';
     if (checked) assert.match(before,/four boxes is bb/);
     else assert(await feedback.isHidden());
-    await learn.press('Enter');
-    await frame.getByRole('heading',{name:'Inheritance and genetic crosses',exact:true}).waitFor();
-    await frame.getByText(/expected dominant-to-recessive phenotype ratio is 3:1/).first().waitFor();
+    await page.locator('#lesson-learn').press('Enter');
+    await frame.getByRole('heading',{name:'Genes, alleles, and genetic crosses',exact:true}).waitFor();
+    await frame.getByText(/the expected ratio is 3 black : 1 white/).first().waitFor();
     await close.press('Enter');
     await dialog.waitFor({state:'detached'});
     assert.equal(await legend.innerText(),prompt);
@@ -115,12 +117,12 @@ try {
     assert.equal(await input.inputValue(),response);
     if (checked) assert.equal(await feedback.innerText(),before);
     else assert(await feedback.isHidden());
-    assert(await learn.evaluate(el => el === document.activeElement), 'Keyboard focus returns to the initiating button');
+    assert(await page.locator('#lesson-learn').evaluate(el => el === document.activeElement), 'Keyboard focus returns to the initiating button');
   }
   await reach('alleles',16);
   assert.match(await legend.innerText(),/Select every offspring box that shows a mouse with black fur/);
-  await learn.tap();
-  await frame.getByRole('heading',{name:'Inheritance and genetic crosses',exact:true}).waitFor();
+  await page.locator('#lesson-learn').tap();
+  await frame.getByRole('heading',{name:'Genes, alleles, and genetic crosses',exact:true}).waitFor();
   await close.tap();
   await dialog.waitFor({state:'detached'});
   await reach('traps',13);

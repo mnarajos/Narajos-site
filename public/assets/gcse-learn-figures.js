@@ -1122,8 +1122,85 @@ export function heartRateExercise() {
     "The heart rate rises from 70 to 150 beats per minute during the exercise. It stays above 70 for 4 minutes after the exercise stops.");
 }
 
+export function reflexArcFlow() {
+  const box = (y, t, fill) => `<rect x="60" y="${y}" width="200" height="34" rx="6" fill="${fill}" stroke="#000" stroke-width="2"/>${large(160, y + 24, t)}`;
+  const down = y => `<path d="M160 ${y}V${y + 12}" stroke="#000" stroke-width="3"/><path d="M160 ${y + 20}L153 ${y + 9}H167Z" fill="#000"/>`;
+  return picture("The pathway of a reflex arc",
+    diagram("A flow chart from top to bottom: receptor, sensory neurone, relay neurone, motor neurone, effector. The relay neurone is in the central nervous system.", `
+      ${box(6, "receptor", "#e6e8ea")}${down(42)}
+      ${box(64, "sensory neurone", "#cfe0f2")}${down(100)}
+      ${box(122, "relay neurone", "#f6e3a1")}${down(158)}
+      ${box(180, "motor neurone", "#cfe0f2")}${down(216)}
+      ${box(238, "effector", "#e6e8ea")}
+      `, 320, 280),
+    "The relay neurone is in the central nervous system. The impulse does not pass through the conscious part of the brain, so the response is rapid.");
+}
+export function synapseGap() {
+  return picture("A synapse",
+    diagram("The end of one neurone on the left and the start of the next neurone on the right, with a small gap between them. Dots in the gap show a chemical moving from the first neurone to the second.", `
+      <path d="M6 70H112C132 70 132 130 112 130H6Z" fill="#cfe0f2" stroke="#000" stroke-width="2"/>
+      <path d="M314 70H208C188 70 188 130 208 130H314Z" fill="#cfe0f2" stroke="#000" stroke-width="2"/>
+      ${[[140, 84], [152, 100], [142, 116], [164, 88], [170, 110], [180, 98]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.4" fill="#b4540a" stroke="#000" stroke-width="1"/>`).join("")}
+      ${large(60, 106, "neurone")}${large(260, 106, "neurone")}
+      ${flow(30, 96, 50)}${flow(226, 292, 50)}
+      ${large(64, 34, "impulse")}${large(258, 34, "new impulse")}
+      ${large(160, 160, "chemical")}${large(160, 182, "diffuses across")}
+      `, 320, 192),
+    "The electrical impulse does not cross the gap. A chemical diffuses across and starts a new electrical impulse in the next neurone.");
+}
+export function glucoseAfterMeal() {
+  return picture("Blood glucose after a meal",
+    diagram("A graph of blood glucose concentration against time in hours after a meal. The line for person A rises a little and returns to the starting level by 2 hours. The line for person B rises much higher and is still high at 4 hours.", `
+      <path d="M54 18V186H312" fill="none" stroke="#000" stroke-width="2"/>
+      ${[0, 1, 2, 3, 4].map(t => `<path d="M${54 + t * 60} 186V192" stroke="#000" stroke-width="2"/>${large(54 + t * 60, 212, t)}`).join("")}
+      <path d="M54 150C84 150 90 112 114 112C140 112 150 150 174 150H294" fill="none" stroke="#1f6fb4" stroke-width="3.6"/>
+      <path d="M54 136C90 136 100 44 144 44C190 44 230 70 294 84" fill="none" stroke="#b4540a" stroke-width="3.6" stroke-dasharray="10 5"/>
+      ${large(250, 142, "person A")}${large(62, 38, "person B", "start")}
+      ${large(6, 12, "Blood glucose concentration", "start")}${large(183, 238, "Time after a meal (hours)")}
+      `, 320, 246),
+    "Person A makes insulin, and the cells respond to it, so the blood glucose concentration returns to normal. Person B has diabetes. The line for person B is dashed.");
+}
+export function menstrualHormoneRoles() {
+  const row = (y, h, job, fill) => `<rect x="6" y="${y}" width="136" height="46" fill="${fill}" stroke="#000" stroke-width="2"/><rect x="142" y="${y}" width="192" height="46" fill="#fff" stroke="#000" stroke-width="2"/>${large(74, y + 30, h)}${large(238, y + 30, job)}`;
+  return picture("Hormones in the menstrual cycle",
+    diagram("A table with three rows. FSH: an egg matures. LH: the egg is released. Oestrogen and progesterone: maintain the uterus lining.", `
+      ${row(6, "FSH", "an egg matures", "#cfe0f2")}
+      ${row(52, "LH", "the egg is released", "#f6e3a1")}
+      <rect x="6" y="98" width="136" height="60" fill="#e3d2ee" stroke="#000" stroke-width="2"/><rect x="142" y="98" width="192" height="60" fill="#fff" stroke="#000" stroke-width="2"/>
+      ${large(74, 122, "oestrogen,")}${large(74, 146, "progesterone")}${large(238, 122, "maintain the")}${large(238, 146, "uterus lining")}
+      `, 340, 166),
+    "FSH and LH come from the pituitary gland. Oestrogen and progesterone come from the ovaries.");
+}
+export function punnettHeterozygous() {
+  const cell = (x, y, value, word, fill) => `<rect x="${x}" y="${y}" width="96" height="62" fill="${fill}" stroke="#000" stroke-width="1.6"/>${large(x + 48, y + 27, value)}${large(x + 48, y + 50, word)}`;
+  return picture("A cross between two heterozygous mice",
+    diagram("A Punnett square for the cross Bb with Bb. The alleles B and b from one parent are along the top. The alleles B and b from the other parent are down the side. The four boxes are BB, black; Bb, black; Bb, black; and bb, white.", `
+      ${large(202, 20, "Parent 1: Bb")}${large(154, 46, "B")}${large(250, 46, "b")}
+      ${large(4, 122, "Parent 2:", "start")}${large(4, 144, "Bb", "start")}${large(92, 92, "B")}${large(92, 154, "b")}
+      ${cell(106, 56, "BB", "black", "#d9dde1")}${cell(202, 56, "Bb", "black", "#d9dde1")}
+      ${cell(106, 118, "Bb", "black", "#d9dde1")}${cell(202, 118, "bb", "white", "#fff")}
+      `, 320, 188),
+    "Three of the four boxes have at least one B allele, so the expected ratio is 3 black : 1 white. The probability of white fur is 1 in 4, which is 25%.");
+}
+export function selectionSteps() {
+  const box = (y, a, b) => `<rect x="20" y="${y}" width="280" height="54" rx="6" fill="#e7f1ee" stroke="#000" stroke-width="2"/>${large(160, y + 23, a)}${large(160, y + 45, b)}`;
+  const down = y => `<path d="M160 ${y}V${y + 10}" stroke="#000" stroke-width="3"/><path d="M160 ${y + 18}L153 ${y + 7}H167Z" fill="#000"/>`;
+  return picture("The steps of natural selection",
+    diagram("A flow chart of four steps from top to bottom. One: individuals in a population show variation. Two: those best suited to the environment survive and breed. Three: they pass on their alleles to their offspring. Four: over many generations, the characteristic becomes more common.", `
+      ${box(4, "Individuals in a", "population show variation")}${down(60)}
+      ${box(80, "Those best suited to the", "environment survive and breed")}${down(136)}
+      ${box(156, "They pass on their alleles", "to their offspring")}${down(212)}
+      ${box(232, "Over many generations, the", "characteristic is more common")}
+      `, 320, 292),
+    "Use these four steps, in this order, for any question on natural selection. Name the characteristic and the environment in the question.");
+}
+
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
 export const gcseLearnFigures = {
+  "b5-nervous": [{after: 2, build: reflexArcFlow}, {after: 3, build: synapseGap}],
+  "b5-glucose": {after: 2, build: glucoseAfterMeal},
+  "b5-repro": {after: 2, build: menstrualHormoneRoles},
+  "b6-alleles": {after: 3, build: punnettHeterozygous},
   "b2-enzymes": [{after: 1, build: lockKeyDenatured}, {after: 2, build: enzymeTemperatureCurve}],
   "b2-enzymes2": {after: 2, build: iodineSpottingTile},
   "b3-vaccination": {after: 3, build: antibodyTwoResponses},
