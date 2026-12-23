@@ -41,13 +41,13 @@
           "A curative therapy aims to remove the cause of a disease. In an organ transplant, a failing organ such as a kidney is replaced with an organ from a donor. In cell therapy, healthy cells are given to replace faulty ones. An example is a bone marrow transplant for leukaemia: the new stem cells make healthy blood cells.",
           "Gene therapy is a molecular therapy. A working copy of a gene is delivered into the patient's cells, often using a harmless virus as a carrier, so that the cells can make a protein that was missing."]],
         ["c", "gene", "A child cannot make one protein because a single gene is faulty. Which therapy targets the cause most directly?", "Gene therapy.",
-          [["An organ transplant.", "A whole organ is not needed when one gene is at fault."], ["A plaster cast.", "A cast supports a broken bone."], ["A course of antibiotics.", "Antibiotics treat bacterial infections."]],
+          [["An organ transplant.", "A whole organ is not needed when one gene is at fault."], ["Regular doses of the missing protein.", "This replaces the protein for a time, but the gene is still faulty."], ["A blood transfusion.", "This replaces blood cells for a time. It does not correct a gene."]],
           "Gene therapy supplies a working copy of the faulty gene.", "At what level is the fault?"],
         ["i", "suitable", "Which therapy is suitable?", [
           "The suitable therapy depends on where the fault is. A whole organ damaged beyond repair needs an organ transplant. If one type of cell is faulty, replacing those cells may be enough. If a single gene is faulty, gene therapy targets the cause itself.",
           "Each has limits. Donor organs and matched donor cells are scarce and can be rejected, so immunosuppressant drugs are needed, and these raise the risk of infection. Gene therapy is new and expensive, is available for few conditions, and its effect may not last."]],
         ["c", "marrow", "Why does a bone marrow transplant help in leukaemia?", "New stem cells make healthy blood cells.",
-          [["It removes a faulty gene from every cell.", "The transplant replaces cells; it does not change the genes in other cells."], ["It kills the bacteria in the blood.", "Leukaemia is a cancer of blood cells, not a bacterial infection."], ["It replaces the valves of the heart.", "Bone marrow makes blood cells."]],
+          [["It removes a faulty gene from every cell.", "The transplant replaces cells; it does not change the genes in other cells."], ["It kills the bacteria in the blood.", "Leukaemia is a cancer of blood cells, not a bacterial infection."], ["It adds a working copy of one gene.", "That is gene therapy. A bone marrow transplant replaces cells."]],
           "Bone marrow contains stem cells that make blood cells.", "What does bone marrow make?"],
         ["w", "limit", "Give one limitation of an organ transplant and explain it.",
           ["The organ can be rejected, because the immune system recognises the donor's antigens as foreign.", "Immunosuppressant drugs are needed, and these raise the risk of infection.", "Or: donor organs are scarce, so patients wait."],
@@ -62,7 +62,7 @@
           "Neither can be cured at present, because the cause, the immune system attacking the body's own tissue, cannot yet be switched off for good. Management aims to relieve symptoms, improve quality of life and slow further damage. Both diseases can go into remission, a period when symptoms ease or disappear, and then return."],
           [F(hb + "f171-myelin-change.svg", 280, 305, "Two nerve fibres. On the first, intact segments of myelin cover the fibre and the signal arrow is unbroken. On the second, one segment of myelin is damaged and the signal arrow is broken.", "Multiple sclerosis: where myelin is damaged, impulses may slow or be blocked."), F(hb + "f171-inflamed-joint.svg", 280, 300, "A simplified section of a joint. Two bone ends face each other across a joint space, surrounded by an inflamed lining.", "Rheumatoid arthritis: the lining of the joint is inflamed, so the joint swells and stiffens.")]],
         ["c", "remission", "A person with MS has had no symptoms for a year. Which term describes this?", "Remission, as symptoms may return.",
-          [["Cure, as the disease has gone.", "MS cannot be cured at present, and symptoms can return."], ["Palliation, at the end of life.", "Palliative care relieves symptoms when a disease cannot be cured; this is a symptom-free period."], ["Infection, from a pathogen.", "MS is an autoimmune disease, not an infection."]],
+          [["Cure, as the disease has gone.", "MS cannot be cured at present, and symptoms can return."], ["Palliation, at the end of life.", "Palliative care relieves symptoms when a disease cannot be cured; this is a symptom-free period."], ["Relapse, as the symptoms have returned.", "A relapse is when symptoms come back. This person has had none for a year."]],
           "Remission is a period when symptoms ease or disappear. The disease is still present.", "Could the symptoms come back?"],
         ["i", "how", "Ways of managing", [
           "Medication: some medicines reduce the activity of the immune system, so there is less damage and there are fewer relapses. Anti-inflammatory medicines and pain relief reduce swelling and pain in rheumatoid arthritis. Medicines that lower immune activity raise the risk of infection.",
@@ -128,7 +128,7 @@
           [["A radiologist.", "A radiologist interprets images such as X-rays."], ["A dermatologist.", "A dermatologist specialises in the skin and may take the sample."], ["A practice nurse.", "A nurse takes measurements and samples."]],
           "Pathologists study samples of tissue and blood.", "Who works with samples in the laboratory?"],
         ["c", "mammogram", "A mammogram shows an unusual area. Who interprets the image?", "A radiologist.",
-          [["A pathologist.", "A pathologist studies samples, not images."], ["A dermatologist.", "A dermatologist specialises in the skin."], ["A receptionist.", "Interpreting images needs a specialist doctor."]],
+          [["A pathologist.", "A pathologist studies samples, not images."], ["A dermatologist.", "A dermatologist specialises in the skin."], ["A practice nurse.", "Interpreting images needs a specialist doctor."]],
           "Radiologists interpret X-rays, mammograms and scans.", "Which specialist works with images?"],
         ["i", "skills", "Interpersonal skills and the consultation room", [
           "Good interpersonal skills help diagnosis. A practitioner who listens, uses plain words and shows respect helps the patient to give a full and honest history.",
