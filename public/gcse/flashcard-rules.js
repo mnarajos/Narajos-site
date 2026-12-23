@@ -15,6 +15,15 @@
 window.KeystoneGcseFlashRules={
  ALTS:{
   ok:[
+   ["They repel",["repel","repel each other","they repel each other","repulsion","push apart","they push apart"]],
+   ["They attract",["attract","attract each other","they attract each other","attraction","pull together","they pull together"]],
+   ["Pressure increases",["increases","increase","goes up","pressure goes up","it increases","it rises","rises","pressure rises"]],
+   ["It decreases",["decreases","decrease","goes down","it gets weaker","gets weaker","weaker","decreases in strength","falls"]],
+   ["It stays the same",["stays the same","does not change","doesn't change","unchanged","no change","remains the same"]],
+   ["Loss of electrons",["electron loss","electrons are lost","electrons lost","loses electrons","lose electrons","losing electrons","loss of electron","loss of e-"]],
+   ["Gain of electrons",["electron gain","electrons are gained","electrons gained","gains electrons","gain electrons","gaining electrons","gain of electron","gain of e-"]],
+   ["78%",["4/5","four fifths","about 4/5","approximately 4/5"]],
+   ["21%",["1/5","one fifth","about 1/5","approximately 1/5"]],
    ["Joule", ["joules"]],
    ["Ampere", ["amperes", "amps"]],
    ["Volt", ["volts"]],
@@ -31,6 +40,13 @@ window.KeystoneGcseFlashRules={
   avoid:[
   ],
   reject:[
+   ["They repel",["attract","attraction"]],
+   ["They attract",["repel","repulsion"]],
+   ["Pressure increases",["decreases","stays the same"]],
+   ["It decreases",["increases","stays the same"]],
+   ["It stays the same",["increases","decreases"]],
+   ["Loss of electrons",["gain of electrons","gains electrons","gain of e-"]],
+   ["Gain of electrons",["loss of electrons","loses electrons","loss of e-"]],
    ["Joule", ["watt", "newton"]],
    ["Ampere", ["volt", "watt"]],
    ["Volt", ["ampere", "watt"]],
@@ -89,6 +105,7 @@ window.KeystoneGcseFlashRules={
  FHINT_AUTO:[
  ],
  FLIP:[
+  "Carbon monoxide",
   "Ohm",
   "kg/m³",
   "Gamma radiation",
@@ -110,8 +127,6 @@ window.KeystoneGcseFlashRules={
   "They have mobile delocalised electrons",
   "A gas may escape",
   "A salt and hydrogen",
-  "Loss of electrons",
-  "Gain of electrons",
   "Combustion",
   "Thermal decomposition",
   "Chemical reactants",
@@ -126,14 +141,9 @@ window.KeystoneGcseFlashRules={
   "Sedimentation and biological treatment",
   "Less mining and extraction needed",
   "Heating",
-  "Pressure increases",
   "Two protons and two neutrons",
   "Decreases by 2",
-  "It stays the same",
   "Thinking distance + braking distance",
-  "They repel",
-  "They attract",
   "An electric current",
-  "It decreases",
  ]
 };

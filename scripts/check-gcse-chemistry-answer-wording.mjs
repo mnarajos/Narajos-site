@@ -9,7 +9,7 @@ const rules=context.window.KeystoneGcseFlashRules, decks=context.window.Keystone
 const all=Object.values(decks).flat();
 const marker=context.window.KeystoneFlashMatch.create({alts:rules.ALTS,strict:rules.STRICT,twins:rules.TWINS,hintAuto:rules.FHINT_AUTO,flip:rules.FLIP,board:'AQA',otherTermRejects:false,terms:()=>all.flatMap(c=>[c[1],...(c[2]||[])])});
 const typed=Object.entries(decks).filter(([id])=>/^c\d+$/.test(id)).flatMap(([,cards])=>cards.filter(c=>String(c[1]).trim().split(/\s+/).length<=5&&!marker.flipOnly(c[1])&&context.window.KeystoneFlashRunner.keyboardable(c[1],c[2]||[])));
-assert.equal(typed.length,25,'reviewed Chemistry typed-card count');
+assert.equal(typed.length,26,'reviewed Chemistry typed-card count');
 for(const [clue,answer,aliases=[]] of typed){
  const accepted=[answer,...aliases];
  for(const word of accepted){assert.equal(marker.match(word,accepted),'exact',clue+': '+word);assert.equal(marker.reject(),false,clue+': '+word);}
@@ -17,7 +17,9 @@ for(const [clue,answer,aliases=[]] of typed){
  for(const wrong of reject[1]){assert.equal(marker.match(wrong,accepted),'',clue+': '+wrong);assert.equal(marker.reject(),true,clue+': '+wrong+' must be a definite reject');}
 }
 function trial(answer,text,result,rejected=false){const card=typed.find(c=>c[1]===answer);assert(card,answer);assert.equal(marker.match(text,[card[1],...(card[2]||[])]),result,text);assert.equal(marker.reject(),rejected,text+' reject');}
-trial('Carbon monoxide','carbon monoxde','near');trial('Fractional distillation','fractional distilation','near');
+trial('Fractional distillation','fractional distilation','near');
+assert(marker.flipOnly('Carbon monoxide'), 'CO/Co case ambiguity remains on Flip it');
+trial('78%','4/5','exact');trial('21%','1/5','exact');
 trial('78%','80%','exact');trial('21%','20%','exact');trial('78%','45%','');trial('21%','15%','');
 trial('−1','-1','exact');trial('−1','+1','',true);trial('+1','1+','exact');trial('+1','-1','',true);trial('+1','1-','',true);trial('−1','1-','exact');
-console.log('All 25 GCSE Chemistry typed cards accept their alternatives and reject their named wrong answers.');
+console.log('All 26 GCSE Chemistry typed cards accept their alternatives and reject their named wrong answers.');
