@@ -60,7 +60,7 @@
           "The seminal vesicle and the prostate add fluid to the sperm. The mixture is semen. It leaves the body through the urethra."],
           [F(hb + "f170-male-side-view.svg", 340, 332, "A simplified side view with the front of the body on the left. Labels name the vas deferens, bladder, seminal vesicle, prostate, epididymis, testis and urethra. The vas deferens runs from the epididymis up and over the bladder.", "Simplified side view, not to scale. The front of the body is on the left. There are two testes, but only one is shown.")]],
         ["c", "tube", "In a side view, a tube runs from the epididymis up and over the bladder. Name this tube.", "Vas deferens",
-          [["Urethra", "The urethra leads out of the body through the penis."], ["Ureter", "A ureter carries urine from a kidney to the bladder."], ["Oviduct", "An oviduct is part of the female reproductive system."]],
+          [["Urethra", "The urethra leads out of the body through the penis."], ["Ureter", "A ureter carries urine from a kidney to the bladder."], ["Seminal vesicle", "The seminal vesicle is a gland behind the bladder. It adds fluid to the sperm."]],
           "The vas deferens, or sperm duct, carries sperm from the epididymis.", "Which tube carries sperm away from the testis?"],
         ["i", "route", "The route of sperm", [
           "Follow the route from start to finish: testis, epididymis, vas deferens, urethra.",
