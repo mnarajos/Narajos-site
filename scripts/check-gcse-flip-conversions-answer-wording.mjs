@@ -7,7 +7,7 @@ for(const file of ['assets/flashcard-match.js','assets/flashcard-runner.js','gcs
 }
 const rules=c.window.KeystoneGcseFlashRules, decks=c.window.KeystoneGcseDecks, cards=Object.values(decks).flat();
 const matcher=c.window.KeystoneFlashMatch.create({alts:rules.ALTS,strict:rules.STRICT,twins:rules.TWINS,hintAuto:rules.FHINT_AUTO,flip:rules.FLIP,board:'AQA',terms:()=>cards.flatMap(card=>[card[1],...(card[2]||[])])});
-for(const answer of ['They repel','They attract','Pressure increases','It decreases','It stays the same','Loss of electrons','Gain of electrons']) {
+for(const answer of ['They repel','They attract','Pressure increases','It decreases','It stays the same','Loss of electrons','Gain of electrons','Ohm','kg/m³','Gamma radiation','Gamma rays']) {
   const card=cards.find(card=>card[1]===answer), ok=rules.ALTS.ok.find(row=>row[0]===answer), wrong=rules.ALTS.reject.find(row=>row[0]===answer);
   assert(card&&ok&&wrong,answer+' has a card and reviewed answers');
   assert(!matcher.flipOnly(answer),answer+' can be typed');
@@ -21,4 +21,4 @@ for(const [answer,right,wrong] of [['78%','4/5','45%'],['21%','1/5','15%']]) {
   assert.equal(matcher.match(wrong,[answer,...(card[2]||[])]),'',wrong+' is not the fraction');
 }
 assert(matcher.flipOnly('Carbon monoxide'),'CO and Co need a case-aware marker before typing is safe');
-console.log('Seven GCSE Flip-to-Type cards, numerical fractions and the carbon-monoxide safeguard passed the shared marker.');
+console.log('Eleven GCSE Flip-to-Type cards, numerical fractions and the carbon-monoxide safeguard passed the shared marker.');

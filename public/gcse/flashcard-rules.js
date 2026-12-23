@@ -15,6 +15,10 @@
 window.KeystoneGcseFlashRules={
  ALTS:{
   ok:[
+   ["Ohm",["ohms"]],
+   ["kg/m³",["kg/m3","kg m-3","kilograms per cubic metre","kilograms per cubic meter"]],
+   ["Gamma radiation",["gamma","gamma rays","γ","γ radiation","γ rays"]],
+   ["Gamma rays",["gamma","gamma radiation","γ","γ rays","γ radiation"]],
    ["They repel",["repel","repel each other","they repel each other","repulsion","push apart","they push apart"]],
    ["They attract",["attract","attract each other","they attract each other","attraction","pull together","they pull together"]],
    ["Pressure increases",["increases","increase","goes up","pressure goes up","it increases","it rises","rises","pressure rises"]],
@@ -40,6 +44,10 @@ window.KeystoneGcseFlashRules={
   avoid:[
   ],
   reject:[
+   ["Ohm",["volt","ampere"]],
+   ["kg/m³",["kg m3","g/cm3"]],
+   ["Gamma radiation",["alpha radiation","beta radiation"]],
+   ["Gamma rays",["alpha rays","beta rays"]],
    ["They repel",["attract","attraction"]],
    ["They attract",["repel","repulsion"]],
    ["Pressure increases",["decreases","stays the same"]],
@@ -104,12 +112,9 @@ window.KeystoneGcseFlashRules={
  ],
  FHINT_AUTO:[
  ],
+ TYPED:["They repel","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons"],
  FLIP:[
   "Carbon monoxide",
-  "Ohm",
-  "kg/m³",
-  "Gamma radiation",
-  "Gamma rays",
   "Site of aerobic respiration",
   "Protein synthesis",
   "Image size ÷ real size",
