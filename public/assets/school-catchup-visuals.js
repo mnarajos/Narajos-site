@@ -1,5 +1,5 @@
 import { airSac, arrow, blue, circle, compare, diagram, ink, line, node, periodicOutline,
-  picture, rust, steps, teal, text, violet } from "./catchup-models.js";
+  picture, rust, steps, teal, text, violet, waterArrow } from "./catchup-models.js";
 import { photo } from "./catchup-photos.js";
 
 function cells() {
@@ -44,7 +44,7 @@ function cells() {
 
 function osmosis(forQuestion = false) {
   const water = [[55,56],[38,82],[103,60],[84,112],[47,135],[113,150],[58,168],[124,177],[22,100],[138,152],
-    [217,53],[192,106],[250,81],[265,172],[206,163],[235,137]];
+    [217,53],[212,112],[250,81],[265,172],[206,163],[235,137]];
   const solute = [[116,100],[94,154],[205,78],[241,55],[275,101],[209,139],[246,166],[272,124]];
   const drawing = `
     <rect x="14" y="33" width="292" height="154" rx="10" fill="#e6f3fa" stroke="${ink}" stroke-width="2"/>
@@ -52,17 +52,17 @@ function osmosis(forQuestion = false) {
     ${[54,81,108,135,162].map(y => line(154,y,166,y,"white",3)).join("")}
     ${water.map(([x,y]) => circle(x,y,4,"white",blue)).join("")}
     ${solute.map(([x,y]) => `<rect x="${x-5}" y="${y-5}" width="10" height="10" rx="1" fill="${violet}"/>`).join("")}
-    ${forQuestion ? "" : arrow(99,81,185,81,blue,3.5)+arrow(203,120,125,120,blue,1.4)}
+    ${forQuestion ? "" : [54,81,108].map(y => waterArrow(130,190,y)).join("")+waterArrow(190,130,135)}
     ${text(77,23,"A · more dilute")}${text(237,23,"B · more concentrated",ink,14)}
-    ${text(160,207,"Partially permeable membrane",blue)}
+    ${text(160,207,"Partially permeable membrane")}
     ${circle(42,229,4,"white",blue)}${text(53,234,"Water",ink,15,"start")}
     <rect x="157" y="224" width="10" height="10" fill="${violet}"/>
     ${text(173,234,"Dissolved particles",ink,14,"start")}`;
   const description = "Equal volumes divided by a partially permeable membrane. Side A is more dilute, with more water particles and fewer dissolved particles. Side B is more concentrated, with fewer water particles and more dissolved particles.";
   return forQuestion ? picture("Sides A and B", diagram(description, drawing, 320, 244))
     : picture("Net water movement A → B",
-      diagram(description + " Water crosses both ways, but more crosses from A to B.", drawing, 320, 244),
-      "Water crosses both ways. The thicker arrow shows the direction in which more water crosses.");
+      diagram(description + " Blue wavy arrows show water crossing the membrane: three point from A to B and one points from B to A.", drawing, 320, 244),
+      "The blue wavy arrows show water. It crosses both ways, but more crosses from A to B.");
 }
 
 function activeTransport() {

@@ -8645,6 +8645,18 @@ Second half of the label-size work. Measured at 320 px, the smallest labels were
 - Black labels at 19 units (14px or more at 320px); "Colourless" and "Pink" each have a straight line ending inside the part. No ratios are printed, because the next question asks for the ratio of the 3 cm cube.
 - Checked in the lesson page at 320, 390 and 768px wide. A drawn figure can now sit in a lesson's photo list (`build` entry in `gcse-learn-photos.js`).
 
+## 23 December 2026: GCSE figures for the weakest Year 11 topics
+
+The owner chose to redraw all six figures on the shortlist and add the missing osmosis graph. The figures on 28 GCSE Learn pages and 5 by-year lessons (ions and formulae, moles, acids, electrolysis, osmosis practical) were looked at by eye first; most were sound.
+
+- **`osmosisMassGraph` (`b1-osmosis2`), new.** The page explained where the line crosses zero but showed no graph. The values are made up, are labelled as made up in the caption, and do not all sit on the line. The line crosses zero on a grid line, at 0.3 mol/dm³.
+- **`brine` (`salt-electrolysis`).** Showed only Na⁺, so hydrogen and chlorine appeared from nowhere. All four ions are now drawn. Only the two that are discharged have arrows.
+- **`osmosis` (`school-catchup-visuals.js`) and `osmosisMembrane` (`gcse-learn-figures.js`).** Water now moves by blue wavy arrows through the membrane, using the shared `waterArrow` in `catchup-models.js`. More water moving one way is shown by more arrows, not a thicker one. In `osmosisMembrane` the arrow was below the box and did not cross the membrane.
+- **`metalDisplacement`.** Labels were explanations. They are now names (zinc, copper, copper sulfate solution) and the copper is drawn as a layer on the zinc.
+- **`saltsApparatus`.** Now four stages. The excess copper oxide is visible in the beaker and then in the filter paper, the step AQA reports pupils leave out.
+- **`molarRatio`.** Atoms carry their symbols and each number of moles sits under its substance.
+- **Electrolysis question figure (`diagram-practice.js`).** The letters A to C sat on the beaker and an arrow. They are now outside the beaker, and C points to clear liquid.
+
 ## 23 December 2026: five figures for new GCSE Learn lessons
 
 All five are in `public/assets/gcse-learn-figures.js` and are placed through `build` entries in `gcse-learn-photos.js`. Labels are black at 19 units, which displays at 17px on a 320px screen. Label lines are thin and straight and end on their part. Checked in the lesson pages at 320 and 390px wide.

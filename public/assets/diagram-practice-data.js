@@ -169,7 +169,7 @@ export const topics = {
     states: [["electrolysis", "Copper chloride solution", "This is a teaching diagram of products at inert electrodes. The arrows represent movement of oppositely charged ions.", "Two electrodes in solution connected to a power supply. The left is negative and gains an orange coating. The right is positive and has bubbles."]],
     parts: { A: part(220, 155, "Electrode connected to the minus terminal", "Cathode", "Copper ions gain electrons here."),
       B: part(393, 154, "Electrode connected to the plus terminal", "Anode", "Chloride ions lose electrons here."),
-      C: part(302, 210, "Liquid carrying the ions", "Electrolyte", "Contains mobile ions that carry charge.") },
+      C: part(456, 276, "Liquid carrying the ions", "Electrolyte", "Contains mobile ions that carry charge.") },
     questions: [
       label(["A", "B", "C"], "Use the supply signs to identify the electrodes. The electrolyte is the liquid."),
       point("Select the electrode that gains a copper coating.", "A", "Positive copper ions are attracted to the negative cathode."),
