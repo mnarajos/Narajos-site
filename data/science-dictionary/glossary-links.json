@@ -796,7 +796,8 @@
     "entry": "SCI-0550"
   },
   "gcse-mobile-phase": {
-    "entry": "SCI-0551"
+    "entry": "SCI-0551",
+    "differs": "The GCSE lesson describes liquid chromatography; the dictionary also covers a gas mobile phase."
   },
   "gcse-mole": {
     "entry": "SCI-0555"
@@ -1090,7 +1091,8 @@
     "entry": "SCI-0940"
   },
   "gcse-unsaturated": {
-    "entry": "SCI-0945"
+    "entry": "SCI-0945",
+    "differs": "The GCSE lesson focuses on carbon–carbon double bonds; the broader dictionary meaning also includes triple bonds."
   },
   "gcse-vaccination": {
     "entry": "SCI-0947"
@@ -2950,7 +2952,7 @@
     "entry": null
   },
   "sensory-receptor": {
-    "entry": null
+    "entry": "SCI-0754"
   },
   "photoreceptor": {
     "entry": null
@@ -3119,7 +3121,8 @@
     "entry": "SCI-0886"
   },
   "gcse-infer": {
-    "entry": "SCI-0456"
+    "entry": "SCI-0456",
+    "differs": "The glossary defines the verb infer; the dictionary defines the related noun inference."
   },
   "gcse-eukaryotic": {
     "entry": "SCI-0334",
