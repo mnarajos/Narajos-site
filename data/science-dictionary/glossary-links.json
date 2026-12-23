@@ -2417,7 +2417,8 @@
     "entry": null
   },
   "aaq-substrate-respiration": {
-    "entry": null
+    "entry": null,
+    "reason": "The available substrate entry is the substance acted on by an enzyme; the lesson means a respiratory fuel."
   },
   "aaq-oviduct": {
     "entry": null
@@ -2768,7 +2769,8 @@
     "entry": null
   },
   "causal": {
-    "entry": null
+    "entry": "SCI-0131",
+    "differs": "The lesson defines the adjective causal; the dictionary defines the related noun causation."
   },
   "immerse": {
     "entry": null
@@ -2816,7 +2818,8 @@
     "entry": null
   },
   "control-treatment": {
-    "entry": null
+    "entry": null,
+    "reason": "The available entry describes a control group; the lesson describes the comparison treatment."
   },
   "colorimeter-blank": {
     "entry": null
@@ -3035,7 +3038,8 @@
     "entry": null
   },
   "translocation-mutation": {
-    "entry": null
+    "entry": null,
+    "reason": "The available translocation entry describes movement in plant phloem, not a chromosomal mutation."
   },
   "silent-mutation": {
     "entry": null
@@ -3099,13 +3103,16 @@
     "entry": null
   },
   "competitive-inhibition": {
-    "entry": null
+    "entry": null,
+    "reason": "The available entry defines a competitive inhibitor molecule; the lesson defines the inhibition process."
   },
   "non-competitive-inhibition": {
-    "entry": null
+    "entry": null,
+    "reason": "The available entry defines a non-competitive inhibitor molecule; the lesson defines the inhibition process."
   },
   "nad": {
-    "entry": null
+    "entry": null,
+    "reason": "The available entry is specifically reduced NAD; the lesson describes NAD more generally."
   },
   "frequency-ecology": {
     "entry": null
