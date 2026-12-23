@@ -48,6 +48,15 @@ The website does not require accounts or have donation or payment features. Font
 
 The `public/` folder is intended for the existing Cloudflare Worker or Pages deployment. Changes on `main` can be deployed through the existing GitHub/Cloudflare integration if configured. **Do not create a new domain mapping or change DNS.**
 
+After each merge to `main`, the **Live site** workflow (`.github/live-site/check.mjs`)
+waits until https://narajos.com serves the merged files, which normally takes a minute
+or two. If the site still serves older files after 40 minutes, the check fails and
+opens one issue, "narajos.com is not publishing merges", that mentions the owner. The
+issue closes itself after the next merge that reaches the site. These checks take
+turns: a cancelled one was replaced by a newer merge's. A site that cannot be read
+gives a warning, not an issue. Do not call a change live until its check, or a newer
+one, has passed.
+
 The root-level ZIP is a historic one-time import and is **not** used for ongoing updates. Its automatic import workflow has been retired so it cannot overwrite edits to `public/`.
 
 ## Checks
