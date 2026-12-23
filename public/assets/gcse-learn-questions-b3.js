@@ -10,7 +10,7 @@ export const gcseLearnQuestionsB3 = {
     ["A poison that is made by some types of bacteria", "This is a toxin. The bacterium itself is the pathogen."],
     ["A blood cell that destroys microorganisms", "This describes a white blood cell."],
     ["An illness that passes from one person to another", "This is an infectious disease. The pathogen is the microorganism that causes it."]],
-   ["How do bacteria and viruses make a person ill in different ways?", "Bacteria produce toxins, but viruses reproduce inside cells", "Toxins damage tissues. Viruses damage the cells that they reproduce inside.",
+   ["What is the difference between how bacteria and viruses make a person ill?", "Bacteria produce toxins, but viruses reproduce inside cells", "Toxins damage tissues. Viruses damage the cells that they reproduce inside.",
     ["Viruses produce toxins, but bacteria reproduce inside cells", "This is the wrong way round."],
     ["Bacteria damage tissues, but viruses do not cause any damage", "Viruses damage the cells that they reproduce inside."],
     ["Bacteria reproduce rapidly, but viruses cannot reproduce", "Viruses also reproduce rapidly, but only inside cells."]],

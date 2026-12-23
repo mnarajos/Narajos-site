@@ -77,7 +77,7 @@ export const gcseLearnTextB3 = {
   ]
  },
  "b3-drugs": {
-  idea: "Antibiotics kill bacteria but cannot kill viruses. Painkillers treat the symptoms of a disease but do not kill any pathogens.",
+  idea: "Antibiotics kill bacteria but cannot kill viruses. Painkillers treat the symptoms of a disease but do not kill pathogens.",
   parts: [
    ["Antibiotics kill bacteria", "Antibiotics, such as penicillin, are medicines that kill infective bacteria inside the body. The photo below shows the effect of penicillin on bacteria in tubes. Specific bacteria must be treated with specific antibiotics. Antibiotics have greatly reduced deaths from bacterial diseases."],
    ["Viruses need other drugs", "Colds, flu and measles are caused by viruses, so antibiotics do not help. Viruses live and reproduce inside body cells. This makes it difficult to develop drugs that kill viruses without also damaging the body's tissues."],
