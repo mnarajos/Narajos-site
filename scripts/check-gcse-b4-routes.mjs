@@ -98,7 +98,7 @@ try{
   assert.equal(src.searchParams.get('year'),'10');assert.equal(src.searchParams.get('revise'),set);
   assert.equal(src.searchParams.get('route'),'learn');
   if(set==='exercise'&&index===6){
-   assert(await frame.getByText(/During exercise breathing rate rises to bring in more oxygen and remove more carbon dioxide/i).isVisible(),'Breathing-rate science is immediately visible');
+   assert(await frame.getByText(/During exercise, the heart rate, breathing rate and breath volume increase\. This supplies the muscles with more oxygenated blood/i).isVisible(),'Breathing-rate science is immediately visible');
   }
   if(set==='exercise'&&[10,11,12].includes(index)){
    assert.equal(src.searchParams.get('focus'),'oxygen-debt');

@@ -477,5 +477,21 @@ export const gcseLearnTextP1 = {
    "charge flow = current × time (Q = I t). The time must be in seconds.",
    "In a single closed loop, the current is the same at every point."
   ]
+ },
+ "p1-stores": {
+  idea: "Energy is stored in different ways. When a system changes, energy is transferred from one store to another.",
+  parts: [
+   ["Systems and energy stores", "A system is an object or a group of objects. A moving object has energy in its kinetic store. A raised object has energy in its gravitational potential store. A stretched spring has energy in its elastic potential store. A hot object has energy in its thermal store. Fuels, food and batteries have energy in their chemical store."],
+   ["Three ways to transfer energy", "Energy can be transferred by heating, such as when a flame warms a pan. It can be transferred by a force that does work, such as when you push a trolley. It can also be transferred by a current that does work, such as when a motor is switched on."],
+   ["Up and down", "When you throw a ball up, energy is transferred from its kinetic store to its gravitational potential store. The ball slows down as it rises. When it falls, energy is transferred back to its kinetic store, and it speeds up. The diagram below shows this."],
+   ["Slowing down", "When a car brakes, the friction force between the brakes and the wheels does work. Energy is transferred from the kinetic store of the car to the thermal store of the brakes. Then the surroundings get warmer too. The photo below shows brakes that are hot enough to glow."],
+   ["Boiling water", "A kettle transfers energy in two steps. The current does work, and energy is transferred to the thermal store of the heating element. Then energy is transferred by heating to the thermal store of the water, so the water gets hotter."]
+  ],
+  watch: "Do not write that ‘electrical energy turns into heat energy’. Name the store at the start and the store at the end. Then say how the energy was transferred: by heating, by a force or by a current.",
+  take: [
+   "The main energy stores are kinetic, gravitational potential, elastic potential, thermal and chemical. There are also magnetic, electrostatic and nuclear stores.",
+   "Energy is transferred by heating, by a force that does work, or by a current that does work.",
+   "To describe a change, name the store that loses energy and the store that gains it."
+  ]
  }
 };

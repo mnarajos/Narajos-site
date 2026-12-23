@@ -283,5 +283,37 @@ export const gcseLearnQuestionsB2 = {
    ["The bag keeps out the light, so photosynthesis stops", "The bag is clear, so light still reaches the leaves."],
    ["The bag stops the roots from taking in water from the soil", "The bag is around the leaves. It does not touch the roots."],
    ["The bag makes the air move faster around the leaves", "The bag stops air movement. Faster air movement would increase the rate."]]
+ },
+ "b2-digestion": {
+  prior: ["In which organ are most digested food molecules absorbed into the blood?", "The small intestine", "It has villi, which give it a large surface area.",
+   ["The large intestine", "Water is absorbed here, after most of the food molecules have been absorbed."],
+   ["The stomach", "The stomach mixes food with acid and enzymes."],
+   ["The liver", "The liver makes bile. Food does not pass through it."]],
+  parts: [
+   ["Why can starch not be absorbed into the blood?", "Its molecules are large and insoluble", "They must be broken down into sugars first.",
+    ["Its molecules are small and soluble", "This describes sugars, which can be absorbed."],
+    ["Its molecules are used up in the stomach", "Most starch is broken down in the small intestine. It is not used up in the stomach."],
+    ["Its molecules have no energy in them", "The body does get energy from starch, after it has been digested."]],
+   ["What is made when a protease breaks down a protein?", "Amino acids", "Each protein is a long chain of amino acids.",
+    ["Simple sugars", "These are made from carbohydrates."],
+    ["Fatty acids", "These are made from lipids."],
+    ["Glycerol", "This is made from lipids."]],
+   ["Which organ makes amylase, proteases and lipases?", "The pancreas", "The small intestine makes all three types too.",
+    ["The stomach", "The stomach makes proteases, but not amylase."],
+    ["The liver", "The liver makes bile. Bile is not an enzyme."],
+    ["The gall bladder", "The gall bladder stores bile. It does not make enzymes."]],
+   ["How does emulsifying fat help lipase?", "It gives the fat a larger surface area", "Lipase can reach more of the fat at the same time.",
+    ["It breaks the fat down into fatty acids", "Lipase does this. Bile only makes the drops smaller."],
+    ["It changes the shape of the active site", "This would stop lipase from working."],
+    ["It makes the small intestine more acidic", "Bile is alkaline, so it neutralises acid."]],
+   ["A muscle cell takes in glucose from the blood. What does the cell use most of this glucose for?", "Respiration", "Respiration releases the energy that the muscle needs to contract.",
+    ["Digestion", "The food was digested before the glucose entered the blood."],
+    ["Photosynthesis", "Only plants and algae carry out photosynthesis."],
+    ["Emulsifying fat", "Bile does this in the small intestine."]]
+  ],
+  apply: ["Gallstones can stop bile from reaching the small intestine. Why is fat then digested more slowly?", "The fat stays in large drops, which have a smaller surface area", "The acid is not neutralised either, so the pH is too low for lipase to work well.",
+   ["The body cannot make lipase, because lipase is found only in bile", "Lipase is made in the pancreas and the small intestine. It is not in bile."],
+   ["The fat cannot leave the stomach, because bile pushes it along", "Bile does not move food. Muscles in the wall of the stomach do this."],
+   ["The small intestine is too alkaline, because there is no bile", "Bile is alkaline. Without it, the small intestine is more acidic."]]
  }
 };

@@ -1,18 +1,35 @@
 // Learn text for unfinished GCSE Chemistry lessons, C5 Energy changes, C6 The rate and extent of chemical change, C7 Organic chemistry and C8 Chemical analysis. Text only: diagrams and questions are added later.
 export const gcseLearnTextC5 = {
- "c5-exoendo2": {
-  idea: "An exothermic reaction transfers energy to the surroundings, and an endothermic reaction takes energy in from the surroundings.",
+ "c5-exoendo": {
+  idea: "Some chemical reactions transfer energy to the surroundings. Others take in energy from the surroundings.",
   parts: [
-   ["Exothermic reactions", "In an exothermic reaction, energy is transferred to the surroundings, so the temperature of the surroundings rises. Combustion, many oxidation reactions and neutralisation are exothermic. Uses include self-heating cans and hand warmers. The photo below shows a paper towel burning in a Bunsen burner flame, which gives out energy as heat and light. The video shows logs burning in a wood stove, which is also combustion."],
-   ["Endothermic reactions", "In an endothermic reaction, energy is taken in from the surroundings, so the temperature of the surroundings falls. Thermal decomposition is endothermic, and so is the reaction between citric acid and sodium hydrogencarbonate. A use is the cold pack for sports injuries."],
-   ["Measuring the change", "In the required practical, you measure the temperature change when solutions react. Use an insulated container with a lid to reduce energy transfer to the air. Measure the temperature before, then record the highest or lowest temperature reached. The temperature change is the final temperature minus the starting temperature."],
-   ["Activation energy", "Every reaction needs a minimum amount of energy for the particles to react when they collide. This is the activation energy."]
+   ["Energy is conserved", "Energy is not made or destroyed in a chemical reaction. The amount of energy in the universe is the same before and after the reaction. Energy is only transferred between the reacting chemicals and the surroundings. The surroundings are everything around the reaction, such as the solution, the cup and the air."],
+   ["Exothermic reactions", "An exothermic reaction transfers energy to the surroundings, so the temperature of the surroundings increases. Combustion, neutralisation and many oxidation reactions are exothermic. Hand warmers and self-heating cans use exothermic reactions. The photo below shows a paper towel burning. The video shows logs burning in a wood stove."],
+   ["Endothermic reactions", "An endothermic reaction takes in energy from the surroundings, so the temperature of the surroundings decreases. Thermal decomposition is endothermic. So is the reaction of citric acid with sodium hydrogencarbonate. Some sports injury packs use endothermic reactions. The diagram below compares the two types."],
+   ["Using temperatures to decide", "A thermometer shows which type of reaction has taken place in a solution. If the temperature goes up, the reaction is exothermic. If the temperature goes down, the reaction is endothermic. For example, a reaction mixture cools from 20 °C to 12 °C. Energy has been taken in from the surroundings, so the reaction is endothermic."],
+   ["Reducing energy transfer to the air", "During an exothermic reaction, some energy is transferred to the air. The measured temperature change is then too small. A polystyrene cup is a good insulator, and a lid also helps. Record the highest temperature, because the mixture cools down again when the reaction has finished."]
   ],
-  watch: "Describe what happens to the surroundings. In an exothermic reaction, the thermometer reading goes up because energy goes out to the surroundings.",
+  watch: "Write about the temperature of the surroundings. In an exothermic reaction, the thermometer reading goes up because energy is transferred to the surroundings.",
   take: [
-   "Exothermic reactions transfer energy to the surroundings, so the temperature rises. Examples are combustion and neutralisation.",
-   "Endothermic reactions take in energy from the surroundings, so the temperature falls. An example is thermal decomposition.",
-   "Activation energy is the minimum energy that particles need to react when they collide."
+   "Exothermic: energy is transferred to the surroundings, so their temperature increases. Examples: combustion and neutralisation.",
+   "Endothermic: energy is taken in from the surroundings, so their temperature decreases. Example: thermal decomposition.",
+   "A polystyrene cup and a lid reduce the energy that is transferred to the air."
+  ]
+ },
+ "c5-exoendo2": {
+  idea: "In the required practical, you change one variable and measure the temperature change when two solutions react.",
+  parts: [
+   ["The method", "Put 30 cm³ of dilute hydrochloric acid into a polystyrene cup. Measure its temperature. Add 5 cm³ of sodium hydroxide solution, put on the lid and stir. Record the highest temperature. Keep adding 5 cm³ at a time until you have added 40 cm³. The photos below show the equipment."],
+   ["The variables", "You change the volume of sodium hydroxide solution, so it is the independent variable. You measure the temperature, so the temperature change is the dependent variable. The control variables include the volume and the concentration of the acid. If these changed too, you could not tell what caused the result."],
+   ["What the results show", "At first, the temperature goes up each time, because neutralisation is exothermic. It is highest when the alkali has just neutralised all the acid. If you add more alkali, there is no acid left to react. The extra solution is cooler than the mixture, so the temperature goes down. The graph below shows this."],
+   ["Calculating the temperature change", "temperature change = highest temperature − starting temperature. For example, 26.0 °C − 19.5 °C = 6.5 °C. If a thermometer always reads 0.5 °C too high, both readings are too high by the same amount. The temperature change is then still correct."],
+   ["Getting an accurate result", "Some energy is transferred to the air, so the measured change is smaller than the true value. The polystyrene cup and the lid reduce this. A thermometer that reads to 0.1 °C has a better resolution than one that reads to 1 °C. Repeat the experiment and calculate a mean."]
+  ],
+  watch: "Measure the starting temperature before you mix the solutions. If you measure it afterwards, the reaction has already changed the temperature.",
+  take: [
+   "Measure the starting temperature, mix the solutions, stir, and record the highest temperature.",
+   "Change one variable, such as the volume of alkali. Keep the volume and concentration of the acid the same.",
+   "An insulated cup and a lid reduce the energy transferred to the air, so the result is more accurate."
   ]
  },
  "c5-bonds": {

@@ -13,7 +13,7 @@ function investigation(year, code, title, idea, evidence, lines, guided, transfe
 
 export const investigations = {
   "amylase-endpoint": investigation(10,"B2","Measuring amylase activity at different pH values",
-    "Compare the time needed to digest a fixed amount of starch. Buffer sets the pH. A water bath keeps temperature constant.",
+    "Amylase works fastest at its optimum pH. If the pH is too high or too low, the shape of the active site changes, so starch no longer fits: the enzyme is denatured. To find the optimum pH, compare the time needed to digest a fixed amount of starch. A buffer sets the pH. A water bath keeps the temperature constant.",
     ["First sample that stayed orange-brown",["pH","Time (s)"],[["5","80"],["7","40"],["9","100"]]],
     ["Equilibrate equal volumes and concentrations of enzyme and starch at the same temperature. Mix with the chosen buffer and start timing.",
      "Every 10 s transfer a drop to fresh iodine. Blue-black shows starch remains. The first orange-brown sample is the recorded endpoint. AQA’s specified practical uses 30-second sampling; the shorter interval here illustrates timing uncertainty.",

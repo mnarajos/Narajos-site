@@ -162,5 +162,21 @@ export const gcseLearnTextB1 = {
    "In mitosis, one set of chromosomes is pulled to each end of the cell and the nucleus divides.",
    "Mitosis makes genetically identical cells for growth, development and repair."
   ]
+ },
+ "b1-cells": {
+  idea: "Animal cells and plant cells have five structures in common. Plant cells often have three more.",
+  parts: [
+   ["Nucleus, cytoplasm and cell membrane", "Most animal and plant cells have these three structures. The nucleus contains the genetic material, which controls the activities of the cell. The cytoplasm is where most of the chemical reactions take place. The cell membrane controls what enters and leaves the cell."],
+   ["Mitochondria and ribosomes", "Both types of cell also have these two structures. Mitochondria are where aerobic respiration takes place, which releases energy for the cell. Ribosomes are where proteins are made. Both are too small to see clearly with a school microscope. The diagram below shows all five structures in an animal cell."],
+   ["Extra structures in plant cells", "A plant cell also has a cell wall. It is made of cellulose and it strengthens the cell. Many plant cells have chloroplasts, which absorb light for photosynthesis. Many also have a permanent vacuole, which is filled with cell sap. The photo below shows real plant cells."],
+   ["Not every plant cell is green", "Chloroplasts are useful only where there is light. Root hair cells are underground, so they have no chloroplasts. They still have a cell wall and a permanent vacuole. So a plant cell without chloroplasts is still a plant cell."],
+   ["Is it an animal cell or a plant cell?", "Animal and plant cells are eukaryotic cells, because their genetic material is inside a nucleus. To tell them apart, look for a cell wall, a permanent vacuole or chloroplasts. Mitochondria and ribosomes do not help you to decide, because both types of cell have them."]
+  ],
+  watch: "Do not mix up the cell membrane and the cell wall. All cells have a cell membrane, which controls what enters and leaves. Only the cell wall strengthens the cell, and animal cells do not have one.",
+  take: [
+   "Animal and plant cells have a nucleus, cytoplasm, a cell membrane, mitochondria and ribosomes.",
+   "Plant cells also have a cell wall made of cellulose. They often have chloroplasts and a permanent vacuole.",
+   "Link each structure to its job. For example, mitochondria are where aerobic respiration takes place."
+  ]
  }
 };

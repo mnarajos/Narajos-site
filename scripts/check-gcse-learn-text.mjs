@@ -35,11 +35,13 @@ try {
     const figures = page.locator('figure.catchup-picture');
     const photoEntries = Object.hasOwn(gcseLearnPhotos, k) ? [].concat(gcseLearnPhotos[k]) : [];
     const animationEntries = photoEntries.filter(entry => entry.animation);
-    const expectedFigures = wantsPhoto ? photoEntries.length - animationEntries.length : wantsFigure ? 1 : 0;
+    const expectedFigures = wantsPhoto ? photoEntries.length - animationEntries.length : wantsFigure ? [].concat(gcseLearnFigures[k]).length : 0;
     for (const entry of animationEntries) assert.equal(await page.locator('lesson-animation[resource="' + entry.animation + '"]').count(), 1, k + ' animation ' + entry.animation);
     assert.equal(await figures.count(), expectedFigures, k + ' figure count');
     if (wantsFigure || photoEntries.some(entry => entry.build)) {
-      assert.ok(await figures.locator('svg[role="img"]').evaluate(s => (s.getAttribute('aria-label') || '').length > 30), k + ' drawn figure needs a text alternative');
+      const drawn = wantsPhoto ? photoEntries.filter(entry => entry.build).length : expectedFigures;
+      const labels = await figures.locator('svg[role="img"]').evaluateAll(list => list.map(s => (s.getAttribute('aria-label') || '').length));
+      assert.ok(labels.length >= drawn && labels.every(length => length > 30), k + ' drawn figure needs a text alternative');
     }
     if (wantsPhoto) {
       // The site owner's own photos (licence "own" in catchup-photos.js) carry no credit line.

@@ -295,5 +295,37 @@ export const gcseLearnQuestionsB1 = {
    ["12 hours", "12 is the number of cells in mitosis, not a number of hours."],
    ["1.7 hours", "You divided 20 by 12. Find 12% of 20 hours."],
    ["17.6 hours", "This is the time for the rest of the cell cycle."]]
+ },
+ "b1-cells": {
+  prior: ["What are all living things made of?", "Cells", "Cells are the basic building blocks of all living things.",
+   ["Tissues", "A tissue is a group of similar cells. Some living things have only one cell."],
+   ["Organs", "An organ is made of several tissues. Bacteria have no organs."],
+   ["Glucose", "Glucose is a sugar. Living things use it in respiration."]],
+  parts: [
+   ["Which structure controls what enters and leaves a cell?", "The cell membrane", "All cells have a cell membrane.",
+    ["The nucleus", "The nucleus contains the genetic material."],
+    ["The cytoplasm", "Most of the chemical reactions take place in the cytoplasm."],
+    ["The permanent vacuole", "This is filled with cell sap. Animal cells do not have one."]],
+   ["Which structure makes proteins?", "A ribosome", "Protein synthesis takes place in ribosomes.",
+    ["A mitochondrion", "This is where aerobic respiration takes place."],
+    ["The nucleus", "The nucleus contains the genetic material. Proteins are made in ribosomes."],
+    ["A chloroplast", "A chloroplast absorbs light for photosynthesis."]],
+   ["What does the cell wall do?", "It strengthens the cell", "The cell wall is made of cellulose.",
+    ["It controls what enters the cell", "This is the job of the cell membrane."],
+    ["It stores cell sap", "Cell sap is in the permanent vacuole."],
+    ["It absorbs light", "This is the job of the chloroplasts."]],
+   ["Why do root hair cells have no chloroplasts?", "There is no light underground", "Without light, chloroplasts cannot carry out photosynthesis.",
+    ["They are animal cells", "Root hair cells are plant cells. They have a cell wall."],
+    ["They do not need any energy", "They need energy for active transport. They get it from respiration."],
+    ["Their cell wall blocks the light", "Cell walls let light through. The soil keeps the roots in the dark."]],
+   ["A student sees a cell with a nucleus, mitochondria and a cell wall. Which feature suggests that it is a plant cell?", "The cell wall", "Animal cells do not have a cell wall.",
+    ["The nucleus", "Animal cells and plant cells both have a nucleus."],
+    ["The mitochondria", "Animal cells and plant cells both have mitochondria."],
+    ["All three of the features", "Only one of these is not found in animal cells."]]
+  ],
+  apply: ["A cell from the pancreas makes large amounts of enzymes, which are proteins. Which structure would you expect it to have many of?", "Ribosomes", "Proteins are made in the ribosomes.",
+   ["Chloroplasts", "Animal cells do not have chloroplasts."],
+   ["Cell walls", "Animal cells do not have a cell wall."],
+   ["Permanent vacuoles", "Animal cells do not have a permanent vacuole."]]
  }
 };

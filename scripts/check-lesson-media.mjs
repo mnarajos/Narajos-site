@@ -8,7 +8,7 @@ const browser = await chromium.launch(existsSync(chromium.executablePath()) ? {}
 const cases = [
   ["translation", "/alevel/#catchup-a4-translation", "gG7uCskUOrA", 108, 140],
   ["food-energy", "/ks3/lesson/?topic=health-and-lifestyle&guided=1", "VEQaH4LruUo", 51, 65],
-  ["bile-route", "/gcse/?tier=foundation#subtopic-b2-digestion?route=learn", "wbh3SjzydnQ", 152, 160],
+  ["bile-route", "/science-catch-up/lesson/?topic=b2-digestion&generic=1", "wbh3SjzydnQ", 152, 160],
   ["clotting-proteins", "/human-biology/#catchup/f170/2.1.3.cirrhosis", "wbh3SjzydnQ", 126, 133],
   // No times: the whole video plays.
   ["diffusion-agar", "/science-catch-up/lesson/?topic=b1-diffusion&generic=1", "VZ1Y_ecT34M", null, null],

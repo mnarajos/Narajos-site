@@ -3,6 +3,7 @@
 // Record the review of each video in docs/reviews/watch-and-explore/README.md.
 export const gcseLearnVideos = {
   "b1-diffusion": [{after: 0, media: "diffusion-agar"}],
+  "b2-digestion": [{after: 3, media: "bile-route"}],
   "c1-atoms": [{after: 1, media: "iron-sulfur"}],
   "c2-bonds": [{after: 0, media: "sodium-chlorine"}],
   "c3-limiting": [{after: 0, media: "limiting-balloons"}],

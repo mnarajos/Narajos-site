@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alveolusGases, aqueousRules, breedingLargerFlowers, cellCycleThree, contraceptionSites, controlSystem, heatingIce, hydrogenChlorideDotCross, irradiationContamination, limitingTwoLines, malariaVector, mosaicLeaf, motorEnergyFlow, muscleCell, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, sameCurrentLoop, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
+import { agarCubes, alveolusGases, animalCellLabelled, aqueousRules, ballStores, breedingLargerFlowers, cellCycleThree, contraceptionSites, controlSystem, exoEndoCups, heatingIce, hydrogenChlorideDotCross, irradiationContamination, limitingTwoLines, malariaVector, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, sameCurrentLoop, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -216,6 +216,22 @@ export const gcseLearnPhotos = {
       note: "Each large, rounded shape is a cell. The small dots inside it are chloroplasts. This image shows them in red, but chloroplasts are green."},
     {after: 2, build: photosynthesisInOut}
   ],
+  "b1-cells": [
+    {after: 1, build: animalCellLabelled},
+    {after: 2, id: "plant-cells-stained", title: "Plant cells under a light microscope",
+      note: "The green lines are cell walls. The red ovals are nuclei, which have been stained. The small green shapes are chloroplasts. The large pale space inside each cell is the permanent vacuole."}
+  ],
+  "p1-stores": [
+    {after: 2, build: ballStores},
+    {after: 3, id: "racing-car-hot-brakes", title: "Hot brakes",
+      note: "The driver has just braked. The brake disc inside the wheel is so hot that it glows red. The energy came from the kinetic store of the car."}
+  ],
+  "c5-exoendo": [
+    {after: 1, id: "bunsen-burning-paper", title: "Burning transfers energy to the surroundings",
+      note: "A paper towel is burning in the flame of a Bunsen burner. Combustion is an exothermic reaction: energy is transferred to the surroundings by heating and by light."},
+    {after: 1, animation: "own-combustion-wood-stove"},
+    {after: 2, build: exoEndoCups}
+  ],
   "b4-limitht": [
     {after: 1, build: limitingTwoLines},
     {after: 3, id: "greenhouses-almeria-from-space", title: "Greenhouses seen from space",
@@ -380,9 +396,9 @@ export const gcseLearnPhotos = {
   "b6-dna": {after: 0, id: "dna-double-helix-model", title: "A computer model of DNA",
     note: "A computer model of a short piece of DNA, made from X-ray diffraction data. Each ball is an atom: carbon is white, nitrogen blue, oxygen red and phosphorus purple. The two strands twist around each other."},
   "c5-exoendo2": [
-    {after: 0, id: "bunsen-burning-paper", title: "Burning gives out energy",
-    note: "A paper towel burning in the flame of a Bunsen burner. Combustion is an exothermic reaction: energy is transferred to the surroundings as heat and light."},
-    {after: 0, animation: "own-combustion-wood-stove"}
+    {after: 0, id: "temperature-change-equipment", title: "Equipment for the practical",
+      note: "A: the polystyrene cup and its lid, the acid, the alkali, two measuring cylinders, a beaker and a thermometer. B: the cup stands inside the beaker, so that it does not fall over. The thermometer goes through the lid, and a solution is being poured in from a measuring cylinder."},
+    {after: 2, build: neutralisationGraph}
   ],
   "p1-shc": {after: 3, id: "specific-heat-capacity-block-and-heater", title: "Apparatus for the specific heat capacity practical",
     note: "A: the metal block stands on a balance. B: a dropper is held over the smaller hole. C: the block stands in thick insulation, with a rod in the larger hole and a thermometer in the smaller one. A voltmeter, an ammeter and a stop-clock are beside it."},
