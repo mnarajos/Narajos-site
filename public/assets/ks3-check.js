@@ -13,6 +13,28 @@
       check.textContent = "Check";
       status.before(check);
     }
+    // One help row in every lesson: Hint and Reteach side by side under Check (owner decision, 23 December 2026).
+    // GCSE lesson pages already wrap the two in .catchup-help; KS3 pages do not, so wrap them here.
+    for (const question of document.querySelectorAll("[data-catchup-check]")) {
+      if (question.querySelector(":scope > .catchup-help")) continue;
+      const hint = question.querySelector(":scope > details");
+      const reteach = question.querySelector(":scope > a[aria-label^='Reteach']");
+      if (!hint && !reteach) continue;
+      const help = document.createElement("div");
+      help.className = "catchup-help";
+      (hint || reteach).before(help);
+      if (hint) help.append(hint);
+      if (reteach) help.append(reteach);
+    }
+  }
+
+  // The checked answer is marked on the option and in the feedback box, in words and in colour.
+  function mark(question, status, selected, state) {
+    for (const button of question.querySelectorAll("button[data-feedback]")) button.removeAttribute("data-checked");
+    status.removeAttribute("data-checked");
+    if (!state) return;
+    selected.setAttribute("data-checked", state);
+    status.setAttribute("data-checked", state);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addChecks);
@@ -32,19 +54,25 @@
         button.setAttribute(attr, String(button === choice));
         if (attr === "aria-checked") button.tabIndex = button === choice ? 0 : -1;
       }
-      if (changed) status.textContent = "";
+      if (changed) { status.textContent = ""; mark(question, status, null, ""); }
       question.dispatchEvent(new Event("ks3-check-change"));
       return;
     }
 
     const selected = question.querySelector('button[data-feedback][aria-pressed="true"], button[data-feedback][aria-checked="true"]');
     if (!selected) {
+      mark(question, status, null, "");
       status.textContent = "Choose an answer before checking.";
       question.dispatchEvent(new Event("ks3-check-change"));
       return;
     }
     if (!selected.hasAttribute("data-correct")) {
-      status.textContent = selected.dataset.feedback;
+      const title = document.createElement("strong");
+      title.className = "ks3-feedback-title";
+      title.textContent = "Not quite.";
+      // Some lessons already begin a wrong option's feedback with "Not quite."; say it once.
+      status.replaceChildren(title, " ", selected.dataset.feedback.replace(/^\s*Not quite[.!:,]?\s*/i, ""));
+      mark(question, status, selected, "wrong");
       question.dispatchEvent(new Event("ks3-check-change"));
       return;
     }
@@ -53,6 +81,7 @@
       animate: !solved.has(question)
     }) ?? "Correct.";
     status.append(" ", selected.dataset.feedback);
+    mark(question, status, selected, "right");
     solved.add(question);
     question.dispatchEvent(new Event("ks3-check-change"));
   });
