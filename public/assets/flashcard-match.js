@@ -47,7 +47,8 @@ function create(options){
  function listed(list,A,g){for(var i=0;i<list.length;i++){var k=list[i];if(A.indexOf(norm(k[0]))>=0&&k[1].some(function(x){return norm(x)===g;}))return k;}return null;}
  function match(typed,answers){
   NOTE="";REJ=false;var g=norm(typed);if(!g)return "";var A=answers.map(norm),k;
-  if((k=listed(rejects,A,g))){NOTE="Not accepted: "+board+" does not credit “"+String(typed).trim()+"”. Write "+k[0]+".";REJ=true;return "";}
+  /* A reject with a source is a wording the exam board refuses, and the student is told so. Without one it is simply a wrong answer. */
+  if((k=listed(rejects,A,g))){if(k[2])NOTE="Not accepted: "+board+" does not credit “"+String(typed).trim()+"”. Write "+k[0]+".";REJ=true;return "";}
   if((k=listed(avoid,A,g))){NOTE="This card accepts that wording. Use “"+k[0]+"” in full when the question asks for the name.";return "exact";}
   ok.forEach(function(k){if(A.indexOf(norm(k[0]))>=0)k[1].forEach(function(x){A.push(norm(x));});});
   /* A course can settle special cases itself (for example ionic symbols, where case and charge matter). */

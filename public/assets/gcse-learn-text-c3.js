@@ -246,7 +246,7 @@ export const gcseLearnTextC3 = {
   parts: [
    ["The law of conservation of mass", "In a chemical reaction, the atoms are rearranged. No atoms are lost and no atoms are made. So the mass of the products equals the mass of the reactants. This is the law of conservation of mass."],
    ["Using the law", "You can use the law to find a mass that is missing. For example, 12 g of magnesium reacts with 8 g of oxygen. Magnesium oxide is the only product. Its mass must be 12 + 8 = 20 g."],
-   ["Subtracting", "Sometimes you need to subtract. 100 g of calcium carbonate breaks down. It makes 56 g of calcium oxide and some carbon dioxide. The mass of carbon dioxide is 100 − 56 = 44 g."],
+   ["Subtracting", "Sometimes you need to subtract. 100 g of calcium carbonate breaks down. It makes 56 g of calcium oxide and some carbon dioxide. The mass of carbon dioxide is 100 − 56 = 44 g. The photo below shows where this reaction used to be done."],
    ["Balanced equations", "A balanced symbol equation shows the same number of atoms of each element on both sides. An example is 2Mg + O₂ → 2MgO. There are two magnesium atoms and two oxygen atoms on each side. The diagram below shows this."],
    ["How to balance an equation", "Count the atoms of each element on each side. Then change the large numbers in front of the formulae. Never change the small numbers inside a formula. H₂O is water, but H₂O₂ is a different substance."]
   ],
@@ -262,7 +262,7 @@ export const gcseLearnTextC3 = {
   parts: [
    ["What relative formula mass is", "Each element has a relative atomic mass (Aᵣ). You can find it in the periodic table. The relative formula mass (Mᵣ) of a compound is the sum of the relative atomic masses of all the atoms in its formula. It has no unit."],
    ["A simple example", "The formula of water is H₂O. It has two hydrogen atoms and one oxygen atom. The Aᵣ of hydrogen is 1 and the Aᵣ of oxygen is 16. So the Mᵣ of water is (2 × 1) + 16 = 18."],
-   ["Small numbers", "A small number in a formula multiplies only the atom just before it. Carbon dioxide is CO₂. It has one carbon atom and two oxygen atoms. Its Mᵣ is 12 + (2 × 16) = 44. The diagram below shows this."],
+   ["Small numbers", "A small number in a formula multiplies only the atom just before it. Carbon dioxide is CO₂. It has one carbon atom and two oxygen atoms. Its Mᵣ is 12 + (2 × 16) = 44. The diagram below shows this. The photo shows a cylinder of carbon dioxide."],
    ["Brackets", "A small number after a bracket multiplies everything inside the bracket. Calcium hydroxide is Ca(OH)₂. It has one calcium atom, two oxygen atoms and two hydrogen atoms. Its Mᵣ is 40 + (2 × 16) + (2 × 1) = 74."],
    ["In an equation", "In a balanced equation, the sum of the relative formula masses of the reactants equals the sum of the relative formula masses of the products. Remember to use the large numbers. In 2Mg + O₂ → 2MgO, the reactants are (2 × 24) + 32 = 80. The products are 2 × 40 = 80."]
   ],
@@ -295,7 +295,7 @@ export const gcseLearnTextC3 = {
    ["Choosing the reactants", "A soluble salt is a salt that dissolves in water. You can make one by reacting an acid with a solid that does not dissolve. The solid can be a metal, a metal oxide, a metal hydroxide or a metal carbonate. For example, copper oxide and dilute sulfuric acid make copper sulfate."],
    ["Adding the solid in excess", "Warm the acid gently, so that the reaction is faster. Add the solid a little at a time and stir. Keep adding it until no more reacts. Some solid is then left over, which means that it is in excess. This shows that all of the acid has reacted."],
    ["Filtering", "Filter the mixture. The excess solid stays in the filter paper. The salt solution passes through, and it is collected in an evaporating basin. The solution now contains only the salt and water. The diagram below shows the three stages."],
-   ["Crystallising", "Heat the solution gently with a water bath or an electric heater. Stop when crystals start to form at the edge. Then leave the solution to cool. More crystals form as the water slowly evaporates. Do not boil the solution until it is dry."],
+   ["Crystallising", "Heat the solution gently with a water bath or an electric heater. Stop when crystals start to form at the edge. Then leave the solution to cool. More crystals form as the water slowly evaporates. Do not boil the solution until it is dry. The photos below show the method so far."],
    ["Drying the crystals", "Pour away any solution that is left. Pat the crystals dry between two pieces of filter paper, or leave them in a warm place. You now have a pure, dry sample of the salt."]
   ],
   watch: "The solid is added in excess to make sure that all of the acid reacts. Then you must filter to remove the excess solid. If you miss out the filtering, the salt is not pure.",

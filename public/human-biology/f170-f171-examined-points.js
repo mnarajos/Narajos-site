@@ -1,0 +1,172 @@
+/* F170 and F171 lessons for points that OCR examined in January and June 2026 and no Learn lesson taught (added 23 December 2026).
+   F170: micrometres and nanometres; the capsule; the male reproductive system from the side; the regions of the spinal cord.
+   F171: three functions of antibodies; comparing results with a normal range, and uncertainty; growth charts.
+   Contexts and numbers are our own. Evidence: docs/HUMAN_BIOLOGY_EXAM_EVIDENCE.md. */
+(function () {
+  "use strict";
+  if (!window.KeystoneGapLessons) return;
+  const F = window.KeystoneGapFigure, hb = "/human-biology/";
+  window.KeystoneGapLessons([
+    { k: "f170/1.1.2.units", p: "1.1.2", t: "How do we compare sizes in micrometres and nanometres?",
+      g: "Convert micrometres to nanometres and calculate how many times larger one structure is than another.",
+      h: ["1 micrometre (µm) = 1000 nanometres (nm).", "Change both sizes into the same unit before you compare them.", "To find how many times larger, divide the larger size by the smaller size."],
+      s: [
+        ["i", "units", "Two units for very small things", [
+          "A micrometre (µm) is one thousandth of a millimetre. Cells are measured in micrometres. A red blood cell is about 7 µm across.",
+          "A nanometre (nm) is one thousandth of a micrometre. So 1 µm = 1000 nm. Viruses and ribosomes are measured in nanometres. A ribosome is about 25 nm across.",
+          "To change µm into nm, multiply by 1000. For example, 7 µm = 7000 nm. To change nm into µm, divide by 1000."]],
+        ["c", "convert", "A mitochondrion is 0.5 µm wide. What is its width in nm?", "500 nm",
+          [["50 nm", "This multiplies by 100. There are 1000 nm in 1 µm."], ["5000 nm", "This multiplies by 10 000. There are 1000 nm in 1 µm."], ["0.0005 nm", "This divides by 1000. A nanometre is smaller, so the number must be larger."]],
+          "0.5 × 1000 = 500, so 0.5 µm = 500 nm.", "How many nanometres are there in one micrometre?"],
+        ["i", "compare", "How many times larger?", [
+          "A bacterial cell is 3 µm long. A virus is 150 nm across. The numbers cannot be compared yet, because the units are different.",
+          "Step 1: put both sizes in nanometres. 3 × 1000 = 3000, so the bacterial cell is 3000 nm long.",
+          "Step 2: divide the larger size by the smaller size. 3000 divided by 150 is 20. The bacterial cell is 20 times larger. This answer has no unit, because it is a comparison."]],
+        ["c", "times", "A human cell is 20 µm across. A virus is 100 nm across. How many times larger is the human cell?", "200 times",
+          [["0.2 times", "This divides 20 by 100. Change 20 µm into nm first."], ["20 times", "This uses 1 µm = 100 nm. There are 1000 nm in 1 µm."], ["2000 times", "This uses 1 µm = 10 000 nm. There are 1000 nm in 1 µm."]],
+          "20 µm = 20 000 nm. Then 20 000 divided by 100 is 200.", "Put both sizes in nanometres first."],
+        ["w", "units-written", "A white blood cell is 12 µm across. A bacterial toxin molecule is 6 nm across. Calculate how many times larger the white blood cell is. Show your working.",
+          ["12 × 1000 = 12 000 nm.", "12 000 divided by 6.", "2000 times larger."],
+          "12 µm = 12 × 1000 = 12 000 nm. 12 000 divided by 6 = 2000. The white blood cell is 2000 times larger.", "Start by changing 12 µm into nm."]
+      ] },
+    { k: "f170/4.1.1.capsule", p: "4.1.1", t: "What is the outermost layer of some bacteria?",
+      g: "Name the layers around a bacterial cell in order and describe the capsule.",
+      h: ["Some bacteria have a capsule, also called a slime layer.", "The capsule is outside the cell wall.", "From the outside in: capsule, cell wall, cell membrane."],
+      s: [
+        ["i", "layers", "The layers around a bacterial cell", [
+          "All bacteria have a cell membrane, and most have a cell wall outside it. The wall contains peptidoglycan. Some bacteria have one more layer, outside the wall. This is the capsule, or slime layer.",
+          "The capsule is a layer of slimy material. It helps to stop the cell from drying out and makes it harder for white blood cells to engulf the bacterium. It also helps some bacteria to stick to surfaces."],
+          [F(hb + "f170-bacterial-capsule.svg", 300, 300, "A bacterium cut lengthways. From the outside in, the labelled layers are the capsule, the cell wall and the cell membrane. A loop of DNA is in the middle.", "The capsule is the outermost layer. In a Gram-negative bacterium there is also an outer membrane, which is not shown here.")]],
+        ["c", "outermost", "A bacterium has a capsule. Which list gives its layers in order from the outside in?", "Capsule, cell wall, cell membrane.",
+          [["Cell wall, capsule, cell membrane.", "The capsule is outside the cell wall."], ["Cell membrane, cell wall, capsule.", "This is the order from the inside out."], ["Capsule, cell membrane, cell wall.", "The cell membrane is inside the cell wall."]],
+          "The capsule is the outermost layer, and the cell membrane is next to the cytoplasm.", "Which layer would you reach first from the outside?"],
+        ["i", "missing", "Which layer is missing?", [
+          "Diagrams that compare Gram-positive and Gram-negative bacteria often show only the wall and the membranes. They leave out the capsule, because not all bacteria have one.",
+          "If a question asks for a layer that is missing from a diagram, first name the layers that you can see. Then ask what could be outside them."]],
+        ["c", "function", "How can a capsule help a bacterium to survive in the body?", "It makes the cell harder to engulf.",
+          [["It releases energy for the cell.", "Respiration releases energy. The capsule does not."], ["It contains the cell's genetic material.", "The DNA is in the cytoplasm."], ["It makes proteins for the cell.", "Ribosomes make proteins."]],
+          "White blood cells engulf bacteria. A slimy capsule makes this harder.", "What do phagocytes do to bacteria?"],
+        ["w", "capsule-written", "A diagram of a bacterium shows a cell membrane and a thick layer of peptidoglycan. Name one other layer that could be outside these, and give one of its functions.",
+          ["Capsule or slime layer.", "It protects the cell from drying out, or makes it harder to engulf, or helps it to stick to surfaces."],
+          "The capsule (slime layer) could be outside the cell wall. It makes the bacterium harder for white blood cells to engulf.", "The peptidoglycan is the cell wall. What can be outside the wall?"]
+      ] },
+    { k: "f170/3.3.1.male", p: "3.3.1", t: "What does the male reproductive system look like from the side?",
+      g: "Identify the parts of the male reproductive system in a side view and trace the route of sperm.",
+      h: ["Sperm mature in the epididymis, a coiled tube on the back of the testis.", "The vas deferens (sperm duct) carries sperm from the epididymis.", "The urethra leads out of the body. The ureters carry urine from the kidneys to the bladder."],
+      s: [
+        ["i", "side", "A view from the side", [
+          "The testis makes sperm. The epididymis is a long coiled tube that curves along the back of the testis. Sperm mature and are stored there.",
+          "The vas deferens is a tube that leaves the lower end of the epididymis. It goes up into the body, loops over the bladder and comes down behind it. You can also write ‘sperm duct’.",
+          "The seminal vesicle and the prostate add fluid to the sperm. The mixture is semen. It leaves the body through the urethra."],
+          [F(hb + "f170-male-side-view.svg", 340, 332, "A simplified side view with the front of the body on the left. Labels name the vas deferens, bladder, seminal vesicle, prostate, epididymis, testis and urethra. The vas deferens runs from the epididymis up and over the bladder.", "Simplified side view, not to scale. The front of the body is on the left. There are two testes, but only one is shown.")]],
+        ["c", "tube", "In a side view, a tube runs from the epididymis up and over the bladder. Name this tube.", "Vas deferens",
+          [["Urethra", "The urethra leads out of the body through the penis."], ["Ureter", "A ureter carries urine from a kidney to the bladder."], ["Seminal vesicle", "The seminal vesicle is a gland behind the bladder. It adds fluid to the sperm."]],
+          "The vas deferens, or sperm duct, carries sperm from the epididymis.", "Which tube carries sperm away from the testis?"],
+        ["i", "route", "The route of sperm", [
+          "Follow the route from start to finish: testis, epididymis, vas deferens, urethra.",
+          "Three names look alike. The urethra is the tube that leads out of the body. A ureter joins a kidney to the bladder. The vas deferens carries sperm. To choose the right name, look at where the tube starts and where it ends."]],
+        ["c", "back", "A curved structure lies along the back of the testis. Name this structure.", "Epididymis",
+          [["Prostate", "The prostate is below the bladder, inside the body."], ["Seminal vesicle", "The seminal vesicle is behind the bladder, inside the body."], ["Vas deferens", "The vas deferens is the tube that leaves this structure."]],
+          "The epididymis curves along the back of the testis. Sperm mature there.", "Where do sperm go when they leave the testis?"],
+        ["w", "male-written", "Describe the route of sperm from the place where they are made to the outside of the body.",
+          ["Made in the testis.", "Mature or are stored in the epididymis.", "Travel along the vas deferens (sperm duct).", "Leave through the urethra."],
+          "Sperm are made in the testis. They mature in the epididymis, and then travel along the vas deferens. They leave the body through the urethra.", "There are four parts to name, in order."]
+      ] },
+    { k: "f170/3.2.2.cord", p: "3.2.2", t: "What can you see in a slice across the spinal cord?",
+      g: "Identify grey matter, white matter, the central canal and the meninges in a transverse section.",
+      h: ["Grey matter is the H shape in the middle. It contains the cell bodies of neurones.", "White matter is around it. It contains axons, many with myelin.", "The central canal is a small space that contains cerebrospinal fluid. The meninges are the layers around the cord."],
+      s: [
+        ["i", "regions", "Four things to find", [
+          "A transverse section (TS) cuts across the spinal cord. Start at the centre and work outwards.",
+          "The central canal is the small hole in the middle. It contains cerebrospinal fluid (CSF). Around it is the grey matter, which has the shape of a letter H or a butterfly. It contains the cell bodies of neurones.",
+          "The white matter is outside the grey matter. It contains the axons that carry impulses up and down the cord. Many of the axons have a myelin sheath, which looks pale. The meninges are the protective layers around the whole cord."],
+          [F(hb + "f170-cord-regions.svg", 310, 300, "A round slice across the spinal cord. Labels name the grey matter, which is an H shape in the middle, the white matter around it, the central canal at the centre and the meninges on the outside.", "Transverse section of the spinal cord. The back of the body is at the top. The space between the meninges and the cord contains cerebrospinal fluid.")]],
+        ["c", "h-shape", "In a slice across the spinal cord, what is the H-shaped region?", "Grey matter",
+          [["White matter", "White matter is around the outside of the H shape."], ["Central canal", "The central canal is the small hole in the centre."], ["Meninges", "The meninges are the layers around the whole cord."]],
+          "The grey matter has the shape of an H. It contains the cell bodies of neurones.", "Which region contains the cell bodies?"],
+        ["i", "names", "Name the structure, not what is in it", [
+          "The central canal is a structure. Cerebrospinal fluid is the liquid inside it. If a label line points to the hole in the middle, write ‘central canal’, not ‘cerebrospinal fluid’.",
+          "The central canal joins the ventricles, which are the fluid-filled spaces in the brain. So the same fluid moves through the brain and the spinal cord. This is why a sample taken from the lower back can show signs of disease in the brain."]],
+        ["c", "hole", "A label line points to the small hole in the centre of the slice. Which name should you write?", "Central canal",
+          [["Cerebrospinal fluid", "This is the liquid inside the hole. The label needs the name of the structure."], ["Ventricle", "The ventricles are spaces in the brain, not in the spinal cord."], ["Grey matter", "The grey matter is the tissue around the hole."]],
+          "The central canal is the space. Cerebrospinal fluid is the liquid that it contains.", "Name the space, not the liquid."],
+        ["w", "cord-written", "Compare the positions and the contents of grey matter and white matter in the spinal cord.",
+          ["Grey matter is in the middle, but white matter is around the outside.", "Grey matter contains cell bodies of neurones.", "White matter contains axons, many with myelin."],
+          "Grey matter is in the middle of the cord, but white matter is around the outside. Grey matter contains the cell bodies of neurones, but white matter contains axons, and many of these have myelin.", "Write about position first, and then contents."]
+      ] },
+    { k: "f171/3.1.antibodies", p: "a3", t: "How do antibodies help to destroy pathogens?",
+      g: "Use diagrams to explain neutralisation, opsonisation and complement activation.",
+      h: ["Neutralisation: antibodies stop a virus or toxin from binding to body cells.", "Opsonisation: antibodies coat a pathogen, so a macrophage can engulf it more easily.", "Complement activation: antibodies start a reaction that makes pores in the pathogen, so it bursts."],
+      s: [
+        ["i", "neutralise", "Function 1: neutralisation", [
+          "Antibodies are proteins made by plasma cells. Each antibody binds to one kind of antigen. What happens next depends on the target.",
+          "A virus must bind to a receptor on a body cell before it can enter. Antibodies bind to the virus and cover the parts that it uses. The virus can no longer bind to the cell, so it cannot enter. Antibodies can stop a toxin in the same way. This is neutralisation."],
+          [F(hb + "f171-antibody-neutralise.svg", 300, 200, "Antibodies are joined to the spikes on every side of a virus. The virus is not touching the receptors on the body cell below it.", "Neutralisation. The antibodies are in the way, so the virus cannot bind to a receptor.")]],
+        ["c", "toxin", "Antibodies bind to a bacterial toxin. How does this protect body cells?", "The toxin cannot bind to the cells.",
+          [["The toxin is made into an antibody.", "The antibody binds to the toxin. It does not change it into an antibody."], ["The cells make a thicker membrane.", "The antibodies act on the toxin, not on the membrane of the body cells."], ["The cells become memory cells.", "Memory cells come from lymphocytes. They do not protect cells in this way."]],
+          "The antibodies cover the part of the toxin that would bind to a cell.", "What must a toxin do before it can harm a cell?"],
+        ["i", "opsonise", "Function 2: opsonisation", [
+          "Antibodies can coat a whole pathogen. A macrophage has receptors that bind to antibodies, so it can hold on to a coated pathogen. It then engulfs and digests the pathogen more easily. This is opsonisation.",
+          "The antibody does not kill the pathogen by itself. It marks the pathogen for the macrophage."],
+          [F(hb + "f171-antibody-opsonise.svg", 300, 206, "A bacterium is coated with antibodies. A large macrophage reaches round it from both sides.", "Opsonisation. The macrophage engulfs a pathogen that is coated with antibodies.")]],
+        ["i", "complement", "Function 3: complement activation", [
+          "Complement proteins are always in the blood plasma. When antibodies are bound to a pathogen, they can activate these proteins.",
+          "The complement proteins join together and make a pore in the membrane of the pathogen. Water enters through the pore, and the cell bursts. This is called lysis."],
+          [F(hb + "f171-antibody-complement.svg", 300, 200, "Antibodies are joined to the membrane of a pathogen. Between them, complement proteins form a pore. A wavy arrow shows water entering through the pore.", "Complement activation. Water enters through the pore, so the pathogen swells and bursts.")]],
+        ["c", "pores", "A diagram shows antibodies on a bacterium and pores in its membrane. What happens to the bacterium?", "It is lysed, because water enters.",
+          [["It is engulfed by a plasma cell.", "Plasma cells make antibodies. They do not engulf bacteria."], ["It is stopped from binding to a cell.", "That is neutralisation. Here the diagram shows pores."], ["It divides, because nutrients enter.", "The pores destroy the bacterium. They do not feed it."]],
+          "Complement proteins make the pores. Water enters, and the bacterium bursts.", "What moves through a hole in the membrane?"],
+        ["w", "antibody-written", "A person has antibodies against a bacterium and against its toxin. Explain three ways in which these antibodies can protect the person.",
+          ["Antibodies bind to the toxin, so it cannot bind to or enter body cells.", "Antibodies coat the bacterium, so a macrophage can engulf it.", "Antibodies activate complement, which makes pores and lyses the bacterium."],
+          "Antibodies bind to the toxin, so the toxin cannot bind to body cells. Antibodies also coat the bacterium, so that a macrophage can engulf it. They can activate complement proteins as well. These make pores in the membrane, so the bacterium is lysed.", "Use one sentence for each function. Say what the antibody binds to, and what happens next."]
+      ] },
+    { k: "f171/4.1.ranges", p: "a4", t: "How do you compare a test result with the normal range?",
+      g: "Use a normal range to support a decision about a patient, and state the uncertainty of a reading.",
+      h: ["A normal range gives the values found in most healthy people.", "Compare: say ‘higher than’ or ‘lower than’, and give both numbers.", "The uncertainty of one reading is the smallest measurement that the instrument can make."],
+      s: [
+        ["i", "range", "Compare, do not only describe", [
+          "A normal range gives the values found in most healthy people. The table shows blood test results for two fictional women. One of them has anaemia. This means that her blood carries less oxygen than normal.",
+          "‘Patient A has a haemoglobin of 92 g/L’ only describes a result. A reader cannot tell if it is high or low. A comparison does tell them: ‘Patient A’s haemoglobin is 92 g/L, which is lower than the normal range of 120 to 150 g/L.’",
+          "You can also compare the two patients: ‘Patient A’s haemoglobin is lower than patient B’s.’"], null,
+          { caption: "Blood test results for two fictional women (simplified normal ranges)", head: ["Test", "Normal range", "Patient A", "Patient B"], rows: [["Haemoglobin (g/L)", "120 to 150", "92", "131"], ["Red blood cells (10¹²/L)", "3.8 to 4.8", "3.1", "4.4"], ["White blood cells (10⁹/L)", "4.0 to 11.0", "6.2", "13.8"]] }],
+        ["c", "reason", "Which reason best supports the choice of patient A as the woman with anaemia?", "Her red blood cell count is lower than the normal range.",
+          [["Her red blood cell count is 3.1, as the table shows.", "This describes the result. It does not compare it with anything."], ["Her white blood cell count is lower than patient B’s.", "This is true, but it is not evidence of anaemia. Her white cell count is normal."], ["Her results are worse than the results of patient B.", "This is too vague. Name the test, and compare the values."]],
+          "The reason names the test and compares the result with the normal range.", "Which answer compares the right test with the normal range?"],
+        ["i", "limits", "What a result cannot show", [
+          "A result outside the normal range does not prove that a person has a disease. Some healthy people have results just outside it. A doctor also uses symptoms and other tests.",
+          "Patient B’s white blood cell count is higher than the normal range. This could be a sign of an infection, but the table does not show which one."]],
+        ["i", "uncertainty", "The uncertainty of a reading", [
+          "No instrument is perfect. The uncertainty of a reading is the smallest measurement that the instrument can make.",
+          "A digital thermometer shows 37.2 °C, then 37.6 °C, then 37.3 °C. It measures to the nearest 0.1 °C, so the uncertainty of each reading is ± 0.1 °C.",
+          "The range is different. It is the highest reading minus the lowest reading: 37.6 − 37.2 = 0.4 °C. The range shows how much the readings vary."]],
+        ["c", "scale", "A digital scale shows 62.4 kg, 62.9 kg and 62.5 kg. What is the uncertainty of each reading?", "± 0.1 kg",
+          [["± 0.5 kg", "This is the range, 62.9 − 62.4. It is not the uncertainty of a reading."], ["± 62.6 kg", "This is the mean of the three readings."], ["± 1 kg", "The scale shows tenths of a kilogram, so it can measure less than 1 kg."]],
+          "The smallest measurement that the scale can make is 0.1 kg.", "Look at the last digit. What is the smallest change that the scale can show?"],
+        ["w", "range-written", "Use the table to explain which woman is more likely to have an infection. Give a comparison in your answer.",
+          ["Patient B.", "Her white blood cell count is 13.8, which is higher than the normal range of 4.0 to 11.0.", "Patient A’s count of 6.2 is within the normal range."],
+          "Patient B is more likely to have an infection. Her white blood cell count of 13.8 × 10⁹/L is higher than the normal range of 4.0 to 11.0. Patient A’s count of 6.2 is within the normal range.", "White blood cells help to fight infection. Whose count is outside the range?"]
+      ] },
+    { k: "f171/4.2.1.growth", p: "4.2.1", t: "What does a growth chart tell us about a child’s health?",
+      g: "Read values from percentile lines and explain what a fall across the lines could mean.",
+      h: ["The 50th percentile is the middle: half of children of that age weigh less.", "A child who follows one line is growing steadily, even on a low line.", "To explain a fall, say what happened and then give a possible reason."],
+      s: [
+        ["i", "read", "Reading the lines", [
+          "A growth chart shows how children of the same age and sex usually grow. Each line is a percentile. On the 15th percentile, 15 in every 100 children of that age weigh less, and 85 weigh more. The 50th percentile is the middle.",
+          "To read the typical weight at 18 months, find 18 on the age axis. Go up to the 50th percentile line. Then go across to the weight axis. The answer is about 11 kg. Check that you are on the correct line."],
+          [F(hb + "f171-growth-percentiles.svg", 306, 370, "Five rising lines show the 3rd, 15th, 50th, 85th and 97th percentiles of weight for boys from birth to 24 months. Black dots show one child. He is on the 85th percentile at 6 months, at 8.9 kilograms, and on the 15th percentile at 12 months, at 8.6 kilograms.", "Weight of boys from birth to 24 months (simplified lines, for practice only). The black dots show Leo, a fictional child.")]],
+        ["c", "line", "Use the chart. Which percentile line is Leo on at 6 months?", "85th",
+          [["8.9 kg", "This is Leo’s weight. The question asks for the percentile line."], ["50th", "The 50th percentile is about 8 kg at 6 months. Leo is above it."], ["97th", "The 97th percentile is almost 10 kg at 6 months. Leo is below it."]],
+          "At 6 months, Leo’s dot is on the 85th percentile line.", "Find 6 months. Which line goes through the dot?"],
+        ["i", "explain", "Explaining a change", [
+          "A low percentile is not a problem by itself. Some healthy children are small. A child who stays near the same line is growing steadily.",
+          "A fall across the lines is more important. Leo’s weight was on the 85th percentile at 6 months. At 12 months it is on the 15th. He has also lost 0.3 kg.",
+          "‘Explain’ needs a reason as well. Leo may not be feeding properly. He may have an illness, or a problem with digesting food. He may be neglected. The chart does not show which reason is correct, so a health professional needs to find out more."]],
+        ["c", "steady", "Mia’s weight is on the 15th percentile at 6, 12 and 18 months. What does this suggest?", "She is small, but she is growing steadily.",
+          [["She has lost weight since she was 6 months old.", "Her weight has increased. The 15th percentile line rises with age."], ["She weighs 15% of the normal weight for her age.", "A percentile is a position among other children. It is not a percentage of a weight."], ["She has a disease that has stopped her growth.", "She has followed the same line, so her growth has not stopped."]],
+          "Mia stays on the same line, and the line rises. So she is gaining weight at a steady rate.", "Does the 15th percentile line go up or down with age?"],
+        ["w", "growth-written", "Use the chart to describe the change in Leo’s weight between 6 and 12 months. Suggest one reason for it.",
+          ["Leo lost weight, or his weight fell from 8.9 kg to 8.6 kg, or he fell from the 85th to the 15th percentile.", "A reason, such as not feeding properly, an illness, a problem digesting food, or neglect."],
+          "Leo’s weight fell from the 85th to the 15th percentile, and he lost 0.3 kg. He may have an illness that stops him from absorbing food properly.", "One mark is for the change. The other mark is for a possible reason."]
+      ] }
+  ]);
+})();

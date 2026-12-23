@@ -1484,5 +1484,180 @@ window.HumanExamTraps = {
    "write": "Refer the patient to a dermatologist, who specialises in the skin and can decide whether the mole needs a biopsy.",
    "from": "OCR candidate style answers, July 2025, Unit F171: the right referrals with no reasons gained only half of the marks."
   }
+ ],
+ "f170/1.1.2.units": [
+  {
+   "exam": "A cell is 4 µm wide. A virus is 80 nm wide. Calculate how many times wider the cell is.",
+   "marks": 3,
+   "pupil": "4 µm = 400 nm, and 400 / 80 = 5 times",
+   "ask": "Which change is needed?",
+   "opts": [
+    "Use 4 µm = 4000 nm",
+    "Use 80 nm = 800 µm",
+    "Divide 80 by 400",
+    "Write 5 nm, not 5 times"
+   ],
+   "a": 0,
+   "fb": [
+    null,
+    "There are 1000 nm in 1 µm, so 80 nm is less than 1 µm.",
+    "Divide the larger size by the smaller size.",
+    "This is a comparison, so the answer has no unit."
+   ],
+   "hint": "How many nanometres are there in one micrometre?",
+   "why": "1 µm is 1000 nm, not 100 nm. The rest of the method is correct.",
+   "write": "4 × 1000 = 4000 nm. 4000 / 80 = 50 times wider",
+   "from": "OCR examiners’ report, January 2026, Unit F170: some candidates seemed to use 100 when they changed micrometres into nanometres."
+  }
+ ],
+ "f170/4.1.1.capsule": [
+  {
+   "exam": "A model of the surface of a bacterium shows a cell membrane and a peptidoglycan wall. Name the outer layer that is missing from the model.",
+   "marks": 1,
+   "pupil": "The cell wall.",
+   "ask": "Which rewrite gains the mark?",
+   "opts": [
+    "The capsule",
+    "The phospholipid bilayer",
+    "The nuclear envelope",
+    "The cytoplasm"
+   ],
+   "a": 0,
+   "fb": [
+    null,
+    "The cell membrane is a phospholipid bilayer. It is already in the model.",
+    "Bacteria do not have a nuclear envelope.",
+    "The cytoplasm is inside the cell. It is not an outer layer."
+   ],
+   "hint": "Peptidoglycan is the main material of which layer?",
+   "why": "The peptidoglycan layer is the cell wall, so the wall is not missing. The capsule is outside the wall.",
+   "write": "The capsule (slime layer) is missing.",
+   "from": "OCR examiners’ report, June 2026, Unit F170: relatively few candidates named the capsule. Many wrote the phospholipid bilayers or the cell wall."
+  }
+ ],
+ "f170/3.3.1.male": [
+  {
+   "exam": "A side view of the male reproductive system has a label line to a tube. The tube goes from the epididymis up and over the bladder. Name the tube.",
+   "marks": 1,
+   "pupil": "Ureter",
+   "ask": "Which rewrite gains the mark?",
+   "opts": [
+    "Sperm duct",
+    "Urethra",
+    "Epididymis",
+    "Seminal vesicle"
+   ],
+   "a": 0,
+   "fb": [
+    null,
+    "The urethra leads out of the body through the penis.",
+    "The epididymis is on the back of the testis. The tube starts there.",
+    "The seminal vesicle is behind the bladder. It adds fluid to the sperm."
+   ],
+   "hint": "Which tube carries sperm away from the epididymis?",
+   "why": "A ureter carries urine from a kidney to the bladder. This tube carries sperm. It has two correct names.",
+   "write": "Vas deferens (or sperm duct)",
+   "from": "OCR examiners’ report, January 2026, Unit F170: many candidates did not name the vas deferens or the epididymis. Some wrote ‘urethra’ or ‘ureter’."
+  }
+ ],
+ "f170/3.2.2.cord": [
+  {
+   "exam": "A diagram shows a transverse section of the spinal cord. One label line points to the small hole in the centre. Name this structure.",
+   "marks": 1,
+   "pupil": "Cerebrospinal fluid",
+   "ask": "Which rewrite gains the mark?",
+   "opts": [
+    "Central canal",
+    "Ventricle",
+    "White matter",
+    "Spinal nerve"
+   ],
+   "a": 0,
+   "fb": [
+    null,
+    "Ventricles are in the brain, not in the spinal cord.",
+    "White matter is the outer region of the cord.",
+    "Spinal nerves leave the cord at the sides."
+   ],
+   "hint": "Name the space, not the liquid inside it.",
+   "why": "The central canal contains cerebrospinal fluid. The label asks for the structure.",
+   "write": "Central canal",
+   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F170: very few candidates identified the regions of the cord. ‘Cerebrospinal fluid’ was not allowed for the central canal."
+  }
+ ],
+ "f171/3.1.antibodies": [
+  {
+   "exam": "A diagram shows a pathogen that is coated with antibodies, next to a macrophage. Explain this function of antibodies.",
+   "marks": 1,
+   "pupil": "The antibodies attack the pathogen.",
+   "ask": "Which rewrite gains the mark?",
+   "opts": [
+    "They bind to the pathogen, so the macrophage can engulf it",
+    "They bind to the macrophage, so the pathogen can enter it",
+    "They change the macrophage into a plasma cell",
+    "They make toxins that destroy the pathogen"
+   ],
+   "a": 0,
+   "fb": [
+    null,
+    "The macrophage engulfs the pathogen to destroy it. The pathogen does not invade it.",
+    "Plasma cells come from B lymphocytes, not from macrophages.",
+    "Antibodies do not make toxins. They bind to antigens."
+   ],
+   "hint": "What does a macrophage do to a pathogen?",
+   "why": "‘Attack’ does not say what the antibodies do. Say what they bind to, and what the macrophage can do next.",
+   "write": "Antibodies bind to the pathogen, so a macrophage can engulf it by phagocytosis.",
+   "from": "OCR examiners’ report, June 2026, Unit F171: the function of the antibody was not clear in most answers."
+  }
+ ],
+ "f171/4.1.ranges": [
+  {
+   "exam": "The normal range for fasting blood glucose is 4.0 to 5.9 mmol/L. Patient 1 has 8.7 and patient 2 has 5.1. Give one reason why patient 1 is more likely to have diabetes.",
+   "marks": 1,
+   "pupil": "Patient 1 has a blood glucose of 8.7 mmol/L.",
+   "ask": "Which rewrite gains the mark?",
+   "opts": [
+    "Patient 1’s blood glucose is higher than the normal range",
+    "Patient 1’s blood glucose was measured before a meal",
+    "Patient 1’s blood glucose is written in the table",
+    "Patient 1’s blood glucose is within the normal range"
+   ],
+   "a": 0,
+   "fb": [
+    null,
+    "Both results are fasting results, so this does not explain the choice.",
+    "This does not compare the value with anything.",
+    "The normal range stops at 5.9, and 8.7 is higher than this."
+   ],
+   "hint": "What can you compare 8.7 with?",
+   "why": "A value on its own only describes. Compare it with the normal range or with the other patient.",
+   "write": "Patient 1’s blood glucose is 8.7 mmol/L, which is higher than the normal range of 4.0 to 5.9.",
+   "from": "OCR examiners’ report, June 2026, Unit F171: many reasons gained no credit because they described one patient’s results and did not compare them."
+  }
+ ],
+ "f171/4.2.1.growth": [
+  {
+   "exam": "A growth chart shows that a girl’s weight falls from the 50th to the 15th percentile in six months. Explain what this could mean.",
+   "marks": 2,
+   "pupil": "She has dropped from the 50th to the 15th percentile.",
+   "ask": "What should the student add?",
+   "opts": [
+    "A possible reason, such as a problem digesting food",
+    "The weight at each age, copied from the chart",
+    "The meaning of the 50th percentile",
+    "A sentence that says she weighs less than other girls"
+   ],
+   "a": 0,
+   "fb": [
+    null,
+    "This describes the change again. It does not explain it.",
+    "A definition does not explain why her weight fell.",
+    "This is another description. It does not give a reason."
+   ],
+   "hint": "‘Explain’ asks for more than a description. Why could this happen?",
+   "why": "The change gains one mark. A possible reason for it gains the other.",
+   "write": "Her weight has dropped from the 50th to the 15th percentile. She may have an illness, or she may not be feeding properly.",
+   "from": "OCR examiners’ report, June 2026, Unit F171: most candidates described the fall, but no candidate explained what it could mean."
+  }
  ]
 };

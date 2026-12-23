@@ -308,6 +308,7 @@ window.KeystoneHumanLessons = {
       goal: "Read a supplied microbial population graph and explain net change from the direction of the curve.",
       activate: ["What does a viable count estimate?", "The number of living cells in the sample represented by the count."],
       explain: ["Binary fission produces two daughter cells. It is asexual, so the daughter cells are identical to the parent unless a mutation occurs. A population increases when more cells are added than lost. A constant viable count can conceal simultaneous division and death.",
+        "Natality is the rate at which new cells are formed. Mortality is the rate at which cells die. In exponential growth, natality is higher than mortality. In the stationary phase, they are about equal. In the death phase, mortality is higher.",
         "Some bacteria also have sex pili. A sex pilus is a thin tube that joins two bacterial cells so that DNA can pass from one to the other. This is not reproduction, because no new cell is made."],
       graph: {times: [0, 1, 2, 3, 4, 5, 6], values: [2, 2, 4, 6, 6, 6, 5], scaleMax: 8,
         xLabel: "Time (intervals)", yLabel: "Log₁₀ viable count", caption: "Illustrative microbial population graph"},

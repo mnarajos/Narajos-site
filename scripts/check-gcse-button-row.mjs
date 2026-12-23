@@ -45,6 +45,10 @@ try {
     assert.equal(await page.locator('#help-answer').isHidden(), true, type + ': Show answer not offered straight after Hint');
     await page.evaluate(two => { const cur = window.__k.L().cur; cur.hintAt = Date.now() - 11000; if (two) cur.wrongs = 2; window.__k.ev('offerAnswer(L.cur)'); }, TWO_WRONG.has(type));
     await page.locator('#help-answer').waitFor({state: 'visible', timeout: 4000});
+    // Show answer arrives later than the other help, so it takes its own line under it (owner decision, 23 December 2026).
+    const line = await page.evaluate(() => { const box = el => el && !el.hidden && el.offsetParent ? el.getBoundingClientRect().toJSON() : null; const row = document.querySelector('#help-answer').parentElement; return {row: row.getBoundingClientRect().toJSON(), answer: box(document.querySelector('#help-answer')), others: [...row.querySelectorAll('.help-hint')].filter(b => b.id !== 'help-answer').map(box).filter(Boolean)}; });
+    assert(line.others.every(b => line.answer.y >= b.y + b.height - 1), type + ': Show answer sits on its own line under the other help');
+    assert(line.answer.width >= line.row.width - 2, type + ': Show answer spans the row');
     await page.locator('#help-answer').click();
     assert(await page.locator('#helpbox').isVisible(), type + ': answer and explanation shown');
     assert(await page.locator('#continue-help').isVisible(), type + ': Continue shown after Show answer');

@@ -59,7 +59,7 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["Which hormone reduces blood glucose concentration?","Insulin"],
  ["How does insulin lower blood glucose concentration?","It promotes uptake of glucose by cells and conversion to glycogen"],
  ["What is the function of the kidneys?","Remove urea and regulate water and ion balance in the blood"],
- ["Which part of the eye controls how much light enters?","Iris"],
+ ["What is the gap between two neurones called?","Synapse",["synaptic cleft","synaptic gap","synaptic junction"]],
  ["What do effectors do in a response?","Muscles contract or glands secrete"]
  ],
  b6:[
@@ -70,7 +70,7 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What does a heterozygous genotype contain?","Two different alleles of a gene",[]],
  ["What are the two main sources of variation between individuals?","Genetic and environmental factors"],
  ["Which type of cell division produces gametes with half the usual chromosome number?","Meiosis"],
- ["What causes a mutation?","A change in the DNA sequence",[]],
+ ["What is a mutation?","A change in the DNA sequence",[]],
  ["What is natural selection?","Individuals with advantageous inherited characteristics are more likely to survive and reproduce"],
  ["What is speciation?","The formation of new species from existing populations"]
  ],

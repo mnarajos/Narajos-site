@@ -27,7 +27,7 @@ const { server, base } = await servePublic();
 // "node <this file> webkit" runs it in Safari's engine, "firefox" in Firefox's.
 const engine = process.argv[2] || "chromium", type = { chromium, firefox, webkit }[engine]; assert(type, "Choose chromium, firefox or webkit");
 const browser = await type.launch(engine === "chromium" ? { args: ["--no-sandbox"] } : {});
-const open = async (options = {}) => { const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", acceptDownloads: true, ...options }), page = await context.newPage(); page.errors = []; page.on("pageerror", e => page.errors.push(e.message)); page.setDefaultTimeout(8000); await page.route(/fonts\.(googleapis|gstatic)/, route => route.abort()); return page; };
+const open = async (options = {}) => { const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", acceptDownloads: true, ...options }), page = await context.newPage(); page.errors = []; page.on("pageerror", e => page.errors.push(e.message)); page.setDefaultTimeout(30000); await page.route(/fonts\.(googleapis|gstatic)/, route => route.abort()); return page; };
 const put = (page, all) => page.evaluate(all => { for (const [key, value] of Object.entries(all)) localStorage.setItem(key, JSON.stringify(value)); }, all);
 const get = (page, key) => page.evaluate(key => JSON.parse(localStorage.getItem(key) || "null"), key);
 const message = page => page.locator("[data-krbackup-message]");

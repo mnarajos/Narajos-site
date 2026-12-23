@@ -614,7 +614,7 @@ export const curriculum = {
     lesson("work-done", "Energy", "How can a push transfer energy?",
       { type: "bars", caption: "Same 10 N push in the direction of movement on two trolleys", max: 4, bars: [["Trolley A moved", 2, "m"], ["Trolley B moved", 4, "m"]] },
       "Compare how far each trolley moves. Check the size of each push.",
-      ["A push or pull transfers energy when it moves an object in the direction of the force. The energy transferred is called [work done].",
+      ["A push or pull transfers energy when it moves an object in the direction of the force. The energy transferred is called [work done]. The photo below shows a push that moves a heavy load.",
        "Here the force acts along the movement. Multiply force by distance to find the work done. A larger force or a longer distance means more work is done when the other factor is the same."],
       [
         check("How much work does the push do on Trolley B?", "40 J", "10 N × 4 m = 40 J.", [
