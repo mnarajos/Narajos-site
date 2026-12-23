@@ -31,7 +31,7 @@ window.KeystoneHumanBiologyFlashRules={
    ["Organ",["organs"]],
    ["Organ system",["organ systems","body system"]],
    ["Nervous tissue",["nerve tissue","neural tissue"]],
-   ["Cardiac muscle",["heart muscle","cardiac muscle tissue","heart muscle tissue"]],
+   ["Cardiac muscle",["heart muscle","cardiac muscle tissue","heart muscle tissue","myocardium"]],
    ["Plasma",["plasma of blood"]],
    ["Organoid",["3D organoid","three dimensional organoid"]],
    ["Anatomy",["human anatomy"]],

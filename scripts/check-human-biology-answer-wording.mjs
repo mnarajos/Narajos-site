@@ -11,7 +11,7 @@ for(const [q,a,aliases] of typed){const answers=[a,...aliases],rule=r.ALTS.ok.fi
  const reject=r.ALTS.reject.find(x=>m.norm(x[0])===m.norm(a));assert(reject?.[1].length,q+': no named wrong answer');for(const wrong of reject[1]){assert.equal(m.match(wrong,answers),'',q+': '+wrong);assert.equal(m.reject(),true,q+': '+wrong+' reject');}}
 for(const a of ['Bone marrow','In vitro','Pancreas','DEXA','Corrective surgery','Musculoskeletal system','Peak expiratory flow','ADH','Cerebellum','Luteinising hormone','Follicle-stimulating hormone','Progesterone','Hormone replacement therapy','Squamous epithelium','Facilitated diffusion','Physiologist'])assert(m.flipOnly(a),a+' must be self-reviewed');
 function trial(a,text,result,rejected=false){const row=all.find(x=>x[1]===a);assert(row,a);assert.equal(m.match(text,[a,...row[2]]),result,text);assert.equal(m.reject(),rejected,text+' reject');}
-trial('Glycoproteins','glycolipids','exact');trial('Glycoproteins','glycoprotein','exact');trial('Hypoglycaemia','hyperglycaemia','',true);trial('Exocytosis','endocytosis','',true);trial('Golgi apparatus','golgi complex','exact');trial('Golgi apparatus','golgi aparatus','near');trial('1000','1000 um','exact');
+trial('Cardiac muscle','myocardium','exact');trial('Glycoproteins','glycolipids','exact');trial('Glycoproteins','glycoprotein','exact');trial('Hypoglycaemia','hyperglycaemia','',true);trial('Exocytosis','endocytosis','',true);trial('Golgi apparatus','golgi complex','exact');trial('Golgi apparatus','golgi aparatus','near');trial('1000','1000 um','exact');
 for(const [answer,correct,wrong] of [
  ['Donor tissue',['graft','transplanted tissue','donor organ'],['recipient tissue','host tissue']]
 ]){
