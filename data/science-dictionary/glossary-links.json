@@ -3055,5 +3055,71 @@
   },
   "infer": {
     "entry": "SCI-0456"
+  },
+  "supernatant": {
+    "entry": null
+  },
+  "emulsify": {
+    "entry": null
+  },
+  "axon": {
+    "entry": null
+  },
+  "competitive-inhibition": {
+    "entry": null
+  },
+  "non-competitive-inhibition": {
+    "entry": null
+  },
+  "nad": {
+    "entry": null
+  },
+  "frequency-ecology": {
+    "entry": null
+  },
+  "aaq-inhibit": {
+    "entry": null
+  },
+  "aaq-epithelium": {
+    "entry": null
+  },
+  "aaq-neurone": {
+    "entry": null
+  },
+  "gcse-substrate-enzyme": {
+    "entry": "SCI-0886"
+  },
+  "gcse-infer": {
+    "entry": "SCI-0456"
+  },
+  "gcse-eukaryotic": {
+    "entry": "SCI-0334"
+  },
+  "gcse-alveolus": {
+    "entry": null
+  },
+  "gcse-vaccine": {
+    "entry": null
+  },
+  "gcse-extension-spring": {
+    "entry": null
+  },
+  "gcse-inhibit": {
+    "entry": null
+  },
+  "gcse-metabolic-rate": {
+    "entry": null
+  },
+  "gcse-ratio": {
+    "entry": null
+  },
+  "gcse-sedimentation": {
+    "entry": null
+  },
+  "gcse-microbe": {
+    "entry": null
+  },
+  "gcse-resistive-force": {
+    "entry": null
   }
 }
