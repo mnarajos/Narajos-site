@@ -6,7 +6,7 @@ export const gcseLearnTextB3 = {
    ["Four types of pathogen", "There are four types of pathogen: viruses, bacteria, protists and fungi. Some of them infect people and other animals. Others infect plants. The diseases that they cause can pass from one organism to another."],
    ["How pathogens make you ill", "Bacteria and viruses can reproduce rapidly inside the body. Bacteria may produce poisons called toxins, which damage tissues. Viruses live and reproduce inside cells, and this damages the cells. The diagram below compares them."],
    ["How pathogens spread", "Some pathogens spread by direct contact, for example when you touch an infected person. Some spread in water, for example in dirty drinking water. Others spread by air. A cough or a sneeze releases droplets, and other people breathe them in."],
-   ["Stopping the spread", "Washing your hands, as the photo below shows, removes pathogens before they reach your mouth or another person. Infected people can be isolated so that they do not pass the pathogen on. Vaccination protects people from infection. Organisms that carry pathogens, called vectors, can be destroyed."]
+   ["Stopping the spread", "Washing your hands, as the photo below shows, removes pathogens before they reach your mouth or another person. Infected people can be isolated so that they do not pass the pathogen on. Vaccination makes people immune, so fewer people can pass the pathogen on. Organisms that carry pathogens, called vectors, can be destroyed."]
   ],
   watch: "The pathogen is the microorganism. The disease is the illness that it causes. Dirty water and mosquitoes can carry a pathogen, but they are not pathogens.",
   take: [
@@ -16,7 +16,7 @@ export const gcseLearnTextB3 = {
   ]
  },
  "b3-viral": {
-  idea: "Measles, HIV and tobacco mosaic virus (TMV) are three viral diseases to know. Measles and HIV affect people. TMV affects plants.",
+  idea: "Three viruses to know are the measles virus, HIV and tobacco mosaic virus (TMV). Measles and HIV affect people. TMV affects plants.",
   parts: [
    ["Measles", "The symptoms of measles are a fever and a red skin rash. The photo below shows the rash. Measles can be fatal if there are complications, so most young children are vaccinated against it."],
    ["How measles spreads", "An infected person coughs or sneezes. This releases droplets that contain the measles virus. Another person breathes in the droplets and can become infected. The virus spreads easily where people are close together, such as in a classroom."],
@@ -34,7 +34,7 @@ export const gcseLearnTextB3 = {
  "b3-bacterial": {
   idea: "Salmonella food poisoning and gonorrhoea are both caused by bacteria. One spreads in food. The other spreads by sexual contact.",
   parts: [
-   ["Salmonella food poisoning", "Salmonella bacteria cause food poisoning. The photo below shows some of them entering a human cell. The bacteria and the toxins that they produce cause fever, abdominal cramps, vomiting and diarrhoea."],
+   ["Salmonella food poisoning", "Salmonella bacteria cause food poisoning. The photo below shows three of them at the surface of a human cell. The bacteria and the toxins that they produce cause fever, abdominal cramps, vomiting and diarrhoea."],
    ["How Salmonella spreads", "People take in the bacteria with food, such as chicken that is not cooked all the way through. The bacteria also get onto food that is prepared in unhygienic conditions, for example with unwashed hands. In the UK, poultry are vaccinated against Salmonella to control the spread."],
    ["Gonorrhoea", "Gonorrhoea is a sexually transmitted disease caused by a bacterium. The symptoms are a thick yellow or green discharge from the vagina or penis, and pain on urinating. Using a condom reduces the spread. Treating infected people with antibiotics also reduces it."],
    ["Resistant strains", "Penicillin is an antibiotic. It used to cure gonorrhoea easily. Then many strains of the bacteria became resistant to penicillin, which means that it no longer kills them. Doctors now have to use other antibiotics."]
@@ -52,8 +52,8 @@ export const gcseLearnTextB3 = {
    ["Rose black spot", "Rose black spot is caused by a fungus. Purple or black spots develop on the leaves. The leaves often turn yellow and drop early. Compare the leaves in the photo below."],
    ["Why the plant grows more slowly", "Yellow leaves contain less chlorophyll, so they absorb less light. Leaves that have dropped off absorb none. The plant carries out less photosynthesis. It makes less glucose, so it grows more slowly."],
    ["Spreading and treating black spot", "The fungus spreads from plant to plant by water or wind. Gardeners spray the plants with a fungicide, which is a chemical that kills fungi. They also remove the affected leaves and destroy them."],
-   ["Malaria", "Malaria is caused by a protist that some mosquitoes carry. The mosquito in the photo below is feeding on a person's blood. When an infected mosquito does this, the protist enters the person's body. Malaria causes episodes of fever that keep coming back, and it can be fatal."],
-   ["Breaking the chain", "The mosquito is a vector. It picks up the protist from an infected person and passes it to someone else, as the diagram below shows. Mosquito nets stop the bites. Draining still water stops mosquitoes breeding, so there are fewer vectors."]
+   ["Malaria", "Malaria is caused by a protist that some mosquitoes carry. The mosquito in the photo below is feeding on a person's blood. When an infected mosquito does this, the protist enters the person's body. Malaria causes recurrent episodes of fever, so the fever keeps coming back. It can be fatal."],
+   ["Breaking the chain", "The mosquito is a vector, which means that it carries a pathogen. It picks up the protist from an infected person and passes it to someone else, as the diagram below shows. Mosquito nets stop the bites. Draining still water stops mosquitoes breeding, so there are fewer vectors."]
   ],
   watch: "The mosquito does not cause malaria. It carries the protist that does. When you give a method, give its reason too: nets stop mosquitoes biting people.",
   take: [
@@ -79,7 +79,7 @@ export const gcseLearnTextB3 = {
  "b3-drugs": {
   idea: "Antibiotics kill bacteria but cannot kill viruses. Painkillers treat the symptoms of a disease but do not kill any pathogens.",
   parts: [
-   ["Antibiotics kill bacteria", "Antibiotics, such as penicillin, are medicines that kill infective bacteria inside the body. The photo below shows the effect of penicillin on bacteria in tubes. Each type of bacterium needs a specific antibiotic. Antibiotics have greatly reduced deaths from bacterial diseases."],
+   ["Antibiotics kill bacteria", "Antibiotics, such as penicillin, are medicines that kill infective bacteria inside the body. The photo below shows the effect of penicillin on bacteria in tubes. Specific bacteria must be treated with specific antibiotics. Antibiotics have greatly reduced deaths from bacterial diseases."],
    ["Viruses need other drugs", "Colds, flu and measles are caused by viruses, so antibiotics do not help. Viruses live and reproduce inside body cells. This makes it difficult to develop drugs that kill viruses without also damaging the body's tissues."],
    ["Resistant strains", "A random mutation can make a bacterium resistant to an antibiotic. The antibiotic kills the other bacteria, but the resistant one survives and reproduces. Soon most of the bacteria are resistant, as the diagram below shows. The infection is then hard to treat."],
    ["Painkillers", "The medicine in the photo below contains paracetamol, which is a painkiller. Painkillers treat the symptoms of a disease, such as pain. They do not kill pathogens. A person can feel better while the pathogens are still in the body."]

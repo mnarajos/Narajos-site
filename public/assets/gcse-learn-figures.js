@@ -155,7 +155,7 @@ export function alveolusGases() {
 }
 
 // Infection and response: five figures for the lessons on pathogens, viruses, protists and medicines.
-// One pathogen colour throughout: blue. A resistant bacterium is orange and striped, so colour is not the only cue.
+// Pathogens are blue. A resistant bacterium is orange and striped, so colour is not the only cue.
 const PATH = "#2f6db0", PATHFILL = "#c4dcf3", RES = "#b4540a", RESFILL = "#f8c48d", BODY = "#f7e0db", BODYEDGE = "#b0735f";
 const large = (x, y, value, anchor = "middle") => lab(x, y, value, anchor).replace('font-size="17"', 'font-size="19"');
 const rod = (x, y, turn = 0, resistant = false, gone = false) => `<g transform="translate(${x} ${y}) rotate(${turn})">` +
@@ -182,7 +182,7 @@ export function pathogenDamage() {
       ${[[212, 88], [234, 104], [258, 92], [282, 110], [206, 114], [250, 126], [274, 138], [240, 154], [264, 164], [246, 68], [250, 42], [274, 48]].map(([x, y]) => virion(x, y)).join("")}
       ${large(242, 232, "Virus inside a cell")}${lead(242, 214, 240.5, 162)}
       `, 320, 242),
-    "Bacteria may release toxins, which damage body tissues. Viruses reproduce inside a body cell and damage it when they leave.");
+    "Bacteria may release toxins, which damage body tissues. Viruses reproduce inside a body cell and damage it when they leave. Not to scale: viruses are far smaller than bacteria.");
 }
 
 // A healthy tomato leaflet and one with the mosaic pattern of tobacco mosaic virus.
@@ -218,7 +218,7 @@ export function malariaVector() {
       ${flow(78, 116, 62)}${flow(202, 240, 62)}
       ${large(118, 202, "Protist")}${lead(96, 186, 54, 143)}${lead(130, 184, 149, 118)}
       `, 320, 222),
-    "The mosquito takes in the protist with the blood of an infected person. It passes the protist on when it bites someone else.");
+    "The mosquito takes in the protist with the blood of an infected person. Part of the life cycle of the protist takes place inside the mosquito. The mosquito passes the protist on when it bites someone else.");
 }
 
 // Selection of a resistant strain by an antibiotic, in three stages.

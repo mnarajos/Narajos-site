@@ -71,7 +71,7 @@ export const gcseLearnPhotos = {
     note: "Part of a person's back, from a medical book printed in 1908. The rash is red on pale skin. It can be harder to see on brown or black skin."},
     {after: 4, build: mosaicLeaf}
   ],
-  "b3-bacterial": {after: 0, id: "salmonella-entering-human-cell-sem", title: "Salmonella bacteria and a human cell",
+  "b3-bacterial": {after: 0, id: "salmonella-and-human-cell-sem", title: "Salmonella bacteria and a human cell",
     note: "Seen with an electron microscope. The colours are added by computer. Each red rod is one bacterium. The blue shape is part of one human cell, which is much larger."},
   "b3-fungprot": [
     {after: 0, id: "rose-black-spot-leaves", title: "Leaves of a rose with black spot",
