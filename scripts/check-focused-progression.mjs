@@ -68,6 +68,21 @@ try{
  await page.goto(link);assert(await page.locator('#stage').evaluate(e=>e.classList.contains('open')));assert.match(await page.locator('#where').textContent(),/MWB quiz/);
  assert.equal(await page.evaluate(()=>location.search),'');assert.deepEqual(await page.evaluate(()=>[S.year,S.lesson,S.mode,S.count]),[11,'wv5','quiz',10]);
  await page.keyboard.press('Escape');
+ // Step by step: one authored sequence, with a first step, the wrong answer to look for, and each step's own second question.
+ await page.goto(base+'/teacher/?y=11&t=o1&a=donow');
+ await page.getByRole('button',{name:'Step by step',exact:true}).click();
+ assert.equal(await page.locator('#lesson').inputValue(),'fs-ions');assert(await page.locator('#quiz-settings').isHidden());
+ assert.deepEqual(await page.evaluate(()=>[sugg.length,sugg.every((q,i)=>q.id==='fs-ions-step-'+i),sugg.every(q=>q.first&&q.w&&q.say&&q.again)]),[17,true,true]);
+ assert.deepEqual(await page.locator('#lesson option').evaluateAll(o=>o.map(x=>x.value)),['fs-ions','fs-elec']);
+ await page.click('#start');await page.getByRole('button',{name:'First step',exact:true}).click();
+ assert.equal(await page.locator('#sbody .firststep').textContent(),'Protons are positive. What about electrons?');assert.equal(await page.locator('#sbody .bigans').count(),0);
+ await page.keyboard.press('PageDown');await page.getByRole('button',{name:'Reveal answer',exact:true}).click();
+ await page.getByRole('button',{name:'Ask again',exact:true}).click();assert.match(await page.locator('#sbody').textContent(),/What is the charge on a proton\?/);
+ await page.keyboard.press('Escape');await page.reload();
+ assert.deepEqual(await page.evaluate(()=>[S.step,S.lesson,sugg.length]),[true,'fs-ions',17]);
+ await page.getByRole('button',{name:'Year 7',exact:true}).click();assert(await page.getByRole('button',{name:'Step by step',exact:true}).isDisabled());assert.equal(await page.evaluate(()=>S.step),false);
+ await page.getByRole('button',{name:'Year 11',exact:true}).click();await page.getByRole('button',{name:'Do Now',exact:true}).click();
+ assert(await page.evaluate(()=>sugg.every(q=>!String(q.id).startsWith('fs-'))));
  // Board on a second screen: the board window follows this one and never shows the answer before Reveal; notes stay here.
  const shared=await browser.newContext({viewport:{width:1280,height:800}}),desk=await shared.newPage();desk.on('pageerror',e=>errors.push(e.message));
  await desk.goto(base+'/teacher/?y=10&t=el2&a=quiz');

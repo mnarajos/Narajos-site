@@ -150,6 +150,7 @@
 .catchup-picture img.catchup-photo[src$="/blood-film-neutrophil.webp"] { max-width: 300px; margin-inline: auto; }
 /* KS3: a photo of the real thing follows a drawing, so keep a gap between the two. */
 .catchup-picture.ks3-real-photo { margin-top: 1rem; }
+.ks3-real-photo img.catchup-photo[src$="/magnesium-in-hydrochloric-acid.webp"] { max-width: 240px; margin-inline: auto; }
 .catchup-picture img.catchup-photo-tile { aspect-ratio: 4 / 3; object-fit: contain; }
 @media (max-width: 40rem) {
   .ks3-food-comparison .catchup-picture { display: flex; align-items: center; }

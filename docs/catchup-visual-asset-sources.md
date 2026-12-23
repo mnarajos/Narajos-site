@@ -264,6 +264,10 @@ The impala caption follows the observer's own note, which says that the animals 
 
 Facts checked for captions: the comma's spread north ([Butterfly Conservation](https://www.butterfly-conservation.org/news-and-blog/have-you-seen-the-comeback-kid), which gives climate change and a change of caterpillar food plant as likely reasons, so the caption says "one of the reasons"); zinc uptake by alpine penny-cress ([PubMed 24976134](https://pubmed.ncbi.nlm.nih.gov/24976134/)).
 
+### Year 9 photographs of the real thing, added 23 December 2026
+
+All reused, with Year 9 captions, and placed by `public/assets/school-catchup-year9.js`: `mitochondria-in-a-cell-tem` (`cell-structures`, section 2), `potato-cylinder-balance`, the owner's photo (`osmosis`, section 5), `racing-car-hot-brakes` (`energy-stores`, section 3), `air-sacs-in-a-lung-sem` (`gas-exchange`, section 1) and `dry-ice-turning-to-gas` (`molecular-melting`, section 3).
+
 ### KS3 photographs of the real thing, added 23 December 2026
 
 Placed by `public/assets/ks3-photos.js`, after the diagram for the paragraph that they support.
@@ -277,6 +281,16 @@ Placed by `public/assets/ks3-photos.js`, after the diagram for the paragraph tha
 Reused from the GCSE lessons, with KS3 captions: `melting-ice-at-zero` (`states-of-matter`), `red-blood-cells-sem-close-up` (`the-body`), `newly-fertilised-human-egg` (`reproduction`), `chlorine-bromine-iodine-bulbs` and `noble-gases-glowing` (`periodic-table`), `lifting-magnet-railway-rails` (`electricity`).
 
 Considered and not used: `potassium-under-oil`, because it would answer the first periodic table question; `universal-indicator-ph-tubes`, because the pH 7 tube looks yellow in the photo.
+
+### KS3 photographs of the real thing, second set, added 23 December 2026
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `germinating-conker.webp` (960 x 826) | [iNaturalist observation 50913238](https://www.inaturalist.org/observations/50913238), Marrowstone, Washington, USA, 23 June 2020 | Giselle Blythe | CC0 1.0 | Cropped, resized, WebP | KS3 `respiration`, paragraph 2 |
+
+Reused with KS3 captions: `sulfur-crystals` (`atoms-and-compounds`), `space-shuttle-lift-off` (`forces`), `toaster-elements-glowing`, the owner's photo (`energy-transfers`), `magnesium-in-hydrochloric-acid` (`chemical-reactions`), `leaf-starch-iodine`, the owner's photo (`photosynthesis`), and `peppered-moths-dark-and-pale` (the KS3 adaptation page).
+
+Considered and not used: `tug-of-war-team-pulling` for `work-done`, because the photo does not show that the rope moves; `villi-human-small-intestine` for `health-and-lifestyle`, because its false colours need explaining.
 
 ## Dr Narajos' own photographs, batch 1 (18 December 2026)
 
@@ -359,7 +373,9 @@ Non-commercial licences are allowed by the owner's decision of 22 December 2026 
 | `micrographs/skeletal-muscle-sarcomeres-tem.webp` (960 x 1046) | [Relaxed skeletal muscle showing sarcomeres & nucleus](https://wellcomecollection.org/works/vxx33fzm) (image B0003817) | University of Edinburgh, Wellcome Collection | CC BY-NC 4.0 (read from the Wellcome catalogue API) | Resized, WebP | A-level skeletal muscle structure, step "Lengths from a micrograph" |
 | `catchup-photos/woodlouse-porcellio-scaber.webp` (960 x 720) | [iNaturalist observation 259880219](https://www.inaturalist.org/observations/259880219), photo 466596338, research grade *Porcellio scaber* | Rupert Lees | CC BY 4.0 (read from the iNaturalist API) | Resized, WebP | A-level taxes and kineses, step "Woodlice and kinesis" |
 | `catchup-photos/mycorrhizal-root-tips.webp` (600 x 446) | [Mycorrhizal root tips (amanita).jpg](https://commons.wikimedia.org/wiki/File:Mycorrhizal_root_tips_(amanita).jpg), from Nilsson et al. (2005), BMC Bioinformatics 6: 178 | Ellen Larsson | CC BY 2.5 (read from the Commons API) | WebP | A-level phosphorus cycle and mycorrhizae, notes |
-| `catchup-photos/algal-bloom-lake-surface.webp` (960 x 720) | [Algal Bloom](https://www.flickr.com/photos/48722974@N07/5120831456/), Flickr account "eutrophication&hypoxia"; described there as Lake Binder, Iowa | Dr Jennifer L. Graham, U.S. Geological Survey | CC BY 2.0 (read from the Flickr page) | Resized, WebP | A-level fertilisers, leaching and eutrophication, notes |
+| `catchup-photos/algal-bloom-green-lake.webp` (768 x 720) | [Cyanobacteria](https://www.flickr.com/photos/hennake/55523867535/), described there as blue-green algae blooming on Lake Hiidenvesi, Finland | Henna K. | CC BY-NC 4.0 (read from the Flickr page) | Cropped, WebP | A-level fertilisers, leaching and eutrophication, notes. Replaced `algal-bloom-lake-surface.webp` on 23 December 2026: that photograph is by a U.S. Geological Survey employee, and the CC BY licence on Flickr had been set by a different account, so the licence could not be relied on |
+| `catchup-photos/root-nodules-medicago.webp` (730 x 487) | [Medicago italica root nodules 2.JPG](https://commons.wikimedia.org/wiki/File:Medicago_italica_root_nodules_2.JPG) | Ninjatacoshell | CC BY-SA 3.0 (read from the Commons API) | Cropped, WebP | A-level nitrogen cycle, notes |
+| `catchup-photos/tuna-gills.webp` (765 x 629) | [Tuna Gills in Situ cut.jpg](https://commons.wikimedia.org/wiki/File:Tuna_Gills_in_Situ_cut.jpg) | Chris 73 / Wikimedia Commons | CC BY-SA 3.0 (read from the Commons API) | Cropped, WebP | A-level gas exchange in fish, notes. The fish Challenge uses a different photograph (`wellcome-sturgeon-gill.webp`) |
 
 Reused files already recorded for Human Biology: `hb-lung-mitochondrion-tem.webp` and `hb-blood-cells-sem.webp` (A-level microscopes, step "TEM and SEM") and `hb-gel-electrophoresis.webp` (A-level genetic fingerprinting notes). `hb-coeliac-biopsy.webp` (Coeliac_path.jpg, Samir, English Wikipedia, CC BY-SA 3.0; already used in Human Biology coursework) is also shown in Human Biology F174 biomarkers, step "Comparing samples".
 

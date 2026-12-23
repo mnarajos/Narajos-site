@@ -377,7 +377,7 @@ export const curriculum = {
     lesson("atoms-and-compounds", "Atoms, Elements, and Compounds", "Why can water be pure, but air is always a mixture?",
       { type: "molecules", caption: "Three samples shown as particles", panels: [{ label: "Sample A", groups: ["aa", "aa", "aa"] }, { label: "Sample B", groups: ["ab", "ab", "ab"] }, { label: "Sample C", groups: ["aa", "ab", "aa"] }] },
       "The letters X and Y stand for different types of atom. Joined circles are bonded atoms. Find the sample with both types of atom in every group.",
-      ["Use the letter in each circle to identify the type of [atom]. An [element] has one type of atom. Two atoms of that type can still be joined together.",
+      ["Use the letter in each circle to identify the type of [atom]. An [element] has one type of atom. Two atoms of that type can still be joined together. The photo below shows a real element.",
        "A [compound] has different types of atom chemically bonded together. A [mixture] contains more than one substance. In science, pure means one substance only. Pure water is a compound. Air is a mixture of several substances. Compare groups of circles to see whether the sample contains one substance or more."],
       [
         check("What is sample A?", "An element", "All its atoms are one type, even though they are joined in pairs.", [
@@ -395,7 +395,7 @@ export const curriculum = {
       { type: "forces", caption: "Two horizontal forces on a moving cyclist", left: "40 N backwards", right: "40 N forwards" },
       "Look at the arrows on the cyclist. Compare their sizes and directions.",
       ["In the diagram, two equal forces act on the cyclist in opposite directions. These are [balanced forces]. The *overall push or pull*, called the [resultant force], is zero.",
-       "A cyclist already moving straight ahead continues at the same speed when the forces balance. A non-zero resultant force can change the speed or direction."],
+       "A cyclist already moving straight ahead continues at the same speed when the forces balance. A non-zero resultant force can change the speed or direction. The photo below shows a rocket speeding up."],
       [
         check("What happens to the cyclist’s speed in the diagram?", "It stays the same.", "The opposing forces are equal, so the cyclist does not speed up or slow down.", [
           ["The cyclist stops.", "The cyclist is already moving. With zero overall force, the motion stays the same."],
@@ -428,7 +428,7 @@ export const curriculum = {
     lesson("energy-transfers", "Energy", "Why do lamps warm up when they light up?",
       { type: "bars", caption: "Energy transferred by a lamp in one second", max: 10, bars: [["By light", 3, "J"], ["By heating", 7, "J"]] },
       "Compare the two bars. Then add the two values.",
-      ["The lamp transfers energy to the surroundings by light and by heating. An [energy transfer] is useful if it helps with the job. Light is useful for lighting a room.",
+      ["The lamp transfers energy to the surroundings by light and by heating. An [energy transfer] is useful if it helps with the job. Light is useful for lighting a room. The photo below shows a toaster, which has a different job.",
        "The lamp receives 10 J in this example. The total is [conserved]. Energy can *spread into the surroundings*, where it is harder to use, but all 10 J are still accounted for."],
       [
         check("How much energy was usefully transferred to light the room?", "3 J", "The light transfer is the one that lights the room.", [
@@ -479,7 +479,7 @@ export const curriculum = {
     lesson("chemical-reactions", "Types of Reaction", "When steel rusts, does it get heavier or lighter?",
       { caption: "Mass of a closed flask and its contents", headers: ["Before mixing", "After bubbles stop"], rows: [["132 g", "132 g"]] },
       "Read the balance before and after the reaction in the sealed flask.",
-      ["A [chemical reaction] rearranges atoms to form new substances. Bubbles can be evidence that a new gas has formed.",
+      ["A [chemical reaction] rearranges atoms to form new substances. Bubbles can be evidence that a new gas has formed. The photo below shows an example.",
        "The sealed flask is a [closed system], so the gas stays inside. The same atoms are present before and after, so the total mass is [conserved]. In an open flask, gas can escape from the balance, making the measured mass fall even though total mass is conserved."],
       [
         check("Where is the gas after the reaction in this example?", "Inside the flask", "The container is closed, so the gas remains part of the measured contents.", [
@@ -632,7 +632,7 @@ export const curriculum = {
       { type: "flow", caption: "From breathing to aerobic respiration", panels: ["Air moves in and out of your lungs", "Blood carries oxygen to cells", "Cells use oxygen and glucose in respiration"] },
       "Follow oxygen and glucose into the cell. Then find the products.",
       ["[Breathing] *moves air in and out*. In humans, it helps supply oxygen for a different process inside cells.",
-       "[Aerobic respiration] uses oxygen and [glucose] to transfer energy for cell activities. Carbon dioxide and water are produced. Plant cells and animal cells both respire. A germinating seed needs energy for growth, so its cells use oxygen for aerobic respiration even before leaves develop."],
+       "[Aerobic respiration] uses oxygen and [glucose] to transfer energy for cell activities. Carbon dioxide and water are produced. Plant cells and animal cells both respire. A germinating seed needs energy for growth, so its cells use oxygen for aerobic respiration even before leaves develop. The photo below shows a seed that has started to grow."],
       [
         check("Which statement describes aerobic respiration?", "Cells use glucose and oxygen.", "Cells transfer energy from glucose in a process that uses oxygen.", [
           ["Air moves in and out of the lungs.", "That is breathing. It helps supply oxygen to cells where respiration happens."],
@@ -670,7 +670,7 @@ export const curriculum = {
       { type: "flow", caption: "A leaf exposed to light", panels: ["Carbon dioxide + water", "Leaf in light", "Glucose + oxygen"] },
       "Find the arrows for what goes into the leaf and what comes out.",
       ["[Photosynthesis] uses energy transferred by light to make [glucose] from carbon dioxide and water. The process also makes oxygen.",
-       "[Chlorophyll] in chloroplasts absorbs light. The plant can use the glucose in respiration or to build other substances. Plants still respire when it is dark."],
+       "[Chlorophyll] in chloroplasts absorbs light. The plant can use the glucose in respiration or to build other substances. Plants still respire when it is dark. The photo below shows where a leaf has stored starch."],
       [
         check("Which two substances does a plant use to make glucose in photosynthesis?", "Carbon dioxide and water", "These are the reactants. Light supplies energy for the process.", [
           ["Oxygen and glucose", "Those two substances are produced in photosynthesis."],

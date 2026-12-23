@@ -245,6 +245,8 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
   .q .more{min-height:44px}
 }
 @media(max-width:360px){.types{grid-template-columns:minmax(0,1fr)}}
+#modes.seg{grid-template-columns:repeat(3,minmax(0,1fr))}#modes.seg .pill{padding-inline:2px;font-size:.92rem;line-height:1.15}#modes.seg .pill:disabled{opacity:.45}
+.firststep{margin-top:2vh;padding:.5em .8em;border-left:6px solid var(--need);background:var(--need-bg);color:var(--ink);font-size:clamp(1.2rem,2.6vw,2.2rem);border-radius:6px}
 #notes{border-top:2px solid var(--brand);background:var(--card);padding:10px 22px;max-height:40vh;overflow:auto}
 #notes .tag{margin-bottom:4px}#notes .tv{padding-left:1.4em;font-size:1rem;margin:0;max-width:none}#notes .tv>li{padding:6px 0}
 #notes .tv-a{color:var(--ok);font-weight:700}#notes .tv-a .acc{color:var(--muted);font-weight:400}#notes .tv-n{font-size:.95rem;margin-top:3px}
@@ -331,6 +333,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
       <div class="seg" id="modes" role="group" aria-label="Activity">
         <button type="button" class="pill" data-v="donow" aria-pressed="true">Do Now</button>
         <button type="button" class="pill" data-v="quiz" aria-pressed="false">MWB quiz</button>
+        <button type="button" class="pill" data-v="steps" aria-pressed="false">Step by step</button>
       </div>
     </div>
     <div class="step" id="quiz-settings" hidden>
@@ -3150,7 +3153,7 @@ const TODAY = Object.fromEntries(Object.entries(BLOCKS).map(([y,b])=>[y,b.flatMa
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const S={last:{},related:false,sources:null,timed:false,count:5,year:11,lesson:null,mode:"quiz",types:["R","P","C","A"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
+const S={step:false,last:{},related:false,sources:null,timed:false,count:5,year:11,lesson:null,mode:"quiz",types:["R","P","C","A"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
 let sugg=[];      // current suggestions
 let extQ=null;    // current extension question
 let customised=false;
@@ -3161,7 +3164,7 @@ function saveDraft(){if(MIRROR)return;try{localStorage.setItem(FQ_STORAGE_KEY,JS
 function restoreDraft(){
  try{const d=JSON.parse(localStorage.getItem(FQ_STORAGE_KEY)||"null");if(!d||!d.config||![7,8,9,10,11,12,13].includes(d.config.year)||!TODAY[d.config.year])return false;
   const c=d.config; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null; S.last={};if(c.last&&typeof c.last==="object")for(const y of Object.keys(TODAY))if(TODAY[y].includes(c.last[y]))S.last[y]=c.last[y]; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
-  S.mode=c.mode==="quiz"?"quiz":"donow"; S.types=Array.isArray(c.types)?c.types.filter(t=>"RPCA".includes(t)):["R"];if(!S.types.length)S.types=["R"];
+  S.mode=c.mode==="quiz"?"quiz":"donow"; S.step=S.mode==="quiz"&&c.step===true&&!!S.lesson&&lessonOf(S.lesson).steps===true;if(S.step)S.count=99; S.types=Array.isArray(c.types)?c.types.filter(t=>"RPCA".includes(t)):["R"];if(!S.types.length)S.types=["R"];
   S.know=["mixed","recent","older"].includes(c.know)?c.know:"mixed";S.cls=["basics","expected","high"].includes(c.cls)?c.cls:"expected";S.seq=S.mode==="quiz"?"build":"ind";S.ext=!!c.ext;S.errors=!!c.errors;customised=d.customised!==false;
   if(Array.isArray(d.questions)&&d.questions.length&&d.questions.length<=40){sugg=d.questions.filter(q=>q&&typeof q.q==="string"&&typeof q.l==="string"&&typeof q.on==="boolean");extQ=d.extension||null;return !!sugg.length;}return false;
  }catch(_){return false;}
@@ -3188,10 +3191,13 @@ function initYears(){
     b.addEventListener("click",()=>{if(S.year===y&&!firstVisit)return;if(firstVisit){firstVisit=false;document.body.classList.remove("first");}S.year=y;S.lesson=S.last[y]||null;S.sources=null;$("#source-search").value="";initYears();initLessons();regen();$("#years [aria-pressed=true]").focus();});box.appendChild(b);});
 }
 function suggestedLesson(){return TODAY[S.year][0];} // No assumption about another school’s current timetable
+// Step by step sets for the chosen year.
+function stepKeys(){return (TODAY[S.year]||[]).filter(k=>lessonOf(k).steps);}
 function initLessons(){
-  const sel=$("#lesson"); const sug=S.lesson&&TODAY[S.year].includes(S.lesson)?S.lesson:suggestedLesson(); sel.innerHTML="";
+  const sel=$("#lesson"); const keys=S.step?stepKeys():TODAY[S.year];
+  const sug=S.lesson&&keys.includes(S.lesson)?S.lesson:(S.step?keys[0]:suggestedLesson()); sel.innerHTML="";
   let og=null,unit=null;
-  TODAY[S.year].forEach(k=>{const l=lessonOf(k);
+  keys.forEach(k=>{const l=lessonOf(k);
     if(l.unit!==unit){unit=l.unit;og=document.createElement("optgroup");og.label="Year "+S.year+" · "+unit;sel.appendChild(og);}
     const o=document.createElement("option");o.value=k;o.textContent=l.name;og.appendChild(o);});
   sel.value=sug; S.lesson=sug; S.last[S.year]=sug;
@@ -3563,9 +3569,9 @@ function useExt(){return S.mode==="donow"&&S.ext&&extQ;}
 function summary(){
   const c=chosen(); const most=c.reduce((a,q)=>a+secsOf(q,false),0), all=c.reduce((a,q)=>a+secsOf(q,true),0);
   const over=S.mode==="donow"&&all>300;
-  $("#total").innerHTML=`${c.length} question${c.length===1?"":"s"}${useExt()?" + challenge":""} <small>· ${S.mode==="quiz"?(quizSourceKeys().length===1?"easiest first":"mixed topics"):fmtRange(most,all)}</small>${over?' <span class="warn">· over 5 min</span>':""}`;
+  $("#total").innerHTML=`${c.length} question${c.length===1?"":"s"}${useExt()?" + challenge":""} <small>· ${S.mode==="quiz"?(S.step?"each builds on the last":quizSourceKeys().length===1?"easiest first":"mixed topics"):fmtRange(most,all)}</small>${over?' <span class="warn">· over 5 min</span>':""}`;
   ["#copyq","#copyms","#start","#teacherview","#teacherview-menu","#copylink","#copyboardlink"].forEach(s=>$(s).disabled=!c.length);
-  $("#start").textContent=S.mode==="quiz"?"Start MWB quiz":"Start Do Now";
+  $("#start").textContent=S.step?"Start Step by step":S.mode==="quiz"?"Start MWB quiz":"Start Do Now";
   saveDraft();
 }
 
@@ -3653,7 +3659,7 @@ function teacherView(){
   $("#sbody").innerHTML=`<ol class="tv">${list.map(q=>{const c=reteachFor(q)||{};const watch=q.w||c.slip;
     return `<li><div class="tv-q">${esc(q.q)}</div>${q.o?`<ul class="opts">${q.o.map((o,k)=>`<li>${"ABCD"[k]} ${esc(o)}</li>`).join("")}</ul>`:""}
       <div class="tv-a">${esc(ansText(q))}${q.acc?` <span class="acc">(accept ${esc(q.acc)})</span>`:""}</div>
-      ${q.gen?(q.steps&&q.steps.length?`<div class="tv-n"><b>Working:</b> ${q.steps.map(esc).join(" → ")}</div>`:(q.why?`<div class="tv-n"><b>Working:</b> ${esc(q.why)}</div>`:"")):(watch?`<div class="tv-n"><b>Watch for:</b> ${esc(watch)}</div>`:"")+(c.say?`<div class="tv-n"><b>Say:</b> ${esc(c.say)}</div>`:"")}</li>`;}).join("")}</ol>`;
+      ${q.gen?(q.steps&&q.steps.length?`<div class="tv-n"><b>Working:</b> ${q.steps.map(esc).join(" → ")}</div>`:(q.why?`<div class="tv-n"><b>Working:</b> ${esc(q.why)}</div>`:"")):(q.first?`<div class="tv-n"><b>First step:</b> ${esc(q.first)}</div>`:"")+(watch?`<div class="tv-n"><b>Watch for:</b> ${esc(watch)}</div>`:"")+((q.say||c.say)?`<div class="tv-n"><b>Say:</b> ${esc(q.say||c.say)}</div>`:"")}</li>`;}).join("")}</ol>`;
   ctrls([]);
 }
 // A link carries the year, topic and activity, so a set chosen on one device opens on another.
@@ -3715,7 +3721,10 @@ function boardQuestion(){
   $("#where").textContent=`${dn?"Do Now answers":"MWB quiz"} · Question ${R.i+1} of ${R.list.length}${q.isFollow?" · ask again":""}`;
   $("#sbody").innerHTML=(isNeed(q)&&!q.isFollow?`<div class="tag" style="color:var(--need)">Prerequisite for today’s lesson</div>`:"")+qHTML(q)+`<div class="tag">${dn&&!q.isFollow?"Copy your answer onto your whiteboard. Keep it hidden.":"Write your answer on your whiteboard. Keep it hidden."}</div>`;
   if(dn&&!q.isFollow){ clearTimer(); ctrls(["|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
-  else { R.phase="q"; if(S.timed){startTimer(Math.ceil(secsOf(q,true)/5)*5,()=>showMe());}else clearTimer(); ctrls([...(S.timed?timerBtns():[]),"|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
+  else { R.phase="q"; if(S.timed){startTimer(Math.ceil(secsOf(q,true)/5)*5,()=>showMe());}else clearTimer();
+    // A first step is for a class that cannot start: it is a prompt, never the answer.
+    const first=q.first?[{t:"First step",f:()=>{if(!$("#sbody .firststep")){const d=document.createElement("div");d.className="firststep";d.textContent=q.first;$("#sbody").appendChild(d);}}}]:[];
+    ctrls([...(S.timed?timerBtns():[]),...first,"|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
 }
 function showMe(){
   stopTimer(); const c=$("#count"); let n=3; c.textContent=n; c.classList.add("open");
@@ -3763,6 +3772,7 @@ function reteach(q){
 }
 function similar(q){
   const asked=new Set(R.list.map(x=>x.id));
+  if(q.again) return {...q,id:q.id+"-again",q:q.again[0],a:q.again[1],again:null,first:null,w:null}; // the step's own second question
   if(q.gen){const g=GENS.find(x=>x.id===q.gen);return makeGen(g);}
   const card=reteachFor(q); const sameCard=x=>{const c=reteachFor(x);return c&&card&&c.k===card.k;};
   const ok=x=>!asked.has(x.id)&&x.m!=="k"&&(S.mode==="quiz"||x.m!=="q");
@@ -3831,6 +3841,9 @@ function generateDifferent(){
 }
 // Options stay folded, so show how many differ from the defaults.
 function syncOptions(){
+ const has=stepKeys().length>0; if(S.step&&!has){S.step=false;S.count=5;}
+ for(const b of document.querySelectorAll("#modes [data-v]")){const v=b.dataset.v;b.setAttribute("aria-pressed",String(v==="steps"?S.step:v===S.mode&&!S.step));if(v==="steps"){b.disabled=!has;b.title=has?"":"No Step by step sets for this year yet";}}
+ $("#quiz-settings").hidden=S.mode!=="quiz"||S.step; $("#quickpurpose").parentElement.hidden=S.step; $("#options").hidden=S.step;
  const all=S.types.length===4, remember=S.types.length===1&&S.types[0]==="R";
  document.querySelectorAll("#types [data-v]").forEach(b=>b.setAttribute("aria-pressed",String(S.types.includes(b.dataset.v))));
  $("#quickpurpose [data-v=all]").setAttribute("aria-pressed",String(all)); $("#quickpurpose [data-v=R]").setAttribute("aria-pressed",String(remember));
@@ -3849,10 +3862,17 @@ const linkBoard=applyLink(); if(linkBoard!==null) recovered=false;
 try{firstVisit=linkBoard===null&&!recovered&&localStorage.getItem(FQ_STORAGE_KEY)===null;}catch(_){firstVisit=false;}
 document.body.classList.toggle("first",firstVisit);
 initYears(); initLessons(); bindTypes();
-setPill("modes",S.mode);setPill("know",S.know);setPill("cls",S.cls);
+setPill("know",S.know);setPill("cls",S.cls);
 document.querySelectorAll("#types [data-v]").forEach(b=>b.setAttribute("aria-pressed",S.types.includes(b.dataset.v)));
 $("#wrongs").checked=S.errors;
-bindPills("modes","mode",syncMode);
+// Three activities; Step by step runs as an MWB quiz through one authored sequence.
+document.querySelectorAll("#modes [data-v]").forEach(b=>b.addEventListener("click",()=>{
+  const v=b.dataset.v, step=v==="steps", mode=v==="donow"?"donow":"quiz";
+  if(S.mode===mode&&S.step===step)return;
+  if(step&&!stepKeys().length)return;
+  S.mode=mode;S.step=step;S.sources=null;S.related=false;S.count=step?99:5;if(step)S.ext=false;
+  syncMode();
+}));
 $("#source-search").addEventListener("input",filterSources);
 $("#include-related").addEventListener("change",e=>{S.related=e.target.checked;regen();});
 $("#quiz-timed").addEventListener("change",e=>{S.timed=e.target.checked;syncOptions();saveDraft();});
@@ -3912,7 +3932,7 @@ function notesHTML(){
   if(!$("#stage").classList.contains("open")||!R.list.length||$("#where").textContent.startsWith("Teacher view")) return "";
   const one=q=>{const c=reteachFor(q)||{};const watch=q.w||c.slip;
     return `<div class="tv-a">${esc(ansText(q))}${q.acc?` <span class="acc">(accept ${esc(q.acc)})</span>`:""}</div>`+
-     (q.gen?(q.steps&&q.steps.length?`<div class="tv-n"><b>Working:</b> ${q.steps.map(esc).join(" → ")}</div>`:""):(watch?`<div class="tv-n"><b>Watch for:</b> ${esc(watch)}</div>`:"")+(c.say?`<div class="tv-n"><b>Say:</b> ${esc(c.say)}</div>`:""));};
+     (q.gen?(q.steps&&q.steps.length?`<div class="tv-n"><b>Working:</b> ${q.steps.map(esc).join(" → ")}</div>`:""):(q.first?`<div class="tv-n"><b>First step:</b> ${esc(q.first)}</div>`:"")+(watch?`<div class="tv-n"><b>Watch for:</b> ${esc(watch)}</div>`:"")+((q.say||c.say)?`<div class="tv-n"><b>Say:</b> ${esc(q.say||c.say)}</div>`:""));};
   if(S.mode==="donow"&&R.phase==="answer") return `<ol class="tv">${R.list.map(q=>`<li>${one(q)}</li>`).join("")}</ol>`;
   const q=R.list[R.i]; return q?one(q):"";
 }
