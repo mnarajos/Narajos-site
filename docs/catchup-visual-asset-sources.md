@@ -199,6 +199,8 @@ Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-w
 
 Also used again: `chlorine-bromine-iodine-bulbs` in `c2-covalent`, `potassium-water` in `c4-series`, `wholemeal-bread` in `b4-resp` and `toaster-elements-glowing` in `p2-power`. Each has a new caption for its new lesson.
 
+`resistance-wire-apparatus-and-clip.webp` is reused in GCSE Learn `p2-resistance`, after part 4. `filament.webp` is reused in GCSE Learn `p2-components`, after part 2.
+
 `salt-crystals-cubes.webp` is reused in GCSE Learn `c2-ioniccmp`, after part 2. `magnesium-ribbon-burning.webp` is reused in GCSE Learn `c3-gasmass`, after part 2.
 
 ### GCSE Learn pictures added 23 December 2026: cells and temperature changes

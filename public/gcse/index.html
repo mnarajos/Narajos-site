@@ -6831,15 +6831,6 @@ var CP2_TEACHING = {
  ],
  p2: [
   {id: "parallel-circuits", title: "Current in series and parallel", year: 10, questions: {
-   series: {
-    F: [
-     "Use the series circuit diagram. The battery supplies 12 V and there is 4 V across lamp 1. What is the potential difference across lamp 2?",
-     "Use the parallel circuit diagram. The currents in the two branches are 0.2 A and 0.3 A. What is the current through the battery?",
-     "A student wrote this about series circuits.",
-     "A lamp and a resistor are in series. An ammeter before the lamp reads 0.5 A. What does an ammeter placed after the resistor read?",
-     "Same circuit: the supply is 9 V and the potential difference across the lamp is 6 V. What is the potential difference across the resistor?"
-    ],
-   },
    traps: {
     F: [
      "Two lamps are connected in series. The current through the first lamp is 0.2 A. What is the current through the second lamp?",
@@ -6850,25 +6841,6 @@ var CP2_TEACHING = {
    },
   }},
   {id: "current-potential-difference", title: "The current–potential difference practical", year: 10, questions: {
-   resistance: {
-    F: [
-     "How is a voltmeter connected to measure the potential difference across a lamp?",
-     "Use the table. Calculate the resistance of the resistor."
-    ],
-   },
-   series: {
-    F: [
-     "Same idea, new context: a student wants to measure the potential difference across a resistor. How should she connect the voltmeter?"
-    ],
-   },
-   components: {
-    F: [
-     "What happens to the resistance of a filament lamp as it gets hotter?"
-    ],
-    H: [
-     "Why is the I–V graph for a filament lamp a curve?"
-    ],
-   },
    traps: {
     F: [
      "Ammeter or voltmeter? Sort each statement.",
@@ -7032,17 +7004,7 @@ var ADDITIONAL_GCSE_LEARN={
   "gas":[{"id":"density-and-gas-pressure","title":"Density and the pressure of a gas","year":10,"route":"learn"}]
  },
  "p4": {
-  "halflife":[{"id":"decay-half-life","title":"Random decay and half-life","year":10,"route":"learn"}],
-  "decay":[{"id":"radiation-types","title":"Alpha, beta, and gamma radiation","year":10,"route":"learn"}],
-  "equations":[{"id":"radiation-types","title":"Alpha, beta, and gamma radiation","year":10,"route":"learn"}]
- },
- "p5": {
-  "dtgraph":[{"id":"motion-graphs","title":"Distance–time and velocity–time graphs","year":11,"route":"learn"}],
-  "vtgraph":[{"id":"motion-graphs","title":"Distance–time and velocity–time graphs","year":11,"route":"learn"}]
- },
- "p7": {
-  "motor":[{"id":"motor-effect","title":"Motor effect and electric motors · Higher Tier","year":11,"route":"learn"}],
-  "motors":[{"id":"motor-effect","title":"Motor effect and electric motors · Higher Tier","year":11,"route":"learn"}]
+  "halflife":[{"id":"decay-half-life","title":"Random decay and half-life","year":10,"route":"learn"}]
  }
 };
 function gcseLearnPairs(t,c){
@@ -7155,7 +7117,7 @@ function inlineGcseLearn(topic,concept,inDialog=false){
 }
 // Lessons that have a written Learn page (public/assets/gcse-learn-text.js). Their Learn tab is available and opens that page.
 // scripts/check-gcse-learn-questions.mjs checks that this list matches the written text.
-var GCSE_WRITTEN_LEARN=new Set(["b1-cells","b1-pro","b1-micro","b1-micro2","b1-spec","b1-diff","b1-chrom","b1-stem","b1-diffusion","b1-sav","b1-osmosis2","b2-levels","b2-digestion","b2-foodtests","b2-lungs2","b2-heart","b2-vessels","b2-blood","b2-chd","b2-health","b2-cancer","b2-ptissues","b2-transpiration2","b3-pathogens","b3-viral","b3-bacterial","b3-fungprot","b3-defence","b3-drugs","b3-devel","b4-glucose","b4-resp","b4-metab","b5-homeo","b5-feedback","b5-contra","b5-fertility","b6-repro","b6-meiosis","b6-dna","b6-variation","b6-disorders","b6-breeding","b6-geneng","b6-fossils","b6-classify","b7-communities","b7-factors","b7-adapt","b7-chains","b7-chains2","b7-cycles","b7-biodiv","b7-land","b7-warming","b7-maintain","c1-atoms","c1-mixtures","c1-model","c1-shells","c1-metals","c1-g0","c1-g1","c1-g7","c2-bonds","c2-states","c2-ionic","c2-covalent","c2-covalent2","c2-metallic","c2-giantcov","c2-polymers","c3-measure","c3-moles","c3-eqmoles","c3-limiting","c3-conc","c4-series","c4-neutral","c4-oxides","c4-extraction","c4-redoxe","c4-acidmetal","c4-ph","c4-strong","c4-alu","c4-halfeq","c5-exoendo","c5-exoendo2","c5-bonds","c6-rate","c6-factors","c6-collision","c6-catalysts","c6-reversible","c6-lechat","c7-crude","c7-fractional","c7-props","c7-cracking","c8-pure","c8-chroma","c8-gases","c9-today","c9-early","c9-greenhouse","c9-footprint","c9-pollute","c10-resources","c10-potable","c10-waste","c10-metals","c10-lca","c10-recycle","p1-stores","p1-ke","p1-gpe","p1-epe","p1-kegpe","p1-shc","p1-efficiency","p1-resources","p2-power","p3-density","p3-states","p3-internal","p4-atom","p4-model","p4-contam","p5-vectors","p5-weight","p5-resultant","p5-freebody","p5-work","p5-springs","p5-speed","p5-accel","p5-terminal","p5-newton1","p5-newton","p5-accelrp","p5-newton3","p5-stopping","p5-braking","p5-momentum","p6-types","p6-props","p6-wavespeed","p6-waverp","p6-em","p6-infrared","p6-emprops","p6-hazards","p6-uses","p7-poles","p7-fields","p7-electro","b5-endocrine","p2-current","c1-ptable","c4-aqueous","b1-mitosis","b4-photo","b4-limitht","b6-resist","c1-particles","c1-isotopes","c2-ionic2","c2-ioniccmp","c3-conserve","c3-mr","c3-gasmass"]);
+var GCSE_WRITTEN_LEARN=new Set(["b1-cells","b1-pro","b1-micro","b1-micro2","b1-spec","b1-diff","b1-chrom","b1-stem","b1-diffusion","b1-sav","b1-osmosis2","b2-levels","b2-digestion","b2-foodtests","b2-lungs2","b2-heart","b2-vessels","b2-blood","b2-chd","b2-health","b2-cancer","b2-ptissues","b2-transpiration2","b3-pathogens","b3-viral","b3-bacterial","b3-fungprot","b3-defence","b3-drugs","b3-devel","b4-glucose","b4-resp","b4-metab","b5-homeo","b5-feedback","b5-contra","b5-fertility","b6-repro","b6-meiosis","b6-dna","b6-variation","b6-disorders","b6-breeding","b6-geneng","b6-fossils","b6-classify","b7-communities","b7-factors","b7-adapt","b7-chains","b7-chains2","b7-cycles","b7-biodiv","b7-land","b7-warming","b7-maintain","c1-atoms","c1-mixtures","c1-model","c1-shells","c1-metals","c1-g0","c1-g1","c1-g7","c2-bonds","c2-states","c2-ionic","c2-covalent","c2-covalent2","c2-metallic","c2-giantcov","c2-polymers","c3-measure","c3-moles","c3-eqmoles","c3-limiting","c3-conc","c4-series","c4-neutral","c4-oxides","c4-extraction","c4-redoxe","c4-acidmetal","c4-ph","c4-strong","c4-alu","c4-halfeq","c5-exoendo","c5-exoendo2","c5-bonds","c6-rate","c6-factors","c6-collision","c6-catalysts","c6-reversible","c6-lechat","c7-crude","c7-fractional","c7-props","c7-cracking","c8-pure","c8-chroma","c8-gases","c9-today","c9-early","c9-greenhouse","c9-footprint","c9-pollute","c10-resources","c10-potable","c10-waste","c10-metals","c10-lca","c10-recycle","p1-stores","p1-ke","p1-gpe","p1-epe","p1-kegpe","p1-shc","p1-efficiency","p1-resources","p2-power","p3-density","p3-states","p3-internal","p4-atom","p4-model","p4-contam","p5-vectors","p5-weight","p5-resultant","p5-freebody","p5-work","p5-springs","p5-speed","p5-accel","p5-terminal","p5-newton1","p5-newton","p5-accelrp","p5-newton3","p5-stopping","p5-braking","p5-momentum","p6-types","p6-props","p6-wavespeed","p6-waverp","p6-em","p6-infrared","p6-emprops","p6-hazards","p6-uses","p7-poles","p7-fields","p7-electro","b5-endocrine","p2-current","c1-ptable","c4-aqueous","b1-mitosis","b4-photo","b4-limitht","b6-resist","c1-particles","c1-isotopes","c2-ionic2","c2-ioniccmp","c3-conserve","c3-mr","c3-gasmass","p2-resistance","p2-components","p2-series","p4-decay","p4-equations","p5-dtgraph","p5-vtgraph","p7-motor","p7-motors"]);
 function gcseWrittenLearn(t,c){return GCSE_WRITTEN_LEARN.has(t+"-"+c);}
 function subtopicRoutes(topic,concept,current){
  var path="#subtopic-"+topic+"-"+concept.id;

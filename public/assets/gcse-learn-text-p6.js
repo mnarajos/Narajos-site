@@ -178,5 +178,37 @@ export const gcseLearnTextP6 = {
    "A wire carrying a current in a magnetic field experiences a force. This is the motor effect.",
    "Higher tier: Fleming's left-hand rule gives the direction of the force, and a coil in a field turns in a motor."
   ]
+ },
+ "p7-motor": {
+  idea: "This is Higher tier content. A wire that carries a current in a magnetic field experiences a force.",
+  parts: [
+   ["The motor effect", "A wire that carries a current has its own magnetic field. Put the wire between the poles of a magnet. The two magnetic fields interact. The magnet and the wire exert a force on each other. This is called the motor effect."],
+   ["Fleming’s left-hand rule", "Fleming’s left-hand rule gives the direction of the force. Hold the thumb and the first two fingers of your left hand at right angles to each other. The first finger points along the field, from north to south. The second finger points along the current, from positive to negative. The thumb then shows the force. The diagram below shows this."],
+   ["Reversing the force", "If you reverse the current, the force is reversed. If you reverse the magnetic field, the force is also reversed. If you reverse both, the direction of the force stays the same."],
+   ["The size of the force", "The force is larger if the current is larger. It is larger if the magnetic field is stronger. It is also larger if a greater length of wire is in the field. The strength of a magnetic field is called the magnetic flux density. Its unit is the tesla (T)."],
+   ["The equation", "force = magnetic flux density × current × length. In symbols, F = B I l. The equation is for a wire at right angles to the field. For example, a wire of length 0.5 m carries a current of 4 A in a field of 0.2 T. The force is 0.2 × 4 × 0.5 = 0.4 N."]
+  ],
+  watch: "Use your left hand, not your right hand. And the current goes from positive to negative. Check that the length is in metres before you use F = B I l.",
+  take: [
+   "A wire that carries a current in a magnetic field experiences a force. This is the motor effect.",
+   "Fleming’s left-hand rule: first finger for field, second finger for current, thumb for force.",
+   "force = magnetic flux density × current × length (F = B I l)"
+  ]
+ },
+ "p7-motors": {
+  idea: "This is Higher tier content. A coil of wire that carries a current in a magnetic field rotates. This is how an electric motor works.",
+  parts: [
+   ["A coil in a magnetic field", "An electric motor has a coil of wire between the poles of a magnet. When there is a current in the coil, each side of the coil experiences a force. This is the motor effect."],
+   ["Why the coil turns", "The current flows in opposite directions in the two sides of the coil. So the forces on the two sides are in opposite directions. One side is pushed up and the other side is pushed down. These forces make the coil rotate. The diagram below shows this."],
+   ["Finding the direction", "Use Fleming’s left-hand rule for each side of the coil. The field is the same for both sides. The current is in the opposite direction, so the thumb points the opposite way."],
+   ["Making the motor faster", "The forces on the coil are larger if the current is larger. They are also larger if the magnetic field is stronger. More turns of wire on the coil also give a larger turning effect. Each of these changes makes the motor turn faster."],
+   ["Reversing the motor", "To make the motor turn the other way, reverse the current. Or reverse the magnetic field, by swapping the poles of the magnet. If you reverse both, the motor turns in the same direction as before."]
+  ],
+  watch: "Say that the forces on the two sides of the coil are in opposite directions. ‘The coil is pushed’ is not enough to explain why it rotates.",
+  take: [
+   "A coil that carries a current in a magnetic field rotates.",
+   "The current is in opposite directions in the two sides of the coil, so the forces are in opposite directions.",
+   "A larger current, a stronger field or more turns make the motor turn faster."
+  ]
  }
 };
