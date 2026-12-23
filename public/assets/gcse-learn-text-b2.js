@@ -158,5 +158,21 @@ export const gcseLearnTextB2 = {
    "The rate increases with a higher temperature, a higher light intensity and more air movement. It decreases when the air is more humid.",
    "Rate of water uptake is the volume of water divided by the time, for example in cm³ per hour."
   ]
+ },
+ "b2-digestion": {
+  idea: "Digestive enzymes break down large food molecules into small ones that can be absorbed into the blood.",
+  parts: [
+   ["Why food is digested", "Starch, proteins and lipids are made of large, insoluble molecules. These molecules cannot pass through the wall of the small intestine into the blood. Digestive enzymes break them down into small, soluble molecules. The small molecules can then be absorbed into the blood."],
+   ["Three types of digestive enzyme", "Carbohydrases break down carbohydrates into simple sugars. Amylase is a carbohydrase that breaks down starch. Proteases break down proteins into amino acids. Lipases break down lipids (fats and oils) into glycerol and fatty acids."],
+   ["Where the enzymes are made", "The salivary glands make amylase. The stomach makes proteases. The pancreas and the small intestine make all three types: amylase, proteases and lipases. The diagram below shows where these organs are."],
+   ["What bile does", "Bile is made in the liver and stored in the gall bladder. It flows into the small intestine. Bile is alkaline, so it neutralises hydrochloric acid from the stomach. It also emulsifies fat: it breaks large drops into small droplets. The droplets have a larger total surface area, as the diagram below shows. Both effects help lipase to work faster."],
+   ["What happens to the products", "The blood carries the products of digestion to the cells. The body uses them to build new carbohydrates, lipids and proteins. For example, amino acids are joined together to make new proteins. Some of the glucose is used in respiration."]
+  ],
+  watch: "Bile is not an enzyme. It breaks large drops of fat into small droplets, but the fat molecules do not change. Lipase then breaks the fat molecules down into glycerol and fatty acids.",
+  take: [
+   "Digestive enzymes break down large, insoluble molecules into small, soluble molecules, which can be absorbed into the blood.",
+   "Amylase breaks down starch into simple sugars. Proteases break down proteins into amino acids. Lipases break down lipids into glycerol and fatty acids.",
+   "Bile is alkaline and emulsifies fat. Both effects help lipase to work faster."
+  ]
  }
 };

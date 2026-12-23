@@ -224,5 +224,21 @@ export const gcseLearnTextC3 = {
    "Cathode: hydrogen is produced if the metal is more reactive than hydrogen. If it is not, the metal is produced.",
    "Anode: a halogen is produced if there are halide ions. If there are none, oxygen is produced."
   ]
+ },
+ "c4-neutral": {
+  idea: "An acid reacts with an alkali, a base or a metal carbonate to make a salt and water.",
+  parts: [
+   ["Bases and alkalis", "A base is a substance that neutralises an acid. Metal oxides and metal hydroxides are bases. An alkali is a base that dissolves in water. For example, copper oxide is a base, but it does not dissolve. Sodium hydroxide does dissolve, so it is an alkali."],
+   ["Acids with bases and alkalis", "The general equation is: acid + base → salt + water. An alkali reacts in the same way. For example: hydrochloric acid + sodium hydroxide → sodium chloride + water. The salt is sodium chloride, which is the salt that people put on food. There are many other salts."],
+   ["Acids with metal carbonates", "The general equation is: acid + metal carbonate → salt + water + carbon dioxide. For example: sulfuric acid + copper carbonate → copper sulfate + water + carbon dioxide. You can see bubbles, because carbon dioxide is a gas."],
+   ["Naming the salt", "A salt has two parts to its name. The first part is the metal from the base, alkali or carbonate. The second part comes from the acid. The diagram below shows the three acids that you need to know."],
+   ["The formula of a salt", "The charges in a salt must balance. Sodium ions are Na⁺ and sulfate ions are SO₄²⁻. Two sodium ions balance one sulfate ion, so the formula is Na₂SO₄. Magnesium ions are Mg²⁺ and chloride ions are Cl⁻. Two chloride ions balance one magnesium ion, so the formula is MgCl₂."]
+  ],
+  watch: "Check what reacts with the acid. A carbonate makes carbon dioxide as well as water. A metal is different: it makes hydrogen, not water.",
+  take: [
+   "acid + base → salt + water. An alkali is a base that dissolves in water.",
+   "acid + metal carbonate → salt + water + carbon dioxide",
+   "Hydrochloric acid makes chlorides, nitric acid makes nitrates and sulfuric acid makes sulfates."
+  ]
  }
 };

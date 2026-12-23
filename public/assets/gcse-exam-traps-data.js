@@ -765,6 +765,8 @@ window.GcseExamTraps = {
     "b7-chains2": [["quadrat-evidence", "A student investigates how the number"], ["quadrat-evidence", "A student used one transect"]],
     "c3-conc": [["solution-concentration", "0.30 g of a salt"]],
     "c3-limiting": [["reacting-masses", "2Mg + O₂"]],
+    "c4-neutral": [["salts-and-reactivity", "Copper carbonate is added"]],
+    "p1-stores": [["energy-stores", "A ball falls from a shelf"]],
     "c4-aqueous": [["salt-electrolysis", "Sodium chloride solution is electrolysed"]],
     "c5-exoendo2": [["temperature-evidence", "A student adds a solid to water"]],
     "c6-collision": [["reaction-rate", "The concentration of an acid"]],

@@ -447,5 +447,37 @@ export const gcseLearnQuestionsP1 = {
    ["The first lamp is dimmer, because the current reaches it first", "The current is the same in both lamps."],
    ["The second lamp is off, because the first lamp uses all of the current", "A lamp does not use up current."],
    ["The second lamp is brighter, because the current builds up in the loop", "The current is the same at every point. It does not build up."]]
+ },
+ "p1-stores": {
+  prior: ["What happens to the total amount of energy when a ball falls?", "It stays the same", "Energy is transferred, but it is not created or destroyed.",
+   ["It increases, because the ball speeds up", "The kinetic store gains energy, but the gravitational potential store loses it."],
+   ["It decreases, because the ball gets lower", "The gravitational potential store loses energy, but the kinetic store gains it."],
+   ["It becomes zero when the ball lands", "The energy is transferred to the thermal stores of the ball and the ground."]],
+  parts: [
+   ["A battery is not connected to anything. In which store is its energy?", "A chemical store", "The chemicals in the battery can react and transfer energy to a circuit.",
+    ["A kinetic store", "This is for a moving object."],
+    ["An elastic potential store", "This is for something that is stretched or squashed."],
+    ["A thermal store", "This is for a hot object. A battery is usually cool."]],
+   ["A pan of soup gets hotter on a gas cooker. How is energy transferred to the soup?", "By heating", "The flame is hotter than the pan.",
+    ["By a current that does work", "A gas cooker uses a flame. No current flows through the soup."],
+    ["By a force that does work", "Nothing is pushing the soup through a distance."],
+    ["It is not transferred", "The soup gets hotter, so its thermal store gains energy."]],
+   ["A ball is thrown up and rises. Which store loses energy?", "Its kinetic store", "The ball slows down as it rises.",
+    ["Its gravitational potential store", "This store gains energy as the ball gets higher."],
+    ["Its elastic potential store", "The ball is not stretched or squashed as it rises."],
+    ["Its chemical store", "There is no chemical reaction in the ball."]],
+   ["A cyclist brakes and stops. Where is most of the energy from the kinetic store transferred to?", "The thermal store of the brakes and the surroundings", "The friction force does work, so the brakes get hot.",
+    ["The gravitational potential store of the bicycle and the cyclist", "The height does not change on a flat road."],
+    ["The chemical store of the cyclist, ready to use again", "Braking does not make food or fuel."],
+    ["Nowhere, because the energy is destroyed when it stops", "Energy cannot be destroyed."]],
+   ["How is energy transferred from the mains to the heating element of a kettle?", "By a current that does work", "The current makes the heating element hot.",
+    ["By a force that lifts the kettle", "The kettle does not move."],
+    ["By heating from the hot water", "The heating element heats the water, not the other way round."],
+    ["By light from the switch", "A small light does not supply the energy."]]
+  ],
+  apply: ["A stone is launched straight up with a catapult. In what order does the energy move between stores?", "Elastic potential, kinetic, gravitational potential", "The stretched elastic stores the energy. Then the stone moves, and then it rises.",
+   ["Gravitational potential, elastic potential, kinetic", "The stone gains height last, not first."],
+   ["Kinetic, elastic potential, gravitational potential", "The stone is not moving until the stretched elastic is released."],
+   ["Elastic potential, gravitational potential, kinetic", "The stone must move before it can gain height."]]
  }
 };

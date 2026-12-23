@@ -8713,6 +8713,18 @@ In `public/assets/gcse-learn-figures.js`, placed through `build` entries in `gcs
 
 `resistantStrain` is reused in `b6-resist`, after "How a resistant strain spreads".
 
+## 23 December 2026: seven figures for the cells, digestion, energy stores, neutralisation and energy changes Learn lessons
+
+In `public/assets/gcse-learn-figures.js`, placed through `build` entries in `gcse-learn-photos.js` or the `gcseLearnFigures` list. Labels are black at 19 units (17px on a 320px screen). Checked in the lesson pages at 390px wide.
+
+- **`animalCellLabelled`** (`b1-cells`, after "Mitochondria and ribosomes"). One job: name the five structures. The mitochondria and ribosomes are not to scale, and the caption says so.
+- **`digestionOrgans`** (`b2-digestion`, after "Where the enzymes are made"). One job: which organs make which enzymes. The four organs that make enzymes are violet and labelled. The liver is labelled. The caption names the gall bladder and the large intestine by position as well as colour.
+- **`bileDroplets`** (`b2-digestion`, after "What bile does"). One job: the same volume of fat with a larger surface area. Eight droplets with half the radius have the same total volume and twice the total surface area, and are drawn to scale.
+- **`ballStores`** (`p1-stores`, after "Up and down"). One job: energy moves from the kinetic store to the gravitational potential store. The bars always have the same total height. The second bar has a white line, so colour is not the only cue.
+- **`saltNames`** (`c4-neutral`, after "Naming the salt"). One job: which salt each acid makes.
+- **`exoEndoCups`** (`c5-exoendo`, after "Endothermic reactions"). One job: the direction of the energy transfer. The words "energy out" and "energy in" carry the meaning as well as the arrows.
+- **`neutralisationGraph`** (`c5-exoendo2`, after "What the results show"). One job: the two lines meet at the volume that neutralises the acid. The values are made up, and the caption says so.
+
 ## 23 December 2026: fractionating column in the fractional distillation Learn lesson
 
 - **`fractionatingColumn`** (`c7-fractional`, after "The fractions"). One job: the height at which each fraction leaves the column. The drawing is one file, `public/assets/diagram-bank/fractionating-column.svg`, shared with the pop-up definition of *fractional distillation*, so change it there only. The fraction names and their order follow the lesson text. The labels sit at the ends of the pipes, so there are no label lines. The fill fades from hot to cool, and the words "Hot" and "Cool" say the same. The question after it no longer asks which fraction is at the top, because the drawing shows that.

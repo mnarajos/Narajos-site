@@ -522,9 +522,123 @@ export function limitingTwoLines() {
     "The dashed line is the plant with more carbon dioxide. The other conditions are the same for both.");
 }
 
+// The five structures that animal cells have.
+export function animalCellLabelled() {
+  const rows = [["Cell membrane", 151, 49, 40], ["Nucleus", 109, 98, 86], ["Cytoplasm", 150, 126, 130], ["Mitochondrion", 141, 172, 174], ["Ribosomes", 112, 214, 218]];
+  return picture("An animal cell",
+    diagram("A rounded animal cell with five labels: the cell membrane around the outside, a nucleus, the cytoplasm that fills the cell, a mitochondrion and several tiny ribosomes.", `
+      <ellipse cx="92" cy="128" rx="84" ry="112" fill="#fdf1ea" stroke="${WALL}" stroke-width="3"/>
+      <circle cx="76" cy="100" r="33" fill="#c9b6de" stroke="${violet}" stroke-width="2"/>
+      ${mito(128, 172, -12)}${mito(52, 168, 20)}${mito(134, 78, 60)}
+      ${dots([[106, 212], [98, 220], [110, 222], [70, 204], [62, 212], [40, 140], [32, 128], [92, 156], [84, 150], [128, 140], [96, 46], [106, 52]])}
+      ${rows.map(([name, x, y, ty]) => lead(x, y, 192, ty) + large(196, ty + 7, name, "start")).join("")}
+      `, 320, 250),
+    "The mitochondria and ribosomes are drawn larger than they really are, so that you can see them.");
+}
+
+// A ball that is thrown up: energy moves from one store to the other.
+export function ballStores() {
+  const K = "#b4540a", G = "#2f6db0", cols = [["Start", 56, 118, 80, 0], ["Halfway", 160, 80, 40, 40], ["Top", 264, 42, 0, 80]];
+  return picture("Energy stores of a ball that is thrown up",
+    diagram("Three stages of a ball that rises. At the start, the ball is low, and all of the energy shown is in the kinetic store. Halfway up, the two stores are equal. At the top, all of it is in the gravitational potential store.", `
+      <path d="M8 132H312" stroke="#59636f" stroke-width="2.4"/>
+      ${cols.map(([name, x, by, k, g]) => `${large(x, 156, name)}<circle cx="${x}" cy="${by}" r="13" fill="#fff" stroke="#000" stroke-width="2.4"/>` +
+        `<path d="M${x - 38} 254H${x + 38}" stroke="#000" stroke-width="1.8"/>` + (k ? `<rect x="${x - 30}" y="${254 - k}" width="26" height="${k}" fill="${K}"/>` : "") + (g ? `<rect x="${x + 4}" y="${254 - g}" width="26" height="${g}" fill="${G}"/><path d="M${x + 4} ${254 - g / 2}H${x + 30}" stroke="#fff" stroke-width="3"/>` : "")).join("")}
+      <rect x="12" y="274" width="20" height="20" fill="${K}"/>${large(40, 291, "kinetic store", "start")}
+      <rect x="12" y="302" width="20" height="20" fill="${G}"/><path d="M12 312H32" stroke="#fff" stroke-width="3"/>${large(40, 319, "gravitational potential store", "start")}
+      `, 320, 330),
+    "The bars show the energy in each store. The total stays the same. As the ball falls, the changes happen in reverse.");
+}
+
+// Which salt each acid makes.
+export function saltNames() {
+  const rows = [["Hydrochloric acid", "chloride"], ["Nitric acid", "nitrate"], ["Sulfuric acid", "sulfate"]];
+  return picture("Which salt does each acid make?",
+    diagram("Three rows. Hydrochloric acid makes a chloride. Nitric acid makes a nitrate. Sulfuric acid makes a sulfate.", rows.map(([acid, salt], i) => { const y = 6 + i * 62; return `<rect x="6" y="${y}" width="172" height="48" rx="8" fill="#dce8f5" stroke="#2f5f96" stroke-width="2"/>${large(92, y + 31, acid)}` +
+      `<path d="M182 ${y + 24}H206" stroke="#000" stroke-width="2.4"/><path d="M204 ${y + 16}L218 ${y + 24}L204 ${y + 32}Z" fill="#000"/><rect x="222" y="${y}" width="92" height="48" rx="8" fill="#fbeee2" stroke="#b4540a" stroke-width="2"/>${large(268, y + 31, salt)}`; }).join(""), 320, 186),
+    "For example, magnesium oxide and nitric acid make magnesium nitrate.");
+}
+
+// Energy out of an exothermic reaction and into an endothermic one.
+export function exoEndoCups() {
+  const cup = x => `<path d="M${x - 34} 70H${x + 34}L${x + 25} 142H${x - 25}Z" fill="#fff" stroke="#59636f" stroke-width="2.4"/><path d="M${x - 31} 92H${x + 31}L${x + 25} 142H${x - 25}Z" fill="#cfe3f3"/>`;
+  const arrow = (x1, x2, y, c) => { const d = x2 > x1 ? 1 : -1; return `<path d="M${x1} ${y}H${x2 - d * 9}" stroke="${c}" stroke-width="5"/><path d="M${x2 - d * 11} ${y - 9}L${x2} ${y}L${x2 - d * 11} ${y + 9}Z" fill="${c}"/>`; };
+  return picture("Energy out, energy in",
+    diagram("Two cups. Exothermic: arrows point out of the cup, energy goes out, and the temperature of the surroundings goes up. Endothermic: arrows point into the cup, energy goes in, and the temperature of the surroundings goes down.", `
+      <path d="M160 6V218" stroke="#8a949e" stroke-width="1.4" stroke-dasharray="4 4"/>
+      ${large(80, 24, "Exothermic")}${large(240, 24, "Endothermic")}
+      ${cup(80)}${arrow(48, 10, 112, "#b4540a")}${arrow(112, 150, 112, "#b4540a")}
+      ${cup(240)}${arrow(170, 212, 112, "#2f6db0")}${arrow(310, 268, 112, "#2f6db0")}
+      ${large(80, 174, "energy out")}${large(240, 174, "energy in")}
+      <text x="80" y="204" font-size="19" text-anchor="middle" fill="#000">warmer</text><text x="240" y="204" font-size="19" text-anchor="middle" fill="#000">colder</text>
+      `, 320, 216),
+    "‘Warmer’ and ‘colder’ describe the surroundings, which include the solution, the cup and the thermometer.");
+}
+
+// The organs that make digestive enzymes (violet), with the liver and gall bladder, which make and store bile.
+export function digestionOrgans() {
+  const G = `fill="#c9b6de" stroke="${violet}" stroke-width="1.8"`, BODY = `fill="#fdf1ea" stroke="${WALL}" stroke-width="1.8"`;
+  const tube = (d, edge, fill, w) => `<path d="${d}" fill="none" stroke="${edge}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="${w - 3.4}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const coil = "M94 209C78 207 73 220 74 236C75 256 82 262 94 262H110C122 262 122 277 110 277H72C60 277 60 292 72 292H110C122 292 122 307 110 307H72C60 307 60 322 72 322H110C122 322 122 337 110 337H54";
+  const rows = [["Salivary glands", "amylase", 115, 72, 56], ["Stomach", "proteases", 137, 184, 162], ["Pancreas", "all three types", 137, 231, 226], ["Small intestine", "all three types", 119, 299, 294]];
+  return picture("Where digestive enzymes are made",
+    diagram("Outline of a human body. The salivary glands, near the mouth, make amylase. The stomach makes proteases. The pancreas, just below the stomach, makes all three types of enzyme. The small intestine, which is a long coiled tube below the stomach, makes all three types. The liver is above and to the left of the stomach, and the small gall bladder is under it.", `
+      <path d="M74 108C46 110 26 118 20 142L27 250C21 300 21 346 27 390H149C155 346 155 300 149 250L156 142C150 118 130 110 102 108Z" ${BODY}/>
+      <rect x="74" y="82" width="28" height="30" fill="#fdf1ea"/><path d="M74 84V110M102 84V110" fill="none" stroke="${WALL}" stroke-width="1.8"/>
+      <ellipse cx="88" cy="48" rx="34" ry="40" ${BODY}/>
+      ${tube("M88 72V120C88 144 94 154 100 168", WALL, "#f2cfc3", 9)}
+      <path d="M78 66Q88 74 98 66Q88 61 78 66Z" fill="#7a3b33"/>
+      <ellipse cx="68" cy="73" rx="7" ry="6" ${G}/><ellipse cx="108" cy="73" rx="7" ry="6" ${G}/>
+      ${tube("M46 352V264C46 250 52 246 64 246H124C136 246 140 252 140 264V340C140 354 130 358 114 360C100 362 98 368 98 384", "#8a949e", "#eceff2", 12)}
+      ${tube(coil, violet, "#c9b6de", 13)}
+      <path d="M96 164C106 162 110 154 122 158C144 166 142 200 126 212C114 221 98 220 88 214C84 210 86 203 92 203C104 203 108 196 106 186C105 178 97 174 96 164Z" ${G}/>
+      <path d="M30 172C32 156 60 148 92 158C100 161 98 172 90 178C74 190 58 204 44 211C32 212 28 190 30 172Z" fill="#d9a08a" stroke="#8c4a35" stroke-width="1.8"/>
+      <path d="M63 215C64 222 67 226 74 227" fill="none" stroke="#3f6b2a" stroke-width="3"/><ellipse cx="61" cy="207" rx="6" ry="10" transform="rotate(-24 61 207)" fill="#8fbf6b" stroke="#3f6b2a" stroke-width="1.8"/>
+      <path d="M84 228C96 221 122 223 136 226C142 228 141 234 134 235C118 237 98 239 87 236C82 234 81 230 84 228Z" ${G}/>
+      ${rows.map(([name, makes, x, y, ty]) => lead(x, y, 172, ty) + large(176, ty + 7, name, "start") + `<text x="176" y="${ty + 29}" font-size="19" fill="#000">${makes}</text>`).join("")}
+      ${large(62, 184, "Liver")}
+      `, 320, 398),
+    "The purple organs make digestive enzymes. The liver makes bile. The small green bag under the liver is the gall bladder, which stores the bile. The large intestine is grey.");
+}
+
+// One large drop of fat and eight droplets with half the radius: the same volume, twice the surface area.
+export function bileDroplets() {
+  const drop = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#f8dc85" stroke="#8c6410" stroke-width="2"/>`;
+  return picture("Emulsifying fat",
+    diagram("On the left is one large drop of fat. An arrow labelled bile points to eight small droplets on the right. The volume of fat is the same, but the droplets have twice the total surface area.", `
+      ${large(68, 24, "One large drop")}${large(240, 24, "Eight droplets")}
+      ${drop(62, 116, 44)}${flow(114, 158, 116)}${large(135, 104, "bile")}
+      ${[[188, 62], [240, 62], [292, 62], [188, 114], [240, 114], [292, 114], [214, 166], [266, 166]].map(([x, y]) => drop(x, y, 22)).join("")}
+      ${large(160, 216, "Same volume of fat,")}${large(160, 238, "twice the surface area")}
+      `, 320, 248),
+    "Lipase works at the surface of the fat. With more surface area, more lipase can work at the same time.");
+}
+
+// Highest temperature against the volume of alkali added: a line up, then a line down.
+export function neutralisationGraph() {
+  const x = v => 52 + v * 6.2, y = t => 226 - (t - 18) * 18, up = [[0, 20], [5, 21.2], [10, 22.4], [15, 23.6], [20, 24.8], [25, 26], [30, 27.2]], down = [[35, 26.6], [40, 26]];
+  const cross = ([v, t]) => `<path d="M${x(v) - 5} ${y(t) - 5}L${x(v) + 5} ${y(t) + 5}M${x(v) - 5} ${y(t) + 5}L${x(v) + 5} ${y(t) - 5}" stroke="#000" stroke-width="2"/>`;
+  return picture("Adding alkali to acid",
+    diagram("A graph of temperature against the volume of alkali added. One straight line goes up from 20 degrees Celsius at 0 cubic centimetres. A second straight line goes down from about 27 degrees at 30 cubic centimetres. The lines meet at 30 cubic centimetres.", `
+      ${[20, 22, 24, 26, 28].map(t => `<path d="M52 ${y(t)}H306" stroke="#d5dbe1" stroke-width="1"/>${large(44, y(t) + 7, t, "end")}`).join("")}
+      <path d="M52 36V226H306" fill="none" stroke="#000" stroke-width="2"/>
+      ${[0, 10, 20, 30, 40].map(v => `<path d="M${x(v)} 226V232" stroke="#000" stroke-width="2"/>${large(x(v), 252, v)}`).join("")}
+      <path d="M${x(30)} ${y(27.2)}V226" stroke="#59636f" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <path d="M${x(0)} ${y(20)}L${x(30)} ${y(27.2)}" stroke="#b4540a" stroke-width="3"/><path d="M${x(30)} ${y(27.2)}L${x(40)} ${y(26)}" stroke="#2f6db0" stroke-width="3"/>
+      ${[...up, ...down].map(cross).join("")}
+      ${large(6, 22, "Temperature (°C)", "start")}${large(179, 278, "Volume of alkali (cm³)")}
+      `, 320, 288),
+    "The lines meet at 30 cm³. This volume of alkali just neutralises the acid. The values are made up to show the pattern.");
+}
+
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
 export const gcseLearnFigures = {
   "b5-endocrine": {after: 2, build: endocrineGlands},
   "b6-resist": {after: 1, build: resistantStrain},
-  "c1-ptable": {after: 3, build: mendeleevGaps}
+  "c1-ptable": {after: 3, build: mendeleevGaps},
+  "c4-neutral": {after: 3, build: saltNames},
+  "b2-digestion": [
+    {after: 2, build: digestionOrgans},
+    {after: 3, build: bileDroplets}
+  ]
 };

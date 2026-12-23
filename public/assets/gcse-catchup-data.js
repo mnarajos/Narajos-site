@@ -357,14 +357,14 @@ const complementary = {
   "respiration-exercise": lesson(10,"B4","Respiration in muscles and yeast",
     "Why does bread dough make bubbles while sprinting muscles make a different product?",
     "Compare the products in muscle and yeast. Which product is unique to the muscle example?",
-    "Respiration transfers energy. During exercise breathing rate rises to bring in more oxygen and remove more carbon dioxide. Without enough oxygen, muscles and yeast can both respire anaerobically, but their products differ.",
+    "Respiration transfers energy. During exercise, the heart rate, breathing rate and breath volume increase. This supplies the muscles with more oxygenated blood and removes more carbon dioxide. Without enough oxygen, muscles and yeast can both respire anaerobically, but their products differ.",
     ["pairs","Anaerobic respiration",[
       ["Muscle","Glucose → lactic acid","Less energy is transferred per glucose molecule than in aerobic respiration."],
       ["Yeast","Glucose → ethanol + carbon dioxide","This is fermentation."]]],
     [
       ["Aerobic respiration","Glucose reacts with oxygen to produce carbon dioxide and water, transferring energy for cellular processes.",
         "Which substance is used in aerobic respiration and is not needed for anaerobic respiration?","Oxygen","Aerobic respiration uses oxygen.","Glucose","Carbon dioxide"],
-      ["During a sprint","If oxygen supply cannot meet demand, muscle cells also respire anaerobically. They produce lactic acid in the GCSE model.",
+      ["During a sprint","If oxygen supply cannot meet demand, muscle cells also respire anaerobically. They produce lactic acid. During long periods of vigorous activity, muscles become fatigued: they stop contracting efficiently.",
         "Which anaerobic product is formed by muscles?","Lactic acid","Yeast produces different products during fermentation.","Ethanol","Oxygen"],
       ["Yeast and fermentation","Yeast cells can also respire anaerobically. Glucose is converted to ethanol and carbon dioxide. Anaerobic respiration in yeast cells is called fermentation. It is used to make bread and alcoholic drinks.",
         "Which products does yeast make when it respires anaerobically?","Ethanol and carbon dioxide","Fermentation in yeast produces ethanol and carbon dioxide.",["Lactic acid","Lactic acid is the product of anaerobic respiration in muscle cells."],["Oxygen and water","Oxygen is not a product of respiration. Water is a product of aerobic respiration."]]

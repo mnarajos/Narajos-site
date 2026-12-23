@@ -5,10 +5,23 @@ import { servePublic } from './browser-test-site.mjs';
 import { completeInlineLesson } from './senior-lesson-helpers.mjs';
 
 const pairs = [
-  {id:'cells', learn:'cell-structures', title:'Animal and plant cells', learnTitle:'Cell structures'},
   {id:'osmosis', learn:'osmosis', title:'Osmosis (part 1)', learnTitle:'Osmosis'},
   {id:'active', learn:'active-transport', title:'Active transport', learnTitle:'Active transport'}
 ];
+// A lesson with its own written Learn page: the topic row, the Learn tab and Reteach open that page.
+async function writtenLesson(page,base,topic,set,title){
+  await page.goto(base+'/gcse/#topic-'+topic);
+  assert.match(await page.locator(`[data-lesson="${topic}-${set}"] a.hub-row-title`).getAttribute('href'),new RegExp('generic=1&topic='+topic+'-'+set+'&'));
+  await page.goto(base+'/gcse/#lesson-'+topic+'-'+set);
+  const lessonLearn=page.locator('#lesson-learn');
+  await lessonLearn.waitFor();
+  assert.equal(await lessonLearn.getAttribute('aria-label'),'Reteach: '+title);
+  assert.equal(await page.locator('#question-learn').count(),0,set+': no question is matched to a shared lesson');
+  await lessonLearn.press('Enter');
+  await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:title,exact:true}).waitFor();
+  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
+  await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
+}
 const {server,base} = await servePublic();
 let browser;
 try {
@@ -97,7 +110,7 @@ try {
   await page.locator('#gear > summary').press('Enter');
   await page.getByRole('radio',{name:'Higher',exact:true}).check();
   await page.keyboard.press('Escape');
-  await page.goto(base+'/gcse/#lesson-b1-cells');
+  await page.goto(base+'/gcse/#lesson-b1-osmosis');
   const response=page.locator('input[name=a]').first();
   await response.focus();
   await page.keyboard.press('Space');
@@ -106,7 +119,7 @@ try {
   const tier=await page.evaluate(() => window.__k.ev('L.tier'));
   assert.equal(tier,'FH','Question starts at the selected Higher tier');
   const openAndReturn=async()=>{
-    await page.getByRole('button',{name:'Reteach: Cell structures'}).press('Enter');
+    await page.getByRole('button',{name:'Reteach: Osmosis'}).press('Enter');
     const dialog=page.locator('#gcse-learn-dialog');
     await dialog.waitFor({state:'visible'});
     await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
@@ -114,11 +127,11 @@ try {
     assert.equal(await page.locator('#qf legend').innerText(),prompt,'Return preserves exact question');
     assert(await page.locator(`input[name=a][value="${selected}"]`).isChecked(),'Return preserves response');
     assert.equal(await page.evaluate(() => window.__k.ev('L.tier')),tier,'Return preserves the active tier');
-    assert.match(page.url(),/#lesson-b1-cells$/,'Return preserves direct question set URL');
+    assert.match(page.url(),/#lesson-b1-osmosis$/,'Return preserves direct question set URL');
   };
   await openAndReturn();
   assert(await page.locator('#fb').isHidden(),'Unchecked response stays unchecked');
-  await page.getByRole('button',{name:'Reteach: Cell structures'}).press('Enter');
+  await page.getByRole('button',{name:'Reteach: Osmosis'}).press('Enter');
   await page.getByRole('button',{name:'Return to question',exact:true}).waitFor();
   await page.goBack();
   await page.locator('#gcse-learn-dialog').waitFor({state:'hidden'});
@@ -130,26 +143,28 @@ try {
   assert(await page.locator('#fb').isVisible(),'Checked feedback stays visible');
   assert.equal(await page.locator('#fb').innerText(),feedback,'Checked feedback is unchanged');
   assert.equal(await page.locator('#fb [data-feedback-animate]').count(),0,'Praise does not replay');
-  // Complete the Cell structures lesson through its real guided checks on
-  // direct entry and from a suspended question. Broader pairs are checked below.
+  // Animal and plant cells has its own written Learn page. The shared Cell structures lesson still links to its question set.
+  await writtenLesson(page,base,'b1','cells','Animal and plant cells');
+  // Complete a shared lesson through its real guided checks: Cell structures on
+  // direct entry, and Osmosis from a suspended question. Broader pairs are checked below.
   const cellAnswers=['Ribosomes','Mitochondria','Its job is absorption, and it usually grows out of the light.','A'];
-  async function completeCellLesson(surface) {
-    await completeInlineLesson(surface,cellAnswers);
+  async function completeLesson(surface,answers) {
+    await completeInlineLesson(surface,answers);
     await surface.locator('.school-completion').waitFor();
   }
   await page.evaluate(() => localStorage.removeItem('narajos.catchup.v1.9.cell-structures'));
   await page.goto(base+'/science-catch-up/lesson/?topic=cell-structures&from=gcse');
-  await completeCellLesson(page);
+  await completeLesson(page,cellAnswers);
   assert.equal(await page.locator('.school-completion').getByRole('link',{name:'Revise: Animal and plant cells'}).getAttribute('href'),'/gcse/#lesson-b1-cells','Real completed Learn opens matching Revise');
-  await page.evaluate(() => localStorage.removeItem('narajos.catchup.v1.9.cell-structures'));
-  await page.goto(base+'/gcse/#lesson-b1-cells');
-  const actualCellPrompt=await page.locator('#qf legend').innerText();
-  await page.getByRole('button',{name:'Reteach: Cell structures'}).press('Enter');
-  const realCellFrame=page.frameLocator('#gcse-learn-dialog iframe');
-  await completeCellLesson(realCellFrame);
-  await realCellFrame.locator('.school-completion').getByRole('button',{name:'Return to question'}).press('Enter');
+  await page.evaluate(() => localStorage.removeItem('narajos.catchup.v1.9.osmosis'));
+  await page.goto(base+'/gcse/#lesson-b1-osmosis');
+  const actualPrompt=await page.locator('#qf legend').innerText();
+  await page.getByRole('button',{name:'Reteach: Osmosis'}).press('Enter');
+  const realFrame=page.frameLocator('#gcse-learn-dialog iframe');
+  await completeLesson(realFrame);
+  await realFrame.locator('.school-completion').getByRole('button',{name:'Return to question'}).press('Enter');
   await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
-  assert.equal(await page.locator('#qf legend').innerText(),actualCellPrompt,'Real completed embedded Learn returns to original question');
+  assert.equal(await page.locator('#qf legend').innerText(),actualPrompt,'Real completed embedded Learn returns to original question');
   // A completed Learn lesson leads to its matching set on direct entry, or
   // returns to the live question when it was opened from Revise.
   for (const pair of pairs) {
@@ -206,4 +221,4 @@ try {
   await browser?.close();
   server.close();
 }
-console.log('GCSE B1 four Learn/Revise pairs and legacy links passed.');
+console.log('GCSE B1 Learn/Revise pairs, the written cells lesson and legacy links passed.');
