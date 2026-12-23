@@ -42,6 +42,14 @@ const photos = {
     "Two photos labelled A and B. A: a dark bar with a small motor fixed to it is hung by blue elastic bands over a shallow tank of water. B: a thin string is stretched along a bench from a vibration generator on a block of white foam to a support on the right, and its middle is blurred into loops where it vibrates. A wooden rule lies along the front of the bench."],
   // Dr Narajos' own photographs, added 18 December 2026. Shown with the credit "Author's own photograph", linked to the terms of use.
   // Files are in /assets/own-photos/. Location tags were removed; composites are labelled A, B and C in the corner of each panel.
+  "weathered-stone-lion": ["", "", "author", 800, 889,
+    "A carved stone lion's head beside some stone steps. Its eyes, nose and mane have worn almost smooth, and only a rough hole is left for the mouth. The stone is pitted and patchy."],
+  "water-birds-crowding": ["", "", "author", 960, 830,
+    "Swans, a brown young swan and many gulls crowd together on dark water. Several gulls have their wings raised, and one is flying."],
+  "infrared-camera-and-screen": ["", "", "author", 720, 780,
+    "A black box camera is fixed above a large screen. The screen shows two people waving. Their faces are red and pink, their clothes are green and yellow, and the background is deep blue."],
+  "root-tip-cells-mitosis-stages": ["", "", "author", 960, 1280,
+    "Rows of cells in a stained root tip, seen through a light microscope. Most cells have a round, dark blue nucleus. In a few cells there are dark chromosomes in place of a round nucleus."],
   "potato-cylinder-balance": ["", "", "author", 720, 746,
     "A small rectangular piece of raw potato on the metal pan of a laboratory balance. The display reads 6.70 g."],
   "leaf-starch-iodine": ["", "", "author", 720, 672,
