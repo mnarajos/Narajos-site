@@ -54,8 +54,8 @@ try{
    assert.match(row.revise,/^#lesson-p2-/);assert.equal(row.reviseName,'Revise: '+row.title);
    assert(row.mid<=2&&row.reviseHeight>=44&&row.fits,row.title+': Revise sits in the middle of its side and the box fits');
   }
-  // A lesson with a second Learn lesson names it as a link inside the box.
-  assert.deepEqual(data.find(row=>row.title==='Series and parallel circuits').also,['The current–potential difference practical']);
+  // Series and parallel circuits has its own Learn page, so its box names no second Learn lesson.
+  assert.deepEqual(data.find(row=>row.title==='Series and parallel circuits').also,[]);
   assert.deepEqual(data.map(row=>row.title),['Circuits, charge, and current','Potential difference and resistance','Resistors and I–V characteristics','Series and parallel circuits','Mains electricity','Power and energy transfer','The National Grid']);
   assert.doesNotMatch(await page.locator('main').innerText(),/Builds on/);
   // Video icons are checked by check-catchup-video-links.mjs.

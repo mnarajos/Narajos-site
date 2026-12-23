@@ -118,6 +118,10 @@ Owner's decision, 23 December 2026: a Learn page must not be shared between GCSE
 
 `c2-ionic2`, `c2-ioniccmp` and `c3-gasmass` show questions that are kept in another lesson. `c3-conserve` has no exam trap: nearly three-quarters of students balanced the equation in question 03.1, and no report read gives a clear error.
 
+## Written Learn lessons for nine Physics lessons that shared a page (23 December 2026)
+
+`p2-resistance`, `p2-components`, `p2-series`, `p4-decay`, `p4-equations`, `p5-dtgraph`, `p5-vtgraph`, `p7-motor` and `p7-motors` now have their own Learn pages. They had shared five pages. No GCSE lesson now shares its Learn page with another lesson, apart from the five mixed exam-trap sets. The statements come from the specification (6.2.1.3, 6.2.1.4, 6.2.2, 6.4.2.1, 6.4.2.2, 6.5.4.1.4, 6.5.4.1.5, 6.7.2.2 and 6.7.2.3). No further paper was read. Every page shows exam traps that are kept in another lesson, built on findings already in this file.
+
 ## Number of Revise questions for each Learn page (23 December 2026)
 
 Dr Narajos' rule when a shared page is split: every Learn page has a Revise lesson with 10 to 20 questions. It now holds for all 241 GCSE Revise lessons, and `scripts/check-gcse-learn-questions.mjs` tests it. On 23 December, 143 questions were added to the 72 lessons that had fewer than 10: 53 in Biology, 62 in Chemistry and 28 in Physics.

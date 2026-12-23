@@ -10,15 +10,15 @@ const audit = {
     'molecular-melting': {traps:[11]}
   },
   p2: {
-    'parallel-circuits': {series:[1,2,9,12,13], traps:[2,3,4,10]},
-    'current-potential-difference': {resistance:[3,8], series:[14], components:[3,11], traps:[1,6,7,8,11]},
+    'parallel-circuits': {traps:[2,3,4,10]},
+    'current-potential-difference': {traps:[1,6,7,8,11]},
     'domestic-electricity': {mains:[1,2,3,4,5,6,7,8,9,10]},
     'national-grid': {grid:[1,2,3,4,6,7,9], traps:[9]}
   }
 };
 // These lessons have their own written Learn page, so no question in them is matched to a shared lesson.
 // The shared lesson still links to their question sets at its end.
-const endLinksOnly = {'ionic-conduction':['ionic2','ioniccmp'], 'molecular-melting':['covalent'], 'parallel-circuits':['current'], 'national-grid':['power']};
+const endLinksOnly = {'ionic-conduction':['ionic2','ioniccmp'], 'molecular-melting':['covalent'], 'parallel-circuits':['current','series'], 'current-potential-difference':['resistance','series','components'], 'national-grid':['power']};
 // A lesson with its own written Learn page: the topic row, the Learn tab and Reteach open that page.
 async function writtenLesson(page,base,topic,set,title){
  await page.goto(base+'/gcse/#topic-'+topic);
@@ -97,7 +97,7 @@ try {
     await page.getByRole('radio',{name:tier==='F'?'Foundation only':'Higher',exact:true}).check();
     await page.keyboard.press('Escape');
     for (const [topic,set,position,prompt,lesson,input,value] of [
-      ['p2','resistance',8,'Use the table. Calculate the resistance of the resistor.','The current–potential difference practical','#numin','20']
+      ['p2','traps',7,'A resistor has a potential difference of 2 V','The current–potential difference practical','#numin','20']
     ]) {
       await reach(topic,set,position);
       const legend = page.locator('#qf legend');
@@ -127,7 +127,7 @@ try {
   }
   // Force each generator branch, then inspect the rendered prompt and destination.
   for (const [set,position,easy,random,prompt,destination] of [
-    ['resistance',12,false,0.25,/Calculate its resistance/,'current-potential-difference'],
+    ['resistance',12,false,0.25,/Calculate its resistance/,null],
     ['resistance',12,false,0.75,/Calculate the current through it/,null],
     ['resistance',12,true,0.25,/Calculate the potential difference/,null],
     ['resistance',2,false,0.25,/Calculate the potential difference/,null]
@@ -149,6 +149,9 @@ try {
     } else assert.equal(await learn.count(),0);
   }
   await writtenLesson(page,base,'c2','covalent','Covalent bonding and small molecules (part 1)');
+  await writtenLesson(page,base,'p2','resistance','Potential difference and resistance');
+  await writtenLesson(page,base,'p2','components','Resistors and I–V characteristics');
+  await writtenLesson(page,base,'p2','series','Series and parallel circuits');
   await writtenLesson(page,base,'c2','ionic2','Ionic bonding (part 2)');
   await writtenLesson(page,base,'c2','ioniccmp','Properties of ionic compounds');
   await writtenLesson(page,base,'p2','power','Power and energy transfer');
