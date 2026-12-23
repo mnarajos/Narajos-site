@@ -1558,8 +1558,81 @@
     }
   ]
 };
+ // A GCSE lesson with its own written Learn page shows the videos that fit it from the Year 9 to 11 lesson it used to open.
+ // Each entry is [lesson id in VIDEOS, positions of the videos to show].
+ var SAME={
+  "b1-cells": [["cell-structures",[0]]],
+  "b1-mitosis": [["mitosis",[0]]],
+  "b1-osmosis": [["osmosis",[0,1]]],
+  "b1-active": [["active-transport",[0]]],
+  "c1-particles": [["atomic-number",[0]]],
+  "c1-isotopes": [["atomic-number",[1]]],
+  "c1-ptable": [["periodic-table",[0]]],
+  "p1-stores": [["energy-stores",[0]]],
+  "p1-conserve": [["energy-stores",[1]]],
+  "p1-power": [["energy-transfer",[0]]],
+  "p1-efficiency": [["energy-transfer",[1]]],
+  "c2-ionic2": [["ionic-conduction",[0]]],
+  "c2-ioniccmp": [["ionic-conduction",[0]]],
+  "c2-covalent": [["molecular-melting",[0]]],
+  "c3-conserve": [["mass-conservation",[0]]],
+  "c3-mr": [["mass-conservation",[1]]],
+  "c3-gasmass": [["mass-conservation",[0]]],
+  "c4-series": [["salts-and-reactivity",[0]]],
+  "c4-neutral": [["salts-and-reactivity",[1]]],
+  "c4-solsalt": [["salts-and-reactivity",[1]]],
+  "c4-electro": [["salt-electrolysis",[0]]],
+  "c4-aqueous": [["salt-electrolysis",[1]]],
+  "b2-enzymes": [["enzymes",[0]]],
+  "b2-enzymes2": [["amylase-endpoint",[0]]],
+  "b2-lungs": [["gas-exchange",[0,1]]],
+  "b2-transpiration": [["plant-transport",[0]]],
+  "b3-pathogens": [["prevention-and-medicines",[0]]],
+  "b3-viral": [["prevention-and-medicines",[0]]],
+  "b3-bacterial": [["prevention-and-medicines",[0]]],
+  "b3-fungprot": [["prevention-and-medicines",[0]]],
+  "b3-drugs": [["prevention-and-medicines",[1]]],
+  "b3-devel": [["prevention-and-medicines",[2]]],
+  "b3-vaccination": [["vaccine-memory",[0,1]]],
+  "b4-photo": [["photosynthesis-limits",[0]]],
+  "b4-rate": [["photosynthesis-limits",[1,2]]],
+  "b4-limitht": [["photosynthesis-limits",[1]]],
+  "b4-resp": [["respiration-exercise",[0]]],
+  "b4-exercise": [["respiration-exercise",[1]]],
+  "b5-nervous": [["reflex-response",[0]],["ruler-drop",[0]]],
+  "b5-repro": [["reproductive-hormones",[0]]],
+  "b5-contra": [["reproductive-hormones",[0]]],
+  "b5-fertility": [["reproductive-hormones",[0]]],
+  "b5-glucose": [["glucose-control",[0,1]]],
+  "b6-alleles": [["inheritance-cross",[0,1]]],
+  "b6-disorders": [["inheritance-cross",[1]]],
+  "b6-evolution": [["selection-and-variation",[0]]],
+  "c5-exoendo": [["reaction-profiles",[0]]],
+  "c5-profiles": [["reaction-profiles",[0]]],
+  "p2-current": [["parallel-circuits",[0]]],
+  "p2-series": [["parallel-circuits",[0,1]]],
+  "p2-resistance": [["current-potential-difference",[0]]],
+  "p2-components": [["current-potential-difference",[0]]],
+  "p2-mains": [["domestic-electricity",[0,1]]],
+  "p2-grid": [["national-grid",[0]]],
+  "p3-density": [["density-and-gas-pressure",[0]]],
+  "p3-gas": [["density-and-gas-pressure",[1]]],
+  "p3-states": [["latent-heat",[1]]],
+  "p3-latent": [["latent-heat",[0]]],
+  "p4-decay": [["radiation-types",[0]]],
+  "p4-equations": [["radiation-types",[0]]],
+  "p4-halflife": [["decay-half-life",[0]]],
+  "p5-dtgraph": [["motion-graphs",[0]]],
+  "p5-vtgraph": [["motion-graphs",[1]]],
+  "p7-motor": [["motor-effect",[0]]],
+  "p7-motors": [["motor-effect",[1]]]
+ };
  function forLesson(id,foundation){
   var videos=Object.hasOwn(PRACTICAL_VIDEOS,id)?PRACTICAL_VIDEOS[id]:Object.hasOwn(VIDEOS,id)?VIDEOS[id]:Object.hasOwn(CONCEPTS,id)?CONCEPTS[id]:[];
+  if(!videos.length&&Object.hasOwn(SAME,id)){
+   videos=[];
+   SAME[id].forEach(function(pick){var source=VIDEOS[pick[0]]||[];pick[1].forEach(function(n){if(source[n])videos.push(source[n]);});});
+  }
   return videos.filter(function(video){return !(foundation&&video.higher);});
  }
  window.GcseLessonVideos={forLesson:forLesson};
