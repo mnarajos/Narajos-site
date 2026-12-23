@@ -327,6 +327,7 @@
       "subject": "Biology",
       "courses": [
         "ks3",
+        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -842,7 +843,8 @@
       "definition": "Describes muscles working in pairs: one contracts while the other relaxes to move a joint.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -3630,7 +3632,8 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -9628,7 +9631,8 @@
       "courses": [
         "ks3",
         "gcse",
-        "alevel-chemistry"
+        "alevel-chemistry",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -13202,6 +13206,7 @@
       "subject": "Biology",
       "courses": [
         "ks3",
+        "gcse",
         "alevel-biology",
         "aaq"
       ],
@@ -14628,7 +14633,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -16967,6 +16973,7 @@
       "subject": "Biology",
       "courses": [
         "gcse",
+        "alevel-biology",
         "aaq"
       ],
       "note": "",

@@ -33,7 +33,9 @@ const groups = {
     "SCI-0962",
     "SCI-0939",
     "SCI-0402",
-    "SCI-0718"
+    "SCI-0718",
+    "SCI-0795",
+    "SCI-0021"
   ],
   "ks3": [
     "SCI-0636",
@@ -117,7 +119,12 @@ const groups = {
     "SCI-0649",
     "SCI-0198",
     "SCI-0827",
-    "SCI-0004"
+    "SCI-0004",
+    "SCI-0223",
+    "SCI-0581",
+    "SCI-1159",
+    "SCI-0875",
+    "SCI-0053"
   ]
 };
 const data = JSON.parse(readFileSync(new URL('../public/dictionary/data.json', import.meta.url), 'utf8'));
