@@ -862,13 +862,8 @@ export function coilForces() {
 
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
 export const gcseLearnFigures = {
-  "p2-series": {after: 2, build: seriesParallelCompare},
-  "p4-decay": {after: 3, build: penetrationThree},
-  "p4-equations": {after: 2, build: alphaEquation},
-  "p5-dtgraph": {after: 0, build: distanceTimeThree},
   "p5-vtgraph": {after: 0, build: velocityTimeThree},
   "p7-motor": {after: 1, build: flemingDirections},
-  "p7-motors": {after: 1, build: coilForces},
   "b2-digestion": [
     {after: 2, build: digestionOrgans},
     {after: 3, build: bileDroplets}

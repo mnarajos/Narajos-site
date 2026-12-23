@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, contraceptionSites, controlSystem, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionLattice, irradiationContamination, ivThreeGraphs, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, sameCurrentLoop, sexPunnettSquare, sodiumChlorideTransfer, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
+import { agarCubes, alphaEquation, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionLattice, irradiationContamination, ivThreeGraphs, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, sameCurrentLoop, seriesParallelCompare, sexPunnettSquare, sodiumChlorideTransfer, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -8,6 +8,31 @@ export const gcseLearnPhotos = {
     {after: 2, build: voltmeterParallel},
     {after: 3, id: "resistance-wire-apparatus-and-clip", title: "Finding the resistance of a wire",
       note: "A: the ammeter, the voltmeter and the power supply are behind a metre rule. B: the wire lies along the rule. A crocodile clip grips the wire, and you move the clip to change the length."}
+  ],
+  "p2-series": [
+    {after: 2, build: seriesParallelCompare},
+    {after: 2, id: "extension-lead-four-sockets", title: "Sockets in parallel",
+      note: "The four sockets in this extension lead are connected in parallel. So each appliance that you plug in gets the full potential difference of the supply."}
+  ],
+  "p4-decay": [
+    {after: 1, id: "geiger-counter-on-tree-chernobyl", title: "Measuring a count rate",
+      note: "This detector uses a Geiger–Müller tube. It reads 2518 CPS, which means 2518 counts per second. The tree is near Chernobyl, where a nuclear reactor exploded in 1986."},
+    {after: 3, build: penetrationThree}
+  ],
+  "p4-equations": [
+    {after: 0, id: "smoke-detector-americium-241", title: "Americium-241 in a smoke detector",
+      note: "Some smoke detectors contain a very small amount of americium-241. The number 241 is its mass number."},
+    {after: 2, build: alphaEquation}
+  ],
+  "p5-dtgraph": [
+    {after: 0, build: distanceTimeThree},
+    {after: 3, id: "car-dashboard-stationary", title: "A stationary car",
+      note: "The car is stationary, so its speed is 0 mph. Its total distance stays at 24 198 miles until it moves again."}
+  ],
+  "p7-motors": [
+    {after: 1, build: coilForces},
+    {after: 1, id: "toy-motor-horseshoe-magnet", title: "A toy motor, probably from about 1950",
+      note: "The green part is the magnet. The copper coil is between its poles. The coil and the rod turn when there is a current in the coil."}
   ],
   "p2-components": [
     {after: 1, id: "filament", title: "The filament of a lamp",
