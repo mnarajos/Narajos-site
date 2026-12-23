@@ -257,7 +257,7 @@ var CARDS={
   ["Movement of the myosin head that pulls actin","power stroke",["powerstroke"]],
   ["Site on an enzyme, other than the active site, where a non-competitive inhibitor binds","allosteric site",["allosteric"]],
   ["The ribosome moving along mRNA one codon at a time","translocation",["ribosomal translocation"]],
-  ["Carrier protein that insulin causes to be added to muscle cell membranes","GLUT4"],
+  ["Protein insulin causes to be added to muscle cell membranes to increase glucose uptake","glucose carrier protein",["glucose carrier proteins","glucose carrier","glucose carriers","carrier protein","carrier proteins","transport protein","transport proteins","channel protein","channel proteins","glucose channel","glucose channels","GLUT4","GLUT 4"]],
   ["Water channel proteins added to collecting duct membranes by ADH","aquaporins",["aquaporin"]],
   ["Another name for murein","peptidoglycan"],
   ["Region of a prokaryotic cell containing the circular DNA","nucleoid"],
