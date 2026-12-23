@@ -415,5 +415,37 @@ export const gcseLearnQuestionsP1 = {
    ["The shoes were irradiated, so they became radioactive", "Irradiation does not make an object radioactive."],
    ["The shoes absorbed gamma rays and are now emitting them", "Objects do not store gamma rays and emit them later."],
    ["The worker is standing too close to the shoes", "Distance changes the exposure. It does not make the shoes emit radiation."]]
+ },
+ "p2-current": {
+  prior: ["A lamp in a circuit is lit. What happens when the switch is opened?", "The lamp goes out", "There is a gap in the circuit, so charge cannot flow.",
+   ["The lamp gets brighter", "An open switch makes a gap in the circuit."],
+   ["The lamp stays the same", "The current stops, so the lamp cannot stay lit."],
+   ["The cell runs out at once", "The cell still stores energy. The circuit is not complete."]],
+  parts: [
+   ["A lamp is part of a complete loop of wire, but there is no cell. Why does the lamp not light?", "There is no source of potential difference", "A cell or a battery is needed to make the charge flow.",
+    ["There is a gap somewhere in the circuit", "The question says that the loop is complete."],
+    ["The wires have used up all of the electric charge", "Charge is not used up in a circuit."],
+    ["The lamp has no electrical resistance", "Every lamp has some resistance. This is not the reason."]],
+   ["The current in a wire increases. What does this mean?", "More charge passes each point every second", "Current is the rate of flow of charge.",
+    ["The charge travels around a much longer path", "The path does not change."],
+    ["The lamp uses up more of the charge", "Charge is not used up."],
+    ["Each piece of charge becomes larger", "The charge flows at a greater rate. The charge itself does not change."]],
+   ["A current of 3 A flows for 2 minutes. What is the charge flow?", "360 C", "2 minutes = 120 s. Q = I t = 3 × 120 = 360 C.",
+    ["6 C", "You did not change 2 minutes to seconds."],
+    ["180 C", "You used 60 s. That is only 1 minute."],
+    ["40 C", "You divided the time by the current. Multiply them."]],
+   ["How do you connect an ammeter to measure the current in a lamp?", "In series with the lamp", "All of the current in the lamp must also flow through the ammeter.",
+    ["Across the lamp, in parallel", "This is how a voltmeter is connected."],
+    ["Across the cell, in parallel", "An ammeter must be in the same loop as the lamp."],
+    ["Outside the circuit, near the lamp", "The current must flow through the ammeter."]],
+   ["There is one loop in a circuit. The current just before the lamp is 0.4 A. What is the current just after the lamp?", "0.4 A", "The current is the same at every point in a single loop.",
+    ["0 A", "The lamp does not use up the current."],
+    ["0.2 A", "The current does not halve. It is the same at every point."],
+    ["0.8 A", "The current does not increase. It is the same at every point."]]
+  ],
+  apply: ["Two identical lamps are in the same loop. A student says: ‘The second lamp is dimmer, because the first lamp uses up some of the current.’ What is wrong with this?", "Both lamps have the same current, so they are equally bright", "In a single loop, the current is the same at every point.",
+   ["The first lamp is dimmer, because the current reaches it first", "The current is the same in both lamps."],
+   ["The second lamp is off, because the first lamp uses all of the current", "A lamp does not use up current."],
+   ["The second lamp is brighter, because the current builds up in the loop", "The current is the same at every point. It does not build up."]]
  }
 };

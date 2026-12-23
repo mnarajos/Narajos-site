@@ -461,5 +461,21 @@ export const gcseLearnTextP1 = {
    "In a closed system, total momentum before an event equals total momentum after.",
    "Momentum is a vector, so direction matters."
   ]
+ },
+ "p2-current": {
+  idea: "An electric current is a flow of electrical charge around a closed circuit.",
+  parts: [
+   ["What a circuit needs", "Charge flows only in a closed circuit. A closed circuit is a complete loop with no gaps. The circuit must also include a source of potential difference, such as a cell or a battery. A battery is two or more cells that are joined together."],
+   ["What current is", "An electric current is a flow of electrical charge. The size of the current is the rate of flow of charge. This is the charge that passes a point each second. Current is measured in amps (A). Charge is measured in coulombs (C)."],
+   ["The equation for charge flow", "The equation is: charge flow = current × time. In symbols, Q = I t. Charge flow is in coulombs (C), current is in amps (A) and time is in seconds (s). For example, a current of 2 A flows for 30 s. The charge flow is 2 × 30 = 60 C."],
+   ["Measuring current", "An ammeter measures current. Connect it in series, so that all of the current flows through it. In the photo below, the ammeter is in the same loop as the lamp. The voltmeter is different. It measures potential difference, so it is connected across the lamp."],
+   ["The same all the way round", "In a single closed loop, the current is the same at every point. The lamp does not use up the charge. So an ammeter before the lamp and an ammeter after the lamp have the same reading. The diagram below shows this."]
+  ],
+  watch: "Current is not used up by a component. The component transfers energy, but the charge flows on around the circuit. Also check the time before you use Q = I t. Change minutes to seconds.",
+  take: [
+   "Electric current is the rate of flow of electrical charge. It needs a closed circuit and a source of potential difference.",
+   "charge flow = current × time (Q = I t). The time must be in seconds.",
+   "In a single closed loop, the current is the same at every point."
+  ]
  }
 };

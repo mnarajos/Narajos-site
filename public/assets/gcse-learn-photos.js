@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alveolusGases, breedingLargerFlowers, contraceptionSites, controlSystem, heatingIce, hydrogenChlorideDotCross, irradiationContamination, malariaVector, mosaicLeaf, motorEnergyFlow, muscleCell, pathogenDamage, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
+import { agarCubes, alveolusGases, aqueousRules, breedingLargerFlowers, contraceptionSites, controlSystem, endocrineGlands, heatingIce, hydrogenChlorideDotCross, irradiationContamination, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, pathogenDamage, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, sameCurrentLoop, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -205,6 +205,18 @@ export const gcseLearnPhotos = {
     {after: 3, id: "wholemeal-bread", title: "Bread made with yeast",
     note: "Carbon dioxide from the yeast made the dough rise before these loaves were baked. The ethanol that the yeast made evaporates in the hot oven."},
     {after: 4, build: respirationCompare}
+  ],
+  "b5-endocrine": {after: 2, build: endocrineGlands},
+  "p2-current": [
+    {after: 3, id: "circuit-with-ammeter-and-lamp", title: "An ammeter in series with a lamp",
+      note: "The ammeter (A), the lamp and the green variable resistor are in one loop with the power supply. Part of the loop is out of view on the left. The voltmeter (V) is connected across the lamp."},
+    {after: 4, build: sameCurrentLoop}
+  ],
+  "c1-ptable": {after: 3, build: mendeleevGaps},
+  "c4-aqueous": [
+    {after: 2, build: aqueousRules},
+    {after: 3, id: "electrolysis-two-solutions", title: "Two solutions",
+      note: "A is sodium chloride solution. It makes hydrogen at the cathode and chlorine at the anode. B is copper chloride solution. It makes copper at the cathode and chlorine at the anode."}
   ],
   "b5-homeo": [
     {after: 1, id: "ear-thermometer-screen", title: "Measuring body temperature",

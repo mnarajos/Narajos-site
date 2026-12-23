@@ -199,6 +199,13 @@ Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-w
 
 Also used again: `chlorine-bromine-iodine-bulbs` in `c2-covalent`, `potassium-water` in `c4-series`, `wholemeal-bread` in `b4-resp` and `toaster-elements-glowing` in `p2-power`. Each has a new caption for its new lesson.
 
+### GCSE Learn pictures added 23 December 2026: current and electrolysis of solutions
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `contributed-photos/circuit-with-ammeter-and-lamp.webp` (960 x 766) | Photo bank `meade-b2-048.webp` | Mr R Meade | With permission | Cropped at the left edge, enlarged | GCSE Learn `p2-current`, after part 4 |
+| `contributed-photos/electrolysis-two-solutions.webp` (960 x 635) | Photo bank `meade-b1-009.webp` and `meade-b1-003.webp` | Mr R Meade | With permission | Two photos cropped to the beaker and the bottle, placed side by side and lettered A and B | GCSE Learn `c4-aqueous`, after part 4 |
+
 ### GCSE Learn pictures added 23 December 2026: density, changes of state, internal energy and contamination
 
 | File | Source | Creator | Licence | Changes | Used in |

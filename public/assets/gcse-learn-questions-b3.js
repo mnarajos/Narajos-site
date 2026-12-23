@@ -635,5 +635,37 @@ export const gcseLearnQuestionsB3 = {
    ["Its genus", "The genus is the first word, which is Panthera."],
    ["Its family", "A binomial name gives the genus and the species, not the family."],
    ["Its kingdom", "A binomial name gives the genus and the species, not the kingdom."]]
+ },
+ "b5-endocrine": {
+  prior: ["How does information pass along a neurone?", "As an electrical impulse", "This is how the nervous system carries information quickly.",
+   ["As a hormone in the blood", "Hormones carry information in the blood, not along neurones."],
+   ["As a dissolved gas", "Gases are not used to carry information along a neurone."],
+   ["As a digestive enzyme", "Digestive enzymes break down food. They do not carry information."]],
+  parts: [
+   ["What do endocrine glands secrete into the blood?", "Hormones", "Hormones are chemicals that carry information in the blood.",
+    ["Digestive enzymes", "These pass into the gut. They are not secreted into the blood."],
+    ["Red blood cells", "These are made in the bone marrow."],
+    ["Electrical impulses", "These pass along neurones, not in the blood."]],
+   ["The blood carries insulin to every part of the body. Why does insulin affect the liver?", "The liver is one of its target organs", "A hormone affects only its target organs.",
+    ["The liver is the only organ that has a blood supply", "All organs have a blood supply."],
+    ["The pancreas sends all of its insulin straight to the liver", "Insulin goes into the blood, which carries it around the whole body."],
+    ["The liver is the gland that makes the insulin", "The pancreas makes insulin."]],
+   ["Which endocrine gland is in the neck?", "The thyroid gland", "It is in the front of the neck.",
+    ["The pituitary gland", "This gland is in the brain."],
+    ["An adrenal gland", "The adrenal glands are on top of the kidneys."],
+    ["The pancreas", "The pancreas is just below the stomach."]],
+   ["Why is the pituitary gland called the ‘master gland’?", "Some of its hormones control other glands", "These hormones stimulate other glands to release their own hormones.",
+    ["It is the largest gland in the human body", "The pituitary gland is very small. It is about the size of a pea."],
+    ["It makes all of the hormones in the body", "Other glands, such as the pancreas, make their own hormones."],
+    ["It sends electrical impulses to other glands", "It releases hormones into the blood."]],
+   ["How do the effects of hormones compare with nervous responses?", "They are slower, but they last for longer", "Hormones have to travel in the blood to their target organs.",
+    ["They are faster, but they last for a shorter time", "This describes nervous responses compared with hormones."],
+    ["They are slower, and they last for a shorter time", "Hormones are slower, but their effects last for longer."],
+    ["They are faster, and they last for longer", "Hormones travel in the blood, so their effects are slower."]]
+  ],
+  apply: ["A person’s pituitary gland is damaged. The thyroid gland is healthy, but it releases very little of its hormone, thyroxine. Why?", "The pituitary gland no longer stimulates the thyroid gland", "The thyroid gland needs a hormone from the pituitary gland to make it release thyroxine.",
+   ["The pituitary gland is the gland that makes thyroxine", "The thyroid gland makes thyroxine."],
+   ["The blood no longer flows from the brain to the thyroid gland", "Damage to the pituitary gland does not stop the flow of blood."],
+   ["The thyroid gland is one part of the pituitary gland", "They are separate glands. One is in the neck and the other is in the brain."]]
  }
 };

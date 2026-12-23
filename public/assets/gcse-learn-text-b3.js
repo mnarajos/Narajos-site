@@ -342,5 +342,21 @@ export const gcseLearnTextB3 = {
    "A binomial name is the genus followed by the species, for example Homo sapiens.",
    "Woese proposed three domains: archaea, bacteria and eukaryota. Evolutionary trees show how organisms are related."
   ]
+ },
+ "b5-endocrine": {
+  idea: "The endocrine system is made of glands that secrete hormones into the blood. The hormones carry information around the body.",
+  parts: [
+   ["Glands and hormones", "The endocrine system is made of glands. Endocrine glands secrete chemicals called hormones directly into the bloodstream. To secrete a substance means to make it and release it. For example, the pancreas secretes the hormone insulin into the blood."],
+   ["Target organs", "The blood carries a hormone to every part of the body. But the hormone affects only some organs. An organ that a hormone affects is called its target organ. For example, one target organ of insulin is the liver."],
+   ["Where the glands are", "You need to know the positions of six glands. The pituitary gland is in the brain. The thyroid gland is in the neck. The pancreas is just below the stomach. The adrenal glands are on top of the kidneys. The ovaries are in the lower abdomen of a female. The testes are below the abdomen of a male. The diagram below shows all six."],
+   ["The master gland", "The pituitary gland is often called the ‘master gland’. It secretes several hormones into the blood in response to body conditions. One of them is FSH, which acts on the ovaries. Some of its hormones stimulate other glands to release their own hormones. The pituitary gland controls the thyroid gland in this way."],
+   ["Hormones and nerves", "The nervous system and the endocrine system both coordinate the body. Electrical impulses in neurones are very fast, but their effect is short. Hormones travel in the blood, so their effects are slower. But hormones act for longer."]
+  ],
+  watch: "Hormones are carried in the blood. They do not travel along neurones. If you are asked to compare the two systems, write about both of them in each point.",
+  take: [
+   "Endocrine glands secrete hormones directly into the blood. The blood carries each hormone to its target organs.",
+   "The pituitary gland is the ‘master gland’. Some of its hormones make other glands release hormones.",
+   "The effects of hormones are slower than nervous responses, but they last for longer."
+  ]
  }
 };
