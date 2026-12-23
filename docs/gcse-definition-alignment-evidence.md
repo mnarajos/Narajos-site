@@ -1,0 +1,7 @@
+# GCSE glossary alignment evidence
+
+The first GCSE glossary alignment batch selects existing GCSE dictionary wording for equivalent meanings. Course scope was checked against the AQA Combined Science: Trilogy 8464 [Biology](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content), [Chemistry](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content) and [Physics](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content) specifications.
+
+A screen of the 12 June 2023 foundation and higher papers for direct definition prompts found [8464/P/1F Q03.2](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464P1F-QP-JUN23.PDF), a multiple-choice definition of internal energy. The [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464P1F-MS-JUN23.PDF) credits the total kinetic and potential energy of the steel particles. The existing dictionary definition is “The total kinetic and potential energy of the particles in a system.”
+
+The screen covers one examination series and direct prompts only; it does not establish that no relevant question exists elsewhere. Other entries in the batch use existing course definitions checked against the specification, without a separately established definition mark scheme for each term.
