@@ -43,10 +43,6 @@ const pairs = [
     "SCI-1055"
   ],
   [
-    "population",
-    "SCI-0688"
-  ],
-  [
     "allele-frequency",
     "SCI-1078"
   ],

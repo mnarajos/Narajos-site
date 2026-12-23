@@ -585,7 +585,7 @@
 
   add(7, "hardy", ["a7-genterms"], [biology + "19-1-population-evolution", biology + "19-2-population-genetics"], [
     {id: "population", term: "Population", variants: ["populations"], topics: [4, 7], status: "prerequisite",
-      meaning: "All members of one species living in the same area at the same time."},
+      meaning: "The individuals of one species living in an area at the same time."},
     {id: "gene-pool", term: "Gene pool", variants: ["gene pools"], support: "selective",
       meaning: "All the copies of all the genes carried by members of a population."},
     {id: "allele-frequency", term: "Allele frequency", variants: ["allele frequencies"], meaning: "The proportion of all copies of a gene in a population represented by a particular allele.",
