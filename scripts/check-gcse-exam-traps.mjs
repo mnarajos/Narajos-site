@@ -53,7 +53,7 @@ try {
   await Promise.all([run(), run(), run(), run()]);
   // The panel belongs to the Learn page: not to a question's Reteach window, and not to lessons without traps.
   const page = await browser.newPage();
-  for (const address of ['?topic=mitosis&from=gcse&route=revise', '?topic=energy-transfer&from=gcse']) {
+  for (const address of ['?topic=mitosis&from=gcse&route=revise', '?topic=photosynthesis-limits&from=gcse']) {
     await page.goto(`${base}/science-catch-up/lesson/${address}`);
     await page.getByRole('heading', { level: 1 }).waitFor(); await page.waitForTimeout(400);
     assert.equal(await page.locator('.exam-traps').count(), 0, address);
