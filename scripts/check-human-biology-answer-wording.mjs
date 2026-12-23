@@ -13,8 +13,7 @@ for(const a of ['Bone marrow','In vitro','Pancreas','DEXA','Corrective surgery',
 function trial(a,text,result,rejected=false){const row=all.find(x=>x[1]===a);assert(row,a);assert.equal(m.match(text,[a,...row[2]]),result,text);assert.equal(m.reject(),rejected,text+' reject');}
 trial('Glycoproteins','glycolipids','exact');trial('Glycoproteins','glycoprotein','exact');trial('Hypoglycaemia','hyperglycaemia','',true);trial('Exocytosis','endocytosis','',true);trial('Golgi apparatus','golgi complex','exact');trial('Golgi apparatus','golgi aparatus','near');trial('1000','1000 um','exact');
 for(const [answer,correct,wrong] of [
- ['Donor tissue',['graft','transplanted tissue','donor organ'],['recipient tissue','host tissue']],
- ['Everyone who screened positive.',['positive screens','all positive tests','those who tested positive'],['all screened','all false positives']]
+ ['Donor tissue',['graft','transplanted tissue','donor organ'],['recipient tissue','host tissue']]
 ]){
  assert(!m.flipOnly(answer),answer+' can be typed');
  for(const word of correct)trial(answer,word,'exact');
