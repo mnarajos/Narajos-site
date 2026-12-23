@@ -7242,7 +7242,7 @@ function startQuick(sc){var ks,pp=null;
  if(!ks||!ks.length)ks=["a1","a2","a3","a4","a5","a6","a7","a8"];
  ks=ks.filter(function(k){return CARDS[k];});FCP=pp;startTimed(ks,1);}
 
-var KSReview=window.KeystoneAlevelReview.create({CARDS:CARDS,render:render,esc:esc,fmt:fmt,guardOn:guardOn,fmatch:fmatch,fnote:function(){return FNOTE;},freject:freject,fhintAuto:fhintAuto,reportsUrl:function(){return ANSWER_REPORTS_URL;},topicsKey:"narajos-alevel-flashcard-topics-v1",topicGroups:function(){return [{title:"Topics",topics:SCI[0].topics.filter(function(x){return DATA[x[0]]&&CARDS[x[0]];}).map(function(x){return {id:x[0],label:DATA[x[0]].code+": "+DATA[x[0]].title};})},{title:"Across the whole course",topics:FC_EXTRA.filter(function(x){return CARDS[x[0]];}).map(function(x){return {id:x[0],label:x[1]};})}];},learn:function(base){var con=fcLearnConcept(base.deck,[base.front,base.back]);if(con)return {href:"#catchup-a1-"+con.id};return /^a[1-8]$/.test(base.deck)&&DATA[base.deck]?{href:"#topic-"+base.deck}:null;}});
+var KSReview=window.KeystoneAlevelReview.create({CARDS:CARDS,render:render,esc:esc,fmt:fmt,guardOn:guardOn,fmatch:fmatch,fnote:function(){return FNOTE;},freject:freject,fhintAuto:fhintAuto,reportsUrl:function(){return ANSWER_REPORTS_URL;},homeHref:"#flashcards",home:function(){FCP=null;showFlash();},topicsKey:"narajos-alevel-flashcard-topics-v1",topicGroups:function(){return [{title:"Topics",topics:SCI[0].topics.filter(function(x){return DATA[x[0]]&&CARDS[x[0]];}).map(function(x){return {id:x[0],label:DATA[x[0]].code+": "+DATA[x[0]].title};})},{title:"Across the whole course",topics:FC_EXTRA.filter(function(x){return CARDS[x[0]];}).map(function(x){return {id:x[0],label:x[1]};})}];},learn:function(base){var con=fcLearnConcept(base.deck,[base.front,base.back]);if(con)return {href:"#catchup-a1-"+con.id};return /^a[1-8]$/.test(base.deck)&&DATA[base.deck]?{href:"#topic-"+base.deck}:null;}});
 
 /* ---------- Views ---------- */
 function findNext(){
@@ -8719,11 +8719,12 @@ function flashcardsHeader(timed){
 }
 function showFlash(focus){
  stopTimer();if(G)G.over=true;L=null;
- var h='<p class="crumb"><a href="#">← A-level Biology</a></p><h1>Flashcards</h1><ul class="rows resource-choices">'+
+ var h='<p class="crumb"><a href="#">← A-level Biology</a></p><h1>Flashcards</h1>'+KSReview.panel()+'<h2>Practise one paper or topic</h2><ul class="rows resource-choices">'+
   PAPERS.map(function(p){return rowA("#cards-"+p.id,p.name,"Topics "+pRange(p.topics.map(function(t){return +t.slice(1);})));}).join("")+
-  rowA("#flash-topics","By topic")+'</ul><div class="course-home-links"><a href="#spaced">Spaced review</a> · <a href="#flash-decks">More card options</a></div>'+
+  rowA("#flash-topics","By topic")+'</ul><div class="course-home-links"><a href="#flash-decks">More card options</a></div>'+
   qcardHTML("#quick","10 key words from the whole course");
  render(h,focus);
+ KSReview.bindPanel(function(){showFlash();});
 }
 function showFlashTopics(focus){
  L=null;
@@ -8737,7 +8738,6 @@ function showFlashDecks(){stopTimer();if(G)G.over=true;L=null;
   '<section class="fcg"><h2>Customise by paper</h2><ul class="rows">'+PAPERS.map(function(p){
    return rowA("#flash-"+p.id,p.name+" card options");
   }).join("")+'</ul></section>';
- h+='<section class="kr-entry"><h2>Spaced review</h2><p>Review terms you previously missed and revisit successful cards after a delay.</p><a class="btn primary" href="#spaced">Open review dashboard</a></section>';
  FC_GROUPS.forEach(function(g){var ks=g[2]||topicDecks();h+='<section class="fcg"><h2>'+esc(g[0])+'</h2><p class="lead">'+esc(g[1])+'</p><p class="sklinks">'+ks.map(function(k){return '<a class="btn" href="#cards-'+k+'">'+esc(DATA[k]?DATA[k].code:deckName(k).split(":")[0])+' <span class="small">('+CARDS[k].length+')</span></a>';}).join("")+'</p></section>';});
  h+='<section class="fcg"><h2>Name everything</h2><p class="lead">Brainstorm: how many enzymes, proteins, hormones or ions can you name against the clock? Useful for planning essays.</p><p><a class="btn" href="#brain">Brainstorm</a></p></section>';
  render(h);wireFcToggle();}
@@ -8929,7 +8929,7 @@ function setOrigin(h){var m;
  else if((m=/^questions-p([123])(?:-(a[1-8]))?$/.exec(h)))ORIGIN={h:h,label:m[2]?"Back to "+DATA[m[2]].title+" questions":"Back to Paper "+m[1]+" questions"};
  else if(h==="practice")ORIGIN={h:h,label:"Back to Maths skills"};
  else if(h==="practicals")ORIGIN={h:h,label:"Back to Practicals"};
- else if(h==="flashcards"||h==="timed")ORIGIN={h:"flashcards",label:"Back to Flashcards"};
+ else if(h==="flashcards"||h==="spaced"||h==="timed")ORIGIN={h:"flashcards",label:"Back to Flashcards"};
  else if((m=/^flash-(p[123])$/.exec(h))){var fp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(fp)ORIGIN={h:h,label:"Back to "+fp.name+" flashcards"};}
  else if((m=/^(ptopics|prac|pskills)-(p[123])$/.exec(h))){var px=PAPERS.filter(function(x){return x.id===m[2];})[0];if(px)ORIGIN={h:h,label:"Back to "+px.name+" "+(m[1]==="ptopics"?"topics":m[1]==="prac"?"practicals":"maths skills")};}
  else if(h===""||h==="home")ORIGIN={h:"",label:"Back to home"};}

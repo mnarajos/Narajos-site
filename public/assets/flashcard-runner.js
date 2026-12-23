@@ -76,26 +76,35 @@ function create(E){
  }
  function newCards(){var t=topics();return cards.filter(function(c){return !engine.get(c.id)&&(!t||t.has(c.deck));});}
  function plural(n,one,many){return n+" "+(n===1?one:many);}
- function menu(){
-  active=null;var r=restore(),due=dueCards().length,sec=secureCards().length,secDue=secureDue().length,fresh=newCards().length;
+ /* Where "Leave review" and "Back to review" go: the course's own flashcards page if it has one (E.homeHref). */
+ function homeHref(){return E.homeHref||"#spaced";}
+ /* The review box: what is due, one main button, "My topics", and the other ways to practise. A course whose
+    flashcards page shows more than the review (A-level) puts this first, then calls bindPanel after rendering. */
+ function panel(){
+  active=null;var r=restore(),due=dueCards().length,sec=secureCards().length,secDue=secureDue().length,fresh=newCards().length,t=topics();
   var acts=[];
   if(r)acts.push({id:"resume",href:"#spaced-resume",label:"Resume your review ("+r.queue.length+" left)"});
   if(due)acts.push({id:"due",href:"#spaced-due",label:"Start today’s review ("+due+" due)"});
   if(fresh)acts.push({id:"new",href:"#spaced-new",label:"Learn new cards"});
   if(secDue)acts.push({id:"secure",href:"#spaced-secure",label:"Check secure cards ("+secDue+" ready)"});
-  if(engine.stats(allIds()).weak)acts.push({id:"weak",href:"#spaced-weak",label:"My weak cards"});
+  var st=engine.stats(allIds());
+  if(st.weak)acts.push({id:"weak",href:"#spaced-weak",label:"My weak cards"});
   var main=acts[0],visible=acts.filter(function(a,k){return k>0&&a.id==="secure";}),more=acts.filter(function(a,k){return k>0&&a.id!=="secure";});
-  var h='<p class="crumb"><a href="#flashcards">← Flashcards</a></p><h1>Flashcard review</h1>'+
-   '<section class="kr-entry kr-lively"><p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+sec+'</strong> secure</span></p>'+
-   (main?'<div class="kr-actions"><a href="'+main.href+'" class="btn primary">'+E.esc(main.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':(topics()&&!topics().any()?'':'<p>You are all caught up. Come back tomorrow for your next review.</p>'))+(topics()?topics().markup(E.esc):'')+'</section>'+
+  var idle=t?t.idle():"You are all caught up. Come back tomorrow for your next review.";
+  return '<section class="kr-entry kr-lively"><h2>Flashcard review</h2>'+(st.seen?'<p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+sec+'</strong> secure</span></p>':'')+
+   (main?'<div class="kr-actions"><a href="'+main.href+'" class="btn primary">'+E.esc(main.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':idle?'<p>'+idle+'</p>':'')+(t?t.markup(E.esc,{start:fresh?"#spaced-new":""}):'')+
    '<details class="kr-more"><summary>More ways to practise</summary>'+modeButtons()+
    (more.length?'<div class="kr-actions">'+more.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'')+
-   '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review.</p>'+
-   '<p class="kr-subtle"><a href="#flashcards">Topic and timed flashcards</a> also count towards this review.</p></details>';
-  E.render(h);
-  if(topics())topics().bind(document,menu);
+   '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review.</p></details></section>';
+ }
+ function bindPanel(redraw){
+  if(topics())topics().bind(document,redraw);
   var box=document.querySelector(".kr-mode");
-  if(box)box.onclick=function(ev){var b=ev.target.closest?ev.target.closest("[data-krmode]"):null;if(!b)return;setMode(b.getAttribute("data-krmode"));menu();var d=document.querySelector(".kr-more");if(d)d.open=true;};
+  if(box)box.onclick=function(ev){var b=ev.target.closest?ev.target.closest("[data-krmode]"):null;if(!b)return;setMode(b.getAttribute("data-krmode"));redraw();var d=document.querySelector(".kr-more");if(d)d.open=true;};
+ }
+ function menu(){
+  if(E.home){active=null;return E.home();}
+  E.render('<h1>Flashcards</h1>'+panel());bindPanel(menu);
  }
  function pick(route){
   var list=cards;
@@ -112,12 +121,12 @@ function create(E){
   if(route==="spaced-resume"){if(!old)return empty("There is no unfinished set.");active=old;if(E.guardOn)E.guardOn();return show();}
   if(old&&old.route===route){active=old;if(E.guardOn)E.guardOn();return show();}
   var ids=pick(route);
-  if(!ids.length)return empty(route==="spaced-due"?"No reviews are due today. You can study new cards instead.":route==="spaced-secure"?"No secure cards are ready for a check yet.":route==="spaced-weak"?"You have no recorded weak cards yet.":"No cards available in this selection.");
+  if(!ids.length)return empty(route==="spaced-due"?"No reviews are due today. You can study new cards instead.":route==="spaced-secure"?"No secure cards are ready for a check yet.":route==="spaced-weak"?"You have no recorded weak cards yet.":route==="spaced-new"?"You have started every card in the topics you ticked.":"No cards available in this selection.");
   active={route:route,original:ids.slice(),queue:ids.slice(),first:{},complete:0,over:false,phase:"front",mode:getMode(),secureAtStart:cards.filter(function(c){return engine.secure(c.id);}).map(function(c){return c.id;})};
   saveActive();if(E.guardOn)E.guardOn();show();
  }
  function empty(message){
-  active=null;E.render('<p class="crumb"><a href="#spaced">← Spaced review</a></p><h1>Spaced review</h1><div class="kr-empty"><p>'+E.esc(message)+'</p><a class="btn primary" href="#spaced">Choose another set</a></div>');
+  active=null;E.render('<p class="crumb"><a href="'+E.esc(homeHref())+'">← Flashcards</a></p><h1>Flashcard review</h1><div class="kr-empty"><p>'+E.esc(message)+'</p><a class="btn primary" href="'+E.esc(homeHref())+'">Choose another set</a></div>');
  }
  function show(){
   if(!active||!active.queue.length)return finish();
@@ -125,7 +134,7 @@ function create(E){
   var front=base.front,answer=base.back;
   var pattern=hintPattern(answer),autoHint=!!(E.fhintAuto&&E.fhintAuto(answer));
   var typeMode=active.mode==="type"&&(!E.typeable||E.typeable(base))&&keyboardable(answer,base.aliases),total=active.original.length,toast=active.toast;delete active.toast;
-  var h='<p class="crumb"><a href="'+E.esc(E.leaveHref||"#spaced")+'">'+E.esc(E.leaveLabel||"✕ Leave review")+'</a></p><h1>Flashcard review</h1>'+(E.context&&E.context(base)?'<p class="kr-subtle">'+E.esc(E.context(base))+'</p>':"")+(toast?'<p class="kr-toast" role="status">'+E.esc(toast)+'</p>':'')+
+  var h='<p class="crumb"><a href="'+E.esc(E.leaveHref||homeHref())+'">'+E.esc(E.leaveLabel||"✕ Leave review")+'</a></p><h1>Flashcard review</h1>'+(E.context&&E.context(base)?'<p class="kr-subtle">'+E.esc(E.context(base))+'</p>':"")+(toast?'<p class="kr-toast" role="status">'+E.esc(toast)+'</p>':'')+
     '<p class="kr-subtle">'+Math.min(total,active.complete)+' of '+total+' done</p>'+
     '<div class="kr-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+Math.min(total,active.complete)+'" aria-label="Cards completed"><div style="width:'+(100*Math.min(1,active.complete/total))+'%"></div></div>'+
     '<section class="kr-review-card kr-lively">'+(needsWork(id)?'<p class="kr-flag">Needs more work <span aria-hidden="true">💪🏼</span></p>':'')+'<p class="kr-label">Recall the key term</p>'+
@@ -245,7 +254,7 @@ function create(E){
   var gained=before?ids.filter(function(id){return engine.secure(id)&&before.indexOf(id)<0;}).length:0;
   var completion=root.KeystoneFeedback.markup("complete",{animate:!active.over,label:"Review complete"});
   var good=total>=10&&right/total>=0.9;
-  var fl=E.finishLinks?E.finishLinks({good:good,total:total,right:right}):{back:"#spaced",more:good&&newCards().length>0?{href:"#spaced-new",label:"Learn "+Math.min(12,newCards().length)+" new cards"}:null};
+  var fl=E.finishLinks?E.finishLinks({good:good,total:total,right:right}):{back:homeHref(),more:good&&newCards().length>0?{href:"#spaced-new",label:"Learn "+Math.min(12,newCards().length)+" new cards"}:null};
   var breezing=!!fl.more;
   var first=!active.over;
   active.over=true;saveActive();
@@ -260,7 +269,7 @@ function create(E){
  function route(hash){if(hash==="spaced")return menu();if(/^spaced-(?:due|new|weak|secure|resume)$/.test(hash))return start(hash);menu();}
  function isActive(){return !!(active&&!active.over);}
  function adopt(session){active=session;if(E.guardOn)E.guardOn();return show();}
- return {route:route,isActive:isActive,adopt:adopt,topics:topics,dueCount:function(){return dueCards().length;},getMode:getMode,setMode:setMode,modeButtons:modeButtons,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
+ return {route:route,isActive:isActive,adopt:adopt,panel:panel,bindPanel:bindPanel,topics:topics,dueCount:function(){return dueCards().length;},getMode:getMode,setMode:setMode,modeButtons:modeButtons,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
 }
 root.KeystoneAlevelReview=root.KeystoneFlashRunner={create:create,hintPattern:hintPattern,keyboardable:keyboardable};
 })(window);

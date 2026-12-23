@@ -6500,7 +6500,7 @@ function showHome(focus){
 function showSubject(sci,focus){
  L=null;
  var code=sci.topics[0][0].charAt(0);
- var h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1>'+esc(sci.name)+' topics</h1><exam-countdown data-course="gcse" data-subject="'+esc(code)+'" hidden></exam-countdown>'+
+ var h=fcRemind()+'<p class="crumb"><a href="#">← GCSE Science</a></p><h1>'+esc(sci.name)+' topics</h1><exam-countdown data-course="gcse" data-subject="'+esc(code)+'" hidden></exam-countdown>'+
   subjectShortcuts(code,"topics")+
   '<ul class="topics">'+sci.topics.map(function(topic){return topicCard(topic[0]);}).join("")+'</ul>';
  render(h,focus);
