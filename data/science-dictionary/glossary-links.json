@@ -422,7 +422,8 @@
     "entry": "SCI-0127"
   },
   "gcse-cell-biology": {
-    "entry": "SCI-0133"
+    "entry": "SCI-0133",
+    "differs": "The GCSE lesson uses the shorter basic-unit wording; the shared dictionary adds structural and functional terminology."
   },
   "gcse-cell-cycle": {
     "entry": "SCI-0134"
@@ -905,7 +906,8 @@
     "entry": "SCI-0693"
   },
   "gcse-potential-difference": {
-    "entry": "SCI-0694"
+    "entry": "SCI-0694",
+    "differs": "The GCSE lesson uses the clearer phrase “per unit of charge” and states the circuit context."
   },
   "gcse-power": {
     "entry": "SCI-0695"
