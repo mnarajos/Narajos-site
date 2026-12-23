@@ -112,9 +112,11 @@ try {
   {
     const page = await open(); await page.goto(base + "/alevel/"); const other = await page.context().newPage(); await other.goto(base + "/alevel/");
     const mark = id => KeystoneReview.open("aqa-alevel-biology-7402").mark(id, true);
-    await page.evaluate(mark, "a1:one"); await other.evaluate(mark, "a1:two"); await page.evaluate(mark, "a1:three");
-    assert.deepEqual(Object.keys(await records(page, "aqa-alevel-biology-7402")).sort(), ["a1:one", "a1:three", "a1:two"]);
-    await other.waitForFunction(() => KeystoneReview.open("aqa-alevel-biology-7402").get("a1:three")); await page.context().close();
+    // Safari passes a saved change to other tabs a moment later, well before a student could switch to them.
+    const arrives = (tab, id) => tab.waitForFunction(id => KeystoneReview.open("aqa-alevel-biology-7402").get(id), id);
+    await page.evaluate(mark, "a1:one"); await arrives(other, "a1:one"); await other.evaluate(mark, "a1:two"); await arrives(page, "a1:two"); await page.evaluate(mark, "a1:three"); await arrives(other, "a1:three");
+    for (const tab of [page, other]) assert.deepEqual(Object.keys(await records(tab, "aqa-alevel-biology-7402")).sort(), ["a1:one", "a1:three", "a1:two"]);
+    await page.context().close();
   }
 
   // A miss brings a card back at once. A card that was secure then has a 3-day gap, a new one a 1-day gap.
