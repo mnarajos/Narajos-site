@@ -43,18 +43,18 @@ try {
   assert.deepEqual(await facts('onc'), ['normal', 'normal', 'transcribed only when needed', 'made only when needed']);
   // the two genes are one above the other, with the same four lines in the same order
   const [g1, g2] = await page.locator('#ca-genes .ca-gene').evaluateAll(gs => gs.map(g => ({ top: g.getBoundingClientRect().top, bottom: g.getBoundingClientRect().bottom, dt: [...g.querySelectorAll('dt')].map(d => d.textContent), x: g.querySelector('dd').getBoundingClientRect().left })));
-  assert.ok(g2.top >= g1.bottom && Math.abs(g1.x - g2.x) < 1 && g1.dt.join() === g2.dt.join() && g1.dt.join() === 'Methyl groups,Base sequence,Transcription,Protein');
+  assert.ok(g2.top >= g1.bottom && Math.abs(g1.x - g2.x) < 1 && g1.dt.join() === g2.dt.join() && g1.dt.join() === 'Methylation,Base sequence,Transcription,Protein');
 
   // ---- tumour suppressor gene ----
   await me('tsg', 'more'); await state(/not controlled/);
   assert.deepEqual(await facts('tsg'), ['more than normal', 'normal', 'not transcribed', 'not made']);
-  await until(page, '#ca-result', /more methyl groups, so it is not transcribed.*protein that slows cell division is not made/);
+  await until(page, '#ca-result', /Increased methylation of the tumour suppressor gene means it is not transcribed.*protein that slows cell division is not made/);
   assert.equal(await page.locator('#ca-cells i').count(), 30);
   // the chosen button looks chosen
   assert.notEqual(await page.locator('#can [data-g="tsg"][data-me="more"]').evaluate(b => getComputedStyle(b).backgroundColor), await page.locator('#can [data-g="tsg"][data-me="fewer"]').evaluate(b => getComputedStyle(b).backgroundColor));
   assert.equal(await page.locator('#ca-g-tsg .ca-me i.on').count(), 3);
   await me('tsg', 'fewer'); await state(/Cell division: controlled/);
-  await until(page, '#ca-result', /fewer methyl groups\. It is still transcribed/);
+  await until(page, '#ca-result', /has decreased\. It is still transcribed/);
   await me('tsg', 'normal'); await mut('tsg'); await state(/not controlled/);
   assert.deepEqual(await facts('tsg'), ['normal', 'changed by a mutation', 'transcribed', 'made, but it does not work']);
   await until(page, '#ca-result', /amino acid sequence of its protein is altered/);
@@ -62,14 +62,26 @@ try {
   await reset(); await me('onc', 'more'); await state(/Cell division: controlled/);
   assert.deepEqual(await facts('onc'), ['more than normal', 'normal', 'transcribed less than normal', 'less is made']);
   await me('onc', 'fewer'); await state(/not controlled/);
-  assert.deepEqual(await facts('onc'), ['fewer than normal', 'normal', 'transcribed more than normal', 'too much is made']);
+  assert.deepEqual(await facts('onc'), ['less than normal', 'normal', 'transcribed more than normal', 'too much is made']);
+  assert.equal(await page.locator('#ca-g-onc > b').innerText(), 'Proto-oncogene', 'still a proto-oncogene when only its methylation changes');
   await me('onc', 'normal'); await mut('onc'); await state(/not controlled/);
+  assert.equal(await page.locator('#ca-g-onc > b').innerText(), 'Oncogene', 'a mutation turns the proto-oncogene into an oncogene');
+  await until(page, '#ca-result', /mutation has changed the proto-oncogene into an oncogene/);
+  assert.equal(await page.locator('#ca-onc .ca-mut').innerText(), 'Mutated');
+  assert.equal(await page.locator('#ca-onc .ca-who').innerText(), 'Oncogene', 'the control is renamed too');
+  assert.match(await page.locator('#ca-onc .ca-mut').evaluate(b => getComputedStyle(b).backgroundColor), /255, 157, 149/, 'a pressed mutation button keeps its own colour');
   assert.deepEqual((await facts('onc')).slice(1), ['changed by a mutation', 'transcribed only when needed', 'always active']);
   // ---- oestrogen ----
   await reset(); await oest(true); await state(/not controlled/);
-  await until(page, '#ca-result', /Oestrogen binds to a transcription factor.*stimulates transcription.*breast tissue/);
+  await until(page, '#ca-result', /More oestrogen reaches the breast cell from the blood.*binds to its receptor.*stimulates transcription of the proto-oncogene.*breast tissue/);
   assert.equal((await facts('onc'))[2], 'transcribed more than normal');
+  // a drug that blocks the oestrogen receptor: oestrogen is still high, but cell division is controlled
+  await page.locator('#can [data-drug]').click(); await state(/Cell division: controlled/);
+  await until(page, '#ca-result', /drug binds to the oestrogen receptor, so oestrogen cannot bind/);
   await reset(); await state(/Cell division: controlled/);
+  // the mutation button is beside the name of its gene and looks different from the methylation buttons
+  const lay = await page.evaluate(() => ['tsg', 'onc'].map(g => { const row = document.getElementById('ca-' + g), name = row.querySelector('.ca-who').getBoundingClientRect(), m = row.querySelector('.ca-mut'), mr = m.getBoundingClientRect(), b = row.querySelector('[data-me]'); return { same: mr.top < name.bottom && mr.bottom > name.top && mr.left >= name.right, below: b.getBoundingClientRect().top >= mr.bottom, style: getComputedStyle(m).borderTopStyle + '/' + getComputedStyle(b).borderTopStyle, labels: [...row.querySelectorAll('[data-me]')].map(x => x.textContent).join() }; }));
+  for (const l of lay) assert.deepEqual(l, { same: true, below: true, style: 'dashed/solid', labels: 'Less,Normal,More' });
   // ---- benign above malignant ----
   const tum = await page.locator('.ca-tum b').evaluateAll(bs => bs.map(b => [b.textContent, b.getBoundingClientRect().top]));
   assert.deepEqual(tum.map(t => t[0]), ['Benign tumour', 'Malignant tumour']); assert.ok(tum[1][1] > tum[0][1]);
@@ -80,7 +92,7 @@ try {
   await page.locator('#ca-hintb').click(); await until(page, '#ca-hint', /Hint:/);
   await me('onc', 'fewer'); await check(); await until(page, '#ca-fb', /Not yet\. Change only the tumour suppressor gene/);
   const doing = { 1: async () => { await reset(); await mut('tsg'); }, 4: async () => { await reset(); await me('onc', 'more'); await check(); await until(page, '#ca-fb', /Not yet\. Cell division is still controlled\. Try the other change/); await me('onc', 'fewer'); }, 6: async () => { await reset(); await oest(true); } };
-  const answers = { 2: 'The gene is not transcribed, so the protein that slows cell division is not made.', 3: 'The amino acid sequence of the protein is altered', 5: 'A tumour suppressor gene causes harm when its protein is not made', 7: 'Oestrogen binds to a transcription factor', 8: 'Cells of a malignant tumour can spread' };
+  const answers = { 2: 'The gene is not transcribed, so the protein that slows cell division is not made.', 3: 'The amino acid sequence of the protein is altered', 5: 'A tumour suppressor gene causes harm when its protein is not made', 7: 'Oestrogen binds to its receptor in the cell', 8: 'Cells of a malignant tumour can spread' };
   for (let n = 1; n <= 8; n++) {
     await until(page, '#ca-task', new RegExp(`Task ${n} of 8`, 'i'));
     if (answers[n]) {
@@ -94,14 +106,22 @@ try {
   }
   // ---- Investigate further ----
   await page.locator('#ca-areas').getByRole('button', { name: 'Investigate further' }).click();
-  await until(page, '#ca-task', /Task 1 of 4/i);
-  await reset(); await check(); await until(page, '#ca-fb', /Not yet\. Change the methyl groups on one gene/);
+  await until(page, '#ca-task', /Task 1 of 6/i);
+  await reset(); await check(); await until(page, '#ca-fb', /Not yet\. Change the methylation of one gene/);
   await me('tsg', 'fewer'); await check(); await until(page, '#ca-fb', /^Correct\./);
-  for (const a of ['The gene has fewer methyl groups, so it is transcribed', 'Not all cancers are caused by increased methylation', 'There is a positive correlation, but']) {
+  for (const a of ['Methylation of the gene decreases, so it is transcribed', 'Not all cancers are caused by increased methylation', 'There is a positive correlation, but']) {
     await page.locator('#ca-next').click(); await page.locator('#ca-task input[type=radio]').first().waitFor();
     assert.equal(await page.locator('#ca-task input[type=radio]').count(), 4);
     await choose(a); await check(); await until(page, '#ca-fb', /^Correct\./);
   }
+  await page.locator('#ca-next').click(); await until(page, '#ca-task', /Task 5 of 6/i);
+  await reset(); await check(); await until(page, '#ca-fb', /Not yet\. Set the oestrogen concentration to High first/);
+  await oest(true); await check(); await until(page, '#ca-fb', /Not yet\. Cell division is not controlled yet/);
+  await page.locator('#can [data-drug]').click(); await check(); await until(page, '#ca-fb', /^Correct\./);
+  await page.locator('#ca-next').click(); await page.locator('#ca-task input[type=radio]').first().waitFor();
+  assert.equal(await page.locator('#ca-task input[type=radio]').count(), 4);
+  await choose('It binds to the active site'); await check(); await until(page, '#ca-fb', /Not yet\..*not an enzyme/);
+  await choose('It prevents oestrogen binding to the receptor'); await check(); await until(page, '#ca-fb', /^Correct\./);
   // ---- Apply ----
   await page.locator('#ca-areas').getByRole('button', { name: 'Apply' }).click();
   await until(page, '#ca-task', /\(3 marks\).*not saved or marked/);
@@ -120,7 +140,7 @@ try {
   await page.getByRole('heading', { level: 2, name: 'Cancer' }).waitFor();
   await page.locator('#can [data-g="tsg"][data-me="more"]').focus(); await page.keyboard.press('Enter');
   await until(page, '#ca-state', /not controlled/);
-  assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), 'More methyl groups', 'focus stays on the button that was pressed');
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), 'More methylation', 'focus stays on the button that was pressed');
   await page.locator('#tabs .tab', { hasText: 'Control of gene expression' }).click();
   await page.waitForFunction(() => document.getElementById('can').hidden && !document.querySelector('.main').hidden);
   await page.locator('#tabs .tab', { hasText: 'Gene mutations' }).click();
@@ -131,7 +151,7 @@ try {
   page = await open({ width: 320, height: 640 });
   await page.getByRole('heading', { level: 2, name: 'Cancer' }).waitFor();
   assert.equal(await page.locator('#ca-now').isVisible(), true, 'the current task is repeated above the model');
-  for (const sel of ['[data-g="tsg"][data-me="more"]', '[data-g="onc"][data-mut]', '[data-oest="1"]']) {
+  for (const sel of ['[data-g="tsg"][data-me="more"]', '[data-g="onc"][data-mut]', '[data-oest="1"]', '[data-drug]']) {
     await page.locator('#can ' + sel).click();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= 320), true, 'no sideways scroll at 320 px after ' + sel);
   }
@@ -147,7 +167,7 @@ try {
   }
   await page.close();
   assert.deepEqual(errors, [], 'no console errors');
-  console.log('Cancer tab: tumour suppressor gene and oncogene (methylation both ways and mutation), oestrogen, benign and malignant, 14 tasks, keyboard, tabs, 1280 px and 320 px passed.');
+  console.log('Cancer tab: tumour suppressor gene and oncogene (methylation both ways and mutation), oestrogen and a receptor-blocking drug, benign and malignant, 16 tasks, keyboard, tabs, 1280 px and 320 px passed.');
 } finally {
   await browser.close();
   site.server.close();
