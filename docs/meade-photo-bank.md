@@ -19,10 +19,10 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 
 | File | Size (px) | What is visible |
 | --- | --- | --- |
-| `meade-b1-001.webp` | 750 x 1000 | blue copper sulfate solution in an evaporating basin |
+| `meade-b1-001.webp` | 750 x 1000 | blue copper sulfate solution in an evaporating basin. PLACED: GCSE Learn c4-neutral, 23 December 2026 (`acid-base-and-copper-sulfate`). |
 | `meade-b1-002.webp` | 619 x 826 | long graduated pipette or burette against a dark bench |
 | `meade-b1-003.webp` | 750 x 1000 | electrolysis of copper chloride: beaker, two electrodes, labelled bottle, red power supply. PLACED: also in GCSE Learn c4-aqueous, 23 December 2026 (`electrolysis-two-solutions`, photo B). |
-| `meade-b1-004.webp` | 750 x 1000 | beaker with stirrer on tripod and gauze over a Bunsen burner |
+| `meade-b1-004.webp` | 750 x 1000 | beaker with stirrer on tripod and gauze over a Bunsen burner. PLACED: Year 10 salts-and-reactivity, 23 December 2026 (`making-copper-sulfate-steps`). |
 | `meade-b1-005.webp` | 594 x 931 | chromatography paper hanging in a beaker, four ink spots on the pencil line |
 | `meade-b1-006.webp` | 750 x 1000 | measuring cylinder collecting gas by displacement, stop-clock beside it |
 | `meade-b1-007.webp` | 750 x 1000 | three labelled test tubes in a rack, one with a bung and delivery tube |
@@ -32,7 +32,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-011.webp` | 750 x 1000 | large bottle with hazard label and a measuring cylinder |
 | `meade-b1-012.webp` | 750 x 1000 | test tubes with coloured solutions in a wire rack, polystyrene sheet behind |
 | `meade-b1-013.webp` | 1000 x 716 | chromatography kit: ruler, pencil, paper strip, beaker, stop-clock |
-| `meade-b1-014.webp` | 750 x 1000 | black powder in a weighing boat on a balance (a school sticker on the balance is blurred) |
+| `meade-b1-014.webp` | 750 x 1000 | black powder in a weighing boat on a balance (a school sticker on the balance is blurred). PLACED: GCSE Learn c4-neutral, 23 December 2026 (`acid-base-and-copper-sulfate`). |
 | `meade-b1-015.webp` | 750 x 1000 | two electrodes in a clear solution in a beaker |
 | `meade-b1-016.webp` | 750 x 1000 | pink solution in a conical flask on a white tile |
 | `meade-b1-017.webp` | 948 x 401 | two panels: hands with a tube; spatula and white powder bottle |
@@ -66,7 +66,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-045.webp` | 750 x 1000 | empty conical flask on a tile held by a hand |
 | `meade-b1-046.webp` | 1000 x 766 | dropper over a cloudy white mixture in a flask, bottle with hazard label |
 | `meade-b1-047.webp` | 750 x 1000 | gas syringe on a stand, stop-clock beside it |
-| `meade-b1-048.webp` | 750 x 1000 | black solid filtered through a funnel into a blue filtrate |
+| `meade-b1-048.webp` | 750 x 1000 | black solid filtered through a funnel into a blue filtrate. PLACED: Year 10 salts-and-reactivity, 23 December 2026 (`making-copper-sulfate-steps`). |
 | `meade-b1-049.webp` | 1000 x 572 | balance, weighing boat, mortar and boxes of tablets |
 | `meade-b1-050.webp` | 750 x 1000 | three tubes labelled pH 2, 7 and 10 with indicator colours and a pH colour chart PLACED: keyword picture, 23 December 2026, colour chart cropped as `universal-indicator-colour-chart.webp` (pH, indicator). |
 | `meade-b1-051.webp` | 946 x 388 | person crouching by a quadrat frame, tape measure on grass (head cropped) |
@@ -126,7 +126,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-105.webp` | 1000 x 750 | chromatogram with lanes labelled lime, grey, brown, black |
 | `meade-b1-106.webp` | 726 x 750 | stop-clock above a dish marked with a cross |
 | `meade-b1-107.webp` | 750 x 1000 | acid bottle, burette and flask |
-| `meade-b1-108.webp` | 750 x 1000 | bottle of sulfuric acid beside a measuring cylinder |
+| `meade-b1-108.webp` | 750 x 1000 | bottle of sulfuric acid beside a measuring cylinder. PLACED: GCSE Learn c4-neutral, 23 December 2026 (`acid-base-and-copper-sulfate`). |
 | `meade-b1-109.webp` | 1000 x 750 | bottles, flask and stop-clock with a tile marked with a cross |
 | `meade-b1-110.webp` | 750 x 1000 | water bath at 90 C with a tube rack |
 | `meade-b1-111.webp` | 750 x 1000 | hand adding drops by pipette; small black colorimeter |
@@ -138,7 +138,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-117.webp` | 909 x 662 | four panels: crystals, watch glass, melting point apparatus |
 | `meade-b1-118.webp` | 1000 x 750 | bench with tubes in a rack, beakers and a colorimeter |
 | `meade-b1-119.webp` | 1000 x 681 | quadrat on grass with a distant person and tape measures, with a video caption (Step 2: random coordinates) |
-| `meade-b1-120.webp` | 750 x 1000 | blue solution in a basin on a gauze |
+| `meade-b1-120.webp` | 750 x 1000 | blue solution in a basin on a gauze. PLACED: Year 10 salts-and-reactivity, 23 December 2026 (`making-copper-sulfate-steps`). |
 | `meade-b1-121.webp` | 750 x 1000 | tall measuring cylinder in a laboratory |
 | `meade-b1-122.webp` | 1000 x 415 | two panels: rack with bottle and syringe; empty glass beaker |
 | `meade-b1-123.webp` | 698 x 566 | chromatography strip in a beaker beside a stop-clock |
@@ -146,7 +146,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-125.webp` | 750 x 1000 | water bath with a tube rack, stop-clock beside |
 | `meade-b1-126.webp` | 750 x 1000 | thermometer through the lid of an insulated cup. PLACED: GCSE Learn c5-exoendo2, 23 December 2026 (`temperature-change-equipment`, photo B). |
 | `meade-b1-127.webp` | 863 x 514 | person holding a quadrat frame, orange strip on grass (head cropped) |
-| `meade-b1-128.webp` | 750 x 1000 | evaporating basin with blue crystals forming PLACED: keyword picture, 23 December 2026, `blue-crystals-forming-in-dish.webp` (crystallisation). |
+| `meade-b1-128.webp` | 750 x 1000 | evaporating basin with blue crystals forming PLACED: keyword picture, 23 December 2026, `blue-crystals-forming-in-dish.webp` (crystallisation). PLACED: Year 10 salts-and-reactivity, 23 December 2026 (`making-copper-sulfate-steps`). |
 | `meade-b2-001.webp` | 750 x 1000 | dropper over a metal block in an insulating wrap, red power supply |
 | `meade-b2-002.webp` | 1000 x 750 | black plastic ray box on a blue sheet |
 | `meade-b2-003.webp` | 1000 x 722 | spring with masses beside a rule, two panels |

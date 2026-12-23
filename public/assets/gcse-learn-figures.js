@@ -633,10 +633,6 @@ export function neutralisationGraph() {
 
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
 export const gcseLearnFigures = {
-  "b5-endocrine": {after: 2, build: endocrineGlands},
-  "b6-resist": {after: 1, build: resistantStrain},
-  "c1-ptable": {after: 3, build: mendeleevGaps},
-  "c4-neutral": {after: 3, build: saltNames},
   "b2-digestion": [
     {after: 2, build: digestionOrgans},
     {after: 3, build: bileDroplets}
