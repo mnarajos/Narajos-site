@@ -247,6 +247,19 @@ Wikimedia Commons refused API requests from Claude's workspace on 22 December 20
 
 The impala caption follows the observer's own note, which says that the animals were running back and forth for the joy of it, so it does not claim that they were afraid. The cause of the pink colour was checked against Parks Victoria's explanation of the salt lake at Westgate Park. Emphysema is shown on its own: Wellcome's images of healthy alveoli give no magnification, so a side-by-side comparison could mislead.
 
+### Dr Narajos' own photographs, added 23 December 2026
+
+Dr Narajos asked on 23 December 2026 that a photo from the banks is used first when it teaches the point as well as an outside image.
+
+| File | Bank original | Changes | Used in |
+| --- | --- | --- | --- |
+| `own-photos/weathered-stone-lion.webp` (800 x 889) | `own-067` | Cropped, resized | GCSE Learn `c9-pollute`, after part 3. The cause of the wear is not known, so the caption says that acid rain can cause damage like this. |
+| `own-photos/water-birds-crowding.webp` (960 x 830) | `own-010` | Cropped | GCSE Learn `b7-communities`, after part 2, before the coots |
+| `own-photos/infrared-camera-and-screen.webp` (720 x 780) | Still at 3.5 s from `own-thermal-imaging-camera.mp4` | Cropped | GCSE Learn `p6-uses`, after part 3. It replaces `thermal-image-of-hand`, because it shows the camera as well as its picture. The Wellcome file stays in the repository. |
+| `own-photos/root-tip-cells-mitosis-stages.webp` (960 x 1280) | Already used in A-level | None | GCSE Learn `b1-chrom`, after part 3 |
+
+Compared and not changed: the ammonite (`b6-fossils`), the DNA model (`b6-dna`), the four Bunsen flames (`c9-pollute`) and the burette (`c3-measure`) each show their point more clearly than the nearest bank photos (`own-062`, `own-087`, `meade-b1-091`, `meade-b1-020`).
+
 ### Wikimedia Commons pictures added 23 December 2026
 
 Licence, author and description were read from each file's own Commons record. Each picture was saved as a capture from the file page in the owner's Chrome browser, because Commons refuses downloads from the build workspace.

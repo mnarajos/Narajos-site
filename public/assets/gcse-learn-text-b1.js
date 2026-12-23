@@ -80,7 +80,7 @@ export const gcseLearnTextB1 = {
   parts: [
    ["Chromosomes", "The nucleus of a human body cell contains 23 pairs of chromosomes, which is 46 in total. A chromosome is a long molecule of DNA that carries many genes. A gene is a section of DNA that codes for a particular protein."],
    ["The cell cycle", "Cells divide in a series of stages called the cell cycle. First, the cell grows and increases the number of sub-cellular structures such as ribosomes and mitochondria. The DNA replicates to form two copies of each chromosome. In mitosis, one set of chromosomes is pulled to each end of the cell, and the nucleus divides. Last, the cytoplasm and cell membranes divide to form two identical daughter cells. The photo below shows human cells at three stages of mitosis, with the chromosomes in blue."],
-   ["Why mitosis is needed", "Mitosis makes new cells for growth and development. It also repairs damaged tissue. Because the daughter cells have identical sets of chromosomes, they are genetically identical to the parent cell."]
+   ["Why mitosis is needed", "Mitosis makes new cells for growth and development. It also repairs damaged tissue. Because the daughter cells have identical sets of chromosomes, they are genetically identical to the parent cell. The photo below shows cells in a growing root tip."]
   ],
   watch: "Mitosis gives two identical cells, each with the same number of chromosomes as the parent cell. Do not say that it halves the number.",
   take: [
