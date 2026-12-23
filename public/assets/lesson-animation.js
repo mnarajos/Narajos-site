@@ -104,9 +104,9 @@
     "own-rope-lift-and-swing-by-net": {
       own: true, file: "/assets/own-photos/video-bank/own-rope-lift-and-swing-by-net.mp4", poster: "/assets/own-photos/video-bank/own-rope-lift-and-swing-by-net-poster.webp",
       width: 720, height: 1280,
-      title: "A person lifted on a rope beside a rope net",
-      caption: "A person on a rope is lifted towards a rope net, then comes back down. While they rise, their gravitational potential store increases.",
-      description: "In a forest, a person hangs from a rope beside a large rope net with a yellow flag. They are lifted up to the height of the net, hang there for a moment, and then come back down towards the ground, moving up and down more than once."
+      title: "A person swinging on a rope into a net",
+      caption: "A person swings on a rope into a net. They slow down as they swing upwards, because energy is transferred from their kinetic store to their gravitational potential store. The net also helps to stop them.",
+      description: "In a forest, a person holds on to a long rope and swings away from the camera, upwards into a large rope net with a yellow flag. The net bulges as they reach it. They swing back down towards the camera and then forwards and upwards again, a little less high each time."
     },
     "own-fireworks-display": {
       own: true, sound: true, file: "/assets/own-photos/video-bank/own-fireworks-display.mp4", poster: "/assets/own-photos/video-bank/own-fireworks-display-poster.webp",

@@ -272,6 +272,15 @@ Wikimedia Commons refused API requests from Claude's workspace on 22 December 20
 
 The impala caption follows the observer's own note, which says that the animals were running back and forth for the joy of it, so it does not claim that they were afraid. The cause of the pink colour was checked against Parks Victoria's explanation of the salt lake at Westgate Park. Emphysema is shown on its own: Wellcome's images of healthy alveoli give no magnification, so a side-by-side comparison could mislead.
 
+### Bank photographs for KS3 and Year 9, added 23 December 2026
+
+| File | Bank original | Changes | Used in |
+| --- | --- | --- | --- |
+| `own-photos/browned-avocado-slices.webp` (960 x 720) | `own-286` | Resized | Year 9 `enzymes`, section 1 |
+| `contributed-photos/universal-indicator-colour-chart.webp` (585 x 182) | `meade-b1-050` | Cropped to the chart | KS3 `acids-and-alkalis`, paragraph 1. The tubes in the photo are not shown, because the one labelled pH 7 looks yellow. |
+
+`root-hairs-on-seedling` is reused in Year 9 `active-transport`, section 2. No bank photo shows root hairs.
+
 ### Dr Narajos' own photographs, added 23 December 2026
 
 Dr Narajos asked on 23 December 2026 that a photo from the banks is used first when it teaches the point as well as an outside image.

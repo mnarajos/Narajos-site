@@ -98,7 +98,7 @@ export const year9 = {
       ["Active transport in this example", "Lower to higher concentration", "Yes"]]],
     [
       teach("Two possible directions", "In diffusion, particles spread from higher to lower concentration. A membrane can also move some substances from lower to higher concentration. This is active transport.", q("A root cell takes up ions from lower concentration outside to higher concentration inside. What process is this?", "Active transport", "The movement goes against the concentration gradient.", "Osmosis", "Diffusion")),
-      teach("Where the energy comes from", "Moving ions against their concentration gradient takes energy. Respiration supplies this energy.",
+      teach("Where the energy comes from", "Moving ions against their concentration gradient takes energy. Respiration supplies this energy. The photo below shows root hairs, which take up mineral ions from the soil.",
         guided("Compare the direction of the ions with the concentration gradient.", q("Which change could reduce this uptake?", "A reduced energy supply from respiration", "Active transport requires energy.", "Keeping the membrane intact", "Keeping the soil wetter in every situation"))),
       teach("The same idea in the gut", "Gut cells absorb dissolved nutrients. Compare their concentration on each side of the cell membrane.", {
         ...q("Cells in the gut take up a dissolved nutrient when its concentration is lower in the gut than inside the cells. What is needed?", "Active transport using energy", "There is net movement against a concentration gradient.", "Diffusion down the gradient", "Water moving by osmosis"),
@@ -264,7 +264,7 @@ export const year9 = {
       ["After denaturation by high heat", "Shape has changed", "Fewer substrates can bind"]]],
     [
       {...teach("What an enzyme is",
-        "Enzymes are proteins that act as biological catalysts. A catalyst speeds up a reaction and is not used up. A protein is a long chain of amino acids folded into a particular three-dimensional shape, and that shape decides what the enzyme can do.",
+        "Enzymes are proteins that act as biological catalysts. A catalyst speeds up a reaction and is not used up. A protein is a long chain of amino acids folded into a particular three-dimensional shape, and that shape decides what the enzyme can do. The photo below shows a reaction that enzymes speed up.",
         q("What are enzymes made of?", "Protein", "An enzyme is a protein folded into a particular shape.", "Carbohydrate", "Fat"))},
       {...teach("How the lock and key model works",
         "Each enzyme has an active site with a particular shape. A substrate with a complementary shape fits into it, like a key in a lock, and they form an enzyme–substrate complex. The reaction happens while the substrate is bound. Then the products are released, and the enzyme is unchanged, ready to be used again.",
@@ -399,6 +399,8 @@ const realPhoto = (...entry) => () => {
   return figure;
 };
 for (const [id, index, ...entry] of [
+  ["enzymes", 0, "browned-avocado-slices", "Enzymes at work in an avocado", "Parts of these avocado slices have turned brown. When an avocado is cut, its enzymes speed up a reaction with oxygen from the air. The reaction makes brown substances."],
+  ["active-transport", 1, "root-hairs-on-seedling", "Root hairs on a seedling", "The brown part is the seed, and a root is growing out of it. Each white thread is a root hair."],
   ["cell-structures", 1, "mitochondria-in-a-cell-tem", "Real mitochondria", "Part of a cell seen with an electron microscope. Each oval structure with folds inside is a mitochondrion."],
   ["osmosis", 4, "potato-cylinder-balance", "Finding the mass of a potato piece", "This balance reads 6.70 g. It measures to 0.01 g, so it can detect a very small change in mass."],
   ["energy-stores", 2, "racing-car-hot-brakes", "Brakes hot enough to glow", "The red glow is the brake disc inside the front wheel of a racing car. Friction has made it very hot."],
