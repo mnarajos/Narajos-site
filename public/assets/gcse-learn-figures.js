@@ -154,5 +154,104 @@ export function alveolusGases() {
     "Oxygen diffuses into the blood. Carbon dioxide diffuses out of the blood into the alveolus, and you breathe it out. The walls are drawn thicker than they are.");
 }
 
+// Infection and response: five figures for the lessons on pathogens, viruses, protists and medicines.
+// Pathogens are blue. A resistant bacterium is orange and striped, so colour is not the only cue.
+const PATH = "#2f6db0", PATHFILL = "#c4dcf3", RES = "#b4540a", RESFILL = "#f8c48d", BODY = "#f7e0db", BODYEDGE = "#b0735f";
+const large = (x, y, value, anchor = "middle") => lab(x, y, value, anchor).replace('font-size="17"', 'font-size="19"');
+const rod = (x, y, turn = 0, resistant = false, gone = false) => `<g transform="translate(${x} ${y}) rotate(${turn})">` +
+  `<rect x="-13" y="-6" width="26" height="12" rx="6" fill="${gone ? "#fff" : resistant ? RESFILL : PATHFILL}" stroke="${gone ? "#9aa3ad" : resistant ? RES : PATH}" stroke-width="1.8"${gone ? ' stroke-dasharray="3 2.5"' : ""}/>` +
+  (resistant ? `<path d="M-4 -5V5M4 -5V5" stroke="${RES}" stroke-width="2"/>` : "") + "</g>";
+const virion = (x, y) => `<path d="${[0, 60, 120].map(a => { const c = Math.cos(a * Math.PI / 180) * 7, d = Math.sin(a * Math.PI / 180) * 7; return `M${(x - c).toFixed(1)} ${(y - d).toFixed(1)}L${(x + c).toFixed(1)} ${(y + d).toFixed(1)}`; }).join("")}" stroke="${PATH}" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="4.6" fill="${PATHFILL}" stroke="${PATH}" stroke-width="1.6"/>`;
+const flow = (x1, x2, y, colour = K) => `<path d="M${x1} ${y}H${x2 - 11}" stroke="${colour}" stroke-width="3"/><path d="M${x2} ${y}L${x2 - 13} ${y - 7}V${y + 7}Z" fill="${colour}"/>`;
+
+// How bacteria and viruses each damage the body. Left: toxins reach cells from outside. Right: viruses reproduce inside a cell.
+export function pathogenDamage() {
+  const TOXIN = "#7a2f8f";
+  const toxin = ([x, y]) => `<path d="M${x} ${y - 4}L${x + 4} ${y + 3}H${x - 4}Z" fill="${TOXIN}"/>`;
+  const bodyCell = (x, y) => `<rect x="${x}" y="${y}" width="40" height="46" rx="10" fill="${BODY}" stroke="${BODYEDGE}" stroke-width="2"/><circle cx="${x + 20}" cy="${y + 24}" r="8" fill="#9a86b8" stroke="${violet}" stroke-width="1.5"/>`;
+  return picture("Two ways to damage the body",
+    diagram("Two panels. Left, bacteria: three rod-shaped bacteria lie outside a row of body cells and release small triangles labelled toxins, which reach the cells. Right, viruses: one large body cell contains many small viruses, and some are leaving through a gap in its membrane.", `
+      ${large(78, 22, "Bacteria")}${large(242, 22, "Viruses")}
+      ${rod(34, 58, -20)}${rod(80, 48, 12)}${rod(122, 62, -8)}
+      ${[[30, 84], [52, 74], [58, 100], [84, 72], [92, 96], [112, 86], [132, 90], [38, 112], [74, 118], [118, 114], [14, 126], [50, 136], [94, 134], [138, 132]].map(toxin).join("")}
+      ${bodyCell(26, 146)}${bodyCell(70, 146)}${bodyCell(114, 146)}
+      ${large(4, 232, "Toxins", "start")}${lead(14, 214, 14, 131)}
+      ${large(158, 232, "Body cells", "end")}${lead(134, 214, 134, 194)}
+      <path d="M262 62Q306 78 306 122Q306 184 242 184Q178 184 178 122Q178 62 230 60" fill="${BODY}" stroke="${BODYEDGE}" stroke-width="2.4"/>
+      <circle cx="210" cy="146" r="17" fill="#9a86b8" stroke="${violet}" stroke-width="1.8"/>
+      ${[[212, 88], [234, 104], [258, 92], [282, 110], [206, 114], [250, 126], [274, 138], [240, 154], [264, 164], [246, 68], [250, 42], [274, 48]].map(([x, y]) => virion(x, y)).join("")}
+      ${large(242, 232, "Virus inside a cell")}${lead(242, 214, 240.5, 162)}
+      `, 320, 242),
+    "Bacteria may release toxins, which damage body tissues. Viruses reproduce inside a body cell and damage it when they leave. Not to scale: viruses are far smaller than bacteria.");
+}
+
+// A healthy tomato leaflet and one with the mosaic pattern of tobacco mosaic virus.
+export function mosaicLeaf() {
+  const GREEN = "#7fb069", DARK = "#3f6b35", PALE = "#eef0b0";
+  const shape = "M0 -74C34 -58 48 -14 34 26C26 50 10 64 0 72C-10 64 -26 50 -34 26C-48 -14 -34 -58 0 -74Z";
+  const veins = `<path d="M0 -74V90M0 -44L20 -58M0 -44L-20 -58M0 -14L34 -32M0 -14L-34 -32M0 18L34 0M0 18L-34 0M0 46L24 32M0 46L-24 32" fill="none" stroke="${DARK}" stroke-width="1.8"/>`;
+  const patches = [[-18, -40, 9, 7], [12, -52, 7, 6], [22, -22, 9, 8], [-26, -8, 10, 8], [-8, -26, 6, 8], [10, 4, 8, 7], [-14, 14, 8, 9], [26, 18, 7, 9], [-24, 34, 7, 6], [8, 34, 9, 7], [-6, 54, 6, 7], [14, 54, 4, 5], [-32, 14, 5, 7], [4, -66, 3, 4], [32, -4, 5, 6]]
+    .map(([x, y, rx, ry], i) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${(i * 37) % 90} ${x} ${y})" fill="${PALE}"/>`).join("");
+  const leaf = (x, infected) => `<g transform="translate(${x} 112)"><path d="${shape}" fill="${GREEN}"/>${infected ? `<g clip-path="url(#tmv-leaf)">${patches}</g>` : ""}${veins}<path d="${shape}" fill="none" stroke="${DARK}" stroke-width="2.4"/></g>`;
+  return picture("The mosaic pattern of tobacco mosaic virus",
+    diagram("Two tomato leaves of the same size. The healthy leaf is green all over. The leaf with TMV is green with many pale yellow patches between the veins.", `
+      <defs><clipPath id="tmv-leaf"><path d="${shape}"/></clipPath></defs>
+      ${large(78, 22, "Healthy leaf")}${large(242, 22, "Leaf with TMV")}
+      ${leaf(78, false)}${leaf(242, true)}
+      ${large(160, 232, "Discoloured patch")}${lead(184, 214, 222, 150)}
+      `, 320, 242),
+    "The pale patches contain less chlorophyll, so they absorb less light for photosynthesis.");
+}
+
+// The mosquito as a vector: the protist passes from an infected person to someone else.
+export function malariaVector() {
+  const person = (x, infected) => `<g transform="translate(${x} 0)"><circle cx="0" cy="66" r="15" fill="#f3efe9" stroke="#59636f" stroke-width="2.2"/><path d="M-24 150V112Q-24 90 0 90Q24 90 24 112V150Z" fill="#f3efe9" stroke="#59636f" stroke-width="2.2"/>${infected}</g>`;
+  const dot = ([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="${PATH}"/>`;
+  const many = [[-12, 108], [2, 100], [13, 112], [-4, 118], [8, 126], [-14, 128], [0, 138], [14, 140], [-10, 144]].map(dot).join("");
+  const mosquito = `<g transform="translate(160 112)" stroke="#333" fill="none" stroke-width="1.8"><path d="M-6 -4Q-34 -30 -40 -14Q-36 -2 -6 -2ZM6 -4Q-4 -36 14 -34Q24 -24 8 -2Z" fill="#e4eaf0"/>` +
+    `<path d="M-8 4L-24 18L-30 34M-2 6L-6 24L-14 36M6 6L14 22L10 36M10 4L26 16L30 34"/><ellipse cx="-10" cy="2" rx="19" ry="6.5" transform="rotate(-8 -10 2)" fill="#cfc7bb"/><circle cx="13" cy="-1" r="6" fill="#8b8378"/><path d="M18 1L36 10" stroke-width="2"/></g>` +
+    [[142, 117], [150, 113], [158, 114]].map(dot).join("");
+  return picture("How a mosquito passes on malaria",
+    diagram("Three pictures joined by arrows. A person labelled infected person contains many blue dots. An arrow leads to a mosquito with a few blue dots in its body. A second arrow leads to another person with a few blue dots. A label names the dots as the protist.", `
+      ${large(48, 34, "Infected")}${large(160, 34, "Mosquito")}${large(272, 34, "Bitten")}
+      ${person(48, many)}${mosquito}${person(272, [[-10, 116], [6, 110], [2, 130]].map(dot).join(""))}
+      ${flow(78, 116, 62)}${flow(202, 240, 62)}
+      ${large(118, 202, "Protist")}${lead(96, 186, 54, 143)}${lead(130, 184, 149, 118)}
+      `, 320, 222),
+    "The mosquito takes in the protist with the blood of an infected person. Part of the life cycle of the protist takes place inside the mosquito. The mosquito passes the protist on when it bites someone else.");
+}
+
+// Selection of a resistant strain by an antibiotic, in three stages.
+export function resistantStrain() {
+  const spots = [[-19, -25], [12, -31], [28, -8], [-4, -4], [-30, 6], [18, 18], [-10, 26]], turns = [20, -15, 60, 0, 80, 90, -10];
+  const stage = (x, kind) => `<circle cx="${x}" cy="100" r="48" fill="#fbfaf5" stroke="#8b949e" stroke-width="1.8"/>` +
+    spots.map(([a, b], i) => rod(x + a, 100 + b, turns[i], kind === "later" || i === 6, kind === "antibiotic" && i !== 6)).join("");
+  return picture("How a resistant strain takes over",
+    diagram("Three circles in a row. Before: seven bacteria, one of them striped. With the antibiotic: the striped bacterium is still there and the other six are dashed outlines. Later: seven bacteria, all striped. A label names the striped one as a resistant bacterium.", `
+      ${large(54, 34, "Before")}${large(160, 34, "Antibiotic")}${large(266, 34, "Later")}
+      ${stage(54, "before")}${stage(160, "antibiotic")}${stage(266, "later")}
+      ${large(6, 190, "Resistant", "start")}${lead(43, 173, 44, 134)}
+      ${large(176, 190, "Killed")}${lead(177, 173, 178, 133)}
+      `, 320, 202),
+    "One bacterium was already resistant, because of a random mutation. The antibiotic kills the others. The resistant one survives and reproduces, so later all of the bacteria are resistant.");
+}
+
+// What a placebo is: the same outside, no drug inside.
+export function placeboCapsules() {
+  const DRUG = "#7a2f8f", LEFT = "#d8e6f2", RIGHT = "#f4f1ea", EDGE = "#59636f";
+  const whole = (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 -15H-32A15 15 0 0 0 -32 15H0Z" fill="${LEFT}"/><path d="M0 -15H32A15 15 0 0 1 32 15H0Z" fill="${RIGHT}"/><rect x="-47" y="-15" width="94" height="30" rx="15" fill="none" stroke="${EDGE}" stroke-width="2.2"/><path d="M0 -15V15" stroke="${EDGE}" stroke-width="1.6"/></g>`;
+  const grains = (x, y, drug) => [[-28, 0], [-19, -6], [-20, 6], [-10, 1], [-1, -6], [1, 6], [10, 0], [19, -6], [20, 6], [29, 1]].map(([a, b], i) => drug && i % 2 ? `<path d="M${x + a} ${y + b - 4.5}L${x + a + 4.5} ${y + b + 3.5}H${x + a - 4.5}Z" fill="${DRUG}"/>` : `<circle cx="${x + a}" cy="${y + b}" r="2.8" fill="#fff" stroke="#9aa3ad" stroke-width="1.2"/>`).join("");
+  const open = (x, y, drug) => `<rect x="${x - 47}" y="${y - 15}" width="94" height="30" rx="15" fill="#fdfcf8" stroke="${EDGE}" stroke-width="2.2" stroke-dasharray="5 3"/>${grains(x, y, drug)}`;
+  return picture("The drug and the placebo",
+    diagram("Two columns headed drug and placebo. At the top are two capsules that look the same. Below, each capsule is shown cut open. The one in the drug column contains purple triangles labelled drug among white grains. The one in the placebo column contains only white grains, labelled no drug.", `
+      ${large(80, 26, "Drug")}${large(240, 26, "Placebo")}
+      ${whole(80, 58)}${whole(240, 58)}
+      ${large(160, 108, "The outsides look the same")}
+      ${open(80, 146, true)}${open(240, 146, false)}
+      ${large(80, 206, "Contains drug")}${lead(80, 189, 81, 157)}${large(240, 206, "No drug")}
+      `, 320, 218),
+    "The patients cannot tell which capsule they have been given. In a double-blind trial, the doctors do not know either.");
+}
+
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
 export const gcseLearnFigures = {};
