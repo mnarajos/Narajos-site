@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alveolusGases, animalCellLabelled, aqueousRules, ballStores, breedingLargerFlowers, cellCycleThree, contraceptionSites, controlSystem, endocrineGlands, exoEndoCups, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionLattice, irradiationContamination, ivThreeGraphs, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, sameCurrentLoop, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
+import { agarCubes, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, contraceptionSites, controlSystem, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionLattice, irradiationContamination, ivThreeGraphs, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, sameCurrentLoop, sexPunnettSquare, sodiumChlorideTransfer, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -108,6 +108,31 @@ export const gcseLearnPhotos = {
     {after: 3, id: "anopheles-mosquito-feeding", title: "A mosquito feeding on blood",
     note: "An Anopheles mosquito on a person's skin in Australia. Its body is swollen and red with blood. Anopheles mosquitoes are the vectors of malaria in many warm countries."},
     {after: 4, build: malariaVector}
+  ],
+  "c1-particles": [
+    {after: 0, build: atomLithium},
+    {after: 2, id: "lithium-freshly-cut", title: "A piece of lithium",
+      note: "This lithium is held in a gloved hand. The shiny side was freshly cut. The piece is made of a huge number of lithium atoms."}
+  ],
+  "c1-isotopes": [
+    {after: 1, build: chlorineIsotopes},
+    {after: 3, id: "chlorine-sample-and-relative-atomic-mass", title: "The relative atomic mass of chlorine",
+      note: "The glass tube on the left holds chlorine gas. The pink tile gives the relative atomic mass of chlorine as 35.4527, which rounds to 35.5."}
+  ],
+  "c2-ionic2": [
+    {after: 0, id: "sodium-and-chlorine", title: "A metal and a non-metal",
+      note: "A: sodium, a metal. B: chlorine, a non-metal. It is a pale green gas, sealed in a glass tube. Sodium reacts with chlorine to make sodium chloride."},
+    {after: 2, build: sodiumChlorideTransfer}
+  ],
+  "c3-conserve": [
+    {after: 2, id: "lime-kilns-talybont", title: "Old lime kilns in Wales",
+      note: "Limestone was heated in kilns like these. Limestone is mostly calcium carbonate. The calcium oxide that was made is also called lime."},
+    {after: 3, build: balancedMagnesium}
+  ],
+  "c3-mr": [
+    {after: 2, build: formulaMassSum},
+    {after: 2, id: "carbon-dioxide-cylinder-label", title: "A cylinder of carbon dioxide",
+      note: "This cylinder holds carbon dioxide for making fizzy drinks. The label gives the formula and the name."}
   ],
   "c4-neutral": [
     {after: 1, id: "acid-base-and-copper-sulfate", title: "An acid, a base and the salt that they make",
@@ -545,8 +570,12 @@ export const gcseLearnPhotos = {
     note: "Sea lettuce, a green seaweed, lines a gully between wet rocks. It is an alga, so it makes glucose by photosynthesis."},
     {after: 1, id: "ladybird-among-aphids", title: "A predator and its prey",
     note: "A seven-spot ladybird on a stem covered in aphids, photographed in Spain. Ladybirds are predators, and aphids are their prey."}],
-  "b7-biodiv": {after: 0, id: "meadow-beside-new-houses", title: "A meadow beside new houses",
-    note: "Tall grasses and flowering plants grow together in a meadow. Houses stand beside it, and one is still being built."},
+  "b7-biodiv": [
+    {after: 0, id: "meadow-beside-new-houses", title: "A meadow beside new houses",
+      note: "Tall grasses and flowering plants grow together in a meadow. Houses stand beside it, and one is still being built."},
+    {after: 1, id: "landfill-compactor-on-waste", title: "A landfill site",
+      note: "Waste is dumped and buried at a landfill site. This machine pushes the waste and squashes it down."}
+  ],
   "b7-maintain": {after: 0, id: "cattle-field-with-hedgerows", title: "Hedgerows between fields",
     note: "Cattle graze in a field. The fields beyond are separated by hedgerows and lines of trees."},
   "b6-variation": [

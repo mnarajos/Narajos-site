@@ -255,7 +255,7 @@ export const gcseLearnTextC1 = {
   parts: [
    ["Inside an atom", "An atom has a nucleus at its centre. The nucleus contains protons and neutrons. Electrons surround the nucleus. The diagram below shows a lithium atom."],
    ["Charge and mass", "A proton has a relative charge of +1. A neutron has no charge. An electron has a relative charge of −1. A proton and a neutron each have a relative mass of 1. The mass of an electron is very small."],
-   ["Why an atom has no overall charge", "An atom has the same number of electrons as protons. The positive charges and the negative charges cancel out. So an atom has no overall electrical charge. For example, a lithium atom has 3 protons and 3 electrons."],
+   ["Why an atom has no overall charge", "An atom has the same number of electrons as protons. The positive charges and the negative charges cancel out. So an atom has no overall electrical charge. For example, a lithium atom has 3 protons and 3 electrons. The photo below shows a piece of lithium."],
    ["Atomic number and mass number", "The atomic number is the number of protons. All atoms of one element have the same number of protons. Atoms of different elements have different numbers of protons. The mass number is the number of protons added to the number of neutrons. So: number of neutrons = mass number − atomic number. A sodium atom has a mass number of 23 and an atomic number of 11, so it has 12 neutrons."],
    ["How small is an atom?", "An atom has a radius of about 0.1 nm, which is 1 × 10⁻¹⁰ m. The radius of the nucleus is less than 1/10 000 of the radius of the atom. But almost all of the mass of the atom is in the nucleus."]
   ],
@@ -272,7 +272,7 @@ export const gcseLearnTextC1 = {
    ["What isotopes are", "All atoms of an element have the same number of protons. But they can have different numbers of neutrons. Atoms of the same element with different numbers of neutrons are called isotopes. Isotopes have the same atomic number and different mass numbers."],
    ["An example", "Chlorine has two isotopes. An atom of chlorine-35 has 17 protons and 18 neutrons. An atom of chlorine-37 has 17 protons and 20 neutrons. Both have 17 electrons. The diagram below shows the two nuclei."],
    ["Relative atomic mass", "A sample of an element contains a mixture of its isotopes. The relative atomic mass (Aᵣ) is an average value. It takes account of the abundance of each isotope. The abundance is the percentage of the atoms that are that isotope."],
-   ["Calculating relative atomic mass", "Multiply each mass number by its percentage abundance. Add the answers, and divide by 100. In chlorine, 75% of the atoms are chlorine-35 and 25% are chlorine-37. (35 × 75) + (37 × 25) = 2625 + 925 = 3550. Then 3550 ÷ 100 = 35.5."],
+   ["Calculating relative atomic mass", "Multiply each mass number by its percentage abundance. Add the answers, and divide by 100. In chlorine, 75% of the atoms are chlorine-35 and 25% are chlorine-37. (35 × 75) + (37 × 25) = 2625 + 925 = 3550. Then 3550 ÷ 100 = 35.5. The photo below shows a sample of chlorine with its relative atomic mass."],
    ["Checking your answer", "The answer must be between the mass numbers of the isotopes. It is closer to the isotope that is more abundant. For chlorine, 35.5 is closer to 35 than to 37, because there are more chlorine-35 atoms."]
   ],
   watch: "Isotopes are atoms of the same element, so they have the same number of protons. Only the number of neutrons is different. Write ‘neutrons’, not ‘a different mass’.",
@@ -285,7 +285,7 @@ export const gcseLearnTextC1 = {
  "c2-ionic2": {
   idea: "When a metal reacts with a non-metal, electrons are transferred from the metal atoms to the non-metal atoms.",
   parts: [
-   ["Transferring electrons", "A metal atom loses the electrons in its outer shell. A non-metal atom gains electrons in its outer shell. So electrons are transferred from the metal atom to the non-metal atom. Both atoms become ions, which are charged particles."],
+   ["Transferring electrons", "A metal atom loses the electrons in its outer shell. A non-metal atom gains electrons in its outer shell. So electrons are transferred from the metal atom to the non-metal atom. Both atoms become ions, which are charged particles. The photos below show a metal and a non-metal that react in this way."],
    ["Positive and negative ions", "Electrons have a negative charge. A metal atom loses electrons, so it becomes a positive ion. A non-metal atom gains electrons, so it becomes a negative ion. The ions have the electronic structure of a noble gas, with a full outer shell."],
    ["Sodium and chlorine", "A sodium atom is 2,8,1. It loses one electron and becomes a sodium ion, Na⁺, which is 2,8. A chlorine atom is 2,8,7. It gains one electron and becomes a chloride ion, Cl⁻, which is 2,8,8. The diagram below shows the transfer."],
    ["Charges from the group", "The group tells you the charge on the ion. Group 1 metals form 1+ ions, and Group 2 metals form 2+ ions. Group 6 non-metals form 2− ions, and Group 7 non-metals form 1− ions. For example, magnesium is in Group 2, so it forms Mg²⁺ ions."],

@@ -38,6 +38,8 @@ const ks3Photos = {
     "The green colour was removed and iodine was added. The blue-black parts contain starch, a substance that the plant built from glucose."]},
   "acids-and-alkalis": {0: ["universal-indicator-colour-chart", "A colour chart for universal indicator",
     "Match the colour of the solution to the chart to read its pH. Each make of indicator has its own chart, so the colours can be slightly different."]},
+  "work-done": {0: ["man-pushing-loaded-wheelbarrow", "Work done on a heavy load",
+    "This man is pushing a loaded wheelbarrow along a road. His push moves the load forwards."]},
   electricity: {1: ["lifting-magnet-railway-rails", "A magnet at work",
     "A round magnet on the arm of this machine is lifting old steel railway rails. Electromagnets are used for this job."]}
 };

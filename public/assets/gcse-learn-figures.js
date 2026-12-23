@@ -869,11 +869,6 @@ export const gcseLearnFigures = {
   "p5-vtgraph": {after: 0, build: velocityTimeThree},
   "p7-motor": {after: 1, build: flemingDirections},
   "p7-motors": {after: 1, build: coilForces},
-  "c1-particles": {after: 0, build: atomLithium},
-  "c1-isotopes": {after: 1, build: chlorineIsotopes},
-  "c2-ionic2": {after: 2, build: sodiumChlorideTransfer},
-  "c3-conserve": {after: 3, build: balancedMagnesium},
-  "c3-mr": {after: 2, build: formulaMassSum},
   "b2-digestion": [
     {after: 2, build: digestionOrgans},
     {after: 3, build: bileDroplets}
