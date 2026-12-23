@@ -239,6 +239,20 @@ The impala caption follows the observer's own note, which says that the animals 
 
 Facts checked for captions: the comma's spread north ([Butterfly Conservation](https://www.butterfly-conservation.org/news-and-blog/have-you-seen-the-comeback-kid), which gives climate change and a change of caterpillar food plant as likely reasons, so the caption says "one of the reasons"); zinc uptake by alpine penny-cress ([PubMed 24976134](https://pubmed.ncbi.nlm.nih.gov/24976134/)).
 
+### KS3 photographs of the real thing, added 23 December 2026
+
+Placed by `public/assets/ks3-photos.js`, after the diagram for the paragraph that they support.
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `earth-half-in-daylight.webp` (780 x 780) | [PIA00232, NASA](https://images.nasa.gov/details/PIA00232), taken by Galileo on 11 December, after its second Earth flyby (1992) | NASA/JPL | Public domain (NASA) | Cropped, background darkened, WebP | KS3 `space`, paragraph 1 |
+| `air-sacs-in-a-lung-sem.webp` (960 x 710) | [SEM alveoli in the lung, Wellcome Collection](https://wellcomecollection.org/works/qk73a8yn) | David Gregory and Debbie Marshall | CC BY 4.0 | Resized, WebP | KS3 `the-body`, paragraph 1 |
+| `contributed-photos/filtering-a-blue-liquid.webp` (414 x 474) | Panel A of `separating-mixtures-filter-evaporate-crystals.webp` | Mr R Meade | With permission | Cropped to panel A without its letter | KS3 `separating-techniques`, paragraph 2 |
+
+Reused from the GCSE lessons, with KS3 captions: `melting-ice-at-zero` (`states-of-matter`), `red-blood-cells-sem-close-up` (`the-body`), `newly-fertilised-human-egg` (`reproduction`), `chlorine-bromine-iodine-bulbs` and `noble-gases-glowing` (`periodic-table`), `lifting-magnet-railway-rails` (`electricity`).
+
+Considered and not used: `potassium-under-oil`, because it would answer the first periodic table question; `universal-indicator-ph-tubes`, because the pH 7 tube looks yellow in the photo.
+
 ## Dr Narajos' own photographs, batch 1 (18 December 2026)
 
 Source: photographs taken by the site owner, Dr Narajos, on his own phone. Licence: own work (photographs the owner took); covered by the site's [Terms of Use](../public/terms/index.html) (personal study and classroom teaching; commercial reuse needs permission). Credit shown with each figure: "Author's own photograph", linked to `/terms/` with a faint dotted underline that is always visible (his decision, 18 December 2026; a hover-only link was rejected because it fails on touch screens, keyboards and screen readers). Registered in `public/assets/catchup-photos.js` with licence `author`; files in `public/assets/own-photos/`. All files were resized and converted to WebP, which removes location and date metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text.
