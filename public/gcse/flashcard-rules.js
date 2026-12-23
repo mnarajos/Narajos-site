@@ -19,11 +19,13 @@ window.KeystoneGcseFlashRules={
   avoid:[
   ],
   reject:[
+   ["Nucleus", ["nucleolus", "cell membrane", "cytoplasm"]],
   ]
  },
  STRICT:[
  ],
  TWINS:[
+  ["mitosis", "meiosis"],
  ],
  FHINT_AUTO:[
  ],

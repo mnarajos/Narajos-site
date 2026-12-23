@@ -2,7 +2,7 @@
    Entries: [prompt, answer, accepted exact alternatives, tier]. */
 window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  b1:[
- ["What structure controls the activities of most animal cells?","Nucleus",["the nucleus"]],
+ ["What structure controls the activities of most animal cells?","Nucleus",["the nucleus","cell nucleus"]],
  ["What is the function of mitochondria?","Site of aerobic respiration",["aerobic respiration"]],
  ["What is the function of ribosomes?","Protein synthesis",["make proteins","protein production"]],
  ["Define diffusion","The net movement of particles from higher to lower concentration",[]],
