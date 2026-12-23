@@ -1,0 +1,1592 @@
+{
+  "aaq-adverse-effect": {
+    "entry": "SCI-0024"
+  },
+  "aaq-allele": {
+    "entry": "SCI-0035"
+  },
+  "aaq-anabolism": {
+    "entry": "SCI-0045"
+  },
+  "aaq-antibody": {
+    "entry": "SCI-0057"
+  },
+  "aaq-antigen": {
+    "entry": "SCI-0058"
+  },
+  "aaq-basal-metabolic-rate": {
+    "entry": "SCI-0082"
+  },
+  "aaq-catabolism": {
+    "entry": "SCI-0126"
+  },
+  "aaq-cell": {
+    "entry": "SCI-0133"
+  },
+  "aaq-diffusion": {
+    "entry": "SCI-0253"
+  },
+  "aaq-dose-response": {
+    "entry": "SCI-0272"
+  },
+  "aaq-false-negative": {
+    "entry": "SCI-0350"
+  },
+  "aaq-false-positive": {
+    "entry": "SCI-0351"
+  },
+  "aaq-fertilisation": {
+    "entry": "SCI-0356"
+  },
+  "aaq-follicle": {
+    "entry": "SCI-0624"
+  },
+  "aaq-genotype": {
+    "entry": "SCI-0394"
+  },
+  "aaq-homeostasis": {
+    "entry": "SCI-0430"
+  },
+  "aaq-immunosuppression": {
+    "entry": "SCI-0446"
+  },
+  "aaq-neurotransmitter": {
+    "entry": "SCI-0578"
+  },
+  "aaq-ovulation": {
+    "entry": "SCI-0625"
+  },
+  "aaq-pathogen": {
+    "entry": "SCI-0638"
+  },
+  "aaq-pharmacokinetics": {
+    "entry": "SCI-0661"
+  },
+  "aaq-phenotype": {
+    "entry": "SCI-0666"
+  },
+  "aaq-placebo": {
+    "entry": "SCI-0673"
+  },
+  "aaq-placenta": {
+    "entry": "SCI-0674"
+  },
+  "aaq-randomised": {
+    "entry": "SCI-0736"
+  },
+  "aaq-screening": {
+    "entry": "SCI-0816"
+  },
+  "aaq-serial-dilution": {
+    "entry": "SCI-0827"
+  },
+  "aaq-tissue": {
+    "entry": "SCI-0917"
+  },
+  "aaq-zygote": {
+    "entry": "SCI-0989"
+  },
+  "accuracy": {
+    "entry": "SCI-0009"
+  },
+  "action-potential": {
+    "entry": "SCI-0013"
+  },
+  "activation-energy": {
+    "entry": "SCI-1106"
+  },
+  "active-site": {
+    "entry": "SCI-0016"
+  },
+  "active-transport": {
+    "entry": "SCI-0017"
+  },
+  "allele": {
+    "entry": "SCI-0035"
+  },
+  "allele-frequency": {
+    "entry": "SCI-1078"
+  },
+  "allosteric-regulation": {
+    "entry": "SCI-1047"
+  },
+  "amino-acid": {
+    "entry": "SCI-0995"
+  },
+  "anomaly": {
+    "entry": "SCI-0051"
+  },
+  "antibody": {
+    "entry": "SCI-0057"
+  },
+  "anticodon": {
+    "entry": "SCI-1035"
+  },
+  "antigen": {
+    "entry": "SCI-1155"
+  },
+  "atp": {
+    "entry": "SCI-0996"
+  },
+  "autosomal-linkage": {
+    "entry": "SCI-1131"
+  },
+  "biodiversity": {
+    "entry": "SCI-0092"
+  },
+  "biomass": {
+    "entry": "SCI-0095"
+  },
+  "bohr-effect": {
+    "entry": "SCI-1026"
+  },
+  "calibration": {
+    "entry": "SCI-0108"
+  },
+  "calvin-cycle": {
+    "entry": "SCI-1056"
+  },
+  "cardiac-output": {
+    "entry": "SCI-0123"
+  },
+  "carrier-protein": {
+    "entry": "SCI-1015"
+  },
+  "carrying-capacity": {
+    "entry": "SCI-1079"
+  },
+  "cell-cycle": {
+    "entry": "SCI-0134"
+  },
+  "cellulose": {
+    "entry": "SCI-1099"
+  },
+  "chemiosmosis": {
+    "entry": "SCI-1048"
+  },
+  "chloroplast": {
+    "entry": "SCI-0157"
+  },
+  "chromosome": {
+    "entry": "SCI-0160"
+  },
+  "codon": {
+    "entry": "SCI-1036"
+  },
+  "cohesion-tension-theory": {
+    "entry": "SCI-1027"
+  },
+  "compare": {
+    "entry": "SCI-0179"
+  },
+  "complementary-base-pairing": {
+    "entry": "SCI-1115"
+  },
+  "concentration-gradient": {
+    "entry": "SCI-0188"
+  },
+  "condensation-reaction": {
+    "entry": "SCI-0998"
+  },
+  "confidence-interval": {
+    "entry": "SCI-0196"
+  },
+  "control-variable": {
+    "entry": "SCI-0214"
+  },
+  "correlation": {
+    "entry": "SCI-0219"
+  },
+  "correlation-coefficient": {
+    "entry": "SCI-0220"
+  },
+  "degenerate-genetic-code": {
+    "entry": "SCI-1128"
+  },
+  "denitrification": {
+    "entry": "SCI-1057"
+  },
+  "dependent-variable": {
+    "entry": "SCI-0241"
+  },
+  "depolarisation": {
+    "entry": "SCI-0242"
+  },
+  "describe": {
+    "entry": "SCI-0247"
+  },
+  "diffusion": {
+    "entry": "SCI-0253"
+  },
+  "dipeptide": {
+    "entry": "SCI-1104"
+  },
+  "directional-selection": {
+    "entry": "SCI-1080"
+  },
+  "disaccharide": {
+    "entry": "SCI-0999"
+  },
+  "disruptive-selection": {
+    "entry": "SCI-1081"
+  },
+  "disulfide-bridge": {
+    "entry": "SCI-1105"
+  },
+  "dna": {
+    "entry": "SCI-0269"
+  },
+  "dna-ligase": {
+    "entry": "SCI-1068"
+  },
+  "dna-polymerase": {
+    "entry": "SCI-1116"
+  },
+  "dna-probe": {
+    "entry": "SCI-1130"
+  },
+  "ecosystem": {
+    "entry": "SCI-0278"
+  },
+  "enzyme": {
+    "entry": "SCI-0323"
+  },
+  "enzyme-substrate-complex": {
+    "entry": "SCI-1107"
+  },
+  "epigenetics": {
+    "entry": "SCI-1069"
+  },
+  "ester-bond": {
+    "entry": "SCI-1101"
+  },
+  "estimate": {
+    "entry": "SCI-0331"
+  },
+  "evaluate": {
+    "entry": "SCI-0336"
+  },
+  "evolution": {
+    "entry": "SCI-1165"
+  },
+  "exon": {
+    "entry": "SCI-1037"
+  },
+  "explain": {
+    "entry": "SCI-0344"
+  },
+  "facilitated-diffusion": {
+    "entry": "SCI-0992"
+  },
+  "fluid-mosaic-model": {
+    "entry": "SCI-1020"
+  },
+  "gcse-abiotic-factor": {
+    "entry": "SCI-0001"
+  },
+  "gcse-acceleration": {
+    "entry": "SCI-0008"
+  },
+  "gcse-accuracy": {
+    "entry": "SCI-0009"
+  },
+  "gcse-acid": {
+    "entry": "SCI-0010"
+  },
+  "gcse-acid-rain": {
+    "entry": "SCI-0012"
+  },
+  "gcse-activation-energy": {
+    "entry": "SCI-0015"
+  },
+  "gcse-active-site": {
+    "entry": "SCI-0016"
+  },
+  "gcse-active-transport": {
+    "entry": "SCI-0017"
+  },
+  "gcse-aerobic-respiration": {
+    "entry": "SCI-0026"
+  },
+  "gcse-alkali": {
+    "entry": "SCI-0031"
+  },
+  "gcse-alkane": {
+    "entry": "SCI-0033"
+  },
+  "gcse-alkene": {
+    "entry": "SCI-0034"
+  },
+  "gcse-allele": {
+    "entry": "SCI-0035"
+  },
+  "gcse-alloy": {
+    "entry": "SCI-0037"
+  },
+  "gcse-alpha-particle": {
+    "entry": "SCI-0038"
+  },
+  "gcse-alternating-current": {
+    "entry": "SCI-0039"
+  },
+  "gcse-amplitude": {
+    "entry": "SCI-0043"
+  },
+  "gcse-anaerobic-respiration": {
+    "entry": "SCI-0047"
+  },
+  "gcse-anomaly": {
+    "entry": "SCI-0051"
+  },
+  "gcse-antibiotic": {
+    "entry": "SCI-0055"
+  },
+  "gcse-antibody": {
+    "entry": "SCI-0057"
+  },
+  "gcse-antigen": {
+    "entry": "SCI-0058"
+  },
+  "gcse-artery": {
+    "entry": "SCI-0064"
+  },
+  "gcse-atmosphere": {
+    "entry": "SCI-0067"
+  },
+  "gcse-atom": {
+    "entry": "SCI-0068"
+  },
+  "gcse-atomic-number": {
+    "entry": "SCI-0070"
+  },
+  "gcse-avogadro-constant": {
+    "entry": "SCI-0076"
+  },
+  "gcse-bacterium": {
+    "entry": "SCI-0078"
+  },
+  "gcse-balanced-equation": {
+    "entry": "SCI-0080"
+  },
+  "gcse-base": {
+    "entry": "SCI-0083"
+  },
+  "gcse-benign-tumour": {
+    "entry": "SCI-0085"
+  },
+  "gcse-bile": {
+    "entry": "SCI-0089"
+  },
+  "gcse-biodiversity": {
+    "entry": "SCI-0092"
+  },
+  "gcse-biomass": {
+    "entry": "SCI-0095"
+  },
+  "gcse-biotic-factor": {
+    "entry": "SCI-0097"
+  },
+  "gcse-boiling-point": {
+    "entry": "SCI-0101"
+  },
+  "gcse-braking-distance": {
+    "entry": "SCI-0104"
+  },
+  "gcse-cancer": {
+    "entry": "SCI-0110"
+  },
+  "gcse-capillary": {
+    "entry": "SCI-0114"
+  },
+  "gcse-carbon-cycle": {
+    "entry": "SCI-0118"
+  },
+  "gcse-carbon-footprint": {
+    "entry": "SCI-0119"
+  },
+  "gcse-catalyst": {
+    "entry": "SCI-0127"
+  },
+  "gcse-cell-biology": {
+    "entry": "SCI-0133"
+  },
+  "gcse-cell-cycle": {
+    "entry": "SCI-0134"
+  },
+  "gcse-cell-differentiation": {
+    "entry": "SCI-1163"
+  },
+  "gcse-cell-division": {
+    "entry": "SCI-0136"
+  },
+  "gcse-chromatography": {
+    "entry": "SCI-0158"
+  },
+  "gcse-chromosome": {
+    "entry": "SCI-0160"
+  },
+  "gcse-classification": {
+    "entry": "SCI-0164"
+  },
+  "gcse-climate-change": {
+    "entry": "SCI-0165"
+  },
+  "gcse-clone": {
+    "entry": "SCI-0167"
+  },
+  "gcse-closed-system": {
+    "entry": "SCI-0168"
+  },
+  "gcse-collision-theory": {
+    "entry": "SCI-0171"
+  },
+  "gcse-combustion": {
+    "entry": "SCI-0174"
+  },
+  "gcse-communicable-disease": {
+    "entry": "SCI-0176"
+  },
+  "gcse-competition": {
+    "entry": "SCI-0181"
+  },
+  "gcse-compound": {
+    "entry": "SCI-0185"
+  },
+  "gcse-concentration-chemistry": {
+    "entry": "SCI-0187"
+  },
+  "gcse-concentration-gradient": {
+    "entry": "SCI-0188"
+  },
+  "gcse-conservation": {
+    "entry": "SCI-0201"
+  },
+  "gcse-conservation-energy": {
+    "entry": "SCI-0202"
+  },
+  "gcse-conservation-of-mass": {
+    "entry": "SCI-0203"
+  },
+  "gcse-contact-force": {
+    "entry": "SCI-0205"
+  },
+  "gcse-control-variable": {
+    "entry": "SCI-0214"
+  },
+  "gcse-coronary-heart-disease": {
+    "entry": "SCI-0218"
+  },
+  "gcse-covalent-bond": {
+    "entry": "SCI-0223"
+  },
+  "gcse-cracking": {
+    "entry": "SCI-0224"
+  },
+  "gcse-crude-oil": {
+    "entry": "SCI-0225"
+  },
+  "gcse-decay": {
+    "entry": "SCI-0233"
+  },
+  "gcse-decomposer": {
+    "entry": "SCI-1161"
+  },
+  "gcse-deforestation": {
+    "entry": "SCI-0237"
+  },
+  "gcse-delocalised-electron": {
+    "entry": "SCI-0238"
+  },
+  "gcse-denatured": {
+    "entry": "SCI-0239"
+  },
+  "gcse-density": {
+    "entry": "SCI-0240"
+  },
+  "gcse-dependent-variable": {
+    "entry": "SCI-0241"
+  },
+  "gcse-desalination": {
+    "entry": "SCI-0246"
+  },
+  "gcse-diabetes": {
+    "entry": "SCI-0248"
+  },
+  "gcse-diamond": {
+    "entry": "SCI-0251"
+  },
+  "gcse-diffusion": {
+    "entry": "SCI-0253"
+  },
+  "gcse-digestive-system": {
+    "entry": "SCI-0255"
+  },
+  "gcse-displacement-reaction": {
+    "entry": "SCI-0263"
+  },
+  "gcse-distance": {
+    "entry": "SCI-0266"
+  },
+  "gcse-distribution": {
+    "entry": "SCI-0268"
+  },
+  "gcse-dominant": {
+    "entry": "SCI-0271"
+  },
+  "gcse-dynamic-equilibrium": {
+    "entry": "SCI-0275"
+  },
+  "gcse-efficiency": {
+    "entry": "SCI-0282"
+  },
+  "gcse-elastic-potential-energy": {
+    "entry": "SCI-0285"
+  },
+  "gcse-electric-current": {
+    "entry": "SCI-0228"
+  },
+  "gcse-electrode": {
+    "entry": "SCI-0293"
+  },
+  "gcse-electrolysis": {
+    "entry": "SCI-0295"
+  },
+  "gcse-electrolyte": {
+    "entry": "SCI-0296"
+  },
+  "gcse-electromagnet": {
+    "entry": "SCI-0297"
+  },
+  "gcse-electron-microscope": {
+    "entry": "SCI-0302"
+  },
+  "gcse-electronic-structure": {
+    "entry": "SCI-0304"
+  },
+  "gcse-element": {
+    "entry": "SCI-0308"
+  },
+  "gcse-endothermic": {
+    "entry": "SCI-0315"
+  },
+  "gcse-energy-store": {
+    "entry": "SCI-0318"
+  },
+  "gcse-enzyme": {
+    "entry": "SCI-0323"
+  },
+  "gcse-eukaryotic-cell": {
+    "entry": "SCI-0334"
+  },
+  "gcse-evolution": {
+    "entry": "SCI-0340"
+  },
+  "gcse-exothermic": {
+    "entry": "SCI-0343"
+  },
+  "gcse-extinction": {
+    "entry": "SCI-0345"
+  },
+  "gcse-field": {
+    "entry": "SCI-0357"
+  },
+  "gcse-finite-resource": {
+    "entry": "SCI-0359"
+  },
+  "gcse-fleming-s-left-hand-rule": {
+    "entry": "SCI-0362"
+  },
+  "gcse-force": {
+    "entry": "SCI-0366"
+  },
+  "gcse-formulation": {
+    "entry": "SCI-0367"
+  },
+  "gcse-fossil": {
+    "entry": "SCI-0368"
+  },
+  "gcse-fraction": {
+    "entry": "SCI-0369"
+  },
+  "gcse-fractional-distillation": {
+    "entry": "SCI-0370"
+  },
+  "gcse-frequency": {
+    "entry": "SCI-0376"
+  },
+  "gcse-fullerene": {
+    "entry": "SCI-0380"
+  },
+  "gcse-gamma-ray": {
+    "entry": "SCI-0385"
+  },
+  "gcse-gene": {
+    "entry": "SCI-0388"
+  },
+  "gcse-genetic-engineering": {
+    "entry": "SCI-1157"
+  },
+  "gcse-genome": {
+    "entry": "SCI-0393"
+  },
+  "gcse-genotype": {
+    "entry": "SCI-0394"
+  },
+  "gcse-giant-covalent-structure": {
+    "entry": "SCI-0395"
+  },
+  "gcse-glycogen": {
+    "entry": "SCI-1162"
+  },
+  "gcse-graphene": {
+    "entry": "SCI-0404"
+  },
+  "gcse-graphite": {
+    "entry": "SCI-0405"
+  },
+  "gcse-gravitational-field-strength": {
+    "entry": "SCI-0406"
+  },
+  "gcse-gravitational-potential-energy": {
+    "entry": "SCI-0408"
+  },
+  "gcse-greenhouse-effect": {
+    "entry": "SCI-0410"
+  },
+  "gcse-greenhouse-gas": {
+    "entry": "SCI-0411"
+  },
+  "gcse-group-0": {
+    "entry": "SCI-0413"
+  },
+  "gcse-group-1": {
+    "entry": "SCI-0414"
+  },
+  "gcse-group-7": {
+    "entry": "SCI-0416"
+  },
+  "gcse-half-life": {
+    "entry": "SCI-0420"
+  },
+  "gcse-homeostasis": {
+    "entry": "SCI-0430"
+  },
+  "gcse-hormone": {
+    "entry": "SCI-0435"
+  },
+  "gcse-hydrocarbon": {
+    "entry": "SCI-0438"
+  },
+  "gcse-incomplete-combustion": {
+    "entry": "SCI-0451"
+  },
+  "gcse-independent-variable": {
+    "entry": "SCI-0453"
+  },
+  "gcse-infrared-radiation": {
+    "entry": "SCI-0459"
+  },
+  "gcse-insulin": {
+    "entry": "SCI-0466"
+  },
+  "gcse-interdependence": {
+    "entry": "SCI-0467"
+  },
+  "gcse-intermolecular-forces": {
+    "entry": "SCI-0468"
+  },
+  "gcse-internal-energy": {
+    "entry": "SCI-0469"
+  },
+  "gcse-ion": {
+    "entry": "SCI-0474"
+  },
+  "gcse-ionic-bond": {
+    "entry": "SCI-0475"
+  },
+  "gcse-ionic-compound": {
+    "entry": "SCI-0476"
+  },
+  "gcse-ionic-lattice": {
+    "entry": "SCI-0477"
+  },
+  "gcse-ionising-radiation": {
+    "entry": "SCI-0479"
+  },
+  "gcse-isotope": {
+    "entry": "SCI-0481"
+  },
+  "gcse-kinetic-energy": {
+    "entry": "SCI-0487"
+  },
+  "gcse-le-chatelier-s-principle": {
+    "entry": "SCI-0493"
+  },
+  "gcse-life-cycle-assessment": {
+    "entry": "SCI-0496"
+  },
+  "gcse-light-intensity": {
+    "entry": "SCI-0500"
+  },
+  "gcse-light-microscope": {
+    "entry": "SCI-0501"
+  },
+  "gcse-limit-of-proportionality": {
+    "entry": "SCI-0502"
+  },
+  "gcse-limiting-factor": {
+    "entry": "SCI-0503"
+  },
+  "gcse-limiting-reactant": {
+    "entry": "SCI-0504"
+  },
+  "gcse-longitudinal-wave": {
+    "entry": "SCI-0512"
+  },
+  "gcse-magnetic-field": {
+    "entry": "SCI-0514"
+  },
+  "gcse-magnetic-field-line": {
+    "entry": "SCI-0515"
+  },
+  "gcse-magnetic-flux": {
+    "entry": "SCI-0516"
+  },
+  "gcse-malignant-tumour": {
+    "entry": "SCI-0521"
+  },
+  "gcse-mass": {
+    "entry": "SCI-0525"
+  },
+  "gcse-mean": {
+    "entry": "SCI-0530"
+  },
+  "gcse-meiosis": {
+    "entry": "SCI-0534"
+  },
+  "gcse-metabolism": {
+    "entry": "SCI-0540"
+  },
+  "gcse-metallic-bonding": {
+    "entry": "SCI-0542"
+  },
+  "gcse-microscope-resolution": {
+    "entry": "SCI-1159"
+  },
+  "gcse-mitosis": {
+    "entry": "SCI-0549"
+  },
+  "gcse-mixture": {
+    "entry": "SCI-0550"
+  },
+  "gcse-mobile-phase": {
+    "entry": "SCI-0551"
+  },
+  "gcse-mole": {
+    "entry": "SCI-0555"
+  },
+  "gcse-momentum": {
+    "entry": "SCI-0559"
+  },
+  "gcse-motor-effect": {
+    "entry": "SCI-0562"
+  },
+  "gcse-mutation": {
+    "entry": "SCI-0568"
+  },
+  "gcse-natural-selection": {
+    "entry": "SCI-0570"
+  },
+  "gcse-negative-feedback": {
+    "entry": "SCI-1164"
+  },
+  "gcse-neutralisation": {
+    "entry": "SCI-0581"
+  },
+  "gcse-newton-s-first-law": {
+    "entry": "SCI-0584"
+  },
+  "gcse-newton-s-second-law": {
+    "entry": "SCI-0585"
+  },
+  "gcse-newton-s-third-law": {
+    "entry": "SCI-0586"
+  },
+  "gcse-non-communicable-disease": {
+    "entry": "SCI-0591"
+  },
+  "gcse-non-contact-force": {
+    "entry": "SCI-0592"
+  },
+  "gcse-non-renewable": {
+    "entry": "SCI-0594"
+  },
+  "gcse-nucleus-atom": {
+    "entry": "SCI-0601"
+  },
+  "gcse-nucleus-cell": {
+    "entry": "SCI-0602"
+  },
+  "gcse-osmosis": {
+    "entry": "SCI-0622"
+  },
+  "gcse-oxidation": {
+    "entry": "SCI-0626"
+  },
+  "gcse-oxidation-foundation": {
+    "entry": "SCI-0626"
+  },
+  "gcse-parallel-circuit": {
+    "entry": "SCI-0633"
+  },
+  "gcse-partially-permeable": {
+    "entry": "SCI-0634"
+  },
+  "gcse-particulate": {
+    "entry": "SCI-0637"
+  },
+  "gcse-pathogen": {
+    "entry": "SCI-0638"
+  },
+  "gcse-period": {
+    "entry": "SCI-0653"
+  },
+  "gcse-period-wave": {
+    "entry": "SCI-0652"
+  },
+  "gcse-periodic-table": {
+    "entry": "SCI-0654"
+  },
+  "gcse-permanent-magnet": {
+    "entry": "SCI-0657"
+  },
+  "gcse-phagocytosis": {
+    "entry": "SCI-0659"
+  },
+  "gcse-phenotype": {
+    "entry": "SCI-0666"
+  },
+  "gcse-photosynthesis": {
+    "entry": "SCI-0670"
+  },
+  "gcse-plasma": {
+    "entry": "SCI-0676"
+  },
+  "gcse-plasmid": {
+    "entry": "SCI-0678"
+  },
+  "gcse-platelet": {
+    "entry": "SCI-0680"
+  },
+  "gcse-polymer": {
+    "entry": "SCI-0686"
+  },
+  "gcse-potable-water": {
+    "entry": "SCI-0693"
+  },
+  "gcse-potential-difference": {
+    "entry": "SCI-0694"
+  },
+  "gcse-power": {
+    "entry": "SCI-0695"
+  },
+  "gcse-precipitate": {
+    "entry": "SCI-0696"
+  },
+  "gcse-precision": {
+    "entry": "SCI-0698"
+  },
+  "gcse-prokaryotic-cell": {
+    "entry": "SCI-0716"
+  },
+  "gcse-pure-substance": {
+    "entry": "SCI-0726"
+  },
+  "gcse-quadrat": {
+    "entry": "SCI-0727"
+  },
+  "gcse-random-sampling": {
+    "entry": "SCI-0738"
+  },
+  "gcse-range": {
+    "entry": "SCI-0740"
+  },
+  "gcse-rate-reaction": {
+    "entry": "SCI-0745"
+  },
+  "gcse-reaction-profile": {
+    "entry": "SCI-0750"
+  },
+  "gcse-reaction-time": {
+    "entry": "SCI-1149"
+  },
+  "gcse-reactivity-series": {
+    "entry": "SCI-0753"
+  },
+  "gcse-receptor": {
+    "entry": "SCI-0754"
+  },
+  "gcse-recessive": {
+    "entry": "SCI-0756"
+  },
+  "gcse-recycling": {
+    "entry": "SCI-0757"
+  },
+  "gcse-red-blood-cell": {
+    "entry": "SCI-0758"
+  },
+  "gcse-reduction-foundation": {
+    "entry": "SCI-0763"
+  },
+  "gcse-reflex": {
+    "entry": "SCI-0767"
+  },
+  "gcse-refraction": {
+    "entry": "SCI-0769"
+  },
+  "gcse-refraction-foundation": {
+    "entry": "SCI-0769"
+  },
+  "gcse-relative-formula-mass": {
+    "entry": "SCI-0772"
+  },
+  "gcse-relative-mass": {
+    "entry": "SCI-0771"
+  },
+  "gcse-renewable-resource": {
+    "entry": "SCI-0778"
+  },
+  "gcse-repeatable": {
+    "entry": "SCI-0781"
+  },
+  "gcse-resistance": {
+    "entry": "SCI-0790"
+  },
+  "gcse-resolution-measurement": {
+    "entry": "SCI-0791"
+  },
+  "gcse-resolving-power": {
+    "entry": "SCI-1159"
+  },
+  "gcse-resultant-force": {
+    "entry": "SCI-0797"
+  },
+  "gcse-reversible-reaction": {
+    "entry": "SCI-0800"
+  },
+  "gcse-rf-value": {
+    "entry": "SCI-0801"
+  },
+  "gcse-salt": {
+    "entry": "SCI-0807"
+  },
+  "gcse-saturated": {
+    "entry": "SCI-0811"
+  },
+  "gcse-scalar": {
+    "entry": "SCI-0813"
+  },
+  "gcse-selective-breeding": {
+    "entry": "SCI-0822"
+  },
+  "gcse-series-circuit": {
+    "entry": "SCI-0828"
+  },
+  "gcse-solenoid": {
+    "entry": "SCI-0837"
+  },
+  "gcse-solution": {
+    "entry": "SCI-0841"
+  },
+  "gcse-solvent-front": {
+    "entry": "SCI-0843"
+  },
+  "gcse-species": {
+    "entry": "SCI-1160"
+  },
+  "gcse-specific-heat-capacity": {
+    "entry": "SCI-0848"
+  },
+  "gcse-specific-latent-heat": {
+    "entry": "SCI-0849"
+  },
+  "gcse-speed": {
+    "entry": "SCI-0852"
+  },
+  "gcse-statin": {
+    "entry": "SCI-0864"
+  },
+  "gcse-stationary-phase": {
+    "entry": "SCI-0865"
+  },
+  "gcse-stem-cell": {
+    "entry": "SCI-0869"
+  },
+  "gcse-stent": {
+    "entry": "SCI-1158"
+  },
+  "gcse-stimulus": {
+    "entry": "SCI-0874"
+  },
+  "gcse-stopping-distance": {
+    "entry": "SCI-0876"
+  },
+  "gcse-strong-acid": {
+    "entry": "SCI-0881"
+  },
+  "gcse-successful-collision": {
+    "entry": "SCI-0887"
+  },
+  "gcse-surface-area": {
+    "entry": "SCI-0890"
+  },
+  "gcse-surface-area-to-volume-ratio": {
+    "entry": "SCI-0891"
+  },
+  "gcse-sustainable-development": {
+    "entry": "SCI-0892"
+  },
+  "gcse-temperature": {
+    "entry": "SCI-0901"
+  },
+  "gcse-terminal-velocity": {
+    "entry": "SCI-0903"
+  },
+  "gcse-thinking-distance": {
+    "entry": "SCI-0913"
+  },
+  "gcse-toxin": {
+    "entry": "SCI-0919"
+  },
+  "gcse-transect": {
+    "entry": "SCI-0920"
+  },
+  "gcse-transverse-wave": {
+    "entry": "SCI-0930"
+  },
+  "gcse-ultraviolet": {
+    "entry": "SCI-0938"
+  },
+  "gcse-uncertainty": {
+    "entry": "SCI-0940"
+  },
+  "gcse-unsaturated": {
+    "entry": "SCI-0945"
+  },
+  "gcse-vaccination": {
+    "entry": "SCI-0947"
+  },
+  "gcse-vector": {
+    "entry": "SCI-0956"
+  },
+  "gcse-vector-gene": {
+    "entry": "SCI-1156"
+  },
+  "gcse-vector-physics": {
+    "entry": "SCI-0957"
+  },
+  "gcse-vein": {
+    "entry": "SCI-0959"
+  },
+  "gcse-velocity": {
+    "entry": "SCI-0960"
+  },
+  "gcse-virus": {
+    "entry": "SCI-0964"
+  },
+  "gcse-water-cycle": {
+    "entry": "SCI-0969"
+  },
+  "gcse-wave-speed": {
+    "entry": "SCI-0972"
+  },
+  "gcse-wavelength": {
+    "entry": "SCI-0973"
+  },
+  "gcse-weak-acid": {
+    "entry": "SCI-0974"
+  },
+  "gcse-weight": {
+    "entry": "SCI-0976"
+  },
+  "gcse-white-blood-cell": {
+    "entry": "SCI-0977"
+  },
+  "gcse-work": {
+    "entry": "SCI-0979"
+  },
+  "gcse-work-done": {
+    "entry": "SCI-0980"
+  },
+  "gcse-yield": {
+    "entry": "SCI-0985"
+  },
+  "gel-electrophoresis": {
+    "entry": "SCI-1070"
+  },
+  "gene": {
+    "entry": "SCI-1153"
+  },
+  "gene-mutation": {
+    "entry": "SCI-1038"
+  },
+  "gene-pool": {
+    "entry": "SCI-1144"
+  },
+  "genetic-diversity": {
+    "entry": "SCI-1148"
+  },
+  "genetic-drift": {
+    "entry": "SCI-1082"
+  },
+  "genetic-fingerprinting": {
+    "entry": "SCI-1071"
+  },
+  "genotype": {
+    "entry": "SCI-0394"
+  },
+  "glucagon": {
+    "entry": "SCI-1154"
+  },
+  "glycogen": {
+    "entry": "SCI-0400"
+  },
+  "glycosidic-bond": {
+    "entry": "SCI-1001"
+  },
+  "haemoglobin": {
+    "entry": "SCI-1028"
+  },
+  "hardy-weinberg": {
+    "entry": "SCI-1083"
+  },
+  "homeostasis": {
+    "entry": "SCI-0430"
+  },
+  "homologous-chromosomes": {
+    "entry": "SCI-1141"
+  },
+  "hydrolysis": {
+    "entry": "SCI-1002"
+  },
+  "independent-variable": {
+    "entry": "SCI-0453"
+  },
+  "index-of-diversity": {
+    "entry": "SCI-1039"
+  },
+  "intron": {
+    "entry": "SCI-1040"
+  },
+  "krebs-cycle": {
+    "entry": "SCI-1059"
+  },
+  "ks3-adaptation": {
+    "entry": "SCI-0021"
+  },
+  "ks3-aerobic-respiration": {
+    "entry": "SCI-0026"
+  },
+  "ks3-atom": {
+    "entry": "SCI-0068"
+  },
+  "ks3-balanced-forces": {
+    "entry": "SCI-0081"
+  },
+  "ks3-carbohydrate": {
+    "entry": "SCI-0115"
+  },
+  "ks3-cell": {
+    "entry": "SCI-0133"
+  },
+  "ks3-cell-membrane": {
+    "entry": "SCI-0137"
+  },
+  "ks3-cell-wall": {
+    "entry": "SCI-0138"
+  },
+  "ks3-chemical-reaction": {
+    "entry": "SCI-0151"
+  },
+  "ks3-chlorophyll": {
+    "entry": "SCI-0156"
+  },
+  "ks3-compound": {
+    "entry": "SCI-0185"
+  },
+  "ks3-control-variable": {
+    "entry": "SCI-0214"
+  },
+  "ks3-cytoplasm": {
+    "entry": "SCI-0229"
+  },
+  "ks3-dependent-variable": {
+    "entry": "SCI-0241"
+  },
+  "ks3-diffusion": {
+    "entry": "SCI-0253"
+  },
+  "ks3-displacement": {
+    "entry": "SCI-0261"
+  },
+  "ks3-dna": {
+    "entry": "SCI-0269"
+  },
+  "ks3-electric-current": {
+    "entry": "SCI-0287"
+  },
+  "ks3-electromagnet": {
+    "entry": "SCI-0297"
+  },
+  "ks3-element": {
+    "entry": "SCI-0308"
+  },
+  "ks3-energy-transfer": {
+    "entry": "SCI-0319"
+  },
+  "ks3-enzyme": {
+    "entry": "SCI-0323"
+  },
+  "ks3-fertilisation": {
+    "entry": "SCI-0356"
+  },
+  "ks3-filtration": {
+    "entry": "SCI-0358"
+  },
+  "ks3-group": {
+    "entry": "SCI-0412"
+  },
+  "ks3-independent-variable": {
+    "entry": "SCI-0453"
+  },
+  "ks3-inherited": {
+    "entry": "SCI-0462"
+  },
+  "ks3-kinetic-energy": {
+    "entry": "SCI-0487"
+  },
+  "ks3-lipid": {
+    "entry": "SCI-0508"
+  },
+  "ks3-mixture": {
+    "entry": "SCI-0550"
+  },
+  "ks3-neutralisation": {
+    "entry": "SCI-0581"
+  },
+  "ks3-nucleus": {
+    "entry": "SCI-0602"
+  },
+  "ks3-nutrient": {
+    "entry": "SCI-0604"
+  },
+  "ks3-orbit": {
+    "entry": "SCI-0613"
+  },
+  "ks3-particle": {
+    "entry": "SCI-0635"
+  },
+  "ks3-ph": {
+    "entry": "SCI-0658"
+  },
+  "ks3-photosynthesis": {
+    "entry": "SCI-0670"
+  },
+  "ks3-pollination": {
+    "entry": "SCI-0685"
+  },
+  "ks3-population": {
+    "entry": "SCI-0688"
+  },
+  "ks3-pressure": {
+    "entry": "SCI-0702"
+  },
+  "ks3-protein": {
+    "entry": "SCI-0720"
+  },
+  "ks3-reactivity": {
+    "entry": "SCI-0752"
+  },
+  "ks3-resultant-force": {
+    "entry": "SCI-0797"
+  },
+  "ks3-solution": {
+    "entry": "SCI-0841"
+  },
+  "ks3-substrate": {
+    "entry": "SCI-0886"
+  },
+  "ks3-vacuole": {
+    "entry": "SCI-0948"
+  },
+  "ks3-variation": {
+    "entry": "SCI-0955"
+  },
+  "ks3-vibration": {
+    "entry": "SCI-0962"
+  },
+  "ks3-volume": {
+    "entry": "SCI-0967"
+  },
+  "ks3-work-done": {
+    "entry": "SCI-0980"
+  },
+  "lactose": {
+    "entry": "SCI-1096"
+  },
+  "latent-heat-of-vaporisation": {
+    "entry": "SCI-1121"
+  },
+  "light-dependent-reaction": {
+    "entry": "SCI-1060"
+  },
+  "locus": {
+    "entry": "SCI-1125"
+  },
+  "maltose": {
+    "entry": "SCI-1097"
+  },
+  "mark-recapture": {
+    "entry": "SCI-1084"
+  },
+  "meiosis": {
+    "entry": "SCI-1166"
+  },
+  "metabolite": {
+    "entry": "SCI-1119"
+  },
+  "mitosis": {
+    "entry": "SCI-0549"
+  },
+  "monoclonal-antibody": {
+    "entry": "SCI-1022"
+  },
+  "monomer": {
+    "entry": "SCI-0561"
+  },
+  "monosaccharide": {
+    "entry": "SCI-1003"
+  },
+  "negative-feedback": {
+    "entry": "SCI-0574"
+  },
+  "neuromuscular-junction": {
+    "entry": "SCI-1051"
+  },
+  "nitrification": {
+    "entry": "SCI-1062"
+  },
+  "nitrogen-fixation": {
+    "entry": "SCI-1063"
+  },
+  "non-coding-dna": {
+    "entry": "SCI-1145"
+  },
+  "non-overlapping-genetic-code": {
+    "entry": "SCI-1127"
+  },
+  "nucleotide": {
+    "entry": "SCI-1091"
+  },
+  "null-hypothesis": {
+    "entry": "SCI-0603"
+  },
+  "osmosis": {
+    "entry": "SCI-0622"
+  },
+  "oxidative-phosphorylation": {
+    "entry": "SCI-1050"
+  },
+  "oxygen-dissociation-curve": {
+    "entry": "SCI-1030"
+  },
+  "partial-pressure": {
+    "entry": "SCI-1031"
+  },
+  "pcr": {
+    "entry": "SCI-1072"
+  },
+  "peptide-bond": {
+    "entry": "SCI-1005"
+  },
+  "phenotype": {
+    "entry": "SCI-0666"
+  },
+  "phosphodiester-bond": {
+    "entry": "SCI-1112"
+  },
+  "phospholipid": {
+    "entry": "SCI-1006"
+  },
+  "phospholipid-bilayer": {
+    "entry": "SCI-1023"
+  },
+  "phosphorylation": {
+    "entry": "SCI-1118"
+  },
+  "photolysis": {
+    "entry": "SCI-1064"
+  },
+  "phylogeny": {
+    "entry": "SCI-1041"
+  },
+  "plasmid": {
+    "entry": "SCI-0678"
+  },
+  "plasmolysis": {
+    "entry": "SCI-1024"
+  },
+  "polymer": {
+    "entry": "SCI-0686"
+  },
+  "polypeptide": {
+    "entry": "SCI-1092"
+  },
+  "polysaccharide": {
+    "entry": "SCI-1007"
+  },
+  "population": {
+    "entry": "SCI-0688"
+  },
+  "positive-feedback": {
+    "entry": "SCI-1052"
+  },
+  "precision": {
+    "entry": "SCI-0698"
+  },
+  "primary-structure": {
+    "entry": "SCI-1008"
+  },
+  "proportion": {
+    "entry": "SCI-0717"
+  },
+  "proteome": {
+    "entry": "SCI-1129"
+  },
+  "quadrat": {
+    "entry": "SCI-0727"
+  },
+  "qualitative": {
+    "entry": "SCI-0728"
+  },
+  "quantitative": {
+    "entry": "SCI-0730"
+  },
+  "quaternary-structure": {
+    "entry": "SCI-1009"
+  },
+  "random-error": {
+    "entry": "SCI-0737"
+  },
+  "refractory-period": {
+    "entry": "SCI-1053"
+  },
+  "repeatable": {
+    "entry": "SCI-0781"
+  },
+  "repolarisation": {
+    "entry": "SCI-0784"
+  },
+  "reproducible": {
+    "entry": "SCI-0787"
+  },
+  "resting-potential": {
+    "entry": "SCI-0796"
+  },
+  "restriction-endonuclease": {
+    "entry": "SCI-1074"
+  },
+  "ribosome": {
+    "entry": "SCI-0802"
+  },
+  "rna": {
+    "entry": "SCI-1088"
+  },
+  "rna-interference": {
+    "entry": "SCI-1075"
+  },
+  "rubisco": {
+    "entry": "SCI-1067"
+  },
+  "saltatory-conduction": {
+    "entry": "SCI-1054"
+  },
+  "second-messenger": {
+    "entry": "SCI-1055"
+  },
+  "secondary-structure": {
+    "entry": "SCI-1010"
+  },
+  "selection-pressure": {
+    "entry": "SCI-1085"
+  },
+  "semi-conservative-replication": {
+    "entry": "SCI-1011"
+  },
+  "significant-figures": {
+    "entry": "SCI-0833"
+  },
+  "solvent": {
+    "entry": "SCI-0842"
+  },
+  "species": {
+    "entry": "SCI-1094"
+  },
+  "species-richness": {
+    "entry": "SCI-1042"
+  },
+  "stabilising-selection": {
+    "entry": "SCI-1086"
+  },
+  "standard-deviation": {
+    "entry": "SCI-0855"
+  },
+  "standard-error": {
+    "entry": "SCI-0860"
+  },
+  "starch": {
+    "entry": "SCI-1098"
+  },
+  "statistical-significance": {
+    "entry": "SCI-0867"
+  },
+  "stroke-volume": {
+    "entry": "SCI-0880"
+  },
+  "sucrose": {
+    "entry": "SCI-1095"
+  },
+  "systematic-error": {
+    "entry": "SCI-0897"
+  },
+  "taxonomy": {
+    "entry": "SCI-1043"
+  },
+  "tertiary-structure": {
+    "entry": "SCI-1012"
+  },
+  "tissue": {
+    "entry": "SCI-0917"
+  },
+  "transcription": {
+    "entry": "SCI-1044"
+  },
+  "transcription-factor": {
+    "entry": "SCI-1076"
+  },
+  "transpiration": {
+    "entry": "SCI-0928"
+  },
+  "transpiration-stream": {
+    "entry": "SCI-1034"
+  },
+  "triglyceride": {
+    "entry": "SCI-1013"
+  },
+  "validity": {
+    "entry": "SCI-0951"
+  },
+  "water-potential": {
+    "entry": "SCI-0970"
+  }
+}
