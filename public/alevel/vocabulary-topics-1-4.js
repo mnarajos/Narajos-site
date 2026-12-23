@@ -107,7 +107,7 @@
     word("enzyme", "Enzyme", "A biological catalyst. Most enzymes are proteins that speed up a reaction and can be used again.", { variants: ["enzymes"], topics: [1, 2, 3, 4, 5, 6, 8] }),
     word("catalyst", "Catalyst", "A substance that speeds up a reaction and is still available at the end.", { status: "prerequisite", variants: ["catalyse", "catalyses", "catalysed", "catalytic", "catalysts"] }),
     word("active-site", "Active site", "The region of an enzyme that binds its substrate during a reaction.", { variants: ["active sites"], topics: [1, 5, 6] }),
-    word("enzyme-substrate", "Substrate (enzyme)", "The substance upon which an enzyme acts.", { support: "selective", variants: ["substrate", "substrates"], match: { cue: "enzyme|cataly|active site|inhibit|product|reaction|bind|amylase|lipase|lactase|reactant|hydroly" }, topics: [1, 3, 5, 6] }),
+    word("enzyme-substrate", "Substrate (enzyme)", "The substance an enzyme binds and acts on in a reaction.", { support: "selective", variants: ["substrate", "substrates"], match: { cue: "enzyme|cataly|active site|inhibit|product|reaction|bind|amylase|lipase|lactase|reactant|hydroly" }, topics: [1, 3, 5, 6] }),
     word("activation-energy", "Activation energy", "The energy needed for reacting particles to reach a state from which the reaction can proceed.", { here: "An enzyme lowers the activation energy for its reaction." }),
     word("induced-fit", "Induced fit", "A change in an enzyme’s shape as a substrate binds to it.", { variants: ["induced-fit model", "induced fit model"], here: "The change helps the enzyme speed up the reaction." }),
     word("enzyme-substrate-complex", "Enzyme–substrate complex", "The structure formed when a substrate binds to the active site of an enzyme.", { variants: ["enzyme–substrate complexes", "enzyme-substrate complex", "enzyme-substrate complexes"] }),
@@ -212,7 +212,7 @@
   ]);
 
   group(2, "mitosis", ["euk", "replication"], [biology + "10-2-the-cell-cycle"], [
-    word("cell-cycle", "Cell cycle", "The series of stages in which a cell grows, copies its DNA and divides.", { variants: ["cell cycles"] }),
+    word("cell-cycle", "Cell cycle", "The sequence in which a cell grows, copies its DNA and divides.", { variants: ["cell cycles"] }),
     word("interphase", "Interphase", "The part of the cell cycle before mitosis. The cell grows and copies its DNA during this time."),
     word("mitosis", "Mitosis", "Division of a nucleus into two nuclei, each with the same set of chromosomes as the original nucleus.", { variants: ["mitotic"], topics: [2, 4, 8] }),
     word("sister-chromatid", "Sister chromatid", "One of the two copies of a chromosome after it is copied. The copies are joined at a centromere until they separate.", { variants: ["sister chromatids", "chromatid", "chromatids"], topics: [2, 4] }),
@@ -237,7 +237,7 @@
 
   group(2, "diffusion", ["membrane"], [biology + "5-2-passive-transport"], [
     word("concentration-gradient", "Concentration gradient", "A difference in concentration between two places.", { variants: ["concentration gradients"], topics: [2, 3, 5, 6], here: "Down the gradient means from the higher concentration towards the lower one." }),
-    word("diffusion", "Diffusion", "The net movement of particles from a region of higher concentration to one of lower concentration as a result of their random motion.", { variants: ["simple diffusion", "diffuse", "diffuses", "diffused", "diffusing"], topics: [2, 3, 5, 6] }),
+    word("diffusion", "Diffusion", "The net movement of particles from higher to lower concentration due to their random motion.", { variants: ["simple diffusion", "diffuse", "diffuses", "diffused", "diffusing"], topics: [2, 3, 5, 6] }),
     word("facilitated-diffusion", "Facilitated diffusion", "Net movement of a substance down its concentration gradient through a membrane protein.", { here: "Ions can pass through channel proteins this way, without ATP being used for the movement.", topics: [2, 3, 6] }),
     word("carrier-protein", "Carrier protein", "A membrane protein that changes shape to move particular substances across a membrane.", { here: "It binds the substance it transports.", variants: ["carrier proteins"], topics: [2, 3, 6] }),
   ]);
@@ -345,7 +345,7 @@
     word("haemoglobin", "Haemoglobin", "A protein in red blood cells that reversibly binds oxygen.", { variants: ["hemoglobin", "haemoglobins"], topics: [1, 3] }),
     word("erythrocyte", "Erythrocyte", "A red blood cell. It carries oxygen using haemoglobin.", { status: "additional", support: "selective", variants: ["erythrocytes"], synonyms: ["red blood cell", "red blood cells"] }),
     word("oxygen-affinity", "Oxygen affinity", "How readily a molecule such as haemoglobin binds oxygen.", { variants: ["affinity for oxygen"], support: "selective", here: "At the same oxygen partial pressure, haemoglobin with higher affinity is more saturated with oxygen." }),
-    word("partial-pressure", "Partial pressure", "The pressure a gas would exert if it alone occupied the volume of a gas mixture.", { variants: ["partial pressures"], support: "selective", here: "Oxygen partial pressure indicates how available oxygen is to bind to haemoglobin." }),
+    word("partial-pressure", "Partial pressure", "The share of the total pressure contributed by one gas in a mixture.", { variants: ["partial pressures"], support: "selective", here: "Oxygen partial pressure indicates how available oxygen is to bind to haemoglobin." }),
     word("oxygen-dissociation-curve", "Oxygen dissociation curve", "A graph showing how haemoglobin's oxygen saturation changes with oxygen partial pressure.", { variants: ["dissociation curve", "dissociation curves", "oxygen dissociation curves"] }),
     word("positive-cooperativity", "Positive cooperativity", "Binding at one site makes it easier for the same substance to bind at another site.", { variants: ["cooperative binding", "cooperativity"], support: "selective", here: "When one oxygen molecule binds to haemoglobin, further oxygen molecules bind more readily." }),
     word("bohr-effect", "Bohr effect", "Haemoglobin binds oxygen less readily when carbon dioxide rises and pH falls.", { catchup: "#catchup-a3-bohr", here: "This helps oxygen leave the blood where respiration is releasing carbon dioxide." }),

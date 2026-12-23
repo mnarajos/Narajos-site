@@ -43,10 +43,6 @@ const pairs = [
     "SCI-0016"
   ],
   [
-    "enzyme-substrate",
-    "SCI-0886"
-  ],
-  [
     "enzyme-substrate-complex",
     "SCI-1107"
   ],
@@ -63,16 +59,8 @@ const pairs = [
     "SCI-1118"
   ],
   [
-    "cell-cycle",
-    "SCI-0134"
-  ],
-  [
     "phospholipid-bilayer",
     "SCI-1023"
-  ],
-  [
-    "diffusion",
-    "SCI-0253"
   ],
   [
     "water-potential",
@@ -113,10 +101,6 @@ const pairs = [
   [
     "haemoglobin",
     "SCI-1028"
-  ],
-  [
-    "partial-pressure",
-    "SCI-1031"
   ],
   [
     "oxygen-dissociation-curve",
