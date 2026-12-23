@@ -351,6 +351,14 @@
     "During a laparoscopy, how can a doctor tell that an oviduct is open?",
     [["Dye put into the uterus comes out of its far end", ""], ["Progesterone in the blood rises before a period", "A rise in progesterone suggests that ovulation has happened."], ["The ovary on that side has many small follicles", "Follicles are in the ovary and do not show if the oviduct is open."], ["The uterus on that side looks smooth and pink", "The outside of the uterus does not show if the oviduct is open."]],
     "Dye can only come out if the oviduct is open all the way along.", "What has to pass along the oviduct?");
+  S("a3-tumour-or-cyst", "3.2", "core", "recognise", "f175/3.2.images#findings", "C:M R:M A:M S:M",
+    "Which finding on an ultrasound image suggests an ovarian tumour and not a simple cyst?",
+    [["A solid grey part as well as black fluid", ""], ["Black fluid with a thin, smooth wall", "Clear fluid inside a thin, smooth wall suggests a simple cyst."], ["Many small black circles around the edge", "Many small follicles suggest a polycystic ovary."], ["A pale lining inside an even muscle wall", "This describes a normal uterus."]],
+    "A simple cyst contains only clear fluid. A solid part means that more tests are needed.", "What does solid tissue look like on ultrasound?");
+  S("a3-scarring-image", "3.2", "core", "recognise", "f175/3.2.images#scarring", "C:M R:M A:M S:M",
+    "On an ultrasound image, a thin, dark band splits the pale lining of the uterus into two parts. What does this suggest?",
+    [["Scarring in the uterus", ""], ["A fibroid in the uterus", "A fibroid is a large, solid, round lump joined to the uterus."], ["A polycystic ovary", "A polycystic ovary has many small black circles around its edge."], ["A blocked oviduct", "A blocked oviduct is found by testing whether dye can pass through it."]],
+    "In a normal uterus, the pale lining is one area. Scar tissue can split it.", "What can form in the lining after an infection or an operation?");
   S("a4-clomiphene", "4.1", "core", "produce", "f175/4.1.treatments#options", "C:M R:M A:M S:M",
     "What is clomiphene used for in fertility treatment?",
     [["To start ovulation", ""], ["To unblock the oviducts", "Surgery, not clomiphene, treats blocked oviducts."], ["To increase sperm movement", "Clomiphene is used to bring about ovulation."], ["To prevent implantation", "That would prevent pregnancy."]],

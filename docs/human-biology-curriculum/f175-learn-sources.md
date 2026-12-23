@@ -52,6 +52,8 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 | f175-r-a3-polycystic-image | 3 | single | recognise | C:M R:M A:M S:L | f175/3.2.images#findings |
 | f175-r-a3-pcos-limit | 3 | single | produce | C:M R:M A:M S:M | f175/3.2.images#findings |
 | f175-r-a3-laparoscopy-dye | 3 | single | produce | C:M R:M A:M S:M | f175/3.2.images#laparoscopy |
+| f175-r-a3-tumour-or-cyst | 3 | single | recognise | C:M R:M A:M S:M | f175/3.2.images#findings |
+| f175-r-a3-scarring-image | 3 | single | recognise | C:M R:M A:M S:M | f175/3.2.images#scarring |
 | f175-r-a4-clomiphene | 4 | single | produce | C:M R:M A:M S:M | f175/4.1.treatments#options |
 
 ## Diagrams for the added teaching
