@@ -50,6 +50,12 @@
   }
   // Undo: put a card's record back to what it was before its last answer. No earlier record means the card was new.
   function restore(id,previous){refresh();if(previous)records[id]=previous;else delete records[id];persist();}
+  // Add another device's records, keeping whichever review of each card is the more recent. Returns how many changed.
+  function merge(cards){
+   refresh();var changed=0;
+   Object.keys(cards).forEach(function(id){var mine=get(id);if(mine&&mine.last>=cards[id].last)return;records[id]=cards[id];changed++;});
+   if(changed)persist();return changed;
+  }
   function due(id,when){var n=get(id);return !!(n&&n.seen&&n.due<=(Number.isFinite(when)?when:Date.now()));}
   // Secure: recalled on four separate days, so the next gap is 14 days or more. A miss resets the stage, so the card leaves the pile.
   function secure(id){var n=get(id);return !!(n&&n.seen&&n.stage>=4);}
@@ -71,7 +77,7 @@
    });
   }
   function snapshot(){return JSON.parse(JSON.stringify(records));}
-  return {get:get,mark:mark,restore:restore,due:due,weak:weak,secure:secure,stats:stats,matches:matches,normal:normal,snapshot:snapshot,storageKey:key};
+  return {get:get,mark:mark,restore:restore,merge:merge,due:due,weak:weak,secure:secure,stats:stats,matches:matches,normal:normal,snapshot:snapshot,storageKey:key};
  }
  // A revealed card stays revealed on resume. Only a typed match made before
  // that reveal can be recorded as a checked answer.
