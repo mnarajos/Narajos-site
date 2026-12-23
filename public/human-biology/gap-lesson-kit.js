@@ -1,7 +1,7 @@
 /* Compact builder for short specification-gap lessons (Human Biology).
    Each lesson: {k:key, p:practice, t:title, g:goal, h:[take-home], s:[steps]}.
    Steps: ["i", key, heading, [paragraphs], [figures]?, table?]  input; table is {caption, head, rows}, one per lesson
-          ["c", id, stem, correct, [[wrong, feedback] x3], explanation, hint, photo?]  four-option check, with an optional picture to read
+          ["c", id, stem, correct, [[wrong, feedback] x3], explanation, hint, photo?, extract?]  four-option check, with an optional picture and report extract to read
           ["w", id, stem, [marking points], model answer, hint]  written step
    The correct option's position varies from question to question (fixed by the question id), so it is not always first. */
 (function () {
@@ -18,7 +18,7 @@
       const kit = FK.begin(d.k);
       kit.finish(d.s.map(function (s) {
         if (s[0] === "i") { const step = { type: "input", key: s[1], heading: s[2], paragraphs: s[3] }; if (s[4]) step.photos = () => s[4]; if (s[5]) { L[d.k].table = s[5]; step.dataTable = true; } return step; }
-        if (s[0] === "c") return { type: "ask", id: s[1], q: Object.assign(kit.mc(s[1], "Choose", s[2], pos(d.k + s[1], s[4].length + 1), s[3], s[4], s[5], [s[6]], "Revisit the section above."), s[7] ? { photo: s[7] } : {}) };
+        if (s[0] === "c") return { type: "ask", id: s[1], q: Object.assign(kit.mc(s[1], "Choose", s[2], pos(d.k + s[1], s[4].length + 1), s[3], s[4], s[5], [s[6]], "Revisit the section above."), s[7] ? { photo: s[7] } : {}, s[8] ? { extract: s[8] } : {}) };
         return { type: "ask", id: s[1], heading: "Try it yourself", q: T.written(s[2], s[3], s[4], [s[5]]) };
       }));
     });
