@@ -74,10 +74,13 @@ export async function checkCatchupScaffolds(browser, base) {
           const wrongText = await wrong.innerText(), expectedFeedback = await wrong.getAttribute("data-feedback");
           await wrong.focus(); await page.keyboard.press("Enter");
           await firstCheck.getByRole("button", {name: "Check", exact: true}).press("Enter");
-          assert.equal((await firstCheck.locator(".ks3-feedback").innerText()).trim(), expectedFeedback.trim(), `${url}: specific feedback`);
+          // A wrong answer is named ("Not quite.") and then explained with the option's own feedback (question box layout, 23 December 2026).
+          assert.equal((await firstCheck.locator(".ks3-feedback").innerText()).trim().replace(/\s+/g, " "), `Not quite. ${expectedFeedback.trim().replace(/^Not quite[.!:,]?\s*/i, "")}`.replace(/\s+/g, " "), `${url}: specific feedback`);
           await page.reload();
           assert.equal(await firstCheck.getByRole("radio", {name: wrongText, exact: true}).getAttribute("aria-checked"), "true", `${url}: response survives reload`);
-          assert.equal((await firstCheck.locator(".ks3-feedback").innerText()).trim(), expectedFeedback.trim(), `${url}: feedback survives reload`);
+          assert.equal((await firstCheck.locator(".ks3-feedback").innerText()).trim().replace(/\s+/g, " "), `Not quite. ${expectedFeedback.trim().replace(/^Not quite[.!:,]?\s*/i, "")}`.replace(/\s+/g, " "), `${url}: feedback survives reload`);
+          assert.equal(await firstCheck.locator(".ks3-feedback").getAttribute("data-checked"), "wrong", `${url}: the restored answer is still marked wrong`);
+          assert.equal(await firstCheck.getByRole("radio", {name: wrongText, exact: true}).getAttribute("data-checked"), "wrong", `${url}: the restored option is still marked`);
           await narrow(teaching, `${url} teaching`);
           if (!pilot) continue;
           await page.getByRole("navigation", {name: "Learning routes"}).getByRole("link", {name: "Revise", exact: true}).click();

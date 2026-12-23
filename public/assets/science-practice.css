@@ -583,5 +583,6 @@ fieldset.ks3-big-points{margin:.6rem 0;padding:0;border:0;min-width:0}
 [data-catchup-check] button[data-feedback][data-checked="right"]{border-color:#1e7d36;background:#eaf6ec}
 [data-catchup-check] button[data-feedback][data-checked]{flex-wrap:wrap}
 [data-catchup-check] button[data-feedback][data-checked]::after{display:block;flex:1 0 100%;margin-top:.1rem;padding-left:1.9rem;font-size:.82em;font-weight:700;text-align:left}
-[data-catchup-check] button[data-feedback][data-checked="wrong"]::after{content:"\2717  Your answer";color:#8c1d18}
-[data-catchup-check] button[data-feedback][data-checked="right"]::after{content:"\2713  Your answer";color:#17602b}
+/* The label is for the eye; the option keeps its own name for screen readers, and the status box below says the result in words. */
+[data-catchup-check] button[data-feedback][data-checked="wrong"]::after{content:"\2717  Your answer";content:"\2717  Your answer" / "";color:#8c1d18}
+[data-catchup-check] button[data-feedback][data-checked="right"]::after{content:"\2713  Your answer";content:"\2713  Your answer" / "";color:#17602b}

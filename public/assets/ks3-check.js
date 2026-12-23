@@ -37,8 +37,34 @@
     status.setAttribute("data-checked", state);
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addChecks);
-  else addChecks();
+  // A lesson restores a saved answer as plain text after a reload. Put the marks back so a restored
+  // answer looks the same as a freshly checked one.
+  function sync(question) {
+    const status = question.querySelector("[role=status]");
+    const selected = question.querySelector('button[data-feedback][aria-pressed="true"], button[data-feedback][aria-checked="true"]');
+    const text = status?.textContent.trim();
+    if (!status || !selected || !text || status.hasAttribute("data-checked") || /^Choose an answer/.test(text)) return;
+    if (selected.hasAttribute("data-correct")) { mark(question, status, selected, "right"); return; }
+    const title = document.createElement("strong");
+    title.className = "ks3-feedback-title";
+    title.textContent = "Not quite.";
+    status.replaceChildren(title, " ", text.replace(/^\s*Not quite[.!:,]?\s*/i, ""));
+    mark(question, status, selected, "wrong");
+  }
+  function watch() {
+    for (const question of document.querySelectorAll("[data-catchup-check]")) {
+      const status = question.querySelector("[role=status]");
+      if (!status || status.dataset.watched) continue;
+      status.dataset.watched = "true";
+      new MutationObserver(() => sync(question)).observe(status, {childList: true, characterData: true, subtree: true});
+      sync(question);
+    }
+  }
+  function start() { addChecks(); watch(); }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+  window.addEventListener("load", watch);
 
   document.addEventListener("click", (event) => {
     const choice = event.target.closest("button[data-feedback]");
