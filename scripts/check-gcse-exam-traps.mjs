@@ -24,10 +24,12 @@ try {
     const [width, key, traps] = job;
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(`${base}/science-catch-up/lesson/?topic=${key}&from=gcse`);
+    // Without a route, respiration-exercise opens on Revise. The GCSE page links to its Learn route.
+    await page.goto(`${base}/science-catch-up/lesson/?topic=${key}&from=gcse${key === 'respiration-exercise' ? '&route=learn' : ''}`);
     const box = page.locator('.exam-traps');
     await box.waitFor({ state: 'visible' });
-    assert(await box.evaluate(el => el.nextElementSibling?.classList.contains('school-completion')), `${key}: just before What next`);
+    assert(await box.evaluate(el => el.nextElementSibling?.classList.contains('school-completion') ||
+      (!document.querySelector('.school-completion') && el.previousElementSibling?.classList.contains('school-b4-pilot'))), `${key}: just before What next, or after the tasks of a staged lesson`);
     for (const [n, q] of traps.entries()) {
       assert.equal(await box.locator('.et-count').innerText(), `Question ${n + 1} of ${traps.length}`);
       const wrong = (q.a + 1) % 4;
@@ -51,9 +53,9 @@ try {
     assert.deepEqual(errors, []); await page.close();
   } };
   await Promise.all([run(), run(), run(), run()]);
-  // The panel belongs to the Learn page: not to a question's Reteach window, and not to lessons without traps.
+  // The panel belongs to the Learn page: not to a Revise route, and not to a question's Reteach window.
   const page = await browser.newPage();
-  for (const address of ['?topic=mitosis&from=gcse&route=revise', '?topic=photosynthesis-limits&from=gcse']) {
+  for (const address of ['?topic=mitosis&from=gcse&route=revise', '?topic=respiration-exercise&from=gcse', '?topic=mitosis&from=gcse&returnToQuestion=1']) {
     await page.goto(`${base}/science-catch-up/lesson/${address}`);
     await page.getByRole('heading', { level: 1 }).waitFor(); await page.waitForTimeout(400);
     assert.equal(await page.locator('.exam-traps').count(), 0, address);
