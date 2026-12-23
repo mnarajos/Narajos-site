@@ -380,7 +380,8 @@
       "definition": "Describes a process that uses oxygen, such as aerobic respiration.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -727,7 +728,8 @@
       "definition": "Describes a process that takes place without requiring oxygen.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -7010,6 +7012,7 @@
       "definition": "The number of heartbeats per minute.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -9013,7 +9016,8 @@
       "definition": "A cell structure where most aerobic respiration takes place.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
