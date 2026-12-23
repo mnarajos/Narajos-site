@@ -12,14 +12,14 @@
 .ip-start .ip-donow .ip-title-line{margin-top:.4rem;font-weight:700;text-align:center;text-decoration:underline;text-underline-offset:4px}
 .ip-sets a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:6px}
 .ip-sets a[aria-current]{font-weight:700;color:inherit;text-decoration:none;border:2px solid var(--skin-accent,#1f6f68)}
-.ip-note{color:#4a5a66}
+.ip-note{color:var(--ip-quiet,#4a5a66)}
 .ip-warn{border-left:4px solid #a4561b;padding-left:.75rem}
 .ip-primary,.ip-secondary{font:inherit;font-weight:700;min-height:44px;padding:.55rem 1.1rem;border-radius:var(--skin-radius-control,8px);cursor:pointer}
 .ip-primary{background:var(--skin-accent,#1f6f68);color:var(--skin-on-accent,#fff);border:2px solid var(--skin-accent,#1f6f68)}
 .ip-secondary{display:inline-flex;align-items:center;background:transparent;color:var(--skin-accent,#1f6f68);border:2px solid var(--skin-accent,#1f6f68);text-decoration:none}
 .ip-primary:focus-visible,.ip-secondary:focus-visible,.ip-link-btn:focus-visible,.ip-pen:focus-visible,.ip-summary:focus-visible{outline:3px solid #2469ad;outline-offset:3px}
 .ip-ready .practice-card.ip-locked > :not(h2):not(.ip-lock-note):not(.ip-keep),.ip-ready .ip-q-locked{display:none}
-.ip-lock-note{font-style:italic;color:#4a5a66}
+.ip-lock-note{font-style:italic;color:var(--ip-quiet,#4a5a66)}
 .ip-q{margin:1.75rem 0 0}
 .ip-q h3{margin:1.25rem 0 .35rem;font-size:1.15rem}
 .ip-q .ip-marks{font-weight:400;font-size:1rem;letter-spacing:normal}
@@ -27,10 +27,12 @@
 .ip-nowrap{white-space:nowrap}
 .ip-review .ip-part-note{margin:.2rem 0 .6rem;font-size:.94rem}
 /* Each point is one card: the tick and its phrase, then what to accept, reject or ignore. */
-.ip-review .ip-tick{margin:.35rem 0;border:1px solid #879993;border-radius:var(--skin-radius-option,.5rem);background:#fff}
-.ip-review .ip-tick:has(input:checked){border-color:#175e59;background:#ebf5f4}
+.ip-review .ip-tick{margin:.35rem 0;border:1px solid #879993;border-radius:var(--skin-radius-option,.5rem);background:var(--ip-card,#fff)}
+.ip-review .ip-tick:has(input:checked){border-color:var(--ip-card-on-line,#175e59);background:var(--ip-card-on,#ebf5f4)}
+.ip-review .ip-tick label:has(input:checked){background:none}
 .ip-review .ip-tick label{margin:0;border:0;background:none}
-.ip-review .ip-small{margin:0;padding:0 .7rem .6rem 2.75rem;font-size:.9rem;line-height:1.5;color:#4f5f67}
+.ip-review .model-points-guide{color:var(--ip-quiet,#4f5f67)}
+.ip-review .ip-small{margin:0;padding:0 .7rem .6rem 2.75rem;font-size:.9rem;line-height:1.5;color:var(--ip-quiet,#4f5f67)}
 /* A word with a meaning: dotted and tinted like the site's glossary words, so it is not
    mistaken for an essential word, which has a solid underline. The tap area is larger than the word. */
 .ip-term{position:relative;appearance:none;min-height:25px;margin:0;padding:0 .2em;border:0;border-radius:.2rem;background:var(--skin-accent-soft,#e6f2f0);color:#17475f;font:inherit;font-weight:700;text-decoration:underline dotted;text-underline-offset:.18em;cursor:pointer}
@@ -40,6 +42,7 @@
 .ip-review .ip-term-def{margin:0 .7rem .7rem 2.75rem;padding:.4rem .65rem;border-inline-start:3px solid #497d92;background:#eaf4f9;font-size:.94rem;color:#17303d}
 .ip-review .ip-part-note + .ip-term-def{margin-inline:0}
 .ip-term-def[hidden]{display:none}
+.ip-review .ip-examples{margin:.2rem 0 .6rem;padding-left:1.4rem;font-size:.94rem}
 .ip-review .ip-summary strong span{white-space:nowrap}
 .ip-note{background:#fff4d6;border-radius:10px;padding:.65rem .85rem;margin:1rem 0}
 .ip-review{margin-top:1rem}
@@ -67,7 +70,7 @@
 .ip-video:focus-visible{outline:3px solid #2469ad;outline-offset:3px}
 .ip-video-icon{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:#c4302b;color:#fff;font-size:1rem;padding-left:.15rem}
 .ip-video-text{display:grid;gap:.1rem}
-.ip-video-kicker{font-size:.85rem;color:#4a5a66}
+.ip-video-kicker{font-size:.85rem;color:var(--ip-quiet,#4a5a66)}
 .ip-video-title{font-weight:700;color:var(--skin-accent,#1f6f68);text-decoration:underline}
 .ip-video-out{margin-left:auto;font-weight:700;color:var(--skin-accent,#1f6f68)}
 

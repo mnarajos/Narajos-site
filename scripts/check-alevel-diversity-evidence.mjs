@@ -3,9 +3,10 @@ import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {servePublic} from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 import {findQuestion,checkQuestionReturns} from './alevel-pairs-route-checks.mjs';
 const {server,base}=await servePublic(),app=base+'/alevel/';
-const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
+const browser=readPracticeContent(await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{}));
 const index=counts=>{const total=counts.reduce((a,b)=>a+b,0);return total*(total-1)/counts.reduce((a,n)=>a+n*(n-1),0);};
 async function audit(p,scope){await p.addScriptTag({content:axe.source});assert.deepEqual(await p.evaluate(async target=>(await window.axe.run(target,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),scope),[]);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));}
 try{for(const width of [320,1280]){
@@ -33,10 +34,10 @@ try{for(const width of [320,1280]){
  assert.match(await pilot.locator('textarea').inputValue(),/3.94 and 1.77/);
  await p.goto(app+'#topic-a4');await p.evaluate(()=>sessionStorage.clear());await p.reload();await findQuestion(p,app+'#lesson-a4-biodiv',p.locator('#qf legend').filter({hasText:'From GCSE: what is biodiversity?'}));
  await checkQuestionReturns(p,{answer:()=>p.locator('#qf').getByText('The mass of living things in an area',{exact:true}).locator('..').locator('input').check(),readAnswer:()=>p.locator('#qf input:checked').inputValue(),detours:[async()=>{await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');await pilot.getByRole('heading',{name:'Distinguish the measures',exact:true}).waitFor();await pilot.getByRole('link',{name:'Learn',exact:true}).press('Enter');await p.locator('a[href="#challenge-a4-biodiv?task=diversity-read"]').first().press('Enter');await pilot.getByRole('heading',{name:'Distinguish the measures',exact:true}).waitFor();await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');await p.waitForURL('**/#lesson-a4-biodiv');}]});
- await p.goto(base+'/alevel/independent-practice/diversity-evidence/');assert.equal(await p.locator('.question').count(),9);assert.equal(await p.locator('.question details[open]').count(),0);
+ await p.goto(base+'/alevel/independent-practice/diversity-evidence/');assert.equal(await p.locator('.ip-q').count(),9);assert.equal(await p.locator('.ip-q details[open]').count(),0);
  const independent=await p.locator('table').first().locator('tbody tr').evaluateAll(rs=>rs.map(r=>[...r.querySelectorAll('td')].map(c=>Number(c.textContent))));assert.equal(index(independent.map(r=>r[0])).toPrecision(3),'2.60');assert.equal(index(independent.map(r=>r[1])).toPrecision(3),'2.79');assert.equal(independent.filter(r=>r[0]>0).length,5);assert.equal(independent.filter(r=>r[1]>0).length,3);assert.equal((21-12)/12*100,75);assert.equal(76-72,4);assert(Math.abs((4-3.9)/4*100-2.5)<1e-10);
- for(let n=1;n<=9;n++){await p.locator(`#question-${n} summary`).press('Enter');assert(await p.locator(`#question-${n} details`).getAttribute('open')!==null);}
- assert.match(await p.locator('#question-3 details').innerText(),/dormant/);assert.match(await p.locator('#question-7 details').innerText(),/cannot establish greater insect biodiversity/);await audit(p,'main');await p.screenshot({path:`/tmp/diversity-assignment-${width}.png`,fullPage:true});assert.deepEqual(errors,[]);await p.close();
+ for(let n=1;n<=9;n++){await p.locator(`#q${n} summary`).press('Enter');assert(await p.locator(`#q${n} details`).getAttribute('open')!==null);}
+ assert.match(await p.locator('#q3 details').innerText(),/dormant/);assert.match(await p.locator('#q7 details').innerText(),/cannot establish greater insect biodiversity/);await audit(p,'main');await p.screenshot({path:`/tmp/diversity-assignment-${width}.png`,fullPage:true});assert.deepEqual(errors,[]);await p.close();
  }
  const enlarged=await browser.newPage({viewport:{width:320,height:850},reducedMotion:'reduce'});
  for(const [path,label] of [['#challenge-a4-biodiv','Community sample counts'],['independent-practice/diversity-evidence/','Seedling sample counts']]){

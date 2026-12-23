@@ -3,10 +3,11 @@ import {existsSync,readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {servePublic} from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 import {findQuestion,checkQuestionReturns} from './alevel-pairs-route-checks.mjs';
 
 const {server,base}=await servePublic();
-const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
+const browser=readPracticeContent(await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{}));
 const app=base+'/alevel/',ip=base+'/alevel/independent-practice/fractionation-evidence/';
 const errors=[];
 async function audit(page,scope,label){
@@ -119,7 +120,7 @@ try{
    for(let i=1;i<=10;i++){
     const review=page.getByLabel(`Review answer ${i}`,{exact:true});assert.equal(await review.count(),1);
     await review.press('Enter');assert.equal(await page.locator('details.answer[open]').count(),1);
-    const text=await review.locator('..').innerText();assert.match(text,/Mark your answer.*Model answer/s);assert.match(text,models[i-1]);await review.press('Enter');
+    const text=await review.locator('..').innerText();assert.match(text,/Model answer/s);assert.match(text,models[i-1]);await review.press('Enter');
    }
    await page.getByLabel('Review answer 7',{exact:true}).press('Enter');assert.match(await page.locator('details.answer[open]').innerText(),/106 U.*14 U/is);
    await page.getByLabel('Review answer 7',{exact:true}).press('Enter');

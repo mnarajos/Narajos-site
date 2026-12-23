@@ -6,7 +6,7 @@ The governing source is the [October 2026 OCR Version 8 specification](https://w
 
 ## Statement-level register
 
-There are 820 authored rows, covering the 172 numbered teaching headings in F170–F177 and cross-unit mathematical and How Science Works requirements. The unit and exact OCR reference appear with every group. An r-number identifies an authored audit row, since OCR does not number every bullet. A row may group closely related examples where they require one shared method. A result about one example does not transfer to other examples in the group.
+There are 822 authored rows, covering the 172 numbered teaching headings in F170–F177 and cross-unit mathematical and How Science Works requirements. The unit and exact OCR reference appear with every group. An r-number identifies an authored audit row, since OCR does not number every bullet. A row may group closely related examples where they require one shared method. A result about one example does not transfer to other examples in the group.
 
 Verified means the mapped teaching and corresponding practice have specific scientific and instructional evidence. Taught means sufficient explanation or modelling was found and independent practice is incomplete. Practised means an appropriate task exists and teaching remains incomplete or requires stronger modelling. Represented denotes partial evidence such as recognition, a single example within a group or a recap. A gap is a specific shortfall established by review.
 
@@ -21,11 +21,11 @@ Priority reflects the examined units first, together with specific high-value tr
 | [F172](human-biology-curriculum/f172.md) | 67 | 2 | 6 | 45 | 3 | 0 | 11 | 0 | 0 |
 | [F173](human-biology-curriculum/f173.md) | 94 | 5 | 5 | 49 | 1 | 0 | 24 | 4 | 6 |
 | [F174](human-biology-curriculum/f174.md) | 68 | 3 | 4 | 44 | 0 | 0 | 15 | 2 | 0 |
-| [F175](human-biology-curriculum/f175.md) | 58 | 8 | 4 | 31 | 0 | 0 | 13 | 0 | 2 |
+| [F175](human-biology-curriculum/f175.md) | 60 | 8 | 4 | 33 | 0 | 0 | 13 | 0 | 2 |
 | [F176](human-biology-curriculum/f176.md) | 60 | 3 | 2 | 0 | 0 | 0 | 16 | 38 | 1 |
 | [F177](human-biology-curriculum/f177.md) | 46 | 7 | 1 | 2 | 0 | 0 | 3 | 32 | 1 |
 | [Shared skills](human-biology-curriculum/shared-skills.md) | 49 | 3 | 0 | 0 | 0 | 0 | 20 | 26 | 0 |
-| **All rows** | **820** | **126** | **98** | **367** | **15** | **0** | **102** | **102** | **10** |
+| **All rows** | **822** | **126** | **98** | **369** | **15** | **0** | **102** | **102** | **10** |
 
 [Batch 23 foundations audit, scientific evidence and outstanding applications](human-biology-curriculum/batch-23.md).
 

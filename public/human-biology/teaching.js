@@ -116,6 +116,7 @@
     const externalLink = photo.linksNewTab ? ' target="_blank" rel="noopener noreferrer"' : '';
     const externalNote = photo.linksNewTab ? ' (opens in a new tab)' : '';
     const credit = (field ? '<strong>Field ' + field + '</strong> · ' : '') + '<a href="' + escape(photo.source) + '"' + externalLink + '>' + escape(photo.credit) + externalNote + '</a> · ' +
+      (photo.site ? '<a href="' + escape(photo.site) + '"' + externalLink + '>' + escape(photo.siteName) + externalNote + '</a> · ' : '') +
       '<a href="' + escape(photo.licenceUrl) + '"' + externalLink + '>' + escape(photo.licence) + externalNote + '</a> · ' + escape(photo.changes || 'Resized and converted to WebP');
     return '<figure class="hb-teach-photo"' + (photo.assessmentSensitive ? ' data-hb-assessment-sensitive' : '') + '><img src="' + escape(photo.src) + '" alt="' +
       escape(photo.alt) + '" width="' + photo.width + '" height="' + photo.height + '" loading="lazy" decoding="async">' +

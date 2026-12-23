@@ -3,11 +3,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import axe from 'axe-core';
 import { servePublic } from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 import { findQuestion } from './alevel-pairs-route-checks.mjs';
 
 const { server, base } = await servePublic();
 const systemChromium = !existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium');
-const browser = await chromium.launch({headless:true,...(systemChromium ? {executablePath:'/usr/bin/chromium'} : {})});
+const browser=readPracticeContent(await chromium.launch({headless:true,...(systemChromium ? {executablePath:'/usr/bin/chromium'} : {})}));
 const errors = [];
 async function audit(page, scope, label) {
   await page.addScriptTag({content:axe.source});
