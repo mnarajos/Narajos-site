@@ -209,11 +209,11 @@
     {id: "ammonification", term: "Ammonification", support: "selective",
       meaning: "The release of ammonia or ammonium as decomposers break down nitrogen-containing compounds in dead material and waste."},
     {id: "nitrification", term: "Nitrification", variants: ["nitrifying bacteria"], support: "selective",
-      meaning: "The conversion of ammonium to nitrite and then to nitrate by microorganisms.", here: "The conversions usually take place where oxygen is available."},
+      meaning: "Microbial oxidation of ammonium to nitrite and then nitrate.", here: "The conversions usually take place where oxygen is available."},
     {id: "nitrogen-fixation", term: "Nitrogen fixation", variants: ["nitrogen fixing", "nitrogen-fixing bacteria"], support: "selective",
       meaning: "The conversion of nitrogen gas into ammonia.", here: "Some microorganisms, including bacteria in legume root nodules, carry out this process."},
     {id: "denitrification", term: "Denitrification", variants: ["denitrifying bacteria"], support: "selective",
-      meaning: "The conversion of nitrate to nitrogen gases by microorganisms.", here: "It usually takes place where very little oxygen is available."},
+      meaning: "Microbial reduction of nitrates to nitrogen-containing gases, often nitrogen gas.", here: "It usually takes place where very little oxygen is available."},
     {id: "nitrate", term: "Nitrate", variants: ["nitrates", "nitrate ions"],
       meaning: "A negatively charged ion containing nitrogen and oxygen.", here: "Plants take up nitrate from soil and can use its nitrogen to make amino acids."},
     {id: "root-nodule", term: "Root nodule", variants: ["root nodules"], meaning: "A small swelling on some plant roots that houses microbes.", here: "In legumes, the microbes fix nitrogen."}
@@ -358,9 +358,9 @@
     {id: "action-potential", term: "Action potential", variants: ["action potentials"],
       meaning: "A brief change in the voltage across a cell membrane that then returns towards its starting level.", here: "An action potential can travel along an axon as a nerve impulse."},
     {id: "depolarisation", term: "Depolarisation", variants: ["depolarization", "depolarise", "depolarised", "depolarises", "depolarising"], support: "selective",
-      meaning: "A change in membrane voltage that makes the inside of a cell less negative.", here: "During an action potential, sodium ions entering a neurone produce depolarisation."},
+      meaning: "A change in membrane potential that makes the inside of a cell less negative than before.", here: "During an action potential, sodium ions entering a neurone produce depolarisation."},
     {id: "repolarisation", term: "Repolarisation", variants: ["repolarization", "repolarise", "repolarised", "repolarises"], support: "selective",
-      meaning: "A return towards the resting voltage after the inside of the cell became less negative.", here: "In an axon, potassium ions leaving the cell drive this change."},
+      meaning: "A return of membrane potential towards its resting level after depolarisation.", here: "In an axon, potassium ions leaving the cell drive this change."},
     {id: "hyperpolarisation", term: "Hyperpolarisation", variants: ["hyperpolarization", "hyperpolarised", "hyperpolarises"], support: "selective",
       meaning: "A change in membrane voltage that makes the inside of the cell more negative than before.", here: "At the end of an action potential it can take the voltage below its resting level."},
     {id: "threshold-potential", term: "Threshold potential", variants: ["threshold", "threshold voltage", "threshold value"],
@@ -376,7 +376,7 @@
     {id: "saltatory-conduction", term: "Saltatory conduction", support: "selective",
       meaning: "A nerve impulse travels rapidly because action potentials are renewed at gaps in the myelin.", here: "The impulse appears to jump from one node to the next."},
     {id: "refractory-period", term: "Refractory period", support: "selective",
-      meaning: "The short recovery time after an action potential when a neurone cannot fire again, or needs a stronger stimulus."}
+      meaning: "A short period after an action potential when another is difficult or impossible to trigger."}
   ]);
 
   add(6, "synapse", ["a6-actionpot"], [biology + "35-2-how-neurons-communicate"], [
@@ -447,9 +447,9 @@
   ]);
 
   add(6, "homeo", [], [biology + "33-3-homeostasis"], [
-    {id: "homeostasis", term: "Homeostasis", meaning: "Keeping conditions inside the body within suitable limits as things change."},
-    {id: "negative-feedback", term: "Negative feedback", meaning: "A response that acts against the original change.", here: "This brings the measured condition back towards its usual range."},
-    {id: "positive-feedback", term: "Positive feedback", meaning: "A response that makes the original change larger.", example: "During birth, contractions trigger a hormone release that increases contractions."},
+    {id: "homeostasis", term: "Homeostasis", meaning: "The regulation of internal conditions to keep them within limits needed for healthy functioning."},
+    {id: "negative-feedback", term: "Negative feedback", meaning: "A control process in which a change triggers responses that reduce that change.", here: "This brings the measured condition back towards its usual range."},
+    {id: "positive-feedback", term: "Positive feedback", meaning: "A process where a change causes responses that amplify the original change.", example: "During birth, contractions trigger a hormone release that increases contractions."},
     {id: "set-point", term: "Set point", variants: ["set-point", "set points"], meaning: "A value a control system tends to return a measurement towards."}
   ]);
 
@@ -470,7 +470,7 @@
 
   add(6, "secondmsg", ["a6-glucose"], [biology + "37-2-how-hormones-work"], [
     {id: "second-messenger", term: "Second messenger", variants: ["second messengers", "second messenger model"], support: "selective",
-      meaning: "A small molecule inside a cell that passes on a signal after a hormone or other messenger binds to a receptor."},
+      meaning: "An intracellular molecule that relays a signal received by a receptor."},
     {id: "camp", term: "Cyclic AMP", variants: ["cAMP"], meaning: "A small molecule that carries signals inside a cell.", here: "It can activate protein kinases after glucagon or adrenaline binds to a cell surface receptor.",
       match: {cue: "\\b(?:cyclic|ATP|hormone|kinase|glucagon|adrenaline|second messenger|cyclase)\\b"}}
   ]);
@@ -585,10 +585,10 @@
 
   add(7, "hardy", ["a7-genterms"], [biology + "19-1-population-evolution", biology + "19-2-population-genetics"], [
     {id: "population", term: "Population", variants: ["populations"], topics: [4, 7], status: "prerequisite",
-      meaning: "The individuals of one species living in an area at the same time."},
+      meaning: "All members of one species living in the same area at the same time."},
     {id: "gene-pool", term: "Gene pool", variants: ["gene pools"], support: "selective",
       meaning: "All the copies of all the genes carried by members of a population."},
-    {id: "allele-frequency", term: "Allele frequency", variants: ["allele frequencies"], meaning: "The fraction of a gene’s copies in a population that are a particular version.",
+    {id: "allele-frequency", term: "Allele frequency", variants: ["allele frequencies"], meaning: "The proportion of all copies of a gene in a population represented by a particular allele.",
       example: "If 30 of 100 copies are allele A, the frequency of A is 0.30."},
     {id: "hardy-weinberg", term: "Hardy–Weinberg principle", variants: ["Hardy-Weinberg principle", "Hardy–Weinberg", "Hardy-Weinberg", "Hardy–Weinberg equation", "Hardy-Weinberg equation"], support: "selective",
       meaning: "A model for predicting how common gene versions and their combinations will be in a population.", here: "Under the model’s conditions, allele frequencies stay the same across generations."}
@@ -596,7 +596,7 @@
 
   add(7, "varsel", ["a7-hardy", "a4-natsel"], [biology + "19-3-adaptive-evolution"], [
     {id: "disruptive-selection", term: "Disruptive selection", support: "selective",
-      meaning: "Natural selection that favours individuals at both ends of the range of a trait over those in the middle."},
+      meaning: "Selection favouring phenotypes at both extremes rather than the middle."},
     {id: "differential-reproduction", term: "Differential reproductive success", variants: ["differential reproduction", "differential survival"], support: "selective",
       meaning: "Some individuals survive or produce offspring more successfully than others.", here: "This difference can change how common inherited traits are in the next generation."},
     {id: "evolution", term: "Evolution", status: "prerequisite", topics: [4, 7],
@@ -612,7 +612,7 @@
       meaning: "The formation of new species after populations are separated by a physical barrier."},
     {id: "sympatric-speciation", term: "Sympatric speciation", support: "selective",
       meaning: "The formation of new species within the same geographical area."},
-    {id: "genetic-drift", term: "Genetic drift", support: "selective", meaning: "Change in how common gene versions are in a population because of chance.", here: "The effect tends to be stronger in a small population."},
+    {id: "genetic-drift", term: "Genetic drift", support: "selective", meaning: "Random change in allele frequencies, especially strong in small populations.", here: "The effect tends to be stronger in a small population."},
     {id: "gene-flow", term: "Gene flow", support: "selective",
       meaning: "The movement of versions of genes between populations when individuals or their gametes enter another population and contribute to its offspring."}
   ]);
@@ -620,7 +620,7 @@
   add(7, "ecosys", [], [biology + "44-1-the-scope-of-ecology", biology + "45-6-community-ecology"], [
     {id: "habitat", term: "Habitat", variants: ["habitats"], status: "prerequisite", topics: [5, 7], meaning: "The place or type of environment where an organism lives."},
     {id: "ecosystem", term: "Ecosystem", variants: ["ecosystems"], status: "prerequisite", topics: [5, 7],
-      meaning: "The organisms in an area, their physical surroundings and how they interact."},
+      meaning: "A community of organisms interacting with each other and their non-living environment."},
     {id: "community-ecology", term: "Community (ecology)", variants: ["community", "communities"], topics: [5, 7],
       meaning: "The populations of different species living in the same area.",
       match: {cue: "\\b(?:ecosystem\\w*|populations?|habitats?|species|succession|pioneer)\\b"}},
@@ -631,7 +631,7 @@
     {id: "biotic-factor", term: "Biotic factor", variants: ["biotic factors", "biotic condition", "biotic conditions", "biotic"], topics: [5, 7],
       meaning: "An effect of living organisms on another organism in its environment.", example: "The presence of predators is a biotic factor for a prey species."},
     {id: "carrying-capacity", term: "Carrying capacity", support: "selective",
-      meaning: "The population size an environment can support over time with its available resources and conditions."}
+      meaning: "The maximum population size that an environment can support sustainably under given conditions."}
   ]);
 
   add(7, "interact", ["a7-ecosys"], [biology + "45-6-community-ecology"], [
@@ -646,7 +646,7 @@
 
   add(7, "fieldwork", ["a7-ecosys"], [practical, practicalHandbook], [
     {id: "quadrat", term: "Quadrat", variants: ["quadrats", "frame quadrat", "frame quadrats", "point quadrat", "point quadrats"],
-      meaning: "A tool for sampling organisms in a small, known area.", here: "A frame outlines the area. A point quadrat records which organisms are touched at fixed points."},
+      meaning: "A sampling frame used to estimate organisms in a defined area.", here: "A frame outlines the area. A point quadrat records which organisms are touched at fixed points."},
     {id: "transect", term: "Transect", variants: ["transects", "line transect", "line transects", "belt transect", "belt transects"], support: "selective",
       meaning: "A line used to sample changes across a habitat.", here: "A belt transect samples a strip along the line, often using a series of quadrats."},
     {id: "abundance", term: "Abundance", status: "prerequisite",
@@ -666,7 +666,7 @@
 
   add(7, "succession", ["a7-ecosys"], [biology + "45-6-community-ecology"], [
     {id: "succession", term: "Ecological succession", variants: ["succession"], support: "selective",
-      meaning: "Change in the species living in an area over time as organisms arrive, die and alter the environment."},
+      meaning: "The gradual change in species composition of a community over time."},
     {id: "primary-succession", term: "Primary succession", support: "selective",
       meaning: "Ecological succession beginning on a surface where soil has yet to form, such as new bare rock."},
     {id: "secondary-succession", term: "Secondary succession", meaning: "Ecological succession beginning after a disturbance in a place where soil remains."},
@@ -776,7 +776,7 @@
 
   add(8, "genome", ["a4-rnas"], [genomics], [
     {id: "non-coding-dna", term: "Non-coding DNA", variants: ["noncoding DNA"], support: "selective",
-      meaning: "DNA that does not provide the instructions for making a chain of amino acids.",
+      meaning: "DNA sequences that do not code for a polypeptide or an amino acid sequence.",
       here: "Some non-coding DNA helps control genes or encodes RNA with a different job."},
     {id: "dna-sequencing", term: "DNA sequencing", variants: ["sequencing", "sequence the genome"], support: "selective",
       meaning: "Determining the order of bases in a piece of DNA.",
@@ -797,9 +797,9 @@
     {id: "sticky-ends", term: "Sticky ends", variants: ["sticky end", "overhangs"], support: "selective",
       meaning: "Short, single-stranded tails at the ends of some DNA fragments.", here: "Matching tails can pair by their bases."},
     {id: "pcr", term: "Polymerase chain reaction", variants: ["PCR"], support: "selective",
-      meaning: "A laboratory technique that makes many copies of a selected piece of DNA."},
+      meaning: "A method that repeatedly copies a selected DNA sequence using temperature cycles and a DNA polymerase."},
     {id: "primer", term: "Primer (DNA copying)", variants: ["primer", "primers"],
-      meaning: "A short piece of nucleic acid that gives DNA copying a place to start.",
+      meaning: "A short nucleic acid strand that gives DNA polymerase a starting point for DNA synthesis.",
       match: {cue: "\\b(?:DNA|PCR|polymerase|nucleotides?|amplify\\w*|strands?)\\b"}},
     {id: "thermocycler", term: "Thermocycler", variants: ["thermal cycler"], support: "selective", status: "additional",
       meaning: "A machine that repeatedly changes the temperature of samples.", here: "It is used in PCR."},
@@ -811,12 +811,12 @@
     {id: "in-vivo", term: "In vivo", support: "selective",
       meaning: "Inside a living organism or cell."},
     {id: "vector-genetics", term: "Vector (genetics)", variants: ["vector", "vectors", "cloning vector", "cloning vectors"], support: "selective",
-      meaning: "A carrier used to bring DNA into a cell.", example: "A plasmid can be a vector.",
+      meaning: "A DNA carrier, such as a plasmid, used to transfer genetic material into cells.", example: "A plasmid can be a vector.",
       match: {cue: "\\b(?:DNA|plasmids?|cloning|transgenic|ligation|host cells?|recombinant)\\b"}},
     {id: "recombinant-dna", term: "Recombinant DNA", variants: ["recombinant plasmid", "recombinant plasmids"],
       meaning: "DNA that combines pieces joined from different sources."},
     {id: "dna-ligase", term: "DNA ligase", variants: ["ligase"],
-      meaning: "An enzyme that seals breaks in the backbone of a DNA strand.", here: "It can permanently join DNA pieces together."},
+      meaning: "An enzyme that joins DNA fragments by forming bonds in the sugar-phosphate backbone.", here: "It can permanently join DNA pieces together."},
     {id: "transformation", term: "Transformation (genetics)", variants: ["transformation", "transformed cells", "transformed"], support: "selective",
       meaning: "A cell takes up DNA from its surroundings.",
       match: {cue: "\\b(?:plasmids?|DNA|vectors?|recombinant|cloning|host cells?)\\b"}},
@@ -840,8 +840,8 @@
     {id: "vntr", term: "Variable number tandem repeat", variants: ["variable number tandem repeats", "VNTR", "VNTRs"], support: "selective",
       meaning: "A short DNA sequence repeated directly next to itself, with the number of copies varying between individuals."},
     {id: "genetic-fingerprinting", term: "Genetic fingerprinting", synonyms: ["DNA profiling"], support: "selective",
-      meaning: "Comparing patterns in DNA to distinguish individuals or assess how closely they are related."},
+      meaning: "Identification or comparison of individuals using variable regions of their DNA."},
     {id: "gel-electrophoresis", term: "Gel electrophoresis", variants: ["electrophoresis"], support: "selective",
-      meaning: "Using an electric field to separate molecules as they move through a gel.", here: "For the DNA fragments in this course, shorter pieces generally travel further in the same time."}
+      meaning: "A method that separates DNA fragments or proteins by their movement through a gel in an electric field.", here: "For the DNA fragments in this course, shorter pieces generally travel further in the same time."}
   ]);
 })();
