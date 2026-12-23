@@ -716,6 +716,7 @@ load("human-biology/f170-f171-spec-gaps.js");
 load("human-biology/gap-lesson-kit.js");
 load("human-biology/f170-coverage-lessons.js");
 load("human-biology/f171-coverage-lessons.js");
+load("human-biology/f170-f171-examined-points.js");
 load("human-biology/nea-coverage-lessons.js");
 load("human-biology/teaching-flow-f171-evidence.js");
 load("human-biology/f172-copying-and-expression.js");
