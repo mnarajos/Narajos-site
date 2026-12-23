@@ -235,17 +235,15 @@ try {
    await page.locator(`.lesson-more a[href="${practicePath}"]`).press('Enter');
    await page.waitForURL(base+practicePath);
    await page.getByRole('heading',{name:'Muscle fibre evidence',exact:true}).waitFor();
-   assert.equal(await page.locator('main details[open]').count(),0);
-   assert.equal(await page.locator('main details').count(),7);
+   assert.equal(await page.locator('.ip-q').count(),7);
+   assert.equal(await page.locator('main .model-answer').count(),0);
    for(let number=1;number<=7;number++){
-    const review=page.getByLabel(`Review answer ${number}`,{exact:true});
-    await review.press('Enter');
-    const answer=review.locator('..');
-    assert(await answer.evaluate(el=>el.open));
+    const answer=page.locator('#q'+number);
+    await answer.getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
     if(number===1)assert.match(await answer.innerText(),/25%.*60%/s);
     if(number===5)assert.match(await answer.innerText(),/62%/);
     await reflows(page);
-    await review.press('Enter');
+    await answer.getByRole('button',{name:number<7?'Continue to Q'+(number+1):'Finish',exact:true}).press('Enter');
    }
    await page.screenshot({path:`/tmp/narajos-muscle-fibre-evidence-${width}.png`,fullPage:true});
    await page.getByRole('link',{name:'Return to fibre types Learn',exact:true}).press('Enter');
