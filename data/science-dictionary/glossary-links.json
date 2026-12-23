@@ -1657,5 +1657,158 @@
   },
   "water-potential": {
     "entry": "SCI-0970"
+  },
+  "gcse-limewater": {
+    "entry": null
+  },
+  "gcse-litmus-paper": {
+    "entry": null
+  },
+  "gcse-water-vapour": {
+    "entry": null
+  },
+  "gcse-biofuel": {
+    "entry": null
+  },
+  "gcse-geothermal": {
+    "entry": null
+  },
+  "gcse-micrometre": {
+    "entry": null
+  },
+  "gcse-standard-form": {
+    "entry": null
+  },
+  "gcse-glowing-splint": {
+    "entry": null
+  },
+  "gcse-lit-splint": {
+    "entry": null
+  },
+  "gcse-sewage": {
+    "entry": null
+  },
+  "gcse-effluent": {
+    "entry": null
+  },
+  "gcse-sludge": {
+    "entry": null
+  },
+  "gcse-ground-water": {
+    "entry": null
+  },
+  "gcse-raw-material": {
+    "entry": null
+  },
+  "aaq-quiescent": {
+    "entry": null
+  },
+  "aaq-meninges": {
+    "entry": null
+  },
+  "aaq-cerebrospinal-fluid": {
+    "entry": null
+  },
+  "aaq-cirrhosis": {
+    "entry": null
+  },
+  "aaq-spirometry": {
+    "entry": null
+  },
+  "aaq-blastocyst": {
+    "entry": null
+  },
+  "aaq-supernatant": {
+    "entry": null
+  },
+  "aaq-macronutrient": {
+    "entry": null
+  },
+  "myofibril": {
+    "entry": null
+  },
+  "sarcomere": {
+    "entry": null
+  },
+  "troponin": {
+    "entry": null
+  },
+  "tropomyosin": {
+    "entry": null
+  },
+  "myosin": {
+    "entry": null
+  },
+  "actin": {
+    "entry": null
+  },
+  "osmoreceptor": {
+    "entry": null
+  },
+  "aquaporin": {
+    "entry": null
+  },
+  "podocyte": {
+    "entry": null
+  },
+  "glomerulus": {
+    "entry": null
+  },
+  "bowmans-capsule": {
+    "entry": null
+  },
+  "phosphocreatine": {
+    "entry": null
+  },
+  "glycogenesis": {
+    "entry": null
+  },
+  "glycogenolysis": {
+    "entry": null
+  },
+  "gluconeogenesis": {
+    "entry": null
+  },
+  "autosome": {
+    "entry": null
+  },
+  "epistasis": {
+    "entry": null
+  },
+  "oestrogen-receptor-positive": {
+    "entry": null
+  },
+  "oestrogen-receptor-negative": {
+    "entry": null
+  },
+  "thermocycler": {
+    "entry": null
+  },
+  "cuvette": {
+    "entry": null
+  },
+  "casein": {
+    "entry": null
+  },
+  "ks3-incompressible": {
+    "entry": null
+  },
+  "ks3-ovule": {
+    "entry": null
+  },
+  "ks3-vacuum": {
+    "entry": null
+  },
+  "ks3-rotation": {
+    "entry": null
+  },
+  "ks3-axis": {
+    "entry": null
+  },
+  "ks3-pivot": {
+    "entry": null
+  },
+  "ks3-universal-indicator": {
+    "entry": null
   }
 }

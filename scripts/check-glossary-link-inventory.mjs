@@ -13,4 +13,5 @@ for(const [id,record] of Object.entries(links)){
  const courses=found.length?found[0].courses:['alevel-biology'];assert(courses.some(course=>entries[0].courses.includes(course)),id+': course-specific dictionary entry');
 }
 for(const m of read('scripts/check-gcse-glossary-alignment.mjs').matchAll(/\["(gcse-[^"]+)", "(SCI-\d+)"\]/g))assert.equal(links[m[1]]?.entry,m[2],m[1]+': preserve reviewed pair');
-console.log(`Glossary-link inventory: ${Object.keys(links).length} valid course-scoped records; reviewed GCSE pairs retained.`);
+const linked = Object.values(links).filter(record => record.entry !== null).length;
+console.log(`Glossary-link inventory: ${linked} course-scoped links and ${Object.keys(links).length-linked} recorded missing entries; reviewed GCSE pairs retained.`);
