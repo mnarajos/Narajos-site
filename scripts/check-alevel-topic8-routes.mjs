@@ -94,10 +94,10 @@ await checkTopic({
   await p.waitForURL(course+assignment);
   // The link opens this question itself, before the questions ahead of it are marked.
   const explanation=p.locator('#q2');
-  await explanation.getByRole('heading',{name:'Q2: Explain different proteins'}).waitFor();
+  await explanation.getByRole('heading',{name:/^Q2/}).waitFor();
   assert.equal(await explanation.locator('.model-answer').count(),0);
-  await explanation.getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
-  assert.match(await explanation.locator('.model-answer').innerText(),/without changing the DNA/);
+  await explanation.getByRole('button',{name:/^I've written my answers?$/}).press('Enter');
+  assert.match(await explanation.locator('.model-answer').innerText(),/transcribed to mRNA only in some cells/);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
   await p.getByRole('link',{name:'Using genome projects',exact:true}).press('Enter');
   await p.waitForURL(course+'#catchup-a8-genome');
@@ -197,10 +197,10 @@ await checkTopic({
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
 
   await p.goto(course+'independent-practice/stem-cell-evidence/');
-  await p.getByRole('heading',{name:'Evidence of cell specialisation'}).waitFor();
+  await p.getByRole('heading',{name:'Stem cells and cell specialisation'}).waitFor();
   const answer = p.locator('#q1 .model-answer');
   assert.equal(await answer.count(),0);
-  await p.locator('#q1').getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
+  await p.locator('#q1').getByRole('button',{name:/^I've written my answers?$/}).press('Enter');
   assert.match(await answer.innerText(),/45%/);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
 

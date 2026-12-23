@@ -78,7 +78,15 @@
       hints:['Find the required length at each locus and check whether each candidate has it.'],
       correct:'Both P and Q have the required 150, 250 and 350 bp lengths at A, B and C. The three loci do not distinguish them.',
       retry:'At each locus, compare the offspring length absent from the known parent with both candidates.',
-      model:'Both are compatible: each has 150 bp at A, 250 bp at B and 350 bp at C. Test more loci and consider other evidence; this table gives no parentage probability.',next:'challenge-mixture'
+      model:'Both are compatible: each has 150 bp at A, 250 bp at B and 350 bp at C. Test more loci and consider other evidence; this table gives no parentage probability.',next:'challenge-mismatch'
+    },
+    'challenge-mismatch': {
+      route:'challenge',title:'A length that neither parent has',
+      intro:`<p>A plant nursery crossed two plants of a diploid species and grew a seedling. One plant produced the egg cell and the other produced the pollen. At two other VNTR loci, the seedling’s lengths fit both parents. The table shows a third locus.</p>${table('Lengths at one locus (bp)', ['Plant','Lengths'], [['Egg parent','300, 320'],['Pollen parent','320, 360'],['Seedling','320, 340']]).replace(/^<p.*?<\/p>/, '').replace('class="fingerprint-table"', 'class="fingerprint-table fingerprint-table-short"')}`,
+      prompt:'Suggest two reasons why the seedling has a 340 bp fragment. (2 marks)',kind:'written',
+      hints:['Think about the DNA, the cross and how the samples were handled.'],
+      criteria:'<p>Mark points (any two):</p><ul><li>A mutation changed the number of repeats.</li><li>Pollen from a different plant fertilised the egg cell.</li><li>The samples were mixed up or contaminated.</li></ul>',
+      model:'Neither proposed parent has a 340 bp fragment at this locus. A mutation may have changed the number of repeats, so the fragment is a different length. Pollen from a different plant may have fertilised the egg cell. The samples may have been mixed up or contaminated. Repeating the test and comparing more loci would help to show which reason is correct.',next:'challenge-mixture'
     },
     'challenge-mixture': {
       route:'challenge',title:'Interpret a model mixture',
@@ -106,7 +114,7 @@
       model:'Matching lengths at four loci are compatible with a shared source, but the negative control suggests possible contamination, so the run needs investigation. Even a valid profile cannot establish when or how DNA was deposited or prove presence. Repeat with valid controls, check the reference and use more loci and independent evidence.',next:null
     }
   };
-  const previousTask = {'learn-worked':'learn-travel','learn-guided':'learn-worked','learn-independent':'learn-guided','challenge-parents':'challenge-length','challenge-mixture':'challenge-parents','challenge-incomplete':'challenge-mixture','challenge-contamination':'challenge-incomplete'};
+  const previousTask = {'learn-worked':'learn-travel','learn-guided':'learn-worked','learn-independent':'learn-guided','challenge-parents':'challenge-length','challenge-mismatch':'challenge-parents','challenge-mixture':'challenge-mismatch','challenge-incomplete':'challenge-mixture','challenge-contamination':'challenge-incomplete'};
   const routeInfo = {
     learn:{title:'Learn',description:'Read fragment lengths, then compare profiles and their limits.',first:'learn-travel'},
     challenge:{title:'Challenge',description:'Interpret unfamiliar family, mixture and trace evidence.',first:'challenge-length'}
