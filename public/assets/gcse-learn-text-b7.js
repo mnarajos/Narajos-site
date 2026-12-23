@@ -46,7 +46,7 @@ export const gcseLearnTextB7 = {
   idea: "In a food chain, energy and biomass pass from producers to consumers, and the populations in the chain depend on each other.",
   parts: [
    ["Food chains", "A food chain starts with a producer. A producer is usually a green plant or an alga, and it makes glucose by photosynthesis. Producers are eaten by primary consumers. Primary consumers are eaten by secondary consumers, and these may be eaten by tertiary consumers. The photo below shows sea lettuce, a green seaweed on the shore. It is a producer, because it makes glucose by photosynthesis."],
-   ["Predators and prey", "Predators hunt and eat other animals. The animals they eat are prey. In a stable community, the numbers of predators and prey rise and fall in cycles, because the number of prey affects the number of predators that can be fed."],
+   ["Predators and prey", "Predators hunt and eat other animals. The animals they eat are prey. In a stable community, the numbers of predators and prey rise and fall in cycles, because the number of prey affects the number of predators that can be fed. The photo below shows a ladybird, which is a predator, among aphids, which are its prey."],
    ["Starting to sample", "To find out how many organisms live in a habitat, scientists sample the habitat. A quadrat is a square frame, often 0.5 m or 1 m wide. Place it on the ground at random and count the organisms inside. Repeat many times to get a good estimate."]
   ],
   watch: "Arrows in a food chain show the direction of energy transfer, so they point from the food to the feeder.",
