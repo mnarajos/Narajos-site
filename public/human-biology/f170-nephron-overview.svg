@@ -30,6 +30,8 @@
 <path d="M112 146L99 126" stroke="#111" stroke-width="1.3" fill="none"/>
 <text x="8" y="212">Tubule</text>
 <path d="M54 208H70" stroke="#111" stroke-width="1.3" fill="none"/>
+<text x="8" y="354">Collecting duct</text>
+<path d="M119 348L160 327" stroke="#111" stroke-width="1.3" fill="none"/>
 <text x="212" y="102" text-anchor="middle">Blood</text><text x="212" y="122" text-anchor="middle">capillaries</text>
 <text x="208" y="182" text-anchor="middle">Some water</text><text x="208" y="202" text-anchor="middle">and ions</text><text x="208" y="222" text-anchor="middle">reabsorbed</text>
 <text x="140" y="396" text-anchor="middle">Remaining fluid and wastes</text><text x="140" y="416" text-anchor="middle">continue as urine</text>

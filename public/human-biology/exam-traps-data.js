@@ -715,6 +715,29 @@ window.HumanExamTraps = {
    "why": "A FeNO test measures nitric oxide in the breath. A high level points to inflamed airways.",
    "write": "A FeNO test.",
    "from": "OCR examiners’ report, June 2026, Unit F170: a number of students chose the sphygmomanometer test."
+  },
+  {
+   "exam": "A clinic tests the urine of a patient who often feels tired. State one benefit of using a reagent strip for this test.",
+   "marks": 1,
+   "pupil": "It is quick and cheap.",
+   "ask": "Which answer is most likely to gain the mark?",
+   "opts": [
+    "It is quick and cheap to carry out",
+    "It is easy for a nurse to use",
+    "One strip tests for several substances",
+    "It proves which disease the patient has"
+   ],
+   "a": 2,
+   "fb": [
+    "This is true of many tests. It does not say what this test does for the patient.",
+    "This is also true of many tests. Say what the strip can show.",
+    null,
+    "A strip is a screening test. The result needs confirming."
+   ],
+   "hint": "Which answer could be true only of this test?",
+   "why": "‘Quick’, ‘cheap’ and ‘easy’ fit almost any test. Say what this test shows, or how the result helps the patient.",
+   "write": "One strip tests for several substances at once, such as glucose and protein, so it can find a problem before there are symptoms.",
+   "from": "OCR mark scheme, June 2026, Unit F170: for the benefits of another test, ‘quick’, ‘cost’ and ‘easy to use’ were not accepted."
   }
  ],
  "f170/3.1.1.sources": [
@@ -1236,6 +1259,31 @@ window.HumanExamTraps = {
    "why": "Name the surface. A door handle, a person’s skin and soil are precise. ‘Surfaces’ is not.",
    "write": "On the handle of a classroom door.",
    "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170: unqualified ‘surfaces’ was not accepted. Named surfaces, such as handrails or skin, were accepted."
+  }
+ ],
+ "f170/4.1.4.cultures": [
+  {
+   "exam": "A student lifts the lid of an agar plate only a little while adding bacteria. Give one reason for this.",
+   "marks": 1,
+   "pupil": "To stop contamination.",
+   "ask": "Which rewrite gains the mark?",
+   "opts": [
+    "To stop any contamination of the plate",
+    "To keep the experiment clean and safe",
+    "To stop microbes in the air landing on the agar",
+    "To stop the bacteria on the agar drying out"
+   ],
+   "a": 2,
+   "fb": [
+    "Say what would contaminate the plate, and where it comes from.",
+    "‘Clean’ and ‘safe’ are too vague. Say what could get in or out.",
+    null,
+    "The lid is open for only a few seconds, so this is not the main reason."
+   ],
+   "hint": "What could get in through a wide gap, and from where?",
+   "why": "‘Contamination’ alone is too vague. Say what contaminates what: microbes from the air could land on the agar.",
+   "write": "Fewer microbes from the air land on the agar, so only the intended bacteria grow.",
+   "from": "OCR practice paper and mark scheme, 2025, Unit F170: ‘contamination’ was not accepted unless the student said more."
   }
  ],
  "f170/4.1.4": [

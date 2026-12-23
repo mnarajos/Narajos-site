@@ -9,7 +9,7 @@
   window.KeystoneGapLessons([
     { k: "f171/1.2.2.causes", p: false, t: "Why do physiological disorders develop?",
       g: "Match named disorders to their causes, explain why occupation matters, and weigh the benefits and limits of polypharmacy.",
-      h: ["Most disorders have more than one cause.", "Occupation is a major cause of injury, disease and economic loss.", "Polypharmacy treats several conditions but raises the risk of adverse drug reactions."],
+      h: ["Most disorders have more than one cause.", "Occupation is a major cause of injury, disease and economic loss.", "Polypharmacy treats several conditions but gives an increased risk of side effects and interactions."],
       s: [
         ["i", "causes", "Many causes", [
           "A physiological disorder is a condition in which part of the body does not work normally. Most disorders have more than one cause. Causes include inherited traits, diet and exercise, lifestyle, environment, infection, autoimmunity and occupation.",
@@ -24,14 +24,14 @@
           [["They inherit a faulty allele for it.", "Hydatid disease is an infection, not an inherited condition."], ["They breathe much more polluted air.", "Hydatid disease is not caused by air pollution."], ["They take many medicines at once.", "That describes polypharmacy."]],
           "The tapeworm eggs are passed on by dogs that have eaten infected sheep organs.", "Which animals do sheep farmers work with?"],
         ["i", "polypharmacy", "Polypharmacy", [
-          "Polypharmacy means taking several medicines at the same time. It is common in older people who have several long-term conditions. The benefit is that each condition is treated, which can improve health and length of life.",
-          "The limitations: the more medicines a person takes, the higher the chance of an adverse drug reaction, because medicines can interact or their side effects can add together. People may also muddle their doses. A regular review checks that each medicine is still needed."]],
+          "Polypharmacy means taking several medicines regularly at the same time, often five or more. It is common in older people who have several long-term conditions. The benefit is that several conditions are treated or managed together, which can improve quality of life and extend life.",
+          "The main limitation is an increased risk of side effects and of interactions between the medicines. A harmful, unwanted effect of a medicine is called an adverse drug reaction (ADR). Write ‘increased risk’, not just ‘side effects’, because one medicine can have side effects too. People may also not take every medicine as instructed. A regular review checks that each medicine is still needed."]],
         ["c", "meaning", "What is polypharmacy?", "Taking several medicines at once.",
           [["Taking one medicine for too long.", "Polypharmacy is about the number of medicines."], ["Buying medicines without advice.", "Polypharmacy usually involves prescribed medicines."], ["Refusing all prescribed medicines.", "Polypharmacy means taking many medicines, not none."]],
           "Poly means many: several medicines are taken at the same time.", "What does poly mean?"],
         ["w", "poly-written", "Explain one benefit and one limitation of polypharmacy for an older person with several long-term conditions.",
-          ["Benefit: each condition is treated, so health or length of life can improve.", "Limitation: a higher risk of adverse drug reactions, because medicines interact or side effects add together."],
-          "Each of the person's conditions is treated, which can improve their health. However, taking several medicines raises the risk of an adverse drug reaction, because the medicines can interact.", "Think about treating each condition, and about medicines interacting."]
+          ["Benefit: each condition is treated, so health or length of life can improve.", "Limitation: an increased risk of side effects (adverse drug reactions), because the medicines can interact."],
+          "Each of the person's conditions is treated, which can improve their health. However, there is an increased risk of side effects, because the medicines can interact with each other.", "Think about treating each condition, and about medicines interacting."]
       ] },
     { k: "f171/2.1.transplants", p: false, t: "What can gene, cell and organ transplants treat?",
       g: "Distinguish organ, cell and gene therapies and judge which is suitable for a given fault.",
@@ -55,7 +55,7 @@
       ] },
     { k: "f171/2.2.autoimmune", p: false, t: "How are multiple sclerosis and rheumatoid arthritis managed?",
       g: "Explain why these autoimmune diseases are managed and not cured, and what each kind of management does.",
-      h: ["Neither disease can be cured at present; management relieves symptoms and slows damage.", "Medication reduces the immune attack or the inflammation.", "Physiotherapy and occupational therapy keep people moving and independent."],
+      h: ["Neither disease can be cured at present; management relieves symptoms and slows damage.", "Immunosuppressants reduce the activity of the immune system and reduce inflammation. They do not stop it.", "Physiotherapy and occupational therapy keep people moving and independent."],
       s: [
         ["i", "why", "Why management, not cure", [
           "Multiple sclerosis (MS) and rheumatoid arthritis are autoimmune diseases. In MS the immune system damages the myelin around nerve fibres in the brain and spinal cord, so impulses travel more slowly. In rheumatoid arthritis it attacks the lining of joints, which become swollen, painful and stiff.",
@@ -65,11 +65,15 @@
           [["Cure, as the disease has gone.", "MS cannot be cured at present, and symptoms can return."], ["Palliation, at the end of life.", "Palliative care relieves symptoms when a disease cannot be cured; this is a symptom-free period."], ["Relapse, as the symptoms have returned.", "A relapse is when symptoms come back. This person has had none for a year."]],
           "Remission is a period when symptoms ease or disappear. The disease is still present.", "Could the symptoms come back?"],
         ["i", "how", "Ways of managing", [
-          "Medication: some medicines reduce the activity of the immune system, so there is less damage and there are fewer relapses. Anti-inflammatory medicines and pain relief reduce swelling and pain in rheumatoid arthritis. Medicines that lower immune activity raise the risk of infection.",
-          "Supportive therapies: physiotherapy and exercise keep muscles strong and joints moving. Occupational therapy adapts daily tasks and the home so that the person stays independent. Surgery can replace a badly damaged joint. Progress is monitored with scores such as DAS28 for rheumatoid arthritis."]],
+          "Medication: immunosuppressants reduce the activity of the immune system. They do not stop it. This reduces inflammation and damage, and makes remission more likely. Because the immune system is less active, the risk of infection is higher. Other medicines relieve pain.",
+          "Supportive therapies: physiotherapy and exercise keep muscles strong and joints moving. Occupational therapy adapts daily tasks and the home so that the person stays independent. Surgery can replace a badly damaged joint.",
+          "Monitoring: rheumatoid arthritis is followed with the Disease Activity Score for 28 joints (DAS28). It combines a check of 28 joints for swelling and tenderness, a blood test for inflammation, and how the patient feels. A lower score means that the disease is less active."]],
         ["c", "medicine", "How does a medicine that lowers immune activity help in rheumatoid arthritis?", "Less immune attack on the joints.",
           [["It kills the bacteria in the joints.", "Rheumatoid arthritis is not caused by bacteria."], ["It replaces the damaged joints.", "Surgery, not medication, replaces a joint."], ["It rebuilds myelin on the nerves.", "Myelin damage is a feature of MS, not of rheumatoid arthritis."]],
           "The joints are damaged by the person's own immune system, so lowering its activity slows the damage.", "What is attacking the joints?"],
+        ["c", "das28", "A patient starts a new medicine for rheumatoid arthritis. Over six months her DAS28 score falls from 5.1 to 2.8. What does this suggest?", "Her arthritis has become less active.",
+          [["Her arthritis has been cured.", "A lower score means less activity. The disease is still present and could become more active again."], ["Fewer of her joints are being checked.", "The same 28 joints are checked each time."], ["Her joints have more inflammation.", "More inflammation would raise the score."]],
+          "A lower DAS28 score means less disease activity. It does not show that the disease has gone.", "Does a lower score mean more or less disease activity?"],
         ["w", "msra-written", "Explain why physiotherapy is described as management and not as a cure for multiple sclerosis.",
           ["Physiotherapy keeps muscles strong and helps movement and balance.", "It improves quality of life or independence.", "It does not stop the immune system damaging myelin, so the cause remains."],
           "Physiotherapy keeps muscles strong and helps with movement and balance, which improves quality of life. It does not stop the immune system damaging myelin, so the cause of the disease remains and it is not a cure.", "Does physiotherapy change the cause?"]
@@ -105,7 +109,7 @@
           [["A live but weakened pathogen.", "That is a live attenuated vaccine."], ["mRNA coding for one antigen.", "That is an mRNA vaccine."], ["A whole pathogen that was killed.", "That is an inactivated vaccine."]],
           "A toxoid is a toxin made harmless, so antibodies form against the toxin.", "The name contains the word toxin."],
         ["i", "compare", "Advantages, disadvantages and boosters", [
-          "Live attenuated vaccines give strong, long-lasting immunity, but they are unsuitable for people with weak immune systems. Inactivated, subunit and toxoid vaccines cannot cause the disease, so they are safer for these people, but the response is weaker and booster doses are needed. mRNA and viral vector vaccines can be designed quickly, though some need very cold storage.",
+          "A live attenuated vaccine contains a weakened pathogen that can still multiply a little. The immune system meets all of its antigens, so T cells and B cells both respond strongly, and memory cells form. Immunity is strong and long-lasting, but these vaccines are unsuitable for people with weak immune systems. Inactivated, subunit and toxoid vaccines cannot cause the disease, so they are safer for these people, but the response is weaker and booster doses are needed. mRNA and viral vector vaccines can be designed quickly, though some need very cold storage.",
           "The first dose primes the immune system: memory cells are made. A booster is a later dose that activates these memory cells, so more antibodies are made, more quickly, and immunity lasts longer."]],
         ["c", "weak", "Why is a subunit vaccine suitable for a person with a weak immune system?", "It cannot cause the disease.",
           [["It contains a live pathogen.", "A subunit vaccine has no whole pathogen."], ["It needs no immune response.", "Every vaccine works through an immune response."], ["It never needs a booster.", "Subunit vaccines often need boosters."]],
@@ -113,9 +117,9 @@
         ["c", "booster", "What does a booster dose do?", "It activates memory cells again.",
           [["It kills the pathogen in the blood.", "A vaccine does not kill pathogens directly."], ["It supplies ready-made antibodies.", "A vaccine makes the body produce its own antibodies."], ["It removes the old memory cells.", "A booster activates memory cells; it does not remove them."]],
           "Memory cells from the first dose respond to the booster, giving more antibodies, faster.", "Which cells remain after the first dose?"],
-        ["w", "conjugate", "Explain why babies are given a conjugate vaccine and not a plain polysaccharide vaccine.",
-          ["Babies respond weakly to a polysaccharide on its own.", "Joining the polysaccharide to a protein gives a stronger immune response.", "So memory cells form and protection lasts longer."],
-          "A baby's immune system responds weakly to a polysaccharide alone. In a conjugate vaccine the polysaccharide is joined to a protein, which gives a stronger response, so memory cells form and protection lasts.", "What is added to the polysaccharide?"]
+        ["w", "live-memory", "The chickenpox vaccine contains a live attenuated virus. Explain how it protects a child who meets the chickenpox virus years later.",
+          ["The weakened virus has antigens that activate T cells and B cells.", "Memory cells form and stay in the body.", "When the child meets the virus, the memory cells respond faster and make more antibodies, so the virus is destroyed before symptoms develop."],
+          "The weakened virus has antigens that activate the child’s T cells and B cells, and memory cells form. If the child meets the chickenpox virus later, the memory cells respond faster and more antibodies are made, so the virus is usually destroyed before symptoms develop.", "Which cells stay in the body after the vaccine? What do they do when the real virus arrives?"]
       ] },
     { k: "f171/4.1.practitioners", p: false, t: "Who does what in a diagnosis?",
       g: "Describe the roles of a GP, nurse, pathologist, radiologist and dermatologist, and explain how interpersonal skills help diagnosis.",

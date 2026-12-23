@@ -44,7 +44,9 @@ try {
       assert.match(done, /Correct\./); assert(done.includes(q.write) && done.includes(q.from), `${key} ${n}: wording and source`);
       for (const size of width === 320 ? ['', '200%'] : ['']) {
         await page.evaluate(s => { document.documentElement.style.fontSize = s; }, size);
-        assert(await box.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth + 1), `${key} ${n}: fits at ${width}px ${size}`);
+        // units-together.js re-wraps a number and its unit just after the text size changes, so allow the layout to settle before judging it.
+        const fits = await page.waitForFunction(() => { const el = document.querySelector('.exam-traps'); return el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth + 1; }, null, { timeout: 3000 }).then(() => true, () => false);
+        assert(fits, `${key} ${n}: fits at ${width}px ${size}`);
       }
       await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
       if (n < traps.length - 1) await box.getByRole('button', { name: 'Next question', exact: true }).click();
