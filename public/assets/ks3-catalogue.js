@@ -12,6 +12,7 @@ import { separationOrder } from "./separation-order.js";
 import { ks3ExplanationVisuals, ks3StepVisuals } from "./ks3-step-visuals.js";
 import { particleAnimations } from "./ks3-particle-animations.js";
 import { photo } from "./catchup-photos.js";
+import { ks3Photo } from "./ks3-photos.js";
 
 const illustrations = {
   "fair-tests": ["ramps", "The same toy car on a low ramp and a higher ramp."],
@@ -559,6 +560,8 @@ function renderLesson(lesson, year, index) {
     explanation.append(scienceParagraph(text));
     const figure = explanationVisual(lesson, index);
     if (figure) explanation.append(figure);
+    const realPhoto = ks3Photo(lesson.id, index);
+    if (realPhoto) explanation.append(realPhoto);
     if (lesson.id === "health-and-lifestyle" && index === 0) {
       const media = element("lesson-media");
       media.setAttribute("resource", "food-energy");

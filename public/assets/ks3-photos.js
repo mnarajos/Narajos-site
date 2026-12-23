@@ -1,0 +1,34 @@
+// Photographs of the real thing for KS3 lessons. Each sits after the numbered explanation (counted from 0) and after its diagram.
+// The paragraph must refer to the photo. The note must claim only what the photo shows, and must not answer a question in the lesson.
+import { photo } from "./catchup-photos.js";
+
+const ks3Photos = {
+  "states-of-matter": {1: ["melting-ice-at-zero", "Ice melting at 0 °C",
+    "Solid ice and liquid water are in the glass together. The thermometer reads 0 °C."]},
+  "the-body": {
+    0: ["air-sacs-in-a-lung-sem", "Air sacs in a lung",
+      "Lung tissue seen with a powerful microscope. Each hollow is an air sac. The colour is added by computer."],
+    1: ["red-blood-cells-sem-close-up", "Red blood cells",
+      "These cells carry oxygen in the blood. The picture was made with a powerful microscope, and the colour is added by computer."]},
+  reproduction: {1: ["newly-fertilised-human-egg", "A human egg cell soon after a sperm cell entered it",
+    "The two small round shapes in the middle are nuclei. One came from the egg cell and one came from the sperm cell. They have not joined yet."]},
+  space: {0: ["earth-half-in-daylight", "Day and night on Earth",
+    "A spacecraft called Galileo took this photo of Earth in 1992. The Sun is shining from the right. It is daytime on the bright half and night on the dark half."]},
+  "periodic-table": {
+    2: ["chlorine-bromine-iodine-bulbs", "Three elements from Group 7",
+      "From left to right: chlorine, bromine and iodine. The glass bulbs are sealed because these elements are toxic."],
+    3: ["noble-gases-glowing", "Five elements from Group 0",
+      "Top row: helium, neon and argon. Bottom row: krypton and xenon. They glow here because a high voltage is applied to them. Normally they have no colour."]},
+  "separating-techniques": {1: ["filtering-a-blue-liquid", "Filtering in the laboratory",
+    "The filter paper is folded into a cone and sits in a funnel. The liquid that passes through the paper drips into the flask."]},
+  electricity: {1: ["lifting-magnet-railway-rails", "A magnet at work",
+    "A round magnet on the arm of this machine is lifting old steel railway rails. Electromagnets are used for this job."]}
+};
+
+export function ks3Photo(lessonId, index) {
+  const entry = ks3Photos[lessonId]?.[index];
+  if (!entry) return null;
+  const figure = photo(...entry);
+  figure.classList.add("ks3-real-photo");
+  return figure;
+}
