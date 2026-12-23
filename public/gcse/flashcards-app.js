@@ -53,7 +53,7 @@ function create(env){
   if(fresh)acts.push({id:"new",href:"#flashmixed"+suffix,label:"Learn new cards"});
   if(secDue)acts.push({id:"secure",href:"#flashsecure"+suffix,label:"Check secure cards ("+secDue+" ready)"});
   if(weak)acts.push({id:"weak",href:"#flashweak"+suffix,label:"My weak cards"});
-  var main=acts[0],visible=acts.filter(function(a,k){return k>0&&a.id==="secure";}),more=acts.filter(function(a,k){return k>0&&a.id!=="secure";});
+  var main=acts[0]&&acts[0].id!=="weak"?acts[0]:null,visible=acts.filter(function(a){return a!==main&&a.id==="secure";}),more=acts.filter(function(a){return a!==main&&a.id!=="secure";});
   var h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1>'+(sc?E.esc(sc.name)+' flashcards':'Flashcards')+'</h1>'+
    (E.subjectShortcuts?.(subject,"flashcards")||"")+(subject?"":(E.toolSubjects?.("flashcards")||""))+
    (subject?'<nav class="gcse-study-shortcuts" aria-label="Flashcards by paper">'+papers.map(function(p){
@@ -94,7 +94,7 @@ function create(env){
    ids=base.filter(function(c){return engine.weak(c.id);});
    return shuffle(ids).map(function(c){return c.id;});
   }
-  else if(/^flashmixed(?:-[bcp])?$/.test(route))ids=shuffle(base.filter(isNew)).slice(0,12);
+  else if(/^flashmixed(?:-[bcp])?$/.test(route))ids=root.KeystoneFlashRunner.distinct(shuffle(base.filter(isNew)),function(c){return c.back;}).slice(0,12);
   else if(/^cards-[bcp]\d+$/.test(route))ids=base.filter(function(c){return c.topic===route.slice(6);});
   else if(/^paperflash-[bcp]\d$/.test(route)){
    var p=E.PAPERS.filter(function(p){return p.id===route.slice(11);})[0];ids=p?base.filter(function(c){return p.topics.indexOf(c.topic)>=0;}):[];
@@ -105,7 +105,9 @@ function create(env){
  function applyTier(session){
   if(!session)return session;
   var allowed=function(id){return valid(card(id));};
-  var oldFront=session.queue[0];session.queue=session.queue.filter(allowed);
+  var oldFront=session.queue[0];
+  if(!session.original.every(allowed))delete session.undo;
+  session.queue=session.queue.filter(allowed);
   if(oldFront!==session.queue[0]){session.phase="front";delete session.draftId;delete session.draft;}
   session.original=session.original.filter(allowed);
   session.complete=Math.min(session.complete,session.original.length);
@@ -114,7 +116,7 @@ function create(env){
  var deckReturn;
  /* The card screen, Type it / Flip it, hints, "my answer was right too" and the end screen are the shared flashcard runner. */
  /* Typed answers: the shared matcher, with this course's answer rules from /gcse/flashcard-rules.js. */
- var rules=root.KeystoneGcseFlashRules||{},FM=root.KeystoneFlashMatch.create({alts:rules.ALTS,strict:rules.STRICT,twins:rules.TWINS,hintAuto:rules.FHINT_AUTO,board:"AQA",otherTermRejects:false,
+ var rules=root.KeystoneGcseFlashRules||{},FM=root.KeystoneFlashMatch.create({alts:rules.ALTS,strict:rules.STRICT,twins:rules.TWINS,hintAuto:rules.FHINT_AUTO,flip:rules.FLIP,board:"AQA",otherTermRejects:false,
   terms:function(){var t=[];cards.forEach(function(c){[c.back].concat(c.aliases||[]).forEach(function(w){t.push(w);});});return t;}});
  var runner=root.KeystoneFlashRunner.create({
   engineId:"gcse-trilogy-8464",storageKey:activeKey,modeKey:"narajos-gcse-review-mode-v1",
@@ -125,7 +127,7 @@ function create(env){
   learn:function(base){var c=card(base.id);return c&&c.topic?{href:"#topic-"+c.topic}:null;},
   leaveLabel:"✕ Leave flashcards",
   context:function(base){var c=card(base.id),t=c&&topicInfo[c.topic],paper=active&&E.PAPERS.find(function(p){return active.route==="paperflash-"+p.id;});return [paper&&paper.name,t?t.name:"Mixed science"].filter(Boolean).join(" · ");},
-  fmatch:FM.match,fnote:FM.note,freject:FM.reject,fhintAuto:FM.hintAuto,
+  fmatch:FM.match,fnote:FM.note,freject:FM.reject,fhintAuto:FM.hintAuto,flipOnly:FM.flipOnly,
   reportsUrl:function(){return "/api/answer-reports";},
   reportRef:function(base){var m=/^([a-z0-9]+)-(\d+)$/.exec(base.id)||[];return {deck:m[1]||"gcse",id:(m[1]||"gcse")+":"+(m[2]||"0")};},
   quips:["Science-tific! 🔬","You’re on a roll! 🧪","Another set secured! 🌟","Recall power activated! ⚡"],

@@ -39,7 +39,7 @@ var active=null,previousRoute="",previousEntry=0,pending=null;
 function hbHash(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619);}return(x>>>0).toString(36);}
 /* The card screen, Type it / Flip it, hints, "my answer was right too" and the end screen are the shared flashcard runner. */
 /* Typed answers: the shared matcher, with this course's answer rules from /human-biology/flashcard-rules.js. */
-var flashRules=window.KeystoneHumanBiologyFlashRules||{},FM=window.KeystoneFlashMatch?window.KeystoneFlashMatch.create({alts:flashRules.ALTS,strict:flashRules.STRICT,twins:flashRules.TWINS,hintAuto:flashRules.FHINT_AUTO,board:"OCR",otherTermRejects:false,
+var flashRules=window.KeystoneHumanBiologyFlashRules||{},FM=window.KeystoneFlashMatch?window.KeystoneFlashMatch.create({alts:flashRules.ALTS,strict:flashRules.STRICT,twins:flashRules.TWINS,hintAuto:flashRules.FHINT_AUTO,flip:flashRules.FLIP,board:"OCR",otherTermRejects:false,
  terms:function(){var t=[];Object.keys(byCard).forEach(function(id){var c=byCard[id];[c.a].concat(c.aliases||[]).forEach(function(w){t.push(w);});});return t;}}):null;
 var runner=window.KeystoneFlashRunner?window.KeystoneFlashRunner.create({
  engineId:"ocr-human-biology-f170",storageKey:sessionKey,modeKey:"narajos-human-biology-review-mode-v1",
@@ -53,7 +53,7 @@ var runner=window.KeystoneFlashRunner?window.KeystoneFlashRunner.create({
  get leaveHref(){return "#"+(active?flashcardReturn(active.scope)[0]:"flashcards");},
  leaveLabel:"✕ Leave flashcards",
  context:function(base){var c=byCard[base.id];return c?c.sectionId+" · "+(c.sectionTitle||(bySection[c.sectionId]||{}).title||""):"";},
- fmatch:FM?FM.match:null,fnote:FM?FM.note:null,freject:FM?FM.reject:null,fhintAuto:FM?FM.hintAuto:null,
+ fmatch:FM?FM.match:null,fnote:FM?FM.note:null,freject:FM?FM.reject:null,fhintAuto:FM?FM.hintAuto:null,flipOnly:FM?FM.flipOnly:null,
  reportsUrl:function(){return "/api/answer-reports";},
  reportRef:function(base){return {deck:"hbio",id:"hbio:"+hbHash(String(base.id))};},
  quips:["Well done, future clinician! 🩺","Another set secured! 🌟","Recall power activated! ⚡","That is learning sticking! 🧠"],
@@ -63,7 +63,8 @@ var runner=window.KeystoneFlashRunner?window.KeystoneFlashRunner.create({
   var next=active&&active.scope.startsWith("f171")?"f171-new":"new",fresh=cardsFor(next).length;
   return {back:back,more:ctx.good&&fresh>0?{href:"#cards/"+next,label:"Learn "+Math.min(12,fresh)+" new cards"}:null};
  },
- onFinish:function(){active=null;}
+ onFinish:function(){active=null;},
+ onUndo:function(session){active=session;}
 }):null;
 function secureIds(){return allFlashCards.filter(function(c){return review.secure(c.id);}).map(function(c){return c.id;});}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(x){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x];});}
@@ -107,8 +108,10 @@ function savedActivities(){
  if(!old)return questions;
  const f171=old.type==="cards"?old.queue.filter(id=>id.startsWith("f171-")).length:0;
  const unit=old.type==="cards"&&f171===old.queue.length?"F171":f171?"F170 and F171":"F170";
+ // The shared review counts finished flashcards in "complete"; practice prompts and older saved sets use "completed".
+ const done=old.type==="cards"&&Number.isInteger(old.complete)?old.complete:old.completed;
  return [{route:"resume",unit,title:old.type==="cards"?"Flashcards":"Explanation practice",
-  position:Number.isInteger(old.completed)&&Number.isInteger(old.initial)?old.completed+" of "+old.initial+" completed":""},...questions];
+  position:Number.isInteger(done)&&Number.isInteger(old.initial)?done+" of "+old.initial+" completed":""},...questions];
 }
 function continueLearning(){
  const [first,...others]=savedActivities();
@@ -234,7 +237,7 @@ function showFlashMenu(unit){
  if(fresh)acts.push({id:"new",href:"#cards/"+pre+"new",label:"Learn new cards"});
  if(secDue)acts.push({id:"secure",href:"#cards/"+pre+"secure",label:"Check secure cards ("+secDue+" ready)"});
  if(cardsFor(pre+"weak").length)acts.push({id:"weak",href:"#cards/"+pre+"weak",label:"My weak cards"});
- const lead=acts[0],visible=acts.filter((a,k)=>k>0&&a.id==="secure"),more=acts.filter((a,k)=>k>0&&a.id!=="secure");
+ const lead=acts[0]&&acts[0].id!=="weak"?acts[0]:null,visible=acts.filter(a=>a!==lead&&a.id==="secure"),more=acts.filter(a=>a!==lead&&a.id!=="secure");
  const button=(href,label,primary)=>'<a href="'+href+'" class="btn'+(primary?" primary":"")+'">'+esc(label)+'</a>';
  let h=(f171?crumb("flashcards","All flashcards"):crumb("home","Overview"))+'<div class="k-compact-hero"><div class="eyebrow">'+(f171?"F171":"F170 and F171")+' · Active recall</div><h1>'+(f171?"F171 flashcards":"Flashcards")+'</h1></div>';
  h+='<section class="kr-entry kr-lively"><h2>Flashcard review</h2>'+(review.stats(pool.map(c=>c.id)).seen?'<p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+secure+'</strong> secure</span></p>':"")+
@@ -270,7 +273,9 @@ function createSession(type,scope){
  var selected=type==="cards"?cardsFor(scope).map(function(x){return x.id;}):sectionsFor(scope).map(function(x){return x.id;});
  if(!selected.length)return empty("No items are available in this selection. Try another topic or review mode.");
  var n=(areaById[scope]||scope==="all")?10:12;
- selected=shuffle(selected).slice(0,n);
+ selected=shuffle(selected);
+ if(type==="cards"&&runner&&/^(?:f171-)?new$/.test(scope))selected=window.KeystoneFlashRunner.distinct(selected,id=>byCard[id].a);
+ selected=selected.slice(0,n);
  active={type:type,scope:scope,queue:selected,initial:selected.length,completed:0,phase:"question",draft:"",first:{},correctFirst:0,started:Date.now()};
  if(type==="cards"&&runner)Object.assign(active,{route:"hb-"+scope,original:selected.slice(),complete:0,over:false,phase:"front",mode:runner.getMode(),secureAtStart:secureIds()});
  saveSession();drawSession();

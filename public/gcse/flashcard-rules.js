@@ -9,7 +9,9 @@
    ALTS.reject: [answer, [wordings]]  definite rejects: never right, and "my answer was right too" is not offered.
    STRICT:      words that must be spelt exactly. A near spelling is a definite reject.
    TWINS:       groups of near-twin terms, for example ["mitosis","meiosis"]. Typing a twin is a definite reject.
-   FHINT_AUTO:  answers whose card always shows its starting letters. */
+   FHINT_AUTO:  answers whose card always shows its starting letters.
+   FLIP:        answers that always use Flip it, because a student could be right in other words ("Name one…", "Why…",
+                "What happens…"). Take an answer out once its accepted alternatives make typing fair. */
 window.KeystoneGcseFlashRules={
  ALTS:{
   ok:[
@@ -24,5 +26,51 @@ window.KeystoneGcseFlashRules={
  TWINS:[
  ],
  FHINT_AUTO:[
+ ],
+ FLIP:[
+  "Site of aerobic respiration",
+  "Protein synthesis",
+  "Image size ÷ real size",
+  "Smoking",
+  "A microorganism that causes disease",
+  "They replicate inside living cells",
+  "Natural selection of resistant bacteria",
+  "Engulf and digest pathogens",
+  "A protist transmitted by mosquitoes",
+  "Absorbs light energy",
+  "Muscles contract or glands secrete",
+  "Genetic and environmental factors",
+  "Carbon dioxide and oxygen",
+  "The metal atom loses electrons",
+  "They have mobile delocalised electrons",
+  "A gas may escape",
+  "A salt and hydrogen",
+  "Loss of electrons",
+  "Gain of electrons",
+  "Combustion",
+  "Thermal decomposition",
+  "Chemical reactants",
+  "An exothermic reaction",
+  "Increases it",
+  "A mixture of hydrocarbons",
+  "They have lower boiling points",
+  "Red then bleached white",
+  "Carbon dioxide and methane",
+  "Combustion of fossil fuels",
+  "Water safe to drink",
+  "Sedimentation and biological treatment",
+  "Less mining and extraction needed",
+  "Heating",
+  "Kinetic energy store",
+  "Elastic potential energy store",
+  "Pressure increases",
+  "Two protons and two neutrons",
+  "Decreases by 2",
+  "It stays the same",
+  "Thinking distance + braking distance",
+  "They repel",
+  "They attract",
+  "An electric current",
+  "It decreases",
  ]
 };

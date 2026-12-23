@@ -32,8 +32,9 @@ Each course has its own wording file. These are data only: one entry per line, n
 | `STRICT` | `["glucose", ...]` | Words that must be spelt exactly. A near spelling is a definite reject. |
 | `TWINS` | `[["maltose", "maltase"], ...]` | Near-twin terms. Typing the twin is a definite reject, while an unambiguous slip ("moltose") is still accepted. |
 | `FHINT_AUTO` | `["clonal selection", ...]` | Answers whose card shows starting letters automatically ("c_____ s________") because several wordings are possible and one is wanted. |
+| `FLIP` (GCSE and Human Biology) | `["They repel", ...]` | Answers that always use Flip it, because a student could be right in other words ("Name one…", "Why…", "What happens…"). To let a card be typed again, first give it the accepted alternatives a student would really write, then take its answer out of the list. `check-flashcard-match.mjs` stops a new card of this kind being typed by accident. |
 
-Rules that apply in every course without any data: a near spelling counts as right with a spelling note (one wrong character in a word of 5 to 7 letters, two in a longer one); answers of four letters or fewer, and any answer containing a digit, must be exact.
+Rules that apply in every course without any data: a near spelling counts as right with a spelling note (one wrong character in a word of 5 to 7 letters, two in a longer one); answers of four letters or fewer, and any answer containing a digit, must be exact. "a", "an" or "the" at the start is ignored, and a minus sign in front of a number counts.
 
 One difference between courses: in A-level, typing a different real term from the course (another card's answer) is a definite reject. In GCSE and Human Biology it is only an ordinary miss for now, so the student can still press "my answer was right too", because their accepted-answer lists are empty. When a course's lists have been filled in, ask Claude in issue #1244 to switch this on for it.
 
