@@ -1860,6 +1860,7 @@ function muscleOxygenDemand() {
     'Compare the illustrative bars. The model does not imply that aerobic respiration stops.',215);
 }
 function muscleRespiration(){return grouped(muscleOxygenDemand,respiratoryComparison);}
+// Kept but not on a page since 23 December 2026, when photographs of real crystals replaced it in salts-and-reactivity.
 function crystallisation() {
   return fig('Crystals form on cooling',
     'After filtration, some water is evaporated from the salt solution. Cooling the concentrated solution allows salt crystals to form. The crystals can then be separated and dried.',
@@ -1867,7 +1868,8 @@ function crystallisation() {
     '<path d="M101 132 l12 -18 l12 18 l-12 9 Z M148 130 l13 -21 l13 21 l-13 10 Z M196 132 l12 -18 l12 18 l-12 9 Z" fill="#aad0e8" stroke="'+blue+'" stroke-width="2"/>'+text(160,22,'Cool concentrated solution',ink,15)+text(160,174,'Salt crystals',blue,15),
     'Locate crystals that form as the concentrated solution cools. The apparatus is schematic.',190);
 }
-function saltsAndCrystals(){return grouped(saltsApparatus,crystallisation);}
+function saltsAndCrystals(){return grouped(saltsApparatus,
+  () => photo('making-copper-sulfate-steps', 'Making copper sulfate crystals', 'A: warm sulfuric acid is stirred with black copper oxide. B: black solid stays in the filter paper, and a blue solution passes into the flask. C: the solution is heated over a beaker of hot water, so that some of the water evaporates. D: blue crystals of copper sulfate.'));}
 function infraredCamera() {
   return fig('Detecting infrared',
     'A warm object emits infrared radiation. An infrared camera detects some of that radiation and produces an image. X-rays and gamma rays, unlike infrared, are ionising.',

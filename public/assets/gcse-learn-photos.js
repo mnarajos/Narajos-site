@@ -1,7 +1,6 @@
-import { endocrineGlands, mendeleevGaps } from "./gcse-learn-figures.js";
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alveolusGases, animalCellLabelled, aqueousRules, ballStores, breedingLargerFlowers, cellCycleThree, contraceptionSites, controlSystem, exoEndoCups, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, irradiationContamination, limitingTwoLines, malariaVector, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, sameCurrentLoop, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
+import { agarCubes, alveolusGases, animalCellLabelled, aqueousRules, ballStores, breedingLargerFlowers, cellCycleThree, contraceptionSites, controlSystem, endocrineGlands, exoEndoCups, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, irradiationContamination, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, sameCurrentLoop, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -89,6 +88,11 @@ export const gcseLearnPhotos = {
     {after: 3, id: "anopheles-mosquito-feeding", title: "A mosquito feeding on blood",
     note: "An Anopheles mosquito on a person's skin in Australia. Its body is swollen and red with blood. Anopheles mosquitoes are the vectors of malaria in many warm countries."},
     {after: 4, build: malariaVector}
+  ],
+  "c4-neutral": [
+    {after: 1, id: "acid-base-and-copper-sulfate", title: "An acid, a base and the salt that they make",
+      note: "A: sulfuric acid, which is colourless. B: copper oxide, which is a black base. C: blue crystals of copper sulfate, the salt that they make."},
+    {after: 3, build: saltNames}
   ],
   "b5-endocrine": [
     {after: 0, id: "pancreas-insulin-stained", title: "Insulin in the pancreas",

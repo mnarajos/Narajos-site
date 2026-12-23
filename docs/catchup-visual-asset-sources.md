@@ -426,6 +426,8 @@ Source: practical-equipment photographs taken by Mr Robert ("Bob") Meade, a scho
 | `disappearing-cross-clear-and-cloudy.webp` (960 x 585) | cross visible, cross hidden | C6 Factors affecting rate, after "Investigating" |
 | `universal-indicator-ph-tubes.webp` (720 x 960) | tubes at pH 2, 7, 10 with chart | C4 pH and neutralisation, after "Measuring pH" |
 | `electrolysis-copper-chloride-solution.webp` (720 x 960) | electrolysis cell and power supply | C4 Half equations, after "At the negative electrode" |
+| `acid-base-and-copper-sulfate.webp` (960 x 960) | b1-108, b1-014 and b1-001: acid bottle and cylinder, black powder, blue crystals (23 December 2026) | C4 Neutralisation and salts (`c4-neutral`), after part 2 |
+| `making-copper-sulfate-steps.webp` (960 x 960) | b1-004, b1-048, b1-120 and b1-128: stirring, filtering, evaporating, crystals (23 December 2026) | Year 10 catch-up lesson `salts-and-reactivity`, step 2, which "Making soluble salts" opens |
 | `melting-point-apparatus-panels.webp` (909 x 662) | crystals and apparatus, supplied as a four-panel image | C8 Pure substances, after "Melting and boiling points" |
 
 Not used: photographs with another school's name on equipment, a branded drink bottle, text overlays from a video, or people (quadrat fieldwork frames); duplicates of the same set-up; and images whose contents could not be identified from the photograph alone.

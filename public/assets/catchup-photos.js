@@ -30,6 +30,10 @@ const photos = {
     "Three measuring cylinders of different heights and a metal can with a spout stand at the back. In front of them are a rubber stopper, two pale stones, a shell, a metal ball, a glass marble, a ruler, a digital balance that reads 0.00 and a wooden box of small cubes."],
   "density-by-displacement-steps": ["", "", "meade", 960, 722,
     "Four photos labelled A to D. A: a metal can full of water, with its spout over an empty plastic tub. B: an orange rubber stopper is under the water in the can, and there is water in the tub. C: a measuring cylinder with water up to just below the 30 mark, next to the tub and the can. D: the stopper on a digital balance."],
+  "acid-base-and-copper-sulfate": ["", "", "meade", 960, 960,
+    "Three photos labelled A to C. A: a white plastic bottle labelled sulphuric acid 1M beside a measuring cylinder of colourless liquid. B: a small heap of black powder in a white weighing boat. C: deep blue crystals in blue solution in a white dish."],
+  "making-copper-sulfate-steps": ["", "", "meade", 960, 960,
+    "Four photos labelled A to D. A: a beaker of black liquid with a stirring rod, on a gauze and tripod. B: a filter funnel in a conical flask. There is black solid in the filter paper and blue solution in the flask. C: a white dish of blue solution on top of a beaker of water, on a gauze and tripod. D: deep blue crystals in a white dish, with a pale blue ring of dried salt around them."],
   "melting-point-apparatus-panels": ["", "", "meade", 909, 662,
     "Four photos in a grid. The top two show white crystals on a watch glass on a heat mat. The bottom left shows a melting point apparatus, a blue metal box with a dial and a long thermometer. The bottom right shows a hand holding the thermometer against the open apparatus."],
   // Second batch from Mr Meade, 19 December 2026 (GCSE Physics required practicals).
