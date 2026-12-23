@@ -6,7 +6,7 @@ import {servePublic} from './browser-test-site.mjs';
 const ids = 'tropisms taxes reflex pacinian eye heartrate hrcontrol resting actionpot speed synapse summation muscle sliding sliding2 fibres homeo glucose secondmsg diabetes glucal kidney loop adh'.split(' ');
 const {server, base} = await servePublic();
 const course = base + '/alevel/';
-const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
+const browser=await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
 const errors = [];
 async function openPage(width) {
   const page = await browser.newPage({viewport:{width, height:850}, reducedMotion:'reduce'});
@@ -130,10 +130,12 @@ try {
     await p.locator('.lesson-more a[href="/alevel/'+assignment+'"]').press('Enter');
     await p.waitForURL(course+assignment);
     const signalling=p.locator('section[aria-labelledby="liver"]');
-    const review=signalling.getByLabel('Review answer to question 5',{exact:true});
-    assert.equal(await review.evaluate(node=>node.parentElement.open),false);
-    await review.press('Enter');
-    assert(await review.evaluate(node=>node.parentElement.open));
+    // The link opens the section's first question; the next opens once that one is marked.
+    const write=async q=>signalling.locator(q).getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
+    await write('#q4');
+    assert.equal(await signalling.locator('#q5').isVisible(),false);
+    await signalling.getByRole('button',{name:'Continue to Q5',exact:true}).press('Enter');
+    await write('#q5');
     assert.match(await signalling.innerText(),/do not prove.*blocks the glucagon receptor/i);
     await signalling.getByRole('link',{name:'The second messenger model',exact:true}).press('Enter');
     await p.waitForURL(course+'#catchup-a6-secondmsg');
@@ -212,7 +214,10 @@ try {
     }
     await p.goto(base+'/alevel/independent-practice/receptor-evidence/');
     await p.getByRole('table',{name:'Response to brief pressure'}).waitFor();
-    await p.getByLabel('Review answer to question 4').press('Enter');
+    for(const n of [1,2,3,4]){
+      await p.locator('#q'+n).getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
+      if(n<4)await p.getByRole('button',{name:'Continue to Q'+(n+1),exact:true}).press('Enter');
+    }
     await p.locator('.model-answer').filter({hasText:/Percentage rise[\s\S]*25%/}).first().waitFor();
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
     await p.close();

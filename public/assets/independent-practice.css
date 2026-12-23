@@ -40,6 +40,7 @@
 .ip-review .ip-term-def{margin:0 .7rem .7rem 2.75rem;padding:.4rem .65rem;border-inline-start:3px solid #497d92;background:#eaf4f9;font-size:.94rem;color:#17303d}
 .ip-review .ip-part-note + .ip-term-def{margin-inline:0}
 .ip-term-def[hidden]{display:none}
+.ip-review .ip-examples{margin:.2rem 0 .6rem;padding-left:1.4rem;font-size:.94rem}
 .ip-review .ip-summary strong span{white-space:nowrap}
 .ip-note{background:#fff4d6;border-radius:10px;padding:.65rem .85rem;margin:1rem 0}
 .ip-review{margin-top:1rem}

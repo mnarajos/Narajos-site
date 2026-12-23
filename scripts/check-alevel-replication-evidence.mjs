@@ -3,9 +3,10 @@ import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {servePublic} from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 import {findQuestion,checkQuestionReturns} from './alevel-pairs-route-checks.mjs';
 const {server,base}=await servePublic();
-const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
+const browser=readPracticeContent(await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{}));
 const app=base+'/alevel/';
 try{
  for(const width of [320,1280]){
@@ -45,9 +46,9 @@ try{
   await page.goto(app+'#topic-a1');await page.evaluate(()=>sessionStorage.clear());await page.reload();
   await findQuestion(page,app+'#lesson-a1-replication',page.locator('#qf legend').filter({hasText:'What is the role of DNA polymerase?'}));
   await checkQuestionReturns(page,{answer:()=>page.locator('#qf').getByText('It unwinds the double helix',{exact:true}).locator('..').locator('input').check(),readAnswer:()=>page.locator('#qf input[type=radio]:checked').inputValue(),detours:[async()=>{await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).click();await pilot.getByRole('heading',{name:'Where is the nitrogen?'}).waitFor();await pilot.getByRole('link',{name:'Learn',exact:true}).press('Enter');await page.locator('a[href="#challenge-a1-replication?task=challenge-nitrogen"]').first().press('Enter');await page.getByRole('link',{name:'Return to your question',exact:true}).click();await page.waitForURL('**/#lesson-a1-replication');}]});
-  await page.goto(base+'/alevel/independent-practice/replication-evidence/');assert.match(await page.locator('main').innerText(),/simulated/i);assert.equal(await page.locator('.question details').count(),7);assert.equal(await page.locator('.question details[open]').count(),0);
+  await page.goto(base+'/alevel/independent-practice/replication-evidence/');assert.match(await page.locator('main').innerText(),/simulated/i);assert.equal(await page.locator('.ip-q details').count(),7);assert.equal(await page.locator('.ip-q details[open]').count(),0);
   const rows=await page.locator('tbody tr').evaluateAll(rs=>rs.map(r=>Array.from(r.querySelectorAll('td'),x=>Number(x.textContent))));assert.deepEqual(rows,[[100,0,0],[0,100,0],[0,50,50],[0,25,75]]);
-  await page.locator('#question-5 summary').focus();await page.keyboard.press('Enter');assert.match(await page.locator('#question-5 details').innerText(),/25%.*12\.5%/s);assert.match(await page.locator('#question-6 details').textContent(),/one heavy-labelled strand that already existed.*one newly made/s);
+  await page.locator('#q5 summary').focus();await page.keyboard.press('Enter');assert.match(await page.locator('#q5 details').innerText(),/25%.*12\.5%/s);assert.match(await page.locator('#q6 details').textContent(),/one heavy-labelled strand that already existed.*one newly made/s);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await page.addScriptTag({content:axe.source});violations=await page.evaluate(async()=>(await window.axe.run('main',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(x=>x.id));assert.deepEqual(violations,[]);assert.deepEqual(errors,[]);await page.close();
  }
  console.log('Replication evidence routes, checked returns, calculations and independent practice passed at 320 and 1280 px.');

@@ -3,11 +3,12 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import axe from 'axe-core';
 import { servePublic } from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 import { findQuestion, checkQuestionReturns } from './alevel-pairs-route-checks.mjs';
 
 const {server, base} = await servePublic();
 const system = !existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium');
-const browser = await chromium.launch(system ? {executablePath:'/usr/bin/chromium'} : {});
+const browser=readPracticeContent(await chromium.launch(system ? {executablePath:'/usr/bin/chromium'} : {}));
 try {
   for (const width of [320,1280]) {
     const page = await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});

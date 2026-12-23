@@ -95,15 +95,15 @@ try {
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Revise reflows');
 
     for(const [id, path, section, review, feedback, returnLabel] of [
-      ['fish','haemoglobin-evidence','fish-exchange','Review answer 9',/The difference is 3 kPa at each position/,'Gas exchange in fish'],
-      ['heart','heart-dissection-evidence','function','Review answer 5',/Rising ventricular pressure above atrial pressure/,'The heart and the cardiac cycle']
+      ['fish','haemoglobin-evidence','fish-exchange',['#q9'],/The difference is 3 kPa at each position/,'Gas exchange in fish'],
+      ['heart','heart-dissection-evidence','function',['#q4','#q5'],/Rising ventricular pressure above atrial pressure/,'The heart and the cardiac cycle']
     ]){
       await p.goto(app+'#catchup-a3-'+id);
       const target=app+'independent-practice/'+path+'/#'+section;
       await p.locator('.lesson-more a[href="/alevel/independent-practice/'+path+'/#'+section+'"]').press('Enter');
       await p.waitForURL(target);
       const practice=p.locator('article#'+section);
-      const answer=practice.getByLabel(review,{exact:true});
+      const answer=practice.locator(review[0]).getByRole('button',{name:"I've written my answer",exact:true});
       await answer.waitFor();
       await p.waitForFunction(id=>{
         const heading=document.getElementById(id)?.querySelector('h2');
@@ -111,7 +111,10 @@ try {
         const bounds=heading.getBoundingClientRect();
         return bounds.top>=0&&bounds.bottom<=innerHeight;
       },section);
-      await answer.press('Enter');
+      for(const [i,q] of review.entries()){
+        if(i)await practice.locator(review[i-1]).getByRole('button',{name:/^Continue to Q/}).press('Enter');
+        await practice.locator(q).getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
+      }
       await practice.getByText(feedback).waitFor();
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Linked assignment reflows');
       await p.screenshot({path:`/tmp/narajos-exchange-bookwork-${id}-${await p.evaluate(()=>innerWidth)}.png`});

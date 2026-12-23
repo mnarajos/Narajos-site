@@ -7,6 +7,7 @@
 //     Reject, Accept and Ignore opening their meanings without ticking a point,
 //     model answers, saved progress, next steps, print layout,
 //     accessibility and no overflow at 320 px.
+//  3. The same flow on the pages whose questions and marking are held in index.html.
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
@@ -15,6 +16,12 @@ import axe from 'axe-core';
 import { servePublic } from './browser-test-site.mjs';
 
 const PAGES = ['antimicrobial-evidence', 'co-transport', 'lung-function', 'recombinant-dna', 'gene-control', 'plant-transport-evidence'].map(name => ({
+  path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
+}));
+const HELD_IN_PAGE = ['adh-evidence', 'auxin-evidence', 'diversity-evidence', 'enzyme-rate-evidence', 'fingerprint-evidence', 'fractionation-evidence',
+  'gene-expression-evidence', 'glucose-evidence', 'haemoglobin-evidence', 'heart-dissection-evidence', 'hiv-evidence', 'immunity-evidence',
+  'lipid-evidence', 'muscle-fibre-evidence', 'neural-evidence', 'nutrient-cycles', 'polymer-evidence', 'population-evidence',
+  'probe-screening', 'productivity-evidence', 'receptor-evidence', 'replication-evidence', 'stem-cell-evidence', 'transect-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
 async function loadConfig(page) {
@@ -242,6 +249,62 @@ try {
     assert.match(await end.innerText(), new RegExp(`1/${total}`));
     assert.deepEqual(errors, []);
     await context.close();
+  }
+
+  // ---------- 3. pages whose questions are held in index.html ----------
+  const tidy = t => t.replace(/\s+/g, ' ').trim();
+  for (const def of HELD_IN_PAGE) {
+    const cfg = await loadConfig(def), context = await browser.newContext({ viewport: { width: 320, height: 900 }, reducedMotion: 'reduce' });
+    // What the page holds, read without the shared component.
+    const raw = await context.newPage(); await quiet(raw);
+    await raw.route('**/assets/independent-practice.js', r => r.abort());
+    await raw.goto(base + def.path);
+    const held = await raw.locator('.ip-q').evaluateAll(all => all.map(sec => {
+      const groups = [{ title: '', n: 0 }];
+      for (const c of sec.querySelector('.model-points').children) c.matches('p') ? groups.push({ title: c.textContent.trim(), n: 0 }) : groups.at(-1).n += c.querySelectorAll('li').length;
+      const used = groups.filter(g => g.n && g.title !== 'Creditworthy examples');
+      return { id: sec.id, model: sec.querySelector('.model-answer').textContent, ticks: used.reduce((t, g) => t + g.n, 0),
+        of: used.reduce((t, g) => t + (/any one/i.test(g.title) ? 1 : /any two/i.test(g.title) ? 2 : g.n), 0) };
+    }));
+    await raw.close();
+    assert.deepEqual(held.map(q => q.id), held.map((_, i) => 'q' + (i + 1)), `${def.path} question order`);
+    const page = await context.newPage(), errors = []; page.on('pageerror', e => errors.push(e.message)); await quiet(page);
+    await page.goto(base + def.path);
+    const start = await page.locator('.ip-start').innerText();
+    assert.match(start, /about \d+ to \d+ minutes/); assert.match(start, /Do now: write the title and date/); assert.ok(start.includes(cfg.title));
+    assert.equal(await page.locator('.ip-legacy:visible, details.answer').count(), 0);
+    assert.equal(await page.locator('.ip-q:visible').count(), 1, `${def.path} opens on Q1 only`);
+    assert.ok(cfg.learn.length > 0, `${def.path} has a Learn link`);
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('.ip-q:visible').count(), held.length); assert.equal(await page.locator('#main button:visible').count(), 0);
+    await page.emulateMedia({ media: 'screen' });
+    let total = 0;
+    for (const [i, q] of held.entries()) {
+      const box = page.locator('#' + q.id); await openScheme(box);
+      const ticks = box.locator('.model-points-check input');
+      assert.equal(await ticks.count(), q.ticks, `${def.path} ${q.id}: every point can be ticked`);
+      assert.equal(tidy(await box.locator('.model-answer').textContent()), tidy(q.model), `${def.path} ${q.id}: model answer unchanged`);
+      assert.equal(await box.locator('.ip-summary strong').innerText(), `Q${i + 1}: 0/${q.of}`);
+      if (i % 2 === 0) { for (const t of await ticks.all()) await t.check(); total += q.of; assert.equal(await box.locator('.ip-summary strong').innerText(), `Q${i + 1}: ${q.of}/${q.of}`); }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, `${def.path} ${q.id} overflow`);
+      if (i === 0) {
+        await page.reload(); assert.equal(await box.locator('.model-points-check input:checked').count(), q.ticks, 'ticks kept after a reload');
+        await page.addScriptTag({ content: axe.source });
+        assert.deepEqual(await page.evaluate(async () => (await window.axe.run(document.querySelector('#main'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })).violations.map(v => v.id + ': ' + v.nodes[0].html)), [], def.path);
+      }
+      await box.locator('.ip-block-end button').click();
+    }
+    const finish = await page.locator('#ip-end').innerText();
+    assert.match(finish, new RegExp(`${total}/${held.reduce((t, q) => t + q.of, 0)}[\\s\\S]*Go over these next`));
+    assert.deepEqual(errors, [], def.path);
+    await context.close();
+  }
+  // Links from lessons into a section or a question open it straight away.
+  for (const [path, ids] of [['glucose-evidence/#liver', ['q1', 'q4']], ['heart-dissection-evidence/#function', ['q1', 'q4']], ['haemoglobin-evidence/#fish-exchange', ['q1', 'q9']], ['stem-cell-evidence/#different-proteins', ['q1', 'q2']]]) {
+    const linked = await (await browser.newContext()).newPage(); await quiet(linked);
+    await linked.goto(base + '/alevel/independent-practice/' + path);
+    assert.deepEqual(await linked.locator('.ip-q:visible').evaluateAll(a => a.map(x => x.id)), ids, path);
+    await linked.context().close();
   }
 
   // Full marks, the default set, the switch, and the caps on marks.
