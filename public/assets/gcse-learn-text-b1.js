@@ -178,5 +178,37 @@ export const gcseLearnTextB1 = {
    "Plant cells also have a cell wall made of cellulose. They often have chloroplasts and a permanent vacuole.",
    "Link each structure to its job. For example, mitochondria are where aerobic respiration takes place."
   ]
+ },
+ "b1-osmosis": {
+  idea: "Osmosis is the diffusion of water through a partially permeable membrane.",
+  parts: [
+   ["What osmosis is", "Water can move into or out of a cell by osmosis. Osmosis is the diffusion of water from a dilute solution to a concentrated solution through a partially permeable membrane. A partially permeable membrane lets water molecules through, but not larger molecules such as sugar."],
+   ["Dilute and concentrated", "A dilute solution has a lot of water and only a little solute. So it has a high concentration of water. A concentrated solution has less water. Water moves from where its concentration is higher to where it is lower. The diagram below shows this."],
+   ["Plant tissue in solutions", "Put a piece of potato into a concentrated sugar solution. Water moves out of the potato cells by osmosis, so the mass of the potato decreases. In water or a very dilute solution, water moves into the cells, so the mass increases."],
+   ["The practical", "Cut potato cylinders to the same size. Blot each one dry and measure its mass. Put each cylinder into a different concentration of sugar solution. After a fixed time, take the cylinders out. Blot them dry again and measure the mass again. The photo below shows a piece of potato on a balance."],
+   ["Percentage change in mass", "The cylinders do not all start with the same mass. So calculate the percentage change in mass for each one. percentage change = change in mass ÷ initial mass × 100%. For example, a cylinder starts at 2.50 g and ends at 2.30 g. The change is −0.20 g. The percentage change is −0.20 ÷ 2.50 × 100% = −8%."]
+  ],
+  watch: "Write that water moves by osmosis. Do not write that sugar or salt moves. And divide by the mass at the start, not the mass at the end.",
+  take: [
+   "Osmosis is the diffusion of water from a dilute solution to a concentrated solution through a partially permeable membrane.",
+   "Plant tissue loses mass in a concentrated solution and gains mass in a dilute solution.",
+   "percentage change in mass = change in mass ÷ initial mass × 100%"
+  ]
+ },
+ "b1-active": {
+  idea: "Active transport moves substances against a concentration gradient, using energy from respiration.",
+  parts: [
+   ["Against the gradient", "Diffusion moves particles from a higher concentration to a lower concentration. Active transport is the opposite. It moves substances from a more dilute solution to a more concentrated solution. This is against the concentration gradient."],
+   ["It needs energy", "Active transport needs energy. The energy comes from respiration. Cells that carry out a lot of active transport have many mitochondria, because mitochondria are where aerobic respiration takes place."],
+   ["Root hair cells", "The soil contains mineral ions in a very dilute solution. The concentration of the ions is higher inside a root hair cell. So the cell absorbs the ions by active transport. Plants need mineral ions for healthy growth. The chart below compares the concentrations."],
+   ["In the small intestine", "Sometimes the concentration of sugar in the gut is lower than the concentration in the blood. Active transport lets the sugar be absorbed into the blood against the gradient. The cells use the sugar for respiration."],
+   ["Three ways to cross a membrane", "Diffusion and osmosis need no energy from the cell. Both go down a concentration gradient. Osmosis is for water only. Active transport goes against the gradient, and it needs energy from respiration."]
+  ],
+  watch: "Write that energy is released by respiration. Do not write that energy is made or produced. And say which way the substance moves: from a lower concentration to a higher concentration.",
+  take: [
+   "Active transport moves substances from a more dilute solution to a more concentrated solution.",
+   "It needs energy from respiration.",
+   "Root hair cells absorb mineral ions by active transport. The gut absorbs sugar in the same way."
+  ]
  }
 };

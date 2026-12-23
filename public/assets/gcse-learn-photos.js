@@ -321,6 +321,11 @@ export const gcseLearnPhotos = {
       note: "Each large, rounded shape is a cell. The small dots inside it are chloroplasts. This image shows them in red, but chloroplasts are green."},
     {after: 2, build: photosynthesisInOut}
   ],
+  "b1-osmosis": [
+    {after: 1, build: osmosisMembrane},
+    {after: 3, id: "potato-cylinder-balance", title: "Measuring the mass of a piece of potato",
+      note: "The balance reads 6.70 g. Measure the mass before the potato goes into the solution, and again afterwards."}
+  ],
   "b1-cells": [
     {after: 1, build: animalCellLabelled},
     {after: 2, id: "plant-cells-stained", title: "Plant cells under a light microscope",

@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="280" height="320" viewBox="0 0 280 320" role="img">
- <rect width="280" height="320" rx="12" fill="#f4f8f7"/><g font-family="system-ui,sans-serif" fill="#233e4c" text-anchor="middle">
- <text x="140" y="24" font-size="17" font-weight="700">A fictional injury location</text><text x="140" y="48" font-size="14">Schematic brain · side view</text>
- <path d="M45 139C27 118 38 90 65 85C76 65 108 65 124 74C149 58 183 72 191 92C214 93 227 114 219 136C224 153 210 165 190 166L101 177C75 175 51 162 45 139Z" fill="#e6f3ef" stroke="#397b6f" stroke-width="3"/>
- <ellipse cx="195" cy="175" rx="32" ry="25" fill="#f9eadd" stroke="#a55b32" stroke-width="3"/><path d="M155 165L177 168L171 209Q169 224 166 235L151 235Q156 217 153 203Z" fill="#e9edf8" stroke="#647a9d" stroke-width="3"/>
- <circle cx="161" cy="184" r="10" fill="#fff" stroke="#a65f5b" stroke-width="2"/><path d="M156 179l10 10m0-10-10 10" stroke="#a65f5b" stroke-width="2"/>
- <path d="M218 181l28 10M153 183l-36 25" stroke="#344958" stroke-width="2"/>
- <text x="236" y="209" font-size="13">Cerebellum</text><text x="80" y="222" font-size="13">Injury nearby</text>
- <text x="140" y="266" font-size="15">This region helps coordinate</text><text x="140" y="288" font-size="15">movement through circuits.</text>
- <text x="140" y="309" font-size="13">The image is not a patient scan.</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="272" viewBox="0 0 280 272" role="img" aria-labelledby="title desc">
+<title id="title">A fictional injury near the cerebellum</title><desc id="desc">A side view of the brain with the front to the left. The cerebellum, at the back below the cerebrum, is labelled. A circle with a cross between the stem and the cerebellum marks the location of a fictional injury. The picture is a drawing, not a patient scan.</desc>
+<defs><clipPath id="cuti"><path d="M58 128C44 108 46 80 68 62C92 44 130 38 164 42C200 46 232 64 240 96C245 118 236 140 218 150C200 158 178 160 164 156L130 160C112 168 96 168 84 158C70 152 62 142 58 128Z"/></clipPath></defs>
+<rect width="280" height="272" rx="12" fill="#f4f8f7"/>
+<g font-family="system-ui,sans-serif" fill="#111">
+<text x="140" y="25" text-anchor="middle" font-size="16.5" font-weight="700" fill="#243c48">A fictional injury location</text>
+<g transform="translate(22 26) scale(0.8)" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="203" cy="172" rx="35" ry="24" fill="#f9eadd" stroke="#a55b32" stroke-width="3"/><path d="M175 180Q203 166 231 180M180 189Q203 177 226 189M189 197Q203 189 217 197" fill="none" stroke="#d3a483" stroke-width="2"/><path d="M120 158L164 158C167 176 168 196 166 215L165 296H147L147 238C148 220 146 200 138 186C130 176 124 168 120 158Z" fill="#e9edf8" stroke="#647a9d" stroke-width="3"/><path d="M58 128C44 108 46 80 68 62C92 44 130 38 164 42C200 46 232 64 240 96C245 118 236 140 218 150C200 158 178 160 164 156L130 160C112 168 96 168 84 158C70 152 62 142 58 128Z" fill="#f1f9f6"/><path d="M58 128C44 108 46 80 68 62C92 44 130 38 164 42C200 46 232 64 240 96C245 118 236 140 218 150C200 158 178 160 164 156L130 160C112 168 96 168 84 158C70 152 62 142 58 128Z" fill="none" stroke="#cfe6df" stroke-width="18" clip-path="url(#cuti)"/><path d="M82 68C90 76 84 84 90 92M120 48C128 58 122 66 130 74M164 46C172 56 166 64 174 72M206 56C210 66 204 72 210 82M232 90C224 96 226 104 218 108" fill="none" stroke="#397b6f" stroke-width="2"/><path d="M58 128C44 108 46 80 68 62C92 44 130 38 164 42C200 46 232 64 240 96C245 118 236 140 218 150C200 158 178 160 164 156L130 160C112 168 96 168 84 158C70 152 62 142 58 128Z" fill="none" stroke="#397b6f" stroke-width="3"/></g>
+<circle cx="156.4" cy="170.0" r="8" fill="#fff" stroke="#a6403b" stroke-width="2"/><path d="M152.4 166.0l8 8m0-8l-8 8" stroke="#a6403b" stroke-width="2"/>
+<g fill="none" stroke="#111" stroke-width="1"><path d="M92 214 L150.4 175.0"/><path d="M216 226 L193.2 173.2"/></g>
+<text x="88" y="228" text-anchor="end" font-size="15">Injury</text><text x="184" y="242" text-anchor="start" font-size="15">Cerebellum</text>
+</g>
 </svg>

@@ -8667,6 +8667,16 @@ All five are in `public/assets/gcse-learn-figures.js` and are placed through `bu
 - **`alveolusGases`** (`b2-lungs2`, after "Out of the blood"). One job: oxygen diffuses into the blood and carbon dioxide diffuses out of it. One alveolus and one capillary, with a named arrow for each gas. The caption says that the walls are drawn thicker than they are.
 - **`vapourGradient`** (`b2-transpiration2`, after "Humidity and air movement"). One job: moving air carries water vapour away, so the concentration gradient stays steep. Two equal leaves with the same number of dots inside; only the air outside and the width of the arrow differ. The brown arrow is the moving air named in the heading above it.
 
+## 23 December 2026 — Human Biology figures looked through by eye; second batch of six redrawn
+
+Following the owner's "1 then 2" (look through the rest of the Human Biology figures, then GCSE), 176 further Human Biology figures that are real drawings were looked at by eye in contact sheets. Six had faults that could mislead and are redrawn here:
+
+- **`reflex-pathway.svg`.** Neurones were a single line through a box. It now uses the reflex arc the owner approved on 20 December for A-level (`public/alevel/lesson-challenges/topic6.js`), unchanged: each neurone and its name share a colour, cell bodies carry a nucleus dot, synapses are small cups, and the receptor is in a fingertip. The two copies must be kept in step.
+- **`f170-medulla-control.svg`, `f176-coordination-injury.svg`, `hypothalamus-pituitary.svg`.** All three used the old rough brain outline. They now use the site's standard side view (as in `f170-brain-vertical-section.svg`), with thin black label lines. The medulla is a darker band on the stem; the hypothalamus is a small region in the base of the brain with the pituitary below it on a stalk. Sentences inside the figures are left to the captions.
+- **`artery-plaque-comparison.svg`.** "Plaque" sat on top of "the lumen", and the plaque was drawn stuck onto the inner surface. On the owner's correction (23 December) the plaque now lies inside the artery wall, under an unbroken lining that it pushes into the lumen. The wall label line ends in the middle of the pink wall, and the lumen is named once, on the artery without a plaque.
+- **`cell-protein-routing.svg`.** "Vesicle", "Lysosome" and "Secretory vesicle" collided with lines and each other. The route now runs down the left with every label in a clear column on the right. On the owner's correction (23 December) the same red protein dots appear at every stage, from beneath the ribosomes to the lysosome and outside the cell, with more space between stages. The lysosome stays because the course requires Golgi and lysosome function and the next figure in the lesson compares the two destinations.
+- Not changed, recorded for the owner: (1) most Human Biology figures are cards that carry explanatory sentences inside the figure, against the "labels only" rule; this is a house style across roughly 170 figures, not individual faults. (2) Four figures draw people as stick figures (`f172-somatic-target`, `f171-activity-breathlessness`, `f171-starting-movement`, `f171-risk-prevention`). (3) Several figures show substances moving with straight arrows where the standard now asks for wavy ones, and `f170-colon-water` shows water without blue wavy arrows (`f174-glucose-absorption`, `f171-intestinal-absorption`, `f171-vitamin-d-calcium`, `f170-alveolar-gradient`). (4) `placental-exchange.svg` is an older version of the placenta villus figure; it is held as a deferred diagram and is not shown.
+
 ## 23 December 2026 — Six confusing Human Biology figures redrawn (owner's choice: figures that teach confusingly, not label size)
 
 The owner asked whether recent diagram work was substantial or only font sizes, then chose to spend the time on figures that teach something wrongly or confusingly. All 422 static figures were scanned for overlapping labels, crossed or bent label lines and crowding, and the 24 likeliest were looked at by eye; the scan itself found almost nothing, so this list comes from looking. The other figures have not been looked at.
@@ -8795,4 +8805,16 @@ In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on 
 - **`limitingOneLine`** (`b4-rate`). One job: where light limits the rate and where another factor does.
 - **`halfLifeGraph`** (`p4-halflife`). One job: halve the starting count rate and read the time. The values match the worked example.
 - **`osmosisMembrane`** and **`ionGradientBars`** are drawn for `b1-osmosis` and `b1-active`, which follow in the next pull request.
+
+## 23 December 2026: figures for the osmosis, active transport, energy, mains, National Grid, latent heat and gas pressure Learn lessons
+
+In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on a 320px screen).
+
+- **`osmosisMembrane`** (`b1-osmosis`) and **`ionGradientBars`** (`b1-active`) are now placed.
+- **`energyUsefulWasted`** (`p1-conserve`). One job: the useful and the wasted energy add up to the energy supplied.
+- **`powerTwoMotors`** (`p1-power`). One job: the same work in half the time is twice the power.
+- **`threeCoreCable`** (`p2-mains`). One job: the colour and name of each wire. Each wire is also named in words, so colour is not the only cue.
+- **`nationalGridFlow`** (`p2-grid`). One job: the order of the parts.
+- **`heatingTwoFlats`** (`p3-latent`). One job: the two flat parts are the two changes of state. No values are given on the axes, because the shape is the point.
+- **`gasCollisions`** (`p3-gas`). One job: molecules move faster in the hotter gas. A simplification: the line on each molecule shows its speed, and five molecules stand for a very large number.
 

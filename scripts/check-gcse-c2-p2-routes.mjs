@@ -12,13 +12,12 @@ const audit = {
   p2: {
     'parallel-circuits': {traps:[2,3,4,10]},
     'current-potential-difference': {traps:[1,6,7,8,11]},
-    'domestic-electricity': {mains:[1,2,3,4,5,6,7,8,9,10]},
-    'national-grid': {grid:[1,2,3,4,6,7,9], traps:[9]}
+    'national-grid': {traps:[9]}
   }
 };
 // These lessons have their own written Learn page, so no question in them is matched to a shared lesson.
 // The shared lesson still links to their question sets at its end.
-const endLinksOnly = {'ionic-conduction':['ionic2','ioniccmp'], 'molecular-melting':['covalent'], 'parallel-circuits':['current','series'], 'current-potential-difference':['resistance','series','components'], 'national-grid':['power']};
+const endLinksOnly = {'ionic-conduction':['ionic2','ioniccmp'], 'molecular-melting':['covalent'], 'parallel-circuits':['current','series'], 'current-potential-difference':['resistance','series','components'], 'national-grid':['power','grid']};
 // A lesson with its own written Learn page: the topic row, the Learn tab and Reteach open that page.
 async function writtenLesson(page,base,topic,set,title){
  await page.goto(base+'/gcse/#topic-'+topic);
@@ -155,6 +154,8 @@ try {
   await writtenLesson(page,base,'c2','ionic2','Ionic bonding (part 2)');
   await writtenLesson(page,base,'c2','ioniccmp','Properties of ionic compounds');
   await writtenLesson(page,base,'p2','power','Power and energy transfer');
+  await writtenLesson(page,base,'p2','mains','Mains electricity');
+  await writtenLesson(page,base,'p2','grid','The National Grid');
   await writtenLesson(page,base,'p2','current','Circuits, charge, and current');
   assert.deepEqual(errors,[]);
 } finally {

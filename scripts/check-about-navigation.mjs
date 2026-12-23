@@ -65,15 +65,11 @@ export async function checkAboutNavigation(browser, base) {
   await page.close();
  }
  const page=await browser.newPage({viewport:{width:1280,height:800}});
- // Course highlighting follows the course entrance, including shared GCSE lessons
- // that were originally filed under Year 9.
+ // Course highlighting follows the course entrance, including a Year 9 lesson
+ // that is opened from GCSE.
  await page.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1");
  assert.equal(await page.locator('.site-nav [aria-current="location"]').textContent(),"KS3 Science");
- await page.goto(base+"/gcse/#topic-b1");
- const learn=page.locator('li.hub-row a.hub-row-title[href="/science-catch-up/lesson/?topic=osmosis&from=gcse"]').first();
- assert.equal(await learn.getAttribute("href"),"/science-catch-up/lesson/?topic=osmosis&from=gcse");
- await learn.click();
- await page.waitForURL(base+"/science-catch-up/lesson/?topic=osmosis&from=gcse");
+ await page.goto(base+"/science-catch-up/lesson/?topic=osmosis&from=gcse");
  assert.equal(await page.locator('.site-nav [aria-current="location"]').textContent(),"GCSE Science");
  await page.goto(base+"/science-catch-up/?year=9");
  assert.equal(await page.locator('.site-nav [aria-current="page"]').textContent(),"Year 9");

@@ -621,5 +621,101 @@ export const gcseLearnTextP1 = {
    "On a graph, halve the starting count rate and read the time from the curve.",
    "After one half-life, ½ is left. After two, ¼. After three, ⅛."
   ]
+ },
+ "p1-conserve": {
+  idea: "Energy cannot be created or destroyed. It can only be transferred, stored or dissipated.",
+  parts: [
+   ["Energy is conserved", "Energy can be transferred usefully, stored or dissipated. It cannot be created or destroyed. So in a closed system, the total energy does not change. A closed system is one that no energy enters or leaves."],
+   ["Dissipated energy", "Whenever a system changes, some energy is dissipated. Dissipated means spread out into energy stores where it is less useful. Usually it heats the surroundings. This is often called wasted energy. The energy still exists, but it is hard to use."],
+   ["Useful and wasted energy", "The energy supplied equals the useful energy plus the wasted energy. For example, a motor is supplied with 100 J. It transfers 70 J usefully. So the wasted energy is 100 − 70 = 30 J. The diagram below shows this."],
+   ["Reducing unwanted transfers", "Friction between moving parts heats them, and this wastes energy. Lubrication, such as oil, reduces the friction. So less energy is transferred to the thermal store of the surroundings. Thermal insulation reduces the rate at which energy is transferred by heating."],
+   ["Thermal conductivity", "A material with a higher thermal conductivity transfers energy by conduction at a higher rate. So a building cools down more slowly if its walls are thick and have a low thermal conductivity."]
+  ],
+  watch: "Do not write that energy is lost or used up. Write that it is dissipated to the surroundings, or transferred to the thermal store of the surroundings.",
+  take: [
+   "Energy can be transferred, stored or dissipated, but it cannot be created or destroyed.",
+   "Wasted energy is dissipated to the thermal store of the surroundings.",
+   "Lubrication and thermal insulation reduce unwanted energy transfers."
+  ]
+ },
+ "p1-power": {
+  idea: "Power is the rate at which energy is transferred.",
+  parts: [
+   ["What power is", "Power is the rate at which energy is transferred. It is also the rate at which work is done. A more powerful device transfers the same energy in less time."],
+   ["The unit of power", "Power is measured in watts (W). A power of 1 watt is an energy transfer of 1 joule per second. So a 40 W lamp transfers 40 J every second. 1 kW is 1000 W."],
+   ["Calculating power", "power = energy transferred ÷ time, or P = E ÷ t. Also power = work done ÷ time, or P = W ÷ t. Both equations are on the equation sheet. For example, a motor transfers 1200 J in 60 s. Its power is 1200 ÷ 60 = 20 W."],
+   ["Comparing two motors", "Two motors lift the same load to the same height. So they do the same work. The motor that takes less time has the greater power. The bar chart below shows two motors that each do 1000 J of work."],
+   ["Calculating the energy", "Rearrange the equation to find the energy transferred: E = P × t. For example, a 2000 W kettle is switched on for 90 s. The energy transferred is 2000 × 90 = 180 000 J. The time must be in seconds."]
+  ],
+  watch: "Change minutes to seconds, and kilowatts to watts, before you calculate. A motor with more power does not do more work. It does the work in less time.",
+  take: [
+   "Power is the rate at which energy is transferred, or the rate at which work is done.",
+   "P = E ÷ t and P = W ÷ t",
+   "1 watt is 1 joule per second."
+  ]
+ },
+ "p2-mains": {
+  idea: "UK mains electricity is an alternating supply of about 230 V at 50 Hz.",
+  parts: [
+   ["Direct and alternating", "A cell gives a direct potential difference (dc). It stays in one direction. Mains electricity gives an alternating potential difference (ac). It keeps changing direction."],
+   ["The UK mains supply", "Mains electricity in the UK is an ac supply. It has a frequency of 50 Hz and a potential difference of about 230 V. A frequency of 50 Hz means 50 cycles every second."],
+   ["Three-core cable", "Most appliances are connected to the mains by three-core cable. It has three wires. The live wire is brown. The neutral wire is blue. The earth wire has green and yellow stripes. The diagram below shows them."],
+   ["The job of each wire", "The live wire carries the alternating potential difference from the supply. The neutral wire completes the circuit. The earth wire is a safety wire. It stops the appliance becoming live. It carries a current only if there is a fault."],
+   ["Why the live wire is dangerous", "The live wire is at about 230 V. The neutral wire and the earth wire are at, or close to, 0 V. If you touch the live wire, there is a large potential difference between the wire and the earth. So a current passes through your body to the earth. The live wire is dangerous even when a switch in the circuit is open."]
+  ],
+  watch: "Do not write that the earth wire carries the current to the appliance. It carries a current only when there is a fault.",
+  take: [
+   "UK mains is ac, at about 230 V and 50 Hz.",
+   "Live is brown, neutral is blue, earth is green and yellow stripes.",
+   "The earth wire is a safety wire. It carries a current only if there is a fault."
+  ]
+ },
+ "p2-grid": {
+  idea: "The National Grid uses a very high potential difference so that less energy is wasted in the cables.",
+  parts: [
+   ["What the National Grid is", "The National Grid is a system of cables and transformers. It links power stations to consumers, such as homes and factories. The flow chart below shows the parts in order."],
+   ["Step-up transformers", "A step-up transformer increases the potential difference. Step-up transformers are used between the power station and the transmission cables. So the potential difference in the cables is very high."],
+   ["Why the current is low", "power = potential difference × current. For the same power, a higher potential difference means a lower current. So the current in the transmission cables is low."],
+   ["Less energy is wasted", "A current heats the cable it flows through. A lower current heats the cables less. So less energy is dissipated to the surroundings. This makes the National Grid an efficient way to transfer energy."],
+   ["Step-down transformers", "A very high potential difference is dangerous in a home. A step-down transformer decreases the potential difference. Step-down transformers are used between the transmission cables and the consumers. They decrease the potential difference to a much lower and safer value."]
+  ],
+  watch: "Do not write that a high potential difference makes the electricity travel faster. Write that the current is lower, so less energy is wasted in heating the cables.",
+  take: [
+   "The National Grid is a system of cables and transformers that links power stations to consumers.",
+   "Step-up transformers increase the potential difference. Step-down transformers decrease it.",
+   "A high potential difference means a low current, so less energy is wasted in heating the cables."
+  ]
+ },
+ "p3-latent": {
+  idea: "During a change of state, the energy supplied changes the state and the temperature stays the same.",
+  parts: [
+   ["Flat parts of a heating graph", "Heat a solid at a steady rate and plot its temperature against time. The graph below shows the result. The line rises, then goes flat, then rises again. On each flat part, the substance is changing state. The temperature does not change."],
+   ["Where the energy goes", "During a change of state, energy is still supplied. The energy changes the internal energy of the substance, but not its temperature. It increases the potential energy of the particles as they move apart. Their kinetic energy does not change."],
+   ["Specific latent heat", "The specific latent heat of a substance is the energy needed to change the state of 1 kg of the substance with no change in temperature. Its unit is J/kg."],
+   ["Fusion and vaporisation", "The specific latent heat of fusion is for the change between solid and liquid. The specific latent heat of vaporisation is for the change between liquid and vapour."],
+   ["Calculating the energy", "energy for a change of state = mass × specific latent heat, or E = m L. This equation is on the equation sheet. For example, the specific latent heat of fusion of ice is 334 000 J/kg. To melt 2 kg of ice needs 2 × 334 000 = 668 000 J. The mass must be in kilograms."]
+  ],
+  watch: "Do not use specific heat capacity for a change of state. Specific heat capacity is for a change in temperature. Specific latent heat is for a change of state.",
+  take: [
+   "During a change of state, the temperature stays the same.",
+   "Specific latent heat is the energy needed to change the state of 1 kg with no change in temperature.",
+   "E = m L"
+  ]
+ },
+ "p3-gas": {
+  idea: "Gas pressure is caused by molecules colliding with the walls of the container.",
+  parts: [
+   ["How gas molecules move", "The molecules of a gas are in constant random motion. They move in all directions and at a range of speeds. They collide with each other and with the walls of the container."],
+   ["Temperature and kinetic energy", "The temperature of a gas is related to the average kinetic energy of its molecules. At a higher temperature, the average kinetic energy is greater. So the molecules move faster."],
+   ["What causes the pressure", "Each time a molecule collides with a wall, it exerts a force on the wall. The force from all of the collisions, on each square metre of wall, is the pressure of the gas."],
+   ["Heating a gas at constant volume", "Heat a gas in a sealed container that cannot change its volume. The molecules move faster. So they collide with the walls more often, and with more force. So the pressure increases. The diagram below shows the molecules of a cooler gas and a hotter gas."],
+   ["Cooling a gas at constant volume", "Cool the gas, and the opposite happens. The molecules move more slowly. They collide with the walls less often, and with less force. So the pressure decreases."]
+  ],
+  watch: "Write that the molecules collide with the walls of the container. Collisions between the molecules do not cause the pressure on the walls. And the molecules do not get bigger when a gas is heated.",
+  take: [
+   "Gas molecules are in constant random motion.",
+   "Temperature is related to the average kinetic energy of the molecules.",
+   "At constant volume, a higher temperature gives a higher pressure."
+  ]
  }
 };
