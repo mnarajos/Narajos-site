@@ -113,3 +113,11 @@ with space and a thin rule between pictures; sequences to be compared sit one ab
 each named on its left, with any difference marked in white (`seqGrid` and `seqRow` in the page script); before sits
 directly above after, in the same columns; short buttons; a task that involves a choice poses the problem instead of
 naming the answer; the result does not repeat the caption.
+
+## Order of answer options (both Topic 8 simulation pages)
+
+In the source, every multiple-choice task lists the correct option first. The pages must not show them in that order. `optOrder(id, n)` gives each task a fixed, mixed order worked out from the task's identifier, so the order is the same on every visit and does not jump when the panel is redrawn. The radio button's `value` is still the option's place in the source, so a browser check picks the correct option with `input[value="0"]` or by its text, never by where it is shown. `scripts/check-cancer-tab.mjs` fails if the correct option is shown in fewer than three different places across the Core tasks. The same function is in `public/teaching/simulations/gene-technologies/index.html`.
+
+## Cancer tab: methylation is not a mutation
+
+Core task 6 asks what happens to the base sequence when methylation changes. AQA's mark schemes reject an answer that calls methylation a mutation (Paper 2, November 2021, question 06.2; Paper 3, June 2025, question 05.2). The line under the gene panel names the yellow dots as methyl groups, because AQA's question stems write "methyl groups" as well as "methylation".
