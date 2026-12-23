@@ -3,9 +3,10 @@ import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {servePublic} from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 import {findQuestion,checkQuestionReturns} from './alevel-pairs-route-checks.mjs';
 const {server,base}=await servePublic();
-const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
+const browser=readPracticeContent(await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{}));
 async function audit(page,scope){
  await page.addScriptTag({content:axe.source});
  assert.deepEqual(await page.evaluate(async scope=>(await window.axe.run(scope,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),scope),[]);
@@ -52,13 +53,13 @@ try{for(const width of [320,1280]){
  await pilot.locator('textarea').fill('Measure membrane carriers independently of uptake.');
  await p.reload();
  assert.equal(await pilot.locator('textarea').inputValue(),'Measure membrane carriers independently of uptake.');
- await p.goto(base+'/alevel/independent-practice/glucose-evidence/');assert.equal(await p.locator('.question').count(),9);assert.equal(await p.locator('.question details[open]').count(),0);
+ await p.goto(base+'/alevel/independent-practice/glucose-evidence/');assert.equal(await p.locator('.ip-q').count(),9);assert.equal(await p.locator('.ip-q details[open]').count(),0);
  const numbers=await p.locator('table tbody').evaluateAll(bs=>bs.map(b=>[...b.querySelectorAll('tr')].map(r=>[...r.children].map(c=>c.textContent.trim()))));
  assert.equal(((+numbers[0][1][1]-+numbers[0][2][1])/+numbers[0][1][1]*100).toFixed(1),'37.5');assert.equal(((+numbers[0][1][2]-+numbers[0][2][2])/+numbers[0][1][2]*100).toFixed(1),'14.3');
  const slope=(+numbers[2][2][1])/(+numbers[2][2][0]);assert.equal(slope,0.08);assert(Math.abs(0.28/slope-3.5)<1e-10);assert.equal(Math.round(0.28/slope*4),14);
- for(let n=1;n<=9;n++){await p.locator(`#question-${n} summary`).press('Enter');assert(await p.locator(`#question-${n} details`).getAttribute('open')!==null);}
- assert.equal(await p.locator('.model-points-check').count(),9,'each answer has model points to tick');assert.equal(await p.locator('.model-answer').count(),9,'each answer has a set-out model answer');assert.equal(await p.locator('#question-3 .model-points-group').count(),2,'two-part questions separate their points');assert((await p.locator('#question-1 .model-answer .working').count())>=2,'calculations are set out as working');await p.locator('#question-4 .model-points-check input').first().check();assert.match(await p.locator('#question-4 .model-points-result').innerText(),/You ticked 1 of 6\..*site has not marked/);await p.locator('#question-4 .model-points-check input').first().uncheck();
- assert.match(await p.locator('#question-5 details').innerText(),/does not|not established/);assert.match(await p.locator('#question-8 details').innerText(),/method,.*standards|own standards/);
+ for(let n=1;n<=9;n++){await p.locator(`#q${n} summary`).press('Enter');assert(await p.locator(`#q${n} details`).getAttribute('open')!==null);}
+ assert.equal(await p.locator('.model-points').count(),9,'each answer has model points to tick');assert.equal(await p.locator('.model-answer').count(),9,'each answer has a set-out model answer');assert.equal(await p.locator('#q3 .model-points-group').count(),2,'two-part questions separate their points');assert((await p.locator('#q1 .model-answer .working').count())>=2,'calculations are set out as working');
+ assert.match(await p.locator('#q5 details').innerText(),/does not|not established/);assert.match(await p.locator('#q8 details').innerText(),/method,.*standards|own standards/);
  await audit(p,'main');await p.screenshot({path:`/tmp/glucose-assignment-${width}.png`,fullPage:true});
  assert.deepEqual(errors,[]);await p.close();
  }

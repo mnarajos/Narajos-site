@@ -371,7 +371,7 @@
       "ks3-pollination": ["SCI-0685", "ks3"], "ks3-chemical-reaction": ["SCI-0151", "ks3"],
       "ks3-nutrient": ["SCI-0604", "ks3"], "ks3-group": ["SCI-0412", "ks3"],
       "gcse-dependent-variable": ["SCI-0241", "gcse"], "gcse-control-variable": ["SCI-0214", "gcse"],
-      "gcse-repeatable": ["SCI-0781", "gcse"],
+      "gcse-repeatable": ["SCI-0781", "gcse"], "gcse-vector-gene": ["SCI-1156", "gcse"],
       "aaq-cell": ["SCI-0133", "aaq"], "aaq-tissue": ["SCI-0917", "aaq"],
       "aaq-homeostasis": ["SCI-0430", "aaq"], "aaq-antigen": ["SCI-0058", "aaq"],
       "aaq-antibody": ["SCI-0057", "aaq"], "aaq-pathogen": ["SCI-0638", "aaq"],
@@ -379,6 +379,7 @@
       "aaq-phenotype": ["SCI-0666", "aaq"], "aaq-zygote": ["SCI-0989", "aaq"],
       "aaq-fertilisation": ["SCI-0356", "aaq"], "aaq-ovulation": ["SCI-0625", "aaq"],
       "enzyme": ["SCI-0323", "alevel-biology"], "mitosis": ["SCI-0549", "alevel-biology"],
+      "evolution": ["SCI-1165", "alevel-biology"], "meiosis": ["SCI-1166", "alevel-biology"],
       "diffusion": ["SCI-0253", "alevel-biology"], "osmosis": ["SCI-0622", "alevel-biology"],
       "gene": ["SCI-1153", "alevel-biology"], "antigen": ["SCI-1155", "alevel-biology"], "genotype": ["SCI-0394", "alevel-biology"],
       "phenotype": ["SCI-0666", "alevel-biology"], "homeostasis": ["SCI-0430", "alevel-biology"]

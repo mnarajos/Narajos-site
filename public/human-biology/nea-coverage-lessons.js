@@ -1,12 +1,12 @@
 /* Lessons for OCR v8 statements in the coursework units F172 to F175 that had no Learn teaching (added 22 December 2026).
    F172 2.1.1 incomplete dominance. F173 2.3 haematology, 2.4 microbiology, 2.5 immunoassays, 3.3.2 GC, LC and MS.
    F174 3.2 liver, 3.3.3 salt and water,
-   4.2.2 biomarkers, 4.3 treatment and support. F175 3.3 preconception care and tests, 4.1 and 4.3 assisted reproduction.
+   4.2.2 biomarkers, 4.3 treatment and support. F175 3.2 ultrasound and laparoscopy images (23 December 2026), 3.3 preconception care and tests, 4.1 and 4.3 assisted reproduction.
    Drafts for teacher review. Assessed coursework itself is centre-led. */
 (function () {
   "use strict";
   if (!window.KeystoneGapLessons) return;
-  const F = window.KeystoneGapFigure, C = window.KeystoneGapCommonsPhoto, mic = "/assets/micrographs/", bank = "/assets/diagram-bank/";
+  const F = window.KeystoneGapFigure, C = window.KeystoneGapCommonsPhoto, R = window.KeystoneGapRadiopaedia, mic = "/assets/micrographs/", bank = "/assets/diagram-bank/";
   window.KeystoneGapLessons([
     { k: "f172/2.1.1.incomplete", p: "a2", t: "What happens when neither allele is dominant?",
       g: "Distinguish incomplete dominance from codominance and predict the offspring of a cross.",
@@ -261,6 +261,49 @@
           ["Members encourage one another and share experience.", "Regular meetings or weigh-ins keep the person motivated and accountable.", "So the person is more likely to keep to the diet and activity plan."],
           "In a support group, people in the same position encourage one another and share what works. Regular meetings keep the person motivated, so they are more likely to keep to their diet and activity plan.", "Why is it hard to keep to a plan alone?"]
       ] },
+    { k: "f175/3.2.images", p: "a3", t: "What can ultrasound and laparoscopy images show?",
+      g: "Use ultrasound and laparoscopy images to look for causes of infertility, and say what each type of image cannot show.",
+      h: ["On an ultrasound image, clear fluid looks black and solid tissue looks grey.", "Many small follicles suggest a polycystic ovary. One large, solid, round lump suggests a fibroid.", "Laparoscopy gives a direct view of the outside of the uterus, oviducts and ovaries."],
+      s: [
+        ["i", "ultrasound", "How to read an ultrasound image", [
+          "An ultrasound scan uses sound waves to make an image of the uterus and ovaries. The sound comes from a probe, at the curved top edge of the image. Tissues reflect the sound back. Clear fluid reflects very little sound, so it looks black. Solid tissue looks grey, and strong reflections look white.",
+          "In the image below, the uterus is normal. The darker grey band is the muscle wall. The paler area inside it is the lining. The wall has no round lumps in it."],
+          [R(mic + "radiopaedia-normal-uterus-ultrasound.webp", 760, 497, "An ultrasound image in shades of grey, with a black half circle at the top where the probe is. Below it is a curved, darker grey band. Inside the band is a paler grey area with a smooth edge.", "Ultrasound image of a normal uterus: a darker muscle wall around the paler lining. The scale on the right is in centimetres.", 31750, "Bruno Di Muzio", "Cropped and converted to WebP")]],
+        ["c", "black-area", "On an ultrasound image, one round area looks completely black. What is it most likely to contain?", "Clear fluid.",
+          [["Solid muscle.", "Solid muscle reflects some sound, so it looks grey."], ["Bone.", "Bone reflects sound strongly, so its surface looks white."], ["Scar tissue.", "Scar tissue is solid and reflects sound, so it does not look black."]],
+          "Clear fluid reflects very little sound back to the probe, so it looks black.", "Which of these reflects the least sound?"],
+        ["i", "findings", "What to look for in the uterus and ovaries", [
+          "A polycystic ovary contains many small black circles, mostly around its edge. They are follicles that have stopped growing, not true cysts. The image alone does not show that a person has polycystic ovary syndrome (PCOS). Hormone levels and the pattern of periods are checked too.",
+          "Endometriosis is tissue like the uterine lining growing outside the uterus. In an ovary, it can form a cyst filled with old blood. Old blood is thicker than clear fluid, so the cyst looks evenly grey, not black."],
+          [R(mic + "radiopaedia-polycystic-ovary-ultrasound.webp", 760, 508, "An ultrasound image. Near the top is an oval, grey ovary. About ten small black circles sit around its edge, and the middle of the ovary is evenly grey.", "Ultrasound image of a polycystic ovary. The small black circles around the edge of the ovary are follicles.", 75514, "Mahmoud Nady Hassan Mostafa", "Cropped and converted to WebP"),
+           R(mic + "radiopaedia-endometrioma-ultrasound.webp", 490, 605, "An ultrasound image. A large round shape with a thin white edge is filled with even grey. Below it is a black crescent.", "Ultrasound image of a cyst caused by endometriosis: a large, smooth, round shape filled with even grey. The black crescent below it is clear fluid outside the cyst. \u201cRt adnexa\u201d means the area to the right of the uterus.", 12511, "Maulik S Patel", "Cropped to one of two views and converted to WebP")],
+          { caption: "What to look for on an ultrasound image", head: ["What the image shows", "What it may suggest"], rows: [
+            ["Many small black circles around the edge of an ovary", "Polycystic ovary"],
+            ["One black circle with a thin, smooth wall", "Simple cyst, filled with clear fluid"],
+            ["One smooth, round shape filled with even grey", "Cyst caused by endometriosis"],
+            ["A cyst or lump in an ovary with solid grey parts", "Possible ovarian tumour, so more tests are needed"],
+            ["A large, solid, round lump with streaks of grey, joined to the uterus", "Fibroid"],
+            ["A lining that looks thin or has gaps", "Possible scarring, which is hard to see on ultrasound"]] }],
+        ["c", "read-ultrasound", "This ultrasound image was taken over the uterus. Use the table above. What does the image suggest?", "A fibroid.",
+          [["A polycystic ovary.", "A polycystic ovary has many small black circles. This image shows one large lump."], ["A simple cyst.", "A simple cyst is filled with clear fluid, so it would look black inside. This lump is grey."], ["A normal uterus.", "A normal uterus has a pale lining inside an even wall, with no large round lump."]],
+          "The image shows one large, round lump. It is streaky grey all the way through, so it is solid. The crosses are marks used to measure it: it is about 8 cm across.", "Is there one shape or many? Is it black or grey inside?",
+          R(mic + "radiopaedia-fibroid-ultrasound.webp", 688, 816, "An ultrasound image. One large round shape fills most of the image. It is streaky grey all the way through and has a curved edge. Two small white crosses mark its left and right sides.", "Ultrasound image. The scale on the left is in centimetres.", 12850, "Maulik S Patel", "Cropped to one of two views and converted to WebP")],
+        ["i", "laparoscopy", "How to read a laparoscopy image", [
+          "In a laparoscopy, a thin camera is passed through a small cut in the abdomen. It gives a direct view in colour of the outside of the uterus, oviducts and ovaries. It does not show the lining inside the uterus.",
+          "To find out if the oviducts are blocked, a coloured dye is put into the uterus during the laparoscopy. If an oviduct is open, dye comes out of its far end. If no dye comes out, that oviduct may be blocked.",
+          "Endometriosis can look like small, dark spots on the organs or on the lining of the abdomen. It can also cause scar tissue, which can stick organs together."],
+          [C(mic + "hb-laparoscopy-uterus-oviducts-ovaries.webp", 760, 735, "A colour photograph from inside the abdomen. A large, smooth, pink dome fills the middle. A pink tube curves down from each side of it. Below, on each side, is a smaller, pale grey-white shape. A thin black instrument comes in from the left.", "Laparoscopy image. The large pink dome is the uterus. An oviduct curves down from each side of it. The two pale shapes below are the ovaries. The black rod is an instrument, and the yellow tissue is fat.", "Female_reproductive_system.jpg", "Hic et nunc", ["CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "Resized and converted to WebP")]],
+        ["c", "dye-one-side", "During a laparoscopy, dye put into the uterus comes out of the left oviduct but not the right. What does this suggest?", "The right oviduct may be blocked.",
+          [["The left oviduct may be blocked.", "Dye came out of the left oviduct, so it is open."], ["Both oviducts are open.", "Dye would come out of both oviducts if both were open."], ["The right ovary has a cyst.", "The dye passes through the uterus and oviducts. It does not show what is inside an ovary."]],
+          "Dye can only come out of the end of an oviduct that is open all the way along.", "Which side did the dye not pass through?"],
+        ["c", "read-laparoscopy", "Look at the dark spots in the upper middle of this laparoscopy image. What do they suggest?", "Endometriosis.",
+          [["Fibroids.", "A fibroid is a solid, round lump joined to the uterus, not a group of small dark spots."], ["A polycystic ovary.", "Follicles are inside the ovary and are seen on an ultrasound image."], ["Dye from an open oviduct.", "Dye would spread as a coloured liquid. These are separate spots on the surface."]],
+          "Small, dark blue-black spots on the lining of the abdomen are a sign of endometriosis. A small sample can be taken to confirm it.", "Which condition can look like small, dark spots?",
+          C(mic + "hb-laparoscopy-endometriosis.webp", 760, 570, "A colour photograph from inside the abdomen. The lining is pink and orange with thin red blood vessels. A group of small, dark blue-black spots lies in the upper middle.", "Laparoscopy image of the lining of the abdomen, behind the uterus. The bright white marks are reflections of the camera\u2019s light.", "Douglas_endometriose.jpg", "Hic et nunc", ["Public domain", "https://commons.wikimedia.org/wiki/File:Douglas_endometriose.jpg"], "Resized and converted to WebP")],
+        ["w", "why-laparoscopy", "A woman has symptoms of endometriosis, but her ultrasound image looks normal. Explain why a doctor may still suggest a laparoscopy, and why it was not done first.",
+          ["Small areas of endometriosis may not show on an ultrasound image.", "Laparoscopy gives a direct view of the outside of the organs, so dark spots or scar tissue can be seen.", "Laparoscopy is an operation under anaesthetic, so it carries more risk than an ultrasound scan."],
+          "Small areas of endometriosis may not show on an ultrasound image, so a normal image does not rule it out. Laparoscopy gives a direct view of the organs, so dark spots or scar tissue can be seen. It was not done first because it is an operation under anaesthetic and carries more risk than an ultrasound scan.", "What can a camera inside the abdomen see that sound waves may miss?"]
+      ] },
     { k: "f175/3.3.preconception", p: "a3", t: "How can preconception care and fertility tests help?",
       g: "Describe preconception care, complementary therapies and the main fertility tests, and what each can and cannot show.",
       h: ["Preconception care improves health before pregnancy, for example folic acid and a healthy BMI.", "Semen analysis and hormone profiles are simple first tests.", "Evidence for complementary therapies is limited."],
@@ -278,6 +321,10 @@
         ["c", "tubes", "Which test shows whether the oviducts are blocked?", "Hysterosalpingography.",
           [["Semen analysis.", "Semen analysis examines sperm."], ["A progesterone blood test.", "Progesterone shows whether ovulation happened."], ["A BMI measurement.", "BMI compares mass with height."]],
           "The dye outlines the uterus and oviducts on an X-ray, so a blockage is seen.", "Which test uses a dye and X-rays?"],
+        ["c", "read-dye-xray", "This X-ray is from a different person. Compare it with the X-ray above. What does it suggest?", "Both oviducts may be blocked.",
+          [["Only one oviduct is blocked.", "No thin white line leaves the uterus on either side, so the dye has not passed along either oviduct."], ["Both oviducts are open.", "If they were open, a thin white line of dye would run out from each side of the uterus."], ["Ovulation has not happened.", "This X-ray shows where the dye goes. Hormone tests show whether ovulation has happened."]],
+          "The dye fills the uterus and then stops. No thin white line runs out on either side, so the dye has not passed along the oviducts.", "In the first X-ray, what do the thin white lines on each side show?",
+          R(mic + "radiopaedia-blocked-oviducts-hysterosalpingogram.webp", 760, 571, "An X-ray of the pelvis. A bright white ridged rod comes up from the bottom. Above it, a bright white shape with a smooth edge is dye filling the uterus. No white lines run out from it on either side.", "An X-ray taken after dye was put into the uterus. The ridged white rod is the instrument used to put in the dye.", 35633, "Kewal Arunkumar Mistry", "Cropped and converted to WebP")],
         ["w", "first-tests", "Explain why semen analysis and hormone tests are done before laparoscopy.",
           ["They are simple and carry little or no risk.", "Laparoscopy is an operation under anaesthetic, so it carries more risk.", "If the simple tests find the cause, the operation is not needed."],
           "Semen analysis and blood tests are simple and carry almost no risk. Laparoscopy is an operation under anaesthetic, so it carries more risk and is only needed if the simple tests do not find the cause.", "Compare the risks of the tests."]

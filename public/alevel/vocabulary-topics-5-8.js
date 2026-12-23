@@ -180,7 +180,7 @@
 
   add(5, "biomass", [], [biology + "46-2-energy-flow-through-ecosystems"], [
     {id: "biomass", term: "Biomass", topics: [5, 7],
-      meaning: "The mass of living material in an organism, group or area.", here: "Dry mass is often used so that differences in water content do not affect the comparison."},
+      meaning: "The mass of the organic material made by living things, including dead organisms. It can be measured for a whole ecosystem or for one part of it, such as one trophic level.", here: "Dry mass is often used so that differences in water content do not affect the comparison."},
     {id: "calorimetry", term: "Calorimetry", variants: ["calorimeter"], support: "selective",
       meaning: "Measuring energy transferred as heat.", here: "Burning a sample and measuring the rise in water temperature can estimate its chemical energy store."},
     {id: "photoautotroph", term: "Photoautotroph", variants: ["photoautotrophs", "photoautotrophic"], support: "selective",
@@ -286,11 +286,11 @@
     {id: "effector", term: "Effector", variants: ["effectors"], support: "selective",
       meaning: "A part of the body that carries out a response.", example: "A muscle can contract, or a gland can release a substance."},
     {id: "sensory-neurone", term: "Sensory neurone", variants: ["sensory neurones", "sensory neuron", "sensory neurons"],
-      meaning: "A nerve cell that carries signals from a receptor towards the brain or spinal cord."},
+      meaning: "A nerve cell that carries impulses from a receptor towards the brain or spinal cord."},
     {id: "relay-neurone", term: "Relay neurone", variants: ["relay neurones", "intermediate neurone", "intermediate neurones", "interneurone"],
-      meaning: "A nerve cell that passes signals between other nerve cells within the brain or spinal cord."},
+      meaning: "A nerve cell that carries impulses between other nerve cells within the brain or spinal cord."},
     {id: "motor-neurone", term: "Motor neurone", variants: ["motor neurones", "motor neuron", "motor neurons"],
-      meaning: "A nerve cell that carries signals from the brain or spinal cord to a muscle or another effector."}
+      meaning: "A nerve cell that carries impulses from the brain or spinal cord to a muscle or another effector."}
   ]);
 
   add(6, "pacinian", ["a6-reflex"], [biology + "36-1-sensory-processes"], [
@@ -344,8 +344,8 @@
   ]);
 
   add(6, "resting", ["a2-active", "a6-reflex"], [biology + "35-1-neurons-and-glial-cells", biology + "35-2-how-neurons-communicate"], [
-    {id: "neurone", term: "Neurone", variants: ["neurones", "neuron", "neurons"], status: "prerequisite", meaning: "A nerve cell that carries signals."},
-    {id: "axon", term: "Axon", variants: ["axons"], meaning: "The long part of a nerve cell that carries signals away from its cell body."},
+    {id: "neurone", term: "Neurone", variants: ["neurones", "neuron", "neurons"], status: "prerequisite", meaning: "A nerve cell that carries nerve impulses."},
+    {id: "axon", term: "Axon", variants: ["axons"], meaning: "The long part of a nerve cell that carries nerve impulses away from its cell body."},
     {id: "myelin", term: "Myelin", variants: ["myelin sheath", "myelin sheaths", "myelination", "myelinated"],
       meaning: "A layer of fatty material that insulates parts of an axon.", here: "It helps nerve impulses travel faster."},
     {id: "resting-potential", term: "Resting potential", variants: ["resting membrane potential"],
@@ -382,7 +382,7 @@
   add(6, "synapse", ["a6-actionpot"], [biology + "35-2-how-neurons-communicate"], [
     {id: "synapse", term: "Synapse", variants: ["synapses", "synaptic junction"], meaning: "The junction where one nerve cell passes a signal to another cell."},
     {id: "cholinergic-synapse", term: "Cholinergic synapse", variants: ["cholinergic synapses"], support: "selective",
-      meaning: "A junction where acetylcholine carries a signal from a nerve cell to another cell."},
+      meaning: "A junction where acetylcholine transmits information from a neurone to another cell when a nerve impulse arrives."},
     {id: "synaptic-cleft", term: "Synaptic cleft", variants: ["synaptic gap"],
       meaning: "The narrow space between the cells at a synapse.", here: "A chemical messenger diffuses across it."},
     {id: "presynaptic", term: "Presynaptic", variants: ["pre-synaptic"], support: "selective",
@@ -600,7 +600,7 @@
     {id: "differential-reproduction", term: "Differential reproductive success", variants: ["differential reproduction", "differential survival"], support: "selective",
       meaning: "Some individuals survive or produce offspring more successfully than others.", here: "This difference can change how common inherited traits are in the next generation."},
     {id: "evolution", term: "Evolution", status: "prerequisite", topics: [4, 7],
-      meaning: "Inherited changes in a population over generations.", here: "For AQA, this can be described as a change in allele frequencies."}
+      meaning: "A change in the allele frequency of a population.", here: "Allele frequencies can change over generations."}
   ]);
 
   add(7, "speciation", ["a7-varsel"], [genomics, biology + "18-2-formation-of-new-species", biology + "19-2-population-genetics"], [

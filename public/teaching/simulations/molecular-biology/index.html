@@ -2025,8 +2025,9 @@ ORDER.forEach(k=>{ const b=document.createElement("button");
 tabsEl.hidden=ORDER.length<2;   // a page with one section needs no tab bar
 
 // The gene mutations section is a text panel, not a canvas view: show it in place of the canvas and stop there.
-function showMutation(k){ const m=document.getElementById("mut"); if(!m) return false;
-  const on=k==="mutation"; m.hidden=!on; document.querySelector(".main").hidden=on; if(on){ setRun(false); MU.shown(); } return on; }
+// The cancer section is a text panel too.
+function showMutation(k){ const m=document.getElementById("mut"), c=document.getElementById("can"); if(!m) return false;
+  const on=k==="mutation"||k==="cancer"; m.hidden=k!=="mutation"; if(c) c.hidden=k!=="cancer"; document.querySelector(".main").hidden=on; if(on){ setRun(false); if(k==="mutation") MU.shown(); } return on; }
 function select(k){ S.sub=k;
   [...tabsEl.children].forEach(b=>b.classList.toggle("on",b.dataset.k===k));
   if(showMutation(k)) return;
@@ -2164,7 +2165,7 @@ function showStepText(id,value){
 }
 let last=performance.now();
 function frame(now){
-  if(S.sub==="mutation"){ last=now; requestAnimationFrame(frame); return; }
+  if(S.sub==="mutation"||S.sub==="cancer"){ last=now; requestAnimationFrame(frame); return; }
   let dt=(now-last)/1000; last=now;
   if(dt>0.12) dt=0.12;
   dt*=0.5;                                  // everything runs at half the old pace

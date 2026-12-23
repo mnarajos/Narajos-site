@@ -121,7 +121,7 @@ Limits: the scan is a vertical section of the whole head, so it also shows the f
 
 ## Radiopaedia images (from 20 December 2026)
 
-Owner decision, 20 December 2026: narajos.com is a free, not-for-profit teaching site run by a state-school teacher, and its voluntary contribution option is not used, so the owner treats it as non-commercial. Radiopaedia images (CC BY-NC-SA 3.0, as modified by Radiopaedia's terms of use) may therefore be used. This is an exception to the rule above that non-commercial licences are not used because the site is public. Each image needs the contributor's name, a link to the case, a link to Radiopaedia.org and a link to the licence page, as the credit line under the picture shows. The images stay under their licence. Radiopaedia refuses automated downloads, so the owner downloads each image with the download button on the case page and sends it with the suggested attribution; Claude does not fetch Radiopaedia images. If in doubt about commercial use, the contact is license@radiopaedia.org. A shortlist of further places for Radiopaedia images is in the project document "Radiopaedia image opportunities, 20 December 2026".
+Owner decision, 20 December 2026: narajos.com is a free, not-for-profit teaching site run by a state-school teacher, and its voluntary contribution option is not used, so the owner treats it as non-commercial. Radiopaedia images (CC BY-NC-SA 3.0, as modified by Radiopaedia's terms of use) may therefore be used. This is an exception to the rule above that non-commercial licences are not used because the site is public. Each image needs the contributor's name, a link to the case, a link to Radiopaedia.org and a link to the licence page, as the credit line under the picture shows. The images stay under their licence. Radiopaedia refuses automated downloads, so images are not fetched by script. The owner downloads each image with the download button on the case page and sends it with the suggested attribution, or asks Claude to view a case in the owner's own Chrome browser and capture the picture from the case viewer (first done on 23 December 2026, at the owner's request). If in doubt about commercial use, the contact is license@radiopaedia.org. A shortlist of further places for Radiopaedia images is in the project document "Radiopaedia image opportunities, 20 December 2026".
 
 | File | Source | Contributor | Licence | Used in |
 |---|---|---|---|---|
@@ -134,6 +134,11 @@ Owner decision, 20 December 2026: narajos.com is a free, not-for-profit teaching
 
 | `micrographs/radiopaedia-normal-mammogram-low-density.webp` (512 x 630) | [Normal mammography (low density breasts), Radiopaedia](https://radiopaedia.org/cases/77169) | Ian Bickle (rID 77169) | CC BY-NC-SA 3.0 | F171 question `f171-mammogram-pair` (4.1), Image 1; chosen because dense normal tissue in other normal mammograms can look like a mass |
 | `micrographs/radiopaedia-mammogram-round-dense-mass.webp` (630 x 630) | [Malignant epithelial neoplasm of breast, Radiopaedia](https://radiopaedia.org/cases/31429) | Ayush Goel (rID 31429) | CC BY-NC-SA 3.0 | `f171-mammogram-pair`, Image 2 |
+| `micrographs/radiopaedia-normal-uterus-ultrasound.webp` (760 x 497) | [Normal pelvic ultrasound - transvaginal, Radiopaedia](https://radiopaedia.org/cases/31750) | Bruno Di Muzio (rID 31750) | CC BY-NC-SA 3.0 | F175 lesson `3.2.images`, step "How to read an ultrasound image"; cropped |
+| `micrographs/radiopaedia-polycystic-ovary-ultrasound.webp` (760 x 508) | [Polycystic ovaries, Radiopaedia](https://radiopaedia.org/cases/75514) | Mahmoud Nady Hassan Mostafa (rID 75514) | CC BY-NC-SA 3.0 | F175 lesson `3.2.images`, step "What to look for in the uterus and ovaries"; cropped |
+| `micrographs/radiopaedia-endometrioma-ultrasound.webp` (490 x 605) | [Endometrioma, Radiopaedia](https://radiopaedia.org/cases/12511) | Maulik S Patel (rID 12511) | CC BY-NC-SA 3.0 | Same step; cropped to the left of two views |
+| `micrographs/radiopaedia-fibroid-ultrasound.webp` (688 x 816) | [Subserosal uterine fibroid, Radiopaedia](https://radiopaedia.org/cases/12850) | Maulik S Patel (rID 12850) | CC BY-NC-SA 3.0 | F175 lesson `3.2.images`, question `read-ultrasound`; cropped to the left of two views |
+| `micrographs/radiopaedia-blocked-oviducts-hysterosalpingogram.webp` (760 x 571) | [Bilateral cornual block, Radiopaedia](https://radiopaedia.org/cases/35633) | Kewal Arunkumar Mistry (rID 35633) | CC BY-NC-SA 3.0 | F175 lesson `3.3.preconception`, question `read-dye-xray`; cropped |
 
 Supplied but not yet placed: sagittal normal cervical spine MRI (Bruno Di Muzio, rID 38418).
 
@@ -184,6 +189,26 @@ Three NASA photographs and one Wellcome Collection image fetched from the librar
 Owner decision, 22 December 2026: Narajos is non-commercial, so images under non-commercial Creative Commons licences (CC BY-NC and CC BY-NC-SA) may be used, with the licence shown in the credit. This must be reviewed if the site ever carries advertising, charges for access or is sold. Not used so far under this decision: the Wellcome "Meiosis" set (NIMR, Francis Crick Institute, CC BY-NC 4.0) shows fluorescent chromosome spreads that are too specialised for GCSE.
 
 Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-warming`, but the photograph is in `b7-land`. The sentence moved to `b7-land`.
+
+### GCSE Learn pictures added 23 December 2026: bonding, reactivity, respiration, homeostasis, efficiency and electrical power
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `lorry-in-wind-tunnel.webp` (960 x 610) | [ARC-2010-ACD10-0020-065, NASA](https://images.nasa.gov/details/ARC-2010-ACD10-0020-065) | NASA/Dominic Hart | Public domain (NASA) | Converted from Adobe RGB to sRGB, cropped, resized, WebP. The source calls it a smoke test in a wind tunnel, for work to cut the fuel that lorries use. | GCSE Learn `p1-efficiency`, after part 5 |
+| `own-photos/ear-thermometer-screen.webp` (740 x 740) | Photo bank `own-185.webp` | Dr Narajos | Author's own photograph | Cropped to the screen | GCSE Learn `b5-homeo`, after part 2 |
+
+Also used again: `chlorine-bromine-iodine-bulbs` in `c2-covalent`, `potassium-water` in `c4-series`, `wholemeal-bread` in `b4-resp` and `toaster-elements-glowing` in `p2-power`. Each has a new caption for its new lesson.
+
+### GCSE Learn pictures added 23 December 2026: density, changes of state, internal energy and contamination
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `contributed-photos/density-equipment-and-objects.webp` (960 x 790) | Photo bank `meade-b2-064.webp` | Mr R Meade | With permission | Cropped, enlarged | GCSE Learn `p3-density`, after part 4 |
+| `contributed-photos/density-by-displacement-steps.webp` (960 x 722) | Photo bank `meade-b2-053.webp` | Mr R Meade | With permission | Four panels cropped, put in the order of the method and lettered A to D | GCSE Learn `p3-density`, after part 5 |
+| `icicles-on-a-chain.webp` (960 x 1013) | [KSC-2010-1047, NASA](https://images.nasa.gov/details/KSC-2010-1047) | NASA | Public domain (NASA) | Cropped, resized, WebP. The source gives the place (Kennedy Space Center, Florida) and the cold weather. | GCSE Learn `p3-states`, after part 5 |
+| `hot-laboratory-manipulator-arms.webp` (960 x 766) | [GRC-2001-C-01265, NASA](https://images.nasa.gov/details/GRC-2001-C-01265) | NASA | Public domain (NASA) | Cropped to leave out the NASA emblem and the printed title, resized, WebP. The source title is "Plum Brook Reactor Facility, manipulator arm control room". The caption explains what such arms are for. | GCSE Learn `p4-contam`, after part 4 |
+
+Also used again: `melting-ice-at-zero.webp`, in `p3-internal` after part 2. Its other uses are in Chemistry (`c2-states`) and KS3.
 
 ### GCSE Learn pictures added 23 December 2026: Infection and response
 
@@ -246,6 +271,28 @@ Wikimedia Commons refused API requests from Claude's workspace on 22 December 20
 | `aircraft-in-level-flight.webp` (960 x 615) | [EC98-44444-006, NASA](https://images.nasa.gov/details/EC98-44444-006), DC-8 over the Sierra Nevada, 25 February 1998 | NASA | Public domain (NASA) | Cropped, resized, WebP | GCSE Learn `p5-freebody`, after part 1 |
 
 The impala caption follows the observer's own note, which says that the animals were running back and forth for the joy of it, so it does not claim that they were afraid. The cause of the pink colour was checked against Parks Victoria's explanation of the salt lake at Westgate Park. Emphysema is shown on its own: Wellcome's images of healthy alveoli give no magnification, so a side-by-side comparison could mislead.
+
+### Bank photographs for KS3 and Year 9, added 23 December 2026
+
+| File | Bank original | Changes | Used in |
+| --- | --- | --- | --- |
+| `own-photos/browned-avocado-slices.webp` (960 x 720) | `own-286` | Resized | Year 9 `enzymes`, section 1 |
+| `contributed-photos/universal-indicator-colour-chart.webp` (585 x 182) | `meade-b1-050` | Cropped to the chart | KS3 `acids-and-alkalis`, paragraph 1. The tubes in the photo are not shown, because the one labelled pH 7 looks yellow. |
+
+`root-hairs-on-seedling` is reused in Year 9 `active-transport`, section 2. No bank photo shows root hairs.
+
+### Dr Narajos' own photographs, added 23 December 2026
+
+Dr Narajos asked on 23 December 2026 that a photo from the banks is used first when it teaches the point as well as an outside image.
+
+| File | Bank original | Changes | Used in |
+| --- | --- | --- | --- |
+| `own-photos/weathered-stone-lion.webp` (800 x 889) | `own-067` | Cropped, resized | GCSE Learn `c9-pollute`, after part 3. The cause of the wear is not known, so the caption says that acid rain can cause damage like this. |
+| `own-photos/water-birds-crowding.webp` (960 x 830) | `own-010` | Cropped | GCSE Learn `b7-communities`, after part 2, before the coots |
+| `own-photos/infrared-camera-and-screen.webp` (720 x 780) | Still at 3.5 s from `own-thermal-imaging-camera.mp4` | Cropped | GCSE Learn `p6-uses`, after part 3. It replaces `thermal-image-of-hand`, because it shows the camera as well as its picture. The Wellcome file stays in the repository. |
+| `own-photos/root-tip-cells-mitosis-stages.webp` (960 x 1280) | Already used in A-level | None | GCSE Learn `b1-chrom`, after part 3 |
+
+Compared and not changed: the ammonite (`b6-fossils`), the DNA model (`b6-dna`), the four Bunsen flames (`c9-pollute`) and the burette (`c3-measure`) each show their point more clearly than the nearest bank photos (`own-062`, `own-087`, `meade-b1-091`, `meade-b1-020`).
 
 ### Wikimedia Commons pictures added 23 December 2026
 
@@ -380,7 +427,7 @@ Cleaned copies of Mr Meade's photographs that are not yet used on any page are k
 
 Supplied by Dr Narajos with Miss Gray's permission, on the same terms as Mr Meade's photographs (reported in chat; no written permission is on file). Credit: "Miss Gray, with permission". The bank, the edits and the two placed copies are listed in [gray-photo-bank.md](gray-photo-bank.md).
 
-## A-level step and note photographs added 22 December 2026 (evening)
+## A-level step and note photographs added 22 and 23 December 2026
 
 Non-commercial licences are allowed by the owner's decision of 22 December 2026 (no adverts, no charge, nothing sold). Credits are shown under each figure by `public/alevel/lesson-photos.js`.
 
@@ -392,6 +439,13 @@ Non-commercial licences are allowed by the owner's decision of 22 December 2026 
 | `catchup-photos/algal-bloom-green-lake.webp` (768 x 720) | [Cyanobacteria](https://www.flickr.com/photos/hennake/55523867535/), described there as blue-green algae blooming on Lake Hiidenvesi, Finland | Henna K. | CC BY-NC 4.0 (read from the Flickr page) | Cropped, WebP | A-level fertilisers, leaching and eutrophication, notes. Replaced `algal-bloom-lake-surface.webp` on 23 December 2026: that photograph is by a U.S. Geological Survey employee, and the CC BY licence on Flickr had been set by a different account, so the licence could not be relied on |
 | `catchup-photos/root-nodules-medicago.webp` (730 x 487) | [Medicago italica root nodules 2.JPG](https://commons.wikimedia.org/wiki/File:Medicago_italica_root_nodules_2.JPG) | Ninjatacoshell | CC BY-SA 3.0 (read from the Commons API) | Cropped, WebP | A-level nitrogen cycle, notes |
 | `catchup-photos/tuna-gills.webp` (765 x 629) | [Tuna Gills in Situ cut.jpg](https://commons.wikimedia.org/wiki/File:Tuna_Gills_in_Situ_cut.jpg) | Chris 73 / Wikimedia Commons | CC BY-SA 3.0 (read from the Commons API) | Cropped, WebP | A-level gas exchange in fish, notes. The fish Challenge uses a different photograph (`wellcome-sturgeon-gill.webp`) |
+| `catchup-photos/galapagos-mockingbirds.webp` (1092 x 600; two panels) | A: [iNaturalist observation 301067891](https://www.inaturalist.org/observations/301067891), photo 542375619, research grade *Mimus melanotis*, on San Cristóbal. B: [iNaturalist observation 72890461](https://www.inaturalist.org/observations/72890461), photo 118926059, research grade *Mimus macdonaldi*, on Española (islands checked from the map positions) | A: Alex Reynolds. B: William Hull | CC BY-NC 4.0, both (read from the iNaturalist API) | Cropped, letters A and B added, WebP | A-level speciation, step "Allopatric speciation". Ranges: [Hoeck et al. 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2830237) |
+| `catchup-photos/elephant-seal-colony.webp` (1000 x 608) | [iNaturalist observation 117534137](https://www.inaturalist.org/observations/117534137), photo 198468503, research grade *Mirounga angustirostris* | Max Roberts | CC BY-NC 4.0 (read from the iNaturalist API) | Cropped, WebP | A-level speciation, step "Genetic drift". Population figures: [Hoelzel et al. 2024](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11009102/) |
+| `catchup-photos/pasqueflowers-on-grassland.webp` (960 x 720) | [iNaturalist observation 112519299](https://www.inaturalist.org/observations/112519299), photo 190056756, research grade *Pulsatilla vulgaris* | Jonathan Hughes | CC0 (read from the iNaturalist API) | Resized, WebP | A-level conservation, step "Why manage succession". Rarity and need for short grassland: [Plantlife](https://www.plantlife.org.uk/plants-and-fungi/pasqueflower/) |
+| `micrographs/ileum-villi-and-microvilli.webp` (960 x 1544; two panels) | A: [Inner surface of ileum](https://wellcomecollection.org/works/rmkkq4qs) (B0001113), scanning electron micrograph. B: [Gut](https://wellcomecollection.org/works/khrr6mne) (B0007599), transmission electron micrograph of mouse intestine | A: Prof Giorgio Gabella. B: Kevin Mackenzie, University of Aberdeen. Both Wellcome Collection | CC BY 4.0, both (read from the Wellcome catalogue API) | Cropped, letters A and B and labels added, WebP. The small letters Mv and M are in the original | A-level absorption in the ileum, notes |
+| `own-photos/barley-field-and-meadow.webp` (900 x 1055; two panels) | Author's own photographs, bank nos. 133 (A) and 128 (B) | Dr Narajos | Author's own | Cropped (houses removed), letters A and B added, WebP | A-level index of diversity, step "What d tells you" |
+| `own-photos/goats-on-grassland.webp` (970 x 652) | Author's own photograph, bank no. 029 | Dr Narajos | Author's own | Cropped (fence removed), slightly brightened, WebP | A-level conservation, step "Weighing the evidence". Taken near Blagdon, Somerset (Dr Narajos, 23 December 2026). The caption says that grazing is used there to hold back succession; it does not say that these two goats belong to a conservation herd. Sources: University of Bristol on [goats grazing scrub in limestone gorges](https://www.bristol.ac.uk/news/2006/11468378167.html) and on [fencing rare whitebeams against goats](https://bristol.ac.uk/cabot/what-we-do/more-case-studies/2012/6.html) |
+| `own-photos/heather-heathland-cliff-top.webp` (610 x 321) | Author's own photograph, bank no. 004 | Dr Narajos | Author's own | Cropped (to the heather, leaving out the photographer's shadow), WebP | A-level succession, step "Stopping succession" |
 
 Reused files already recorded for Human Biology: `hb-lung-mitochondrion-tem.webp` and `hb-blood-cells-sem.webp` (A-level microscopes, step "TEM and SEM") and `hb-gel-electrophoresis.webp` (A-level genetic fingerprinting notes). `hb-coeliac-biopsy.webp` (Coeliac_path.jpg, Samir, English Wikipedia, CC BY-SA 3.0; already used in Human Biology coursework) is also shown in Human Biology F174 biomarkers, step "Comparing samples".
 
@@ -463,3 +517,13 @@ Chosen against the F175 specification lines on ICSI and on using semen analysis 
 
 Rejected: `Minimum Inhibitory Concentration.jpg` is a drawn chart, not a photograph of broth. The stained sperm photograph (`hb-sperm-stained.webp`) was already in use in the F175 causes and investigations step.
 
+### Human Biology lesson pictures added 23 December 2026 (fifth set)
+
+Chosen against the F175 section 3.2 specification lines on using ultrasound images (scarring, endometriosis, ovarian tumours or cysts, fibroids) and laparoscopy images (uterus, oviducts, ovaries, blockages). The five Radiopaedia scans are in the Radiopaedia table above; each contributor, case number and case finding was read from the case page on 23 December 2026. The two laparoscopy photographs are from Wikimedia Commons, in `public/assets/micrographs/`.
+
+| Local file | Commons file page | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `hb-laparoscopy-uterus-oviducts-ovaries.webp` | [Female reproductive system.jpg](https://commons.wikimedia.org/wiki/File:Female_reproductive_system.jpg) | Hic et nunc | CC BY-SA 3.0, credit shown | Resized, WebP | F175 ultrasound and laparoscopy images |
+| `hb-laparoscopy-endometriosis.webp` | [Douglas endometriose.jpg](https://commons.wikimedia.org/wiki/File:Douglas_endometriose.jpg) | Hic et nunc | Public domain | Resized, WebP | F175 ultrasound and laparoscopy images |
+
+Rejected after viewing: the Commons ultrasound scans of a polycystic ovary, two fibroids and an endometrioma (Dr Narajos judged none of them good enough); Radiopaedia rID 75336 (a fibroid breaking down with cysts inside, so not typical); rID 65591 (the largest dark shape is the bladder, which is easily mistaken for the cyst).

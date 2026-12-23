@@ -184,6 +184,9 @@
     return f;
   }
   function convert(node) {
+    /* A marker split across elements, such as one with a power in it, cannot be converted. Leave it alone: replacing the
+       node with itself would wake the observer for ever and freeze the page. */
+    if (!MARK.test(node.nodeValue)) return;
     /* Inside an SVG, or anywhere HTML elements are not allowed, show the plain division sign instead. */
     if (node.parentNode.closest && node.parentNode.closest('svg')) { node.nodeValue = plain(node.nodeValue); return; }
     var text = node.nodeValue, m, frag = document.createDocumentFragment();

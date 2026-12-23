@@ -3,9 +3,10 @@ import {existsSync,readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {servePublic} from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 
 const {server,base}=await servePublic();
-const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{headless:true,executablePath:'/usr/bin/chromium'}:{headless:true});
+const browser=readPracticeContent(await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{headless:true,executablePath:'/usr/bin/chromium'}:{headless:true}));
 const course=base+'/alevel/';
 const at=(route,task)=>course+`#theory-a8-fingerprint?route=${route}&task=${task}`;
 const errors=[];

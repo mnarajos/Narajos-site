@@ -3,6 +3,7 @@ import {existsSync, readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {servePublic} from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 import {findQuestion} from './alevel-pairs-route-checks.mjs';
 
 const questionRows=readFileSync('public/alevel/index.html','utf8').split('\n').map(x=>x.trim()).filter(x=>x.startsWith('{"t":')).map(x=>JSON.parse(x.replace(/,$/,'')));
@@ -13,7 +14,7 @@ const elisaQuestions=questionRows.filter(q=>q.teaching==='#immunity-hiv?route=le
 assert.equal(elisaQuestions.length,3,'all three existing indirect ELISA items link to the worked teaching');
 
 const {server,base}=await servePublic();
-const browser=await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
+const browser=readPracticeContent(await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {}));
 const app=base+'/alevel/';
 const fontCSS=[600,700].map(weight=>`@font-face{font-family:Poppins;src:url(data:font/woff2;base64,${readFileSync(`scripts/fixtures/poppins/Poppins-${weight}-latin.woff2`).toString('base64')}) format('woff2');font-weight:${weight}}`).join('\n');
 const errors=[];

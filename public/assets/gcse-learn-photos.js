@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alveolusGases, breedingLargerFlowers, contraceptionSites, malariaVector, mosaicLeaf, muscleCell, pathogenDamage, placeboCapsules, resistantStrain, sexPunnettSquare, vapourGradient } from "./gcse-learn-figures.js";
+import { agarCubes, alveolusGases, breedingLargerFlowers, contraceptionSites, controlSystem, heatingIce, hydrogenChlorideDotCross, irradiationContamination, malariaVector, mosaicLeaf, motorEnergyFlow, muscleCell, pathogenDamage, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -46,6 +46,8 @@ export const gcseLearnPhotos = {
   "c9-pollute": [
     {after: 1, id: "bunsen-flames-four-air-settings", title: "Bunsen flames with different amounts of air",
       note: "In flame 1, the air hole is closed. There is not enough oxygen, so the burning is incomplete, and hot soot makes the flame yellow. The air hole is opened further for each flame. In flame 4, it is fully open and the flame is blue."},
+    {after: 2, id: "weathered-stone-lion", title: "A stone lion that has worn away",
+      note: "The face of this carved lion has almost gone. Acid rain can cause damage like this, because it reacts with some types of stone, such as limestone and marble. Wind and ordinary rain also wear stone away."},
     {after: 3, id: "haze-over-eastern-china", title: "Haze over eastern China",
     note: "A satellite photo from December 2013. The grey haze contains particulates and hides much of the land below."}
   ],
@@ -189,6 +191,55 @@ export const gcseLearnPhotos = {
     note: "These are cells from a root tip. You can measure a cell in this image with a ruler, but you cannot work out its real size, because the magnification is not given. Always record the magnification with your image."},
   "p6-em": {after: 2, id: "rainbow-in-waterfall-spray", title: "Visible light in the spray of a waterfall",
     note: "Drops of water have spread sunlight into the colours of visible light. Red light has the longest wavelength and violet light has the shortest. The rest of the electromagnetic spectrum cannot be seen."},
+  "c2-covalent": [
+    {after: 1, build: hydrogenChlorideDotCross},
+    {after: 4, id: "chlorine-bromine-iodine-bulbs", title: "Three substances made of small molecules",
+    note: "From left: chlorine is a gas, bromine is a liquid with some orange-brown vapour above it, and iodine is a solid. All three are at room temperature. The bulbs are sealed because these substances are toxic."}
+  ],
+  "c4-series": [
+    {after: 0, build: reactivityLadder},
+    {after: 2, id: "potassium-water", title: "Potassium reacting with water",
+    note: "Potassium reacts quickly with cold water. The hydrogen that it makes burns with a lilac flame. The water contains an indicator, which has turned pink because potassium hydroxide solution is alkaline."}
+  ],
+  "b4-resp": [
+    {after: 3, id: "wholemeal-bread", title: "Bread made with yeast",
+    note: "Carbon dioxide from the yeast made the dough rise before these loaves were baked. The ethanol that the yeast made evaporates in the hot oven."},
+    {after: 4, build: respirationCompare}
+  ],
+  "b5-homeo": [
+    {after: 1, id: "ear-thermometer-screen", title: "Measuring body temperature",
+    note: "This ear thermometer shows 37.9 °C. The usual temperature inside the body is about 37 °C, so this reading is a little too high."},
+    {after: 4, build: controlSystem}
+  ],
+  "p1-efficiency": [
+    {after: 0, build: motorEnergyFlow},
+    {after: 4, id: "lorry-in-wind-tunnel", title: "Testing the shape of a lorry",
+    note: "Air is blown towards the lorry, and the white smoke shows how the air moves. It flows smoothly over the curved roof, so there is less air resistance. The engine wastes less energy, so the lorry uses less fuel."}
+  ],
+  "p2-power": {after: 0, id: "toaster-elements-glowing", title: "Inside a toaster",
+    note: "A current heats the metal strips until they glow. Energy is transferred from the mains to the thermal store of the strips, and then to the bread."},
+  "p3-density": [
+    {after: 2, build: statesDensity},
+    {after: 3, id: "density-equipment-and-objects", title: "Equipment for measuring density",
+    note: "The box holds small cubes. They are regular solids, so you can measure them with the ruler. The stones and the shell are irregular, so you find their volume with water. At the back are three measuring cylinders and a displacement can."},
+    {after: 4, id: "density-by-displacement-steps", title: "Finding the density of a rubber stopper",
+    note: "A: the can is filled with water up to the spout. B: the stopper is lowered in, and the tub collects the water that is pushed out. C: the water is poured into a measuring cylinder and its volume is read. D: the mass of the stopper is measured with a balance."}
+  ],
+  "p3-states": [
+    {after: 0, build: stateChanges},
+    {after: 4, id: "icicles-on-a-chain", title: "Water that has frozen",
+    note: "Water ran along this metal chain in cold weather in Florida and froze. The ice is the same substance as the liquid water, so this is a physical change."}
+  ],
+  "p3-internal": [
+    {after: 1, id: "melting-ice-at-zero", title: "Ice melting at 0 °C",
+    note: "This glass contains ice and liquid water. The room is warmer than the ice, so energy is transferred to the ice. The energy changes the state of the ice, so the temperature does not rise."},
+    {after: 3, build: heatingIce}
+  ],
+  "p4-contam": [
+    {after: 1, build: irradiationContamination},
+    {after: 3, id: "hot-laboratory-manipulator-arms", title: "Handling radioactive materials from a distance",
+    note: "This room is in a building that held a NASA nuclear reactor. Radioactive materials were kept behind the thick wall. Workers stood on this side, looked through the dark windows and moved the metal arms. Matching arms on the other side of the wall handled the materials."}
+  ],
   "p4-model": {after: 2, id: "alpha-cloud-chamber", title: "Tracks left by alpha particles",
     note: "This is a cloud chamber, a container of cold vapour. Each short, thick white streak is a trail of tiny droplets left by an alpha particle. The particles are too small to see, so scientists study the evidence that they leave. This is not the gold foil experiment."},
   "c1-shells": {after: 2, id: "potassium-water", title: "Potassium reacting with water",
@@ -286,8 +337,12 @@ export const gcseLearnPhotos = {
     {after: 2, id: "solar-panels-florida", title: "Solar panels in Florida",
       note: "Solar panels generate electricity only when light falls on them. They generate none at night and less on a cloudy day, so they are not a reliable energy resource."}
   ],
-  "b1-chrom": {after: 1, id: "mitosis-three-stages", title: "Human cells during mitosis",
+  "b1-chrom": [
+    {after: 1, id: "mitosis-three-stages", title: "Human cells during mitosis",
     note: "Three human cells caught at different stages of mitosis. The chromosomes are stained blue and the spindle fibres red. From left to right, the chromosomes line up, are pulled apart, and end up in two separate groups."},
+    {after: 2, id: "root-tip-cells-mitosis-stages", title: "Cells in a growing root tip",
+      note: "A root tip seen through a light microscope. New cells form here by mitosis, and this helps the root to grow. Most of the cells have a round, dark nucleus. In a few cells you can see chromosomes, because the cell is dividing."}
+  ],
   "b7-land": [
     {after: 1, id: "bog-moss-isle-of-skye", title: "Bog moss on the Isle of Skye",
       note: "The red mound beside the pool is bog moss, which grows in wet ground. There is little oxygen in the wet ground, so dead moss only partly decays. Over thousands of years it builds up as peat."},
@@ -359,8 +414,8 @@ export const gcseLearnPhotos = {
   "p6-uses": [
     {after: 1, id: "goldstone-dish-antenna", title: "A dish that sends and receives microwaves",
       note: "This NASA dish in California uses microwaves to communicate with spacecraft. Satellite dishes on houses also receive microwaves, but they are much smaller."},
-    {after: 2, id: "thermal-image-of-hand", title: "A hand seen by an infrared camera",
-      note: "The camera detects infrared radiation and shows it as colours. The warm skin emits more infrared, so it looks yellow, orange and red. The sleeve emits less, so it looks green and blue."},
+    {after: 2, id: "infrared-camera-and-screen", title: "An infrared camera and its screen",
+      note: "The infrared camera is the black box at the top. The screen shows the infrared radiation that it detects, turned into colours. The people's faces emit more infrared than the cooler background, so they look red and the background looks blue."},
     {after: 4, animation: "own-uv-torch-fluorescence-in-tub"},
     {after: 5, id: "rontgen-hand-x-ray-1895", title: "One of the first X-ray pictures",
       note: "Wilhelm Röntgen made this X-ray of a hand in 1895. The bones and the ring absorb X-rays, but most of the X-rays pass through the soft tissue. On this old print the bones look dark. On a hospital X-ray they look white."}
@@ -370,6 +425,8 @@ export const gcseLearnPhotos = {
     {after: 1, animation: "own-drone-hovering-and-descending"}
   ],
   "b7-communities": [
+    {after: 1, id: "water-birds-crowding", title: "Different species in the same place",
+      note: "Swans, gulls and other water birds are crowding into the same place. When different species need the same food, they compete for it."},
     {after: 1, id: "coots-fighting", title: "Competition between two coots",
       note: "Two coots fighting on the water in London. They are the same species, so they need the same food, mates and territory."},
     {after: 2, id: "hooked-fruits-dog-fur", title: "Seeds carried by an animal",

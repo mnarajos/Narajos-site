@@ -469,16 +469,16 @@
       activate: ["Quick check: what is a confounding variable?", "A difference linked to both the group someone is in and the outcome. It can help explain a difference even if the intervention has no effect."],
       explain: [
         "Identify the outcome and compare the groups. Then ask how the groups were formed, what else differed and how much uncertainty remains. Random allocation helps reduce systematic differences. A modest sample or short follow-up still limits the conclusion.",
-        "An analytics workflow collects observations, extracts relevant records, transforms them into a consistent usable form, analyses patterns, interprets their meaning and reports the findings. Check units and missing values during preparation: a blank is unknown, not zero.",
+        "The process of analytics turns raw data into patterns that people can use. It has six stages. In the exam, give them in this order: data collection, interpretation, reporting, extraction, transformation, analysis. In real projects, people often interpret and report the findings again at the end.",
         "Descriptive analytics summarise what happened; diagnostic analytics investigate possible reasons; predictive analytics estimate what may happen; prescriptive analytics suggest actions. A prediction is uncertain, and looking for an explanation does not by itself prove a cause."
       ],
-      compare: {caption:"Follow a fictional clinic data workflow",head:["Stage", "Example"],rows:[
-        ["Collect", "Record attendance at appointments."],
-        ["Extract", "Select records for the period being studied."],
-        ["Transform", "Use consistent categories and flag missing status."],
-        ["Analyse", "Calculate the proportion confirmed to have attended."],
-        ["Interpret", "Explain what the proportion can and cannot show."],
-        ["Report", "Communicate the finding and its limitations."]
+      compare: {caption:"The six stages in order, with an example from a fictional clinic",head:["Stage", "What happens"],rows:[
+        ["1. Data collection", "Raw data are gathered. Staff record who came to each appointment."],
+        ["2. Interpretation", "People work out what the raw data mean. A blank means unknown, not zero."],
+        ["3. Reporting", "The data are set out clearly. Each clinic puts its records in a table."],
+        ["4. Extraction", "The data that are needed are taken out. Staff take out the records for one year."],
+        ["5. Transformation", "The data are cleaned and put into the same format. All of the dates are written in the same way."],
+        ["6. Analysis", "Patterns are found in the data. Staff calculate the proportion of people who came."]
       ]},
       table: study,
       focusCells: [["0:1", "1:1"], [], ["0:0", "1:0"]],

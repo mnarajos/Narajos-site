@@ -3,10 +3,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import axe from "axe-core";
 import { servePublic } from "./browser-test-site.mjs";
+import {readPracticeContent} from './independent-practice-content.mjs';
 
 const { server, base } = await servePublic();
 const executablePath = chromium.executablePath();
-const browser = await chromium.launch(!existsSync(executablePath) && existsSync("/usr/bin/chromium") ? { executablePath: "/usr/bin/chromium" } : {});
+const browser=readPracticeContent(await chromium.launch(!existsSync(executablePath) && existsSync("/usr/bin/chromium") ? { executablePath: "/usr/bin/chromium" } : {}));
 const failures = [];
 async function audit(page, label, selector = "main") {
   await page.addScriptTag({ content: axe.source });
@@ -206,7 +207,7 @@ try {
       await page.getByRole("heading", { name: "Nutrient cycles and evidence", level: 1 }).waitFor();
       assert.match(await page.locator("main").innerText(), /25–45 minutes/);
       assert.match(await page.locator("main").innerText(), /simulated/i);
-      assert.equal(await page.locator(".question details").count(), 9);
+      assert.equal(await page.locator(".ip-q details").count(), 9);
       // Chromium exposes native summary controls as DisclosureTriangle rather
       // than the ARIA button role; inspect their actual accessibility tree.
       const ax = await page.context().newCDPSession(page);
@@ -216,16 +217,16 @@ try {
       assert.deepEqual(reviews.map(node => node.name.value).sort(), Array.from({ length: 9 }, (_, index) => `Review answer to question ${index + 1}`).sort(), "review disclosures have distinct accessible names");
       assert(reviews.every(node => node.properties?.find(property => property.name === "expanded")?.value.value === false), "all review disclosures begin collapsed");
       assert(await page.locator('table.soil').evaluate(table => table.scrollWidth <= table.parentElement.clientWidth + 1), "soil data fits without horizontal scrolling");
-      assert.equal(await page.locator(".question details[open]").count(), 0, "answers start concealed");
-      await page.locator("#question-3 summary").press("Enter");
-      assert.match(await page.locator("#question-3 details").innerText(), /\+9.*−17/s);
-      assert.equal(await page.locator("#question-2 details[open]").count(), 0, "review opens only the chosen answer");
+      assert.equal(await page.locator(".ip-q details[open]").count(), 0, "answers start concealed");
+      await page.locator("#q3 summary").press("Enter");
+      assert.match(await page.locator("#q3 details").innerText(), /\+9.*−17/s);
+      assert.equal(await page.locator("#q2 details[open]").count(), 0, "review opens only the chosen answer");
       const openedReviews = await reviewNodes();
       const expanded = number => openedReviews.find(node => node.name.value === `Review answer to question ${number}`).properties.find(property => property.name === "expanded").value.value;
       assert.equal(expanded(3), true, "opened review reports expanded");
       assert.equal(expanded(2), false, "another review remains collapsed");
-      await page.locator("#question-8 summary").press("Enter");
-      assert.match(await page.locator("#question-8 details").innerText(), /0\.3.*1\.7.*1\.4/s);
+      await page.locator("#q8 summary").press("Enter");
+      assert.match(await page.locator("#q8 details").innerText(), /0\.3.*1\.7.*1\.4/s);
       await audit(page, `Independent Practice ${viewport.width}`);
       await ax.detach();
     } finally { await page.close(); }

@@ -42,6 +42,17 @@ assert.deepEqual([...listed].sort(), Object.keys(gcseLearnText).sort(), 'GCSE_WR
 const {server, base} = await servePublic();
 const browser = await chromium.launch({headless: true});
 try {
+  // Owner's rule (23 December 2026): every Learn page has a Revise lesson with 10 to 20 questions.
+  {
+    const context = await browser.newContext();
+    await context.addInitScript(() => { window.name = 'kstest'; });
+    const page = await context.newPage();
+    await page.goto(base + '/gcse/');
+    const sets = JSON.parse(await page.evaluate(() => window.__k.ev("JSON.stringify(Object.keys(DATA).flatMap(t => (DATA[t].concepts || []).map(c => [t + '-' + c.id, c.qs.length])))")));
+    assert.ok(sets.length > 200, 'the GCSE Revise lessons are found');
+    assert.deepEqual(sets.filter(([, n]) => n < 10 || n > 20).map(([id, n]) => id + ' has ' + n), [], 'every GCSE Revise lesson has 10 to 20 questions');
+    await context.close();
+  }
   for (const width of [320, 1100]) {
     const page = await (await browser.newContext({viewport: {width, height: 900}})).newPage();
     const errors = []; page.on('pageerror', e => errors.push(e.message));

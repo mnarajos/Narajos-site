@@ -138,6 +138,10 @@ dialog textarea{width:100%;height:260px;font:14px/1.4 ui-monospace,Menlo,Consola
 .bigq{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,3.6vw,3.2rem);line-height:1.2;text-wrap:balance}
 .bigopts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1.2vh 3vw;font-size:clamp(1.2rem,2.4vw,2.2rem)}
 .bigans{font-size:clamp(1.3rem,2.8vw,2.5rem);background:var(--brand-soft);border-left:8px solid var(--ok);padding:2vh 2vw;border-radius:10px}
+.bigans .parts{margin:0;padding-left:1.3em}.bigans .parts li{margin:.35em 0;padding-left:.2em}.bigans .parts li.wait{visibility:hidden}
+.tag.how{font-size:clamp(.95rem,1.7vw,1.5rem);color:inherit;text-transform:none;letter-spacing:0}
+.bigans .anyof{display:block;font-size:.6em;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.eqn{white-space:nowrap}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.2;margin:0 .12em}.frac span:first-child{border-bottom:.07em solid currentColor;padding:0 .25em .05em}.frac span:last-child{padding:.05em .25em 0}
 .bigans .why{display:block;font-size:.62em;color:var(--muted);margin-top:1vh}
 .clock{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:clamp(1.4rem,3vw,2.6rem);font-weight:700}
 .count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-family:var(--display);font-size:30vh;font-weight:700;color:var(--brand);background:color-mix(in srgb,var(--paper) 88%,transparent);z-index:30}
@@ -3644,11 +3648,50 @@ function ctrls(btns){
     const el=document.createElement("button"); el.className="btn"+(b.solid?" solid":""); el.textContent=b.t; el.addEventListener("click",b.f); c.appendChild(el); });
 }
 const timerBtns=(add=10)=>[{t:"Pause",f:e=>{R.paused=!R.paused;e.target.textContent=R.paused?"Resume":"Pause";}},{t:`+${add} s`,f:()=>{R.left+=add;R.total+=add;drawTimer();}}];
-function qHTML(q){
-  return `<div class="bigq">${esc(q.q)}</div>${q.o?`<ul class="bigopts">${q.o.map((o,k)=>`<li><b>${"ABCD"[k]}</b> ${esc(o)}</li>`).join("")}</ul>`:""}`;
+// An equation with a division is set out as a stacked fraction and kept on one line: "density = mass ÷ volume"
+// written along a line can be read as a unit or as "mass or volume". A bare sum such as "Work out 60 ÷ 20" stays as it is.
+function mathHTML(t){
+  return t.replace(/((?:[A-Za-z][A-Za-z-]* ){1,3}|−?[\\d.]+ )?= ((?:[^=÷;:?.]|\.(?=\d))+?) ÷ (−?\d+(?:\.\d+)?|[A-Za-z][A-Za-z ]*?)(?=\s[×=]|[.,;?]|\s*$)/g,
+    (m,lhs,top,bot)=>`<span class="eqn">${lhs||""}= <span class="frac"><span>${top}</span><span>${bot}</span></span></span>`);
 }
-function ansHTML(q,showWhy){
-  return `<div class="bigans">${esc(ansText(q))}${q.acc?` <span style="color:var(--muted);font-size:.7em">(accept ${esc(q.acc)})</span>`:""}${showWhy&&(q.why||q.w)?`<span class="why">${esc(q.why||"")}${q.w?"<br>Watch for: "+esc(q.w):""}</span>`:""}</div>`;
+// How pupils should give the answer, shown under the question in Step by step, so nobody is unsure what to write.
+function howFor(q){
+  if(q.how) return q.how;
+  if(q.f==="mcq") return "Write the letter.";
+  if(q.step===undefined) return "";
+  const a=String(q.a), parts=ansParts(q);
+  const num=n=>["","one","two","three","four","five","six"][n]||n;
+  if(parts) return parts.any?"":parts.every(x=>/[=→]/.test(x))?`Write ${num(parts.length)} lines.`:`Write ${num(parts.length)} points.`;
+  if(/ = /.test(a)) return "Write the equation.";
+  if(/^(Yes|No)\b[:,]/.test(a)) return "Write yes or no, then the reason.";
+  if(/^\d[+−]$/.test(a)) return "Write the number and the sign.";
+  if(/→/.test(a)) return "Write the equation.";
+  if(/^[A-Z][a-z]?[₀-₉]*([A-Z(][a-z]?[₀-₉)]*)*$/.test(a)&&/[₀-₉]|[A-Z].*[A-Z]/.test(a)) return "Write the formula.";
+  if(/^(About )?−?[\d.]+ ?[A-Za-z%/³²]+( per [a-z]+)?$/.test(a)) return "Write the number and the unit.";
+  if(/^−?[\d.]+$/.test(a)) return "Write the number.";
+  const n=a.split(/\s+/).length;
+  return n===1?"Write one word.":n<=5?"Write a few words.":"Write one sentence.";
+}
+function qHTML(q){
+  return `<div class="bigq">${mathHTML(esc(q.q))}</div>${q.o?`<ul class="bigopts">${q.o.map((o,k)=>`<li><b>${"ABCD"[k]}</b> ${esc(o)}</li>`).join("")}</ul>`:""}`;
+}
+// An answer with several points (joined by "; ") goes on the board as a list, never a paragraph:
+// numbered in Step by step, where each part is a line of working or a stage of a method; bullet points otherwise.
+function ansParts(q){
+  if(q.f==="mcq"||typeof q.a!=="string"||!(q.a.includes("; ")||(q.a.length>90&&/[a-z)]{3}\. [A-Z]/.test(q.a)))) return null;
+  const any=q.a.match(/^Any (one|two|three): /);
+  // A long answer written as sentences is also split, one sentence to a point ("e.g." and "a.c." do not end a sentence).
+  const parts=q.a.slice(any?any[0].length:0).split(q.a.includes("; ")?"; ":/(?<=[a-z)]{3}\.) (?=[A-Z])/).map(t=>t.trim()).filter(Boolean).map(t=>t[0].toUpperCase()+t.slice(1));
+  if(any) parts.any=any[1];
+  return parts;
+}
+// upto: how many points are showing. The rest keep their space, so nothing moves as each one appears.
+function ansHTML(q,showWhy,upto){
+  const parts=ansParts(q);
+  const extra=`${q.acc?` <span style="color:var(--muted);font-size:.7em">(accept ${esc(q.acc)})</span>`:""}${showWhy&&(q.why||q.w)?`<span class="why">${esc(q.why||"")}${q.w?"<br>Watch for: "+esc(q.w):""}</span>`:""}`;
+  if(!parts) return `<div class="bigans">${mathHTML(esc(ansText(q)))}${extra}</div>`;
+  const n=upto||parts.length, tag=q.step!==undefined&&!parts.any?"ol":"ul";
+  return `<div class="bigans">${parts.any?`<span class="anyof">Any ${parts.any} of these</span>`:""}<${tag} class="parts">${parts.map((t,k)=>`<li${k<n?"":' class="wait" aria-hidden="true"'}>${mathHTML(esc(t))}</li>`).join("")}</${tag}>${n>=parts.length?extra:""}</div>`;
 }
 // Teacher view: every chosen question with its answer, what to watch for and what to say.
 // It is for the teacher's own screen (a phone in the hand), never the board.
@@ -3719,11 +3762,11 @@ function feedbackStart(){ R.i=0; R.phase="fb"; boardQuestion(); }
 function boardQuestion(){
   const q=R.list[R.i]; const dn=S.mode==="donow";
   $("#where").textContent=`${dn?"Do Now answers":"MWB quiz"} · Question ${R.i+1} of ${R.list.length}${q.isFollow?" · ask again":""}`;
-  $("#sbody").innerHTML=(isNeed(q)&&!q.isFollow?`<div class="tag" style="color:var(--need)">Prerequisite for today’s lesson</div>`:"")+qHTML(q)+`<div class="tag">${dn&&!q.isFollow?"Copy your answer onto your whiteboard. Keep it hidden.":"Write your answer on your whiteboard. Keep it hidden."}</div>`;
+  $("#sbody").innerHTML=(isNeed(q)&&!q.isFollow?`<div class="tag" style="color:var(--need)">Prerequisite for today’s lesson</div>`:"")+qHTML(q)+`<div class="tag how">${dn&&!q.isFollow?"Copy your answer onto your whiteboard. Keep it hidden.":(howFor(q)||"Write your answer on your whiteboard.")+" Keep it hidden."}</div>`;
   if(dn&&!q.isFollow){ clearTimer(); ctrls(["|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
   else { R.phase="q"; if(S.timed){startTimer(Math.ceil(secsOf(q,true)/5)*5,()=>showMe());}else clearTimer();
     // A first step is for a class that cannot start: it is a prompt, never the answer.
-    const first=q.first?[{t:"First step",f:()=>{if(!$("#sbody .firststep")){const d=document.createElement("div");d.className="firststep";d.textContent=q.first;$("#sbody").appendChild(d);}}}]:[];
+    const first=q.first?[{t:"First step",f:()=>{if(!$("#sbody .firststep")){const d=document.createElement("div");d.className="firststep";d.innerHTML=mathHTML(esc(q.first));$("#sbody").appendChild(d);}}}]:[];
     ctrls([...(S.timed?timerBtns():[]),...first,"|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
 }
 function showMe(){
@@ -3735,11 +3778,22 @@ function afterShow(){
   $("#sbody").innerHTML=qHTML(q)+`<div class="tag">Boards up. Scan the room.</div>`;
   ctrls(["|",{t:"Reveal answer",solid:true,f:reveal}]);
 }
-function reveal(){
-  const q=R.list[R.i];
+// An answer with several points appears one point at a time, so pupils check their own board against each
+// point before the next one arrives. In Step by step they then show how many they ticked, which the teacher can read at a glance.
+function reveal(){revealTo(1);}
+function revealTo(n){
+  const q=R.list[R.i]; const parts=ansParts(q);
+  if(parts&&n<parts.length){
+    $("#sbody").innerHTML=qHTML(q)+`<div class="tag">Tick each point you have.</div>`+ansHTML(q,false,n);
+    ctrls(["|",{t:"Next point",solid:true,f:()=>revealTo(n+1)}]); return;
+  }
   const need=isNeed(q)&&!q.isFollow;
-  $("#sbody").innerHTML=qHTML(q)+ansHTML(q,!!q.flag)+(need?`<div class="tag" style="color:var(--need)">Aim: 100%</div>`:"")+(S.mode==="donow"?`<div class="tag">Correct your book in a different colour.</div>`:"");
+  $("#sbody").innerHTML=qHTML(q)+(parts?`<div class="tag" id="scoreline">${q.step!==undefined?(parts.any?"Show how many you ticked.":`Show how many you ticked: out of ${parts.length}.`):"Tick each point you have."}</div>`:"")+ansHTML(q,!!q.flag)+(need?`<div class="tag" style="color:var(--need)">Aim: 100%</div>`:"")+(S.mode==="donow"?`<div class="tag">Correct your book in a different colour.</div>`:"");
   decide(q);
+  // Coaching a long answer: after the scores, pupils add what they missed, so the board ends up complete.
+  if(parts&&S.mode==="quiz"){const b=document.createElement("button");b.className="btn";b.textContent="Add what was missing";
+    b.addEventListener("click",()=>{$("#scoreline").textContent="Add each point you missed, in a different colour. Then boards up.";b.remove();});
+    $("#ctrl").prepend(b);}
 }
 const RBI={sec:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  ret:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a5.5 5.5 0 0 0-3 10.1V15h6v-2.4A5.5 5.5 0 0 0 10 2.5zM7.5 17.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',

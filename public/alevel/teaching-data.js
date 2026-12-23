@@ -2225,7 +2225,8 @@ Object.assign(window.ALevelTeachingFamilies, {
     principle:
       "When gene flow between populations stops, they can change separately until they can no longer interbreed to produce fertile offspring: a new species.",
     keyFigure: 0,
-    stepFigures: [null, 0, 0, 1, null],
+    stepFigures: [null, 0, null, 1, null],
+    stepPhotos: {2: "galapagos-mockingbirds", 4: "elephant-seals"},
     stepHeadings: [
       "",
       "Gene flow",
@@ -2259,7 +2260,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "During succession, organisms can change the conditions so other species can establish. Biodiversity often increases as new habitats develop. The resulting community depends on local conditions.",
     keyFigure: 0,
     stepFigures: [null, null, 0, 1, null],
-    stepPhotos: {1: "lichen-granite"},
+    stepPhotos: {1: "lichen-granite", 4: "heather-heathland"},
     stepHeadings: [
       "",
       "Pioneer species",
@@ -2563,6 +2564,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Conservation manages succession and habitats to keep biodiversity, weighing ecological benefits against costs to people.",
     keyFigure: 0,
     stepFigures: [null, 0, 1, null],
+    stepPhotos: {1: "pasqueflowers", 3: "goats-on-grassland"},
     stepHeadings: [
       "",
       "Why manage succession",
@@ -2894,6 +2896,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       null,
       null
     ],
+    "stepPhotos": {"7": "barley-and-meadow"},
     "stepHeadings": [
       "",
       "Richness is not enough",

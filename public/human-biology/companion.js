@@ -416,6 +416,7 @@ const focusedLessons={
  "f174/3.3.3.saltwater":{area:"a3",section:"3.3.3",title:"Why must salt and water be kept in balance?",practice:"a3",lines:["Explain salt, water potential and changing needs."]},
  "f174/4.2.2.biomarkers":{area:"a4",section:"4.2.2",title:"What can biomarkers in blood, urine, saliva and tissue show?",practice:"a4",lines:["Compare biomarkers and samples."]},
  "f174/4.3.1.management":{area:"a4",section:"4.3.1",title:"How are nutritional disorders treated, and who helps?",practice:"a4",lines:["Match treatments and describe who supports the person."]},
+ "f175/3.2.images":{area:"a3",section:"3.2",title:"What can ultrasound and laparoscopy images show?",practice:"a3",lines:["Look for causes of infertility on ultrasound and laparoscopy images."]},
  "f175/3.3.preconception":{area:"a3",section:"3.3",title:"How can preconception care and fertility tests help?",practice:"a3",lines:["Describe preconception care and the main fertility tests."]},
  "f175/4.1.treatments":{area:"a4",section:"4.1",title:"Which treatment suits which cause of infertility?",practice:"a4",lines:["Match treatments to causes and describe regulation."]},
  "f173/4.2.skills":{area:"a1",section:"4.2",title:"What do hypothesis, variable, hazard and risk mean?",practice:"a1",lines:["Use the general terms of planning: hypotheses, variables, contamination, hazards and risks."]},

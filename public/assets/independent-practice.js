@@ -12,13 +12,42 @@
  *     docs/learning-and-ui-standards.md;
  *   - opens each question only after the one before has been marked;
  *   - saves progress on this device, and ends with next steps.
+ * A page whose marking.js has no `questions` keeps its marking points and model answers
+ * in its own reviews, and they are read from there. Those points are counted as points,
+ * not marks, unless the page states the marks.
  * It never claims to have marked the learner's work.
  */
 (function () {
   'use strict';
   var cfg = window.NARAJOS_IP;
   if (!cfg || !document.querySelector) return;
-  var questions = cfg.questions;
+  var questions = cfg.questions || readPage();
+
+  /* ---------- questions held in the page ---------- */
+  function readPage() {
+    return Array.prototype.map.call(document.querySelectorAll('.ip-q'), function (sec) {
+      var n = Number(sec.id.slice(1)), parts = [], part = null, examples = null;
+      function begin(title) {
+        var marks = /^(\d) marks?$/.exec(title), limit = /\bany (one|two)\b/i.exec(title);
+        examples = null;
+        if (/^Creditworthy examples$/.test(title)) { examples = part.examples = []; return; }
+        part = { id: n + '-' + (parts.length + 1), title: marks ? '' : title, unit: marks ? 'mark' : 'point', limit: limit ? (limit[1].toLowerCase() === 'one' ? 1 : 2) : 0, points: [] };
+        parts.push(part);
+      }
+      Array.prototype.forEach.call(sec.querySelector('.model-points').children, function (child) {
+        if (child.matches('.model-points-group')) { begin(child.textContent.trim()); return; }
+        if (!part) begin('');
+        Array.prototype.forEach.call(child.querySelectorAll('li'), function (li) {
+          if (examples) { examples.push(li); return; }
+          var small = li.querySelector('small');
+          if (small) small.remove();
+          part.points.push({ node: li, small: small ? small.textContent : '' });
+        });
+      });
+      parts.forEach(function (p) { p.marks = Math.min(p.points.length, p.limit || p.points.length); });
+      return { n: n, parts: parts, modelNode: sec.querySelector('.model-answer'), fromPage: true };
+    });
+  }
 
   /* ---------- storage ---------- */
   var KEY = 'narajos-ip3:' + cfg.id;
@@ -116,6 +145,11 @@
     });
     return [line].concat(meanings);
   }
+  function contentsOf(node) {
+    var span = el('span');
+    Array.prototype.forEach.call(node.childNodes, function (n) { span.appendChild(n.cloneNode(true)); });
+    return span;
+  }
   function marksText(n) { return n + (n === 1 ? ' mark' : ' marks'); }
   var live = el('p', { cls: 'ip-sr', 'aria-live': 'polite' });
   document.body.appendChild(live);
@@ -194,12 +228,13 @@
   }
 
   // A question opens once the one before it is marked. One already opened stays open,
-  // and a link straight to a section (…#kidney) opens that section's first question.
+  // and a link straight to a question, or to a section (…#kidney), opens it or the
+  // section's first question.
   var linked = document.getElementById(location.hash.slice(1));
   function locked(i) {
     var q = questions[i];
     return i > 0 && !finished(questions[i - 1]) && !qState(q).open &&
-      !(linked && q.card === linked && questions[i - 1].card !== linked);
+      !(linked && (q.el.contains(linked) || (!linked.closest('.ip-q') && q.card === linked.closest('.practice-card') && questions[i - 1].card !== q.card)));
   }
   function renderAll() {
     var shut = questions.map(function (_, i) { return locked(i); });
@@ -226,6 +261,11 @@
   }
 
   function summaryText(q) {
+    if (q.fromPage) {
+      var got = 0, of = 0;
+      q.parts.forEach(function (p) { got += score(q, p); of += p.marks; });
+      return 'Q' + q.n + ': ' + got + '/' + of;
+    }
     return q.parts.map(function (p) { return 'Q' + p.id + ': ' + score(q, p) + '/' + p.marks; }).join(', ');
   }
 
@@ -234,7 +274,7 @@
     review.textContent = '';
     if (q.el.classList.contains('ip-q-locked')) return;
     if (!s.open) {
-      var label = q.parts.length > 1 ? "I've written my answers" : "I've written my answer";
+      var label = q.parts.length > 1 && !q.fromPage ? "I've written my answers" : "I've written my answer";
       review.appendChild(button('ip-primary', label, function () {
         s.open = true; save(); renderReview(q, qi);
         focusOn(review.querySelector('.ip-pen') || review.querySelector('input'));
@@ -268,12 +308,13 @@
     q.parts.forEach(function (p) {
       var mine = ticks(q, p), head = 'Q' + p.id + ' · ' + marksText(p.marks);
       if (p.any) head += ' · ' + p.any;
+      if (q.fromPage) head = (p.title || 'Q' + q.n) + ' · ' + p.marks + ' ' + p.unit + (p.marks === 1 ? '' : 's');
       group.appendChild(el('p', { cls: 'model-points-group', text: head }));
       p.points.forEach(function (raw, i) {
         var pt = pointOf(raw), box = el('input', { type: 'checkbox' });
         box.checked = !!mine[i];
         box.addEventListener('change', function () { mine[i] = box.checked; save(); show(); if (s.done) renderEnd(); });
-        var tick = el('div', { cls: 'ip-tick' }, [el('label', {}, [box, rich('span', pt.short)])]);
+        var tick = el('div', { cls: 'ip-tick' }, [el('label', {}, [box, pt.node ? contentsOf(pt.node) : rich('span', pt.short)])]);
         // The small line sits outside the label, so tapping a word in it never ticks the box.
         if (pt.small) {
           var small = smallLine('ip-small', pt.small);
@@ -282,6 +323,10 @@
         }
         group.appendChild(tick);
       });
+      if (p.examples) {
+        group.appendChild(el('p', { cls: 'ip-part-note', text: 'Examples that count:' }));
+        group.appendChild(el('ul', { cls: 'ip-examples' }, p.examples.map(function (li) { return li.cloneNode(true); })));
+      }
       if (p.note) smallLine('ip-part-note', p.note).forEach(function (n) { group.appendChild(n); });
     });
     review.appendChild(group);
@@ -293,7 +338,7 @@
         el('figcaption', { text: q.answerFigure.caption })
       ]));
     }
-    review.appendChild(el('div', { cls: 'model-answer' }, [
+    review.appendChild(q.modelNode || el('div', { cls: 'model-answer' }, [
       el('p', { cls: 'model-answer-label', text: 'Model answer' }),
       el('ul', {}, q.model.map(function (line) { return rich('li', line); }))
     ]));
@@ -322,9 +367,9 @@
     var got = 0, total = 0, goOver = [], seen = {};
     questions.forEach(function (q) {
       q.parts.forEach(function (p) {
-        var mine = score(q, p), link = p.learn || cfg.learn;
+        var mine = score(q, p), links = [].concat(p.learn || cfg.learn || []);
         got += mine; total += p.marks;
-        if (mine < p.marks && link && !seen[link.href]) { seen[link.href] = 1; goOver.push(link); }
+        if (mine < p.marks) links.forEach(function (link) { if (!seen[link.href]) { seen[link.href] = 1; goOver.push(link); } });
       });
     });
     var full = got === total;
@@ -335,7 +380,7 @@
       end.appendChild(el('ul', { cls: 'ip-next' }, goOver.map(function (l) { return el('li', {}, [el('a', { href: l.href, text: l.label })]); })));
     }
     if (full && cfg.next) {
-      end.appendChild(el('h3', { text: 'You got every mark. Try next' }));
+      end.appendChild(el('h3', { text: (questions[0].fromPage ? 'You ticked every point' : 'You got every mark') + '. Try next' }));
       var list = el('ul', { cls: 'ip-next' });
       if (cfg.next.practice) list.appendChild(el('li', {}, [el('a', { href: cfg.next.practice.href, text: cfg.next.practice.label })]));
       if (cfg.next.video) list.appendChild(el('li', {}, [videoLink(cfg.next.video)]));

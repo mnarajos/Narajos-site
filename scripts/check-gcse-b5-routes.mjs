@@ -6,13 +6,13 @@ import { servePublic } from './browser-test-site.mjs';
 // Independent one-based positions in the 9a33b8a audit. The UI uses prompt and tier.
 const approved = {
   'ruler-drop': { nervous: [8, 15] },
-  'reflex-response': { nervous: [2, 4, 5, 6, 7, 9, 10, 11], homeo: [5], traps: [1, 5, 11] },
+  'reflex-response': { nervous: [2, 4, 5, 6, 7, 9, 10, 11], traps: [1, 5, 11] },
   'glucose-control': { glucose: [1, 2, 5, 8, 9, 10, 11], traps: [3, 6, 9, 10, 2, 12] },
   'reproductive-hormones': { repro: [1, 3, 5], endocrine: [1, 5], traps: [7] }
 };
-// Contraception and Treating infertility have their own written Learn lessons, so no question in them is matched to
-// the shared hormone lesson. That lesson still links to their question sets at its end.
-const endLinksOnly = { 'reproductive-hormones': ['contra', 'fertility'] };
+// Contraception, Treating infertility and Homeostasis have their own written Learn lessons, so no question in them is
+// matched to a shared lesson. The shared lesson still links to their question sets at its end.
+const endLinksOnly = { 'reproductive-hormones': ['contra', 'fertility'], 'reflex-response': ['homeo'] };
 const { server, base } = await servePublic();
 let browser;
 try {

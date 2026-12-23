@@ -199,7 +199,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b2-050.webp` | 1000 x 695 | spring with a mass beside a rule, two panels |
 | `meade-b2-051.webp` | 1000 x 750 | diode, resistor and filament lamp on component holders |
 | `meade-b2-052.webp` | 1000 x 750 | ammeter and voltmeter with readings, bulb holder |
-| `meade-b2-053.webp` | 1000 x 710 | displacement can, rubber stopper, measuring cylinder and balance |
+| `meade-b2-053.webp` | 1000 x 710 | displacement can, rubber stopper, measuring cylinder and balance. PLACED: GCSE Learn p3-density, 23 December 2026 (`density-by-displacement-steps`). |
 | `meade-b2-054.webp` | 982 x 483 | hand pointing at a diode current-voltage graph |
 | `meade-b2-055.webp` | 1000 x 855 | hand holding a lead against a rule |
 | `meade-b2-056.webp` | 1000 x 698 | marble displacing water in a can, weighed on a balance |
@@ -210,7 +210,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b2-061.webp` | 1000 x 679 | spring with a mass beside a rule, two panels |
 | `meade-b2-062.webp` | 1000 x 750 | orange power supply connected to a vibration generator |
 | `meade-b2-063.webp` | 750 x 1000 | ripple tank on a frame with a lamp |
-| `meade-b2-064.webp` | 1000 x 750 | measuring cylinders, irregular solids, balance and blocks for density |
+| `meade-b2-064.webp` | 1000 x 750 | measuring cylinders, irregular solids, balance and blocks for density. PLACED: GCSE Learn p3-density, 23 December 2026 (`density-equipment-and-objects`). |
 | `meade-b2-065.webp` | 1000 x 750 | vibration generator and screen on a bench |
 | `meade-b2-066.webp` | 618 x 693 | aluminium block with two holes on a balance |
 | `meade-b2-067.webp` | 1000 x 750 | ripple tank with bar and motor |

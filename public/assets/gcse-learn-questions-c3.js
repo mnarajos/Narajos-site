@@ -140,6 +140,38 @@ export const gcseLearnQuestionsC3 = {
    ["6000 g/dm³", "You multiplied the numbers. You must divide the mass by the volume."],
    ["15 g/dm³", "⟦30|0.2⟧ is 150, not 15."]]
  },
+ "c4-series": {
+  prior: ["What happens to a metal atom when it becomes an ion?", "It loses electrons and becomes positive", "Electrons are negative, so losing them leaves a positive ion.",
+   ["It gains electrons and becomes negative", "Non-metal atoms do this when they react with metals."],
+   ["It gains protons and becomes positive", "The number of protons does not change in a chemical reaction."],
+   ["It loses protons and becomes negative", "Protons stay in the nucleus. Only electrons are lost or gained."]],
+  parts: [
+   ["Why are carbon and hydrogen included in the reactivity series?", "To compare them with the metals", "They are non-metals. Their position shows which metals are more reactive than they are.",
+    ["Because they are the most reactive metals", "They are not metals, and potassium is the most reactive in the series."],
+    ["Because they do not react with anything", "Both of them take part in many reactions."],
+    ["To show which metals can be mixed together", "The series shows reactivity. It does not show which metals can be mixed."]],
+   ["Sodium is more reactive than magnesium. What does this tell you about sodium?", "It has a greater tendency to form positive ions", "The more easily a metal forms positive ions, the more reactive it is.",
+    ["It has a greater tendency to form negative ions", "Metals form positive ions, because their atoms lose electrons."],
+    ["It has more protons in its nucleus than magnesium", "Sodium has 11 protons and magnesium has 12."],
+    ["It has a higher melting point than magnesium", "Melting point does not decide how reactive a metal is."]],
+   ["A metal does not react with cold water or with dilute acid. Which metal could it be?", "Copper", "Copper is below hydrogen in the series, so it does not react with dilute acids.",
+    ["Zinc", "Zinc reacts with dilute acids and makes hydrogen."],
+    ["Calcium", "Calcium reacts with cold water and with dilute acids."],
+    ["Iron", "Iron reacts slowly with dilute acids."]],
+   ["Which pair of substances react together?", "Zinc and iron sulfate solution", "Zinc is more reactive than iron, so it displaces the iron.",
+    ["Copper and iron sulfate solution", "Copper is less reactive than iron, so there is no reaction."],
+    ["Iron and magnesium sulfate solution", "Iron is less reactive than magnesium, so there is no reaction."],
+    ["Copper and zinc sulfate solution", "Copper is less reactive than zinc, so there is no reaction."]],
+   ["A student adds different metals to acid to compare their reactivity. Which variable must be kept the same?", "The volume of the acid", "A larger volume of acid would have a smaller rise in temperature, so the test would not be fair.",
+    ["The type of metal", "This is the independent variable, which the student changes."],
+    ["The rise in temperature", "This is the dependent variable, which the student measures."],
+    ["The order of reactivity", "This is the conclusion that the student is trying to reach."]]
+  ],
+  apply: ["Metal X displaces zinc from zinc sulfate solution. It does not displace magnesium from magnesium sulfate solution. Where is X in the reactivity series?", "Between magnesium and zinc", "X is more reactive than zinc but less reactive than magnesium.",
+   ["Above both magnesium and zinc", "Then X would displace magnesium as well."],
+   ["Below both magnesium and zinc", "Then X would not displace zinc."],
+   ["Between zinc and copper", "Then X would be less reactive than zinc and could not displace it."]]
+ },
  "c4-oxides": {
   prior: ["What is made when magnesium burns in oxygen?", "Magnesium oxide", "Magnesium reacts with oxygen to make magnesium oxide.",
    ["Magnesium hydroxide", "Hydroxides contain hydrogen. There is no hydrogen here."],

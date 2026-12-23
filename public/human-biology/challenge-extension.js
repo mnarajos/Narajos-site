@@ -465,19 +465,20 @@ var additions=[
     "section": "5.1.2",
     "type": "order",
     "level": "apply",
-    "stem": "Order the main stages of a simplified healthcare data-analysis workflow.",
+    "assessmentRevision": 1,
+    "stem": "A hospital wants to know why patients miss appointments. Put the stages of the process of analytics in order.",
     "items": [
-      "Collect data",
-      "Extract the relevant data",
-      "Transform or clean the data",
-      "Analyse the prepared data",
-      "Interpret the findings",
-      "Report the results"
+      "Data collection: record who missed an appointment",
+      "Interpretation: work out what each code in the records means",
+      "Reporting: set out the records in a clear table",
+      "Extraction: take out the records for the last year",
+      "Transformation: put all of the dates into the same format",
+      "Analysis: look for a pattern in the missed appointments"
     ],
-    "model": "Collection → extraction → transformation → analysis → interpretation → reporting.",
-    "explain": "Raw data need selection and preparation before analysis; findings then require interpretation and communication.",
-    "misconception": "Presenting a chart is not the same stage as cleaning, analysing, or interpreting the underlying data.",
-    "hintCue": "Start by obtaining observations; finish by communicating the meaning of the findings.",
+    "model": "Data collection → interpretation → reporting → extraction → transformation → analysis.",
+    "explain": "Give the six stages in this order in the exam. The data are interpreted and reported before they are extracted.",
+    "misconception": "Extraction does not come straight after data collection. Interpretation and reporting come first.",
+    "hintCue": "Start with the stage that gathers raw data. Finish with the stage that finds patterns.",
     "samAligned": false
   },
   {

@@ -40,6 +40,41 @@ Six lessons that opened one shared page now have their own. The three traps that
 
 The watch-outs in these lessons use the same findings. No further paper was read for them.
 
+## The intrauterine device: what AQA credits (23 December 2026)
+
+Question from Dr Narajos: would a student who writes that copper stops the sperm fertilising the egg get the mark? Yes, almost certainly. The site had told students to give only the specification wording ("prevents an embryo from implanting, or releases a hormone"). That instruction is removed.
+
+- June 2022, GCSE Biology 8461 Paper 2F, question 05.4 (6 marks, "Explain how different methods of contraception prevent pregnancy"): the [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-84612F-MS-JUN22.PDF) lists three ways that an intrauterine device can work. It prevents implantation, or releases a hormone, or releases copper that prevents the passage of sperm. It has no "ignore" or "do not accept" note for the device. The [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-84612F-WRE-JUN22.PDF) does not mention the device. It says that weaker answers listed methods without saying how they work.
+- Specimen paper 8461 2F, question 9: AQA's own table says that a copper device releases copper, which changes the fluids in the uterus to kill sperm.
+- June 2025, Trilogy Biology Paper 2H, question 2.4 (hormonal methods): credits a device that releases progesterone. Copper is not mentioned.
+- Limit: no mark scheme was found that rejects the copper answer, and none was found that uses the words "prevents fertilisation" for it.
+
+## Written Learn lessons for the particle model and contamination (23 December 2026)
+
+`p3-density`, `p3-states`, `p3-internal` and `p4-contam` now have their own Learn pages. The question about hot air in a balloon moved, unchanged, from `density-and-gas-pressure` to `p3-density`. Sources, all Combined Science: Trilogy Physics Paper 1 unless stated, read through fetch summaries:
+
+- Density: June 2018 Higher report, question 2.1 (students did not say that the volume of water displaced equals the volume of the object, called the volume the density, used a beaker, or left out the balance). November 2021 Foundation report, questions 1.4 and 1.7 (units; density does not change when the mass changes). June 2022 Higher report, question 4.5 (a gas expands into a larger volume, not "area" or "space").
+- Changes of state and internal energy: June 2019 Higher report (above), question 2.4 (naming the changes instead of writing about particles; "moved less" is not "moved more slowly"). June 2023 GCSE Physics 8463 Paper 1 mark scheme (regular pattern to random arrangement; potential energy increases while ice melts, then kinetic energy increases; internal energy is the total for all the particles).
+- Contamination and irradiation: June 2023 GCSE Physics 8463 Paper 1H mark scheme, question 05.5 (exposure to radiation, compared with unwanted radioactive material on or in an object). June 2019 Higher report (above), question 6.4 (distance reduces irradiation, it does not stop it). June 2022 Higher report, question 6.1 (contamination confused with radiation).
+
+## Written Learn lessons for bonding, reactivity, respiration, homeostasis, efficiency and electrical power (23 December 2026)
+
+`c2-covalent`, `c4-series`, `b4-resp`, `b5-homeo`, `p1-efficiency` and `p2-power` now have their own Learn pages. No further paper was read for them: they use findings already recorded in this file and in the exam traps. Three traps moved, unchanged, from the shared pages:
+
+- `c2-covalent`: "Water has a low boiling point. Explain why." (June 2023: references to covalent bonds were not accepted), from `molecular-melting`.
+- `b4-resp`: "What is respiration?" (June 2025: often confused with breathing), from `respiration-exercise`.
+- `p1-efficiency`: "A new kettle is more efficient than an old kettle." (June 2023: "faster" is a misconception), from `energy-transfer`.
+
+Watch-outs: energy is released or transferred, not made (June 2022 and June 2025, Biology Paper 1); kilowatts to watts and minutes to seconds (June 2019, Physics Paper 1H); an observation is something that you can see (June 2022, Chemistry Paper 1).
+
+## Number of Revise questions for each Learn page (23 December 2026)
+
+Dr Narajos' rule when a shared page is split: every Learn page has a Revise lesson with 10 to 20 questions. It now holds for all 241 GCSE Revise lessons, and `scripts/check-gcse-learn-questions.mjs` tests it. On 23 December, 143 questions were added to the 72 lessons that had fewer than 10: 53 in Biology, 62 in Chemistry and 28 in Physics.
+
+- The new questions test statements from the specification. Where this file records a wording rule, they follow it: energy is "released" or "transferred to the surroundings", not "made" or "lost".
+- No further paper was read for them, and no teacher has reviewed them yet.
+- Made-up data is used for the calculations. The question says so where a student could take it for a real figure.
+
 ## Chemistry lessons (22 December 2026)
 
 Seventeen more Chemistry lessons, from Combined Science: Trilogy Chemistry:
@@ -79,5 +114,5 @@ GCSE topic pages link to two kinds of Learn page: 39 shared lessons (`?topic=mit
 - **Biology (added later on 23 December 2026).** 68 new questions in 42 written lessons, and two more lessons show questions from shared lessons. Every written Biology lesson now has a panel except `b7-chains`, because the reports read gave no clear evidence for food chains. The errors come from these reports, which were read question by question through fetch summaries (links above): Biology Paper 1H June 2018, June 2019, June 2022, June 2023, June 2024 and June 2025; Biology Paper 2H June 2018, June 2019, November 2021 and June 2023. The mark schemes were not read again for this batch, so a question says what the report says was wrong, too vague or enough.
 - **Points used, Paper 1.** Loop of DNA, not only "no nucleus"; focus the image, not "zoom in"; no unit on a magnification; "differentiation", not "specialisation"; gene, chromosome, nucleus, cell; meristem; adult stem cells are not from embryos; diffusion with its reason; surface area to volume as a ratio; percentage change because of different starting masses; an organ has different tissues; the pacemaker is in the right atrium; compare an artery with a vein; less oxygen to the heart muscle, not "the body"; name the fat, sugar or salt; what a government can do; malignant cells spread in the blood; air spaces for gases, not water; "palisade mesophyll", not "mesophyll"; stomata close in the dark; heat the Benedict's mixture; two steps in the spread of measles; fewer toxins, not a resistant child.
 - **Points used, Paper 2.** Adrenaline and the supply of oxygen and glucose; "negative feedback" is only a name; gametes differ, not "half from each parent"; meiosis and its spelling; a use of the human genome; gene, allele and chromosome; random mutation; what embryo screening tests for; no carriers of a dominant allele; a concern about GM crops with its reason; weeds and competition; fossils, not fossil fuels; genus; chemical evidence for the three domains; an adaptation with its effect; "extreme" conditions; random numbers, not throwing; biodiversity means species; what releases carbon dioxide in deforestation; rising sea levels, not "hotter summers"; hedgerows, not "stop hunting".
-- **Coverage.** Of 142 written lessons (six were added on 23 December), 77 have a panel. The other 65 are Chemistry, Physics and `b7-chains`.
+- **Coverage.** Of 142 written lessons (six were added on 23 December), 77 have a panel. The other 65 are Chemistry, Physics and `b7-chains`. Ten more written lessons were added later that day, so 81 of 152 now have a panel. The other 71 are Chemistry, Physics, `b7-chains` and `b5-homeo`.
 - **Wording.** The two National Grid answers now say that less energy is "wasted" or "transferred to the surroundings", not "lost", to match the table of credited terms.

@@ -48,6 +48,32 @@ dashed outline is an amino acid that is not made (after a stop codon, or deleted
 it replaces; an untouched triplet keeps its own column, so one missing or extra amino acid does not make everything
 after it look changed (`ppColumns` in the page script).
 
+### Cancer tab (AQA 3.8.2.3)
+
+The third tab of the Topic 8 page (`?tab=cancer`) is a text panel like Gene mutations (`CA` in the page script). One cell
+has a tumour suppressor gene above a proto-oncogene. Beside each gene's name is a "Mutate" button, styled differently
+from the "Methylation" buttons (Less, Normal, More) on the line below. A mutation, or decreased methylation, renames the proto-oncogene "Oncogene".
+"Oestrogen reaching a breast cell" has the concentration in the blood (Normal, High) and a drug that blocks the
+oestrogen receptor: the cell responds to oestrogen, it does not make it. Four lines for each gene (methylation, base
+sequence, transcription, protein) and one read-out (cell division controlled or not) show the effect. Step 3 compares a
+benign and a malignant tumour.
+
+Naming (Marco, 23 December 2026): every normal cell has tumour suppressor genes and proto-oncogenes. In a cancer cell
+the proto-oncogene has already become an oncogene, which is why AQA writes "oncogene" and tells examiners to ignore
+"proto-oncogene". So the model names the gene "Proto-oncogene" until it is mutated or its methylation is decreased, and
+"Oncogene" from then on. A high oestrogen concentration does not rename it. AQA evidence: Paper 2, June 2023, question
+08 ("an alteration in the gene produces an oncogene"; changed or more protein credited, non-functional protein
+rejected); Paper 2, June 2022, question 10.5 ("drugs could increase methylation of an oncogene"; "Ignore
+proto-oncogenes"; the report says students confused the two and that proto-oncogenes are not on the specification);
+Paper 1, June 2020 (accepts "mutation in an oncogene").
+
+Other wording basis: the specification; AQA's specimen Paper 2 (set 2), question 05 (methyl groups added to both copies
+of a tumour suppressor gene; transcription inhibited; uncontrolled cell division; benign tumour cells cannot spread);
+Paper 2, June 2022, question 10.3 (the drug binds to the oestrogen receptor; prevents oestrogen binding; fewer
+transcription factors bind to the promoter, or RNA polymerase is not activated; "active site" rejected).
+Simplifications: a change is treated as affecting both copies of a gene; one change is enough for a tumour; oestrogen is
+shown raising transcription of the proto-oncogene. Its browser check is `scripts/check-cancer-tab.mjs`.
+
 ## Sister page: Gene technologies
 
 `public/teaching/simulations/gene-technologies/index.html` is a separate, hand-written page (it is not built from this
