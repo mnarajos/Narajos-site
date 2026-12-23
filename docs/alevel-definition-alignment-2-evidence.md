@@ -7,3 +7,9 @@ The existing A-level glossary and shared dictionary entry SCI-0688 both include 
 ## Phenotype
 
 [AQA 7402/2 June 2017 Q07.1](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2017/june/AQA-74022-W-MS-JUN17.PDF) awards one mark for the characteristics due to genotype or alleles and a second for the environment. The existing dictionary definition selected for the glossary is “The observable characteristics produced by genes and the environment.” It includes both credited factors. The remaining aligned entries use existing course definitions checked against the AQA specification; direct definition mark schemes were not established for every entry.
+
+## Measurement terms
+
+The [AQA A-level Biology practical handbook](https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF), glossary pages 62–65, defines accuracy, precision, random error, repeatability, reproducibility, validity and variables. The aligned definitions preserve those distinctions; the accuracy wording was also chosen by the owner.
+
+The same handbook describes systematic error as readings differing from the true value by a consistent amount. The shared dictionary also allows a predictable pattern. Both existing entries are left unchanged in this batch while that difference is reviewed.

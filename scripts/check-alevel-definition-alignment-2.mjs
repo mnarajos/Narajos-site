@@ -107,6 +107,15 @@ const pairs = [
   ["phenotype", "SCI-0666"],
   ["autosomal-linkage", "SCI-1131"],
   ["gene-pool", "SCI-1144"]
+,
+  ["accuracy", "SCI-0009"],
+  ["precision", "SCI-0698"],
+  ["random-error", "SCI-0737"],
+  ["repeatable", "SCI-0781"],
+  ["reproducible", "SCI-0787"],
+  ["validity", "SCI-0951"],
+  ["independent-variable", "SCI-0453"],
+  ["dependent-variable", "SCI-0241"]
 ];
 for (const [id, entry] of pairs) {
   const keyword = c.window.ALevelVocabularyData.filter(x => x.id === id);
