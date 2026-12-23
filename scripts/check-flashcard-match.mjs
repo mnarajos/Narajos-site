@@ -5,7 +5,7 @@ import vm from "node:vm";
 const read=p=>readFileSync(new URL("../public/"+p,import.meta.url),"utf8");
 const ctx={window:{}};vm.createContext(ctx);
 vm.runInContext(read("assets/flashcard-match.js"),ctx);
-const {create,norm,lev}=ctx.window.KeystoneFlashMatch;
+const {create,norm,lev,conceal}=ctx.window.KeystoneFlashMatch;
 assert.equal(norm(" α-Glucose "),"alphaglucose");assert.equal(lev("maltose","moltose"),1);assert.equal(lev("form","from"),1);
 
 const terms=["maltose","maltase","antibody","clonal selection","glucose","glycogen","haemoglobin","80S ribosome","70S ribosome","pH 7","cytokinesis"];
@@ -36,6 +36,17 @@ is("1",["−1","negative 1"],"",false,"the sign is part of the answer");is("+1",
 is("80 S ribosome",["80S ribosome"],"exact",false,"a hyphen or space inside an answer still does not matter");
 assert.equal(m.hintAuto("clonal selection"),true);assert.equal(m.hintAuto("antibody"),false);
 
+// A clue made from a dictionary definition does not give its own term away.
+for(const [clue,answer,shown] of [
+ ["A single-celled living thing. Some bacteria cause disease.","bacterium","A single-celled living thing. Some … cause disease."],
+ ["A cell belonging to a eukaryote, so its DNA is contained in a nucleus.","eukaryotic cell","A cell belonging to a …, so its DNA is contained in a nucleus."],
+ ["Also known as EM. It uses a beam of electrons.","electron microscope","Also known as …. It uses a beam of …."],
+ ["A test where metal ions give characteristic colours when heated in a flame.","flame test","A test where metal ions give characteristic colours when heated in a …."],
+ ["A solution that resists changes in pH.","buffer solution","A solution that resists changes in pH."],
+ ["Diffusion of water through a partially permeable membrane.","osmosis","Diffusion of water through a partially permeable membrane."],
+ ["Water is lost; ADH acts on the kidney.","ADH","Water is lost; … acts on the kidney."]
+])assert.equal(conceal(clue,answer),shown,answer);
+
 // A course whose lists are not filled in yet: another real term is wrong but may be claimed; strict words and twins stay definite.
 const soft=create({...data,otherTermRejects:false});
 assert.equal(soft.match("cytokinesis",["antibody"]),"");assert.equal(soft.reject(),false);
@@ -65,6 +76,7 @@ for(const [file,name,cards] of [
  for(const f of file.startsWith("gcse")?["gcse/cards-biology.js","gcse/cards-chemistry.js","gcse/cards-physics.js"]:["human-biology/content-f170.js","human-biology/cards-f171.js"])vm.runInContext(read(f),c);
  vm.runInContext(read("assets/flashcard-match.js"),c);vm.runInContext(read("assets/flashcard-runner.js"),c);
  const list=cards(c.window),answers=new Set(list.map(r=>r[1])),{flipOnly}=c.window.KeystoneFlashMatch.create({flip:rules.FLIP});
+ clues(file,list);
  for(const answer of rules.FLIP)assert(answers.has(answer),file+": FLIP names an answer no card has: "+answer);
  for(const [clue,answer,others] of list){
   if(String(answer).trim().split(/\s+/).length>5||flipOnly(answer)||!c.window.KeystoneFlashRunner.keyboardable(answer,others))continue;
@@ -74,6 +86,15 @@ for(const [file,name,cards] of [
 }
 const a={};vm.createContext(a);vm.runInContext(read("alevel/flashcard-data.js"),a);
 shape({ALTS:{ok:a.ALTS.ok,avoid:a.ALTS.avoid,reject:a.ALTS.reject||[]},STRICT:a.STRICT,TWINS:a.TWINS,FHINT_AUTO:a.FHINT_AUTO,FLIP:[]});
+// In every course a clue may hold its own answer only when it offers a choice ("Codon or anticodon?"), and one clue has one answer.
+function clues(name,rows){
+ const seen=new Map(),flat=s=>" "+String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim()+" ";
+ for(const [clue,answer] of rows){
+  assert(flat(answer).length<5||!flat(clue).includes(flat(answer))||/\bor\b[^?]*\?/i.test(clue),name+": the clue gives its answer away: "+clue+" → "+answer);
+  const other=seen.get(flat(clue));assert(!other||flat(other)===flat(answer),name+": one clue has two different answers: "+clue+" → "+other+" / "+answer);seen.set(flat(clue),answer);
+ }
+}
+clues("A-level",Object.values(a.CARDS).flat());
 const total=Object.values(a.CARDS).reduce((n,d)=>n+d.length,0);assert(total>=381,"A-level cards must not be lost: "+total);
 for(const [deck,rows] of Object.entries(a.CARDS))for(const r of rows)assert(typeof r[0]==="string"&&r[0]&&typeof r[1]==="string"&&r[1]&&(r[2]===undefined||Array.isArray(r[2])),"card shape in "+deck);
 // A rule must not make a card's own answer a definite reject.
