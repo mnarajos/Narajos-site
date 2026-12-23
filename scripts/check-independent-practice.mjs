@@ -16,13 +16,14 @@ import axe from 'axe-core';
 import { servePublic } from './browser-test-site.mjs';
 
 const PAGES = ['antimicrobial-evidence', 'co-transport', 'lung-function', 'recombinant-dna', 'gene-control', 'plant-transport-evidence',
-  'haemoglobin-evidence', 'lipid-evidence', 'probe-screening'].map(name => ({
+  'haemoglobin-evidence', 'lipid-evidence', 'probe-screening',
+  'stem-cell-evidence', 'fingerprint-evidence', 'heart-dissection-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
-const HELD_IN_PAGE = ['adh-evidence', 'auxin-evidence', 'diversity-evidence', 'enzyme-rate-evidence', 'fingerprint-evidence', 'fractionation-evidence',
-  'gene-expression-evidence', 'glucose-evidence', 'heart-dissection-evidence', 'hiv-evidence', 'immunity-evidence',
+const HELD_IN_PAGE = ['adh-evidence', 'auxin-evidence', 'diversity-evidence', 'enzyme-rate-evidence', 'fractionation-evidence',
+  'gene-expression-evidence', 'glucose-evidence', 'hiv-evidence', 'immunity-evidence',
   'muscle-fibre-evidence', 'neural-evidence', 'nutrient-cycles', 'polymer-evidence', 'population-evidence',
-  'productivity-evidence', 'receptor-evidence', 'replication-evidence', 'stem-cell-evidence', 'transect-evidence'].map(name => ({
+  'productivity-evidence', 'receptor-evidence', 'replication-evidence', 'transect-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
 async function loadConfig(page) {
@@ -159,6 +160,36 @@ for (const page of PAGES) {
       assert.ok(Math.abs(n('fn') / (n('tp') + n('fn')) * 100 - n('missed')) < 1e-9 && Math.abs(n('tp') / (n('tp') + n('fp')) * 100 - n('right')) < 1e-9, `${set}: whole-number percentages`);
       assert.equal(n('right') + n('wrongCalls'), 100);
       assert.notEqual(values.missed, values.wrongMissed); assert.notEqual(values.right, values.wrongRight);
+    }
+    if (cfg.id === 'alevel/stem-cell-evidence') {
+      const n = k => Number(values[k]);
+      assert.equal(n('aPct'), n('aN') * 100 / n('aAll')); assert.equal(n('bPct'), n('bN') * 100 / n('bAll'));
+      assert.ok(n('aPct') > n('bPct') && n('bN') > n('aN') && n('bAll') > n('aAll'), `${set}: B has more cells with N, but A has the higher percentage`);
+      const meaning = { totipotent: /placenta$/, pluripotent: /not the cells of the placenta$/, multipotent: /^Several/, unipotent: /^Heart muscle cells only$/ };
+      const types = ['P', 'Q', 'R', 'S'].map(k => values['type' + k]); assert.equal(new Set(types).size, 4);
+      types.forEach((t, i) => assert.match(values['forms' + 'PQRS'[i]], meaning[t]));
+    }
+    if (cfg.id === 'alevel/fingerprint-evidence') {
+      const list = k => values[k].split(', '), two = k => { const a = list(k); return a.length === 1 ? [a[0], a[0]] : a; };
+      const sizes = (site, locus) => new Set([1, 2, 3].flatMap(i => list(site + i + locus))).size;
+      assert.ok(['p', 'q', 'r'].every(l => sizes('f', l) === 2 && sizes('w', l) === 3), `${set}: Wood has three lengths at each locus and Fen has two`);
+      assert.equal(list('f3p').length, 1);
+      const copies = [1, 2, 3].flatMap(i => two('f' + i + 'p')).filter(x => x === values.ask).length;
+      assert.equal(values.copies, String(copies)); assert.equal(values.freq, (copies / 6).toFixed(2)); assert.notEqual(Number(values.freq), Number(values.wrongFreq));
+      for (const l of ['p', 'q', 'r']) {
+        assert.ok(list('f1' + l).includes(values[l + 'Egg']) && !list('f1' + l).includes(values[l + 'High']), `${set}: only the pollen can supply the high length at ${l}`);
+        assert.ok(list('w1' + l).includes(values[l + 'High']) && list('w2' + l).includes(values[l + 'High']), `${set}: both Wood plants fit at ${l}`);
+      }
+      const lane = [0, 1, 2, 3].map(i => [Number(values['len' + i]), Number(values['dist' + i])]);
+      const between = lane.findIndex(([, d]) => d < Number(values.moved));
+      assert.deepEqual([values.below, values.above], [String(lane[between - 1][0]), String(lane[between][0])]);
+    }
+    if (cfg.id === 'alevel/heart-dissection-evidence') {
+      const n = k => Number(values[k]), mean = s => (n(s + 1) + n(s + 2) + n(s + 3)) / 3;
+      assert.ok(n('at1') > n('ve1') && n('ao1') > n('ve1'), `${set}: filling at time 1`);
+      assert.ok(n('ve2') > n('at2') && n('ao2') > n('ve2'), `${set}: both valves closed at time 2`);
+      assert.ok(n('ve3') > n('ao3') && n('ve3') > n('at3'), `${set}: ejection at time 3`);
+      assert.equal(n('lMean'), mean('l')); assert.equal(n('rMean'), mean('r')); assert.equal(n('ratio'), mean('l') / mean('r'));
     }
     if (cfg.id === 'alevel/recombinant-dna') {
       const n = k => Number(values[k]), total = n('start') * 2 ** n('cycles');
@@ -329,16 +360,17 @@ try {
     await context.close();
   }
   // Two pages follow the device's dark mode: the panel, tick boxes and model answers must stay readable.
-  for (const def of HELD_IN_PAGE.filter(d => /adh-evidence|heart-dissection/.test(d.path))) {
+  for (const def of [...HELD_IN_PAGE, ...PAGES].filter(d => /adh-evidence|heart-dissection/.test(d.path))) {
     const dark = await (await browser.newContext({ viewport: { width: 390, height: 900 }, colorScheme: 'dark', reducedMotion: 'reduce' })).newPage();
     await quiet(dark); await dark.goto(base + def.path);
     await openScheme(dark.locator('#q1')); await dark.locator('#q1 input').first().check();
+    if (await dark.locator('#q1 .ip-term').count()) await dark.locator('#q1 .ip-term').first().click();
     await dark.addScriptTag({ content: axe.source });
     assert.deepEqual(await dark.evaluate(async () => (await window.axe.run(document.querySelector('#main'), { runOnly: ['color-contrast'] })).violations.flatMap(v => v.nodes.map(n => n.target[0]))), [], `${def.path} dark mode contrast`);
     await dark.context().close();
   }
   // Links from lessons into a section or a question open it straight away.
-  for (const [path, ids] of [['glucose-evidence/#liver', ['q1', 'q4']], ['heart-dissection-evidence/#function', ['q1', 'q4']], ['haemoglobin-evidence/#fish-exchange', ['q1', 'q4']], ['stem-cell-evidence/#different-proteins', ['q1', 'q2']]]) {
+  for (const [path, ids] of [['glucose-evidence/#liver', ['q1', 'q4']], ['heart-dissection-evidence/#function', ['q1', 'q2']], ['haemoglobin-evidence/#fish-exchange', ['q1', 'q4']], ['stem-cell-evidence/#different-proteins', ['q1', 'q2']]]) {
     const linked = await (await browser.newContext()).newPage(); await quiet(linked);
     await linked.goto(base + '/alevel/independent-practice/' + path);
     assert.deepEqual(await linked.locator('.ip-q:visible').evaluateAll(a => a.map(x => x.id)), ids, path);

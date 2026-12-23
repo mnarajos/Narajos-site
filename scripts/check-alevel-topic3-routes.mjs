@@ -96,7 +96,7 @@ try {
 
     for(const [id, path, section, review, feedback, returnLabel] of [
       ['fish','haemoglobin-evidence','fish-exchange',['#q4'],/so the difference is 3 kPa at each position/,'Gas exchange in fish'],
-      ['heart','heart-dissection-evidence','function',['#q4','#q5'],/Rising ventricular pressure above atrial pressure/,'The heart and the cardiac cycle']
+      ['heart','heart-dissection-evidence','function',['#q2','#q3'],/The semi-lunar valve opens when pressure in the/,'The heart and the cardiac cycle']
     ]){
       await p.goto(app+'#catchup-a3-'+id);
       const target=app+'independent-practice/'+path+'/#'+section;

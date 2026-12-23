@@ -1200,10 +1200,10 @@ the probe assignment, Topic 7 crosses and gene-regulation investigation. The exi
 Learn uses the existing `a8/fingerprint/1` electrophoresis schematic, not a
 duplicate. Original simulated tables supply accessible profile data; no
 answer is embedded in an assessment image. The separate
-`/alevel/independent-practice/fingerprint-evidence/` has ten book-work
-questions and independent criteria/models. Its plant-conservation context
-adds marker reading, allele frequency and sampled variation; 25–45 minutes
-is an estimate, not learner-tested.
+`/alevel/independent-practice/fingerprint-evidence/` has four book-work
+questions in single-demand parts (23 marks, three problem sets). Its plant
+nursery context covers VNTRs, electrophoresis, fragments of known length,
+allele frequency, parentage and sampled variation; 35 to 45 minutes is an estimate, not learner-tested.
 
 Calibration: [AQA June 2019 Paper 2 Q8.4–8.5](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-QP-JUN19.PDF)
 uses a reference lane and asks students to interpret fragment sizes; [June
@@ -1239,7 +1239,7 @@ These checks do not establish physical-device or manual screen-reader
 accessibility, a classroom outcome, full specification coverage or production
 deployment. The time estimate needs learner validation.
 
-**RP5 heart-dissection evidence — local implementation, awaiting integration.** AQA 7402 §3.3.4.1 and RP5: the existing lamb left-ventricle observation, drawing link, source photograph, Revise bank and `#practical-5-practice` remain. The new four-step `#practical-5?route=challenge` sequence (`challenge-observe`, `challenge-function`, `challenge-evidence`, `challenge-design`) interprets a source-identified porcine right ventricle and tricuspid cusp, separates observation from pressure and flow, and evaluates claims based on unscaled cut tissue. A separately assignable nine-question `independent-practice/heart-dissection-evidence/` uses a different source-identified porcine left-ventricle view for drawing, structure–function reasoning and simulated wall-thickness analysis. Its 25–45 minute duration is a design target, not measured student performance. Both photographs are by Lotta Arborelius, extracted from pages 7–8 of [Dissection manual for porcine heart](https://ndownloader.figshare.com/files/10205721), with the source's explicit [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) licence and attribution. The source identifies the chambers and held cusp; no unverified detailed markers were introduced. Neither photo establishes physical competence, in vivo pressures or absolute size. Focused browser checks cover direct entries, feedback, self-review, Hint/Help, restored answers, legacy practicals and attribution at desktop and narrow emulation; consult the integration PR for final CI and production status. Manual screen-reader and student-duration reviews remain open.
+**RP5 heart-dissection evidence — local implementation, awaiting integration.** AQA 7402 §3.3.4.1 and RP5: the existing lamb left-ventricle observation, drawing link, source photograph, Revise bank and `#practical-5-practice` remain. The new four-step `#practical-5?route=challenge` sequence (`challenge-observe`, `challenge-function`, `challenge-evidence`, `challenge-design`) interprets a source-identified porcine right ventricle and tricuspid cusp, separates observation from pressure and flow, and evaluates claims based on unscaled cut tissue. A separately assignable `independent-practice/heart-dissection-evidence/` (five questions in single-demand parts, 26 marks, three problem sets) uses a different source-identified porcine left-ventricle view for the rules of scientific drawing, valve pressures and invented wall-thickness analysis. Its 35 to 45 minute duration is a design target, not measured student performance. Both photographs are by Lotta Arborelius, extracted from pages 7–8 of [Dissection manual for porcine heart](https://ndownloader.figshare.com/files/10205721), with the source's explicit [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) licence and attribution. The source identifies the chambers and held cusp; no unverified detailed markers were introduced. Neither photo establishes physical competence, in vivo pressures or absolute size. Focused browser checks cover direct entries, feedback, self-review, Hint/Help, restored answers, legacy practicals and attribution at desktop and narrow emulation; consult the integration PR for final CI and production status. Manual screen-reader and student-duration reviews remain open.
 
 **Topic 5 producer–consumer budgets and farming — accuracy correction; further teaching opportunity (P2).** AQA 7402 §3.5.3: existing `#catchup-a5-biomass`, `#catchup-a5-productivity`, `#catchup-a5-farming`, `#practice-prodeff` and `#lesson-a5-productivity` teach and practise production and efficiency. Relevant application also exists in `#lesson-a5-ctx5` and `#lesson-a5-pass5b`; preserve it. Direct productivity and farming Challenge remain in development, and no coherent substantial separate producer–consumer budget assignment was identified. A later bounded package could develop progressively unfamiliar budget interpretation and a fresh farming evidence assignment, including units, controls and welfare; do not duplicate energy or nutrient-cycle practice. Its duration remains unverified.
 
@@ -1647,10 +1647,11 @@ evidence objective was found in the inspected activities.
   percentage (21/36 = 58.3%), function and limits on a claim of pluripotency.
   Existing Revise remains available. The new written tasks use self-review.
 - **Independent Practice:** At `/alevel/independent-practice/stem-cell-evidence/`,
-  compare a fresh fictional nerve-cell dataset (48/80 = 60%, 54/120 = 45%).
-  Separate expression, cell survival and differentiation, then reason about
-  function and transfer the inference to another cell type. Five questions
-  with review models, with no measured duration claimed.
+  compare a fresh fictional nerve-cell dataset (in problem set A, 48/80 = 60%
+  and 54/120 = 45%), explain how cells with the same DNA make different
+  proteins, name the types of stem cell and explain the use of iPS cells. Four
+  questions in single-demand parts (24 marks, three problem sets), with no
+  measured duration claimed.
 
 AQA's published §3.8.2.1 was checked for eligibility. Topic 4's distinction
 between transcription and translation governs the molecular wording. A single

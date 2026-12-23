@@ -94,6 +94,13 @@ try {
   assert(data.every(r=>parentFits(nums(r[1]),nums(r[2]),nums(r[3]))&&parentFits(nums(r[1]),nums(r[2]),nums(r[4]))));
   await pilot.getByRole('radio',{name:'Both are compatible at these loci'}).check();
   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
+  await pilot.getByRole('link',{name:/Continue: A length that neither parent has/}).press('Enter');
+  data=await rows(page,'Lengths at one locus (bp)');
+  assert(await pilot.locator('.fingerprint-table-scroll').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'the lengths are visible without scrolling');
+  assert.deepEqual(nums(data[2][1]).filter(n=>!nums(data[0][1]).includes(n)&&!nums(data[1][1]).includes(n)),[340]);
+  await pilot.locator('textarea').fill('A mutation, or pollen from a different plant.');
+  await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
+  assert.match(await pilot.locator('.osm-criteria').innerText(),/mutation.*different plant.*mixed up or contaminated/is);
   await pilot.getByRole('link',{name:/Continue: Interpret a model mixture/}).press('Enter');
   await pilot.getByRole('heading',{name:'Interpret a model mixture',exact:true}).waitFor();
   assert.match(await pilot.innerText(),/exactly two people contributed DNA and all their alleles .* were detected/i);
@@ -169,41 +176,29 @@ try {
   assert.match(await page.locator('main').innerText(),/electrophoresis/i);
   // Evaluate the independent assignment using its actual table, not a copied key.
   await page.goto(course+'independent-practice/fingerprint-evidence/');
-  assert.match(await page.locator('main').innerText(),/25–45 minutes/);
-  assert.match(await page.locator('main').innerText(),/negative control prepared without sample or reference DNA/i);
-  assert.equal(await page.locator('details.answer').count(),10);
-  assert.match(await page.locator('#diversity').innerText(),/For the nursery profiles in the table below, assume each sample is single-source and complete/i);
-  const breeding=await page.locator('#breeding').innerText();
-  assert.match(breeding,/For questions 5 and 6, assume there is no mutation or sample error/i);
-  assert.match(breeding,/In a separate case, another seedling/i);
-  assert.deepEqual(await page.locator('details.answer summary').evaluateAll(els=>els.map(el=>el.getAttribute('aria-label'))),Array.from({length:10},(_,i)=>`Review answer ${i+1}`));
+  assert.match(await page.locator('main').innerText(),/35 to 45 minutes/);
+  const reviews=page.locator('details.answer');
+  assert.deepEqual(await reviews.locator('summary').allTextContents(),[1,2,3,4].map(n=>`Check and improve · Q${n}`));
   assert.equal(await page.locator('details.answer[open]').count(),0);
-  const marker=await rows(page,'Simulated size marker');
+  const marker=await rows(page,'Table 1');
   assert.deepEqual(marker.map(r=>nums(r[0])[0]),[100,200,300,400]);
   assert.deepEqual(marker.map(r=>Number(r[1])),[45,31,23,17]);
-  assert.equal(marker.find(r=>Number(r[1])===31)[0],'200');
-  const nursery=await rows(page,'Simulated fragment lengths (bp) at each locus');
+  const nursery=await rows(page,'Table 2: fragment lengths / base pairs');
   const fen=nursery.slice(0,3),wood=nursery.slice(3);
   assert.equal(fen.flatMap(r=>copies(r[1])).filter(n=>n===120).length,4);
   for(const col of [1,2,3]){
     assert.equal(new Set(fen.flatMap(r=>copies(r[col]))).size,2);
     assert.equal(new Set(wood.flatMap(r=>copies(r[col]))).size,3);
   }
-  const offspring=[[120,140],[220,240],[300,340]], egg=fen[0];
+  const offspring=(await rows(page,'Table 3: fragment lengths / base pairs'))[0].slice(1).map(copies), egg=fen[0];
   assert(wood.slice(0,2).every(r=>offspring.every((o,i)=>parentFits(copies(egg[i+1]),o,copies(r[i+1])))));
-  assert.deepEqual(union([...copies(egg[3]),...copies(wood[0][3])]),[300,340]);
-  assert.deepEqual(union([...copies(egg[3]),...copies(wood[1][3])]),[300,320,340]);
-  const reviewKeys=[/Approximately 200 bp.*400 bp/s,/two P alleles.*120 bp/s,/4\s+6.*66\.7%/s,/Fen has two lengths.*Wood has three/s,/P 140 bp, Q 240 bp and R 340 bp/s,/Both W1 and W2.*compatible/s,/rare mutation.*repeat/s,/F1 and W2.*300, 320 and 340 bp/s,/failed control.*140 bp allele/s,/contamination.*more loci/s];
+  const reviewKeys=[/negatively charged.*Between 200 and 300/s,/4 out of 6.*0\.67/s,/P 140 AND Q 240 AND R 340.*Wood 1 also/s,/contaminated.*fresh samples/s];
   for(let i=0;i<reviewKeys.length;i++){
-    const review=page.getByLabel(`Review answer ${i+1}`,{exact:true});
-    await review.press('Enter');
+    await reviews.nth(i).locator('summary').press('Enter');
     assert.equal(await page.locator('details.answer[open]').count(),1,`review ${i+1} opens alone`);
-    assert.match(await page.locator('details.answer[open]').innerText(),reviewKeys[i],`review ${i+1} has its own criteria and model`);
-    await review.press('Enter');
+    assert.match(await reviews.nth(i).innerText(),reviewKeys[i],`review ${i+1} has its own criteria and model`);
+    await reviews.nth(i).locator('summary').press('Enter');
   }
-  await page.getByLabel('Review answer 3').press('Enter');
-  assert.match(await page.locator('details.answer[open]').innerText(),/4\s+6.*66\.7%/s);
-  assert.equal(await page.locator('details.answer[open]').count(),1);
   await audit(page,'main',`Independent ${width}`);
   await page.screenshot({path:`/tmp/fingerprint-practice-${width}.png`,fullPage:true});
   await page.close();
@@ -237,10 +232,10 @@ try {
      const brand=await page.locator('header.top .brand').boundingBox(),home=await page.locator('header.top .narajos-home').boundingBox();
      assert(brand.y+brand.height<=home.y,'large-text header wraps before its controls');
    }
-   const table=page.locator('.fingerprint-table-scroll').first();
+   if(label==='guide'){const table=page.locator('.fingerprint-table-scroll').first();
    await table.focus();assert(await table.evaluate(el=>el.matches(':focus-visible')&&parseFloat(getComputedStyle(el).outlineWidth)>=3));
    const before=await table.evaluate(el=>el.scrollLeft);await page.keyboard.press('ArrowRight');
-   await page.waitForTimeout(300);assert((await table.evaluate(el=>el.scrollLeft))>before,'keyboard scrolls the local data region');
+   await page.waitForTimeout(300);assert((await table.evaluate(el=>el.scrollLeft))>before,'keyboard scrolls the local data region');}
    await audit(page,'main',`Dark enlarged ${label}`);
    await page.screenshot({path:`/tmp/fingerprint-dark-large-${label}-320.png`,fullPage:true});
    await page.close();
@@ -251,5 +246,5 @@ try {
  assert.match(await unavailable.locator('#fingerprint-pilot .osm-storage').innerText(),/kept on this page only/i);
  await unavailable.close();
  assert.deepEqual(errors,[],'no browser errors');
- console.log('Fingerprint evidence: data and answer keys, all nine tasks, assignment, keyboard, support and returns, accessibility and layouts passed.');
+ console.log('Fingerprint evidence: data and answer keys, all ten tasks, assignment, keyboard, support and returns, accessibility and layouts passed.');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
