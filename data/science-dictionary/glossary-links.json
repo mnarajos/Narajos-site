@@ -203,6 +203,9 @@
   "degenerate-genetic-code": {
     "entry": "SCI-1128"
   },
+  "denature": {
+    "entry": "SCI-1109"
+  },
   "denitrification": {
     "entry": "SCI-1057"
   },
@@ -251,11 +254,17 @@
   "enzyme": {
     "entry": "SCI-0323"
   },
+  "enzyme-substrate": {
+    "entry": "SCI-0886"
+  },
   "enzyme-substrate-complex": {
     "entry": "SCI-1107"
   },
   "epigenetics": {
     "entry": "SCI-1069"
+  },
+  "error-bars": {
+    "entry": "SCI-0329"
   },
   "ester-bond": {
     "entry": "SCI-1101"
@@ -274,6 +283,9 @@
   },
   "explain": {
     "entry": "SCI-0344"
+  },
+  "extrapolate": {
+    "entry": "SCI-0348"
   },
   "facilitated-diffusion": {
     "entry": "SCI-0992"
@@ -1154,6 +1166,9 @@
   "glycosidic-bond": {
     "entry": "SCI-1001"
   },
+  "gradient-maths": {
+    "entry": "SCI-0402"
+  },
   "haemoglobin": {
     "entry": "SCI-1028"
   },
@@ -1175,8 +1190,20 @@
   "index-of-diversity": {
     "entry": "SCI-1039"
   },
+  "induced-fit": {
+    "entry": "SCI-1108"
+  },
+  "instrument-resolution": {
+    "entry": "SCI-0791"
+  },
+  "interpolate": {
+    "entry": "SCI-0471"
+  },
   "intron": {
     "entry": "SCI-1040"
+  },
+  "isomer": {
+    "entry": "SCI-1100"
   },
   "krebs-cycle": {
     "entry": "SCI-1059"
@@ -1349,8 +1376,14 @@
   "mark-recapture": {
     "entry": "SCI-1084"
   },
+  "measurement-uncertainty": {
+    "entry": "SCI-0940"
+  },
   "meiosis": {
     "entry": "SCI-1166"
+  },
+  "messenger-rna": {
+    "entry": "SCI-1089"
   },
   "metabolite": {
     "entry": "SCI-1119"
@@ -1366,6 +1399,9 @@
   },
   "monosaccharide": {
     "entry": "SCI-1003"
+  },
+  "mutagen": {
+    "entry": "SCI-1124"
   },
   "negative-feedback": {
     "entry": "SCI-0574"
@@ -1412,6 +1448,12 @@
   "phenotype": {
     "entry": "SCI-0666"
   },
+  "phloem-sink": {
+    "entry": "SCI-1032"
+  },
+  "phloem-source": {
+    "entry": "SCI-1033"
+  },
   "phosphodiester-bond": {
     "entry": "SCI-1112"
   },
@@ -1457,8 +1499,14 @@
   "primary-structure": {
     "entry": "SCI-1008"
   },
+  "primer": {
+    "entry": "SCI-1073"
+  },
   "proportion": {
     "entry": "SCI-0717"
+  },
+  "proportional": {
+    "entry": "SCI-0718"
   },
   "proteome": {
     "entry": "SCI-1129"
@@ -1511,6 +1559,9 @@
   "saltatory-conduction": {
     "entry": "SCI-1054"
   },
+  "saturated-fatty-acid": {
+    "entry": "SCI-1102"
+  },
   "second-messenger": {
     "entry": "SCI-1055"
   },
@@ -1553,6 +1604,9 @@
   "stroke-volume": {
     "entry": "SCI-0880"
   },
+  "succession": {
+    "entry": "SCI-1087"
+  },
   "sucrose": {
     "entry": "SCI-1095"
   },
@@ -1574,6 +1628,15 @@
   "transcription-factor": {
     "entry": "SCI-1076"
   },
+  "transfer-rna": {
+    "entry": "SCI-1090"
+  },
+  "translation": {
+    "entry": "SCI-1045"
+  },
+  "translocation": {
+    "entry": "SCI-0926"
+  },
   "transpiration": {
     "entry": "SCI-0928"
   },
@@ -1583,8 +1646,14 @@
   "triglyceride": {
     "entry": "SCI-1013"
   },
+  "unsaturated-fatty-acid": {
+    "entry": "SCI-1103"
+  },
   "validity": {
     "entry": "SCI-0951"
+  },
+  "vector-genetics": {
+    "entry": "SCI-1077"
   },
   "water-potential": {
     "entry": "SCI-0970"
