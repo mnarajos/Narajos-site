@@ -270,7 +270,7 @@
       revision: 1,
       goal: "Relate regions of the brain, and the coverings of the central nervous system, to their roles.",
       explain: [
-        "The central nervous system (CNS) is the brain and the spinal cord. The cerebrum supports higher processing and voluntary function. The cerebellum supports the coordination of movement and balance. Damage to a region tends to affect the functions that region supports.",
+        "The central nervous system (CNS) is the brain and the spinal cord. The cerebrum is made of two cerebral hemispheres, and it supports higher processing and voluntary function. The cerebellum supports the coordination of movement and balance. Damage to a region tends to affect the functions that region supports.",
         "The medulla contains centres that are important in the control of the cardiovascular and respiratory systems, and it continues into the spinal cord. The hypothalamus regulates aspects of homeostasis and influences the pituitary gland, which links the nervous system to the endocrine system. Other brain regions also contribute to breathing and to regulation, so the arrows in the diagrams show functions and not nerve routes.",
         "The meninges are membranes that protect the CNS. Cerebrospinal fluid (CSF) cushions the brain and spinal cord and circulates within the ventricles of the brain and in the space around the CNS. Because CSF surrounds the CNS, a sample can be tested when infection of the CNS is suspected. Taking a sample by lumbar puncture is an investigation, not a treatment."
       ],
