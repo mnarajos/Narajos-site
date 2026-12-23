@@ -3223,5 +3223,65 @@
   "chlorophyll": {
     "entry": null,
     "reason": "The available entry places chlorophyll in chloroplasts, but chlorophyll also occurs in photosynthetic prokaryotes."
+  },
+  "gcse-cell-membrane": {
+    "entry": "SCI-0137"
+  },
+  "gcse-cytoplasm": {
+    "entry": "SCI-0229"
+  },
+  "gcse-ribosome": {
+    "entry": "SCI-0802"
+  },
+  "gcse-tissue": {
+    "entry": "SCI-0917"
+  },
+  "gcse-organ": {
+    "entry": "SCI-0617"
+  },
+  "gcse-organ-system": {
+    "entry": "SCI-0618"
+  },
+  "gcse-specialised-cell": {
+    "entry": "SCI-0846"
+  },
+  "gcse-magnification": {
+    "entry": "SCI-0519"
+  },
+  "gcse-digestion": {
+    "entry": "SCI-0254"
+  },
+  "gcse-gas-exchange": {
+    "entry": "SCI-0387"
+  },
+  "gcse-ecosystem": {
+    "entry": "SCI-0278"
+  },
+  "gcse-population": {
+    "entry": "SCI-0688"
+  },
+  "gcse-community": {
+    "entry": "SCI-0177"
+  },
+  "gcse-cell-wall": {
+    "entry": "SCI-0138"
+  },
+  "gcse-organism": {
+    "entry": "SCI-0620"
+  },
+  "gcse-habitat": {
+    "entry": "SCI-0417"
+  },
+  "gcse-mitochondria": {
+    "entry": "SCI-0548"
+  },
+  "gcse-anaerobic": {
+    "entry": "SCI-0046"
+  },
+  "gcse-aerobic": {
+    "entry": "SCI-0025"
+  },
+  "gcse-heart-rate": {
+    "entry": "SCI-1029"
   }
 }
