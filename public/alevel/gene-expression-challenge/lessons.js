@@ -154,7 +154,7 @@
         route: 'challenge', title: 'Evaluate the conclusion',
         intro: `${amanitinTable}<p>A student concludes: “α-Amanitin inhibits RNA polymerase.”</p>`,
         prompt: 'Evaluate this conclusion. (3 marks)', kind: 'written',
-        hints: ['What do the data show? What else could reduce the RNA made? How reliable are the results?'],
+        hints: ['What do the data show? What else could reduce the RNA made? How strong is the evidence?'],
         criteria: marks(['For: labelled RNA fell by 88%, so much less RNA was made / transcription was reduced.', 'For: RNA polymerase joins RNA nucleotides, so inhibiting it would reduce RNA made.', 'Against: the data do not show which step or molecule is affected, e.g. it could reduce nucleotide supply or DNA unwinding.', 'Against: simulated data / no repeats / one concentration.']) + '<p>Any three, including at least one point for and one against.</p>',
         model: 'Labelled RNA fell by 88%, so much less RNA was made, which fits inhibition of RNA polymerase. But the data only show that less RNA was made, not which step was affected: α-amanitin could, for example, reduce the supply of RNA nucleotides. The results are simulated, from one concentration, with no repeats.', next: null
       }
@@ -223,7 +223,7 @@
         route: 'challenge', title: 'Evaluate the claim',
         intro: `${tetracyclineTable}<p>A student concludes: “Tetracycline cannot affect protein synthesis in humans.”</p>`,
         prompt: 'Use the data and your knowledge of cells to evaluate this conclusion. (3 marks)', kind: 'written',
-        hints: ['Compare the two cell types. Are human ribosomes all the same type? How reliable are the data?'],
+        hints: ['Compare the two cell types. Are human ribosomes all the same type? How strong is the evidence?'],
         criteria: marks(['For: protein synthesis in human cells fell only to 95%, compared with 10% in bacteria.', 'For: bacterial (70S) ribosomes are smaller than human cytoplasmic (80S) ribosomes, so tRNA binding may be affected differently.', 'Against: synthesis in human cells still fell by 5%, so it was affected slightly.', 'Against: mitochondria contain 70S ribosomes, like bacteria.', 'Against: simulated data / one concentration / no repeats.']) + '<p>Any three, including at least one point for and one against.</p>',
         model: 'Protein synthesis in human cells stayed at 95%, compared with 10% in bacteria, which fits tetracycline affecting bacterial 70S ribosomes more than human 80S ribosomes. But synthesis in human cells still fell by 5%, and mitochondria contain 70S ribosomes, so “cannot affect” is not shown. These are simulated results from one concentration.', next: null
       }
@@ -285,7 +285,7 @@
         route: 'challenge', title: 'Evaluate the claim',
         intro: `${mutagenTable}<p>A student concludes: “Chemical X is a mutagen in humans.”</p>`,
         prompt: 'Evaluate this conclusion. (3 marks)', kind: 'written',
-        hints: ['What do the data show, and in which organism? How reliable are they?'],
+        hints: ['What do the data show, and in which organism? How strong is the evidence?'],
         criteria: marks(['For: nine times more mutant colonies with chemical X, so it increased the mutation rate in these bacteria.', 'Against: tested on bacteria, not human cells; it may not enter or affect human cells in the same way.', 'Against: one plate each / no repeats / one concentration / simulated data.', 'Against: mutations can arise without a mutagen (20 colonies on the control plate).']) + '<p>Any three, including at least one point for and one against.</p>',
         model: 'Chemical X gave nine times more mutant colonies, so it increased the mutation rate in these bacteria. But it was tested on bacteria, not human cells, so the effect in humans is not shown. There is one simulated plate for each condition at one concentration, with no repeats.', next: null
       }

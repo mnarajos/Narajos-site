@@ -185,6 +185,18 @@ Owner decision, 22 December 2026: Narajos is non-commercial, so images under non
 
 Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-warming`, but the photograph is in `b7-land`. The sentence moved to `b7-land`.
 
+### GCSE Learn pictures added 23 December 2026: contraception, infertility, inherited disorders, selective breeding, airways and transpiration
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `contraceptive-pill-packs.webp` (960 x 720) | [A selection of contraceptive pill packs, Wellcome Collection](https://wellcomecollection.org/works/m3twwpua) | Kate Whitley | CC BY 4.0 | Cropped, resized, WebP | GCSE Learn `b5-contra`, after part 1 |
+| `ivf-embryo-eight-cells.webp` (960 x 639) | [Human embryo from IVF, Wellcome Collection](https://wellcomecollection.org/works/ergc92jn) | K. Hardy | CC BY 4.0 | Resized, WebP. The source describes an eight-cell embryo of the quality used for IVF. | GCSE Learn `b5-fertility`, after part 2 |
+| `human-male-chromosomes-in-pairs.webp` (960 x 835) | [Normal male 46,XY human karyotype, Wellcome Collection](https://wellcomecollection.org/works/zd7rdetc) | Wessex Reg. Genetics Centre | CC BY 4.0 | Cropped, printed title removed, resized, WebP. No chromosome was altered. | GCSE Learn `b6-disorders`, after part 3 |
+| `own-photos/cut-flowers-different-shapes.webp` (860 x 640) | Photo bank `own-092.webp` | Dr Narajos | Author's own photograph | Cropped to the flowers | GCSE Learn `b6-breeding`, after part 1 |
+| `airways-3d-print.webp` (800 x 782) | [Internal structure of the lungs, 3D printed plastic, Wellcome Collection](https://wellcomecollection.org/works/mv228h6v) | Dave Farnham | CC BY 4.0 | Cropped, resized, WebP. The source says that it was printed from CT scans of one person. | GCSE Learn `b2-lungs2`, after part 1 |
+| `own-photos/stomata-two-on-leaf-surface.webp` (960 x 508) | Photo bank `own-167.webp` | Dr Narajos | Author's own photograph | Turned and cropped to two stomata | GCSE Learn `b2-transpiration2`, after part 2 |
+| `own-photos/potometer-with-leafy-shoot.webp` (960 x 1000) | Photo bank `own-260.webp` | Dr Narajos | Author's own photograph | Cropped to the apparatus (the uncropped version is used at A-level) | GCSE Learn `b2-transpiration2`, after part 5 |
+
 ### GCSE Learn photographs added 22 December 2026 (night): first images under the non-commercial decision
 
 | File | Source | Creator | Licence | Changes | Used in |
@@ -238,6 +250,20 @@ The impala caption follows the observer's own note, which says that the animals 
 | `red-blood-cells-sem-close-up.webp` (960 x 666) | [SEM of red blood corpuscles, close-up, Wellcome Collection](https://wellcomecollection.org/works/dzxq46ey) | David Gregory and Debbie Marshall | CC BY 4.0 | Resized, WebP | GCSE Learn `b2-blood`, after part 2 |
 
 Facts checked for captions: the comma's spread north ([Butterfly Conservation](https://www.butterfly-conservation.org/news-and-blog/have-you-seen-the-comeback-kid), which gives climate change and a change of caterpillar food plant as likely reasons, so the caption says "one of the reasons"); zinc uptake by alpine penny-cress ([PubMed 24976134](https://pubmed.ncbi.nlm.nih.gov/24976134/)).
+
+### KS3 photographs of the real thing, added 23 December 2026
+
+Placed by `public/assets/ks3-photos.js`, after the diagram for the paragraph that they support.
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `earth-half-in-daylight.webp` (780 x 780) | [PIA00232, NASA](https://images.nasa.gov/details/PIA00232), taken by Galileo on 11 December, after its second Earth flyby (1992) | NASA/JPL | Public domain (NASA) | Cropped, background darkened, WebP | KS3 `space`, paragraph 1 |
+| `air-sacs-in-a-lung-sem.webp` (960 x 710) | [SEM alveoli in the lung, Wellcome Collection](https://wellcomecollection.org/works/qk73a8yn) | David Gregory and Debbie Marshall | CC BY 4.0 | Resized, WebP | KS3 `the-body`, paragraph 1 |
+| `contributed-photos/filtering-a-blue-liquid.webp` (414 x 474) | Panel A of `separating-mixtures-filter-evaporate-crystals.webp` | Mr R Meade | With permission | Cropped to panel A without its letter | KS3 `separating-techniques`, paragraph 2 |
+
+Reused from the GCSE lessons, with KS3 captions: `melting-ice-at-zero` (`states-of-matter`), `red-blood-cells-sem-close-up` (`the-body`), `newly-fertilised-human-egg` (`reproduction`), `chlorine-bromine-iodine-bulbs` and `noble-gases-glowing` (`periodic-table`), `lifting-magnet-railway-rails` (`electricity`).
+
+Considered and not used: `potassium-under-oil`, because it would answer the first periodic table question; `universal-indicator-ph-tubes`, because the pH 7 tube looks yellow in the photo.
 
 ## Dr Narajos' own photographs, batch 1 (18 December 2026)
 

@@ -64,14 +64,14 @@ export const gcseLearnTextC9 = {
   parts: [
    ["What fuels contain", "Most fuels contain carbon, hydrogen or both. Some, such as coal, also contain sulfur. When a fuel burns with plenty of oxygen, the products are carbon dioxide and water vapour."],
    ["Carbon monoxide and soot", "If there is not enough oxygen, the burning is incomplete. This makes carbon monoxide, and tiny solid carbon particles called soot. Unburned hydrocarbons may also be released. Carbon monoxide is a toxic gas. It is colourless and odourless, so it is hard to detect."],
-   ["Sulfur dioxide and oxides of nitrogen", "Sulfur in a fuel burns to make sulfur dioxide. At the high temperatures inside engines, nitrogen and oxygen from the air react to make oxides of nitrogen. Both gases cause breathing problems and cause acid rain."],
+   ["Sulfur dioxide and oxides of nitrogen", "Sulfur in a fuel burns to make sulfur dioxide. At the high temperatures inside engines, nitrogen and oxygen from the air react to make oxides of nitrogen. Both gases cause respiratory problems, such as asthma. Both also cause acid rain."],
    ["Particulates", "Solid particles in the air are called particulates. They cause health problems for humans, and they cause global dimming, which means less sunlight reaches the Earth's surface. The photo below shows haze that contains particulates."]
   ],
   watch: "Carbon monoxide is made by incomplete combustion, when there is not enough oxygen. Do not say it is made by complete combustion.",
   take: [
    "Complete combustion of a fuel makes carbon dioxide and water. Incomplete combustion can make carbon monoxide and soot.",
    "Sulfur dioxide comes from sulfur in the fuel. Oxides of nitrogen come from nitrogen and oxygen in the air reacting at high temperatures.",
-   "Sulfur dioxide and oxides of nitrogen cause acid rain and breathing problems. Carbon monoxide is toxic. Particulates cause global dimming."
+   "Sulfur dioxide and oxides of nitrogen cause acid rain and respiratory problems. Carbon monoxide is toxic. Particulates cause global dimming."
   ]
  },
  "c10-resources": {

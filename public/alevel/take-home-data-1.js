@@ -123,7 +123,8 @@ Object.assign(window.ALevelTakeHomeData,{
 "a2-hiv": [
 "HIV infects helper T cells; without them the immune system cannot respond properly, leading to AIDS.",
 "Monoclonal antibodies bind one specific antigen; in an ELISA test they show whether an antibody or antigen is present.",
-"HIV infects and destroys helper T cells, so too few B cells and cytotoxic T cells are stimulated."
+"HIV infects and destroys helper T cells, so too few B cells and cytotoxic T cells are stimulated.",
+"An ethical issue needs its reason: mice are often killed to collect the B cells that make monoclonal antibodies, so animals suffer for a human benefit."
 ],
 "a2-humoral": [
 "A B cell with complementary antibodies is selected and divides by mitosis.",
@@ -186,7 +187,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "A vaccine contains antigens (for example from dead or weakened pathogens) that stimulate a primary response and memory cells, so a later infection gets a faster response.",
 "Herd immunity: when enough people are immune, transmission falls and susceptible people are indirectly protected, though some spread can still occur.",
 "Active immunity: you make your own antibodies, and memory cells make it long-lasting. Passive immunity: antibodies are given (across the placenta, in breast milk or by injection), protecting quickly but only temporarily, with no memory cells.",
-"Vaccines raise ethical issues: testing, side effects and whether vaccination should be compulsory."
+"An ethical issue needs its reason: testing vaccines on animals may make them suffer; compulsory vaccination removes a person’s choice, but it gives herd immunity."
 ],
 "a3-absorption": [
 "Glucose, galactose and amino acids are absorbed by co-transport with sodium ions; sodium is actively transported out of the epithelial cells, keeping the sodium concentration inside low.",
@@ -898,7 +899,8 @@ Object.assign(window.ALevelTakeHomeData,{
 "a8-stemcells": [
 "Totipotent cells can divide and produce any type of body cell; they occur only for a limited time in early mammalian embryos, and during development cells specialise as different sets of genes are expressed. Ribosomes translate mRNA, not DNA.",
 "Pluripotent cells are found in embryos; multipotent and unipotent cells are found in mature mammals and form a limited number of cell types (for example unipotent cells in the heart form cardiomyocytes).",
-"Induced pluripotent stem cells (iPS cells) can be made from adult somatic cells using protein transcription factors, and pluripotent stem cells can divide in unlimited numbers and could be used to treat human disorders."
+"Induced pluripotent stem cells (iPS cells) can be made from adult somatic cells using protein transcription factors, and pluripotent stem cells can divide in unlimited numbers and could be used to treat human disorders.",
+"An ethical issue needs its reason: collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells avoid this."
 ],
 "a8-transfac": [
 "Distinguish access to DNA from binding of a regulatory protein: open chromatin alone does not guarantee transcription.",

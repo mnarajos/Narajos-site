@@ -8,8 +8,11 @@ const approved = {
   'ruler-drop': { nervous: [8, 15] },
   'reflex-response': { nervous: [2, 4, 5, 6, 7, 9, 10, 11], homeo: [5], traps: [1, 5, 11] },
   'glucose-control': { glucose: [1, 2, 5, 8, 9, 10, 11], traps: [3, 6, 9, 10, 2, 12] },
-  'reproductive-hormones': { repro: [1, 3, 5], endocrine: [1, 5], contra: [3, 5], fertility: [1], traps: [7] }
+  'reproductive-hormones': { repro: [1, 3, 5], endocrine: [1, 5], traps: [7] }
 };
+// Contraception and Treating infertility have their own written Learn lessons, so no question in them is matched to
+// the shared hormone lesson. That lesson still links to their question sets at its end.
+const endLinksOnly = { 'reproductive-hormones': ['contra', 'fertility'] };
 const { server, base } = await servePublic();
 let browser;
 try {
@@ -40,7 +43,7 @@ try {
   for (const [topic, sets] of Object.entries(approved)) {
     for (const [set, positions] of Object.entries(sets)) {
       for (const i of positions) {
-        const higher = (set === 'glucose' && i >= 10) || (set === 'traps' && [2,12].includes(i)) || set === 'fertility';
+        const higher = (set === 'glucose' && i >= 10) || (set === 'traps' && [2,12].includes(i));
         expected.push([topic, set, i, higher ? 'higher' : '']);
       }
     }
@@ -58,7 +61,7 @@ try {
     await page.goto(revise.href);
     await page.locator(".school-b1-routes").waitFor();
     const destinations = await page.locator('.school-b1-routes a').evaluateAll(links => links.map(a => a.getAttribute('href')));
-    assert.deepEqual(destinations.sort(), Object.keys(sets).filter(set=>set!=='traps').map(set => '/gcse/#lesson-b5-' + set).sort());
+    assert.deepEqual(destinations.sort(), [...Object.keys(sets).filter(set=>set!=='traps'), ...(endLinksOnly[id] || [])].map(set => '/gcse/#lesson-b5-' + set).sort());
   }
 
   const prompt = 'Required practical: some catchers watch the dropper’s hand and guess when the ruler will fall. How can this be improved?';
@@ -127,16 +130,22 @@ try {
   assert.equal(await state('L.tier'), 'FH');
   assert(await selected.isChecked());
   assert.equal(await page.locator('#fb').innerText(), feedback);
-  await page.goto(base + '/gcse/#lesson-b5-fertility');
-  await reach(1);
-  await learn.press('Enter');
-  await frame.getByText(/In fertility treatment, FSH and LH can be used/).waitFor();
-  await assertHigherInView();
-  await close.press('Enter');
-  await dialog.waitFor({state: 'detached'});
-  await reach(2);
-  assert.match(await page.locator('#qf legend').innerText(), /Put the stages of IVF in order/);
-  assert.equal(await learn.count(), 0);
+  // The two lessons with their own Learn page: the topic row, the Learn tab and Reteach all open that page.
+  for (const [set, title] of [['contra', 'Contraception'], ['fertility', 'Treating infertility']]) {
+    await page.goto(base + '/gcse/#topic-b5');
+    const row = page.locator(`[data-lesson="b5-${set}"] a.hub-row-title`);
+    assert.match(await row.getAttribute('href'), new RegExp('generic=1&topic=b5-' + set + '&'));
+    await page.goto(base + '/gcse/#lesson-b5-' + set);
+    await reach(1);
+    assert.equal(await learn.count(), 0, set + ': no question is matched to a shared lesson');
+    const lessonLearn = page.locator('#lesson-learn');
+    assert.equal(await lessonLearn.getAttribute('aria-label'), 'Reteach: ' + title);
+    await lessonLearn.press('Enter');
+    await frame.getByRole('heading', {name: title, exact: true}).waitFor();
+    await frame.getByRole('heading', {name: 'An ethical issue', exact: true}).waitFor();
+    await close.press('Enter');
+    await dialog.waitFor({state: 'detached'});
+  }
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

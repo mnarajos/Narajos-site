@@ -6,6 +6,7 @@
    match(typed, answers) returns "exact", "near" (right, with a spelling note) or "" (wrong).
    After a match, note() gives any message for the student and reject() says whether the miss is a
    definite reject, for which "my answer was right too" must not be offered.
+   KeystoneFlashMatch.conceal(clue, answer) hides the answer, and word forms that give it away, in a clue.
    flipOnly(answer) says whether a card uses Flip it because no one typed answer is the only right one. */
 (function(root){
 "use strict";
@@ -14,6 +15,19 @@
 function norm(s){return String(s).normalize("NFKC").toLowerCase().replace(/<[^>]+>/g,"").trim().replace(/^(?:the|an?)\s+(?!band\b)(?=[a-z]{3})/,"").replace(/^[-−–]\s?(?=\d)/,"minus").replace(/α/g,"alpha").replace(/β/g,"beta").replace(/[’'`]/g,"").replace(/[^a-z0-9+]/g,"");}
 function lev(a,b){if(a===b)return 0;var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i];}for(j=1;j<=n;j++)d[0][j]=j;
  for(i=1;i<=m;i++)for(j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}return d[m][n];}
+/* A dictionary definition is written to explain a term, so it often names it: "Some bacteria cause disease" for bacterium,
+   "belonging to a eukaryote" for eukaryotic cell. As a clue, that gives the answer away. Hide the term itself, any form of a
+   one-word term, any form of the telling words of a longer one (every word but the last: "A … that uses visible … and
+   lenses" would hide too much of light microscope), and its initials (EM). */
+var ENDINGS=["ations","ation","ically","ising","izing","ised","ized","ical","ions","ion","ing","ies","ium","ia","ic","ed","ly","es","us","um","is","s","e","y","a","i"];
+function stem(word){var w=word.toLowerCase();for(var i=0;i<ENDINGS.length;i++){var e=ENDINGS[i];if(w.length-e.length>=4&&w.slice(-e.length)===e)return w.slice(0,-e.length);}return w;}
+function conceal(clue,answer){
+ function hide(text,phrase,flags){return text.replace(new RegExp("(?<![\\p{L}\\p{N}])"+phrase.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}\\p{N}])",flags),"…");}
+ var out=hide(String(clue),String(answer),"giu"),words=String(answer).match(/\p{L}+/gu)||[];
+ var telling=(words.length===1?words:words.slice(0,-1)).filter(function(w){return w.length>=4&&!/^(?:with|from|into|than|that)$/i.test(w);}).map(stem);
+ if(telling.length)out=out.replace(/\p{L}+/gu,function(w){return telling.indexOf(stem(w))>=0?"…":w;});
+ return words.length>1?hide(out,words.map(function(w){return w.charAt(0).toUpperCase();}).join(""),"gu"):out;
+}
 function create(options){
  var o=options||{},alts=o.alts||{},ok=alts.ok||[],avoid=alts.avoid||[],rejects=alts.reject||[];
  var strict=(o.strict||[]).map(norm),twins=o.twins||[],hints=(o.hintAuto||[]).map(norm),flips=(o.flip||[]).map(norm),board=o.board||"The exam board";
@@ -51,5 +65,5 @@ function create(options){
  }
  return {match:match,note:function(){return NOTE;},reject:function(){return REJ;},hintAuto:function(answer){return hints.indexOf(norm(answer))>=0;},flipOnly:function(answer){return flips.indexOf(norm(answer))>=0;},bank:bank,norm:norm,lev:lev};
 }
-root.KeystoneFlashMatch={create:create,norm:norm,lev:lev};
+root.KeystoneFlashMatch={create:create,norm:norm,lev:lev,conceal:conceal};
 })(typeof window!=="undefined"?window:globalThis);
