@@ -102,6 +102,10 @@ Four of these exam traps are shown on the new pages by reference. `b4-limitht` h
 
 Two shared pages now name an idea that their Revise questions test: `amylase-endpoint` gives the optimum pH, the active site and "denatured", and `respiration-exercise` gives breath volume and muscle fatigue (4.4.2.2).
 
+## Physics equations do not have to be remembered (23 December 2026)
+
+Seventeen physics key points said "You need to remember this". The app's own Resources panel says that every equation is printed on the Physics Equations Sheet. The panel is right, so the key points now say that the equation is on the sheet. AQA: the full sheet is an insert with both Trilogy physics papers in [2027](https://www.aqa.org.uk/news/gcse-maths-sciences-formulae-equation-sheets-2027-28), and Ofqual has confirmed the sheets [from 2028 onwards](https://www.aqa.org.uk/aqa-news/autumn-2026-gcse-science-subject-update) for the current specifications. Students still have to choose the equation, substitute, convert units and rearrange. Typical speeds are not on the sheet and still have to be recalled.
+
 ## Number of Revise questions for each Learn page (23 December 2026)
 
 Dr Narajos' rule when a shared page is split: every Learn page has a Revise lesson with 10 to 20 questions. It now holds for all 241 GCSE Revise lessons, and `scripts/check-gcse-learn-questions.mjs` tests it. On 23 December, 143 questions were added to the 72 lessons that had fewer than 10: 53 in Biology, 62 in Chemistry and 28 in Physics.
