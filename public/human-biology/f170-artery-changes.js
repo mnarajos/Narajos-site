@@ -19,7 +19,7 @@
     {type: "input", key: "plaque", heading: "Which part of the artery has changed?", paragraphs: [
       ...lesson.explain,
       "In atherosclerosis, a plaque forms in the artery wall and can project into the lumen. If a coronary artery narrows, it may supply enough oxygen to heart muscle at rest but be unable to meet a rise in demand during exercise. The person may experience chest pain during exertion."
-    ], figures: [{src:"/human-biology/artery-plaque-comparison.svg",width:280,height:228,compact:true,alt:"Two schematic artery cross-sections. Plaque projects from one wall into the lumen, leaving less room for blood to pass.",caption:"Compare the open space inside each artery. The outer diameter alone would miss this narrowing."}]},
+    ], figures: [{src:"/human-biology/artery-plaque-comparison.svg",width:280,height:230,compact:true,alt:"Two schematic artery cross-sections of equal outer diameter. In the second, a plaque inside the artery wall pushes the unbroken inner lining into the lumen, leaving less room for blood to pass.",caption:"The plaque is inside the artery wall, under its lining. Compare the open space inside each artery. The outer diameter alone would miss this narrowing."}]},
     {type: "input", key: "angiogram", heading: "What does a blocked coronary artery look like?", paragraphs: [
       "A coronary angiogram is an X-ray image of the coronary arteries. A dye is put into the blood so that the inside of the arteries shows up. If an artery is blocked, little or no dye passes the blockage, so the artery beyond it does not show.",
       "A stent is a small tube that holds an artery open. In the images below, compare the area beyond the blockage before and after a stent was put in."

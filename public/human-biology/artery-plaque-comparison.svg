@@ -1,14 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="280" height="228" viewBox="0 0 280 228" role="img" aria-labelledby="title desc">
-<title id="title">Artery cross-sections with and without a plaque</title><desc id="desc">Two artery cross-sections of equal outer diameter. In the first, the wall surrounds a round open lumen. In the second, a plaque in the wall projects into the lumen and makes it smaller. Thin straight lines name the wall and lumen of the first artery and the plaque and lumen of the second.</desc>
-<rect width="280" height="228" rx="12" fill="#f5f9f8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="230" viewBox="0 0 280 230" role="img" aria-labelledby="title desc">
+<title id="title">Artery cross-sections with and without a plaque</title><desc id="desc">Two artery cross-sections of equal outer diameter. In the first, an even wall surrounds a round lumen. In the second, a plaque lies inside the wall, beneath the unbroken inner lining, and pushes the lining inwards, so the lumen is smaller. Thin straight lines name the wall and lumen of the first artery and the plaque in the second.</desc>
+<rect width="280" height="230" rx="12" fill="#f5f9f8"/>
 <g font-family="system-ui,sans-serif" fill="#111">
 <text x="140" y="25" text-anchor="middle" font-size="16.5" font-weight="700" fill="#243c48">Artery cross-sections</text>
 <text x="72" y="52" text-anchor="middle" font-size="14.5">No plaque</text><text x="208" y="52" text-anchor="middle" font-size="14.5">With plaque</text>
-<g stroke="#8c4540" stroke-width="5" fill="#f4d4cf"><circle cx="72" cy="120" r="55"/><circle cx="208" cy="120" r="55"/></g>
-<circle cx="72" cy="120" r="37" fill="#fff" stroke="#8c4540" stroke-width="2"/><circle cx="208" cy="120" r="37" fill="#fff" stroke="#8c4540" stroke-width="2"/>
-<path d="M175 103 Q188 86 205 84 Q218 96 211 111 Q204 126 182 128 Q173 120 175 103Z" fill="#d9a65a" stroke="#72502d" stroke-width="2"/>
-<!-- Labels sit below the drawings; each line ends inside the part it names and no two lines cross. -->
-<g fill="none" stroke="#111" stroke-width="1"><path d="M30 196 L38 160"/><path d="M88 196 L80 142"/><path d="M168 196 L190 118"/><path d="M236 196 L222 142"/></g>
-<text x="28" y="213" text-anchor="middle" font-size="14.5">Wall</text><text x="90" y="213" text-anchor="middle" font-size="14.5">Lumen</text><text x="166" y="213" text-anchor="middle" font-size="14.5">Plaque</text><text x="238" y="213" text-anchor="middle" font-size="14.5">Lumen</text>
+<g stroke="#8c4540" stroke-width="3" fill="#f4d4cf"><circle cx="72" cy="122" r="55"/><circle cx="208" cy="122" r="55"/></g>
+<circle cx="72" cy="122" r="36" fill="#fff" stroke="#8c4540" stroke-width="2"/>
+<!-- The plaque lies inside the wall, under the lining. The lining stays unbroken and is pushed into the lumen. -->
+<path d="M203 85.300A37 37 0 1 1 203 158.700A6 6 0 0 1 198.4 148.800C207.4 138 214 131 214 122S207.4 106 198.4 95.200A6 6 0 0 1 203 85.300Z" fill="#fff" stroke="#8c4540" stroke-width="2"/>
+<path d="M172.4 97.800A43 43 0 0 0 172.4 146.200Q176 152.5 183 151C196 148 207 138 207 122S196 96 183 93Q176 91.5 172.4 97.800Z" fill="#d9a65a" stroke="#72502d" stroke-width="1.6"/>
+<!-- Label lines: the wall line ends in the middle of the pink wall; the plaque line ends inside the plaque. -->
+<g fill="none" stroke="#111" stroke-width="1"><path d="M32 198 L42 156"/><path d="M88 198 L80 142"/><path d="M178 198 L188 130"/></g>
+<text x="30" y="215" text-anchor="middle" font-size="14.5">Wall</text><text x="90" y="215" text-anchor="middle" font-size="14.5">Lumen</text><text x="176" y="215" text-anchor="middle" font-size="14.5">Plaque</text>
 </g>
 </svg>
