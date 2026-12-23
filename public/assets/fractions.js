@@ -11,7 +11,7 @@
     "which that from for with using use divide divided dividing equals equal as than not get gets find calculate " +
     "calculating work answer rearrange rearranged so, then,").split(" "));
   var ARTICLES = new Set(["the", "a", "an"]);
-  var OPS = new Set(["=", "+", "−", "-", "≈", "<", ">", "≤", "≥", "→", "÷", "×", "·"]);
+  var OPS = new Set(["=", "∝", "+", "−", "-", "≈", "<", ">", "≤", "≥", "→", "÷", "×", "·"]);
   function unitish(w) { var b = w.replace(/[.,;:!?)]+$/, ""); return UNITS.has(b.replace(/[²³⁻¹]/g, "")) || /[²³]/.test(b) || /^[A-Za-zµ]{1,4}\/[A-Za-zµ]{1,4}$/.test(b) || b === "%"; }
   var LEFT_MAX = 6, RIGHT_MAX = 5;
 

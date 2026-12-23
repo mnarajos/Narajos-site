@@ -443,7 +443,7 @@ export const gcseLearnQuestionsC3 = {
  "c4-aqueous": {
   prior: ["Which ions move to the cathode (the negative electrode)?", "Positive ions", "Opposite charges attract.",
    ["Negative ions", "These move to the anode, which is positive."],
-   ["All of the ions", "Negative ions move to the other electrode."],
+   ["Positive and negative ions", "Negative ions move to the other electrode."],
    ["No ions, only electrons", "Electrons flow in the wires. Ions move in the solution."]],
   parts: [
    ["Which two ions does water add to a solution?", "Hydrogen ions and hydroxide ions", "Some water molecules break down to make H⁺ and OH⁻.",

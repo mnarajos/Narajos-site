@@ -469,5 +469,55 @@ export function aqueousRules() {
     "Ask one question for each electrode. The halide ions are chloride, bromide and iodide.");
 }
 
+// The three stages of the cell cycle, with one long and one short chromosome so that a full set can be followed.
+export function cellCycleThree() {
+  const LONG = "#7b3f98", SHORT = "#b4540a", CELL = `fill="#fdf1ea" stroke="${WALL}" stroke-width="2"`;
+  const rod = (x, y, h, c) => `<path d="M${x} ${y - h / 2}V${y + h / 2}" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`;
+  const pair = (x, y, h, c) => `<path d="M${x - 6} ${y - h / 2}Q${x + 5} ${y} ${x - 6} ${y + h / 2}M${x + 6} ${y - h / 2}Q${x - 5} ${y} ${x + 6} ${y + h / 2}" fill="none" stroke="${c}" stroke-width="5.5" stroke-linecap="round"/>`;
+  const down = y => `<path d="M66 ${y}V${y + 20}" stroke="#000" stroke-width="2.2"/><path d="M59 ${y + 17}L66 ${y + 28}L73 ${y + 17}Z" fill="#000"/>`;
+  const words = (y, title, a, b) => large(150, y, title, "start") + `<text x="150" y="${y + 24}" font-size="19" fill="#000">${a}</text><text x="150" y="${y + 47}" font-size="19" fill="#000">${b}</text>`;
+  return picture("The three stages of the cell cycle",
+    diagram("Three stages from top to bottom. 1, growth: one cell with a long and a short chromosome in its nucleus, each copied so that it has two parts. 2, mitosis: a longer cell with no nucleus, and one long and one short chromosome at each end. 3, division: two separate cells, each with one long and one short chromosome in its nucleus.", `
+      <circle cx="66" cy="54" r="48" ${CELL}/><circle cx="66" cy="54" r="29" fill="#efe6f5" stroke="${violet}" stroke-width="1.6"/>${pair(55, 54, 34, LONG)}${pair(79, 54, 20, SHORT)}
+      ${down(106)}
+      <ellipse cx="66" cy="194" rx="58" ry="46" ${CELL}/>${rod(24, 188, 30, LONG)}${rod(36, 200, 18, SHORT)}${rod(108, 188, 30, LONG)}${rod(96, 200, 18, SHORT)}
+      ${down(244)}
+      <circle cx="35" cy="314" r="31" ${CELL}/><circle cx="35" cy="314" r="20" fill="#efe6f5" stroke="${violet}" stroke-width="1.6"/>${rod(29, 314, 24, LONG)}${rod(42, 314, 14, SHORT)}
+      <circle cx="100" cy="314" r="31" ${CELL}/><circle cx="100" cy="314" r="20" fill="#efe6f5" stroke="${violet}" stroke-width="1.6"/>${rod(94, 314, 24, LONG)}${rod(107, 314, 14, SHORT)}
+      ${words(34, "1. Growth", "The DNA is copied.", "")}${words(172, "2. Mitosis", "One set goes to", "each end.")}${words(292, "3. Division", "Two identical cells", "are made.")}
+      `, 320, 350),
+    "Only two chromosomes are shown, one long and one short. A human body cell has 46. Each new cell gets one long and one short chromosome, which is the full set here.");
+}
+
+// What goes into a chloroplast and what comes out, laid out like the word equation.
+export function photosynthesisInOut() {
+  const arrow = (y1, y2) => `<path d="M206 ${y1}V${y2 - 10}" stroke="#000" stroke-width="2.4"/><path d="M198 ${y2 - 12}L206 ${y2}L214 ${y2 - 12}Z" fill="#000"/>`;
+  return picture("Photosynthesis in a chloroplast",
+    diagram("Carbon dioxide and water go into a green chloroplast from above. A wavy yellow arrow labelled light goes into the chloroplast from the left. Glucose and oxygen come out below.", `
+      ${large(206, 22, "carbon dioxide + water")}${arrow(32, 66)}
+      <rect x="104" y="68" width="204" height="82" rx="36" fill="#cfe8c4" stroke="#3f7a35" stroke-width="2.4"/>${large(206, 104, "Chloroplast")}<text x="206" y="130" font-size="19" text-anchor="middle" fill="#000">absorbs light</text>
+      ${large(38, 96, "Light")}<path d="M12 116Q20 104 28 116T44 116T60 116T76 116" fill="none" stroke="#b07a00" stroke-width="4"/><path d="M74 106L92 116L74 126Z" fill="#b07a00"/>
+      ${arrow(152, 186)}${large(206, 208, "glucose + oxygen")}
+      `, 320, 220),
+    "Light transfers energy from the environment to the chloroplast. This is why photosynthesis is endothermic.");
+}
+
+// Rate against light intensity at two concentrations of carbon dioxide.
+export function limitingTwoLines() {
+  return picture("Two concentrations of carbon dioxide",
+    diagram("A graph of rate of photosynthesis against light intensity with two lines. Both lines start together at the origin and rise together. The lower line, 0.04% carbon dioxide, becomes level first. The upper line, 0.1% carbon dioxide, goes on rising and becomes level at a higher rate.", `
+      <path d="M40 14V212H312" fill="none" stroke="#000" stroke-width="2.2"/>
+      <path d="M40 212L112 128Q130 106 164 106H308" fill="none" stroke="#2f5f96" stroke-width="4"/>
+      <path d="M40 212L160 72Q182 46 222 46H308" fill="none" stroke="#b4540a" stroke-width="4" stroke-dasharray="11 6"/>
+      ${large(308, 34, "0.1% CO₂", "end")}${large(308, 132, "0.04% CO₂", "end")}
+      ${large(176, 238, "Light intensity")}<text transform="translate(26 113) rotate(-90)" font-size="19" font-weight="600" text-anchor="middle" fill="#000">Rate of photosynthesis</text>
+      `, 320, 248),
+    "The dashed line is the plant with more carbon dioxide. The other conditions are the same for both.");
+}
+
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
-export const gcseLearnFigures = {};
+export const gcseLearnFigures = {
+  "b5-endocrine": {after: 2, build: endocrineGlands},
+  "b6-resist": {after: 1, build: resistantStrain},
+  "c1-ptable": {after: 3, build: mendeleevGaps}
+};

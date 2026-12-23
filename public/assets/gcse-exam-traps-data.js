@@ -508,8 +508,11 @@ window.GcseExamTraps = {
 (function (T) {
   var same = {
     "b1-spec": [["cell-structures", "Heart muscle cells contain"], ["plant-transport", "Explain one way that xylem"]],
+    "b1-mitosis": [["mitosis", "A cell copies its DNA"], ["mitosis", "Give one way that cell division"]],
+    "b4-photo": [["photosynthesis-limits", "Explain why a plant needs light"]],
     "b4-glucose": [["active-transport", "Explain why a plant needs nitrate"]],
     "b5-endocrine": [["reproductive-hormones", "Name the gland that releases FSH"]],
+    "b6-resist": [["selection-and-variation", "Some bacteria are no longer killed"]],
     "b7-factors": [["food-web-change", "Plants growing under a tree"]],
     "c1-ptable": [["periodic-table", "Explain why the Group 7 elements"]],
     "b7-cycles": [["carbon-cycling", "Dead leaves decay"], ["carbon-cycling", "Describe how carbon passes"]],

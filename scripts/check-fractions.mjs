@@ -14,6 +14,7 @@ const cases = [
   ['Gradient = 0.08 (0.16 ÷ 2)', 'Gradient = 0.08 ([0.16/2])'],
   ['Rf = distance moved by spot ÷ distance moved by solvent front', 'Rf = [distance moved by spot/distance moved by solvent front]'],
   ['12 × 4 ÷ 2 = 24', '[12 × 4/2] = 24'],
+  ['light intensity ∝ 1 ÷ distance²', 'light intensity ∝ [1/distance²]'],
   ['Multiply first: 50 × 40, then ÷ 8.', null],
   ['No division here', null],
   ['The standard is 6 ÷ 10 of the total.', 'The standard is [6/10] of the total.'],

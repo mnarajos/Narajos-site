@@ -263,5 +263,37 @@ export const gcseLearnQuestionsB1 = {
    ["+10%; water moved into the potato by osmosis", "The mass fell, so the change is negative and water left the potato."],
    ["−10%; water moved into the potato by osmosis", "The percentage is correct, but a loss of mass means water left the potato."],
    ["−0.5%; water moved out of the potato by osmosis", "You did not divide by the starting mass. Work out ⟦−0.5|5.0⟧ × 100."]]
+ },
+ "b1-mitosis": {
+  prior: ["Where are the chromosomes in an animal cell that is not dividing?", "In the nucleus", "Chromosomes are made of DNA, which carries the genes.",
+   ["In the ribosomes", "Ribosomes are where proteins are made."],
+   ["In the cell membrane", "The cell membrane controls what enters and leaves the cell."],
+   ["In the mitochondria", "Mitochondria are where aerobic respiration takes place."]],
+  parts: [
+   ["What happens in the first stage of the cell cycle?", "The cell grows and copies its DNA", "The cell gets ready before the nucleus divides.",
+    ["The chromosomes are pulled to each end of the cell", "This happens in the second stage, mitosis."],
+    ["The cytoplasm and the cell membrane divide", "This happens in the last stage."],
+    ["The two new cells move away from each other", "The cell has not divided yet."]],
+   ["Why does a cell make more mitochondria before it divides?", "So that each new cell has enough of them", "The mitochondria are shared between the two new cells.",
+    ["So that the DNA can replicate inside them", "The chromosomes are in the nucleus, and their DNA is copied there."],
+    ["So that they can pull the chromosomes apart", "This is not the job of mitochondria. They release energy by aerobic respiration."],
+    ["So that the two new cells have different genes", "The two new cells have the same genes."]],
+   ["What is pulled to each end of the cell in mitosis?", "One set of chromosomes", "Each new nucleus gets a full set.",
+    ["Half of a set of chromosomes", "Each end gets a full set, so no genes are missing."],
+    ["Both sets of chromosomes", "Then one of the new cells would have no chromosomes."],
+    ["One half of the cell membrane", "The cell membrane divides in the last stage, after mitosis."]],
+   ["A skin cell has 46 chromosomes. It divides by mitosis. How many chromosomes does each new cell have?", "46", "The DNA was copied first, so each new cell gets a full set.",
+    ["23", "This is the number in a human gamete, such as a sperm cell."],
+    ["92", "The copies are shared equally between the two new cells."],
+    ["2", "This is the number of new cells, not the number of chromosomes."]],
+   ["Which of these uses mitosis?", "A cut in the skin heals", "New skin cells replace the damaged ones.",
+    ["Sperm cells are made in the testes", "Gametes are made by meiosis."],
+    ["A sperm cell fertilises an egg cell", "Two cells join at fertilisation. No cell divides."],
+    ["Oxygen moves into a red blood cell", "This is diffusion."]]
+  ],
+  apply: ["A student looks at 100 cells in a root tip. 12 of the cells are in mitosis. One cell cycle takes 20 hours. About how long does mitosis take?", "2.4 hours", "12% of the cells are in mitosis, so mitosis takes about 12% of the cycle: 0.12 × 20 = 2.4 hours.",
+   ["12 hours", "12 is the number of cells in mitosis, not a number of hours."],
+   ["1.7 hours", "You divided 20 by 12. Find 12% of 20 hours."],
+   ["17.6 hours", "This is the time for the rest of the cell cycle."]]
  }
 };
