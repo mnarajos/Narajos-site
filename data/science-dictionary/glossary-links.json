@@ -2404,5 +2404,656 @@
   },
   "aaq-antagonist": {
     "entry": null
+  },
+  "antiparallel": {
+    "entry": null
+  },
+  "dna-helicase": {
+    "entry": null
+  },
+  "template-strand": {
+    "entry": null
+  },
+  "atp-synthase": {
+    "entry": null
+  },
+  "lactase": {
+    "entry": null
+  },
+  "flagellum": {
+    "entry": null
+  },
+  "scale-bar": {
+    "entry": null
+  },
+  "artefact": {
+    "entry": null
+  },
+  "homogenise": {
+    "entry": null
+  },
+  "pellet": {
+    "entry": null
+  },
+  "permeability": {
+    "entry": null
+  },
+  "turgid": {
+    "entry": null
+  },
+  "co-transport": {
+    "entry": null
+  },
+  "co-transporter": {
+    "entry": null
+  },
+  "phagocyte": {
+    "entry": null
+  },
+  "cell-mediated-response": {
+    "entry": null
+  },
+  "humoral-response": {
+    "entry": null
+  },
+  "exchange-surface": {
+    "entry": null
+  },
+  "insect-trachea": {
+    "entry": null
+  },
+  "mammal-trachea": {
+    "entry": null
+  },
+  "alveolus": {
+    "entry": null
+  },
+  "villus": {
+    "entry": null
+  },
+  "microvillus": {
+    "entry": null
+  },
+  "atrium": {
+    "entry": null
+  },
+  "ventricle": {
+    "entry": null
+  },
+  "lumen": {
+    "entry": null
+  },
+  "interstitial-fluid": {
+    "entry": null
+  },
+  "mass-flow-hypothesis": {
+    "entry": null
+  },
+  "base-substitution": {
+    "entry": null
+  },
+  "base-deletion": {
+    "entry": null
+  },
+  "crossing-over": {
+    "entry": null
+  },
+  "independent-segregation": {
+    "entry": null
+  },
+  "courtship": {
+    "entry": null
+  },
+  "phylogenetic-tree": {
+    "entry": null
+  },
+  "binomial-name": {
+    "entry": null
+  },
+  "granum": {
+    "entry": null
+  },
+  "stroma": {
+    "entry": null
+  },
+  "rubp": {
+    "entry": null
+  },
+  "origin-line": {
+    "entry": null
+  },
+  "chromatogram": {
+    "entry": null
+  },
+  "fad": {
+    "entry": null
+  },
+  "intermembrane-space": {
+    "entry": null
+  },
+  "soda-lime": {
+    "entry": null
+  },
+  "calorimetry": {
+    "entry": null
+  },
+  "nitrate": {
+    "entry": null
+  },
+  "weathering": {
+    "entry": null
+  },
+  "leaching": {
+    "entry": null
+  },
+  "tropism": {
+    "entry": null
+  },
+  "auxin": {
+    "entry": null
+  },
+  "elongation": {
+    "entry": null
+  },
+  "taxis": {
+    "entry": null
+  },
+  "kinesis": {
+    "entry": null
+  },
+  "transducer": {
+    "entry": null
+  },
+  "visual-pigment": {
+    "entry": null
+  },
+  "retinal-convergence": {
+    "entry": null
+  },
+  "myogenic": {
+    "entry": null
+  },
+  "apex": {
+    "entry": null
+  },
+  "sympathetic": {
+    "entry": null
+  },
+  "parasympathetic": {
+    "entry": null
+  },
+  "all-or-nothing": {
+    "entry": null
+  },
+  "presynaptic": {
+    "entry": null
+  },
+  "postsynaptic": {
+    "entry": null
+  },
+  "summation": {
+    "entry": null
+  },
+  "spatial-summation": {
+    "entry": null
+  },
+  "temporal-summation": {
+    "entry": null
+  },
+  "a-band": {
+    "entry": null
+  },
+  "i-band": {
+    "entry": null
+  },
+  "h-zone": {
+    "entry": null
+  },
+  "cross-bridge": {
+    "entry": null
+  },
+  "slow-twitch": {
+    "entry": null
+  },
+  "fast-twitch": {
+    "entry": null
+  },
+  "set-point": {
+    "entry": null
+  },
+  "target-cell": {
+    "entry": null
+  },
+  "type-1-diabetes": {
+    "entry": null
+  },
+  "type-2-diabetes": {
+    "entry": null
+  },
+  "filtrate": {
+    "entry": null
+  },
+  "impermeable": {
+    "entry": null
+  },
+  "sex-linkage": {
+    "entry": null
+  },
+  "segregation": {
+    "entry": null
+  },
+  "recombinant-offspring": {
+    "entry": null
+  },
+  "gene-flow": {
+    "entry": null
+  },
+  "ecological-niche": {
+    "entry": null
+  },
+  "predation": {
+    "entry": null
+  },
+  "pioneer-species": {
+    "entry": null
+  },
+  "insertion-mutation": {
+    "entry": null
+  },
+  "inversion-mutation": {
+    "entry": null
+  },
+  "promoter": {
+    "entry": null
+  },
+  "recognition-sequence": {
+    "entry": null
+  },
+  "sticky-ends": {
+    "entry": null
+  },
+  "in-vivo": {
+    "entry": null
+  },
+  "recombinant-dna": {
+    "entry": null
+  },
+  "marker-gene": {
+    "entry": null
+  },
+  "personalised-medicine": {
+    "entry": null
+  },
+  "true-value": {
+    "entry": null
+  },
+  "independent-repeats": {
+    "entry": null
+  },
+  "sampling-bias": {
+    "entry": null
+  },
+  "dilution-series": {
+    "entry": null
+  },
+  "dilution-factor": {
+    "entry": null
+  },
+  "pigment": {
+    "entry": null
+  },
+  "suspension": {
+    "entry": null
+  },
+  "yeast": {
+    "entry": null
+  },
+  "endpoint": {
+    "entry": null
+  },
+  "equilibrate": {
+    "entry": null
+  },
+  "reciprocal": {
+    "entry": null
+  },
+  "initial-rate": {
+    "entry": null
+  },
+  "tangent": {
+    "entry": null
+  },
+  "intercept": {
+    "entry": null
+  },
+  "logarithmic-scale": {
+    "entry": null
+  },
+  "significance-level": {
+    "entry": null
+  },
+  "critical-value": {
+    "entry": null
+  },
+  "causal": {
+    "entry": null
+  },
+  "immerse": {
+    "entry": null
+  },
+  "transverse-section": {
+    "entry": null
+  },
+  "germination": {
+    "entry": null
+  },
+  "humidity": {
+    "entry": null
+  },
+  "fatty-acid": {
+    "entry": null
+  },
+  "hydrophilic": {
+    "entry": null
+  },
+  "hydrophobic": {
+    "entry": null
+  },
+  "nitrogenous-base": {
+    "entry": null
+  },
+  "oxygen-affinity": {
+    "entry": null
+  },
+  "aorta": {
+    "entry": null
+  },
+  "interstitial": {
+    "entry": null
+  },
+  "mitochondrial-matrix": {
+    "entry": null
+  },
+  "camp": {
+    "entry": null
+  },
+  "gene-expression": {
+    "entry": null
+  },
+  "transformation": {
+    "entry": null
+  },
+  "control-treatment": {
+    "entry": null
+  },
+  "colorimeter-blank": {
+    "entry": null
+  },
+  "assay": {
+    "entry": null
+  },
+  "order-of-magnitude": {
+    "entry": null
+  },
+  "p-value": {
+    "entry": null
+  },
+  "plausible": {
+    "entry": null
+  },
+  "suggest": {
+    "entry": null
+  },
+  "reagent": {
+    "entry": null
+  },
+  "r-group": {
+    "entry": null
+  },
+  "inorganic-phosphate": {
+    "entry": null
+  },
+  "cohesion": {
+    "entry": null
+  },
+  "immobilised-enzyme": {
+    "entry": null
+  },
+  "acellular": {
+    "entry": null
+  },
+  "cell-fractionation": {
+    "entry": null
+  },
+  "turgor-pressure": {
+    "entry": null
+  },
+  "active-immunity": {
+    "entry": null
+  },
+  "passive-immunity": {
+    "entry": null
+  },
+  "herd-immunity": {
+    "entry": null
+  },
+  "countercurrent-exchange": {
+    "entry": null
+  },
+  "epithelium": {
+    "entry": null
+  },
+  "positive-cooperativity": {
+    "entry": null
+  },
+  "hydrostatic-pressure": {
+    "entry": null
+  },
+  "oncotic-pressure": {
+    "entry": null
+  },
+  "lymph": {
+    "entry": null
+  },
+  "sieve-tube-element": {
+    "entry": null
+  },
+  "companion-cell": {
+    "entry": null
+  },
+  "rna-polymerase": {
+    "entry": null
+  },
+  "taxon": {
+    "entry": null
+  },
+  "phylogenetic-classification": {
+    "entry": null
+  },
+  "species-diversity": {
+    "entry": null
+  },
+  "photoionisation": {
+    "entry": null
+  },
+  "reduced-nadp": {
+    "entry": null
+  },
+  "electron-transfer-chain": {
+    "entry": null
+  },
+  "proton-gradient": {
+    "entry": null
+  },
+  "electron-acceptor": {
+    "entry": null
+  },
+  "carbon-fixation": {
+    "entry": null
+  },
+  "substrate-level-phosphorylation": {
+    "entry": null
+  },
+  "link-reaction": {
+    "entry": null
+  },
+  "acetyl-coa": {
+    "entry": null
+  },
+  "coenzyme": {
+    "entry": null
+  },
+  "uncoupler": {
+    "entry": null
+  },
+  "respiratory-substrate": {
+    "entry": null
+  },
+  "net-production-consumer": {
+    "entry": null
+  },
+  "ecosystem-productivity": {
+    "entry": null
+  },
+  "ammonification": {
+    "entry": null
+  },
+  "glucose-carrier": {
+    "entry": null
+  },
+  "sensory-receptor": {
+    "entry": null
+  },
+  "photoreceptor": {
+    "entry": null
+  },
+  "purkyne-tissue": {
+    "entry": null
+  },
+  "chemoreceptor": {
+    "entry": null
+  },
+  "baroreceptor": {
+    "entry": null
+  },
+  "neurone": {
+    "entry": null
+  },
+  "hyperpolarisation": {
+    "entry": null
+  },
+  "cholinergic-synapse": {
+    "entry": null
+  },
+  "inhibitory-synapse": {
+    "entry": null
+  },
+  "sliding-filament": {
+    "entry": null
+  },
+  "power-stroke": {
+    "entry": null
+  },
+  "insulin-resistance": {
+    "entry": null
+  },
+  "adh": {
+    "entry": null
+  },
+  "multiple-alleles": {
+    "entry": null
+  },
+  "differential-reproduction": {
+    "entry": null
+  },
+  "reproductive-isolation": {
+    "entry": null
+  },
+  "allopatric-speciation": {
+    "entry": null
+  },
+  "sympatric-speciation": {
+    "entry": null
+  },
+  "intraspecific-competition": {
+    "entry": null
+  },
+  "interspecific-competition": {
+    "entry": null
+  },
+  "percentage-cover": {
+    "entry": null
+  },
+  "primary-succession": {
+    "entry": null
+  },
+  "secondary-succession": {
+    "entry": null
+  },
+  "climax-community": {
+    "entry": null
+  },
+  "colonisation": {
+    "entry": null
+  },
+  "deflected-succession": {
+    "entry": null
+  },
+  "duplication-mutation": {
+    "entry": null
+  },
+  "translocation-mutation": {
+    "entry": null
+  },
+  "silent-mutation": {
+    "entry": null
+  },
+  "ips-cell": {
+    "entry": null
+  },
+  "tumour-suppressor": {
+    "entry": null
+  },
+  "in-vitro": {
+    "entry": null
+  },
+  "genetic-screening": {
+    "entry": null
+  },
+  "vntr": {
+    "entry": null
+  },
+  "sampling-interval": {
+    "entry": null
+  },
+  "stock-solution": {
+    "entry": null
+  },
+  "capillary-tube": {
+    "entry": null
+  },
+  "calibration-standard": {
+    "entry": null
+  },
+  "inversely-proportional": {
+    "entry": null
+  },
+  "percentage-points": {
+    "entry": null
+  },
+  "inhibit": {
+    "entry": null
+  },
+  "stain": {
+    "entry": null
+  },
+  "moisture-gradient": {
+    "entry": null
+  },
+  "triplet": {
+    "entry": "SCI-1046"
+  },
+  "infer": {
+    "entry": "SCI-0456"
   }
 }
