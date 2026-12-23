@@ -480,7 +480,7 @@ export const curriculum = {
       { caption: "Mass of a closed flask and its contents", headers: ["Before mixing", "After bubbles stop"], rows: [["132 g", "132 g"]] },
       "Read the balance before and after the reaction in the sealed flask.",
       ["A [chemical reaction] rearranges atoms to form new substances. Bubbles can be evidence that a new gas has formed. The photo below shows an example.",
-       "The sealed flask is a [closed system], so the gas stays inside. The same atoms are present before and after, so the total mass is [conserved]. In an open flask, gas can escape from the balance, making the measured mass fall even though total mass is conserved."],
+       "The sealed flask is a [closed system], so the gas stays inside. The same atoms are present before and after, so the total mass is [conserved]. In an open flask, gas can escape from the balance, making the measured mass fall even though total mass is conserved. The photo below shows another reaction, which is rusting."],
       [
         check("Where is the gas after the reaction in this example?", "Inside the flask", "The container is closed, so the gas remains part of the measured contents.", [
           ["It all escaped from the flask.", "The flask is closed. The new gas stays inside."],

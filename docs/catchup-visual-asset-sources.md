@@ -258,6 +258,22 @@ Wikimedia Commons refused API requests from Claude's workspace on 22 December 20
 
 The impala caption follows the observer's own note, which says that the animals were running back and forth for the joy of it, so it does not claim that they were afraid. The cause of the pink colour was checked against Parks Victoria's explanation of the salt lake at Westgate Park. Emphysema is shown on its own: Wellcome's images of healthy alveoli give no magnification, so a side-by-side comparison could mislead.
 
+### Wikimedia Commons pictures added 23 December 2026
+
+Licence, author and description were read from each file's own Commons record. Each picture was saved as a capture from the file page in the owner's Chrome browser, because Commons refuses downloads from the build workspace.
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `silicon-atoms-stm.webp` (700 x 700) | [Silicium-atomes.png](https://commons.wikimedia.org/wiki/File:Silicium-atomes.png), 177 x 177, September 2005 | Guillaume Baffou | CC BY-SA 3.0 | Enlarged, WebP | GCSE Learn `p4-atom`, after part 1 |
+| `burette-meniscus-at-20.webp` (874 x 1080) | [Meniscus.jpg](https://commons.wikimedia.org/wiki/File:Meniscus.jpg), 30 November 2008 | PRHaney | CC BY-SA 3.0 | Cropped, resized, WebP | GCSE Learn `c3-measure`, after part 1 |
+| `bar-magnet-on-compass-board.webp` (960 x 969) | [Bar magnet on compass board.png](https://commons.wikimedia.org/wiki/File:Bar_magnet_on_compass_board.png), 18 August 2020 | Yzarc-pan (original), Chetvorno (this version) | CC BY-SA 4.0 | Cropped, resized, WebP | GCSE Learn `p7-fields`, after part 2 |
+| `haematite-from-cumbria.webp` (900 x 591) | [Hematite-46810.jpg](https://commons.wikimedia.org/wiki/File:Hematite-46810.jpg), 600 x 420, West Cumberland Iron Field, 8.6 cm long | Rob Lavinsky, iRocks.com | CC BY-SA 3.0 | Enlarged, cropped, WebP | GCSE Learn `c4-extraction`, after part 1 |
+| `bunsen-flames-four-air-settings.webp` (960 x 929) | [Bunsen burner flame types.jpg](https://commons.wikimedia.org/wiki/File:Bunsen_burner_flame_types.jpg), whose page lists the four air settings | Arthur Jan Fijałkowski, from photos by Garett | CC BY-SA 3.0 | Cropped, resized, WebP | GCSE Learn `c9-pollute`, after part 2 |
+| `root-hairs-on-seedling.webp` (960 x 618) | [Limonium sinuatum 2021-02-25 4228.jpg](https://commons.wikimedia.org/wiki/File:Limonium_sinuatum_2021-02-25_4228.jpg), Commons category "Root hairs", 25 February 2021 | Salicyna | CC BY-SA 4.0 | Cropped, resized, WebP | GCSE Learn `b1-spec`, after part 3 |
+| `rusty-chain-in-rain.webp` (960 x 607) | [Very rusty chain in rain 1.jpg](https://commons.wikimedia.org/wiki/File:Very_rusty_chain_in_rain_1.jpg), Lysekil, Sweden, 31 March 2017 | W.carter | CC0 1.0 | Resized, WebP | KS3 `chemical-reactions`, paragraph 2 |
+
+Considered and not used: `Atomic_resolution_Au100.JPG` (public domain by its author; its atoms are too fine for a phone screen) and `Meniscus_of_water_in_burette.JPG` (colourless water, so the meniscus is hard to see). The NIST images of single atoms are public domain in the US only. `- Acid rain damaged gargoyle -.jpg` was left out because only its title and categories mention acid rain.
+
 ### GCSE Learn photographs added 23 December 2026: second pictures for lesson parts
 
 | File | Source | Creator | Licence | Changes | Used in |

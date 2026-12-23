@@ -5,7 +5,7 @@
       "id": "SCI-0001",
       "term": "abiotic factor",
       "sense": "General",
-      "definition": "A non-living environmental factor, such as light, temperature or moisture.",
+      "definition": "A non-living factor that affects organisms, such as light, temperature, or water.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -463,7 +463,7 @@
       "id": "SCI-0031",
       "term": "alkali",
       "sense": "General",
-      "definition": "A soluble base that produces OH− ions in water.",
+      "definition": "A soluble base that produces hydroxide (OH−) ions in water.",
       "subject": "Chemistry",
       "courses": [
         "ks3",
@@ -1008,7 +1008,7 @@
       "id": "SCI-0064",
       "term": "artery",
       "sense": "General",
-      "definition": "A blood vessel that carries blood away from the heart.",
+      "definition": "A thick-walled blood vessel that carries blood away from the heart.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -1252,12 +1252,12 @@
       "id": "SCI-0078",
       "term": "bacterium",
       "sense": "General",
-      "definition": "A single-celled prokaryotic organism; some cause disease.",
+      "definition": "A single-celled (unicellular) living thing with no nucleus (prokaryotic). It belongs to a kingdom of life. Some bacteria cause disease (pathogenic).",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "In the three-domain system taught by AQA, Bacteria is a domain.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -1515,13 +1515,13 @@
       "id": "SCI-0095",
       "term": "biomass",
       "sense": "General",
-      "definition": "The total mass of living biological material in a specified area or group.",
+      "definition": "The mass of the organic material made by living things, including dead organisms. It can be measured for a whole ecosystem or for one part of it, such as one trophic level.",
       "subject": "Biology",
       "courses": [
         "gcse",
         "alevel-biology"
       ],
-      "note": "",
+      "note": "In food-chain questions, biomass at a trophic level may refer only to living organisms; follow how the question defines it. Dry mass is often used.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -1544,7 +1544,7 @@
       "id": "SCI-0097",
       "term": "biotic factor",
       "sense": "General",
-      "definition": "A living component or biological interaction affecting organisms, such as predators or competition.",
+      "definition": "A living factor that can affect the population of an organism, such as food, predators, competitors, and disease.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -1776,13 +1776,13 @@
       "id": "SCI-0110",
       "term": "cancer",
       "sense": "General",
-      "definition": "A disease involving uncontrolled cell division; some tumours invade other tissues.",
+      "definition": "A disease involving uncontrolled cell division by abnormal cells carrying genetic mutations.",
       "subject": "Biology",
       "courses": [
         "ks3",
         "gcse"
       ],
-      "note": "",
+      "note": "Cancerous tumours can invade other tissues.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -1890,7 +1890,7 @@
       "id": "SCI-0118",
       "term": "carbon cycle",
       "sense": "General",
-      "definition": "Movement of carbon among living organisms, air, water and Earth materials.",
+      "definition": "The way carbon atoms move between living things, the atmosphere, and the rest of the environment.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -2160,14 +2160,14 @@
       "id": "SCI-0134",
       "term": "cell cycle",
       "sense": "General",
-      "definition": "The sequence of growth, DNA replication and division in a cell.",
+      "definition": "The series of stages in which a cell grows, copies its DNA and divides.",
       "subject": "Biology",
       "courses": [
         "ks3",
         "gcse",
         "alevel-biology"
       ],
-      "note": "",
+      "note": "DNA copying is called DNA replication.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -2180,7 +2180,6 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
         "aaq"
       ],
       "note": "",
@@ -2192,13 +2191,13 @@
       "id": "SCI-0136",
       "term": "cell division",
       "sense": "General",
-      "definition": "The process by which one cell produces new daughter cells.",
+      "definition": "The process by which one cell splits to produce two new daughter cells.",
       "subject": "Biology",
       "courses": [
         "ks3",
         "gcse"
       ],
-      "note": "",
+      "note": "Meiosis involves two cell divisions and can produce four daughter cells.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -2653,12 +2652,12 @@
       "id": "SCI-0164",
       "term": "classification",
       "sense": "General",
-      "definition": "Sorting organisms into groups according to shared features or evolutionary relationships.",
+      "definition": "Grouping living things based on other organisms they are related to and features they have in common.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Classification methods may use shared features or evidence of evolutionary relationships.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -2695,12 +2694,12 @@
       "id": "SCI-0167",
       "term": "clone",
       "sense": "General",
-      "definition": "A cell or organism genetically identical to another, apart from later changes such as mutations.",
+      "definition": "A cell or organism with the same genetic information as another.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Subsequent mutations can introduce genetic differences.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -2850,7 +2849,7 @@
       "id": "SCI-0176",
       "term": "communicable disease",
       "sense": "General",
-      "definition": "A disease that can spread from one organism to another.",
+      "definition": "A disease that can spread from one organism to another by infection.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -2926,7 +2925,7 @@
       "id": "SCI-0181",
       "term": "competition",
       "sense": "General",
-      "definition": "A struggle between organisms for limited resources.",
+      "definition": "When living things try to get the same limited resources, such as food, light or space.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -3263,12 +3262,12 @@
       "id": "SCI-0201",
       "term": "Conservation",
       "sense": "protecting biodiversity",
-      "definition": "The protection and management of living organisms, habitats and natural resources.",
+      "definition": "Protecting living things, their habitats and natural resources.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "Not the conservation law for a physical quantity.",
+      "note": "Not the conservation law for a physical quantity. Conservation can include managing habitats and species.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -3524,7 +3523,7 @@
       "id": "SCI-0218",
       "term": "coronary heart disease",
       "sense": "General",
-      "definition": "Reduced blood supply to heart muscle caused by narrowed coronary arteries.",
+      "definition": "A disease where coronary arteries narrow, so less oxygenated blood reaches the heart muscle. This can lead to a heart attack.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -3750,12 +3749,12 @@
       "id": "SCI-0233",
       "term": "decay",
       "sense": "General",
-      "definition": "Breakdown of dead material or waste by decomposers and other processes.",
+      "definition": "The breakdown of dead organisms (such as plants and animals) by microorganisms (usually bacteria and fungi).",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Decomposers also break down waste, such as faeces.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -3785,8 +3784,7 @@
       "definition": "An organism that breaks down dead organisms or waste, returning nutrients to the environment.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -3811,12 +3809,12 @@
       "id": "SCI-0237",
       "term": "deforestation",
       "sense": "General",
-      "definition": "Large-scale removal of trees from an area.",
+      "definition": "Cutting down large areas of forest or woodland.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Forests can also be cleared by burning or other means.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -4018,7 +4016,7 @@
       "id": "SCI-0248",
       "term": "diabetes",
       "sense": "General",
-      "definition": "A condition where blood glucose regulation is impaired.",
+      "definition": "A disease where the body cannot control the level of glucose in the blood properly. Blood glucose levels are often too high.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -4373,7 +4371,7 @@
       "id": "SCI-0268",
       "term": "distribution",
       "sense": "General",
-      "definition": "Where organisms are found across an area.",
+      "definition": "Where organisms are found across a habitat.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -4935,7 +4933,7 @@
       "id": "SCI-0302",
       "term": "electron microscope",
       "sense": "General",
-      "definition": "A microscope that uses electrons to reveal structures smaller than those visible with light microscopes.",
+      "definition": "Also known as EM. It is a higher resolution microscope that uses a beam of electrons, so it can show much smaller details than a light microscope.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -5480,7 +5478,7 @@
       "id": "SCI-0334",
       "term": "eukaryotic cell",
       "sense": "General",
-      "definition": "A cell whose DNA is enclosed in a nucleus.",
+      "definition": "A cell belonging to a eukaryote, so its DNA is contained in a nucleus.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -5567,7 +5565,7 @@
       "id": "SCI-0340",
       "term": "evolution",
       "sense": "General",
-      "definition": "A change in the inherited characteristics of populations over generations.",
+      "definition": "The change in the inherited characteristics of a population over generations.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -6424,7 +6422,6 @@
       "definition": "Deliberately changing an organism's DNA using laboratory techniques.",
       "subject": "Biology",
       "courses": [
-        "gcse",
         "aaq"
       ],
       "note": "",
@@ -6464,7 +6461,7 @@
       "id": "SCI-0393",
       "term": "genome",
       "sense": "General",
-      "definition": "The complete genetic material of an organism.",
+      "definition": "All of the genetic material (DNA) that an organism has in its cells, including all its genes.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -6568,7 +6565,6 @@
       "definition": "A storage carbohydrate made from glucose, found especially in liver and muscle cells.",
       "subject": "Biology",
       "courses": [
-        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -7661,7 +7657,7 @@
       "id": "SCI-0467",
       "term": "interdependence",
       "sense": "General",
-      "definition": "A relationship in which organisms depend on one another for resources or survival.",
+      "definition": "The idea that all organisms rely on other living things for food, shelter, or other needs.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -8777,14 +8773,14 @@
       "id": "SCI-0534",
       "term": "meiosis",
       "sense": "General",
-      "definition": "Cell division that halves chromosome number and produces genetically varied gametes.",
+      "definition": "A form of cell division that makes gametes (sex cells like egg and sperm) with half the usual number of chromosomes that are found in the body's cells.",
       "subject": "Biology",
       "courses": [
         "gcse",
         "alevel-biology",
         "aaq"
       ],
-      "note": "",
+      "note": "Meiosis produces genetically varied gametes.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -9341,14 +9337,14 @@
       "id": "SCI-0568",
       "term": "mutation",
       "sense": "General",
-      "definition": "A change in DNA sequence that may affect a characteristic.",
+      "definition": "A change in the DNA sequence.",
       "subject": "Biology",
       "courses": [
         "gcse",
         "alevel-biology",
         "aaq"
       ],
-      "note": "",
+      "note": "A mutation may affect a characteristic.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -9434,7 +9430,6 @@
       "definition": "A control process in which a change triggers responses that reduce that change.",
       "subject": "Biology",
       "courses": [
-        "gcse",
         "alevel-biology",
         "aaq"
       ],
@@ -10821,7 +10816,7 @@
       "id": "SCI-0659",
       "term": "phagocytosis",
       "sense": "General",
-      "definition": "The process in which certain white blood cells engulf and digest particles or pathogens.",
+      "definition": "The process in which certain white blood cells (phagocytes) engulf and digest particles or pathogens.",
       "subject": "Biology",
       "courses": [
         "gcse",
@@ -11164,7 +11159,7 @@
       "id": "SCI-0676",
       "term": "plasma",
       "sense": "General",
-      "definition": "The liquid part of blood that carries cells and dissolved substances.",
+      "definition": "The pale yellow liquid part of the blood that carries blood cells and dissolved substances around the body.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -11237,7 +11232,7 @@
       "id": "SCI-0680",
       "term": "platelet",
       "sense": "General",
-      "definition": "A small cell fragment involved in blood clotting.",
+      "definition": "A small cell fragment found in blood involved in blood clotting.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -11858,7 +11853,7 @@
       "id": "SCI-0716",
       "term": "prokaryotic cell",
       "sense": "General",
-      "definition": "A cell without a nucleus; its DNA is not enclosed by a nuclear membrane.",
+      "definition": "A cell belonging to a prokaryote, so its DNA is found in the cytoplasm, not a nucleus.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -12205,7 +12200,7 @@
       "id": "SCI-0738",
       "term": "random sampling",
       "sense": "General",
-      "definition": "Selecting sample positions by chance so each possible location has an equal opportunity to be chosen.",
+      "definition": "Choosing where to take samples by chance, so that every possible choice has an equal chance of being picked.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -12503,7 +12498,7 @@
       "id": "SCI-0758",
       "term": "red blood cell",
       "sense": "General",
-      "definition": "A blood cell that transports oxygen using haemoglobin.",
+      "definition": "The most common cell found in blood, which uses haemoglobin to transport oxygen around the body.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -13080,8 +13075,7 @@
       "definition": "The ability to distinguish two close points as separate.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -13653,7 +13647,7 @@
       "id": "SCI-0822",
       "term": "selective breeding",
       "sense": "General",
-      "definition": "Choosing organisms with desired traits to reproduce over generations.",
+      "definition": "Breeding only the organisms with the features we want, over many generations.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -14076,7 +14070,6 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-biology"
       ],
       "note": "The interbreeding criterion is not suitable for every organism, particularly asexually reproducing organisms.",
@@ -14359,13 +14352,13 @@
       "id": "SCI-0864",
       "term": "statin",
       "sense": "General",
-      "definition": "A medicine that lowers blood cholesterol and can reduce cardiovascular risk.",
+      "definition": "A medicine that lowers the level of cholesterol in the blood.",
       "subject": "Biology",
       "courses": [
         "ks3",
         "gcse"
       ],
-      "note": "",
+      "note": "Lowering cholesterol can reduce cardiovascular risk.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -14449,8 +14442,7 @@
       "definition": "A small mesh tube used to hold open a narrowed blood vessel.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -14775,13 +14767,13 @@
       "id": "SCI-0891",
       "term": "surface area to volume ratio",
       "sense": "General",
-      "definition": "A comparison of exposed surface area with internal volume; a larger ratio usually makes exchange easier.",
+      "definition": "The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units.",
       "subject": "Biology",
       "courses": [
         "ks3",
         "gcse"
       ],
-      "note": "",
+      "note": "A larger surface area to volume ratio usually makes exchange easier.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -15241,7 +15233,7 @@
       "id": "SCI-0919",
       "term": "toxin",
       "sense": "General",
-      "definition": "A poisonous substance produced by an organism or other biological source.",
+      "definition": "A poisonous substance that damages cells or tissues and can make us ill. Many are made by living things, such as some bacteria, plants and animals.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -15922,7 +15914,7 @@
       "id": "SCI-0956",
       "term": "vector",
       "sense": "disease transmission",
-      "definition": "An organism that carries and transmits a pathogen between hosts.",
+      "definition": "An organism that carries and transmits a pathogen between hosts. It is one of the ways that an infection can be transmitted.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -15979,7 +15971,7 @@
       "id": "SCI-0959",
       "term": "vein",
       "sense": "General",
-      "definition": "A blood vessel that carries blood towards the heart.",
+      "definition": "A thin-walled blood vessel that carries blood towards the heart.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -16052,12 +16044,12 @@
       "id": "SCI-0964",
       "term": "virus",
       "sense": "General",
-      "definition": "An infectious particle containing genetic material that reproduces only inside host cells.",
+      "definition": "A tiny biological entity, often described as a microorganism, that is not made of cells, is non-living, but can only reproduce inside the cells of a living thing.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Viruses contain genetic material and can cause infectious disease.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -16127,12 +16119,12 @@
       "id": "SCI-0969",
       "term": "water cycle",
       "sense": "General",
-      "definition": "Movement of water between the atmosphere, land, living things and bodies of water.",
+      "definition": "The way water moves between the sea, the air and the land.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Water also moves through living organisms.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -16258,7 +16250,7 @@
       "id": "SCI-0977",
       "term": "white blood cell",
       "sense": "General",
-      "definition": "A blood cell that helps defend the body against pathogens.",
+      "definition": "A cell found in blood that helps defend the body against pathogens.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -16796,6 +16788,132 @@
       ],
       "note": "Glucagon is released by pancreatic alpha cells and acts on target cells such as liver cells.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1156",
+      "term": "vector",
+      "sense": "genetic engineering",
+      "definition": "In genetic engineering, a plasmid or virus that carries a gene into another cell.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "AQA GCSE Trilogy Higher Tier: bacterial plasmids and viruses are common vectors. This is not a disease vector or a vector quantity.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1157",
+      "term": "genetic engineering",
+      "sense": "AQA GCSE Trilogy",
+      "definition": "Changing the genome of an organism by transferring a gene from one organism into another of a different species.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "This wording describes transfer between species; the AQA specification describes transfer from another organism.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1158",
+      "term": "stent",
+      "sense": "coronary arteries",
+      "definition": "A small mesh tube used to hold open a narrowed coronary artery, usually after a heart attack.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Coronary stents can also be used to treat severe angina without a heart attack.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1159",
+      "term": "resolving power",
+      "sense": "microscopy",
+      "definition": "How well a microscope can show two nearby objects as separate objects.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1160",
+      "term": "species",
+      "sense": "AQA GCSE Biology",
+      "definition": "A group of living things that can breed together to produce fertile offspring.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "The interbreeding criterion is not suitable for every organism, particularly asexually reproducing organisms.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1163",
+      "term": "cell differentiation",
+      "sense": "AQA GCSE Biology",
+      "definition": "How a body cell changes to become specialised for a particular function.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Stem cells can also differentiate into specialised cells.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1161",
+      "term": "decomposer",
+      "sense": "AQA GCSE Biology",
+      "definition": "A microorganism such as a fungus or bacterium that breaks down dead material, causing decay.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Decomposers can also break down waste; some fungi grow as large multicellular networks.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1162",
+      "term": "glycogen",
+      "sense": "AQA GCSE Biology",
+      "definition": "A carbohydrate made by the body from glucose units, stored in the liver and muscles as a medium-term energy store.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Glycogen is a storage carbohydrate made from glucose.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1164",
+      "term": "negative feedback",
+      "sense": "AQA GCSE Biology",
+      "definition": "Describes a system that tends to return any changes back towards a set-point, keeping levels in a narrow range.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "AQA GCSE Trilogy: negative feedback in blood-glucose control is Higher Tier. Negative feedback can also operate in other control contexts.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
     },

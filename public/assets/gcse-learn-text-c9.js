@@ -63,7 +63,7 @@ export const gcseLearnTextC9 = {
   idea: "Burning fuels can release harmful gases and particles. Each pollutant has a cause and a harmful effect.",
   parts: [
    ["What fuels contain", "Most fuels contain carbon, hydrogen or both. Some, such as coal, also contain sulfur. When a fuel burns with plenty of oxygen, the products are carbon dioxide and water vapour."],
-   ["Carbon monoxide and soot", "If there is not enough oxygen, the burning is incomplete. This makes carbon monoxide, and tiny solid carbon particles called soot. Unburned hydrocarbons may also be released. Carbon monoxide is a toxic gas. It is colourless and odourless, so it is hard to detect."],
+   ["Carbon monoxide and soot", "If there is not enough oxygen, the burning is incomplete. This makes carbon monoxide, and tiny solid carbon particles called soot. Unburned hydrocarbons may also be released. Carbon monoxide is a toxic gas. It is colourless and odourless, so it is hard to detect. The photo below shows how the amount of air changes a flame."],
    ["Sulfur dioxide and oxides of nitrogen", "Sulfur in a fuel burns to make sulfur dioxide. At the high temperatures inside engines, nitrogen and oxygen from the air react to make oxides of nitrogen. Both gases cause respiratory problems, such as asthma. Both also cause acid rain."],
    ["Particulates", "Solid particles in the air are called particulates. They cause health problems for humans, and they cause global dimming, which means less sunlight reaches the Earth's surface. The photo below shows haze that contains particulates."]
   ],
