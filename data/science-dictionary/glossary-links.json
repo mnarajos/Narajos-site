@@ -1259,7 +1259,8 @@
     "entry": "SCI-0241"
   },
   "ks3-diffusion": {
-    "entry": "SCI-0253"
+    "entry": "SCI-0253",
+    "differs": "KS3 uses “more crowded” and “less crowded” to introduce the concentration difference in accessible language."
   },
   "ks3-displacement": {
     "entry": "SCI-0261"
@@ -3218,5 +3219,9 @@
   "aaq-synapse": {
     "entry": null,
     "reason": "The available entry says signals pass to another neurone; the glossary also covers junctions with other target cells."
+  },
+  "chlorophyll": {
+    "entry": null,
+    "reason": "The available entry places chlorophyll in chloroplasts, but chlorophyll also occurs in photosynthetic prokaryotes."
   }
 }
