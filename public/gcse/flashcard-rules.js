@@ -15,6 +15,7 @@
 window.KeystoneGcseFlashRules={
  ALTS:{
   ok:[
+   ["Mitochondria", ["mitochondrion"]],
   ],
   avoid:[
   ],
@@ -29,6 +30,8 @@ window.KeystoneGcseFlashRules={
    ["Motor neurone", ["sensory neurone", "sensory neuron", "relay neurone", "relay neuron"]],
    ["Pancreas", ["thyroid", "pituitary"]],
    ["Insulin", ["glucagon", "adrenaline"]],
+   ["Light", ["oxygen", "carbon dioxide", "chlorophyll"]],
+   ["Mitochondria", ["nucleus", "chloroplast", "chloroplasts", "ribosome", "ribosomes"]],
   ]
  },
  STRICT:[
