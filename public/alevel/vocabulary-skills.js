@@ -28,7 +28,7 @@
       variants: ["resolution", "measuring instrument resolution"],
       topics: allTopics, prerequisites: ["uncert"], status: "core", support: "selective",
       match: { cue: "measur|reading|scale|instrument|ruler|stopwatch|timer|balance|thermometer|colourimeter|colorimeter|cylinder|division" },
-      meaning: "The smallest change in a measured quantity that produces a detectable change in the instrument reading.",
+      meaning: "The smallest change in a measured quantity that an instrument can distinguish.",
       example: "A digital balance that displays mass in steps of 0.01 g has a display resolution of 0.01 g.",
       sources: [measurement], catchup: measurementLesson,
     },
@@ -124,7 +124,7 @@
     {
       id: "control-variable", term: "Control variable", variants: ["control variables", "controlled variable", "controlled variables"],
       topics: allTopics, status: "prerequisite", support: "increased",
-      meaning: "A factor kept the same across the tests so it cannot explain differences between them.",
+      meaning: "A factor other than the independent variable that could affect the outcome and is kept constant or monitored.",
       sources: [measurement, practicals], catchup: variablesLesson,
     },
     {
@@ -183,7 +183,7 @@
       id: "calibration", term: "Calibration", variants: ["calibrate", "calibrated", "calibrating"],
       topics: allTopics, status: "core", support: "increased",
       match: { cue: "instrument|scale|measur|reference|standard|reading|calibrat" },
-      meaning: "Checking how an instrument's readings relate to known reference values.",
+      meaning: "Checking and establishing how an instrument's readings correspond to known reference values.",
       example: "A weight of known mass can be used to check a balance reading.",
       sources: [measurement], catchup: measurementLesson,
     },
@@ -406,7 +406,7 @@
     {
       id: "standard-deviation", term: "Standard deviation", variants: ["standard deviations"],
       topics: [4, 7], prerequisites: ["sampling"], status: "core", support: "selective",
-      meaning: "A measure of how spread out observations are around their mean.",
+      meaning: "A measure of how spread out a set of numbers is around its mean.",
       here: "A larger standard deviation means a wider spread. It has the same units as the observations.",
       sources: [maths, statistics + "2-7-measures-of-the-spread-of-the-data"], catchup: "#catchup-a4-sampling",
     },
@@ -449,7 +449,7 @@
       variants: ["statistically significant", "statistically significant difference", "significant difference", "significant", "significantly", "significance"],
       topics: [4, 7], prerequisites: ["stats"], status: "core", support: "selective",
       match: { cue: "statistic|p[- ]?value|p\\s*[<=>]|0[.]05|null|error bars|SD bars|hypothesis test|correlation|critical value" },
-      meaning: "A result meets the cutoff chosen for rejecting the null hypothesis in a statistical test.",
+      meaning: "A result judged unlikely under a specified null hypothesis, according to a chosen threshold.",
       here: "This decision is about evidence against the starting claim. The size and biological importance of the effect are separate questions.",
       sources: [maths, nist, asa], catchup: statsEvidenceLesson,
     },
@@ -528,14 +528,14 @@
     {
       id: "qualitative", term: "Qualitative", variants: ["qualitative data", "qualitative observation", "qualitative observations"],
       topics: allTopics, status: "core", support: "increased",
-      meaning: "Described using properties or categories, such as the colour of a solution.",
+      meaning: "Describing qualities, such as colour, rather than giving numerical measurements.",
       sources: [measurement, practicals],
     },
     {
       id: "estimate", term: "Estimate",
       variants: ["estimates", "estimated", "estimating", "estimation"],
       topics: allTopics, status: "prerequisite", support: "increased",
-      meaning: "Work out an approximate value using the information available.",
+      meaning: "Give an approximate value based on evidence or a reasonable assumption.",
       sources: [maths, dictionary + "estimate"],
     },
     {
@@ -599,7 +599,8 @@
     {
       id: "quantitative", term: "Quantitative", variants: ["quantitative data", "quantitative measurement", "quantitative measurements"],
       topics: allTopics, status: "core", support: "increased",
-      meaning: "Described using numbers, such as a measured volume or a count of cells.",
+      meaning: "Using numbers or measurements to describe observations.",
+      example: "A measured volume or a count of cells.",
       sources: [measurement, practicals],
     },
     {
@@ -612,7 +613,7 @@
     {
       id: "describe", term: "Describe",
       topics: allTopics, status: "prerequisite", support: "lookup",
-      meaning: "Give the relevant features or pattern.",
+      meaning: "State the important features or what happens, without necessarily giving a reason.",
       here: "When describing results, report what the data show. Include values and units where they help communicate the pattern.",
       sources: [commands],
     },
