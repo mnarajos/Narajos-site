@@ -40,7 +40,7 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ],
  b4:[
  ["What is the word equation for photosynthesis?","Carbon dioxide + water → glucose + oxygen"],
- ["What provides energy for photosynthesis?","Light"],
+ ["What provides energy for photosynthesis?","Light",["sunlight"]],
  ["What is chlorophyll's role in photosynthesis?","Absorbs light energy"],
  ["Name three limiting factors for photosynthesis.","Light intensity, carbon dioxide concentration, and temperature"],
  ["What is the word equation for aerobic respiration?","Glucose + oxygen → carbon dioxide + water"],
