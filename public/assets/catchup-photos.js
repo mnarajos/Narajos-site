@@ -251,6 +251,8 @@ const photos = {
     {url: "https://commons.wikimedia.org/wiki/File:Potassium_permanganate_solutions_2.JPG", label: "Potassium permanganate solutions 2", change: "cropped, resized and converted to WebP"}],
   "open-pit-copper-mine": ["Chuquicamata copper mine chile.jpg", "Owen Cliffe", "by-sa/3.0", 960, 720,
     "A view from an aeroplane of a very large open pit in bare, orange-brown ground. The sides are cut into steps, and roads and piles of rock surround the pit."],
+  "germinating-conker": ["Aesculus hippocastanum, germinating", "Giselle Blythe", "cc0", 960, 826,
+    "A shiny brown conker lies on dark soil. Its shell has split, and a thick, pale root curves out of it towards the ground.", {url: "https://www.inaturalist.org/observations/50913238", label: "iNaturalist observation 50913238", change: "cropped, resized and converted to WebP"}],
   "earth-half-in-daylight": ["PIA00232", "NASA/JPL", "pd", 780, 780,
     "Earth from space against black. The right half is bright, with blue sea and white swirls of cloud. The left half is too dark to see.", {url: "https://images.nasa.gov/details/PIA00232", label: "NASA", change: "cropped, background darkened and converted to WebP"}],
   "air-sacs-in-a-lung-sem": ["SEM alveoli in the lung", "David Gregory and Debbie Marshall", "by/4.0", 960, 710,
