@@ -1020,8 +1020,8 @@ window.KeystoneHumanLessons = {
 (function () {
   const lesson = window.KeystoneHumanLessons["f170/3.2.1"];
   const myelin = lesson.explanationDiagram;
-  const reflex = {src:"/human-biology/reflex-pathway.svg",width:220,height:320,compact:true,
-    alt:"A simplified pathway runs from a receptor along a sensory neurone to synapses and a relay neurone in the spinal cord, then along a motor neurone to a muscle effector.",
+  const reflex = {src:"/human-biology/reflex-pathway.svg",width:300,height:330,compact:true,
+    alt:"A withdrawal reflex arc. A flame is the stimulus below a fingertip, where a receptor sits at the end of a sensory neurone. The sensory neurone runs to the spinal cord and meets a relay neurone at a synapse; the relay neurone meets a motor neurone at a second synapse; the motor neurone runs out to a muscle, the effector. Each neurone and its name share a colour.",
     caption:"Follow sensory input to the spinal cord and motor output to the muscle. At each indicated synapse, a neurotransmitter carries the signal across the gap."};
   lesson.myelinDiagram = myelin;
   lesson.explanationDiagram = null;

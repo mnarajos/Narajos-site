@@ -1,21 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 370" role="img" aria-labelledby="title description">
-<title id="title">Rough ER and protein destinations</title>
-<desc id="description">A ribosome makes a protein into rough endoplasmic reticulum. A vesicle carries it to the Golgi for modification and sorting. Some proteins are routed to lysosomes; secreted proteins travel in vesicles that fuse with the cell surface.</desc>
-<rect width="280" height="370" rx="12" fill="#f5faf9"/>
-<g font-family="system-ui,sans-serif" font-size="16.5" fill="#263e4a" text-anchor="middle">
-<text x="140" y="22" font-weight="700">A secreted protein's route</text>
-<path d="M42 42q20-12 40 0t40 0v30q-20-12-40 0t-40 0Z" fill="#d8ece7" stroke="#23656c" stroke-width="2"/>
-<g fill="#69447f"><circle cx="52" cy="39" r="4"/><circle cx="70" cy="34" r="4"/><circle cx="90" cy="39" r="4"/><circle cx="110" cy="34" r="4"/></g>
-<text x="195" y="52">Rough ER</text><text x="195" y="70">ribosomes</text>
-<circle cx="140" cy="100" r="6" fill="#e6f3fa" stroke="#23558c"/><path d="M140 87v27m-6-7 6 7 6-7" fill="none" stroke="#23558c" stroke-width="2.5"/>
-<text x="140" y="103" dx="60">Vesicle</text>
-<path d="M56 130q84-20 168 0M56 141q84-20 168 0M56 152q84-20 168 0" fill="none" stroke="#98451e" stroke-width="4"/>
-<text x="140" y="178">Golgi: modify and sort</text>
-<path d="M120 187L69 224m5-10-5 10 11-2M160 187l51 37m-11-2 11 2-5-10" fill="none" stroke="#23558c" stroke-width="2.5"/>
-<circle cx="62" cy="241" r="20" fill="#eee8f4" stroke="#69447f" stroke-width="2"/>
-<text x="62" y="276">Lysosome</text>
-<circle cx="218" cy="241" r="15" fill="#e6f3fa" stroke="#23558c" stroke-width="2"/>
-<text x="178" y="244" text-anchor="end">Secretory</text><text x="178" y="262" text-anchor="end">vesicle</text>
-<path d="M218 258v55m-6-7 6 7 6-7M35 300h210" fill="none" stroke="#23656c" stroke-width="2"/>
-<circle cx="218" cy="320" r="3" fill="#98451e"/><circle cx="230" cy="326" r="3" fill="#98451e"/><text x="140" y="345">Cell surface → outside</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="346" viewBox="0 0 280 346" role="img" aria-labelledby="title desc">
+<title id="title">Rough ER and protein destinations</title><desc id="desc">A protein made by ribosomes on the rough ER is carried in a vesicle to the Golgi apparatus, which modifies and sorts proteins. Arrows then lead to two destinations: a lysosome, or a secretory vesicle that moves to the cell surface membrane and releases the protein outside the cell. Labels on the right name the ribosome, rough ER, vesicle, Golgi apparatus, lysosome, secretory vesicle and cell surface membrane.</desc>
+<rect width="280" height="346" rx="12" fill="#f5faf9"/>
+<g font-family="system-ui,sans-serif" fill="#111">
+<text x="140" y="25" text-anchor="middle" font-size="16.5" font-weight="700" fill="#243c48">A protein's route</text>
+<path d="M26 50q16-10 32 0t32 0t32 0v28q-16-10-32 0t-32 0t-32 0Z" fill="#d8ece7" stroke="#23656c" stroke-width="2"/>
+<g fill="#69447f"><circle cx="36" cy="46" r="3.4"/><circle cx="54" cy="42" r="3.4"/><circle cx="74" cy="46" r="3.4"/><circle cx="92" cy="42" r="3.4"/><circle cx="112" cy="46" r="3.4"/></g>
+<path d="M74 82L74.0 92.0" fill="none" stroke="#3a3a3a" stroke-width="1.6"/><path d="M71.1 92.0L74 98L76.9 92.0Z" fill="#3a3a3a"/><circle cx="74" cy="108" r="8" fill="#e6f3fa" stroke="#23558c" stroke-width="2"/><path d="M74 118L74.0 128.0" fill="none" stroke="#3a3a3a" stroke-width="1.6"/><path d="M71.1 128.0L74 134L76.9 128.0Z" fill="#3a3a3a"/>
+<path d="M26 148q48-16 96 0M26 158q48-16 96 0M26 168q48-16 96 0" fill="none" stroke="#98451e" stroke-width="3.6"/>
+<!-- Two destinations after the Golgi: a lysosome, or a secretory vesicle that releases the protein outside the cell. -->
+<path d="M98 174L108.8 190.9" fill="none" stroke="#3a3a3a" stroke-width="1.6"/><path d="M106.3 192.5L112 196L111.2 189.4Z" fill="#3a3a3a"/><circle cx="118" cy="214" r="16" fill="#eee8f4" stroke="#69447f" stroke-width="2"/>
+<path d="M54 176L50.4 234.0" fill="none" stroke="#3a3a3a" stroke-width="1.6"/><path d="M47.5 233.8L50 240L53.3 234.2Z" fill="#3a3a3a"/><circle cx="50" cy="252" r="10" fill="#e6f3fa" stroke="#23558c" stroke-width="2"/><circle cx="50" cy="252" r="2.6" fill="#98451e"/><path d="M50 264L50.0 298.0" fill="none" stroke="#3a3a3a" stroke-width="1.6"/><path d="M47.1 298.0L50 304L52.9 298.0Z" fill="#3a3a3a"/>
+<path d="M20 310H150" stroke="#23656c" stroke-width="3"/><circle cx="46" cy="322" r="2.8" fill="#98451e"/><circle cx="56" cy="328" r="2.8" fill="#98451e"/>
+<g fill="none" stroke="#111" stroke-width="1"><path d="M162 40 L115 45"/><path d="M162 66 L124 66"/><path d="M162 108 L82 108"/><path d="M162 158 L123 158"/><path d="M162 214 L134 214"/><path d="M162 248 L60 251"/><path d="M162 300 L142 309"/></g>
+<text x="166" y="45.1" text-anchor="start" font-size="14.5">Ribosome</text><text x="166" y="71.1" text-anchor="start" font-size="14.5">Rough ER</text><text x="166" y="113.1" text-anchor="start" font-size="14.5">Vesicle</text><text x="166" y="154.6" text-anchor="start" font-size="14.5">Golgi<tspan x="166" dy="17">apparatus</tspan></text><text x="166" y="219.1" text-anchor="start" font-size="14.5">Lysosome</text><text x="166" y="244.6" text-anchor="start" font-size="14.5">Secretory<tspan x="166" dy="17">vesicle</tspan></text><text x="166" y="296.6" text-anchor="start" font-size="14.5">Cell surface<tspan x="166" dy="17">membrane</tspan></text>
+<text x="66" y="332" text-anchor="start" font-size="14.5">Protein</text>
+</g>
+</svg>

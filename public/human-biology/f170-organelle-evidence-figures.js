@@ -18,7 +18,7 @@
   const er = figure("cell-er-comparison", 320,
     "Rough ER has ribosomes attached on its cytoplasmic surface and receives proteins. Smooth ER lacks attached ribosomes and makes many lipids.",
     "Compare the outer surfaces of the two ER regions. The rough ER dots represent attached ribosomes; smooth ER makes many lipids.");
-  const routing = figure("cell-protein-routing", 370,
+  const routing = figure("cell-protein-routing", 346,
     "A protein made on rough ER moves to the Golgi in a vesicle. The Golgi sorts proteins toward a lysosome or a secretory vesicle and the cell exterior.",
     "Follow the route from rough ER through the Golgi, then compare destinations. Intermediate compartments are omitted from this schematic.");
   const misrouting = figure("f170-enzyme-misrouting", 320,

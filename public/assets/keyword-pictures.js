@@ -723,7 +723,7 @@ export const keywordPictures = [
     "SCI-0525@gcse SCI-0525@ks3 gcse-mass"],
   ["burette-meniscus-at-20", "/assets/catchup-photos/burette-meniscus-at-20.webp", 874, 1080, "Close-up of a burette holding a yellow liquid. The scale is numbered 19, 20 and 21 from top to bottom, with ten divisions between each number. The top of the liquid is curved, and the bottom of the curve touches the line for 20.", ["Meniscus", "https://commons.wikimedia.org/wiki/File:Meniscus.jpg", "PRHaney", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/", "cropped, resized, WebP"], 
     "meniscus"],
-  ["f170-medulla-control", "/human-biology/f170-medulla-control.svg", 280, 350, "A side-view schematic highlights the medulla in the lower brainstem above the spinal cord. Arrows connect it to heart-rate regulation and the muscles of breathing. The arrows indicate functions, not anatomical nerve routes; other brainstem regions also contribute.", 0, 
+  ["f170-medulla-control", "/human-biology/f170-medulla-control.svg", 280, 326, "A side-view schematic highlights the medulla in the lower brainstem above the spinal cord. Arrows connect it to heart-rate regulation and the muscles of breathing. The arrows indicate functions, not anatomical nerve routes; other brainstem regions also contribute.", 0, 
     "medulla-oblongata"],
   ["independent-segregation", "/assets/keyword-pictures/independent-segregation.webp", 860, 618, "Two homologous chromosome pairs can align in two orientations during meiosis I. With alleles A and a on one pair and B and b on another, the two orientations can produce AB and ab gametes or Ab and aB gametes. This simple model omits crossing over.", 0, 
     "independent-segregation"],

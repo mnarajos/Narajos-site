@@ -33,7 +33,7 @@
   const er = figure("cell-er-comparison", 320,
     "Rough ER has ribosomes attached to its cytoplasmic surface and receives proteins. Smooth ER lacks attached ribosomes and makes many lipids. Human cytoplasmic ribosomes are 80S; typical bacterial ribosomes are 70S.",
     "Compare the surfaces of rough and smooth ER. The S values describe sedimentation behaviour, not a simple measurement of size.");
-  const routing = figure("cell-protein-routing", 370,
+  const routing = figure("cell-protein-routing", 346,
     "A protein made on rough ER is carried in a vesicle to the Golgi. The Golgi modifies and sorts proteins; one route goes toward a lysosome and another uses a secretory vesicle to release protein outside the cell.",
     "Follow the rough ER to the Golgi, then compare the lysosomal and secretory routes. The drawing omits intermediate compartments and is not to scale.");
   const synthesis = figure("cell-nucleus-rer", 310,
