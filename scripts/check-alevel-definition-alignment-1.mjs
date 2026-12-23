@@ -142,6 +142,13 @@ const pairs = [
     "index-of-diversity",
     "SCI-1039"
   ]
+,
+  ["amino-acid", "SCI-0995"],
+  ["haemoglobin", "SCI-1028"],
+  ["partial-pressure", "SCI-1031"],
+  ["oxygen-dissociation-curve", "SCI-1030"],
+  ["cardiac-output", "SCI-0123"],
+  ["stroke-volume", "SCI-0880"]
 ];
 for (const [id, entry] of pairs) {
   const keyword = c.window.ALevelVocabularyData.filter(x => x.id === id);

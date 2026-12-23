@@ -91,7 +91,7 @@
   ]);
 
   group(1, "proteins", ["monopoly"], [biology + "3-4-proteins"], [
-    word("amino-acid", "Amino acid", "A small molecule that can be joined to others to build proteins.", { variants: ["amino acids"], topics: [1, 3, 4, 8] }),
+    word("amino-acid", "Amino acid", "A small molecule with an amino group and carboxyl group; amino acids build proteins.", { variants: ["amino acids"], topics: [1, 3, 4, 8] }),
     word("peptide-bond", "Peptide bond", "A bond that forms between two amino acids in a condensation reaction.", { here: "Peptide bonds are covalent.", variants: ["peptide bonds", "peptide link", "peptide links"], topics: [1, 3, 4] }),
     word("dipeptide", "Dipeptide", "A molecule made of two amino acids joined by a peptide bond.", { variants: ["dipeptides"], topics: [1, 3] }),
     word("polypeptide", "Polypeptide", "A chain of many amino acids joined by peptide bonds. One or more of these chains make up a protein.", { support: "selective", variants: ["polypeptides", "polypeptide chain", "polypeptide chains"], topics: [1, 3, 4, 8] }),
@@ -342,11 +342,11 @@
   ]);
 
   group(3, "haemo", ["proteins", "lungs"], [biology + "39-4-transport-of-gases-in-human-bodily-fluids"], [
-    word("haemoglobin", "Haemoglobin", "A protein in red blood cells that can bind and carry oxygen.", { variants: ["hemoglobin", "haemoglobins"], topics: [1, 3] }),
+    word("haemoglobin", "Haemoglobin", "A protein in red blood cells that reversibly binds oxygen.", { variants: ["hemoglobin", "haemoglobins"], topics: [1, 3] }),
     word("erythrocyte", "Erythrocyte", "A red blood cell. It carries oxygen using haemoglobin.", { status: "additional", support: "selective", variants: ["erythrocytes"], synonyms: ["red blood cell", "red blood cells"] }),
     word("oxygen-affinity", "Oxygen affinity", "How readily a molecule such as haemoglobin binds oxygen.", { variants: ["affinity for oxygen"], support: "selective", here: "At the same oxygen partial pressure, haemoglobin with higher affinity is more saturated with oxygen." }),
-    word("partial-pressure", "Partial pressure", "The share of the total pressure contributed by one gas in a mixture.", { variants: ["partial pressures"], support: "selective", here: "Oxygen partial pressure indicates how available oxygen is to bind to haemoglobin." }),
-    word("oxygen-dissociation-curve", "Oxygen dissociation curve", "A graph showing how much oxygen is bound to haemoglobin at different oxygen partial pressures.", { variants: ["dissociation curve", "dissociation curves", "oxygen dissociation curves"] }),
+    word("partial-pressure", "Partial pressure", "The pressure a gas would exert if it alone occupied the volume of a gas mixture.", { variants: ["partial pressures"], support: "selective", here: "Oxygen partial pressure indicates how available oxygen is to bind to haemoglobin." }),
+    word("oxygen-dissociation-curve", "Oxygen dissociation curve", "A graph showing how haemoglobin's oxygen saturation changes with oxygen partial pressure.", { variants: ["dissociation curve", "dissociation curves", "oxygen dissociation curves"] }),
     word("positive-cooperativity", "Positive cooperativity", "Binding at one site makes it easier for the same substance to bind at another site.", { variants: ["cooperative binding", "cooperativity"], support: "selective", here: "When one oxygen molecule binds to haemoglobin, further oxygen molecules bind more readily." }),
     word("bohr-effect", "Bohr effect", "Haemoglobin binds oxygen less readily when carbon dioxide rises and pH falls.", { catchup: "#catchup-a3-bohr", here: "This helps oxygen leave the blood where respiration is releasing carbon dioxide." }),
   ]);
@@ -357,8 +357,8 @@
     word("aorta", "Aorta", "The main artery carrying blood from the left ventricle towards the rest of the body.", { topics: [3, 6] }),
     word("systole", "Systole", "The part of the heartbeat in which a chamber contracts.", { variants: ["atrial systole", "ventricular systole"], support: "selective", topics: [3, 6] }),
     word("diastole", "Diastole", "The part of the heartbeat in which a chamber relaxes and can fill with blood.", { support: "selective", topics: [3, 6] }),
-    word("cardiac-output", "Cardiac output", "The volume of blood one ventricle pumps in a given time.", { topics: [3, 6], here: "Multiply heart rate by stroke volume." }),
-    word("stroke-volume", "Stroke volume", "The volume of blood pumped out of one ventricle in one beat.", { topics: [3, 6] }),
+    word("cardiac-output", "Cardiac output", "The volume of blood pumped by one ventricle per minute.", { topics: [3, 6], here: "Multiply heart rate by stroke volume." }),
+    word("stroke-volume", "Stroke volume", "The volume of blood ejected by one ventricle with each heartbeat.", { topics: [3, 6] }),
   ]);
 
   group(3, "vessels", ["circulation", "osmosis"], [biology + "40-4-blood-flow-and-blood-pressure-regulation", "https://www.ncbi.nlm.nih.gov/books/NBK53447/"], [
