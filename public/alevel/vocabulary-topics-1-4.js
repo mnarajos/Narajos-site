@@ -40,10 +40,10 @@
   }
 
   group(1, "monopoly", [], [biology + "3-1-synthesis-of-biological-macromolecules"], [
-    word("monomer", "Monomer", "A small molecule that can join to others to form a polymer.", { variants: ["monomers"], topics: [1, 4] }),
+    word("monomer", "Monomer", "A small unit that can join to other units to form a larger molecule.", { variants: ["monomers"], topics: [1, 4] }),
     word("polymer", "Polymer", "A large molecule made by joining many smaller repeating units.", { variants: ["polymers"], example: "Starch is a polymer of glucose.", topics: [1, 2] }),
     word("condensation-reaction", "Condensation reaction", "A reaction that joins molecules by forming a bond and releases a small molecule. In this course that small molecule is water.", { variants: ["condensation", "condensation reactions"], match: { cue: "reaction|join|bond|molecule|nucleotide|glycerol|glucose|peptide|synthesis|water" } }),
-    word("hydrolysis", "Hydrolysis", "Breaking a chemical bond by reacting it with water.", { support: "selective", variants: ["hydrolyse", "hydrolyses", "hydrolysed", "hydrolysing", "hydrolytic"], topics: [1, 3, 5, 6], example: "Splitting maltose into two glucose molecules uses one water molecule." }),
+    word("hydrolysis", "Hydrolysis", "A reaction in which a molecule of water is used to break a chemical bond.", { support: "selective", variants: ["hydrolyse", "hydrolyses", "hydrolysed", "hydrolysing", "hydrolytic"], topics: [1, 3, 5, 6], example: "Splitting maltose into two glucose molecules uses one water molecule." }),
     word("covalent-bond", "Covalent bond", "A bond formed when atoms share a pair of electrons.", { status: "prerequisite", variants: ["covalent bonds"], sources: [biology + "2-1-atoms-isotopes-ions-and-molecules-the-building-blocks"] }),
   ]);
 

@@ -7,16 +7,8 @@ for (const path of ['public/alevel/vocabulary-topics-1-4.js','public/alevel/voca
 const entries = JSON.parse(read('public/dictionary/data.json')).entries;
 const pairs = [
   [
-    "monomer",
-    "SCI-0561"
-  ],
-  [
     "polymer",
     "SCI-0686"
-  ],
-  [
-    "hydrolysis",
-    "SCI-1002"
   ],
   [
     "monosaccharide",
