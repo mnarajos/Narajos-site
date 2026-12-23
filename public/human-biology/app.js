@@ -247,7 +247,7 @@ function showFlashMenu(unit){
   '<div class="kr-actions">'+more.map(a=>button(a.href,a.label)).join("")+
   (f171?"":button("#cards/all","Mixed revision across F170")+button("#keyterms/f170","F170 key-term rounds"))+
   (f171Cards.length?button("#cards/f171","Mixed revision across F171")+button("#keyterms/f171","F171 key-term rounds"):"")+'</div>'+
-  '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review. Your progress stays in this browser.</p></details></section>';
+  '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review.</p>'+(runner?runner.backup(()=>showFlashMenu(unit)):"")+'</details></section>';
  if(f171)f171TopicTitles.forEach((title,index)=>{
   const decks=f171Decks.filter(([section])=>section.startsWith((index+1)+"."));
   if(decks.length)h+='<h2 class="k-subhead">'+esc(title)+'</h2>'+deckRows(decks.map(([section,name])=>["f171-"+section,name]));
