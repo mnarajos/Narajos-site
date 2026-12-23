@@ -34,7 +34,15 @@ Accepted answers, wrong answers, spelling rules, hints, the Flip list, labels, s
 - Start every pull request from `main`. Do not build one pull request on top of another. If the next item needs the same file as an open pull request, add it to that pull request or take a different item.
 - Cover a whole subject or unit in one pull request, not one topic. Each pull request runs about 20 browser jobs.
 - If a check fails, read its log. Fix it if the change caused it. If not, run it again once. If it fails again, note it on issue #1244 and carry on with the next item.
-- If a card or definition looks wrong and the fix needs the owner, write it down and carry on.
+- If a card or definition looks wrong, use "Clear mistakes in a flashcard" below. If the fix needs the owner, write it down and carry on.
+
+**Clear mistakes in a flashcard** (owner decision, 23 December 2026). Codex corrects these itself and tells the owner afterwards, in the end-of-run message, with the old and new wording. This replaces the earlier rule that a card changes only when the owner flags it. A mistake is clear when one of these is true:
+
+- The question and the answer do not match, for example "What causes a mutation?" answered with what a mutation is.
+- The card is outside the course's specification, for example the iris for Combined Science.
+- The science is wrong, and the exam board's own material shows it. Record the reference.
+
+Change as little as possible. Keep the card in its position: never delete a row, because saved progress refers to a card by its position. Replace a card that is outside the specification with one from the same topic. Corrections of this kind count as allowed wording under condition 4, and the replaced card may keep its ID. If a teacher could reasonably disagree, it is not a clear mistake: write it down for the owner instead.
 
 **Stop only when** the list below is finished, or when everything left on it needs the owner.
 
