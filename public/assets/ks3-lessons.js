@@ -462,7 +462,7 @@ export const curriculum = {
     lesson("acids-and-alkalis", "Acids and Alkalis", "How does toothpaste protect your teeth from acid?",
       { type: "ph", caption: "Universal indicator readings for three solutions", panels: [{ label: "A", value: 3 }, { label: "B", value: 7 }, { label: "C", value: 10 }] },
       "Find the pH 7 solution. Then find the one with the lowest pH.",
-      ["Use [pH|ph] to describe a solution. At room temperature, below 7 is acidic, 7 is neutral, and above 7 is alkaline. [Universal indicator] changes colour across the scale.",
+      ["Use [pH|ph] to describe a solution. At room temperature, below 7 is acidic, 7 is neutral, and above 7 is alkaline. [Universal indicator] changes colour across the scale. The photo below shows a colour chart that is used with it.",
        "Adding an alkali to an acid can raise its pH. The reaction is called [neutralisation]. Toothpaste is a weak alkali, so it can neutralise acid on your teeth. Use the final pH to decide whether the solution is still acidic, neutral, or now alkaline."],
       [
         check("Which sample is alkaline?", "C, pH 10", "Alkaline solutions have a pH above 7.", [
