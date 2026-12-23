@@ -185,6 +185,15 @@ Owner decision, 22 December 2026: Narajos is non-commercial, so images under non
 
 Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-warming`, but the photograph is in `b7-land`. The sentence moved to `b7-land`.
 
+### GCSE Learn pictures added 23 December 2026: contraception, infertility, inherited disorders and selective breeding
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `contraceptive-pill-packs.webp` (960 x 720) | [A selection of contraceptive pill packs, Wellcome Collection](https://wellcomecollection.org/works/m3twwpua) | Kate Whitley | CC BY 4.0 | Cropped, resized, WebP | GCSE Learn `b5-contra`, after part 1 |
+| `ivf-embryo-eight-cells.webp` (960 x 639) | [Human embryo from IVF, Wellcome Collection](https://wellcomecollection.org/works/ergc92jn) | K. Hardy | CC BY 4.0 | Resized, WebP. The source describes an eight-cell embryo of the quality used for IVF. | GCSE Learn `b5-fertility`, after part 2 |
+| `human-male-chromosomes-in-pairs.webp` (960 x 835) | [Normal male 46,XY human karyotype, Wellcome Collection](https://wellcomecollection.org/works/zd7rdetc) | Wessex Reg. Genetics Centre | CC BY 4.0 | Cropped, printed title removed, resized, WebP. No chromosome was altered. | GCSE Learn `b6-disorders`, after part 3 |
+| `own-photos/cut-flowers-different-shapes.webp` (860 x 640) | Photo bank `own-092.webp` | Dr Narajos | Author's own photograph | Cropped to the flowers | GCSE Learn `b6-breeding`, after part 1 |
+
 ### GCSE Learn photographs added 22 December 2026 (night): first images under the non-commercial decision
 
 | File | Source | Creator | Licence | Changes | Used in |
