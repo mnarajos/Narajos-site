@@ -3,7 +3,7 @@ export const gcseLearnTextC3 = {
  "c3-measure": {
   idea: "Every measurement has an uncertainty, and repeating a measurement shows you how precise the results are.",
   parts: [
-   ["Repeat and take a mean", "Repeat a measurement and work out the mean. The mean is the total of the readings divided by the number of readings. Look for any anomalous result, which is a result that does not fit the pattern. Check it, and repeat it if you can. If you cannot find a reason to keep it, leave it out of the mean and say why."],
+   ["Repeat and take a mean", "Repeat a measurement and work out the mean. The mean is the total of the readings divided by the number of readings. Look for any anomalous result, which is a result that does not fit the pattern. Check it, and repeat it if you can. If you cannot find a reason to keep it, leave it out of the mean and say why. The photo below shows how to take one reading."],
    ["Range and uncertainty", "The range is the largest value minus the smallest value. On this course, the uncertainty in the mean is taken as half the range. You write it as mean ± uncertainty. For example, readings of 24.0, 24.4 and 24.2 cm³ have a range of 0.4 cm³, a mean of 24.2 cm³, and an uncertainty of ± 0.2 cm³."],
    ["Accuracy and precision", "A result is accurate if it is close to the true value. Results are precise if they are close to each other. A small range shows that the repeat results are precise. Results can be precise but still not accurate."],
    ["Using the uncertainty", "The uncertainty shows how far the readings spread either side of the mean. A smaller uncertainty means the results are more precise. For example, 18.4 ± 0.1 cm³ is more precise than 18.4 ± 0.3 cm³. It does not show that either mean is accurate."]
@@ -92,7 +92,7 @@ export const gcseLearnTextC3 = {
  "c4-extraction": {
   idea: "How a metal is extracted from its ore depends on its position in the reactivity series.",
   parts: [
-   ["Ores", "A few unreactive metals, such as gold, are found as the metal itself. Most metals are found as compounds in ores. An ore is a rock that contains enough metal to make it worth extracting."],
+   ["Ores", "A few unreactive metals, such as gold, are found as the metal itself. Most metals are found as compounds in ores. An ore is a rock that contains enough metal to make it worth extracting. The photo below shows an ore of iron."],
    ["The reactivity series", "The reactivity series lists metals in order of their reactivity: potassium, sodium, calcium, magnesium, aluminium, then carbon, zinc, iron, hydrogen, copper, silver and gold. A more reactive metal can displace a less reactive metal from its compound."],
    ["Using carbon", "Metals that are less reactive than carbon can be extracted by reduction with carbon. The carbon takes the oxygen from the metal oxide. For example, iron oxide + carbon → iron + carbon dioxide."],
    ["More reactive than carbon", "Metals that are more reactive than carbon, such as aluminium, cannot be extracted with carbon. They are extracted by electrolysis, which needs a lot of energy and is expensive."]
