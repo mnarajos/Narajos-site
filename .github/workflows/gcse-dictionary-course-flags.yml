@@ -1,0 +1,22 @@
+name: GCSE dictionary course coverage
+on:
+  pull_request:
+    paths:
+      - 'public/dictionary/data.json'
+      - 'scripts/check-gcse-dictionary-course-flags-answer-wording.mjs'
+      - '.github/workflows/gcse-dictionary-course-flags.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'public/dictionary/data.json'
+      - 'scripts/check-gcse-dictionary-course-flags-answer-wording.mjs'
+      - '.github/workflows/gcse-dictionary-course-flags.yml'
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-gcse-dictionary-course-flags-answer-wording.mjs
