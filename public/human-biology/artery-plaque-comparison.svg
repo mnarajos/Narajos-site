@@ -1,12 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 290" role="img" aria-labelledby="title description">
-<title id="title">Artery cross-sections with and without a plaque</title>
-<desc id="description">Two schematic artery cross-sections of equal outer diameter. In the second, a plaque in the vessel wall projects into and narrows the central open lumen.</desc>
-<rect width="280" height="290" fill="#f5f9f8"/>
-<g font-family="sans-serif" fill="#183848" text-anchor="middle"><text x="140" y="25" font-size="16" font-weight="bold">Artery cross-sections</text><text x="72" y="52" font-size="14">No plaque shown</text><text x="208" y="52" font-size="14">Plaque narrows</text><text x="208" y="70" font-size="14">the lumen</text></g>
-<g stroke="#8c4540" stroke-width="5" fill="#f4d4cf"><circle cx="72" cy="139" r="55"/><circle cx="208" cy="139" r="55"/></g>
-<circle cx="72" cy="139" r="37" fill="#fff" stroke="#8c4540" stroke-width="2"/>
-<circle cx="208" cy="139" r="37" fill="#fff" stroke="#8c4540" stroke-width="2"/>
-<path d="M175 122 Q188 105 205 103 Q218 115 211 130 Q204 145 182 147 Q173 139 175 122Z" fill="#d9a65a" stroke="#72502d" stroke-width="2"/>
-<path d="M209 113 L238 87" stroke="#443b34" stroke-width="1.5" fill="none"/><text x="258" y="84" font-size="14" text-anchor="end" fill="#183848" font-family="sans-serif">Plaque</text>
-<g font-family="sans-serif" font-size="14" text-anchor="middle" fill="#183848"><text x="72" y="144">Lumen</text><text x="213" y="160">Lumen</text><text x="140" y="228">Compare the space for blood flow.</text><text x="140" y="250">The wall is shown in section;</text><text x="140" y="270">these are simplified models.</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="230" viewBox="0 0 280 230" role="img" aria-labelledby="title desc">
+<title id="title">Artery cross-sections with and without a plaque</title><desc id="desc">Two artery cross-sections of equal outer diameter. In the first, an even wall surrounds a round lumen. In the second, a plaque lies inside the wall, beneath the unbroken inner lining, and pushes the lining inwards, so the lumen is smaller. Thin straight lines name the wall and lumen of the first artery and the plaque in the second.</desc>
+<rect width="280" height="230" rx="12" fill="#f5f9f8"/>
+<g font-family="system-ui,sans-serif" fill="#111">
+<text x="140" y="25" text-anchor="middle" font-size="16.5" font-weight="700" fill="#243c48">Artery cross-sections</text>
+<text x="72" y="52" text-anchor="middle" font-size="14.5">No plaque</text><text x="208" y="52" text-anchor="middle" font-size="14.5">With plaque</text>
+<g stroke="#8c4540" stroke-width="3" fill="#f4d4cf"><circle cx="72" cy="122" r="55"/><circle cx="208" cy="122" r="55"/></g>
+<circle cx="72" cy="122" r="36" fill="#fff" stroke="#8c4540" stroke-width="2"/>
+<!-- The plaque lies inside the wall, under the lining. The lining stays unbroken and is pushed into the lumen. -->
+<path d="M203 85.300A37 37 0 1 1 203 158.700A6 6 0 0 1 198.4 148.800C207.4 138 214 131 214 122S207.4 106 198.4 95.200A6 6 0 0 1 203 85.300Z" fill="#fff" stroke="#8c4540" stroke-width="2"/>
+<path d="M172.4 97.800A43 43 0 0 0 172.4 146.200Q176 152.5 183 151C196 148 207 138 207 122S196 96 183 93Q176 91.5 172.4 97.800Z" fill="#d9a65a" stroke="#72502d" stroke-width="1.6"/>
+<!-- Label lines: the wall line ends in the middle of the pink wall; the plaque line ends inside the plaque. -->
+<g fill="none" stroke="#111" stroke-width="1"><path d="M32 198 L42 156"/><path d="M88 198 L80 142"/><path d="M178 198 L188 130"/></g>
+<text x="30" y="215" text-anchor="middle" font-size="14.5">Wall</text><text x="90" y="215" text-anchor="middle" font-size="14.5">Lumen</text><text x="176" y="215" text-anchor="middle" font-size="14.5">Plaque</text>
+</g>
 </svg>
