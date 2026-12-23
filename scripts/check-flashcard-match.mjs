@@ -126,7 +126,7 @@ for(const [file,name,cards] of [
  const c={window:{},localStorage:{getItem:()=>null,setItem(){}}};c.window.window=c.window;vm.createContext(c);vm.runInContext(read(file),c);const rules=c.window[name];shape(rules);
  for(const f of file.startsWith("gcse")?["gcse/cards-biology.js","gcse/cards-chemistry.js","gcse/cards-physics.js"]:["human-biology/content-f170.js","human-biology/cards-f171.js"])vm.runInContext(read(f),c);
  vm.runInContext(read("assets/flashcard-match.js"),c);vm.runInContext(read("assets/flashcard-runner.js"),c);
- const list=cards(c.window),answers=new Set(list.map(r=>r[1])),{flipOnly}=c.window.KeystoneFlashMatch.create({flip:rules.FLIP});
+ const list=cards(c.window),answers=new Set(list.map(r=>r[1])),live=c.window.KeystoneFlashMatch.create({alts:rules.ALTS,strict:rules.STRICT,twins:rules.TWINS,flip:rules.FLIP,terms:()=>list.flatMap(r=>[r[1],...r[2]])}),{flipOnly}=live;
  clues(file,list);
  for(const answer of rules.FLIP)assert(answers.has(answer),file+": FLIP names an answer no card has: "+answer);
  const fair=rules.TYPED||[],accepted=answer=>list.some(r=>r[1]===answer&&r[2].length)||rules.ALTS.ok.some(k=>k[0]===answer);
@@ -138,6 +138,8 @@ for(const [file,name,cards] of [
  for(const [clue,answer,others] of list){
   if(String(answer).trim().split(/\s+/).length>5||flipOnly(answer)||!c.window.KeystoneFlashRunner.keyboardable(answer,others))continue;
   typedCards++;
+  // As on the page: every accepted wording is right, although another card may have the same words for its own answer.
+  for(const word of [answer,...others,...rules.ALTS.ok.filter(k=>[answer,...others].some(x=>live.norm(x)===live.norm(k[0]))).flatMap(k=>k[1])])assert.equal(live.match(word,[answer,...others]),"exact",file+": the card must accept its own wording: "+clue+" → "+word);
   assert(fair.includes(answer)||!openClue.test(clue)&&(names.has(answer)||!phrase.test(answer)),file+": this card would be typed, but a student could be right in other words. Add its answer to FLIP, reword the clue so one name is right, or accept the other wordings and add it to TYPED: "+clue+" → "+answer);
  }
 }

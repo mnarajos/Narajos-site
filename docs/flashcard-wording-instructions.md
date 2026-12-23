@@ -60,7 +60,7 @@ Still list these if they should be right:
 
 An answer with a character that keyboards lack, such as kg/m³, is typed only if the card also has a plain alternative, such as "kg/m3".
 
-One difference between courses: in A-level, typing a different real term from the course (another card's answer) is a definite reject. In GCSE and Human Biology it is only an ordinary miss for now, so the student can still press "my answer was right too", because their accepted-answer lists are empty. When a course's lists have been filled in, ask Claude in issue #1244 to switch this on for it.
+In every course, typing a different real term from the course (another card's answer) is a definite reject, so "my answer was right too" is not offered. When you add or reword a card, check whether another card's answer would also be right for it, and accept it if so. For example, "myocardium" is a fair answer to "Muscle tissue that forms the wall of the heart". Cards saved from the Science Dictionary are the exception: there, a different term is an ordinary miss.
 
 Never reorder or delete cards in a deck: saved progress refers to a card by its position. Add new cards at the end.
 

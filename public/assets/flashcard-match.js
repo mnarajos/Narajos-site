@@ -104,8 +104,8 @@ function create(options){
  var strict=(o.strict||[]).map(norm),twins=o.twins||[],hints=(o.hintAuto||[]).map(norm),flips=(o.flip||[]).map(norm),board=o.board||"The exam board";
  var NOTE="",REJ=false,BANK=null,MARKED=null;
  /* Words the wording data names as strict or as near twins. Typing one of these for a different answer is always a
-    definite reject. Any other real term is a definite reject too unless the course sets otherTermRejects:false,
-    which a course does until its accepted-answer lists have been filled in. */
+    definite reject. So is any other real term of the course, unless otherTermRejects is false. The Science Dictionary
+    sets that, because its words come from every course and have no lists of accepted answers. */
  var otherRejects=o.otherTermRejects!==false;
  function marked(w){if(!MARKED){MARKED={};strict.forEach(function(x){MARKED[x]=1;});twins.forEach(function(g){g.forEach(function(x){MARKED[norm(x)]=1;});});}return !!MARKED[w];}
  /* Every real term the course knows: a typed word that is one of these, but not this card's answer, is a different term, not a slip. */
