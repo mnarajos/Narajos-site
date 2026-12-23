@@ -8638,10 +8638,12 @@ Second half of the label-size work. Measured at 320 px, the smallest labels were
 - Black labels at 19 units (14px or more at 320px); "Colourless" and "Pink" each have a straight line ending inside the part. No ratios are printed, because the next question asks for the ratio of the 3 cm cube.
 - Checked in the lesson page at 320, 390 and 768px wide. A drawn figure can now sit in a lesson's photo list (`build` entry in `gcse-learn-photos.js`).
 
-## 23 December 2026: three figures for new GCSE Learn lessons
+## 23 December 2026: five figures for new GCSE Learn lessons
 
-All three are in `public/assets/gcse-learn-figures.js` and are placed through `build` entries in `gcse-learn-photos.js`. Labels are black at 19 units, which displays at 17px on a 320px screen. Label lines are thin and straight and end on their part. Checked in the lesson pages at 320 and 390px wide.
+All five are in `public/assets/gcse-learn-figures.js` and are placed through `build` entries in `gcse-learn-photos.js`. Labels are black at 19 units, which displays at 17px on a 320px screen. Label lines are thin and straight and end on their part. Checked in the lesson pages at 320 and 390px wide.
 
 - **`contraceptionSites`** (`b5-contra`, after "Intrauterine devices"). One job: an IUD sits inside the uterus and a diaphragm covers its opening. The anatomy is the "Female reproductive anatomy" drawing from `catchup-visuals.js`, scaled down, with each oviduct drawn as one tube that opens into the uterus. The copper-coloured T is the IUD and the teal curve is the diaphragm. Not to scale; the pill is not drawn because it acts through the blood.
 - **`breedingLargerFlowers`** (`b6-breeding`, after "The steps"). One job: the best offspring become the next parents. Two flowers are ringed in each of the first two rows. The offspring still vary, and only the last row, "After many generations", is all large.
 - **`sexPunnettSquare`** (`b6-disorders`, after "Male or female?"). Gametes along the top and down the side, as in AQA papers. Each box gives the sex chromosomes and the word, so colour is not the only cue.
+- **`alveolusGases`** (`b2-lungs2`, after "Out of the blood"). One job: oxygen diffuses into the blood and carbon dioxide diffuses out of it. One alveolus and one capillary, with a named arrow for each gas. The caption says that the walls are drawn thicker than they are.
+- **`vapourGradient`** (`b2-transpiration2`, after "Humidity and air movement"). One job: moving air carries water vapour away, so the concentration gradient stays steep. Two equal leaves with the same number of dots inside; only the air outside and the width of the arrow differ. The brown arrow is the moving air named in the heading above it.

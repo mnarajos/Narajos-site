@@ -185,7 +185,7 @@ Owner decision, 22 December 2026: Narajos is non-commercial, so images under non
 
 Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-warming`, but the photograph is in `b7-land`. The sentence moved to `b7-land`.
 
-### GCSE Learn pictures added 23 December 2026: contraception, infertility, inherited disorders and selective breeding
+### GCSE Learn pictures added 23 December 2026: contraception, infertility, inherited disorders, selective breeding, airways and transpiration
 
 | File | Source | Creator | Licence | Changes | Used in |
 | --- | --- | --- | --- | --- | --- |
@@ -193,6 +193,9 @@ Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-w
 | `ivf-embryo-eight-cells.webp` (960 x 639) | [Human embryo from IVF, Wellcome Collection](https://wellcomecollection.org/works/ergc92jn) | K. Hardy | CC BY 4.0 | Resized, WebP. The source describes an eight-cell embryo of the quality used for IVF. | GCSE Learn `b5-fertility`, after part 2 |
 | `human-male-chromosomes-in-pairs.webp` (960 x 835) | [Normal male 46,XY human karyotype, Wellcome Collection](https://wellcomecollection.org/works/zd7rdetc) | Wessex Reg. Genetics Centre | CC BY 4.0 | Cropped, printed title removed, resized, WebP. No chromosome was altered. | GCSE Learn `b6-disorders`, after part 3 |
 | `own-photos/cut-flowers-different-shapes.webp` (860 x 640) | Photo bank `own-092.webp` | Dr Narajos | Author's own photograph | Cropped to the flowers | GCSE Learn `b6-breeding`, after part 1 |
+| `airways-3d-print.webp` (800 x 782) | [Internal structure of the lungs, 3D printed plastic, Wellcome Collection](https://wellcomecollection.org/works/mv228h6v) | Dave Farnham | CC BY 4.0 | Cropped, resized, WebP. The source says that it was printed from CT scans of one person. | GCSE Learn `b2-lungs2`, after part 1 |
+| `own-photos/stomata-two-on-leaf-surface.webp` (960 x 508) | Photo bank `own-167.webp` | Dr Narajos | Author's own photograph | Turned and cropped to two stomata | GCSE Learn `b2-transpiration2`, after part 2 |
+| `own-photos/potometer-with-leafy-shoot.webp` (960 x 1000) | Photo bank `own-260.webp` | Dr Narajos | Author's own photograph | Cropped to the apparatus (the uncropped version is used at A-level) | GCSE Learn `b2-transpiration2`, after part 5 |
 
 ### GCSE Learn photographs added 22 December 2026 (night): first images under the non-commercial decision
 

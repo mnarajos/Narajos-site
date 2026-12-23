@@ -278,6 +278,13 @@ const photos = {
     "Close-up of pale skin with one flat, dark brown patch. The patch has an uneven, notched edge and is darker on one side. A ruler with numbers lies below it.", {url: "https://dermnetnz.org/topics/melanoma", label: "Image sourced from DermNet", change: "not altered", file: "melanoma-with-ruler.jpg"}],
   "sunburn-on-legs-sock-line": ["Sunburn after a day hiking", "Te Whatu Ora Health New Zealand, via DermNet", "by-nc-nd/4.0", 640, 480,
     "The lower legs of a person standing, seen from behind. The calves are red, and the ankles and feet are pale, with a sharp line between the two colours.", {url: "https://dermnetnz.org/topics/sunburn", label: "Image sourced from DermNet", change: "not altered", file: "sunburn-on-legs-sock-line.jpg"}],
+  // Added 23 December 2026 for GCSE Learn: airways, stomata and the potometer.
+  "airways-3d-print": ["Internal structure of the lungs, 3D printed plastic", "Dave Farnham", "by/4.0", 800, 782,
+    "A white plastic model on a black background. One wide tube at the top divides into two, and each of these divides many times into thin, twig-like branches on the left and right.", {url: "https://wellcomecollection.org/works/mv228h6v", label: "Wellcome Collection", change: "cropped, resized and converted to WebP"}],
+  "stomata-two-on-leaf-surface": ["", "", "author", 960, 508,
+    "Light microscope view of a leaf surface with dark bands running across it. Two small ovals, each made of two curved cells with a thin slit between them, lie between the bands."],
+  "potometer-with-leafy-shoot": ["", "", "author", 960, 1000,
+    "A leafy shoot held upright on a wooden board. Its cut end fits into a glass tube that bends and leads to a long thin tube beside a metal ruler. A small upright container of water joins the tube through a clip."],
   // Added 23 December 2026 for GCSE Learn: contraception, infertility, inherited disorders and selective breeding.
   "contraceptive-pill-packs": ["A selection of contraceptive pill packs", "Kate Whitley", "by/4.0", 960, 720,
     "Close view of several foil packs of small round pills. A blue pack has a pale pink pill beside each day of the week. Another pack has a row of orange pills.", {url: "https://wellcomecollection.org/works/m3twwpua", label: "Wellcome Collection", change: "cropped, resized and converted to WebP"}],

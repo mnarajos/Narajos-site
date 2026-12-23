@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, breedingLargerFlowers, contraceptionSites, muscleCell, sexPunnettSquare } from "./gcse-learn-figures.js";
+import { agarCubes, alveolusGases, breedingLargerFlowers, contraceptionSites, muscleCell, sexPunnettSquare, vapourGradient } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -53,6 +53,18 @@ export const gcseLearnPhotos = {
     note: "A car's catalytic converter, cut open. The honeycomb gives a large surface area for a thin coating of catalyst. Harmful exhaust gases react there to form less harmful ones, and the catalyst is not used up."},
   "c7-fractional": {after: 0, id: "oil-refinery-columns", title: "An oil refinery",
     note: "Most of the shorter towers with pipes and platforms are fractionating columns. The three tallest, plain towers are chimneys."},
+  "b2-lungs2": [
+    {after: 0, id: "airways-3d-print", title: "A model of the airways in a person's lungs",
+    note: "A 3D print made from hospital scans of one person. The trachea at the top divides into two bronchi, which divide into smaller and smaller tubes. The alveoli are too small to show."},
+    {after: 2, build: alveolusGases}
+  ],
+  "b2-transpiration2": [
+    {after: 1, id: "stomata-two-on-leaf-surface", title: "Two stomata on the surface of a leaf",
+    note: "Seen through a light microscope. Each oval is a pair of guard cells with a narrow pore between them."},
+    {after: 3, build: vapourGradient},
+    {after: 4, id: "potometer-with-leafy-shoot", title: "A potometer",
+    note: "The cut end of a leafy shoot is sealed into a tube of water. As the shoot takes up water, an air bubble moves along the thin tube. The distance it moves along the ruler shows how much water the shoot takes up."}
+  ],
   "b2-heart": [
     {after: 1, id: "lamb-heart-opened-valve", title: "Inside a heart",
     note: "A lamb heart cut open. The thin, pale flap is part of a valve, held by white cords. The cords stop the valve from being pushed the wrong way when the ventricle contracts."},

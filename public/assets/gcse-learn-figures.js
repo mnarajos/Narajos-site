@@ -113,5 +113,46 @@ export function sexPunnettSquare() {
     "Two of the four boxes are XY. The probability of a male child is 2 in 4, which is 50%.");
 }
 
+// Two leaves with the same amount of water vapour inside. Only the air outside differs.
+export function vapourGradient() {
+  const LEAF = "#dcefd9", EDGE = "#4f7f55", VAPOUR = "#23558c", WIND = "#98451e";
+  const dot = ([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#bcd8ee" stroke="${VAPOUR}" stroke-width="1.2"/>`;
+  const inside = [[18, 62], [38, 78], [54, 58], [92, 60], [112, 78], [130, 58], [28, 94], [120, 96]];
+  const leaf = x => `<g transform="translate(${x} 0)"><path d="M4 44H144V112H4Z" fill="${LEAF}"/><path d="M60 112H4V44H144V112H88" fill="none" stroke="${EDGE}" stroke-width="2.4"/>` +
+    `<path d="M60 101Q71 112 60 123Q53 112 60 101ZM88 101Q77 112 88 123Q95 112 88 101Z" fill="#a9d3a5" stroke="${EDGE}" stroke-width="1.8"/>${inside.map(dot).join("")}</g>`;
+  const vapour = (x, width, to) => `<path d="M${x} 88V${to - 12}" stroke="${VAPOUR}" stroke-width="${width}"/><path d="M${x} ${to}L${x - 5 - width} ${to - 14}H${x + 5 + width}Z" fill="${VAPOUR}"/>`;
+  const big = (x, y, value, anchor = "middle") => lab(x, y, value, anchor).replace('font-size="17"', 'font-size="19"');
+  return picture("Why moving air speeds up transpiration",
+    diagram("Two leaves side by side, each with a stoma between two guard cells in its lower surface and the same number of dots of water vapour inside. Left, humid air: many dots of water vapour outside the leaf and a thin arrow of water vapour leaving. Right, moving air: very few dots outside the leaf and a thick arrow of water vapour leaving.", `
+      ${big(78, 26, "Humid air")}${big(242, 26, "Moving air")}
+      ${leaf(4)}${leaf(168)}
+      ${[[16, 146], [38, 160], [50, 138], [104, 140], [122, 158], [140, 142], [28, 178], [112, 180], [56, 184], [136, 184]].map(dot).join("")}
+      ${[[300, 148], [280, 182]].map(dot).join("")}
+      ${vapour(78, 2.2, 152)}${vapour(242, 6, 166)}
+      <path d="M214 204H286" stroke="${WIND}" stroke-width="3"/><path d="M302 204L286 197V211Z" fill="${WIND}"/>
+      ${big(6, 232, "Water vapour", "start")}${lead(40, 215, 29, 183)}
+      ${big(182, 232, "Guard cell")}${lead(186, 215, 226, 124)}
+      `, 320, 240),
+    "Each dot is water vapour. Humid air already contains a lot, so less diffuses out of the leaf. Moving air carries the vapour away, so more diffuses out.");
+}
+
+// Gas exchange at one alveolus, for the direction of each gas. Oxygen is red and carbon dioxide black (visual conventions).
+export function alveolusGases() {
+  const big = (x, y, value, anchor = "middle") => lab(x, y, value, anchor).replace('font-size="17"', 'font-size="19"');
+  const cell = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="11" ry="7" fill="#d98880" stroke="#a94438" stroke-width="1.4"/>`;
+  const move = (x, y1, y2, colour) => { const s = Math.sign(y2 - y1); return `<path d="M${x} ${y1}V${y2 - s * 12}" stroke="${colour}" stroke-width="4"/><path d="M${x} ${y2}L${x - 8} ${y2 - s * 15}H${x + 8}Z" fill="${colour}"/>`; };
+  return picture("Which way each gas diffuses",
+    diagram("Part of an alveolus above a capillary. A red arrow labelled oxygen points down from the air in the alveolus into the blood. A black arrow labelled carbon dioxide points up from the blood into the air in the alveolus.", `
+      <path d="M14 128V74Q14 14 160 14Q306 14 306 74V128Z" fill="#eef6fa" stroke="#6b93a8" stroke-width="3"/>
+      <rect x="-6" y="136" width="332" height="66" fill="#f6d5d0" stroke="#b9574b" stroke-width="3"/>
+      ${cell(36, 170)}${cell(92, 184)}${cell(160, 168)}${cell(226, 184)}${cell(290, 170)}
+      ${big(160, 42, "Air in the alveolus")}
+      ${big(72, 78, "Oxygen")}${move(72, 88, 168, "#b23a2f")}
+      ${big(236, 78, "Carbon dioxide")}${move(258, 166, 88, "#111")}
+      ${big(160, 226, "Blood in the capillary")}
+      `, 320, 238),
+    "Oxygen diffuses into the blood. Carbon dioxide diffuses out of the blood into the alveolus, and you breathe it out. The walls are drawn thicker than they are.");
+}
+
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
 export const gcseLearnFigures = {};
