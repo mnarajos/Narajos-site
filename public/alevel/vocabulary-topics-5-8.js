@@ -282,7 +282,7 @@
   ]);
 
   add(6, "reflex", ["a6-tropisms"], [biology + "35-2-how-neurons-communicate"], [
-    {id: "reflex-arc", term: "Reflex arc", variants: ["reflex arcs"], meaning: "The pathway a signal takes from a receptor to the part of the body that produces a reflex response."},
+    {id: "reflex-arc", term: "Reflex arc", variants: ["reflex arcs"], meaning: "The pathway taken by nerve impulses from a receptor to an effector in a reflex response."},
     {id: "effector", term: "Effector", variants: ["effectors"], support: "selective",
       meaning: "A part of the body that carries out a response.", example: "A muscle can contract, or a gland can release a substance."},
     {id: "sensory-neurone", term: "Sensory neurone", variants: ["sensory neurones", "sensory neuron", "sensory neurons"],
@@ -317,13 +317,13 @@
 
   add(6, "heartrate", ["a3-heart"], [biology + "40-3-mammalian-heart-and-blood-vessels"], [
     {id: "myogenic", term: "Myogenic",
-      meaning: "Starting within the muscle itself.", here: "The heartbeat starts in heart muscle without a signal from a nerve."},
+      meaning: "Starting within the muscle itself.", here: "The heartbeat starts in heart muscle without an impulse from a nerve."},
     {id: "sinoatrial-node", term: "Sinoatrial node", variants: ["SAN", "sino-atrial node"], synonyms: ["pacemaker"],
       meaning: "A group of specialised cells in the right atrium that starts each normal heartbeat."},
     {id: "atrioventricular-node", term: "Atrioventricular node", variants: ["AVN", "atrio-ventricular node"],
-      meaning: "A group of heart cells that briefly delays the signal travelling from the atria to the ventricles.", here: "The delay gives the ventricles time to fill before they contract."},
+      meaning: "A group of heart cells that briefly delays the wave of electrical activity travelling from the atria to the ventricles.", here: "The delay gives the ventricles time to fill before they contract."},
     {id: "purkyne-tissue", term: "Purkyne tissue", variants: ["Purkinje fibres", "Purkyne fibres", "Purkinje tissue"], support: "selective",
-      meaning: "Specialised heart muscle fibres that carry the electrical signal through the ventricles."},
+      meaning: "Specialised heart muscle fibres that conduct the wave of electrical activity through the ventricles."},
     {id: "apex", term: "Apex (heart)", variants: ["apex"], support: "selective",
       meaning: "The pointed lower end of the heart.", here: "Contraction starts near this end of the ventricles and pushes blood upwards.",
       match: {cue: "\\b(?:heart|ventricles?|Purkyne|Purkinje)\\b"}}
@@ -338,9 +338,9 @@
     {id: "baroreceptor", term: "Baroreceptor", variants: ["baroreceptors", "pressure receptors"], meaning: "A receptor in a blood vessel that detects how much its wall is stretched as pressure changes.",
       match: {cue: "\\b(?:blood|heart|cardiac|carotid|baroreceptors?)\\b"}},
     {id: "sympathetic", term: "Sympathetic nervous system", variants: ["sympathetic", "sympathetic nerve", "sympathetic nerves"], support: "selective",
-      meaning: "A branch of the nervous system that automatically adjusts organs during activity or stress.", here: "Its signals to the heart’s pacemaker can speed the heartbeat up."},
+      meaning: "A branch of the nervous system that automatically adjusts organs during activity or stress.", here: "Its nerve impulses to the heart’s pacemaker can speed the heartbeat up."},
     {id: "parasympathetic", term: "Parasympathetic nervous system", variants: ["parasympathetic", "parasympathetic nerve", "parasympathetic nerves"], support: "selective",
-      meaning: "A branch of the nervous system that automatically adjusts organs, especially when the body is at rest.", here: "Its signals to the heart’s pacemaker can slow the heartbeat down."}
+      meaning: "A branch of the nervous system that automatically adjusts organs, especially when the body is at rest.", here: "Its nerve impulses to the heart’s pacemaker can slow the heartbeat down."}
   ]);
 
   add(6, "resting", ["a2-active", "a6-reflex"], [biology + "35-1-neurons-and-glial-cells", biology + "35-2-how-neurons-communicate"], [
@@ -349,7 +349,7 @@
     {id: "myelin", term: "Myelin", variants: ["myelin sheath", "myelin sheaths", "myelination", "myelinated"],
       meaning: "A layer of fatty material that insulates parts of an axon.", here: "It helps nerve impulses travel faster."},
     {id: "resting-potential", term: "Resting potential", variants: ["resting membrane potential"],
-      meaning: "The voltage difference across a cell membrane when it is not sending a signal.", here: "In a resting neurone, the inside is more negative than the outside."},
+      meaning: "The voltage difference across a cell membrane when it is not conducting a nerve impulse.", here: "In a resting neurone, the inside is more negative than the outside."},
     {id: "sodium-potassium-pump", term: "Sodium–potassium pump", variants: ["sodium-potassium pump", "sodium potassium pump", "Na⁺/K⁺ pump"],
       meaning: "A membrane protein that uses ATP to move sodium ions out of a cell and potassium ions in."}
   ]);
@@ -382,7 +382,7 @@
   add(6, "synapse", ["a6-actionpot"], [biology + "35-2-how-neurons-communicate"], [
     {id: "synapse", term: "Synapse", variants: ["synapses", "synaptic junction"], meaning: "The junction where one nerve cell passes a signal to another cell."},
     {id: "cholinergic-synapse", term: "Cholinergic synapse", variants: ["cholinergic synapses"], support: "selective",
-      meaning: "A junction where acetylcholine transmits information from a neurone to another cell when a nerve impulse arrives."},
+      meaning: "A synapse that uses acetylcholine as its neurotransmitter."},
     {id: "synaptic-cleft", term: "Synaptic cleft", variants: ["synaptic gap"],
       meaning: "The narrow space between the cells at a synapse.", here: "A chemical messenger diffuses across it."},
     {id: "presynaptic", term: "Presynaptic", variants: ["pre-synaptic"], support: "selective",
