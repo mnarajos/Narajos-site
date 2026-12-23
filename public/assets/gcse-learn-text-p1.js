@@ -169,7 +169,7 @@ export const gcseLearnTextP1 = {
  "p5-freebody": {
   idea: "A free body diagram shows all the forces on one object as arrows. This is Higher tier content for resolving a force into components.",
   parts: [
-   ["Drawing the diagram", "Draw the object as a box or dot. Draw each force as an arrow starting from the object. Make longer arrows for bigger forces. Label each arrow, such as weight, normal contact force, drive and friction."],
+   ["Drawing the diagram", "Draw the object as a box or dot. Draw each force as an arrow starting from the object. Make longer arrows for bigger forces. Label each arrow, such as weight, normal contact force, drive and friction. Try it for the aircraft in the photo below."],
    ["Finding the resultant", "In a straight line, add and subtract the forces. If the forces are at an angle, you can draw a scale diagram to find the resultant force."],
    ["Higher tier: resolving a force", "This is Higher tier content. A single force can be resolved into two components at right angles to each other. The two components together have the same effect as the original force."],
    ["Higher tier: vector diagrams", "Use a vector diagram, drawn to scale, to find the resultant force when forces act at right angles. Draw the forces head to tail and measure the resultant."]

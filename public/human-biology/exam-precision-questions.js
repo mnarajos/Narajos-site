@@ -79,7 +79,7 @@ var additions=[
  misconception:"‘Maintaining the cardiac cycle’ means the electrical control of the heartbeat, not exercise or diet.",
  hintCue:"Start with the heart's natural pacemaker."},
 {id:"xp-f170-cardiac-maintenance-meaning",unit:"f170",area:2,section:"2.1.2",type:"single",level:"apply",
- stem:"A question asks you to outline two steps in the maintenance of the cardiac cycle. Which answer fits?",
+ stem:"An exam question asks how the cardiac cycle is maintained. Which answer fits?",
  options:["The SAN sends an impulse across the atria; the AVN passes it on to the ventricles through the Purkyne fibres.","Exercise regularly and eat a healthy diet that is low in saturated fat and salt, to keep the arteries clear.","The atrioventricular valves close, then the semilunar valves open, so blood flows out of the ventricles.","Blood enters the right atrium from the vena cava, then flows into the right ventricle."],correct:0,
  model:"SAN starts the impulse; AVN passes it to the ventricles via the bundle of His and Purkyne fibres.",
  explain:"Maintenance is about what keeps the cycle going: the electrical impulses from the SAN and AVN, and nervous control of their rate.",
