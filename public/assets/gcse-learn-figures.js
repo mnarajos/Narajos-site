@@ -1062,8 +1062,169 @@ export function gasCollisions() {
     "A longer line shows a faster molecule. Faster molecules hit the walls more often and with more force, so the pressure is higher.");
 }
 
+export function lockKeyDenatured() {
+  const enz = (x, notch) => `<path d="M${x} 84H${x + 34}${notch}H${x + 110}V170H${x}Z" fill="#cfe0f2" stroke="#000" stroke-width="2"/>`;
+  return picture("An enzyme before and after it is denatured",
+    diagram("Two enzymes. On the left, the active site is a square notch, and a square substrate fits into it. On the right, the enzyme is denatured: the active site is now a shallow curve, and the square substrate does not fit.", `
+      ${large(80, 22, "Normal")}${large(250, 22, "Denatured")}
+      ${enz(25, "V116H93V84")}
+      <rect x="61" y="64" width="30" height="50" fill="#f0c27a" stroke="#000" stroke-width="2"/>
+      ${enz(195, "Q246 104 263 84")}
+      <rect x="231" y="32" width="30" height="50" fill="#f0c27a" stroke="#000" stroke-width="2"/>
+      ${large(80, 150, "enzyme")}${large(250, 150, "enzyme")}
+      ${large(80, 198, "substrate fits")}${large(250, 198, "does not fit")}
+      `, 330, 210),
+    "The substrate fits the active site because the shapes match. When the enzyme is denatured, the active site changes shape, so the substrate does not fit.");
+}
+export function enzymeTemperatureCurve() {
+  return picture("Temperature and the rate of an enzyme reaction",
+    diagram("A graph of rate of reaction against temperature. The line rises steadily to a peak at 40 degrees Celsius, labelled optimum, then falls steeply to zero at 60 degrees Celsius.", `
+      <path d="M54 18V186H312" fill="none" stroke="#000" stroke-width="2"/>
+      ${[0, 20, 40, 60].map(t => `<path d="M${54 + t * 4} 186V192" stroke="#000" stroke-width="2"/>${large(54 + t * 4, 212, t)}`).join("")}
+      <path d="M54 170C120 150 180 100 214 50C232 60 262 150 294 186" fill="none" stroke="#b4540a" stroke-width="3.6"/>
+      <path d="M214 50V186" stroke="#000" stroke-width="1.6" stroke-dasharray="5 5"/>
+      ${large(214, 38, "optimum")}
+      ${large(6, 12, "Rate of reaction", "start")}${large(183, 238, "Temperature (°C)")}
+      `, 320, 246),
+    "The rate increases up to the optimum temperature. Above the optimum, the enzyme is denatured and the rate falls quickly.");
+}
+export function iodineSpottingTile() {
+  const well = (i, dark) => `<circle cx="${44 + i * 48}" cy="78" r="17" fill="${dark ? "#1b2440" : "#d98a1e"}" stroke="#000" stroke-width="2"/>${large(44 + i * 48, 138, i * 30)}`;
+  return picture("Testing for starch every 30 seconds",
+    diagram("A white spotting tile with six drops of iodine solution in a row, at 0, 30, 60, 90, 120 and 150 seconds. The first four drops are blue-black. The drops at 120 and 150 seconds are orange.", `
+      <rect x="12" y="44" width="296" height="68" rx="8" fill="#fff" stroke="#000" stroke-width="2"/>
+      ${[0, 1, 2, 3].map(i => well(i, true)).join("")}${[4, 5].map(i => well(i, false)).join("")}
+      ${large(92, 30, "blue-black")}${large(260, 30, "orange")}
+      ${large(160, 164, "Time (s)")}
+      `, 320, 174),
+    "The iodine first stays orange at 120 seconds. So there is no starch left, and the amylase took 120 seconds to break it all down.");
+}
+export function xylemPhloemArrows() {
+  const up = (x, y1, y2, c) => `<path d="M${x} ${y1}V${y2 + 12}" stroke="${c}" stroke-width="4"/><path d="M${x} ${y2}L${x - 8} ${y2 + 14}H${x + 8}Z" fill="${c}"/>`;
+  const down = (x, y1, y2, c) => `<path d="M${x} ${y1}V${y2 - 12}" stroke="${c}" stroke-width="4"/><path d="M${x} ${y2}L${x - 8} ${y2 - 14}H${x + 8}Z" fill="${c}"/>`;
+  return picture("Two transport tissues",
+    diagram("Two columns. Xylem: one arrow points up, from the roots to the leaves, and it carries water and mineral ions. Phloem: one arrow points up and one points down, from the leaves to the rest of the plant, and they carry dissolved sugars.", `
+      ${large(80, 22, "Xylem")}${large(240, 22, "Phloem")}
+      <path d="M160 6V230" stroke="#8a949e" stroke-width="1.4" stroke-dasharray="4 4"/>
+      ${large(80, 52, "leaves")}${large(80, 178, "roots")}
+      ${up(80, 156, 64, "#2a6fd0")}
+      ${large(240, 52, "growing tip")}${large(240, 116, "leaves")}${large(240, 178, "roots")}
+      ${up(240, 96, 62, "#b4540a")}${down(240, 126, 158, "#b4540a")}
+      ${large(80, 206, "water and")}${large(80, 228, "mineral ions")}${large(240, 216, "dissolved sugars")}
+      `, 320, 238),
+    "Xylem carries water and mineral ions up from the roots. Phloem carries dissolved sugars from the leaves to the rest of the plant, both up and down.");
+}
+export function antibodyTwoResponses() {
+  return picture("Antibodies after a vaccine and after an infection",
+    diagram("A graph of the concentration of antibodies in the blood against time in days. The vaccine is given on day 0. The line then rises slowly to a low peak and falls. After the infection on day 30, the line rises quickly to a much higher peak.", `
+      <path d="M54 18V186H312" fill="none" stroke="#000" stroke-width="2"/>
+      ${[0, 10, 20, 30, 40].map(t => `<path d="M${54 + t * 6} 186V192" stroke="#000" stroke-width="2"/>${large(54 + t * 6, 212, t)}`).join("")}
+      <path d="M54 184C84 184 96 140 124 140C150 140 170 172 234 174C246 120 252 44 270 40C286 40 296 60 310 76" fill="none" stroke="#b4540a" stroke-width="3.6"/>
+      ${large(62, 122, "vaccine", "start")}
+      ${large(226, 104, "infection", "end")}<path d="M232 112V164" stroke="#000" stroke-width="2"/><path d="M232 172L226 160H238Z" fill="#000"/>
+      ${large(6, 12, "Concentration of antibodies", "start")}${large(183, 238, "Time (days)")}
+      `, 320, 246),
+    "After the infection, antibodies are made much more quickly and in a much larger amount. This is because memory cells respond to the pathogen.");
+}
+export function heartRateExercise() {
+  const X = t => 56 + t * 24, Y = r => 196 - (r - 60) * 1.6;
+  const pts = [[0, 70], [2, 70], [3, 120], [4, 145], [5, 150], [6, 150], [7, 120], [8, 95], [9, 78], [10, 70]].map(([t, r]) => `${X(t)} ${Y(r)}`).join("L");
+  return picture("Heart rate before, during and after exercise",
+    diagram("A graph of heart rate against time. The heart rate is 70 beats per minute at rest. The exercise starts at 2 minutes and the heart rate rises to 150 beats per minute. The exercise stops at 6 minutes. The heart rate then falls slowly and reaches 70 beats per minute at 10 minutes.", `
+      ${[60, 90, 120, 150].map(r => `<path d="M56 ${Y(r)}H300" stroke="#d5dbe1" stroke-width="1"/>${large(48, Y(r) + 7, r, "end")}`).join("")}
+      <path d="M56 30V196H304" fill="none" stroke="#000" stroke-width="2"/>
+      ${[0, 2, 4, 6, 8, 10].map(t => `<path d="M${X(t)} 196V202" stroke="#000" stroke-width="2"/>${large(X(t), 222, t)}`).join("")}
+      <rect x="${X(2)}" y="30" width="${X(6) - X(2)}" height="166" fill="#f6e3a1" opacity="0.45"/>
+      <path d="M${pts}" fill="none" stroke="#b4540a" stroke-width="3.6"/>
+      ${large((X(2) + X(6)) / 2, 180, "exercise")}
+      ${large(6, 16, "Heart rate (beats per minute)", "start")}${large(180, 248, "Time (minutes)")}
+      `, 320, 256),
+    "The heart rate rises from 70 to 150 beats per minute during the exercise. It stays above 70 for 4 minutes after the exercise stops.");
+}
+
+export function reflexArcFlow() {
+  const box = (y, t, fill) => `<rect x="60" y="${y}" width="200" height="34" rx="6" fill="${fill}" stroke="#000" stroke-width="2"/>${large(160, y + 24, t)}`;
+  const down = y => `<path d="M160 ${y}V${y + 12}" stroke="#000" stroke-width="3"/><path d="M160 ${y + 20}L153 ${y + 9}H167Z" fill="#000"/>`;
+  return picture("The pathway of a reflex arc",
+    diagram("A flow chart from top to bottom: receptor, sensory neurone, relay neurone, motor neurone, effector. The relay neurone is in the central nervous system.", `
+      ${box(6, "receptor", "#e6e8ea")}${down(42)}
+      ${box(64, "sensory neurone", "#cfe0f2")}${down(100)}
+      ${box(122, "relay neurone", "#f6e3a1")}${down(158)}
+      ${box(180, "motor neurone", "#cfe0f2")}${down(216)}
+      ${box(238, "effector", "#e6e8ea")}
+      `, 320, 280),
+    "The relay neurone is in the central nervous system. The impulse does not pass through the conscious part of the brain, so the response is rapid.");
+}
+export function synapseGap() {
+  return picture("A synapse",
+    diagram("The end of one neurone on the left and the start of the next neurone on the right, with a small gap between them. Dots in the gap show a chemical moving from the first neurone to the second.", `
+      <path d="M6 70H112C132 70 132 130 112 130H6Z" fill="#cfe0f2" stroke="#000" stroke-width="2"/>
+      <path d="M314 70H208C188 70 188 130 208 130H314Z" fill="#cfe0f2" stroke="#000" stroke-width="2"/>
+      ${[[140, 84], [152, 100], [142, 116], [164, 88], [170, 110], [180, 98]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.4" fill="#b4540a" stroke="#000" stroke-width="1"/>`).join("")}
+      ${large(60, 106, "neurone")}${large(260, 106, "neurone")}
+      ${flow(30, 96, 50)}${flow(226, 292, 50)}
+      ${large(64, 34, "impulse")}${large(258, 34, "new impulse")}
+      ${large(160, 160, "chemical")}${large(160, 182, "diffuses across")}
+      `, 320, 192),
+    "The electrical impulse does not cross the gap. A chemical diffuses across and starts a new electrical impulse in the next neurone.");
+}
+export function glucoseAfterMeal() {
+  return picture("Blood glucose after a meal",
+    diagram("A graph of blood glucose concentration against time in hours after a meal. The line for person A rises a little and returns to the starting level by 2 hours. The line for person B rises much higher and is still high at 4 hours.", `
+      <path d="M54 18V186H312" fill="none" stroke="#000" stroke-width="2"/>
+      ${[0, 1, 2, 3, 4].map(t => `<path d="M${54 + t * 60} 186V192" stroke="#000" stroke-width="2"/>${large(54 + t * 60, 212, t)}`).join("")}
+      <path d="M54 150C84 150 90 112 114 112C140 112 150 150 174 150H294" fill="none" stroke="#1f6fb4" stroke-width="3.6"/>
+      <path d="M54 136C90 136 100 44 144 44C190 44 230 70 294 84" fill="none" stroke="#b4540a" stroke-width="3.6" stroke-dasharray="10 5"/>
+      ${large(250, 142, "person A")}${large(62, 38, "person B", "start")}
+      ${large(6, 12, "Blood glucose concentration", "start")}${large(183, 238, "Time after a meal (hours)")}
+      `, 320, 246),
+    "Person A makes insulin, and the cells respond to it, so the blood glucose concentration returns to normal. Person B has diabetes. The line for person B is dashed.");
+}
+export function menstrualHormoneRoles() {
+  const row = (y, h, job, fill) => `<rect x="6" y="${y}" width="136" height="46" fill="${fill}" stroke="#000" stroke-width="2"/><rect x="142" y="${y}" width="192" height="46" fill="#fff" stroke="#000" stroke-width="2"/>${large(74, y + 30, h)}${large(238, y + 30, job)}`;
+  return picture("Hormones in the menstrual cycle",
+    diagram("A table with three rows. FSH: an egg matures. LH: the egg is released. Oestrogen and progesterone: maintain the uterus lining.", `
+      ${row(6, "FSH", "an egg matures", "#cfe0f2")}
+      ${row(52, "LH", "the egg is released", "#f6e3a1")}
+      <rect x="6" y="98" width="136" height="60" fill="#e3d2ee" stroke="#000" stroke-width="2"/><rect x="142" y="98" width="192" height="60" fill="#fff" stroke="#000" stroke-width="2"/>
+      ${large(74, 122, "oestrogen,")}${large(74, 146, "progesterone")}${large(238, 122, "maintain the")}${large(238, 146, "uterus lining")}
+      `, 340, 166),
+    "FSH and LH come from the pituitary gland. Oestrogen and progesterone come from the ovaries.");
+}
+export function punnettHeterozygous() {
+  const cell = (x, y, value, word, fill) => `<rect x="${x}" y="${y}" width="96" height="62" fill="${fill}" stroke="#000" stroke-width="1.6"/>${large(x + 48, y + 27, value)}${large(x + 48, y + 50, word)}`;
+  return picture("A cross between two heterozygous mice",
+    diagram("A Punnett square for the cross Bb with Bb. The alleles B and b from one parent are along the top. The alleles B and b from the other parent are down the side. The four boxes are BB, black; Bb, black; Bb, black; and bb, white.", `
+      ${large(202, 20, "Parent 1: Bb")}${large(154, 46, "B")}${large(250, 46, "b")}
+      ${large(4, 122, "Parent 2:", "start")}${large(4, 144, "Bb", "start")}${large(92, 92, "B")}${large(92, 154, "b")}
+      ${cell(106, 56, "BB", "black", "#d9dde1")}${cell(202, 56, "Bb", "black", "#d9dde1")}
+      ${cell(106, 118, "Bb", "black", "#d9dde1")}${cell(202, 118, "bb", "white", "#fff")}
+      `, 320, 188),
+    "Three of the four boxes have at least one B allele, so the expected ratio is 3 black : 1 white. The probability of white fur is 1 in 4, which is 25%.");
+}
+export function selectionSteps() {
+  const box = (y, a, b) => `<rect x="20" y="${y}" width="280" height="54" rx="6" fill="#e7f1ee" stroke="#000" stroke-width="2"/>${large(160, y + 23, a)}${large(160, y + 45, b)}`;
+  const down = y => `<path d="M160 ${y}V${y + 10}" stroke="#000" stroke-width="3"/><path d="M160 ${y + 18}L153 ${y + 7}H167Z" fill="#000"/>`;
+  return picture("The steps of natural selection",
+    diagram("A flow chart of four steps from top to bottom. One: individuals in a population show variation. Two: those best suited to the environment survive and breed. Three: they pass on their alleles to their offspring. Four: over many generations, the characteristic becomes more common.", `
+      ${box(4, "Individuals in a", "population show variation")}${down(60)}
+      ${box(80, "Those best suited to the", "environment survive and breed")}${down(136)}
+      ${box(156, "They pass on their alleles", "to their offspring")}${down(212)}
+      ${box(232, "Over many generations, the", "characteristic is more common")}
+      `, 320, 292),
+    "Use these four steps, in this order, for any question on natural selection. Name the characteristic and the environment in the question.");
+}
+
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
 export const gcseLearnFigures = {
+  "b5-nervous": [{after: 2, build: reflexArcFlow}, {after: 3, build: synapseGap}],
+  "b5-glucose": {after: 2, build: glucoseAfterMeal},
+  "b5-repro": {after: 2, build: menstrualHormoneRoles},
+  "b6-alleles": {after: 3, build: punnettHeterozygous},
+  "b2-enzymes": [{after: 1, build: lockKeyDenatured}, {after: 2, build: enzymeTemperatureCurve}],
+  "b2-enzymes2": {after: 2, build: iodineSpottingTile},
+  "b3-vaccination": {after: 3, build: antibodyTwoResponses},
+  "b4-exercise": {after: 1, build: heartRateExercise},
   "p1-conserve": {after: 2, build: energyUsefulWasted},
   "p1-power": {after: 3, build: powerTwoMotors},
   "p2-mains": {after: 2, build: threeCoreCable},

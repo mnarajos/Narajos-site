@@ -422,5 +422,117 @@ export const gcseLearnTextB3 = {
    "A limiting factor is in short supply and stops the rate from increasing.",
    "In the practical, change the distance of the lamp and count the bubbles of oxygen, or measure the volume of gas."
   ]
+ },
+ "b3-vaccination": {
+  idea: "A vaccine makes memory cells, so the body responds quickly if the real pathogen enters later.",
+  parts: [
+   ["What a vaccine contains", "Vaccination introduces small quantities of dead or inactive forms of a pathogen into the body. A pathogen is a microorganism that causes disease. The dead or inactive pathogen does not make the person ill."],
+   ["Making antibodies", "The vaccine stimulates white blood cells to produce antibodies. The antibodies are specific. This means they act against only this pathogen."],
+   ["Memory cells", "Some of the white blood cells become memory cells. Memory cells stay in the body for a long time."],
+   ["If the pathogen enters later", "If the same pathogen enters the body again, the memory cells recognise it. The white blood cells respond quickly and produce the correct antibodies. They also produce more of them. So the pathogen is destroyed before the person becomes ill. The graph below shows the two responses."],
+   ["Protecting a population", "If a large proportion of the population is vaccinated, the pathogen cannot spread easily. So people who are not vaccinated are less likely to meet an infected person. They are protected too."]
+  ],
+  watch: "Do not write that a vaccine contains antibodies. It contains a dead or inactive form of the pathogen, and the white blood cells produce the antibodies.",
+  take: [
+   "A vaccine contains a dead or inactive form of a pathogen.",
+   "White blood cells produce antibodies, and some become memory cells.",
+   "Later, the correct antibodies are produced quickly, so the person does not become ill."
+  ]
+ },
+ "b4-exercise": {
+  idea: "During exercise, the body supplies the muscles with more oxygen. If the supply is too low, the muscles respire anaerobically.",
+  parts: [
+   ["More energy is needed", "During exercise, the muscles contract more often and with more force. So they need more energy. The energy is transferred by respiration. So the muscle cells need more oxygen and more glucose."],
+   ["How the body responds", "During exercise, the heart rate, the breathing rate and the breath volume increase. So more oxygenated blood reaches the muscles. The graph below shows the heart rate of one person before, during and after exercise."],
+   ["Anaerobic respiration", "If the muscles do not get enough oxygen, they also respire anaerobically. In muscles: glucose → lactic acid. The glucose is not completely oxidised. So much less energy is transferred than in aerobic respiration."],
+   ["Lactic acid and fatigue", "Lactic acid builds up in the muscles. This creates an oxygen debt. During long periods of vigorous activity, the muscles become fatigued. They stop contracting efficiently."],
+   ["Higher tier: paying the oxygen debt", "Blood flowing through the muscles carries the lactic acid to the liver. In the liver, it is converted back into glucose. Oxygen debt is the extra oxygen needed after exercise to support recovery. This includes the processes that deal with the lactic acid. So the heart rate and breathing rate stay high for a few minutes after the exercise stops."]
+  ],
+  watch: "Write that respiration transfers energy. Do not write that it makes or produces energy. And the heart rate increases to supply more oxygen and glucose, not only to pump blood faster.",
+  take: [
+   "During exercise, the heart rate, breathing rate and breath volume increase.",
+   "Anaerobic respiration in muscles: glucose → lactic acid",
+   "Higher tier: oxygen debt is the extra oxygen needed after exercise to support recovery."
+  ]
+ },
+ "b5-nervous": {
+  idea: "A reflex action is rapid and automatic because the impulse does not pass through the conscious part of the brain.",
+  parts: [
+   ["What the nervous system does", "The nervous system lets humans react to their surroundings and coordinate their behaviour. Receptors detect a stimulus, which is a change in the surroundings. Information passes along neurones as electrical impulses to the central nervous system (CNS). The CNS is the brain and the spinal cord."],
+   ["From stimulus to response", "The CNS coordinates the response. It sends impulses to an effector. An effector is a muscle, which contracts, or a gland, which secretes a hormone. The order is: stimulus → receptor → coordinator → effector → response."],
+   ["Reflex actions", "A reflex action is automatic and rapid. It does not involve the conscious part of the brain. So it protects the body from harm. The pathway is called a reflex arc: receptor → sensory neurone → relay neurone → motor neurone → effector. The flow chart below shows it."],
+   ["Synapses", "A synapse is the gap between two neurones. An electrical impulse cannot cross the gap. Instead, a chemical is released from the first neurone. It diffuses across the gap. Then it starts a new electrical impulse in the next neurone. The diagram below shows a synapse."],
+   ["Measuring reaction time", "In the ruler drop test, one person drops a ruler and another catches it. A shorter distance on the ruler shows a shorter reaction time. Repeat the test several times and calculate a mean. To test a factor such as caffeine, change only that factor and keep everything else the same."]
+  ],
+  watch: "Write that an impulse travels along a neurone. Do not write that a message or a signal travels. And at a synapse, the chemical diffuses across the gap. The impulse does not jump.",
+  take: [
+   "stimulus → receptor → coordinator → effector → response",
+   "A reflex arc: receptor → sensory neurone → relay neurone → motor neurone → effector",
+   "At a synapse, a chemical diffuses across the gap and starts a new electrical impulse."
+  ]
+ },
+ "b5-glucose": {
+  idea: "The pancreas monitors the blood glucose concentration and controls it with hormones.",
+  parts: [
+   ["The pancreas", "The blood glucose concentration is monitored and controlled by the pancreas. After a meal, glucose is absorbed into the blood. So the blood glucose concentration rises."],
+   ["Insulin", "If the blood glucose concentration is too high, the pancreas produces the hormone insulin. Insulin causes glucose to move from the blood into cells. In liver and muscle cells, excess glucose is converted to glycogen for storage. So the blood glucose concentration falls."],
+   ["Type 1 diabetes", "In Type 1 diabetes, the pancreas fails to produce sufficient insulin. So the blood glucose concentration can become very high. Type 1 diabetes is normally treated with insulin injections. The graph below compares a person who has diabetes with a person who does not."],
+   ["Type 2 diabetes", "In Type 2 diabetes, the body cells no longer respond to the insulin that the pancreas produces. Obesity is a risk factor. Type 2 diabetes is commonly treated with a carbohydrate-controlled diet and regular exercise."],
+   ["Higher tier: glucagon", "If the blood glucose concentration is too low, the pancreas produces the hormone glucagon. Glucagon causes glycogen to be converted into glucose and released into the blood. Insulin and glucagon interact in a negative feedback cycle. This keeps the blood glucose concentration close to a constant level."]
+  ],
+  watch: "Three words look alike. Glucose is the sugar in the blood. Glycogen is the storage substance in the liver and muscles. Glucagon is a hormone. Spell each one carefully.",
+  take: [
+   "Insulin causes glucose to move from the blood into cells. Excess glucose is stored as glycogen.",
+   "Type 1 diabetes: not enough insulin. Type 2 diabetes: cells no longer respond to insulin.",
+   "Higher tier: glucagon causes glycogen to be converted into glucose."
+  ]
+ },
+ "b5-repro": {
+  idea: "Four hormones control the menstrual cycle: FSH, LH, oestrogen and progesterone.",
+  parts: [
+   ["Puberty", "During puberty, reproductive hormones cause secondary sex characteristics to develop. Oestrogen is the main female reproductive hormone. It is produced in the ovaries. Testosterone is the main male reproductive hormone. It is produced by the testes, and it stimulates sperm production."],
+   ["Ovulation", "At puberty, eggs begin to mature in the ovaries. One egg is released about every 28 days. The release of an egg is called ovulation."],
+   ["The four hormones", "Several hormones control the menstrual cycle. FSH (follicle stimulating hormone) causes an egg to mature in the ovary. LH (luteinising hormone) stimulates the release of the egg. Oestrogen and progesterone maintain the uterus lining. The table below shows these roles."],
+   ["The end of the cycle", "If the egg is not fertilised, the levels of oestrogen and progesterone fall. The uterus lining is no longer maintained. It breaks down and leaves the body. This is menstruation, and a new cycle begins."],
+   ["Higher tier: how the hormones interact", "FSH is released by the pituitary gland. It stimulates the ovaries to produce oestrogen. Oestrogen inhibits the release of FSH and stimulates the release of LH. LH causes ovulation. After ovulation, progesterone inhibits the release of both FSH and LH."]
+  ],
+  watch: "Do not mix up FSH and LH. FSH causes an egg to mature. LH stimulates the release of the egg.",
+  take: [
+   "FSH causes an egg to mature. LH stimulates the release of the egg.",
+   "Oestrogen and progesterone maintain the uterus lining.",
+   "Higher tier: oestrogen inhibits FSH and stimulates LH. Progesterone inhibits FSH and LH."
+  ]
+ },
+ "b6-alleles": {
+  idea: "A Punnett square shows the probability of each outcome of a genetic cross.",
+  parts: [
+   ["Genes and alleles", "A gene is a small section of DNA on a chromosome. Different forms of a gene are called alleles. For each gene, you inherit two alleles, one from each parent."],
+   ["Dominant and recessive", "A dominant allele is always expressed, even if only one copy is present. A recessive allele is expressed only if two copies are present. A capital letter shows a dominant allele, such as B. A small letter shows a recessive allele, such as b."],
+   ["Words for the alleles", "The genotype is the alleles that are present, such as Bb. The phenotype is the characteristic that is shown, such as black fur. Homozygous means that the two alleles are the same (BB or bb). Heterozygous means that the two alleles are different (Bb)."],
+   ["Using a Punnett square", "In mice, B is the allele for black fur and b is the allele for white fur. Two heterozygous mice are crossed: Bb × Bb. Write the alleles from one parent along the top and from the other parent down the side. Fill in each box. The Punnett square below shows the result."],
+   ["Ratios and probability", "In the cross Bb × Bb, the expected ratio is 3 black : 1 white. The probability of white fur is 1 in 4, or 25%. In the cross Bb × bb, half the boxes are Bb and half are bb. So the ratio is 1 black : 1 white. These are probabilities. The real numbers in a small family may be different, because fertilisation is random."]
+  ],
+  watch: "Give the genotype with two letters, such as Bb. Then give the phenotype in words, such as black fur. A question about the ratio wants both numbers and both phenotypes.",
+  take: [
+   "Alleles are different forms of a gene. You inherit two for each gene.",
+   "A dominant allele is always expressed. A recessive allele needs two copies.",
+   "Bb × Bb gives an expected ratio of 3 : 1. Bb × bb gives 1 : 1."
+  ]
+ },
+ "b6-evolution": {
+  idea: "Natural selection makes a useful characteristic more common over many generations.",
+  parts: [
+   ["What evolution is", "Evolution is a change in the inherited characteristics of a population over time, through a process of natural selection. The theory of evolution states that all species of living things have evolved from simple life forms. These first developed more than three billion years ago."],
+   ["How natural selection works", "Individuals in a population show variation. Those with characteristics best suited to the environment are more likely to survive and breed. They pass on the alleles for these characteristics to their offspring. Over many generations, the characteristic becomes more common. The flow chart below shows these steps."],
+   ["An example: variation in moths", "The photo below shows two forms of the peppered moth. Where tree bark was dark with soot, birds could not see the dark moths so easily. So more dark moths survived and bred. They passed on the allele for the dark colour. Over many generations, dark moths became more common in those places."],
+   ["An example: resistance", "Some insects in a population are resistant to an insecticide, because of a mutation. When the insecticide is used, the resistant insects survive and breed. They pass on the allele for resistance. Over many generations, most of the population is resistant."],
+   ["New species", "Two populations of one species can become very different. If they can no longer interbreed to produce fertile offspring, they have formed two new species."]
+  ],
+  watch: "Do not write that an organism changes or adapts because it needs to. Individuals do not change. The ones with the useful characteristic survive, breed and pass on their alleles.",
+  take: [
+   "Evolution is a change in the inherited characteristics of a population over time, through natural selection.",
+   "Variation → the best suited survive and breed → they pass on their alleles → the characteristic becomes more common.",
+   "Two populations are different species if they cannot interbreed to produce fertile offspring."
+  ]
  }
 };

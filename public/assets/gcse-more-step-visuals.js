@@ -856,25 +856,26 @@ function equilibriumRateGraph() {
     'Read both lines at 4 minutes. They coincide at a non-zero rate; the reactions continue in both directions. Values are illustrative.',275);
 }
 function saltsApparatus() {
-  const oxide='#262626', solution='#9fcdf0', stage=(y,n,t)=>'<text x="172" y="'+y+'" fill="#000" font-size="18" font-weight="650">'+n+' '+t+'</text>';
+  const oxide='#262626', solution='#9fcdf0', stage=(y,n,t)=>'<text x="158" y="'+y+'" fill="#000" font-size="18" font-weight="650">'+n+' '+t+'</text>';
   const grains=pts=>pts.map(([x,y])=>circle(x,y,3,oxide,oxide,1)).join('');
   const down=y=>arrow(84,y,84,y+20,ink,2);
   return fig('Making copper sulfate crystals',
     'Four stages from top to bottom. Stage 1, react: a beaker of blue solution with black copper oxide left at the bottom. Stage 2, filter: black copper oxide stays in the filter paper and blue copper sulfate solution drips into a flask. Stage 3, evaporate: blue solution in a dish above a flame. Stage 4, cool: blue crystals in the dish.',
+    '<g transform="translate(-14 0)">'+
     '<path d="M50 38 H118 V88 H50 Z" fill="'+solution+'"/>'+grains([[57,84],[65,85],[73,84],[81,85],[89,84],[97,85],[105,84],[112,85],[69,79],[85,79],[100,79]])+
     '<path d="M48 14 V90 H120 V14" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+
-    stage(34,1,'React')+labelUnit(172,76,['Excess','copper oxide'])+line(168,82,108,82,'#000',1.2)+down(97)+
+    down(97)+
     '<path d="M52 126 L82 166 V184 H88 V166 L118 126" fill="#fff" stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 129 L85 164 L112 129" fill="#f3efe2" stroke="#8b8570" stroke-width="1.5"/>'+
     grains([[85,157],[80,150],[86,149],[92,150],[76,143],[83,143],[89,143],[95,143]])+
     circle(85,193,2.5,solution,blue,1)+'<path d="M61 228 H109 L118 248 H52 Z" fill="'+solution+'"/><path d="M76 178 V200 L50 250 H120 L94 200 V178" fill="none" stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"/>'+
-    stage(140,2,'Filter')+labelUnit(172,170,['Copper oxide'])+line(168,164,92,150,'#000',1.2)+labelUnit(172,226,['Copper sulfate','solution'])+line(168,238,106,238,'#000',1.2)+down(257)+
+    down(257)+
     '<path d="M46 300 H122 Q112 324 84 324 Q56 324 46 300 Z" fill="'+solution+'"/><path d="M38 292 H46 Q54 326 84 326 Q114 326 122 292 H130" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+
     '<path d="M84 332 Q95 344 89 353 Q84 358 79 353 Q73 344 84 332Z" fill="#f0a63a" stroke="'+rust+'" stroke-width="1.5"/>'+
-    stage(304,3,'Evaporate')+labelUnit(172,330,['Gentle heat'])+line(168,324,92,344,'#000',1.2)+down(364)+
+    down(364)+
     '<path d="M54 414 Q62 428 84 428 Q106 428 114 414 Z" fill="'+solution+'"/>'+
     [[66,415],[80,410],[94,414],[86,419],[72,420],[103,419]].map(([x,y])=>'<path d="M'+(x-7)+' '+y+' L'+(x-2)+' '+(y-7)+' H'+(x+5)+' L'+(x+8)+' '+(y-1)+' L'+(x+2)+' '+(y+5)+' H'+(x-4)+' Z" fill="#2f74c9" stroke="#1b4c8c" stroke-width="1.2"/>').join('')+
-    '<path d="M38 396 H46 Q54 430 84 430 Q114 430 122 396 H130" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+
-    stage(406,4,'Cool')+labelUnit(172,434,['Crystals'])+line(168,428,100,415,'#000',1.2),
+    '<path d="M38 396 H46 Q54 430 84 430 Q114 430 122 396 H130" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+'</g>'+
+    stage(34,1,'React')+labelUnit(158,76,['Excess','copper oxide'])+line(154,82,94,82,'#000',1.2)+stage(140,2,'Filter')+labelUnit(158,170,['Copper oxide'])+line(154,164,78,150,'#000',1.2)+labelUnit(158,226,['Copper sulfate','solution'])+line(154,238,92,238,'#000',1.2)+stage(304,3,'Evaporate')+labelUnit(158,330,['Gentle heat'])+line(154,324,78,344,'#000',1.2)+stage(406,4,'Cool')+labelUnit(158,434,['Crystals'])+line(154,428,86,415,'#000',1.2),
     'Excess copper oxide is left after the reaction. It stays in the filter paper, and the copper sulfate solution passes through. Evaporate some of the water, then leave the solution to cool so that crystals form.',446);
 }
 function rulerDrop() {
@@ -933,13 +934,13 @@ function yeastFermentation() {
 function metalDisplacement() {
   return fig('A more reactive metal displaces a less reactive one',
     'A grey zinc rod stands in blue copper sulfate solution in a beaker. The part of the rod in the solution is covered with a reddish-brown layer of copper.',
-    '<path d="M23 96 H147 V208 Q147 216 139 216 H31 Q23 216 23 208 Z" fill="#bcd9f1"/>'+
+    '<g transform="translate(-14 0)"><path d="M23 96 H147 V208 Q147 216 139 216 H31 Q23 216 23 208 Z" fill="#bcd9f1"/>'+
     '<path d="M20 54 V208 Q20 219 31 219 H139 Q150 219 150 208 V54" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+
     '<rect x="72" y="18" width="24" height="176" rx="2" fill="#c9cfd3" stroke="'+ink+'" stroke-width="2"/>'+
-    '<path d="M70 98 Q66 106 68 116 T67 138 T69 160 T67 182 Q66 199 76 200 H92 Q102 199 101 182 T99 160 T101 138 T100 116 Q102 106 98 98 Z" fill="#b5652f" stroke="#7d3f17" stroke-width="1.5"/>'+
-    labelUnit(178,44,['Zinc'])+line(174,38,88,38,'#000',1.2)+
-    labelUnit(178,134,['Copper'])+line(174,128,90,128,'#000',1.2)+
-    labelUnit(178,178,['Copper sulfate','solution'])+line(174,182,128,182,'#000',1.2),
+    '<path d="M70 98 Q66 106 68 116 T67 138 T69 160 T67 182 Q66 199 76 200 H92 Q102 199 101 182 T99 160 T101 138 T100 116 Q102 106 98 98 Z" fill="#b5652f" stroke="#7d3f17" stroke-width="1.5"/></g>'+
+    labelUnit(158,44,['Zinc'])+line(154,38,74,38,'#000',1.2)+
+    labelUnit(158,134,['Copper'])+line(154,128,76,128,'#000',1.2)+
+    labelUnit(158,178,['Copper sulfate','solution'])+line(154,182,114,182,'#000',1.2),
     'Zinc is more reactive than copper, so zinc displaces copper from copper sulfate solution. The copper coats the zinc. The blue colour fades as zinc sulfate solution forms.',232);
 }
 function respiratoryComparison() {

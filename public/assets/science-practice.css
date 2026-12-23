@@ -554,3 +554,35 @@ div.model-points ul{margin:.2rem 0 .6rem}
 .ks3-big-result{margin:.6rem 0 0;padding:.5rem .65rem;background:#ebf5f4;border-inline-start:3px solid #41857d}
 /* The same points inside a "Compare your answer" reveal ("Try it yourself"). */
 fieldset.ks3-big-points{margin:.6rem 0;padding:0;border:0;min-width:0}
+
+/* Question box on lesson pages: the same layout as the GCSE and A-level apps (owner decision, 23 December 2026).
+   Check is full width; Hint and Reteach sit side by side under it as outlined buttons; the hint opens under the row;
+   Show answer, once earned, takes its own line; a checked answer is marked on the option and in the feedback box. */
+[data-catchup-check] > .ks3-check-button{display:block;width:100%;min-height:50px}
+[data-catchup-check] > .catchup-help{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:.5rem;margin-top:.5rem}
+[data-catchup-check] > .catchup-help > details{grid-column:1/-1;grid-row:1;border-top:0;padding:0;min-width:0}
+[data-catchup-check] > .catchup-help > details > summary,
+[data-catchup-check] > .catchup-help > a,
+[data-catchup-check] > .catchup-help > details > details > summary{box-sizing:border-box;min-height:47px;display:flex;align-items:center;justify-content:center;padding:.4rem .7rem;border:1px solid var(--skin-accent,#175e59);border-radius:var(--skin-radius-control,8px);background:var(--skin-panel,#fff);color:var(--skin-accent,#175e59);font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;list-style:none}
+[data-catchup-check] > .catchup-help summary::-webkit-details-marker{display:none}
+[data-catchup-check] > .catchup-help summary::marker{content:""}
+[data-catchup-check] > .catchup-help > details > summary{width:calc(50% - .25rem)}
+[data-catchup-check] > .catchup-help > details:only-child > summary{width:100%}
+[data-catchup-check] > .catchup-help > a{position:static;grid-column:2;grid-row:1;align-self:start;z-index:1}
+[data-catchup-check] > .catchup-help > a:only-child{grid-column:1/-1}
+[data-catchup-check] > .catchup-help > details > p{margin:.5rem 0 0;padding:.55rem .8rem;border:1px solid #e6d9ad;border-radius:var(--skin-radius-panel,10px);background:#fff6d8;color:#24323e;line-height:1.4}
+[data-catchup-check] > .catchup-help > details > details{border-top:0;padding:0;margin-top:.5rem}
+[data-catchup-check] > .catchup-help > details > details > summary{width:100%}
+[data-catchup-check] > .catchup-help > details > details > p{margin:.5rem 0 0;line-height:1.4}
+[data-catchup-check] > .catchup-help :is(summary,a):focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
+[data-catchup-check] > .ks3-feedback{line-height:1.4}
+[data-catchup-check] > .ks3-feedback[data-checked="wrong"]{border:2px solid #b3261e;background:#fbeceb;color:#24323e}
+[data-catchup-check] > .ks3-feedback[data-checked="right"]{border:2px solid #1e7d36;background:#eaf6ec;color:#24323e}
+[data-catchup-check] .ks3-feedback-title{color:#8c1d18}
+[data-catchup-check] button[data-feedback][data-checked="wrong"]{border-color:#b3261e;background:#fbeceb}
+[data-catchup-check] button[data-feedback][data-checked="right"]{border-color:#1e7d36;background:#eaf6ec}
+[data-catchup-check] button[data-feedback][data-checked]{flex-wrap:wrap}
+[data-catchup-check] button[data-feedback][data-checked]::after{display:block;flex:1 0 100%;margin-top:.1rem;padding-left:1.9rem;font-size:.82em;font-weight:700;text-align:left}
+/* The label is for the eye; the option keeps its own name for screen readers, and the status box below says the result in words. */
+[data-catchup-check] button[data-feedback][data-checked="wrong"]::after{content:"\2717  Your answer";content:"\2717  Your answer" / "";color:#8c1d18}
+[data-catchup-check] button[data-feedback][data-checked="right"]::after{content:"\2713  Your answer";content:"\2713  Your answer" / "";color:#17602b}

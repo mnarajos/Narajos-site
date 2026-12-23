@@ -174,5 +174,69 @@ export const gcseLearnTextB2 = {
    "Amylase breaks down starch into simple sugars. Proteases break down proteins into amino acids. Lipases break down lipids into glycerol and fatty acids.",
    "Bile is alkaline and emulsifies fat. Both effects help lipase to work faster."
   ]
+ },
+ "b2-enzymes": {
+  idea: "An enzyme works only when the substrate fits its active site.",
+  parts: [
+   ["What an enzyme is", "An enzyme is a biological catalyst. A catalyst speeds up a reaction and is not used up. Enzymes are proteins. Each enzyme speeds up one reaction in a living organism."],
+   ["The active site", "Each enzyme has an active site with a specific shape. The substrate is the substance that the enzyme acts on. Only a substrate with a matching shape fits into the active site. This is the lock and key model. The diagram below shows it."],
+   ["Temperature and rate", "As the temperature increases, the rate of an enzyme reaction increases. The enzyme and the substrate move faster, so they collide more often. The rate is highest at the optimum temperature. The graph below shows this."],
+   ["Denatured enzymes", "Above the optimum temperature, the active site changes shape. The enzyme is denatured. The substrate no longer fits the active site, so the rate falls. Do not write that the enzyme is killed. An enzyme is a molecule, so it was never alive."],
+   ["The effect of pH", "Each enzyme also has an optimum pH. If the pH is too high or too low, the active site changes shape and the enzyme is denatured. Different enzymes have different optimum pH values."]
+  ],
+  watch: "Write that the enzyme is denatured, not killed. Then say why the reaction stops: the active site has changed shape, so the substrate no longer fits.",
+  take: [
+   "An enzyme is a biological catalyst with an active site of a specific shape.",
+   "The rate is highest at the optimum temperature and the optimum pH.",
+   "A denatured enzyme has an active site that has changed shape, so the substrate no longer fits."
+  ]
+ },
+ "b2-enzymes2": {
+  idea: "The time that amylase takes to break down starch shows how fast the enzyme works at each pH.",
+  parts: [
+   ["What the practical measures", "Amylase is an enzyme that breaks down starch into sugars. In this required practical, you find how pH affects the rate of this reaction. You measure the time taken for all of the starch to be broken down at each pH."],
+   ["Setting up", "Use a buffer solution to keep each mixture at one pH. Put the amylase solution and the starch solution in a water bath, in separate tubes. Wait until both are at the temperature of the water bath. Then mix them and start the timer. The water bath keeps the temperature constant."],
+   ["Testing for starch", "Every 30 seconds, take a drop of the mixture and add it to a drop of iodine solution on a spotting tile. Iodine solution is orange. It turns blue-black when starch is present. When the iodine stays orange, there is no starch left. The diagram below shows one set of results."],
+   ["Time and rate", "A shorter time means a faster reaction. For example, amylase takes 60 s at pH 6 and 300 s at pH 9. So the reaction is faster at pH 6. The pH with the shortest time is closest to the optimum pH."],
+   ["Improving the method", "Testing every 30 seconds gives a time only to the nearest 30 seconds. To get a more accurate time, test more often, for example every 10 seconds. To find the optimum pH more precisely, test more pH values close to the best one."]
+  ],
+  watch: "The colour change tells you about starch, not about amylase. Write that the iodine stays orange because all of the starch has been broken down.",
+  take: [
+   "Iodine solution turns blue-black with starch and stays orange without it.",
+   "A water bath keeps the temperature constant, and a buffer keeps the pH constant.",
+   "The shortest time shows the fastest reaction, at the pH closest to the optimum."
+  ]
+ },
+ "b2-lungs": {
+  idea: "Oxygen diffuses from the air in the alveoli into the blood.",
+  parts: [
+   ["Gas exchange", "In the lungs, oxygen diffuses from the air into the blood. Carbon dioxide diffuses from the blood into the air. This is gas exchange. The blood carries the oxygen to the cells of the body, which use it for respiration."],
+   ["Alveoli and capillaries", "Gas exchange happens in the alveoli. The alveoli are tiny air sacs at the ends of the airways. Each alveolus is surrounded by capillaries. The diagram below shows one alveolus and a capillary."],
+   ["A very large surface area", "The lungs have millions of alveoli. Together, they give a very large surface area. So more oxygen can diffuse into the blood at the same time."],
+   ["Thin walls and a good blood supply", "The walls of the alveoli are very thin. They are only one cell thick. So the diffusion distance is short. The blood flows all the time and takes the oxygen away. So the concentration of oxygen in the blood stays low, and the concentration gradient stays steep."],
+   ["When the surface area is smaller", "Emphysema is a lung disease. The walls between the alveoli break down, so there are fewer, larger air spaces. The surface area is smaller. So less oxygen diffuses into the blood, and the person gets out of breath easily. The photo below shows lung tissue with this damage."]
+  ],
+  watch: "Write thin walls, not thin cell walls. Animal cells do not have cell walls. And give the reason: a short diffusion distance.",
+  take: [
+   "Oxygen diffuses from the alveoli into the blood. Carbon dioxide diffuses the other way.",
+   "Alveoli have a very large surface area, thin walls and a good blood supply.",
+   "A good blood supply keeps the concentration gradient steep."
+  ]
+ },
+ "b2-transpiration": {
+  idea: "Xylem carries water and mineral ions. Phloem carries dissolved sugars.",
+  parts: [
+   ["Two transport tissues", "The roots, stem and leaves form a plant organ system for transport. It has two transport tissues. Xylem carries water and mineral ions from the roots to the stem and leaves. Phloem carries dissolved sugars from the leaves to the rest of the plant. The diagram below shows both."],
+   ["How xylem is adapted", "Xylem tissue is made of hollow tubes. The cells are dead and have no end walls, so water flows through without a break. The walls are strengthened by lignin. The photo below shows xylem cells."],
+   ["Phloem", "Phloem tissue is made of tubes of elongated living cells. Cell sap moves from one phloem cell to the next through pores in the end walls. The cell sap contains dissolved sugars."],
+   ["Translocation", "The movement of food molecules through phloem tissue is called translocation. The sugars are made in the leaves by photosynthesis. They move to the rest of the plant for immediate use or for storage. For example, they move down to a potato tuber, where they are stored as starch."],
+   ["Comparing the two", "In xylem, water moves in one direction only: up from the roots. In phloem, sugars move both up and down, to wherever the plant needs them. Xylem cells are dead. Phloem cells are alive."]
+  ],
+  watch: "Do not mix up the two words. Transpiration is the loss of water vapour from the leaves. Translocation is the movement of dissolved sugars through the phloem.",
+  take: [
+   "Xylem carries water and mineral ions from the roots to the stem and leaves.",
+   "Phloem carries dissolved sugars from the leaves to the rest of the plant.",
+   "Translocation is the movement of food molecules through phloem tissue."
+  ]
  }
 };

@@ -48,19 +48,19 @@
   ]);
 
   group(1, "sugars", ["monopoly"], [biology + "3-2-carbohydrates"], [
-    word("monosaccharide", "Monosaccharide", "A single sugar unit.", { variants: ["monosaccharides"], example: "Glucose and fructose are examples." }),
+    word("monosaccharide", "Monosaccharide", "A single sugar unit, such as glucose.", { variants: ["monosaccharides"] }),
     word("disaccharide", "Disaccharide", "A sugar made from two single sugar units joined together.", { variants: ["disaccharides"], example: "Di- means two. Maltose contains two glucose units." }),
     word("glycosidic-bond", "Glycosidic bond", "The chemical bond that joins sugar units in a carbohydrate.", { variants: ["glycosidic bonds", "glycosidic link", "glycosidic links"] }),
     word("isomer", "Isomer", "One of two or more compounds with the same molecular formula and different arrangements of atoms.", { status: "additional", support: "selective", variants: ["isomers"], sources: ["https://goldbook.iupac.org/terms/view/I03289"] }),
     word("pentose", "Pentose", "A sugar with five carbon atoms.", { variants: ["pentoses", "pentose sugar", "pentose sugars"], example: "Ribose is a pentose." }),
     word("hexose", "Hexose", "A sugar with six carbon atoms.", { status: "additional", variants: ["hexoses"], example: "Glucose is a hexose." }),
-    word("maltose", "Maltose", "A sugar made from two joined glucose units."),
-    word("sucrose", "Sucrose", "A sugar made from one glucose unit and one fructose unit.", { example: "Sucrose is table sugar." }),
-    word("lactose", "Lactose", "A sugar made from one glucose unit and one galactose unit.", { example: "Lactose is a sugar found in milk." }),
+    word("maltose", "Maltose", "A disaccharide made of two α-glucose molecules."),
+    word("sucrose", "Sucrose", "A disaccharide made of glucose and fructose.", { example: "Sucrose is table sugar." }),
+    word("lactose", "Lactose", "A disaccharide made of glucose and galactose.", { example: "Lactose is a sugar found in milk." }),
   ]);
 
   group(1, "polysac", ["monopoly", "sugars"], [biology + "3-2-carbohydrates"], [
-    word("polysaccharide", "Polysaccharide", "A carbohydrate made from many sugar units joined together.", { variants: ["polysaccharides"], example: "Poly- means many." }),
+    word("polysaccharide", "Polysaccharide", "A large carbohydrate made of many monosaccharide units joined together.", { variants: ["polysaccharides"], example: "Poly- means many." }),
     word("glycogen", "Glycogen", "A highly branched chain of glucose units. Animals store glucose in this form.", { topics: [1, 5, 6] }),
     word("starch", "Starch", "A plant carbohydrate made from many glucose units. Plants store glucose in this form.", { topics: [1, 3, 5] }),
     word("cellulose", "Cellulose", "A carbohydrate made of long, straight chains of β-glucose. Bundles of these chains strengthen plant cell walls.", { topics: [1, 2, 3] }),
@@ -91,26 +91,26 @@
   ]);
 
   group(1, "proteins", ["monopoly"], [biology + "3-4-proteins"], [
-    word("amino-acid", "Amino acid", "A small molecule that can be joined to others to build proteins.", { variants: ["amino acids"], topics: [1, 3, 4, 8] }),
+    word("amino-acid", "Amino acid", "A small molecule with an amino group and carboxyl group; amino acids build proteins.", { variants: ["amino acids"], topics: [1, 3, 4, 8] }),
     word("peptide-bond", "Peptide bond", "A bond that forms between two amino acids in a condensation reaction.", { here: "Peptide bonds are covalent.", variants: ["peptide bonds", "peptide link", "peptide links"], topics: [1, 3, 4] }),
     word("dipeptide", "Dipeptide", "Two amino acids linked by one peptide bond.", { variants: ["dipeptides"], topics: [1, 3] }),
     word("polypeptide", "Polypeptide", "A chain of many amino acids joined by peptide bonds. One or more of these chains make up a protein.", { support: "selective", variants: ["polypeptides", "polypeptide chain", "polypeptide chains"], topics: [1, 3, 4, 8] }),
     word("r-group", "R group (amino acid)", "The part of an amino acid that varies between different amino acids.", { variants: ["R group", "R groups", "R-group", "R-groups"], match: { cue: "amino acid|protein|peptide|fold" }, synonyms: ["side chain"] }),
     word("primary-structure", "Primary structure", "The sequence of amino acids in a polypeptide joined together by peptide bonds.", { variants: ["primary protein structure"] }),
-    word("secondary-structure", "Secondary structure", "Regular shapes formed in parts of a protein chain, such as coils or folded sheets held by hydrogen bonds."),
-    word("tertiary-structure", "Tertiary structure", "The overall three-dimensional shape of one protein chain after it folds.", { topics: [1, 4, 6, 8] }),
-    word("quaternary-structure", "Quaternary structure", "The way two or more protein chains fit together to form a working protein.", { topics: [1, 3], example: "Haemoglobin contains four protein chains." }),
+    word("secondary-structure", "Secondary structure", "Local folding of a polypeptide, such as alpha helices and beta sheets, stabilised by hydrogen bonds."),
+    word("tertiary-structure", "Tertiary structure", "The overall three-dimensional folding of a single polypeptide chain.", { topics: [1, 4, 6, 8] }),
+    word("quaternary-structure", "Quaternary structure", "The arrangement of two or more polypeptide subunits in a protein.", { topics: [1, 3], example: "Haemoglobin contains four protein chains." }),
     word("disulfide-bridge", "Disulfide bridge", "A strong bond that can form between sulfur atoms in two cysteine side chains and help hold a protein in shape.", { support: "selective", variants: ["disulfide bridges", "disulphide bridge", "disulphide bridges", "disulfide bond", "disulfide bonds", "disulphide bond", "disulphide bonds"] }),
   ]);
 
   group(1, "enzymes", ["proteins"], [biology + "6-5-enzymes"], [
     word("enzyme", "Enzyme", "A biological catalyst. Most enzymes are proteins that speed up a reaction and can be used again.", { variants: ["enzymes"], topics: [1, 2, 3, 4, 5, 6, 8] }),
     word("catalyst", "Catalyst", "A substance that speeds up a reaction and is still available at the end.", { status: "prerequisite", variants: ["catalyse", "catalyses", "catalysed", "catalytic", "catalysts"] }),
-    word("active-site", "Active site", "The part of an enzyme where its substrate binds and the reaction happens.", { variants: ["active sites"], topics: [1, 5, 6] }),
+    word("active-site", "Active site", "The region of an enzyme that binds its substrate during a reaction.", { variants: ["active sites"], topics: [1, 5, 6] }),
     word("enzyme-substrate", "Substrate (enzyme)", "The substance an enzyme binds and acts on in a reaction.", { support: "selective", variants: ["substrate", "substrates"], match: { cue: "enzyme|cataly|active site|inhibit|product|reaction|bind|amylase|lipase|lactase|reactant|hydroly" }, topics: [1, 3, 5, 6] }),
     word("activation-energy", "Activation energy", "The energy needed for reacting particles to reach a state from which the reaction can proceed.", { here: "An enzyme lowers the activation energy for its reaction." }),
     word("induced-fit", "Induced fit", "A change in an enzyme’s shape as a substrate binds to it.", { variants: ["induced-fit model", "induced fit model"], here: "The change helps the enzyme speed up the reaction." }),
-    word("enzyme-substrate-complex", "Enzyme–substrate complex", "The temporary combination formed when a substrate binds to an enzyme.", { variants: ["enzyme–substrate complexes", "enzyme-substrate complex", "enzyme-substrate complexes"] }),
+    word("enzyme-substrate-complex", "Enzyme–substrate complex", "The structure formed when a substrate binds to the active site of an enzyme.", { variants: ["enzyme–substrate complexes", "enzyme-substrate complex", "enzyme-substrate complexes"] }),
   ]);
 
   group(1, "enzfactors", ["enzymes"], [biology + "6-5-enzymes"], [
@@ -123,7 +123,7 @@
   group(1, "nucleic", ["monopoly"], [biology + "3-5-nucleic-acids", biology + "14-2-dna-structure-and-sequencing"], [
     word("dna", "DNA", "The molecule that stores genetic information in the order of its bases.", { variants: ["deoxyribonucleic acid"], topics: [1, 2, 4, 7, 8] }),
     word("rna", "RNA", "A molecule made of a chain of units containing ribose. Different forms of RNA have different jobs in cells.", { variants: ["ribonucleic acid"], topics: [1, 4, 8] }),
-    word("nucleotide", "Nucleotide", "A building block of DNA or RNA. It has a sugar, a phosphate group and a base.", { variants: ["nucleotides"], topics: [1, 4, 8] }),
+    word("nucleotide", "Nucleotide", "A molecule made of a pentose sugar, a nitrogen-containing base and a phosphate group; the building block of DNA and RNA.", { variants: ["nucleotides"], topics: [1, 4, 8] }),
     word("nitrogenous-base", "Nitrogenous base", "The part of a nucleotide that can pair with a matching base on another DNA or RNA strand.", { variants: ["nitrogenous bases", "organic base", "organic bases", "nitrogen-containing base"], synonyms: ["DNA base", "RNA base"] }),
     word("phosphodiester-bond", "Phosphodiester bond", "A covalent bond that forms between the phosphate group of one nucleotide and the pentose of another in a condensation reaction.", { variants: ["phosphodiester bonds"], support: "selective", topics: [1, 4, 8] }),
     word("antiparallel", "Antiparallel", "Side by side and running in opposite directions.", { support: "selective", here: "One strand of the DNA double helix runs 5′ to 3′ while the other runs 3′ to 5′." }),
@@ -131,7 +131,7 @@
   ]);
 
   group(1, "replication", ["nucleic"], [biology + "14-4-dna-replication-in-prokaryotes", biology + "14-5-dna-replication-in-eukaryotes"], [
-    word("semi-conservative-replication", "Semi-conservative replication", "Copying DNA so each new double helix contains one original strand and one newly made strand.", { variants: ["semi-conservative", "semiconservative replication", "semiconservative"] }),
+    word("semi-conservative-replication", "Semi-conservative replication", "DNA copying in which each daughter DNA molecule contains one parental and one newly made strand.", { variants: ["semi-conservative", "semiconservative replication", "semiconservative"] }),
     word("dna-helicase", "DNA helicase", "An enzyme that separates the two strands of DNA so each strand can be copied.", { variants: ["helicase"] }),
     word("dna-polymerase", "DNA polymerase", "An enzyme that builds a new DNA strand by joining nucleotides in the order set by an existing strand.", { variants: ["DNA polymerases"], topics: [1, 8] }),
     word("template-strand", "Template strand", "An existing DNA or RNA strand whose base order determines the order of bases in a new complementary strand.", { variants: ["template strands", "DNA template"], topics: [1, 4, 8] }),
@@ -140,7 +140,7 @@
   group(1, "atp", ["nucleic", "monopoly"], [biology + "6-4-atp-adenosine-triphosphate"], [
     word("atp", "ATP", "A molecule cells use to supply energy for processes that need it. Reactions that break down ATP can be linked to these processes.", { variants: ["adenosine triphosphate"], topics: [1, 2, 3, 5, 6, 8] }),
     word("inorganic-phosphate", "Inorganic phosphate", "Phosphate present as a free ion. ATP hydrolysis can release it.", { variants: ["inorganic phosphate ion", "inorganic phosphate ions"], synonyms: ["Pi"], topics: [1, 5, 6] }),
-    word("phosphorylation", "Phosphorylation", "Adding a phosphate group to a molecule.", { variants: ["phosphorylate", "phosphorylates", "phosphorylated"], topics: [1, 5, 6, 8] }),
+    word("phosphorylation", "Phosphorylation", "The addition of a phosphate group to a molecule, which often makes it more reactive.", { variants: ["phosphorylate", "phosphorylates", "phosphorylated"], topics: [1, 5, 6, 8] }),
     word("atp-synthase", "ATP synthase", "An enzyme that joins ADP and inorganic phosphate to make ATP.", { topics: [1, 5] }),
   ]);
 
@@ -227,7 +227,7 @@
   ]);
 
   group(2, "membrane", ["lipids"], [biology + "5-1-components-and-structure", practical], [
-    word("phospholipid-bilayer", "Phospholipid bilayer", "Two layers of phospholipids with their water-avoiding tails pointing towards each other.", { variants: ["phospholipid bilayers", "bilayer", "bilayers"], topics: [2, 3, 5] }),
+    word("phospholipid-bilayer", "Phospholipid bilayer", "Two layers of phospholipids with water-facing heads and inward-facing tails.", { variants: ["phospholipid bilayers", "bilayer", "bilayers"], topics: [2, 3, 5] }),
     word("fluid-mosaic-model", "Fluid-mosaic model", "A model of membranes in which lipids can move sideways and different proteins are scattered through the membrane.", { variants: ["fluid mosaic model", "fluid-mosaic", "fluid mosaic"] }),
     word("permeability", "Permeability", "How easily a substance can pass through a barrier.", { variants: ["permeable"], topics: [2, 6], here: "A membrane may allow some substances through more readily than others." }),
     word("partially-permeable", "Partially permeable", "Allows some substances through while blocking others.", { variants: ["selectively permeable", "semi-permeable", "semipermeable"], topics: [2, 3, 6], example: "A cell membrane lets water pass through much more readily than charged ions." }),
@@ -243,11 +243,11 @@
   ]);
 
   group(2, "osmosis", ["diffusion", "water"], [biology + "30-5-transport-of-water-and-solutes-in-plants", practical], [
-    word("water-potential", "Water potential", "A measure that predicts the direction of water movement. Water moves overall from higher to lower water potential.", { variants: ["water potentials", "water-potential"], support: "selective", topics: [1, 2, 3, 6], here: "Dissolving solute lowers water potential. Pressure can change it too." }),
+    word("water-potential", "Water potential", "A measure of the tendency of water to move from one region to another; water tends to move from higher to lower water potential.", { variants: ["water potentials", "water-potential"], support: "selective", topics: [1, 2, 3, 6], here: "Dissolving solute lowers water potential. Pressure can change it too." }),
     word("osmosis", "Osmosis", "The net movement of water from a higher to a lower water potential across a partially permeable membrane.", { variants: ["osmotic movement"], topics: [2, 3, 6] }),
     word("turgid", "Turgid", "Firm because water inside a cell pushes out against its wall.", { topics: [2, 3] }),
     word("turgor-pressure", "Turgor pressure", "Pressure exerted when the water-filled contents of a cell push against its wall.", { variants: ["turgor"], topics: [2, 3] }),
-    word("plasmolysis", "Plasmolysis", "Water loss from a plant cell that makes the cell membrane pull away from the wall.", { variants: ["plasmolysed", "plasmolysing"], support: "selective" }),
+    word("plasmolysis", "Plasmolysis", "The separation of a plant cell membrane from its wall after water is lost.", { variants: ["plasmolysed", "plasmolysing"], support: "selective" }),
   ]);
 
   group(2, "active", ["diffusion", "atp"], [biology + "5-3-active-transport"], [
@@ -342,11 +342,11 @@
   ]);
 
   group(3, "haemo", ["proteins", "lungs"], [biology + "39-4-transport-of-gases-in-human-bodily-fluids"], [
-    word("haemoglobin", "Haemoglobin", "A protein in red blood cells that can bind and carry oxygen.", { variants: ["hemoglobin", "haemoglobins"], topics: [1, 3] }),
+    word("haemoglobin", "Haemoglobin", "A protein in red blood cells that reversibly binds oxygen.", { variants: ["hemoglobin", "haemoglobins"], topics: [1, 3] }),
     word("erythrocyte", "Erythrocyte", "A red blood cell. It carries oxygen using haemoglobin.", { status: "additional", support: "selective", variants: ["erythrocytes"], synonyms: ["red blood cell", "red blood cells"] }),
     word("oxygen-affinity", "Oxygen affinity", "How readily a molecule such as haemoglobin binds oxygen.", { variants: ["affinity for oxygen"], support: "selective", here: "At the same oxygen partial pressure, haemoglobin with higher affinity is more saturated with oxygen." }),
     word("partial-pressure", "Partial pressure", "The share of the total pressure contributed by one gas in a mixture.", { variants: ["partial pressures"], support: "selective", here: "Oxygen partial pressure indicates how available oxygen is to bind to haemoglobin." }),
-    word("oxygen-dissociation-curve", "Oxygen dissociation curve", "A graph showing how much oxygen is bound to haemoglobin at different oxygen partial pressures.", { variants: ["dissociation curve", "dissociation curves", "oxygen dissociation curves"] }),
+    word("oxygen-dissociation-curve", "Oxygen dissociation curve", "A graph showing how haemoglobin's oxygen saturation changes with oxygen partial pressure.", { variants: ["dissociation curve", "dissociation curves", "oxygen dissociation curves"] }),
     word("positive-cooperativity", "Positive cooperativity", "Binding at one site makes it easier for the same substance to bind at another site.", { variants: ["cooperative binding", "cooperativity"], support: "selective", here: "When one oxygen molecule binds to haemoglobin, further oxygen molecules bind more readily." }),
     word("bohr-effect", "Bohr effect", "Haemoglobin binds oxygen less readily when carbon dioxide rises and pH falls.", { catchup: "#catchup-a3-bohr", here: "This helps oxygen leave the blood where respiration is releasing carbon dioxide." }),
   ]);
@@ -357,8 +357,8 @@
     word("aorta", "Aorta", "The main artery carrying blood from the left ventricle towards the rest of the body.", { topics: [3, 6] }),
     word("systole", "Systole", "The part of the heartbeat in which a chamber contracts.", { variants: ["atrial systole", "ventricular systole"], support: "selective", topics: [3, 6] }),
     word("diastole", "Diastole", "The part of the heartbeat in which a chamber relaxes and can fill with blood.", { support: "selective", topics: [3, 6] }),
-    word("cardiac-output", "Cardiac output", "The volume of blood one ventricle pumps in a given time.", { topics: [3, 6], here: "Multiply heart rate by stroke volume." }),
-    word("stroke-volume", "Stroke volume", "The volume of blood pumped out of one ventricle in one beat.", { topics: [3, 6] }),
+    word("cardiac-output", "Cardiac output", "The volume of blood pumped by one ventricle per minute.", { topics: [3, 6], here: "Multiply heart rate by stroke volume." }),
+    word("stroke-volume", "Stroke volume", "The volume of blood ejected by one ventricle with each heartbeat.", { topics: [3, 6] }),
   ]);
 
   group(3, "vessels", ["circulation", "osmosis"], [biology + "40-4-blood-flow-and-blood-pressure-regulation", "https://www.ncbi.nlm.nih.gov/books/NBK53447/"], [
@@ -393,7 +393,7 @@
 
   group(4, "dnachrom", ["nucleic", "euk"], [biology + "14-2-dna-structure-and-sequencing", biology + "14-6-dna-repair"], [
     word("gene", "Gene", "A stretch of DNA containing instructions for making a protein or a functional RNA.", { variants: ["genes"], topics: [4, 7, 8] }),
-    word("chromosome", "Chromosome", "A structure made from a long DNA molecule carrying genes and associated proteins.", { variants: ["chromosomes"], topics: [2, 4, 7, 8], here: "In the nucleus of a eukaryotic cell, proteins help package the DNA into chromosomes." }),
+    word("chromosome", "Chromosome", "A long DNA molecule associated with proteins and carrying genes.", { variants: ["chromosomes"], topics: [2, 4, 7, 8], here: "In the nucleus of a eukaryotic cell, proteins help package the DNA into chromosomes." }),
     word("histone", "Histone", "A protein that DNA wraps around to help package it in the nucleus.", { variants: ["histones"], topics: [4, 8], here: "Changes to histones can affect how easily a cell can use its genes." }),
     word("locus", "Locus", "The position of a gene or other DNA sequence on a chromosome.", { variants: ["loci"], support: "selective", topics: [4, 7, 8] }),
     word("allele", "Allele", "One version of a DNA sequence at a particular position. In inheritance questions it usually means one version of a gene.", { variants: ["alleles"], topics: [4, 7, 8] }),
@@ -401,9 +401,9 @@
 
   group(4, "code", ["dnachrom", "proteins"], [biology + "15-1-the-genetic-code"], [
     word("triplet", "Triplet (DNA)", "A group of three bases that corresponds to a genetic instruction.", { variants: ["triplet", "triplets", "base triplet", "base triplets", "DNA triplet"], match: { cue: "DNA|base|code|codon|amino acid" }, here: "A triplet can correspond to an amino acid or a stop instruction." }),
-    word("codon", "Codon", "A group of three bases in messenger RNA that specifies one amino acid or a stop instruction.", { variants: ["codons"], topics: [4, 8] }),
-    word("degenerate-genetic-code", "Degenerate genetic code", "A genetic code in which more than one group of three bases can specify the same amino acid.", { variants: ["degenerate", "degeneracy"], match: { cue: "code|triplet|codon|amino acid|silent|substitution" }, support: "selective", example: "The messenger RNA codons GGU and GGC both specify glycine." }),
-    word("non-overlapping-genetic-code", "Non-overlapping genetic code", "Bases are read in separate groups of three. Each base is part of only one group in that reading frame.", { variants: ["non-overlapping"], match: { cue: "genetic code|codon|triplet|bases" }, support: "selective" }),
+    word("codon", "Codon", "A sequence of three bases on mRNA that specifies an amino acid or stop signal.", { variants: ["codons"], topics: [4, 8] }),
+    word("degenerate-genetic-code", "Degenerate genetic code", "More than one codon can specify the same amino acid.", { variants: ["degenerate", "degeneracy"], match: { cue: "code|triplet|codon|amino acid|silent|substitution" }, support: "selective", example: "The messenger RNA codons GGU and GGC both specify glycine." }),
+    word("non-overlapping-genetic-code", "Non-overlapping genetic code", "Each base belongs to just one codon when a sequence is read in a given reading frame.", { variants: ["non-overlapping"], match: { cue: "genetic code|codon|triplet|bases" }, support: "selective" }),
   ]);
 
   group(4, "rnas", ["dnachrom"], [biology + "15-1-the-genetic-code", biology + "17-3-whole-genome-sequencing", biology + "17-5-genomics-and-proteomics"], [
@@ -423,7 +423,7 @@
 
   group(4, "translation", ["transcription", "code", "rnas"], [biology + "15-5-ribosomes-and-protein-synthesis"], [
     word("translation", "Translation (protein synthesis)", "Using the sequence in messenger RNA to join amino acids in the right order and make a protein chain.", { variants: ["translation", "translated", "translating"], match: { cue: "RNA|ribosome|codon|polypeptide|protein|transcription|amino acid|gene" }, topics: [4, 8] }),
-    word("anticodon", "Anticodon", "A group of three bases on a transfer RNA that pairs with the matching codon on messenger RNA.", { variants: ["anticodons"], support: "selective" }),
+    word("anticodon", "Anticodon", "Three bases on tRNA that pair with a complementary mRNA codon.", { variants: ["anticodons"], support: "selective" }),
   ]);
 
   group(4, "mutation", ["code", "replication"], [biology + "14-6-dna-repair", biology + "19-2-population-genetics"], [
@@ -476,7 +476,7 @@
   ]);
 
   group(4, "taxonomy", ["species", "natsel"], [biology + "20-1-organizing-life-on-earth", biology + "20-2-determining-evolutionary-relationships"], [
-    word("taxonomy", "Taxonomy", "The study of naming and classifying organisms.", { support: "selective" }),
+    word("taxonomy", "Taxonomy", "The naming and classification of organisms.", { support: "selective" }),
     word("taxon", "Taxon", "A named group in a system that classifies organisms.", { variants: ["taxa"], support: "selective", example: "A species or a family can be a taxon." }),
     word("phylogeny", "Phylogeny", "The evolutionary history and relationships of a group of organisms.", { support: "selective" }),
     word("phylogenetic-tree", "Phylogenetic tree", "A branching diagram showing how groups of organisms are thought to be related through common ancestors.", { variants: ["phylogenetic trees"] }),

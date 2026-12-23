@@ -7,12 +7,14 @@ on:
       - 'public/assets/vocabulary-school-data.js'
       - 'public/dictionary/data.json'
       - 'scripts/check-gcse-glossary-alignment.mjs'
+      - 'scripts/check-gcse-definition-alignment-1.mjs'
       - '.github/workflows/gcse-glossary-alignment.yml'
   pull_request:
     paths:
       - 'public/assets/vocabulary-school-data.js'
       - 'public/dictionary/data.json'
       - 'scripts/check-gcse-glossary-alignment.mjs'
+      - 'scripts/check-gcse-definition-alignment-1.mjs'
       - '.github/workflows/gcse-glossary-alignment.yml'
   workflow_dispatch:
 
@@ -29,3 +31,5 @@ jobs:
           node-version: '20'
       - name: Check explicitly mapped GCSE senses
         run: node scripts/check-gcse-glossary-alignment.mjs
+      - name: Check reviewed GCSE definition batch
+        run: node scripts/check-gcse-definition-alignment-1.mjs

@@ -78,10 +78,15 @@ try {
   // Only cards with one right answer are typed. Each pair is [a typed card, a card a student could answer in other words].
   for (const [course, one, open_] of [[courses[1], "b1-001", "p7-001"], [courses[2], "4.1.5-01", "4.1.3-03"], [courses[3], "f171-3.1-2", "f171-4.2.1-2"]]) {
     const page = await open(); await page.goto(base + course.root);
-    for (const [id, typing] of [[one, true], [open_, false]]) {
+    const show = async id => {
       await page.evaluate(([key, id]) => localStorage.setItem(key, JSON.stringify({ route: "flashmixed", type: "cards", scope: id.startsWith("f171") ? "f171" : "all", original: [id], queue: [id], initial: 1, completed: 0, complete: 0, first: {}, over: false, phase: "front", mode: "type" })), [course.active, id]);
       await page.goto(base + course.root + course.resume); await page.reload(); await card(page);
-      assert.equal(await typed(page), typing, course.name + ": " + id + (typing ? " is typed" : " uses Flip it"));
+    };
+    for (const [id, typing] of [[one, true], [open_, false]]) { await show(id); assert.equal(await typed(page), typing, course.name + ": " + id + (typing ? " is typed" : " uses Flip it")); }
+    // Another card's answer is wrong and cannot be claimed as right. A word the course does not know can be.
+    for (const [word, claimable] of [["insulin", false], ["zzzz", true]]) {
+      await show(one); await page.locator("#kr-input").fill(word); await page.locator("#kr-input").press("Enter"); await page.locator("#kr-next").waitFor();
+      assert.equal(await page.locator("#kr-claim").isVisible(), claimable, course.name + ": " + word + (claimable ? " can" : " cannot") + " be claimed as right");
     }
     await page.context().close();
   }

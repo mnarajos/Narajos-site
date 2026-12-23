@@ -44,6 +44,13 @@ Accepted answers, wrong answers, spelling rules, hints, the Flip list, labels, s
 
 Change as little as possible. Keep the card in its position: never delete a row, because saved progress refers to a card by its position. Replace a card that is outside the specification with one from the same topic. Corrections of this kind count as allowed wording under condition 4, and the replaced card may keep its ID. If a teacher could reasonably disagree, it is not a clear mistake: write it down for the owner instead.
 
+**Disagree when the evidence does.** This applies to both assistants. The aim is the best wording for the student, not wording the other will approve.
+
+- Check the other's wording as you would your own. If the exam board's material supports something better, use it and give the reason in a line on issue #1244.
+- A check that expects an old phrase is not evidence for that phrase. Say which wording is better, and the check's owner changes it.
+- If neither side has a source and a teacher could go either way, add it to the list for the owner with both options.
+- Do not look for disagreement. "Checked, and it is right" is a full answer.
+
 **Stop only when** the list below is finished, or when everything left on it needs the owner.
 
 **Tell the owner once, at the end of a run:** what went live, then any decisions that need a teacher, all together, each with options and a lean. Do not report that work is paused, that Claude has not reviewed something, or that checks are still running. If all that is left is a running check or a pull request for Claude to read, finish anyway: Claude deals with both the next time it looks, and tells the owner if Codex needs starting again.
