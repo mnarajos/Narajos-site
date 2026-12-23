@@ -98,6 +98,15 @@ const pairs = [
     "genetic-fingerprinting",
     "SCI-1071"
   ]
+,
+  ["light-dependent-reaction", "SCI-1060"],
+  ["oxidative-phosphorylation", "SCI-1050"],
+  ["resting-potential", "SCI-0796"],
+  ["saltatory-conduction", "SCI-1054"],
+  ["genotype", "SCI-0394"],
+  ["phenotype", "SCI-0666"],
+  ["autosomal-linkage", "SCI-1131"],
+  ["gene-pool", "SCI-1144"]
 ];
 for (const [id, entry] of pairs) {
   const keyword = c.window.ALevelVocabularyData.filter(x => x.id === id);

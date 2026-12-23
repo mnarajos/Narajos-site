@@ -45,7 +45,7 @@
     {id: "photosynthetic-pigment", term: "Photosynthetic pigment", variants: ["photosynthetic pigments"], status: "prerequisite",
       meaning: "A substance that absorbs particular wavelengths of light.", here: "In photosynthesis, these pigments capture light energy."},
     {id: "light-dependent-reaction", term: "Light-dependent reaction", variants: ["light-dependent reactions", "light dependent reaction"],
-      meaning: "A stage of photosynthesis that uses light energy to make ATP and reduced NADP.", here: "It takes place on thylakoid membranes."},
+      meaning: "Photosynthesis reactions using light to split water and generate ATP and reduced NADP.", here: "It takes place on thylakoid membranes."},
     {id: "photoionisation", term: "Photoionisation", variants: ["photoionization"], support: "selective",
       meaning: "Light gives an electron enough energy to leave a molecule.", here: "Chlorophyll loses an electron and becomes positively charged."},
     {id: "photolysis", term: "Photolysis", support: "selective",
@@ -155,7 +155,7 @@
 
   add(5, "oxphos", ["a5-krebs", "a5-chemios"], [biology + "7-4-oxidative-phosphorylation"], [
     {id: "oxidative-phosphorylation", term: "Oxidative phosphorylation", support: "selective",
-      meaning: "Making ATP using energy from electrons passed along a chain of carriers.", here: "In aerobic respiration, oxygen accepts the electrons at the end of the chain."},
+      meaning: "ATP production powered by energy from electron transfer along a membrane transport chain.", here: "In aerobic respiration, oxygen accepts the electrons at the end of the chain."},
     {id: "intermembrane-space", term: "Intermembrane space", variants: ["inter-membrane space"],
       meaning: "The narrow space between two membranes.", here: "In mitochondrial respiration, hydrogen ions are moved into the space between the inner and outer membranes."},
     {id: "uncoupler", term: "Uncoupler", variants: ["uncouple", "uncouples", "uncoupling"], status: "additional", support: "selective",
@@ -349,7 +349,7 @@
     {id: "myelin", term: "Myelin", variants: ["myelin sheath", "myelin sheaths", "myelination", "myelinated"],
       meaning: "A layer of fatty material that insulates parts of an axon.", here: "It helps nerve impulses travel faster."},
     {id: "resting-potential", term: "Resting potential", variants: ["resting membrane potential"],
-      meaning: "The voltage difference across a cell membrane when it is not conducting a nerve impulse.", here: "In a resting neurone, the inside is more negative than the outside."},
+      meaning: "The membrane potential of a cell when it is not producing an action potential.", here: "In a resting neurone, the inside is more negative than the outside."},
     {id: "sodium-potassium-pump", term: "Sodium–potassium pump", variants: ["sodium-potassium pump", "sodium potassium pump", "Na⁺/K⁺ pump"],
       meaning: "A membrane protein that uses ATP to move sodium ions out of a cell and potassium ions in."}
   ]);
@@ -374,7 +374,7 @@
     {id: "node-of-ranvier", term: "Node of Ranvier", variants: ["nodes of Ranvier"],
       meaning: "A small gap in the myelin coating of an axon.", here: "Action potentials are renewed at these gaps."},
     {id: "saltatory-conduction", term: "Saltatory conduction", support: "selective",
-      meaning: "A nerve impulse travels rapidly because action potentials are renewed at gaps in the myelin.", here: "The impulse appears to jump from one node to the next."},
+      meaning: "The apparent jumping of an action potential between nodes of Ranvier on a myelinated axon.", here: "The impulse appears to jump from one node to the next."},
     {id: "refractory-period", term: "Refractory period", support: "selective",
       meaning: "A short period after an action potential when another is difficult or impossible to trigger."}
   ]);
@@ -531,9 +531,9 @@
   // 3.7 Inheritance, populations and ecosystems
   add(7, "genterms", ["a4-dnachrom", "a4-meiosis"], [genomics], [
     {id: "genotype", term: "Genotype", variants: ["genotypes", "genetic constitution"],
-      meaning: "The version or combination of versions of a gene an organism carries.", here: "It can also refer to an organism’s genetic make-up more generally."},
+      meaning: "The alleles or genetic makeup of an organism, often for a particular gene.", here: "It can also refer to an organism’s genetic make-up more generally."},
     {id: "phenotype", term: "Phenotype", variants: ["phenotypes", "phenotypic"],
-      meaning: "The characteristics of an organism that can be observed or measured.", here: "They depend on the organism’s genes and its environment."},
+      meaning: "The observable characteristics produced by genes and the environment.", here: "They depend on the organism’s genes and its environment."},
     {id: "dominant", term: "Dominant allele", variants: ["dominant alleles", "dominant"], meaning: "An allele that affects the trait even when just one copy is present.",
       match: {cue: "\\b(?:alleles?|genes?|genotypes?|phenotypes?|recessive|inherit\\w*|heterozyg\\w*)\\b"}},
     {id: "recessive", term: "Recessive allele", variants: ["recessive alleles", "recessive"], meaning: "An allele whose effect on the trait is hidden when a dominant allele is also present.",
@@ -572,7 +572,7 @@
   add(7, "linkage", ["a7-dihybrid", "a4-meiosis"], [genomics, biology + "13-1-chromosomal-theory-and-genetic-linkage"], [
     {id: "autosome", term: "Autosome", variants: ["autosomes"], support: "selective", meaning: "A chromosome other than a sex chromosome."},
     {id: "autosomal-linkage", term: "Autosomal linkage", variants: ["linked genes", "autosomal linked"], support: "selective",
-      meaning: "Genes on the same non-sex chromosome tend to be passed on together.", here: "Crossing over can separate them. The closer two genes are, the less often that happens."},
+      meaning: "Two or more genes are carried on the same non-sex chromosome. Their alleles tend to be inherited together.", here: "Crossing over can separate them. The closer two genes are, the less often that happens."},
     {id: "recombinant-offspring", term: "Recombinant offspring", variants: ["recombinant phenotype", "recombinants"], support: "selective",
       meaning: "Offspring with a combination of linked gene versions different from either original combination.", here: "Crossing over can produce these combinations.",
       match: {cue: "\\b(?:offspring|crossing over|linkage|linked|phenotype|recombinants)\\b"}}
@@ -587,7 +587,7 @@
     {id: "population", term: "Population", variants: ["populations"], topics: [4, 7], status: "prerequisite",
       meaning: "The individuals of one species living in an area at the same time."},
     {id: "gene-pool", term: "Gene pool", variants: ["gene pools"], support: "selective",
-      meaning: "All the copies of all the genes carried by members of a population."},
+      meaning: "All the alleles present in a population."},
     {id: "allele-frequency", term: "Allele frequency", variants: ["allele frequencies"], meaning: "The proportion of all copies of a gene in a population represented by a particular allele.",
       example: "If 30 of 100 copies are allele A, the frequency of A is 0.30."},
     {id: "hardy-weinberg", term: "Hardy–Weinberg principle", variants: ["Hardy-Weinberg principle", "Hardy–Weinberg", "Hardy-Weinberg", "Hardy–Weinberg equation", "Hardy-Weinberg equation"], support: "selective",
