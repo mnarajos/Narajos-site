@@ -646,7 +646,7 @@
 
   add(7, "fieldwork", ["a7-ecosys"], [practical, practicalHandbook], [
     {id: "quadrat", term: "Quadrat", variants: ["quadrats", "frame quadrat", "frame quadrats", "point quadrat", "point quadrats"],
-      meaning: "A sampling frame used to estimate organisms in a defined area.", here: "A frame outlines the area. A point quadrat records which organisms are touched at fixed points."},
+      meaning: "A tool for sampling organisms in a small, known area.", here: "A frame outlines the area. A point quadrat records which organisms are touched at fixed points."},
     {id: "transect", term: "Transect", variants: ["transects", "line transect", "line transects", "belt transect", "belt transects"], support: "selective",
       meaning: "A line used to sample changes across a habitat.", here: "A belt transect samples a strip along the line, often using a series of quadrats."},
     {id: "abundance", term: "Abundance", status: "prerequisite",

@@ -59,10 +59,6 @@ const pairs = [
     "SCI-1079"
   ],
   [
-    "quadrat",
-    "SCI-0727"
-  ],
-  [
     "non-coding-dna",
     "SCI-1145"
   ],
