@@ -258,6 +258,19 @@ Wikimedia Commons refused API requests from Claude's workspace on 22 December 20
 
 The impala caption follows the observer's own note, which says that the animals were running back and forth for the joy of it, so it does not claim that they were afraid. The cause of the pink colour was checked against Parks Victoria's explanation of the salt lake at Westgate Park. Emphysema is shown on its own: Wellcome's images of healthy alveoli give no magnification, so a side-by-side comparison could mislead.
 
+### Dr Narajos' own photographs, added 23 December 2026
+
+Dr Narajos asked on 23 December 2026 that a photo from the banks is used first when it teaches the point as well as an outside image.
+
+| File | Bank original | Changes | Used in |
+| --- | --- | --- | --- |
+| `own-photos/weathered-stone-lion.webp` (800 x 889) | `own-067` | Cropped, resized | GCSE Learn `c9-pollute`, after part 3. The cause of the wear is not known, so the caption says that acid rain can cause damage like this. |
+| `own-photos/water-birds-crowding.webp` (960 x 830) | `own-010` | Cropped | GCSE Learn `b7-communities`, after part 2, before the coots |
+| `own-photos/infrared-camera-and-screen.webp` (720 x 780) | Still at 3.5 s from `own-thermal-imaging-camera.mp4` | Cropped | GCSE Learn `p6-uses`, after part 3. It replaces `thermal-image-of-hand`, because it shows the camera as well as its picture. The Wellcome file stays in the repository. |
+| `own-photos/root-tip-cells-mitosis-stages.webp` (960 x 1280) | Already used in A-level | None | GCSE Learn `b1-chrom`, after part 3 |
+
+Compared and not changed: the ammonite (`b6-fossils`), the DNA model (`b6-dna`), the four Bunsen flames (`c9-pollute`) and the burette (`c3-measure`) each show their point more clearly than the nearest bank photos (`own-062`, `own-087`, `meade-b1-091`, `meade-b1-020`).
+
 ### Wikimedia Commons pictures added 23 December 2026
 
 Licence, author and description were read from each file's own Commons record. Each picture was saved as a capture from the file page in the owner's Chrome browser, because Commons refuses downloads from the build workspace.
@@ -391,7 +404,7 @@ Cleaned copies of Mr Meade's photographs that are not yet used on any page are k
 
 Supplied by Dr Narajos with Miss Gray's permission, on the same terms as Mr Meade's photographs (reported in chat; no written permission is on file). Credit: "Miss Gray, with permission". The bank, the edits and the two placed copies are listed in [gray-photo-bank.md](gray-photo-bank.md).
 
-## A-level step and note photographs added 22 December 2026 (evening)
+## A-level step and note photographs added 22 and 23 December 2026
 
 Non-commercial licences are allowed by the owner's decision of 22 December 2026 (no adverts, no charge, nothing sold). Credits are shown under each figure by `public/alevel/lesson-photos.js`.
 
@@ -403,6 +416,12 @@ Non-commercial licences are allowed by the owner's decision of 22 December 2026 
 | `catchup-photos/algal-bloom-green-lake.webp` (768 x 720) | [Cyanobacteria](https://www.flickr.com/photos/hennake/55523867535/), described there as blue-green algae blooming on Lake Hiidenvesi, Finland | Henna K. | CC BY-NC 4.0 (read from the Flickr page) | Cropped, WebP | A-level fertilisers, leaching and eutrophication, notes. Replaced `algal-bloom-lake-surface.webp` on 23 December 2026: that photograph is by a U.S. Geological Survey employee, and the CC BY licence on Flickr had been set by a different account, so the licence could not be relied on |
 | `catchup-photos/root-nodules-medicago.webp` (730 x 487) | [Medicago italica root nodules 2.JPG](https://commons.wikimedia.org/wiki/File:Medicago_italica_root_nodules_2.JPG) | Ninjatacoshell | CC BY-SA 3.0 (read from the Commons API) | Cropped, WebP | A-level nitrogen cycle, notes |
 | `catchup-photos/tuna-gills.webp` (765 x 629) | [Tuna Gills in Situ cut.jpg](https://commons.wikimedia.org/wiki/File:Tuna_Gills_in_Situ_cut.jpg) | Chris 73 / Wikimedia Commons | CC BY-SA 3.0 (read from the Commons API) | Cropped, WebP | A-level gas exchange in fish, notes. The fish Challenge uses a different photograph (`wellcome-sturgeon-gill.webp`) |
+| `catchup-photos/galapagos-mockingbirds.webp` (1092 x 600; two panels) | A: [iNaturalist observation 301067891](https://www.inaturalist.org/observations/301067891), photo 542375619, research grade *Mimus melanotis*, on San Cristóbal. B: [iNaturalist observation 72890461](https://www.inaturalist.org/observations/72890461), photo 118926059, research grade *Mimus macdonaldi*, on Española (islands checked from the map positions) | A: Alex Reynolds. B: William Hull | CC BY-NC 4.0, both (read from the iNaturalist API) | Cropped, letters A and B added, WebP | A-level speciation, step "Allopatric speciation". Ranges: [Hoeck et al. 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2830237) |
+| `catchup-photos/elephant-seal-colony.webp` (1000 x 608) | [iNaturalist observation 117534137](https://www.inaturalist.org/observations/117534137), photo 198468503, research grade *Mirounga angustirostris* | Max Roberts | CC BY-NC 4.0 (read from the iNaturalist API) | Cropped, WebP | A-level speciation, step "Genetic drift". Population figures: [Hoelzel et al. 2024](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11009102/) |
+| `catchup-photos/pasqueflowers-on-grassland.webp` (960 x 720) | [iNaturalist observation 112519299](https://www.inaturalist.org/observations/112519299), photo 190056756, research grade *Pulsatilla vulgaris* | Jonathan Hughes | CC0 (read from the iNaturalist API) | Resized, WebP | A-level conservation, step "Why manage succession". Rarity and need for short grassland: [Plantlife](https://www.plantlife.org.uk/plants-and-fungi/pasqueflower/) |
+| `micrographs/ileum-villi-and-microvilli.webp` (960 x 1544; two panels) | A: [Inner surface of ileum](https://wellcomecollection.org/works/rmkkq4qs) (B0001113), scanning electron micrograph. B: [Gut](https://wellcomecollection.org/works/khrr6mne) (B0007599), transmission electron micrograph of mouse intestine | A: Prof Giorgio Gabella. B: Kevin Mackenzie, University of Aberdeen. Both Wellcome Collection | CC BY 4.0, both (read from the Wellcome catalogue API) | Cropped, letters A and B and labels added, WebP. The small letters Mv and M are in the original | A-level absorption in the ileum, notes |
+| `own-photos/barley-field-and-meadow.webp` (900 x 1055; two panels) | Author's own photographs, bank nos. 133 (A) and 128 (B) | Dr Narajos | Author's own | Cropped (houses removed), letters A and B added, WebP | A-level index of diversity, step "What d tells you" |
+| `own-photos/goats-on-grassland.webp` (970 x 652) | Author's own photograph, bank no. 029 | Dr Narajos | Author's own | Cropped (fence removed), slightly brightened, WebP | A-level conservation, step "Weighing the evidence" |
 
 Reused files already recorded for Human Biology: `hb-lung-mitochondrion-tem.webp` and `hb-blood-cells-sem.webp` (A-level microscopes, step "TEM and SEM") and `hb-gel-electrophoresis.webp` (A-level genetic fingerprinting notes). `hb-coeliac-biopsy.webp` (Coeliac_path.jpg, Samir, English Wikipedia, CC BY-SA 3.0; already used in Human Biology coursework) is also shown in Human Biology F174 biomarkers, step "Comparing samples".
 

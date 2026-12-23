@@ -46,6 +46,8 @@ export const gcseLearnPhotos = {
   "c9-pollute": [
     {after: 1, id: "bunsen-flames-four-air-settings", title: "Bunsen flames with different amounts of air",
       note: "In flame 1, the air hole is closed. There is not enough oxygen, so the burning is incomplete, and hot soot makes the flame yellow. The air hole is opened further for each flame. In flame 4, it is fully open and the flame is blue."},
+    {after: 2, id: "weathered-stone-lion", title: "A stone lion that has worn away",
+      note: "The face of this carved lion has almost gone. Acid rain can cause damage like this, because it reacts with some types of stone, such as limestone and marble. Wind and ordinary rain also wear stone away."},
     {after: 3, id: "haze-over-eastern-china", title: "Haze over eastern China",
     note: "A satellite photo from December 2013. The grey haze contains particulates and hides much of the land below."}
   ],
@@ -308,8 +310,12 @@ export const gcseLearnPhotos = {
     {after: 2, id: "solar-panels-florida", title: "Solar panels in Florida",
       note: "Solar panels generate electricity only when light falls on them. They generate none at night and less on a cloudy day, so they are not a reliable energy resource."}
   ],
-  "b1-chrom": {after: 1, id: "mitosis-three-stages", title: "Human cells during mitosis",
+  "b1-chrom": [
+    {after: 1, id: "mitosis-three-stages", title: "Human cells during mitosis",
     note: "Three human cells caught at different stages of mitosis. The chromosomes are stained blue and the spindle fibres red. From left to right, the chromosomes line up, are pulled apart, and end up in two separate groups."},
+    {after: 2, id: "root-tip-cells-mitosis-stages", title: "Cells in a growing root tip",
+      note: "A root tip seen through a light microscope. New cells form here by mitosis, and this helps the root to grow. Most of the cells have a round, dark nucleus. In a few cells you can see chromosomes, because the cell is dividing."}
+  ],
   "b7-land": [
     {after: 1, id: "bog-moss-isle-of-skye", title: "Bog moss on the Isle of Skye",
       note: "The red mound beside the pool is bog moss, which grows in wet ground. There is little oxygen in the wet ground, so dead moss only partly decays. Over thousands of years it builds up as peat."},
@@ -381,8 +387,8 @@ export const gcseLearnPhotos = {
   "p6-uses": [
     {after: 1, id: "goldstone-dish-antenna", title: "A dish that sends and receives microwaves",
       note: "This NASA dish in California uses microwaves to communicate with spacecraft. Satellite dishes on houses also receive microwaves, but they are much smaller."},
-    {after: 2, id: "thermal-image-of-hand", title: "A hand seen by an infrared camera",
-      note: "The camera detects infrared radiation and shows it as colours. The warm skin emits more infrared, so it looks yellow, orange and red. The sleeve emits less, so it looks green and blue."},
+    {after: 2, id: "infrared-camera-and-screen", title: "An infrared camera and its screen",
+      note: "The infrared camera is the black box at the top. The screen shows the infrared radiation that it detects, turned into colours. The people's faces emit more infrared than the cooler background, so they look red and the background looks blue."},
     {after: 4, animation: "own-uv-torch-fluorescence-in-tub"},
     {after: 5, id: "rontgen-hand-x-ray-1895", title: "One of the first X-ray pictures",
       note: "Wilhelm Röntgen made this X-ray of a hand in 1895. The bones and the ring absorb X-rays, but most of the X-rays pass through the soft tissue. On this old print the bones look dark. On a hospital X-ray they look white."}
@@ -392,6 +398,8 @@ export const gcseLearnPhotos = {
     {after: 1, animation: "own-drone-hovering-and-descending"}
   ],
   "b7-communities": [
+    {after: 1, id: "water-birds-crowding", title: "Different species in the same place",
+      note: "Swans, gulls and other water birds are crowding into the same place. When different species need the same food, they compete for it."},
     {after: 1, id: "coots-fighting", title: "Competition between two coots",
       note: "Two coots fighting on the water in London. They are the same species, so they need the same food, mates and territory."},
     {after: 2, id: "hooked-fruits-dog-fur", title: "Seeds carried by an animal",
