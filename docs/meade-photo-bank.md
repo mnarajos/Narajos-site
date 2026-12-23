@@ -300,7 +300,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b3-081.webp` | 1000 x 750 | culture vial beside a divided petri dish and pipette |
 | `meade-b3-082.webp` | 1000 x 750 | scalpel, forceps and ruler on a white tile |
 | `meade-b3-083.webp` | 750 x 1000 | digital stop-clock |
-| `meade-b3-084.webp` | 1000 x 750 | lamp, ruler, tube in a rack, stop-clock |
+| `meade-b3-084.webp` | 1000 x 750 | lamp, ruler, tube in a rack, stop-clock. PLACED: GCSE Learn b4-rate, 23 December 2026 (`pondweed-lamp-near-and-far`). |
 | `meade-b3-085.webp` | 1000 x 750 | petri dish with a dated disc ring |
 | `meade-b3-086.webp` | 600 x 829 | two panels: tube in a water bath with thermometer; stop-clock beside tubes |
 | `meade-b3-087.webp` | 1000 x 628 | screenshot of an absorbance table and graph |
@@ -311,7 +311,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b3-092.webp` | 555 x 821 | two panels: spotting tile and tubes |
 | `meade-b3-093.webp` | 1000 x 750 | close view of an antibiotic disc dispenser pack |
 | `meade-b3-094.webp` | 1000 x 750 | bottles, syringe, indicator and tubes in a rack |
-| `meade-b3-095.webp` | 1000 x 750 | lamp beside a tube of yellow liquid, stop-clock and ruler |
+| `meade-b3-095.webp` | 1000 x 750 | lamp beside a tube of yellow liquid, stop-clock and ruler. PLACED: GCSE Learn b4-rate, 23 December 2026 (`pondweed-lamp-near-and-far`). |
 | `meade-b3-096.webp` | 750 x 582 | five tubes labelled 0.0 to 1.0 with white liquid |
 | `meade-b3-097.webp` | 750 x 748 | knife cutting a yellow strip on a ruler |
 | `meade-b3-098.webp` | 1000 x 750 | lamp and ruler set-up with stop-clock |

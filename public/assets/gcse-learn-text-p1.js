@@ -531,7 +531,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Series circuits", "In a series circuit, the components are in one loop. The current is the same in every component. The potential difference of the supply is shared between the components. For example, a 12 V battery is connected to two lamps. If there is 4 V across one lamp, there is 8 V across the other."],
    ["Resistance in series", "The total resistance of components in series is the sum of their resistances. The equation is R total = R₁ + R₂. For example, a 4 Ω resistor and a 6 Ω resistor in series have a total resistance of 10 Ω."],
-   ["Parallel circuits", "In a parallel circuit, the components are on separate branches. The potential difference across each branch is the same. The total current from the supply is the sum of the currents in the branches. The diagram below compares the two types of circuit."],
+   ["Parallel circuits", "In a parallel circuit, the components are on separate branches. The potential difference across each branch is the same. The total current from the supply is the sum of the currents in the branches. The diagram below compares the two types of circuit. The photo shows an extension lead, which is a parallel circuit that many people use."],
    ["Resistance in parallel", "When you add a resistor in parallel, the total resistance decreases. The total resistance of two resistors in parallel is less than the resistance of the smaller resistor. This is because there is another path for the current."],
    ["Why resistance changes", "In series, the current has to pass through every resistor, one after the other. So each resistor adds to the total resistance. In parallel, each new branch gives the charge another path. So more current can flow for the same potential difference."]
   ],
@@ -546,7 +546,7 @@ export const gcseLearnTextP1 = {
   idea: "Some atomic nuclei are unstable. They give out radiation as they change to become more stable.",
   parts: [
    ["Unstable nuclei", "Some atomic nuclei are unstable. An unstable nucleus gives out radiation as it changes to become more stable. This is called radioactive decay. It is a random process. This means that you cannot predict which nucleus will decay next, or when it will decay."],
-   ["Activity and count rate", "Activity is the rate at which a source of unstable nuclei decays. It is measured in becquerels (Bq). One becquerel is one decay each second. Count rate is the number of decays that a detector records each second. A Geiger–Müller tube is one type of detector."],
+   ["Activity and count rate", "Activity is the rate at which a source of unstable nuclei decays. It is measured in becquerels (Bq). One becquerel is one decay each second. Count rate is the number of decays that a detector records each second. A Geiger–Müller tube is one type of detector. The photo below shows one in use."],
    ["Three types of radiation", "An alpha particle (α) is two protons and two neutrons. It is the same as a helium nucleus. A beta particle (β) is a high-speed electron. It is ejected from the nucleus when a neutron turns into a proton. A gamma ray (γ) is electromagnetic radiation from the nucleus. A nucleus can also emit a neutron (n)."],
    ["Penetrating power", "Alpha particles are absorbed by a sheet of paper, or by a few centimetres of air. Beta particles are absorbed by a thin sheet of aluminium. Gamma rays pass through both. Thick lead or thick concrete is needed to reduce them. The diagram below shows this."],
    ["Ionising power", "Radiation can ionise atoms, which means that it can knock electrons out of them. Alpha particles are the most ionising. Gamma rays are the least ionising. Alpha has the shortest range in air, and gamma has the longest."]
@@ -561,7 +561,7 @@ export const gcseLearnTextP1 = {
  "p4-equations": {
   idea: "A nuclear equation shows how a nucleus changes when it emits radiation.",
   parts: [
-   ["Nuclear symbols", "A nucleus is written with two numbers. The top number is the mass number. The bottom number is the atomic number. For example, carbon-14 has a mass number of 14 and an atomic number of 6."],
+   ["Nuclear symbols", "A nucleus is written with two numbers. The top number is the mass number. The bottom number is the atomic number. For example, carbon-14 has a mass number of 14 and an atomic number of 6. The photo below shows another example, americium-241."],
    ["Alpha and beta particles", "An alpha particle is a helium nucleus. Its mass number is 4 and its atomic number is 2. A beta particle is an electron. Its mass number is 0, and it is given the number −1 in place of an atomic number."],
    ["Alpha decay", "When a nucleus emits an alpha particle, its mass number decreases by 4 and its atomic number decreases by 2. For example, radon-219 has an atomic number of 86. It decays to polonium-215, which has an atomic number of 84. The diagram below shows this equation."],
    ["Beta decay", "When a nucleus emits a beta particle, a neutron turns into a proton. So the atomic number increases by 1. The mass number does not change. For example, carbon-14 has an atomic number of 6. It decays to nitrogen-14, which has an atomic number of 7."],
@@ -580,7 +580,7 @@ export const gcseLearnTextP1 = {
    ["Reading the graph", "On a distance–time graph, time is on the horizontal axis and distance is on the vertical axis. The line shows how far the object has travelled at each time. The graph below shows a journey in three parts."],
    ["What the line shows", "A straight line that slopes up shows a constant speed. A steeper line shows a faster speed. A horizontal line shows that the object is stationary, because the distance does not change."],
    ["Calculating speed", "The speed is the gradient of the line. speed = change in distance ÷ change in time. For example, an object travels 40 m in the first 10 s. Its speed is 40 ÷ 10 = 4 m/s."],
-   ["Average speed", "For a whole journey, average speed = total distance ÷ total time. Include the time when the object was stationary. For example, an object travels 60 m in 30 s. Its average speed is 60 ÷ 30 = 2 m/s."],
+   ["Average speed", "For a whole journey, average speed = total distance ÷ total time. Include the time when the object was stationary. For example, an object travels 60 m in 30 s. Its average speed is 60 ÷ 30 = 2 m/s. The photo below shows the dashboard of a car that is stationary."],
    ["Higher tier: curves", "If the line is a curve, the speed is changing. A curve that gets steeper shows that the object is accelerating. To find the speed at one time, draw a tangent to the curve at that time. Then calculate the gradient of the tangent."]
   ],
   watch: "A horizontal line means that the object is not moving. It does not mean a constant speed. And use the change in distance, not just the reading at the end of the section.",

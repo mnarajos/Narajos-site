@@ -967,23 +967,11 @@ export function halfLifeGraph() {
 
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
 export const gcseLearnFigures = {
-  "c4-solsalt": {after: 2, build: saltThreeStages},
   "c4-electro": {after: 3, build: leadBromideCell},
   "c5-profiles": {after: 2, build: profileExothermic},
-  "b4-rate": {after: 1, build: limitingOneLine},
   "p4-halflife": {after: 2, build: halfLifeGraph},
-  "p2-series": {after: 2, build: seriesParallelCompare},
-  "p4-decay": {after: 3, build: penetrationThree},
-  "p4-equations": {after: 2, build: alphaEquation},
-  "p5-dtgraph": {after: 0, build: distanceTimeThree},
   "p5-vtgraph": {after: 0, build: velocityTimeThree},
   "p7-motor": {after: 1, build: flemingDirections},
-  "p7-motors": {after: 1, build: coilForces},
-  "c1-particles": {after: 0, build: atomLithium},
-  "c1-isotopes": {after: 1, build: chlorineIsotopes},
-  "c2-ionic2": {after: 2, build: sodiumChlorideTransfer},
-  "c3-conserve": {after: 3, build: balancedMagnesium},
-  "c3-mr": {after: 2, build: formulaMassSum},
   "b2-digestion": [
     {after: 2, build: digestionOrgans},
     {after: 3, build: bileDroplets}

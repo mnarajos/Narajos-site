@@ -133,7 +133,7 @@ export const year9 = {
       ["Sodium atom", "11", "12", "11"], ["Sodium ion", "11", "12", "10"], ["Different sodium isotope", "11", "13", "11"]]],
     [
       {...teach("Protons identify the element",
-        "An atom has a nucleus made of protons and neutrons, with electrons around it. The **number of protons is the atomic number**. It identifies the element: every sodium atom has 11 protons.",
+        "An atom has a nucleus made of protons and neutrons, with electrons around it. The **number of protons is the atomic number**. It identifies the element: every sodium atom has 11 protons. The photo shows two pieces of sodium.",
         q("Which number tells you all three examples are sodium?", "11 protons", "Every sodium nucleus contains 11 protons.", "12 neutrons", "11 electrons")),
         after: () => year9Visual("atomic-number")},
       teach("Ions and charge",
@@ -202,7 +202,7 @@ export const year9 = {
       ["A", "100 W", "2 s", "200 J"], ["B", "50 W", "10 s", "500 J"]]],
     [
       {...teach("Power",
-        "Power is **the rate at which energy is transferred**. It is measured in watts. One watt is one joule transferred each second.",
+        "Power is **the rate at which energy is transferred**. It is measured in watts. One watt is one joule transferred each second. The photo shows a meter that measures the power of an appliance.",
         q("Which device transfers energy faster?", "A, because its power is higher.", "Watts show joules transferred each second.", "B, because it runs for longer.", "They transfer energy at the same rate.")),
         after: () => year9Visual("energy-transfer")},
       teach("Total energy transferred",
@@ -405,6 +405,8 @@ for (const [id, index, ...entry] of [
   ["osmosis", 4, "potato-cylinder-balance", "Finding the mass of a potato piece", "This balance reads 6.70 g. It measures to 0.01 g, so it can detect a very small change in mass."],
   ["energy-stores", 2, "racing-car-hot-brakes", "Brakes hot enough to glow", "The red glow is the brake disc inside the front wheel of a racing car. Friction has made it very hot."],
   ["gas-exchange", 0, "air-sacs-in-a-lung-sem", "Alveoli in a lung", "Lung tissue seen with a scanning electron microscope. Each hollow is an alveolus. The colour is added by computer."],
+  ["atomic-number", 0, "sodium-pieces-on-glass", "Two pieces of sodium", "Sodium is a soft metal. The shiny side was freshly cut. Each piece is made of a huge number of sodium atoms."],
+  ["energy-transfer", 0, "plug-in-power-meter", "Measuring the power of an appliance", "An appliance is plugged into this meter. The display reads 10 watts, so the appliance transfers 10 joules of energy each second."],
   ["molecular-melting", 2, "dry-ice-turning-to-gas", "Dry ice in water", "Dry ice is solid carbon dioxide, a simple molecular substance. It turns into a gas far below 0 °C. The white fog is water vapour from the air that has condensed in the cold."]
 ]) {
   const step = year9[id].steps[index], build = realPhoto(...entry);

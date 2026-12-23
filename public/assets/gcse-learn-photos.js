@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alveolusGases, animalCellLabelled, aqueousRules, ballStores, breedingLargerFlowers, cellCycleThree, contraceptionSites, controlSystem, endocrineGlands, exoEndoCups, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionLattice, irradiationContamination, ivThreeGraphs, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMembrane, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, sameCurrentLoop, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
+import { agarCubes, alphaEquation, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionLattice, irradiationContamination, ivThreeGraphs, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, seriesParallelCompare, sexPunnettSquare, sodiumChlorideTransfer, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -8,6 +8,31 @@ export const gcseLearnPhotos = {
     {after: 2, build: voltmeterParallel},
     {after: 3, id: "resistance-wire-apparatus-and-clip", title: "Finding the resistance of a wire",
       note: "A: the ammeter, the voltmeter and the power supply are behind a metre rule. B: the wire lies along the rule. A crocodile clip grips the wire, and you move the clip to change the length."}
+  ],
+  "p2-series": [
+    {after: 2, build: seriesParallelCompare},
+    {after: 2, id: "extension-lead-four-sockets", title: "Sockets in parallel",
+      note: "The four sockets in this extension lead are connected in parallel. So each appliance that you plug in gets the full potential difference of the supply."}
+  ],
+  "p4-decay": [
+    {after: 1, id: "geiger-counter-on-tree-chernobyl", title: "Measuring a count rate",
+      note: "This detector uses a Geiger–Müller tube. It reads 2518 CPS, which means 2518 counts per second. The tree is near Chernobyl, where a nuclear reactor exploded in 1986."},
+    {after: 3, build: penetrationThree}
+  ],
+  "p4-equations": [
+    {after: 0, id: "smoke-detector-americium-241", title: "Americium-241 in a smoke detector",
+      note: "Some smoke detectors contain a very small amount of americium-241. The number 241 is its mass number."},
+    {after: 2, build: alphaEquation}
+  ],
+  "p5-dtgraph": [
+    {after: 0, build: distanceTimeThree},
+    {after: 3, id: "car-dashboard-stationary", title: "A stationary car",
+      note: "The car is stationary, so its speed is 0 mph. Its total distance stays at 24 198 miles until it moves again."}
+  ],
+  "p7-motors": [
+    {after: 1, build: coilForces},
+    {after: 1, id: "toy-motor-horseshoe-magnet", title: "A toy motor, probably from about 1950",
+      note: "The green part is the magnet. The copper coil is between its poles. The coil and the rod turn when there is a current in the coil."}
   ],
   "p2-components": [
     {after: 1, id: "filament", title: "The filament of a lamp",
@@ -108,6 +133,41 @@ export const gcseLearnPhotos = {
     {after: 3, id: "anopheles-mosquito-feeding", title: "A mosquito feeding on blood",
     note: "An Anopheles mosquito on a person's skin in Australia. Its body is swollen and red with blood. Anopheles mosquitoes are the vectors of malaria in many warm countries."},
     {after: 4, build: malariaVector}
+  ],
+  "c1-particles": [
+    {after: 0, build: atomLithium},
+    {after: 2, id: "lithium-freshly-cut", title: "A piece of lithium",
+      note: "This lithium is held in a gloved hand. The shiny side was freshly cut. The piece is made of a huge number of lithium atoms."}
+  ],
+  "c1-isotopes": [
+    {after: 1, build: chlorineIsotopes},
+    {after: 3, id: "chlorine-sample-and-relative-atomic-mass", title: "The relative atomic mass of chlorine",
+      note: "The glass tube on the left holds chlorine gas. The pink tile gives the relative atomic mass of chlorine as 35.4527, which rounds to 35.5."}
+  ],
+  "c2-ionic2": [
+    {after: 0, id: "sodium-and-chlorine", title: "A metal and a non-metal",
+      note: "A: sodium, a metal. B: chlorine, a non-metal. It is a pale green gas, sealed in a glass tube. Sodium reacts with chlorine to make sodium chloride."},
+    {after: 2, build: sodiumChlorideTransfer}
+  ],
+  "c3-conserve": [
+    {after: 2, id: "lime-kilns-talybont", title: "Old lime kilns in Wales",
+      note: "Limestone was heated in kilns like these. Limestone is mostly calcium carbonate. The calcium oxide that was made is also called lime."},
+    {after: 3, build: balancedMagnesium}
+  ],
+  "c3-mr": [
+    {after: 2, build: formulaMassSum},
+    {after: 2, id: "carbon-dioxide-cylinder-label", title: "A cylinder of carbon dioxide",
+      note: "This cylinder holds carbon dioxide for making fizzy drinks. The label gives the formula and the name."}
+  ],
+  "b4-rate": [
+    {after: 1, build: limitingOneLine},
+    {after: 3, id: "pondweed-lamp-near-and-far", title: "The pondweed practical",
+      note: "A: the lamp is close to the tube. B: the lamp is further away, so the light intensity at the pondweed is lower. A ruler measures the distance, and the stop-clock times one minute."}
+  ],
+  "c4-solsalt": [
+    {after: 2, build: saltThreeStages},
+    {after: 3, id: "making-copper-sulfate-steps", title: "Making copper sulfate crystals",
+      note: "A: warm sulfuric acid is stirred with black copper oxide. B: black solid stays in the filter paper, and a blue solution passes into the flask. C: the solution is heated over a beaker of hot water, which is a water bath. D: blue crystals of copper sulfate."}
   ],
   "c4-neutral": [
     {after: 1, id: "acid-base-and-copper-sulfate", title: "An acid, a base and the salt that they make",
@@ -545,8 +605,12 @@ export const gcseLearnPhotos = {
     note: "Sea lettuce, a green seaweed, lines a gully between wet rocks. It is an alga, so it makes glucose by photosynthesis."},
     {after: 1, id: "ladybird-among-aphids", title: "A predator and its prey",
     note: "A seven-spot ladybird on a stem covered in aphids, photographed in Spain. Ladybirds are predators, and aphids are their prey."}],
-  "b7-biodiv": {after: 0, id: "meadow-beside-new-houses", title: "A meadow beside new houses",
-    note: "Tall grasses and flowering plants grow together in a meadow. Houses stand beside it, and one is still being built."},
+  "b7-biodiv": [
+    {after: 0, id: "meadow-beside-new-houses", title: "A meadow beside new houses",
+      note: "Tall grasses and flowering plants grow together in a meadow. Houses stand beside it, and one is still being built."},
+    {after: 1, id: "landfill-compactor-on-waste", title: "A landfill site",
+      note: "Waste is dumped and buried at a landfill site. This machine pushes the waste and squashes it down."}
+  ],
   "b7-maintain": {after: 0, id: "cattle-field-with-hedgerows", title: "Hedgerows between fields",
     note: "Cattle graze in a field. The fields beyond are separated by hedgerows and lines of trees."},
   "b6-variation": [

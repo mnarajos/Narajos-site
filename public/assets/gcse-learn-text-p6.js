@@ -199,7 +199,7 @@ export const gcseLearnTextP6 = {
   idea: "This is Higher tier content. A coil of wire that carries a current in a magnetic field rotates. This is how an electric motor works.",
   parts: [
    ["A coil in a magnetic field", "An electric motor has a coil of wire between the poles of a magnet. When there is a current in the coil, each side of the coil experiences a force. This is the motor effect."],
-   ["Why the coil turns", "The current flows in opposite directions in the two sides of the coil. So the forces on the two sides are in opposite directions. One side is pushed up and the other side is pushed down. These forces make the coil rotate. The diagram below shows this."],
+   ["Why the coil turns", "The current flows in opposite directions in the two sides of the coil. So the forces on the two sides are in opposite directions. One side is pushed up and the other side is pushed down. These forces make the coil rotate. The diagram below shows this. The photo shows a real motor."],
    ["Finding the direction", "Use Fleming’s left-hand rule for each side of the coil. The field is the same for both sides. The current is in the opposite direction, so the thumb points the opposite way."],
    ["Making the motor faster", "The forces on the coil are larger if the current is larger. They are also larger if the magnetic field is stronger. More turns of wire on the coil also give a larger turning effect. Each of these changes makes the motor turn faster."],
    ["Reversing the motor", "To make the motor turn the other way, reverse the current. Or reverse the magnetic field, by swapping the poles of the magnet. If you reverse both, the motor turns in the same direction as before."]
