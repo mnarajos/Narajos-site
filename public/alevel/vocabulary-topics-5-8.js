@@ -180,7 +180,7 @@
 
   add(5, "biomass", [], [biology + "46-2-energy-flow-through-ecosystems"], [
     {id: "biomass", term: "Biomass", topics: [5, 7],
-      meaning: "The mass of living material in an organism, group or area.", here: "Dry mass is often used so that differences in water content do not affect the comparison."},
+      meaning: "The mass of the organic material made by living things, including dead organisms. It can be measured for a whole ecosystem or for one part of it, such as one trophic level.", here: "Dry mass is often used so that differences in water content do not affect the comparison."},
     {id: "calorimetry", term: "Calorimetry", variants: ["calorimeter"], support: "selective",
       meaning: "Measuring energy transferred as heat.", here: "Burning a sample and measuring the rise in water temperature can estimate its chemical energy store."},
     {id: "photoautotroph", term: "Photoautotroph", variants: ["photoautotrophs", "photoautotrophic"], support: "selective",
