@@ -493,5 +493,117 @@ export const gcseLearnTextP1 = {
    "Energy is transferred by heating, by a force that does work, or by a current that does work.",
    "To describe a change, name the store that loses energy and the store that gains it."
   ]
+ },
+ "p2-resistance": {
+  idea: "The current in a component depends on the potential difference across it and on its resistance.",
+  parts: [
+   ["What resistance does", "A potential difference across a component makes charge flow through it. Resistance opposes the flow of charge. For the same potential difference, a greater resistance gives a smaller current. Potential difference is measured in volts (V). Resistance is measured in ohms (Ω)."],
+   ["The equation", "potential difference = current × resistance. In symbols, V = I R. To find the resistance, divide the potential difference by the current. For example, the potential difference across a resistor is 6 V and the current is 0.3 A. The resistance is 6 ÷ 0.3 = 20 Ω."],
+   ["Using a voltmeter", "A voltmeter measures potential difference. Connect it in parallel with the component, which means across it. An ammeter is different. It is connected in series with the component. The diagram below shows both meters."],
+   ["The length of a wire", "In the required practical, you find how the length of a wire affects its resistance. Connect the wire in a circuit with an ammeter and a voltmeter. Move a crocodile clip to change the length. For each length, record the current and the potential difference, and calculate the resistance."],
+   ["Results and accuracy", "The resistance of the wire is directly proportional to its length. So if the length doubles, the resistance doubles. A current heats the wire, and this changes its resistance. So use a small current, and switch off the circuit between readings. This keeps the temperature of the wire constant."]
+  ],
+  watch: "A voltmeter goes in parallel and an ammeter goes in series. Also check the unit of current. Change milliamps to amps before you use V = I R: 480 mA is 0.48 A.",
+  take: [
+   "potential difference = current × resistance (V = I R)",
+   "A voltmeter is connected in parallel with a component. An ammeter is connected in series.",
+   "The resistance of a wire is directly proportional to its length, at a constant temperature."
+  ]
+ },
+ "p2-components": {
+  idea: "A graph of current against potential difference shows how the resistance of a component behaves.",
+  parts: [
+   ["A resistor at constant temperature", "For a resistor at a constant temperature, the current is directly proportional to the potential difference. The graph is a straight line through the origin. The resistance stays constant. A component like this is called an ohmic conductor."],
+   ["A filament lamp", "A current heats the filament of a lamp. As the temperature of the filament increases, its resistance increases. So the graph is a curve. It gets less steep as the potential difference increases. The graphs below compare a resistor, a filament lamp and a diode."],
+   ["A diode", "In a diode, the current flows in one direction only. The diode has a very high resistance in the reverse direction. So the graph is flat at zero on one side, and it rises steeply on the other side."],
+   ["A thermistor", "The resistance of a thermistor decreases as the temperature increases. So the current in it increases when it gets warmer. A thermistor is used in a thermostat, which can switch a heater on or off."],
+   ["A light-dependent resistor", "The resistance of a light-dependent resistor (LDR) decreases as the light intensity increases. In the dark, its resistance is high. An LDR is used to switch lights on when it gets dark."]
+  ],
+  watch: "For a filament lamp, say that the temperature increases, so the resistance increases. Do not write only that the lamp ‘gets hot’. And write ‘light intensity’, not ‘the amount of light’.",
+  take: [
+   "Ohmic conductor: current is directly proportional to potential difference, so the resistance is constant.",
+   "Filament lamp: the resistance increases as the temperature increases. Diode: current flows in one direction only.",
+   "Thermistor: resistance decreases as temperature increases. LDR: resistance decreases as light intensity increases."
+  ]
+ },
+ "p2-series": {
+  idea: "Components can be connected in series, in one loop, or in parallel, on separate branches.",
+  parts: [
+   ["Series circuits", "In a series circuit, the components are in one loop. The current is the same in every component. The potential difference of the supply is shared between the components. For example, a 12 V battery is connected to two lamps. If there is 4 V across one lamp, there is 8 V across the other."],
+   ["Resistance in series", "The total resistance of components in series is the sum of their resistances. The equation is R total = R₁ + R₂. For example, a 4 Ω resistor and a 6 Ω resistor in series have a total resistance of 10 Ω."],
+   ["Parallel circuits", "In a parallel circuit, the components are on separate branches. The potential difference across each branch is the same. The total current from the supply is the sum of the currents in the branches. The diagram below compares the two types of circuit."],
+   ["Resistance in parallel", "When you add a resistor in parallel, the total resistance decreases. The total resistance of two resistors in parallel is less than the resistance of the smaller resistor. This is because there is another path for the current."],
+   ["Why resistance changes", "In series, the current has to pass through every resistor, one after the other. So each resistor adds to the total resistance. In parallel, each new branch gives the charge another path. So more current can flow for the same potential difference."]
+  ],
+  watch: "Do not add the resistances of resistors in parallel. The total is less than the smallest one. You do not need to calculate it.",
+  take: [
+   "Series: the current is the same in each component, and the potential difference is shared. R total = R₁ + R₂",
+   "Parallel: the potential difference across each branch is the same, and the currents in the branches add up.",
+   "Adding a resistor in series increases the total resistance. Adding one in parallel decreases it."
+  ]
+ },
+ "p4-decay": {
+  idea: "Some atomic nuclei are unstable. They give out radiation as they change to become more stable.",
+  parts: [
+   ["Unstable nuclei", "Some atomic nuclei are unstable. An unstable nucleus gives out radiation as it changes to become more stable. This is called radioactive decay. It is a random process. This means that you cannot predict which nucleus will decay next, or when it will decay."],
+   ["Activity and count rate", "Activity is the rate at which a source of unstable nuclei decays. It is measured in becquerels (Bq). One becquerel is one decay each second. Count rate is the number of decays that a detector records each second. A Geiger–Müller tube is one type of detector."],
+   ["Three types of radiation", "An alpha particle (α) is two protons and two neutrons. It is the same as a helium nucleus. A beta particle (β) is a high-speed electron. It is ejected from the nucleus when a neutron turns into a proton. A gamma ray (γ) is electromagnetic radiation from the nucleus. A nucleus can also emit a neutron (n)."],
+   ["Penetrating power", "Alpha particles are absorbed by a sheet of paper, or by a few centimetres of air. Beta particles are absorbed by a thin sheet of aluminium. Gamma rays pass through both. Thick lead or thick concrete is needed to reduce them. The diagram below shows this."],
+   ["Ionising power", "Radiation can ionise atoms, which means that it can knock electrons out of them. Alpha particles are the most ionising. Gamma rays are the least ionising. Alpha has the shortest range in air, and gamma has the longest."]
+  ],
+  watch: "A beta particle is an electron, but it does not come from the shells. It comes from the nucleus, when a neutron turns into a proton.",
+  take: [
+   "Radioactive decay is random. Activity is the rate of decay, in becquerels (Bq).",
+   "Alpha: a helium nucleus. Beta: a high-speed electron from the nucleus. Gamma: an electromagnetic wave.",
+   "Alpha is the most ionising and the least penetrating. Gamma is the least ionising and the most penetrating."
+  ]
+ },
+ "p4-equations": {
+  idea: "A nuclear equation shows how a nucleus changes when it emits radiation.",
+  parts: [
+   ["Nuclear symbols", "A nucleus is written with two numbers. The top number is the mass number. The bottom number is the atomic number. For example, carbon-14 has a mass number of 14 and an atomic number of 6."],
+   ["Alpha and beta particles", "An alpha particle is a helium nucleus. Its mass number is 4 and its atomic number is 2. A beta particle is an electron. Its mass number is 0, and it is given the number −1 in place of an atomic number."],
+   ["Alpha decay", "When a nucleus emits an alpha particle, its mass number decreases by 4 and its atomic number decreases by 2. For example, radon-219 has an atomic number of 86. It decays to polonium-215, which has an atomic number of 84. The diagram below shows this equation."],
+   ["Beta decay", "When a nucleus emits a beta particle, a neutron turns into a proton. So the atomic number increases by 1. The mass number does not change. For example, carbon-14 has an atomic number of 6. It decays to nitrogen-14, which has an atomic number of 7."],
+   ["Gamma rays and balancing", "When a nucleus emits a gamma ray, its mass number and its atomic number do not change. Every nuclear equation must balance. The mass numbers have the same total on both sides. So do the atomic numbers."]
+  ],
+  watch: "In beta decay, the atomic number goes up by 1. It does not go down. A neutron turns into a proton, so there is one more proton.",
+  take: [
+   "Alpha decay: the mass number decreases by 4 and the atomic number decreases by 2.",
+   "Beta decay: the mass number stays the same and the atomic number increases by 1.",
+   "In a nuclear equation, the mass numbers and the atomic numbers balance on both sides."
+  ]
+ },
+ "p5-dtgraph": {
+  idea: "A distance–time graph shows how far an object has travelled at each time. Its gradient is the speed.",
+  parts: [
+   ["Reading the graph", "On a distance–time graph, time is on the horizontal axis and distance is on the vertical axis. The line shows how far the object has travelled at each time. The graph below shows a journey in three parts."],
+   ["What the line shows", "A straight line that slopes up shows a constant speed. A steeper line shows a faster speed. A horizontal line shows that the object is stationary, because the distance does not change."],
+   ["Calculating speed", "The speed is the gradient of the line. speed = change in distance ÷ change in time. For example, an object travels 40 m in the first 10 s. Its speed is 40 ÷ 10 = 4 m/s."],
+   ["Average speed", "For a whole journey, average speed = total distance ÷ total time. Include the time when the object was stationary. For example, an object travels 60 m in 30 s. Its average speed is 60 ÷ 30 = 2 m/s."],
+   ["Higher tier: curves", "If the line is a curve, the speed is changing. A curve that gets steeper shows that the object is accelerating. To find the speed at one time, draw a tangent to the curve at that time. Then calculate the gradient of the tangent."]
+  ],
+  watch: "A horizontal line means that the object is not moving. It does not mean a constant speed. And use the change in distance, not just the reading at the end of the section.",
+  take: [
+   "The gradient of a distance–time graph is the speed. A steeper line means a faster speed.",
+   "A horizontal line means that the object is stationary.",
+   "Higher tier: for a curve, the speed is the gradient of the tangent."
+  ]
+ },
+ "p5-vtgraph": {
+  idea: "A velocity–time graph shows how the velocity of an object changes with time. Its gradient is the acceleration.",
+  parts: [
+   ["Reading the graph", "On a velocity–time graph, time is on the horizontal axis and velocity is on the vertical axis. The line shows the velocity of the object at each time. The graph below shows a journey in three parts."],
+   ["What the line shows", "A line that slopes up shows that the object is accelerating. A line that slopes down shows that it is decelerating. A horizontal line shows a constant velocity. The object is still moving."],
+   ["Calculating acceleration", "The acceleration is the gradient of the line. acceleration = change in velocity ÷ time taken. For example, the velocity increases from 0 m/s to 8 m/s in 4 s. The acceleration is 8 ÷ 4 = 2 m/s²."],
+   ["Deceleration", "If the velocity decreases, the change in velocity is negative. For example, the velocity falls from 8 m/s to 0 m/s in 2 s. The acceleration is −8 ÷ 2 = −4 m/s². So the deceleration is 4 m/s²."],
+   ["Higher tier: distance travelled", "The area under a velocity–time graph is the distance travelled. Split the area into rectangles and triangles. A rectangle is base × height. A triangle is ½ × base × height. For example, a triangle with a base of 4 s and a height of 8 m/s shows a distance of ½ × 4 × 8 = 16 m."]
+  ],
+  watch: "On a velocity–time graph, a horizontal line means a constant velocity. It does not mean that the object has stopped. Check which type of graph you have been given.",
+  take: [
+   "The gradient of a velocity–time graph is the acceleration.",
+   "A horizontal line means a constant velocity. A line that slopes down means deceleration.",
+   "Higher tier: the area under the graph is the distance travelled."
+  ]
  }
 };

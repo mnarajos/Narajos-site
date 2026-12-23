@@ -8748,3 +8748,16 @@ In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on 
 - **`formulaMassSum`** (`c3-mr`). One job: the sum for CO₂.
 - **`openSealedFlask`** (`c3-gasmass`). One job: the reading decreases only when the gas can escape. The result is written on each balance.
 
+## 23 December 2026: nine figures for the electricity, radiation, motion graph and motor Learn lessons
+
+In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on a 320px screen). Circuit symbols follow the specification.
+
+- **`voltmeterParallel`** (`p2-resistance`). One job: ammeter in series, voltmeter in parallel.
+- **`ivThreeGraphs`** (`p2-components`). One job: the three shapes. Each graph is named, so colour is not the only cue.
+- **`seriesParallelCompare`** (`p2-series`). One job: one loop against two branches.
+- **`penetrationThree`** (`p4-decay`). One job: what absorbs each type. The gamma arrow ends inside the lead and is dashed, and the caption says that lead only reduces it.
+- **`alphaEquation`** (`p4-equations`). One job: the top numbers and the bottom numbers balance.
+- **`distanceTimeThree`** (`p5-dtgraph`) and **`velocityTimeThree`** (`p5-vtgraph`). One job each: a journey in three parts, with values that the text uses.
+- **`flemingDirections`** (`p7-motor`). One job: three directions at right angles. With force up and field to the right, the current is towards the viewer.
+- **`coilForces`** (`p7-motors`). One job: opposite forces on the two sides make the coil rotate.
+

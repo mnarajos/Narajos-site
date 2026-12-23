@@ -727,8 +727,148 @@ export function openSealedFlask() {
     "The words on each balance say what happens to the reading. In the sealed flask, the gas is still there, so its mass is still measured.");
 }
 
+// Shared circuit parts for the electricity figures.
+const WIRE = 'fill="none" stroke="#000" stroke-width="2.2"';
+const meterSym = (x, y, letter) => `<circle cx="${x}" cy="${y}" r="19" fill="#dce8f5" stroke="#2f5f96" stroke-width="2.2"/><text x="${x}" y="${y + 7}" font-size="20" font-weight="700" text-anchor="middle" fill="#000">${letter}</text>`;
+const resistorSym = (x, y, w = 46) => `<rect x="${x - w / 2}" y="${y - 10}" width="${w}" height="20" fill="#fff" stroke="#000" stroke-width="2.2"/>`;
+const lampSym = (x, y) => `<circle cx="${x}" cy="${y}" r="15" fill="#fff6d6" stroke="#000" stroke-width="2.2"/><path d="M${x - 10.6} ${y - 10.6}L${x + 10.6} ${y + 10.6}M${x + 10.6} ${y - 10.6}L${x - 10.6} ${y + 10.6}" stroke="#000" stroke-width="2.2"/>`;
+const cellSym = (x, y) => `<rect x="${x - 6}" y="${y - 20}" width="24" height="40" fill="#f3f7f6"/><path d="M${x} ${y - 18}V${y + 18}" stroke="#000" stroke-width="2.2"/><path d="M${x + 12} ${y - 10}V${y + 10}" stroke="#000" stroke-width="6"/>`;
+
+// An ammeter in series with a resistor and a voltmeter in parallel with it.
+export function voltmeterParallel() {
+  return picture("Where the two meters go",
+    diagram("A circuit with one loop: a cell at the top, an ammeter on the left side and a resistor at the bottom. A voltmeter is connected across the resistor, on its own small branch below it.", `
+      <path d="M40 34H280V150H40Z" ${WIRE}/>
+      ${cellSym(154, 34)}${meterSym(40, 92, "A")}${resistorSym(160, 150, 56)}
+      <path d="M100 150V206H141M179 206H220V150" ${WIRE}/>${meterSym(160, 206, "V")}
+      <circle cx="100" cy="150" r="3.6" fill="#000"/><circle cx="220" cy="150" r="3.6" fill="#000"/>
+      ${large(160, 76, "Cell")}${large(160, 128, "Resistor")}
+      ${large(66, 99, "in series", "start")}${large(160, 250, "in parallel")}
+      `, 320, 258),
+    "The ammeter (A) is in the same loop as the resistor. The voltmeter (V) is connected across the resistor.");
+}
+
+// Current against potential difference for a resistor, a filament lamp and a diode.
+export function ivThreeGraphs() {
+  const axes = (x, name) => `<path d="M${x} 20V160M${x - 44} 90H${x + 44}" stroke="#000" stroke-width="1.8"/>${large(x, 188, name)}`;
+  return picture("Three graphs of current against potential difference",
+    diagram("Three small graphs, each with current on the vertical axis and potential difference on the horizontal axis. Resistor: a straight line through the origin. Filament lamp: an S-shaped curve through the origin that gets less steep at each end. Diode: a flat line along the axis on the left, which rises steeply on the right.", `
+      ${axes(54, "Resistor")}<path d="M18 138L90 42" stroke="#2f5f96" stroke-width="3.4" fill="none"/>
+      ${axes(160, "Lamp")}<path d="M118 122Q146 116 160 90Q174 64 202 58" stroke="#b4540a" stroke-width="3.4" fill="none"/>
+      ${axes(266, "Diode")}<path d="M224 90H278Q288 90 292 70L298 36" stroke="#3f6b2a" stroke-width="3.4" fill="none"/>
+      `, 320, 198),
+    "Each graph has current on the vertical axis and potential difference on the horizontal axis. The left half of each graph shows the current reversed.");
+}
+
+// One loop with two lamps, and two branches with one lamp each.
+export function seriesParallelCompare() {
+  return picture("Series and parallel",
+    diagram("Two circuits. In the series circuit, a cell and two lamps are in one loop. In the parallel circuit, a cell is connected to two lamps, and each lamp is on its own branch.", `
+      <path d="M160 6V196" stroke="#8a949e" stroke-width="1.4" stroke-dasharray="4 4"/>
+      ${large(80, 22, "Series")}${large(240, 22, "Parallel")}
+      <path d="M22 52H138V150H22Z" ${WIRE}/>${cellSym(74, 52)}${lampSym(52, 150)}${lampSym(108, 150)}
+      <path d="M182 52H298V168H182Z" ${WIRE}/><path d="M182 110H298" ${WIRE}/>${cellSym(234, 52)}${lampSym(240, 110)}${lampSym(240, 168)}
+      <circle cx="182" cy="110" r="3.6" fill="#000"/><circle cx="298" cy="110" r="3.6" fill="#000"/>
+      ${large(80, 190, "one loop")}${large(240, 206, "two branches")}
+      `, 320, 216),
+    "In series, the same current flows through both lamps. In parallel, each lamp has the full potential difference of the cell across it.");
+}
+
+// What absorbs alpha, beta and gamma radiation.
+export function penetrationThree() {
+  const row = (y, name, stop, colour, dash) => `${large(6, y + 7, name, "start")}<path d="M76 ${y}H${stop - 10}" stroke="${colour}" stroke-width="4" ${dash ? 'stroke-dasharray="9 6"' : ""}/><path d="M${stop} ${y}L${stop - 13} ${y - 7}V${y + 7}Z" fill="${colour}"/>`;
+  return picture("What absorbs each type of radiation",
+    diagram("Three arrows travel from left to right towards three barriers: a sheet of paper, a sheet of aluminium and a thick block of lead. The alpha arrow stops at the paper. The beta arrow passes through the paper and stops at the aluminium. The gamma arrow passes through the paper and the aluminium and ends inside the lead.", `
+      <rect x="128" y="34" width="6" height="140" fill="#fff" stroke="#59636f" stroke-width="1.8"/>
+      <rect x="196" y="34" width="12" height="140" fill="#cfd6dd" stroke="#59636f" stroke-width="1.8"/>
+      <rect x="262" y="34" width="46" height="140" fill="#7f8a96" stroke="#3b444d" stroke-width="1.8"/>
+      ${row(62, "Alpha", 126, "#b4540a", false)}${row(104, "Beta", 194, "#2f5f96", false)}${row(146, "Gamma", 284, "#3f6b2a", true)}
+      ${large(131, 24, "Paper")}${large(202, 198, "Aluminium")}${large(285, 24, "Lead")}
+      `, 320, 208),
+    "Thick lead reduces gamma radiation, but some can still pass through. The gamma arrow is dashed, because gamma is a wave and not a particle.");
+}
+
+// Alpha decay of radon-219 as a balanced nuclear equation.
+export function alphaEquation() {
+  const nuc = (x, top, low, sym) => `<text x="${x - 4}" y="62" font-size="19" font-weight="600" text-anchor="end" fill="#000">${top}</text><text x="${x - 4}" y="92" font-size="19" font-weight="600" text-anchor="end" fill="#000">${low}</text><text x="${x}" y="84" font-size="34" font-weight="600" fill="#000">${sym}</text>`;
+  return picture("Alpha decay of radon-219",
+    diagram("A nuclear equation. Radon, mass number 219 and atomic number 86, changes into polonium, mass number 215 and atomic number 84, plus a helium nucleus, mass number 4 and atomic number 2. Below, the mass numbers are checked: 219 equals 215 plus 4. The atomic numbers are checked: 86 equals 84 plus 2.", `
+      ${nuc(50, 219, 86, "Rn")}${flow(108, 148, 74)}${nuc(190, 215, 84, "Po")}${large(240, 82, "+")}${nuc(270, 4, 2, "He")}
+      ${large(160, 138, "Mass numbers: 219 = 215 + 4")}${large(160, 168, "Atomic numbers: 86 = 84 + 2")}
+      `, 320, 182),
+    "The top numbers balance, and the bottom numbers balance. The helium nucleus is the alpha particle.");
+}
+
+// A distance-time graph in three parts: steady, stationary, faster.
+export function distanceTimeThree() {
+  const X = t => 52 + t * 8.2, Y = d => 196 - d * 2.1;
+  return picture("A journey in three parts",
+    diagram("A distance–time graph. From 0 to 10 seconds, a straight line rises from 0 to 40 metres. From 10 to 20 seconds, the line is horizontal at 40 metres. From 20 to 30 seconds, a steeper straight line rises from 40 to 80 metres.", `
+      ${[0, 20, 40, 60, 80].map(d => `<path d="M52 ${Y(d)}H304" stroke="#d5dbe1" stroke-width="1"/>${large(44, Y(d) + 7, d, "end")}`).join("")}
+      <path d="M52 18V196H304" fill="none" stroke="#000" stroke-width="2"/>
+      ${[0, 10, 20, 30].map(t => `<path d="M${X(t)} 196V202" stroke="#000" stroke-width="2"/>${large(X(t), 222, t)}`).join("")}
+      <path d="M${X(0)} ${Y(0)}L${X(10)} ${Y(40)}H${X(20)}L${X(30)} ${Y(80)}" fill="none" stroke="#2f5f96" stroke-width="3.6"/>
+      ${large(X(15), Y(40) - 10, "stationary")}
+      ${large(6, 14, "Distance (m)", "start")}${large(178, 248, "Time (s)")}
+      `, 320, 256),
+    "First part: 40 m in 10 s, so the speed is 4 m/s. Middle part: the object is stationary. Last part: 40 m in 10 s again, so the speed is 4 m/s.");
+}
+
+// A velocity-time graph in three parts: speeding up, steady, slowing down.
+export function velocityTimeThree() {
+  const X = t => 52 + t * 20.5, Y = v => 196 - v * 20;
+  return picture("A journey in three parts",
+    diagram("A velocity–time graph. From 0 to 4 seconds, a straight line rises from 0 to 8 metres per second. From 4 to 10 seconds, the line is horizontal at 8 metres per second. From 10 to 12 seconds, a straight line falls from 8 metres per second to 0.", `
+      ${[0, 2, 4, 6, 8].map(v => `<path d="M52 ${Y(v)}H304" stroke="#d5dbe1" stroke-width="1"/>${large(44, Y(v) + 7, v, "end")}`).join("")}
+      <path d="M52 18V196H304" fill="none" stroke="#000" stroke-width="2"/>
+      ${[0, 4, 8, 12].map(t => `<path d="M${X(t)} 196V202" stroke="#000" stroke-width="2"/>${large(X(t), 222, t)}`).join("")}
+      <path d="M${X(0)} ${Y(0)}L${X(4)} ${Y(8)}H${X(10)}L${X(12)} ${Y(0)}" fill="none" stroke="#b4540a" stroke-width="3.6"/>
+      ${large(X(7), Y(8) + 60, "constant velocity")}
+      ${large(6, 14, "Velocity (m/s)", "start")}${large(178, 248, "Time (s)")}
+      `, 320, 256),
+    "First part: the object accelerates. Middle part: it moves at a constant 8 m/s. Last part: it decelerates to rest.");
+}
+
+// The three directions in Fleming's left-hand rule.
+export function flemingDirections() {
+  const tip = (x, y, a, c) => `<path d="M0 0L-15 -8V8Z" transform="translate(${x} ${y}) rotate(${a})" fill="${c}"/>`;
+  return picture("Fleming’s left-hand rule",
+    diagram("Three arrows that start at one point and are at right angles to each other. The arrow that points up is labelled thumb, force. The arrow that points right is labelled first finger, field. The arrow that points down and to the left, towards the viewer, is labelled second finger, current.", `
+      <path d="M120 150V46" stroke="#b4540a" stroke-width="5"/>${tip(120, 30, -90, "#b4540a")}
+      <path d="M120 150H232" stroke="#2f5f96" stroke-width="5"/>${tip(248, 150, 0, "#2f5f96")}
+      <path d="M120 150L66 204" stroke="#3f6b2a" stroke-width="5"/>${tip(54, 216, 135, "#3f6b2a")}
+      <circle cx="120" cy="150" r="5" fill="#000"/>
+      ${large(134, 44, "Thumb: force", "start")}${large(318, 128, "First finger: field", "end")}${large(76, 240, "Second finger: current", "start")}
+      `, 320, 250),
+    "The three directions are at right angles to each other. The arrow for the current points towards you, out of the page.");
+}
+
+// A coil between two poles: one side is pushed up and the other is pushed down.
+export function coilForces() {
+  const arrow = (x, y1, y2, c) => `<path d="M${x} ${y1}V${y2 + (y2 < y1 ? 12 : -12)}" stroke="${c}" stroke-width="5"/><path d="M${x} ${y2}L${x - 8} ${y2 + (y2 < y1 ? 14 : -14)}H${x + 8}Z" fill="${c}"/>`;
+  return picture("Forces on the two sides of a coil",
+    diagram("A rectangular coil lies between the north pole of a magnet on the left and the south pole on the right. An arrow on the left side of the coil points up, labelled force up. An arrow on the right side of the coil points down, labelled force down. A curved arrow shows that the coil rotates.", `
+      <rect x="6" y="70" width="52" height="90" fill="#f3b6a6" stroke="#9c3d27" stroke-width="2"/>${large(32, 122, "N")}
+      <rect x="262" y="70" width="52" height="90" fill="#bcd4f0" stroke="#2f5f96" stroke-width="2"/>${large(288, 122, "S")}
+      <path d="M100 96L220 96L220 134L100 134Z" fill="none" stroke="#8a5a1a" stroke-width="5"/>
+      <path d="M72 115H248" stroke="#8a949e" stroke-width="1.4" stroke-dasharray="5 4"/>
+      ${arrow(100, 90, 34, "#b4540a")}${arrow(220, 140, 196, "#b4540a")}
+      ${large(112, 44, "force up", "start")}${large(208, 196, "force down", "end")}
+      <path d="M138 62A30 30 0 0 1 184 62" fill="none" stroke="#000" stroke-width="2.4"/><path d="M190 68L176 62L186 54Z" fill="#000"/>
+      ${large(160, 232, "The coil rotates")}
+      `, 320, 242),
+    "The current flows one way in the left side of the coil and the other way in the right side. So the two forces are in opposite directions.");
+}
+
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
 export const gcseLearnFigures = {
+  "p2-series": {after: 2, build: seriesParallelCompare},
+  "p4-decay": {after: 3, build: penetrationThree},
+  "p4-equations": {after: 2, build: alphaEquation},
+  "p5-dtgraph": {after: 0, build: distanceTimeThree},
+  "p5-vtgraph": {after: 0, build: velocityTimeThree},
+  "p7-motor": {after: 1, build: flemingDirections},
+  "p7-motors": {after: 1, build: coilForces},
   "c1-particles": {after: 0, build: atomLithium},
   "c1-isotopes": {after: 1, build: chlorineIsotopes},
   "c2-ionic2": {after: 2, build: sodiumChlorideTransfer},

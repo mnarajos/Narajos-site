@@ -1,9 +1,19 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alveolusGases, animalCellLabelled, aqueousRules, ballStores, breedingLargerFlowers, cellCycleThree, contraceptionSites, controlSystem, endocrineGlands, exoEndoCups, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionLattice, irradiationContamination, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, sameCurrentLoop, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
+import { agarCubes, alveolusGases, animalCellLabelled, aqueousRules, ballStores, breedingLargerFlowers, cellCycleThree, contraceptionSites, controlSystem, endocrineGlands, exoEndoCups, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionLattice, irradiationContamination, ivThreeGraphs, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, sameCurrentLoop, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
+  "p2-resistance": [
+    {after: 2, build: voltmeterParallel},
+    {after: 3, id: "resistance-wire-apparatus-and-clip", title: "Finding the resistance of a wire",
+      note: "A: the ammeter, the voltmeter and the power supply are behind a metre rule. B: the wire lies along the rule. A crocodile clip grips the wire, and you move the clip to change the length."}
+  ],
+  "p2-components": [
+    {after: 1, id: "filament", title: "The filament of a lamp",
+      note: "The filament is a thin coil of wire. A current makes it so hot that it glows. Its resistance increases as its temperature increases."},
+    {after: 1, build: ivThreeGraphs}
+  ],
   "c2-ioniccmp": [
     {after: 0, build: ionLattice},
     {after: 1, id: "salt-crystals-cubes", title: "Crystals of sodium chloride",
