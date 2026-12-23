@@ -25,6 +25,10 @@ window.KeystoneGcseFlashRules={
    ["Arteries", ["veins", "vein"]],
    ["Capillaries", ["arteries", "artery", "veins", "vein"]],
    ["Left ventricle", ["right ventricle", "left atrium", "right atrium"]],
+   ["Sensory neurone", ["motor neurone", "motor neuron", "relay neurone", "relay neuron"]],
+   ["Motor neurone", ["sensory neurone", "sensory neuron", "relay neurone", "relay neuron"]],
+   ["Pancreas", ["thyroid", "pituitary"]],
+   ["Insulin", ["glucagon", "adrenaline"]],
   ]
  },
  STRICT:[

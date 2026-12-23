@@ -52,8 +52,8 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ],
  b5:[
  ["Define homeostasis","The regulation of internal conditions to maintain optimum conditions for function",[]],
- ["Which type of neurone carries impulses from receptors to the CNS?","Sensory neurone"],
- ["Which type of neurone carries impulses from the CNS to effectors?","Motor neurone"],
+ ["Which type of neurone carries impulses from receptors to the CNS?","Sensory neurone",["sensory neuron"]],
+ ["Which type of neurone carries impulses from the CNS to effectors?","Motor neurone",["motor neuron"]],
  ["What is a reflex action?","A rapid, automatic response to a stimulus",[]],
  ["Which organ detects changes in blood glucose concentration?","Pancreas"],
  ["Which hormone reduces blood glucose concentration?","Insulin"],
