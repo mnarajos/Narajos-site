@@ -1,0 +1,24 @@
+name: A-level glossary definition alignment topics 5-8
+on:
+  pull_request:
+    paths:
+      - 'public/alevel/vocabulary-*.js'
+      - 'public/dictionary/data.json'
+      - 'scripts/check-alevel-definition-alignment-2.mjs'
+      - '.github/workflows/alevel-definition-alignment-2.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'public/alevel/vocabulary-*.js'
+      - 'public/dictionary/data.json'
+      - 'scripts/check-alevel-definition-alignment-2.mjs'
+      - '.github/workflows/alevel-definition-alignment-2.yml'
+jobs:
+  alignment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-alevel-definition-alignment-2.mjs
