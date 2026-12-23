@@ -121,7 +121,7 @@ Limits: the scan is a vertical section of the whole head, so it also shows the f
 
 ## Radiopaedia images (from 20 December 2026)
 
-Owner decision, 20 December 2026: narajos.com is a free, not-for-profit teaching site run by a state-school teacher, and its voluntary contribution option is not used, so the owner treats it as non-commercial. Radiopaedia images (CC BY-NC-SA 3.0, as modified by Radiopaedia's terms of use) may therefore be used. This is an exception to the rule above that non-commercial licences are not used because the site is public. Each image needs the contributor's name, a link to the case, a link to Radiopaedia.org and a link to the licence page, as the credit line under the picture shows. The images stay under their licence. Radiopaedia refuses automated downloads, so the owner downloads each image with the download button on the case page and sends it with the suggested attribution; Claude does not fetch Radiopaedia images. If in doubt about commercial use, the contact is license@radiopaedia.org. A shortlist of further places for Radiopaedia images is in the project document "Radiopaedia image opportunities, 20 December 2026".
+Owner decision, 20 December 2026: narajos.com is a free, not-for-profit teaching site run by a state-school teacher, and its voluntary contribution option is not used, so the owner treats it as non-commercial. Radiopaedia images (CC BY-NC-SA 3.0, as modified by Radiopaedia's terms of use) may therefore be used. This is an exception to the rule above that non-commercial licences are not used because the site is public. Each image needs the contributor's name, a link to the case, a link to Radiopaedia.org and a link to the licence page, as the credit line under the picture shows. The images stay under their licence. Radiopaedia refuses automated downloads, so images are not fetched by script. The owner downloads each image with the download button on the case page and sends it with the suggested attribution, or asks Claude to view a case in the owner's own Chrome browser and capture the picture from the case viewer (first done on 23 December 2026, at the owner's request). If in doubt about commercial use, the contact is license@radiopaedia.org. A shortlist of further places for Radiopaedia images is in the project document "Radiopaedia image opportunities, 20 December 2026".
 
 | File | Source | Contributor | Licence | Used in |
 |---|---|---|---|---|
@@ -134,6 +134,11 @@ Owner decision, 20 December 2026: narajos.com is a free, not-for-profit teaching
 
 | `micrographs/radiopaedia-normal-mammogram-low-density.webp` (512 x 630) | [Normal mammography (low density breasts), Radiopaedia](https://radiopaedia.org/cases/77169) | Ian Bickle (rID 77169) | CC BY-NC-SA 3.0 | F171 question `f171-mammogram-pair` (4.1), Image 1; chosen because dense normal tissue in other normal mammograms can look like a mass |
 | `micrographs/radiopaedia-mammogram-round-dense-mass.webp` (630 x 630) | [Malignant epithelial neoplasm of breast, Radiopaedia](https://radiopaedia.org/cases/31429) | Ayush Goel (rID 31429) | CC BY-NC-SA 3.0 | `f171-mammogram-pair`, Image 2 |
+| `micrographs/radiopaedia-normal-uterus-ultrasound.webp` (760 x 497) | [Normal pelvic ultrasound - transvaginal, Radiopaedia](https://radiopaedia.org/cases/31750) | Bruno Di Muzio (rID 31750) | CC BY-NC-SA 3.0 | F175 lesson `3.2.images`, step "How to read an ultrasound image"; cropped |
+| `micrographs/radiopaedia-polycystic-ovary-ultrasound.webp` (760 x 508) | [Polycystic ovaries, Radiopaedia](https://radiopaedia.org/cases/75514) | Mahmoud Nady Hassan Mostafa (rID 75514) | CC BY-NC-SA 3.0 | F175 lesson `3.2.images`, step "What to look for in the uterus and ovaries"; cropped |
+| `micrographs/radiopaedia-endometrioma-ultrasound.webp` (490 x 605) | [Endometrioma, Radiopaedia](https://radiopaedia.org/cases/12511) | Maulik S Patel (rID 12511) | CC BY-NC-SA 3.0 | Same step; cropped to the left of two views |
+| `micrographs/radiopaedia-fibroid-ultrasound.webp` (688 x 816) | [Subserosal uterine fibroid, Radiopaedia](https://radiopaedia.org/cases/12850) | Maulik S Patel (rID 12850) | CC BY-NC-SA 3.0 | F175 lesson `3.2.images`, question `read-ultrasound`; cropped to the left of two views |
+| `micrographs/radiopaedia-blocked-oviducts-hysterosalpingogram.webp` (760 x 571) | [Bilateral cornual block, Radiopaedia](https://radiopaedia.org/cases/35633) | Kewal Arunkumar Mistry (rID 35633) | CC BY-NC-SA 3.0 | F175 lesson `3.3.preconception`, question `read-dye-xray`; cropped |
 
 Supplied but not yet placed: sagittal normal cervical spine MRI (Bruno Di Muzio, rID 38418).
 
@@ -482,3 +487,13 @@ Chosen against the F175 specification lines on ICSI and on using semen analysis 
 
 Rejected: `Minimum Inhibitory Concentration.jpg` is a drawn chart, not a photograph of broth. The stained sperm photograph (`hb-sperm-stained.webp`) was already in use in the F175 causes and investigations step.
 
+### Human Biology lesson pictures added 23 December 2026 (fifth set)
+
+Chosen against the F175 section 3.2 specification lines on using ultrasound images (scarring, endometriosis, ovarian tumours or cysts, fibroids) and laparoscopy images (uterus, oviducts, ovaries, blockages). The five Radiopaedia scans are in the Radiopaedia table above; each contributor, case number and case finding was read from the case page on 23 December 2026. The two laparoscopy photographs are from Wikimedia Commons, in `public/assets/micrographs/`.
+
+| Local file | Commons file page | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `hb-laparoscopy-uterus-oviducts-ovaries.webp` | [Female reproductive system.jpg](https://commons.wikimedia.org/wiki/File:Female_reproductive_system.jpg) | Hic et nunc | CC BY-SA 3.0, credit shown | Resized, WebP | F175 ultrasound and laparoscopy images |
+| `hb-laparoscopy-endometriosis.webp` | [Douglas endometriose.jpg](https://commons.wikimedia.org/wiki/File:Douglas_endometriose.jpg) | Hic et nunc | Public domain | Resized, WebP | F175 ultrasound and laparoscopy images |
+
+Rejected after viewing: the Commons ultrasound scans of a polycystic ovary, two fibroids and an endometrioma (Dr Narajos judged none of them good enough); Radiopaedia rID 75336 (a fibroid breaking down with cysts inside, so not typical); rID 65591 (the largest dark shape is the bladder, which is easily mistaken for the cyst).
