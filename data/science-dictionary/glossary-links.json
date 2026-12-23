@@ -3161,5 +3161,29 @@
   "carrier-genetics": {
     "entry": null,
     "reason": "The available entry describes a person; this glossary meaning includes individuals of other species."
+  },
+  "limiting-factor": {
+    "entry": null,
+    "reason": "The available GCSE wording says the factor is in shortest supply, which is not a suitable general description for this A-level context."
+  },
+  "gcse-protein": {
+    "entry": null,
+    "reason": "The available entry describes protein as a nutrient; this glossary also covers proteins used as enzymes."
+  },
+  "gcse-radioactive-decay": {
+    "entry": null,
+    "reason": "The available radioactivity entry describes emitted radiation rather than the nuclear change itself."
+  },
+  "gross-primary-production": {
+    "entry": null,
+    "reason": "The available gross primary productivity entry is a rate, while the glossary describes total energy over a period."
+  },
+  "net-primary-production": {
+    "entry": null,
+    "reason": "The available net primary productivity entry does not explicitly describe the total amount over the period."
+  },
+  "partially-permeable": {
+    "entry": null,
+    "reason": "The available entry describes a membrane and says substances pass more readily; the glossary describes selective passage more generally."
   }
 }
