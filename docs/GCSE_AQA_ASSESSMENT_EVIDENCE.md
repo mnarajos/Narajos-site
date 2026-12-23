@@ -40,6 +40,27 @@ Six lessons that opened one shared page now have their own. The three traps that
 
 The watch-outs in these lessons use the same findings. No further paper was read for them.
 
+## The intrauterine device: what AQA credits (23 December 2026)
+
+Question from Dr Narajos: would a student who writes that copper stops the sperm fertilising the egg get the mark? Yes, almost certainly. The site had told students to give only the specification wording ("prevents an embryo from implanting, or releases a hormone"). That instruction is removed.
+
+- June 2022, GCSE Biology 8461 Paper 2F, question 05.4 (6 marks, "Explain how different methods of contraception prevent pregnancy"): the [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-84612F-MS-JUN22.PDF) lists three ways that an intrauterine device can work. It prevents implantation, or releases a hormone, or releases copper that prevents the passage of sperm. It has no "ignore" or "do not accept" note for the device. The [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-84612F-WRE-JUN22.PDF) does not mention the device. It says that weaker answers listed methods without saying how they work.
+- Specimen paper 8461 2F, question 9: AQA's own table says that a copper device releases copper, which changes the fluids in the uterus to kill sperm.
+- June 2025, Trilogy Biology Paper 2H, question 2.4 (hormonal methods): credits a device that releases progesterone. Copper is not mentioned.
+- Limit: no mark scheme was found that rejects the copper answer, and none was found that uses the words "prevents fertilisation" for it.
+
+## Written Learn lessons for the particle model and contamination (23 December 2026)
+
+`p3-density`, `p3-states`, `p3-internal` and `p4-contam` now have their own Learn pages. The question about hot air in a balloon moved, unchanged, from `density-and-gas-pressure` to `p3-density`. Sources, all Combined Science: Trilogy Physics Paper 1 unless stated, read through fetch summaries:
+
+- Density: June 2018 Higher report, question 2.1 (students did not say that the volume of water displaced equals the volume of the object, called the volume the density, used a beaker, or left out the balance). November 2021 Foundation report, questions 1.4 and 1.7 (units; density does not change when the mass changes). June 2022 Higher report, question 4.5 (a gas expands into a larger volume, not "area" or "space").
+- Changes of state and internal energy: June 2019 Higher report (above), question 2.4 (naming the changes instead of writing about particles; "moved less" is not "moved more slowly"). June 2023 GCSE Physics 8463 Paper 1 mark scheme (regular pattern to random arrangement; potential energy increases while ice melts, then kinetic energy increases; internal energy is the total for all the particles).
+- Contamination and irradiation: June 2023 GCSE Physics 8463 Paper 1H mark scheme, question 05.5 (exposure to radiation, compared with unwanted radioactive material on or in an object). June 2019 Higher report (above), question 6.4 (distance reduces irradiation, it does not stop it). June 2022 Higher report, question 6.1 (contamination confused with radiation).
+
+## Number of Revise questions for each Learn page (23 December 2026)
+
+Dr Narajos' rule when a shared page is split: every Learn page has a Revise lesson with 10 to 20 questions. After this change it holds for all sixteen lessons split on 23 December, and for the lessons that still use the pages they left (`b2-lungs`, `b2-transpiration`, `b3-vaccination`, `b5-endocrine`, `b5-repro`, `b6-alleles`, `b6-evolution`, `b6-resist`, `p3-latent`, `p3-gas`, `p4-halflife`).
+
 ## Chemistry lessons (22 December 2026)
 
 Seventeen more Chemistry lessons, from Combined Science: Trilogy Chemistry:

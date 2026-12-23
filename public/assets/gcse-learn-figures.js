@@ -253,5 +253,84 @@ export function placeboCapsules() {
     "The patients cannot tell which capsule they have been given. In a double-blind trial, the doctors do not know either.");
 }
 
+// Particle model and radiation: four figures for the lessons on density, changes of state, internal energy and contamination.
+const PARTICLE = "#7fa8d8", PEDGE = "#2f5f96", BOXFILL = "#fbfcfe", BOXEDGE = "#6b7785";
+const ball = ([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="${PARTICLE}" stroke="${PEDGE}" stroke-width="1.3"/>`;
+const pbox = (x, y, w, h, balls) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${BOXFILL}" stroke="${BOXEDGE}" stroke-width="2"/>${balls.map(([a, b]) => ball([x + a, y + b])).join("")}`;
+// Particle positions for one box 86 wide and 74 high: a regular pattern, a random but touching arrangement, and a few far apart.
+const SOLID86 = [0, 1, 2, 3, 4].flatMap(r => [0, 1, 2, 3, 4, 5].map(c => [11 + c * 12.8, 11 + r * 13]));
+const LIQUID86 = [[9, 65], [22, 66], [34, 63], [47, 66], [60, 64], [73, 66], [15, 53], [28, 52], [41, 51], [53, 54], [67, 52], [78, 54], [8, 42], [21, 40], [34, 39], [47, 41], [59, 42], [72, 40], [13, 29], [27, 28], [40, 27], [54, 29], [66, 28], [78, 30], [10, 16], [24, 15], [46, 14], [70, 15]];
+const GAS86 = [[14, 16], [58, 12], [36, 40], [74, 46], [18, 62]];
+
+// The same volume of a solid, a liquid and a gas: fewer particles in the gas, so less mass and a lower density.
+export function statesDensity() {
+  return picture("The same volume of a solid, a liquid and a gas",
+    diagram("Three boxes of the same size. The solid box has 30 particles in neat rows, touching. The liquid box has 28 particles, touching but with no pattern. The gas box has 5 particles, far apart.", `
+      ${lab(53, 24, "Solid").replace('font-size="17"', 'font-size="19"')}${lab(160, 24, "Liquid").replace('font-size="17"', 'font-size="19"')}${lab(267, 24, "Gas").replace('font-size="17"', 'font-size="19"')}
+      ${pbox(10, 36, 86, 74, SOLID86)}${pbox(117, 36, 86, 74, LIQUID86)}${pbox(224, 36, 86, 74, GAS86)}
+      `, 320, 122),
+    "The particles have the same mass in all three boxes. The gas box contains far fewer particles, so it contains less mass and its density is lower.");
+}
+
+// The names of the changes of state. Heating runs along the top, cooling along the bottom.
+export function stateChanges() {
+  const HOT = "#b4540a", COLD = "#2f6db0";
+  const word = (x, y, value) => lab(x, y, value).replace('font-size="17"', 'font-size="19"');
+  const mini = (x, balls) => `<rect x="${x}" y="112" width="62" height="56" rx="4" fill="${BOXFILL}" stroke="${BOXEDGE}" stroke-width="2"/>${balls.map(([a, b]) => ball([x + a, 112 + b])).join("")}`;
+  const arc = (x1, x2, y, lift, colour) => { const t = x2 > x1 ? -1 : 1, up = lift < 0; return `<path d="M${x1} ${y}Q${(x1 + x2) / 2} ${y + lift * 2} ${x2 + t * 4} ${y + (up ? -7 : 7)}" fill="none" stroke="${colour}" stroke-width="2.6"/><path d="M${x2} ${y}L${x2 + t * 13} ${y + (up ? -6 : 6)}L${x2 + t * 2} ${y + (up ? -14 : 14)}Z" fill="${colour}"/>`; };
+  const solid = [0, 1, 2, 3].flatMap(r => [0, 1, 2, 3].map(c => [11 + c * 13, 9 + r * 12.8]));
+  const liquid = [[9, 47], [22, 48], [35, 46], [48, 48], [14, 35], [28, 34], [41, 35], [53, 34], [9, 22], [22, 21], [36, 22], [50, 21], [29, 9]];
+  const gas = [[12, 12], [46, 10], [30, 30], [52, 44], [11, 46]];
+  return picture("The names of the changes of state",
+    diagram("Boxes of particles for a solid, a liquid and a gas in a row. Orange arrows along the top show heating: solid to liquid is melting, liquid to gas is boiling or evaporating, and a long arrow from solid to gas is sublimating. Blue arrows along the bottom show cooling: gas to liquid is condensing and liquid to solid is freezing.", `
+      ${mini(4, solid)}${mini(129, liquid)}${mini(254, gas)}
+      ${word(35, 190, "Solid")}${word(160, 190, "Liquid")}${word(285, 190, "Gas")}
+      <path d="M22 108V44Q22 34 34 34H286Q298 34 298 44V96" fill="none" stroke="${HOT}" stroke-width="2.6"/><path d="M298 108L291 94H305Z" fill="${HOT}"/>
+      ${word(160, 26, "Sublimating")}
+      ${arc(52, 142, 108, -13, HOT)}${arc(178, 268, 108, -13, HOT)}
+      ${word(96, 78, "Melting")}${word(222, 78, "Boiling")}
+      ${arc(268, 178, 198, 13, COLD)}${arc(142, 52, 198, 13, COLD)}
+      ${word(226, 244, "Condensing")}${word(94, 244, "Freezing")}
+      `, 320, 254),
+    "Orange arrows show heating. Blue arrows show cooling. A liquid can also evaporate at a temperature below its boiling point.");
+}
+
+// Heating ice until it is warm water: kinetic energy rises on the slopes, potential energy on the flat part.
+export function heatingIce() {
+  const big = (x, y, value, anchor = "middle", colour = K) => lab(x, y, value, anchor).replace('font-size="17"', 'font-size="19"').replace(/fill="[^"]*"/, `fill="${colour}"`);
+  return picture("The temperature of ice as it is heated",
+    diagram("Graph of temperature against time. The line slopes up to 0 degrees Celsius, stays flat at 0 degrees for a while, then slopes up again. The sloping parts are labelled kinetic energy increases. The flat part is labelled potential energy increases.", `
+      <path d="M52 20V214H312" fill="none" stroke="${K}" stroke-width="2"/>
+      <path d="M52 132H232" stroke="#9aa3ad" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <path d="M52 204L100 132" stroke="#2f6db0" stroke-width="4" fill="none"/><path d="M100 132H222" stroke="#b4540a" stroke-width="4" fill="none"/><path d="M222 132L286 40" stroke="#2f6db0" stroke-width="4" fill="none"/>
+      ${big(44, 138, "0", "end")}${big(182, 238, "Time")}
+      <text transform="translate(18 116) rotate(-90)" text-anchor="middle" font-size="19" font-weight="500" fill="${K}">Temperature (°C)</text>
+      ${big(161, 162, "Ice melts")}${big(161, 184, "potential energy ↑")}
+      ${big(64, 44, "Water warms", "start")}${big(64, 66, "kinetic energy ↑", "start")}${lead(208, 58, 258, 80)}
+      `, 320, 248),
+    "The line slopes where the particles move faster. It is flat while the ice melts. Energy is still supplied then, but it overcomes the forces between the particles. The internal energy increases all the way along the graph.");
+}
+
+// Irradiation: the source stays outside and the atoms stay in the source. Contamination: the radioactive atoms are on the skin.
+export function irradiationContamination() {
+  const HOT = "#b4540a", RAD = "#7a2f8f";
+  const word = (x, y, value, anchor = "middle") => lab(x, y, value, anchor).replace('font-size="17"', 'font-size="19"');
+  const atom = (x, y) => `<circle cx="${x}" cy="${y}" r="4.6" fill="${HOT}" stroke="#7d3a06" stroke-width="1.2"/>`;
+  const wave = (x, y, len, turn) => `<g transform="translate(${x} ${y}) rotate(${turn})"><path d="M0 0q4 -7 8 0t8 0${len > 24 ? "t8 0" : ""}${len > 32 ? "t8 0" : ""}" fill="none" stroke="${RAD}" stroke-width="2.2"/><path d="M${len > 32 ? 41 : len > 24 ? 33 : 25} 0l-9 -5v10z" fill="${RAD}"/></g>`;
+  const hand = x => `<path transform="translate(${x} 0)" d="M8 196V150Q0 138 -8 124Q-12 114 -4 112Q4 112 14 128L12 84Q12 76 19 76Q26 76 27 84L29 116L31 74Q32 66 39 66Q46 66 46 74L46 116L52 80Q54 72 60 73Q67 75 66 83L62 120L72 98Q76 91 82 94Q88 98 85 105L70 150Q66 160 66 170V196Z" fill="#f6ddcf" stroke="#a5705a" stroke-width="2"/>`;
+  return picture("Irradiation and contamination",
+    diagram("Two panels, each with a hand. Left, irradiation: a source in a box above the hand contains orange radioactive atoms, and purple waves of radiation travel from it to the hand. No atoms are on the hand. Right, contamination: orange radioactive atoms are on the hand itself, and radiation comes from them.", `
+      ${word(78, 22, "Irradiation")}${word(242, 22, "Contamination")}
+      ${hand(40)}${hand(204)}
+      <rect x="54" y="32" width="50" height="24" rx="4" fill="#e6e9ee" stroke="#59636f" stroke-width="2"/>${atom(67, 44)}${atom(79, 44)}${atom(91, 44)}
+      ${wave(64, 60, 40, 100)}${wave(80, 60, 32, 90)}${wave(98, 60, 40, 72)}
+      ${[[222, 160], [240, 142], [256, 168], [236, 178], [266, 146], [250, 126]].map(([x, y]) => atom(x, y)).join("")}
+      ${wave(216, 152, 24, 205)}${wave(274, 140, 24, -25)}${wave(252, 118, 24, -80)}
+      ${word(110, 51, "Source", "start")}${word(126, 84, "Radiation", "start")}${lead(124, 78, 109, 76)}
+      ${word(316, 224, "Radioactive atoms", "end")}${lead(238, 206, 236, 184)}
+      `, 320, 234),
+    "Irradiation: the radioactive atoms stay in the source, so the exposure stops when the source is taken away. Contamination: the atoms are on the hand, so the exposure goes on until they decay or are removed.");
+}
+
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
 export const gcseLearnFigures = {};

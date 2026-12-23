@@ -1,4 +1,4 @@
-// Learn text for unfinished GCSE Physics lessons, P1 Energy, P4 Atomic structure and P5 Forces. Text only: diagrams and questions are added later. Written to the AQA Combined Science: Trilogy (8464) specification.
+// Learn text for unfinished GCSE Physics lessons, P1 Energy, P3 Particle model, P4 Atomic structure and P5 Forces. Text only: diagrams and questions are added later. Written to the AQA Combined Science: Trilogy (8464) specification.
 export const gcseLearnTextP1 = {
  "p1-ke": {
   idea: "Kinetic energy is the energy stored in a moving object. The greater its mass and the faster it moves, the more kinetic energy it has.",
@@ -89,6 +89,54 @@ export const gcseLearnTextP1 = {
    "Some renewable resources, such as wind and solar, are not always available, so they are less reliable."
   ]
  },
+ "p3-density": {
+  idea: "Density is the mass of each unit of volume of a material. The particle model explains why a gas is much less dense than a solid or a liquid.",
+  parts: [
+   ["The equation", "density = mass ÷ volume. In symbols, ρ = m ÷ V. Mass is in kilograms (kg) and volume is in cubic metres (m³), so density is in kilograms per cubic metre (kg/m³). If the mass is in grams and the volume is in cm³, the density is in g/cm³."],
+   ["Worked example", "A steel block has a mass of 390 g and a volume of 50 cm³. To find its density, divide the mass by the volume: density = 390 ÷ 50 = 7.8 g/cm³. A larger block of the same steel has a larger mass, but it also has a larger volume. Its density is still 7.8 g/cm³, because density is a property of the material."],
+   ["Density and particles", "In a solid, the particles are close together in a regular pattern. In a liquid, they are close together but randomly arranged. In a gas, they are far apart. The diagram below shows the same volume of each. The gas has far fewer particles in this volume. So its mass is much smaller, and its density is much lower."],
+   ["Measuring a regular solid or a liquid", "Use a balance to measure the mass. If the solid is regular, such as a cube, use a ruler to measure its length, width and height. Multiply them to find the volume. For a liquid, find the mass of an empty measuring cylinder. Pour in the liquid, read its volume and find the new mass. The mass of the liquid is the difference between the two masses."],
+   ["Measuring an irregular solid", "You cannot find the volume of a stone with a ruler. Fill a displacement can with water up to the spout. Lower the stone into the water. The volume of water that is pushed out is equal to the volume of the stone. Collect this water and measure its volume in a measuring cylinder. A beaker is not accurate enough. The photos below show the method with a rubber stopper."]
+  ],
+  watch: "The water pushed out tells you the volume of the object, not its density. You also need its mass, so include a balance in your method.",
+  take: [
+   "density = mass ÷ volume. It is a property of the material, so it does not depend on the size of the object.",
+   "A gas has a low density because its particles are far apart.",
+   "Measure a regular solid with a ruler. For an irregular solid, measure the volume of water that it displaces."
+  ]
+ },
+ "p3-states": {
+  idea: "Heating or cooling a substance can change its state. The particles are arranged in a new way, but they are the same particles, so the mass does not change.",
+  parts: [
+   ["The names of the changes", "When a solid is heated, it can melt to make a liquid. When a liquid is heated, it can boil or evaporate to make a gas. Cooling has the opposite effect. A gas condenses to make a liquid, and a liquid freezes to make a solid. Some solids turn straight into a gas. This is called sublimating."],
+   ["What the particles do", "In a solid, the particles vibrate about fixed positions in a regular pattern. When the solid melts, the regular pattern is lost. The particles are still close together, but they are randomly arranged and they can move past each other. When the liquid boils, the particles move far apart. They then move quickly in all directions."],
+   ["Why the temperature stays the same", "At the melting point, the energy supplied is used to overcome the forces between the particles. It does not make the particles move faster. So the temperature stays the same until all of the solid has melted. The internal energy still increases, because energy is still being supplied. The same thing happens while a liquid boils."],
+   ["Mass is conserved", "The number of particles does not change when a substance changes state, so the mass does not change. When 100 g of ice melts, it makes 100 g of water. If a dish of water is left in a warm room, the mass of the water in the dish decreases. The missing particles have not been destroyed. They are now a gas in the air."],
+   ["A physical change", "Changes of state are physical changes. No new substance is made. If the change is reversed, the material gets its original properties back. The photo below shows water that has frozen. If it melts, it will be liquid water again. Burning is different. It is a chemical change, because it makes new substances."]
+  ],
+  watch: "If a question asks you to explain a change of state, do not only name the change. Write about how the particles are arranged, how they move and what happens to the forces between them.",
+  take: [
+   "Melting, boiling, evaporating and sublimating need energy to be supplied. Condensing and freezing release energy.",
+   "While a pure substance melts or boils, its temperature stays the same.",
+   "The number of particles stays the same, so mass is conserved. Changes of state are physical changes."
+  ]
+ },
+ "p3-internal": {
+  idea: "Internal energy is the total kinetic energy and potential energy of all the particles in a system. Heating a system increases its internal energy.",
+  parts: [
+   ["What internal energy is", "The particles in a system store energy. They have kinetic energy because they move. They have potential energy because of their positions and the forces between them. Internal energy is the total kinetic energy and potential energy of all the particles that make up the system."],
+   ["What heating does", "Heating transfers energy to the particles, so the internal energy increases. This either raises the temperature or changes the state of the substance. The photo below shows ice in a warm room. Energy is being transferred to the ice, but the thermometer stays at 0 °C while the ice melts."],
+   ["When the temperature rises", "The particles move faster, so their kinetic energy increases. The rise in temperature depends on three things: the mass that is heated, the type of material and the energy supplied. If two beakers of water are given the same amount of energy, the beaker with less water has the larger rise in temperature."],
+   ["When the state changes", "The temperature stays the same, so the kinetic energy of the particles stays the same. The energy supplied overcomes the forces between the particles, so their potential energy increases. This means that the internal energy still increases. The graph below shows this for ice."],
+   ["Calculating the energy", "The specific heat capacity of a substance is the energy needed to raise the temperature of 1 kg of the substance by 1 °C. Use this equation: change in thermal energy = mass × specific heat capacity × temperature change. In symbols, ΔE = m c Δθ. For example, 2 kg of water is heated from 20 °C to 60 °C. The specific heat capacity of water is 4200 J/kg °C. The temperature change is 40 °C, so ΔE = 2 × 4200 × 40 = 336 000 J."]
+  ],
+  watch: "Temperature and internal energy are not the same thing. While ice melts, its temperature stays the same but its internal energy increases.",
+  take: [
+   "Internal energy is the total kinetic energy and potential energy of all the particles in a system.",
+   "When the temperature rises, the kinetic energy of the particles increases. When the state changes, their potential energy changes.",
+   "ΔE = m c Δθ gives the energy needed to change the temperature of a substance."
+  ]
+ },
  "p4-atom": {
   idea: "An atom has a tiny nucleus of protons and neutrons, with electrons around it in energy levels. Atoms of the same element can have different numbers of neutrons. These are isotopes.",
   parts: [
@@ -118,6 +166,22 @@ export const gcseLearnTextP1 = {
    "The plum pudding model was a ball of positive charge with electrons embedded in it.",
    "The alpha scattering experiment showed a small, dense, positive nucleus, so the nuclear model replaced the plum pudding model.",
    "Bohr added electron orbits at specific distances, and Chadwick provided evidence for neutrons."
+  ]
+ },
+ "p4-contam": {
+  idea: "An object is irradiated when it is exposed to nuclear radiation from a source. It is contaminated when unwanted radioactive atoms are on it or inside it.",
+  parts: [
+   ["Irradiation", "Irradiation means exposing an object to nuclear radiation. The radioactive atoms stay in the source. The object does not become radioactive. For example, fruit can be irradiated with gamma rays to kill bacteria. The fruit is safe to eat, because no radioactive atoms get into it."],
+   ["Contamination", "Radioactive contamination is the unwanted presence of materials containing radioactive atoms on or in other materials. These atoms keep decaying and emitting radiation. So the exposure goes on until the atoms have decayed or have been removed. The diagram below compares irradiation and contamination."],
+   ["How the type of radiation matters", "Nuclear radiation can damage cells, and this increases the risk of cancer. Outside the body, alpha is the least dangerous, because it is stopped by the skin. Gamma can pass through the body, so it can reach the organs. Inside the body, alpha is the most dangerous. It is the most ionising, and nearby cells absorb its energy."],
+   ["Lowering the risk", "Put a shield, such as a lead-lined box, around the source. Stay further away from the source, for example by using long tongs. Limit the time that the source is in use. These three precautions reduce irradiation. Gloves and protective clothing keep radioactive atoms off the skin, so they reduce the risk of contamination."],
+   ["Checking the evidence", "Scientists study the effects of radiation on humans. They publish their findings so that other scientists can check them. This is called peer review. It matters because the findings are used to decide how much exposure is safe."]
+  ],
+  watch: "‘Dirty’ does not explain contamination. Write that radioactive atoms are on or in the object. Also remember that standing further from a source reduces the exposure, but does not stop it.",
+  take: [
+   "An irradiated object is exposed to radiation, but it does not become radioactive.",
+   "A contaminated object has unwanted radioactive atoms on it or in it, so the exposure continues.",
+   "To reduce exposure to a source, use a shield, stay further away and limit the time."
   ]
  },
  "p5-vectors": {

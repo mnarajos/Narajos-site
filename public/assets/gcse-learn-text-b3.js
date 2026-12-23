@@ -154,14 +154,14 @@ export const gcseLearnTextB3 = {
   parts: [
    ["Hormonal methods", "The contraceptive pill contains hormones that inhibit the production of FSH, so no eggs mature. The photo below shows packs of pills. A pill must be taken every day. An implant, an injection or a skin patch slowly releases progesterone, which stops eggs maturing and being released. An implant can work for years."],
    ["Methods without hormones", "Condoms and diaphragms are barrier methods. They prevent sperm from reaching an egg. Condoms also reduce the risk of sexually transmitted infections (STIs). Spermicidal agents kill or disable sperm. Some people avoid intercourse when an egg may be in the oviduct. Sterilisation is a surgical method for men or women."],
-   ["Intrauterine devices", "An intrauterine device (IUD) is placed inside the uterus, as the diagram below shows. It prevents an embryo from implanting, or it releases a hormone. Give this answer in the exam. Doctors now think that a copper IUD works mainly by stopping sperm from fertilising an egg."],
+   ["Intrauterine devices", "An intrauterine device (IUD) is placed inside the uterus, as the diagram below shows. Some IUDs release a hormone. A copper IUD releases copper, which stops sperm from reaching and fertilising an egg. An IUD can also prevent an embryo from implanting."],
    ["Comparing methods", "To evaluate a method, use evidence: how effective it is, its side effects, how easy it is to use, and whether it reduces the risk of STIs. In an exam, “it is safer” gains no mark unless the question gives evidence for it."],
    ["An ethical issue", "Science can measure how effective a method is. It cannot decide which method a person should use. Some people object to a device that stops an embryo implanting, because they believe that an embryo is a potential life. Other people say that contraception lets them choose when to have children. Give the reason for each view."]
   ],
   watch: "The pill does not kill sperm, and it does not reduce the risk of STIs. It stops eggs maturing.",
   take: [
    "The pill contains hormones that inhibit FSH, so no eggs mature. An implant, an injection or a skin patch slowly releases progesterone.",
-   "Condoms and diaphragms prevent sperm from reaching an egg. Spermicidal agents kill or disable sperm. An IUD prevents an embryo from implanting, or releases a hormone.",
+   "Condoms and diaphragms prevent sperm from reaching an egg. Spermicidal agents kill or disable sperm. An IUD may release a hormone, release copper that stops sperm, or prevent an embryo from implanting.",
    "Science can show how effective a method is. The choice also depends on a person's ethical or religious beliefs."
   ]
  },

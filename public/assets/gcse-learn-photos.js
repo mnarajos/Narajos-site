@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alveolusGases, breedingLargerFlowers, contraceptionSites, malariaVector, mosaicLeaf, muscleCell, pathogenDamage, placeboCapsules, resistantStrain, sexPunnettSquare, vapourGradient } from "./gcse-learn-figures.js";
+import { agarCubes, alveolusGases, breedingLargerFlowers, contraceptionSites, heatingIce, irradiationContamination, malariaVector, mosaicLeaf, muscleCell, pathogenDamage, placeboCapsules, resistantStrain, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -185,6 +185,28 @@ export const gcseLearnPhotos = {
     note: "These are cells from a root tip. You can measure a cell in this image with a ruler, but you cannot work out its real size, because the magnification is not given. Always record the magnification with your image."},
   "p6-em": {after: 2, id: "rainbow-in-waterfall-spray", title: "Visible light in the spray of a waterfall",
     note: "Drops of water have spread sunlight into the colours of visible light. Red light has the longest wavelength and violet light has the shortest. The rest of the electromagnetic spectrum cannot be seen."},
+  "p3-density": [
+    {after: 2, build: statesDensity},
+    {after: 3, id: "density-equipment-and-objects", title: "Equipment for measuring density",
+    note: "The box holds small cubes. They are regular solids, so you can measure them with the ruler. The stones and the shell are irregular, so you find their volume with water. At the back are three measuring cylinders and a displacement can."},
+    {after: 4, id: "density-by-displacement-steps", title: "Finding the density of a rubber stopper",
+    note: "A: the can is filled with water up to the spout. B: the stopper is lowered in, and the tub collects the water that is pushed out. C: the water is poured into a measuring cylinder and its volume is read. D: the mass of the stopper is measured with a balance."}
+  ],
+  "p3-states": [
+    {after: 0, build: stateChanges},
+    {after: 4, id: "icicles-on-a-chain", title: "Water that has frozen",
+    note: "Water ran along this metal chain in cold weather in Florida and froze. The ice is the same substance as the liquid water, so this is a physical change."}
+  ],
+  "p3-internal": [
+    {after: 1, id: "melting-ice-at-zero", title: "Ice melting at 0 °C",
+    note: "This glass contains ice and liquid water. The room is warmer than the ice, so energy is transferred to the ice. The energy changes the state of the ice, so the temperature does not rise."},
+    {after: 3, build: heatingIce}
+  ],
+  "p4-contam": [
+    {after: 1, build: irradiationContamination},
+    {after: 3, id: "hot-laboratory-manipulator-arms", title: "Handling radioactive materials from a distance",
+    note: "This room is in a building that held a NASA nuclear reactor. Radioactive materials were kept behind the thick wall. Workers stood on this side, looked through the dark windows and moved the metal arms. Matching arms on the other side of the wall handled the materials."}
+  ],
   "p4-model": {after: 2, id: "alpha-cloud-chamber", title: "Tracks left by alpha particles",
     note: "This is a cloud chamber, a container of cold vapour. Each short, thick white streak is a trail of tiny droplets left by an alpha particle. The particles are too small to see, so scientists study the evidence that they leave. This is not the gold foil experiment."},
   "c1-shells": {after: 2, id: "potassium-water", title: "Potassium reacting with water",

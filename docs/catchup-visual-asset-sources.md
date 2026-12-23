@@ -185,6 +185,17 @@ Owner decision, 22 December 2026: Narajos is non-commercial, so images under non
 
 Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-warming`, but the photograph is in `b7-land`. The sentence moved to `b7-land`.
 
+### GCSE Learn pictures added 23 December 2026: density, changes of state, internal energy and contamination
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `contributed-photos/density-equipment-and-objects.webp` (960 x 790) | Photo bank `meade-b2-064.webp` | Mr R Meade | With permission | Cropped, enlarged | GCSE Learn `p3-density`, after part 4 |
+| `contributed-photos/density-by-displacement-steps.webp` (960 x 722) | Photo bank `meade-b2-053.webp` | Mr R Meade | With permission | Four panels cropped, put in the order of the method and lettered A to D | GCSE Learn `p3-density`, after part 5 |
+| `icicles-on-a-chain.webp` (960 x 1013) | [KSC-2010-1047, NASA](https://images.nasa.gov/details/KSC-2010-1047) | NASA | Public domain (NASA) | Cropped, resized, WebP. The source gives the place (Kennedy Space Center, Florida) and the cold weather. | GCSE Learn `p3-states`, after part 5 |
+| `hot-laboratory-manipulator-arms.webp` (960 x 766) | [GRC-2001-C-01265, NASA](https://images.nasa.gov/details/GRC-2001-C-01265) | NASA | Public domain (NASA) | Cropped to leave out the NASA emblem and the printed title, resized, WebP. The source title is "Plum Brook Reactor Facility, manipulator arm control room". The caption explains what such arms are for. | GCSE Learn `p4-contam`, after part 4 |
+
+Also used again: `melting-ice-at-zero.webp`, in `p3-internal` after part 2. Its other uses are in Chemistry (`c2-states`) and KS3.
+
 ### GCSE Learn pictures added 23 December 2026: Infection and response
 
 | File | Source | Creator | Licence | Changes | Used in |
