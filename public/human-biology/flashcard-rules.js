@@ -15,6 +15,7 @@
 window.KeystoneHumanBiologyFlashRules={
  ALTS:{
   ok:[
+   ["Donor tissue",["donor organ","donor cells","graft","graft tissue","graft cells","grafted tissue","grafted organ","transplant","transplanted tissue","transplanted organ","transplanted cells"]],
    ["Golgi apparatus",["Golgi complex","Golgi","Golgi bodies"]],
    ["Transmission electron microscope",["transmission electron microscopy"]],
    ["Scanning electron microscope",["scanning electron microscopy"]],
@@ -30,7 +31,7 @@ window.KeystoneHumanBiologyFlashRules={
    ["Organ",["organs"]],
    ["Organ system",["organ systems","body system"]],
    ["Nervous tissue",["nerve tissue","neural tissue"]],
-   ["Cardiac muscle",["heart muscle","cardiac muscle tissue","heart muscle tissue"]],
+   ["Cardiac muscle",["heart muscle","cardiac muscle tissue","heart muscle tissue","myocardium"]],
    ["Plasma",["plasma of blood"]],
    ["Organoid",["3D organoid","three dimensional organoid"]],
    ["Anatomy",["human anatomy"]],
@@ -83,6 +84,7 @@ window.KeystoneHumanBiologyFlashRules={
   avoid:[
   ],
   reject:[
+   ["Donor tissue",["recipient tissue","host tissue"]],
    ["Golgi apparatus",["rough endoplasmic reticulum","lysosome"]],
    ["Mitochondria",["ribosome","chloroplast"]],
    ["Transmission electron microscope",["scanning electron microscope","SEM"]],
@@ -189,6 +191,7 @@ window.KeystoneHumanBiologyFlashRules={
  FHINT_AUTO:[
  ],
  FLIP:[
+  "Everyone who screened positive.",
   "Bone marrow",
   "In vitro",
   "Pancreas",
@@ -216,7 +219,5 @@ window.KeystoneHumanBiologyFlashRules={
   "Risk of contamination",
   "DNA or RNA",
   "Vitamin production",
-  "Donor tissue",
-  "Everyone who screened positive.",
  ]
 };
