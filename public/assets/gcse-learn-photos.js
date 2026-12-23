@@ -1,3 +1,4 @@
+import { endocrineGlands, mendeleevGaps } from "./gcse-learn-figures.js";
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
 import { agarCubes, alveolusGases, animalCellLabelled, aqueousRules, ballStores, breedingLargerFlowers, cellCycleThree, contraceptionSites, controlSystem, exoEndoCups, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, irradiationContamination, limitingTwoLines, malariaVector, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, sameCurrentLoop, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
@@ -88,6 +89,23 @@ export const gcseLearnPhotos = {
     {after: 3, id: "anopheles-mosquito-feeding", title: "A mosquito feeding on blood",
     note: "An Anopheles mosquito on a person's skin in Australia. Its body is swollen and red with blood. Anopheles mosquitoes are the vectors of malaria in many warm countries."},
     {after: 4, build: malariaVector}
+  ],
+  "b5-endocrine": [
+    {after: 0, id: "pancreas-insulin-stained", title: "Insulin in the pancreas",
+      note: "A thin slice of a human pancreas, seen with a microscope. The insulin is stained red, so it shows which cells make this hormone. The cells around them do other jobs."},
+    {after: 2, build: endocrineGlands}
+  ],
+  "b6-resist": [
+    {after: 1, build: resistantStrain},
+    {after: 2, id: "mrsa-bacteria-sem", title: "MRSA bacteria",
+      note: "Clusters of MRSA bacteria, seen with an electron microscope. Each ball is one bacterium. The colours were added by computer."},
+    {after: 3, id: "antibiotic-capsules-dispensing-label", title: "The label on a box of antibiotics",
+      note: "Lymecycline is an antibiotic. The label tells the patient to take the capsules until the course is finished, unless they are told to stop."}
+  ],
+  "c1-ptable": [
+    {after: 3, build: mendeleevGaps},
+    {after: 4, id: "gallium-and-germanium", title: "Two elements that filled the gaps",
+      note: "Gallium (left) is in the gap that Mendeleev left under aluminium. Germanium (right) is in the gap that he left under silicon."}
   ],
   "b3-drugs": [
     {after: 0, id: "penicillin-tubes-1940s", title: "Bacteria grown with different amounts of penicillin",

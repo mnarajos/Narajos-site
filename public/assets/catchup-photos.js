@@ -318,6 +318,14 @@ const photos = {
     "Close-up of pale skin with one flat, dark brown patch. The patch has an uneven, notched edge and is darker on one side. A ruler with numbers lies below it.", {url: "https://dermnetnz.org/topics/melanoma", label: "Image sourced from DermNet", change: "not altered", file: "melanoma-with-ruler.jpg"}],
   "sunburn-on-legs-sock-line": ["Sunburn after a day hiking", "Te Whatu Ora Health New Zealand, via DermNet", "by-nc-nd/4.0", 640, 480,
     "The lower legs of a person standing, seen from behind. The calves are red, and the ankles and feet are pale, with a sharp line between the two colours.", {url: "https://dermnetnz.org/topics/sunburn", label: "Image sourced from DermNet", change: "not altered", file: "sunburn-on-legs-sock-line.jpg"}],
+  // Added 23 December 2026 for GCSE Learn: the endocrine system, resistant bacteria and the periodic table.
+  "pancreas-insulin-stained": ["Beta cells secreting insulin in human pancreas", "Anne Clark, University of Oxford", "by/4.0", 960, 536,
+    "Microscope image labelled Insulin. An oval group of cells is stained patchy dark red. It is surrounded by many pale purple cells with darker nuclei.", {url: "https://wellcomecollection.org/works/unaeb288", label: "Wellcome Collection", change: "resized and converted to WebP"}],
+  "mrsa-bacteria-sem": ["MRSA", "Annie Cavanagh", "by-nc/4.0", 960, 672,
+    "Electron microscope image. Many orange, ball-shaped bacteria sit in clusters on a purple surface.", {url: "https://wellcomecollection.org/works/tzfea924", label: "Wellcome Collection", change: "resized and converted to WebP"}],
+  "gallium-and-germanium": ["Gallium and germanium", "Jumk.de Webprojects", "by/3.0", 960, 476,
+    "Two photos on pale backgrounds. Left: a thin sheet of silvery gallium metal, rolled into a loose spiral. Right: a broken lump of shiny, dark grey germanium.",
+    {url: "https://images-of-elements.com/gallium.php", label: "Gallium", also: {url: "https://images-of-elements.com/germanium.php", label: "Germanium"}, change: "cropped, joined, resized and converted to WebP"}],
   // Added 23 December 2026 for GCSE Learn: pathogens, viral, bacterial, fungal and protist diseases, and medicines.
   "washing-hands-tippy-tap": ["Tippy tap for handwashing", "John & Penny Hubley", "by/4.0", 800, 850,
     "Two hands rub together under a thin stream of water. The water falls from the spout of a metal can that is fixed to a post beside a brick wall.", {url: "https://wellcomecollection.org/works/vg3yduy5", label: "Wellcome Collection", change: "cropped, resized and converted to WebP"}],
@@ -496,6 +504,8 @@ export function photo(id, title, note, tile = false) {
   const credit = node("small");
   const assetTitle = source.replace(/\.[^.]+$/, "");
   credit.append(origin ? link(origin.label, origin.url) : link(assetTitle, "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(source.replaceAll(" ", "_"))),
+    // A picture joined from two sources links to both.
+    ...(origin && origin.also ? [" and ", link(origin.also.label, origin.also.url)] : []),
     " · " + author + " · ",
     licence === "pd" ? "Public domain" :
     licence === "cc0" ? link("Public domain (CC0 1.0)", "https://creativecommons.org/publicdomain/zero/1.0/") :
