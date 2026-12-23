@@ -74,20 +74,20 @@ window.GcseExamTraps = {
       "pupil": "Step-up transformers increase the potential difference. This speeds up the current, so less energy is lost.",
       "ask": "Which change is needed?",
       "opts": ["Change ‘increase’ to ‘decrease’", "Change ‘speeds up’ to ‘reduces’", "Change ‘current’ to ‘resistance’", "Change ‘less’ to ‘no’"], "a": 1,
-      "fb": ["A step-up transformer increases the potential difference, so the student is correct.", null, "The transformer does not change the resistance of the cables.", "Some energy is always lost from the cables."],
+      "fb": ["A step-up transformer increases the potential difference, so the student is correct.", null, "The transformer does not change the resistance of the cables.", "Some energy is always transferred from the cables to the surroundings."],
       "hint": "The power stays the same. If the potential difference goes up, what happens to the current?",
       "why": "A transformer does not make a current faster. For the same power, a higher potential difference means a smaller current.",
-      "write": "Step-up transformers increase the potential difference. This reduces the current, so less energy is lost by heating the cables.",
+      "write": "Step-up transformers increase the potential difference. This reduces the current, so less energy is transferred to the surroundings by heating the cables.",
       "from": "AQA report, June 2022, Physics Paper 1: some students thought that transformers speed up the current. About 10% gained all 3 marks."
     },
     {
       "exam": "The current in the transmission cables is small. Describe the effect of this.", "marks": 1,
       "ask": "Which answer gains the mark?",
-      "opts": ["No energy is lost from the cables", "The electricity reaches homes more quickly", "The cables make more energy", "Less energy is lost by heating the cables"], "a": 3,
-      "fb": ["This is not allowed. Some energy is always lost, even with a small current.", "A smaller current does not make the electricity arrive sooner.", "Energy cannot be made.", null],
+      "opts": ["No energy is wasted in the cables", "The electricity reaches homes more quickly", "The cables make more energy", "Less energy is wasted by heating the cables"], "a": 3,
+      "fb": ["This is not allowed. Some energy is always wasted, even with a small current.", "A smaller current does not make the electricity arrive sooner.", "Energy cannot be made.", null],
       "hint": "What happens to a wire when there is a current in it? How does a smaller current change this?",
       "why": "A current heats the cables. A smaller current heats them less, but it still heats them a little.",
-      "write": "There is less heating of the cables, so less energy is lost to the surroundings.",
+      "write": "There is less heating of the cables, so less energy is transferred to the surroundings.",
       "from": "AQA mark scheme, June 2022, Physics Paper 1: ‘no energy loss’ was not allowed."
     },
     {
