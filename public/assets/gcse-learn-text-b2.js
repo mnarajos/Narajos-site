@@ -29,6 +29,21 @@ export const gcseLearnTextB2 = {
    "The stomach has muscular tissue (churns food), glandular tissue (makes digestive juices) and epithelial tissue (covers surfaces)."
   ]
  },
+ "b2-lungs2": {
+  idea: "Air passes down the trachea and through the bronchi to the alveoli. Carbon dioxide leaves the blood there and is breathed out.",
+  parts: [
+   ["The path of the air", "When you breathe in, air passes down the trachea. The trachea divides into two bronchi, one for each lung. Each bronchus divides again and again into smaller tubes, as the photo below shows. The smallest tubes end in millions of tiny air sacs called alveoli."],
+   ["Where carbon dioxide comes from", "Cells all over the body respire and make carbon dioxide. It diffuses into the blood. The blood plasma carries it to the lungs."],
+   ["Out of the blood", "Each alveolus has a network of capillaries around it. The concentration of carbon dioxide is higher in the blood than in the air in the alveolus. So carbon dioxide diffuses out of the blood into the alveolus, and you breathe it out. Oxygen diffuses the other way."],
+   ["Comparing the air", "Air that you breathe in contains about 21% oxygen and 0.04% carbon dioxide. Air that you breathe out contains about 16% oxygen and 4% carbon dioxide. To explain the change, say what happens to each gas. Oxygen diffuses into the blood and is used in respiration. Carbon dioxide is made in respiration and diffuses out of the blood."]
+  ],
+  watch: "Breathing moves air in and out of the lungs. Respiration is a reaction in cells that releases energy. The lungs do not turn oxygen into carbon dioxide.",
+  take: [
+   "Air passes from the trachea to the bronchi and then to the alveoli.",
+   "Respiration in cells makes carbon dioxide. The blood plasma carries it to the lungs.",
+   "Carbon dioxide diffuses from the blood into the alveoli, so air breathed out contains more carbon dioxide and less oxygen than air breathed in."
+  ]
+ },
  "b2-heart": {
   idea: "The heart is a double pump: the right side sends blood to the lungs and the left side sends blood to the body.",
   parts: [
@@ -126,6 +141,22 @@ export const gcseLearnTextB2 = {
    "Palisade mesophyll carries out photosynthesis, and spongy mesophyll has air spaces for gas diffusion.",
    "Xylem carries water and mineral ions. Phloem carries dissolved sugars.",
    "Meristem tissue at the tips of shoots and roots can differentiate into different cell types, so the plant can grow."
+  ]
+ },
+ "b2-transpiration2": {
+  idea: "Transpiration is the loss of water vapour from the leaves of a plant. Its rate depends on the conditions around the leaves.",
+  parts: [
+   ["What transpiration is", "Water evaporates from the cells inside a leaf. The water vapour then diffuses out through the stomata. More water is pulled up the xylem from the roots to replace the water that is lost."],
+   ["Stomata and guard cells", "A stoma is a tiny pore in the surface of a leaf. Two guard cells open and close each stoma, as the photo below shows. Open stomata let carbon dioxide diffuse in for photosynthesis, but water vapour escapes at the same time. When a plant is short of water, the guard cells close the stomata."],
+   ["Temperature and light intensity", "At a higher temperature, water evaporates and diffuses faster, so the rate of transpiration increases. At a higher light intensity, more stomata open to let in carbon dioxide for photosynthesis. More water vapour escapes, so the rate increases."],
+   ["Humidity and air movement", "Water vapour diffuses out because its concentration is higher inside the leaf than outside. Humid air already contains a lot of water vapour, so the concentration gradient is less steep and the rate decreases. Moving air carries water vapour away from the leaf. The gradient stays steep, so the rate increases, as the diagram below shows."],
+   ["Measuring the rate", "The apparatus in the photo below is a potometer. It measures how much water a leafy shoot takes up, which is almost the same as the water it loses. To find the rate, divide the volume of water by the time. A shoot that takes up 20 cm³ of water in 5 hours has a rate of 4 cm³ per hour."]
+  ],
+  watch: "Stomata open to let carbon dioxide in. Losing water vapour is a result of this, not the reason for it.",
+  take: [
+   "In transpiration, water evaporates inside the leaf and water vapour diffuses out through the stomata. More water is pulled up the xylem.",
+   "The rate increases with a higher temperature, a higher light intensity and more air movement. It decreases when the air is more humid.",
+   "Rate of water uptake is the volume of water divided by the time, for example in cm³ per hour."
   ]
  }
 };

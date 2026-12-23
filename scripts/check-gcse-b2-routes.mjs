@@ -119,6 +119,20 @@ try {
  assert.equal(await page.locator('#question-learn').count(),0,'Airway sequencing is not misrepresented by the partial gas-exchange lesson');
  await loadQuestion('transpiration2','A plant takes up 30 cm³ of water in 10 hours. Calculate the rate of water uptake in cm³ per hour.');
  assert.equal(await page.locator('#question-learn').count(),0,'Rate calculation is not misrepresented by the partial plant-transport lesson');
+ // These two lessons have their own written Learn page. The topic row and Reteach both open it.
+ for(const [set,title] of [['lungs2','Airways and carbon dioxide'],['transpiration2','Transpiration and its rate']]){
+  await page.goto(base+'/gcse/#topic-b2');
+  assert.match(await page.locator(`[data-lesson="b2-${set}"] a.hub-row-title`).getAttribute('href'),new RegExp('generic=1&topic=b2-'+set+'&'));
+  await page.goto(base+'/gcse/#lesson-b2-'+set);
+  const lessonLearn=page.locator('#lesson-learn');await lessonLearn.waitFor();
+  assert.equal(await lessonLearn.getAttribute('aria-label'),'Reteach: '+title);
+  await lessonLearn.press('Enter');
+  const written=page.frameLocator('#gcse-learn-dialog iframe');
+  await written.getByRole('heading',{name:title,exact:true}).waitFor();
+  assert.equal(await written.getByText('Unfinished draft').count(),0,set+': the lesson is written');
+  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
+  await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
+ }
  // A checked lungs response survives Learn and its KS3 prerequisite, on a phone using the keyboard.
  await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.9.gas-exchange'));
  await loadQuestion('lungs','Which gas diffuses from the alveoli into the blood for use in respiration?');

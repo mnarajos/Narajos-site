@@ -52,6 +52,34 @@ export const gcseLearnQuestionsB2 = {
    ["It is a group of organs doing a bigger job", "A group of organs working together is an organ system."],
    ["It is one large cell with special structures", "The stomach is made of many cells grouped into different tissues."]]
  },
+ "b2-lungs2": {
+  prior: ["What is diffusion?", "Net movement of particles from a higher to a lower concentration", "Gases such as oxygen and carbon dioxide diffuse from where they are more concentrated to where they are less concentrated.",
+   ["Net movement of particles from a lower to a higher concentration", "This is the wrong way round. Diffusion is down the concentration gradient."],
+   ["Movement of water through a partially permeable membrane", "This is osmosis, which is about water only."],
+   ["Movement of particles that needs energy from respiration", "This is active transport. Diffusion does not need energy from the cell."]],
+  parts: [
+   ["In which order does air pass through these parts when you breathe in?", "Trachea, bronchi, alveoli", "Air passes down the trachea, into the bronchi and then through smaller tubes to the alveoli.",
+    ["Bronchi, trachea, alveoli", "The trachea comes first. It divides into the two bronchi."],
+    ["Alveoli, bronchi, trachea", "This is the order when you breathe out."],
+    ["Trachea, alveoli, bronchi", "The bronchi lead to the alveoli, so they come before them."]],
+   ["Where is the carbon dioxide that you breathe out made?", "In cells all over the body, by respiration", "Cells make carbon dioxide when they respire. The blood carries it to the lungs.",
+    ["In the alveoli, by changing oxygen into it", "Oxygen is not changed into carbon dioxide in the lungs. The gases only diffuse there."],
+    ["In the trachea, from the air that enters it", "Air that enters the trachea contains very little carbon dioxide."],
+    ["In the blood plasma, as it reaches the lungs", "The blood plasma carries carbon dioxide. It does not make it."]],
+   ["Why does carbon dioxide diffuse from the blood into the alveoli?", "Its concentration is higher in the blood", "Diffusion is from a higher to a lower concentration. Breathing keeps the concentration in the alveoli low.",
+    ["Its concentration is higher in the alveoli", "If it were, carbon dioxide would diffuse into the blood."],
+    ["The heart pumps it through the capillary walls", "The heart pumps blood along the capillaries. The gas crosses the walls by diffusion."],
+    ["The alveoli use energy to take it out of the blood", "Gases cross by diffusion, which does not need energy from cells."]],
+   ["Air breathed out contains less oxygen than air breathed in. Which explanation is best?", "Oxygen diffuses into the blood, and cells use it in respiration", "This says where the oxygen goes and what uses it.",
+    ["Oxygen is turned into carbon dioxide in the walls of the alveoli", "The lungs do not turn one gas into the other. The gases diffuse there."],
+    ["The amount of oxygen goes down from about 21% to about 16%", "This gives the change. It does not explain it."],
+    ["Oxygen is stored in the lungs until the body needs it", "The lungs do not store oxygen. It diffuses into the blood."]]
+  ],
+  apply: ["In an asthma attack, the bronchi become narrower. What is the effect on gas exchange?", "Less air reaches the alveoli, so less oxygen enters the blood", "Narrower bronchi let less air through each minute. The oxygen concentration in the alveoli falls, so oxygen diffuses into the blood more slowly.",
+   ["The walls of the alveoli become thicker, so diffusion is slower", "The bronchi have changed, not the alveoli."],
+   ["The air moves faster, so more oxygen diffuses into the blood", "Narrower tubes let less air through, so less oxygen reaches the alveoli."],
+   ["Less blood reaches the lungs, so carbon dioxide stays in cells", "The bronchi carry air. Blood vessels carry blood to the lungs."]]
+ },
  "b2-heart": {
   prior: ["What is the main job of the heart?", "To pump blood around the body", "The heart is a pump that moves blood around the body.",
    ["To clean waste out of the blood", "The kidneys clean waste from the blood. The heart pumps it."],
@@ -223,5 +251,37 @@ export const gcseLearnQuestionsB2 = {
    ["Phloem", "Phloem carries dissolved sugars from the leaves, not water from the roots."],
    ["Palisade mesophyll", "Palisade tissue is in the leaf and carries out photosynthesis."],
    ["Epidermis", "Epidermal tissue covers the surfaces of the plant. It does not carry water."]]
+ },
+ "b2-transpiration2": {
+  prior: ["Which tissue carries water from the roots to the leaves?", "Xylem", "Xylem tissue carries water and mineral ions up the plant.",
+   ["Phloem", "Phloem carries dissolved sugars from the leaves to the rest of the plant."],
+   ["Epidermis", "The epidermis covers the surfaces of the plant."],
+   ["Meristem", "Meristem tissue contains cells that divide, so that the plant can grow."]],
+  parts: [
+   ["How does water leave a leaf in transpiration?", "As water vapour, by diffusion through the stomata", "Water evaporates inside the leaf. The vapour diffuses out through the stomata.",
+    ["As liquid water, by osmosis through the stomata", "The water has evaporated, so it leaves as a vapour. Osmosis is not how it leaves."],
+    ["As dissolved sugar, through the phloem", "Phloem carries sugars. This movement is called translocation."],
+    ["As water vapour, out through the ends of the roots", "Roots take water in. Most water vapour is lost from the leaves."]],
+   ["What do guard cells do?", "They open and close the stomata", "Guard cells control gas exchange and water loss by opening and closing the stomata.",
+    ["They pull water up the xylem", "Water loss from the leaves pulls water up the xylem."],
+    ["They store water for use on dry days", "Guard cells reduce water loss by closing the stomata. They do not store water for the plant."],
+    ["They make most of the glucose", "Most photosynthesis takes place in the palisade mesophyll."]],
+   ["Why does the rate of transpiration increase at a higher light intensity?", "More stomata are open, so more water vapour escapes", "Stomata open in the light so that carbon dioxide can diffuse in for photosynthesis.",
+    ["The xylem gets wider, so it carries more water", "Light does not change the width of the xylem."],
+    ["The leaf absorbs water vapour from the air around it", "Leaves lose water vapour in transpiration. They do not absorb it."],
+    ["The plant uses all of its water in photosynthesis", "Photosynthesis uses only a little of the water. Most of it is lost as vapour."]],
+   ["Why is the rate of transpiration lower when the air is humid?", "The concentration gradient of water vapour is less steep", "Humid air already contains a lot of water vapour, so less diffuses out of the leaf.",
+    ["The concentration gradient of water vapour is steeper", "A steeper gradient would increase the rate."],
+    ["Humid air pushes the water vapour back through the stomata", "Air does not push the vapour back. Less vapour diffuses out."],
+    ["Humid air closes all of the stomata on the leaves", "Humid air does not make stomata close. The gradient is less steep."]],
+   ["A shoot takes up 18 cm³ of water in 3 hours. What is the rate of water uptake?", "6 cm³ per hour", "Divide the volume by the time: 18 cm³ in 3 hours is 6 cm³ in each hour.",
+    ["54 cm³ per hour", "This multiplies the numbers. Divide the volume by the time."],
+    ["15 cm³ per hour", "This subtracts the numbers. Divide the volume by the time."],
+    ["0.17 cm³ per hour", "This divides the time by the volume. Divide the volume by the time."]]
+  ],
+  apply: ["A clear plastic bag is tied around the leaves of a plant. Why does the plant then lose water more slowly?", "Water vapour collects in the bag, so the air becomes humid", "The air in the bag becomes humid, so the concentration gradient is less steep and less water vapour diffuses out.",
+   ["The bag keeps out the light, so photosynthesis stops", "The bag is clear, so light still reaches the leaves."],
+   ["The bag stops the roots from taking in water from the soil", "The bag is around the leaves. It does not touch the roots."],
+   ["The bag makes the air move faster around the leaves", "The bag stops air movement. Faster air movement would increase the rate."]]
  }
 };

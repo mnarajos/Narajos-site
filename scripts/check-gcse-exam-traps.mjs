@@ -24,7 +24,8 @@ try {
     const [width, key, traps] = job;
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(`${base}/science-catch-up/lesson/?topic=${key}&from=gcse`);
+    // A written Learn lesson, such as b5-contra, opens with generic=1. The others are the shared lessons.
+    await page.goto(`${base}/science-catch-up/lesson/?${/^[bcp]\d+-/.test(key) ? 'generic=1&' : ''}topic=${key}&title=Lesson&code=${key.slice(0, 2).toUpperCase()}&from=gcse`);
     const box = page.locator('.exam-traps');
     await box.waitFor({ state: 'visible' });
     assert(await box.evaluate(el => el.nextElementSibling?.classList.contains('school-completion')), `${key}: just before What next`);
