@@ -57,25 +57,8 @@ try {
   assert.match(page.url(),/#topic-b1$/,'A GCSE student reaches Cell biology without a school-year choice');
   await page.locator('main h1').filter({hasText:'Cell biology'}).waitFor();
   assert.match(await page.locator('main h1').innerText(),/Cell biology/i);
-  for (const pair of pairs) {
-    const card=page.locator('.concept').filter({has:page.locator('h3', {hasText:pair.title})});
-    assert.equal(await card.count(),1,`${pair.id}: topic card`);
-    const learn=card.getByRole('link',{name:new RegExp('((^|\\. )Learn: |^)'+String(pair.learnTitle).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')});
-    const revise=card.getByRole('link',{name:`Revise: ${pair.title}`});
-    assert.equal(await learn.getAttribute('href'),`/science-catch-up/lesson/?topic=${pair.learn}&from=gcse`);
-    assert.equal(await revise.getAttribute('href'),`#lesson-b1-${pair.id}`);
-    await learn.press('Enter');
-    await page.waitForURL(`**/science-catch-up/lesson/?topic=${pair.learn}&from=gcse`);
-    assert.match(await page.locator('h1').innerText(),new RegExp(pair.learnTitle,'i'));
-    assert.equal(await page.locator('.resource-breadcrumb').getByRole('link',{name:'Cell biology'}).getAttribute('href'),'/gcse/#topic-b1');
-    const backToRevise=page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:`Revise: ${pair.title}`});
-    assert.equal(await backToRevise.getAttribute('href'),`/gcse/#lesson-b1-${pair.id}`);
-    await backToRevise.press('Enter');
-    await page.waitForURL(`**/gcse/#lesson-b1-${pair.id}`);
-    await page.locator('#qf').waitFor();
-    assert(await page.locator('#qf legend').isVisible(),`${pair.id}: Revise renders a question`);
-    await page.goto(base+'/gcse/#topic-b1');
-  }
+  // Osmosis (part 1) and Active transport have their own written Learn pages.
+  for (const pair of pairs) await writtenLesson(page,base,'b1',pair.id,pair.title);
   // The Year 9 route and its breadcrumb remain independent of the GCSE context.
   await page.goto(base+'/science-catch-up/?year=9&topic=B1');
   assert.match(await page.locator('main').innerText(),/Cell structures/i);
@@ -89,21 +72,6 @@ try {
   assert(await page.locator('#qf').isVisible(), 'Osmosis practical and data direct link still works');
   await page.goto(base+'/gcse/#topic-b1');
   assert.equal(await page.locator('.concept').filter({has:page.locator('a[href="#lesson-b1-osmosis2"]')}).locator('a.hub-row-title[href*="topic=osmosis&"], a.hub-row-also[href*="topic=osmosis&"]').count(),0,'Part 2 is not linked to introductory Learn');
-  // Each actual question offers its corresponding teaching and returns to it.
-  for (const pair of pairs) {
-    await page.goto(base+`/gcse/#lesson-b1-${pair.id}`);
-    const question=await page.locator('#qf legend').innerText();
-    await page.getByRole('button',{name:`Reteach: ${pair.learnTitle}`}).press('Enter');
-    const dialog=page.locator('#gcse-learn-dialog');
-    await dialog.waitFor({state:'visible'});
-    const frame=page.frameLocator('#gcse-learn-dialog iframe');
-    await page.getByRole('button',{name:'Return to question',exact:true}).waitFor();
-    await frame.getByRole('heading',{name:pair.learnTitle,exact:true}).waitFor();
-    assert.match(await frame.locator('h1').innerText(),new RegExp(pair.learnTitle,'i'));
-    await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
-    await dialog.waitFor({state:'hidden'});
-    assert.equal(await page.locator('#qf legend').innerText(),question,`${pair.id}: returns to the same question`);
-  }
   // Check the same selected answer, question, tier and feedback after leaving
   // for teaching, both before and after checking; use phone-width keyboard input.
   await page.goto(base+'/gcse/');
@@ -119,7 +87,7 @@ try {
   const tier=await page.evaluate(() => window.__k.ev('L.tier'));
   assert.equal(tier,'FH','Question starts at the selected Higher tier');
   const openAndReturn=async()=>{
-    await page.getByRole('button',{name:'Reteach: Osmosis'}).press('Enter');
+    await page.getByRole('button',{name:'Reteach: Osmosis (part 1)'}).press('Enter');
     const dialog=page.locator('#gcse-learn-dialog');
     await dialog.waitFor({state:'visible'});
     await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
@@ -131,7 +99,7 @@ try {
   };
   await openAndReturn();
   assert(await page.locator('#fb').isHidden(),'Unchecked response stays unchecked');
-  await page.getByRole('button',{name:'Reteach: Osmosis'}).press('Enter');
+  await page.getByRole('button',{name:'Reteach: Osmosis (part 1)'}).press('Enter');
   await page.getByRole('button',{name:'Return to question',exact:true}).waitFor();
   await page.goBack();
   await page.locator('#gcse-learn-dialog').waitFor({state:'hidden'});
@@ -146,7 +114,7 @@ try {
   // Animal and plant cells has its own written Learn page. The shared Cell structures lesson still links to its question set.
   await writtenLesson(page,base,'b1','cells','Animal and plant cells');
   // Complete a shared lesson through its real guided checks: Cell structures on
-  // direct entry, and Osmosis from a suspended question. Broader pairs are checked below.
+  // direct entry.
   const cellAnswers=['Ribosomes','Mitochondria','Its job is absorption, and it usually grows out of the light.','A'];
   async function completeLesson(surface,answers) {
     await completeInlineLesson(surface,answers);
@@ -156,17 +124,7 @@ try {
   await page.goto(base+'/science-catch-up/lesson/?topic=cell-structures&from=gcse');
   await completeLesson(page,cellAnswers);
   assert.equal(await page.locator('.school-completion').getByRole('link',{name:'Revise: Animal and plant cells'}).getAttribute('href'),'/gcse/#lesson-b1-cells','Real completed Learn opens matching Revise');
-  await page.evaluate(() => localStorage.removeItem('narajos.catchup.v1.9.osmosis'));
-  await page.goto(base+'/gcse/#lesson-b1-osmosis');
-  const actualPrompt=await page.locator('#qf legend').innerText();
-  await page.getByRole('button',{name:'Reteach: Osmosis'}).press('Enter');
-  const realFrame=page.frameLocator('#gcse-learn-dialog iframe');
-  await completeLesson(realFrame);
-  await realFrame.locator('.school-completion').getByRole('button',{name:'Return to question'}).press('Enter');
-  await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
-  assert.equal(await page.locator('#qf legend').innerText(),actualPrompt,'Real completed embedded Learn returns to original question');
-  // A completed Learn lesson leads to its matching set on direct entry, or
-  // returns to the live question when it was opened from Revise.
+  // A completed Year 9 lesson still leads to the matching GCSE question set.
   for (const pair of pairs) {
     await page.evaluate(learn => localStorage.setItem('narajos.catchup.v1.9.'+learn, JSON.stringify({step:3,done:true})), pair.learn);
     await page.goto(base+`/science-catch-up/lesson/?topic=${pair.learn}`);
@@ -177,21 +135,10 @@ try {
     await page.goto(base+`/science-catch-up/lesson/?topic=${pair.learn}&from=gcse`);
     await page.locator('.school-completion').waitFor();
     assert.equal(await page.locator('.school-completion').getByRole('link',{name:`Revise: ${pair.title}`}).getAttribute('href'),`/gcse/#lesson-b1-${pair.id}`,`${pair.id}: direct GCSE Learn completion leads to matching Revise`);
-    await page.goto(base+`/gcse/#lesson-b1-${pair.id}`);
-    const promptBefore=await page.locator('#qf legend').innerText();
-    await page.getByRole('button',{name:`Reteach: ${pair.learnTitle}`}).press('Enter');
-    const completedFrame=page.frameLocator('#gcse-learn-dialog iframe');
-    const done=completedFrame.locator('.school-completion');
-    await done.waitFor();
-    assert.equal(await done.locator('a[href^="/gcse/"]').count(),0,`${pair.id}: embedded completion does not open nested GCSE`);
-    await done.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
-    await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
-    assert.equal(await page.locator('#qf legend').innerText(),promptBefore,`${pair.id}: completion returns to live question`);
   }
   // An earlier idea can be explored within Learn while the original checked
   // Active transport response remains available in the outer question.
-  await page.evaluate(() => localStorage.removeItem('narajos.catchup.v1.9.active-transport'));
-  await page.goto(base+'/gcse/#lesson-b1-active');
+    await page.goto(base+'/gcse/#lesson-b1-active');
   const activeInput=page.locator('input[name=a]').first();
   await activeInput.press('Space');
   const activeValue=await activeInput.inputValue();

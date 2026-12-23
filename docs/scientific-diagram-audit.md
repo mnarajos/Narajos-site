@@ -8784,3 +8784,15 @@ In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on 
 - **`halfLifeGraph`** (`p4-halflife`). One job: halve the starting count rate and read the time. The values match the worked example.
 - **`osmosisMembrane`** and **`ionGradientBars`** are drawn for `b1-osmosis` and `b1-active`, which follow in the next pull request.
 
+## 23 December 2026: figures for the osmosis, active transport, energy, mains, National Grid, latent heat and gas pressure Learn lessons
+
+In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on a 320px screen).
+
+- **`osmosisMembrane`** (`b1-osmosis`) and **`ionGradientBars`** (`b1-active`) are now placed.
+- **`energyUsefulWasted`** (`p1-conserve`). One job: the useful and the wasted energy add up to the energy supplied.
+- **`powerTwoMotors`** (`p1-power`). One job: the same work in half the time is twice the power.
+- **`threeCoreCable`** (`p2-mains`). One job: the colour and name of each wire. Each wire is also named in words, so colour is not the only cue.
+- **`nationalGridFlow`** (`p2-grid`). One job: the order of the parts.
+- **`heatingTwoFlats`** (`p3-latent`). One job: the two flat parts are the two changes of state. No values are given on the axes, because the shape is the point.
+- **`gasCollisions`** (`p3-gas`). One job: molecules move faster in the hotter gas. A simplification: the line on each molecule shows its speed, and five molecules stand for a very large number.
+

@@ -965,8 +965,92 @@ export function halfLifeGraph() {
     "The count rate falls from 800 to 400 in 2 days, so the half-life is 2 days. It then falls to 200 after 4 days and to 100 after 6 days.");
 }
 
+export function energyUsefulWasted() {
+  return picture("Where the energy goes",
+    diagram("A bar for 100 joules of energy supplied to a motor. Below it, the same bar is split into two parts: 70 joules transferred usefully and 30 joules wasted.", `
+      ${large(160, 22, "Energy supplied to a motor")}
+      <rect x="30" y="34" width="260" height="38" fill="#cfe0f2" stroke="#000" stroke-width="2"/>${large(160, 60, "100 J")}
+      <rect x="30" y="112" width="182" height="38" fill="#bfe0b4" stroke="#000" stroke-width="2"/>${large(121, 138, "70 J")}
+      <rect x="212" y="112" width="78" height="38" fill="#f2c9a8" stroke="#000" stroke-width="2"/>${large(251, 138, "30 J")}
+      ${large(121, 174, "useful")}${large(251, 174, "wasted")}
+      ${large(160, 98, "is the same as")}
+      `, 320, 186),
+    "The total stays the same: 70 J + 30 J = 100 J. The wasted energy heats the surroundings.");
+}
+export function powerTwoMotors() {
+  return picture("Two motors do the same work",
+    diagram("A bar chart of power. Motor A does 1000 joules of work in 5 seconds and has a power of 200 watts. Motor B does 1000 joules of work in 10 seconds and has a power of 100 watts.", `
+      <path d="M62 20V170H306" fill="none" stroke="#000" stroke-width="2"/>
+      ${[0, 100, 200].map(p => `<path d="M56 ${170 - p * 0.65}H62" stroke="#000" stroke-width="2"/>${large(50, 177 - p * 0.65, p, "end")}`).join("")}
+      <rect x="92" y="40" width="70" height="130" fill="#8fc0e8" stroke="#000" stroke-width="2"/>
+      <rect x="206" y="105" width="70" height="65" fill="#f0c27a" stroke="#000" stroke-width="2"/>
+      ${large(127, 194, "Motor A")}${large(241, 194, "Motor B")}
+      ${large(127, 216, "5 s")}${large(241, 216, "10 s")}
+      ${large(6, 14, "Power (W)", "start")}
+      `, 320, 226),
+    "Each motor does 1000 J of work. Motor A takes half the time, so it has twice the power.");
+}
+export function threeCoreCable() {
+  return picture("The three wires in a mains cable",
+    diagram("A three-core cable with its outer cover cut back to show three wires. The brown wire is the live wire. The blue wire is the neutral wire. The green and yellow striped wire is the earth wire.", `
+      <rect x="10" y="70" width="110" height="64" rx="10" fill="#e6e8ea" stroke="#000" stroke-width="2"/>
+      <path d="M120 84C150 84 150 40 196 40" fill="none" stroke="#8a4b22" stroke-width="12"/>
+      <path d="M120 102H196" fill="none" stroke="#2a6fd0" stroke-width="12"/>
+      <path d="M120 120C150 120 150 164 196 164" fill="none" stroke="#3a9a3a" stroke-width="12"/>
+      <path d="M120 120C150 120 150 164 196 164" fill="none" stroke="#f1d530" stroke-width="12" stroke-dasharray="9 9"/>
+      ${large(204, 47, "live (brown)", "start")}${large(204, 109, "neutral (blue)", "start")}
+      ${large(204, 160, "earth (green", "start")}${large(204, 182, "and yellow)", "start")}
+      ${large(65, 60, "cable")}
+      `, 340, 194),
+    "The live wire is at about 230 V. The neutral wire and the earth wire are at, or close to, 0 V.");
+}
+export function nationalGridFlow() {
+  const box = (y, t, fill) => `<rect x="60" y="${y}" width="200" height="34" rx="6" fill="${fill}" stroke="#000" stroke-width="2"/>${large(160, y + 24, t)}`;
+  const down = y => `<path d="M160 ${y}V${y + 12}" stroke="#000" stroke-width="3"/><path d="M160 ${y + 20}L153 ${y + 9}H167Z" fill="#000"/>`;
+  return picture("The parts of the National Grid",
+    diagram("A flow chart from top to bottom: power station, step-up transformer, transmission cables, step-down transformer, homes. The potential difference is very high only in the transmission cables.", `
+      ${box(6, "power station", "#e6e8ea")}${down(42)}
+      ${box(64, "step-up transformer", "#cfe0f2")}${down(100)}
+      ${box(122, "transmission cables", "#f6e3a1")}${down(158)}
+      ${box(180, "step-down transformer", "#cfe0f2")}${down(216)}
+      ${box(238, "homes", "#e6e8ea")}
+      `, 320, 280),
+    "In the transmission cables, the potential difference is very high and the current is low. So less energy is wasted in heating the cables.");
+}
+export function heatingTwoFlats() {
+  return picture("Heating a solid until it is a gas",
+    diagram("A graph of temperature against time with five sections. The line slopes up for the solid, is flat while the substance melts, slopes up for the liquid, is flat while it boils, and slopes up for the gas.", `
+      <path d="M50 16V206H312" fill="none" stroke="#000" stroke-width="2"/>
+      <path d="M50 190L96 142H150L204 74H262L304 34" fill="none" stroke="#b4540a" stroke-width="3.6"/>
+      ${large(84, 188, "solid", "start")}${large(123, 165, "melting")}${large(188, 128, "liquid", "start")}${large(233, 98, "boiling")}${large(262, 32, "gas", "end")}
+      <path d="M50 142H96M50 74H204" stroke="#000" stroke-width="1.6" stroke-dasharray="5 5"/>
+      ${large(6, 12, "Temperature", "start")}${large(181, 230, "Time")}
+      `, 320, 238),
+    "The temperature does not change on the two flat parts. There, the energy supplied changes the state of the substance.");
+}
+export function gasCollisions() {
+  const mol = (x, y, dx, dy) => `<circle cx="${x}" cy="${y}" r="6" fill="#7fb2e5" stroke="#000" stroke-width="1.4"/><path d="M${x} ${y}l${dx} ${dy}" stroke="#000" stroke-width="1.8"/>`;
+  const set = k => [[40, 70, 14, -10], [92, 118, -12, 12], [118, 62, 10, 14], [60, 150, 14, 6], [126, 158, -10, -14]].map(([x, y, dx, dy]) => mol(x, y, dx * k, dy * k)).join("");
+  return picture("The molecules of a gas at two temperatures",
+    diagram("Two sealed boxes of gas with the same number of molecules. In the cooler gas, the lines that show speed are short. In the hotter gas, the lines are longer, which shows that the molecules move faster.", `
+      ${large(80, 24, "Cooler gas")}${large(250, 24, "Hotter gas")}
+      <rect x="14" y="38" width="132" height="146" fill="#fff" stroke="#000" stroke-width="3"/>
+      <g transform="translate(170 0)"><rect x="14" y="38" width="132" height="146" fill="#fff" stroke="#000" stroke-width="3"/>${set(1.9)}</g>
+      ${set(0.9)}
+      ${large(80, 208, "slower")}${large(250, 208, "faster")}
+      `, 330, 218),
+    "A longer line shows a faster molecule. Faster molecules hit the walls more often and with more force, so the pressure is higher.");
+}
+
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
 export const gcseLearnFigures = {
+  "p1-conserve": {after: 2, build: energyUsefulWasted},
+  "p1-power": {after: 3, build: powerTwoMotors},
+  "p2-mains": {after: 2, build: threeCoreCable},
+  "p2-grid": {after: 1, build: nationalGridFlow},
+  "p3-latent": {after: 1, build: heatingTwoFlats},
+  "p3-gas": {after: 3, build: gasCollisions},
+  "b1-active": {after: 2, build: ionGradientBars},
   "c4-electro": {after: 3, build: leadBromideCell},
   "c5-profiles": {after: 2, build: profileExothermic},
   "p4-halflife": {after: 2, build: halfLifeGraph},

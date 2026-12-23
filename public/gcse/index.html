@@ -6726,10 +6726,10 @@ function mountStudyFinder(){
 }
 
 /* Reviewed B1 teaching pairs. Existing direct question and Year 9 URLs stay valid. */
-var B1_LEARN={osmosis:{id:"osmosis",title:"Osmosis"},active:{id:"active-transport",title:"Active transport"}};
+var B1_LEARN={};
 var B2_LEARN={lungs:[{id:"gas-exchange",title:"Gas exchange",label:"Oxygen diffusion and exchange surfaces"}],transpiration:[{id:"plant-transport",title:"Two transport systems in plants",label:"Xylem and phloem pathways",year:10}],enzymes:[{id:"enzymes",title:"Enzymes and temperature",label:"Active-site shape and denaturation"}],enzymes2:[{id:"amylase-endpoint",title:"Measuring amylase activity at different pH values",label:"Amylase pH practical and data",year:10}]};
 var C1_LEARN={};
-var P1_LEARN={conserve:[{id:"energy-stores",title:"Energy stores and transfers",label:"Conservation and energy dissipated",scope:"Learn covers conservation and energy spreading to surroundings; Revise also includes insulation and other ways to reduce unwanted transfers."}],power:[{id:"energy-transfer",title:"Power and energy",label:"Power as energy transferred per second",scope:"Learn relates power, energy and time; Revise also includes power as work done per second."}]};
+var P1_LEARN={};
 var B3_VACCINE={id:"vaccine-memory",title:"Vaccination and the immune response",year:10},B3_PREVENT={id:"prevention-and-medicines",title:"Preventing transmission and testing medicines",year:10};
 var B3_LEARN={vaccination:[B3_VACCINE],traps:[B3_VACCINE,B3_PREVENT]};
 var B4_LEARN={
@@ -6853,36 +6853,7 @@ var CP2_TEACHING = {
     ],
    },
   }},
-  {id: "domestic-electricity", title: "Mains electricity and electrical safety", year: 10, questions: {
-   mains: {
-    F: [
-     "Match each wire to its colour.",
-     "Match each wire to its job.",
-     "What is the frequency of the UK mains supply?",
-     "What is the difference between ac and dc?",
-     "A lamp is switched off at the wall, but the switch is in the neutral wire by mistake. Is it safe to touch the lamp’s wiring?",
-     "Complete the sentences about mains electricity.",
-     "Look at the diagram of a mains cable. Match each wire to its name.",
-     "Read the text about mains electricity.",
-     "A question asks: “Explain how the earth wire makes an appliance with a metal case safe.” (2 marks) Which answer would score more marks?"
-    ],
-    H: [
-     "Explain why touching the live wire of an appliance is dangerous."
-    ],
-   },
-  }},
   {id: "national-grid", title: "Why the National Grid uses high voltage", year: 10, questions: {
-   grid: {
-    F: [
-     "In simple words, what is the National Grid?",
-     "Now in exam wording. What is the National Grid?",
-     "What does a step-up transformer do?",
-     "Electricity is transmitted at a very high potential difference. What happens to the energy wasted in the cables?",
-     "Put the parts of the National Grid in order, starting from where electricity is generated.",
-     "Complete the sentences about the National Grid.",
-     "Look at the flow diagram. What is X?"
-    ],
-   },
    traps: {
     F: [
      "A question asks: ‘Why does the National Grid transmit electricity at a high potential difference?’ Which answer actually answers the question?"
@@ -6993,12 +6964,7 @@ var B2_REVIEWED_STEMS={
 };
 // Reuse available teaching at lesson level as well as in the topic directory.
 // These links describe teaching scope, not reviewed question-level reteach matches.
-var ADDITIONAL_GCSE_LEARN={
- "p3": {
-  "latent":[{"id":"latent-heat","title":"Heating and changes of state","year":10,"route":"learn"}],
-  "gas":[{"id":"density-and-gas-pressure","title":"Density and the pressure of a gas","year":10,"route":"learn"}]
- }
-};
+var ADDITIONAL_GCSE_LEARN={};
 function gcseLearnPairs(t,c){
  if(ADDITIONAL_GCSE_LEARN[t])return ADDITIONAL_GCSE_LEARN[t][c]||[];
  if(t==="b6")return B6_TEACHING.filter(pair=>Object.hasOwn(pair.questions,c));
@@ -7109,7 +7075,7 @@ function inlineGcseLearn(topic,concept,inDialog=false){
 }
 // Lessons that have a written Learn page (public/assets/gcse-learn-text.js). Their Learn tab is available and opens that page.
 // scripts/check-gcse-learn-questions.mjs checks that this list matches the written text.
-var GCSE_WRITTEN_LEARN=new Set(["b1-cells","b1-pro","b1-micro","b1-micro2","b1-spec","b1-diff","b1-chrom","b1-stem","b1-diffusion","b1-sav","b1-osmosis2","b2-levels","b2-digestion","b2-foodtests","b2-lungs2","b2-heart","b2-vessels","b2-blood","b2-chd","b2-health","b2-cancer","b2-ptissues","b2-transpiration2","b3-pathogens","b3-viral","b3-bacterial","b3-fungprot","b3-defence","b3-drugs","b3-devel","b4-glucose","b4-resp","b4-metab","b5-homeo","b5-feedback","b5-contra","b5-fertility","b6-repro","b6-meiosis","b6-dna","b6-variation","b6-disorders","b6-breeding","b6-geneng","b6-fossils","b6-classify","b7-communities","b7-factors","b7-adapt","b7-chains","b7-chains2","b7-cycles","b7-biodiv","b7-land","b7-warming","b7-maintain","c1-atoms","c1-mixtures","c1-model","c1-shells","c1-metals","c1-g0","c1-g1","c1-g7","c2-bonds","c2-states","c2-ionic","c2-covalent","c2-covalent2","c2-metallic","c2-giantcov","c2-polymers","c3-measure","c3-moles","c3-eqmoles","c3-limiting","c3-conc","c4-series","c4-neutral","c4-oxides","c4-extraction","c4-redoxe","c4-acidmetal","c4-ph","c4-strong","c4-alu","c4-halfeq","c5-exoendo","c5-exoendo2","c5-bonds","c6-rate","c6-factors","c6-collision","c6-catalysts","c6-reversible","c6-lechat","c7-crude","c7-fractional","c7-props","c7-cracking","c8-pure","c8-chroma","c8-gases","c9-today","c9-early","c9-greenhouse","c9-footprint","c9-pollute","c10-resources","c10-potable","c10-waste","c10-metals","c10-lca","c10-recycle","p1-stores","p1-ke","p1-gpe","p1-epe","p1-kegpe","p1-shc","p1-efficiency","p1-resources","p2-power","p3-density","p3-states","p3-internal","p4-atom","p4-model","p4-contam","p5-vectors","p5-weight","p5-resultant","p5-freebody","p5-work","p5-springs","p5-speed","p5-accel","p5-terminal","p5-newton1","p5-newton","p5-accelrp","p5-newton3","p5-stopping","p5-braking","p5-momentum","p6-types","p6-props","p6-wavespeed","p6-waverp","p6-em","p6-infrared","p6-emprops","p6-hazards","p6-uses","p7-poles","p7-fields","p7-electro","b5-endocrine","p2-current","c1-ptable","c4-aqueous","b1-mitosis","b4-photo","b4-limitht","b6-resist","c1-particles","c1-isotopes","c2-ionic2","c2-ioniccmp","c3-conserve","c3-mr","c3-gasmass","p2-resistance","p2-components","p2-series","p4-decay","p4-equations","p5-dtgraph","p5-vtgraph","p7-motor","p7-motors","c4-solsalt","c4-electro","c5-profiles","b4-rate","p4-halflife"]);
+var GCSE_WRITTEN_LEARN=new Set(["p1-conserve","p1-power","p2-mains","p2-grid","p3-latent","p3-gas","b1-osmosis","b1-active","b1-cells","b1-pro","b1-micro","b1-micro2","b1-spec","b1-diff","b1-chrom","b1-stem","b1-diffusion","b1-sav","b1-osmosis2","b2-levels","b2-digestion","b2-foodtests","b2-lungs2","b2-heart","b2-vessels","b2-blood","b2-chd","b2-health","b2-cancer","b2-ptissues","b2-transpiration2","b3-pathogens","b3-viral","b3-bacterial","b3-fungprot","b3-defence","b3-drugs","b3-devel","b4-glucose","b4-resp","b4-metab","b5-homeo","b5-feedback","b5-contra","b5-fertility","b6-repro","b6-meiosis","b6-dna","b6-variation","b6-disorders","b6-breeding","b6-geneng","b6-fossils","b6-classify","b7-communities","b7-factors","b7-adapt","b7-chains","b7-chains2","b7-cycles","b7-biodiv","b7-land","b7-warming","b7-maintain","c1-atoms","c1-mixtures","c1-model","c1-shells","c1-metals","c1-g0","c1-g1","c1-g7","c2-bonds","c2-states","c2-ionic","c2-covalent","c2-covalent2","c2-metallic","c2-giantcov","c2-polymers","c3-measure","c3-moles","c3-eqmoles","c3-limiting","c3-conc","c4-series","c4-neutral","c4-oxides","c4-extraction","c4-redoxe","c4-acidmetal","c4-ph","c4-strong","c4-alu","c4-halfeq","c5-exoendo","c5-exoendo2","c5-bonds","c6-rate","c6-factors","c6-collision","c6-catalysts","c6-reversible","c6-lechat","c7-crude","c7-fractional","c7-props","c7-cracking","c8-pure","c8-chroma","c8-gases","c9-today","c9-early","c9-greenhouse","c9-footprint","c9-pollute","c10-resources","c10-potable","c10-waste","c10-metals","c10-lca","c10-recycle","p1-stores","p1-ke","p1-gpe","p1-epe","p1-kegpe","p1-shc","p1-efficiency","p1-resources","p2-power","p3-density","p3-states","p3-internal","p4-atom","p4-model","p4-contam","p5-vectors","p5-weight","p5-resultant","p5-freebody","p5-work","p5-springs","p5-speed","p5-accel","p5-terminal","p5-newton1","p5-newton","p5-accelrp","p5-newton3","p5-stopping","p5-braking","p5-momentum","p6-types","p6-props","p6-wavespeed","p6-waverp","p6-em","p6-infrared","p6-emprops","p6-hazards","p6-uses","p7-poles","p7-fields","p7-electro","b5-endocrine","p2-current","c1-ptable","c4-aqueous","b1-mitosis","b4-photo","b4-limitht","b6-resist","c1-particles","c1-isotopes","c2-ionic2","c2-ioniccmp","c3-conserve","c3-mr","c3-gasmass","p2-resistance","p2-components","p2-series","p4-decay","p4-equations","p5-dtgraph","p5-vtgraph","p7-motor","p7-motors","c4-solsalt","c4-electro","c5-profiles","b4-rate","p4-halflife"]);
 function gcseWrittenLearn(t,c){return GCSE_WRITTEN_LEARN.has(t+"-"+c);}
 function subtopicRoutes(topic,concept,current){
  var path="#subtopic-"+topic+"-"+concept.id;

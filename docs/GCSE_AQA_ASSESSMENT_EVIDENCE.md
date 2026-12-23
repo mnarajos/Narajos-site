@@ -126,6 +126,10 @@ Owner's decision, 23 December 2026: a Learn page must not be shared between GCSE
 
 `c4-solsalt`, `c4-electro`, `c5-profiles`, `b4-rate` and `p4-halflife` now have their own Learn pages. Each had opened a page that was written for the Year 9 to 11 lessons and not around its own Revise questions. These five are among the topics that Year 11 found hardest in the November trial. The statements come from the specification (5.4.2.3, 5.4.3.1, 5.4.3.2, 5.5.1.2, 4.4.1.2 and 6.4.2.3). No further paper was read. Every page shows exam traps that are kept in another lesson. The page on making salts says why the solid is in excess and why the mixture is filtered, which is the error recorded from June 2023, Chemistry Paper 1.
 
+## Written Learn lessons for osmosis, active transport and six Physics lessons (23 December 2026)
+
+`b1-osmosis`, `b1-active`, `p1-conserve`, `p1-power`, `p2-mains`, `p2-grid`, `p3-latent` and `p3-gas` now have their own Learn pages. Each had opened a page that was written for the Year 9 to 11 lessons and not around its own Revise questions. The statements come from the specification (4.1.3.2, 4.1.3.3, 6.1.2.1, 6.1.1.4, 6.2.3.1, 6.2.3.2, 6.2.4.3, 6.3.2.3, 6.3.3.1). No further paper was read. Every page shows exam traps that are kept in another lesson. The pages use the wording that the recorded reports credit: water moves by osmosis (not sugar or salt); energy is dissipated (not lost); molecules collide with the walls more often and with more force (June 2022, Physics Paper 1).
+
 ## Number of Revise questions for each Learn page (23 December 2026)
 
 Dr Narajos' rule when a shared page is split: every Learn page has a Revise lesson with 10 to 20 questions. It now holds for all 241 GCSE Revise lessons, and `scripts/check-gcse-learn-questions.mjs` tests it. On 23 December, 143 questions were added to the 72 lessons that had fewer than 10: 53 in Biology, 62 in Chemistry and 28 in Physics.
