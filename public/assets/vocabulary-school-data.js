@@ -1805,7 +1805,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-compound", term:"Compound", variants:["compounds"], status:"prerequisite",
       meaning:"A substance formed when atoms of different elements are chemically bonded."},
     {id:"gcse-ion", term:"Ion", variants:["ions"], support:"selective",
-      meaning:"An atom or group of atoms that has gained or lost electrons and carries a charge."},
+      meaning:"A charged particle formed when an atom or group of atoms gains or loses electrons."},
     {id:"gcse-isotope", term:"Isotope", variants:["isotopes"], support:"selective",
       meaning:"An atom of an element with a particular number of neutrons.", here:"Isotopes of an element have the same number of protons but different numbers of neutrons."},
     {id:"gcse-atomic-number", term:"Atomic number",

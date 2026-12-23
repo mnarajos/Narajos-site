@@ -32,10 +32,6 @@ const pairs = [
     "SCI-0185"
   ],
   [
-    "gcse-ion",
-    "SCI-0474"
-  ],
-  [
     "gcse-catalyst",
     "SCI-0127"
   ],
