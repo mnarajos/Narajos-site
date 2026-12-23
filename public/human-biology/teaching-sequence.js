@@ -77,8 +77,8 @@
     return '<form class="hb-seq-card" data-hb-seq-card="' + id + '" novalidate' + (hidden ? ' hidden' : '') + '>' +
       (q.label ? '<p class="hb-seq-label">' + esc(q.label) + '</p>' : '') +
       (q.photo ? T().renderPhoto(q.photo) : "") + (q.photos || []).map(photo => T().renderPhoto(photo)).join("") + (q.diagrams || []).map(d => T().renderDiagram(d)).join("") + (q.table ? table(q.table) : "") +
-      // A short extract to read with the picture, such as part of a scan report: { heading, lines, note }.
-      (q.extract ? '<div class="hb-seq-extract"><p><strong>' + esc(q.extract.heading) + '</strong></p><ul>' + q.extract.lines.map(line => '<li>' + esc(line) + '</li>').join("") + '</ul></div>' + (q.extract.note ? '<p>' + esc(q.extract.note) + '</p>' : '') : "") +
+      // A short extract to read with the picture, such as part of a scan report: { heading, lines, note }; note is one paragraph or a list of them.
+      (q.extract ? '<div class="hb-seq-extract"><p><strong>' + esc(q.extract.heading) + '</strong></p><ul>' + q.extract.lines.map(line => '<li>' + esc(line) + '</li>').join("") + '</ul></div>' + [].concat(q.extract.note || []).map(note => '<p>' + esc(note) + '</p>').join("") : "") +
       '<fieldset><legend id="' + name + '-prompt">' + esc(q.prompt) + '</legend>' + inputs + '</fieldset>' +
       '<div class="actions hb-controls"><button type="submit" class="button primary">Check</button>' +
       ((q.hints || []).length ? '<button type="button" class="button secondary" data-hb-seq="hint">Hint</button>' : '') +
