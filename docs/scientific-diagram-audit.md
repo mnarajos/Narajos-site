@@ -8754,3 +8754,14 @@ In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on 
 - **`flemingDirections`** (`p7-motor`). One job: three directions at right angles. With force up and field to the right, the current is towards the viewer.
 - **`coilForces`** (`p7-motors`). One job: opposite forces on the two sides make the coil rotate.
 
+## 23 December 2026: figures for the salts, electrolysis, reaction profile, transport, photosynthesis and half-life Learn lessons
+
+In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on a 320px screen).
+
+- **`saltThreeStages`** (`c4-solsalt`). One job: the order react, filter, crystallise.
+- **`leadBromideCell`** (`c4-electro`). One job: which ion moves to which electrode. Each electrode is named with its sign.
+- **`profileExothermic`** (`c5-profiles`). One job: the activation energy runs from the reactants to the top of the curve, and the overall change from the reactants to the products.
+- **`limitingOneLine`** (`b4-rate`). One job: where light limits the rate and where another factor does.
+- **`halfLifeGraph`** (`p4-halflife`). One job: halve the starting count rate and read the time. The values match the worked example.
+- **`osmosisMembrane`** and **`ionGradientBars`** are drawn for `b1-osmosis` and `b1-active`, which follow in the next pull request.
+

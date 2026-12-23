@@ -605,5 +605,21 @@ export const gcseLearnTextP1 = {
    "A horizontal line means a constant velocity. A line that slopes down means deceleration.",
    "Higher tier: the area under the graph is the distance travelled."
   ]
+ },
+ "p4-halflife": {
+  idea: "The half-life of a radioactive isotope is the time taken for half of its nuclei to decay.",
+  parts: [
+   ["Random but predictable", "Radioactive decay is random. You cannot say when one nucleus will decay. But a sample contains a very large number of nuclei. So the pattern for the whole sample can be predicted."],
+   ["What half-life means", "The half-life of a radioactive isotope is the time it takes for the number of nuclei of the isotope in a sample to halve. It is also the time it takes for the count rate, or the activity, to fall to half of its starting value."],
+   ["Half-life from a graph", "Read the count rate at the start. Halve it. Find this value on the vertical axis. Go across to the curve, and then down to the time axis. This time is the half-life. The graph below shows an example."],
+   ["Counting half-lives", "After one half-life, half of the nuclei are left. After two half-lives, a quarter are left. For example, a source has an activity of 800 Bq and a half-life of 2 days. After 2 days, the activity is 400 Bq. After 4 days, it is 200 Bq. After 6 days, it is 100 Bq."],
+   ["Higher tier: the decline as a ratio", "After three half-lives, the activity is ½ × ½ × ½ = ⅛ of its starting value. You can write this net decline as a ratio. The activity at the end and the activity at the start are in the ratio 1 : 8."]
+  ],
+  watch: "After two half-lives, a quarter is left. It is not zero. The activity halves each time, so it never falls by the same number twice.",
+  take: [
+   "Half-life is the time for the number of nuclei of the isotope, or the count rate, to halve.",
+   "On a graph, halve the starting count rate and read the time from the curve.",
+   "After one half-life, ½ is left. After two, ¼. After three, ⅛."
+  ]
  }
 };

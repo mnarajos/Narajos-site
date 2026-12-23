@@ -703,5 +703,37 @@ export const gcseLearnQuestionsP1 = {
    ["100 m", "You used a rectangle for the first 4 s. That part is a triangle."],
    ["60 m", "You left out the first 4 s."],
    ["20 m", "You left out the 6 s at a constant velocity."]]
+ },
+ "p4-halflife": {
+  prior: ["What is the unit of activity?", "The becquerel", "One becquerel is one decay each second.",
+   ["The second", "This is a unit of time."],
+   ["The sievert", "This is a unit of radiation dose."],
+   ["The ampere", "This is the unit of current."]],
+  parts: [
+   ["Why can you predict how a large sample will decay?", "It contains a very large number of nuclei", "The decay of one nucleus is random, but the pattern for many nuclei is regular.",
+    ["Every nucleus decays at a time that is known", "The decay of one nucleus cannot be predicted."],
+    ["The nuclei decay faster when they are heated", "Heating does not change radioactive decay."],
+    ["The sample contains only one nucleus", "A sample contains a very large number of nuclei."]],
+   ["What is the half-life of a radioactive isotope?", "The time for the count rate to fall to half", "It is also the time for the number of nuclei of the isotope to halve.",
+    ["The time for the count rate to fall to zero", "The count rate halves again and again."],
+    ["Half of the time for all the nuclei to decay", "It is the time for half of the nuclei to decay."],
+    ["The time for one nucleus to decay", "The decay of one nucleus is random."]],
+   ["The count rate of a source falls from 600 counts per second to 300 counts per second in 4 hours. What is the half-life?", "4 hours", "The count rate has halved once.",
+    ["2 hours", "The count rate halved once in 4 hours."],
+    ["8 hours", "This is two half-lives."],
+    ["300 hours", "300 is the count rate, not a time."]],
+   ["A source has an activity of 1600 Bq. Its half-life is 3 years. What is the activity after 9 years?", "200 Bq", "9 years is three half-lives: 1600 → 800 → 400 → 200.",
+    ["533 Bq", "You divided by 3. Halve the activity three times."],
+    ["400 Bq", "This is after two half-lives."],
+    ["0 Bq", "The activity halves each time. It does not reach zero."]],
+   ["What fraction of a radioactive sample is left after three half-lives?", "One eighth", "Halve the amount three times: ½ × ½ × ½ = ⅛",
+    ["One third", "Halve the amount three times."],
+    ["One sixth", "Halve the amount three times."],
+    ["Nothing at all", "One eighth is still left."]]
+  ],
+  apply: ["A source has a count rate of 960 counts per second. Later, the count rate is 120 counts per second. The half-life is 5 minutes. How much time has passed?", "15 minutes", "960 → 480 → 240 → 120 is three half-lives, and 3 × 5 = 15 minutes.",
+   ["40 minutes", "You divided 960 by 120 and multiplied by 5. Count the number of halvings."],
+   ["10 minutes", "This is two half-lives, which gives 240 counts per second."],
+   ["5 minutes", "This is one half-life, which gives 480 counts per second."]]
  }
 };
