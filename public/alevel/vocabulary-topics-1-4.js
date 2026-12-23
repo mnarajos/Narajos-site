@@ -244,7 +244,7 @@
 
   group(2, "osmosis", ["diffusion", "water"], [biology + "30-5-transport-of-water-and-solutes-in-plants", practical], [
     word("water-potential", "Water potential", "A measure that predicts the direction of water movement. Water moves overall from higher to lower water potential.", { variants: ["water potentials", "water-potential"], support: "selective", topics: [1, 2, 3, 6], here: "Dissolving solute lowers water potential. Pressure can change it too." }),
-    word("osmosis", "Osmosis", "The net movement of water through a partially permeable membrane from higher to lower water potential.", { variants: ["osmotic movement"], topics: [2, 3, 6] }),
+    word("osmosis", "Osmosis", "The net movement of water from a higher to a lower water potential across a partially permeable membrane.", { variants: ["osmotic movement"], topics: [2, 3, 6] }),
     word("turgid", "Turgid", "Firm because water inside a cell pushes out against its wall.", { topics: [2, 3] }),
     word("turgor-pressure", "Turgor pressure", "Pressure exerted when the water-filled contents of a cell push against its wall.", { variants: ["turgor"], topics: [2, 3] }),
     word("plasmolysis", "Plasmolysis", "Water loss from a plant cell that makes the cell membrane pull away from the wall.", { variants: ["plasmolysed", "plasmolysing"], support: "selective" }),
@@ -257,7 +257,7 @@
   ]);
 
   group(2, "phago", ["membrane"], [biology + "42-1-innate-immune-response", biology + "42-2-adaptive-immune-response"], [
-    word("antigen", "Antigen", "A molecule or part of a molecule that can be specifically recognised by part of the immune system.", { variants: ["antigens"], here: "An antigen on a microorganism can trigger an immune response." }),
+    word("antigen", "Antigen", "A molecule, often a protein on a cell surface, that is recognised by the immune system and can trigger a specific immune response.", { variants: ["antigens"], here: "An antigen on a microorganism can trigger an immune response." }),
     word("phagocytosis", "Phagocytosis", "A cell surrounds and takes in a particle, such as a bacterium, inside a membrane sac.", { here: "Digestive enzymes can then break down the particle." }),
     word("phagocyte", "Phagocyte", "A cell that takes in particles such as bacteria and can break them down.", { variants: ["phagocytes"] }),
     word("phagosome", "Phagosome", "A membrane sac that forms around a particle after a cell takes it in.", { variants: ["phagosomes"], support: "selective" }),

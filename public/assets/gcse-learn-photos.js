@@ -274,8 +274,10 @@ export const gcseLearnPhotos = {
     note: "White crystals sit on a watch glass (upper photographs). The lower photographs show a melting point apparatus with a thermometer. A pure solid melts at one sharp temperature."},
   "b7-cycles": {after: 1, id: "bracket-fungus-on-tree-base", title: "Fungi on a tree trunk",
     note: "Brown fungi grow in tiers up the base of a tree trunk, with moss around its roots. Many fungi break down dead organisms, which returns carbon dioxide and mineral ions to the environment."},
-  "b7-chains": {after: 0, id: "sea-lettuce-in-rocky-gully", title: "A producer on the shore",
+  "b7-chains": [{after: 0, id: "sea-lettuce-in-rocky-gully", title: "A producer on the shore",
     note: "Sea lettuce, a green seaweed, lines a gully between wet rocks. It is an alga, so it makes glucose by photosynthesis."},
+    {after: 1, id: "ladybird-among-aphids", title: "A predator and its prey",
+    note: "A seven-spot ladybird on a stem covered in aphids, photographed in Spain. Ladybirds are predators, and aphids are their prey."}],
   "b7-biodiv": {after: 0, id: "meadow-beside-new-houses", title: "A meadow beside new houses",
     note: "Tall grasses and flowering plants grow together in a meadow. Houses stand beside it, and one is still being built."},
   "b7-maintain": {after: 0, id: "cattle-field-with-hedgerows", title: "Hedgerows between fields",
@@ -284,7 +286,9 @@ export const gcseLearnPhotos = {
     {after: 0, id: "frog-on-hand", title: "A yellow-orange frog",
     note: "A small frog with yellow-orange skin and dark markings. Frogs of the same species can differ in colour, partly because of the genes they inherit. A frog can also lighten or darken its skin to match its background."},
     {after: 2, id: "moth-on-pebbledash-wall", title: "A moth against a wall",
-    note: "A moth with mottled brown wings rests on a pebbledash wall. Its colours are close to those of the wall, so it is hard to see."}
+    note: "A moth with mottled brown wings rests on a pebbledash wall. Its colours are close to those of the wall, so it is hard to see."},
+    {after: 2, id: "peppered-moths-dark-and-pale", title: "Two forms of the peppered moth",
+    note: "Two peppered moths found in England in 2025. They are the same species. The dark form first appeared because of a mutation."}
   ],
   "b1-micro": [
     {after: 0, id: "stained-cells-light-microscope", title: "Cells seen through a light microscope",

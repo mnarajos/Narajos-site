@@ -157,7 +157,11 @@
   // Marks for a part: one for each ticked point, up to the marks available.
   function score(q, p) {
     var mine = ticks(q, p), met = mine.filter(Boolean).length;
-    var limit = p.needs && !mine[p.needs.point] ? p.needs.otherwiseMax : p.marks;
+    // `needs.point` is one point, or a list of groups with at least one tick needed
+    // in each group (for example one point that supports and one that does not).
+    var groups = p.needs ? (Array.isArray(p.needs.point) ? p.needs.point : [[p.needs.point]]) : [];
+    var ok = groups.every(function (g) { return g.some(function (i) { return mine[i]; }); });
+    var limit = ok ? p.marks : p.needs.otherwiseMax;
     return Math.min(met, limit);
   }
 
@@ -224,7 +228,13 @@
     function show() {
       result.textContent = '';
       result.appendChild(document.createTextNode('Write in your marking colour: '));
-      result.appendChild(el('strong', { text: summaryText(q) }));
+      // Each part stays on one line; the list wraps between parts on a narrow screen.
+      var strong = el('strong');
+      summaryText(q).split(', ').forEach(function (part, i) {
+        if (i) strong.appendChild(document.createTextNode(', '));
+        strong.appendChild(el('span', { text: part }));
+      });
+      result.appendChild(strong);
       result.appendChild(document.createTextNode('. This is your own review; the site has not marked your writing.'));
     }
     q.parts.forEach(function (p) {

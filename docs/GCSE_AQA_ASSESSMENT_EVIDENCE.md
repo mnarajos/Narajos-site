@@ -39,4 +39,14 @@ Seventeen more Physics lessons, from Combined Science: Trilogy Physics (8464/P/1
 - June 2023: Paper 2H report and [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464P2H-MS-JUN23.PDF) (transverse and longitudinal waves, wavelength, precision, permanent magnets, spring constant, inelastic deformation).
 - June 2025: Paper 2H [report](https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoL82ef/c2abd6036467d79c6c705ba3eec37ca8ac8ec995.pdf) (report only: braking and work done, thinking distance, nanometres, distance–time gradient, motor effect, random error, uncertainty, infrared).
 
-The June 2023 Paper 1H report was not found. Four Physics lessons have no question yet, because no report evidence that fits them has been read: `energy-transfer`, `radiation-types`, `circuit-resistance` and `domestic-electricity`.
+## Four more Physics lessons (22 December 2026, evening)
+
+`energy-transfer`, `radiation-types`, `circuit-resistance` and `domestic-electricity` now have two questions each, from three more Paper 1H reports:
+
+- June 2019: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-8464P1H-WRE-JUN19.PDF) (kilowatts to watts, "the current slows down", direct and alternating potential difference, distance and irradiation).
+- June 2023: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464P1H-WRE-JUN23.PDF) (efficiency is not speed of transfer, milliamps to amps).
+- June 2025: [report](https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9J1FoT/db0e826aca6fe9f2b630914e3554d29872bf7c68.pdf) (what alpha, beta and gamma are; alternating means continuously changing direction; wire colours).
+
+These three reports were read through fetch summaries, and their mark schemes were not read for this batch.
+
+Two Biology lessons still have no question: `photosynthesis-limits` and `respiration-exercise`. Their pages are staged journeys with no "What next?" box, so where a panel should sit is an open design decision. Drafted questions are held.

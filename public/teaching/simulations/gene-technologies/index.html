@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Narajos">
 <meta property="og:title" content="Gene technologies simulation | A-level Biology">
-<meta property="og:description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), gel electrophoresis, and genetic fingerprinting: copy a DNA fragment, run a gel, and read the bands.">
+<meta property="og:description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), gel electrophoresis and genetic fingerprinting, and recombinant DNA technology.">
 <meta property="og:url" content="https://narajos.com/teaching/simulations/gene-technologies/">
 <meta property="og:image" content="https://narajos.com/assets/social/narajos-v1.png">
 <meta property="og:image:width" content="1200">
@@ -17,12 +17,12 @@
 <meta property="og:image:alt" content="Narajos logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gene technologies simulation | A-level Biology">
-<meta name="twitter:description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), gel electrophoresis, and genetic fingerprinting: copy a DNA fragment, run a gel, and read the bands.">
+<meta name="twitter:description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), gel electrophoresis and genetic fingerprinting, and recombinant DNA technology.">
 <meta name="twitter:image" content="https://narajos.com/assets/social/narajos-v1.png">
 <meta name="twitter:image:alt" content="Narajos logo">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), gel electrophoresis, and genetic fingerprinting: copy a DNA fragment, run a gel, and read the bands.">
+<meta name="description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), gel electrophoresis and genetic fingerprinting, and recombinant DNA technology.">
 <link rel="stylesheet" href="/assets/simulation-shell.css">
 <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <script src="/assets/fractions.js"></script>
@@ -48,16 +48,17 @@ button.act:focus-visible,.tab:focus-visible,.gt-sec summary:focus-visible,.gt-se
 button.act[aria-pressed="true"],button.go{border-color:var(--accent);background:var(--accent);color:#12212b}
 button.act:disabled{opacity:.45;cursor:not-allowed}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.gt-h{font-size:15px;margin:.9rem 0 .15rem}.gt-h .stepnum{display:block;margin-bottom:1px}
-.gt-title{font-size:16px;margin:.2rem 0}
-.gt-note{font-size:14px;color:var(--dim);margin:.1rem 0 .4rem;max-width:62ch;line-height:1.5}
-.gt-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
+.gt-h{font-size:15px;margin:2rem 0 .5rem}.gt-h .stepnum{display:block;margin-bottom:3px}
+.gt-now+.gt-h,.gt-cols>div>.gt-h:first-child{margin-top:1rem}
+.gt-title{font-size:16px;margin:.6rem 0 .3rem}
+.gt-note{font-size:14px;color:var(--dim);margin:.2rem 0 .8rem;max-width:62ch;line-height:1.55}
+.gt-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.7rem 0}
 .gt-lab{font-size:13px;font-weight:700;color:var(--dim)}
 .gt-now{border-left:4px solid var(--accent);background:var(--panel2);padding:.45rem .7rem;border-radius:0 9px 9px 0;margin:.5rem 0;font-weight:700;line-height:1.45;max-width:62ch}
 .gt-now[hidden]{display:none}
-.gt-panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 12px}
-.gt-result{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:9px 0;font-size:1rem;line-height:1.55;max-width:70ch}
-.gt-result p{margin:.2rem 0}
+.gt-panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 14px;margin:.9rem 0}
+.gt-result{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px 14px;margin:1.4rem 0 .9rem;font-size:1rem;line-height:1.6;max-width:70ch}
+.gt-result p{margin:.55rem 0}.gt-result p:first-child{margin-top:0}.gt-result p:last-child{margin-bottom:0}
 .gt-task{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-top:.3rem;max-width:70ch}
 .gt-task h3.stepnum{margin:0 0 .35rem}
 .gt-task p,.gt-task li{font-size:1rem;line-height:1.55}
@@ -87,7 +88,7 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 .pc-bonds{color:var(--dim);font:700 12px ui-monospace,Menlo,Consolas,monospace;height:10px;line-height:10px}
 .pc-bonds span{width:19px;display:inline-block;text-align:center;margin-right:1px}
 .pc-gap{height:16px;font-size:12px;color:var(--dim);display:flex;align-items:center}
-.pc-key{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:12.5px;color:var(--dim);margin:.5rem 0 0}
+.pc-key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:12.5px;color:var(--dim);margin:1rem 0 0}
 .pc-key .pc-b{width:14px;height:16px;font-size:0;vertical-align:middle;background:var(--dim);margin-right:.3rem}.pc-key .pc-b.primer,.pc-key .pc-b.new,.pc-key .pc-b.pol{background:var(--panel2)}
 .pc-wrong{font-size:13px;color:var(--dim);margin:.4rem 0 0;line-height:1.45}
 @media (prefers-reduced-motion:no-preference){.pc-b.in{animation:pcin .35s ease-out}.pc-wrong .pc-cells{animation:pcaway 1.6s ease-in-out both}}
@@ -104,7 +105,7 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 .tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#12212b}
 .gt-sec[hidden]{display:none}
 /* the gel */
-.ge-people{display:grid;gap:.35rem;margin:.1rem 0}
+.ge-people{display:grid;gap:.5rem;margin:.1rem 0}
 .ge-copy{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;font-size:13px;line-height:1.3}
 .ge-who{flex:0 0 5.2em;font-weight:700}
 .ge-frag{display:inline-flex;gap:1px;align-items:center}
@@ -112,8 +113,33 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 .ge-frag i.fl{width:14px;background:var(--dim)}
 .ge-len{color:var(--dim)}
 .ge-gel{width:100%;height:auto;display:block;margin:.2rem 0}
-.ge-key{font-size:12.5px;color:var(--dim);margin:.3rem 0 0;line-height:1.45}
+.ge-key{font-size:13px;color:var(--dim);margin:.7rem 0 0;line-height:1.6;max-width:62ch}
 #ge-vntr[hidden]{display:none}
+/* recombinant DNA */
+.rc-pieces{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;align-items:flex-end;margin:.5rem 0 0}
+.rc-piece{display:inline-flex;flex-direction:column;gap:6px}
+.rc-piece>b{font-size:11px;font-weight:700;color:var(--txt)}
+.rc-strip{display:inline-flex;gap:1px;align-items:stretch}
+.rc-col{display:inline-flex;flex-direction:column;gap:2px}
+.rc-col .pc-b{width:15px;height:24px;font-size:12.5px}
+.rc-col .pc-b.dots{background:transparent;color:var(--dim)}
+.rc-pieces.close{flex-wrap:nowrap;gap:1.1rem}
+.rc-col .pc-b.cut{position:relative}
+.rc-col .pc-b.cut::after{content:"";position:absolute;right:-2px;top:-3px;bottom:-3px;width:3px;border-radius:2px;background:#fff}
+#rc-fragview[hidden]{display:none}
+.rc-strip .rc-seg{min-height:0}
+.rc-h{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--dim);margin:1.3rem 0 .6rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.rc-h:first-child{margin-top:0;padding-top:0;border-top:0}
+.rc-map{display:flex;align-items:stretch;gap:2px;margin:.5rem 0 0;max-width:100%}
+.rc-map .rc-seg{flex:0 1 auto;min-width:0}
+.rc-seg{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:2px 7px;font-size:11.5px;font-weight:700;line-height:1.15;color:#10202b;background:var(--txt)}
+.rc-seg.reg{background:var(--accent)}
+.rc-seg.pl{background:var(--dim)}
+.rc-dish{display:grid;grid-template-columns:repeat(6,28px);gap:9px;margin:.2rem 0 .3rem}
+.rc-cell{width:28px;height:20px;border-radius:10px;border:2px solid var(--dim);display:inline-flex;align-items:center;justify-content:center}
+.rc-cell.has::after{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--accent)}
+.rc-cell.dead{border-style:dotted;border-color:var(--line)}
+@media(max-width:430px){.rc-col .pc-b{width:13px;font-size:11.5px}.rc-seg{font-size:10.5px;padding:2px 4px}}
 @media(max-width:430px){.pc-b{width:17px}.pc-bonds span{width:17px}.pc-name{flex-basis:62px;font-size:10.5px}.pc-line{gap:4px}}
 </style>
 </head>
@@ -127,6 +153,7 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
   <div class="tabs" id="tabs" role="group" aria-label="Models">
     <button type="button" class="tab" data-tab="pcr" aria-pressed="true">PCR</button>
     <button type="button" class="tab" data-tab="gel" aria-pressed="false">Gel electrophoresis and genetic fingerprinting</button>
+    <button type="button" class="tab" data-tab="rec" aria-pressed="false">Recombinant DNA</button>
   </div>
 
   <section id="gt" class="gt-sec" aria-labelledby="gt-title">
@@ -193,6 +220,45 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
     </div><div class="gt-side">
       <div class="gt-row" id="ge-areas" role="group" aria-label="Tasks"></div>
       <div class="gt-task" id="ge-task"></div>
+    </div></div>
+  </section>
+
+  <section id="rc" class="gt-sec" aria-labelledby="rc-title" hidden>
+    <h2 class="gt-title" id="rc-title">Recombinant DNA</h2>
+    <p class="gt-note">A fragment of DNA from one organism is transferred to another. Here the gene for human insulin is put into a plasmid, and the plasmid into bacteria.</p>
+    <div class="gt-cols"><div id="rc-model">
+      <p class="gt-now" id="rc-now" aria-hidden="true" hidden></p>
+
+      <h3 class="gt-h"><span class="stepnum">Step 1</span> Make the DNA fragment</h3>
+      <div class="gt-row" id="rc-methods" role="group" aria-label="Make it using"><span class="gt-lab">Make it using</span>
+        <button type="button" class="act" data-method="rt">Reverse transcriptase</button>
+        <button type="button" class="act" data-method="re">Restriction endonuclease</button>
+        <button type="button" class="act" data-method="gm">Gene machine</button></div>
+      <div class="gt-panel" id="rc-fragview" hidden></div>
+
+      <h3 class="gt-h"><span class="stepnum">Step 2</span> Add to the fragment</h3>
+      <div class="gt-row" id="rc-regs" role="group" aria-label="Regions to add to the fragment">
+        <button type="button" class="act" data-reg="promoter">Promoter</button>
+        <button type="button" class="act" data-reg="terminator">Terminator</button></div>
+
+      <h3 class="gt-h"><span class="stepnum">Step 3</span> Put the fragment into a plasmid</h3>
+      <p class="gt-note">A plasmid is a small circle of DNA from a bacterium. This one carries a marker gene: a gene for resistance to an antibiotic.</p>
+      <div class="gt-row" id="rc-cuts" role="group" aria-label="Cut the plasmid at"><span class="gt-lab">Cut the plasmid at</span>
+        <button type="button" class="act" data-cut="A">Recognition site 1</button>
+        <button type="button" class="act" data-cut="B">Recognition site 2</button></div>
+      <div class="gt-row"><button type="button" class="act" id="rc-ligase">Add ligase</button></div>
+      <div class="gt-panel" id="rc-view"></div>
+
+      <h3 class="gt-h"><span class="stepnum">Step 4</span> Put the plasmid into bacteria</h3>
+      <div class="gt-row"><button type="button" class="act" id="rc-mix">Add bacteria</button>
+        <button type="button" class="act" id="rc-select">Add the antibiotic</button></div>
+      <div class="gt-panel" id="rc-cells"></div>
+
+      <div class="gt-result" id="rc-result" role="status" aria-live="polite"></div>
+      <div class="gt-row"><button type="button" class="act" id="rc-reset">↺ Start again</button></div>
+    </div><div class="gt-side">
+      <div class="gt-row" id="rc-areas" role="group" aria-label="Tasks"></div>
+      <div class="gt-task" id="rc-task"></div>
     </div></div>
   </section>
   <footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
@@ -615,9 +681,201 @@ const GEL=(function(){
   return {init,G,GELS,yOf};
 })();
 
-/* ---- the two models are tabs of one page: ?tab=pcr or ?tab=gel ---- */
+/* Recombinant DNA technology (AQA 3.8.4.1). Simple shapes and real text. The recognition sequences are real
+   (GAATTC and GGATCC) but the enzymes are left unnamed, because their names are beyond the specification. */
+const REC=(function(){
+  const R={method:null,promoter:false,terminator:false,cut:null,joined:false,mixed:false,selected:false,msg:"",seen:{}};
+  const $=id=>document.getElementById(id);
+  const say=(...ps)=>{ R.msg=ps.map(x=>"<p>"+x+"</p>").join(""); };
+  const METHODS={
+    rt:["Reverse transcriptase made cDNA from the mRNA for insulin. DNA polymerase then made the cDNA double-stranded.","The mRNA has no introns, so the fragment has no introns. Sticky ends were then added to each end of the fragment."],
+    re:["A restriction endonuclease cut the insulin gene out of human DNA. It cut the DNA at a specific base sequence, its recognition site, on each side of the gene. It cut the two strands at different points, which left sticky ends.","The gene in human DNA contains introns, so this fragment contains introns."],
+    gm:["A gene machine made the fragment from nucleotides, using the base sequence worked out from the amino acid sequence of insulin.","The fragment has no introns. Sticky ends were then added to each end of the fragment."]};
+  const TRANSFORMED=[2,7,9];                                 // 3 of 12 cells take up a plasmid
+  /* ---- drawing ---- */
+  const c=(b,cls)=>b==="…"?'<span class="pc-b dots">…</span>':b?`<span class="pc-b ${b}${cls?" "+cls:""}">${b}</span>`:'<span class="pc-b none"></span>';
+  const cc=x=>x.endsWith("|")?c(x.slice(0,-1),"cut"):c(x);                 // "G|" means: the enzyme cuts this strand after this base
+  const cols=pairs=>pairs.map(([t,b])=>`<span class="rc-col">${cc(t)}${cc(b)}</span>`).join("");
+  /* Two pictures, to keep each one simple. The map shows the whole fragment in order, left to right, with no bases.
+     The close-up shows the bases at one join only; the other end of the fragment joins in the same way. */
+  const D=["…","…"];
+  const FRAG=[["A",""],["A",""],["T",""],["T",""],["C","G"],D], FRAGR=[D,["G","C"],["","T"],["","T"],["","A"],["","A"]];
+  const SITE={A:[["G|","C"],["A","T"],["A","T"],["T","A"],["T","A|"],["C","G"]],B:[["G|","C"],["G","C"],["A","T"],["T","A"],["C","G|"],["C","G"]]};
+  const PLAS={A:[D,["G","C"],["","T"],["","T"],["","A"],["","A"]],B:[D,["G","C"],["","C"],["","T"],["","A"],["","G"]]};
+  const PLASR={A:[["A",""],["A",""],["T",""],["T",""],["C","G"],D],B:[["G",""],["A",""],["T",""],["C",""],["C","G"],D]};
+  const JOIN=[D,...SITE.A.map(([t,b])=>[t.replace("|",""),b.replace("|","")]),D];
+  const piece=(name,inner)=>`<span class="rc-piece"><b>${name}</b><span class="rc-strip">${inner}</span></span>`;
+  const seg=(t,cls)=>`<span class="rc-seg${cls?" "+cls:""}">${t}</span>`;
+  const MARKS="The white marks show where the restriction endonuclease cuts each strand. The two cuts are not opposite each other.";
+  /* Step 1, only when the gene is cut from human DNA: the same before and after as for the plasmid. */
+  function fragHTML(){
+    return '<p class="rc-h">Human DNA, before cutting</p><div class="rc-pieces close">'+piece("A recognition site on each side of the gene",cols([D,...SITE.A])+seg("insulin<br>gene")+cols([...SITE.A,D]))+"</div>"
+      +`<p class="ge-key">${MARKS}</p>`
+      +'<p class="rc-h">The fragment, cut out</p><div class="rc-pieces close">'+piece("Each end has a short single strand",cols(FRAG.slice(0,5))+seg("insulin<br>gene")+cols(FRAGR.slice(1)))+"</div>"
+      +'<p class="ge-key">These single-stranded ends are called sticky ends. Here their bases are AATT.</p>';
+  }
+  function mapHTML(){
+    const parts=[R.promoter?"promoter":null,R.method==="re"?"insulin gene, with introns":"insulin gene",R.terminator?"terminator":null].filter(Boolean);
+    const mid=parts.map(t=>seg(t.replace(", ",",<br>"),t.startsWith("insulin")?"":"reg")).join("");
+    const ends=R.joined?[seg("plasmid","pl"),seg("plasmid","pl")]:["",""];
+    return `<p class="rc-h">${R.joined?"The recombinant plasmid, in order":"The DNA fragment, in order"}</p><div class="rc-map" role="img" aria-label="${(R.joined?"plasmid, ":"")+parts.join(", ")+(R.joined?", plasmid":"")}">${ends[0]}${mid}${ends[1]}</div>`;
+  }
+  /* Step 3: the plasmid row changes from marked to cut; the fragment row below it stays the same, so the two can be compared. */
+  function viewHTML(){
+    if(!R.method) return '<p class="ge-key">Make a DNA fragment first.</p>';
+    let h=mapHTML();
+    if(R.joined) return h+'<p class="rc-h">Close-up of one join</p><div class="rc-pieces close">'+piece("Plasmid and fragment, joined",cols(JOIN))+'</div><p class="ge-key">The fragment and the plasmid are now one molecule of DNA.</p>';
+    if(!R.cut) h+='<p class="rc-h">The plasmid, before cutting</p><div class="rc-pieces close">'+piece("Recognition site 1",cols([D,...SITE.A,D]))+piece("Recognition site 2",cols([D,...SITE.B,D]))+`</div><p class="ge-key">Each recognition site is cut by a different restriction endonuclease. ${MARKS}</p>`;
+    else h+=`<p class="rc-h">The plasmid, cut at recognition site ${R.cut==="A"?1:2}</p><div class="rc-pieces close">`+piece("One cut end",cols(PLAS[R.cut]))+piece("The other cut end",cols(PLASR[R.cut]))
+      +`</div><p class="ge-key">Each strand was cut at a different point, so each cut end has a short single strand: a sticky end. Here its bases are ${R.cut==="A"?"TTAA":"CTAG"}.</p>`;
+    h+='<p class="rc-h">One end of the fragment</p><div class="rc-pieces close">'+piece("Fragment",cols(FRAG))+"</div>";
+    h+=`<p class="ge-key">${!R.cut?"Each end of the fragment is a sticky end with the bases AATT."
+      :R.cut==="A"?"The fragment's sticky end (AATT) is complementary to the plasmid's (TTAA), so the fragment can fit into the gap."
+      :"The fragment's sticky end (AATT) is not complementary to the plasmid's (CTAG)."}</p>`;
+    return h;
+  }
+  function describe(){
+    if(R.joined) return "The fragment is joined into the plasmid.";
+    if(!R.method) return "No fragment yet.";
+    if(!R.cut) return "A fragment with sticky ends A A T T. The plasmid has not been cut. Restriction endonuclease 1 cuts G A A T T C after the G on one strand and, on the other strand, at the matching point four bases along. Restriction endonuclease 2 cuts G G A T C C in the same way.";
+    return R.cut==="A"?"The cut plasmid has sticky ends T T A A, complementary to the fragment's sticky ends A A T T.":"The cut plasmid has sticky ends C T A G, which are not complementary to the fragment's sticky ends A A T T.";
+  }
+  function cellsHTML(){
+    if(!R.mixed) return '<p class="ge-key">Twelve bacteria will be shown here.</p>';
+    const n=TRANSFORMED.length;
+    return '<div class="rc-dish" aria-hidden="true">'+[...Array(12)].map((_,i)=>`<span class="rc-cell${TRANSFORMED.includes(i)?" has":R.selected?" dead":""}"></span>`).join("")+'</div>'
+      +`<p class="ge-key">${R.selected?`The ${n} cells with a plasmid survive and divide. The other ${12-n} are killed by the antibiotic.`:`${n} of the 12 cells have taken up a plasmid (shown with a ring inside). Most cells do not take one up.`}</p>`;
+  }
+  function draw(){
+    const lock=R.joined;
+    document.querySelectorAll("#rc-methods button").forEach(b=>{ b.setAttribute("aria-pressed",b.dataset.method===R.method); b.disabled=lock; });
+    document.querySelectorAll("#rc-regs button").forEach(b=>{ b.setAttribute("aria-pressed",!!R[b.dataset.reg]); b.disabled=lock||!R.method; });
+    document.querySelectorAll("#rc-cuts button").forEach(b=>{ b.setAttribute("aria-pressed",b.dataset.cut===R.cut); b.disabled=lock||!R.method; });
+    $("rc-ligase").disabled=lock||!R.cut;
+    $("rc-mix").disabled=!R.joined||R.mixed;
+    $("rc-select").disabled=!R.mixed||R.selected;
+    const fv=$("rc-fragview"); fv.hidden=R.method!=="re"; fv.innerHTML=R.method==="re"?fragHTML():"";
+    $("rc-view").innerHTML=viewHTML()+`<p class="sr-only">${describe()}</p>`;
+    $("rc-cells").innerHTML=cellsHTML();
+    $("rc-result").innerHTML='<p class="stepnum">Result</p>'+(R.msg||"<p>Start with Step 1: choose a way to make the DNA fragment.</p>");
+  }
+  /* ---- the model ---- */
+  function setMethod(k){ R.method=k; R.seen[k]=true; say(...METHODS[k]); draw(); }
+  function toggle(k){ R[k]=!R[k];
+    say(k==="promoter"?(R.promoter?"<b>Promoter added.</b> RNA polymerase binds to the promoter, so the gene can be transcribed in the bacterium.":"Promoter removed.")
+                      :(R.terminator?"<b>Terminator added.</b> Transcription stops at the terminator, at the end of the gene.":"Terminator removed.")); draw(); }
+  function cut(k){ R.cut=k;
+    say(k==="A"?"<b>The plasmid is cut at recognition site 1</b>, GAATTC. Its sticky ends are complementary to those of the fragment."
+               :"<b>The plasmid is cut at recognition site 2</b>, GGATCC. Its sticky ends are not complementary to those of the fragment."); draw(); }
+  function ligase(){
+    if(R.cut!=="A"){ R.seen.noJoin=true; say("<b>The fragment does not join the plasmid.</b> The sticky ends are not complementary, so their bases cannot pair. Ligase has nothing to join.","Cut the plasmid at the recognition site that gives complementary sticky ends."); return draw(); }
+    R.joined=true;
+    say("<b>Recombinant DNA.</b> The complementary sticky ends pair, held by hydrogen bonds between the bases. Ligase then joins the fragment to the plasmid by forming phosphodiester bonds.","The plasmid is now a vector: it will carry the gene into a bacterium."); draw();
+  }
+  function mix(){ R.mixed=true; say("<b>The plasmids are mixed with bacteria.</b> A few cells take up a plasmid: these are transformed. Most do not.","The transformed cells look the same as the rest, so they have to be detected. The plasmid's marker gene makes this possible."); draw(); }
+  function outcome(){
+    if(R.method==="re"){ R.seen.introns=true; return "<b>The transformed bacteria make a polypeptide, but it is not insulin.</b> The fragment was cut from human DNA, so it contains introns. Bacteria cannot remove introns from the mRNA."; }
+    if(!R.promoter){ R.seen.noPromoter=true; return "<b>The transformed bacteria do not make insulin.</b> The fragment has no promoter, so RNA polymerase cannot bind and the gene is not transcribed."; }
+    if(!R.terminator){ R.seen.noTerminator=true; return "<b>The transformed bacteria do not make working insulin.</b> The fragment has no terminator, so transcription does not stop at the end of the gene."; }
+    R.seen.success=true; return "<b>The transformed bacteria make human insulin.</b> The genetic code is universal, and so are the mechanisms of transcription and translation. As the bacteria divide they also copy the plasmid: the gene is amplified in vivo.";
+  }
+  function select(){ R.selected=true; say("<b>The bacteria are grown on agar containing the antibiotic. Only the transformed bacteria grow.</b> The marker gene gives them resistance to the antibiotic. Cells with no plasmid are killed.",outcome()); draw(); }
+  function reset(){ Object.assign(R,{method:null,promoter:false,terminator:false,cut:null,joined:false,mixed:false,selected:false,msg:""}); draw(); }
+
+  /* ---- tasks ---- */
+  const TASKS={core:[
+    {id:"r1",type:"make",q:"The bacteria need to make working insulin. Make a DNA fragment that has no introns.",
+     hint:"Try each way of making the fragment in Step 1 and read the result. Which fragments have no introns?",
+     check:()=>R.method==="re"?"This fragment contains introns. Try another way of making it.":R.method?true:"Choose a way of making the fragment in Step 1.",
+     ok:"A fragment made from mRNA, or made in a gene machine, has no introns. A gene cut from human DNA contains introns."},
+    {id:"r1b",type:"mcq",q:"Why would bacteria not make working insulin from a gene cut out of human DNA?",
+     hint:"Compare the results of the three ways of making the fragment in Step 1.",
+     opts:[K("The gene contains introns, and bacteria cannot remove introns."),X("Bacteria read the genetic code differently from human cells.","The genetic code is universal: the same triplets code for the same amino acids."),X("A gene cut out of human DNA has no sticky ends.","The restriction endonuclease leaves sticky ends when it cuts the gene out."),X("The restriction endonuclease cuts the gene into many pieces.","It cuts only at its recognition site, on each side of the gene.")],
+     ok:"mRNA has already had its introns removed, so cDNA made from it has none. This is why reverse transcriptase is often used."},
+    {id:"r2",type:"mcq",q:"What does reverse transcriptase do?",
+     hint:"Transcription makes mRNA from DNA. This enzyme works in reverse.",
+     opts:[K("It makes cDNA from mRNA."),X("It makes mRNA from DNA.","That is transcription, carried out by RNA polymerase."),X("It cuts DNA at a specific base sequence.","That is what a restriction endonuclease does."),X("It joins the fragment to the plasmid.","That is what ligase does.")],
+     ok:"Examiners report this enzyme being confused with DNA polymerase, RNA polymerase, restriction endonucleases, and helicase."},
+    {id:"r3",type:"mcq",q:"What does a restriction endonuclease do?",
+     hint:"Look at where the plasmid is cut in Step 3.",
+     opts:[K("It cuts DNA at a specific base sequence, its recognition site."),X("It cuts DNA at any base sequence.","Each restriction endonuclease cuts only at its own recognition site."),X("It breaks the hydrogen bonds between the two strands of DNA.","It cuts through each strand, breaking phosphodiester bonds."),X("It joins sticky ends together.","Ligase joins. A restriction endonuclease cuts.")],
+     ok:"AQA credits: cuts DNA at a specific base sequence, or at a recognition site."},
+    {id:"r4",type:"make",q:"Cut the plasmid so that the fragment can be joined to it.",
+     hint:"The sticky ends of the plasmid must be complementary to the sticky ends of the fragment (AATT).",
+     check:()=>R.joined||R.cut==="A"?true:R.cut==="B"?"Compare the sticky ends. Those of the plasmid are not complementary to those of the fragment.":"Make a fragment, then choose a recognition site in Step 3.",
+     ok:"The plasmid is cut with the same restriction endonuclease, so its sticky ends are complementary to those of the fragment."},
+    {id:"r5",type:"mcq",q:"Why is the plasmid cut with the same restriction endonuclease that made the fragment's sticky ends?",
+     hint:"Compare the bases of the sticky ends after each enzyme.",
+     opts:[K("It produces sticky ends that are complementary to those of the fragment."),X("It produces sticky ends with the same base sequence as the fragment's, and identical bases pair.","Identical bases do not pair. A pairs with T, and C pairs with G."),X("Ligase only works on DNA cut by that enzyme.","Ligase joins any DNA ends that are held together by paired sticky ends."),X("It makes the plasmid the same length as the fragment.","Length does not matter. The sticky ends must be complementary.")],
+     ok:"Complementary sticky ends pair, which holds the fragment in place for ligase."},
+    {id:"r6",type:"make",q:"Join the fragment to the plasmid to make recombinant DNA.",
+     hint:"One more enzyme is needed after the sticky ends have paired.",
+     check:()=>R.joined?true:"The fragment and the plasmid are still separate.",
+     ok:"Ligase joins the fragment and the plasmid."},
+    {id:"r7",type:"mcq",q:"What does ligase do?",
+     hint:"Think about the bond that joins one nucleotide to the next along a strand.",
+     opts:[K("It joins the fragment to the plasmid, forming phosphodiester bonds."),X("It forms hydrogen bonds between the complementary bases of the sticky ends.","Hydrogen bonds form between complementary bases without an enzyme. AQA's mark scheme ignores references to hydrogen bonds here."),X("It cuts the plasmid at a recognition site.","A restriction endonuclease cuts the plasmid."),X("It makes many copies of the plasmid.","The plasmid is copied when the bacteria divide.")],
+     ok:"AQA credits: ligase joins the gene and the plasmid, or joins sticky ends, or forms phosphodiester bonds."},
+    {id:"r8",type:"make",q:"Put the recombinant plasmid into bacteria, then find the transformed cells.",
+     hint:"Use both buttons in Step 4, in order.",
+     check:()=>R.selected?true:R.mixed?"Some cells are transformed, but they have not been detected yet.":"Add bacteria first.",
+     ok:"Only cells that took up a plasmid have the marker gene, so only they survive the antibiotic."},
+    {id:"r9",type:"mcq",q:"What is the marker gene for?",
+     hint:"Most bacteria do not take up a plasmid.",
+     opts:[K("To detect the cells that have taken up the plasmid."),X("To make the bacteria take up the plasmid.","The marker gene has no effect on whether a cell takes up a plasmid."),X("To start transcription of the insulin gene.","That is the role of the promoter."),X("To cut the plasmid so that the fragment can be inserted.","A restriction endonuclease cuts the plasmid.")],
+     ok:"The specification asks for the use of marker genes to detect genetically modified cells. A named marker gene does not need to be recalled."},
+    {id:"r10",type:"mcq",q:"Why can a bacterium make a human protein from a human gene?",
+     hint:"Think about how a base sequence is read in different organisms.",
+     opts:[K("The genetic code is universal, and so are the mechanisms of transcription and translation."),X("Bacteria and humans have the same genes.","They have different genes. The same triplets code for the same amino acids in both."),X("The plasmid changes the bacterium's ribosomes into human ribosomes.","The bacterium's own ribosomes translate the mRNA."),X("The human gene replaces the bacterium's own DNA.","The plasmid is extra DNA. The bacterium keeps its own.")],
+     ok:"This is why DNA transferred from one species can be translated in the cells of another, a transgenic organism."}
+  ],more:[
+    {id:"s1",type:"make",q:"Cut the plasmid at recognition site 2, then add ligase. Find out what happens.",
+     hint:"Start again if needed. Make a fragment, choose Recognition site 2, then add ligase.",
+     check:()=>R.seen.noJoin?true:"Cut the plasmid at recognition site 2, then press Add ligase.",
+     ok:"The sticky ends are not complementary, so the fragment and the plasmid do not pair and cannot be joined."},
+    {id:"s2",type:"make",q:"Use a fragment cut from human DNA, and take it all the way to Step 4. Find out what the bacteria make.",
+     hint:"Start again. In Step 1 choose Restriction endonuclease, then complete every step.",
+     check:()=>R.seen.introns?true:"Make the fragment by cutting it from human DNA, then complete Steps 2 to 4.",
+     ok:"A gene cut from human DNA contains introns. Bacteria cannot remove introns, so the polypeptide is wrong."},
+    {id:"s3",type:"make",q:"Leave out the promoter, and take the fragment all the way to Step 4. Find out what happens.",
+     hint:"Start again. Use reverse transcriptase or the gene machine, do not add a promoter, then complete every step.",
+     check:()=>R.seen.noPromoter?true:"Use a fragment with no introns and no promoter, then complete Steps 3 and 4.",
+     ok:"With no promoter, RNA polymerase cannot bind, so the gene is not transcribed."},
+    {id:"s4",type:"mcq",q:"Growing the transformed bacteria makes many copies of the gene. What is this called?",
+     hint:"The copying happens inside living cells.",
+     opts:[K("Amplifying the DNA in vivo."),X("Amplifying the DNA in vitro.","In vitro means outside a living cell, as in PCR."),X("Genetic fingerprinting.","Genetic fingerprinting compares the VNTRs of individuals."),X("Reverse transcription.","Reverse transcription makes cDNA from mRNA.")],
+     ok:"PCR amplifies DNA in vitro. Culturing transformed host cells amplifies it in vivo."}
+  ],apply:[
+    {id:"x1",type:"write",marks:4,q:"Describe how a DNA fragment is inserted into a plasmid, and how bacteria that have taken up the plasmid are detected.",
+     points:["A restriction endonuclease cuts the plasmid (or: produces sticky ends).","Ligase joins the fragment and the plasmid (or: joins sticky ends; or: forms phosphodiester bonds).","The plasmid carries a marker gene, for example a gene for resistance to an antibiotic.","Grow the bacteria with the antibiotic: only cells that have taken up the plasmid survive."],
+     model:"The plasmid is cut with the same restriction endonuclease that produced the fragment's sticky ends, so the sticky ends are complementary. Ligase joins the fragment to the plasmid by forming phosphodiester bonds. The plasmid also carries a marker gene, such as a gene for resistance to an antibiotic. The bacteria are grown on agar containing the antibiotic, and only the cells that have taken up the plasmid survive."},
+    {id:"x2",type:"write",marks:2,q:"Bacteria given a gene cut from human DNA made a polypeptide that did not work. Bacteria given cDNA made from mRNA made a working protein. Explain the difference.",
+     points:["The gene cut from human DNA contains introns; cDNA made from mRNA does not.","Bacteria cannot remove introns (cannot splice the mRNA)."],
+     model:"The gene cut from human DNA contains introns. Bacteria cannot remove introns from the mRNA, so the polypeptide has the wrong amino acid sequence. mRNA has already had its introns removed, so cDNA made from it has no introns and codes for the working protein."}
+  ]};
+  function init(){
+    const root=$("rc");
+    const panel=TaskPanel("rc",TASKS,root);
+    root.addEventListener("click",e=>{
+      const b=e.target.closest("button"); if(!b||b.disabled) return;
+      const again=sel=>{ const f=root.querySelector(sel); if(f&&!f.disabled) f.focus(); else $("rc-result").focus(); };
+      if(b.dataset.method){ setMethod(b.dataset.method); return again(`[data-method="${R.method}"]`); }
+      if(b.dataset.reg){ toggle(b.dataset.reg); return again(`[data-reg="${b.dataset.reg}"]`); }
+      if(b.dataset.cut){ cut(b.dataset.cut); return again(`[data-cut="${R.cut}"]`); }
+      if(b.id==="rc-ligase"){ ligase(); return again(R.joined?"#rc-mix":"#rc-ligase"); }
+      if(b.id==="rc-mix"){ mix(); return again("#rc-select"); }
+      if(b.id==="rc-select"){ select(); return again("#rc-reset"); }
+      if(b.id==="rc-reset"){ reset(); return again("[data-method]"); }
+    });
+    $("rc-result").setAttribute("tabindex","-1");
+    draw(); panel.draw();
+  }
+  return {init,R};
+})();
+
+/* ---- the models are tabs of one page: ?tab=pcr, ?tab=gel or ?tab=rec ---- */
 (function(){
-  const TABS={pcr:"gt",gel:"ge"}, bar=document.getElementById("tabs");
+  const TABS={pcr:"gt",gel:"ge",rec:"rc"}, bar=document.getElementById("tabs");
   function show(k,push){
     if(!TABS[k]) k="pcr";
     for(const [t,id] of Object.entries(TABS)) document.getElementById(id).hidden=t!==k;
@@ -625,7 +883,7 @@ const GEL=(function(){
     if(push){ try{ history.replaceState(null,"",k==="pcr"?location.pathname:"?tab="+k); }catch(e){} }
   }
   bar.addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) show(b.dataset.tab,true); });
-  PCR.init(); GEL.init();
+  PCR.init(); GEL.init(); REC.init();
   show(new URLSearchParams(location.search).get("tab")||"pcr",false);
 })();
 </script>

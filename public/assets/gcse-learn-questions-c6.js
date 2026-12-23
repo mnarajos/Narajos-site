@@ -66,7 +66,7 @@ export const gcseLearnQuestionsC6 = {
     ["Particles collide less often but with more energy", "The particles move faster, so they collide more often."],
     ["The particles become bigger and are easier to hit", "The particles do not change size."],
     ["The activation energy becomes smaller", "The activation energy does not change with temperature."]],
-   ["Why does a higher concentration increase the rate?", "More particles per volume, so more collisions", "There are more particles in each volume, so they collide more often.",
+   ["Why does a higher concentration increase the rate?", "Collisions are more frequent", "There are more particles in each volume, so collisions are more frequent.",
     ["The particles move faster in the solution", "The speed depends on temperature, not concentration."],
     ["The activation energy is lower", "Only a catalyst lowers the activation energy."],
     ["Each collision has more energy", "The energy of each collision is not changed by concentration."]]

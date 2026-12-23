@@ -63,6 +63,48 @@
    alt: "A clamped tube containing insect larvae, joined to a horizontal graduated capillary tube with red liquid near its end and to a syringe. Below are a beaker of larvae and a beaker of mung beans.",
    caption: "A simple respirometer. Movement of the liquid along the capillary tube shows the change in gas volume. The syringe resets it."
   },
+  "woodlouse": {
+   dir: "catchup-photos", file: "woodlouse-porcellio-scaber", width: 960, height: 720,
+   credit: "<a href=\"https://www.inaturalist.org/observations/259880219\">Porcellio scaber</a> · Rupert Lees · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> · resized, WebP",
+   alt: "A woodlouse on a piece of wood. Its body is oval and flattened, with overlapping grey and orange-brown plates, two antennae and several pairs of legs.",
+   caption: "A common rough woodlouse. Woodlice lose water easily, so they are usually found in damp places such as under wood and stones."
+  },
+  "sarcomeres-tem": {
+   dir: "micrographs", file: "skeletal-muscle-sarcomeres-tem", width: 960, height: 1046,
+   credit: "<a href=\"https://wellcomecollection.org/works/vxx33fzm\">Relaxed skeletal muscle showing sarcomeres &amp; nucleus</a> · University of Edinburgh, Wellcome Collection · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a> · resized, WebP",
+   alt: "A transmission electron micrograph of skeletal muscle. Wide dark bands alternate with paler bands, and a thin, very dark line runs down the middle of each paler band. Part of a nucleus is at the top left.",
+   caption: "Relaxed skeletal muscle from a guinea pig. Each thin, very dark line is a Z line. One sarcomere is the distance from one Z line to the next."
+  },
+  "tem-mitochondrion": {
+   dir: "micrographs", file: "hb-lung-mitochondrion-tem", width: 640, height: 480,
+   credit: "<a href=\"https://commons.wikimedia.org/wiki/File:Mitochondria_-_TEM.jpg\">Mitochondria - TEM</a> · Louisa Howard · <a href=\"https://commons.wikimedia.org/wiki/Template:PD-author\">Public domain</a> · WebP",
+   alt: "A transmission electron micrograph of a thin section through a mitochondrion in a lung cell. The folded inner membranes are seen in section.",
+   caption: "TEM: a thin section through a mitochondrion. The image is 2D and shows structures inside the cell."
+  },
+  "sem-blood-cells": {
+   dir: "micrographs", file: "hb-blood-cells-sem", width: 500, height: 326,
+   credit: "<a href=\"https://commons.wikimedia.org/wiki/File:Red_White_Blood_cells.jpg\">Red White Blood cells</a> · Electron Microscopy Facility, NCI-Frederick · <a href=\"https://commons.wikimedia.org/wiki/Template:PD-USGov\">Public domain</a> · WebP",
+   alt: "A scanning electron micrograph of a red blood cell, a platelet and a white blood cell. Their surfaces look three-dimensional. Colour has been added.",
+   caption: "SEM: the surfaces of three blood cells. The image looks 3D and shows no structures inside the cells. The colour was added afterwards."
+  },
+  "gel-uv": {
+   dir: "micrographs", file: "hb-gel-electrophoresis", width: 720, height: 540,
+   credit: "<a href=\"https://commons.wikimedia.org/wiki/File:Gel_electrophoresis_2.jpg\">Gel electrophoresis 2</a> · Mnolf · <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a> · resized, WebP",
+   alt: "A gel lit with ultraviolet light, with six vertical lanes of glowing pink DNA bands. The left lane has many evenly spaced bands. The other lanes have fewer bands at different positions.",
+   caption: "A real gel under ultraviolet light. Each lane holds the DNA fragments from one sample. The left lane holds fragments of known lengths for comparison."
+  },
+  "mycorrhiza-root-tips": {
+   dir: "catchup-photos", file: "mycorrhizal-root-tips", width: 600, height: 446,
+   credit: "<a href=\"https://commons.wikimedia.org/wiki/File:Mycorrhizal_root_tips_(amanita).jpg\">Mycorrhizal root tips (amanita)</a> · Ellen Larsson · <a href=\"https://creativecommons.org/licenses/by/2.5/\">CC BY 2.5</a> · WebP",
+   alt: "A close-up of short, swollen root tips covered in a pale, felt-like layer of fungus. A few very fine threads spread out from the roots.",
+   caption: "Root tips covered by a mycorrhizal fungus. The very fine threads are fungal hyphae, which increase the surface area for absorbing water and ions such as phosphate."
+  },
+  "algal-bloom": {
+   dir: "catchup-photos", file: "algal-bloom-lake-surface", width: 960, height: 720,
+   credit: "<a href=\"https://www.flickr.com/photos/48722974@N07/5120831456/\">Algal Bloom</a> · Dr Jennifer L. Graham, U.S. Geological Survey · <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a> · resized, WebP",
+   alt: "The surface of a lake covered with patches of bright green scum.",
+   caption: "An algal bloom on the surface of a lake. The layer of algae blocks light from the plants below."
+  },
   "potometer-ruler": {
    dir: "own-photos", file: "potometer-set-up-with-ruler", width: 960, height: 1280, own: true,
    alt: "A leafy cutting held to a wooden board with rubber bands. A bent glass tube with a water-filled reservoir runs from the cutting, with a clip on the tube and a metal ruler beside it for measuring the movement of an air bubble.",
@@ -107,6 +149,9 @@
   "a6/tropisms/0": ["succulent-toward-window"],
   "a3/xylem/1": ["potometer-ruler"],
   "a5/dcpip/1": ["dcpip-solutions"],
+  "a8/fingerprint/1": ["gel-uv"],
+  "a5/phosphorus/1": ["mycorrhiza-root-tips"],
+  "a5/fertil/1": ["algal-bloom"],
   "a5/respiro/1": ["respirometer-set-up"],
   "a6/tropisms/1": ["clinostat-side", "clinostat-tap"]
  };

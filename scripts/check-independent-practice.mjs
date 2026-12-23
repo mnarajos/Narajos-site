@@ -13,7 +13,7 @@ import { chromium } from 'playwright';
 import axe from 'axe-core';
 import { servePublic } from './browser-test-site.mjs';
 
-const PAGES = ['antimicrobial-evidence', 'co-transport', 'lung-function', 'recombinant-dna'].map(name => ({
+const PAGES = ['antimicrobial-evidence', 'co-transport', 'lung-function', 'recombinant-dna', 'gene-control', 'plant-transport-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
 async function loadConfig(page) {
@@ -85,6 +85,25 @@ for (const page of PAGES) {
       for (const m of html.matchAll(/data-ip-v="(\w+)">([^<]*)</g)) assert.equal(m[2], values[m[1]], `${cfg.id} page value ${m[1]}`);
       const review = plain(html);
       for (const q of cfg.questions) for (const p of q.parts) for (const pt of p.points) { const short = fill(pt.short || pt, values).replace(/__/g, ''); assert.ok(review.includes(short), `${cfg.id}: no-JavaScript review has "${short}"`); }
+    }
+    if (cfg.id === 'alevel/gene-control') {
+      const n = k => Number(values[k]), close = (a, b) => Math.abs(a - b) < 1e-9;
+      assert.ok(close((n('m1') - n('m0')) / n('m0') * 100, n('inc')), `${set}: a whole-number percentage increase`);
+      assert.ok(close((n('r0') - n('r1')) / n('r0') * 100, n('dec')), `${set}: a whole-number percentage decrease`);
+      assert.ok(n('mT') < n('m1') / 3 && n('mT') > n('m0'), `${set}: drug T blocks most, not all, of the effect of oestrogen`);
+      assert.notEqual(values.wrongInc, values.inc); assert.notEqual(values.wrongDec, values.dec);
+    }
+    if (cfg.id === 'alevel/plant-transport-evidence') {
+      const n = k => Number(values[k]), sf3 = x => Number(x.toPrecision(3));
+      assert.equal(n('vStill'), sf3(3.142 * 0.25 * n('dStill')));
+      assert.equal(n('vFan'), sf3(3.142 * 0.25 * n('dFan')));
+      assert.equal(n('rate'), sf3(3.142 * 0.25 * n('dFan') / 5));
+      // Rounding the volume first must give the same rate, so either route gets the mark.
+      assert.equal(sf3(n('vFan') / 5), n('rate'), `${set}: rate is the same from the rounded volume`);
+      assert.ok(n('dFan') > n('dStill'));
+      // An evaluation needs a point from each side for full marks.
+      const q6 = cfg.questions[5].parts[0];
+      assert.deepEqual(JSON.parse(JSON.stringify(q6.needs.point)), [[0, 1], [2, 3]]);
     }
     if (cfg.id === 'alevel/lung-function') {
       // Recalculated here from the values the page shows.
@@ -224,6 +243,22 @@ try {
   assert.equal(await page.locator('#q6 .ip-summary strong').innerText(), 'Q6: 2/3');
   assert.match(await end.innerText(), /24\/25[\s\S]*Go over these next/);
   await q6.nth(0).check();
+
+  // Xylem and phloem Q6: two points from one side only are capped at 2 of 3.
+  {
+    const plant = await (await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' })).newPage();
+    await quiet(plant);
+    await plant.goto(base + PAGES[5].path + '#tracers');
+    await openScheme(plant.locator('#q6'));
+    const t = plant.locator('#q6 .model-points-check input');
+    await t.nth(0).check(); await t.nth(1).check();
+    assert.equal(await plant.locator('#q6 .ip-summary strong').innerText(), 'Q6: 2/3');
+    await t.nth(3).check();
+    assert.equal(await plant.locator('#q6 .ip-summary strong').innerText(), 'Q6: 3/3');
+    await t.nth(0).uncheck(); await t.nth(1).uncheck(); await t.nth(2).check();
+    assert.equal(await plant.locator('#q6 .ip-summary strong').innerText(), 'Q6: 2/3');
+    await plant.context().close();
+  }
 
   await page.getByRole('link', { name: 'Problem set B', exact: true }).click();
   await page.locator('.ip-title-line', { hasText: 'problem set B' }).waitFor();
