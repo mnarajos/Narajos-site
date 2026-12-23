@@ -40,7 +40,7 @@ try {
     assert.equal(await figures.count(), expectedFigures, k + ' figure count');
     if (wantsFigure || photoEntries.some(entry => entry.build)) {
       const drawn = wantsPhoto ? photoEntries.filter(entry => entry.build).length : expectedFigures;
-      const labels = await figures.locator('svg[role="img"]').evaluateAll(list => list.map(s => (s.getAttribute('aria-label') || '').length));
+      const labels = await figures.locator('svg[role="img"], .catchup-drawing img').evaluateAll(list => list.map(s => (s.getAttribute('aria-label') || s.alt || '').length));
       assert.ok(labels.length >= drawn && labels.every(length => length > 30), k + ' drawn figure needs a text alternative');
     }
     if (wantsPhoto) {

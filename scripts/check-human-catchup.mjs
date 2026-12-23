@@ -956,9 +956,10 @@ export async function checkHumanCatchup(browser, base) {
     const orderedFiles = scope => scope.locator('img[src*="/f175-placenta-"]').evaluateAll(images => images.map(img => img.getAttribute('src').split('/').at(-1)));
     assert.deepEqual((await orderedFiles(placentaTeaching)).slice(0, 3), placentaFiles, 'teaching zooms from pregnancy to several villi to one villus');
     assert.match(await placentaTeaching.locator(orientationSelector).first().getAttribute('alt'), /pregnant female.*dashed box.*figure 2/i);
-    assert.match(await placentaTeaching.locator(manySelector).first().getAttribute('alt'), /turned.*foetal side.*maternal blood.*anchors.*villus.*figure 3/i);
-    assert.match(await placentaTeaching.locator(manySelector).first().getAttribute('alt'), /all remain attached to the foetal-side tissue.*anchors to the uterine wall.*project freely/i);
-    assert.match(await placentaTeaching.locator(manySelector).first().locator('xpath=ancestor::figure[1]/figcaption').innerText(), /all remain attached to the foetal-side tissue.*anchor to the wall.*project freely/i);
+    assert.match(await placentaTeaching.locator(manySelector).first().getAttribute('alt'), /turned.*foetal side.*maternal blood.*villus.*figure 3/i);
+    assert.match(await placentaTeaching.locator(manySelector).first().getAttribute('alt'), /all are attached to the foetal-side tissue and hang in maternal blood/i);
+    assert.doesNotMatch(await placentaTeaching.locator(manySelector).first().getAttribute('alt'), /anchor/i, 'anchoring villi are not assessed and are not shown');
+    assert.match(await placentaTeaching.locator(manySelector).first().locator('xpath=ancestor::figure[1]/figcaption').innerText(), /all are attached to the foetal-side tissue/i);
     assert.match(await page.locator(".hb-seq-input").evaluateAll(sections => sections.map(el => el.innerText).join(" ")), /Oxygen moves down its gradient across the placental barrier\./);
     assert.match(await page.locator(villusSelector).last().getAttribute('alt'), /maternal blood.*foetal blood.*carbon dioxide/i);
     assert.equal(await saved(localPractice), null, 'viewing the placental teaching must not record progress');

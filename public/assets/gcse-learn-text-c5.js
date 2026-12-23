@@ -151,7 +151,7 @@ export const gcseLearnTextC5 = {
   idea: "Fractional distillation separates crude oil into fractions, because the hydrocarbons have different boiling points.",
   parts: [
    ["How it works", "Crude oil is heated until most of it evaporates. The vapours enter a fractionating column. The column is hot at the bottom and cooler at the top. Each hydrocarbon rises until it reaches a part of the column that is cooler than its boiling point. There it condenses and is drawn off as part of a fraction. The photo below shows fractionating columns at an oil refinery."],
-   ["The fractions", "From the top of the column to the bottom, the fractions are refinery gases, petrol, kerosene, diesel oil, fuel oil and bitumen. Each fraction contains hydrocarbons with a similar number of carbon atoms."],
+   ["The fractions", "From the top of the column to the bottom, the fractions are refinery gases, petrol, kerosene, diesel oil, fuel oil and bitumen. Each fraction contains hydrocarbons with a similar number of carbon atoms. The diagram below shows where each fraction leaves the column."],
    ["Pattern", "The longer the carbon chain, the higher the boiling point, the more viscous the liquid (the less easily it flows) and the less flammable it is. Short chains boil near the top of the column. Long chains stay liquid and are collected near the bottom."],
    ["Uses", "The fractions are used as fuels, such as petrol, diesel and kerosene. They are also used as feedstock for the petrochemical industry, to make solvents, lubricants, polymers and detergents."]
   ],
