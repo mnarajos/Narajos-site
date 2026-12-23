@@ -1,37 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="280" height="434" viewBox="0 0 280 434" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="300" viewBox="0 0 280 300" role="img" aria-labelledby="title desc">
   <title id="title">Inside the placenta: exchange at a chorionic villus</title>
-  <desc id="desc">A simplified enlargement of the marked villus in figure 2. A chorionic villus projects from placental tissue into surrounding maternal blood. A foetal capillary inside the villus connects with vessels in the placental tissue. Thick arrows show net oxygen transfer from maternal blood, through the placental barrier, into foetal blood and net carbon dioxide transfer in the opposite direction. Fine lines ending in dots label structures; they are not movement arrows. The barrier is exaggerated and the drawing is not to scale. Maternal and foetal blood are normally separate.</desc>
-  <defs><marker id="movement" viewBox="-2 -2 14 14" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#243c81" stroke="#fff" stroke-width="1.5" paint-order="stroke"/></marker></defs>
-  <rect width="280" height="434" rx="12" fill="#faf8f7"/>
-  <g font-family="system-ui,sans-serif" fill="#243c48">
-    <text x="14" y="25" font-size="17" font-weight="700">3. Zoom in: one villus</text>
-    <text x="14" y="47" font-size="16">Foetal side links to cord</text>
-    <text x="14" y="69" font-size="16">Maternal blood around villus</text>
-    <g transform="translate(0 24)">
-    <!-- Pink represents maternal blood around the villi, not a vessel wall. -->
-    <rect x="10" y="67" width="260" height="211" rx="6" fill="#f8e7e5"/>
-    <!-- A cross-section of tissue on the foetal side, continuous with the villus. -->
-    <path d="M10 67 H270 V95 H10 Z" fill="#dbeaf1" stroke="#53798c" stroke-width="2"/>
-    <path d="M71 95 H208 V208 C208 253 178 272 140 272 C102 272 71 253 71 208Z" fill="#fffdf9" stroke="#9c6275" stroke-width="3"/>
-    <!-- Capillary lumen is continuous with foetal vessels in the tissue above. -->
-    <path d="M115 67 V207 C115 234 125 245 140 245 C155 245 165 234 165 207 V67" fill="none" stroke="#497888" stroke-width="23"/>
-    <path d="M115 67 V207 C115 234 125 245 140 245 C155 245 165 234 165 207 V67" fill="none" stroke="#dff2f7" stroke-width="17"/>
-    <!-- Gas arrows are drawn last so their heads remain visible over all structures. -->
-    <g fill="none" stroke="#fff" stroke-width="6"><path d="M24 157 H120"/><path d="M165 206 H254"/></g>
-    <g fill="none" stroke="#243c81" stroke-width="3.5" marker-end="url(#movement)"><path d="M24 157 H120"/><path d="M165 206 H254"/></g>
-    <g font-size="16" font-weight="700" fill="#243c81"><text x="23" y="148">O₂</text><text x="207" y="197">CO₂</text></g>
-    <!-- The following are label leaders, with contrasting dots at their targets. -->
-    <g fill="none" stroke="#263d49" stroke-width="1.5">
-      <path d="M151 290 L157 258 L165 225"/><path d="M12 309 L12 280 L73 229"/><path d="M245 327 L183 240"/>
-    </g>
-    <g fill="#263d49" stroke="#fff" stroke-width="1.2"><circle cx="165" cy="225" r="3"/><circle cx="73" cy="229" r="3"/><circle cx="183" cy="240" r="3"/></g>
-    <g font-size="16" font-weight="600">
-      <text x="25" y="296">Foetal capillary</text>
-      <text x="14" y="318">Villus surface</text>
-      <text x="115" y="346">Placental barrier</text>
-    </g>
-    <text x="14" y="374" font-size="15">Thick arrows: net gas transfer</text>
-    <text x="14" y="394" font-size="15">Fine lines + dots: labels</text>
-    </g>
+  <desc id="desc">A simplified enlargement of the marked villus in figure 2. A chorionic villus hangs from the foetal side into the surrounding maternal blood. A foetal capillary loops down inside the villus and joins vessels on the foetal side. A wavy arrow shows net oxygen transfer from maternal blood, across the placental barrier, into foetal blood. A second wavy arrow shows net carbon dioxide transfer in the opposite direction. Thin straight lines from labels on the right name the foetal side, the foetal capillary, the placental barrier, the villus surface and the maternal blood. The barrier is exaggerated and the drawing is not to scale. Maternal and foetal blood are normally separate.</desc>
+  <rect width="280" height="300" rx="12" fill="#faf8f7"/>
+  <g font-family="system-ui,sans-serif" fill="#111">
+    <text x="14" y="25" font-size="17" font-weight="700" fill="#243c48">3. Zoom in: one villus</text>
+    <rect x="10" y="68" width="142" height="220" fill="#f8e7e5"/>
+    <rect x="10" y="46" width="142" height="22" fill="#dbeaf1" stroke="#53798c" stroke-width="2"/>
+    <path d="M44 68 H118 V205 A37 45 0 0 1 44 205Z" fill="#fffdf9" stroke="#9c6275" stroke-width="2.5"/>
+    <path d="M64 46 V200 A17.0 17.0 0 0 0 98 200 V46" fill="none" stroke="#497888" stroke-width="15"/><path d="M64 46 V200 A17.0 17.0 0 0 0 98 200 V46" fill="none" stroke="#dff2f7" stroke-width="10"/>
+    <rect x="10" y="46" width="142" height="22" fill="none" stroke="#53798c" stroke-width="2"/>
+    <!-- Movement of gases: thin wavy arrows, never blue (blue wavy arrows mean water). Each crosses the villus surface and the capillary wall. -->
+    <path d="M14.0 132.0L14.8 132.2L15.6 132.6L16.4 133.2L17.2 133.7L18.0 133.9L18.8 133.8L19.7 133.0L20.5 132.0L21.3 131.1L22.1 130.2L22.9 129.6L23.7 129.4L24.5 129.6L25.3 130.1L26.1 130.9L26.9 131.9L27.7 132.9L28.5 133.8L29.3 134.4L30.2 134.6L31.0 134.4L31.8 133.9L32.6 133.1L33.4 132.1L34.2 131.1L35.0 130.3L35.8 129.7L36.6 129.4L37.4 129.5L38.2 130.0L39.0 130.8L39.8 131.8L40.7 132.8L41.5 133.7L42.3 134.3L43.1 134.6L43.9 134.5L44.7 134.0L45.5 133.2L46.3 132.2L47.1 131.2L47.9 130.3L48.7 129.7L49.5 129.4L50.3 129.5L51.2 130.0L52.0 131.0L52.8 131.8L53.6 132.3L54.4 132.5L55.2 132.4L56.0 132.0" fill="none" stroke="#b0232a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M56.0 128.4L64 132L56.0 135.6Z" fill="#b0232a"/><path d="M98.0 186.0L98.8 186.2L99.6 186.6L100.4 187.2L101.2 187.7L102.0 187.9L102.8 187.8L103.6 187.1L104.4 186.1L105.2 185.1L106.0 184.2L106.8 183.6L107.6 183.4L108.5 183.5L109.3 184.1L110.1 184.9L110.9 185.8L111.7 186.8L112.5 187.7L113.3 188.3L114.1 188.6L114.9 188.5L115.7 188.0L116.5 187.2L117.3 186.3L118.1 185.3L118.9 184.4L119.7 183.7L120.5 183.4L121.3 183.5L122.1 183.9L122.9 184.7L123.7 185.7L124.5 186.7L125.3 187.6L126.1 188.2L126.9 188.6L127.7 188.5L128.5 188.1L129.4 187.4L130.2 186.4L131.0 185.4L131.8 184.5L132.6 183.8L133.4 183.4L134.2 183.5L135.0 184.3L135.8 185.1L136.6 185.8L137.4 186.2L138.2 186.2L139.0 186.0" fill="none" stroke="#6a3d9a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M139.0 182.4L147 186L139.0 189.6Z" fill="#6a3d9a"/>
+    <text x="13" y="121" font-size="15">O₂</text><text x="150" y="175" font-size="15" text-anchor="end">CO₂</text>
+    <g fill="none" stroke="#111" stroke-width="1"><path d="M172 57 L144 57"/><path d="M172 104 L98 104"/><path d="M172 150 L111 150"/><path d="M172 228 L113 228"/><path d="M172 270 L128 270"/></g>
+    <text x="176" y="62" text-anchor="start" font-size="14">Foetal side</text><text x="176" y="101" text-anchor="start" font-size="14">Foetal<tspan x="176" dy="17">capillary</tspan></text><text x="176" y="147" text-anchor="start" font-size="14">Placental<tspan x="176" dy="17">barrier</tspan></text><text x="176" y="225" text-anchor="start" font-size="14">Villus<tspan x="176" dy="17">surface</tspan></text><text x="176" y="267" text-anchor="start" font-size="14">Maternal<tspan x="176" dy="17">blood</tspan></text>
   </g>
 </svg>
