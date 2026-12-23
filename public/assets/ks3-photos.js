@@ -27,8 +27,11 @@ const ks3Photos = {
     "The Space Shuttle is leaving the ground. The upward force from its rockets is bigger than its weight, so the resultant force is upwards and it speeds up."]},
   "energy-transfers": {0: ["toaster-elements-glowing", "Energy transfers in a toaster",
     "The heating elements in this toaster glow red. They transfer energy by heating and by light. In a toaster, the useful transfer is heating, because the job is to toast bread."]},
-  "chemical-reactions": {0: ["magnesium-in-hydrochloric-acid", "Bubbles of a new gas",
-    "Magnesium metal is reacting with an acid. The bubbles are hydrogen, a gas that was not there before the reaction."]},
+  "chemical-reactions": {
+    0: ["magnesium-in-hydrochloric-acid", "Bubbles of a new gas",
+    "Magnesium metal is reacting with an acid. The bubbles are hydrogen, a gas that was not there before the reaction."],
+    1: ["rusty-chain-in-rain", "Rust on old chains",
+      "These chains were left outside beside the sea for years. Their iron has reacted with oxygen from the air and with water. Rust is the new substance that formed."]},
   respiration: {1: ["germinating-conker", "A conker starting to grow",
     "A conker is the seed of a horse chestnut tree. This one has split open and grown a root. It has no leaves yet."]},
   photosynthesis: {1: ["leaf-starch-iodine", "A leaf tested for starch",
