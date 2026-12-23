@@ -33,8 +33,32 @@ Each course has its own wording file. These are data only: one entry per line, n
 | `TWINS` | `[["maltose", "maltase"], ...]` | Near-twin terms. Typing the twin is a definite reject, while an unambiguous slip ("moltose") is still accepted. |
 | `FHINT_AUTO` | `["clonal selection", ...]` | Answers whose card shows starting letters automatically ("c_____ s________") because several wordings are possible and one is wanted. |
 | `FLIP` (GCSE and Human Biology) | `["They repel", ...]` | Answers that always use Flip it, because a student could be right in other words ("Name one…", "Why…", "What happens…"). To let a card be typed again, first give it the accepted alternatives a student would really write, then take its answer out of the list. `check-flashcard-match.mjs` stops a new card of this kind being typed by accident. |
+| `TYPED` (GCSE and Human Biology, optional) | `["DNA or RNA", ...]` | Answers that look open to that check but are fair to type, because every right answer a student would write is accepted ("DNA", "RNA" and "DNA or RNA"). Add those wordings first, on the card or in `ALTS.ok`; the check fails without them. |
 
-Rules that apply in every course without any data: a near spelling counts as right with a spelling note (one wrong character in a word of 5 to 7 letters, two in a longer one); answers of four letters or fewer, and any answer containing a digit, must be exact. "a", "an" or "the" at the start is ignored, and a minus sign in front of a number counts.
+Rules that apply in every course without any data: a near spelling counts as right with a spelling note (one wrong character in a word of 5 to 7 letters, two in a longer one); answers of four letters or fewer, and any answer containing a digit, must be exact. "a", "an" or "the" at the start is ignored. A letter or Roman numeral standing alone is part of the name, so "H band" is never a slip for "I band".
+
+### Numbers, units and symbols
+
+The matcher reads a number, a unit, or a number with its unit by what it says. Do not list different ways of writing the same thing.
+
+| Already read as the same | Already kept apart |
+|---|---|
+| 1000, 1,000 and 1 000 | 1000 µm and 1000 m |
+| 1000 µm, 1000 um and 1000 micrometres | 7.0 and 70 |
+| ×400, x400, 400x and 400 times | 10³ and 103 |
+| 78%, 78 and about 78% | 3:1 and 31; 120/80 and 12080 |
+| 10³, 10^3 and 1000 | −1, 1 and +1 |
+| kg/m³, kg/m3, kg m-3 and kilograms per cubic metre | kg/m³ and kg m³; s⁻¹ and s |
+| volt, volts and a volt; ohm, ohms and Ω | OH⁻ and OH |
+
+Still list these if they should be right:
+
+- the symbol for a unit asked for by name ("V" for volt);
+- a number in words ("one thousand");
+- a fraction for a percentage ("1/4" for 25%);
+- a number without its unit ("230" for 230 V).
+
+An answer with a character that keyboards lack, such as kg/m³, is typed only if the card also has a plain alternative, such as "kg/m3".
 
 One difference between courses: in A-level, typing a different real term from the course (another card's answer) is a definite reject. In GCSE and Human Biology it is only an ordinary miss for now, so the student can still press "my answer was right too", because their accepted-answer lists are empty. When a course's lists have been filled in, ask Claude in issue #1244 to switch this on for it.
 

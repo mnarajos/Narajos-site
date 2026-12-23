@@ -32,9 +32,58 @@ is("pH 8",["pH 7"],"",false,"short answers must be exact");
 is("the haemoglobin",["haemoglobin"],"exact",false,"an article in front does not matter");
 is("paper",["The paper"],"exact",false,"nor does leaving one out");
 assert.equal(norm("A band"),"aband","the A of A band is part of the name");
+assert.equal(norm("the I band"),"iband");assert.equal(norm("a T cell"),"tcell");assert.equal(norm("an S phase"),"sphase");assert.equal(norm("the A band"),"aband");assert.equal(norm("a H+ ion"),"h+ion");
 is("-1",["−1"],"exact",false,"either kind of minus sign");is("− 1",["−1"],"exact",false);
 is("1",["−1","negative 1"],"",false,"the sign is part of the answer");is("+1",["−1"],"",false);
 is("80 S ribosome",["80S ribosome"],"exact",false,"a hyphen or space inside an answer still does not matter");
+
+// Numbers, units and symbols: [the card's answer, ways of writing the same thing, answers that say something else].
+for(const [answer,right,wrong] of [
+ ["1000",["1,000","1 000","1000.0"],["100","10000","1000 m"]],
+ ["1000 µm",["1000 um","1000μm","1000 micrometres","1000 micrometers"],["1000 m","1000 mm","1000"]],
+ ["×400",["x400","400x","400 times","400"],["×40","4000"]],
+ ["78%",["78","78 %","78 per cent","about 78%"],["7.8%","0.78"]],
+ ["0.5",[".5","0.50"],["5","05"]],
+ ["7.0",["7"],["70"]],["pH 7.4",["pH7.4"],["pH 74","pH 7","7.4"]],
+ ["10³",["10^3","1000"],["103","10²"]],["10⁻⁹",["10^-9","10-9"],["109","10⁹"]],
+ ["3 × 10⁸ m/s",["3 x 10^8 m/s","300 000 000 m/s","3x10^8 ms-1"],["3 × 10⁷ m/s","3 × 10⁸ m"]],
+ ["kg/m³",["kg/m3","kg/m^3","kg m-3","kgm⁻³","(kg/m3)","the kg/m3","kilograms per cubic metre","kilogram per metre cubed"],["kg m3","kgm³","kg/m²","g/m³","kg"]],
+ ["m/s",["m s-1","ms⁻¹","metres per second","meters per second"],["ms","m s","s/m","m/s²"]],
+ ["m/s²",["m/s2","ms-2","m/s/s","metres per second squared"],["m/s","m s2"]],
+ ["s⁻¹",["s-1","1/s","per second"],["s","s1","s2"]],
+ ["J/kg °C",["J/kg°C","J/kg/°C","J kg-1 °C-1","J/kg C","joules per kilogram per degree Celsius"],["J/kg","J kg °C"]],
+ ["J/kg",["joules per kilogram"],["Jkg","J kg","J/g"]],
+ ["N m",["Nm","newton metres","newton-metres"],["N/m","N"]],["kg m/s",["kgm/s","kg m s-1"],["kg m","kg/m s"]],
+ ["37 °C",["37°C","37 C","37 degrees C","37 degrees Celsius"],["37","3.7 °C","-37 °C"]],
+ ["230 V",["230v","230 volts"],["230","230 A","23 V"]],["beats per minute",["beats/min"],["beats"]],
+ ["Volt",["volts","a volt"],["ampere","J/C"]],["Ampere",["amps","an amp"],["volt"]],["Ohm",["Ω","ohms"],["V","omega"]],
+ ["−1",["-1","1-","minus 1","negative 1"],["1","+1"]],["+1",["1+","plus 1"],["1","-1"]],
+ ["120/80",["120 over 80"],["12080","80/120"]],["3:1",["3 : 1","3 to 1"],["31","1:3"]],["½",["1/2"],["12","2/1"]],
+ ["2,8,1",["2, 8, 1","2.8.1","2 8 1"],["2,8,2","21"]],
+ ["Cl⁻",["Cl-"],["Cl","Cl+"]],["OH⁻ ions",["OH- ions"],["OH"]],["SO₄²⁻",["SO42-","SO4 2-"],["SO4"]],["CO₂",["CO2"],["CO","CO3"]],
+ ["γ radiation",["gamma radiation"],["beta radiation","radiation"]],
+ // Names, not quantities: the punctuation in these never mattered and still does not.
+ ["C4",["C-4","c4"],["C3"]],["N-15",["N15"],["N-14"]],["G1",["G1"],["G","G2"]],["S",["s"],["seconds","second"]],
+ ["C G T G",["CGTG","C-G-T-G"],["C G G T","C T G G","C G T"]],["A–T",["AT","A T","A/T"],["A–G"]],["T-cell",["T cell"],["B cell"]]
+]){
+ const other=create({otherTermRejects:false,terms:()=>[answer]});
+ for(const typed of [answer,...right])assert.equal(other.match(typed,[answer]),"exact",typed+" is right for "+answer);
+ for(const typed of wrong)assert.equal(other.match(typed,[answer]),"",typed+" is wrong for "+answer);
+}
+// A slip is still right with a note, but a letter or Roman numeral standing alone is part of the name.
+for(const [answer,near,wrong] of [
+ ["I band",["I bannd"],["H band","band","J band"]],["H zone",["H zonne"],["I zone","zone"]],["S phase",["S phasse"],["G phase","M phase","phase"]],
+ ["vitamin C",["vitamn C"],["vitamin D","vitamin"]],["T lymphocyte",["T lymphocite"],["B lymphocyte","lymphocyte"]],["X-linked inheritance",["X linked inheritence"],["Y-linked inheritance"]],
+ ["meiosis I",["meosis I"],["meiosis II","meiosis"]],["Bowman's capsule",["Bowmans capsul","a Bowman's capsul"],[]],["pressure of a gas",["presure of a gas","presure of gas"],[]],["plasma of blood",["plasma o blood"],[]]
+]){
+ const other=create({otherTermRejects:false,terms:()=>[answer]});
+ for(const typed of near)assert.equal(other.match(typed,[answer]),"near",typed+" is a slip for "+answer);
+ for(const typed of wrong)assert.equal(other.match(typed,[answer]),"",typed+" is not a slip for "+answer);
+}
+// The lists read numbers and units in the same way.
+const lists=create({alts:{ok:[["20 times",["20"]],["Newton",["N"]]],avoid:[],reject:[["230 V",["110 V"]],["Mole",["gram"]]]},otherTermRejects:false,terms:()=>[]});
+for(const [typed,answer,result,reject] of [["x20","20 times","exact",false],["n","Newton","exact",false],["110 volts","230 V","",true],["grams","Mole","",true]]){assert.equal(lists.match(typed,[answer]),result,typed+" for "+answer);assert.equal(lists.reject(),reject,typed+" reject flag");}
+
 assert.equal(m.hintAuto("clonal selection"),true);assert.equal(m.hintAuto("antibody"),false);
 
 // A clue made from a dictionary definition does not give its own term away.
@@ -61,11 +110,12 @@ assert.equal(sp.match("fe2+",["Fe2+"]),"");assert.equal(sp.match("Fe2+",["Fe2+"]
 assert.equal(sp.match("blocked",["blocker"]),"");assert.equal(sp.match("blockar",["blocker"]),"near");
 
 // Every course's rules file loads, has the expected lists, and only names answers that exist.
-const shape=r=>{assert(r&&r.ALTS&&["ok","avoid","reject"].every(k=>Array.isArray(r.ALTS[k]))&&["STRICT","TWINS","FHINT_AUTO","FLIP"].every(k=>Array.isArray(r[k])),"rules file shape");
+const shape=r=>{assert(r&&r.ALTS&&["ok","avoid","reject"].every(k=>Array.isArray(r.ALTS[k]))&&["STRICT","TWINS","FHINT_AUTO","FLIP"].every(k=>Array.isArray(r[k]))&&Array.isArray(r.TYPED||[]),"rules file shape");
  for(const k of ["ok","avoid","reject"])for(const e of r.ALTS[k])assert(typeof e[0]==="string"&&Array.isArray(e[1])&&e[1].length,"each "+k+" entry is [answer,[wordings]]");
  for(const g of r.TWINS)assert(Array.isArray(g)&&g.length>=2,"each TWINS entry is a group of two or more");};
 // Type it is only fair when one answer is right. These are the signs that a card has several, or needs a sentence:
 // the clue asks for one of many, a reason or a description, or the answer is a phrase rather than a name.
+// A course lists in TYPED the answers that have been read and are fair to type all the same, with the other right wordings accepted.
 const openClue=/^(?:why|how(?! many| much)|define|explain|describe|suggest|name (?:one|two|three)|give (?:one|two|an example)|what (?:happens|causes|do|does|are (?:the )?two|is the (?:function|role|purpose))|one (?:major |important )?(?:limitation|factor|benefit|advantage|reason|example|way|cause)|a benefit|a limitation|an advantage|a disadvantage|potential|purpose|major limitation)\b/i;
 const phrase=/\b(?:of|that|and|to|by|with|or|may|it|they|loses?|increases?|decreases?|stays)\b/i;
 const names=new Set(["Nodes of Ranvier","Plaster of Paris"]);
@@ -79,10 +129,16 @@ for(const [file,name,cards] of [
  const list=cards(c.window),answers=new Set(list.map(r=>r[1])),{flipOnly}=c.window.KeystoneFlashMatch.create({flip:rules.FLIP});
  clues(file,list);
  for(const answer of rules.FLIP)assert(answers.has(answer),file+": FLIP names an answer no card has: "+answer);
+ const fair=rules.TYPED||[],accepted=answer=>list.some(r=>r[1]===answer&&r[2].length)||rules.ALTS.ok.some(k=>k[0]===answer);
+ for(const answer of fair){
+  assert(answers.has(answer),file+": TYPED names an answer no card has: "+answer);
+  assert(!rules.FLIP.includes(answer),file+": this answer is in both TYPED and FLIP: "+answer);
+  assert(accepted(answer),file+": TYPED needs the other right wordings accepted first, on the card or in ALTS.ok: "+answer);
+ }
  for(const [clue,answer,others] of list){
   if(String(answer).trim().split(/\s+/).length>5||flipOnly(answer)||!c.window.KeystoneFlashRunner.keyboardable(answer,others))continue;
   typedCards++;
-  assert(!openClue.test(clue)&&(names.has(answer)||!phrase.test(answer)),file+": this card would be typed, but a student could be right in other words. Add its answer to FLIP, or reword the clue so one name is right: "+clue+" → "+answer);
+  assert(fair.includes(answer)||!openClue.test(clue)&&(names.has(answer)||!phrase.test(answer)),file+": this card would be typed, but a student could be right in other words. Add its answer to FLIP, reword the clue so one name is right, or accept the other wordings and add it to TYPED: "+clue+" → "+answer);
  }
 }
 const a={};vm.createContext(a);vm.runInContext(read("alevel/flashcard-data.js"),a);
