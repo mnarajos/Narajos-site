@@ -2284,5 +2284,125 @@
   },
   "gcse-driving-force": {
     "entry": null
+  },
+  "ks3-mitochondria": {
+    "entry": "SCI-0548"
+  },
+  "ks3-ribosomes": {
+    "entry": "SCI-0802"
+  },
+  "ks3-chloroplasts": {
+    "entry": "SCI-0157"
+  },
+  "ks3-sedimentary-rock": {
+    "entry": "SCI-0820"
+  },
+  "ks3-igneous-rock": {
+    "entry": "SCI-0442"
+  },
+  "ks3-metamorphic-rock": {
+    "entry": "SCI-0543"
+  },
+  "ks3-average-speed": {
+    "entry": "SCI-0852"
+  },
+  "ks3-moment": {
+    "entry": "SCI-0558"
+  },
+  "ks3-breathing": {
+    "entry": "SCI-0961"
+  },
+  "ks3-vibrate": {
+    "entry": "SCI-0962"
+  },
+  "ks3-glucose": {
+    "entry": null
+  },
+  "ks3-complete-circuit": {
+    "entry": null
+  },
+  "ks3-generation": {
+    "entry": null
+  },
+  "ks3-collision": {
+    "entry": null
+  },
+  "ks3-chemical-properties": {
+    "entry": null
+  },
+  "ks3-sediment": {
+    "entry": null
+  },
+  "ks3-conserved": {
+    "entry": null
+  },
+  "aaq-infer": {
+    "entry": "SCI-0456"
+  },
+  "aaq-autoimmune": {
+    "entry": "SCI-0073"
+  },
+  "aaq-physiology": {
+    "entry": null
+  },
+  "aaq-assay": {
+    "entry": null
+  },
+  "aaq-endothelium": {
+    "entry": null
+  },
+  "aaq-alveolus": {
+    "entry": null
+  },
+  "aaq-ventricle": {
+    "entry": null
+  },
+  "aaq-microvilli": {
+    "entry": null
+  },
+  "aaq-lumen": {
+    "entry": null
+  },
+  "aaq-interstitial-fluid": {
+    "entry": null
+  },
+  "aaq-erythrocyte-sedimentation": {
+    "entry": null
+  },
+  "aaq-immunodeficiency": {
+    "entry": null
+  },
+  "aaq-haploid": {
+    "entry": null
+  },
+  "aaq-gene-expression": {
+    "entry": null
+  },
+  "aaq-centrifugation": {
+    "entry": null
+  },
+  "aaq-pipette": {
+    "entry": null
+  },
+  "aaq-substrate-respiration": {
+    "entry": null
+  },
+  "aaq-oviduct": {
+    "entry": null
+  },
+  "aaq-cleavage": {
+    "entry": null
+  },
+  "aaq-cerebellum": {
+    "entry": null
+  },
+  "aaq-cerebrum": {
+    "entry": null
+  },
+  "aaq-agonist": {
+    "entry": null
+  },
+  "aaq-antagonist": {
+    "entry": null
   }
 }
