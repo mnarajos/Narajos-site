@@ -103,7 +103,7 @@
       { n: 5, model: [
         'Mean for the left ventricle = ⟦{l1} + {l2} + {l3}|3⟧ = {lMean} mm',
         'Mean for the right ventricle = ⟦{r1} + {r2} + {r3}|3⟧ = {rMean} mm',
-        'Ratio = {lMean} ÷ {rMean} to 1 = **{ratio}:1**',
+        'Ratio = ⟦{lMean}|{rMean}⟧ to 1 = **{ratio}:1**',
         'The student measured **only one heart**. **Other mammals**, or pigs of different ages or sizes, may have a different ratio.',
         'Measure **several hearts** from pigs of the **same age**, at the **same positions** on each heart.',
         'Then calculate a **mean and standard deviation**.'
