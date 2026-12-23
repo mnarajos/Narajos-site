@@ -14,6 +14,7 @@ for (const [key, traps] of Object.entries(data)) {
     assert.equal(q.fb[q.a], null, key); assert(q.fb.every((f, i) => i === q.a || f?.length > 15), `${key}: feedback on each wrong option`);
     for (const field of ['exam', 'ask', 'hint', 'why', 'write', 'from']) assert(q[field]?.length > 10, `${key}: ${field}`);
     assert.match(q.from, /AQA .*(20\d\d)/, `${key}: names its source`); assert(q.marks >= 1, key);
+    assert(q.higher === undefined || q.higher === true, `${key}: Higher tier label`);
   }
 }
 const { server, base } = await servePublic();
@@ -34,6 +35,7 @@ try {
       (!document.querySelector('.school-completion') && el.previousElementSibling?.classList.contains('school-b4-pilot'))), `${key}: just before What next, or after the tasks of a staged lesson`);
     for (const [n, q] of traps.entries()) {
       assert.equal(await box.locator('.et-count').innerText(), `Question ${n + 1} of ${traps.length}`);
+      assert.equal((await box.locator('.et-marks').allInnerTexts()).join(' '), `(${q.marks} ${q.marks === 1 ? 'mark' : 'marks'}${q.higher ? ', Higher tier' : ''})`, `${key} ${n}: marks and tier`);
       const wrong = (q.a + 1) % 4;
       await box.locator(`input[value="${wrong}"]`).check();
       await box.getByRole('button', { name: 'Check', exact: true }).click();
