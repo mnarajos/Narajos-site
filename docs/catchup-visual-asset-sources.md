@@ -264,6 +264,10 @@ The impala caption follows the observer's own note, which says that the animals 
 
 Facts checked for captions: the comma's spread north ([Butterfly Conservation](https://www.butterfly-conservation.org/news-and-blog/have-you-seen-the-comeback-kid), which gives climate change and a change of caterpillar food plant as likely reasons, so the caption says "one of the reasons"); zinc uptake by alpine penny-cress ([PubMed 24976134](https://pubmed.ncbi.nlm.nih.gov/24976134/)).
 
+### Year 9 photographs of the real thing, added 23 December 2026
+
+All reused, with Year 9 captions, and placed by `public/assets/school-catchup-year9.js`: `mitochondria-in-a-cell-tem` (`cell-structures`, section 2), `potato-cylinder-balance`, the owner's photo (`osmosis`, section 5), `racing-car-hot-brakes` (`energy-stores`, section 3), `air-sacs-in-a-lung-sem` (`gas-exchange`, section 1) and `dry-ice-turning-to-gas` (`molecular-melting`, section 3).
+
 ### KS3 photographs of the real thing, added 23 December 2026
 
 Placed by `public/assets/ks3-photos.js`, after the diagram for the paragraph that they support.

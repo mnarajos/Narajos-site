@@ -1,6 +1,7 @@
 import { applyNotices } from "./school-catchup-notices.js";
 import { applyYear9Scaffolds, dissolvedIons, efficiencyExample, groupOneExamples, readings } from "./school-catchup-year9-scaffolds.js";
 import { question } from "./school-catchup-journey.js";
+import { photo } from "./catchup-photos.js";
 import { enzymeHeated, enzymeMechanism, enzymeRateGraph, enzymeSpecific, alveoliSurface, maintainedGradient, osmosisQuestionDiagram, year9Visual } from "./school-catchup-visuals.js";
 
 // A lesson animation placed after the written explanation of its section.
@@ -46,7 +47,7 @@ export const year9 = {
       ["Ribosomes", "Make proteins"], ["Chloroplasts in green plant cells", "Absorb light for photosynthesis"]]],
     [
       teach("Inside a cell", "The nucleus holds DNA. Ribosomes are tiny structures that build proteins. A diagram may show them as dots.", q("Which structure makes proteins?", "Ribosomes", "Ribosomes assemble proteins.", ["Chloroplasts", "Chloroplasts absorb light for photosynthesis. Ribosomes make proteins."], ["The cell wall", "The cell wall supports the cell. Ribosomes make proteins."])),
-      teach("A working muscle", "Muscle cells need a steady supply of energy when they contract. Aerobic respiration **takes place in mitochondria**. Both plant and animal cells have them.",
+      teach("A working muscle", "Muscle cells need a steady supply of energy when they contract. Aerobic respiration **takes place in mitochondria**. Both plant and animal cells have them. The photo below shows real mitochondria.",
         guided("Think about how a muscle gets energy for contraction.", q("Which structure would a working muscle cell often need in large numbers?", "Mitochondria", "Aerobic respiration in mitochondria transfers energy for muscle contraction.", ["Chloroplasts", "Chloroplasts absorb light for photosynthesis. Muscle cells get energy for contraction through respiration."], ["Cell walls", "Cell walls support plant cells. Muscle cells are animal cells and need mitochondria for aerobic respiration."]))),
       teach("Jobs in a plant", "A leaf cell absorbs light. A root hair cell takes up water and mineral ions. The structures in each cell suit its job.", q("A root hair cell lacks chloroplasts. Which explanation is most useful?", "Its job is absorption, and it usually grows out of the light.", "Plant cells can be specialised for different jobs.", ["It is an animal cell, not a plant cell.", "Some plant cells, including root hair cells, do not have chloroplasts. Look for other features, such as a cell wall."], ["Every plant cell must contain chloroplasts.", "Chloroplasts help with photosynthesis. Many plant cells with other jobs, such as root hair cells, do not contain them."])),
       teach("Put it together", "To decide what kind of cell you are looking at, use the structures you can see. A cell wall suggests a plant cell. Chloroplasts are not the only sign, because many plant cells have none.",
@@ -77,7 +78,7 @@ export const year9 = {
         q("A potato piece loses mass in a concentrated salt solution. What most directly explains the loss?", "Water moves out by osmosis.", "The solution outside is more concentrated than the cell contents, so there is net movement out.", ["Salt leaves the potato by osmosis.", "Osmosis describes the movement of water, not salt."], ["The potato cells burst.", "A potato cell losing water shrinks. It does not burst."])),
         after: animationFigure("osmosis-plant-cells")},
       teach("When there is no change in mass",
-        "If the solution outside a potato cell has the same concentration as the cell contents, there is no net movement of water. Water still crosses the membrane in both directions, but the amounts are equal, so the mass stays the same.",
+        "If the solution outside a potato cell has the same concentration as the cell contents, there is no net movement of water. Water still crosses the membrane in both directions, but the amounts are equal, so the mass stays the same. The photo below shows a potato piece on a balance.",
         q("A potato piece has the same mass before and after time in a sugar solution. What does this suggest?", "The solution had the same concentration as the potato cell contents.", "There was no net movement of water, so the mass did not change.", ["The membrane stopped water moving.", "Water still crosses in both directions. The amounts are equal."], ["The solution was pure water.", "In pure water the potato would gain mass."])),
       {...teach("Put it together",
         "To decide the direction, compare the solution outside the cells with the contents inside. Water moves net **from a higher to a lower water concentration**, which is from the more dilute side to the more concentrated side. Then say what this does to the mass or the shape of the cell.",
@@ -188,7 +189,7 @@ export const year9 = {
       teach("Stores during the fall", "Energy is stored in different ways. A raised ball has energy in a gravitational potential store. As it falls and speeds up, energy is transferred to its kinetic store.", q("Which store gains energy while the ball speeds up?", "Kinetic store", "A moving object has energy in its kinetic store.", "Chemical store", "Gravitational potential store")),
       teach("Energy after the impact", "When the ball stops, its kinetic store is empty, but the energy has not gone. It is transferred to the thermal stores of the ball and the surface, and some spreads out as sound.", guided("The final speed is zero. Look for transfers made during the impact.",
         q("Why can surfaces warm up when the ball stops?", "Energy has been transferred to thermal stores.", "A decrease in kinetic energy can be accounted for by transfers elsewhere.", "The ball creates extra energy on contact.", "Stopping destroys its energy."))),
-      teach("Braking", "Brakes use friction to slow a bicycle. Friction transfers energy from the cyclist’s kinetic store to thermal stores in the brakes and the surroundings.", q("A cyclist brakes until the bicycle stops. What happens to much of the energy from the kinetic store?", "It is transferred to thermal stores and spreads to the surroundings.", "Braking transfers energy as the bicycle slows. The brakes can warm up.", "It vanishes when the speed reaches zero.", "It is transferred to the brakes’ gravitational potential store.")),
+      teach("Braking", "Brakes use friction to slow a bicycle. Friction transfers energy from the cyclist’s kinetic store to thermal stores in the brakes and the surroundings. The photo below shows this in a racing car.", q("A cyclist brakes until the bicycle stops. What happens to much of the energy from the kinetic store?", "It is transferred to thermal stores and spreads to the surroundings.", "Braking transfers energy as the bicycle slows. The brakes can warm up.", "It vanishes when the speed reaches zero.", "It is transferred to the brakes’ gravitational potential store.")),
       teach("Put it together", "**Energy is conserved**, but each transfer spreads some of it to the thermal stores of the surroundings, where less of it is useful. To explain a loss, name the stores the energy moved to.",
         q("Why does a bouncing ball reach a lower height each time?", "Some energy spreads to the surroundings at each bounce.", "Less energy returns to the ball’s kinetic and gravitational potential stores after each impact.", "Some energy is used up and lost at each bounce.", "Its weight falls after each bounce."))
     ]),
@@ -230,7 +231,7 @@ export const year9 = {
       ["Muscle capillaries", "Oxygen diffuses from blood into muscle cells"]]],
     [
       {...teach("What gas exchange is",
-        "Gas exchange is the movement of oxygen into the blood and carbon dioxide out of it by diffusion across an exchange surface. In the lungs this happens in millions of tiny air sacs called alveoli. Each alveolus is surrounded by capillaries.",
+        "Gas exchange is the movement of oxygen into the blood and carbon dioxide out of it by diffusion across an exchange surface. In the lungs this happens in millions of tiny air sacs called alveoli. Each alveolus is surrounded by capillaries. The photo below shows real alveoli.",
         q("In the lungs, which way does oxygen diffuse across the wall of an alveolus?", "From the air in the alveolus into the blood", "The concentration of oxygen is higher in the alveolus than in the blood, so oxygen diffuses into the blood.", ["From the blood into the air in the alveolus", "Carbon dioxide moves in this direction. Oxygen moves into the blood."], ["It is pumped across by active transport", "Oxygen crosses by diffusion, which does not need energy from the cell."])),
         after: animationFigure("gas-exchange-alveolus")},
       {...teach("Why a large surface area helps",
@@ -352,7 +353,7 @@ export const year9 = {
         q("What happens to a water molecule when ice melts?", "It remains a water molecule.", "The attractions between molecules are partly overcome as they move past each other.", "It breaks into hydrogen and oxygen atoms.", "It becomes an ionic compound.")),
         after: animationFigure("ice-melting")},
       {...teach("Why the melting point is low",
-        "Only the weak attractions between molecules need to be overcome, not the covalent bonds. This needs relatively little energy, so many simple molecular substances have low melting and boiling points.",
+        "Only the weak attractions between molecules need to be overcome, not the covalent bonds. This needs relatively little energy, so many simple molecular substances have low melting and boiling points. The photo below shows an example.",
         q("Why do many simple molecular substances melt at relatively low temperatures?", "Relatively little energy is needed to overcome attractions between their molecules.", "Melting leaves the strong covalent bonds within the molecules intact.", "All the covalent bonds in their molecules are weak.", "Their molecules contain no particles to hold together."))},
       {...teach("Put it together",
         "To explain melting or boiling a molecular substance, say which attractions are overcome and which bonds stay. The attractions between molecules are overcome. The covalent bonds within molecules stay intact.",
@@ -390,5 +391,21 @@ year9["energy-stores"].steps[0].after = () => year9Visual("energy-stores");
 {
   const first = year9["active-transport"].steps[0];
   first.after = figures(() => animationFigure("diffusion-solute")(), first.after);
+}
+// Photographs of the real thing, after any drawing in the same section. The section's text refers to each one.
+const realPhoto = (...entry) => () => {
+  const figure = photo(...entry);
+  figure.classList.add("ks3-real-photo");
+  return figure;
+};
+for (const [id, index, ...entry] of [
+  ["cell-structures", 1, "mitochondria-in-a-cell-tem", "Real mitochondria", "Part of a cell seen with an electron microscope. Each oval structure with folds inside is a mitochondrion."],
+  ["osmosis", 4, "potato-cylinder-balance", "Finding the mass of a potato piece", "This balance reads 6.70 g. It measures to 0.01 g, so it can detect a very small change in mass."],
+  ["energy-stores", 2, "racing-car-hot-brakes", "Brakes hot enough to glow", "The red glow is the brake disc inside the front wheel of a racing car. Friction has made it very hot."],
+  ["gas-exchange", 0, "air-sacs-in-a-lung-sem", "Alveoli in a lung", "Lung tissue seen with a scanning electron microscope. Each hollow is an alveolus. The colour is added by computer."],
+  ["molecular-melting", 2, "dry-ice-turning-to-gas", "Dry ice in water", "Dry ice is solid carbon dioxide, a simple molecular substance. It turns into a gas far below 0 °C. The white fog is water vapour from the air that has condensed in the cold."]
+]) {
+  const step = year9[id].steps[index], build = realPhoto(...entry);
+  step.after = step.after ? figures(step.after, build) : build;
 }
 applyNotices(year9);
