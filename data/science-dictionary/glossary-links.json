@@ -3283,5 +3283,25 @@
   },
   "gcse-heart-rate": {
     "entry": "SCI-1029"
+  },
+  "predator": {
+    "entry": null,
+    "reason": "The available entry restricts prey to animals; the glossary includes other organisms."
+  },
+  "abundance": {
+    "entry": null,
+    "reason": "The available entry counts individuals only; ecological abundance can also be measured by cover."
+  },
+  "stem-cell": {
+    "entry": null,
+    "reason": "The available definition does not explicitly include self-renewal, which the A-level glossary retains."
+  },
+  "benign": {
+    "entry": null,
+    "reason": "The available definition omits that a benign tumour does not spread, which the A-level glossary retains."
+  },
+  "calibration-curve": {
+    "entry": null,
+    "reason": "The available entry is limited to concentrations; the glossary defines calibration curves more generally."
   }
 }
