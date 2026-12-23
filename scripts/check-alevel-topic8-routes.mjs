@@ -145,7 +145,7 @@ await checkTopic({
   assert.equal(await model.getAttribute('href'),'/teaching/simulations/gene-expression-mutation/');
   await model.click();
   assert.equal(await p.locator('h1').innerText(), 'Gene expression and mutation','Topic 8 page link opens the Topic 8 simulation');
-  assert.deepEqual(await p.locator('#tabs .tab').allInnerTexts(), ['Gene mutations','Control of gene expression']);
+  assert.deepEqual(await p.locator('#tabs .tab').allInnerTexts(), ['Gene mutations','Control of gene expression','Cancer']);
   assert.equal(await p.locator('#tabs .on').innerText(), 'Gene mutations', 'which opens on Gene mutations');
   await p.locator('#tabs').getByRole('button',{name:'Control of gene expression'}).click();
   assert.equal(await p.locator('#sel-view').inputValue(),'1','and on the overview');
