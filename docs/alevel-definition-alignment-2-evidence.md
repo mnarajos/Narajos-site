@@ -6,7 +6,7 @@ The existing A-level glossary and shared dictionary entry SCI-0688 both include 
 
 ## Phenotype
 
-[AQA 7402/2 June 2017 Q07.1](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2017/june/AQA-74022-W-MS-JUN17.PDF) awards one mark for the characteristics due to genotype or alleles and a second for the environment. The existing dictionary definition selected for the glossary is “The observable characteristics produced by genes and the environment.” It includes both credited factors. The remaining aligned entries use existing course definitions checked against the AQA specification; direct definition mark schemes were not established for every entry.
+[AQA 7402/2 June 2017 Q07.1](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2017/june/AQA-74022-W-MS-JUN17.PDF) awards one mark for the characteristics due to genotype or alleles and a second for the environment. The existing dictionary definition includes both credited factors; the course-specific wording has been deferred to the following correction. The remaining aligned entries use existing course definitions checked against the AQA specification; direct definition mark schemes were not established for every entry.
 
 ## Measurement terms
 

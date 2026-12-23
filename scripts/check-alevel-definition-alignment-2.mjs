@@ -27,10 +27,6 @@ const pairs = [
     "SCI-1053"
   ],
   [
-    "homeostasis",
-    "SCI-0430"
-  ],
-  [
     "negative-feedback",
     "SCI-0574"
   ],
@@ -67,10 +63,6 @@ const pairs = [
     "SCI-0727"
   ],
   [
-    "succession",
-    "SCI-1087"
-  ],
-  [
     "non-coding-dna",
     "SCI-1145"
   ],
@@ -97,25 +89,63 @@ const pairs = [
   [
     "genetic-fingerprinting",
     "SCI-1071"
+  ],
+  [
+    "light-dependent-reaction",
+    "SCI-1060"
+  ],
+  [
+    "oxidative-phosphorylation",
+    "SCI-1050"
+  ],
+  [
+    "resting-potential",
+    "SCI-0796"
+  ],
+  [
+    "saltatory-conduction",
+    "SCI-1054"
+  ],
+  [
+    "autosomal-linkage",
+    "SCI-1131"
+  ],
+  [
+    "gene-pool",
+    "SCI-1144"
+  ],
+  [
+    "accuracy",
+    "SCI-0009"
+  ],
+  [
+    "precision",
+    "SCI-0698"
+  ],
+  [
+    "random-error",
+    "SCI-0737"
+  ],
+  [
+    "repeatable",
+    "SCI-0781"
+  ],
+  [
+    "reproducible",
+    "SCI-0787"
+  ],
+  [
+    "validity",
+    "SCI-0951"
+  ],
+  [
+    "independent-variable",
+    "SCI-0453"
+  ],
+  [
+    "dependent-variable",
+    "SCI-0241"
   ]
-,
-  ["light-dependent-reaction", "SCI-1060"],
-  ["oxidative-phosphorylation", "SCI-1050"],
-  ["resting-potential", "SCI-0796"],
-  ["saltatory-conduction", "SCI-1054"],
-  ["genotype", "SCI-0394"],
-  ["phenotype", "SCI-0666"],
-  ["autosomal-linkage", "SCI-1131"],
-  ["gene-pool", "SCI-1144"]
-,
-  ["accuracy", "SCI-0009"],
-  ["precision", "SCI-0698"],
-  ["random-error", "SCI-0737"],
-  ["repeatable", "SCI-0781"],
-  ["reproducible", "SCI-0787"],
-  ["validity", "SCI-0951"],
-  ["independent-variable", "SCI-0453"],
-  ["dependent-variable", "SCI-0241"]
 ];
 for (const [id, entry] of pairs) {
   const keyword = c.window.ALevelVocabularyData.filter(x => x.id === id);

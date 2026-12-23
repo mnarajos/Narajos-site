@@ -374,7 +374,7 @@
     {id: "node-of-ranvier", term: "Node of Ranvier", variants: ["nodes of Ranvier"],
       meaning: "A small gap in the myelin coating of an axon.", here: "Action potentials are renewed at these gaps."},
     {id: "saltatory-conduction", term: "Saltatory conduction", support: "selective",
-      meaning: "The apparent jumping of an action potential between nodes of Ranvier on a myelinated axon.", here: "The impulse appears to jump from one node to the next."},
+      meaning: "The apparent jumping of an action potential between nodes of Ranvier on a myelinated axon."},
     {id: "refractory-period", term: "Refractory period", support: "selective",
       meaning: "A short period after an action potential when another is difficult or impossible to trigger."}
   ]);
@@ -447,7 +447,7 @@
   ]);
 
   add(6, "homeo", [], [biology + "33-3-homeostasis"], [
-    {id: "homeostasis", term: "Homeostasis", meaning: "The regulation of internal conditions to keep them within limits needed for healthy functioning."},
+    {id: "homeostasis", term: "Homeostasis", meaning: "Keeping conditions inside the body within suitable limits as things change."},
     {id: "negative-feedback", term: "Negative feedback", meaning: "A control process in which a change triggers responses that reduce that change.", here: "This brings the measured condition back towards its usual range."},
     {id: "positive-feedback", term: "Positive feedback", meaning: "A process where a change causes responses that amplify the original change.", example: "During birth, contractions trigger a hormone release that increases contractions."},
     {id: "set-point", term: "Set point", variants: ["set-point", "set points"], meaning: "A value a control system tends to return a measurement towards."}
@@ -531,9 +531,9 @@
   // 3.7 Inheritance, populations and ecosystems
   add(7, "genterms", ["a4-dnachrom", "a4-meiosis"], [genomics], [
     {id: "genotype", term: "Genotype", variants: ["genotypes", "genetic constitution"],
-      meaning: "The alleles or genetic makeup of an organism, often for a particular gene.", here: "It can also refer to an organism’s genetic make-up more generally."},
+      meaning: "The version or combination of versions of a gene an organism carries.", here: "It can also refer to an organism’s genetic make-up more generally."},
     {id: "phenotype", term: "Phenotype", variants: ["phenotypes", "phenotypic"],
-      meaning: "The observable characteristics produced by genes and the environment.", here: "They depend on the organism’s genes and its environment."},
+      meaning: "The characteristics of an organism that can be observed or measured.", here: "They depend on the organism’s genes and its environment."},
     {id: "dominant", term: "Dominant allele", variants: ["dominant alleles", "dominant"], meaning: "An allele that affects the trait even when just one copy is present.",
       match: {cue: "\\b(?:alleles?|genes?|genotypes?|phenotypes?|recessive|inherit\\w*|heterozyg\\w*)\\b"}},
     {id: "recessive", term: "Recessive allele", variants: ["recessive alleles", "recessive"], meaning: "An allele whose effect on the trait is hidden when a dominant allele is also present.",
@@ -612,7 +612,7 @@
       meaning: "The formation of new species after populations are separated by a physical barrier."},
     {id: "sympatric-speciation", term: "Sympatric speciation", support: "selective",
       meaning: "The formation of new species within the same geographical area."},
-    {id: "genetic-drift", term: "Genetic drift", support: "selective", meaning: "Random change in allele frequencies, especially strong in small populations.", here: "The effect tends to be stronger in a small population."},
+    {id: "genetic-drift", term: "Genetic drift", support: "selective", meaning: "Random change in allele frequencies, especially strong in small populations."},
     {id: "gene-flow", term: "Gene flow", support: "selective",
       meaning: "The movement of versions of genes between populations when individuals or their gametes enter another population and contribute to its offspring."}
   ]);
@@ -666,7 +666,7 @@
 
   add(7, "succession", ["a7-ecosys"], [biology + "45-6-community-ecology"], [
     {id: "succession", term: "Ecological succession", variants: ["succession"], support: "selective",
-      meaning: "The gradual change in species composition of a community over time."},
+      meaning: "Change in the species living in an area over time as organisms arrive, die and alter the environment."},
     {id: "primary-succession", term: "Primary succession", support: "selective",
       meaning: "Ecological succession beginning on a surface where soil has yet to form, such as new bare rock."},
     {id: "secondary-succession", term: "Secondary succession", meaning: "Ecological succession beginning after a disturbance in a place where soil remains."},
@@ -811,7 +811,7 @@
     {id: "in-vivo", term: "In vivo", support: "selective",
       meaning: "Inside a living organism or cell."},
     {id: "vector-genetics", term: "Vector (genetics)", variants: ["vector", "vectors", "cloning vector", "cloning vectors"], support: "selective",
-      meaning: "A DNA carrier, such as a plasmid, used to transfer genetic material into cells.", example: "A plasmid can be a vector.",
+      meaning: "A DNA carrier, such as a plasmid, used to transfer genetic material into cells.",
       match: {cue: "\\b(?:DNA|plasmids?|cloning|transgenic|ligation|host cells?|recombinant)\\b"}},
     {id: "recombinant-dna", term: "Recombinant DNA", variants: ["recombinant plasmid", "recombinant plasmids"],
       meaning: "DNA that combines pieces joined from different sources."},
