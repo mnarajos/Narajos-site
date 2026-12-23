@@ -15,11 +15,33 @@
 window.KeystoneGcseFlashRules={
  ALTS:{
   ok:[
+   ["Joule", ["joules"]],
+   ["Ampere", ["amperes", "amps"]],
+   ["Volt", ["volts"]],
+   ["50 Hz", ["50 hertz", "50 cycles per second"]],
+   ["230 V", ["230 volt", "230 volts"]],
+   ["Alpha radiation", ["alpha particles", "alpha particle", "alpha rays", "helium nuclei"]],
+   ["Newton", ["newtons"]],
+   ["Hertz", ["cycles per second"]],
+   ["Infrared radiation", ["infra red", "infrared waves", "infrared light", "IR"]],
+   ["Kinetic energy store", ["kinetic", "kinetic store", "kinetic energy"]],
+   ["Elastic potential energy store", ["elastic", "elastic store", "elastic potential", "elastic energy", "elastic potential energy", "elastic potential store"]],
    ["Mitochondria", ["mitochondrion"]],
   ],
   avoid:[
   ],
   reject:[
+   ["Joule", ["watt", "newton"]],
+   ["Ampere", ["volt", "watt"]],
+   ["Volt", ["ampere", "watt"]],
+   ["50 Hz", ["60 Hz", "25 Hz", "50 V"]],
+   ["230 V", ["110 V", "240 V", "230 Hz"]],
+   ["Alpha radiation", ["beta radiation", "gamma radiation"]],
+   ["Newton", ["joule", "watt"]],
+   ["Hertz", ["joule", "newton"]],
+   ["Infrared radiation", ["ultraviolet", "visible light"]],
+   ["Kinetic energy store", ["elastic potential energy", "gravitational potential energy"]],
+   ["Elastic potential energy store", ["kinetic energy", "gravitational potential energy"]],
    ["Nucleus", ["nucleolus", "cell membrane", "cytoplasm"]],
    ["Amylase", ["protease", "lipase"]],
    ["Liver", ["gallbladder", "gall bladder"]],
@@ -67,6 +89,10 @@ window.KeystoneGcseFlashRules={
  FHINT_AUTO:[
  ],
  FLIP:[
+  "Ohm",
+  "kg/m³",
+  "Gamma radiation",
+  "Gamma rays",
   "Site of aerobic respiration",
   "Protein synthesis",
   "Image size ÷ real size",
@@ -100,8 +126,6 @@ window.KeystoneGcseFlashRules={
   "Sedimentation and biological treatment",
   "Less mining and extraction needed",
   "Heating",
-  "Kinetic energy store",
-  "Elastic potential energy store",
   "Pressure increases",
   "Two protons and two neutrons",
   "Decreases by 2",
