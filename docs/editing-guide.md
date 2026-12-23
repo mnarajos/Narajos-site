@@ -156,6 +156,8 @@ The owner does not check every item. Each session makes review quick:
 - Run applicable repository checks and inspect relevant rendered states. Diagnose
   failures before rerunning. Review the final head and overlap with main; release
   only under existing authorisation and applicable protections, then verify production.
+  The **Live site** check on `main` passes once narajos.com serves the merge (README,
+  "Publishing").
 - Browser runs on main take turns (owner decision, 22 December 2026; README, "Runs of
   the browser workflow on `main` take turns"). A browser run on main shown as
   cancelled, with no job started, was replaced by a newer merge's run and needs no
