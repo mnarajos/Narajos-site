@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alveolusGases, breedingLargerFlowers, contraceptionSites, heatingIce, irradiationContamination, malariaVector, mosaicLeaf, muscleCell, pathogenDamage, placeboCapsules, resistantStrain, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
+import { agarCubes, alveolusGases, breedingLargerFlowers, contraceptionSites, controlSystem, heatingIce, hydrogenChlorideDotCross, irradiationContamination, malariaVector, mosaicLeaf, motorEnergyFlow, muscleCell, pathogenDamage, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -191,6 +191,33 @@ export const gcseLearnPhotos = {
     note: "These are cells from a root tip. You can measure a cell in this image with a ruler, but you cannot work out its real size, because the magnification is not given. Always record the magnification with your image."},
   "p6-em": {after: 2, id: "rainbow-in-waterfall-spray", title: "Visible light in the spray of a waterfall",
     note: "Drops of water have spread sunlight into the colours of visible light. Red light has the longest wavelength and violet light has the shortest. The rest of the electromagnetic spectrum cannot be seen."},
+  "c2-covalent": [
+    {after: 1, build: hydrogenChlorideDotCross},
+    {after: 4, id: "chlorine-bromine-iodine-bulbs", title: "Three substances made of small molecules",
+    note: "From left: chlorine is a gas, bromine is a liquid with some orange-brown vapour above it, and iodine is a solid. All three are at room temperature. The bulbs are sealed because these substances are toxic."}
+  ],
+  "c4-series": [
+    {after: 0, build: reactivityLadder},
+    {after: 2, id: "potassium-water", title: "Potassium reacting with water",
+    note: "Potassium reacts quickly with cold water. The hydrogen that it makes burns with a lilac flame. The water contains an indicator, which has turned pink because potassium hydroxide solution is alkaline."}
+  ],
+  "b4-resp": [
+    {after: 3, id: "wholemeal-bread", title: "Bread made with yeast",
+    note: "Carbon dioxide from the yeast made the dough rise before these loaves were baked. The ethanol that the yeast made evaporates in the hot oven."},
+    {after: 4, build: respirationCompare}
+  ],
+  "b5-homeo": [
+    {after: 1, id: "ear-thermometer-screen", title: "Measuring body temperature",
+    note: "This ear thermometer shows 37.9 °C. The usual temperature inside the body is about 37 °C, so this reading is a little too high."},
+    {after: 4, build: controlSystem}
+  ],
+  "p1-efficiency": [
+    {after: 0, build: motorEnergyFlow},
+    {after: 4, id: "lorry-in-wind-tunnel", title: "Testing the shape of a lorry",
+    note: "Air is blown towards the lorry, and the white smoke shows how the air moves. It flows smoothly over the curved roof, so there is less air resistance. The engine wastes less energy, so the lorry uses less fuel."}
+  ],
+  "p2-power": {after: 0, id: "toaster-elements-glowing", title: "Inside a toaster",
+    note: "A current heats the metal strips until they glow. Energy is transferred from the mains to the thermal store of the strips, and then to the bread."},
   "p3-density": [
     {after: 2, build: statesDensity},
     {after: 3, id: "density-equipment-and-objects", title: "Equipment for measuring density",

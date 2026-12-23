@@ -332,5 +332,76 @@ export function irradiationContamination() {
     "Irradiation: the radioactive atoms stay in the source, so the exposure stops when the source is taken away. Contamination: the atoms are on the hand, so the exposure goes on until they decay or are removed.");
 }
 
+// Bonding, the reactivity series, respiration, homeostasis and efficiency: five figures.
+// One hydrogen electron and one chlorine electron make the shared pair.
+export function hydrogenChlorideDotCross() {
+  const DOT = "#b4540a", CROSS = "#2f5f96";
+  const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="6" fill="${DOT}"/>`;
+  const cross = (x, y) => `<path d="M${x - 6} ${y - 6}L${x + 6} ${y + 6}M${x + 6} ${y - 6}L${x - 6} ${y + 6}" stroke="${CROSS}" stroke-width="3"/>`;
+  return picture("Hydrogen chloride, HCl",
+    diagram("Dot and cross diagram of hydrogen chloride. A small circle for hydrogen overlaps a larger circle for chlorine. In the overlap there is one dot and one cross, labelled shared pair. The chlorine circle has six more crosses, in three pairs, which are not shared.", `
+      <circle cx="96" cy="82" r="50" fill="none" stroke="${K}" stroke-width="2"/><circle cx="198" cy="82" r="68" fill="none" stroke="${K}" stroke-width="2"/>
+      ${large(82, 89, "H").replace('font-size="19"', 'font-size="24"')}${large(204, 90, "Cl").replace('font-size="19"', 'font-size="24"')}
+      ${dot(138, 70)}${cross(138, 94)}
+      ${cross(188, 14)}${cross(208, 14)}${cross(266, 72)}${cross(266, 92)}${cross(188, 150)}${cross(208, 150)}
+      ${large(72, 164, "Shared pair")}${lead(100, 146, 132, 104)}
+      ${dot(20, 190)}${large(34, 197, "electron from hydrogen", "start")}
+      ${cross(20, 218)}${large(34, 225, "electron from chlorine", "start")}
+      `, 320, 236),
+    "Only the outer shells are shown. The shared pair is one covalent bond. The dots and crosses only show which atom each electron came from. All electrons are the same.");
+}
+
+// The series as a ladder. Non-metals are dashed and named, so shape and words carry the difference as well as colour.
+export function reactivityLadder() {
+  const rows = [["Potassium", 1], ["Sodium", 1], ["Lithium", 1], ["Calcium", 1], ["Magnesium", 1], ["Carbon (non-metal)", 0], ["Zinc", 1], ["Iron", 1], ["Hydrogen (non-metal)", 0], ["Copper", 1]];
+  return picture("The reactivity series",
+    diagram("A list with the most reactive at the top: potassium, sodium, lithium, calcium, magnesium, carbon, zinc, iron, hydrogen, copper. Carbon and hydrogen have dashed boxes and are labelled non-metal. An arrow beside the list points up and is labelled more reactive.", `
+      ${rows.map(([name, metal], i) => `<rect x="70" y="${6 + i * 29}" width="244" height="25" rx="4" fill="${metal ? "#dce8f5" : "#ffffff"}" stroke="${metal ? "#2f5f96" : "#6b7785"}" stroke-width="1.6"${metal ? "" : ' stroke-dasharray="5 4"'}/>${large(192, 25 + i * 29, name)}`).join("")}
+      <path d="M44 292V24" stroke="#b4540a" stroke-width="4"/><path d="M44 6L33 28H55Z" fill="#b4540a"/>
+      <text transform="translate(26 150) rotate(-90)" text-anchor="middle" font-size="19" font-weight="600" fill="${K}">More reactive</text>
+      `, 320, 300),
+    "Carbon and hydrogen are not metals. They are in the list so that you can compare them with the metals.");
+}
+
+// The same amount of glucose in three cases. The bars show that aerobic respiration transfers far more energy.
+export function respirationCompare() {
+  const BAR = "#b4540a";
+  const row = (y, name, products, width) => `${large(8, y, name, "start")}<text x="8" y="${y + 25}" fill="${K}" font-size="19">${products}</text><rect x="8" y="${y + 35}" width="${width}" height="24" rx="3" fill="${BAR}"/>`;
+  return picture("Three ways to respire",
+    diagram("Three rows. Aerobic respiration makes carbon dioxide and water, and its energy bar is long. Anaerobic respiration in muscles makes lactic acid, and its bar is very short. Anaerobic respiration in plants and yeast makes ethanol and carbon dioxide, and its bar is very short.", `
+      ${row(20, "Aerobic", "carbon dioxide + water", 300)}
+      ${row(112, "Anaerobic: muscles", "lactic acid", 20)}
+      ${row(204, "Anaerobic: plants and yeast", "ethanol + carbon dioxide", 20)}
+      <text x="18" y="73" fill="#ffffff" font-size="19" font-weight="600">energy transferred</text>
+      ${large(36, 165, "energy transferred", "start")}${large(36, 257, "energy transferred", "start")}
+      `, 320, 270),
+    "Each row starts with the same amount of glucose. The orange bars show the energy transferred. Aerobic respiration transfers far more.");
+}
+
+// One control system from stimulus to response, with an example in every box.
+export function controlSystem() {
+  const steps = [["Stimulus", "the body gets too hot"], ["Receptors", "in the skin and the brain"], ["Coordination centre", "the brain"], ["Effectors", "the sweat glands"], ["Response", "sweat cools the body"]];
+  return picture("A control system",
+    diagram("Five boxes joined by arrows from top to bottom. Stimulus: the body gets too hot. Receptors: in the skin and the brain. Coordination centre: the brain. Effectors: the sweat glands. Response: sweat cools the body.", `
+      ${steps.map(([term, example], i) => { const y = 4 + i * 80; const mid = i > 0 && i < 4; return `<rect x="24" y="${y}" width="272" height="58" rx="8" fill="${mid ? "#dce8f5" : "#fbeee2"}" stroke="${mid ? "#2f5f96" : "#b4540a"}" stroke-width="2"/>${large(160, y + 24, term)}<text x="160" y="${y + 47}" fill="${K}" font-size="19" text-anchor="middle">${example}</text>${i < 4 ? `<path d="M160 ${y + 58}V${y + 70}" stroke="${K}" stroke-width="3"/><path d="M160 ${y + 80}L152 ${y + 67}H168Z" fill="${K}"/>` : ""}`; }).join("")}
+      `, 320, 386),
+    "The blue boxes are the three parts of the control system. The example is a body that gets too hot. The response brings the temperature back towards 37 °C.");
+}
+
+// Energy into and out of a motor. The widths are to scale: 500 J, 400 J and 100 J.
+export function motorEnergyFlow() {
+  const IN = "#59636f", USE = "#2f6db0", WASTE = "#b4540a";
+  return picture("Energy transfers in a motor",
+    diagram("A wide grey bar on the left is labelled 500 joules supplied. It splits in two. A wide blue arrow goes on to the right, labelled 400 joules useful. A narrow orange arrow bends down, labelled 100 joules wasted.", `
+      <path d="M8 40H64V140H8Z" fill="${IN}"/>
+      <path d="M66 40H262V26L314 80L262 134V120H66Z" fill="${USE}"/>
+      <path d="M66 120H142Q176 120 176 154V172H188L166 202L144 172H156V156Q156 140 140 140H66Z" fill="${WASTE}"/>
+      ${large(8, 26, "500 J supplied", "start")}
+      <text x="160" y="87" fill="#ffffff" font-size="19" font-weight="600" text-anchor="middle">400 J useful</text>
+      ${large(166, 224, "100 J wasted")}
+      `, 320, 234),
+    "The motor transfers 400 J to a kinetic store. The other 100 J is dissipated to the thermal store of the surroundings. The widths of the arrows are to scale.");
+}
+
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
 export const gcseLearnFigures = {};

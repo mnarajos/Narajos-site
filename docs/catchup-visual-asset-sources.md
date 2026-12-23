@@ -185,6 +185,15 @@ Owner decision, 22 December 2026: Narajos is non-commercial, so images under non
 
 Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-warming`, but the photograph is in `b7-land`. The sentence moved to `b7-land`.
 
+### GCSE Learn pictures added 23 December 2026: bonding, reactivity, respiration, homeostasis, efficiency and electrical power
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `lorry-in-wind-tunnel.webp` (960 x 610) | [ARC-2010-ACD10-0020-065, NASA](https://images.nasa.gov/details/ARC-2010-ACD10-0020-065) | NASA/Dominic Hart | Public domain (NASA) | Converted from Adobe RGB to sRGB, cropped, resized, WebP. The source calls it a smoke test in a wind tunnel, for work to cut the fuel that lorries use. | GCSE Learn `p1-efficiency`, after part 5 |
+| `own-photos/ear-thermometer-screen.webp` (740 x 740) | Photo bank `own-185.webp` | Dr Narajos | Author's own photograph | Cropped to the screen | GCSE Learn `b5-homeo`, after part 2 |
+
+Also used again: `chlorine-bromine-iodine-bulbs` in `c2-covalent`, `potassium-water` in `c4-series`, `wholemeal-bread` in `b4-resp` and `toaster-elements-glowing` in `p2-power`. Each has a new caption for its new lesson.
+
 ### GCSE Learn pictures added 23 December 2026: density, changes of state, internal energy and contamination
 
 | File | Source | Creator | Licence | Changes | Used in |

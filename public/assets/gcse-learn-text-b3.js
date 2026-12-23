@@ -121,6 +121,22 @@ export const gcseLearnTextB3 = {
    "Plants need nitrate ions from the soil to make amino acids."
   ]
  },
+ "b4-resp": {
+  idea: "Respiration is a chemical reaction in living cells. It transfers the energy that an organism needs, and it happens all the time.",
+  parts: [
+   ["What respiration is for", "Respiration happens in every living cell, in plants as well as in animals. It is an exothermic reaction, which means that it transfers energy to the surroundings. Organisms need this energy for movement, for keeping warm and for chemical reactions that build larger molecules."],
+   ["Aerobic respiration", "Aerobic respiration uses oxygen. The word equation is: glucose + oxygen → carbon dioxide + water. The formulae are C₆H₁₂O₆ for glucose, O₂ for oxygen, CO₂ for carbon dioxide and H₂O for water."],
+   ["Anaerobic respiration in muscles", "Anaerobic respiration does not use oxygen. It happens in muscles during hard exercise, when the blood cannot supply enough oxygen. The word equation is: glucose → lactic acid. The oxidation of glucose is incomplete, so much less energy is transferred than in aerobic respiration."],
+   ["Anaerobic respiration in plants and yeast", "Plant cells and yeast cells make different products when there is no oxygen. The word equation is: glucose → ethanol + carbon dioxide. In yeast cells, this is called fermentation. It is used to make alcoholic drinks and bread. In bread dough, bubbles of carbon dioxide make the dough rise."],
+   ["Comparing the types", "The diagram below compares the products, and the energy transferred from the same amount of glucose. Only aerobic respiration needs oxygen. It transfers much more energy, because the glucose is completely oxidised."]
+  ],
+  watch: "Respiration is not breathing. Breathing moves air in and out of the lungs. Also write that energy is released or transferred. Do not write that energy is ‘made’ or ‘produced’.",
+  take: [
+   "Aerobic respiration: glucose + oxygen → carbon dioxide + water.",
+   "Anaerobic respiration: glucose → lactic acid in muscles, and glucose → ethanol + carbon dioxide in plant and yeast cells.",
+   "Anaerobic respiration transfers much less energy, because the oxidation of glucose is incomplete."
+  ]
+ },
  "b4-metab": {
   idea: "Metabolism is the sum of all the chemical reactions in a cell or in the body, and respiration releases the energy that these reactions use.",
   parts: [
@@ -133,6 +149,22 @@ export const gcseLearnTextB3 = {
    "Metabolism is all the chemical reactions in a cell or in the body.",
    "A lipid is made from one glycerol and three fatty acid molecules, and proteins are made from amino acids.",
    "The body breaks down excess protein to make urea, which is removed in urine."
+  ]
+ },
+ "b5-homeo": {
+  idea: "Homeostasis keeps the conditions inside the body at their optimum, even when there are changes inside or outside the body.",
+  parts: [
+   ["What homeostasis is", "Homeostasis is the regulation of the internal conditions of a cell or an organism. It maintains optimum conditions for function, in response to internal and external changes. Optimum means best. In the human body, homeostasis controls the blood glucose concentration, body temperature and water levels."],
+   ["Why it is important", "Enzymes control the reactions in cells, and they need the right conditions. In the human body, they work best at about 37 °C. If the body gets much hotter than this, enzymes are denatured. If it gets much colder, the reactions in cells are too slow. The photo below shows a body temperature that is a little too high."],
+   ["Receptors", "Every control system has three parts. The first part is the receptors. They are cells that detect stimuli. A stimulus is a change in the environment. For example, temperature receptors in the skin detect that the skin is getting hotter."],
+   ["Coordination centres", "The second part is a coordination centre, such as the brain, the spinal cord or the pancreas. It receives information from the receptors and processes it. Then it sends information to the effectors."],
+   ["Effectors", "The third part is the effectors, which are muscles or glands. They bring about a response that restores the optimum level. The diagram below shows an example. Control systems are automatic. They may use nervous responses, or chemical responses, which are hormones."]
+  ],
+  watch: "Keep the three jobs separate. Receptors detect the change, the coordination centre processes the information, and effectors bring about the response.",
+  take: [
+   "Homeostasis is the regulation of internal conditions to maintain optimum conditions for cells and enzymes.",
+   "It controls blood glucose concentration, body temperature and water levels in the human body.",
+   "A control system has receptors, a coordination centre and effectors."
   ]
  },
  "b5-feedback": {

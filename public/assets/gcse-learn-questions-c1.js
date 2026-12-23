@@ -288,6 +288,38 @@ export const gcseLearnQuestionsC1 = {
    ["Ca₂O", "That would need two calcium ions, giving a total of 4+."],
    ["Ca₂O₂", "That is the same ratio as CaO, but it is not the simplest formula."]]
  },
+ "c2-covalent": {
+  prior: ["Chlorine is in Group 7. How many electrons are in the outer shell of a chlorine atom?", "7", "The group number gives the number of electrons in the outer shell.",
+   ["1", "This is the number for a Group 1 metal, such as sodium."],
+   ["8", "This is a full outer shell. A chlorine atom needs one more electron to reach it."],
+   ["17", "This is the atomic number. It is the total number of electrons in the atom."]],
+  parts: [
+   ["Which two elements join by covalent bonding?", "Carbon and hydrogen", "Carbon and hydrogen are both non-metals, so their atoms share electrons.",
+    ["Sodium and chlorine", "Sodium is a metal, so the bonding is ionic."],
+    ["Magnesium and oxygen", "Magnesium is a metal, so the bonding is ionic."],
+    ["Copper and zinc", "Both are metals. They make an alloy, with metallic bonding."]],
+   ["In a dot and cross diagram of hydrogen chloride, what is in the overlap between the two shells?", "One dot and one cross", "The shared pair has one electron from each atom.",
+    ["Two crosses", "One of the shared electrons comes from the hydrogen atom."],
+    ["Only one cross", "A covalent bond is a pair of electrons, so there must be two."],
+    ["All eight outer electrons", "Only one pair is shared. The other six electrons belong to chlorine alone."]],
+   ["A nitrogen atom has five electrons in its outer shell. How many covalent bonds does it make?", "3", "It needs three more electrons to fill its outer shell, so it shares three pairs.",
+    ["5", "This is the number of outer electrons, not the number that it needs."],
+    ["2", "This would give nitrogen only seven outer electrons."],
+    ["8", "This is the number of electrons in the full outer shell."]],
+   ["What happens to the covalent bonds in methane when it boils?", "They do not break", "Only the weak intermolecular forces between the molecules are overcome.",
+    ["They break, so carbon and hydrogen form", "Boiling is a change of state. The molecules stay whole."],
+    ["They turn into intermolecular forces", "Intermolecular forces act between molecules. Covalent bonds are inside them."],
+    ["They become weak, so the atoms spread out", "The molecules spread out, but the atoms inside each molecule stay joined."]],
+   ["Why does bromine (Br₂) have a higher boiling point than chlorine (Cl₂)?", "Its larger molecules have stronger intermolecular forces", "More energy is needed to overcome the stronger forces between the molecules.",
+    ["Its covalent bonds are much stronger and harder to break", "The covalent bonds do not break when a substance boils."],
+    ["Its molecules have an overall electric charge", "Bromine molecules have no overall charge."],
+    ["Its atoms share more pairs of electrons", "In both molecules, the two atoms share one pair of electrons."]]
+  ],
+  apply: ["Sulfur dioxide is a gas at room temperature. It boils at −10 °C. What does this tell you about sulfur dioxide?", "It is made of small molecules with weak intermolecular forces", "Little energy is needed to overcome the weak forces, so the boiling point is low.",
+   ["It is made of small molecules with weak covalent bonds", "The covalent bonds are strong. They do not break when it boils."],
+   ["It is made of ions that are held together by weak attractions", "The attraction between ions is strong, so ionic compounds have high boiling points."],
+   ["It has a giant structure with only a few strong covalent bonds", "A giant structure would have a very high melting and boiling point."]]
+ },
  "c2-covalent2": {
   prior: ["What is a molecule?", "Atoms joined together by covalent bonds", "A molecule is made of atoms joined by covalent bonds.",
    ["A charged atom", "That describes an ion, not a molecule."],

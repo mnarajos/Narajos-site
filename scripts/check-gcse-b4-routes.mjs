@@ -29,6 +29,19 @@ const excluded=[
  ['rate',14,'two','Required practical: the bubbles come out too fast to count. Which improvement is best?','F']
 ];
 const photoTasks=['Which gas does photosynthesis produce?','What does the rate do from medium to high light?','Which result would support carbon dioxide being limiting?','Pondweed under a bright lamp produces oxygen faster after it is warmed slightly. Light and carbon dioxide stay the same. Which factor could have been limiting before warming?','Increasing light leaves a positive oxygen production rate unchanged. What should you test next?'];
+// A lesson with its own written Learn page: the topic row, the Learn tab and Reteach open that page.
+async function writtenLesson(page,base,topic,set,title){
+ await page.goto(base+'/gcse/#topic-'+topic);
+ assert.match(await page.locator(`[data-lesson="${topic}-${set}"] a.hub-row-title`).getAttribute('href'),new RegExp('generic=1&topic='+topic+'-'+set+'&'));
+ await page.goto(base+'/gcse/#lesson-'+topic+'-'+set);
+ const lessonLearn=page.locator('#lesson-learn');await lessonLearn.waitFor();
+ assert.equal(await lessonLearn.getAttribute('aria-label'),'Reteach: '+title);
+ assert.equal(await page.locator('#question-learn').count(),0,set+': no question is matched to a shared lesson');
+ await lessonLearn.press('Enter');
+ await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:title,exact:true}).waitFor();
+ await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
+ await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
+}
 const respTasks=['Which substance is used in aerobic respiration and is not needed for anaerobic respiration?','Which anaerobic product is formed by muscles?','Which products does yeast make when it respires anaerobically?','Yeast makes bubbles in bread dough without an oxygen supply. What gas is in the bubbles?','Why is less energy transferred per glucose molecule in anaerobic respiration?','During a fast run, why do breathing rate and heart rate increase?'];
 const photo='/science-catch-up/lesson/?topic=photosynthesis-limits&year=10';
 const respiration='/science-catch-up/lesson/?topic=respiration-exercise&year=10';
@@ -63,14 +76,6 @@ try{
   await task.getByRole('button',{name:'Return to B4 revision',exact:true}).press('Enter');await page.waitForURL('**/gcse/#topic-b4');
  }
  const respiratory=[
-  ['resp',1,'mcq','Which is the word equation for aerobic respiration?','F'],
-  ['resp',2,'mcq','What does anaerobic respiration in muscles produce?','F'],
-  ['resp',3,'mcq','What does anaerobic respiration in yeast produce?','F'],
-  ['resp',4,'mcq','Why does anaerobic respiration transfer less energy than aerobic respiration?','F'],
-  ['resp',7,'short','Compare aerobic respiration and anaerobic respiration in muscles.','F'],
-  ['resp',8,'mcq','Use the table. What is X?','F'],
-  ['resp',11,'build','Build the word equation for aerobic respiration.','F'],
-  ['resp',12,'mcq','Which statement about respiration is correct?','F'],
   ['exercise',2,'mcq','Why does heart rate increase during exercise?','F'],
   ['exercise',3,'mcq','What happens when muscles don’t get enough oxygen?','F'],
   ['exercise',6,'two','A student starts to run. What happens to their breathing rate?','F'],
@@ -88,15 +93,15 @@ try{
   assert(await page.locator('#qf').isVisible());
   return q;
  }
- const labels={photo:'Photosynthesis inputs and products',rate:'Limiting factors and the pondweed method',limitht:'Doubling lamp distance',resp:'Aerobic and anaerobic respiration',exercise:'Exercise, oxygen supply and recovery'};
+ const labels={photo:'Photosynthesis inputs and products',rate:'Limiting factors and the pondweed method',limitht:'Doubling lamp distance',exercise:'Exercise, oxygen supply and recovery'};
  for(const row of [...photosynthesis,...respiratory]){
   const [set,index,type,prompt,tier]=row;const source=await loadSource(set,index,prompt,type,tier);
   const label=set==='limitht'&&index!==1?'Interacting limiting factors':labels[set];
   const button=page.getByRole('button',{name:`Reteach: ${label}`,exact:true});await button.press('Enter');
   const frame=page.frameLocator('#gcse-learn-dialog iframe');
-  await frame.getByRole('heading',{name:set==='resp'||set==='exercise'?'Respiration in muscles and yeast':'Photosynthesis and limiting factors',exact:true}).waitFor();
+  await frame.getByRole('heading',{name:set==='exercise'?'Respiration in muscles and yeast':'Photosynthesis and limiting factors',exact:true}).waitFor();
   const src=new URL(await page.locator('#gcse-learn-dialog iframe').getAttribute('src'),base);
-  assert.equal(src.searchParams.get('topic'),set==='resp'||set==='exercise'?'respiration-exercise':'photosynthesis-limits');
+  assert.equal(src.searchParams.get('topic'),set==='exercise'?'respiration-exercise':'photosynthesis-limits');
   assert.equal(src.searchParams.get('year'),'10');assert.equal(src.searchParams.get('revise'),set);
   assert.equal(src.searchParams.get('route'),'learn');
   if(set==='limitht'&&index===1){
@@ -157,15 +162,17 @@ try{
   await loadSource(set,index,prompt,type,tier);
   assert.equal(await page.locator('#question-learn').count(),0,`${set} Q${index} remains unpaired`);
  }
+ // Aerobic and anaerobic respiration has its own written Learn page.
+ await writtenLesson(page,base,'b4','resp','Aerobic and anaerobic respiration');
  // A bank draft and checked feedback survive a visit through Learn, a
  // particular pilot task, Reteach and Return to the original question.
  for(const checked of [false,true]){
   await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.10.respiration-exercise'));
-  await loadSource('resp',1,'Which is the word equation for aerobic respiration?','mcq','F');
+  await loadSource('exercise',3,'What happens when muscles don’t get enough oxygen?','mcq','F');
   const selected=page.locator('input[name=a]').first();await selected.press('Space');const value=await selected.inputValue(),prompt=await page.locator('#qf legend').innerText(),tier=await page.evaluate(()=>window.__k.ev('L.tier'));
   if(checked)await page.locator('#act').press('Enter');
   const feedback=checked?await page.locator('#fb').innerText():'';
-  await page.getByRole('button',{name:'Reteach: Aerobic and anaerobic respiration',exact:true}).press('Enter');
+  await page.getByRole('button',{name:'Reteach: Exercise, oxygen supply and recovery',exact:true}).press('Enter');
   const dialog=page.locator('#gcse-learn-dialog'),frame=page.frameLocator('#gcse-learn-dialog iframe');
   await frame.getByRole('heading',{name:'Respiration in muscles and yeast',exact:true}).waitFor();
   const nav=frame.getByRole('navigation',{name:'Learning routes'});await nav.getByRole('link',{name:'Revise',exact:true}).press('Enter');

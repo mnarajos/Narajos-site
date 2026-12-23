@@ -74,6 +74,22 @@ export const gcseLearnTextP1 = {
    "Insulation reduces energy losses and makes the practical results more accurate."
   ]
  },
+ "p1-efficiency": {
+  idea: "Efficiency tells you what proportion of the energy supplied to a device is transferred usefully.",
+  parts: [
+   ["Useful and wasted energy", "No device transfers all of its input energy usefully. An electric motor is designed to transfer energy to a kinetic store. It also transfers some energy to the thermal store of the surroundings. This energy is wasted. It is dissipated, which means that it spreads out and becomes less useful. The diagram below shows an example."],
+   ["Efficiency from energy", "You can calculate efficiency from the energy transferred: efficiency = useful output energy transfer ÷ total input energy transfer. For the motor in the diagram, efficiency = 400 ÷ 500 = 0.8. To change this to a percentage, multiply by 100. The efficiency is 80%. Efficiency has no unit."],
+   ["Efficiency from power", "You can also calculate efficiency from power: efficiency = useful power output ÷ total power input. For example, a lamp has a total power input of 60 W and a useful power output of 15 W. Its efficiency = 15 ÷ 60 = 0.25, which is 25%."],
+   ["Never more than 1", "Energy cannot be created. So the useful output cannot be more than the total input, and efficiency cannot be more than 1 (100%). If your answer is more than 1, you have probably divided the numbers the wrong way round."],
+   ["Higher tier: increasing efficiency", "To increase the efficiency of a device, reduce the energy that it wastes. Lubrication reduces friction between moving parts. Thermal insulation reduces unwanted energy transfer to the surroundings. A streamlined shape reduces air resistance. The photo below shows a lorry being tested."]
+  ],
+  watch: "‘More efficient’ does not mean faster. It means that a greater proportion of the energy is transferred usefully, so less energy is wasted.",
+  take: [
+   "efficiency = useful output energy transfer ÷ total input energy transfer. You can also use power: efficiency = useful power output ÷ total power input.",
+   "Efficiency is a decimal or a percentage. It has no unit, and it is never more than 1 (100%).",
+   "Higher tier: lubrication, thermal insulation and a streamlined shape all reduce the energy that is wasted."
+  ]
+ },
  "p1-resources": {
   idea: "Energy resources are renewable or non-renewable. Each has advantages and disadvantages, such as cost, reliability and effects on the environment.",
   parts: [
@@ -87,6 +103,22 @@ export const gcseLearnTextP1 = {
    "Non-renewable resources, such as fossil fuels and nuclear fuel, will run out. Renewable resources will not.",
    "Burning fossil fuels releases carbon dioxide, which adds to global warming.",
    "Some renewable resources, such as wind and solar, are not always available, so they are less reliable."
+  ]
+ },
+ "p2-power": {
+  idea: "Electrical appliances transfer energy. The power of an appliance is the energy that it transfers each second.",
+  parts: [
+   ["Energy transfers in appliances", "Appliances transfer energy from the mains or from a battery. An electric motor transfers energy to a kinetic store. A heating device, such as the toaster in the photo below, transfers energy to a thermal store. The amount of energy depends on the power of the appliance and on how long it is switched on for."],
+   ["Power from potential difference and current", "The equation is: power = potential difference × current. In symbols, P = V I. Power is in watts (W), potential difference is in volts (V) and current is in amps (A). For example, a kettle has a potential difference of 230 V across it and a current of 10 A. Its power is 230 × 10 = 2300 W."],
+   ["Power from current and resistance", "The equation is: power = current² × resistance. In symbols, P = I² R. For example, the current in a 5 Ω resistor is 2 A. Square the current first: 2² = 4. The power is 4 × 5 = 20 W."],
+   ["Energy from power and time", "The equation is: energy transferred = power × time. In symbols, E = P t. Energy is in joules (J), power is in watts and time is in seconds. For example, a 2000 W kettle is switched on for 3 minutes. The time is 3 × 60 = 180 s. The energy transferred is 2000 × 180 = 360 000 J."],
+   ["Energy from charge", "When charge flows in a circuit, energy is transferred. The equation is: energy transferred = charge flow × potential difference. In symbols, E = Q V. Charge is in coulombs (C). For example, a charge of 30 C flows through a potential difference of 12 V. The energy transferred is 30 × 12 = 360 J."]
+  ],
+  watch: "Change kilowatts to watts, and minutes to seconds, before you use an equation. For example, 2.2 kW = 2200 W and 2 minutes = 120 s.",
+  take: [
+   "power = potential difference × current (P = V I), and power = current² × resistance (P = I² R).",
+   "energy transferred = power × time (E = P t), and energy transferred = charge flow × potential difference (E = Q V).",
+   "An appliance transfers more energy if its power is greater, or if it is switched on for longer."
   ]
  },
  "p3-density": {

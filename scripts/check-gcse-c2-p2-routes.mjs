@@ -7,16 +7,31 @@ import { servePublic } from './browser-test-site.mjs';
 const audit = {
   c2: {
     'ionic-conduction': {ionic2:[5], ioniccmp:[3,4,7,10], traps:[4,5,12]},
-    'molecular-melting': {covalent:[3,4], traps:[11]}
+    'molecular-melting': {traps:[11]}
   },
   p2: {
     'parallel-circuits': {series:[1,2,9,12,13], current:[1,5], traps:[2,3,4,10]},
     'current-potential-difference': {resistance:[3,8], series:[14], components:[3,11], traps:[1,6,7,8,11]},
-    'circuit-resistance': {power:[2,4,6,7,8,11]},
     'domestic-electricity': {mains:[1,2,3,4,5,6,7,8,9,10]},
-    'national-grid': {grid:[1,2,3,4,6,7,9], traps:[9], power:[]}
+    'national-grid': {grid:[1,2,3,4,6,7,9], traps:[9]}
   }
 };
+// These lessons have their own written Learn page, so no question in them is matched to a shared lesson.
+// The shared lesson still links to their question sets at its end.
+const endLinksOnly = {'molecular-melting':['covalent'], 'national-grid':['power']};
+// A lesson with its own written Learn page: the topic row, the Learn tab and Reteach open that page.
+async function writtenLesson(page,base,topic,set,title){
+ await page.goto(base+'/gcse/#topic-'+topic);
+ assert.match(await page.locator(`[data-lesson="${topic}-${set}"] a.hub-row-title`).getAttribute('href'),new RegExp('generic=1&topic='+topic+'-'+set+'&'));
+ await page.goto(base+'/gcse/#lesson-'+topic+'-'+set);
+ const lessonLearn=page.locator('#lesson-learn');await lessonLearn.waitFor();
+ assert.equal(await lessonLearn.getAttribute('aria-label'),'Reteach: '+title);
+ assert.equal(await page.locator('#question-learn').count(),0,set+': no question is matched to a shared lesson');
+ await lessonLearn.press('Enter');
+ await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:title,exact:true}).waitFor();
+ await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
+ await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
+}
 const {server, base} = await servePublic();
 let browser;
 try {
@@ -57,7 +72,7 @@ try {
       await tab.locator('.school-b1-routes').waitFor();
       assert.equal(await tab.locator('.school-breadcrumb').getAttribute('href'), '/science-catch-up/?year='+(topic==='p2'?'10':'9'));
       assert.deepEqual(await tab.locator('.school-b1-routes a').evaluateAll(nodes=>nodes.map(a=>a.hash).sort()),
-        Object.keys(sets).filter(set=>set!=='traps').map(set=>'#lesson-'+topic+'-'+set).sort());
+        [...Object.keys(sets).filter(set=>set!=='traps'),...(endLinksOnly[lesson]||[])].map(set=>'#lesson-'+topic+'-'+set).sort());
       if (lesson === 'current-potential-difference') {
         await tab.getByRole('navigation',{name:'Learning routes',exact:true}).getByRole('link',{name:'Challenge',exact:true}).click();
         await tab.waitForURL('**/gcse/#practical-16?route=challenge');
@@ -113,10 +128,6 @@ try {
   }
   // Force each generator branch, then inspect the rendered prompt and destination.
   for (const [set,position,easy,random,prompt,destination] of [
-    ['power',1,false,0.25,/Calculate its power/,'circuit-resistance'],
-    ['power',9,true,0.25,/Calculate its power/,'circuit-resistance'],
-    ['power',9,false,0.25,/Calculate the current through it/,'national-grid'],
-    ['power',9,false,0.75,/Calculate the power.*Use P/,'national-grid'],
     ['resistance',12,false,0.25,/Calculate its resistance/,'current-potential-difference'],
     ['resistance',12,false,0.75,/Calculate the current through it/,null],
     ['resistance',12,true,0.25,/Calculate the potential difference/,null],
@@ -138,6 +149,8 @@ try {
       await dialog.waitFor({state:'detached'});
     } else assert.equal(await learn.count(),0);
   }
+  await writtenLesson(page,base,'c2','covalent','Covalent bonding and small molecules (part 1)');
+  await writtenLesson(page,base,'p2','power','Power and energy transfer');
   assert.deepEqual(errors,[]);
 } finally {
   await browser?.close();

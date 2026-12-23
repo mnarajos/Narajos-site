@@ -57,9 +57,19 @@ Question from Dr Narajos: would a student who writes that copper stops the sperm
 - Changes of state and internal energy: June 2019 Higher report (above), question 2.4 (naming the changes instead of writing about particles; "moved less" is not "moved more slowly"). June 2023 GCSE Physics 8463 Paper 1 mark scheme (regular pattern to random arrangement; potential energy increases while ice melts, then kinetic energy increases; internal energy is the total for all the particles).
 - Contamination and irradiation: June 2023 GCSE Physics 8463 Paper 1H mark scheme, question 05.5 (exposure to radiation, compared with unwanted radioactive material on or in an object). June 2019 Higher report (above), question 6.4 (distance reduces irradiation, it does not stop it). June 2022 Higher report, question 6.1 (contamination confused with radiation).
 
+## Written Learn lessons for bonding, reactivity, respiration, homeostasis, efficiency and electrical power (23 December 2026)
+
+`c2-covalent`, `c4-series`, `b4-resp`, `b5-homeo`, `p1-efficiency` and `p2-power` now have their own Learn pages. No further paper was read for them: they use findings already recorded in this file and in the exam traps. Three traps moved, unchanged, from the shared pages:
+
+- `c2-covalent`: "Water has a low boiling point. Explain why." (June 2023: references to covalent bonds were not accepted), from `molecular-melting`.
+- `b4-resp`: "What is respiration?" (June 2025: often confused with breathing), from `respiration-exercise`.
+- `p1-efficiency`: "A new kettle is more efficient than an old kettle." (June 2023: "faster" is a misconception), from `energy-transfer`.
+
+Watch-outs: energy is released or transferred, not made (June 2022 and June 2025, Biology Paper 1); kilowatts to watts and minutes to seconds (June 2019, Physics Paper 1H); an observation is something that you can see (June 2022, Chemistry Paper 1).
+
 ## Number of Revise questions for each Learn page (23 December 2026)
 
-Dr Narajos' rule when a shared page is split: every Learn page has a Revise lesson with 10 to 20 questions. After this change it holds for all sixteen lessons split on 23 December, and for the lessons that still use the pages they left (`b2-lungs`, `b2-transpiration`, `b3-vaccination`, `b5-endocrine`, `b5-repro`, `b6-alleles`, `b6-evolution`, `b6-resist`, `p3-latent`, `p3-gas`, `p4-halflife`).
+Dr Narajos' rule when a shared page is split: every Learn page has a Revise lesson with 10 to 20 questions. It now holds for all twenty-two lessons split on 23 December, and for the lessons that still use the pages they left (`b2-lungs`, `b2-transpiration`, `b3-vaccination`, `b5-endocrine`, `b5-repro`, `b6-alleles`, `b6-evolution`, `b6-resist`, `p3-latent`, `p3-gas`, `p4-halflife`).
 
 ## Chemistry lessons (22 December 2026)
 
