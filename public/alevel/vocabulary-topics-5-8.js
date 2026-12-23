@@ -62,7 +62,7 @@
     {id: "proton-gradient", term: "Proton gradient", variants: ["proton concentration gradient", "proton gradients"],
       meaning: "A difference in hydrogen ion concentration between two places.", here: "In chemiosmosis the two places are on opposite sides of a membrane."},
     {id: "chemiosmosis", term: "Chemiosmosis", variants: ["chemiosmotic theory"], support: "selective",
-      meaning: "The movement of hydrogen ions through a membrane down their gradient.", here: "Hydrogen ions move through ATP synthase, providing the energy for it to make ATP."},
+      meaning: "ATP synthesis driven by protons moving down their electrochemical gradient through ATP synthase."},
     {id: "electron-acceptor", term: "Electron acceptor", variants: ["electron acceptors", "final electron acceptor"],
       meaning: "A substance that takes up electrons.", here: "An electron acceptor is reduced when it gains the electrons."},
     {id: "reduction-redox", term: "Reduction (electron transfer)", variants: ["reduction", "reduction reaction"], status: "prerequisite",
@@ -405,7 +405,7 @@
     {id: "inhibitory-synapse", term: "Inhibitory synapse", variants: ["inhibitory synapses"],
       meaning: "A synapse that makes the receiving neurone less likely to fire an action potential."},
     {id: "neuromuscular-junction", term: "Neuromuscular junction", variants: ["neuromuscular junctions", "NMJ"],
-      meaning: "The junction where a motor neurone passes a signal to a muscle fibre."}
+      meaning: "The synapse where a motor neurone signals a muscle fibre."}
   ]);
 
   add(6, "muscle", ["a6-synapse"], [biology + "38-4-muscle-contraction-and-locomotion"], [
@@ -827,7 +827,7 @@
 
   add(8, "probes", ["a8-fragments"], [genomics], [
     {id: "dna-probe", term: "DNA probe", variants: ["DNA probes", "labelled probes"], support: "selective",
-      meaning: "A short single strand of DNA used to find a matching sequence.", here: "Its label lets you tell whether the probe has bound to the sample."},
+      meaning: "A short single strand of DNA with a base sequence complementary to the target DNA sequence.", here: "Its label lets you tell whether the probe has bound to the sample."},
     {id: "dna-hybridisation", term: "DNA hybridisation", variants: ["DNA hybridization", "hybridisation", "hybridises", "hybridization", "hybridizes"], support: "selective", topics: [4, 8],
       meaning: "Two strands of DNA, or a strand of DNA and one of RNA, pair where their base sequences match.",
       match: {cue: "\\b(?:DNA|RNA|base\\w*|strands?|alleles?|probes?|sequence)\\b"}},
