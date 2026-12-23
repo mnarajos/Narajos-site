@@ -313,7 +313,11 @@ window.KeystoneHumanData={
               "q": "Substances in the membrane important for cell recognition",
               "a": "Glycoproteins",
               "aliases": [
-                "Cell surface glycoproteins"
+                "Cell surface glycoproteins",
+                "glycoprotein",
+                "glycolipid",
+                "glycolipids",
+                "cell surface glycolipids"
               ],
               "explain": ""
             }
