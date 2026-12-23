@@ -1810,5 +1810,479 @@
   },
   "ks3-universal-indicator": {
     "entry": null
+  },
+  "pentose": {
+    "entry": null
+  },
+  "hexose": {
+    "entry": null
+  },
+  "amylose": {
+    "entry": null
+  },
+  "amylopectin": {
+    "entry": null
+  },
+  "microfibril": {
+    "entry": null
+  },
+  "reducing-sugar": {
+    "entry": null
+  },
+  "non-reducing-sugar": {
+    "entry": null
+  },
+  "emulsion": {
+    "entry": null
+  },
+  "spidroin": {
+    "entry": null
+  },
+  "beta-pleated-sheet": {
+    "entry": null
+  },
+  "nucleolus": {
+    "entry": null
+  },
+  "rough-endoplasmic-reticulum": {
+    "entry": null
+  },
+  "smooth-endoplasmic-reticulum": {
+    "entry": null
+  },
+  "golgi-apparatus": {
+    "entry": null
+  },
+  "vesicle": {
+    "entry": null
+  },
+  "lysosome": {
+    "entry": null
+  },
+  "chitin": {
+    "entry": null
+  },
+  "peptidoglycan": {
+    "entry": null
+  },
+  "capsid": {
+    "entry": null
+  },
+  "bacteriophage": {
+    "entry": null
+  },
+  "binary-fission": {
+    "entry": null
+  },
+  "micrograph": {
+    "entry": null
+  },
+  "eyepiece-graticule": {
+    "entry": null
+  },
+  "stage-micrometer": {
+    "entry": null
+  },
+  "ultracentrifugation": {
+    "entry": null
+  },
+  "isotonic": {
+    "entry": null
+  },
+  "interphase": {
+    "entry": null
+  },
+  "sister-chromatid": {
+    "entry": null
+  },
+  "centromere": {
+    "entry": null
+  },
+  "spindle-fibre": {
+    "entry": null
+  },
+  "cytokinesis": {
+    "entry": null
+  },
+  "meristem": {
+    "entry": null
+  },
+  "mitotic-index": {
+    "entry": null
+  },
+  "tonoplast": {
+    "entry": null
+  },
+  "betalain": {
+    "entry": null
+  },
+  "phagosome": {
+    "entry": null
+  },
+  "lysozyme": {
+    "entry": null
+  },
+  "clonal-selection": {
+    "entry": null
+  },
+  "clonal-expansion": {
+    "entry": null
+  },
+  "agglutination": {
+    "entry": null
+  },
+  "spiracle": {
+    "entry": null
+  },
+  "tracheole": {
+    "entry": null
+  },
+  "gill-filament": {
+    "entry": null
+  },
+  "gill-lamella": {
+    "entry": null
+  },
+  "guard-cell": {
+    "entry": null
+  },
+  "spongy-mesophyll": {
+    "entry": null
+  },
+  "xerophyte": {
+    "entry": null
+  },
+  "cartilage": {
+    "entry": null
+  },
+  "bronchus": {
+    "entry": null
+  },
+  "bronchiole": {
+    "entry": null
+  },
+  "intercostal-muscle": {
+    "entry": null
+  },
+  "trypsin": {
+    "entry": null
+  },
+  "endopeptidase": {
+    "entry": null
+  },
+  "exopeptidase": {
+    "entry": null
+  },
+  "dipeptidase": {
+    "entry": null
+  },
+  "micelle": {
+    "entry": null
+  },
+  "ileum": {
+    "entry": null
+  },
+  "lacteal": {
+    "entry": null
+  },
+  "systole": {
+    "entry": null
+  },
+  "diastole": {
+    "entry": null
+  },
+  "endothelium": {
+    "entry": null
+  },
+  "arteriole": {
+    "entry": null
+  },
+  "aphid-stylet": {
+    "entry": null
+  },
+  "histone": {
+    "entry": null
+  },
+  "rna-splicing": {
+    "entry": null
+  },
+  "frameshift": {
+    "entry": null
+  },
+  "non-disjunction": {
+    "entry": null
+  },
+  "polyploid": {
+    "entry": null
+  },
+  "haploid": {
+    "entry": null
+  },
+  "diploid": {
+    "entry": null
+  },
+  "thylakoid": {
+    "entry": null
+  },
+  "photosynthetic-pigment": {
+    "entry": null
+  },
+  "glycerate-phosphate": {
+    "entry": null
+  },
+  "triose-phosphate": {
+    "entry": null
+  },
+  "dcpip": {
+    "entry": null
+  },
+  "dehydrogenase": {
+    "entry": null
+  },
+  "glycolysis": {
+    "entry": null
+  },
+  "hexose-bisphosphate": {
+    "entry": null
+  },
+  "pyruvate": {
+    "entry": null
+  },
+  "lactate": {
+    "entry": null
+  },
+  "decarboxylation": {
+    "entry": null
+  },
+  "deamination": {
+    "entry": null
+  },
+  "respirometer": {
+    "entry": null
+  },
+  "methylene-blue": {
+    "entry": null
+  },
+  "photoautotroph": {
+    "entry": null
+  },
+  "saprobiont": {
+    "entry": null
+  },
+  "root-nodule": {
+    "entry": null
+  },
+  "mycorrhiza": {
+    "entry": null
+  },
+  "hypha": {
+    "entry": null
+  },
+  "algal-bloom": {
+    "entry": null
+  },
+  "coral-bleaching": {
+    "entry": null
+  },
+  "phototropism": {
+    "entry": null
+  },
+  "gravitropism": {
+    "entry": null
+  },
+  "choice-chamber": {
+    "entry": null
+  },
+  "habituation": {
+    "entry": null
+  },
+  "pacinian-corpuscle": {
+    "entry": null
+  },
+  "generator-potential": {
+    "entry": null
+  },
+  "visual-acuity": {
+    "entry": null
+  },
+  "fovea": {
+    "entry": null
+  },
+  "sinoatrial-node": {
+    "entry": null
+  },
+  "atrioventricular-node": {
+    "entry": null
+  },
+  "medulla-oblongata": {
+    "entry": null
+  },
+  "myelin": {
+    "entry": null
+  },
+  "sodium-potassium-pump": {
+    "entry": null
+  },
+  "threshold-potential": {
+    "entry": null
+  },
+  "node-of-ranvier": {
+    "entry": null
+  },
+  "synaptic-cleft": {
+    "entry": null
+  },
+  "acetylcholine": {
+    "entry": null
+  },
+  "acetylcholinesterase": {
+    "entry": null
+  },
+  "sarcoplasmic-reticulum": {
+    "entry": null
+  },
+  "glut4": {
+    "entry": null
+  },
+  "nephron": {
+    "entry": null
+  },
+  "proximal-tubule": {
+    "entry": null
+  },
+  "distal-tubule": {
+    "entry": null
+  },
+  "afferent-arteriole": {
+    "entry": null
+  },
+  "efferent-arteriole": {
+    "entry": null
+  },
+  "loop-of-henle": {
+    "entry": null
+  },
+  "renal-medulla": {
+    "entry": null
+  },
+  "collecting-duct": {
+    "entry": null
+  },
+  "hypothalamus": {
+    "entry": null
+  },
+  "posterior-pituitary": {
+    "entry": null
+  },
+  "monohybrid-cross": {
+    "entry": null
+  },
+  "codominance": {
+    "entry": null
+  },
+  "dihybrid-cross": {
+    "entry": null
+  },
+  "motile": {
+    "entry": null
+  },
+  "totipotent": {
+    "entry": null
+  },
+  "pluripotent": {
+    "entry": null
+  },
+  "multipotent": {
+    "entry": null
+  },
+  "unipotent": {
+    "entry": null
+  },
+  "dna-methylation": {
+    "entry": null
+  },
+  "histone-acetylation": {
+    "entry": null
+  },
+  "chromatin": {
+    "entry": null
+  },
+  "sirna": {
+    "entry": null
+  },
+  "metastasis": {
+    "entry": null
+  },
+  "proto-oncogene": {
+    "entry": null
+  },
+  "oncogene": {
+    "entry": null
+  },
+  "reverse-transcriptase": {
+    "entry": null
+  },
+  "cdna": {
+    "entry": null
+  },
+  "palindromic-sequence": {
+    "entry": null
+  },
+  "transgenic": {
+    "entry": null
+  },
+  "dna-hybridisation": {
+    "entry": null
+  },
+  "colorimeter": {
+    "entry": null
+  },
+  "chi-squared-test": {
+    "entry": null
+  },
+  "degrees-of-freedom": {
+    "entry": null
+  },
+  "students-t-test": {
+    "entry": null
+  },
+  "meniscus": {
+    "entry": null
+  },
+  "gcse-fossil-fuel": {
+    "entry": null
+  },
+  "gcse-order-of-magnitude": {
+    "entry": null
+  },
+  "gcse-thyroxine": {
+    "entry": null
+  },
+  "gcse-adrenaline": {
+    "entry": null
+  },
+  "gcse-thyroid-gland": {
+    "entry": null
+  },
+  "gcse-adrenal-gland": {
+    "entry": null
+  },
+  "gcse-hydrogen": {
+    "entry": null
+  },
+  "gcse-oxygen": {
+    "entry": null
+  },
+  "gcse-carbon-dioxide": {
+    "entry": null
+  },
+  "gcse-chlorine": {
+    "entry": null
+  },
+  "gcse-nitrogen": {
+    "entry": null
+  },
+  "gcse-driving-force": {
+    "entry": null
   }
 }
