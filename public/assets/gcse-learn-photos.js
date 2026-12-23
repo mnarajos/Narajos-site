@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes } from "./gcse-learn-figures.js";
+import { agarCubes, breedingLargerFlowers, contraceptionSites, sexPunnettSquare } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -162,6 +162,23 @@ export const gcseLearnPhotos = {
     note: "Part of a team at the Kirkmichael Highland Games in 2006. There is tension in the rope, and there is friction between the ground and their boots. Both are contact forces."},
   "c1-metals": {after: 2, id: "sulfur-crystals", title: "Sulfur, a non-metal",
     note: "Yellow crystals of sulfur from a mine in Bolivia. Sulfur is brittle and does not conduct electricity."},
+  "b5-contra": [
+    {after: 0, id: "contraceptive-pill-packs", title: "Packs of contraceptive pills",
+    note: "Each pill contains hormones. The days printed on the blue pack help the user to take one pill every day."},
+    {after: 2, build: contraceptionSites}
+  ],
+  "b5-fertility": {after: 1, id: "ivf-embryo-eight-cells", title: "A human embryo made by IVF",
+    note: "Seen through a light microscope. The embryo has eight cells inside a clear outer layer."},
+  "b6-disorders": [
+    {after: 2, id: "human-male-chromosomes-in-pairs", title: "The chromosomes from a human male",
+    note: "The chromosomes from one body cell, arranged in pairs. Pairs 1 to 22 are numbered. The last pair is the sex chromosomes: a long X and a short Y."},
+    {after: 3, build: sexPunnettSquare}
+  ],
+  "b6-breeding": [
+    {after: 0, id: "cut-flowers-different-shapes", title: "Flowers bred by people",
+    note: "Growers have bred plants like these for flowers with different colours, sizes and petal shapes."},
+    {after: 1, build: breedingLargerFlowers}
+  ],
   "b6-meiosis": {after: 2, id: "newly-fertilised-human-egg", title: "A human egg soon after fertilisation",
     note: "Seen through a light microscope. The two round shapes in the middle are the nuclei from the egg and the sperm. They have not joined yet."},
   "c9-today": {after: 0, id: "atmosphere-thin-layer-from-orbit", title: "The atmosphere seen from orbit",

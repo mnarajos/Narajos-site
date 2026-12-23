@@ -56,6 +56,37 @@ export const gcseLearnTextB3 = {
    "Adrenaline from the adrenal glands increases the heart rate, so more oxygen and glucose reach the brain and muscles."
   ]
  },
+ "b5-contra": {
+  idea: "Contraception prevents pregnancy. Some methods use hormones and some do not.",
+  parts: [
+   ["Hormonal methods", "The contraceptive pill contains hormones that inhibit the production of FSH, so no eggs mature. The photo below shows packs of pills. A pill must be taken every day. An implant, an injection or a skin patch slowly releases progesterone, which stops eggs maturing and being released. An implant can work for years."],
+   ["Methods without hormones", "Condoms and diaphragms are barrier methods. They prevent sperm from reaching an egg. Condoms also reduce the risk of sexually transmitted infections (STIs). Spermicidal agents kill or disable sperm. Some people avoid intercourse when an egg may be in the oviduct. Sterilisation is a surgical method for men or women."],
+   ["Intrauterine devices", "An intrauterine device (IUD) is placed inside the uterus, as the diagram below shows. It prevents an embryo from implanting, or it releases a hormone. Give this answer in the exam. Doctors now think that a copper IUD works mainly by stopping sperm from fertilising an egg."],
+   ["Comparing methods", "To evaluate a method, use evidence: how effective it is, its side effects, how easy it is to use, and whether it reduces the risk of STIs. In an exam, “it is safer” gains no mark unless the question gives evidence for it."],
+   ["An ethical issue", "Science can measure how effective a method is. It cannot decide which method a person should use. Some people object to a device that stops an embryo implanting, because they believe that an embryo is a potential life. Other people say that contraception lets them choose when to have children. Give the reason for each view."]
+  ],
+  watch: "The pill does not kill sperm, and it does not reduce the risk of STIs. It stops eggs maturing.",
+  take: [
+   "The pill contains hormones that inhibit FSH, so no eggs mature. An implant, an injection or a skin patch slowly releases progesterone.",
+   "Condoms and diaphragms prevent sperm from reaching an egg. Spermicidal agents kill or disable sperm. An IUD prevents an embryo from implanting, or releases a hormone.",
+   "Science can show how effective a method is. The choice also depends on a person's ethical or religious beliefs."
+  ]
+ },
+ "b5-fertility": {
+  idea: "Hormones can be used to treat infertility, as a fertility drug or as part of IVF. This is Higher tier content.",
+  parts: [
+   ["Fertility drugs", "A fertility drug contains FSH and LH. FSH causes eggs to mature in the ovary. LH stimulates the release of an egg. The woman may then become pregnant in the normal way."],
+   ["The stages of IVF", "In vitro fertilisation (IVF) starts with FSH and LH, so that several eggs mature. The eggs are collected and fertilised by sperm in the laboratory. Each fertilised egg divides and develops into an embryo. When the embryos are tiny balls of cells, like the one in the photo below, one or two are inserted into the uterus."],
+   ["Drawbacks", "IVF gives people the chance to have a baby of their own. It also has drawbacks. The treatment is physically and emotionally stressful. The success rate is not high. It can lead to multiple births, which are a risk to the babies and to the mother."],
+   ["An ethical issue", "More embryos are made than are put into the uterus, and unused embryos may be destroyed. Some people object to this because they believe that an embryo is a potential life. Other people say that IVF gives infertile couples the chance to have a child. Say what people object to, give the reason, then give the other view."]
+  ],
+  watch: "Say what the drawback is and why it matters. “It might not work”, “it has side effects” and “it is unethical” gain no marks on their own.",
+  take: [
+   "A fertility drug contains FSH and LH, so that eggs mature and are released.",
+   "In IVF, several eggs mature, are collected and are fertilised by sperm in the laboratory. One or two embryos are then inserted into the uterus.",
+   "IVF is stressful, has a low success rate and can lead to multiple births. Some people object because unused embryos may be destroyed."
+  ]
+ },
  "b6-repro": {
   idea: "Sexual reproduction joins two gametes, so the offspring vary. Asexual reproduction involves one parent, so the offspring are clones.",
   parts: [
@@ -111,6 +142,37 @@ export const gcseLearnTextB3 = {
    "Variation can be caused by genes, by the environment or by both.",
    "A mutation is a change in the DNA base sequence. Most have little or no effect on the phenotype.",
    "A mutation that gives an advantage can spread through a population."
+  ]
+ },
+ "b6-disorders": {
+  idea: "Some disorders are inherited. They are caused by an allele that a parent passes on.",
+  parts: [
+   ["A dominant allele: polydactyly", "A person with polydactyly has extra fingers or toes. It is caused by a dominant allele. One copy of the allele is enough, so a person with the genotype Dd has polydactyly."],
+   ["A recessive allele: cystic fibrosis", "Cystic fibrosis is a disorder of cell membranes. It is caused by a recessive allele. A person has the disorder only if they inherit two copies of the allele, one from each parent. A person with one copy is a carrier. A carrier does not have the disorder but can pass the allele on."],
+   ["Sex chromosomes", "Human body cells contain 23 pairs of chromosomes. One pair carries the genes that determine sex. Females have two X chromosomes (XX). Males have one X and one Y chromosome (XY). The photo below shows the chromosomes from a male."],
+   ["Male or female?", "Every egg contains an X chromosome. Half of the sperm contain an X and half contain a Y. If a sperm with a Y chromosome fertilises the egg, the child is male. The Punnett square below shows the possible children."],
+   ["Embryo screening", "Embryo screening tests an embryo for alleles that cause inherited disorders. It can prevent suffering, and it may cost less than a lifetime of treatment. Some people object because embryos with the allele may be destroyed, and they believe that an embryo is a potential life. Give the reason for each view."]
+  ],
+  watch: "There are no carriers of a disorder that is caused by a dominant allele, because one copy of the allele is enough to cause it.",
+  take: [
+   "Polydactyly is caused by a dominant allele, so one copy is enough. Cystic fibrosis is caused by a recessive allele, so two copies are needed.",
+   "Females have the sex chromosomes XX and males have XY. The probability that a child is male is 50%.",
+   "Embryo screening can prevent suffering. Some people object because embryos may be destroyed."
+  ]
+ },
+ "b6-breeding": {
+  idea: "In selective breeding, humans choose which plants or animals breed, to get characteristics that they want.",
+  parts: [
+   ["Why people do it", "People have bred plants and animals for thousands of years. They choose characteristics that are useful or attractive. Examples are food crops that resist disease, cows that produce more milk, dogs with a gentle nature, and plants with large or unusual flowers, like the ones in the photo below."],
+   ["The steps", "Choose parents that have the characteristic from a mixed population. Breed them together. From the offspring, choose those with the characteristic and breed them together. Repeat this over many generations, until all the offspring show the characteristic. The diagram below shows this for flower size."],
+   ["Inbreeding", "Only a few parents are chosen each time, so there is less variation in the population. Breeding closely related animals is called inbreeding. Some breeds are then more likely to have disease or inherited defects. One new disease could affect the whole population."],
+   ["An ethical issue", "A characteristic that people want can harm the animal. Some dogs are bred to have a very flat face, and many of them have breathing problems. Some people object because the dogs suffer and only people benefit. Other people say that selective breeding gives us more food. Say what people object to, give the reason, then give the other view."]
+  ],
+  watch: "Breed the chosen offspring together, not the same parents again. The offspring become more similar, but they are not identical.",
+  take: [
+   "In selective breeding, humans choose parents with the characteristic that they want and breed them together.",
+   "The offspring with the characteristic are bred together, and this is repeated over many generations.",
+   "Inbreeding reduces variation, so disease and inherited defects are more likely. It is an ethical issue when an animal suffers for a characteristic that people wanted."
   ]
  },
  "b6-geneng": {
