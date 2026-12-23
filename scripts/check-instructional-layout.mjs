@@ -97,6 +97,8 @@ try {
         await region.focus();
         await lesson.keyboard.press('ArrowRight');
         await lesson.waitForFunction(el=>el.scrollLeft>0,await region.elementHandle(),{timeout:2000});
+        // units-together.js lets a long number-and-unit pair wrap a few frames after the text grows, so wait for the page to settle.
+        await lesson.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+2,null,{timeout:2000}).catch(()=>{});
         assert(await lesson.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${topic}: page overflow at enlarged text`);
       }
     }

@@ -234,7 +234,7 @@ export const gcseLearnQuestionsB3 = {
    ["Nitrogen", "Body cells do not use nitrogen gas from the air."],
    ["Hydrogen", "There is almost no hydrogen in the air."]],
   parts: [
-   ["When do the cells in a plant root respire?", "All of the time, in the light and in the dark", "Every living cell needs energy all of the time, so it respires all of the time.",
+   ["When do the cells in a plant root respire?", "At all times, both day and night", "Every living cell needs energy all of the time, so it respires all of the time.",
     ["Only at night, when the plant cannot photosynthesise", "Plants respire in the day as well as at night."],
     ["Only in the day, when the plant can photosynthesise", "Respiration does not need light."],
     ["Never, because plants photosynthesise instead", "Photosynthesis makes glucose. Plants still respire to release energy from it."]],

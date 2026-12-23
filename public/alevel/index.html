@@ -8270,7 +8270,7 @@ function showQ(){
   else body=(q.t==="multi"?'<p class="hint">Select '+q.n+'.</p>':'')+ord.map(function(oi){
    return '<label class="opt" data-i="'+oi+'"><input type="'+type+'" name="a" value="'+oi+'"><span class="otext">'+fmt(q.opts[oi])+'</span><span class="mark"></span></label>';}).join("");
  }else if(q.t==="num"){
-  body='<label class="numlab" for="numin">Your answer</label><div class="numrow"><input id="numin" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"'+(q.unit?' aria-describedby="numunit"':'')+'>'+(q.unit?'<span class="unit" id="numunit">'+esc(q.unit)+'</span>':'')+'</div><p class="hint">Numbers only – units are optional.</p>';
+  body='<label class="numlab" for="numin">Your answer</label><div class="numrow"><input id="numin" type="text" inputmode="'+(q.a<0||/\bsign\b/i.test(q.q)?"text":"decimal")+'" autocomplete="off" spellcheck="false"'+(q.unit?' aria-describedby="numunit"':'')+'>'+(q.unit?'<span class="unit" id="numunit">'+esc(q.unit)+'</span>':'')+'</div><p class="hint">Numbers only – units are optional.</p>';
  }else if(q.t==="order"){
   var idx=q.items.map(function(_,i){return i;}),s;
   s=shuffle(idx);if(idx.length>1&&s.every(function(v,i){return v===i;}))s=idx.slice(1).concat(idx[0]);
