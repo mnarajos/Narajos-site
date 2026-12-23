@@ -35,7 +35,7 @@ try {
   // 1. Opening state, tabs and the original gene
   let page = await open();
   assert.equal(await page.locator('h1').innerText(), 'Gene expression and mutation');
-  assert.deepEqual(await page.locator('#tabs .tab').allInnerTexts(), ['Gene mutations', 'Control of gene expression']);
+  assert.deepEqual(await page.locator('#tabs .tab').allInnerTexts(), ['Gene mutations', 'Control of gene expression', 'Cancer']);
   assert.equal(await page.locator('#tabs .on').innerText(), 'Gene mutations', 'the page opens on Gene mutations');
   assert.equal(await page.locator('#mut').isVisible(), true);
   assert.equal(await page.locator('.main').isHidden(), true, 'the canvas model is hidden on the mutations tab');

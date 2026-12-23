@@ -48,6 +48,18 @@ dashed outline is an amino acid that is not made (after a stop codon, or deleted
 it replaces; an untouched triplet keeps its own column, so one missing or extra amino acid does not make everything
 after it look changed (`ppColumns` in the page script).
 
+### Cancer tab (AQA 3.8.2.3)
+
+The third tab of the Topic 8 page (`?tab=cancer`) is a text panel like Gene mutations (`CA` in the page script). One cell
+has a tumour suppressor gene above an oncogene. For each, the student can choose fewer, normal or more methyl groups, or
+a mutation; a breast cell can also be given a high oestrogen concentration. Four lines for each gene (methyl groups, base
+sequence, transcription, protein) and one read-out (cell division controlled or not) show the effect. Step 3 compares a
+benign and a malignant tumour. The specification's word "oncogene" is used, with "proto-oncogene" mentioned once.
+Simplifications: a change is treated as affecting both copies of a gene; one change is enough for a tumour; oestrogen is
+shown raising transcription of the oncogene. Wording basis: the specification, and AQA's specimen Paper 2 (set 2)
+mark scheme, question 05 (methyl groups added to both copies of a tumour suppressor gene; transcription inhibited;
+uncontrolled cell division; benign tumour cells cannot spread). Its browser check is `scripts/check-cancer-tab.mjs`.
+
 ## Sister page: Gene technologies
 
 `public/teaching/simulations/gene-technologies/index.html` is a separate, hand-written page (it is not built from this
