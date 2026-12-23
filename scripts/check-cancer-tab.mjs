@@ -36,6 +36,7 @@ try {
   assert.equal(await page.locator('#mut').isHidden() && await page.locator('.main').isHidden(), true, 'only the cancer panel shows');
   assert.doesNotMatch(await page.locator('#can').innerText(), /\boptional\b|\bLab\b/, 'house wording');
   // nothing is changed to start with, and nothing harmful is chosen in advance
+  assert.match(await page.locator('#can > .mu-note').innerText(), /Every normal cell has tumour suppressor genes and proto-oncogenes.*In a cancer cell these genes have changed/s);
   await state(/Cell division: controlled/);
   assert.deepEqual(await page.locator('#can [aria-pressed="true"]').evaluateAll(bs => bs.map(b => b.textContent)), ['Normal', 'Normal', 'Normal', 'Core']);
   assert.equal(await page.locator('#ca-cells i').count(), 4);
@@ -61,9 +62,11 @@ try {
   // ---- oncogene: the opposite change in methylation is the harmful one ----
   await reset(); await me('onc', 'more'); await state(/Cell division: controlled/);
   assert.deepEqual(await facts('onc'), ['more than normal', 'normal', 'transcribed less than normal', 'less is made']);
+  assert.equal(await page.locator('#ca-g-onc > b').innerText(), 'Proto-oncogene', 'increased methylation leaves it a proto-oncogene');
   await me('onc', 'fewer'); await state(/not controlled/);
   assert.deepEqual(await facts('onc'), ['less than normal', 'normal', 'transcribed more than normal', 'too much is made']);
-  assert.equal(await page.locator('#ca-g-onc > b').innerText(), 'Proto-oncogene', 'still a proto-oncogene when only its methylation changes');
+  assert.equal(await page.locator('#ca-g-onc > b').innerText(), 'Oncogene', 'decreased methylation turns the proto-oncogene into an oncogene');
+  assert.equal(await page.locator('#ca-onc .ca-who').innerText(), 'Oncogene');
   await me('onc', 'normal'); await mut('onc'); await state(/not controlled/);
   assert.equal(await page.locator('#ca-g-onc > b').innerText(), 'Oncogene', 'a mutation turns the proto-oncogene into an oncogene');
   await until(page, '#ca-result', /mutation has changed the proto-oncogene into an oncogene/);
@@ -73,6 +76,7 @@ try {
   assert.deepEqual((await facts('onc')).slice(1), ['changed by a mutation', 'transcribed only when needed', 'always active']);
   // ---- oestrogen ----
   await reset(); await oest(true); await state(/not controlled/);
+  assert.equal(await page.locator('#ca-g-onc > b').innerText(), 'Proto-oncogene', 'oestrogen does not turn it into an oncogene');
   await until(page, '#ca-result', /More oestrogen reaches the breast cell from the blood.*binds to its receptor.*stimulates transcription of the proto-oncogene.*breast tissue/);
   assert.equal((await facts('onc'))[2], 'transcribed more than normal');
   // a drug that blocks the oestrogen receptor: oestrogen is still high, but cell division is controlled

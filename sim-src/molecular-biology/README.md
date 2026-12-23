@@ -52,16 +52,20 @@ after it look changed (`ppColumns` in the page script).
 
 The third tab of the Topic 8 page (`?tab=cancer`) is a text panel like Gene mutations (`CA` in the page script). One cell
 has a tumour suppressor gene above a proto-oncogene. Beside each gene's name is a "Mutate" button, styled differently
-from the "Methylation" buttons (Less, Normal, More) on the line below. A mutation renames the proto-oncogene "Oncogene".
+from the "Methylation" buttons (Less, Normal, More) on the line below. A mutation, or decreased methylation, renames the proto-oncogene "Oncogene".
 "Oestrogen reaching a breast cell" has the concentration in the blood (Normal, High) and a drug that blocks the
 oestrogen receptor: the cell responds to oestrogen, it does not make it. Four lines for each gene (methylation, base
 sequence, transcription, protein) and one read-out (cell division controlled or not) show the effect. Step 3 compares a
 benign and a malignant tumour.
 
-Naming (Marco, 23 December 2026): proto-oncogene for the normal gene, oncogene once it has mutated. AQA's mark schemes
-write "oncogene" (Paper 1, June 2020: "mutation in an oncogene"; Paper 2, June 2022, question 10.5: "drugs could
-increase methylation of an oncogene") and the 2022 scheme says "Ignore proto-oncogenes", so the task feedback tells
-students that either word is safe and that "oncogene" matches the specification.
+Naming (Marco, 23 December 2026): every normal cell has tumour suppressor genes and proto-oncogenes. In a cancer cell
+the proto-oncogene has already become an oncogene, which is why AQA writes "oncogene" and tells examiners to ignore
+"proto-oncogene". So the model names the gene "Proto-oncogene" until it is mutated or its methylation is decreased, and
+"Oncogene" from then on. A high oestrogen concentration does not rename it. AQA evidence: Paper 2, June 2023, question
+08 ("an alteration in the gene produces an oncogene"; changed or more protein credited, non-functional protein
+rejected); Paper 2, June 2022, question 10.5 ("drugs could increase methylation of an oncogene"; "Ignore
+proto-oncogenes"; the report says students confused the two and that proto-oncogenes are not on the specification);
+Paper 1, June 2020 (accepts "mutation in an oncogene").
 
 Other wording basis: the specification; AQA's specimen Paper 2 (set 2), question 05 (methyl groups added to both copies
 of a tumour suppressor gene; transcription inhibited; uncontrolled cell division; benign tumour cells cannot spread);

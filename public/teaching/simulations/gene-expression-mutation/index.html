@@ -239,7 +239,7 @@ ul.facts li{margin-bottom:5px}
   </section>
   <section id="can" aria-labelledby="ca-title" hidden>
     <h2 class="mu-h" id="ca-title">Cancer</h2>
-    <p class="mu-note">A tumour forms when cell division is not controlled. Two kinds of gene control cell division. Change them and see what happens.</p>
+    <p class="mu-note">Every normal cell has tumour suppressor genes and proto-oncogenes, which control cell division. In a cancer cell these genes have changed, so cell division is not controlled. Change them and see what happens.</p>
     <div id="ca-cols"><div id="ca-model">
     <p class="mu-now" id="ca-now" aria-hidden="true" hidden></p>
 
@@ -2679,7 +2679,8 @@ function frame(now){
 }
 const GX_VIEW_KEYS=["over","epi","tf","oest","si"];
 /* Cancer (AQA 3.8.2.3). A text panel, like Gene mutations: one cell, two genes that control cell division, and oestrogen.
-   The normal gene is called a proto-oncogene and becomes an oncogene when it mutates (Marco, 23 December 2026). AQA's mark
+   Normal cells have tumour suppressor genes and proto-oncogenes; in a cancer cell a proto-oncogene has become an oncogene,
+   by a mutation or by decreased methylation (Marco, 23 December 2026). AQA's mark
    schemes write "oncogene" and ignore "proto-oncogene" (Paper 2, June 2022, question 10.5). The breast cell responds to
    oestrogen that reaches it in the blood; a drug can block its oestrogen receptor (same paper, question 10.3).
    The model treats a change as affecting both copies of a gene. */
@@ -2692,6 +2693,7 @@ const CA=(function(){
   const tsgTranscribed=()=>C.tsg.me!=="more";
   const tsgWorks=()=>tsgTranscribed()&&!C.tsg.mut;
   const oestActs=()=>C.oest&&!C.drug;
+  const isOnc=()=>C.onc.mut||C.onc.me==="fewer";            // the proto-oncogene has become an oncogene
   const oncLevel=()=>C.onc.me==="more"?"less":(C.onc.me==="fewer"||oestActs())?"more":"normal";
   const oncOver=()=>oncLevel()==="more"||C.onc.mut;
   const uncontrolled=()=>!tsgWorks()||oncOver();
@@ -2704,7 +2706,7 @@ const CA=(function(){
         +fact("Methylation",dots(C.tsg.me))+fact("Base sequence",C.tsg.mut?"changed by a mutation":"normal")
         +fact("Transcription",tT?"transcribed":"not transcribed",!tT)
         +fact("Protein",!tT?"not made":C.tsg.mut?"made, but it does not work":"made, and it works",!tsgWorks())+"</dl></div>"
-      +`<div class="ca-gene" id="ca-g-onc"><b>${C.onc.mut?"Oncogene":"Proto-oncogene"}</b><p>${C.onc.mut?"The mutation has changed the proto-oncogene into an oncogene.":"Its protein stimulates cell division when new cells are needed."}</p><dl class="ca-facts">`
+      +`<div class="ca-gene" id="ca-g-onc"><b>${isOnc()?"Oncogene":"Proto-oncogene"}</b><p>${C.onc.mut?"The mutation has changed the proto-oncogene into an oncogene.":isOnc()?"Decreased methylation has changed the proto-oncogene into an oncogene.":"Its protein stimulates cell division when new cells are needed."}</p><dl class="ca-facts">`
         +fact("Methylation",dots(C.onc.me))+fact("Base sequence",C.onc.mut?"changed by a mutation":"normal")
         +fact("Transcription",oL==="more"?"transcribed more than normal":oL==="less"?"transcribed less than normal":"transcribed only when needed",oL==="more")
         +fact("Protein",C.onc.mut?"always active":oL==="more"?"too much is made":oL==="less"?"less is made":"made only when needed",oncOver())+"</dl></div>"
@@ -2723,7 +2725,7 @@ const CA=(function(){
     else if(C.tsg.mut) s.push("<b>The tumour suppressor gene has a mutation.</b> The amino acid sequence of its protein is altered, so the protein does not slow cell division.");
     if(C.tsg.me==="fewer"&&!C.tsg.mut) s.push("Methylation of the tumour suppressor gene has decreased. It is still transcribed, so its protein still slows cell division.");
     if(C.onc.mut) s.push("<b>A mutation has changed the proto-oncogene into an oncogene.</b> Its protein is always active, so it stimulates cell division all the time.");
-    else if(C.onc.me==="fewer") s.push("<b>Decreased methylation of the proto-oncogene means it is transcribed more.</b> Too much of the protein that stimulates cell division is made.");
+    else if(C.onc.me==="fewer") s.push("<b>Decreased methylation of the proto-oncogene means it is transcribed more.</b> It is now an oncogene: too much of the protein that stimulates cell division is made.");
     else if(C.onc.me==="more") s.push("Increased methylation of the proto-oncogene means it is transcribed less. Less of the protein that stimulates cell division is made.");
     if(C.oest&&C.drug) s.push("<b>The drug binds to the oestrogen receptor, so oestrogen cannot bind.</b> Transcription of the proto-oncogene is not stimulated, even though more oestrogen is reaching the cell.");
     else if(C.oest) s.push("<b>More oestrogen reaches the breast cell from the blood.</b> Oestrogen binds to its receptor in the cell. This activates a transcription factor, which stimulates transcription of the proto-oncogene. This can lead to a tumour in breast tissue.");
@@ -2734,7 +2736,7 @@ const CA=(function(){
     // the mutation button sits beside the name of the gene it changes, and looks different from the methylation buttons
     const me=(g,name)=>`<span class="mu-lab ca-who">${name}</span><button type="button" class="act ca-mut" data-g="${g}" data-mut="1" aria-pressed="${C[g].mut}" aria-label="${C[g].mut?"Remove the mutation from":"Mutate"} the ${name.toLowerCase()}">${C[g].mut?"Mutated":"Mutate"}</button><span class="ca-br"></span>`
       +'<span class="mu-lab">Methylation</span>'+[["fewer","Less"],["normal","Normal"],["more","More"]].map(([k,t])=>`<button type="button" class="act" data-g="${g}" data-me="${k}" aria-label="${t==="Normal"?"Normal methylation":t+" methylation"}" aria-pressed="${C[g].me===k}">${t}</button>`).join("");
-    $("ca-tsg").innerHTML=me("tsg","Tumour suppressor gene"); $("ca-onc").innerHTML=me("onc",C.onc.mut?"Oncogene":"Proto-oncogene");
+    $("ca-tsg").innerHTML=me("tsg","Tumour suppressor gene"); $("ca-onc").innerHTML=me("onc",isOnc()?"Oncogene":"Proto-oncogene");
     $("ca-oest").innerHTML='<span class="mu-lab ca-who">Oestrogen reaching a breast cell</span><span class="ca-br"></span><span class="mu-lab">Concentration in the blood</span>'+[[false,"Normal"],[true,"High"]].map(([k,t])=>`<button type="button" class="act" data-oest="${k?1:0}" aria-label="${t} oestrogen concentration" aria-pressed="${C.oest===k}">${t}</button>`).join("")
       +`<span class="ca-br"></span><span class="mu-lab">Drug</span><button type="button" class="act" data-drug="1" aria-pressed="${C.drug}">Block the oestrogen receptor</button>`;
     $("ca-genes").innerHTML=genesHTML(); $("ca-div").innerHTML=divHTML();
@@ -2762,11 +2764,11 @@ const CA=(function(){
     {id:"k4",type:"make",q:"Start again. Now change only the methylation of the proto-oncogene so that cell division is no longer controlled.",
      hint:"The protein of this gene stimulates cell division. Which change makes more of it?",
      check:()=>!onlyOnc()||C.onc.mut?"Change only the methylation of the proto-oncogene. Press Start again, then try once more.":!uncontrolled()?"Cell division is still controlled. Try the other change.":true,
-     ok:"With decreased methylation the gene is transcribed more, so too much of the protein that stimulates cell division is made."},
+     ok:"With decreased methylation the gene is transcribed more, so too much of the protein that stimulates cell division is made. The proto-oncogene has become an oncogene."},
     {id:"k5",type:"mcq",q:"Which statement about the two genes is correct?",
      hint:"Compare what goes wrong with each protein when cell division is not controlled.",
      opts:[K("A tumour suppressor gene causes harm when its protein is not made or does not work; a proto-oncogene when its protein is made too much or is always active."),X("Both genes cause harm when their methylation increases.","Increased methylation of the proto-oncogene means less of its protein, which does not cause a tumour."),X("Both genes code for proteins that slow cell division.","The protein of the proto-oncogene stimulates cell division."),X("A proto-oncogene causes harm when it is not transcribed.","With less of its protein, cell division is stimulated less.")],
-     ok:"The two genes act in opposite ways, so opposite changes in methylation are the abnormal ones. In an exam, the specification and AQA's mark schemes use the word oncogene; proto-oncogene is neither credited nor penalised."},
+     ok:"The two genes act in opposite ways, so opposite changes in methylation are the abnormal ones. In a cancer cell the proto-oncogene has already become an oncogene, so AQA's questions and mark schemes write oncogene. Proto-oncogene is not on the specification and is neither credited nor penalised."},
     {id:"k6",type:"make",q:"Start again. Find out what happens when a high concentration of oestrogen in the blood reaches a breast cell.",
      hint:"Use the oestrogen buttons, and change nothing else.",
      check:()=>C.oest&&!C.drug&&C.tsg.me==="normal"&&!C.tsg.mut&&C.onc.me==="normal"&&!C.onc.mut?true:"Set the oestrogen concentration to High and leave everything else unchanged.",
