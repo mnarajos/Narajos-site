@@ -299,6 +299,15 @@ try {
     assert.deepEqual(errors, [], def.path);
     await context.close();
   }
+  // Two pages follow the device's dark mode: the panel, tick boxes and model answers must stay readable.
+  for (const def of HELD_IN_PAGE.filter(d => /adh-evidence|heart-dissection/.test(d.path))) {
+    const dark = await (await browser.newContext({ viewport: { width: 390, height: 900 }, colorScheme: 'dark', reducedMotion: 'reduce' })).newPage();
+    await quiet(dark); await dark.goto(base + def.path);
+    await openScheme(dark.locator('#q1')); await dark.locator('#q1 input').first().check();
+    await dark.addScriptTag({ content: axe.source });
+    assert.deepEqual(await dark.evaluate(async () => (await window.axe.run(document.querySelector('#main'), { runOnly: ['color-contrast'] })).violations.flatMap(v => v.nodes.map(n => n.target[0]))), [], `${def.path} dark mode contrast`);
+    await dark.context().close();
+  }
   // Links from lessons into a section or a question open it straight away.
   for (const [path, ids] of [['glucose-evidence/#liver', ['q1', 'q4']], ['heart-dissection-evidence/#function', ['q1', 'q4']], ['haemoglobin-evidence/#fish-exchange', ['q1', 'q9']], ['stem-cell-evidence/#different-proteins', ['q1', 'q2']]]) {
     const linked = await (await browser.newContext()).newPage(); await quiet(linked);
