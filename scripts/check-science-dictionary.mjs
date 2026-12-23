@@ -40,21 +40,18 @@ try {
     await page.locator('#search').fill('cell');
     await page.getByText('electrochemical / electrical cell', {exact:false}).first().waitFor();
     assert(await page.getByText('living organisms', {exact:false}).count());
-    // Search: an exact match comes first, a near spelling offers the term, and "All sciences" asks for a search first.
+    // Search: an exact match comes first, and a near spelling offers the term.
     await page.locator('#search').fill('gene');
     assert.equal((await page.locator('#content article h2').first().innerText()).trim(), 'gene');
     await page.locator('#search').fill('osmossis');
     await page.getByText('Did you mean one of these terms?').waitFor();
     await page.getByRole('button', {name:'osmosis', exact:true}).click();
     await page.getByRole('heading', {name:'osmosis', exact:true}).waitFor();
-    await page.locator('#course').selectOption('all'); await page.locator('#search').fill('');
-    await page.getByText('Search for a science term, or choose a course to browse.').waitFor();
-    // A term used by several courses has one Flashcard control that opens the course choices.
-    await page.locator('#search').fill('diffusion');
-    const shared = page.locator('article').filter({has: page.getByRole('heading', {name:'diffusion',exact:true})}).first();
-    assert.equal(await shared.locator('details.flashcard-chooser > summary').count(), 1);
-    await shared.locator('summary').click();
-    assert(await shared.getByRole('button', {name:/^Add flashcard · /}).count() >= 2);
+    // Words are looked up one course at a time: "All sciences" is only for My flashcards.
+    await page.locator('#course').selectOption('all');
+    await page.getByText('Choose your course to look up a word.').waitFor();
+    assert.equal(await page.locator('#search').isVisible(), false);
+    assert.equal(await page.locator('#content article').count(), 0);
     await page.locator('#course').selectOption('gcse');
     await page.locator('#search').fill('diffusion');
     const card = page.locator('article').filter({has: page.getByRole('heading', {name:'diffusion',exact:true})});

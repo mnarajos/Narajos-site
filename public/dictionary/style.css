@@ -62,17 +62,6 @@
   color: #fff;
 }
 
-/* One "Flashcard" control per word card; a term used by several courses opens its course choices. */
-.dictionary details.flashcard-chooser { margin: 4px 0; }
-.dictionary details.flashcard-chooser > summary {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; cursor: pointer;
-  border: 1px solid #9aabbb; border-radius: 8px; background: #f0f4f8; color: #15253a; font-weight: 600; list-style: none;
-}
-.dictionary details.flashcard-chooser > summary::-webkit-details-marker { display: none; }
-.dictionary details.flashcard-chooser > summary.is-saved { background: #203b5d; border-color: #203b5d; color: #fff; }
-.dictionary details.flashcard-chooser[open] > summary { margin-bottom: 6px; }
-.dictionary .flashcard-levels { display: grid; grid-template-columns: repeat(2, minmax(0, 9rem)); gap: 8px; }
-.dictionary .flashcard-levels > button.flashcard-toggle { width: 100%; margin: 0; justify-content: center; }
 /* My flashcards: the shared review panel and screens. */
 .dictionary .kr-entry, .dictionary .kr-review-card { margin: 1rem 0; }
 .dictionary .kr-entry [hidden], .dictionary .kr-review-card [hidden], .dictionary .kr-actions [hidden] { display: none !important; }
@@ -82,3 +71,33 @@
 .dictionary .btn { justify-content: center; min-height: 48px; border: 1px solid #9aabbb; background: #fff; color: #203b5d; font-size: 1rem; }
 .dictionary .btn.primary { background: #203b5d; border-color: #203b5d; color: #fff; }
 .dictionary .btn.primary:hover { background: #162c47; color: #fff; }
+
+/* A picture under a definition. The definition is its caption, so only the credit is printed.
+   White panel in light and dark mode (docs/assessable-rules.md V8). The lesson pop-up has the same rules (assets/vocabulary-panel.css). */
+.keyword-picture {
+  margin: .35rem 0 .7rem;
+}
+.keyword-picture img {
+  display: block;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  inline-size: 24rem;
+  block-size: auto;
+  border: 1px solid var(--line, #a0a6ab);
+  border-radius: .5rem;
+  background: #fff;
+}
+/* Tall photographs stop short of filling the pop-up. Drawings keep their full width so the labels stay readable. */
+.keyword-picture.is-photo img {
+  inline-size: auto;
+  max-block-size: 17rem;
+}
+.keyword-picture figcaption {
+  margin-top: .3rem;
+  color: var(--muted, CanvasText);
+  font-size: .8rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.keyword-picture figcaption small { font-size: inherit; }
+.keyword-picture figcaption a { color: inherit; text-decoration: underline dotted; text-underline-offset: .15em; }
