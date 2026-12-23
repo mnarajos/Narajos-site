@@ -73,12 +73,16 @@ try{
  await page.getByRole('button',{name:'Step by step',exact:true}).click();
  assert.equal(await page.locator('#lesson').inputValue(),'fs-ions');assert(await page.locator('#quiz-settings').isHidden());
  assert.deepEqual(await page.evaluate(()=>[sugg.length,sugg.every((q,i)=>q.id==='fs-ions-step-'+i),sugg.every(q=>q.first&&q.w&&q.say&&q.again)]),[17,true,true]);
- assert.deepEqual(await page.locator('#lesson option').evaluateAll(o=>o.map(x=>x.value)),['fs-ions','fs-react','fs-acid','fs-elec','fs-calc','fs-units']);
- assert(await page.evaluate(()=>Object.keys(FQ_SEQUENCES).filter(k=>k.startsWith('fs-')).every(k=>FQ_SEQUENCES[k].length>=10&&FQ_SEQUENCES[k].every(q=>q.first&&q.w&&q.say&&q.again&&q.again[0]!==q.q&&q.first!==q.a))));
+ assert.deepEqual(await page.locator('#lesson option').evaluateAll(o=>o.map(x=>x.value)),['fs-ions','fs-bond','fs-react','fs-acid','fs-elec','fs-g1','fs-moles','fs-calc','fs-units','fs-osm','fs-plant','fs-photo','fs-mains','fs-half']);
+ assert(await page.evaluate(()=>Object.keys(FQ_SEQUENCES).filter(k=>k.startsWith('fs-')).every(k=>FQ_SEQUENCES[k].length>=10&&FQ_SEQUENCES[k].every(q=>q.first&&q.w&&q.say&&q.again&&q.again[0]!==q.q&&q.first!==q.a&&howFor(q)))));
  // An answer with several points goes up one point at a time as a numbered list, then pupils show a score.
  await page.selectOption('#lesson','fs-calc');
  await page.evaluate(()=>{sugg=sugg.filter(q=>q.step===6);render();});
- await page.click('#start');await page.keyboard.press('PageDown');
+ await page.click('#start');
+ // The board says how to give the answer, and an equation with a division is a stacked fraction.
+ assert.match(await page.locator('#sbody').innerText(),/WRITE THREE LINES\. KEEP IT HIDDEN\./i);
+ assert.deepEqual(await page.locator('#sbody .bigq .frac span').allInnerTexts(),['distance','time']);
+ await page.keyboard.press('PageDown');
  await page.getByRole('button',{name:'Reveal answer',exact:true}).click({timeout:8000});
  assert.equal(await page.locator('#sbody ol.parts li').count(),3);
  assert.equal(await page.locator('#sbody ol.parts li.wait').count(),2);
@@ -88,6 +92,15 @@ try{
  assert.equal(await page.locator('#sbody ol.parts li.wait').count(),0);
  assert.match(await page.locator('#sbody').innerText(),/SHOW HOW MANY YOU TICKED: OUT OF 3/i);
  assert(await page.getByRole('button',{name:'Secure'}).count());
+ await page.getByRole('button',{name:'Add what was missing',exact:true}).click();
+ assert.match(await page.locator('#sbody').innerText(),/ADD EACH POINT YOU MISSED/i);
+ await page.keyboard.press('Escape');
+ // "Any two" answers are a bulleted choice with no score out of the whole list.
+ await page.selectOption('#lesson','fs-g1');
+ await page.evaluate(()=>{sugg=sugg.filter(q=>q.step===6);render();});
+ await page.click('#start');await page.keyboard.press('PageDown');
+ await page.getByRole('button',{name:'Reveal answer',exact:true}).click({timeout:8000});
+ assert.equal(await page.locator('#sbody ul.parts li').count(),4);assert.match(await page.locator('#sbody .anyof').innerText(),/ANY TWO OF THESE/i);
  await page.keyboard.press('Escape');await page.selectOption('#lesson','fs-ions');
  await page.click('#start');await page.getByRole('button',{name:'First step',exact:true}).click();
  assert.equal(await page.locator('#sbody .firststep').textContent(),'Protons are positive. What about electrons?');assert.equal(await page.locator('#sbody .bigans').count(),0);
