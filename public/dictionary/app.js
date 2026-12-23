@@ -3,6 +3,7 @@
   const storage = await import('/assets/dictionary-storage.js');
   const $ = id => document.getElementById(id), content = $('content'), notice = $('notice'), course = $('course'), search = $('search');
   const key = 'narajos-dictionary-cards-v1';
+  let keywordPicture = null; // assets/keyword-pictures.js: the page works without it
   let entries = [], cards = [], view = 'browse', reviewing = false, loadFailed = false, unreadable = false, page = 0;
   const pageSize = 50, setSize = 12;
   const courseKey = 'narajos-dictionary-course-v1', activeKey = 'narajos-dictionary-review-active-v1';
@@ -24,23 +25,21 @@
       // Avoid moving focus or interrupting a review already in progress.
       if (view === 'browse') content.querySelectorAll('[data-card-id]').forEach(action => {
         const saved = Boolean(findCard(action.dataset.cardId, action.dataset.cardCourse));
-        const suffix = action.dataset.courseSuffix || '';
-        updateFlashcardButton(action, saved, suffix);
-        updateChooser(action.closest('details'));
+        updateFlashcardButton(action, saved);
       });
       else if (!reviewing && !content.contains(document.activeElement)) render();
     } catch (_) { unreadable = true; warning('Saved flashcards could not be read. Changes will remain in this session so the existing data is not overwritten.'); }
   });
   const node = (tag, text) => { const el = document.createElement(tag); if (text != null) el.textContent = text; return el; };
   function button(text, handler) { const el = node('button', text); el.type = 'button'; el.addEventListener('click', handler); return el; }
-  function updateFlashcardButton(action, saved, suffix) {
+  function updateFlashcardButton(action, saved) {
     const icon = node('span', saved ? '✓' : '+');
     icon.setAttribute('aria-hidden', 'true');
     icon.className = 'flashcard-icon';
-    action.replaceChildren(icon, node('span', suffix ? suffix.slice(3) : saved ? 'Saved' : 'Flashcard'));
+    action.replaceChildren(icon, node('span', saved ? 'Saved' : 'Flashcard'));
     action.className = 'flashcard-toggle';
     action.setAttribute('aria-pressed', String(saved));
-    const label = (saved ? 'Saved — remove flashcard' : 'Add flashcard') + suffix;
+    const label = saved ? 'Saved — remove flashcard' : 'Add flashcard';
     action.setAttribute('aria-label', label);
     action.title = label;
   }
@@ -71,24 +70,12 @@
     return [...new Set(terms)].filter(term => close(norm(term))).slice(0, 3);
   }
   function findCard(id, c) { return cards.find(x => x.id === id && x.course === c); }
-  function cardCourse(e) { return course.value !== 'all' ? course.value : e.courses.length === 1 ? e.courses[0] : ''; }
   async function toggle(e, c, shouldAdd) {
     if (!c) return;
     await change(latest => { const index = latest.findIndex(x => x.id === e.id && x.course === c); if (shouldAdd && index < 0) latest.push({id:e.id,course:c}); else if (!shouldAdd && index >= 0) latest.splice(index,1); else return false; });
     render();
     const action = [...content.querySelectorAll('[data-card-id]')].find(el => el.dataset.cardId === e.id && el.dataset.cardCourse === c);
-    const chooser = action?.closest('details');
-    if (chooser) chooser.open = true;
     action?.focus();
-  }
-  // A term used by several courses gets one "Flashcard" control that opens the course choices, so a card
-  // never shows a row of near-identical buttons.
-  function updateChooser(details) {
-    if (!details) return;
-    const saved = details.querySelectorAll('button[aria-pressed="true"]').length, summary = details.querySelector('summary');
-    const icon = node('span', saved ? '✓' : '+'); icon.setAttribute('aria-hidden', 'true'); icon.className = 'flashcard-icon';
-    summary.replaceChildren(icon, node('span', saved ? 'Saved' : 'Flashcard'));
-    summary.classList.toggle('is-saved', saved > 0);
   }
   const conceal = window.KeystoneFlashMatch.conceal;
   function entryCard(e) {
@@ -98,21 +85,14 @@
     if (meaning(e)) { const meta = node('p', meaning(e)); meta.className = 'meta'; a.append(meta); }
     a.append(node('p',e.definition));
     if (e.note) a.append(node('p',e.note));
-    (e.links || []).forEach(link => { if ((course.value === 'all' || !link.course || link.course === course.value) && typeof link.href === 'string' && link.href.startsWith('/') && !link.href.startsWith('//')) { const p = node('p'), l = node('a',link.label); l.href = link.href; p.append(l); a.append(p); } });
-    const choices = course.value === 'all' ? e.courses : [course.value];
-    const chooser = choices.length > 1 ? node('details') : null, holder = chooser ? node('div') : a;
-    // Equal-width level buttons, two to a row.
-    if (chooser) { chooser.className = 'flashcard-chooser'; holder.className = 'flashcard-levels'; chooser.append(node('summary'), holder); a.append(chooser); }
-    choices.forEach(c => {
-      const suffix = choices.length > 1 ? ` · ${level(c, choices)}` : '';
-      const action = button('', () => toggle(e, c, !findCard(e.id, c)));
-      action.dataset.cardId = e.id;
-      action.dataset.cardCourse = c;
-      action.dataset.courseSuffix = suffix;
-      updateFlashcardButton(action, Boolean(findCard(e.id, c)), suffix);
-      holder.append(action);
-    });
-    if (chooser) updateChooser(chooser);
+    const figure = keywordPicture && keywordPicture(e.id + '@' + course.value);
+    if (figure) a.append(figure);
+    (e.links || []).forEach(link => { if ((!link.course || link.course === course.value) && typeof link.href === 'string' && link.href.startsWith('/') && !link.href.startsWith('//')) { const p = node('p'), l = node('a',link.label); l.href = link.href; p.append(l); a.append(p); } });
+    const action = button('', () => toggle(e, course.value, !findCard(e.id, course.value)));
+    action.dataset.cardId = e.id;
+    action.dataset.cardCourse = course.value;
+    updateFlashcardButton(action, Boolean(findCard(e.id, course.value)));
+    a.append(action);
     return a;
   }
   function render() {
@@ -121,12 +101,15 @@
     $('collection').setAttribute('aria-pressed', String(view === 'collection'));
     if (loadFailed) { notice.textContent = 'The dictionary could not be loaded. Please try again later.'; return; }
     if (!entries.length) { notice.textContent = 'Dictionary entries are awaiting departmental review and are not yet available.'; return; }
-    if (!course.value) { notice.textContent = 'Choose a course to see relevant terms, or select All sciences.'; return; }
+    if (!course.value) { notice.textContent = 'Choose your course to see its words.'; return; }
     document.querySelector('.controls').hidden = false;
-    search.hidden = view !== 'browse'; if (search.labels[0]) search.labels[0].hidden = view !== 'browse';
+    // One word can have a different meaning or picture in each course, so words are looked up one course at a time.
+    // "All sciences" is for My flashcards, where it shows every saved card together.
+    const lookup = view === 'browse' && course.value !== 'all';
+    search.hidden = !lookup; if (search.labels[0]) search.labels[0].hidden = !lookup;
     if (view === 'browse') {
       const query = norm(search.value);
-      if (course.value === 'all' && !query) { notice.textContent = 'Search for a science term, or choose a course to browse.'; return; }
+      if (!lookup) { notice.textContent = 'Choose your course to look up a word. “All sciences” is for My flashcards.'; return; }
       const found = entries.filter(matches);
       if (query) found.sort((x, y) => Number(norm(y.term) === query) - Number(norm(x.term) === query));
       const pages = Math.ceil(found.length / pageSize);
@@ -361,6 +344,7 @@
   const options = [...course.options].map(o => o.value), requested = new URLSearchParams(location.search).get('course');
   let remembered = ''; try { remembered = localStorage.getItem(courseKey) || ''; } catch (_) {}
   if (options.includes(requested)) course.value = requested; else if (remembered && options.includes(remembered)) course.value = remembered;
-  fetch('/dictionary/data.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.version!==1 || !Array.isArray(data.entries))throw Error();entries=data.entries;return carryOver();}).then(()=>{route(true);}).catch(()=>{loadFailed=true;render();});
+  const pictures = import('/assets/keyword-pictures.js').then(module => { keywordPicture = module.keywordPicture; }).catch(() => {});
+  fetch('/dictionary/data.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>pictures.then(()=>data)).then(data=>{if(data.version!==1 || !Array.isArray(data.entries))throw Error();entries=data.entries;return carryOver();}).then(()=>{route(true);}).catch(()=>{loadFailed=true;render();});
 })();
 

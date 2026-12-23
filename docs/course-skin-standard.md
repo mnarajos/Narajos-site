@@ -38,7 +38,7 @@ Skin values live in `public/assets/course-skins.css`, keyed by the course class 
 - Correct is green `#17672f` on `#e4f3e8`. Wrong is red `#a3221a` on `#fbe9e7`. These are the same in every course and are used for nothing else. A wrong answer is never animated or celebrated.
 - "Question n of N" appears only inside a frame that steps through several questions one at a time. It does not appear on questions spread down a page.
 - A plain panel means read. A tinted or bordered question panel means answer.
-- Key-term pop-up, in this order: the term, **Close**, the definition, an optional small diagram on a white panel (only when scientifically accurate for the term), **Add to flashcards**, **Dictionary**. It does not repeat the sentence the student tapped. It takes the course skin.
+- Key-term pop-up, in this order: the term, **Close**, the definition, an optional picture on a white panel with its credit ([rules](keyword-pictures.md)), **Add to flashcards**, **Dictionary**. It does not repeat the sentence the student tapped. It takes the course skin.
 - A celebration appears at the end of a Revise lesson: "Lesson complete", one line naming what was finished, and "Next lesson". It plays once, does not block the page, is a coded animation (not a GIF) and is off under reduced motion.
 - Topic lists have no Challenge button until every lesson in the topic has Challenge content.
 - Every diagram sits on a white panel with dark labels, in light and dark mode.

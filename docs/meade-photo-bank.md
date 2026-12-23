@@ -68,7 +68,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-047.webp` | 750 x 1000 | gas syringe on a stand, stop-clock beside it |
 | `meade-b1-048.webp` | 750 x 1000 | black solid filtered through a funnel into a blue filtrate |
 | `meade-b1-049.webp` | 1000 x 572 | balance, weighing boat, mortar and boxes of tablets |
-| `meade-b1-050.webp` | 750 x 1000 | three tubes labelled pH 2, 7 and 10 with indicator colours and a pH colour chart |
+| `meade-b1-050.webp` | 750 x 1000 | three tubes labelled pH 2, 7 and 10 with indicator colours and a pH colour chart PLACED: keyword picture, 23 December 2026, colour chart cropped as `universal-indicator-colour-chart.webp` (pH, indicator). |
 | `meade-b1-051.webp` | 946 x 388 | person crouching by a quadrat frame, tape measure on grass (head cropped) |
 | `meade-b1-052.webp` | 1000 x 751 | four panels: bottle, measuring cylinder, tubes in a rack, white powder |
 | `meade-b1-053.webp` | 913 x 661 | four panels: balance, flask, dropper bottle, white powder in a flask |
@@ -146,7 +146,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-125.webp` | 750 x 1000 | water bath with a tube rack, stop-clock beside |
 | `meade-b1-126.webp` | 750 x 1000 | thermometer through the lid of an insulated cup |
 | `meade-b1-127.webp` | 863 x 514 | person holding a quadrat frame, orange strip on grass (head cropped) |
-| `meade-b1-128.webp` | 750 x 1000 | evaporating basin with blue crystals forming |
+| `meade-b1-128.webp` | 750 x 1000 | evaporating basin with blue crystals forming PLACED: keyword picture, 23 December 2026, `blue-crystals-forming-in-dish.webp` (crystallisation). |
 | `meade-b2-001.webp` | 750 x 1000 | dropper over a metal block in an insulating wrap, red power supply |
 | `meade-b2-002.webp` | 1000 x 750 | black plastic ray box on a blue sheet |
 | `meade-b2-003.webp` | 1000 x 722 | spring with masses beside a rule, two panels |
@@ -176,7 +176,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b2-027.webp` | 1000 x 688 | spring with masses beside a rule, two panels |
 | `meade-b2-028.webp` | 1000 x 750 | prism on a lab jack with a string above |
 | `meade-b2-029.webp` | 1000 x 750 | circuit: power supply, multimeter, rheostat and component on a blue sheet |
-| `meade-b2-030.webp` | 1000 x 750 | ammeter and voltmeter with readings, bulb holder |
+| `meade-b2-030.webp` | 1000 x 750 | ammeter and voltmeter with readings, bulb holder PLACED: keyword picture, 23 December 2026, cropped as `ammeter-with-leads.webp` and `voltmeter-with-leads.webp`. |
 | `meade-b2-031.webp` | 750 x 1000 | translucent screen with stripes of light |
 | `meade-b2-032.webp` | 1000 x 750 | vibration generator on foam connected to a signal source |
 | `meade-b2-033.webp` | 1000 x 688 | spring with masses beside a rule, two panels |
@@ -347,7 +347,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b3-128.webp` | 599 x 838 | two panels: tube in a water bath; stop-clock beside a tube |
 | `meade-b3-129.webp` | 750 x 1000 | heart interior with valve cords on a blue tray |
 | `meade-b3-130.webp` | 1000 x 750 | bottles, syringes and a tube with dark liquid |
-| `meade-b3-131.webp` | 750 x 1000 | compound microscope on a blue sheet |
+| `meade-b3-131.webp` | 750 x 1000 | compound microscope on a blue sheet PLACED: keyword picture, 23 December 2026, `light-microscope-on-bench.webp` (light microscope). |
 | `meade-b3-132.webp` | 1000 x 760 | three panels: tubes and small bottles |
 | `meade-b3-133.webp` | 750 x 1000 | water bath at 90 C with a tube rack and stop-clock |
 

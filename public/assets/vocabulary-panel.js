@@ -216,6 +216,16 @@
       detail.replaceChildren(element("p", "vocabulary-meaning", entry.meaning));
       if (entry.here) detail.append(element("p", "vocabulary-context", entry.here));
       if (entry.example) detail.append(element("p", "vocabulary-example", entry.example));
+      if (entry.picture) {
+        // The picture list loads the first time a definition opens. A word without a picture shows nothing.
+        const place = element("span", "vocabulary-picture-place");
+        detail.append(place);
+        import("/assets/keyword-pictures.js").then(({ keywordPicture }) => {
+          const figure = keywordPicture(entry.id);
+          if (figure) place.replaceWith(figure);
+          else place.remove();
+        }).catch(() => place.remove());
+      }
       if (entry.dictionaryCard) {
         const [id, course] = entry.dictionaryCard;
         const action = button("vocabulary-control vocabulary-flashcard", "Add to flashcards");
