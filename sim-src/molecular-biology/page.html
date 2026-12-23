@@ -97,6 +97,18 @@ button.mu-b:focus-visible{outline:3px solid #fff;outline-offset:1px}
 .mu-result{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:9px 0;font-size:1rem;line-height:1.55;max-width:70ch}
 .mu-result p{margin:.2rem 0}
 .mu-count{font-weight:700}
+.mu-pp{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 12px 12px;margin:14px 0 0}
+.mu-pp .mu-cap{margin:0 0 .5rem}
+.mu-pp-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 10px;align-items:center}
+.mu-pp-grid>b{font-size:12px;font-weight:700;color:var(--txt)}
+.mu-pp-row{display:flex;gap:2px;align-items:center;min-width:0}
+.mu-pb{flex:1 1 0;min-width:0;max-width:14px;height:14px;border-radius:50%;background:var(--dim)}
+.mu-pb.chg{background:var(--accent);border-radius:3px;box-shadow:0 0 0 2px #fff inset}
+.mu-pb.none{background:transparent;border:1px dashed var(--dim)}
+.mu-pb.gap{background:transparent}
+.mu-pp-key{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:12.5px;color:var(--dim);margin:.7rem 0 0;line-height:1.5}
+.mu-pp-key .mu-pb{display:inline-block;flex:none;width:12px;height:12px;vertical-align:-1px;margin-right:.35rem}
+@media(max-width:430px){.mu-pp-grid{grid-template-columns:minmax(0,1fr);gap:3px}.mu-pp-grid>b:not(:first-child){margin-top:6px}.mu-pb{height:11px}}
 .mu-task{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-top:.8rem;max-width:70ch}
 .mu-task h3.stepnum{margin:0 0 .35rem}
 .mu-task p,.mu-task li{font-size:1rem;line-height:1.55}
@@ -216,6 +228,7 @@ ul.facts li{margin-bottom:5px}
       <p class="mu-cap" id="mu-after-h">After the mutation</p>
       <div class="mu-line" id="mu-after" role="group" aria-labelledby="mu-after-h"></div>
     </div>
+    <div class="mu-pp" id="mu-pp"></div>
     <div class="mu-result" id="mu-result" role="status" aria-live="polite"></div>
     <div class="mu-row"><button type="button" class="act" id="mu-reset">↺ Start again with the original gene</button></div>
     <details id="mu-allwrap"><summary>Show the whole gene (24 triplets)</summary>
@@ -2208,6 +2221,28 @@ const MU=(function(){
     return h;
   }
   const rows=(T,kind,A,rest)=>{ let h=""; for(let i=0;i<T.length||(!i&&rest&&rest.length);i+=M.per){ const last=i+M.per>=T.length; h+=`<div class="mu-line">${lineHTML(T.slice(i,i+M.per),kind,A,last?rest:null)}</div>`; } return h; };
+  /* The polypeptide as two rows of beads, one above the other, one bead for each amino acid and no bases.
+     Columns pair each amino acid after the mutation with the one it replaces. An untouched triplet keeps its own column,
+     so one missing or extra amino acid leaves a gap and does not make everything after it look changed. */
+  function ppColumns(A){
+    const cols=[], No=O.T.length; let o=0, pend=[];
+    const flush=upto=>{ for(const t of pend){ cols.push([o<upto?o++:-1,t]); } pend=[]; while(o<upto) cols.push([o++,null]); };
+    for(const t of A.R.T){ if(t.intact){ flush(t.from); cols.push([o++,t]); } else pend.push(t); }
+    flush(No);
+    return cols;
+  }
+  function ppHTML(A){
+    const bead=c=>`<span class="mu-pb${c?" "+c:""}"></span>`;
+    const cols=A?ppColumns(A):O.T.map((t,i)=>[i,null]);
+    const top=cols.map(([o])=>bead(o<0?"gap":"")).join("");
+    let made=0, diff=0;
+    const bot=!A?"":cols.map(([o,t])=>{ if(!t) return bead("none"); if(t.untr||t.aa==="stop") return bead("none"); made++; const same=o>=0&&O.T[o].aa===t.aa; if(!same) diff++; return bead(same?"":"chg"); }).join("");
+    return '<p class="mu-cap" id="mu-pp-h">The polypeptide: one bead for each amino acid</p>'
+      +`<div class="mu-pp-grid" role="img" aria-label="${A?`Original polypeptide: ${O.T.length} amino acids. After the mutation: ${made} amino acids, ${diff} of them different from the original.`:`Original polypeptide: ${O.T.length} amino acids. No mutation yet.`}">`
+      +`<b>Original</b><span class="mu-pp-row" id="mu-pp-orig">${top}</span>`
+      +(A?`<b>After the mutation</b><span class="mu-pp-row" id="mu-pp-after" data-made="${made}" data-diff="${diff}">${bot}</span>`:"")+"</div>"
+      +(A?`<p class="mu-pp-key" aria-hidden="true"><span>${bead("")}same amino acid</span><span>${bead("chg")}different amino acid</span><span>${bead("none")}not made</span></p>`:"");
+  }
   function drawView(A){
     M.win=Math.max(0,Math.min(M.win,O.T.length-M.per));
     $("mu-orig").innerHTML=lineHTML(O.T.slice(M.win,M.win+M.per),"pick",A);
@@ -2228,6 +2263,7 @@ const MU=(function(){
     // show as many triplets as fit on one line (3 to 6): enough to see the change and what follows it, and no more
     M.per=6; drawView(A); const line=$("mu-orig");
     while(M.per>3&&line.scrollWidth>line.clientWidth){ M.per--; drawView(A); }
+    $("mu-pp").innerHTML=ppHTML(A);
     $("mu-all-orig").innerHTML=rows(O.T,"orig",A); $("mu-all-after").innerHTML=A?rows(A.R.T,"after",A,A.R.rest):'<p class="mu-note">No mutation yet.</p>';
     $("mu-result").innerHTML='<p class="stepnum">Result</p>'+(!A?"<p>Choose a type of mutation, then choose a base.</p>":M.mystery?`<p><span class="mu-count">${ORIG.length} bases before, ${A.len} bases after.</span> Compare the two genes to work out which mutation happened.</p>`:sentences(M.mut,A).map(x=>"<p>"+x+"</p>").join(""));
   }

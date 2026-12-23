@@ -59,7 +59,8 @@ try {
   assert.equal(await page.locator('#mu-back').isDisabled(), true);
   assert.match(await result(page), /Choose a type of mutation/);
   // wide screens keep the tasks beside the model; a scrollable task column must be reachable by keyboard only through its controls
-  assert.equal(await page.evaluate(() => { const m = document.getElementById('mu-model').getBoundingClientRect(), s = document.getElementById('mu-side').getBoundingClientRect(); return s.left >= m.right && Math.abs(s.top - m.top) < 40; }), true, 'tasks sit beside the model at 1280 px');
+  // (measured at the top of the page: further down, the task column stays in view while the model scrolls)
+  assert.equal(await page.evaluate(() => { window.scrollTo(0, 0); const m = document.getElementById('mu-model').getBoundingClientRect(), s = document.getElementById('mu-side').getBoundingClientRect(); return s.left >= m.right && Math.abs(s.top - m.top) < 40; }), true, 'tasks sit beside the model at 1280 px');
 
   // 2. Substitutions: same amino acid, one amino acid changed, stop codon
   await type(page, 'Substitution'); await base(page, 'A'); await tap(page, 3, 3);
@@ -209,18 +210,55 @@ try {
   await page.close();
 
   // 9. Phone width: no sideways scrolling, targets large enough
+  // Polypeptide bar: two rows of beads, one above the other, one bead for each amino acid
+  page = await open();
+  const pp = async () => page.evaluate(() => { const row = id => { const r = document.getElementById(id); return r ? [...r.children].map(b => ({ c: b.className.replace('mu-pb', '').trim() || 'same', x: Math.round(b.getBoundingClientRect().left), y: Math.round(b.getBoundingClientRect().top) })) : null; };
+    const a = document.getElementById('mu-pp-after'); return { orig: row('mu-pp-orig'), after: row('mu-pp-after'), made: a && +a.dataset.made, diff: a && +a.dataset.diff, label: document.querySelector('.mu-pp-grid').getAttribute('aria-label') }; });
+  const kinds = (r, k) => r.filter(b => b.c === k).length;
+  const setType = async (k, n) => { await page.locator('#mu-reset').click(); await page.locator(`#mu-types [data-type="${k}"]`).click(); if (n) await page.locator('#mu-n').selectOption(String(n)); };
+  let bar = await pp();
+  assert.equal(bar.orig.length, 24); assert.equal(bar.after, null, 'only the original polypeptide before a mutation');
+  assert.match(bar.label, /Original polypeptide: 24 amino acids\. No mutation yet\./);
+  // sickle cell substitution: one different amino acid, in the same column as the one it replaces
+  await setType('sub'); await base(page, 'A'); await tap(page, 7, 2);
+  bar = await pp();
+  assert.deepEqual([bar.made, bar.diff, bar.after.length], [24, 1, 24]);
+  assert.equal(bar.after.findIndex(b => b.c === 'chg'), 6, 'amino acid 7 is marked');
+  assert.ok(bar.after.every((b, i) => b.x === bar.orig[i].x && b.y > bar.orig[i].y), 'each bead is directly under the amino acid it replaces');
+  assert.match(bar.label, /After the mutation: 24 amino acids, 1 of them different/);
+  assert.match(await page.locator('.mu-pp-key').textContent(), /same amino acid.*different amino acid.*not made/);
+  // a substitution that changes no amino acid
+  await setType('sub'); await base(page, 'A'); await tap(page, 3, 3);
+  bar = await pp(); assert.deepEqual([bar.made, bar.diff], [24, 0]);
+  // a stop codon at triplet 16: fifteen amino acids, the rest not made
+  await setType('sub'); await base(page, 'T'); await tap(page, 16, 2);
+  bar = await pp(); assert.deepEqual([bar.made, bar.diff, kinds(bar.after, 'none')], [15, 0, 9]);
+  // one base deleted: frame shift, every amino acid after it different until the new stop codon at triplet 19
+  await setType('del', 1); await tap(page, 7, 2);
+  bar = await pp(); assert.equal(bar.made, 18);
+  assert.ok(bar.after.slice(0, 6).every(b => b.c === 'same') && bar.diff >= 10 && kinds(bar.after, 'none') >= 6, 'unchanged before the deletion, different after it, then not made');
+  // three bases deleted in step with the triplets: one amino acid not made, and nothing after it marked
+  await setType('del', 3); await tap(page, 7, 1);
+  bar = await pp(); assert.deepEqual([bar.made, bar.diff, kinds(bar.after, 'none'), bar.after.findIndex(b => b.c === 'none'), kinds(bar.orig, 'gap'), bar.after.length], [23, 0, 1, 6, 0, 24]);
+  // three bases repeated: one extra amino acid, with a gap above it in the original
+  await page.locator('#mu-y13').click(); await setType('dup', 3); await tap(page, 7, 1);
+  bar = await pp(); assert.deepEqual([bar.made, bar.diff, kinds(bar.orig, 'gap'), bar.after.length], [25, 1, 1, 25]);
+  await page.close();
+
   page = await open('', { width: 320, height: 700 });
   await type(page, 'Deletion'); await tap(page, 7, 2);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'no sideways scrolling at 320 px');
   assert.match(await page.locator('#mu-now').innerText(), /^Task: Triplet 3 codes for His/, 'the current task is repeated above the model on a phone');
   assert.equal(await page.locator('#mu-orig .mu-t').count(), 3, 'three triplets fit on a 320 px screen');
+  assert.equal(await page.locator('#mu-pp').evaluate(e => e.scrollWidth > e.clientWidth), false, 'the polypeptide bar fits at 320 px');
+  assert.equal(await page.locator('#mu-pp-orig .mu-pb').count(), 24);
   assert.equal(await page.locator('#mu-orig').evaluate(e => e.scrollWidth > e.clientWidth), false, 'the line is not cut off');
   const small = await page.locator('#mut button.act').evaluateAll(bs => bs.filter(b => b.getBoundingClientRect().height < 44).map(b => b.textContent));
   assert.deepEqual(small, [], 'buttons are at least 44 px tall');
   await page.close();
 
   assert.deepEqual(errors, [], 'no console errors');
-  console.log('Gene mutations: model results for seven recorded mutations and three modelled ones, Year 12 and 13 settings, keyboard, 17 tasks, links and 320 px passed.');
+  console.log('Gene mutations: model results for seven recorded mutations and three modelled ones, Year 12 and 13 settings, keyboard, 17 tasks, the polypeptide bar, links and 320 px passed.');
 } finally {
   await browser.close();
   site.server.close();
