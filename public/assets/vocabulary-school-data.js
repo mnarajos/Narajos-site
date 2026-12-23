@@ -2096,7 +2096,7 @@ window.SiteVocabularyData.push({
   }
 
   group(["f170","f171","f172","f173","f174","f175","f176","f177"], [
-    {id:"aaq-cell", term:"Cell", variants:["cells"], meaning:"The smallest unit of a living organism.", here:"Specialised human cells have structures suited to their roles."},
+    {id:"aaq-cell", term:"Cell", variants:["cells"], meaning:"The smallest structural and functional unit of a living organism.", here:"Specialised human cells have structures suited to their roles."},
     {id:"aaq-tissue", term:"Tissue", variants:["tissues"], meaning:"A group of similar cells working together to perform a function."},
     {id:"aaq-physiology", term:"Physiology", support:"selective",
       meaning:"The study of how living organisms and their parts function.", example:"Heart physiology includes how the heart pumps blood."},
@@ -2149,7 +2149,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-antigen", term:"Antigen", variants:["antigens"], support:"selective",
       meaning:"A molecule recognised by the immune system that can trigger a specific immune response."},
     {id:"aaq-antibody", term:"Antibody", variants:["antibodies"],
-      meaning:"A protein made by B cells that binds a particular antigen."},
+      meaning:"A protein produced by B cells that binds specifically to an antigen."},
     {id:"aaq-pathogen", term:"Pathogen", variants:["pathogens"],
       meaning:"A microorganism or other infectious agent that can cause disease."},
     {id:"aaq-immunosuppression", term:"Immunosuppression", variants:["immunosuppressed"], support:"selective",
@@ -2162,9 +2162,9 @@ window.SiteVocabularyData.push({
     {id:"aaq-screening", term:"Screening", match:{cue:"test|disease|condition|diagnos|health|result|positive|negative|patient"},
       meaning:"Testing people, often without symptoms, to identify those who may need further assessment."},
     {id:"aaq-false-positive", term:"False positive", variants:["false positives"], support:"selective",
-      meaning:"A positive test result in a person who does not have the condition being tested for."},
+      meaning:"A positive test result when the condition being tested for is not present."},
     {id:"aaq-false-negative", term:"False negative", variants:["false negatives"], support:"selective",
-      meaning:"A negative test result in a person who has the condition being tested for."},
+      meaning:"A negative test result when the condition being tested for is present."},
     {id:"aaq-spirometry", term:"Spirometry", support:"selective",
       meaning:"A lung function test that measures volumes and rates of air breathed in or out."}
   ]);
@@ -2213,11 +2213,11 @@ window.SiteVocabularyData.push({
     {id:"aaq-catabolism", term:"Catabolism", support:"selective",
       meaning:"Reactions that break larger molecules into smaller ones."},
     {id:"aaq-anabolism", term:"Anabolism", support:"selective",
-      meaning:"Reactions that build larger molecules from smaller ones."},
+      meaning:"Metabolic reactions that build larger molecules from smaller ones, requiring energy."},
     {id:"aaq-macronutrient", term:"Macronutrient", variants:["macronutrients"], support:"selective",
       meaning:"A nutrient needed in relatively large amounts.", example:"Carbohydrate, fat and protein are macronutrients."},
     {id:"aaq-basal-metabolic-rate", term:"Basal metabolic rate", support:"selective",
-      meaning:"The rate of energy expenditure needed to maintain vital functions under standard resting conditions."}
+      meaning:"The rate at which a resting body uses energy to maintain essential functions under standard conditions."}
   ]);
 
   group(["f175"], [
@@ -2237,7 +2237,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-ovulation", term:"Ovulation", support:"selective",
       meaning:"Release of an egg cell from an ovary."},
     {id:"aaq-follicle", term:"Ovarian follicle", variants:["follicle","follicles"], match:{cue:"ovar|egg|oocyte|FSH|ovulat"},
-      meaning:"A structure in an ovary containing a developing egg cell."},
+      meaning:"A structure in the ovary containing a developing egg cell and surrounding support cells."},
     {id:"aaq-placenta", term:"Placenta",
       meaning:"An organ that enables exchange between maternal and foetal blood supplies during pregnancy."}
   ]);
@@ -2276,7 +2276,7 @@ window.SiteVocabularyData.push({
       meaning:"How the size of an effect changes as the dose changes."},
     {id:"aaq-randomised", term:"Random allocation", variants:["randomised","randomized"],
       match:{cue:"trial|group|treatment|allocation|participants|study"},
-      meaning:"Assigning participants to groups by chance.", here:"This helps make groups comparable, although chance differences can still occur."}
+      meaning:"Assigning participants to study groups by chance to reduce selection bias.", here:"This helps make groups comparable, although chance differences can still occur."}
   ]);
 
   // Additional units where the same sense occurs in current teaching.
