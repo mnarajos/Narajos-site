@@ -41,16 +41,16 @@
 
   group(1, "monopoly", [], [biology + "3-1-synthesis-of-biological-macromolecules"], [
     word("monomer", "Monomer", "A small unit that can join to other units to form a larger molecule.", { variants: ["monomers"], topics: [1, 4] }),
-    word("polymer", "Polymer", "A large molecule made by joining many smaller repeating units.", { variants: ["polymers"], example: "Starch is a polymer of glucose.", topics: [1, 2] }),
+    word("polymer", "Polymer", "A large molecule made from many smaller units joined together.", { variants: ["polymers"], example: "Starch is a polymer of glucose.", topics: [1, 2] }),
     word("condensation-reaction", "Condensation reaction", "A reaction that joins molecules by forming a bond and releases a small molecule. In this course that small molecule is water.", { variants: ["condensation", "condensation reactions"], match: { cue: "reaction|join|bond|molecule|nucleotide|glycerol|glucose|peptide|synthesis|water" } }),
     word("hydrolysis", "Hydrolysis", "A reaction in which a molecule of water is used to break a chemical bond.", { support: "selective", variants: ["hydrolyse", "hydrolyses", "hydrolysed", "hydrolysing", "hydrolytic"], topics: [1, 3, 5, 6], example: "Splitting maltose into two glucose molecules uses one water molecule." }),
     word("covalent-bond", "Covalent bond", "A bond formed when atoms share a pair of electrons.", { status: "prerequisite", variants: ["covalent bonds"], sources: [biology + "2-1-atoms-isotopes-ions-and-molecules-the-building-blocks"] }),
   ]);
 
   group(1, "sugars", ["monopoly"], [biology + "3-2-carbohydrates"], [
-    word("monosaccharide", "Monosaccharide", "A single sugar unit, such as glucose.", { variants: ["monosaccharides"], example: "Glucose and fructose are examples." }),
-    word("disaccharide", "Disaccharide", "A carbohydrate formed when two monosaccharides join.", { variants: ["disaccharides"], example: "Di- means two. Maltose contains two glucose units." }),
-    word("glycosidic-bond", "Glycosidic bond", "A covalent link between sugar units in a carbohydrate.", { variants: ["glycosidic bonds", "glycosidic link", "glycosidic links"] }),
+    word("monosaccharide", "Monosaccharide", "A single sugar unit, such as glucose.", { variants: ["monosaccharides"] }),
+    word("disaccharide", "Disaccharide", "A sugar made from two single sugar units joined together.", { variants: ["disaccharides"], example: "Di- means two. Maltose contains two glucose units." }),
+    word("glycosidic-bond", "Glycosidic bond", "The chemical bond that joins sugar units in a carbohydrate.", { variants: ["glycosidic bonds", "glycosidic link", "glycosidic links"] }),
     word("isomer", "Isomer", "One of two or more compounds with the same molecular formula and different arrangements of atoms.", { status: "additional", support: "selective", variants: ["isomers"], sources: ["https://goldbook.iupac.org/terms/view/I03289"] }),
     word("pentose", "Pentose", "A sugar with five carbon atoms.", { variants: ["pentoses", "pentose sugar", "pentose sugars"], example: "Ribose is a pentose." }),
     word("hexose", "Hexose", "A sugar with six carbon atoms.", { status: "additional", variants: ["hexoses"], example: "Glucose is a hexose." }),
@@ -80,7 +80,7 @@
 
   group(1, "lipids", ["monopoly"], [biology + "3-3-lipids", biology + "5-1-components-and-structure"], [
     word("lipid", "Lipid", "A member of a group of molecules, including fats and phospholipids, which have parts that mix poorly with water.", { variants: ["lipids"], topics: [1, 2, 3] }),
-    word("triglyceride", "Triglyceride", "A lipid made from glycerol joined to three fatty acids.", { variants: ["triglycerides"], topics: [1, 3, 5] }),
+    word("triglyceride", "Triglyceride", "A lipid with three fatty acids attached to one glycerol molecule.", { variants: ["triglycerides"], topics: [1, 3, 5] }),
     word("fatty-acid", "Fatty acid", "A molecule with a chain of carbon atoms and an acidic group at one end. It can form part of a fat or phospholipid.", { variants: ["fatty acids"], topics: [1, 3, 5] }),
     word("ester-bond", "Ester bond", "A bond formed between an acid group and an alcohol group, releasing water.", { variants: ["ester bonds", "ester linkage", "ester linkages"], here: "An ester bond joins each of the three fatty acids to glycerol in a triglyceride." }),
     word("saturated-fatty-acid", "Saturated fatty acid", "A fatty acid with no carbon–carbon double bonds in its chain.", { variants: ["saturated fatty acids", "saturated"], match: { cue: "fatty acid|glycerol|lipid|triglyceride|carbon[–-]carbon|double bond|C=C" } }),
@@ -93,7 +93,7 @@
   group(1, "proteins", ["monopoly"], [biology + "3-4-proteins"], [
     word("amino-acid", "Amino acid", "A small molecule with an amino group and carboxyl group; amino acids build proteins.", { variants: ["amino acids"], topics: [1, 3, 4, 8] }),
     word("peptide-bond", "Peptide bond", "A bond that forms between two amino acids in a condensation reaction.", { here: "Peptide bonds are covalent.", variants: ["peptide bonds", "peptide link", "peptide links"], topics: [1, 3, 4] }),
-    word("dipeptide", "Dipeptide", "A molecule made of two amino acids joined by a peptide bond.", { variants: ["dipeptides"], topics: [1, 3] }),
+    word("dipeptide", "Dipeptide", "Two amino acids linked by one peptide bond.", { variants: ["dipeptides"], topics: [1, 3] }),
     word("polypeptide", "Polypeptide", "A chain of many amino acids joined by peptide bonds. One or more of these chains make up a protein.", { support: "selective", variants: ["polypeptides", "polypeptide chain", "polypeptide chains"], topics: [1, 3, 4, 8] }),
     word("r-group", "R group (amino acid)", "The part of an amino acid that varies between different amino acids.", { variants: ["R group", "R groups", "R-group", "R-groups"], match: { cue: "amino acid|protein|peptide|fold" }, synonyms: ["side chain"] }),
     word("primary-structure", "Primary structure", "The sequence of amino acids in a polypeptide joined together by peptide bonds.", { variants: ["primary protein structure"] }),
@@ -236,7 +236,7 @@
   ]);
 
   group(2, "diffusion", ["membrane"], [biology + "5-2-passive-transport"], [
-    word("concentration-gradient", "Concentration gradient", "A change in the concentration of a substance over distance, giving different concentrations in different regions.", { variants: ["concentration gradients"], topics: [2, 3, 5, 6], here: "Down the gradient means from the higher concentration towards the lower one." }),
+    word("concentration-gradient", "Concentration gradient", "A difference in concentration between two places.", { variants: ["concentration gradients"], topics: [2, 3, 5, 6], here: "Down the gradient means from the higher concentration towards the lower one." }),
     word("diffusion", "Diffusion", "The net movement of particles from a region of higher concentration to one of lower concentration as a result of their random motion.", { variants: ["simple diffusion", "diffuse", "diffuses", "diffused", "diffusing"], topics: [2, 3, 5, 6] }),
     word("facilitated-diffusion", "Facilitated diffusion", "Net movement of a substance down its concentration gradient through a membrane protein.", { here: "Ions can pass through channel proteins this way, without ATP being used for the movement.", topics: [2, 3, 6] }),
     word("carrier-protein", "Carrier protein", "A membrane protein that changes shape to move particular substances across a membrane.", { here: "It binds the substance it transports.", variants: ["carrier proteins"], topics: [2, 3, 6] }),
@@ -416,7 +416,7 @@
   group(4, "transcription", ["rnas", "replication"], [biology + "15-3-eukaryotic-transcription", biology + "15-4-rna-processing-in-eukaryotes"], [
     word("transcription", "Transcription", "Making an RNA copy from the base sequence of a DNA strand.", { variants: ["transcribe", "transcribed", "transcribing"], topics: [4, 8], here: "In eukaryotes the first RNA copy of a protein-coding gene is usually edited before it is translated." }),
     word("rna-polymerase", "RNA polymerase", "An enzyme that joins RNA nucleotides using a DNA strand as the template.", { topics: [4, 8] }),
-    word("intron", "Intron", "A section of a eukaryotic gene's primary transcript removed during RNA splicing.", { variants: ["introns"], support: "selective", topics: [4, 8] }),
+    word("intron", "Intron", "A section copied from DNA into the first RNA transcript but removed when that RNA is spliced.", { variants: ["introns"], support: "selective", topics: [4, 8] }),
     word("exon", "Exon", "A section of the first RNA transcript that stays in the mature RNA after splicing.", { variants: ["exons"], support: "selective", topics: [4, 8], here: "Exons can include parts that do not specify amino acids." }),
     word("rna-splicing", "RNA splicing", "Removing introns from an RNA copy and joining the remaining sections together.", { variants: ["splicing", "spliced"], match: { cue: "RNA|intron|exon|transcript" }, support: "selective", topics: [4, 8] }),
   ]);
@@ -486,8 +486,8 @@
 
   group(4, "biodiv", ["species"], [biology + "47-1-the-biodiversity-crisis"], [
     word("biodiversity", "Biodiversity", "The variety of life in an area. It can include variety within species, between species and between habitats.", { topics: [4, 7] }),
-    word("species-richness", "Species richness", "The number of different species in an area.", { topics: [4, 7], here: "Richness does not depend on how many individuals of each species are present." }),
+    word("species-richness", "Species richness", "The number of different species in a place.", { topics: [4, 7], here: "Richness does not depend on how many individuals of each species are present." }),
     word("species-diversity", "Species diversity", "The variety of species in a community, taking into account both the number of species and how many individuals of each are present.", { topics: [4, 7] }),
-    word("index-of-diversity", "Index of diversity", "A numerical measure combining the number of species and their relative abundances.", { variants: ["diversity index"], support: "selective" }),
+    word("index-of-diversity", "Index of diversity", "A value that combines how many species are present and how evenly individuals are spread among them.", { variants: ["diversity index"], support: "selective" }),
   ]);
 }());

@@ -7,20 +7,8 @@ for (const path of ['public/alevel/vocabulary-topics-1-4.js','public/alevel/voca
 const entries = JSON.parse(read('public/dictionary/data.json')).entries;
 const pairs = [
   [
-    "polymer",
-    "SCI-0686"
-  ],
-  [
     "monosaccharide",
     "SCI-1003"
-  ],
-  [
-    "disaccharide",
-    "SCI-0999"
-  ],
-  [
-    "glycosidic-bond",
-    "SCI-1001"
   ],
   [
     "maltose",
@@ -37,14 +25,6 @@ const pairs = [
   [
     "polysaccharide",
     "SCI-1007"
-  ],
-  [
-    "triglyceride",
-    "SCI-1013"
-  ],
-  [
-    "dipeptide",
-    "SCI-1104"
   ],
   [
     "secondary-structure",
@@ -91,10 +71,6 @@ const pairs = [
     "SCI-1023"
   ],
   [
-    "concentration-gradient",
-    "SCI-0188"
-  ],
-  [
     "diffusion",
     "SCI-0253"
   ],
@@ -123,10 +99,6 @@ const pairs = [
     "SCI-1127"
   ],
   [
-    "intron",
-    "SCI-1040"
-  ],
-  [
     "anticodon",
     "SCI-1035"
   ],
@@ -135,20 +107,29 @@ const pairs = [
     "SCI-1043"
   ],
   [
-    "species-richness",
-    "SCI-1042"
+    "amino-acid",
+    "SCI-0995"
   ],
   [
-    "index-of-diversity",
-    "SCI-1039"
+    "haemoglobin",
+    "SCI-1028"
+  ],
+  [
+    "partial-pressure",
+    "SCI-1031"
+  ],
+  [
+    "oxygen-dissociation-curve",
+    "SCI-1030"
+  ],
+  [
+    "cardiac-output",
+    "SCI-0123"
+  ],
+  [
+    "stroke-volume",
+    "SCI-0880"
   ]
-,
-  ["amino-acid", "SCI-0995"],
-  ["haemoglobin", "SCI-1028"],
-  ["partial-pressure", "SCI-1031"],
-  ["oxygen-dissociation-curve", "SCI-1030"],
-  ["cardiac-output", "SCI-0123"],
-  ["stroke-volume", "SCI-0880"]
 ];
 for (const [id, entry] of pairs) {
   const keyword = c.window.ALevelVocabularyData.filter(x => x.id === id);
