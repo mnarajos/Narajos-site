@@ -12,4 +12,12 @@ for(const [q,a,aliases] of typed){const answers=[a,...aliases],rule=r.ALTS.ok.fi
 for(const a of ['Bone marrow','In vitro','Pancreas','DEXA','Corrective surgery','Musculoskeletal system','Peak expiratory flow','ADH','Cerebellum','Luteinising hormone','Follicle-stimulating hormone','Progesterone','Hormone replacement therapy','Squamous epithelium','Facilitated diffusion','Physiologist'])assert(m.flipOnly(a),a+' must be self-reviewed');
 function trial(a,text,result,rejected=false){const row=all.find(x=>x[1]===a);assert(row,a);assert.equal(m.match(text,[a,...row[2]]),result,text);assert.equal(m.reject(),rejected,text+' reject');}
 trial('Glycoproteins','glycolipids','exact');trial('Glycoproteins','glycoprotein','exact');trial('Hypoglycaemia','hyperglycaemia','',true);trial('Exocytosis','endocytosis','',true);trial('Golgi apparatus','golgi complex','exact');trial('Golgi apparatus','golgi aparatus','near');trial('1000','1000 um','exact');
+for(const [answer,correct,wrong] of [
+ ['Donor tissue',['graft','transplanted tissue','donor organ'],['recipient tissue','host tissue']],
+ ['Everyone who screened positive.',['positive screens','all positive tests','those who tested positive'],['all screened','all false positives']]
+]){
+ assert(!m.flipOnly(answer),answer+' can be typed');
+ for(const word of correct)trial(answer,word,'exact');
+ for(const word of wrong)trial(answer,word,'',true);
+}
 console.log(`Human Biology: ${typed.length} typed cards checked; 16 ambiguous answers use Flip it.`);

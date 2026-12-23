@@ -15,6 +15,8 @@
 window.KeystoneHumanBiologyFlashRules={
  ALTS:{
   ok:[
+   ["Donor tissue",["donor organ","donor cells","graft","graft tissue","transplant","transplanted tissue","transplanted organ","transplanted cells"]],
+   ["Everyone who screened positive.",["all positive screens","all positive tests","positive screens","positive tests","all positive results","all positive test results","all people who screened positive","everyone who tested positive","all people who tested positive","people who tested positive","those who tested positive"]],
    ["Golgi apparatus",["Golgi complex","Golgi","Golgi bodies"]],
    ["Transmission electron microscope",["transmission electron microscopy"]],
    ["Scanning electron microscope",["scanning electron microscopy"]],
@@ -83,6 +85,8 @@ window.KeystoneHumanBiologyFlashRules={
   avoid:[
   ],
   reject:[
+   ["Donor tissue",["recipient tissue","host tissue"]],
+   ["Everyone who screened positive.",["all screened","everyone screened","all false positives","all negative screens"]],
    ["Golgi apparatus",["rough endoplasmic reticulum","lysosome"]],
    ["Mitochondria",["ribosome","chloroplast"]],
    ["Transmission electron microscope",["scanning electron microscope","SEM"]],
@@ -216,7 +220,5 @@ window.KeystoneHumanBiologyFlashRules={
   "Risk of contamination",
   "DNA or RNA",
   "Vitamin production",
-  "Donor tissue",
-  "Everyone who screened positive.",
  ]
 };
