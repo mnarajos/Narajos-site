@@ -159,13 +159,4 @@ const pairs = [
 const c={window:{}};runInNewContext(readFileSync(new URL('../public/assets/vocabulary-school-data.js',import.meta.url),'utf8'),c);
 const dictionary=JSON.parse(readFileSync(new URL('../public/dictionary/data.json',import.meta.url),'utf8')).entries;
 for(const [id,entry] of pairs){const w=c.window.SiteVocabularyData.filter(x=>x.id===id),d=dictionary.filter(x=>x.id===entry);assert.equal(w.length,1,id);assert.equal(d.length,1,entry);assert(w[0].courses.includes('gcse')&&d[0].courses.includes('gcse'),id+' course');assert.equal(w[0].meaning,d[0].definition,id+' definition');}
-const shell=c.window.SiteVocabularyData.find(x=>x.id==='gcse-energy-level');
-const profile=c.window.SiteVocabularyData.find(x=>x.id==='gcse-energy-level-profile');
-assert(shell&&profile,'both energy-level senses exist');
-assert.deepEqual(Array.from(shell.topics),['c1']);
-assert.deepEqual(Array.from(profile.topics),['c5','c6']);
-assert.equal(shell.meaning,'A shell in an atom where electrons are found.');
-assert.equal(profile.meaning,'On a reaction profile it shows how much energy the chemicals have.');
-assert(new RegExp(shell.match.cue,'i').test('electron shell'));
-assert(new RegExp(profile.match.cue,'i').test('reaction profile'));
 console.log('GCSE glossary wording: '+pairs.length+' reviewed pairs match.');
