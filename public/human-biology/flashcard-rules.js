@@ -15,6 +15,7 @@
 window.KeystoneHumanBiologyFlashRules={
  ALTS:{
   ok:[
+   ["DNA or RNA",["DNA","RNA","either DNA or RNA","either RNA or DNA"]],
    ["Donor tissue",["donor organ","donor cells","graft","graft tissue","graft cells","grafted tissue","grafted organ","transplant","transplanted tissue","transplanted organ","transplanted cells"]],
    ["Golgi apparatus",["Golgi complex","Golgi","Golgi bodies"]],
    ["Transmission electron microscope",["transmission electron microscopy"]],
@@ -84,6 +85,7 @@ window.KeystoneHumanBiologyFlashRules={
   avoid:[
   ],
   reject:[
+   ["DNA or RNA",["protein","lipid","carbohydrate"]],
    ["Donor tissue",["recipient tissue","host tissue"]],
    ["Golgi apparatus",["rough endoplasmic reticulum","lysosome"]],
    ["Mitochondria",["ribosome","chloroplast"]],
@@ -190,6 +192,7 @@ window.KeystoneHumanBiologyFlashRules={
  ],
  FHINT_AUTO:[
  ],
+ TYPED:["DNA or RNA"],
  FLIP:[
   "Everyone who screened positive.",
   "Bone marrow",
@@ -217,7 +220,6 @@ window.KeystoneHumanBiologyFlashRules={
   "Risk of chromosomal abnormalities",
   "Reproduction and dispersal",
   "Risk of contamination",
-  "DNA or RNA",
   "Vitamin production",
  ]
 };
