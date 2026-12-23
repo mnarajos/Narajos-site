@@ -1676,9 +1676,9 @@ window.SiteVocabularyData.push({
     {id:"gcse-partially-permeable", term:"Partially permeable membrane", variants:["partially permeable membranes"],
       meaning:"A boundary that lets some substances pass through more easily than others.", example:"A cell membrane allows water to pass through."},
     {id:"gcse-active-transport", term:"Active transport", support:"selective",
-      meaning:"The movement of substances across a cell membrane against a concentration gradient using energy from respiration."},
+      meaning:"Movement of substances across a membrane against a concentration gradient using energy from respiration."},
     {id:"gcse-concentration-gradient", term:"Concentration gradient", variants:["concentration gradients"],
-      meaning:"A difference in concentration between two places.", here:"A steeper gradient can increase the rate of diffusion."},
+      meaning:"A change in the concentration of a substance over distance, giving different concentrations in different regions.", here:"A steeper gradient can increase the rate of diffusion."},
     {id:"gcse-magnification", term:"Magnification",
       meaning:"How many times larger an image is than the actual object.", here:"Divide image size by actual size using the same units."},
     {id:"gcse-microscope-resolution", term:"Resolution (microscope)", variants:["resolution"],
@@ -1687,19 +1687,19 @@ window.SiteVocabularyData.push({
     {id:"gcse-mitosis", term:"Mitosis", support:"selective",
       meaning:"A type of cell division that produces two genetically identical cells with the same number of chromosomes as the original cell."},
     {id:"gcse-stem-cell", term:"Stem cell", variants:["stem cells"],
-      meaning:"An undifferentiated cell that can divide and develop into specialised cell types."}
+      meaning:"An unspecialised cell able to divide and produce specialised cells."}
   ]);
 
   group("biology", ["b2","b4"], "/science-catch-up/lesson/?topic=enzymes", [
     {id:"gcse-surface-area", term:"Surface area", variants:["surface areas"],
       meaning:"The total area of the exposed surfaces of an object.", here:"A large area can increase the rate of exchange."},
     {id:"gcse-enzyme", term:"Enzyme", variants:["enzymes"], support:"selective",
-      meaning:"A biological catalyst that speeds up a reaction and is not used up by it.", here:"Enzymes are proteins."},
+      meaning:"A biological catalyst that speeds up a reaction without being used up.", here:"Enzymes are proteins."},
     {id:"gcse-substrate-enzyme", term:"Substrate (enzyme)", variants:["substrate","substrates"],
       match:{cue:"enzyme|active site|catalys|catalyz|amylase|digest"},
       meaning:"The substance an enzyme acts on.", here:"Its shape allows it to fit the enzyme's active site."},
     {id:"gcse-active-site", term:"Active site", variants:["active sites"], support:"selective",
-      meaning:"The part of an enzyme where its substrate binds and reacts."},
+      meaning:"The region of an enzyme that binds its substrate during a reaction."},
     {id:"gcse-denatured", term:"Denatured", variants:["denature","denatures","denaturation"], support:"selective",
       meaning:"Changed in shape so that a protein no longer works properly.", here:"If an enzyme's active site changes shape, its substrate may no longer fit."},
     {id:"gcse-digestion", term:"Digestion", variants:["digest","digested"],
@@ -1769,7 +1769,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-gene", term:"Gene", variants:["genes"],
       meaning:"A section of DNA that codes for a particular protein."},
     {id:"gcse-allele", term:"Allele", variants:["alleles"], support:"selective",
-      meaning:"A different version of a gene."},
+      meaning:"One of the different versions of a gene."},
     {id:"gcse-genotype", term:"Genotype", variants:["genotypes"], support:"selective",
       meaning:"The alleles an organism has for a particular gene."},
     {id:"gcse-phenotype", term:"Phenotype", variants:["phenotypes"], support:"selective",
@@ -1794,7 +1794,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-transect", term:"Transect", variants:["transects"], support:"selective",
       meaning:"A line along which samples are taken to study how conditions or organisms change across an area."},
     {id:"gcse-biodiversity", term:"Biodiversity",
-      meaning:"The variety of living organisms in an area or on Earth."}
+      meaning:"The variety of living organisms in a habitat, ecosystem or the whole planet."}
   ]);
 
   group("chemistry", ["c1","c2","c3","c4","c5","c6","c7","c8","c9","c10"], "/science-catch-up/lesson/?topic=atomic-number", [
@@ -1803,13 +1803,13 @@ window.SiteVocabularyData.push({
     {id:"gcse-element", term:"Element", variants:["elements"], status:"prerequisite",
       meaning:"A substance made of only one type of atom."},
     {id:"gcse-compound", term:"Compound", variants:["compounds"], status:"prerequisite",
-      meaning:"A substance made of two or more different elements chemically bonded together."},
+      meaning:"A substance formed when atoms of different elements are chemically bonded."},
     {id:"gcse-ion", term:"Ion", variants:["ions"], support:"selective",
-      meaning:"A charged particle formed when an atom or group of atoms gains or loses electrons."},
+      meaning:"An atom or group of atoms that has gained or lost electrons and carries a charge."},
     {id:"gcse-isotope", term:"Isotope", variants:["isotopes"], support:"selective",
       meaning:"An atom of an element with a particular number of neutrons.", here:"Isotopes of an element have the same number of protons but different numbers of neutrons."},
     {id:"gcse-atomic-number", term:"Atomic number",
-      meaning:"The number of protons in the nucleus of an atom."},
+      meaning:"The number of protons in an atom's nucleus."},
     {id:"gcse-relative-mass", term:"Relative atomic mass",
       meaning:"The weighted mean mass of the atoms of an element compared with one twelfth of the mass of a carbon-12 atom."}
   ]);
@@ -1857,16 +1857,16 @@ window.SiteVocabularyData.push({
 
   group("chemistry", ["c5"], "/science-catch-up/lesson/?topic=reaction-profiles", [
     {id:"gcse-exothermic", term:"Exothermic", support:"selective",
-      meaning:"Transferring energy to the surroundings, usually making them warmer."},
+      meaning:"Describes a reaction that transfers energy to the surroundings, usually heating them."},
     {id:"gcse-endothermic", term:"Endothermic", support:"selective",
-      meaning:"Taking in energy from the surroundings, usually making them cooler."},
+      meaning:"Describes a reaction that takes in energy from the surroundings, often cooling them."},
     {id:"gcse-activation-energy", term:"Activation energy",
-      meaning:"The minimum energy particles need for a reaction to occur."},
+      meaning:"The minimum energy that reacting particles must have for a successful collision to lead to a reaction."},
   ]);
 
   group("chemistry", ["c6"], "/science-catch-up/lesson/?topic=reaction-rate", [
     {id:"gcse-rate-reaction", term:"Rate of reaction", variants:["reaction rate","reaction rates"],
-      meaning:"The amount of reactant used or product formed per unit time."},
+      meaning:"The amount of reactant used up or product formed per unit time."},
     {id:"gcse-reactant", term:"Reactant", variants:["reactants"],
       meaning:"A starting substance used in a chemical reaction."},
     {id:"gcse-product-chemistry", term:"Product (reaction)", variants:["product","products"],
@@ -1876,17 +1876,17 @@ window.SiteVocabularyData.push({
       match:{cue:"reaction|reactant|product|gas|substance"},
       meaning:"The amount of product obtained from a reaction."},
     {id:"gcse-catalyst", term:"Catalyst", variants:["catalysts"],
-      meaning:"A substance that increases the rate of a reaction without being used up."},
+      meaning:"A substance that increases reaction rate without being used up overall."},
     {id:"gcse-dynamic-equilibrium", term:"Dynamic equilibrium", variants:["equilibrium"],
       match:{cue:"reaction|reactant|product|closed|forward|reverse"}, support:"selective",
       meaning:"In a closed system, the forward and reverse reactions continue at the same rate.", here:"The amounts of reactants and products stay constant."},
     {id:"gcse-reversible-reaction", term:"Reversible reaction", variants:["reversible reactions"],
-      meaning:"A reaction whose products can react to form the original reactants."}
+      meaning:"A reaction in which products can react to form the original reactants."}
   ]);
 
   group("chemistry", ["c7"], "/science-catch-up/lesson/?topic=crude-oil", [
     {id:"gcse-hydrocarbon", term:"Hydrocarbon", variants:["hydrocarbons"], support:"selective",
-      meaning:"A compound made only of hydrogen and carbon."},
+      meaning:"A compound containing only hydrogen and carbon atoms."},
     {id:"gcse-fractional-distillation", term:"Fractional distillation", support:"selective",
       meaning:"Separating a mixture into fractions using differences in boiling points."},
     {id:"gcse-cracking", term:"Cracking", match:{cue:"hydrocarbon|alkane|alkene|oil|molecule"},
@@ -1922,7 +1922,7 @@ window.SiteVocabularyData.push({
 
   group("physics", ["p1","p2","p3","p5","p6","p7"], "/science-catch-up/lesson/?topic=energy-transfer", [
     {id:"gcse-energy-store", term:"Energy store", variants:["energy stores"],
-      meaning:"A way of describing where energy is held, such as in a moving object or a stretched spring."},
+      meaning:"A way of describing how energy is held in a system, such as kinetic or gravitational potential stores."},
     {id:"gcse-conservation-energy", term:"Conservation of energy", variants:["energy is conserved","energy conserved"],
       meaning:"Energy cannot be created or destroyed, but it can be transferred between stores."},
     {id:"gcse-work-done", term:"Work done", support:"selective",
@@ -1944,18 +1944,18 @@ window.SiteVocabularyData.push({
       match:{cue:"circuit|electri|current|potential|wire|ohm|resistor"},
       meaning:"A measure of how much a component restricts current for a given potential difference."},
     {id:"gcse-series-circuit", term:"Series circuit",
-      meaning:"A circuit in which components are connected in a single loop."},
+      meaning:"A circuit with one current path, so the same current flows through each component."},
     {id:"gcse-parallel-circuit", term:"Parallel circuit",
-      meaning:"A circuit with branches that provide more than one path for charge."}
+      meaning:"A circuit with branches, so current can split between paths."}
   ]);
 
   group("physics", ["p3"], "/science-catch-up/lesson/?topic=density-and-gas-pressure", [
     {id:"gcse-density", term:"Density",
-      meaning:"Mass per unit volume.", here:"Density = ⟦mass|volume⟧."},
+      meaning:"Mass per unit volume of a material.", here:"Density = ⟦mass|volume⟧."},
     {id:"gcse-specific-latent-heat", term:"Specific latent heat", support:"selective",
-      meaning:"The energy needed to change the state of one kilogram of a substance without changing its temperature."},
+      meaning:"Energy required to change the state of 1 kg of a substance without changing its temperature."},
     {id:"gcse-internal-energy", term:"Internal energy",
-      meaning:"The total kinetic and potential energy of particles in a system."},
+      meaning:"The total kinetic and potential energy of the particles in a system."},
     {id:"gcse-pressure", term:"Pressure", match:{cue:"gas|force|area|particle|liquid|surface"},
       meaning:"Force per unit area.", here:"In a gas, collisions with a surface exert pressure."}
   ]);
@@ -1964,23 +1964,23 @@ window.SiteVocabularyData.push({
     {id:"gcse-radioactive-decay", term:"Radioactive decay",
       meaning:"The random change of an unstable atomic nucleus, emitting radiation."},
     {id:"gcse-half-life", term:"Half-life", variants:["half life"], support:"selective",
-      meaning:"The time taken for the number of undecayed nuclei in a sample, or its activity, to fall to half its initial value."},
+      meaning:"The time taken for the activity or number of undecayed nuclei in a sample to halve."},
     {id:"gcse-ionising-radiation", term:"Ionising radiation",
       meaning:"Radiation that can remove electrons from atoms or molecules, forming ions."}
   ]);
 
   group("physics", ["p5"], "/science-catch-up/lesson/?topic=forces-motion", [
     {id:"gcse-resultant-force", term:"Resultant force", variants:["resultant forces"],
-      meaning:"The single force that has the same effect as all the forces acting on an object together."},
+      meaning:"The single force equivalent to all the forces acting on an object together."},
     {id:"gcse-mass", term:"Mass", match:{cue:"object|kilogram|weight|force|acceleration|inertia|gravit"},
       meaning:"A measure of the amount of matter in an object.", here:"It is measured in kilograms."},
     {id:"gcse-weight", term:"Weight", match:{cue:"mass|force|gravit|newton|object"},
-      meaning:"The force on an object due to gravity.", here:"It is measured in newtons and depends on gravitational field strength."},
+      meaning:"The gravitational force on an object, equal to mass times gravitational field strength.", here:"It is measured in newtons and depends on gravitational field strength."},
     {id:"gcse-extension-spring", term:"Extension (spring)", variants:["extension"],
       match:{cue:"spring|elastic|length|stretch|load"}, support:"selective",
       meaning:"The increase in length from the original length.", example:"Subtract the unloaded length from the stretched length."},
     {id:"gcse-acceleration", term:"Acceleration",
-      meaning:"The rate of change of velocity."},
+      meaning:"Change in velocity divided by the time taken."},
     {id:"gcse-velocity", term:"Velocity",
       meaning:"Speed in a stated direction."},
     {id:"gcse-momentum", term:"Momentum", tiers:["FH"],
@@ -1991,9 +1991,9 @@ window.SiteVocabularyData.push({
     {id:"gcse-wavelength", term:"Wavelength", variants:["wavelengths"],
       meaning:"The distance between corresponding points on neighbouring waves."},
     {id:"gcse-frequency", term:"Frequency",
-      meaning:"The number of waves passing a point each second.", example:"It is measured in hertz."},
+      meaning:"Number of wave cycles passing a point each second, in hertz.", example:"It is measured in hertz."},
     {id:"gcse-amplitude", term:"Amplitude",
-      meaning:"The maximum displacement of a point on a wave from its undisturbed position."},
+      meaning:"Maximum displacement of a point on a wave from its equilibrium position."},
     {id:"gcse-infrared-radiation", term:"Infrared radiation", variants:["infrared"], support:"selective",
       meaning:"A type of electromagnetic radiation that can transfer energy by heating."},
     {id:"gcse-refraction-foundation", term:"Refraction", tiers:["F"], support:"selective",
@@ -2334,14 +2334,14 @@ window.SiteVocabularyData.push({
     {"id":"gcse-magnetic-field-line","term":"Magnetic field line","variants":["magnetic field lines"],"subjects":["physics"],"topics":["p7"],"meaning":"A line drawn to show the direction of a magnetic field. Lines that are closer together show a stronger field."},
     {"id":"gcse-selective-breeding","term":"Selective breeding","subjects":["biology"],"topics":["b6"],"meaning":"Breeding only the organisms with the features we want, over many generations."},
     {"id":"gcse-fraction","term":"Fraction","variants":["fractions"],"subjects":["chemistry"],"topics":["c6","c7"],"meaning":"A group of hydrocarbons with similar boiling points that are collected together during distillation.","match":{"cue":"crude|hydrocarbon|boil|distill|oil"}},
-    {"id":"gcse-strong-acid","term":"Strong acid","variants":["strong acids"],"subjects":["chemistry"],"topics":["c4"],"meaning":"An acid that splits up (ionises) completely when it dissolves in water.","tiers":["FH"]},
+    {"id":"gcse-strong-acid","term":"Strong acid","variants":["strong acids"],"subjects":["chemistry"],"topics":["c4"],"meaning":"An acid that ionises completely in aqueous solution.","tiers":["FH"]},
     {"id":"gcse-collision-theory","term":"Collision theory","subjects":["chemistry"],"topics":["c6"],"meaning":"Particles can only react if they collide with enough energy."},
     {"id":"gcse-bacterium","term":"Bacterium","variants":["bacteria"],"subjects":["biology"],"topics":["b1"],"meaning":"A single-celled (unicellular) living thing with no nucleus (prokaryotic). It belongs to a kingdom of life. Some bacteria cause disease (pathogenic)."},
     {"id":"gcse-statin","term":"Statin","variants":["statins"],"subjects":["biology"],"topics":["b2"],"meaning":"A medicine that lowers the level of cholesterol in the blood."},
     {"id":"gcse-cancer","term":"Cancer","variants":["cancers"],"subjects":["biology"],"topics":["b2"],"meaning":"A disease involving uncontrolled cell division by abnormal cells carrying genetic mutations."},
     {"id":"gcse-transverse-wave","term":"Transverse wave","variants":["transverse waves"],"subjects":["physics"],"topics":["p6"],"meaning":"A wave where the vibrations are at right angles to the direction the wave travels."},
     {"id":"gcse-permanent-magnet","term":"Permanent magnet","variants":["permanent magnets"],"subjects":["physics"],"topics":["p7"],"meaning":"A magnet that always has its own magnetic field."},
-    {"id":"gcse-solvent-front","term":"Solvent front","subjects":["chemistry"],"topics":["c8"],"meaning":"The highest point the solvent reaches on the paper in chromatography."},
+    {"id":"gcse-solvent-front","term":"Solvent front","subjects":["chemistry"],"topics":["c8"],"meaning":"The furthest position reached by the solvent during paper chromatography."},
     {"id":"gcse-energy-level","term":"Energy level","variants":["energy levels"],"subjects":["chemistry"],"topics":["c1","c6"],"meaning":"A shell in an atom where electrons are found. On a reaction profile it shows how much energy the chemicals have.","match":{"cue":"electron|shell|reaction|profile|atom"}},
     {"id":"gcse-recycling","term":"Recycling","subjects":["chemistry"],"topics":["c10"],"meaning":"Processing waste materials so they can be used again to make new things."},
     {"id":"gcse-interdependence","term":"Interdependence","subjects":["biology"],"topics":["b7"],"meaning":"The idea that all organisms rely on other living things for food, shelter, or other needs."},
@@ -2357,11 +2357,11 @@ window.SiteVocabularyData.push({
     {"id":"gcse-greenhouse-effect","term":"Greenhouse effect","subjects":["chemistry"],"topics":["c9"],"meaning":"Warming of the Earth because gases such as carbon dioxide trap heat in the atmosphere."},
     {"id":"gcse-glycogen","term":"Glycogen","variants":["glycogens"],"subjects":["biology"],"topics":["b4"],"meaning":"A carbohydrate made by the body from glucose units, stored in the liver and muscles as a medium-term energy store."},
     {"id":"gcse-biomass","term":"Biomass","subjects":["biology"],"topics":["b7"],"meaning":"The mass of the organic material made by living things, including dead organisms. It can be measured for a whole ecosystem or for one part of it, such as one trophic level."},
-    {"id":"gcse-limit-of-proportionality","term":"Limit of proportionality","subjects":["physics"],"topics":["p5"],"meaning":"The point where a spring stops stretching in direct proportion to the force on it."},
+    {"id":"gcse-limit-of-proportionality","term":"Limit of proportionality","subjects":["physics"],"topics":["p5"],"meaning":"The point beyond which extension is no longer directly proportional to applied force."},
     {"id":"gcse-coronary-heart-disease","term":"Coronary heart disease","variants":["coronary heart diseases"],"subjects":["biology"],"topics":["b2"],"meaning":"A disease where coronary arteries narrow, so less oxygenated blood reaches the heart muscle. This can lead to a heart attack."},
     {"id":"gcse-electronic-structure","term":"Electronic structure","subjects":["chemistry"],"topics":["c1"],"meaning":"The way the electrons in an atom are arranged in shells."},
     {"id":"gcse-period","term":"Period","variants":["periods"],"subjects":["chemistry"],"topics":["c1"],"meaning":"A row of the periodic table.","match":{"cue":"group|element|table|row|column"}},
-    {"id":"gcse-weak-acid","term":"Weak acid","variants":["weak acids"],"subjects":["chemistry"],"topics":["c4"],"meaning":"An acid that only partly splits up (ionises) when it dissolves in water.","tiers":["FH"]},
+    {"id":"gcse-weak-acid","term":"Weak acid","variants":["weak acids"],"subjects":["chemistry"],"topics":["c4"],"meaning":"An acid that ionises only partly in aqueous solution.","tiers":["FH"]},
     {"id":"gcse-longitudinal-wave","term":"Longitudinal wave","variants":["longitudinal waves"],"subjects":["physics"],"topics":["p6"],"meaning":"A wave where the vibrations are in the same direction as the wave travels."},
     {"id":"gcse-decomposer","term":"Decomposer","variants":["decomposers"],"subjects":["biology"],"topics":["b7"],"meaning":"A microorganism such as a fungus or bacterium that breaks down dead material, causing decay."},
     {"id":"gcse-magnetic-flux","term":"Magnetic flux","subjects":["physics"],"topics":["p7"],"meaning":"A measure of the amount of magnetic field passing through an area.","tiers":["FH"]},
@@ -2383,8 +2383,8 @@ window.SiteVocabularyData.push({
     {"id":"gcse-graphene","term":"Graphene","variants":["graphenes"],"subjects":["chemistry"],"topics":["c2"],"meaning":"A single layer of graphite, one atom thick."},
     {"id":"gcse-avogadro-constant","term":"Avogadro constant","subjects":["chemistry"],"topics":["c3"],"meaning":"The number of particles in one mole of a substance: 6.02 × 10²³.","tiers":["FH"]},
     {"id":"gcse-relative-formula-mass","term":"Relative formula mass","subjects":["chemistry"],"topics":["c3"],"meaning":"The sum of the relative atomic masses of all the atoms in a formula."},
-    {"id":"gcse-displacement-reaction","term":"Displacement reaction","variants":["displacement reactions"],"subjects":["chemistry"],"topics":["c4"],"meaning":"A reaction where a more reactive element takes the place of a less reactive element in a compound."},
-    {"id":"gcse-specific-heat-capacity","term":"Specific heat capacity","subjects":["physics"],"topics":["p1"],"meaning":"The energy needed to raise the temperature of 1 kg of a substance by 1 °C."},
+    {"id":"gcse-displacement-reaction","term":"Displacement reaction","variants":["displacement reactions"],"subjects":["chemistry"],"topics":["c4"],"meaning":"A reaction where a more reactive element replaces a less reactive element from a compound."},
+    {"id":"gcse-specific-heat-capacity","term":"Specific heat capacity","subjects":["physics"],"topics":["p1"],"meaning":"Energy required to raise the temperature of 1 kg of a substance by 1 °C without changing state."},
     {"id":"gcse-newton-s-first-law","term":"Newton's first law","subjects":["physics"],"topics":["p5"],"meaning":"An object stays still or keeps moving at the same speed in a straight line unless a resultant force acts on it."},
     {"id":"gcse-fleming-s-left-hand-rule","term":"Fleming's left-hand rule","subjects":["physics"],"topics":["p7"],"meaning":"A rule using the left hand to find the direction of the force on a wire carrying current in a magnetic field.","tiers":["FH"]},
     {"id":"gcse-plasmid","term":"Plasmid","variants":["plasmids"],"subjects":["biology"],"topics":["b1","b6"],"meaning":"A small, circular DNA molecule found in some bacteria."},
@@ -2569,11 +2569,11 @@ window.SiteVocabularyData.push({
     {id:"gcse-thyroid-gland", term:"Thyroid gland", subjects:["biology"], topics:["b5"], meaning:"A gland in the neck that makes thyroxine."},
     {id:"gcse-adrenal-gland", term:"Adrenal gland", variants:["adrenal glands"], subjects:["biology"], topics:["b5"], meaning:"A gland above each kidney that makes adrenaline."},
     {id:"gcse-heart-rate", term:"Heart rate", subjects:["biology"], topics:["b5"], meaning:"The number of times the heart beats in one minute."},
-    {id:"gcse-mean", term:"Mean", subjects:["chemistry"], topics:["c3"], match:{cue:"reading|result|total|divid|average|repeat"}, meaning:"The total of the readings divided by the number of readings."},
-    {id:"gcse-range", term:"Range", subjects:["chemistry"], topics:["c3"], match:{cue:"largest|smallest|value|reading|result|uncertain"}, meaning:"The largest value minus the smallest value."},
+    {id:"gcse-mean", term:"Mean", subjects:["chemistry"], topics:["c3"], match:{cue:"reading|result|total|divid|average|repeat"}, meaning:"The sum of the values divided by the number of values."},
+    {id:"gcse-range", term:"Range", subjects:["chemistry"], topics:["c3"], match:{cue:"largest|smallest|value|reading|result|uncertain"}, meaning:"The difference between the highest and lowest values in a set of numerical data."},
     {id:"gcse-uncertainty", term:"Uncertainty", subjects:["chemistry"], topics:["c3"], meaning:"How far a result could be from the true value. Half the range is a simple estimate."},
-    {id:"gcse-accuracy", term:"Accuracy", variants:["accurate"], subjects:["chemistry"], topics:["c3"], meaning:"How close a result is to the true value."},
-    {id:"gcse-precision", term:"Precision", variants:["precise"], subjects:["chemistry"], topics:["c3"], meaning:"How close repeated results are to each other."},
+    {id:"gcse-accuracy", term:"Accuracy", variants:["accurate"], subjects:["chemistry"], topics:["c3"], meaning:"How close a measured value is to the true or accepted value."},
+    {id:"gcse-precision", term:"Precision", variants:["precise"], subjects:["chemistry"], topics:["c3"], meaning:"How closely repeated measurements agree with one another under the stated conditions."},
     {id:"gcse-ratio", term:"Ratio", variants:["ratios"], subjects:["chemistry"], topics:["c3"], meaning:"A comparison of two amounts, such as 2 : 1."},
     {id:"gcse-hydrogen", term:"Hydrogen", subjects:["chemistry"], topics:["c8"], meaning:"A gas that burns with a squeaky pop. Its formula is H₂."},
     {id:"gcse-oxygen", term:"Oxygen", subjects:["chemistry"], topics:["c8","c9"], meaning:"A gas that is needed for burning and respiration. About one-fifth of the air is oxygen. Its formula is O₂."},
