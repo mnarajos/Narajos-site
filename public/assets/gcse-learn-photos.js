@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, breedingLargerFlowers, contraceptionSites, sexPunnettSquare } from "./gcse-learn-figures.js";
+import { agarCubes, breedingLargerFlowers, contraceptionSites, muscleCell, sexPunnettSquare } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -183,6 +183,14 @@ export const gcseLearnPhotos = {
     note: "Seen through a light microscope. The two round shapes in the middle are the nuclei from the egg and the sperm. They have not joined yet."},
   "c9-today": {after: 0, id: "atmosphere-thin-layer-from-orbit", title: "The atmosphere seen from orbit",
     note: "A photo from the Space Shuttle in 1995, just after sunset. The thin band of colour along the edge of the Earth is the atmosphere."},
+  "b1-spec": [{after: 1, build: muscleCell}, {after: 1, id: "nerve-cell-lucifer-yellow", title: "A nerve cell under the microscope",
+    note: "One nerve cell from the eye of a hamster, filled with a dye that glows. Thin branches spread out from the cell body and connect with other nerve cells. The long fibre at the bottom left carries impulses towards the brain."}],
+  "b2-health": {after: 1, id: "emphysema-lung-sem", title: "Lung tissue damaged by emphysema",
+    note: "Lung tissue seen with a scanning electron microscope. Emphysema is a lung disease, and smoking is a risk factor for it. The walls between the air sacs break down and leave large spaces, so there is less surface for gas exchange."},
+  "b5-feedback": {after: 2, id: "impala-running", title: "Muscles working at full speed",
+    note: "Two impala running in Namibia. The photographer thought that these two were running for fun. If a lion came near, adrenaline would increase their heart rate, and their muscles would get more oxygen and glucose for running like this."},
+  "p5-freebody": {after: 0, id: "aircraft-in-level-flight", title: "Four forces on an aircraft",
+    note: "Weight acts down and lift acts up. Thrust from the engines acts forwards and air resistance acts backwards. When an aircraft flies level at a steady speed, lift equals weight and thrust equals air resistance, so the resultant force is zero."},
   "b3-defence": {after: 1, id: "phagocytosis-tem", title: "Phagocytosis in a white blood cell",
     note: "A white blood cell has taken in another cell. The dark cell sits inside the cytoplasm, where it will be broken down."},
   "c10-recycle": [
@@ -207,8 +215,12 @@ export const gcseLearnPhotos = {
     note: "Turbines at sea off the coast of North Wales. They generate electricity without burning fuel, but only while the wind blows."},
   "b1-chrom": {after: 1, id: "mitosis-three-stages", title: "Human cells during mitosis",
     note: "Three human cells caught at different stages of mitosis. The chromosomes are stained blue and the spindle fibres red. From left to right, the chromosomes line up, are pulled apart, and end up in two separate groups."},
-  "b7-land": {after: 2, id: "rondonia-deforestation", title: "Forest clearance seen from space",
-    note: "Rondônia in western Brazil in 1992. The dark areas are forest. The brown patches are cleared land, many of them in blocks beside roads and around the town."},
+  "b7-land": [
+    {after: 1, id: "bog-moss-isle-of-skye", title: "Bog moss on the Isle of Skye",
+      note: "The red mound beside the pool is bog moss, which grows in wet ground. There is little oxygen in the wet ground, so dead moss only partly decays. Over thousands of years it builds up as peat."},
+    {after: 2, id: "rondonia-deforestation", title: "Forest clearance seen from space",
+    note: "Rondônia in western Brazil in 1992. The dark areas are forest. The brown patches are cleared land, many of them in blocks beside roads and around the town."}
+  ],
   "b2-cancer": [{after: 1, id: "melanoma-with-ruler", title: "A melanoma on the skin",
     note: "Melanoma is a type of skin cancer. This one has an uneven edge and more than one shade of brown. A ruler shows its size. UV exposure is a risk factor for skin cancer."}, {after: 0, id: "breast-cancer-spheroid-sem", title: "Clusters of breast cancer cells grown in a laboratory",
     note: "Two clusters of breast cancer cells grown in a laboratory, seen with a scanning electron microscope. The colours are added by computer. Scientists use clusters like these as a model of a tumour."}],
@@ -252,6 +264,8 @@ export const gcseLearnPhotos = {
       note: "The coot (A) has a flat lobe along each toe. The goose (B) has skin joining its toes. Both make the foot a wider paddle that pushes against the water: two different structural adaptations for the same job."},
     {after: 0, id: "sheep-resting-in-shade", title: "Sheep resting in the shade",
       note: "Shorn sheep and lambs rest together in the shade of a hedge, with sunshine on the grass beyond. Staying in the shade helps animals to avoid overheating."},
+    {after: 1, id: "pink-salt-lake-melbourne", title: "A pink lake that is very salty",
+      note: "This salt lake is in Melbourne, Australia. Few organisms can survive in water this salty. One that can is a single-celled alga, and its red pigment helps to turn the water pink. The alga is an extremophile."},
     {after: 2, id: "cacti-and-succulents-on-windowsill", title: "Plants adapted to dry places",
     note: "Cacti and other succulents. Their thick, fleshy stems or leaves store water, which helps them survive where water is scarce."}
   ],

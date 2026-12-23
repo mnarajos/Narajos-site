@@ -53,7 +53,7 @@
   dihybrid:{video:DI_VIDEO,exam:ex("dihybrid","Derive gametes and crosses")},linkage:{video:DI_VIDEO},epistasis:{video:{id:"PnKPj0pkzdU",name:"Epistasis"}},
   mrrc:{skill:sk("mrr","Mark–release–recapture")}
  },a8:{
-  fragments:{skill:sk("frag","Restriction fragments"),simulation:"/teaching/simulations/gene-technologies/"},transfac:{exam:ex("regulation","Regulate gene expression"),simulation:GENEX+"tf"},epigen:{simulation:GENEX+"epi"},rnai:{simulation:GENEX+"si"},fingerprint:{simulation:"/teaching/simulations/gene-technologies/?tab=gel"},invivo:{simulation:"/teaching/simulations/gene-technologies/?tab=rec"},
+  fragments:{skill:sk("frag","Restriction fragments"),simulation:"/teaching/simulations/gene-technologies/"},transfac:{exam:ex("regulation","Regulate gene expression"),simulation:GENEX+"tf"},epigen:{simulation:GENEX+"epi"},rnai:{simulation:GENEX+"si"},fingerprint:{simulation:"/teaching/simulations/gene-technologies/?tab=gel"},invivo:{simulation:"/teaching/simulations/gene-technologies/?tab=rec"},probes:{simulation:"/teaching/simulations/gene-technologies/?tab=probe"},
   genome:{practice:{href:"/alevel/independent-practice/stem-cell-evidence/#different-proteins",name:"same DNA, different proteins"}}
  },a2:{
   /* video: the Learn page of these lessons opens with a linked video (the learnVideo list in index.html). */

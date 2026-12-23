@@ -32,7 +32,7 @@ export const gcseLearnTextB7 = {
   idea: "An adaptation is a feature that helps an organism to survive in its habitat. Adaptations can be structural, behavioural or functional.",
   parts: [
    ["Three types", "Structural adaptations are features of the body, such as the thick fur and white colour of a polar bear. Behavioural adaptations are ways that organisms act, such as birds migrating to a warmer place or animals resting in the shade to avoid overheating. Functional adaptations are to do with processes inside the body, such as a desert animal making very concentrated urine to save water. The first photo below shows structural adaptations in the feet of two water birds. The second photo shows sheep resting in the shade, which is a behavioural adaptation."],
-   ["Extremophiles", "Some organisms live in extreme conditions, such as high temperature, high pressure or high salt concentration. They are called extremophiles. They survive because they have adaptations to the conditions."],
+   ["Extremophiles", "Some organisms live in extreme conditions, such as high temperature, high pressure or high salt concentration. They are called extremophiles. They survive because they have adaptations to the conditions. The photo below shows a very salty lake where an extremophile lives."],
    ["Why adaptations matter", "Organisms with adaptations that suit their habitat are more likely to survive and reproduce. Over many generations, the species becomes better adapted. The photo below shows plants adapted to dry places."]
   ],
   watch: "When you describe an adaptation, say how the feature helps the organism to survive. Do not write only the feature.",
@@ -103,7 +103,7 @@ export const gcseLearnTextB7 = {
   idea: "People use land for building, farming, quarrying and dumping waste. This reduces the land that is left for other organisms.",
   parts: [
    ["Land use", "As the human population grows, more land is needed for building, quarrying, farming and dumping waste. Each use removes habitats from wild plants and animals."],
-   ["Peat bogs", "Peat bogs store a large amount of carbon. When peat is dug up for compost, the peat bog is destroyed and the habitat is lost. The peat decays or burns, and it releases carbon dioxide into the air."],
+   ["Peat bogs", "Peat bogs store a large amount of carbon. When peat is dug up for compost, the peat bog is destroyed and the habitat is lost. The peat decays or burns, and it releases carbon dioxide into the air. The photo below shows bog moss, one of the plants that peat forms from."],
    ["Deforestation", "Deforestation is the large-scale clearing of forest, mainly in tropical areas. Land is cleared to get timber, to grow crops for biofuels and to make farmland for cattle and rice fields. Deforestation reduces biodiversity, because habitats are lost. It increases the carbon dioxide in the air, because trees are burned or decay, and there are fewer trees to take in carbon dioxide by photosynthesis. The photo below shows forest clearance in Brazil, seen from space."]
   ],
   watch: "When you explain the effect of deforestation on carbon dioxide, give both causes: carbon dioxide is released, and less is removed.",

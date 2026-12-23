@@ -218,6 +218,19 @@ Found through the iNaturalist API (research-grade observations with an open phot
 
 Wikimedia Commons refused API requests from Claude's workspace on 22 December 2026 (HTTP 429 on the first search), so Commons files still come through the owner.
 
+### GCSE Learn photographs added 23 December 2026
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `nerve-cell-lucifer-yellow.webp` (960 x 698) | [Type 1 ganglion cell in hamster retina, Wellcome Collection](https://wellcomecollection.org/works/xe8dphau) | Richard Wingate | CC BY 4.0 | Cropped, resized, WebP | GCSE Learn `b1-spec`, after part 2 |
+| `emphysema-lung-sem.webp` (960 x 667) | [SEM lung with emphysema, Wellcome Collection](https://wellcomecollection.org/works/mm5jushg) | David Gregory and Debbie Marshall | CC BY 4.0 | Resized, WebP | GCSE Learn `b2-health`, after part 2 |
+| `impala-running.webp` (960 x 815) | [iNaturalist observation 15036278](https://www.inaturalist.org/observations/15036278), Oshikoto, Namibia, 4 June 2018 | copper | CC BY-NC 4.0 | Cropped, resized, WebP | GCSE Learn `b5-feedback`, after part 3 |
+| `bog-moss-isle-of-skye.webp` (960 x 813) | [iNaturalist observation 349051561](https://www.inaturalist.org/observations/349051561), Isle of Skye, Scotland, 10 April 2026 | anguspritchard | CC BY 4.0 | Cropped, resized, WebP | GCSE Learn `b7-land`, after part 2 |
+| `pink-salt-lake-melbourne.webp` (960 x 609) | [iNaturalist observation 21757434](https://www.inaturalist.org/observations/21757434), Port Melbourne, Australia, 30 March 2019 | Lek Khauv | CC BY 4.0 | Cropped, resized, WebP | GCSE Learn `b7-adapt`, after part 2 |
+| `aircraft-in-level-flight.webp` (960 x 615) | [EC98-44444-006, NASA](https://images.nasa.gov/details/EC98-44444-006), DC-8 over the Sierra Nevada, 25 February 1998 | NASA | Public domain (NASA) | Cropped, resized, WebP | GCSE Learn `p5-freebody`, after part 1 |
+
+The impala caption follows the observer's own note, which says that the animals were running back and forth for the joy of it, so it does not claim that they were afraid. The cause of the pink colour was checked against Parks Victoria's explanation of the salt lake at Westgate Park. Emphysema is shown on its own: Wellcome's images of healthy alveoli give no magnification, so a side-by-side comparison could mislead.
+
 ## Dr Narajos' own photographs, batch 1 (18 December 2026)
 
 Source: photographs taken by the site owner, Dr Narajos, on his own phone. Licence: own work (photographs the owner took); covered by the site's [Terms of Use](../public/terms/index.html) (personal study and classroom teaching; commercial reuse needs permission). Credit shown with each figure: "Author's own photograph", linked to `/terms/` with a faint dotted underline that is always visible (his decision, 18 December 2026; a hover-only link was rejected because it fails on touch screens, keyboards and screen readers). Registered in `public/assets/catchup-photos.js` with licence `author`; files in `public/assets/own-photos/`. All files were resized and converted to WebP, which removes location and date metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text.

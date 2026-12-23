@@ -10,7 +10,7 @@ const mito = (x, y, turn = 0) => `<g transform="translate(${x} ${y}) rotate(${tu
   `<path d="M-8 2l2-4l2 4l2-4l2 4l2-4l2 4l2-4l2 4" fill="none" stroke="${MITO}" stroke-width="1.1" stroke-linejoin="round"/></g>`;
 const dots = pts => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.7" fill="#000"/>`).join("");
 
-function muscleCell() {
+export function muscleCell() {
   const cell = `<path d="M14 120C66 54 254 54 306 120C254 186 66 186 14 120Z" fill="#f6e0dc" stroke="${WALL}" stroke-width="2"/>`;
   const fibres = `<g fill="none" stroke="#9c6b59" stroke-width="1.5"><path d="M32 104Q160 74 288 104"/><path d="M22 120H298"/><path d="M32 136Q160 166 288 136"/></g>`;
   const mitochondria = [[72, 112, -8], [100, 136, 6], [122, 104, 0], [166, 136, 4], [176, 106, -6], [206, 112, 6], [252, 110, -4], [262, 132, 6], [140, 128, 0]]
@@ -113,6 +113,5 @@ export function sexPunnettSquare() {
     "Two of the four boxes are XY. The probability of a male child is 2 in 4, which is 50%.");
 }
 
-export const gcseLearnFigures = {
-  "b1-spec": {after: 1, build: muscleCell}
-};
+// Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
+export const gcseLearnFigures = {};

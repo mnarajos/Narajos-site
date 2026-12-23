@@ -47,7 +47,7 @@ export const gcseLearnTextB3 = {
   parts: [
    ["The idea", "This is Higher tier content. The body keeps conditions inside it within narrow limits. If a level rises above the set point, a response lowers it. If it falls below the set point, a response raises it. The response always works against the change, which is why this is called negative feedback."],
    ["Thyroxine", "The thyroid gland releases the hormone thyroxine. Thyroxine increases the metabolic rate, and it is important for growth and development. When the level of thyroxine in the blood is too high, the body releases less. When the level is too low, the body releases more. This keeps the level near the set point."],
-   ["Adrenaline", "The adrenal glands release adrenaline in times of fear or stress. Adrenaline increases the heart rate. This delivers more oxygen and glucose to the brain and muscles, which prepares the body for 'fight or flight'."]
+   ["Adrenaline", "The adrenal glands release adrenaline in times of fear or stress. Adrenaline increases the heart rate. This delivers more oxygen and glucose to the brain and muscles, which prepares the body for 'fight or flight'. The photo below shows animals using their muscles at full speed."]
   ],
   watch: "Negative does not mean bad. It means that the response reverses the change.",
   take: [
