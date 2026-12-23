@@ -3,6 +3,10 @@ import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 const {server,base}=await servePublic();
+// After the content is enlarged the page takes a moment to lay out again: read at once, it was 16 px too wide
+// in 14 of 30 local tries and right in all 30 from 80 ms on (23 December 2026). So wait for the page to fit,
+// for up to 2 s, before judging it. A page that really overflows still fails.
+const settlesWithinPage=page=>page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+2,null,{timeout:2000}).then(()=>true,()=>false);
 const browser=await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
 try {
   for(const width of [320,390,1280]) {
@@ -69,7 +73,7 @@ try {
       }
       if (topic==='wave-measurement' && width===390) {
         await lesson.evaluate(()=>document.body.style.zoom='2');
-        assert(await lesson.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Wave lesson overflows with enlarged content');
+        assert(await settlesWithinPage(lesson),'Wave lesson overflows with enlarged content');
         await lesson.evaluate(()=>document.body.style.zoom='');
       }
     }
@@ -97,9 +101,7 @@ try {
         await region.focus();
         await lesson.keyboard.press('ArrowRight');
         await lesson.waitForFunction(el=>el.scrollLeft>0,await region.elementHandle(),{timeout:2000});
-        // units-together.js lets a long number-and-unit pair wrap a few frames after the text grows, so wait for the page to settle.
-        await lesson.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+2,null,{timeout:2000}).catch(()=>{});
-        assert(await lesson.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${topic}: page overflow at enlarged text`);
+        assert(await settlesWithinPage(lesson),`${topic}: page overflow at enlarged text`);
       }
     }
   }
