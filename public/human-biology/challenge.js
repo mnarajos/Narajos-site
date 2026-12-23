@@ -322,12 +322,15 @@ function intro(unit,mode="learn",areaCode){
   ...(!knowledge&&ladders?[[prefix+"build","Build Understanding"]]:[])
  ];
  const back=area?["challenge/"+unit,titleText]:["home","Human Biology overview"];
- let h='<div class="k-wrap hb-unit-overview" data-unit="'+esc(unit)+'"><p class="crumb"><a href="#'+esc(back[0])+'">← '+esc(back[1])+'</a></p>'+
+ // Exam units carry the flashcard reminder; each of their topic pages can be added to the student's flashcards.
+ const flash=!knowledge&&mode==="learn"?window.KeystoneHumanFlash:null;
+ let h='<div class="k-wrap hb-unit-overview" data-unit="'+esc(unit)+'">'+(flash?flash.remind():"")+'<p class="crumb"><a href="#'+esc(back[0])+'">← '+esc(back[1])+'</a></p>'+
   '<div class="k-unit-hero"><p class="k-eyebrow">'+unit.toUpperCase()+(knowledge?" · NEA knowledge support":" · Externally assessed")+
   '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&(unit==="f170"||unit==="f171")?'<exam-countdown data-course="human" data-paper="'+esc(unit)+'" hidden></exam-countdown>':'')+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
   // Unit overview (Learn): topics come first; whole-unit practice is a quieter second step, so no competing route tabs here.
   // Lesson hub: a topic page has no Learn / Revise / Challenge tabs. Whole-topic practice is two compact buttons.
-  (compactTopic?topicActions(unit,area.code):area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
+  (compactTopic?topicActions(unit,area.code):area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"")+
+  (area&&flash?flash.topicButton(f170?"area-"+area.code.slice(1):"f171-"+area.code):"");
  if(compactTopic){
   h+='<section class="hb-area-lessons hb-topic-compact"><div class="hb-topic-heading"><h2>Lessons</h2></div>'+companion.areaRows(unit,area,true)+'</section>';
  }else if(mode==="learn"&&area)h+=companion?.areaRows?'<section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';

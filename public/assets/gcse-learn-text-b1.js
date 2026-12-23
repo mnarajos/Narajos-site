@@ -51,7 +51,7 @@ export const gcseLearnTextB1 = {
   idea: "Specialised cells have a structure that suits their job, so each type of cell does its job well.",
   parts: [
    ["Structure matches function", "In a multicellular organism, cells have different jobs. The structure of each type of cell is adapted to its function. Cell differentiation makes this possible, because a cell develops the structures that its job needs."],
-   ["Three animal examples", "A sperm cell has a tail to swim, many mitochondria to release energy for swimming, and an acrosome with enzymes to digest the egg cell membrane. A nerve cell is long, with branched endings, so it carries electrical impulses over a distance and connects with other nerve cells. A muscle cell contains protein fibres that shorten and make the cell contract, and many mitochondria to release the energy for contraction. The diagram shows the parts of a muscle cell."],
+   ["Three animal examples", "A sperm cell has a tail to swim, many mitochondria to release energy for swimming, and an acrosome with enzymes to digest the egg cell membrane. A nerve cell is long, with branched endings, so it carries electrical impulses over a distance and connects with other nerve cells. A muscle cell contains protein fibres that shorten and make the cell contract, and many mitochondria to release the energy for contraction. The diagram shows the parts of a muscle cell, and the photo shows a nerve cell."],
    ["Three plant examples", "A root hair cell has a long extension that gives a large surface area for taking in water and mineral ions. A xylem cell is hollow when mature and is strengthened with lignin, so it carries water and mineral ions up the plant and gives support. A phloem cell has end walls with pores, so dissolved sugars can pass between the cells."]
   ],
   watch: "Name the feature and say how it helps. For example, write 'many mitochondria release energy for swimming', not just 'it has mitochondria'.",
@@ -94,13 +94,14 @@ export const gcseLearnTextB1 = {
   parts: [
    ["What a stem cell is", "A stem cell is an undifferentiated cell. It can divide to make more cells of the same kind. It can also differentiate to form different types of cell, depending on the instructions that it receives."],
    ["Where they come from", "Embryonic stem cells come from human embryos at an early stage of development. They can differentiate into most types of human cell. Adult stem cells are found in tissues such as bone marrow, and they can form only some types of cell, such as blood cells. The photo below shows nerve cells grown from embryonic stem cells. In plants, meristem tissue in the shoot and root tips makes stem cells. These can differentiate into any type of plant cell throughout the life of the plant."],
-   ["Uses and issues", "Stem cells from a person's bone marrow can be transplanted to replace faulty blood cells. Embryonic stem cells may be used to grow replacement tissue for diseases such as diabetes and paralysis. Therapeutic cloning makes an embryo with the same genes as the patient, so the stem cells would not be rejected by the patient's body. There are risks, such as a stem cell transfer that passes on a virus. Some people object to the use of embryos for research, while others say that the cells could cure many patients. Plant stem cells are used to make clones of rare plants and of crop plants with desired features, such as disease resistance."]
+   ["Uses", "Stem cells from a person's bone marrow can be transplanted to replace faulty blood cells. Embryonic stem cells may be used to grow replacement tissue for diseases such as diabetes and paralysis. Therapeutic cloning makes an embryo with the same genes as the patient, so the stem cells would not be rejected by the patient's body. Plant stem cells are used to make clones of rare plants, and of crop plants with desired features such as disease resistance."],
+   ["Risks and ethical issues", "There are practical risks, such as passing on a virus when the cells are put into the patient. There is also an ethical issue, which is a question about what is right or wrong. Collecting embryonic stem cells destroys the embryo, and some people believe that an embryo is a potential life. Other people say that the cells could treat many patients. To write about an ethical issue, say what some people object to, give the reason, then give the other view."]
   ],
-  watch: "Give a reason for both views in an exam answer: the possible benefit to patients, and the ethical objection to using embryos.",
+  watch: "An ethical point needs its reason. “It is unethical” on its own gains no mark.",
   take: [
    "Stem cells are undifferentiated cells that can divide and then differentiate into specialised cells.",
    "Embryonic stem cells can become most types of cell. Adult stem cells, such as those in bone marrow, can become only some types. Meristem cells can become any plant cell.",
-   "Stem cells could replace damaged tissue, but there are risks and ethical objections."
+   "Stem cells could replace damaged tissue. One risk is passing on a virus. Some people object to using embryonic stem cells because the embryo is destroyed."
   ]
  },
  "b1-diffusion": {

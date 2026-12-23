@@ -113,9 +113,8 @@
           'Supports: mean FEV₁ is lower in smokers or lowest in those who smoked the most',
           'Does not support: a correlation does not show that smoking is the cause',
           { short: 'Does not support: other factors could differ between the groups (e.g. air pollution or work)', small: 'Ignore “age”: all the adults were aged 50 to 60.' },
-          'Does not support: FEV₁ was measured, not emphysema, or other lung diseases also lower FEV₁',
-          { short: 'Does not support: standard deviations overlap, so some smokers had a higher FEV₁ than some who never smoked', small: 'Ignore “small sample size”: 3000 adults is a large sample.' }
-        ] }
+          'Does not support: FEV₁ was measured, not emphysema, or other lung diseases also lower FEV₁'
+        ], note: 'Ignore “small sample size”: 3000 adults is a large sample.' }
       ] }
     ]
   };

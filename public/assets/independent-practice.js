@@ -89,6 +89,33 @@
     b.addEventListener('click', onclick);
     return b;
   }
+
+  // Reject, Accept and Ignore, in the owner's wording. In the small line under a point
+  // they can be tapped for their meaning, which opens under the line so that the
+  // sentence is never broken up. Returns the line, then its meanings.
+  var TERMS = {
+    Accept: "This isn't the usual mark scheme wording, but you can get the mark for saying this.",
+    Reject: 'This wording does not get the mark at all, usually because it is factually incorrect or ambiguous.',
+    Ignore: "This wording is not relevant to the question, so mark the rest of the answer as though it wasn't there."
+  };
+  var lineCount = 0;
+  function smallLine(cls, text) {
+    var line = el('p', { cls: cls, id: 'ip-line-' + (++lineCount) }), meanings = [];
+    text.split(/\b(Accept|Reject|Ignore)\b/).forEach(function (piece, i) {
+      if (!piece) return;
+      if (i % 2 === 0) { line.appendChild(rich('span', piece)); return; }
+      var meaning = el('p', { cls: 'ip-term-def', id: line.id + '-' + i, hidden: '' }, [el('strong', { text: piece + ': ' }), TERMS[piece]]);
+      var word = button('ip-term', piece, function () {
+        meaning.hidden = !meaning.hidden;
+        word.setAttribute('aria-expanded', String(!meaning.hidden));
+      });
+      word.setAttribute('aria-expanded', 'false');
+      word.setAttribute('aria-controls', meaning.id);
+      line.appendChild(word);
+      meanings.push(meaning);
+    });
+    return [line].concat(meanings);
+  }
   function marksText(n) { return n + (n === 1 ? ' mark' : ' marks'); }
   var live = el('p', { cls: 'ip-sr', 'aria-live': 'polite' });
   document.body.appendChild(live);
@@ -151,8 +178,9 @@
   function finished(q) { return !!qState(q).done; }
   function pointOf(pt) { return typeof pt === 'string' ? { short: pt } : pt; }
   function ticks(q, p) {
-    var t = qState(q).t;
-    return t[p.id] = t[p.id] || p.points.map(function () { return false; });
+    var t = qState(q).t, mine = t[p.id] = t[p.id] || [];
+    mine.length = p.points.length; // saved ticks may be from before the page was edited
+    return mine;
   }
   // Marks for a part: one for each ticked point, up to the marks available.
   function score(q, p) {
@@ -245,11 +273,16 @@
         var pt = pointOf(raw), box = el('input', { type: 'checkbox' });
         box.checked = !!mine[i];
         box.addEventListener('change', function () { mine[i] = box.checked; save(); show(); if (s.done) renderEnd(); });
-        var text = rich('span', pt.short);
-        if (pt.small) { text.appendChild(document.createTextNode(' ')); text.appendChild(rich('small', pt.small)); }
-        group.appendChild(el('label', {}, [box, text]));
+        var tick = el('div', { cls: 'ip-tick' }, [el('label', {}, [box, rich('span', pt.short)])]);
+        // The small line sits outside the label, so tapping a word in it never ticks the box.
+        if (pt.small) {
+          var small = smallLine('ip-small', pt.small);
+          box.setAttribute('aria-describedby', small[0].id);
+          small.forEach(function (n) { tick.appendChild(n); });
+        }
+        group.appendChild(tick);
       });
-      if (p.note) group.appendChild(rich('p', p.note, { cls: 'ip-part-note' }));
+      if (p.note) smallLine('ip-part-note', p.note).forEach(function (n) { group.appendChild(n); });
     });
     review.appendChild(group);
     show();

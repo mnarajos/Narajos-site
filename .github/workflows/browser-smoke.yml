@@ -443,8 +443,10 @@ jobs:
         run: node scripts/check-wording-review.mjs
       - name: Test flashcard topic choice
         run: node scripts/check-flashcard-topics.mjs
-      - name: Test flashcard reminder bar
-        run: node scripts/check-flashcard-reminder.mjs
+      - name: Test flashcard reminder bar and a whole review journey
+        run: |
+          node scripts/check-flashcard-reminder.mjs
+          node scripts/check-flashcard-journey.mjs
       - name: Test reviewed dictionary Word help mappings
         run: node scripts/check-dictionary-word-mappings.mjs
       - name: Test GCSE answer selection and checking

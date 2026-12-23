@@ -64,14 +64,14 @@ export const gcseLearnTextC9 = {
   parts: [
    ["What fuels contain", "Most fuels contain carbon, hydrogen or both. Some, such as coal, also contain sulfur. When a fuel burns with plenty of oxygen, the products are carbon dioxide and water vapour."],
    ["Carbon monoxide and soot", "If there is not enough oxygen, the burning is incomplete. This makes carbon monoxide, and tiny solid carbon particles called soot. Unburned hydrocarbons may also be released. Carbon monoxide is a toxic gas. It is colourless and odourless, so it is hard to detect."],
-   ["Sulfur dioxide and oxides of nitrogen", "Sulfur in a fuel burns to make sulfur dioxide. At the high temperatures inside engines, nitrogen and oxygen from the air react to make oxides of nitrogen. Both gases cause breathing problems and cause acid rain."],
+   ["Sulfur dioxide and oxides of nitrogen", "Sulfur in a fuel burns to make sulfur dioxide. At the high temperatures inside engines, nitrogen and oxygen from the air react to make oxides of nitrogen. Both gases cause respiratory problems, such as asthma. Both also cause acid rain."],
    ["Particulates", "Solid particles in the air are called particulates. They cause health problems for humans, and they cause global dimming, which means less sunlight reaches the Earth's surface. The photo below shows haze that contains particulates."]
   ],
   watch: "Carbon monoxide is made by incomplete combustion, when there is not enough oxygen. Do not say it is made by complete combustion.",
   take: [
    "Complete combustion of a fuel makes carbon dioxide and water. Incomplete combustion can make carbon monoxide and soot.",
    "Sulfur dioxide comes from sulfur in the fuel. Oxides of nitrogen come from nitrogen and oxygen in the air reacting at high temperatures.",
-   "Sulfur dioxide and oxides of nitrogen cause acid rain and breathing problems. Carbon monoxide is toxic. Particulates cause global dimming."
+   "Sulfur dioxide and oxides of nitrogen cause acid rain and respiratory problems. Carbon monoxide is toxic. Particulates cause global dimming."
   ]
  },
  "c10-resources": {
@@ -121,7 +121,7 @@ export const gcseLearnTextC9 = {
   idea: "This is Higher tier content. Copper ores are running low, so new methods such as phytomining and bioleaching are used to get copper from low-grade ores.",
   parts: [
    ["The problem", "This is Higher tier content. The Earth's resources of metal ores are limited. Copper ores are becoming scarce. Traditional mining digs up and moves huge amounts of rock, which harms the environment. The photo below shows a traditional copper mine."],
-   ["Phytomining", "Plants grow on soil that contains copper compounds. The plants absorb the copper compounds. The plants are harvested and burned, and the ash contains the metal compounds."],
+   ["Phytomining", "Plants grow on soil that contains copper compounds. The plants absorb the copper compounds. The plants are harvested and burned, and the ash contains the metal compounds. The photo below shows a plant that absorbs metal compounds from the soil."],
    ["Bioleaching", "Bacteria feed on low-grade ore and make a leachate, a solution that contains copper compounds."],
    ["Getting the copper", "The copper can be obtained from the solutions by displacement using scrap iron, or by electrolysis. Iron is more reactive than copper, so iron displaces copper from the solution."],
    ["Evaluating the methods", "These methods avoid digging up and disposing of large amounts of rock. However, they are slower than traditional methods."]

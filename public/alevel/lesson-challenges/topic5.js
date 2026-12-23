@@ -163,7 +163,7 @@
     tasks: [
       {id: 'bm-dry', title: 'Why dry mass?', intro: '<p>An ecologist measures the biomass of grass.</p>', prompt: 'Why is dry mass used rather than fresh mass?', kind: 'choice',
         choices: [['water', 'The water content varies, for example with rainfall, so fresh mass is unreliable'], ['light', 'Dry grass is lighter to carry'], ['energy', 'Water contains most of the energy'], ['fast', 'Drying makes the grass grow faster']], answer: 'water',
-        hints: ['What changes from day to day in fresh plants?'], correct: 'The amount of water in plants varies, so dry mass gives a more reliable measure of biomass.', retry: 'Water contains no chemical energy.', model: 'Water content varies.'},
+        hints: ['What changes from day to day in fresh plants?'], correct: 'The amount of water in plants varies, so dry mass is a more accurate measure of biomass.', retry: 'Water contains no chemical energy.', model: 'Water content varies.'},
       {id: 'bm-method', title: 'Drying to constant mass', intro: `<p>The graph shows the mass of a grass sample dried in an oven at 80 °C and weighed each day.</p>${dryFig}`, prompt: 'Why is it heated until the mass stops changing?', kind: 'choice',
         choices: [['all', 'To make sure all the water has evaporated'], ['burn', 'To burn the sample'], ['energy', 'To measure the energy'], ['kill', 'Only to kill bacteria']], answer: 'all',
         hints: ['What is lost on drying?'], correct: 'Constant mass shows that all the water has been removed.', retry: 'At 80 °C the sample does not burn.', model: 'All water has gone.'},

@@ -41,10 +41,11 @@ function create(env){
   var suffix=subject?"-"+subject:"";
   var sc=subject&&E.SCI.find(function(item){return item.topics[0][0].startsWith(subject);});
   var pool=reviewPool(subject),ids=pool.map(function(c){return c.id;}),resume=restored();
+  var only=subject?function(g){return g.subject===subject;}:null,idle=topics?topics.idle(only):"You are all caught up. Come back tomorrow.";
   var hasResume=resume&&(!subject||subjectForRoute(resume.route)===subject);
   var due=pool.filter(function(c){return engine.due(c.id)&&!engine.secure(c.id);}).length;
   var secureAll=pool.filter(function(c){return engine.secure(c.id);}),secDue=secureAll.filter(function(c){return engine.due(c.id);}).length;
-  var fresh=pool.filter(isNew).length,weak=engine.stats(ids).weak;
+  var fresh=pool.filter(isNew).length,st=engine.stats(ids),weak=st.weak;
   var papers=E.PAPERS.filter(function(p){return !subject||p.id.startsWith(subject);});
   var acts=[];
   if(hasResume)acts.push({id:"resume",href:"#flashresume"+suffix,label:"Resume your review ("+resume.queue.length+" left)"});
@@ -52,15 +53,15 @@ function create(env){
   if(fresh)acts.push({id:"new",href:"#flashmixed"+suffix,label:"Learn new cards"});
   if(secDue)acts.push({id:"secure",href:"#flashsecure"+suffix,label:"Check secure cards ("+secDue+" ready)"});
   if(weak)acts.push({id:"weak",href:"#flashweak"+suffix,label:"My weak cards"});
-  var main=acts[0],visible=acts.filter(function(a,k){return k>0&&a.id==="secure";}),more=acts.filter(function(a,k){return k>0&&a.id!=="secure";});
+  var main=acts[0]&&acts[0].id!=="weak"?acts[0]:null,visible=acts.filter(function(a){return a!==main&&a.id==="secure";}),more=acts.filter(function(a){return a!==main&&a.id!=="secure";});
   var h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1>'+(sc?E.esc(sc.name)+' flashcards':'Flashcards')+'</h1>'+
    (E.subjectShortcuts?.(subject,"flashcards")||"")+(subject?"":(E.toolSubjects?.("flashcards")||""))+
    (subject?'<nav class="gcse-study-shortcuts" aria-label="Flashcards by paper">'+papers.map(function(p){
     return '<a class="btn" href="#paperflash-'+p.id+'">'+E.esc(p.name.replace(sc.name+" ",""))+'</a>';
    }).join("")+'</nav>':'')+
-   '<section class="kr-entry kr-lively"><h2>Flashcard review</h2><p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+secureAll.length+'</strong> secure</span></p>'+
-   (main?'<div class="kr-actions"><a href="'+main.href+'" class="btn primary">'+E.esc(main.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':(topics&&!topics.any()?'':'<p>You are all caught up. Come back tomorrow.</p>'))+
-   (topics?topics.markup(E.esc,subject?function(g){return g.subject===subject;}:null):'')+
+   '<section class="kr-entry kr-lively"><h2>Flashcard review</h2>'+(st.seen?'<p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+secureAll.length+'</strong> secure</span></p>':'')+
+   (main?'<div class="kr-actions"><a href="'+main.href+'" class="btn primary">'+E.esc(main.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':(idle?'<p>'+idle+'</p>':''))+
+   (topics?topics.markup(E.esc,{only:only,start:fresh?"#flashmixed"+suffix:""}):'')+
    '<details class="kr-more"><summary>More ways to practise</summary>'+runner.modeButtons()+
    (more.length?'<div class="kr-actions">'+more.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'')+
    '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review. Progress stays in this browser.</p></details></section>';
@@ -93,7 +94,7 @@ function create(env){
    ids=base.filter(function(c){return engine.weak(c.id);});
    return shuffle(ids).map(function(c){return c.id;});
   }
-  else if(/^flashmixed(?:-[bcp])?$/.test(route))ids=shuffle(base.filter(isNew)).slice(0,12);
+  else if(/^flashmixed(?:-[bcp])?$/.test(route))ids=root.KeystoneFlashRunner.distinct(shuffle(base.filter(isNew)),function(c){return c.back;}).slice(0,12);
   else if(/^cards-[bcp]\d+$/.test(route))ids=base.filter(function(c){return c.topic===route.slice(6);});
   else if(/^paperflash-[bcp]\d$/.test(route)){
    var p=E.PAPERS.filter(function(p){return p.id===route.slice(11);})[0];ids=p?base.filter(function(c){return p.topics.indexOf(c.topic)>=0;}):[];
@@ -104,7 +105,9 @@ function create(env){
  function applyTier(session){
   if(!session)return session;
   var allowed=function(id){return valid(card(id));};
-  var oldFront=session.queue[0];session.queue=session.queue.filter(allowed);
+  var oldFront=session.queue[0];
+  if(!session.original.every(allowed))delete session.undo;
+  session.queue=session.queue.filter(allowed);
   if(oldFront!==session.queue[0]){session.phase="front";delete session.draftId;delete session.draft;}
   session.original=session.original.filter(allowed);
   session.complete=Math.min(session.complete,session.original.length);
@@ -113,7 +116,7 @@ function create(env){
  var deckReturn;
  /* The card screen, Type it / Flip it, hints, "my answer was right too" and the end screen are the shared flashcard runner. */
  /* Typed answers: the shared matcher, with this course's answer rules from /gcse/flashcard-rules.js. */
- var rules=root.KeystoneGcseFlashRules||{},FM=root.KeystoneFlashMatch.create({alts:rules.ALTS,strict:rules.STRICT,twins:rules.TWINS,hintAuto:rules.FHINT_AUTO,board:"AQA",otherTermRejects:false,
+ var rules=root.KeystoneGcseFlashRules||{},FM=root.KeystoneFlashMatch.create({alts:rules.ALTS,strict:rules.STRICT,twins:rules.TWINS,hintAuto:rules.FHINT_AUTO,flip:rules.FLIP,board:"AQA",otherTermRejects:false,
   terms:function(){var t=[];cards.forEach(function(c){[c.back].concat(c.aliases||[]).forEach(function(w){t.push(w);});});return t;}});
  var runner=root.KeystoneFlashRunner.create({
   engineId:"gcse-trilogy-8464",storageKey:activeKey,modeKey:"narajos-gcse-review-mode-v1",
@@ -124,7 +127,7 @@ function create(env){
   learn:function(base){var c=card(base.id);return c&&c.topic?{href:"#topic-"+c.topic}:null;},
   leaveLabel:"✕ Leave flashcards",
   context:function(base){var c=card(base.id),t=c&&topicInfo[c.topic],paper=active&&E.PAPERS.find(function(p){return active.route==="paperflash-"+p.id;});return [paper&&paper.name,t?t.name:"Mixed science"].filter(Boolean).join(" · ");},
-  fmatch:FM.match,fnote:FM.note,freject:FM.reject,fhintAuto:FM.hintAuto,
+  fmatch:FM.match,fnote:FM.note,freject:FM.reject,fhintAuto:FM.hintAuto,flipOnly:FM.flipOnly,
   reportsUrl:function(){return "/api/answer-reports";},
   reportRef:function(base){var m=/^([a-z0-9]+)-(\d+)$/.exec(base.id)||[];return {deck:m[1]||"gcse",id:(m[1]||"gcse")+":"+(m[2]||"0")};},
   quips:["Science-tific! 🔬","You’re on a roll! 🧪","Another set secured! 🌟","Recall power activated! ⚡"],
@@ -143,7 +146,7 @@ function create(env){
   history.replaceState({...history.state,deckReturn:deckReturn},"");
   var prior=applyTier(restored()),subject=subjectForRoute(route);
   /* Nothing ticked yet: show the flashcards page, where the topics are chosen, instead of an empty set. */
-  if(/^flashmixed(?:-[bcp])?$/.test(route)&&topics&&!topics.any())return menu(subject);
+  if(/^flashmixed(?:-[bcp])?$/.test(route)&&topics&&!topics.any(subject?function(g){return g.subject===subject;}:null))return menu(subject);
   if(/^flashresume(?:-[bcp])?$/.test(route)){
    if(!prior||!prior.queue.length||subject&&subjectForRoute(prior.route)!==subject)return empty("There is no unfinished flashcard session for this subject and tier.",subject);
    active=prior;

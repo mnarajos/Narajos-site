@@ -6,8 +6,8 @@ import { servePublic } from './browser-test-site.mjs';
 // Independent one-based audit positions, including the Punnett-square question added after the initial alleles array
 // (the two build-it squares are Q13 and Q14 and the written question is Q15, so it is Q16).
 const lessons = {
-  'inheritance-cross': {year:11, sets:{alleles:[2,3,4,6,7,10,11,16], disorders:[1,2], traps:[2,3,12]}},
-  'selection-and-variation': {year:11, sets:{evolution:[1,2,3,5,6,8], breeding:[5,7,9], traps:[5,6,11], resist:[12,13]}},
+  'inheritance-cross': {year:11, sets:{alleles:[2,3,4,6,7,10,11,16], traps:[2,3,12]}},
+  'selection-and-variation': {year:11, sets:{evolution:[1,2,3,5,6,8], traps:[5,6,11], resist:[12,13]}},
   'prevention-and-medicines': {year:10, sets:{resist:[5,10]}}
 };
 const {server, base} = await servePublic();
@@ -78,6 +78,20 @@ try {
   await page.locator('.resource-breadcrumb a[href="/gcse/#topic-b6"]').waitFor();
   await page.locator('.school-completion').getByRole('link',{name:'Revise: Resistant bacteria',exact:true}).press('Enter');
   await page.waitForURL('**/gcse/#lesson-b6-resist');
+
+  // Inherited disorders and Selective breeding have their own written Learn lessons: the topic row and Reteach open them.
+  for (const [set, title] of [['disorders', 'Inherited disorders and sex determination'], ['breeding', 'Selective breeding']]) {
+    await page.goto(base + '/gcse/#topic-b6');
+    assert.match(await page.locator(`[data-lesson="b6-${set}"] a.hub-row-title`).getAttribute('href'), new RegExp('generic=1&topic=b6-' + set + '&'));
+    await reach(set, 1);
+    assert.equal(await learn.count(), 0, set + ': no question is matched to a shared lesson');
+    const lessonLearn = page.locator('#lesson-learn');
+    assert.equal(await lessonLearn.getAttribute('aria-label'), 'Reteach: ' + title);
+    await lessonLearn.tap();
+    await frame.getByRole('heading', {name: title, exact: true}).waitFor();
+    await close.tap();
+    await dialog.waitFor({state: 'detached'});
+  }
 
   await page.goto(base+'/gcse/');
   await page.locator('#gear > summary').press('Enter');

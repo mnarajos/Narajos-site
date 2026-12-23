@@ -6,7 +6,7 @@ export function tickAllFlashcardTopics() {
   const sets = {
     "narajos-alevel-flashcard-topics-v1": [...range("a", 8), "where", "ions", "confused", "proteins", "enzymes", "hormones", "msw"],
     "narajos-gcse-flashcard-topics-v1": [...range("b", 7), ...range("c", 10), ...range("p", 7)],
-    "narajos-human-biology-flashcard-topics-v1": range("area-", 4)
+    "narajos-human-biology-flashcard-topics-v1": [...range("area-", 4), ...range("f171-a", 5)]
   };
   try { for (const [key, ids] of Object.entries(sets)) if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({ v: 1, ids })); } catch (error) { /* storage blocked in this test */ }
 }

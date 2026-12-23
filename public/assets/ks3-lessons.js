@@ -355,7 +355,7 @@ export const curriculum = {
       { type: "particles", caption: "Particle model of water", panels: [{ label: "Ice", layout: "solid" }, { label: "Liquid water", layout: "liquid" }, { label: "Water vapour", layout: "gas" }] },
       "Watch the ice warm and melt. Watch what happens to the particles and the temperature.",
       ["The model represents water particles. In ice they [vibrate] around fixed positions. As ice warms, they vibrate faster.",
-       "At constant pressure, pure ice still takes in energy at its melting point. Its temperature stays steady until it has melted. The energy helps overcome attractions between water particles. It does not increase their average [kinetic energy], the energy of their motion.",
+       "At constant pressure, pure ice still takes in energy at its melting point. Its temperature stays steady until it has melted. The energy helps overcome attractions between water particles. It does not increase their average [kinetic energy], the energy of their motion. The photo below shows ice melting.",
        "In liquid water the same particles stay close together, but can move past each other. Melting is a [change of state]: the substance is still water.",
        "Gas particles spread through their container. A liquid is almost [incompressible]: its particles are already close together, so squeezing it hardly changes its volume."],
       [
@@ -411,8 +411,8 @@ export const curriculum = {
     lesson("the-body", "The Body", "How does oxygen from one breath reach all the cells in your body?",
       { type: "flow", caption: "Follow oxygen through the body", panels: ["Air in the lungs", "Blood", "Muscle cells"] },
       "Follow the arrows from the lungs to a muscle.",
-      ["When you breathe in, air reaches tiny air sacs in the lungs. Particles of oxygen pass into the nearby blood by [diffusion]. In diffusion, particles spread from where they are more concentrated (crowded) to where they are less concentrated. The air in the air sacs has more oxygen than the blood arriving at the lungs.",
-       "The blood carries oxygen to cells all around the body, such as muscle cells. The cells use oxygen in [aerobic respiration], which transfers energy for their activity."],
+      ["When you breathe in, air reaches tiny air sacs in the lungs. Particles of oxygen pass into the nearby blood by [diffusion]. In diffusion, particles spread from where they are more concentrated (crowded) to where they are less concentrated. The air in the air sacs has more oxygen than the blood arriving at the lungs. The photo below shows real air sacs.",
+       "The blood carries oxygen to cells all around the body, such as muscle cells. The cells use oxygen in [aerobic respiration], which transfers energy for their activity. The photo below shows the red blood cells that carry oxygen."],
       [
         check("Where does oxygen enter the blood?", "At the air sacs in the lungs", "Oxygen diffuses from air in the air sacs into the blood nearby.", [
           ["Inside the heart", "The heart pumps blood. Oxygen enters the blood at the lungs."],
@@ -446,7 +446,7 @@ export const curriculum = {
       { type: "flow", caption: "A flowering plant forms seeds", panels: ["Pollen reaches a stigma", "A male sex cell reaches an ovule", "Sex cells join", "A seed develops"] },
       "Follow the pollen from the anther to the stigma.",
       ["[Pollination] moves pollen from an anther to a stigma. Wind or an animal can move the pollen.",
-       "[Fertilisation] is when the nuclei of a male and a female sex cell join. Sex cells are also called gametes. In a flowering plant, fertilisation happens inside an [ovule]. In humans, the nuclei of a sperm cell and an egg cell join."],
+       "[Fertilisation] is when the nuclei of a male and a female sex cell join. Sex cells are also called gametes. In a flowering plant, fertilisation happens inside an [ovule]. In humans, the nuclei of a sperm cell and an egg cell join. The photo below shows a human egg cell just before this happens."],
       [
         check("A bee carries pollen from an anther to a stigma. What has taken place?", "Pollination", "Pollen has reached a stigma. The sex cells have not yet joined in this step.", [
           ["Fertilisation", "Fertilisation is the joining of sex cells. A bee transferring pollen is pollination."],
@@ -525,7 +525,7 @@ export const curriculum = {
     lesson("space", "Space", "If the Sun is always shining, where does it go at night time?",
       { type: "earth", caption: "Light from the Sun illuminates one side of Earth", panels: ["Day", "Night"] },
       "The dot marks one place on Earth. Press “Turn Earth a quarter turn” and watch the dot.",
-      ["Earth's [rotation] is its *spin* about an [axis], roughly once every 24 hours. When your location faces the Sun, it is daytime there.",
+      ["Earth's [rotation] is its *spin* about an [axis], roughly once every 24 hours. When your location faces the Sun, it is daytime there. The photo below shows day and night on Earth at the same moment.",
        "An [orbit] is a different movement. Earth takes about a year to go around the Sun. The change from day to night happens as Earth spins."],
       [
         check("What changes a location from day to night?", "Earth rotates so the location faces away from the Sun.", "Earth’s rotation carries the location into the unlit side.", [
@@ -574,8 +574,8 @@ export const curriculum = {
       "Find neon. Then find the other elements in the same column.",
       ["Elements are ordered by atomic number. A horizontal row is a period. A vertical column is a [group]. Elements in a group often have similar [chemical properties].",
        "Lithium and sodium are reactive metals in Group 1. Potassium is in the same group. Hydrogen is a non-metal, not an alkali metal. Some tables place it above lithium.",
-       "Fluorine, chlorine and bromine are reactive non-metals in Group 7. An unfamiliar element in this group is likely to be a reactive non-metal too.",
-       "Helium and neon are very unreactive gases in Group 0. Argon is in the same group. Use this to predict how argon behaves."],
+       "Fluorine, chlorine and bromine are reactive non-metals in Group 7. An unfamiliar element in this group is likely to be a reactive non-metal too. The photo below shows three elements from this group.",
+       "Helium and neon are very unreactive gases in Group 0. Argon is in the same group. Use this to predict how argon behaves. The photo below shows argon and four other elements from Group 0."],
       [
         check("Potassium is below sodium in Group 1. What would you predict?", "It is a reactive metal.", "Potassium is in the same group as lithium and sodium, which are reactive metals.", [
           ["It is a very unreactive gas.", "That describes Group 0. Potassium is in Group 1."],
@@ -598,7 +598,7 @@ export const curriculum = {
       { type: "flow", caption: "Salt water containing sand passes through a filter", panels: ["Sand + salt water", "Filter paper", "Sand stays in the paper. Salt solution passes through."] },
       "Follow the sand and the salt water through the filter.",
       ["In a salt [solution], salt has dissolved in water. Sand remains as solid grains. Examine where both substances go in the diagram.",
-       "[Filtration] traps insoluble sand in the filter paper. Water and the dissolved salt pass through. The two substances are separated because they behave differently in water."],
+       "[Filtration] traps insoluble sand in the filter paper. Water and the dissolved salt pass through. The two substances are separated because they behave differently in water. The photo below shows filtration of a blue liquid."],
       [
         check("What stays in the filter paper?", "The sand", "The sand grains do not dissolve and are too large to pass through.", [
           ["The dissolved salt", "Dissolved salt passes through with the water."],
@@ -687,7 +687,7 @@ export const curriculum = {
       { type: "circuits", caption: "Two circuits with the same lamp and cell" },
       "Trace each wire from one end of the cell to the other. Then press “Close switch in circuit A”.",
       ["An [electric current] is a flow of charge. A working electrical cell can drive a current around a [complete circuit].",
-       "Opening the switch makes a gap. In this single loop, a gap anywhere stops current flowing all the way around. A coil that acts as a magnet when it carries a current is an [electromagnet]."],
+       "Opening the switch makes a gap. In this single loop, a gap anywhere stops current flowing all the way around. A coil that acts as a magnet when it carries a current is an [electromagnet]. The photo below shows a magnet that can lift steel rails."],
       [
         check("Before you move either switch, which circuit can light its lamp?", "Circuit B", "Circuit B has a closed switch and a complete conducting path.", [
           ["Circuit A", "The switch in circuit A has a gap. The path is incomplete."],

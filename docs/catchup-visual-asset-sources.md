@@ -185,6 +185,18 @@ Owner decision, 22 December 2026: Narajos is non-commercial, so images under non
 
 Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-warming`, but the photograph is in `b7-land`. The sentence moved to `b7-land`.
 
+### GCSE Learn pictures added 23 December 2026: contraception, infertility, inherited disorders, selective breeding, airways and transpiration
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `contraceptive-pill-packs.webp` (960 x 720) | [A selection of contraceptive pill packs, Wellcome Collection](https://wellcomecollection.org/works/m3twwpua) | Kate Whitley | CC BY 4.0 | Cropped, resized, WebP | GCSE Learn `b5-contra`, after part 1 |
+| `ivf-embryo-eight-cells.webp` (960 x 639) | [Human embryo from IVF, Wellcome Collection](https://wellcomecollection.org/works/ergc92jn) | K. Hardy | CC BY 4.0 | Resized, WebP. The source describes an eight-cell embryo of the quality used for IVF. | GCSE Learn `b5-fertility`, after part 2 |
+| `human-male-chromosomes-in-pairs.webp` (960 x 835) | [Normal male 46,XY human karyotype, Wellcome Collection](https://wellcomecollection.org/works/zd7rdetc) | Wessex Reg. Genetics Centre | CC BY 4.0 | Cropped, printed title removed, resized, WebP. No chromosome was altered. | GCSE Learn `b6-disorders`, after part 3 |
+| `own-photos/cut-flowers-different-shapes.webp` (860 x 640) | Photo bank `own-092.webp` | Dr Narajos | Author's own photograph | Cropped to the flowers | GCSE Learn `b6-breeding`, after part 1 |
+| `airways-3d-print.webp` (800 x 782) | [Internal structure of the lungs, 3D printed plastic, Wellcome Collection](https://wellcomecollection.org/works/mv228h6v) | Dave Farnham | CC BY 4.0 | Cropped, resized, WebP. The source says that it was printed from CT scans of one person. | GCSE Learn `b2-lungs2`, after part 1 |
+| `own-photos/stomata-two-on-leaf-surface.webp` (960 x 508) | Photo bank `own-167.webp` | Dr Narajos | Author's own photograph | Turned and cropped to two stomata | GCSE Learn `b2-transpiration2`, after part 2 |
+| `own-photos/potometer-with-leafy-shoot.webp` (960 x 1000) | Photo bank `own-260.webp` | Dr Narajos | Author's own photograph | Cropped to the apparatus (the uncropped version is used at A-level) | GCSE Learn `b2-transpiration2`, after part 5 |
+
 ### GCSE Learn photographs added 22 December 2026 (night): first images under the non-commercial decision
 
 | File | Source | Creator | Licence | Changes | Used in |
@@ -208,6 +220,50 @@ Found through the iNaturalist API (research-grade observations with an open phot
 | `ladybird-among-aphids.webp` (750 x 987) | [iNaturalist observation 163963266](https://www.inaturalist.org/observations/163963266), Sant Cugat del Vallès, Spain, 26 May 2023 | Oriol Sastre | CC BY 4.0 | Cropped at the sides, resized, WebP | GCSE Learn `b7-chains`, after part 2 |
 
 Wikimedia Commons refused API requests from Claude's workspace on 22 December 2026 (HTTP 429 on the first search), so Commons files still come through the owner.
+
+### GCSE Learn photographs added 23 December 2026
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `nerve-cell-lucifer-yellow.webp` (960 x 698) | [Type 1 ganglion cell in hamster retina, Wellcome Collection](https://wellcomecollection.org/works/xe8dphau) | Richard Wingate | CC BY 4.0 | Cropped, resized, WebP | GCSE Learn `b1-spec`, after part 2 |
+| `emphysema-lung-sem.webp` (960 x 667) | [SEM lung with emphysema, Wellcome Collection](https://wellcomecollection.org/works/mm5jushg) | David Gregory and Debbie Marshall | CC BY 4.0 | Resized, WebP | GCSE Learn `b2-health`, after part 2 |
+| `impala-running.webp` (960 x 815) | [iNaturalist observation 15036278](https://www.inaturalist.org/observations/15036278), Oshikoto, Namibia, 4 June 2018 | copper | CC BY-NC 4.0 | Cropped, resized, WebP | GCSE Learn `b5-feedback`, after part 3 |
+| `bog-moss-isle-of-skye.webp` (960 x 813) | [iNaturalist observation 349051561](https://www.inaturalist.org/observations/349051561), Isle of Skye, Scotland, 10 April 2026 | anguspritchard | CC BY 4.0 | Cropped, resized, WebP | GCSE Learn `b7-land`, after part 2 |
+| `pink-salt-lake-melbourne.webp` (960 x 609) | [iNaturalist observation 21757434](https://www.inaturalist.org/observations/21757434), Port Melbourne, Australia, 30 March 2019 | Lek Khauv | CC BY 4.0 | Cropped, resized, WebP | GCSE Learn `b7-adapt`, after part 2 |
+| `aircraft-in-level-flight.webp` (960 x 615) | [EC98-44444-006, NASA](https://images.nasa.gov/details/EC98-44444-006), DC-8 over the Sierra Nevada, 25 February 1998 | NASA | Public domain (NASA) | Cropped, resized, WebP | GCSE Learn `p5-freebody`, after part 1 |
+
+The impala caption follows the observer's own note, which says that the animals were running back and forth for the joy of it, so it does not claim that they were afraid. The cause of the pink colour was checked against Parks Victoria's explanation of the salt lake at Westgate Park. Emphysema is shown on its own: Wellcome's images of healthy alveoli give no magnification, so a side-by-side comparison could mislead.
+
+### GCSE Learn photographs added 23 December 2026: second pictures for lesson parts
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `coots-fighting.webp` (960 x 640) | [iNaturalist observation 250515733](https://www.inaturalist.org/observations/250515733), London, 17 May 2013 | Blythe Nilson | CC BY-NC 4.0 | Resized, WebP | GCSE Learn `b7-communities`, after part 2 |
+| `dinosaur-footprints-colorado.webp` (960 x 938) | [iNaturalist observation 181499936](https://www.inaturalist.org/observations/181499936), Colorado, USA, 2 September 2023 | heyskye | CC BY-NC 4.0 | Cropped, resized, WebP | GCSE Learn `b6-fossils`, after part 1 |
+| `alpine-penny-cress-lead-spoil.webp` (960 x 643) | [iNaturalist observation 44228741](https://www.inaturalist.org/observations/44228741), Gang Mine Reserve, Derbyshire, 14 April 2020 | Rick Osborn | CC BY-NC 4.0 | Resized, WebP | GCSE Learn `c10-metals`, after part 2 |
+| `comma-butterfly-wales.webp` (960 x 836) | [iNaturalist observation 90876657](https://www.inaturalist.org/observations/90876657), Llanelltyd, Wales, 12 August 2021 | Matthew Cock | CC BY-NC 4.0 | Cropped, resized, WebP | GCSE Learn `b7-warming`, after part 2 |
+| `orion-capsule-three-parachutes.webp` (960 x 946) | [jsc2022e045309, NASA](https://images.nasa.gov/details/jsc2022e045309), Yuma, Arizona, 13 September 2017 | NASA | Public domain (NASA) | Cropped, resized, WebP | GCSE Learn `p5-terminal`, after part 4 |
+| `goldstone-dish-antenna.webp` (960 x 640) | [PIA23214, NASA](https://images.nasa.gov/details/PIA23214), Goldstone, California, 11 February 2020 | NASA/JPL-Caltech | Public domain (NASA) | Resized, WebP | GCSE Learn `p6-uses`, after part 2 |
+| `solar-panels-florida.webp` (960 x 643) | [KSC-2009-6449, NASA](https://images.nasa.gov/details/KSC-2009-6449), Kennedy Space Center, 19 November 2009 | NASA/Jim Grossmann | Public domain (NASA) | Resized, WebP | GCSE Learn `p1-resources`, after part 3 |
+| `thermal-image-of-hand.webp` (960 x 614) | [Thermogram of normal hand, Wellcome Collection](https://wellcomecollection.org/works/ax2zp2qz) | Thermal Vision Research | CC BY 4.0 | Cropped, resized, WebP | GCSE Learn `p6-uses`, after part 3 |
+| `rontgen-hand-x-ray-1895.webp` (640 x 945) | [The bones of a hand with a ring on one finger, Wellcome Collection](https://wellcomecollection.org/works/wjc8ejn2) | Wilhelm Röntgen | CC BY-NC 4.0 | Resized, WebP | GCSE Learn `p6-uses`, after part 6 |
+| `red-blood-cells-sem-close-up.webp` (960 x 666) | [SEM of red blood corpuscles, close-up, Wellcome Collection](https://wellcomecollection.org/works/dzxq46ey) | David Gregory and Debbie Marshall | CC BY 4.0 | Resized, WebP | GCSE Learn `b2-blood`, after part 2 |
+
+Facts checked for captions: the comma's spread north ([Butterfly Conservation](https://www.butterfly-conservation.org/news-and-blog/have-you-seen-the-comeback-kid), which gives climate change and a change of caterpillar food plant as likely reasons, so the caption says "one of the reasons"); zinc uptake by alpine penny-cress ([PubMed 24976134](https://pubmed.ncbi.nlm.nih.gov/24976134/)).
+
+### KS3 photographs of the real thing, added 23 December 2026
+
+Placed by `public/assets/ks3-photos.js`, after the diagram for the paragraph that they support.
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `earth-half-in-daylight.webp` (780 x 780) | [PIA00232, NASA](https://images.nasa.gov/details/PIA00232), taken by Galileo on 11 December, after its second Earth flyby (1992) | NASA/JPL | Public domain (NASA) | Cropped, background darkened, WebP | KS3 `space`, paragraph 1 |
+| `air-sacs-in-a-lung-sem.webp` (960 x 710) | [SEM alveoli in the lung, Wellcome Collection](https://wellcomecollection.org/works/qk73a8yn) | David Gregory and Debbie Marshall | CC BY 4.0 | Resized, WebP | KS3 `the-body`, paragraph 1 |
+| `contributed-photos/filtering-a-blue-liquid.webp` (414 x 474) | Panel A of `separating-mixtures-filter-evaporate-crystals.webp` | Mr R Meade | With permission | Cropped to panel A without its letter | KS3 `separating-techniques`, paragraph 2 |
+
+Reused from the GCSE lessons, with KS3 captions: `melting-ice-at-zero` (`states-of-matter`), `red-blood-cells-sem-close-up` (`the-body`), `newly-fertilised-human-egg` (`reproduction`), `chlorine-bromine-iodine-bulbs` and `noble-gases-glowing` (`periodic-table`), `lifting-magnet-railway-rails` (`electricity`).
+
+Considered and not used: `potassium-under-oil`, because it would answer the first periodic table question; `universal-indicator-ph-tubes`, because the pH 7 tube looks yellow in the photo.
 
 ## Dr Narajos' own photographs, batch 1 (18 December 2026)
 

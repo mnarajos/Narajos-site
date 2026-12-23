@@ -1744,9 +1744,9 @@ function carbonDioxideComparison() {
   const beaker=(x,bubbles)=>'<path d="M'+x+' 40 V142 H'+(x+100)+' V40" fill="none" stroke="'+ink+'" stroke-width="2"/><path d="M'+(x+2)+' 65 H'+(x+98)+' V140 H'+(x+2)+' Z" fill="#dceef5"/>'+
     '<path d="M'+(x+50)+' 130 q-12 -18 0 -45 q12 12 0 45" fill="#d6edda" stroke="'+teal+'" stroke-width="2"/>'+Array.from({length:bubbles},(_,i)=>circle(x+55+(i%2)*8,74-i*11,3,'white',blue)).join('');
   return fig('Compare two carbon dioxide supplies',
-    'Two otherwise similar pondweed samples are compared at the same high light and temperature. The higher-carbon-dioxide setup shows more bubbles in the same time in this illustrative example. Bubble size can vary, so collected gas volume is a more reliable rate comparison.',
+    'Two otherwise similar pondweed samples are compared at the same high light and temperature. The higher-carbon-dioxide setup shows more bubbles in the same time in this illustrative example. Bubble size can vary, so measuring the volume of gas collected gives a more accurate rate.',
     beaker(20,1)+beaker(200,3)+text(70,24,'Less CO₂',blue,15)+text(250,24,'More CO₂',blue,15)+text(160,171,'Same light, heat and time',ink,15),
-    'More bubbles can suggest a faster rate, but bubble size varies. Compare collected gas volume per minute for a more reliable test. These bubbles are illustrative.',190);
+    'More bubbles can suggest a faster rate, but bubble size varies. Measuring the volume of gas collected per minute gives a more accurate rate. These bubbles are illustrative.',190);
 }
 function testCarbonDioxide(){return grouped(highLightExperiment,carbonDioxideComparison);}
 function ovulationAndLining() {

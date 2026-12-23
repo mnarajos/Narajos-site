@@ -1388,9 +1388,9 @@ const SECTIONS=[
     why:"A fitted trend can reduce the effect of random errors; joining the points follows each reading. Local interpolation can still be useful when justified."}]}]},
 
 {id:"range",area:"explore",name:"Samples outside the range",card:"Find the glucose in a sample that reads above the top standard.",start:N({urine:"x"}),model:"lab",help:true,intro:"A calibration curve can only be used between its lowest and highest standards.",tasks:[
- {id:"o1",type:"predict",m:"lab",need:N({urine:"x"}),title:"A very high sample",skill:"Explain why a sample beyond the standards cannot be read reliably",
+ {id:"o1",type:"predict",m:"lab",need:N({urine:"x"}),title:"A very high sample",skill:"Explain why a sample beyond the standards cannot be read accurately",
   q:"Run the method with patient X, whose urine is very high in glucose. Predict what you can read for X.",
-  out:[K("Nothing reliable"),O("A normal reading from the curve","Where does X's reading sit, compared with the 10 standard?"),O("A reading of zero","X has a lot of glucose.")],
+  out:[K("No accurate value"),O("A normal reading from the curve","Where does X's reading sit, compared with the 10 standard?"),O("A reading of zero","X has a lot of glucose.")],
   why:[K("It is beyond the top standard, where Cu²⁺ runs out"),O("Benedict's does not react at very high glucose concentrations","It reacts until the Cu²⁺ is used up."),O("The colorimeter cannot read brick-red tubes","It reads them; the problem is the curve.")],
   res:r=>`X read ${f2(uA(r,"X"))}; the 10 standard read ${f2(sA(r,10))}.`,
   because:"In this model the reagent capacity limits the response around 11 mmol dm⁻³, so very different concentrations can give almost the same reading. The observed standards do not support extrapolation."},
@@ -1455,9 +1455,9 @@ const SECTIONS=[
   hint:"What components are present in standards besides the substance being measured?",
   v:[{q:"Biuret reagent and a colorimeter are used to find the protein concentration in urine. Which blank cancels the reagent's own colour?",opts:[K("Water plus biuret reagent, treated like the standards"),O("Distilled water on its own, in a clean and dry cuvette","Water does not cancel the reagent's colour; that is included in every reading, though a calibration can still work if all readings share it."),O("The most concentrated of the protein standards","That would make the standards read below zero; it is not a reference for protein-free solution."),O("An empty cuvette, with no liquid in it at all","Air is not like the samples, and it cancels nothing.")],
     why:"A reagent blank (water plus biuret, treated like the standards) cancels the reagent's own colour, as the heated 0 tube does for Benedict's. Distilled water is a different reference: it leaves the reagent's colour in every reading."}]},
- {id:"a8",type:"multi",title:"Plan an investigation",skill:"Plan a reliable calibration for an unfamiliar sample",
+ {id:"a8",type:"multi",title:"Plan an investigation",skill:"Plan a valid calibration for an unfamiliar sample",
   hint:"How could the sample be brought within the standards, and how would the result be converted back?",
-  q:"A sample is expected to contain 20 to 40 mmol dm⁻³ glucose. Which steps belong in a reliable plan? Select all that apply.",
+  q:"A sample is expected to contain 20 to 40 mmol dm⁻³ glucose. Which steps belong in a valid plan? Select all that apply.",
   opts:[{t:"Dilute the sample 1 in 4 as a first attempt",ok:true,fb:"20 to 40 should become 5 to 10; check the reading really is within the standards."},{t:"Treat the diluted sample exactly like the standards",ok:true,fb:"Same volumes, heating and reading."},{t:"Check the diluted reading is within the standards, then multiply by the dilution factor",ok:true,fb:"Converts back to the original sample, once you know the reading can be trusted."},{t:"Repeat the test and use a mean",ok:true,fb:"Repeats reduce the effect of random error."},{t:"Make standards up to 40 from the 10 mmol dm⁻³ stock",ok:false,fb:"Dilution cannot make anything above 10."},{t:"Read the undiluted sample by extending the curve",ok:false,fb:"That is extrapolating beyond the standards."}],
   why:"Dilute into range, treat identically, convert back and repeat."},
  {id:"a9",type:"write",title:"Evaluate a conclusion",skill:"Evaluate a conclusion drawn from calibration data",

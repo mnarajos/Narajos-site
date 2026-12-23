@@ -22,6 +22,14 @@ Eighteen more Biology lessons. Each trap names its series on the page. Reports a
 
 Not yet placed: Photosynthesis and limiting factors, and Respiration in muscles and yeast. These two lessons use a different page layout with no "What next?" section; their traps are drafted and held.
 
+## Written Learn lessons for contraception, infertility and selective breeding (23 December 2026)
+
+These lessons now have their own Learn pages, so three traps sit there:
+
+- `b5-contra`: the contraceptive patch question (June 2018, Paper 2H), moved from `reproductive-hormones`.
+- `b6-breeding`: the parasite-resistant fish question (June 2023, Paper 2H), moved from `selection-and-variation`.
+- `b5-fertility`: a new question on two disadvantages of IVF. June 2023 Paper 2H, question 05.7: report and mark scheme (above). Credited: a low success rate, stress linked to the treatment, multiple births linked to their risk, and embryos that are created but not used. Not enough: "might not work", "side effects", "unethical", "unnatural", "the embryo cannot consent" and "designer babies".
+
 ## Chemistry lessons (22 December 2026)
 
 Seventeen more Chemistry lessons, from Combined Science: Trilogy Chemistry:

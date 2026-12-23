@@ -90,7 +90,7 @@
     summary.replaceChildren(icon, node('span', saved ? 'Saved' : 'Flashcard'));
     summary.classList.toggle('is-saved', saved > 0);
   }
-  function conceal(text, term) { const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return String(text).replace(new RegExp('(?<![\\p{L}\\p{N}])' + escaped + '(?![\\p{L}\\p{N}])', 'giu'), '…'); }
+  const conceal = window.KeystoneFlashMatch.conceal;
   function entryCard(e) {
     const a = node('article'), title = node('h2', e.term);
     a.className = 'dictionary-word-card';

@@ -4,7 +4,7 @@ export const gcseLearnTextB7 = {
   idea: "Organisms in a community depend on each other and on the non-living parts of their environment, so a change to one can affect the rest.",
   parts: [
    ["Key words", "A habitat is the place where an organism lives. A population is all the organisms of one species in a habitat. A community is all the populations of different species living in the same habitat. An ecosystem is the community together with the non-living parts of the environment."],
-   ["Competition", "Organisms compete for the things they need. Plants compete for light, space, water and mineral ions from the soil. Animals compete for food, mates and territory. Organisms of different species compete, and so do organisms of the same species."],
+   ["Competition", "Organisms compete for the things they need. Plants compete for light, space, water and mineral ions from the soil. Animals compete for food, mates and territory. Organisms of different species compete, and so do organisms of the same species. The photo below shows two birds of the same species fighting."],
    ["Interdependence", "Species depend on each other for food, shelter, pollination and seed dispersal. In a stable community, the species and the environmental factors are in balance, so the population sizes stay fairly constant. If one species is removed, other species in the community are affected. The first photo below shows a plant that depends on animals to spread its seeds. The video shows a bumblebee on blossom. Insects that visit flowers carry pollen from one flower to another, so plants depend on them for pollination."]
   ],
   watch: "A population is one species. A community is all the species in the habitat.",
@@ -32,7 +32,7 @@ export const gcseLearnTextB7 = {
   idea: "An adaptation is a feature that helps an organism to survive in its habitat. Adaptations can be structural, behavioural or functional.",
   parts: [
    ["Three types", "Structural adaptations are features of the body, such as the thick fur and white colour of a polar bear. Behavioural adaptations are ways that organisms act, such as birds migrating to a warmer place or animals resting in the shade to avoid overheating. Functional adaptations are to do with processes inside the body, such as a desert animal making very concentrated urine to save water. The first photo below shows structural adaptations in the feet of two water birds. The second photo shows sheep resting in the shade, which is a behavioural adaptation."],
-   ["Extremophiles", "Some organisms live in extreme conditions, such as high temperature, high pressure or high salt concentration. They are called extremophiles. They survive because they have adaptations to the conditions."],
+   ["Extremophiles", "Some organisms live in extreme conditions, such as high temperature, high pressure or high salt concentration. They are called extremophiles. They survive because they have adaptations to the conditions. The photo below shows a very salty lake where an extremophile lives."],
    ["Why adaptations matter", "Organisms with adaptations that suit their habitat are more likely to survive and reproduce. Over many generations, the species becomes better adapted. The photo below shows plants adapted to dry places."]
   ],
   watch: "When you describe an adaptation, say how the feature helps the organism to survive. Do not write only the feature.",
@@ -103,7 +103,7 @@ export const gcseLearnTextB7 = {
   idea: "People use land for building, farming, quarrying and dumping waste. This reduces the land that is left for other organisms.",
   parts: [
    ["Land use", "As the human population grows, more land is needed for building, quarrying, farming and dumping waste. Each use removes habitats from wild plants and animals."],
-   ["Peat bogs", "Peat bogs store a large amount of carbon. When peat is dug up for compost, the peat bog is destroyed and the habitat is lost. The peat decays or burns, and it releases carbon dioxide into the air."],
+   ["Peat bogs", "Peat bogs store a large amount of carbon. When peat is dug up for compost, the peat bog is destroyed and the habitat is lost. The peat decays or burns, and it releases carbon dioxide into the air. The photo below shows bog moss, one of the plants that peat forms from."],
    ["Deforestation", "Deforestation is the large-scale clearing of forest, mainly in tropical areas. Land is cleared to get timber, to grow crops for biofuels and to make farmland for cattle and rice fields. Deforestation reduces biodiversity, because habitats are lost. It increases the carbon dioxide in the air, because trees are burned or decay, and there are fewer trees to take in carbon dioxide by photosynthesis. The photo below shows forest clearance in Brazil, seen from space."]
   ],
   watch: "When you explain the effect of deforestation on carbon dioxide, give both causes: carbon dioxide is released, and less is removed.",
@@ -117,7 +117,7 @@ export const gcseLearnTextB7 = {
   idea: "Greenhouse gases such as carbon dioxide and methane cause global warming, and this affects living things.",
   parts: [
    ["Cause", "Carbon dioxide and methane are greenhouse gases. They absorb some of the energy that is radiated from the Earth's surface and keep the Earth warm. Human activities, such as burning fossil fuels and farming, increase the amounts of these gases in the air. This increases the average temperature of the Earth, which is called global warming."],
-   ["Biological effects", "Global warming melts ice and the sea level rises, so low-lying habitats flood. Temperature and rainfall change, so the distribution of species changes. Some species move to new areas, and changes in migration patterns can follow. Some species may die out if they cannot adapt or move. The photo below shows a glacier that is getting shorter."],
+   ["Biological effects", "Global warming melts ice and the sea level rises, so low-lying habitats flood. Temperature and rainfall change, so the distribution of species changes. Some species move to new areas, and changes in migration patterns can follow. Some species may die out if they cannot adapt or move. The first photo below shows a glacier that is getting shorter. The second photo shows a butterfly that has spread north in Britain."],
    ["Reading the evidence", "Scientists collect evidence about climate change from many places. News reports may simplify or exaggerate the evidence, so you need to judge whether a source may be biased."]
   ],
   watch: "Global warming is different from the ozone layer problem. It is caused by greenhouse gases.",
