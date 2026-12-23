@@ -62,7 +62,7 @@
   group(1, "polysac", ["monopoly", "sugars"], [biology + "3-2-carbohydrates"], [
     word("polysaccharide", "Polysaccharide", "A large carbohydrate made of many monosaccharide units joined together.", { variants: ["polysaccharides"], example: "Poly- means many." }),
     word("glycogen", "Glycogen", "A highly branched chain of glucose units. Animals store glucose in this form.", { topics: [1, 5, 6] }),
-    word("starch", "Starch", "A plant carbohydrate made from many glucose units. Plants store glucose in this form.", { topics: [1, 3, 5] }),
+    word("starch", "Starch", "A storage polysaccharide in plants, made of many α-glucose units.", { topics: [1, 3, 5] }),
     word("cellulose", "Cellulose", "A carbohydrate made of long, straight chains of β-glucose. Bundles of these chains strengthen plant cell walls.", { topics: [1, 2, 3] }),
     word("amylose", "Amylose", "The part of starch made mostly of long, unbranched chains of α-glucose."),
     word("amylopectin", "Amylopectin", "The part of starch made of branched chains of α-glucose."),
@@ -109,7 +109,7 @@
     word("active-site", "Active site", "The region of an enzyme that binds its substrate during a reaction.", { variants: ["active sites"], topics: [1, 5, 6] }),
     word("enzyme-substrate", "Substrate (enzyme)", "The substance an enzyme binds and acts on in a reaction.", { support: "selective", variants: ["substrate", "substrates"], match: { cue: "enzyme|cataly|active site|inhibit|product|reaction|bind|amylase|lipase|lactase|reactant|hydroly" }, topics: [1, 3, 5, 6] }),
     word("activation-energy", "Activation energy", "The energy needed for reacting particles to reach a state from which the reaction can proceed.", { here: "An enzyme lowers the activation energy for its reaction." }),
-    word("induced-fit", "Induced fit", "A change in an enzyme’s shape as a substrate binds to it.", { variants: ["induced-fit model", "induced fit model"], here: "The change helps the enzyme speed up the reaction." }),
+    word("induced-fit", "Induced fit", "A model of enzyme action in which the active site changes shape slightly as the substrate binds, so that it fits the substrate more closely.", { variants: ["induced-fit model", "induced fit model"], here: "The change helps the enzyme speed up the reaction." }),
     word("enzyme-substrate-complex", "Enzyme–substrate complex", "The structure formed when a substrate binds to the active site of an enzyme.", { variants: ["enzyme–substrate complexes", "enzyme-substrate complex", "enzyme-substrate complexes"] }),
   ]);
 
@@ -122,12 +122,12 @@
 
   group(1, "nucleic", ["monopoly"], [biology + "3-5-nucleic-acids", biology + "14-2-dna-structure-and-sequencing"], [
     word("dna", "DNA", "The molecule that stores genetic information in the order of its bases.", { variants: ["deoxyribonucleic acid"], topics: [1, 2, 4, 7, 8] }),
-    word("rna", "RNA", "A molecule made of a chain of units containing ribose. Different forms of RNA have different jobs in cells.", { variants: ["ribonucleic acid"], topics: [1, 4, 8] }),
+    word("rna", "RNA", "A nucleic acid made from nucleotides containing ribose, usually with a single polynucleotide strand.", { variants: ["ribonucleic acid"], here: "Different forms of RNA have different jobs in cells.", topics: [1, 4, 8] }),
     word("nucleotide", "Nucleotide", "A molecule made of a pentose sugar, a nitrogen-containing base and a phosphate group; the building block of DNA and RNA.", { variants: ["nucleotides"], topics: [1, 4, 8] }),
     word("nitrogenous-base", "Nitrogenous base", "The part of a nucleotide that can pair with a matching base on another DNA or RNA strand.", { variants: ["nitrogenous bases", "organic base", "organic bases", "nitrogen-containing base"], synonyms: ["DNA base", "RNA base"] }),
     word("phosphodiester-bond", "Phosphodiester bond", "A covalent bond that forms between the phosphate group of one nucleotide and the pentose of another in a condensation reaction.", { variants: ["phosphodiester bonds"], support: "selective", topics: [1, 4, 8] }),
     word("antiparallel", "Antiparallel", "Side by side and running in opposite directions.", { support: "selective", here: "One strand of the DNA double helix runs 5′ to 3′ while the other runs 3′ to 5′." }),
-    word("complementary-base-pairing", "Complementary base pairing", "The matching of particular bases between nucleic acid strands.", { variants: ["complementary base pairs", "complementary bases"], example: "In DNA, A pairs with T and C pairs with G.", topics: [1, 4, 8] }),
+    word("complementary-base-pairing", "Complementary base pairing", "The specific pairing of bases between two polynucleotide strands: adenine with thymine (uracil in RNA) and cytosine with guanine.", { variants: ["complementary base pairs", "complementary bases"], topics: [1, 4, 8] }),
   ]);
 
   group(1, "replication", ["nucleic"], [biology + "14-4-dna-replication-in-prokaryotes", biology + "14-5-dna-replication-in-eukaryotes"], [
@@ -138,7 +138,7 @@
   ]);
 
   group(1, "atp", ["nucleic", "monopoly"], [biology + "6-4-atp-adenosine-triphosphate"], [
-    word("atp", "ATP", "A molecule cells use to supply energy for processes that need it. Reactions that break down ATP can be linked to these processes.", { variants: ["adenosine triphosphate"], topics: [1, 2, 3, 5, 6, 8] }),
+    word("atp", "ATP", "A molecule used for transferring small amounts of energy to cellular processes.", { variants: ["adenosine triphosphate"], here: "Reactions that break down ATP can be linked to these processes.", topics: [1, 2, 3, 5, 6, 8] }),
     word("inorganic-phosphate", "Inorganic phosphate", "Phosphate present as a free ion. ATP hydrolysis can release it.", { variants: ["inorganic phosphate ion", "inorganic phosphate ions"], synonyms: ["Pi"], topics: [1, 5, 6] }),
     word("phosphorylation", "Phosphorylation", "The addition of a phosphate group to a molecule, which often makes it more reactive.", { variants: ["phosphorylate", "phosphorylates", "phosphorylated"], topics: [1, 5, 6, 8] }),
     word("atp-synthase", "ATP synthase", "An enzyme that joins ADP and inorganic phosphate to make ATP.", { topics: [1, 5] }),
@@ -178,7 +178,7 @@
     word("vesicle", "Vesicle", "A small sac enclosed by a membrane. Vesicles can carry substances within a cell or to its surface.", { variants: ["vesicles"], topics: [2, 6] }),
     word("lysosome", "Lysosome", "A membrane-enclosed structure containing enzymes that break down substances inside a cell.", { variants: ["lysosomes"] }),
     word("chitin", "Chitin", "A tough carbohydrate that strengthens structures such as fungal cell walls and insect outer skeletons.", { support: "selective", topics: [2, 3] }),
-    word("tissue", "Tissue", "A group of cells organised to carry out a job.", { status: "prerequisite", variants: ["tissues"], topics: [2, 3, 6] }),
+    word("tissue", "Tissue", "A group of similar cells working together to perform a function.", { status: "prerequisite", variants: ["tissues"], topics: [2, 3, 6] }),
   ]);
 
   group(2, "prok", ["euk", "nucleic"], [biology + "4-2-prokaryotic-cells"], [
@@ -392,10 +392,10 @@
   ]);
 
   group(4, "dnachrom", ["nucleic", "euk"], [biology + "14-2-dna-structure-and-sequencing", biology + "14-6-dna-repair"], [
-    word("gene", "Gene", "A stretch of DNA containing instructions for making a protein or a functional RNA.", { variants: ["genes"], topics: [4, 7, 8] }),
+    word("gene", "Gene", "A sequence of DNA bases that codes for a polypeptide or a functional RNA.", { variants: ["genes"], topics: [4, 7, 8] }),
     word("chromosome", "Chromosome", "A long DNA molecule associated with proteins and carrying genes.", { variants: ["chromosomes"], topics: [2, 4, 7, 8], here: "In the nucleus of a eukaryotic cell, proteins help package the DNA into chromosomes." }),
     word("histone", "Histone", "A protein that DNA wraps around to help package it in the nucleus.", { variants: ["histones"], topics: [4, 8], here: "Changes to histones can affect how easily a cell can use its genes." }),
-    word("locus", "Locus", "The position of a gene or other DNA sequence on a chromosome.", { variants: ["loci"], support: "selective", topics: [4, 7, 8] }),
+    word("locus", "Locus", "The fixed position of a gene on a chromosome.", { variants: ["loci"], support: "selective", topics: [4, 7, 8] }),
     word("allele", "Allele", "One version of a DNA sequence at a particular position. In inheritance questions it usually means one version of a gene.", { variants: ["alleles"], topics: [4, 7, 8] }),
   ]);
 
@@ -408,7 +408,7 @@
 
   group(4, "rnas", ["dnachrom"], [biology + "15-1-the-genetic-code", biology + "17-3-whole-genome-sequencing", biology + "17-5-genomics-and-proteomics"], [
     word("genome", "Genome", "The complete set of genetic material in a cell or organism, including DNA that does not code for proteins.", { variants: ["genomes"], topics: [4, 8] }),
-    word("proteome", "Proteome", "The full range of proteins that a cell or organism can produce (or can code for). Which of them are present at a given time depends on the cell type and conditions.", { variants: ["proteomes"], support: "selective", topics: [4, 8], here: "Different cells can contain different proteins even though they have the same genome." }),
+    word("proteome", "Proteome", "The full range of proteins that a cell or organism can produce.", { variants: ["proteomes"], support: "selective", topics: [4, 8], here: "Which of them are present at a given time depends on the cell type and conditions. Different cells can contain different proteins even though they have the same genome." }),
     word("messenger-rna", "Messenger RNA", "An RNA copy of genetic instructions that a ribosome can read to make a protein chain.", { variants: ["mRNA"], topics: [4, 8] }),
     word("transfer-rna", "Transfer RNA", "An RNA molecule that brings an amino acid to the ribosome and matches it to the messenger RNA instruction.", { variants: ["tRNA"], topics: [4, 8] }),
   ]);
@@ -417,7 +417,7 @@
     word("transcription", "Transcription", "Making an RNA copy from the base sequence of a DNA strand.", { variants: ["transcribe", "transcribed", "transcribing"], topics: [4, 8], here: "In eukaryotes the first RNA copy of a protein-coding gene is usually edited before it is translated." }),
     word("rna-polymerase", "RNA polymerase", "An enzyme that joins RNA nucleotides using a DNA strand as the template.", { topics: [4, 8] }),
     word("intron", "Intron", "A section copied from DNA into the first RNA transcript but removed when that RNA is spliced.", { variants: ["introns"], support: "selective", topics: [4, 8] }),
-    word("exon", "Exon", "A section of the first RNA transcript that stays in the mature RNA after splicing.", { variants: ["exons"], support: "selective", topics: [4, 8], here: "Exons can include parts that do not specify amino acids." }),
+    word("exon", "Exon", "A base sequence in a gene that codes for a sequence of amino acids.", { variants: ["exons"], here: "It remains in mature mRNA after splicing.", support: "selective", topics: [4, 8], here: "Exons can include parts that do not specify amino acids." }),
     word("rna-splicing", "RNA splicing", "Removing introns from an RNA copy and joining the remaining sections together.", { variants: ["splicing", "spliced"], match: { cue: "RNA|intron|exon|transcript" }, support: "selective", topics: [4, 8] }),
   ]);
 
@@ -427,11 +427,11 @@
   ]);
 
   group(4, "mutation", ["code", "replication"], [biology + "14-6-dna-repair", biology + "19-2-population-genetics"], [
-    word("gene-mutation", "Gene mutation", "A change in the sequence of DNA bases in a gene.", { variants: ["gene mutations", "mutation", "mutations"], match: { cue: "gene|DNA|base|allele|codon|protein|amino acid|mutagen|organism|selection" }, topics: [4, 7, 8] }),
+    word("gene-mutation", "Gene mutation", "A change in the DNA base sequence of a gene that produces a new allele.", { variants: ["gene mutations", "mutation", "mutations"], match: { cue: "gene|DNA|base|allele|codon|protein|amino acid|mutagen|organism|selection" }, topics: [4, 7, 8] }),
     word("base-substitution", "Base substitution", "A change in which one base in DNA is replaced with a different base.", { variants: ["substitution", "substitutions", "base substitutions"], match: { cue: "DNA|base|mutation|codon|amino acid|triplet" }, topics: [4, 8] }),
     word("base-deletion", "Base deletion", "Loss of one or more bases from a DNA sequence.", { variants: ["deletion", "deletions", "base deletions"], match: { cue: "DNA|base|mutation|codon|amino acid|triplet|reading frame" }, topics: [4, 8] }),
     word("frameshift", "Frameshift", "A change in how bases are grouped into sets of three when the instructions for a protein are read.", { variants: ["frame shift", "frameshift mutation", "frameshift mutations"], support: "selective", here: "Adding or removing a number of bases that is not a multiple of three can change the groups that follow.", topics: [4, 8] }),
-    word("mutagen", "Mutagen", "Something that increases the chance of a change in DNA.", { variants: ["mutagens", "mutagenic", "mutagenic agent", "mutagenic agents"], support: "selective", example: "Ultraviolet light can act as a mutagen.", topics: [4, 8] }),
+    word("mutagen", "Mutagen", "A factor that increases the rate at which mutations occur.", { variants: ["mutagens", "mutagenic", "mutagenic agent", "mutagenic agents"], support: "selective", example: "Ultraviolet light can act as a mutagen.", topics: [4, 8] }),
   ]);
 
   group(4, "chromut", ["dnachrom", "meiosis"], [biology + "13-2-chromosomal-basis-of-inherited-disorders"], [
@@ -444,7 +444,7 @@
     word("gamete", "Gamete", "A reproductive cell with one set of chromosomes. Two gametes can fuse at fertilisation.", { variants: ["gametes"], topics: [4, 7], example: "Sperm cells and egg cells are gametes." }),
     word("haploid", "Haploid", "Having one complete set of chromosomes.", { topics: [4, 7] }),
     word("diploid", "Diploid", "Having two complete sets of chromosomes.", { topics: [4, 7] }),
-    word("homologous-chromosomes", "Homologous chromosomes", "Two chromosomes carrying the same genes at corresponding positions. They can carry different versions of those genes.", { variants: ["homologous chromosome", "homologous pairs", "homologous pair"], support: "selective", topics: [4, 7] }),
+    word("homologous-chromosomes", "Homologous chromosomes", "A pair of chromosomes carrying the same genes at the same positions. They can carry different alleles of those genes.", { variants: ["homologous chromosome", "homologous pairs", "homologous pair"], support: "selective", topics: [4, 7] }),
   ]);
 
   group(4, "meiosisvar", ["meiosis"], [biology + "11-1-the-process-of-meiosis"], [
@@ -453,7 +453,7 @@
   ]);
 
   group(4, "natsel", ["dnachrom", "mutation", "meiosisvar"], [biology + "18-1-understanding-evolution", biology + "19-1-population-evolution"], [
-    word("genetic-diversity", "Genetic diversity", "The variety of inherited DNA differences within a group, such as the number of different alleles in a population.", { topics: [4, 7] }),
+    word("genetic-diversity", "Genetic diversity", "The number of different alleles of each gene in a population.", { topics: [4, 7] }),
     word("natural-selection", "Natural selection", "Individuals with certain inherited features tend to leave more offspring in a particular environment. Over generations those features can become more common.", { topics: [4, 7] }),
     word("selection-pressure", "Selection pressure", "An aspect of the environment that affects which inherited features make leaving offspring more likely.", { variants: ["selection pressures", "selective pressure"], support: "selective", topics: [4, 7] }),
     word("adaptation", "Adaptation (evolution)", "An inherited feature that increases an organism’s chance of surviving and reproducing in a particular environment.", { variants: ["adaptation", "adaptations", "adapted"], match: { cue: "organism|surviv|reproduc|species|plant|animal|selection|environment|feature" }, topics: [3, 4, 7] }),
