@@ -121,11 +121,11 @@ export const gcseLearnTextP6 = {
   idea: "Different electromagnetic waves are useful for different jobs because of their different properties.",
   parts: [
    ["Radio waves", "Radio waves are used for television and radio broadcasting and for communication. They can travel long distances."],
-   ["Microwaves", "Microwaves are used for satellite communications and for cooking food. Microwaves pass through the atmosphere to a satellite. In cooking, water molecules in the food absorb them and the food heats up."],
-   ["Infrared", "Infrared is used in electrical heaters, cooking food and infrared cameras."],
+   ["Microwaves", "Microwaves are used for satellite communications and for cooking food. Microwaves pass through the atmosphere to a satellite. In cooking, water molecules in the food absorb them and the food heats up. The photo below shows a dish that sends and receives microwaves."],
+   ["Infrared", "Infrared is used in electrical heaters, cooking food and infrared cameras. The photo below was taken with an infrared camera."],
    ["Visible light", "Visible light is used in fibre optic communications and in photography."],
    ["Ultraviolet", "Ultraviolet is used in energy-efficient lamps and in sun tanning. Some materials absorb ultraviolet and give out visible light. In the video below, a UV torch is shone into a tub and a small animal in it glows."],
-   ["X-rays and gamma rays", "X-rays are used in medical imaging and treatments, because they pass through soft tissue but are absorbed by bones. Gamma rays are used to treat cancer and to sterilise equipment."],
+   ["X-rays and gamma rays", "X-rays are used in medical imaging and treatments, because they pass through soft tissue but are absorbed by bones. Gamma rays are used to treat cancer and to sterilise equipment. The photo below is one of the first X-ray pictures ever made."],
    ["Higher tier", "This is Higher tier content. You should be able to give brief explanations of why each type of wave is suitable for its use."]
   ],
   watch: "Match the use to the property. For example, X-rays are used for bones because bones absorb them and soft tissue does not.",

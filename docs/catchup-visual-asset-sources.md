@@ -222,6 +222,23 @@ Wikimedia Commons refused API requests from Claude's workspace on 22 December 20
 
 The impala caption follows the observer's own note, which says that the animals were running back and forth for the joy of it, so it does not claim that they were afraid. The cause of the pink colour was checked against Parks Victoria's explanation of the salt lake at Westgate Park. Emphysema is shown on its own: Wellcome's images of healthy alveoli give no magnification, so a side-by-side comparison could mislead.
 
+### GCSE Learn photographs added 23 December 2026: second pictures for lesson parts
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `coots-fighting.webp` (960 x 640) | [iNaturalist observation 250515733](https://www.inaturalist.org/observations/250515733), London, 17 May 2013 | Blythe Nilson | CC BY-NC 4.0 | Resized, WebP | GCSE Learn `b7-communities`, after part 2 |
+| `dinosaur-footprints-colorado.webp` (960 x 938) | [iNaturalist observation 181499936](https://www.inaturalist.org/observations/181499936), Colorado, USA, 2 September 2023 | heyskye | CC BY-NC 4.0 | Cropped, resized, WebP | GCSE Learn `b6-fossils`, after part 1 |
+| `alpine-penny-cress-lead-spoil.webp` (960 x 643) | [iNaturalist observation 44228741](https://www.inaturalist.org/observations/44228741), Gang Mine Reserve, Derbyshire, 14 April 2020 | Rick Osborn | CC BY-NC 4.0 | Resized, WebP | GCSE Learn `c10-metals`, after part 2 |
+| `comma-butterfly-wales.webp` (960 x 836) | [iNaturalist observation 90876657](https://www.inaturalist.org/observations/90876657), Llanelltyd, Wales, 12 August 2021 | Matthew Cock | CC BY-NC 4.0 | Cropped, resized, WebP | GCSE Learn `b7-warming`, after part 2 |
+| `orion-capsule-three-parachutes.webp` (960 x 946) | [jsc2022e045309, NASA](https://images.nasa.gov/details/jsc2022e045309), Yuma, Arizona, 13 September 2017 | NASA | Public domain (NASA) | Cropped, resized, WebP | GCSE Learn `p5-terminal`, after part 4 |
+| `goldstone-dish-antenna.webp` (960 x 640) | [PIA23214, NASA](https://images.nasa.gov/details/PIA23214), Goldstone, California, 11 February 2020 | NASA/JPL-Caltech | Public domain (NASA) | Resized, WebP | GCSE Learn `p6-uses`, after part 2 |
+| `solar-panels-florida.webp` (960 x 643) | [KSC-2009-6449, NASA](https://images.nasa.gov/details/KSC-2009-6449), Kennedy Space Center, 19 November 2009 | NASA/Jim Grossmann | Public domain (NASA) | Resized, WebP | GCSE Learn `p1-resources`, after part 3 |
+| `thermal-image-of-hand.webp` (960 x 614) | [Thermogram of normal hand, Wellcome Collection](https://wellcomecollection.org/works/ax2zp2qz) | Thermal Vision Research | CC BY 4.0 | Cropped, resized, WebP | GCSE Learn `p6-uses`, after part 3 |
+| `rontgen-hand-x-ray-1895.webp` (640 x 945) | [The bones of a hand with a ring on one finger, Wellcome Collection](https://wellcomecollection.org/works/wjc8ejn2) | Wilhelm Röntgen | CC BY-NC 4.0 | Resized, WebP | GCSE Learn `p6-uses`, after part 6 |
+| `red-blood-cells-sem-close-up.webp` (960 x 666) | [SEM of red blood corpuscles, close-up, Wellcome Collection](https://wellcomecollection.org/works/dzxq46ey) | David Gregory and Debbie Marshall | CC BY 4.0 | Resized, WebP | GCSE Learn `b2-blood`, after part 2 |
+
+Facts checked for captions: the comma's spread north ([Butterfly Conservation](https://www.butterfly-conservation.org/news-and-blog/have-you-seen-the-comeback-kid), which gives climate change and a change of caterpillar food plant as likely reasons, so the caption says "one of the reasons"); zinc uptake by alpine penny-cress ([PubMed 24976134](https://pubmed.ncbi.nlm.nih.gov/24976134/)).
+
 ## Dr Narajos' own photographs, batch 1 (18 December 2026)
 
 Source: photographs taken by the site owner, Dr Narajos, on his own phone. Licence: own work (photographs the owner took); covered by the site's [Terms of Use](../public/terms/index.html) (personal study and classroom teaching; commercial reuse needs permission). Credit shown with each figure: "Author's own photograph", linked to `/terms/` with a faint dotted underline that is always visible (his decision, 18 December 2026; a hover-only link was rejected because it fails on touch screens, keyboards and screen readers). Registered in `public/assets/catchup-photos.js` with licence `author`; files in `public/assets/own-photos/`. All files were resized and converted to WebP, which removes location and date metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text.

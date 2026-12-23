@@ -121,7 +121,7 @@ export const gcseLearnTextC9 = {
   idea: "This is Higher tier content. Copper ores are running low, so new methods such as phytomining and bioleaching are used to get copper from low-grade ores.",
   parts: [
    ["The problem", "This is Higher tier content. The Earth's resources of metal ores are limited. Copper ores are becoming scarce. Traditional mining digs up and moves huge amounts of rock, which harms the environment. The photo below shows a traditional copper mine."],
-   ["Phytomining", "Plants grow on soil that contains copper compounds. The plants absorb the copper compounds. The plants are harvested and burned, and the ash contains the metal compounds."],
+   ["Phytomining", "Plants grow on soil that contains copper compounds. The plants absorb the copper compounds. The plants are harvested and burned, and the ash contains the metal compounds. The photo below shows a plant that absorbs metal compounds from the soil."],
    ["Bioleaching", "Bacteria feed on low-grade ore and make a leachate, a solution that contains copper compounds."],
    ["Getting the copper", "The copper can be obtained from the solutions by displacement using scrap iron, or by electrolysis. Iron is more reactive than copper, so iron displaces copper from the solution."],
    ["Evaluating the methods", "These methods avoid digging up and disposing of large amounts of rock. However, they are slower than traditional methods."]

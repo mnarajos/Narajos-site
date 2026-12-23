@@ -79,7 +79,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Non-renewable", "Fossil fuels (coal, oil and gas) and nuclear fuel will run out. Burning fossil fuels releases carbon dioxide, and coal and oil also release sulfur dioxide. Nuclear power does not release carbon dioxide, but it makes radioactive waste."],
    ["Renewable", "Renewable resources are replenished (replaced) as they are used, so they will not run out. They include the Sun (solar), wind, water waves, tides, hydroelectricity, geothermal energy, and biofuel. Most do not release carbon dioxide when they generate electricity. The photo below shows a wind farm at sea."],
-   ["Reliability", "Some renewable resources depend on the weather or the time of day. Wind turbines work only when there is wind, and solar cells work only in daylight. Tides are predictable, so they are reliable."],
+   ["Reliability", "Some renewable resources depend on the weather or the time of day. Wind turbines work only when there is wind, and solar cells work only in daylight. Tides are predictable, so they are reliable. The photo below shows solar panels."],
    ["Comparing", "When comparing, think about reliability, cost and how much pollution is caused. Also think about the effect on wildlife and the landscape, and how quickly the power can be turned on and off."]
   ],
   watch: "Do not say renewable resources have no environmental effects. For example, wind turbines can spoil views and harm birds.",
@@ -250,7 +250,7 @@ export const gcseLearnTextP1 = {
    ["Starting to fall", "At first, the only big force is weight, so the object accelerates downwards at about 9.8 m/s²."],
    ["Air resistance increases", "As the object speeds up, the air resistance increases. So the resultant force gets smaller, and the acceleration gets smaller."],
    ["Terminal velocity", "Eventually, the air resistance equals the weight. The resultant force is zero, so the object stops accelerating and falls at a constant speed. This is terminal velocity. The photo below shows skydivers falling before their parachutes open."],
-   ["Parachutes", "When a parachute opens, the air resistance becomes much bigger than the weight. The skydiver slows down. As the speed falls, so does air resistance, until the forces balance again at a smaller terminal velocity."]
+   ["Parachutes", "When a parachute opens, the air resistance becomes much bigger than the weight. The skydiver slows down. As the speed falls, so does air resistance, until the forces balance again at a smaller terminal velocity. The photo below shows a spacecraft under three parachutes."]
   ],
   watch: "At terminal velocity the object is still falling. It has stopped accelerating, not stopped moving.",
   take: [

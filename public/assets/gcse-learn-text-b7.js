@@ -4,7 +4,7 @@ export const gcseLearnTextB7 = {
   idea: "Organisms in a community depend on each other and on the non-living parts of their environment, so a change to one can affect the rest.",
   parts: [
    ["Key words", "A habitat is the place where an organism lives. A population is all the organisms of one species in a habitat. A community is all the populations of different species living in the same habitat. An ecosystem is the community together with the non-living parts of the environment."],
-   ["Competition", "Organisms compete for the things they need. Plants compete for light, space, water and mineral ions from the soil. Animals compete for food, mates and territory. Organisms of different species compete, and so do organisms of the same species."],
+   ["Competition", "Organisms compete for the things they need. Plants compete for light, space, water and mineral ions from the soil. Animals compete for food, mates and territory. Organisms of different species compete, and so do organisms of the same species. The photo below shows two birds of the same species fighting."],
    ["Interdependence", "Species depend on each other for food, shelter, pollination and seed dispersal. In a stable community, the species and the environmental factors are in balance, so the population sizes stay fairly constant. If one species is removed, other species in the community are affected. The first photo below shows a plant that depends on animals to spread its seeds. The video shows a bumblebee on blossom. Insects that visit flowers carry pollen from one flower to another, so plants depend on them for pollination."]
   ],
   watch: "A population is one species. A community is all the species in the habitat.",
@@ -117,7 +117,7 @@ export const gcseLearnTextB7 = {
   idea: "Greenhouse gases such as carbon dioxide and methane cause global warming, and this affects living things.",
   parts: [
    ["Cause", "Carbon dioxide and methane are greenhouse gases. They absorb some of the energy that is radiated from the Earth's surface and keep the Earth warm. Human activities, such as burning fossil fuels and farming, increase the amounts of these gases in the air. This increases the average temperature of the Earth, which is called global warming."],
-   ["Biological effects", "Global warming melts ice and the sea level rises, so low-lying habitats flood. Temperature and rainfall change, so the distribution of species changes. Some species move to new areas, and changes in migration patterns can follow. Some species may die out if they cannot adapt or move. The photo below shows a glacier that is getting shorter."],
+   ["Biological effects", "Global warming melts ice and the sea level rises, so low-lying habitats flood. Temperature and rainfall change, so the distribution of species changes. Some species move to new areas, and changes in migration patterns can follow. Some species may die out if they cannot adapt or move. The first photo below shows a glacier that is getting shorter. The second photo shows a butterfly that has spread north in Britain."],
    ["Reading the evidence", "Scientists collect evidence about climate change from many places. News reports may simplify or exaggerate the evidence, so you need to judge whether a source may be biased."]
   ],
   watch: "Global warming is different from the ozone layer problem. It is caused by greenhouse gases.",
