@@ -489,7 +489,7 @@
   };
   window.KeystoneHumanLessons["f176/a1"].explanationDiagram = {
     src:"/human-biology/brain-regions.svg", width:280, height:300, compact:true,
-    alt:"Simplified side view of the brain. The cerebrum forms the large upper part. The cerebellum lies toward the back, behind the brainstem; the medulla connects with the spinal cord below.",
+    alt:"Simplified side view of the brain, front to the left. The cerebrum forms the large upper part. The cerebellum lies toward the back, below the cerebrum; the medulla, shown as a darker band on the stem, connects with the spinal cord below.",
     caption:"Locate the cerebrum, cerebellum and medulla in this simplified side view. The medulla continues into the spinal cord."
   };
   window.KeystoneHumanLessons["f173/a3"].explanationDiagram = {
