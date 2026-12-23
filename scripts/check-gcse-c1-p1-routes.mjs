@@ -5,8 +5,6 @@ import { servePublic } from './browser-test-site.mjs';
 import { completeInlineLesson } from './senior-lesson-helpers.mjs';
 
 const links=[
- {topic:'c1',id:'particles',title:'Protons, neutrons, and electrons',learn:'atomic-number',learnTitle:'Atomic number and isotopes',label:'Atomic number and charge',scope:/Revise also includes particle properties and mass-number/i, positives:['What is the atomic number of the atom in the diagram?','Why does an atom have no overall charge?']},
- {topic:'c1',id:'isotopes',title:'Isotopes and relative atomic mass',learn:'atomic-number',learnTitle:'Atomic number and isotopes',label:'Proton number and isotopes',scope:/Revise also includes relative atomic mass/i, positives:['What are isotopes?','Atom X has 6 protons and 6 neutrons. Atom Y has 6 protons and 8 neutrons. Are X and Y atoms of the same element?']},
  {topic:'p1',id:'conserve',title:'Conservation and dissipation of energy',learn:'energy-stores',learnTitle:'Energy stores and transfers',label:'Conservation and energy dissipated',scope:/Revise also includes insulation/i,positives:['Which statement about energy is correct?','Where does most ‘wasted’ energy end up?','A ball is dropped and hits the ground. Describe the energy transfers as it falls and when it lands.','A student wrote this about energy.','A bouncing ball rises a little lower after each bounce. Which explanation is correct?']},
  {topic:'p1',id:'power',title:'Power',learn:'energy-transfer',learnTitle:'Power and energy',label:'Power as energy transferred per second',scope:/Revise also includes power as work done per second/i,positives:['A motor transfers 1200 J in 60 s. Calculate its power.','What is 1 watt equal to?','Complete the sentences about power.','A 2000 W kettle is switched on for 90 s. Calculate the energy it transfers.']}
 ];
@@ -79,10 +77,10 @@ try {
  await page.locator('#gear > summary').press('Enter');
  await page.getByRole('radio',{name:'Higher',exact:true}).check();
  await page.keyboard.press('Escape');
- await loadQuestion('c1','particles','What is the atomic number of the atom in the diagram?');
+ await loadQuestion('p1','power','What is 1 watt equal to?');
  const tier=await page.evaluate(()=>window.__k.ev('L.tier'));const cPrompt=await page.locator('#qf legend').innerText();
- const cInput=page.locator('input[name=a][value="1"]');await cInput.press('Space');await page.getByRole('button',{name:'Reteach: Atomic number and charge'}).press('Enter');
- await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:'Atomic number and isotopes',exact:true}).waitFor();
+ const cInput=page.locator('input[name=a][value="1"]');await cInput.press('Space');await page.getByRole('button',{name:'Reteach: Power as energy transferred per second'}).press('Enter');
+ await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:'Power and energy',exact:true}).waitFor();
  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
  assert(await cInput.isChecked(),'Unchecked C1 response is preserved');assert.equal(await page.locator('#qf legend').innerText(),cPrompt);assert(await page.locator('#fb').isHidden());assert.equal(await page.evaluate(()=>window.__k.ev('L.tier')),tier);
  await loadQuestion('p1','conserve','Which statement about energy is correct?');
@@ -94,6 +92,8 @@ try {
  await writtenLesson(page,base,'p1','efficiency','Efficiency');
  await writtenLesson(page,base,'p1','stores','Energy stores and systems');
  await writtenLesson(page,base,'c1','ptable','The periodic table');
+ await writtenLesson(page,base,'c1','particles','Protons, neutrons, and electrons');
+ await writtenLesson(page,base,'c1','isotopes','Isotopes and relative atomic mass');
  // Complete the real guided Power and energy lesson, then follow the exact
  // originating Efficiency destination rather than a generic topic link.
  await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.9.energy-transfer'));

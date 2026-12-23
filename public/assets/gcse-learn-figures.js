@@ -631,8 +631,109 @@ export function neutralisationGraph() {
     "The lines meet at 30 cm³. This volume of alkali just neutralises the acid. The values are made up to show the pattern.");
 }
 
+// A lithium atom: three protons and four neutrons in the nucleus, three electrons around it.
+export function atomLithium() {
+  const P = (x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="#f3b6a6" stroke="#9c3d27" stroke-width="1.6"/><path d="M${x - 4} ${y}H${x + 4}M${x} ${y - 4}V${y + 4}" stroke="#000" stroke-width="1.6"/>`;
+  const N = (x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="#d9dee3" stroke="#59636f" stroke-width="1.6"/>`;
+  const E = (x, y) => `<circle cx="${x}" cy="${y}" r="7" fill="#bcd4f0" stroke="#2f5f96" stroke-width="1.6"/><path d="M${x - 3.5} ${y}H${x + 3.5}" stroke="#000" stroke-width="1.6"/>`;
+  return picture("A lithium atom",
+    diagram("A lithium atom. The nucleus at the centre has three protons, each marked with a plus sign, and four neutrons. Two electrons, each marked with a minus sign, are on an inner ring, and one electron is on an outer ring.", `
+      <circle cx="100" cy="112" r="50" fill="none" stroke="#8a949e" stroke-width="1.4"/><circle cx="100" cy="112" r="88" fill="none" stroke="#8a949e" stroke-width="1.4"/>
+      ${N(88, 100)}${P(106, 100)}${P(84, 116)}${N(100, 114)}${P(116, 116)}${N(92, 130)}${N(110, 130)}
+      ${E(100, 62)}${E(100, 162)}${E(188, 112)}
+      ${lead(112, 96, 212, 30)}${large(216, 37, "Proton", "start")}${lead(118, 128, 212, 190)}${large(216, 197, "Neutron", "start")}${lead(194, 108, 212, 100)}${large(216, 107, "Electron", "start")}
+      ${large(100, 224, "Nucleus at the centre")}
+      `, 320, 232),
+    "The atom is not drawn to scale. In a real atom, the nucleus is far too small to see at this size.");
+}
+
+// The nuclei of the two isotopes of chlorine.
+export function chlorineIsotopes() {
+  const nuc = (x, name, n) => `<circle cx="${x}" cy="92" r="56" fill="#fbeee2" stroke="#b4540a" stroke-width="2.4"/>${large(x, 84, "17 protons")}${large(x, 110, n + " neutrons")}${large(x, 24, name)}`;
+  return picture("Two isotopes of chlorine",
+    diagram("Two nuclei. The nucleus of chlorine-35 has 17 protons and 18 neutrons. The nucleus of chlorine-37 has 17 protons and 20 neutrons.", `
+      ${nuc(84, "Chlorine-35", 18)}${nuc(236, "Chlorine-37", 20)}
+      ${large(160, 178, "Same protons, different neutrons")}
+      `, 320, 188),
+    "Both are chlorine, because both have 17 protons. Chlorine-37 has two more neutrons, so its mass number is greater.");
+}
+
+// A sodium atom transfers one electron to a chlorine atom.
+export function sodiumChlorideTransfer() {
+  const box = (x, y, top, low, fill, edge) => `<rect x="${x}" y="${y}" width="124" height="62" rx="8" fill="${fill}" stroke="${edge}" stroke-width="2"/>${large(x + 62, y + 26, top)}${large(x + 62, y + 50, low)}`;
+  return picture("One electron is transferred",
+    diagram("Before the reaction: a sodium atom, 2,8,1, and a chlorine atom, 2,8,7. An arrow labelled one electron points from the sodium atom to the chlorine atom. After the reaction: a sodium ion with a 1 plus charge, 2,8, and a chloride ion with a 1 minus charge, 2,8,8.", `
+      ${large(8, 22, "Atoms", "start")}${box(8, 32, "Na", "2,8,1", "#dce8f5", "#2f5f96")}${box(188, 32, "Cl", "2,8,7", "#e3f1dc", "#3f6b2a")}
+      ${flow(138, 184, 68)}${large(160, 52, "1 e⁻")}
+      <path d="M160 104V126" stroke="#000" stroke-width="3"/><path d="M160 138L153 125H167Z" fill="#000"/>
+      ${large(8, 164, "Ions", "start")}${box(8, 174, "Na⁺", "2,8", "#dce8f5", "#2f5f96")}${box(188, 174, "Cl⁻", "2,8,8", "#e3f1dc", "#3f6b2a")}
+      `, 320, 244),
+    "The numbers show the electrons in each shell. Both ions have a full outer shell, like a noble gas.");
+}
+
+// Part of the giant lattice in sodium chloride: every ion is next to ions of the opposite charge.
+export function ionLattice() {
+  const ion = (c, r) => { const x = 46 + c * 48, y = 34 + r * 48, pos = (c + r) % 2 === 0; return `<circle cx="${x}" cy="${y}" r="${pos ? 14 : 20}" fill="${pos ? "#dce8f5" : "#e3f1dc"}" stroke="${pos ? "#2f5f96" : "#3f6b2a"}" stroke-width="2"/><text x="${x}" y="${y + 6}" font-size="19" font-weight="600" text-anchor="middle" fill="#000">${pos ? "+" : "−"}</text>`; };
+  return picture("Part of a giant ionic lattice",
+    diagram("A grid of ions in four rows of four. Small ions marked plus alternate with larger ions marked minus, so that every ion is next to ions of the opposite charge.", `
+      ${[0, 1, 2, 3].flatMap(r => [0, 1, 2, 3].map(c => ion(c, r))).join("")}
+      <circle cx="244" cy="62" r="14" fill="#dce8f5" stroke="#2f5f96" stroke-width="2"/>${large(264, 69, "Na⁺", "start")}
+      <circle cx="244" cy="118" r="20" fill="#e3f1dc" stroke="#3f6b2a" stroke-width="2"/>${large(270, 125, "Cl⁻", "start")}
+      `, 320, 216),
+    "This shows one layer. In the real lattice, there are also ions above and below, so the forces act in all directions.");
+}
+
+// 2Mg + O2 -> 2MgO, with the atoms drawn so that they can be counted.
+export function balancedMagnesium() {
+  const mg = (x, y) => `<circle cx="${x}" cy="${y}" r="17" fill="#d9dee3" stroke="#59636f" stroke-width="2"/><text x="${x}" y="${y + 6}" font-size="17" font-weight="600" text-anchor="middle" fill="#000">Mg</text>`;
+  const o = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="#f3b6a6" stroke="#9c3d27" stroke-width="2"/><text x="${x}" y="${y + 6}" font-size="17" font-weight="600" text-anchor="middle" fill="#000">O</text>`;
+  return picture("The same atoms on both sides",
+    diagram("On the left, two separate magnesium atoms and one oxygen molecule made of two oxygen atoms. An arrow points to the right, where there are two units of magnesium oxide, each made of one magnesium atom joined to one oxygen atom.", `
+      ${large(74, 22, "Reactants")}${large(252, 22, "Products")}
+      ${mg(28, 66)}${mg(28, 118)}${large(68, 98, "+")}${o(102, 92)}${o(126, 92)}
+      ${flow(152, 196, 92)}
+      ${mg(232, 66)}${o(260, 66)}${mg(232, 118)}${o(260, 118)}
+      ${large(74, 164, "2 Mg and 2 O")}${large(252, 164, "2 Mg and 2 O")}
+      `, 320, 176),
+    "2Mg + O₂ → 2MgO. Count the atoms of each element. The numbers are the same on both sides.");
+}
+
+// The relative formula mass of carbon dioxide as a sum.
+export function formulaMassSum() {
+  const atom = (x, s, v, fill, edge) => `<circle cx="${x}" cy="56" r="26" fill="${fill}" stroke="${edge}" stroke-width="2"/><text x="${x}" y="63" font-size="19" font-weight="600" text-anchor="middle" fill="#000">${s}</text>${large(x, 112, v)}`;
+  return picture("Adding up carbon dioxide, CO₂",
+    diagram("Three atoms in a row: oxygen, carbon, oxygen. Under them are the numbers 16, 12 and 16, with plus signs between them. The total is 44.", `
+      ${atom(60, "O", 16, "#f3b6a6", "#9c3d27")}${atom(160, "C", 12, "#d9dee3", "#59636f")}${atom(260, "O", 16, "#f3b6a6", "#9c3d27")}
+      ${large(110, 112, "+")}${large(210, 112, "+")}
+      ${large(160, 150, "Mᵣ = 16 + 12 + 16 = 44")}
+      `, 320, 162),
+    "The number under each atom is its relative atomic mass.");
+}
+
+// The same reaction in an open flask and in a sealed flask on a balance.
+export function openSealedFlask() {
+  const flask = (x, sealed) => `<path d="M${x - 12} 52V86L${x - 40} 138H${x + 40}L${x + 12} 86V52" fill="#fff" stroke="#59636f" stroke-width="2.4"/><path d="M${x - 29} 118L${x - 40} 138H${x + 40}L${x + 29} 118Z" fill="#cfe3f3"/>` +
+    [[-10, 110], [6, 100], [-2, 88], [10, 112]].map(([a, b]) => `<circle cx="${x + a}" cy="${b}" r="3.4" fill="#fff" stroke="#2f5f96" stroke-width="1.4"/>`).join("") +
+    (sealed ? `<rect x="${x - 15}" y="44" width="30" height="13" rx="3" fill="#8a5a3c" stroke="#000" stroke-width="1.4"/>` : `<path d="M${x} 46V24" stroke="#000" stroke-width="3"/><path d="M${x} 12L${x - 7} 25H${x + 7}Z" fill="#000"/>`) +
+    `<rect x="${x - 70}" y="140" width="140" height="34" rx="5" fill="#eceff2" stroke="#59636f" stroke-width="2"/>`;
+  return picture("Open flask and sealed flask",
+    diagram("Two flasks on balances, each with bubbles in a liquid. The left flask is open, and an arrow shows gas leaving it. Its reading decreases. The right flask has a stopper, so no gas leaves. Its reading stays the same.", `
+      <path d="M160 6V132" stroke="#8a949e" stroke-width="1.4" stroke-dasharray="4 4"/>
+      ${flask(80, false)}${flask(240, true)}
+      ${large(92, 30, "gas", "start")}
+      ${large(80, 163, "decreases")}${large(240, 163, "stays the same")}
+      ${large(80, 204, "Open")}${large(240, 204, "Sealed")}
+      `, 320, 214),
+    "The words on each balance say what happens to the reading. In the sealed flask, the gas is still there, so its mass is still measured.");
+}
+
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
 export const gcseLearnFigures = {
+  "c1-particles": {after: 0, build: atomLithium},
+  "c1-isotopes": {after: 1, build: chlorineIsotopes},
+  "c2-ionic2": {after: 2, build: sodiumChlorideTransfer},
+  "c3-conserve": {after: 3, build: balancedMagnesium},
+  "c3-mr": {after: 2, build: formulaMassSum},
   "b2-digestion": [
     {after: 2, build: digestionOrgans},
     {after: 3, build: bileDroplets}

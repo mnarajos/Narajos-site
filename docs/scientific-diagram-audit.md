@@ -8728,3 +8728,16 @@ In `public/assets/gcse-learn-figures.js`, placed through `build` entries in `gcs
 ## 23 December 2026: fractionating column in the fractional distillation Learn lesson
 
 - **`fractionatingColumn`** (`c7-fractional`, after "The fractions"). One job: the height at which each fraction leaves the column. The drawing is one file, `public/assets/diagram-bank/fractionating-column.svg`, shared with the pop-up definition of *fractional distillation*, so change it there only. The fraction names and their order follow the lesson text. The labels sit at the ends of the pipes, so there are no label lines. The fill fades from hot to cool, and the words "Hot" and "Cool" say the same. The question after it no longer asks which fraction is at the top, because the drawing shows that.
+
+## 23 December 2026: seven figures for the atoms, ions, lattice and mass Learn lessons
+
+In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on a 320px screen), or 17 units inside an atom.
+
+- **`atomLithium`** (`c1-particles`). One job: where the three particles are. Protons carry a plus sign and electrons a minus sign, so colour is not the only cue. The caption says that it is not to scale.
+- **`chlorineIsotopes`** (`c1-isotopes`). One job: the same protons and different neutrons.
+- **`sodiumChlorideTransfer`** (`c2-ionic2`). One job: one electron moves from sodium to chlorine. Electronic structures are written as numbers.
+- **`ionLattice`** (`c2-ioniccmp`). One job: every ion is next to ions of the opposite charge. Ions carry their sign and differ in size. One layer only, and the caption says so.
+- **`balancedMagnesium`** (`c3-conserve`). One job: count the atoms on each side of 2Mg + O₂ → 2MgO. Magnesium oxide is drawn as pairs for counting, although it is a lattice.
+- **`formulaMassSum`** (`c3-mr`). One job: the sum for CO₂.
+- **`openSealedFlask`** (`c3-gasmass`). One job: the reading decreases only when the gas can escape. The result is written on each balance.
+

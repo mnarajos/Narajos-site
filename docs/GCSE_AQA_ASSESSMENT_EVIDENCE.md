@@ -106,6 +106,18 @@ Two shared pages now name an idea that their Revise questions test: `amylase-end
 
 Seventeen physics key points said "You need to remember this". The app's own Resources panel says that every equation is printed on the Physics Equations Sheet. The panel is right, so the key points now say that the equation is on the sheet. AQA: the full sheet is an insert with both Trilogy physics papers in [2027](https://www.aqa.org.uk/news/gcse-maths-sciences-formulae-equation-sheets-2027-28), and Ofqual has confirmed the sheets [from 2028 onwards](https://www.aqa.org.uk/aqa-news/autumn-2026-gcse-science-subject-update) for the current specifications. Students still have to choose the equation, substitute, convert units and rearrange. Typical speeds are not on the sheet and still have to be recalled.
 
+## Written Learn lessons for seven Chemistry lessons that shared a page (23 December 2026)
+
+Owner's decision, 23 December 2026: a Learn page must not be shared between GCSE lessons, a lesson's Revise questions must match its own Learn page, and each page has exam traps where AQA's reports give evidence.
+
+`c1-particles`, `c1-isotopes`, `c2-ionic2`, `c2-ioniccmp`, `c3-conserve`, `c3-mr` and `c3-gasmass` now have their own Learn pages. They had shared three pages. The statements come from the specification (5.1.1.4 to 5.1.1.6, 5.2.1.2, 5.2.1.3, 5.2.2.3 and 5.3.1.1 to 5.3.1.3). The [June 2023 Chemistry Paper 1 Higher report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464C1H-WRE-JUN23.PDF) was read again through a fetch summary. Three new exam traps come from it:
+
+- `c1-particles`: a ratio of two masses divided the wrong way round, or cut off instead of rounded to 3 significant figures (question 04.2).
+- `c1-isotopes`: a relative atomic mass not given to 2 decimal places (question 04.5).
+- `c3-mr`: the four oxygen atoms in lithium sulfate not counted (question 02.3).
+
+`c2-ionic2`, `c2-ioniccmp` and `c3-gasmass` show questions that are kept in another lesson. `c3-conserve` has no exam trap: nearly three-quarters of students balanced the equation in question 03.1, and no report read gives a clear error.
+
 ## Number of Revise questions for each Learn page (23 December 2026)
 
 Dr Narajos' rule when a shared page is split: every Learn page has a Revise lesson with 10 to 20 questions. It now holds for all 241 GCSE Revise lessons, and `scripts/check-gcse-learn-questions.mjs` tests it. On 23 December, 143 questions were added to the 72 lessons that had fewer than 10: 53 in Biology, 62 in Chemistry and 28 in Physics.

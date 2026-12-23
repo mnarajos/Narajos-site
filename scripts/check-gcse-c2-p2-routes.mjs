@@ -6,7 +6,7 @@ import { servePublic } from './browser-test-site.mjs';
 // Source positions are an independent oracle for the prompt-and-tier lookup.
 const audit = {
   c2: {
-    'ionic-conduction': {ionic2:[5], ioniccmp:[3,4,7,10], traps:[4,5,12]},
+    'ionic-conduction': {traps:[4,5,12]},
     'molecular-melting': {traps:[11]}
   },
   p2: {
@@ -18,7 +18,7 @@ const audit = {
 };
 // These lessons have their own written Learn page, so no question in them is matched to a shared lesson.
 // The shared lesson still links to their question sets at its end.
-const endLinksOnly = {'molecular-melting':['covalent'], 'parallel-circuits':['current'], 'national-grid':['power']};
+const endLinksOnly = {'ionic-conduction':['ionic2','ioniccmp'], 'molecular-melting':['covalent'], 'parallel-circuits':['current'], 'national-grid':['power']};
 // A lesson with its own written Learn page: the topic row, the Learn tab and Reteach open that page.
 async function writtenLesson(page,base,topic,set,title){
  await page.goto(base+'/gcse/#topic-'+topic);
@@ -97,7 +97,6 @@ try {
     await page.getByRole('radio',{name:tier==='F'?'Foundation only':'Higher',exact:true}).check();
     await page.keyboard.press('Escape');
     for (const [topic,set,position,prompt,lesson,input,value] of [
-      ['c2','ioniccmp',7,'Explain why sodium chloride conducts electricity when molten but not when solid.','Ionic compounds and conductivity','#sa','Molten sodium chloride contains ions that can move.'],
       ['p2','resistance',8,'Use the table. Calculate the resistance of the resistor.','The current–potential difference practical','#numin','20']
     ]) {
       await reach(topic,set,position);
@@ -150,6 +149,8 @@ try {
     } else assert.equal(await learn.count(),0);
   }
   await writtenLesson(page,base,'c2','covalent','Covalent bonding and small molecules (part 1)');
+  await writtenLesson(page,base,'c2','ionic2','Ionic bonding (part 2)');
+  await writtenLesson(page,base,'c2','ioniccmp','Properties of ionic compounds');
   await writtenLesson(page,base,'p2','power','Power and energy transfer');
   await writtenLesson(page,base,'p2','current','Circuits, charge, and current');
   assert.deepEqual(errors,[]);
