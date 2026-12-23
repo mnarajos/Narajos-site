@@ -8657,3 +8657,22 @@ In `public/assets/gcse-learn-figures.js`, placed through `build` entries in `gcs
 - **`malariaVector`** (`b3-fungprot`, after "Breaking the chain"). One job: the mosquito carries the protist from one person to another. The protist is drawn as dots, far larger than it is.
 - **`resistantStrain`** (`b3-drugs`, after "Resistant strains"). One job: one bacterium is resistant before the antibiotic is used, and it survives and reproduces. Resistant bacteria are orange and striped; killed ones are dashed outlines, so colour is not the only cue.
 - **`placeboCapsules`** (`b3-devel`, after "Placebos and double-blind trials"). One job: the outsides look the same, but only one contains the drug.
+
+## 23 December 2026: four figures for the particle model and contamination Learn lessons
+
+In `public/assets/gcse-learn-figures.js`, placed through `build` entries in `gcse-learn-photos.js`. Labels are black at 19 units (17px on a 320px screen). Checked in the lesson pages at 320 and 390px wide.
+
+- **`statesDensity`** (`p3-density`, after "Density and particles"). One job: the same volume of a gas holds far fewer particles. Three equal boxes with particles of one size: 30 in neat rows, 28 touching with no pattern, and 5 far apart. In a real gas they would be further apart than this.
+- **`stateChanges`** (`p3-states`, after "The names of the changes"). One job: the name of each change. Heating runs along the top and cooling along the bottom, so colour is not the only cue. "Depositing" is left out, because the specification does not name it.
+- **`heatingIce`** (`p3-internal`, after "When the state changes"). One job: kinetic energy increases on the slopes, and potential energy increases on the flat part. The axis is marked at 0 °C only, because the graph is a sketch.
+- **`irradiationContamination`** (`p4-contam`, after "Contamination"). One job: where the radioactive atoms are. In the first panel they are in the source, and in the second they are on the hand. The radiation is drawn as wavy arrows and the atoms as orange dots, far larger than they are.
+
+## 23 December 2026: five figures for the bonding, reactivity, respiration, homeostasis and efficiency Learn lessons
+
+In `public/assets/gcse-learn-figures.js`, placed through `build` entries in `gcse-learn-photos.js`. Labels are black or white at 19 units (17px on a 320px screen). Checked in the lesson pages at 390px wide.
+
+- **`hydrogenChlorideDotCross`** (`c2-covalent`, after "Dot and cross diagrams"). One job: the shared pair has one electron from each atom. Outer shells only, as in AQA papers, with a key.
+- **`reactivityLadder`** (`c4-series`, after "The order"). One job: the order. The two non-metals have dashed boxes and are named as non-metals, so colour is not the only cue. Aluminium is left out, because the specification's list for this statement does not name it.
+- **`respirationCompare`** (`b4-resp`, after "Comparing the types"). One job: the products, and how much more energy aerobic respiration transfers. The short bars are one fifteenth of the long bar, which is close to the real ratio.
+- **`controlSystem`** (`b5-homeo`, after "Effectors"). One job: the order of the three parts, between a stimulus and a response. The example is a body that gets too hot.
+- **`motorEnergyFlow`** (`p1-efficiency`, after "Useful and wasted energy"). One job: 500 J divides into 400 J and 100 J. The widths are to scale. The next part of the lesson uses the same numbers.

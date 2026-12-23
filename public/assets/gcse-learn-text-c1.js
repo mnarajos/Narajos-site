@@ -160,6 +160,22 @@ export const gcseLearnTextC1 = {
    "Ionic compounds conduct electricity when melted or dissolved in water, but not when solid."
   ]
  },
+ "c2-covalent": {
+  idea: "Non-metal atoms can join by sharing pairs of electrons. Each shared pair is a strong covalent bond.",
+  parts: [
+   ["Sharing electrons", "Covalent bonding happens between non-metal atoms. The atoms share one or more pairs of electrons. Each shared pair is one covalent bond. Covalent bonds are strong, so a lot of energy is needed to break them."],
+   ["Dot and cross diagrams", "The diagram below shows a molecule of hydrogen chloride. Only the outer shells are drawn. The dot is the electron from the hydrogen atom, and the crosses are the electrons from the chlorine atom. The shells overlap, and the overlap contains one dot and one cross. This is the shared pair. The other six outer electrons of chlorine are not shared."],
+   ["How many bonds an atom makes", "An atom shares enough electrons to fill its outer shell. Hydrogen and chlorine each need one more electron, so they each make one bond. Oxygen needs two, so it makes two bonds. Nitrogen makes three bonds and carbon makes four. This is why the formulae are HCl, H₂O, NH₃ and CH₄."],
+   ["Boiling small molecules", "Water and methane are made of small molecules. There are weak intermolecular forces between the molecules. When the substance boils, these weak forces are overcome. The covalent bonds inside the molecules do not break. Only a little energy is needed, so the boiling point is low."],
+   ["Larger molecules", "Larger molecules have stronger intermolecular forces, so more energy is needed to overcome them. The photo below shows chlorine (Cl₂), bromine (Br₂) and iodine (I₂) at room temperature. The molecules get larger in this order, so the melting and boiling points get higher. None of these substances conducts electricity, because the molecules have no overall electric charge."]
+  ],
+  watch: "Covalent bonds do not break when water boils. Write that weak intermolecular forces are overcome, so little energy is needed. AQA does not accept answers that say covalent bonds break.",
+  take: [
+   "A covalent bond is a shared pair of electrons between two non-metal atoms. It is a strong bond.",
+   "Small molecules have low melting and boiling points, because only the weak intermolecular forces are overcome.",
+   "Small molecules do not conduct electricity, because they have no overall electric charge."
+  ]
+ },
  "c2-covalent2": {
   idea: "Small covalent molecules have low melting and boiling points and do not conduct electricity.",
   parts: [
