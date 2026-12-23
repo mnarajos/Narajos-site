@@ -204,7 +204,8 @@
     "entry": "SCI-1128"
   },
   "denature": {
-    "entry": "SCI-1109"
+    "entry": "SCI-1109",
+    "differs": "The glossary defines the verb, while the dictionary defines denaturation as a process."
   },
   "denitrification": {
     "entry": "SCI-1057"
@@ -285,7 +286,8 @@
     "entry": "SCI-0344"
   },
   "extrapolate": {
-    "entry": "SCI-0348"
+    "entry": "SCI-0348",
+    "differs": "The glossary uses the verb form; the dictionary defines extrapolation and adds a caution about certainty."
   },
   "facilitated-diffusion": {
     "entry": "SCI-0992"
@@ -787,7 +789,8 @@
     "entry": "SCI-1159"
   },
   "gcse-mitosis": {
-    "entry": "SCI-0549"
+    "entry": "SCI-0549",
+    "differs": "The GCSE glossary describes the resulting daughter cells; the dictionary specifies the nuclear division rather than cytokinesis."
   },
   "gcse-mixture": {
     "entry": "SCI-0550"
@@ -841,7 +844,8 @@
     "entry": "SCI-0602"
   },
   "gcse-osmosis": {
-    "entry": "SCI-0622"
+    "entry": "SCI-0622",
+    "differs": "GCSE AQA describes movement from a dilute to a more concentrated solution; the shared dictionary uses A-level water-potential wording."
   },
   "gcse-oxidation": {
     "entry": "SCI-0626"
@@ -880,7 +884,8 @@
     "entry": "SCI-0666"
   },
   "gcse-photosynthesis": {
-    "entry": "SCI-0670"
+    "entry": "SCI-0670",
+    "differs": "The GCSE glossary retains both products, glucose and oxygen, from the AQA word equation; the dictionary omits oxygen."
   },
   "gcse-plasma": {
     "entry": "SCI-0676"
@@ -1199,7 +1204,8 @@
     "entry": "SCI-0791"
   },
   "interpolate": {
-    "entry": "SCI-0471"
+    "entry": "SCI-0471",
+    "differs": "The glossary uses the verb form; the dictionary defines interpolation."
   },
   "intron": {
     "entry": "SCI-1040"
@@ -2298,10 +2304,12 @@
     "entry": "SCI-0157"
   },
   "ks3-sedimentary-rock": {
-    "entry": "SCI-0820"
+    "entry": "SCI-0820",
+    "differs": "The glossary names the rock, while the dictionary defines the adjective sedimentary."
   },
   "ks3-igneous-rock": {
-    "entry": "SCI-0442"
+    "entry": "SCI-0442",
+    "differs": "The glossary names the rock, while the dictionary defines the adjective igneous."
   },
   "ks3-metamorphic-rock": {
     "entry": "SCI-0543"
@@ -2310,7 +2318,8 @@
     "entry": "SCI-0852"
   },
   "ks3-moment": {
-    "entry": "SCI-0558"
+    "entry": "SCI-0558",
+    "differs": "The glossary defines one moment in the singular; the dictionary describes moments and adds the calculation."
   },
   "ks3-breathing": {
     "entry": "SCI-0961"
