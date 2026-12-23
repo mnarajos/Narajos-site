@@ -33,7 +33,7 @@ export const gcseLearnTextB3 = {
   parts: [
    ["Building molecules", "Some metabolic reactions build up larger molecules from smaller ones. Glucose is changed into starch, glycogen and cellulose. A lipid is made from one molecule of glycerol and three molecules of fatty acids. Glucose and nitrate ions make amino acids, and amino acids are joined to make proteins."],
    ["Breaking molecules down", "Respiration breaks down glucose to release energy. Excess protein is broken down to make urea, which is excreted."],
-   ["Where the energy comes from", "The energy that metabolic reactions need comes from respiration. The reactions are controlled by enzymes."]
+   ["Where the energy comes from", "The energy that metabolic reactions need comes from respiration. Aerobic respiration takes place in the mitochondria, which are shown in the photo below. The reactions are controlled by enzymes."]
   ],
   watch: "Metabolism includes reactions that build molecules and reactions that break them down.",
   take: [
@@ -75,7 +75,7 @@ export const gcseLearnTextB3 = {
   parts: [
    ["Where and what", "Meiosis happens in the reproductive organs, which are the ovaries and testes in humans. A cell with the full set of chromosomes copies its genetic information. It then divides twice to form four gametes. Each gamete has a single set of chromosomes."],
    ["Different gametes", "The four gametes are genetically different from each other and from the parent cell. This is a source of variation. A human gamete has 23 chromosomes, and a human body cell has 46."],
-   ["Fertilisation", "In fertilisation, a sperm and an egg fuse. The new cell has the full set of 46 chromosomes. It divides by mitosis and the number of cells increases. As the embryo develops, the cells differentiate."]
+   ["Fertilisation", "In fertilisation, a sperm and an egg fuse. The new cell has the full set of 46 chromosomes. It divides by mitosis and the number of cells increases. As the embryo develops, the cells differentiate. The photo below shows a human egg soon after fertilisation."]
   ],
   watch: "Mitosis makes two identical cells. Meiosis makes four different cells with half the chromosomes.",
   take: [
@@ -104,7 +104,7 @@ export const gcseLearnTextB3 = {
   parts: [
    ["Causes of variation", "Differences between individuals in a population are called variation. They may be due to the genes that they inherited. They may be due to the conditions in which they developed, such as diet or sunlight. Many characteristics are due to both. Frogs show this. The colour of common frogs varies from green and brown to yellow, as in the photo below, and a frog can also lighten or darken its skin to match its background."],
    ["Mutation", "A mutation is a change in the sequence of bases in DNA. Mutations happen continuously. Ionising radiation and some chemicals make them more likely. Most mutations have no effect on the protein, or only a small effect, so the characteristics do not change."],
-   ["When a mutation matters", "Very rarely, a mutation changes the protein enough to give a new characteristic. If the new characteristic gives an advantage in the environment, the organism is more likely to survive and reproduce. It can then pass the mutation on, and this can lead to rapid change in the species. A moth whose colouring matches its background, like the one in the photo below, is harder for predators to see, so it is more likely to survive and reproduce."]
+   ["When a mutation matters", "Very rarely, a mutation changes the protein enough to give a new characteristic. If the new characteristic gives an advantage in the environment, the organism is more likely to survive and reproduce. It can then pass the mutation on, and this can lead to rapid change in the species. A moth whose colouring matches its background, like the one in the photo below, is harder for predators to see, so it is more likely to survive and reproduce. The second photo shows two peppered moths. The dark form first appeared because of a mutation."]
   ],
   watch: "Mutations are not caused by the organism needing to change. They are random, and the environment then 'selects' the ones that help.",
   take: [

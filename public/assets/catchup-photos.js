@@ -257,6 +257,35 @@ const photos = {
   "iron-and-copper-in-acid": ["The influence of acetic acid on the metals.jpg", "Amangeldyurazov", "by-sa/4.0", 960, 770,
     "Two test tubes of clear acid, labelled A and B. In A, small bubbles cover a paper clip. In B, a strip of copper has no bubbles on it.",
     {url: "https://commons.wikimedia.org/wiki/File:The_influence_of_acetic_acid_on_the_metals.jpg", label: "The influence of acetic acid on the metals", change: "two tubes cropped, joined and labelled, resized and converted to WebP"}],
+  "upsala-glacier-from-space": ["ISS037-E-005104", "NASA", "pd", 960, 639,
+    "View from space of a wide white glacier flowing between snowy mountains. It ends at a pale green lake, and small pieces of white ice float on the water near the end of the glacier.", {url: "https://images.nasa.gov/details/iss037e005104", label: "NASA"}],
+  "meteor-crater-from-space": ["iss074e0208832", "NASA", "pd", 960, 747,
+    "View from space of flat, brown desert with a winding dry river bed. Near the middle is one round crater with a raised rim and a dark floor.", {url: "https://images.nasa.gov/details/iss074e0208832", label: "NASA", change: "cropped, resized and converted to WebP"}],
+  "rocket-sled-demonstration-1956": ["GRC-1956-C-41773", "NASA", "pd", 960, 720,
+    "Black and white photograph. A man in a suit sits strapped into a seat on a short track on the floor of a hangar, and a crowd of men in coats and hats stands around watching.", {url: "https://images.nasa.gov/details/GRC-1956-C-41773", label: "NASA"}],
+  "mitochondria-in-a-cell-tem": ["TEM Normal cell, showing mitochondria", "Dr Jeremy Skepper", "by/4.0", 960, 682,
+    "Black and white electron microscope image of part of a cell. About ten oval and sausage-shaped structures each have a dark outline and many thin folds across the inside.", {url: "https://wellcomecollection.org/works/ku2hehbr", label: "Wellcome Collection"}],
+  "ripples-on-still-water": ["Water ripples.jpg", "Georgios Orfeas Katsouris", "by/4.0", 960, 640,
+    "Clear, shallow water over pale rock. Several sets of circular ripples spread across the surface, and some of the circles overlap."],
+  "workers-spreading-asphalt": ["Road Paving Work.jpg", "BizLawLLC", "by-sa/4.0", 960, 640,
+    "The legs of several road workers standing on a road. One sweeps with a wide broom, and a heap of black, gritty asphalt lies in front of them. Flat metal plates are strapped under their boots."],
+  "tug-of-war-team-pulling": ["Tug-o-War at Kirkmichael Highland Games - geograph.org.uk - 404511.jpg", "Trish Steel", "by-sa/2.0", 640, 427,
+    "Three men in white shirts lean far back and pull on a thick rope on a grass field, with their heels dug into the ground. Spectators and parked cars are behind a fence.", {url: "https://commons.wikimedia.org/wiki/File:Tug-o-War_at_Kirkmichael_Highland_Games_-_geograph.org.uk_-_404511.jpg", label: "Tug-o-War at Kirkmichael Highland Games", change: "converted to WebP"}],
+  "sulfur-crystals": ["Sulphur-38288.jpg", "Rob Lavinsky, iRocks.com", "by-sa/3.0", 600, 442,
+    "A lump of rock covered in many small, bright yellow, glassy crystals, on a dark background.", {url: "https://commons.wikimedia.org/wiki/File:Sulphur-38288.jpg", label: "Sulphur-38288", change: "converted to WebP"}],
+  // DermNet images are CC BY-NC-ND: the original JPEG is served unaltered, with its watermark, and the credit links to the DermNet page.
+  "melanoma-with-ruler": ["Superficial spreading malignant melanoma", "DermNet", "by-nc-nd/4.0", 640, 480,
+    "Close-up of pale skin with one flat, dark brown patch. The patch has an uneven, notched edge and is darker on one side. A ruler with numbers lies below it.", {url: "https://dermnetnz.org/topics/melanoma", label: "Image sourced from DermNet", change: "not altered", file: "melanoma-with-ruler.jpg"}],
+  "sunburn-on-legs-sock-line": ["Sunburn after a day hiking", "Te Whatu Ora Health New Zealand, via DermNet", "by-nc-nd/4.0", 640, 480,
+    "The lower legs of a person standing, seen from behind. The calves are red, and the ankles and feet are pale, with a sharp line between the two colours.", {url: "https://dermnetnz.org/topics/sunburn", label: "Image sourced from DermNet", change: "not altered", file: "sunburn-on-legs-sock-line.jpg"}],
+  "newly-fertilised-human-egg": ["Newly fertilised human egg", "Alan Handyside", "cc0", 960, 624,
+    "Light microscope image with a blue tint. One large round cell sits inside a clear outer layer. Two small round shapes lie side by side near the middle of the cell.", {url: "https://wellcomecollection.org/works/bfsnpdbb", label: "Wellcome Collection"}],
+  "atmosphere-thin-layer-from-orbit": ["STS067-709-007", "NASA", "pd", 960, 364,
+    "View from orbit just after sunset. The Earth is black. Along its curved edge is a thin band of orange and red with a thin blue band above it, and black space above that.", {url: "https://images.nasa.gov/details/STS067-709-007", label: "NASA", change: "cropped, resized and converted to WebP"}],
+  "peppered-moths-dark-and-pale": ["Peppered moths, dark and pale forms", "aliciamkels", "by-nc/4.0", 960, 520,
+    "Two moths with their wings spread rest side by side on pale, speckled stone. The moth on the left is black all over. The moth on the right is white with black speckles.", {url: "https://www.inaturalist.org/observations/335645157", label: "iNaturalist observation 335645157"}],
+  "ladybird-among-aphids": ["Seven-spot ladybird among aphids", "Oriol Sastre", "by/4.0", 750, 987,
+    "A red ladybird with black spots clings to the tip of a green plant stem. Many small black insects cover the stem below it.", {url: "https://www.inaturalist.org/observations/163963266", label: "iNaturalist observation 163963266", change: "cropped, resized and converted to WebP"}],
   "e-coli-sem": ["E. coli Bacteria (7316101966).jpg", "NIAID", "pd", 720, 605,
     "A scanning electron micrograph of many rod-shaped E. coli bacteria lying across each other. The bar at the bottom reads 2 micrometres."],
   "activated-sludge-tank": ["Beckton STP, Activated Sludge Tank - geograph.org.uk - 1481906.jpg", "John Rostron", "by-sa/2.0", 494, 640,
@@ -318,7 +347,7 @@ export function photo(id, title, note, tile = false) {
   const [source, author, licence, width, height, alt, origin] = photos[id];
   const figure = node("figure", "", "catchup-picture");
   const image = node("img", "", "catchup-photo" + (tile ? " catchup-photo-tile" : ""));
-  image.src = (licence === "own" ? "/assets/clinical-photos/" : licence === "author" ? "/assets/own-photos/" : licence === "meade" || licence === "gray" ? "/assets/contributed-photos/" : "/assets/catchup-photos/") + id + ".webp";
+  image.src = (licence === "own" ? "/assets/clinical-photos/" : licence === "author" ? "/assets/own-photos/" : licence === "meade" || licence === "gray" ? "/assets/contributed-photos/" : "/assets/catchup-photos/") + (origin && origin.file ? origin.file : id + ".webp");
   image.width = width;
   image.height = height;
   image.alt = alt;

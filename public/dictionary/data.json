@@ -921,7 +921,6 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -5305,13 +5304,13 @@
       "id": "SCI-1069",
       "term": "epigenetics",
       "sense": "General",
-      "definition": "Changes in gene activity associated with chemical modifications that do not alter the DNA base sequence.",
+      "definition": "Heritable changes in gene function without changes to the base sequence of DNA.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "note": "Heritable changes can be passed on when cells divide; epigenetic mechanisms include DNA methylation and histone acetylation.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
       "aliases": [],
       "links": []
     },
@@ -16797,6 +16796,20 @@
       ],
       "note": "Glucagon is released by pancreatic alpha cells and acts on target cells such as liver cells.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1155",
+      "term": "antigen",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A molecule, often a protein on a cell surface, that is recognised by the immune system and can trigger a specific immune response.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
       "aliases": [],
       "links": []
     }

@@ -29,6 +29,10 @@ function create(E){
  function allIds(){return cards.map(function(c){return c.id;});}
  /* Reverse definitions were removed (21 December 2026); an old saved set that contains them is ignored. */
  function lookup(id){if(E.lookup)return E.lookup(id);return Object.prototype.hasOwnProperty.call(byId,id)?byId[id]:null;}
+ /* A card missed four or more times that is not yet secure is labelled, and after its answer is shown it offers
+    a way back to the lesson where the course supplies one (E.learn). No count is shown to the student. */
+ function needsWork(id){var n=engine.get(id);return !!(n&&(n.again||0)>=4&&!engine.secure(id));}
+ function learnLink(base){if(!needsWork(base.id)||!E.learn)return "";var l=E.learn(base);return l&&l.href?'<p class="kr-relearn"><a class="kr-linkbtn" href="'+E.esc(l.href)+'">'+E.esc(l.label||"Go back to the lesson")+'</a></p>':"";}
  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
  function progress(){return engine.stats(allIds());}
  function secureCards(){return cards.filter(function(c){return engine.secure(c.id);});}
@@ -62,7 +66,15 @@ function create(E){
   return '<div class="kr-mode" role="group" aria-label="How you answer"><p class="kr-subtle">How do you want to answer? This applies to your next set.</p>'+
    '<button type="button" class="btn kr-modebtn" data-krmode="type" aria-pressed="'+(m==="type")+'"><strong>Type it</strong><span>I check your answer</span></button>'+
    '<button type="button" class="btn kr-modebtn" data-krmode="flip" aria-pressed="'+(m==="flip")+'"><strong>Flip it</strong><span>Tap to see the answer then mark yourself</span></button></div>';}
- function newCards(){return cards.filter(function(c){return !engine.get(c.id);});}
+ /* New cards come only from the topics the student has ticked, when the course lists its topics (E.topicGroups,
+    a function so the course can build the list after its own data has loaded). */
+ var topicList;
+ function topics(){
+  if(topicList===undefined)topicList=E.topicGroups&&root.KeystoneFlashTopics?root.KeystoneFlashTopics.create({key:E.topicsKey||storageKey+"-topics",groups:E.topicGroups(),
+   started:function(deck){return cards.some(function(c){return c.deck===deck&&!!engine.get(c.id);});}}):null;
+  return topicList;
+ }
+ function newCards(){var t=topics();return cards.filter(function(c){return !engine.get(c.id)&&(!t||t.has(c.deck));});}
  function plural(n,one,many){return n+" "+(n===1?one:many);}
  function menu(){
   active=null;var r=restore(),due=dueCards().length,sec=secureCards().length,secDue=secureDue().length,fresh=newCards().length;
@@ -75,12 +87,13 @@ function create(E){
   var main=acts[0],visible=acts.filter(function(a,k){return k>0&&a.id==="secure";}),more=acts.filter(function(a,k){return k>0&&a.id!=="secure";});
   var h='<p class="crumb"><a href="#flashcards">← Flashcards</a></p><h1>Flashcard review</h1>'+
    '<section class="kr-entry kr-lively"><p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+sec+'</strong> secure</span></p>'+
-   (main?'<div class="kr-actions"><a href="'+main.href+'" class="btn primary">'+E.esc(main.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'<p>You are all caught up. Come back tomorrow for your next review.</p>')+'</section>'+
+   (main?'<div class="kr-actions"><a href="'+main.href+'" class="btn primary">'+E.esc(main.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':(topics()&&!topics().any()?'':'<p>You are all caught up. Come back tomorrow for your next review.</p>'))+(topics()?topics().markup(E.esc):'')+'</section>'+
    '<details class="kr-more"><summary>More ways to practise</summary>'+modeButtons()+
    (more.length?'<div class="kr-actions">'+more.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'')+
    '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review.</p>'+
    '<p class="kr-subtle"><a href="#flashcards">Topic and timed flashcards</a> also count towards this review.</p></details>';
   E.render(h);
+  if(topics())topics().bind(document,menu);
   var box=document.querySelector(".kr-mode");
   if(box)box.onclick=function(ev){var b=ev.target.closest?ev.target.closest("[data-krmode]"):null;if(!b)return;setMode(b.getAttribute("data-krmode"));menu();var d=document.querySelector(".kr-more");if(d)d.open=true;};
  }
@@ -89,10 +102,12 @@ function create(E){
   if(route==="spaced-due")list=dueCards();
   else if(route==="spaced-secure")list=secureDue();
   else if(route==="spaced-weak")list=list.filter(function(c){return engine.weak(c.id);});
-  else if(route==="spaced-new")list=list.filter(function(c){return !engine.get(c.id);});
+  else if(route==="spaced-new")list=newCards();
   return shuffle(list).slice(0,route==="spaced-due"||route==="spaced-secure"?20:12).map(function(c){return c.id;});
  }
  function start(route){
+  /* Nothing ticked yet: show the review page, where the topics are chosen, instead of an empty set. */
+  if(route==="spaced-new"&&topics()&&!topics().any())return menu();
   var old=restore();
   if(route==="spaced-resume"){if(!old)return empty("There is no unfinished set.");active=old;if(E.guardOn)E.guardOn();return show();}
   if(old&&old.route===route){active=old;if(E.guardOn)E.guardOn();return show();}
@@ -113,7 +128,7 @@ function create(E){
   var h='<p class="crumb"><a href="'+E.esc(E.leaveHref||"#spaced")+'">'+E.esc(E.leaveLabel||"✕ Leave review")+'</a></p><h1>Flashcard review</h1>'+(E.context&&E.context(base)?'<p class="kr-subtle">'+E.esc(E.context(base))+'</p>':"")+(toast?'<p class="kr-toast" role="status">'+E.esc(toast)+'</p>':'')+
     '<p class="kr-subtle">'+Math.min(total,active.complete)+' of '+total+' done</p>'+
     '<div class="kr-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+Math.min(total,active.complete)+'" aria-label="Cards completed"><div style="width:'+(100*Math.min(1,active.complete/total))+'%"></div></div>'+
-    '<section class="kr-review-card kr-lively"><p class="kr-label">Recall the key term</p>'+
+    '<section class="kr-review-card kr-lively">'+(needsWork(id)?'<p class="kr-flag">Needs more work <span aria-hidden="true">💪🏼</span></p>':'')+'<p class="kr-label">Recall the key term</p>'+
     '<p class="kr-question">'+E.fmt(front)+'</p>'+
     (typeMode?
      '<form id="kr-form" novalidate><label for="kr-input" class="kr-subtle">Type your answer</label><input type="text" class="kr-typed" id="kr-input" autocomplete="off" autocapitalize="off" spellcheck="false">'+
@@ -123,6 +138,7 @@ function create(E){
      '<div class="kr-result" id="kr-result" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
      (base.note?'<p class="kr-subtle">'+E.esc(base.note)+'</p>':'')+
      '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+
+     learnLink(base)+
      '<form id="kr-retype-form" class="kr-retype" novalidate hidden><label for="kr-retype" class="kr-subtle">Type the answer to continue</label><input type="text" class="kr-typed" id="kr-retype" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="kr-typed-feedback" id="kr-retype-msg" aria-live="polite"></p></form>'+
      '<div class="kr-actions"><button type="button" class="btn primary" id="kr-next">Next</button>'+
      '<button type="button" class="btn kr-claim" id="kr-claim" hidden>my answer was right too</button></div></div></section>':
@@ -130,7 +146,7 @@ function create(E){
      '<button type="button" class="btn primary" id="kr-reveal">Reveal answer</button>'+
      '<div class="kr-result" id="kr-result" data-simple="1" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
      (base.note?'<p class="kr-subtle">'+E.esc(base.note)+'</p>':'')+
-     '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+
+     '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+learnLink(base)+
      '<div class="kr-grade"><button type="button" class="btn" id="kr-again">Not yet</button><button type="button" class="btn primary" id="kr-good">I knew it</button></div></div></section>');
   E.render(h,false);
   var advance=function(outcome){
@@ -244,7 +260,7 @@ function create(E){
  function route(hash){if(hash==="spaced")return menu();if(/^spaced-(?:due|new|weak|secure|resume)$/.test(hash))return start(hash);menu();}
  function isActive(){return !!(active&&!active.over);}
  function adopt(session){active=session;if(E.guardOn)E.guardOn();return show();}
- return {route:route,isActive:isActive,adopt:adopt,getMode:getMode,setMode:setMode,modeButtons:modeButtons,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
+ return {route:route,isActive:isActive,adopt:adopt,topics:topics,dueCount:function(){return dueCards().length;},getMode:getMode,setMode:setMode,modeButtons:modeButtons,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
 }
 root.KeystoneAlevelReview=root.KeystoneFlashRunner={create:create,hintPattern:hintPattern,keyboardable:keyboardable};
 })(window);

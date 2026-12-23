@@ -62,7 +62,7 @@ export const gcseLearnTextC1 = {
   parts: [
    ["Where they are", "Most elements are metals. Metals are on the left and in the middle of the periodic table. Non-metals are on the right, above the stepped line."],
    ["Metals", "Metals are strong and malleable (they can be bent and hammered into shape). They are good conductors of heat and electricity, and they have high melting and boiling points. Metal atoms lose electrons from their outer shell to form positive ions."],
-   ["Non-metals", "Non-metals are usually dull and brittle when solid. They have lower melting and boiling points and lower densities than metals, and most do not conduct electricity. Non-metal atoms gain electrons when they react with metals, to form negative ions."]
+   ["Non-metals", "Non-metals are usually dull and brittle when solid. They have lower melting and boiling points and lower densities than metals, and most do not conduct electricity. Non-metal atoms gain electrons when they react with metals, to form negative ions. The photo below shows sulfur, which is a non-metal."]
   ],
   watch: "Carbon in the form of graphite does conduct electricity, even though carbon is a non-metal.",
   take: [

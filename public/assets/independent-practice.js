@@ -1,0 +1,336 @@
+/* Independent Practice: write an answer, then self-mark it against short marking points.
+ *
+ * A page supplies window.NARAJOS_IP before this script runs (see
+ * docs/independent-practice.md). Each question is a <section class="ip-q"
+ * id="q1"> inside a <article class="practice-card">, and each card keeps a
+ * <details class="answer"> review for use without JavaScript. This script:
+ *   - adds the start panel (materials, how it works, Do now, problem set, print);
+ *   - opens on problem set A, or the set chosen earlier, and fills in its values;
+ *   - replaces each review with "I've written my answers", then that question's
+ *     marking points as tick boxes, followed by the model answer, as set out in
+ *     "Marking points and model answers for written self-review" in
+ *     docs/learning-and-ui-standards.md;
+ *   - opens each question only after the one before has been marked;
+ *   - saves progress on this device, and ends with next steps.
+ * It never claims to have marked the learner's work.
+ */
+(function () {
+  'use strict';
+  var cfg = window.NARAJOS_IP;
+  if (!cfg || !document.querySelector) return;
+  var questions = cfg.questions;
+
+  /* ---------- storage ---------- */
+  var KEY = 'narajos-ip3:' + cfg.id;
+  var storageOk = true;
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
+    catch (e) { storageOk = false; return {}; }
+  }
+  var store = load();
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(store)); }
+    catch (e) { storageOk = false; }
+  }
+
+  /* ---------- problem set: from ?set=, else the last one used here, else the first ---------- */
+  var sets = cfg.problemSets || null;
+  function chooseSet() {
+    if (!sets) return null;
+    var asked = (new URLSearchParams(location.search).get('set') || '').toUpperCase();
+    if (sets.indexOf(asked) > -1) return asked;
+    if (sets.indexOf(store.current) > -1) return store.current;
+    return sets[0];
+  }
+  var setLetter = chooseSet();
+  var stateKey = setLetter || 'only';
+  store.current = setLetter;
+  store.sets = store.sets || {};
+  var state = store.sets[stateKey] = store.sets[stateKey] || {};
+  if (!state.started) state.started = today();
+  state.q = state.q || {};
+  save();
+  function qState(q) { return state.q[q.n] = state.q[q.n] || { t: {} }; }
+
+  var values = cfg.derive ? cfg.derive(setLetter) : {};
+  function fill(text) {
+    return String(text).replace(/\{(\w+)\}/g, function (m, k) {
+      return Object.prototype.hasOwnProperty.call(values, k) ? values[k] : m;
+    });
+  }
+  function today() {
+    var d = new Date();
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    return two(d.getDate()) + '/' + two(d.getMonth() + 1) + '/' + String(d.getFullYear()).slice(2);
+  }
+
+  /* ---------- small DOM helpers ---------- */
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'cls') n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  // Text with **bold** marking points and __underlined__ essential words.
+  function rich(tag, text, attrs) {
+    var node = el(tag, attrs || {});
+    fill(text).split('**').forEach(function (part, i) {
+      var host = i % 2 ? node.appendChild(el('strong')) : node;
+      part.split('__').forEach(function (bit, k) { if (bit) host.appendChild(k % 2 ? el('u', { text: bit }) : document.createTextNode(bit)); });
+    });
+    return node;
+  }
+  function button(cls, text, onclick) {
+    var b = el('button', { type: 'button', cls: cls, text: text });
+    b.addEventListener('click', onclick);
+    return b;
+  }
+  function marksText(n) { return n + (n === 1 ? ' mark' : ' marks'); }
+  var live = el('p', { cls: 'ip-sr', 'aria-live': 'polite' });
+  document.body.appendChild(live);
+  function say(t) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); }
+
+  /* ---------- the set's values in the page ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ip-v]'), function (n) {
+    var k = n.getAttribute('data-ip-v');
+    if (Object.prototype.hasOwnProperty.call(values, k)) n.textContent = values[k];
+  });
+  if (cfg.draw) cfg.draw(values, document);
+
+  /* ---------- start panel ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.ip-legacy'), function (n) { n.hidden = true; });
+  var hero = document.querySelector('.page-hero');
+  if (hero) {
+    var title = cfg.title + (setLetter ? ', problem set ' + setLetter : '');
+    var start = el('section', { cls: 'ip-start', 'aria-label': 'Before you start' }, [
+      el('p', { cls: 'ip-time', text: 'Independent Practice · ' + cfg.time }),
+      el('p', {}, [el('strong', { text: 'You need: ' }), cfg.materials]),
+      el('p', { cls: 'ip-label ip-noprint' }, [el('strong', { text: 'How it works:' })]),
+      el('ol', { cls: 'ip-how ip-noprint' }, [
+        'Answer one question in your book, without your notes.',
+        'Tap “I’ve written my answers” to open its marking points.',
+        'Tick each point you made, and mark your work in your marking colour.',
+        'Correct your answer underneath, without rubbing anything out.'
+      ].map(function (t) { return el('li', { text: t }); })),
+      el('div', { cls: 'ip-donow' }, [
+        el('p', { cls: 'ip-donow-lead' }, [el('strong', { text: 'Do now:' }), ' write the title and date in your book.']),
+        el('p', { cls: 'ip-title-line', text: title + ' · ' + state.started })
+      ])
+    ]);
+    if (sets && sets.length > 1) {
+      start.appendChild(el('p', { cls: 'ip-sets ip-noprint' }, ['Problem set: '].concat(sets.map(function (s) {
+        var a = el('a', { href: location.pathname + '?set=' + s, text: s, 'aria-label': 'Problem set ' + s });
+        if (s === setLetter) a.setAttribute('aria-current', 'true');
+        return a;
+      }))));
+    }
+    start.appendChild(el('p', { cls: 'ip-noprint ip-print' }, [button('ip-link-btn', 'Print the questions', function () { window.print(); })]));
+    if (!storageOk) start.appendChild(el('p', { cls: 'ip-warn', role: 'status', text: "Your progress can't be saved on this device, so it will be lost if you close this page." }));
+    var h1 = hero.querySelector('h1');
+    hero.insertBefore(start, h1 ? h1.nextSibling : hero.firstChild);
+  }
+
+  /* ---------- questions ---------- */
+  var cards = [];
+  questions.forEach(function (q) {
+    q.el = document.getElementById('q' + q.n);
+    q.card = q.el.closest('.practice-card');
+    if (cards.indexOf(q.card) < 0) cards.push(q.card);
+    q.review = el('div', { cls: 'ip-review' });
+    q.el.appendChild(q.review);
+  });
+  cards.forEach(function (card) {
+    var old = card.querySelector('details.answer');
+    while (old) { old.remove(); old = card.querySelector('details.answer'); }
+  });
+
+  function finished(q) { return !!qState(q).done; }
+  function pointOf(pt) { return typeof pt === 'string' ? { short: pt } : pt; }
+  function ticks(q, p) {
+    var t = qState(q).t;
+    return t[p.id] = t[p.id] || p.points.map(function () { return false; });
+  }
+  // Marks for a part: one for each ticked point, up to the marks available.
+  function score(q, p) {
+    var mine = ticks(q, p), met = mine.filter(Boolean).length;
+    // `needs.point` is one point, or a list of groups with at least one tick needed
+    // in each group (for example one point that supports and one that does not).
+    var groups = p.needs ? (Array.isArray(p.needs.point) ? p.needs.point : [[p.needs.point]]) : [];
+    var ok = groups.every(function (g) { return g.some(function (i) { return mine[i]; }); });
+    var limit = ok ? p.marks : p.needs.otherwiseMax;
+    return Math.min(met, limit);
+  }
+
+  // A question opens once the one before it is marked. One already opened stays open,
+  // and a link straight to a section (…#kidney) opens that section's first question.
+  var linked = document.getElementById(location.hash.slice(1));
+  function locked(i) {
+    var q = questions[i];
+    return i > 0 && !finished(questions[i - 1]) && !qState(q).open &&
+      !(linked && q.card === linked && questions[i - 1].card !== linked);
+  }
+  function renderAll() {
+    var shut = questions.map(function (_, i) { return locked(i); });
+    Array.prototype.forEach.call(document.querySelectorAll('.ip-lock-note'), function (n) { n.remove(); });
+    questions.forEach(function (q, i) {
+      q.el.classList.toggle('ip-q-locked', shut[i]);
+      renderReview(q, i);
+      if (!shut[i] || shut[i - 1]) return;
+      // One note, at each point where the page currently stops.
+      var before = questions[i - 1], sameCard = before.card === q.card;
+      q.card.insertBefore(el('p', { cls: 'ip-lock-note ip-noprint', text: (sameCard ? 'Q' + q.n + ' opens' : 'Opens') + ' after you have marked Q' + before.n + '.' }),
+        sameCard ? q.el : q.card.querySelector('h2').nextSibling);
+    });
+    cards.forEach(function (card) {
+      card.classList.toggle('ip-locked', questions.every(function (q, i) { return q.card !== card || shut[i]; }));
+    });
+    renderEnd();
+  }
+
+  function focusOn(node) {
+    if (!node) return;
+    if (!/^(BUTTON|INPUT)$/.test(node.tagName) && !node.hasAttribute('tabindex')) node.setAttribute('tabindex', '-1');
+    node.focus();
+  }
+
+  function summaryText(q) {
+    return q.parts.map(function (p) { return 'Q' + p.id + ': ' + score(q, p) + '/' + p.marks; }).join(', ');
+  }
+
+  function renderReview(q, qi) {
+    var s = qState(q), review = q.review;
+    review.textContent = '';
+    if (q.el.classList.contains('ip-q-locked')) return;
+    if (!s.open) {
+      var label = q.parts.length > 1 ? "I've written my answers" : "I've written my answer";
+      review.appendChild(button('ip-primary', label, function () {
+        s.open = true; save(); renderReview(q, qi);
+        focusOn(review.querySelector('.ip-pen') || review.querySelector('input'));
+        say('Marking points open for question ' + q.n + '.');
+      }));
+      return;
+    }
+    if (!s.pen && !s.done) {
+      review.appendChild(button('ip-pen', 'Switch to a different colour for marking', function () {
+        s.pen = true; save(); renderReview(q, qi);
+        focusOn(review.querySelector('input'));
+      }));
+    }
+    var group = el('fieldset', { cls: 'model-points-check' }, [
+      el('legend', { text: 'Mark your answer' }),
+      el('p', { cls: 'model-points-guide', text: 'Tick each point you made. Different correct wording counts. Underlined words are essential.' })
+    ]);
+    var result = el('p', { cls: 'ip-summary', role: 'status' });
+    function show() {
+      result.textContent = '';
+      result.appendChild(document.createTextNode('Write in your marking colour: '));
+      // Each part stays on one line; the list wraps between parts on a narrow screen.
+      var strong = el('strong');
+      summaryText(q).split(', ').forEach(function (part, i) {
+        if (i) strong.appendChild(document.createTextNode(', '));
+        strong.appendChild(el('span', { text: part }));
+      });
+      result.appendChild(strong);
+      result.appendChild(document.createTextNode('. This is your own review; the site has not marked your writing.'));
+    }
+    q.parts.forEach(function (p) {
+      var mine = ticks(q, p), head = 'Q' + p.id + ' · ' + marksText(p.marks);
+      if (p.any) head += ' · ' + p.any;
+      group.appendChild(el('p', { cls: 'model-points-group', text: head }));
+      p.points.forEach(function (raw, i) {
+        var pt = pointOf(raw), box = el('input', { type: 'checkbox' });
+        box.checked = !!mine[i];
+        box.addEventListener('change', function () { mine[i] = box.checked; save(); show(); if (s.done) renderEnd(); });
+        var text = rich('span', pt.short);
+        if (pt.small) { text.appendChild(document.createTextNode(' ')); text.appendChild(rich('small', pt.small)); }
+        group.appendChild(el('label', {}, [box, text]));
+      });
+      if (p.note) group.appendChild(rich('p', p.note, { cls: 'ip-part-note' }));
+    });
+    review.appendChild(group);
+    show();
+    review.appendChild(result);
+    if (q.answerFigure) {
+      review.appendChild(el('figure', { cls: 'ip-answer-figure' }, [
+        el('img', { src: q.answerFigure.src, alt: q.answerFigure.alt }),
+        el('figcaption', { text: q.answerFigure.caption })
+      ]));
+    }
+    review.appendChild(el('div', { cls: 'model-answer' }, [
+      el('p', { cls: 'model-answer-label', text: 'Model answer' }),
+      el('ul', {}, q.model.map(function (line) { return rich('li', line); }))
+    ]));
+    if (s.done) return;
+    var next = questions[qi + 1];
+    review.appendChild(el('p', { cls: 'ip-block-end' }, [button('ip-primary', next ? 'Continue to Q' + next.n : 'Finish', function () {
+      s.done = true; save(); renderAll();
+      var target = next ? (next.card === q.card ? next.el : next.card) : document.getElementById('ip-end');
+      var smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+      var h = target.querySelector('h2, h3');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    })]));
+  }
+
+  /* ---------- end ---------- */
+  function renderEnd() {
+    var end = document.getElementById('ip-end');
+    if (!questions.every(finished)) { if (end) end.remove(); return; }
+    if (!end) {
+      end = el('section', { id: 'ip-end', cls: 'practice-card ip-end ip-noprint' });
+      var last = cards[cards.length - 1];
+      last.parentNode.insertBefore(end, last.nextSibling);
+    }
+    end.textContent = '';
+    var got = 0, total = 0, goOver = [], seen = {};
+    questions.forEach(function (q) {
+      q.parts.forEach(function (p) {
+        var mine = score(q, p), link = p.learn || cfg.learn;
+        got += mine; total += p.marks;
+        if (mine < p.marks && link && !seen[link.href]) { seen[link.href] = 1; goOver.push(link); }
+      });
+    });
+    var full = got === total;
+    end.appendChild(el('h2', { text: 'Finished' }));
+    end.appendChild(el('p', {}, ['Write your total in your marking colour: ', el('strong', { text: got + '/' + total }), '. This is your own marking; the site has not marked your work.']));
+    if (goOver.length) {
+      end.appendChild(el('h3', { text: 'Go over these next' }));
+      end.appendChild(el('ul', { cls: 'ip-next' }, goOver.map(function (l) { return el('li', {}, [el('a', { href: l.href, text: l.label })]); })));
+    }
+    if (full && cfg.next) {
+      end.appendChild(el('h3', { text: 'You got every mark. Try next' }));
+      var list = el('ul', { cls: 'ip-next' });
+      if (cfg.next.practice) list.appendChild(el('li', {}, [el('a', { href: cfg.next.practice.href, text: cfg.next.practice.label })]));
+      if (cfg.next.video) list.appendChild(el('li', {}, [videoLink(cfg.next.video)]));
+      end.appendChild(list);
+    }
+    if (sets && sets.length > 1) {
+      var other = sets[(sets.indexOf(setLetter) + 1) % sets.length];
+      end.appendChild(el('p', {}, ['For revision later, the same questions with different data: ',
+        el('a', { href: location.pathname + '?set=' + other, text: 'Try problem set ' + other })]));
+    }
+    end.appendChild(el('p', {}, [button('ip-link-btn', 'Clear my marking and start again', function () {
+      delete store.sets[stateKey]; save(); location.reload();
+    })]));
+    if (cfg.back) end.appendChild(el('p', {}, [el('a', { href: cfg.back.href, text: cfg.back.label })]));
+  }
+
+  function videoLink(v) {
+    return el('a', { cls: 'ip-video', href: v.href, target: '_blank', rel: 'noopener noreferrer' }, [
+      el('span', { cls: 'ip-video-icon', 'aria-hidden': 'true', text: '▶' }),
+      el('span', { cls: 'ip-video-text' }, [
+        el('span', { cls: 'ip-video-kicker', text: 'Beyond the specification · video by ' + v.creator }),
+        el('span', { cls: 'ip-video-title', text: v.title })
+      ]),
+      el('span', { cls: 'ip-video-out', 'aria-hidden': 'true', text: '↗' }),
+      el('span', { cls: 'ip-sr', text: ' (opens ' + v.site + ' in a new tab)' })
+    ]);
+  }
+
+  document.documentElement.classList.add('ip-ready');
+  renderAll();
+})();

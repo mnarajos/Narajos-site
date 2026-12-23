@@ -17,7 +17,7 @@ export const gcseLearnTextP6 = {
  "p6-props": {
   idea: "Waves are described by their amplitude, wavelength, frequency and period.",
   parts: [
-   ["Amplitude and wavelength", "The amplitude is the maximum displacement of a point on the wave from its rest position. The wavelength is the distance from a point on one wave to the same point on the next wave, such as from crest to crest."],
+   ["Amplitude and wavelength", "The amplitude is the maximum displacement of a point on the wave from its rest position. The wavelength is the distance from a point on one wave to the same point on the next wave, such as from crest to crest. The photo below shows ripples on water."],
    ["Frequency", "The frequency is the number of waves passing a point each second. It is measured in hertz (Hz). 1 Hz is one wave per second."],
    ["Period", "The period is the time for one wave to pass a point. period = ⟦1|frequency⟧. If the frequency is 50 Hz, the period is ⟦1|50⟧ = 0.02 s."]
   ],
@@ -105,7 +105,7 @@ export const gcseLearnTextP6 = {
  "p6-hazards": {
   idea: "Some electromagnetic waves are harmful. The higher the frequency, the more damage they can do.",
   parts: [
-   ["Ultraviolet", "Ultraviolet waves can damage the skin and the eyes. They can cause skin to age and can increase the risk of skin cancer."],
+   ["Ultraviolet", "Ultraviolet waves can damage the skin and the eyes. They can cause skin to age and can increase the risk of skin cancer. Sunburn is damage to the skin caused by ultraviolet waves, as in the photo below."],
    ["X-rays and gamma rays", "X-rays and gamma rays are ionising radiation. They can cause mutations in the genes in our cells. This can cause cancer."],
    ["Radiation dose", "The risk depends on the dose. Radiation dose is measured in sieverts (Sv). It is a measure of the risk of harm from an exposure to radiation. Typical doses are measured in millisieverts."],
    ["Staying safe", "We reduce the risk by limiting the time of exposure, wearing sun cream, and using lead shielding and protective clothing where needed. The photos below show how sun cream works."]

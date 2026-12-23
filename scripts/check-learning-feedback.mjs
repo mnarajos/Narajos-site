@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { gcseCardTestAnswer } from "./gcse-card-test-answer.mjs";
 import { chromium } from "playwright";
 import { servePublic } from "./browser-test-site.mjs";
+import { tickAllFlashcardTopics } from "./flashcard-topics-test.mjs";
 
 const { server, base } = await servePublic();
 let browser;
@@ -9,6 +10,7 @@ let browser;
 try {
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  await page.addInitScript(tickAllFlashcardTopics);
   page.on("dialog", dialog => dialog.accept());
   await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
   await page.goto(`${base}/gcse/#flashcards`, { waitUntil: "domcontentloaded" });
@@ -95,6 +97,7 @@ try {
 
   const reduced = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
   await reduced.addInitScript(()=>{try{localStorage.setItem("narajos-alevel-review-mode-v1","flip");}catch(_){}});
+  await reduced.addInitScript(tickAllFlashcardTopics);
   await reduced.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
   await reduced.goto(`${base}/alevel/#spaced-new`, { waitUntil: "domcontentloaded" });
   // The displayed answer is also the canonical term checked by this review mode.

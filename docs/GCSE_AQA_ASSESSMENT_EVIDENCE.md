@@ -21,3 +21,32 @@ Eighteen more Biology lessons. Each trap names its series on the page. Reports a
 - June 2025: Paper 1H [report](https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoL6aim/cb8e6736869d8a46667bc73b2be3abe6488dee0a.pdf), [mark scheme](https://pmt.physicsandmathstutor.com/download/Science/GCSE/Past-Papers/AQA/Biology-1H/MS/June%202025%20MS.pdf); Paper 1F [report](https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoL6Y1l/b1ca7cc2f50a2196f8cdc2e754e3146850afc504.pdf).
 
 Not yet placed: Photosynthesis and limiting factors, and Respiration in muscles and yeast. These two lessons use a different page layout with no "What next?" section; their traps are drafted and held.
+
+## Chemistry lessons (22 December 2026)
+
+Seventeen more Chemistry lessons, from Combined Science: Trilogy Chemistry:
+
+- June 2022: Paper 1H report and mark scheme (above); Paper 2H [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8464C2H-WRE-JUN22.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8464C2H-MS-JUN22.PDF).
+- June 2023: Paper 1H report and mark scheme (above); Paper 2H [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464C2H-WRE-JUN23.PDF), [mark scheme](https://pmt.physicsandmathstutor.com/download/Science/GCSE/Past-Papers/AQA/Chemistry-2H/MS/June%202023%20MS.pdf).
+- June 2025: Paper 1H [report](https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvPvGw2/fe43566f644c8da058e02ba7b4a68f6435dd221d.pdf) (report only).
+
+## Physics lessons (22 December 2026)
+
+Seventeen more Physics lessons, from Combined Science: Trilogy Physics (8464/P/1H and 8464/P/2H):
+
+- June 2018: Paper 1H report (half-life, current in parallel branches, filament lamp graph).
+- June 2022: Paper 1H report and mark scheme (energy stores, thermometers, gas pressure, density, ‘linear’); Paper 2H report and [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8464P2H-MS-JUN22.PDF) (falling objects, velocity–time gradient, ‘bigger magnet’, infrared).
+- June 2023: Paper 2H report and [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464P2H-MS-JUN23.PDF) (transverse and longitudinal waves, wavelength, precision, permanent magnets, spring constant, inelastic deformation).
+- June 2025: Paper 2H [report](https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoL82ef/c2abd6036467d79c6c705ba3eec37ca8ac8ec995.pdf) (report only: braking and work done, thinking distance, nanometres, distance–time gradient, motor effect, random error, uncertainty, infrared).
+
+## Four more Physics lessons (22 December 2026, evening)
+
+`energy-transfer`, `radiation-types`, `circuit-resistance` and `domestic-electricity` now have two questions each, from three more Paper 1H reports:
+
+- June 2019: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-8464P1H-WRE-JUN19.PDF) (kilowatts to watts, "the current slows down", direct and alternating potential difference, distance and irradiation).
+- June 2023: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464P1H-WRE-JUN23.PDF) (efficiency is not speed of transfer, milliamps to amps).
+- June 2025: [report](https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9J1FoT/db0e826aca6fe9f2b630914e3554d29872bf7c68.pdf) (what alpha, beta and gamma are; alternating means continuously changing direction; wire colours).
+
+These three reports were read through fetch summaries, and their mark schemes were not read for this batch.
+
+Two Biology lessons still have no question: `photosynthesis-limits` and `respiration-exercise`. Their pages are staged journeys with no "What next?" box, so where a panel should sit is an open design decision. Drafted questions are held.

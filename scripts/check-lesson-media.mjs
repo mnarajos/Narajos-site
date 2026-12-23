@@ -14,6 +14,14 @@ const cases = [
   ["diffusion-agar", "/science-catch-up/lesson/?topic=b1-diffusion&generic=1", "VZ1Y_ecT34M", null, null],
   ["limiting-balloons", "/science-catch-up/lesson/?topic=c3-limiting&generic=1", "nQ-uy2l5zCw", null, null],
   ["glow-sticks-temperature", "/science-catch-up/lesson/?topic=c6-collision&generic=1", "cpWRf9xNJM8", null, null],
+  ["copper-oxide-carbon", "/science-catch-up/lesson/?topic=c4-extraction&generic=1", "HrS7ENLxoIc", null, null],
+  ["sodium-chlorine", "/science-catch-up/lesson/?topic=c2-bonds&generic=1", "EPsN_XdMTRM", null, null],
+  ["iron-sulfur", "/science-catch-up/lesson/?topic=c1-atoms&generic=1", "hFaxkBYuH2o", null, null],
+  ["sound-echo", "/science-catch-up/lesson/?topic=p6-wavespeed&generic=1", "kbY7Lu1SP54", null, null],
+  ["hydrogen-explosions", "/science-catch-up/lesson/?topic=c5-bonds&generic=1", "qOTgeeTB_kA", null, null],
+  ["burning-oil-fractions", "/science-catch-up/lesson/?topic=c7-props&generic=1", "nXNCelwqUYw", null, null],
+  ["newton-second-law-cart", "/science-catch-up/lesson/?topic=p5-newton&generic=1", "kAWB772aM-0", null, null],
+  ["acceleration-air-track", "/science-catch-up/lesson/?topic=p5-accelrp&generic=1", "_0oDbrVYePc", null, null],
   ["cracking-paraffin", "/science-catch-up/lesson/?topic=c7-cracking&generic=1", "ZYyKUePdC2Y", 193, 254],
   ["cracking-bromine-test", "/science-catch-up/lesson/?topic=c7-cracking&generic=1", "ZYyKUePdC2Y", 369, 396]
 ];
@@ -35,6 +43,7 @@ try {
         assert.equal(await summary.count(), 0);
       } else {
         await summary.waitFor();
+        assert.match(await summary.innerText(), path.includes("generic=1") ? /^Demonstration video · / : /^Optional video · /);
         assert.equal(await frame.count(), 0);
         assert.equal(requests.length, 0);
         await summary.press("Enter");
