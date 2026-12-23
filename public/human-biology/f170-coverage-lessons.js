@@ -28,11 +28,17 @@
           [["1 in 2, with genotype Ff.", "Ff children are carriers and do not have the condition."], ["3 in 4, with genotype FF.", "3 in 4 is the chance of not having the condition."], ["0, as both parents are healthy.", "Each carrier parent can pass on f, so ff is possible."]],
           "The cross Ff × Ff gives 1 FF, 2 Ff and 1 ff, so 1 in 4 are ff.", "Draw the Punnett square for Ff × Ff."],
         ["i", "dihybrid", "A dihybrid cross", [
-          "A dihybrid cross follows two genes at once. If the genes are on different chromosomes they are inherited independently. A parent with the genotype AaBb makes four kinds of gamete in equal numbers: AB, Ab, aB and ab. Each gamete has one allele of each gene.",
-          "When both parents are AaBb, the Punnett square has 16 boxes. The expected ratio of phenotypes is 9 : 3 : 3 : 1."]],
+          "A dihybrid cross follows two genes at once. If the genes are on different chromosomes they are inherited independently. A parent with the genotype AaBb makes four kinds of gamete in equal numbers: AB, Ab, aB and ab. Each gamete has one allele of each gene."]],
         ["c", "gametes", "Which gametes can a parent with the genotype AaBb make?", "AB, Ab, aB and ab.",
           [["Aa and Bb, and no others.", "A gamete carries one allele of each gene, not both alleles of one gene."], ["AB and ab only.", "Independent inheritance also gives Ab and aB."], ["A, a, B and b.", "Each gamete needs one allele of each of the two genes."]],
           "Each gamete receives one allele of each gene, in every combination.", "How many alleles of each gene does a gamete carry?"],
+        ["i", "dihybrid-square", "Reading a dihybrid Punnett square", [
+          "Albinism and cystic fibrosis are both caused by recessive alleles, a and f, and the two genes are on different chromosomes. In the square below both parents are AaFf, so they are carriers of both conditions. Each parent makes four kinds of gamete, so there are 4 × 4 = 16 boxes, and the 16 boxes are equally likely.",
+          "To read a box, take one gene at a time. For example, the box Aaff has one A, so the child does not have albinism. The same box has two f alleles, so the child has cystic fibrosis. Counting the boxes gives the expected ratio of phenotypes: 9 with neither condition, 3 with cystic fibrosis only, 3 with albinism only and 1 with both, or 9 : 3 : 3 : 1."],
+          [F(hb + "dihybrid-cross-reading.svg", 360, 500, "A Punnett square with 16 boxes for two parents who are both AaFf. The gametes AF, Af, aF and af are along the top and down the side. Nine boxes have at least one A and one F. Three boxes, AAff, Aaff and Aaff, have two f alleles and at least one A. Three boxes, aaFF, aaFf and aaFf, have two a alleles and at least one F. One box is aaff.", "A dihybrid cross, AaFf × AaFf. The marks in the boxes show the phenotype.")]],
+        ["c", "dihybrid-read", "Use the Punnett square for AaFf × AaFf. What is the chance that a child has cystic fibrosis but not albinism?", "3 in 16, the boxes AAff, Aaff and Aaff.",
+          [["1 in 16, the box aaff.", "A child who is aaff has both conditions."], ["4 in 16, every box with ff.", "One of these four boxes is aaff, and that child also has albinism."], ["9 in 16, the boxes with A and F.", "These children have neither condition."]],
+          "The child must have two f alleles and at least one A. Three of the 16 boxes fit: AAff, Aaff and Aaff.", "Which boxes have two f alleles? Which of those also have at least one A?"],
         ["i", "mito", "Mitochondrial inheritance", [
           "Mitochondria contain a small amount of their own DNA, called mtDNA. The mitochondria of an embryo come from the egg, so mtDNA is inherited from the mother only. An advantage is that mtDNA can be used to trace the mother's line of a family. A disadvantage is that a mother with faulty mtDNA can pass a mitochondrial disease to all her children.",
           "In mitochondrial replacement therapy, the nuclear DNA of the parents is placed into a donor egg that has healthy mitochondria and has had its own nucleus removed. The child has nuclear DNA from the mother and the father and mtDNA from the donor, so the child has three biological parents."]],
@@ -87,67 +93,81 @@
       ] },
     { k: "f170/2.1.2.liver", p: false, t: "How is the liver built to process blood?",
       g: "Describe the liver's two blood supplies and how hepatocytes are arranged around sinusoids and canaliculi.",
-      h: ["Hepatic artery: oxygenated blood. Hepatic portal vein: blood from the gut.", "Blood flows through sinusoids past hepatocytes.", "Bile leaves in canaliculi, separate from the blood."],
+      h: ["Hepatic artery: oxygen for respiration. Hepatic portal vein: absorbed substances from the gut.", "Blood flows through sinusoids past hepatocytes.", "Bile leaves in canaliculi, separate from the blood."],
       s: [
         ["i", "supply", "Two blood supplies", [
-          "The liver has a double blood supply. The hepatic artery brings oxygenated blood from the aorta. The hepatic portal vein brings blood from the gut, rich in absorbed products of digestion such as glucose and amino acids. Blood leaves the liver in the hepatic vein."]],
+          "The liver has a double blood supply. The hepatic artery brings oxygenated blood from the aorta. The hepatic portal vein brings blood from the gut, rich in absorbed products of digestion such as glucose and amino acids. Blood leaves the liver in the hepatic vein.",
+          "The liver needs both supplies. Its cells are very active, so they need a lot of oxygen for aerobic respiration. Blood in the hepatic portal vein has already given up some of its oxygen to the gut, so it cannot supply enough by itself. But it brings the substances that the liver has to store or change."]],
         ["c", "portal", "Which vessel carries absorbed glucose from the gut to the liver?", "The hepatic portal vein.",
           [["The hepatic artery alone.", "The hepatic artery brings oxygenated blood from the aorta."], ["The hepatic vein.", "The hepatic vein carries blood away from the liver."], ["The bile duct.", "The bile duct carries bile, not blood."]],
           "Blood from the gut reaches the liver first, in the hepatic portal vein.", "Which vessel links the gut to the liver?"],
         ["i", "cells", "Hepatocytes, sinusoids and canaliculi", [
-          "Inside the liver, blood from both supplies flows through wide channels called sinusoids (sinuses). Rows of liver cells, the hepatocytes, line the sinusoids. Hepatocytes take up, store and change substances from the blood. For example, they store glucose as glycogen and break down toxins such as alcohol.",
+          "Inside the liver, blood from both supplies flows through wide channels called sinusoids (sinuses). Rows of liver cells, the hepatocytes, line the sinusoids. Hepatocytes take up, store and change substances from the blood. For example, they store glucose as glycogen and break down toxins such as alcohol. They also change ammonia, which is very toxic, into urea, which is less toxic. The blood carries the urea to the kidneys, which excrete it.",
           "Hepatocytes also make bile. They release it into tiny channels called canaliculi, which drain into the bile ducts. Blood and bile flow in separate channels, in opposite directions."],
           [F(bank + "liver-sinusoid-canaliculus.svg", 364, 226, "Two rows of liver cells, hepatocytes. Between them blood flows one way along a wide sinusoid. Below, bile flows the opposite way in a narrow canaliculus.", "Blood in a sinusoid and bile in a canaliculus flow in opposite directions.")]],
         ["c", "bile", "Into which channels do hepatocytes release bile?", "The canaliculi.",
           [["The sinusoids.", "Sinusoids carry blood."], ["The hepatic artery.", "The hepatic artery brings blood to the liver."], ["The portal vein.", "The portal vein brings blood from the gut."]],
           "Bile drains through canaliculi to the bile ducts.", "Which channel does not carry blood?"],
-        ["w", "first-pass", "Explain one advantage of blood from the gut passing through the liver before it reaches the rest of the body.",
-          ["Hepatocytes can take up and store absorbed nutrients, such as glucose as glycogen.", "Toxins can be broken down before they reach other organs.", "This helps to control the concentration of substances in the blood."],
-          "Blood from the gut passes the hepatocytes first, so they can take up absorbed glucose and store it as glycogen, and break down toxins before these reach other organs. This helps to control what is in the blood.", "What do hepatocytes do to substances in the blood?"]
+        ["w", "double-supply", "Explain why the liver has a double blood supply.",
+          ["The hepatic artery brings oxygen, which hepatocytes need for aerobic respiration.", "The hepatic portal vein brings absorbed substances, such as glucose, straight from the gut.", "So hepatocytes can store or change these substances before the blood reaches the rest of the body."],
+          "The hepatic artery brings blood with plenty of oxygen, which the active hepatocytes need for aerobic respiration. The hepatic portal vein brings absorbed substances such as glucose from the gut. Hepatocytes can store them, or break down toxins, before the blood reaches the rest of the body.", "Name the two vessels. What does each one bring that the other does not?"]
       ] },
     { k: "f170/2.1.2.gut", p: false, t: "What happens in each part of the gut?",
       g: "Give the order of the parts of the gastrointestinal system and link the structure of the stomach and intestines to their functions.",
-      h: ["Order: buccal cavity, oesophagus, stomach, small intestine, large intestine.", "Stomach: cardiac sphincter at the top, pyloric sphincter at the bottom; gastric pits release acid, enzymes and mucus.", "Ileum absorbs digested food; colon reabsorbs water."],
+      h: ["Order: buccal cavity, oesophagus, stomach, small intestine, large intestine.", "Stomach: cardiac sphincter at the top, pyloric sphincter at the bottom; gastric pits release acid, enzymes and mucus.", "The ileum absorbs digested food. The colon reabsorbs water and forms faeces."],
       s: [
         ["i", "route", "From the buccal cavity to the stomach", [
-          "Food moves through the gastrointestinal system in this order: buccal cavity (mouth), oesophagus, stomach, small intestine, large intestine. In the buccal cavity, teeth break food up and saliva starts to digest starch. The oesophagus pushes food to the stomach by waves of muscle contraction.",
-          "The stomach has a ring of muscle, called a sphincter, at each end. The cardiac sphincter, at the top, stops the acid contents moving back into the oesophagus. The pyloric sphincter, at the bottom, lets food through to the small intestine a little at a time. The stomach lining has gastric pits. Cells in the pits release hydrochloric acid, which kills many microbes, a protein-digesting enzyme, and mucus, which protects the lining. A little absorption happens in the stomach, for example of alcohol, but most happens in the small intestine."]],
+          "Food moves through the gastrointestinal system in this order: buccal cavity (mouth), oesophagus, stomach, small intestine, large intestine. In the buccal cavity, teeth break food up and saliva starts to digest starch. Smooth muscle in the wall of the oesophagus contracts in waves, called peristalsis, and pushes food to the stomach."]],
+        ["i", "stomach", "The stomach", [
+          "The stomach has a ring of muscle, called a sphincter, at each end, so it can be closed while food is digested. The cardiac sphincter, at the top, stops the acid contents moving back into the oesophagus. The pyloric sphincter, at the bottom, lets food through to the small intestine a little at a time.",
+          "The stomach lining has gastric pits. Cells in the pits release hydrochloric acid, which kills many microbes, a protein-digesting enzyme, and mucus, which protects the lining. A little absorption happens in the stomach, for example of alcohol, but most happens in the small intestine."]],
         ["c", "sphincter", "What is the function of the pyloric sphincter, at the bottom of the stomach?", "It controls food entering the small intestine.",
           [["It makes the acid that kills microbes.", "Cells in the gastric pits release the acid."], ["It absorbs most of the digested food.", "Most absorption happens in the small intestine."], ["It stops acid moving back into the oesophagus.", "That is the function of the cardiac sphincter, at the top of the stomach."]],
           "The pyloric sphincter releases food to the small intestine a little at a time.", "Where does food go after the stomach?"],
-        ["i", "intestines", "The small and large intestines", [
-          "The small intestine has the duodenum first and then the ileum. In the duodenum, enzymes from the pancreas and bile from the liver mix with the food, and most digestion happens. In the ileum the lining is folded into villi, which give a large surface area, and most absorption of digested food into the blood happens.",
-          "The large intestine is made of the caecum, appendix, colon, rectum and anus. The colon reabsorbs water, so the remaining material becomes more solid faeces. Faeces are stored in the rectum and leave the body through the anus. Bacteria living in the colon (the gut biome) break down some fibre and make some vitamins."],
-          [F(hb + "f170-colon-water.svg", 280, 335, "A schematic section of colon lining shows net water movement from the intestinal contents across the lining, through tissue fluid and into a blood capillary.", "Water is reabsorbed across the colon lining into the blood.")]],
+        ["i", "small", "The small intestine", [
+          "The small intestine has the duodenum first and then the ileum. In the duodenum, enzymes from the pancreas and bile from the liver mix with the food, and most digestion happens. In the ileum the lining is folded into villi, which give a large surface area, and most absorption of digested food into the blood happens."]],
         ["c", "ileum", "In which part does most absorption of digested food happen?", "The ileum.",
           [["The stomach.", "Little is absorbed in the stomach."], ["The colon.", "The colon mainly reabsorbs water."], ["The oesophagus.", "The oesophagus only moves food to the stomach."]],
           "The ileum has villi, which give a large surface area for absorption.", "Which part has villi?"],
+        ["i", "large", "The large intestine", [
+          "The large intestine is made of the caecum, appendix, colon, rectum and anus. The colon reabsorbs water, so the remaining material becomes more solid faeces. Bacteria living in the colon are part of the gut biome. They break down some fibre, make some vitamins and make it harder for disease-causing bacteria to grow.",
+          "Faeces are stored in the rectum and leave the body through the anus. This is called egestion. It is not excretion. Excretion is the removal of waste that the body’s cells have made, such as urea and carbon dioxide. Most of the material in faeces was never inside the body’s cells."],
+          [F(hb + "f170-colon-water.svg", 280, 335, "A schematic section of colon lining shows net water movement from the intestinal contents across the lining, through tissue fluid and into a blood capillary.", "Water is reabsorbed across the colon lining into the blood.")]],
         ["c", "colon", "What is the main function of the colon?", "Reabsorbing water to form faeces.",
           [["Digesting protein with acid.", "That happens in the stomach."], ["Absorbing most digested food.", "That happens in the ileum."], ["Making bile to digest fats.", "The liver makes bile."]],
           "The colon reabsorbs water, so faeces become more solid.", "What changes about the contents as they pass along the colon?"],
+        ["c", "excretion", "Which of these is an example of excretion?", "Urea leaves the body in urine.",
+          [["Faeces leave the body at the anus.", "This is egestion. Most of the material in faeces was never inside the body’s cells."], ["Water is reabsorbed in the colon.", "This water returns to the blood. It does not leave the body."], ["Glucose is absorbed in the ileum.", "This glucose enters the blood. It is a nutrient, not a waste product."]],
+          "Excretion removes waste that the body’s cells have made. Liver cells make urea, and the kidneys remove it from the blood.", "Which substance is a waste product that cells have made?"],
         ["w", "villi", "Explain how the structure of the ileum helps absorption.",
           ["The lining is folded into villi, which give a large surface area.", "The lining is thin, so the diffusion distance is short.", "A good blood supply carries absorbed food away."],
           "The lining of the ileum is folded into villi, which give a large surface area. The lining is thin, so substances move only a short distance, and a good blood supply carries the absorbed food away.", "Think about surface area, distance and blood supply."]
       ] },
     { k: "f170/2.1.2.kidney", p: false, t: "How does a kidney make urine?",
-      g: "Name the layers of the kidney, explain ultrafiltration and reabsorption, and explain the effects of kidney failure.",
-      h: ["Cortex filters blood; medulla (renal pyramids) reabsorbs much water; calyces and renal pelvis collect urine.", "Ultrafiltration forces small molecules out of the blood; useful ones are reabsorbed.", "In kidney failure urea and fluid build up in the blood."],
+      g: "Name the parts of the kidney, explain ultrafiltration, reabsorption and the action of ADH, and explain the effects of kidney failure.",
+      h: ["Cortex filters blood; medulla (renal pyramids) reabsorbs much water; calyces and renal pelvis collect urine.", "Ultrafiltration forces small molecules out of the blood; useful ones are reabsorbed.", "The renal artery brings blood in; the renal vein takes blood, and hormones made in the kidney, out."],
       s: [
         ["i", "layers", "The layers of the kidney", [
-          "A tough outer capsule surrounds the kidney. Under it is the cortex, where blood is filtered. Inside the cortex is the medulla, where much of the water is reabsorbed. The medulla is made of cone-shaped renal pyramids.", "Urine drains from the tip of each pyramid into a cup-shaped calyx. The calyces join to form the renal pelvis. From there, urine passes down the ureter to the bladder. The renal artery brings blood to the kidney and the renal vein takes it away."],
-          [F(bank + "kidney-section-regions.svg", 572, 410, "A kidney cut lengthways. A thin capsule surrounds the outer cortex. Inside it, five cone-shaped renal pyramids make up the medulla, with their tips pointing inwards. Each tip fits into a cup-shaped calyx. The calyces join to form the renal pelvis, which leads to the ureter.", "A kidney cut lengthways. The medulla is made of the renal pyramids.")]],
+          "A tough outer capsule surrounds the kidney. Under it is the cortex, where blood is filtered. Inside the cortex is the medulla, where much of the water is reabsorbed. The medulla is made of cone-shaped renal pyramids.", "Urine drains from the tip of each pyramid into a cup-shaped calyx. The calyces join to form the renal pelvis. From there, urine passes down the ureter to the bladder. The renal artery brings blood to the kidney. The renal vein takes blood away, with any hormones that the kidney has made."],
+          [F(bank + "kidney-section-regions.svg", 572, 410, "A kidney cut lengthways. A thin capsule surrounds the outer cortex. Inside it, five cone-shaped renal pyramids make up the medulla, with their tips pointing inwards. Each tip fits into a cup-shaped calyx. The calyces join to form the renal pelvis, which leads to the ureter. The renal artery and the renal vein enter on the same side as the ureter leaves. Arrows show blood flowing in through the artery and out through the vein. Their branches inside the kidney are not shown.", "A kidney cut lengthways. The medulla is made of the renal pyramids. The arrows show the direction of blood flow.")]],
         ["c", "urine-route", "Which is the correct route for urine leaving the kidney?", "Renal pyramid, calyx, renal pelvis, ureter.",
           [["Calyx, renal pyramid, ureter, renal pelvis.", "Urine drains from the renal pyramids into the calyces, not the other way round."], ["Renal pelvis, calyx, renal pyramid, ureter.", "The calyces drain into the renal pelvis, so the calyx comes first."], ["Renal pyramid, ureter, calyx, renal pelvis.", "The ureter comes last. It carries urine to the bladder."]],
           "Urine drains from the tips of the renal pyramids into the calyces. These join to form the renal pelvis, which leads to the ureter.", "Follow the pale tubes in the diagram from the inside of the kidney outwards."],
         ["i", "nephron", "Ultrafiltration and reabsorption", [
           "Each kidney has about a million tiny tubes called nephrons. At the start of each nephron, blood passes through a knot of capillaries, called the glomerulus, at high pressure. Water and small molecules, such as glucose, urea and ions, are forced out of the blood into the nephron. This is ultrafiltration. Blood cells and large proteins are too big to pass, so they stay in the blood.",
-          "As the filtered liquid flows along the nephron, all of the glucose and most of the water and useful ions are taken back into the blood. This is reabsorption. What is left, water, urea and excess ions, is urine. The kidneys are part of the excretory system: they excrete urea. Sweat glands in the skin also excrete water, ions and a little urea."],
-          [F(hb + "f170-nephron-overview.svg", 280, 425, "Blood reaches a glomerulus inside the capsule at the start of the nephron, where water and small solutes are filtered into the nephron. Along the tubule some water and ions are reabsorbed into blood capillaries. The remaining fluid and wastes continue as urine.", "A nephron filters the blood and then reabsorbs useful substances.")]],
+          "As the filtered liquid flows along the nephron, all of the glucose and most of the water and useful ions are taken back into the blood. This is reabsorption. The rest passes into a collecting duct, which runs down through the medulla. What is left at the end, water, urea and excess ions, is urine."],
+          [F(hb + "f170-nephron-overview.svg", 280, 425, "Blood reaches a glomerulus inside the capsule at the start of the nephron, where water and small solutes are filtered into the nephron. Along the tubule some water and ions are reabsorbed into blood capillaries. The last part of the tube is the collecting duct. The remaining fluid and wastes continue as urine.", "A nephron filters the blood and then reabsorbs useful substances.")]],
         ["c", "glucose", "Which substance is filtered out of the blood and then all reabsorbed in a healthy kidney?", "Glucose.",
           [["Urea.", "Much of the urea stays in the urine to be excreted."], ["Large proteins.", "Large proteins are too big to be filtered."], ["Red blood cells.", "Blood cells are too big to be filtered."]],
           "Glucose is small enough to be filtered, and all of it is reabsorbed.", "Which substance is useful and small?"],
+        ["c", "nephron-sites", "Where in a nephron do ultrafiltration and reabsorption happen?", "Ultrafiltration at the glomerulus, then reabsorption along the tubule.",
+          [["Reabsorption at the glomerulus, then ultrafiltration along the tubule.", "Blood is filtered first. The useful substances can be reabsorbed only after they have been filtered."], ["Ultrafiltration along the tubule, then reabsorption in the ureter.", "The ureter carries urine to the bladder. Nothing is reabsorbed there."], ["Ultrafiltration and reabsorption both at the glomerulus.", "The glomerulus filters the blood. Useful substances are taken back further along."]],
+          "Blood is filtered at the glomerulus, at the start of the nephron. Useful substances are then taken back into the blood along the tubule.", "Follow the nephron in the diagram from the top. What happens first?"],
+        ["i", "adh", "Water balance and excretion", [
+          "The hormone ADH acts on the collecting ducts in the medulla. When there is too little water in the blood, more ADH is released. It makes the walls of the collecting ducts more permeable to water, so more water is reabsorbed into the blood.",
+          "The kidneys are part of the excretory system: they excrete urea. The lungs excrete carbon dioxide, and sweat glands in the skin excrete water, ions and a little urea."]],
         ["i", "failure", "Kidney failure", [
-          "In kidney failure the kidneys filter too little blood. Urea and excess ions build up in the blood. The body cannot control its water balance, so fluid collects in the tissues and blood pressure can rise. The kidneys also make less of the hormone erythropoietin, so fewer red blood cells are made. Treatment is dialysis, in which a machine filters the blood, or a kidney transplant."]],
+          "In kidney failure the kidneys filter too little blood. Urea and excess ions build up in the blood. The body cannot control its water balance, so fluid collects in the tissues and blood pressure can rise. The cortex also makes less of the hormone erythropoietin, so fewer red blood cells are made. Treatment is dialysis, in which a machine filters the blood, or a kidney transplant."]],
         ["c", "urea", "Why does urea build up in the blood in kidney failure?", "Less blood is filtered.",
           [["The liver stops making urea.", "The liver still makes urea; the kidneys remove less of it."], ["The lungs reabsorb more urea.", "The lungs do not reabsorb urea."], ["Plasma can no longer carry urea.", "Urea is still carried in the plasma, which is why its concentration rises."]],
           "Urea is removed by filtration, so less filtration leaves more urea in the blood.", "How does urea normally leave the blood?"],
@@ -160,7 +180,7 @@
       h: ["Route: trachea, bronchi, bronchioles, alveoli.", "Inspiration: diaphragm and intercostal muscles contract, volume rises, pressure falls, air enters.", "Millions of alveoli give a large surface area."],
       s: [
         ["i", "route", "The route of air", [
-          "Air enters through the nose or mouth and passes down the trachea. The trachea divides into two bronchi, one to each lung. Each bronchus branches into smaller and smaller bronchioles, which end in tiny air sacs called alveoli. The specification calls these small airways tracheoles, so you may see either word. The millions of alveoli give a very large surface area for gas exchange. The right lung has three lobes and the left lung has two."],
+          "Air enters through the nose or mouth and passes down the trachea. The trachea divides into two bronchi, one to each lung. Each bronchus branches into smaller and smaller bronchioles, which end in tiny air sacs called alveoli. The millions of alveoli give a very large surface area for gas exchange. The right lung has three lobes and the left lung has two."],
           [F(hb + "f171-bronchiole-alveoli.svg", 280, 350, "A simplified airway branches into smaller and smaller bronchioles, all one continuous air passage. A selected small branch leads to a cluster of alveoli, shown enlarged.", "Airways branch again and again and end in alveoli.")]],
         ["c", "order", "Which is the correct route for air entering the lungs?", "Trachea, bronchi, bronchioles, alveoli.",
           [["Trachea, bronchioles, bronchi, alveoli.", "The bronchi come before the smaller bronchioles."], ["Bronchi, trachea, alveoli, bronchioles.", "Air passes down the trachea first."], ["Trachea, alveoli, bronchi, bronchioles.", "The alveoli are at the end of the route."]],
@@ -246,13 +266,13 @@
       s: [
         ["i", "bp", "Measuring blood pressure", [
           "A sphygmomanometer measures blood pressure. A cuff is wrapped round the upper arm at the level of the heart and inflated, while the person sits still and relaxed. The reading has two numbers, in mmHg. Systolic pressure, the higher number, is the pressure when the ventricles contract. Diastolic pressure, the lower number, is the pressure when the heart relaxes between beats.",
-          "Blood pressure that stays high (hypertension) raises the risk of heart disease and stroke. The test is quick and painless. But one reading can mislead: exercise, stress, caffeine or the wrong size of cuff all change it, so readings are repeated."],
+          "Blood pressure that stays high (hypertension) raises the risk of heart disease and stroke. It usually has no symptoms, so the main benefit of the test is that it can find the problem early. It is also non-invasive, which means that no instrument enters the body or breaks the skin. But one reading can mislead: exercise, stress, caffeine or the wrong size of cuff all change it, so readings are repeated."],
           [F(hb + "f171-blood-pressure-reading.svg", 280, 320, "A fictional cuff reading of 128 over 76 millimetres of mercury is shown with a schematic pressure pulse. The first number is systolic pressure, as the ventricles contract. The second is diastolic pressure, between contractions.", "A fictional reading: 128 is the systolic pressure and 76 is the diastolic pressure.")]],
         ["c", "diastolic", "A reading is 128/76 mmHg. What does the 76 show?", "Pressure while the heart relaxes.",
           [["Pressure as the ventricles contract.", "That is the systolic pressure, 128."], ["The number of beats per minute.", "Blood pressure is not a count of beats."], ["The oxygen content of the blood.", "A cuff does not measure oxygen."]],
           "The lower number is the diastolic pressure, between beats.", "Which number is lower, and when is pressure lowest?"],
         ["i", "ecg", "Recording an ECG", [
-          "An electrocardiogram (ECG) records the electrical activity of the heart through electrodes stuck on the skin. The trace shows the heart rate and rhythm, and an unusual shape can point to damage, such as after a heart attack. It is painless and quick.",
+          "An electrocardiogram (ECG) records the electrical activity of the heart through electrodes stuck on the skin. The trace shows the heart rate and rhythm, and an unusual shape can point to damage, such as after a heart attack. The benefit is that it finds problems with rhythm that a pulse reading can miss, and it is non-invasive.",
           "An ECG records electrical activity only. It does not show blood flow or the structure of the valves, and a problem that comes and goes can be missed in a short recording."],
           [F(hb + "f171-ecg-electrical.svg", 280, 355, "Electrodes on the skin connect to a recorder. The recorder displays a schematic ECG trace of the electrical activity associated with heartbeats.", "An ECG records electrical activity. It is not a direct measure of blood flow.")]],
         ["c", "records", "What does an ECG record?", "The heart's electrical activity.",
@@ -263,11 +283,12 @@
           "One reading can be raised by stress, exercise or caffeine. Repeated readings taken at rest show whether the pressure stays high, so the diagnosis is more reliable.", "What can change a single reading?"]
       ] },
     { k: "f170/2.2.3.othertests", p: false, t: "What can ultrasound, urinalysis, spirometry and a FeNO test show?",
-      g: "Say what each tool shows, how it helps diagnosis, and a benefit and a limit of each.",
-      h: ["Ultrasound: images from echoes, no ionising radiation.", "Urinalysis: a quick screen that needs confirming.", "Spirometry measures volumes of air; FeNO points to inflamed airways."],
+      g: "Say what each tool shows, how it helps diagnosis, and give a benefit and a limitation that would gain a mark.",
+      h: ["Ultrasound: images from echoes, no ionising radiation.", "Urinalysis: one strip screens for several substances, but the result needs confirming.", "Spirometry measures volumes of air; FeNO points to inflamed airways."],
       s: [
         ["i", "ultrasound", "Ultrasound", [
-          "Ultrasound uses sound of very high frequency. A probe sends pulses of sound into the body and detects the echoes from the boundaries between tissues to build an image. It shows soft organs, a fetus or the flow of blood, as it happens. It uses no ionising radiation, so it is safe to repeat.",
+          "Ultrasound uses sound of very high frequency. A probe sends pulses of sound into the body and detects the echoes from the boundaries between tissues to build an image. It shows soft organs, a fetus or the flow of blood, as it happens. It is non-invasive and uses no ionising radiation. It is not known to harm a fetus, so it can be repeated.",
+          "In pregnancy it shows the growth and the position of the fetus, the heartbeat and some abnormalities, and it helps to estimate the date of birth.",
           "Limits: the image is less detailed than some other scans, and sound does not pass well through bone or gas, so the lungs and the adult brain are hard to see."],
           [F(hb + "f175-ultrasound-echo.svg", 280, 330, "An ultrasound probe sends sound pulses into the body. Some sound reflects at a tissue boundary and returns to the probe. A scanner uses the returning echoes to form an image.", "Echoes from tissue boundaries are used to form the image.")]],
         ["c", "fetus", "Why is ultrasound chosen to scan a fetus?", "It uses no ionising radiation.",
@@ -275,14 +296,14 @@
           "Ultrasound does not use ionising radiation, so it is safe to repeat.", "What risk do X-rays carry?"],
         ["i", "urine", "Urinalysis", [
           "Urinalysis tests a sample of urine. A reagent strip is dipped in, and its pads change colour for substances such as glucose, protein, ketones and blood, and for pH. Glucose can point to diabetes, protein to kidney damage, and white blood cells to a urinary infection.",
-          "It is quick, cheap and painless. But a strip is a screening test: the colours are judged by eye, and a result needs confirming with a blood test or a laboratory test."],
+          "The benefits are that one strip tests for several substances at once, that it can find a problem before there are symptoms, and that no needle is needed. But a strip is a screening test: the colours are judged by eye, and a result needs confirming with a blood test or a laboratory test."],
           [F(clin + "urine-test-strip.webp", 640, 640, "A gloved hand holds a test strip with coloured pads over a clear cup of urine. A tub with a colour chart stands in the background.", "Image: a urine test strip. The pad colours are compared with a chart.")]],
         ["c", "next", "Urinalysis shows glucose in a urine sample. What is the best next step?", "A blood glucose test to confirm.",
           [["Diagnose diabetes straight away.", "A strip is a screening test, so the result needs confirming."], ["Start insulin treatment that day.", "A strip is only a screening test. The result must be confirmed before any treatment starts."], ["Ignore it, as strips are never right.", "A positive screen should be followed up."]],
           "A screening result is confirmed with a more accurate test.", "Is a strip a screen or a diagnosis?"],
         ["i", "breathing", "Spirometry and the FeNO test", [
           "A spirometer measures the volume of air breathed in and out, and how fast it moves. Tidal volume is the volume of one normal breath. Narrowed airways, as in asthma or COPD, lower the volume of air that can be forced out in one second. The result depends on effort and good technique.",
-          "A FeNO test measures nitric oxide in the breath out. A high level suggests inflammation in the airways, which supports a diagnosis of asthma. It is quick, but smoking, some foods and steroid inhalers change the result, and not all asthma gives a high reading."],
+          "A FeNO test measures nitric oxide in the breath out. A high level suggests inflammation in the airways, which supports a diagnosis of asthma. The benefit is that it detects inflammation, which a spirometer cannot do. But smoking, some foods and steroid inhalers change the result, and not all asthma gives a high reading."],
           [F(clin + "spirometry-handheld.webp", 640, 640, "A seated woman breathes out through a mouthpiece on a white handheld spirometer with a small screen. A nurse in blue scrubs stands beside her.", "Image: spirometry. The person breathes out through a mouthpiece and the device records volume and flow.")]],
         ["c", "feno", "What does a high FeNO reading suggest?", "Inflamed airways.",
           [["A low tidal volume at rest.", "A spirometer measures tidal volume."], ["A slow heart rate.", "FeNO is a breath test, not a heart test."], ["Protein in the urine.", "Urinalysis tests for protein."]],
@@ -313,8 +334,8 @@
           "Adrenaline is a chemical carried in the blood, so it arrives more slowly. A nerve impulse is electrical and travels along a neurone, so it arrives in a fraction of a second.", "Compare the type of signal and how it travels."]
       ] },
     { k: "f170/4.1.4.cultures", p: false, t: "What can plates and broths show, and how is the work kept safe?",
-      g: "Recognise bacterial shapes, describe the features of cultures on agar and in broth, and say what a health and safety record contains.",
-      h: ["Cocci are spherical, bacilli are rods, spirilla are spirals.", "A colony grows from one cell; a cloudy broth shows growth but not how many kinds.", "A health and safety record lists hazards, risks and control measures."],
+      g: "Recognise bacterial shapes, describe the features of cultures on agar and in broth, and give a reason for each step of aseptic technique.",
+      h: ["Cocci are spherical, bacilli are rods, spirilla are spirals.", "A colony grows from one cell; a cloudy broth shows growth but not how many kinds.", "Aseptic technique keeps other microbes out of the culture, and the culture away from people."],
       s: [
         ["i", "shapes", "Shapes of bacteria", [
           "Bacteria are grouped partly by shape. Cocci are spherical, bacilli are rod-shaped and spirilla are spiral. The shape is seen with a light microscope after staining and, with the result of the Gram stain, helps to narrow down which bacterium is present."]],
@@ -329,24 +350,43 @@
         ["c", "cloudy", "A nutrient broth turns cloudy after two days. What can be concluded?", "Microbes have grown in it.",
           [["Only one species is present.", "Cloudiness does not show how many kinds are present."], ["All the cells are still alive.", "Dead cells also make a broth cloudy."], ["The exact number of cells.", "Cloudiness gives only a rough idea of how much growth there is."]],
           "A cloudy broth shows that growth has happened, and little more.", "What makes the liquid cloudy?"],
-        ["i", "safety", "Aseptic technique and safety records", [
-          "Aseptic technique keeps unwanted microbes out of the culture and keeps the culture away from people. The loop is flamed, work is done near a flame, lids are opened as little as possible, plates are taped and labelled, and sealed plates are never opened. In schools, plates are incubated at 25 °C.",
+        ["i", "aseptic", "The steps of aseptic technique", [
+          "Aseptic technique has two aims. It keeps unwanted microbes out of the culture, and it keeps the microbes in the culture away from people.",
+          "The benefits are that the person is less likely to be infected and that the results come from the intended bacteria. The limitation is that it lowers the risk but cannot remove it: it depends on how carefully each step is done, and an unknown sample may still contain harmful microbes."],
+          null, { caption: "Steps in aseptic technique and the reason for each", head: ["Step", "Reason"], rows: [
+            ["Wipe the bench with disinfectant", "Kills microbes on the surface"],
+            ["Heat glassware, agar and broth in an autoclave before use", "High-pressure steam kills all the microbes in and on them"],
+            ["Pass liquids that heat would damage through a sterile filter", "The pores are too small for bacteria to pass through"],
+            ["Flame the metal loop until it glows, then let it cool", "Kills microbes on the loop. A hot loop would also kill the sample"],
+            ["Work near a flame or in an air-flow cabinet, and lift the lid only a little", "Fewer microbes from the air land on the agar"],
+            ["Streak the loop across the agar in several directions", "Spreads the cells out, so that separate colonies grow"],
+            ["Tape the lid in a few places, not all the way round", "The lid cannot fall off, but oxygen can still get in"]] }],
+        ["c", "loop", "Why is a metal loop heated in a flame before it touches the sample?", "To kill any microbes on the loop.",
+          [["To warm the sample so that it grows faster.", "The loop is left to cool first. A hot loop would kill the sample."], ["To make the bacteria stick to the loop.", "Heating kills bacteria. It does not make them stick."], ["To melt the agar so that it can be streaked.", "The agar should stay firm, so that colonies form on its surface."]],
+          "Heat kills the microbes already on the loop, so they are not carried into the culture.", "What could already be on the loop before you use it?"],
+        ["i", "safety", "Incubation and safety records", [
+          "In schools, plates are incubated at 25 °C. This is well below body temperature (37 °C), so microbes that cause disease in humans are less likely to grow. Plates are not opened after incubation.",
           "A health and safety record is kept for the work. It lists each hazard, the risk it carries, the control measure used, and how the cultures are destroyed afterwards, usually by heating under pressure in an autoclave. The record shows that the work was planned safely and helps to trace what went wrong if a plate is contaminated."]],
         ["c", "record", "What should a health and safety record for culturing bacteria include?", "Hazards, risks and control measures.",
           [["Only the results of the experiment.", "Results belong in the report, not the safety record."], ["The number of colonies on each plate.", "Colony counts are results. They do not say how the work is kept safe."], ["The Gram stain result for each species.", "A Gram stain helps to identify bacteria. It is not a control measure."]],
           "The record lists what could cause harm, how likely it is and how it is controlled.", "What is a safety record for?"],
-        ["w", "incubate", "Explain why school plates are incubated at 25 °C and kept sealed.",
-          ["25 °C is below body temperature, so microbes that cause disease in humans are less likely to grow.", "Sealed plates stop microbes escaping, and stop other microbes getting in."],
-          "At 25 °C, which is below body temperature, microbes that cause disease in humans are less likely to grow. Keeping the plates sealed stops microbes escaping and stops others getting in.", "Compare 25 °C with body temperature."]
+        ["w", "incubate-closed", "Explain why a school plate is incubated at 25 °C, and why its lid is held on with tape.",
+          ["25 °C is well below body temperature, so microbes that cause disease in humans are less likely to grow.", "The tape stops the lid coming off, so microbes in the culture do not reach people.", "It also stops microbes from the air landing on the agar."],
+          "At 25 °C, which is well below body temperature, microbes that cause disease in humans are less likely to grow. The tape stops the lid coming off, so microbes in the culture do not reach people and microbes from the air do not land on the agar.", "Compare 25 °C with body temperature. Then think about microbes moving out of the plate, and into it."]
       ] }
 ,
     { k: "f170/3.3.2.timing", p: false, t: "Why is ovulation periodic but sperm production continuous?",
-      g: "Explain how hormone patterns make ovulation happen about once a cycle while sperm are made all the time.",
-      h: ["Ovulation needs a surge of LH, which happens about once in each menstrual cycle.", "Oestrogen and progesterone feed back on FSH and LH, so their levels rise and fall.", "In males FSH, LH and testosterone stay fairly steady, so sperm are made continuously."],
+      g: "Explain how hormones make ovulation happen about once a cycle while sperm are made all the time, and suggest why this evolved.",
+      h: ["Ovulation needs a surge of LH, which happens about once in each menstrual cycle.", "After ovulation the corpus luteum makes progesterone. Progesterone and oestrogen hold FSH and LH down.", "In males FSH, LH and testosterone stay fairly steady, so sperm are made continuously."],
       s: [
         ["i", "periodic", "Ovulation is periodic", [
-          "In the ovary, FSH makes a follicle grow, and the growing follicle makes oestrogen. When oestrogen is high, the pituitary gland releases a surge of LH, and the LH surge causes ovulation: the release of an egg. Afterwards the empty follicle makes progesterone.",
-          "Progesterone and oestrogen hold FSH and LH down, so no new follicle matures until their levels fall again. The hormones therefore rise and fall in a cycle of about 28 days, and one egg is usually released in each cycle. Ovulation is periodic."]],
+          "In females, the levels of FSH, LH, oestrogen and progesterone rise and fall in a cycle of about 28 days. One egg is usually released in each cycle, so ovulation is periodic. The table follows one cycle in order.",
+          "After ovulation, the empty follicle becomes the corpus luteum. LH stimulates it to make progesterone. Progesterone and oestrogen hold FSH and LH down, so no new follicle matures until their levels fall again."],
+          null, { caption: "Hormones in one 28-day cycle", head: ["Time", "What the hormones do"], rows: [
+            ["About days 1 to 13", "FSH makes a follicle grow. The follicle makes oestrogen."],
+            ["About day 14", "High oestrogen causes a surge of LH. The LH surge causes ovulation: an egg is released."],
+            ["About days 15 to 28", "The corpus luteum makes progesterone. FSH and LH stay low."],
+            ["End of the cycle", "The corpus luteum breaks down, so progesterone falls. FSH can rise, and a new cycle starts."]] }],
         ["c", "surge", "Which event directly causes ovulation?", "A surge of LH.",
           [["A steady level of testosterone.", "Testosterone supports sperm production in males."], ["A fall in the level of FSH.", "FSH makes a follicle grow; it is not the trigger for release."], ["The start of menstruation.", "Menstruation is the loss of the lining, about two weeks before ovulation."]],
           "High oestrogen triggers a surge of LH, and the LH surge causes the egg to be released.", "Which hormone rises sharply at mid-cycle?"],
@@ -357,6 +397,12 @@
         ["c", "steady", "Why is sperm production continuous?", "FSH, LH and testosterone stay fairly steady.",
           [["An LH surge happens once a month.", "A monthly LH surge is the pattern in females."], ["Progesterone blocks FSH for two weeks.", "That happens in the menstrual cycle, not in males."], ["Sperm are all made before birth.", "Sperm are made from puberty onwards."]],
           "With no cycle of rising and falling hormones, sperm are made all the time.", "Do male hormone levels cycle each month?"],
+        ["i", "evolved", "Why might these patterns have evolved?", [
+          "An egg is a large cell with stores of nutrients for an early embryo, and a pregnancy lasts about nine months. If one egg is released at a time, when the lining of the uterus is ready, each pregnancy is more likely to succeed. Several eggs at once could start several pregnancies, which is a greater risk for the mother and the babies.",
+          "A sperm is small and has few stores. Most sperm never reach an egg. A male who made very large numbers all the time was more likely to have offspring and to pass on his alleles. These are likely explanations, but they are difficult to test directly."]],
+        ["c", "one-egg", "What is a likely advantage of releasing only one egg in each cycle?", "Each pregnancy is more likely to succeed.",
+          [["The egg can be fertilised on any day.", "An egg survives for only about a day after ovulation."], ["More of the sperm can reach the egg.", "The number of eggs does not change how many sperm survive the journey."], ["New eggs can be made every month.", "The cells that become eggs form before birth. One usually matures in each cycle."]],
+          "With one egg, there is usually one pregnancy at a time. The mother’s body can support one fetus better than several.", "What would happen if several eggs were fertilised at once?"],
         ["w", "timing-written", "Explain why a woman usually releases one egg in each cycle, but a man makes sperm all the time.",
           ["Ovulation needs an LH surge, which happens about once in each cycle.", "After ovulation, progesterone and oestrogen hold FSH and LH down, so no other follicle matures until the next cycle.", "In men, FSH, LH and testosterone stay at fairly steady levels, so sperm production does not stop and start."],
           "Ovulation needs a surge of LH, which happens about once in each cycle. Afterwards progesterone and oestrogen hold FSH and LH down until the next cycle. In men, FSH, LH and testosterone stay fairly steady, so sperm are made all the time.", "Compare how the hormone levels change over a month."]

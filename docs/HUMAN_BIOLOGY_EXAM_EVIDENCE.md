@@ -85,3 +85,15 @@ Fifty F170 and F171 Learn lessons end with an "Exam traps" panel (60 questions; 
   - `f171/3.1.antibodies`: neutralisation, opsonisation and complement (June 11, 3 marks).
   - `f171/4.1.ranges`: comparing with the normal range (June 5a, 3 marks; a description alone gains no credit) and uncertainty (June 6b(i), 1 mark).
   - `f171/4.2.1.growth`: growth chart percentiles (June 3, 5 marks; no candidate explained what the fall could mean).
+- **Ten coverage lessons tested against the evidence** (23 December 2026; each lesson was argued against, using specification v8, the 2026 papers, mark schemes and reports, the sample papers and the 2025 practice papers). Changes made:
+  - `f170/2.1.2.kidney`: renal artery and vein drawn, collecting duct and ADH added (June 5b); parts of a nephron matched to processes (practice 4d). Detail of ultrafiltration left as it was.
+  - `f170/2.1.2.liver`: now says why the liver has a double blood supply, which is the specification's own statement, and that it changes ammonia into urea (practice 4a).
+  - `f170/2.1.2.gut`: stomach, small and large intestine taught in separate steps; peristalsis named; excretion separated from egestion (practice 4a).
+  - `f170/1.1.5.inheritance`: a completed 16-box dihybrid square to read. No paper seen so far has asked for a Punnett square, but v8 1.1.5 requires students to use and interpret one.
+  - `f170/2.2.3.othertests` and `.heartchecks`: benefits reworded. For the benefits of a test, "quick", "cost" and "easy to use" were not accepted (June 3a(ii) mark scheme).
+  - `f170/4.1.4.cultures`: steps of aseptic technique with reasons, benefits and limitations (v8 4.1.4; practice 7a). "Contamination unqualified" was not accepted.
+  - `f170/3.3.2.timing`: corpus luteum named (January 5d); one cycle set out in a table; the reason why the patterns may have evolved (v8 3.3.2 wording).
+  - `f171/3.2.2.classes`: how a live attenuated vaccine gives protection (June 14: very few students included this). The written question on conjugate vaccines was removed; `f171/3.2.2` already asks it as a choice question.
+  - `f171/2.2.autoimmune`: immunosuppressants reduce immune activity and inflammation and increase the chance of remission (June 9); what DAS28 combines (v8 4.2.2; the context of June 15).
+  - `f171/1.2.2.causes`: "five or more" medicines, and "increased risk" of side effects or interactions (June 1).
+- **Errors in the specification.** Version 8 (October 2026) section 2.1.3 says "Ventral septal defect (VSD)", and one sample question uses both "ventricular" and "ventral". The correct term is ventricular septal defect; `f170/2.1.3.defects` warns students (owner decision, 23 December 2026). Version 2 (June 2024) section 2.1.2 said that muscle is connected to bones by ligaments and used "tracheoles" for the small airways. Versions 4 (May 2025) and 8 say tendons and bronchioles, so students need no warning about these.
