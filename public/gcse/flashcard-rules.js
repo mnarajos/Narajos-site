@@ -15,15 +15,29 @@
 window.KeystoneGcseFlashRules={
  ALTS:{
   ok:[
+   ["Mitochondria", ["mitochondrion"]],
   ],
   avoid:[
   ],
   reject:[
+   ["Nucleus", ["nucleolus", "cell membrane", "cytoplasm"]],
+   ["Amylase", ["protease", "lipase"]],
+   ["Liver", ["gallbladder", "gall bladder"]],
+   ["Arteries", ["veins", "vein"]],
+   ["Capillaries", ["arteries", "artery", "veins", "vein"]],
+   ["Left ventricle", ["right ventricle", "left atrium", "right atrium"]],
+   ["Sensory neurone", ["motor neurone", "motor neuron", "relay neurone", "relay neuron"]],
+   ["Motor neurone", ["sensory neurone", "sensory neuron", "relay neurone", "relay neuron"]],
+   ["Pancreas", ["thyroid", "pituitary"]],
+   ["Insulin", ["glucagon", "adrenaline"]],
+   ["Light", ["oxygen", "carbon dioxide", "chlorophyll"]],
+   ["Mitochondria", ["nucleus", "chloroplast", "chloroplasts", "ribosome", "ribosomes"]],
   ]
  },
  STRICT:[
  ],
  TWINS:[
+  ["mitosis", "meiosis"],
  ],
  FHINT_AUTO:[
  ],

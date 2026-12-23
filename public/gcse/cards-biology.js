@@ -2,7 +2,7 @@
    Entries: [prompt, answer, accepted exact alternatives, tier]. */
 window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  b1:[
- ["What structure controls the activities of most animal cells?","Nucleus",["the nucleus"]],
+ ["What structure controls the activities of most animal cells?","Nucleus",["the nucleus","cell nucleus"]],
  ["What is the function of mitochondria?","Site of aerobic respiration",["aerobic respiration"]],
  ["What is the function of ribosomes?","Protein synthesis",["make proteins","protein production"]],
  ["Define diffusion","The net movement of particles from higher to lower concentration",[]],
@@ -20,8 +20,8 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What is the action of lipase?","Breaks down lipids into fatty acids and glycerol",["digests lipids"]],
  ["Where is bile produced?","Liver"],
  ["What are the two main actions of bile in digestion?","Neutralises stomach acid and emulsifies fats"],
- ["Which blood vessels carry blood away from the heart?","Arteries"],
- ["Which blood vessels have very thin walls for exchange of substances?","Capillaries"],
+ ["Which blood vessels carry blood away from the heart?","Arteries",["artery"]],
+ ["Which blood vessels have very thin walls for exchange of substances?","Capillaries",["capillary"]],
  ["Which part of the heart pumps oxygenated blood to the body?","Left ventricle"],
  ["What is the function of haemoglobin?","Transport oxygen in red blood cells",["carry oxygen"]],
  ["Name one lifestyle factor that increases coronary heart disease risk.","Smoking",["poor diet","lack of exercise","obesity"]]
@@ -52,8 +52,8 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ],
  b5:[
  ["Define homeostasis","The regulation of internal conditions to maintain optimum conditions for function",[]],
- ["Which type of neurone carries impulses from receptors to the CNS?","Sensory neurone"],
- ["Which type of neurone carries impulses from the CNS to effectors?","Motor neurone"],
+ ["Which type of neurone carries impulses from receptors to the CNS?","Sensory neurone",["sensory neuron"]],
+ ["Which type of neurone carries impulses from the CNS to effectors?","Motor neurone",["motor neuron"]],
  ["What is a reflex action?","A rapid, automatic response to a stimulus",[]],
  ["Which organ detects changes in blood glucose concentration?","Pancreas"],
  ["Which hormone reduces blood glucose concentration?","Insulin"],
