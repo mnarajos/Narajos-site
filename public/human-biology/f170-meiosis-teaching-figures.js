@@ -9,9 +9,9 @@
   const lesson = window.KeystoneHumanLessons?.['f170/1.1.5.meiosis'];
   if (!lesson) return;
   const figure = (file,height,alt,caption) => ({src:'/human-biology/'+file+'.svg',width:280,height,compact:true,alt,caption});
-  const crossing = figure('f170-crossing-over',440,
+  const crossing = figure('f170-crossing-over',432,
     'Two duplicated homologous chromosomes carry the same gene positions but different alleles. Corresponding segments are exchanged between non-sister chromatids, changing the allele combinations from AB and ab to include Ab and aB.',
-    'Follow the two inner, non-sister chromatids through the exchange. Gene positions match; the exchanged segments can create new allele combinations. The drawing is schematic.');
+    'Follow the two inner, non-sister chromatids through the exchange. Gene positions match; the exchanged segments give new allele combinations (Ab and aB). The drawing is schematic.');
   const copying = figure('f170-meiosis-copying',250,
     'A model cell begins with two long and two short homologous chromosomes, four DNA molecules in total. After S phase the same four chromosomes each contain two sister chromatids, giving eight DNA molecules.',
     'Compare the counts before and after S phase. An X is one duplicated chromosome containing two DNA molecules; the long and short pairs are drawn schematically.');

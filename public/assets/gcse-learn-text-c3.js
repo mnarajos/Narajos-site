@@ -288,5 +288,53 @@ export const gcseLearnTextC3 = {
    "If a gas is a product, the mass in an open container decreases as the gas escapes.",
    "In a sealed container, the mass stays the same."
   ]
+ },
+ "c4-solsalt": {
+  idea: "A soluble salt can be made by reacting an acid with an insoluble solid, then filtering and crystallising.",
+  parts: [
+   ["Choosing the reactants", "A soluble salt is a salt that dissolves in water. You can make one by reacting an acid with a solid that does not dissolve. The solid can be a metal, a metal oxide, a metal hydroxide or a metal carbonate. For example, copper oxide and dilute sulfuric acid make copper sulfate."],
+   ["Adding the solid in excess", "Warm the acid gently, so that the reaction is faster. Add the solid a little at a time and stir. Keep adding it until no more reacts. Some solid is then left over, which means that it is in excess. This shows that all of the acid has reacted."],
+   ["Filtering", "Filter the mixture. The excess solid stays in the filter paper. The salt solution passes through, and it is collected in an evaporating basin. The solution now contains only the salt and water. The diagram below shows the three stages."],
+   ["Crystallising", "Heat the solution gently with a water bath or an electric heater. Stop when crystals start to form at the edge. Then leave the solution to cool. More crystals form as the water slowly evaporates. Do not boil the solution until it is dry."],
+   ["Drying the crystals", "Pour away any solution that is left. Pat the crystals dry between two pieces of filter paper, or leave them in a warm place. You now have a pure, dry sample of the salt."]
+  ],
+  watch: "The solid is added in excess to make sure that all of the acid reacts. Then you must filter to remove the excess solid. If you miss out the filtering, the salt is not pure.",
+  take: [
+   "Add the insoluble solid to warm acid until it is in excess, so that all of the acid reacts.",
+   "Filter to remove the excess solid.",
+   "Heat the solution gently to start crystallisation, leave it to cool, and dry the crystals."
+  ]
+ },
+ "c4-electro": {
+  idea: "Electrolysis uses an electric current to break down a molten ionic compound into its elements.",
+  parts: [
+   ["Electrolytes", "In a solid ionic compound, the ions cannot move. When the compound is melted or dissolved in water, the ions are free to move. The liquid or solution can then conduct electricity. It is called an electrolyte."],
+   ["Electrodes", "Two electrodes are put into the electrolyte and connected to a power supply. The negative electrode is called the cathode. The positive electrode is called the anode."],
+   ["Which way the ions move", "Opposite charges attract. Positive ions move to the negative electrode, the cathode. Negative ions move to the positive electrode, the anode. At the electrodes, the ions are discharged, which means that they lose their charge. They become elements. This process is called electrolysis."],
+   ["Molten lead bromide", "Molten lead bromide contains lead ions, Pb²⁺, and bromide ions, Br⁻. The lead ions move to the cathode, where lead is produced. The bromide ions move to the anode, where bromine is produced. The diagram below shows this."],
+   ["Predicting the products", "For a molten compound of two elements, the metal is produced at the cathode. The non-metal is produced at the anode. For example, molten zinc chloride produces zinc at the cathode and chlorine at the anode."]
+  ],
+  watch: "Write that the ions move. Do not write that electrons move through the electrolyte. And name the element that is produced: ‘bromine’, not ‘bromide’.",
+  take: [
+   "An electrolyte is a molten or dissolved ionic compound. Its ions are free to move.",
+   "Positive ions move to the cathode (negative). Negative ions move to the anode (positive).",
+   "In a molten compound, the metal is produced at the cathode and the non-metal at the anode."
+  ]
+ },
+ "c5-profiles": {
+  idea: "A reaction profile shows the energy of the reactants and the products, and the activation energy.",
+  parts: [
+   ["Activation energy", "Particles can react only when they collide with enough energy. The minimum amount of energy that particles must have to react is called the activation energy."],
+   ["What a reaction profile shows", "A reaction profile is a diagram. It shows the energy of the reactants and the energy of the products. A curved line joins them. The curve rises to a peak, and then it falls to the products."],
+   ["Exothermic reactions", "In an exothermic reaction, energy is transferred to the surroundings. So the products have less energy than the reactants. On the profile, the products are lower than the reactants. The diagram below shows this."],
+   ["Endothermic reactions", "In an endothermic reaction, energy is taken in from the surroundings. So the products have more energy than the reactants. On the profile, the products are higher than the reactants."],
+   ["Reading the values", "The activation energy is the difference between the energy of the reactants and the top of the curve. The overall energy change is the difference between the reactants and the products. For example, the reactants are at 50 kJ and the top of the curve is at 120 kJ. The activation energy is 120 − 50 = 70 kJ."]
+  ],
+  watch: "Measure the activation energy from the reactants up to the top of the curve. Do not measure it from the products, or from zero.",
+  take: [
+   "Activation energy is the minimum energy that particles need to react.",
+   "Exothermic: the products are lower than the reactants. Endothermic: the products are higher.",
+   "The activation energy is measured from the reactants to the top of the curve."
+  ]
  }
 };

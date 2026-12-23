@@ -8648,6 +8648,18 @@ All five are in `public/assets/gcse-learn-figures.js` and are placed through `bu
 - **`alveolusGases`** (`b2-lungs2`, after "Out of the blood"). One job: oxygen diffuses into the blood and carbon dioxide diffuses out of it. One alveolus and one capillary, with a named arrow for each gas. The caption says that the walls are drawn thicker than they are.
 - **`vapourGradient`** (`b2-transpiration2`, after "Humidity and air movement"). One job: moving air carries water vapour away, so the concentration gradient stays steep. Two equal leaves with the same number of dots inside; only the air outside and the width of the arrow differ. The brown arrow is the moving air named in the heading above it.
 
+## 23 December 2026 — Six confusing Human Biology figures redrawn (owner's choice: figures that teach confusingly, not label size)
+
+The owner asked whether recent diagram work was substantial or only font sizes, then chose to spend the time on figures that teach something wrongly or confusingly. All 422 static figures were scanned for overlapping labels, crossed or bent label lines and crowding, and the 24 likeliest were looked at by eye; the scan itself found almost nothing, so this list comes from looking. The other figures have not been looked at.
+
+- **`assets/diagram-bank/blood-circuit-and-lymph-return.svg`.** Three labels sat on top of vessels ("lymph node" on the lymph vessel, "closed end" under the artery, "lymph vessel" touching the artery). Every label now sits in clear space with a thin straight line, and none crosses a vessel.
+- **`f171-antigen-presentation.svg`.** Label lines ran through the label text for MHC and both receptors. Labels now sit above their parts with straight lines, cell names sit under the cells, and the explanatory sentences moved to the caption. Each surface molecule now has the colour of its own cell (the MHC was purple like the T cell, and the T-cell receptor blue like the presenting cell).
+- **`f170-hepatocyte-features.svg`.** No part was labelled; pupils had to match "dotted rough ER" and "dots below: glycogen" from sentences under the drawing, and a blue arrow was unexplained. Rough ER, smooth ER, nucleus and glycogen now have label lines, and protein leaving the cell is a thin wavy arrow (not blue) labelled "Protein". The sentences moved to the caption.
+- **`f176-synapse-stages.svg`.** Labels sat inside the drawing and "Presynaptic terminal" touched its outline; ion and transmitter movement used straight arrows. The terminal is now a bulb on an axon, calcium ions enter through a channel pore on a wavy arrow, neurotransmitter crosses the cleft on a wavy arrow that ends in the receptor's binding site, and the labels sit in a clear column. "Transmitter" reads "Neurotransmitter", as the lesson does.
+- **`f170-crossing-over.svg`.** Each chromosome was drawn as a letter H. Each is now two sister chromatids meeting at a centromere, as in exam papers, shown before and after crossing over with the exchanged segments in the other chromosome's colour. The sentences inside the figure moved to the caption.
+- **`brain-regions.svg`.** A rough outline with teal labels and a "Front" marker. It now uses the same drawing as `f170-brain-vertical-section.svg`, with the medulla shown as a darker band that fades into the stem above and the spinal cord below, and thin black label lines.
+- Alternative text, captions and figure heights are updated to match. No lesson text, question or answer changed.
+
 ## 23 December 2026 — Human Biology placenta, villus and fertility figures redrawn (teacher review)
 
 Dr Narajos reviewed five Human Biology figures at phone width. The rules he gave are now in `docs/diagram-standard.md` (section 3 and the arrows section) and `docs/diagram-making-guide.md`: thinner label lines, straight lines with at most one elbow of more than 90 degrees, clear space round the drawing for labels, no label or label line across the drawing where it can be avoided, less detail squashed together, and wavy arrows for gases and other substances.
@@ -8753,4 +8765,15 @@ In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on 
 - **`distanceTimeThree`** (`p5-dtgraph`) and **`velocityTimeThree`** (`p5-vtgraph`). One job each: a journey in three parts, with values that the text uses.
 - **`flemingDirections`** (`p7-motor`). One job: three directions at right angles. With force up and field to the right, the current is towards the viewer.
 - **`coilForces`** (`p7-motors`). One job: opposite forces on the two sides make the coil rotate.
+
+## 23 December 2026: figures for the salts, electrolysis, reaction profile, transport, photosynthesis and half-life Learn lessons
+
+In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on a 320px screen).
+
+- **`saltThreeStages`** (`c4-solsalt`). One job: the order react, filter, crystallise.
+- **`leadBromideCell`** (`c4-electro`). One job: which ion moves to which electrode. Each electrode is named with its sign.
+- **`profileExothermic`** (`c5-profiles`). One job: the activation energy runs from the reactants to the top of the curve, and the overall change from the reactants to the products.
+- **`limitingOneLine`** (`b4-rate`). One job: where light limits the rate and where another factor does.
+- **`halfLifeGraph`** (`p4-halflife`). One job: halve the starting count rate and read the time. The values match the worked example.
+- **`osmosisMembrane`** and **`ionGradientBars`** are drawn for `b1-osmosis` and `b1-active`, which follow in the next pull request.
 
