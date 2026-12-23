@@ -28,6 +28,12 @@ try {
    assert.equal(await page.getByRole('heading',{name:'Not quite.'}).count(),1);
    assert.equal(await page.locator('.k-foot-actions [data-k-action="next"]').count(),0,'a wrong answer does not offer Continue');
    assert(await page.locator('.k-foot-actions').getByRole('link',{name:'Reteach'}).isVisible(),'Reteach sits in the action row');
+   // Question box layout shared with the other courses (owner decision, 23 December 2026): the main action spans the row; Hint and Reteach share the line under it.
+   {const row=await page.locator('.k-foot-actions').evaluate(el=>{const box=s=>{const e=el.querySelector(s);return e&&e.offsetParent?e.getBoundingClientRect().toJSON():null;};return {width:el.getBoundingClientRect().width,main:box('.button.primary'),hint:box('.k-hint-button'),reteach:box('.k-reteach-button')};});
+    assert(row.main.width>=row.width-2,'the main action spans the action row');
+    assert(row.reteach.y>=row.main.y+row.main.height-1,'Reteach sits under the main action');
+    if(row.hint)assert(Math.abs(row.hint.y-row.reteach.y)<4&&Math.abs(row.hint.width-row.reteach.width)<4,'Hint and Reteach share one line at equal width');
+    assert(row.reteach.height>=44,'Reteach is at least 44 px to touch');}
    await page.getByRole('button',{name:'Try again',exact:true}).click();
    await correct.check();
    await hint.focus();await page.keyboard.press('Enter');

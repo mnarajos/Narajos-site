@@ -632,6 +632,10 @@ body.course-human-biology .k-home-unit.teal,body.course-human-biology .k-unit-ti
 
 /* Reteach sits in the action row as a button, in the same place on every question. */
 .k-foot-actions .k-reteach-button{font-size:inherit}
+/* Question box: the same layout as the other courses (owner decision, 23 December 2026). The main action (Check,
+   Try again, Continue) takes the full width; Hint and Reteach sit side by side under it as equal outlined buttons. */
+.k-foot-actions>:is(.k-cta,.button.primary){flex:1 1 100%;min-height:50px}
+.k-foot-actions>.k-hint-button,.k-foot-actions>.k-reteach-button{flex:1 1 0;min-width:0;min-height:47px;justify-content:center;text-align:center}
 
 /* Body line spacing matches the other courses (16px at 1.55; docs/course-skin-standard.md). */
 body.course-human-biology{line-height:1.55}
