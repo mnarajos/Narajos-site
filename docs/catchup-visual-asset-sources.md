@@ -138,7 +138,7 @@ Owner decision, 20 December 2026: narajos.com is a free, not-for-profit teaching
 | `micrographs/radiopaedia-polycystic-ovary-ultrasound.webp` (760 x 508) | [Polycystic ovaries, Radiopaedia](https://radiopaedia.org/cases/75514) | Mahmoud Nady Hassan Mostafa (rID 75514) | CC BY-NC-SA 3.0 | F175 lesson `3.2.images`, step "What to look for in the uterus and ovaries"; cropped |
 | `micrographs/radiopaedia-endometrioma-ultrasound.webp` (490 x 605) | [Endometrioma, Radiopaedia](https://radiopaedia.org/cases/12511) | Maulik S Patel (rID 12511) | CC BY-NC-SA 3.0 | Same step; cropped to the left of two views |
 | `micrographs/radiopaedia-fibroid-ultrasound.webp` (688 x 816) | [Subserosal uterine fibroid, Radiopaedia](https://radiopaedia.org/cases/12850) | Maulik S Patel (rID 12850) | CC BY-NC-SA 3.0 | F175 lesson `3.2.images`, question `read-ultrasound-report`, with a short extract reworded from the case findings; cropped to the left of two views |
-| `micrographs/radiopaedia-blocked-oviducts-hysterosalpingogram.webp` (760 x 571) | [Bilateral cornual block, Radiopaedia](https://radiopaedia.org/cases/35633) | Kewal Arunkumar Mistry (rID 35633) | CC BY-NC-SA 3.0 | F175 lesson `3.3.preconception`, question `read-dye-xray`; cropped |
+| `micrographs/radiopaedia-blocked-oviducts-hysterosalpingogram.webp` (760 x 571) | [Bilateral cornual block, Radiopaedia](https://radiopaedia.org/cases/35633) | Kewal Arunkumar Mistry (rID 35633) | CC BY-NC-SA 3.0 | F175 lesson `3.3.preconception`, question `read-dye-xray-report`, with a short extract reworded from the case findings; cropped |
 
 Supplied but not yet placed: sagittal normal cervical spine MRI (Bruno Di Muzio, rID 38418).
 
