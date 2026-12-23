@@ -423,5 +423,37 @@ export const gcseLearnQuestionsC1 = {
    ["The covalent bonds inside the chains", "The strong covalent bonds do not break when it melts."],
    ["The ionic bonds between the chains", "Polymers do not have ionic bonds."],
    ["The delocalised electrons in the chains", "Polymers do not have delocalised electrons."]]
+ },
+ "c1-ptable": {
+  prior: ["What does the atomic number of an element tell you?", "The number of protons in its atoms", "Every element has its own atomic number.",
+   ["The number of neutrons in its atoms", "Atoms of one element can have different numbers of neutrons."],
+   ["The total number of protons and neutrons", "This is the mass number."],
+   ["The number of shells in its atoms", "Work this out from the electronic structure."]],
+  parts: [
+   ["Why is it called a ‘periodic’ table?", "Similar properties occur at regular intervals", "As the atomic number increases, similar elements appear again and again.",
+    ["It is changed after a fixed period of time", "It is changed only when there is a new discovery."],
+    ["It shows how long each element takes to react", "The table does not show the time that reactions take."],
+    ["It lists the elements in alphabetical order", "The elements are in order of atomic number."]],
+   ["An atom has the electronic structure 2,8,5. In which group is the element?", "Group 5", "There are five electrons in the outer shell.",
+    ["Group 2", "This is the number of electrons in the first shell. Use the outer shell."],
+    ["Group 3", "This is the number of shells. It gives the period, not the group."],
+    ["Group 8", "This is the number of electrons in the second shell. Use the outer shell."]],
+   ["Why were early periodic tables not in order of atomic number?", "Protons had not been discovered yet", "The atomic number is the number of protons.",
+    ["Atomic weight always gives the correct order", "Atomic weight put some elements in the wrong group."],
+    ["Scientists had not discovered any elements yet", "Many elements were already known."],
+    ["Atomic number puts elements in the wrong groups", "Atomic number gives the correct order. It is used today."]],
+   ["Arsenic was the next known element after zinc. Why did Mendeleev not put it under aluminium?", "Its properties are like those of phosphorus", "So he put it under phosphorus and left two gaps before it.",
+    ["Its atomic weight was not known at that time", "Its atomic weight was known. It was 75."],
+    ["It had not been discovered when he made his table", "Arsenic was already known. The two elements before it were not."],
+    ["Its atoms have fewer protons than aluminium atoms", "Arsenic atoms have more protons, and Mendeleev did not know about protons."]],
+   ["What was strong evidence that Mendeleev’s table was right?", "New elements had the properties that he predicted", "Gallium and germanium filled two of the gaps.",
+    ["He was the first person who listed the elements", "Other scientists had made tables before him."],
+    ["His table was in strict order of atomic weight", "He changed the order of some elements."],
+    ["He discovered all of the missing elements himself", "Other scientists discovered them."]]
+  ],
+  apply: ["The atomic weight of tellurium is greater than that of iodine. Mendeleev still put tellurium before iodine. Why?", "Iodine has similar properties to chlorine and bromine", "This order put iodine in the same group as chlorine and bromine.",
+   ["He knew the number of protons in each of the atoms", "Protons had not been discovered yet."],
+   ["He always followed the strict order of atomic weights", "The strict order would put iodine before tellurium."],
+   ["He left a gap, because iodine had not been discovered", "Iodine was already known."]]
  }
 };

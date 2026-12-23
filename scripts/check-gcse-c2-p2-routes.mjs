@@ -10,7 +10,7 @@ const audit = {
     'molecular-melting': {traps:[11]}
   },
   p2: {
-    'parallel-circuits': {series:[1,2,9,12,13], current:[1,5], traps:[2,3,4,10]},
+    'parallel-circuits': {series:[1,2,9,12,13], traps:[2,3,4,10]},
     'current-potential-difference': {resistance:[3,8], series:[14], components:[3,11], traps:[1,6,7,8,11]},
     'domestic-electricity': {mains:[1,2,3,4,5,6,7,8,9,10]},
     'national-grid': {grid:[1,2,3,4,6,7,9], traps:[9]}
@@ -18,7 +18,7 @@ const audit = {
 };
 // These lessons have their own written Learn page, so no question in them is matched to a shared lesson.
 // The shared lesson still links to their question sets at its end.
-const endLinksOnly = {'molecular-melting':['covalent'], 'national-grid':['power']};
+const endLinksOnly = {'molecular-melting':['covalent'], 'parallel-circuits':['current'], 'national-grid':['power']};
 // A lesson with its own written Learn page: the topic row, the Learn tab and Reteach open that page.
 async function writtenLesson(page,base,topic,set,title){
  await page.goto(base+'/gcse/#topic-'+topic);
@@ -151,6 +151,7 @@ try {
   }
   await writtenLesson(page,base,'c2','covalent','Covalent bonding and small molecules (part 1)');
   await writtenLesson(page,base,'p2','power','Power and energy transfer');
+  await writtenLesson(page,base,'p2','current','Circuits, charge, and current');
   assert.deepEqual(errors,[]);
 } finally {
   await browser?.close();

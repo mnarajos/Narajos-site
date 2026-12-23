@@ -342,5 +342,69 @@ export const gcseLearnTextB3 = {
    "A binomial name is the genus followed by the species, for example Homo sapiens.",
    "Woese proposed three domains: archaea, bacteria and eukaryota. Evolutionary trees show how organisms are related."
   ]
+ },
+ "b5-endocrine": {
+  idea: "The endocrine system is made of glands that secrete hormones into the blood. The hormones carry information around the body.",
+  parts: [
+   ["Glands and hormones", "The endocrine system is made of glands. Endocrine glands secrete chemicals called hormones directly into the bloodstream. To secrete a substance means to make it and release it. For example, the pancreas secretes the hormone insulin into the blood."],
+   ["Target organs", "The blood carries a hormone to every part of the body. But the hormone affects only some organs. An organ that a hormone affects is called its target organ. For example, one target organ of insulin is the liver."],
+   ["Where the glands are", "You need to know the positions of six glands. The pituitary gland is in the brain. The thyroid gland is in the neck. The pancreas is just below the stomach. The adrenal glands are on top of the kidneys. The ovaries are in the lower abdomen of a female. The testes are below the abdomen of a male. The diagram below shows all six."],
+   ["The master gland", "The pituitary gland is often called the ‘master gland’. It secretes several hormones into the blood in response to body conditions. One of them is FSH, which acts on the ovaries. Some of its hormones stimulate other glands to release their own hormones. The pituitary gland controls the thyroid gland in this way."],
+   ["Hormones and nerves", "The nervous system and the endocrine system both coordinate the body. Electrical impulses in neurones are very fast, but their effect is short. Hormones travel in the blood, so their effects are slower. But hormones act for longer."]
+  ],
+  watch: "Hormones are carried in the blood. They do not travel along neurones. If you are asked to compare the two systems, write about both of them in each point.",
+  take: [
+   "Endocrine glands secrete hormones directly into the blood. The blood carries each hormone to its target organs.",
+   "The pituitary gland is the ‘master gland’. Some of its hormones make other glands release hormones.",
+   "The effects of hormones are slower than nervous responses, but they last for longer."
+  ]
+ },
+ "b4-photo": {
+  idea: "Photosynthesis uses energy from light to make glucose from carbon dioxide and water.",
+  parts: [
+   ["The word equation", "In photosynthesis, plants and algae make glucose. The word equation is: carbon dioxide + water → glucose + oxygen. Carbon dioxide and water are the reactants. Glucose and oxygen are the products. Light is not a reactant. It supplies the energy, so it is written above the arrow."],
+   ["Chloroplasts and chlorophyll", "Photosynthesis takes place in the chloroplasts. They contain chlorophyll, a green substance that absorbs light. Most photosynthesis takes place in the leaves. The cells of a root are in the dark, so they have no chloroplasts. The photo below shows chloroplasts in plant cells."],
+   ["An endothermic reaction", "Photosynthesis is an endothermic reaction. This means that energy is transferred from the environment. Light transfers the energy to the chloroplasts. The diagram below shows what goes in and what comes out."],
+   ["The four formulae", "You need to recognise four formulae. CO₂ is carbon dioxide and H₂O is water. C₆H₁₂O₆ is glucose and O₂ is oxygen. The balanced equation is: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂."],
+   ["Photosynthesis and respiration", "Plant cells respire all of the time, in the light and in the dark. They photosynthesise only in the light. In bright light, a plant makes oxygen faster than it uses it in respiration. So oxygen diffuses out of the leaf."]
+  ],
+  watch: "Light does not ‘make’ energy, and it is not a reactant. Write that energy is transferred from the environment to the chloroplasts by light.",
+  take: [
+   "carbon dioxide + water → glucose + oxygen",
+   "Photosynthesis takes place in the chloroplasts. They contain chlorophyll, which absorbs light.",
+   "Photosynthesis is endothermic: energy is transferred from the environment to the chloroplasts by light."
+  ]
+ },
+ "b4-limitht": {
+  idea: "More than one factor affects the rate of photosynthesis. The limiting factor is the one that holds the rate down at that time.",
+  parts: [
+   ["Factors interact", "The rate of photosynthesis depends on light intensity, temperature, carbon dioxide concentration and the amount of chlorophyll. Any of these can be the limiting factor. If you increase the limiting factor, the rate increases. If you increase another factor, the rate stays the same."],
+   ["A graph with two lines", "The graph below shows the rate at two concentrations of carbon dioxide. At first, the two lines are together. Light intensity is the limiting factor there. Then the lower line becomes level. More light has no effect, but more carbon dioxide gives a higher rate. So carbon dioxide is now the limiting factor for the lower line."],
+   ["The inverse square law", "Light intensity decreases as a lamp is moved away from a plant. It is inversely proportional to the square of the distance: light intensity ∝ 1 ÷ distance². If the distance is 2 times as long, the light intensity is 2² = 4 times smaller. If the distance is 3 times as long, it is 3² = 9 times smaller."],
+   ["Controlling a greenhouse", "In a greenhouse, a grower can add light, heat and carbon dioxide. This increases the rate of photosynthesis, so the crop grows faster and has more value. But each of these costs money. The photo below shows a place where many vegetables are grown in greenhouses."],
+   ["Is it worth the cost?", "Growers use data to decide what to add. The increase in the value of the crop must be greater than the extra cost. Adding a factor that is not limiting wastes money. For example, there is no benefit from heating a greenhouse at night if light is the limiting factor."]
+  ],
+  watch: "A limiting factor is not just any factor that affects the rate. On a graph, find the part that you are asked about. Then decide which change would increase the rate there.",
+  take: [
+   "The limiting factor is the one that increases the rate when you increase it.",
+   "light intensity ∝ 1 ÷ distance². Twice the distance gives one quarter of the light intensity.",
+   "A change in a greenhouse is worth it only if the extra value of the crop is greater than the extra cost."
+  ]
+ },
+ "b6-resist": {
+  idea: "Some strains of bacteria are resistant to antibiotics. They become more common by natural selection.",
+  parts: [
+   ["How resistance starts", "Mutations in bacteria produce new strains. A mutation is a random change in DNA. A mutation can make a bacterium resistant to an antibiotic. This means that the antibiotic does not kill it. The antibiotic does not cause the mutation."],
+   ["How a resistant strain spreads", "The antibiotic kills the bacteria that are not resistant. The resistant bacteria survive and reproduce, so the population of the resistant strain rises. The strain can then spread from person to person, because people are not immune to it and there is no effective treatment. The diagram below shows this."],
+   ["Fast evolution", "Bacteria can evolve rapidly, because they reproduce at a fast rate. A new generation can form in less than an hour. MRSA is a strain of bacteria that is resistant to several antibiotics. It can be a serious problem in hospitals."],
+   ["Slowing it down", "Doctors should not prescribe antibiotics when they are not needed, such as for a viral infection. Patients should complete their course of antibiotics, so that all of the bacteria are killed and none survive to form resistant strains. Farmers should use fewer antibiotics on their animals."],
+   ["New antibiotics", "Scientists try to develop new antibiotics, but this is slow and costs a lot of money. It is unlikely to keep up with the new resistant strains. So it is important to slow down the development of resistance."]
+  ],
+  watch: "People do not become resistant to antibiotics. Bacteria do. Do not write that the bacteria ‘get used to’ the antibiotic, or that they become ‘immune’.",
+  take: [
+   "Random mutations produce resistant strains. Antibiotics kill the other bacteria, so the resistant ones survive and reproduce.",
+   "Bacteria reproduce quickly, so resistant strains can evolve rapidly. MRSA is one example.",
+   "To slow this down: prescribe antibiotics only when they are needed, complete the course, and use fewer antibiotics in farming."
+  ]
  }
 };

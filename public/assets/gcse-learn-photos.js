@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alveolusGases, breedingLargerFlowers, contraceptionSites, controlSystem, heatingIce, hydrogenChlorideDotCross, irradiationContamination, malariaVector, mosaicLeaf, motorEnergyFlow, muscleCell, pathogenDamage, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
+import { agarCubes, alveolusGases, aqueousRules, breedingLargerFlowers, cellCycleThree, contraceptionSites, controlSystem, heatingIce, hydrogenChlorideDotCross, irradiationContamination, limitingTwoLines, malariaVector, mosaicLeaf, motorEnergyFlow, muscleCell, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, sameCurrentLoop, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -205,6 +205,31 @@ export const gcseLearnPhotos = {
     {after: 3, id: "wholemeal-bread", title: "Bread made with yeast",
     note: "Carbon dioxide from the yeast made the dough rise before these loaves were baked. The ethanol that the yeast made evaporates in the hot oven."},
     {after: 4, build: respirationCompare}
+  ],
+  "b1-mitosis": [
+    {after: 0, build: cellCycleThree},
+    {after: 2, id: "mitosis-three-stages", title: "Three human cells",
+      note: "The chromosomes are blue. In the first cell, mitosis has begun. In the second cell, one set of chromosomes is being pulled to each end. The third cell has two separate sets, and the cell is starting to divide."}
+  ],
+  "b4-photo": [
+    {after: 1, id: "chloroplasts-in-leaf-cells", title: "Chloroplasts inside a leaf",
+      note: "Each large, rounded shape is a cell. The small dots inside it are chloroplasts. This image shows them in red, but chloroplasts are green."},
+    {after: 2, build: photosynthesisInOut}
+  ],
+  "b4-limitht": [
+    {after: 1, build: limitingTwoLines},
+    {after: 3, id: "greenhouses-almeria-from-space", title: "Greenhouses seen from space",
+      note: "This is part of the coast of Spain. The large pale area is covered with greenhouses. Tomatoes, cucumbers and peppers are grown there. The colours are not the real ones."}
+  ],
+  "p2-current": [
+    {after: 3, id: "circuit-with-ammeter-and-lamp", title: "An ammeter in series with a lamp",
+      note: "The ammeter (A), the lamp and the green variable resistor are in one loop with the power supply. Part of the loop is out of view on the left. The voltmeter (V) is connected across the lamp."},
+    {after: 4, build: sameCurrentLoop}
+  ],
+  "c4-aqueous": [
+    {after: 2, build: aqueousRules},
+    {after: 3, id: "electrolysis-two-solutions", title: "Two solutions",
+      note: "A is sodium chloride solution. It makes hydrogen at the cathode and chlorine at the anode. B is copper chloride solution. It makes copper at the cathode and chlorine at the anode."}
   ],
   "b5-homeo": [
     {after: 1, id: "ear-thermometer-screen", title: "Measuring body temperature",

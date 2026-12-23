@@ -403,5 +403,121 @@ export function motorEnergyFlow() {
     "The motor transfers 400 J to a kinetic store. The other 100 J is dissipated to the thermal store of the surroundings. The widths of the arrows are to scale.");
 }
 
+// Where six endocrine glands are found. Glands are violet; the organs that help you to find them are grey.
+export function endocrineGlands() {
+  const G = `fill="#c9b6de" stroke="${violet}" stroke-width="1.8"`, FAINT = 'fill="#eceff2" stroke="#8a949e" stroke-width="1.2"', BODY = `fill="#fdf1ea" stroke="${WALL}" stroke-width="1.8"`;
+  const rows = [["Pituitary gland", 104, 64, 60], ["Thyroid gland", 112, 101, 106], ["Pancreas", 126, 200, 176], ["Adrenal glands", 137, 212, 226], ["Ovaries", 121, 306, 296], ["Testes", 109, 372, 374]];
+  return picture("Endocrine glands in the human body",
+    diagram("Outline of a human body with six labelled glands. The pituitary gland is a small gland at the base of the brain. The thyroid gland is in the front of the neck. The pancreas lies across the body just below the stomach. The adrenal glands sit on top of the two kidneys. Two ovaries, for a female, are in the lower abdomen. Two testes, for a male, are below the abdomen.", `
+      <path d="M86 108C58 110 40 118 36 140L42 248C36 290 36 330 42 396H88L98 356H102L112 396H158C164 330 164 290 158 248L164 140C160 118 142 110 114 108Z" ${BODY}/>
+      <rect x="86" y="82" width="28" height="30" fill="#fdf1ea"/><path d="M86 84V110M114 84V110" fill="none" stroke="${WALL}" stroke-width="1.8"/>
+      <ellipse cx="100" cy="48" rx="34" ry="40" ${BODY}/>
+      <path d="M72 44C70 24 88 12 100 17C112 12 130 24 128 44C130 56 118 62 108 59C102 63 98 63 92 59C82 62 70 56 72 44Z" ${FAINT}/>
+      <ellipse cx="110" cy="172" rx="25" ry="15" transform="rotate(-18 110 172)" ${FAINT}/>
+      <ellipse cx="66" cy="236" rx="13" ry="20" ${FAINT}/><ellipse cx="134" cy="236" rx="13" ry="20" ${FAINT}/>
+      <path d="M94 306H106L103 332H97Z" ${FAINT}/>
+      <circle cx="100" cy="64" r="5" ${G}/>
+      <path d="M98 104C94 95 87 93 86 100C85 108 92 111 98 106ZM102 104C106 95 113 93 114 100C115 108 108 111 102 106Z" ${G}/>
+      <path d="M72 202C80 193 108 194 124 196C131 197 131 206 124 207C108 209 86 213 76 211C70 210 68 206 72 202Z" ${G}/>
+      <path d="M53 219Q66 201 79 219Q66 213 53 219Z" ${G}/><path d="M121 219Q134 201 147 219Q134 213 121 219Z" ${G}/>
+      <ellipse cx="82" cy="308" rx="8" ry="6" ${G}/><ellipse cx="118" cy="308" rx="8" ry="6" ${G}/>
+      <ellipse cx="93" cy="373" rx="6" ry="8" ${G}/><ellipse cx="107" cy="373" rx="6" ry="8" ${G}/>
+      ${rows.map(([name, x, y, ty]) => lead(x, y, 174, ty) + large(178, ty + 7, name, "start")).join("")}
+      ${large(178, 324, "(female)", "start")}${large(178, 402, "(male)", "start")}
+      `, 320, 410),
+    "The glands are purple. The grey organs help you to find them: the brain, the stomach, the kidneys and the uterus. A female has ovaries and a male has testes.");
+}
+
+// One loop with an ammeter on each side of a lamp: both readings are the same.
+export function sameCurrentLoop() {
+  const W = 'fill="none" stroke="#000" stroke-width="2.2"', meter = (x, y) => `<circle cx="${x}" cy="${y}" r="21" fill="#dce8f5" stroke="#2f5f96" stroke-width="2.2"/><text x="${x}" y="${y + 8}" font-size="22" font-weight="700" text-anchor="middle" fill="#000">A</text>`;
+  return picture("Two ammeters in one loop",
+    diagram("A circuit with a single loop. A cell is at the top and a lamp is at the bottom. There is an ammeter on each side of the loop. Both ammeters read 0.3 amps.", `
+      <path d="M150 34H84V186H138M182 186H236V34H170" ${W}/>
+      <path d="M150 16V52" stroke="#000" stroke-width="2.2"/><path d="M170 24V44" stroke="#000" stroke-width="6"/>
+      <circle cx="160" cy="186" r="22" fill="#fff6d6" stroke="#000" stroke-width="2.2"/><path d="M144.5 170.5L175.5 201.5M175.5 170.5L144.5 201.5" stroke="#000" stroke-width="2.2"/>
+      ${meter(84, 110)}${meter(236, 110)}
+      ${large(34, 117, "0.3 A")}${large(286, 117, "0.3 A")}${large(160, 76, "Cell")}${large(160, 153, "Lamp")}
+      `, 320, 216),
+    "The current is the same on both sides of the lamp. The lamp transfers energy, but it does not use up the charge.");
+}
+
+// Part of Mendeleev's 1871 table: two gaps under aluminium and silicon.
+export function mendeleevGaps() {
+  const top = [["Al", "27"], ["Si", "28"], ["P", "31"], ["S", "32"], ["Cl", "35.5"]], low = [["?", "68"], ["?", "72"], ["As", "75"], ["Se", "78"], ["Br", "80"]];
+  const box = ([sym, w], i, y) => { const x = 10 + i * 61, gap = sym === "?"; return `<rect x="${x}" y="${y}" width="56" height="62" rx="5" fill="${gap ? "#fff" : "#dce8f5"}" stroke="${gap ? "#b4540a" : "#2f5f96"}" stroke-width="2"${gap ? ' stroke-dasharray="6 4"' : ""}/>` +
+    `<text x="${x + 28}" y="${y + 29}" font-size="23" font-weight="700" text-anchor="middle" fill="${gap ? "#b4540a" : "#000"}">${sym}</text><text x="${x + 28}" y="${y + 52}" font-size="19" text-anchor="middle" fill="#000">${w}</text>`; };
+  return picture("Two of the gaps that Mendeleev left",
+    diagram("Two rows of five boxes. Top row: Al 27, Si 28, P 31, S 32, Cl 35.5. Bottom row: a gap with a question mark and 68, a gap with a question mark and 72, As 75, Se 78, Br 80. Below the gaps: gallium was found in 1875 and germanium was found in 1886.", `
+      ${top.map((e, i) => box(e, i, 8)).join("")}${low.map((e, i) => box(e, i, 76)).join("")}
+      ${lead(38, 138, 38, 158)}${large(10, 176, "Gallium, found in 1875", "start")}
+      <path d="M99 138V148H262V188" fill="none" stroke="#000" stroke-width="1.3"/>${large(310, 206, "Germanium, found in 1886", "end")}
+      `, 320, 212),
+    "The numbers are the atomic weights that Mendeleev used in 1871. Arsenic (As) was the next known element, but it is like phosphorus (P), so he put it under phosphorus.");
+}
+
+// The two rules for the electrolysis of a solution.
+export function aqueousRules() {
+  const panel = (y, title, ask, yes, no, fill, edge) => `<rect x="4" y="${y}" width="312" height="176" rx="8" fill="${fill}" stroke="${edge}" stroke-width="2"/>` +
+    `${large(160, y + 26, title)}${ask.map((t, i) => `<text x="160" y="${y + 52 + i * 22}" font-size="19" text-anchor="middle" fill="#000">${t}</text>`).join("")}` +
+    [["Yes", yes, 14], ["No", no, 164]].map(([k, v, x]) => `<rect x="${x}" y="${y + 90}" width="142" height="74" rx="6" fill="#fff" stroke="${edge}" stroke-width="1.6"/>${large(x + 71, y + 112, k)}` + v.map((t, i) => `<text x="${x + 71}" y="${y + 133 + i * 21}" font-size="19" text-anchor="middle" fill="#000">${t}</text>`).join("")).join("");
+  return picture("Which products form?",
+    diagram("Two panels. Cathode, the negative electrode: is the metal more reactive than hydrogen? If yes, hydrogen forms. If no, the metal forms. Anode, the positive electrode: does the solution contain halide ions? If yes, the halogen forms. If no, oxygen forms.", `
+      ${panel(4, "Cathode (−)", ["Is the metal more reactive", "than hydrogen?"], ["hydrogen", "forms"], ["the metal", "forms"], "#dce8f5", "#2f5f96")}
+      ${panel(192, "Anode (+)", ["Does the solution contain", "halide ions?"], ["the halogen", "forms"], ["oxygen", "forms"], "#fbeee2", "#b4540a")}
+      `, 320, 372),
+    "Ask one question for each electrode. The halide ions are chloride, bromide and iodide.");
+}
+
+// The three stages of the cell cycle, with one long and one short chromosome so that a full set can be followed.
+export function cellCycleThree() {
+  const LONG = "#7b3f98", SHORT = "#b4540a", CELL = `fill="#fdf1ea" stroke="${WALL}" stroke-width="2"`;
+  const rod = (x, y, h, c) => `<path d="M${x} ${y - h / 2}V${y + h / 2}" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`;
+  const pair = (x, y, h, c) => `<path d="M${x - 6} ${y - h / 2}Q${x + 5} ${y} ${x - 6} ${y + h / 2}M${x + 6} ${y - h / 2}Q${x - 5} ${y} ${x + 6} ${y + h / 2}" fill="none" stroke="${c}" stroke-width="5.5" stroke-linecap="round"/>`;
+  const down = y => `<path d="M66 ${y}V${y + 20}" stroke="#000" stroke-width="2.2"/><path d="M59 ${y + 17}L66 ${y + 28}L73 ${y + 17}Z" fill="#000"/>`;
+  const words = (y, title, a, b) => large(150, y, title, "start") + `<text x="150" y="${y + 24}" font-size="19" fill="#000">${a}</text><text x="150" y="${y + 47}" font-size="19" fill="#000">${b}</text>`;
+  return picture("The three stages of the cell cycle",
+    diagram("Three stages from top to bottom. 1, growth: one cell with a long and a short chromosome in its nucleus, each copied so that it has two parts. 2, mitosis: a longer cell with no nucleus, and one long and one short chromosome at each end. 3, division: two separate cells, each with one long and one short chromosome in its nucleus.", `
+      <circle cx="66" cy="54" r="48" ${CELL}/><circle cx="66" cy="54" r="29" fill="#efe6f5" stroke="${violet}" stroke-width="1.6"/>${pair(55, 54, 34, LONG)}${pair(79, 54, 20, SHORT)}
+      ${down(106)}
+      <ellipse cx="66" cy="194" rx="58" ry="46" ${CELL}/>${rod(24, 188, 30, LONG)}${rod(36, 200, 18, SHORT)}${rod(108, 188, 30, LONG)}${rod(96, 200, 18, SHORT)}
+      ${down(244)}
+      <circle cx="35" cy="314" r="31" ${CELL}/><circle cx="35" cy="314" r="20" fill="#efe6f5" stroke="${violet}" stroke-width="1.6"/>${rod(29, 314, 24, LONG)}${rod(42, 314, 14, SHORT)}
+      <circle cx="100" cy="314" r="31" ${CELL}/><circle cx="100" cy="314" r="20" fill="#efe6f5" stroke="${violet}" stroke-width="1.6"/>${rod(94, 314, 24, LONG)}${rod(107, 314, 14, SHORT)}
+      ${words(34, "1. Growth", "The DNA is copied.", "")}${words(172, "2. Mitosis", "One set goes to", "each end.")}${words(292, "3. Division", "Two identical cells", "are made.")}
+      `, 320, 350),
+    "Only two chromosomes are shown, one long and one short. A human body cell has 46. Each new cell gets one long and one short chromosome, which is the full set here.");
+}
+
+// What goes into a chloroplast and what comes out, laid out like the word equation.
+export function photosynthesisInOut() {
+  const arrow = (y1, y2) => `<path d="M206 ${y1}V${y2 - 10}" stroke="#000" stroke-width="2.4"/><path d="M198 ${y2 - 12}L206 ${y2}L214 ${y2 - 12}Z" fill="#000"/>`;
+  return picture("Photosynthesis in a chloroplast",
+    diagram("Carbon dioxide and water go into a green chloroplast from above. A wavy yellow arrow labelled light goes into the chloroplast from the left. Glucose and oxygen come out below.", `
+      ${large(206, 22, "carbon dioxide + water")}${arrow(32, 66)}
+      <rect x="104" y="68" width="204" height="82" rx="36" fill="#cfe8c4" stroke="#3f7a35" stroke-width="2.4"/>${large(206, 104, "Chloroplast")}<text x="206" y="130" font-size="19" text-anchor="middle" fill="#000">absorbs light</text>
+      ${large(38, 96, "Light")}<path d="M12 116Q20 104 28 116T44 116T60 116T76 116" fill="none" stroke="#b07a00" stroke-width="4"/><path d="M74 106L92 116L74 126Z" fill="#b07a00"/>
+      ${arrow(152, 186)}${large(206, 208, "glucose + oxygen")}
+      `, 320, 220),
+    "Light transfers energy from the environment to the chloroplast. This is why photosynthesis is endothermic.");
+}
+
+// Rate against light intensity at two concentrations of carbon dioxide.
+export function limitingTwoLines() {
+  return picture("Two concentrations of carbon dioxide",
+    diagram("A graph of rate of photosynthesis against light intensity with two lines. Both lines start together at the origin and rise together. The lower line, 0.04% carbon dioxide, becomes level first. The upper line, 0.1% carbon dioxide, goes on rising and becomes level at a higher rate.", `
+      <path d="M40 14V212H312" fill="none" stroke="#000" stroke-width="2.2"/>
+      <path d="M40 212L112 128Q130 106 164 106H308" fill="none" stroke="#2f5f96" stroke-width="4"/>
+      <path d="M40 212L160 72Q182 46 222 46H308" fill="none" stroke="#b4540a" stroke-width="4" stroke-dasharray="11 6"/>
+      ${large(308, 34, "0.1% CO₂", "end")}${large(308, 132, "0.04% CO₂", "end")}
+      ${large(176, 238, "Light intensity")}<text transform="translate(26 113) rotate(-90)" font-size="19" font-weight="600" text-anchor="middle" fill="#000">Rate of photosynthesis</text>
+      `, 320, 248),
+    "The dashed line is the plant with more carbon dioxide. The other conditions are the same for both.");
+}
+
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
-export const gcseLearnFigures = {};
+export const gcseLearnFigures = {
+  "b5-endocrine": {after: 2, build: endocrineGlands},
+  "b6-resist": {after: 1, build: resistantStrain},
+  "c1-ptable": {after: 3, build: mendeleevGaps}
+};

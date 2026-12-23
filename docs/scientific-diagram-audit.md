@@ -8676,3 +8676,22 @@ In `public/assets/gcse-learn-figures.js`, placed through `build` entries in `gcs
 - **`respirationCompare`** (`b4-resp`, after "Comparing the types"). One job: the products, and how much more energy aerobic respiration transfers. The short bars are one fifteenth of the long bar, which is close to the real ratio.
 - **`controlSystem`** (`b5-homeo`, after "Effectors"). One job: the order of the three parts, between a stimulus and a response. The example is a body that gets too hot.
 - **`motorEnergyFlow`** (`p1-efficiency`, after "Useful and wasted energy"). One job: 500 J divides into 400 J and 100 J. The widths are to scale. The next part of the lesson uses the same numbers.
+
+## 23 December 2026: four figures for the endocrine system, current, periodic table and electrolysis Learn lessons
+
+In `public/assets/gcse-learn-figures.js`, placed through `build` entries in `gcse-learn-photos.js`. Labels are black at 19 units (17px on a 320px screen). Checked in the lesson pages at 390px wide.
+
+- **`endocrineGlands`** (`b5-endocrine`, after "Where the glands are"). One job: the positions of the six glands that the specification names. The glands are violet. The brain, stomach, kidneys and uterus are grey and are named in the caption. Ovaries and testes are drawn on one outline and labelled female and male.
+- **`sameCurrentLoop`** (`p2-current`, after "The same all the way round"). One job: the reading is the same before and after a lamp. Standard symbols for a cell, a lamp and an ammeter.
+- **`mendeleevGaps`** (`c1-ptable`, after "Mendeleev's gaps"). One job: why arsenic is under phosphorus with two gaps before it. The weights are the ones in Mendeleev's 1871 table, rounded for aluminium. The gaps have dashed boxes and question marks, so colour is not the only cue.
+- **`aqueousRules`** (`c4-aqueous`, after "At the anode"). One job: one question for each electrode. The panels are named and marked with the charge, so colour is not the only cue.
+
+## 23 December 2026: three figures for the mitosis, photosynthesis and limiting factors Learn lessons
+
+In `public/assets/gcse-learn-figures.js`, placed through `build` entries in `gcse-learn-photos.js`. Labels are black at 19 units (17px on a 320px screen). Checked in the lesson pages at 390px wide.
+
+- **`cellCycleThree`** (`b1-mitosis`, after "Three stages"). One job: a full set of chromosomes at each stage. One long violet and one short orange chromosome, so length as well as colour shows which is which. The phases of mitosis are not named, because the specification says that they are not needed.
+- **`photosynthesisInOut`** (`b4-photo`, after "An endothermic reaction"). One job: what goes in and what comes out. It is laid out like the word equation, with light at the side, because light is not a reactant.
+- **`limitingTwoLines`** (`b4-limitht`, after "A graph with two lines"). One job: where the lines are together and where they separate. The upper line is dashed, so colour is not the only cue.
+
+`resistantStrain` is reused in `b6-resist`, after "How a resistant strain spreads".
