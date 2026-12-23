@@ -8,7 +8,8 @@
       "definition": "A non-living factor that affects organisms, such as light, temperature, or water.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -53,6 +54,7 @@
       "definition": "A logarithmic measure of how much light a sample prevents from passing through.",
       "subject": "Biology",
       "courses": [
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -324,7 +326,9 @@
       "definition": "An inherited feature that improves survival or reproduction in a particular environment.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -439,7 +443,8 @@
       "definition": "A resistive force on an object moving through air.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -640,7 +645,8 @@
       "definition": "A small molecule with an amino group and carboxyl group; amino acids build proteins.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -700,7 +706,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -836,7 +843,8 @@
       "definition": "Describes muscles working in pairs: one contracts while the other relaxes to move a joint.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -1028,6 +1036,7 @@
       "definition": "Methods used to prevent unwanted microorganisms contaminating materials or samples.",
       "subject": "Biology",
       "courses": [
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -1299,7 +1308,8 @@
       "definition": "Forces whose resultant is zero, so an object's velocity does not change.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -1549,7 +1559,8 @@
       "definition": "A living factor that can affect the population of an organism, such as food, predators, competitors, and disease.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -1692,7 +1703,8 @@
       "definition": "A solution that resists changes in pH when small amounts of acid or alkali are added.",
       "subject": "Chemistry",
       "courses": [
-        "alevel-chemistry"
+        "alevel-chemistry",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification",
@@ -1839,7 +1851,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -2051,7 +2064,8 @@
       "subject": "Chemistry",
       "courses": [
         "gcse",
-        "alevel-chemistry"
+        "alevel-chemistry",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -2182,6 +2196,7 @@
       "subject": "Biology",
       "courses": [
         "ks3",
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -2341,6 +2356,7 @@
       "definition": "A physical change between solid, liquid and gas.",
       "subject": "Physics",
       "courses": [
+        "ks3",
         "gcse"
       ],
       "note": "",
@@ -2571,7 +2587,9 @@
       "courses": [
         "ks3",
         "gcse",
-        "alevel-chemistry"
+        "alevel-chemistry",
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -2715,6 +2733,7 @@
       "definition": "A system that does not exchange matter with its surroundings.",
       "subject": "Chemistry",
       "courses": [
+        "ks3",
         "gcse"
       ],
       "note": "",
@@ -2871,7 +2890,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -3052,7 +3072,8 @@
       "courses": [
         "ks3",
         "gcse",
-        "alevel-chemistry"
+        "alevel-chemistry",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification",
@@ -3228,6 +3249,7 @@
       "definition": "A factor linked to both the exposure and outcome that can distort an observed association.",
       "subject": "Biology",
       "courses": [
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -3270,7 +3292,8 @@
       "definition": "Protecting living things, their habitats and natural resources.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "Not the conservation law for a physical quantity. Conservation can include managing habitats and species.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -3609,7 +3632,8 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -4367,7 +4391,8 @@
       "definition": "Separation using evaporation and condensation, usually because substances boil at different temperatures.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -4466,6 +4491,7 @@
       "definition": "Determining the order of bases in a piece of DNA.",
       "subject": "Biology",
       "courses": [
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -4480,7 +4506,8 @@
       "definition": "An allele whose effect appears in a heterozygous individual for a simple dominant–recessive trait.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -4609,7 +4636,8 @@
       "definition": "A muscle or gland that brings about a response.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -5504,7 +5532,8 @@
       "definition": "Excess nutrients in water causing algal growth and often oxygen depletion.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -6144,7 +6173,8 @@
       "definition": "The change of state from liquid to solid.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -6202,7 +6232,8 @@
       "definition": "A substance that releases useful energy when it reacts, often by burning.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -6259,7 +6290,9 @@
       "definition": "A sex cell, such as a sperm or egg cell.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -6402,6 +6435,7 @@
       "definition": "Helping people understand inherited conditions, testing options and possible outcomes.",
       "subject": "Biology",
       "courses": [
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -6472,7 +6506,8 @@
       "definition": "All of the genetic material (DNA) that an organism has in its cells, including all its genes.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -6616,6 +6651,7 @@
       "subject": "Cross-Science",
       "courses": [
         "ks3",
+        "gcse",
         "alevel-biology"
       ],
       "note": "Graph gradient is a ratio of changes; a spatial gradient describes how a property varies with position.",
@@ -6722,7 +6758,8 @@
       "definition": "An attractive interaction between objects that have mass.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -6852,7 +6889,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -7055,7 +7093,9 @@
       "definition": "Having two different alleles for a particular gene.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -7127,7 +7167,8 @@
       "definition": "Having two identical alleles for a particular gene.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -7656,7 +7697,8 @@
       "definition": "A hormone that lowers blood glucose concentration by promoting uptake and storage of glucose.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -7799,7 +7841,8 @@
       "courses": [
         "ks3",
         "gcse",
-        "alevel-chemistry"
+        "alevel-chemistry",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -7930,7 +7973,8 @@
       "definition": "Joules (J) are units used to measure energy transferred or stored.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -8213,7 +8257,8 @@
       "definition": "Electromagnetic radiation that can be detected by the human eye.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -8346,7 +8391,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -8388,7 +8434,8 @@
       "definition": "A state of matter with a fixed volume but no fixed shape.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -8431,6 +8478,7 @@
       "definition": "A white blood cell involved in specific immune responses, including B cells and T cells.",
       "subject": "Biology",
       "courses": [
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -8533,7 +8581,9 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -8562,7 +8612,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -8802,7 +8853,8 @@
       "definition": "The change of state from solid to liquid.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -8887,7 +8939,9 @@
       "definition": "The sum of all the chemical reactions occurring in an organism or cell.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -8915,7 +8969,8 @@
       "definition": "An element that typically conducts electricity well and forms positive ions when reacting.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -8988,7 +9043,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -9017,7 +9073,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -9064,7 +9121,8 @@
       "definition": "The liquid or gas that moves and carries sample components in chromatography.",
       "subject": "Chemistry",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -9152,7 +9210,8 @@
       "definition": "Two or more atoms joined by covalent bonds.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -9267,7 +9326,8 @@
       "definition": "A nerve cell carrying impulses from the central nervous system to effectors.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -9383,6 +9443,7 @@
       "courses": [
         "ks3",
         "gcse",
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -9525,6 +9586,7 @@
       "definition": "A chemical messenger released by a neurone to affect a nearby target cell.",
       "subject": "Biology",
       "courses": [
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -9569,7 +9631,8 @@
       "courses": [
         "ks3",
         "gcse",
-        "alevel-chemistry"
+        "alevel-chemistry",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -9584,6 +9647,7 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
+        "gcse",
         "alevel-chemistry"
       ],
       "note": "",
@@ -9598,7 +9662,8 @@
       "definition": "The newton (N) is the unit used to measure force.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -9696,7 +9761,8 @@
       "definition": "An element in Group 0 (Group 18), such as helium or neon, that is very unreactive.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -9810,7 +9876,8 @@
       "definition": "One end of a magnet; outside a bar magnet field lines point away from it.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -10175,7 +10242,8 @@
       "definition": "A structure within a cell that performs a particular job, such as a nucleus or chloroplast.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -10292,7 +10360,8 @@
       "subject": "Chemistry",
       "courses": [
         "gcse",
-        "alevel-chemistry"
+        "alevel-chemistry",
+        "alevel-biology"
       ],
       "note": "More general redox definition; oxidation does not require oxygen to be present.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -10437,7 +10506,8 @@
       "definition": "The pressure a gas would exert if it alone occupied the volume of a gas mixture.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -10466,7 +10536,8 @@
       "definition": "A tiny piece of matter; in chemistry this may be an atom, molecule or ion.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -10480,6 +10551,7 @@
       "definition": "A model that represents matter as tiny particles with spaces and forces between them.",
       "subject": "Physics",
       "courses": [
+        "ks3",
         "gcse"
       ],
       "note": "",
@@ -10686,6 +10758,7 @@
       "courses": [
         "alevel-physics",
         "alevel-chemistry",
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -10947,7 +11020,8 @@
       "definition": "Plant tissue that transports dissolved sugars and other organic substances.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -11636,6 +11710,7 @@
       "subject": "Biology / Physics",
       "courses": [
         "ks3",
+        "gcse",
         "alevel-physics",
         "alevel-biology",
         "aaq"
@@ -11814,7 +11889,8 @@
       "definition": "A substance formed by a chemical reaction.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -11871,7 +11947,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -11901,6 +11978,7 @@
       "subject": "Cross-Science",
       "courses": [
         "ks3",
+        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -11960,7 +12038,9 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "alevel-chemistry"
+        "gcse",
+        "alevel-chemistry",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -12142,7 +12222,8 @@
       "definition": "Transfer of energy by waves or particles; thermal radiation is mainly infrared.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -12372,7 +12453,8 @@
       "definition": "A substance present at the start of a chemical reaction that is used to form products.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -12486,7 +12568,8 @@
       "definition": "An allele whose effect in a simple dominant–recessive trait appears when no dominant allele is present.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -12516,7 +12599,9 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -12587,7 +12672,8 @@
       "subject": "Chemistry",
       "courses": [
         "gcse",
-        "alevel-chemistry"
+        "alevel-chemistry",
+        "alevel-biology"
       ],
       "note": "More general redox definition; reduction does not require oxygen to be present.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -12678,7 +12764,8 @@
       "definition": "The pathway taken by nerve impulses during a reflex.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -12766,7 +12853,8 @@
       "definition": "A nerve cell in the central nervous system that connects other neurones.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -13118,6 +13206,7 @@
       "subject": "Biology",
       "courses": [
         "ks3",
+        "gcse",
         "alevel-biology",
         "aaq"
       ],
@@ -13220,7 +13309,8 @@
       "definition": "The distance a substance moves divided by the distance the solvent front moves, measured from the same starting line.",
       "subject": "Chemistry",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -13679,6 +13769,7 @@
       "definition": "The controlled return of useful substances from kidney tubules to the blood.",
       "subject": "Biology",
       "courses": [
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -13736,7 +13827,8 @@
       "definition": "A nerve cell carrying impulses from receptors towards the central nervous system.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -13750,6 +13842,7 @@
       "definition": "Repeated dilution in stages to make a series of decreasing concentrations.",
       "subject": "Biology",
       "courses": [
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -13925,7 +14018,8 @@
       "definition": "A state of matter with a fixed shape and volume under ordinary conditions.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -13954,7 +14048,9 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "alevel-chemistry"
+        "gcse",
+        "alevel-chemistry",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -13985,6 +14081,7 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
+        "gcse",
         "alevel-chemistry",
         "alevel-biology"
       ],
@@ -14000,7 +14097,8 @@
       "definition": "The furthest position reached by the solvent during paper chromatography.",
       "subject": "Chemistry",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -14014,7 +14112,8 @@
       "definition": "A vibration that travels as a wave through a material such as air or water.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -14042,7 +14141,8 @@
       "definition": "The end of a magnet towards which field lines point outside the magnet.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -14071,7 +14171,8 @@
       "definition": "The formation of new species, often when populations become reproductively isolated.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -14116,7 +14217,8 @@
       "courses": [
         "ks3",
         "gcse",
-        "alevel-physics"
+        "alevel-physics",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
@@ -14386,7 +14488,8 @@
       "definition": "The part of chromatography that stays in place as substances move through it.",
       "subject": "Chemistry",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -14514,7 +14617,8 @@
       "definition": "A change in the internal or external environment that can be detected.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -14529,7 +14633,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -14787,7 +14892,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "A larger surface area to volume ratio usually makes exchange easier.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -15189,6 +15295,7 @@
       "definition": "The volume of air moved in or out during one normal breath.",
       "subject": "Biology",
       "courses": [
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -15295,7 +15402,8 @@
       "definition": "A line across a habitat along which samples are taken to study changes in distribution.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -15556,7 +15664,8 @@
       "definition": "An organism's feeding position in a food chain or food web.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -15640,7 +15749,8 @@
       "definition": "Forces that produce a non-zero resultant and cause acceleration.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -16036,7 +16146,8 @@
       "definition": "A repeated back-and-forth movement around a position.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -16182,7 +16293,8 @@
       "definition": "A disturbance that transfers energy without transferring matter overall.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -16373,7 +16485,8 @@
       "definition": "Plant tissue that transports water and mineral ions, mainly from roots to leaves.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -16433,6 +16546,7 @@
       "definition": "An area around an antimicrobial source where microbial growth has been prevented on agar.",
       "subject": "Biology",
       "courses": [
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -16643,7 +16757,8 @@
       "definition": "A pair of chromosomes carrying the same genes at the same positions. They can carry different alleles of those genes.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-1/MS/June%202018%20MS.pdf",
@@ -16857,7 +16972,9 @@
       "definition": "How well a microscope can show two nearby objects as separate objects.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
