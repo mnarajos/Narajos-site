@@ -3121,5 +3121,45 @@
   },
   "gcse-resistive-force": {
     "entry": null
+  },
+  "gcse-reduction": {
+    "entry": null,
+    "reason": "two meanings: SCI-0762 and SCI-0763"
+  },
+  "gcse-cellulose": {
+    "entry": null,
+    "reason": "The existing dictionary entry introduces beta-glucose, which is not required for this GCSE course."
+  },
+  "gcse-starch": {
+    "entry": null,
+    "reason": "The existing dictionary entry introduces alpha-glucose, which is not required for this GCSE course."
+  },
+  "gcse-amino-acid": {
+    "entry": null,
+    "reason": "The existing dictionary entry names amino and carboxyl groups, beyond the GCSE wording needed here."
+  },
+  "gcse-thermal-energy": {
+    "entry": null,
+    "reason": "The glossary describes moving particles while the existing dictionary uses internal energy, which includes potential energy; the meanings need review."
+  },
+  "precipitate": {
+    "entry": null,
+    "reason": "The available entry limits precipitates to reactions between ions; the glossary meaning is broader."
+  },
+  "lipid": {
+    "entry": null,
+    "reason": "The available KS3 entries focus on fats and oils; this course also needs phospholipids."
+  },
+  "ventilation": {
+    "entry": null,
+    "reason": "The available entry describes lungs only; this course also covers air or water passing other gas-exchange surfaces."
+  },
+  "fermentation": {
+    "entry": null,
+    "reason": "The GCSE entry describes yeast fermentation; this course also covers fermentation in muscles."
+  },
+  "carrier-genetics": {
+    "entry": null,
+    "reason": "The available entry describes a person; this glossary meaning includes individuals of other species."
   }
 }

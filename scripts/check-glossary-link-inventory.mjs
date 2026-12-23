@@ -9,6 +9,7 @@ const school=c.window.SiteVocabularyData,alevel=c.window.ALevelVocabularyData,di
 for(const [id,record] of Object.entries(links)){
  const found=school.filter(x=>x.id===id),advanced=alevel.filter(x=>x.id===id);assert.equal(found.length+advanced.length,1,id+': unique keyword');
  assert(record&&typeof record==='object'&&(record.entry===null||typeof record.entry==='string'),id+': valid record');
+ if('reason' in record)assert(record.entry===null&&typeof record.reason==='string'&&record.reason.trim(),id+': a missing-entry reason must be non-empty');
  if(record.entry===null)continue;const entries=dict.filter(x=>x.id===record.entry);assert.equal(entries.length,1,id+': unique dictionary entry');
  const courses=found.length?found[0].courses:['alevel-biology'];assert(courses.some(course=>entries[0].courses.includes(course)),id+': course-specific dictionary entry');
 }
