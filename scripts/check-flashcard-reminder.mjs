@@ -12,8 +12,8 @@ const shots = process.env.REMINDER_SHOTS;
 try {
   const courses = [
     { name: "A-level", engine: "aqa-alevel-biology-7402", home: "/alevel/", topic: "/alevel/#topic-a2", start: "/alevel/#spaced-new", active: "narajos-alevel-spaced-active-v1", review: "#spaced-due" },
-    { name: "GCSE", engine: "gcse-trilogy-8464", home: "/gcse/", topic: "/gcse/#topic-b1", start: "/gcse/#flashmixed", active: "narajos-gcse-fc-active-v1", review: "#flashreview" },
-    { name: "Human Biology", engine: "ocr-human-biology-f170", home: "/human-biology/", topic: "/human-biology/#area/area-2", start: "/human-biology/#cards/new", active: "narajos-human-biology-session-v1", review: "#cards/due" }
+    { name: "GCSE", engine: "gcse-trilogy-8464", home: "/gcse/", topic: "/gcse/#topic-b1", unit: "/gcse/#subject-biology", start: "/gcse/#flashmixed", active: "narajos-gcse-fc-active-v1", review: "#flashreview" },
+    { name: "Human Biology", engine: "ocr-human-biology-f170", home: "/human-biology/", topic: "/human-biology/#unit/f171/a2?route=learn", unit: "/human-biology/#challenge/f170", start: "/human-biology/#cards/new", active: "narajos-human-biology-session-v1", review: "#cards/due" }
   ];
   for (const course of courses) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", colorScheme: course.name === "Human Biology" ? "dark" : "light" }), page = await context.newPage();
@@ -29,7 +29,7 @@ try {
     ids = (await page.evaluate(key => { const set = JSON.parse(localStorage.getItem(key)); return set.original || set.queue; }, course.active)).slice(0, 3);
     await page.evaluate(key => localStorage.removeItem(key), course.active);
     await page.evaluate(([engine, ids]) => { const e = KeystoneReview.open(engine); for (const id of ids) e.mark(id, false, Date.now() - 2 * 86400000); }, [course.engine, ids]);
-    for (const [where, url] of [["home", course.home], ["topic", course.topic]]) {
+    for (const [where, url] of [["home", course.home], ["topic", course.topic], ["unit", course.unit]].filter(([, url]) => url)) {
       await page.goto(base + url); await page.reload(); await bar.waitFor();
       assert.equal((await bar.locator("strong").innerText()).trim(), "3 flashcards to review today", course.name + " " + where);
       assert.equal(await bar.locator("a").getAttribute("href"), course.review, course.name + " " + where);
@@ -57,5 +57,5 @@ try {
     assert.deepEqual(errors, [], course.name);
     await context.close();
   }
-  console.log("Flashcard reminder checks passed: A-level, GCSE and Human Biology home and topic pages at 390px, keyboard, hide for the day.");
+  console.log("Flashcard reminder checks passed: A-level, GCSE and Human Biology home, subject or unit, and topic pages at 390px, keyboard, hide for the day.");
 } finally { await browser.close(); server.close(); }

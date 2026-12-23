@@ -59,7 +59,7 @@ assert(/nodes of Ranvier/i.test(main.innerHTML)&&main.innerHTML.includes("Apply 
 location.hash="#flashcards";listeners.hashchange();
 assert(main.innerHTML.includes("Flashcard review")&&main.innerHTML.includes("Learn new cards")&&main.innerHTML.includes("More ways to practise"));
 location.hash="#flashcards/f171";listeners.hashchange();
-assert(main.innerHTML.includes(`${f171Count} focused cards across all five topic areas.`),"Rendered F171 card count differs from source data");
+assert.equal([...main.innerHTML.matchAll(/<small>(\d+) cards<\/small>/g)].reduce((sum,match)=>sum+Number(match[1]),0),f171Count,"Rendered F171 card count differs from source data");
 location.hash="#practice";listeners.hashchange();
 assert(main.innerHTML.includes("Varied exam questions")&&main.innerHTML.includes("Explanation-only practice"));
 location.hash="#cards/area-4";listeners.hashchange();
