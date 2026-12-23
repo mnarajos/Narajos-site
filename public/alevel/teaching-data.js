@@ -625,7 +625,7 @@ window.ALevelTeachingFamilies = {
       "HIV infects helper T cells. Without helper T cells, the immune system cannot respond properly, leading to AIDS. Monoclonal antibodies bind one specific antigen; in an ELISA test they show whether an antibody or antigen is present.",
     figureFamily: "hiv",
     keyFigure: 0,
-    stepFigures: [null, 0, 1, null, null, 2, 2, null],
+    stepFigures: [null, 0, 1, null, null, null, 2, 2, null],
     stepPhotos: {4: "lateral-flow"},
     stepHeadings: [
       "",
@@ -633,6 +633,7 @@ window.ALevelTeachingFamilies = {
       "How HIV replicates",
       "How HIV causes AIDS",
       "Monoclonal antibodies",
+      "Ethical issues",
       "Indirect ELISA",
       "Put it together",
       "Try another",
@@ -643,6 +644,7 @@ window.ALevelTeachingFamilies = {
       "HIV's attachment proteins bind CD4 receptors on helper T cells. Its RNA and reverse transcriptase enter. DNA is made, joined into the cell's DNA, and the cell then makes new viruses.",
       "HIV destroys helper T cells. With too few helper T cells, B cells and cytotoxic T cells are not stimulated. The person then catches other infections, which is AIDS.",
       "Monoclonal antibodies come from one clone of plasma cells, so they are identical and bind only one antigen. They are used in pregnancy tests, to target drugs to cancer cells, and in ELISA tests.",
+      "An ethical issue is about what is right or wrong, so give the reason and then the other view. Mice are often used to make monoclonal antibodies, and they are killed so that their B cells can be collected. Some people object because animals suffer for a human benefit. Others say that the tests and treatments save lives. People who take part in a trial take a risk, so they must be told about it and agree to it (informed consent).",
       "An indirect ELISA tests for an antibody, for example against HIV. HIV antigen is fixed in a well, the patient's serum is added and washed off, then an enzyme-linked second antibody is added and washed off. A substrate is added: a colour change means the patient's antibody is present.",
       "Now use the ELISA steps on a result. Try it first. If you get stuck, open Show the working.",
       "Use the same reasoning on a different result.",
@@ -653,6 +655,7 @@ window.ALevelTeachingFamilies = {
       {"label": "Quick check", "kind": "choice", "prompt": "Why does HIV infect helper T cells in particular?", "options": [["Its attachment proteins bind CD4 receptors on them", ""], ["Helper T cells have no cell membrane", "All cells have a membrane."], ["It is engulfed by them", "Phagocytes engulf; HIV binds to receptors."], ["They are the most common cells in the blood", "HIV targets helper T cells because they carry CD4 receptors, not because they are the most numerous."]], "answer": 0, "why": "HIV attachment proteins are complementary to CD4 receptors on helper T cells.", "hints": ["What needs to match between a viral attachment protein and a host cell for binding?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why do people with AIDS get many infections?", "options": [["Too few helper T cells to stimulate the immune response", ""], ["HIV makes other pathogens stronger", "The pathogens do not change; the immune system is weakened."], ["Antibodies attack the body's own cells", "That is not how HIV causes AIDS."], ["The body makes too many antibodies and uses up its resources", "Too few helper T cells means the immune response is not stimulated. Antibody production does not rise."]], "answer": 0, "why": "Without helper T cells, B cells and cytotoxic T cells are not activated.", "hints": ["Which cells does HIV destroy?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why does a monoclonal antibody bind only one antigen?", "options": [["All its binding sites have the same shape, complementary to one antigen", ""], ["It has only one binding site", "Antibodies have two binding sites."], ["It is made by many different B cells", "It is made by one clone, so the antibodies are identical."], ["Its binding sites change shape to fit different antigens", "Binding sites have a fixed shape. Each one is complementary to a single antigen."]], "answer": 0, "why": "Identical variable regions are complementary to one antigen.", "hints": ["How might antibodies from one clone compare in the shapes of their binding sites?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "A student writes: “Using monoclonal antibodies is unethical.” Which sentence should the student add?", "options": [["Mice are killed to collect their B cells, so animals suffer for a human benefit.", ""], ["Many people think that this is wrong, so monoclonal antibodies should not be used.", "This repeats the opinion. It does not say why some people think that it is wrong."], ["Each monoclonal antibody binds only to one antigen, so it can target one type of cell.", "This explains how monoclonal antibodies work. It is not an ethical issue."], ["Monoclonal antibodies cost a lot to make, so some patients may not be offered them.", "Cost is a financial issue. The student wrote about an ethical issue, so the reason must fit it."]], "answer": 0, "why": "An ethical point needs its reason: what happens, and why some people think that it is wrong.", "hints": ["Which sentence says why some people think that it is wrong?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why is the well washed after each step?", "options": [["To remove unbound antibodies, so colour only shows where antibodies have bound", ""], ["To kill any HIV", "Washing removes unbound molecules; it is not for killing virus."], ["To add the substrate", "The substrate is added at the end."], ["To make the antibodies bind more strongly", "Washing removes unbound antibodies. It does not strengthen binding."]], "answer": 0, "why": "Without washing, unbound enzyme-linked antibody would give a false positive.", "hints": ["What could cause colour if it were left in the well?"]},
       {"label": "Try this question", "kind": "choice", "prompt": "A patient's well turns blue. A control well with no patient serum stays colourless. What do you conclude?", "options": [["The patient has antibodies against HIV", ""], ["The patient does not have antibodies against HIV", "Colour only appears if the second antibody, with its enzyme, stayed bound."], ["The test did not work", "The control stayed colourless, so the test worked."]], "answer": 0, "why": "The second antibody only stays if the patient's antibody bound to the antigen, so the patient has HIV antibodies.", "hints": ["What must be bound for the enzyme to stay?"], "worked": ["Colour needs the enzyme, so the enzyme-linked second antibody must still be in the well.", "After washing, the second antibody only stays if it is bound to the patient's antibody.", "The patient's antibody only stays if it bound to the HIV antigen.", "The control shows colour does not appear without patient serum.", "So the patient has antibodies against HIV."]},
       {"label": "Try another", "kind": "choice", "prompt": "In another test, the control well with no patient serum also turns blue. What is the most likely explanation?", "options": [["The wells were not washed well enough, so unbound enzyme-linked antibody remained", ""], ["The patient has a very strong infection", "The control had no patient serum at all."], ["The substrate was missing", "Without substrate there would be no colour."], ["The patient sample contained the substrate", "The control well has no patient serum, so the patient cannot be the source of the colour."]], "answer": 0, "why": "Colour in the control means the second antibody stayed without patient antibody: a washing problem.", "hints": ["What could remain in the well after washing and still produce a colour?"]},
@@ -4219,7 +4222,7 @@ Object.assign(window.ALevelTeachingFamilies, {
           ],
           [
             "Use more woodlice",
-            "More woodlice improve reliability. They do not show the type of response."
+            "More woodlice make the sample more representative. They do not show the type of response."
           ]
         ],
         "answer": 0,

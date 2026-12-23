@@ -6413,7 +6413,7 @@ Executed the current teaching-data registry and matched explicit stepFigures/key
 | `micro/3` | TEM and SEM | a2micro (a2-micro): model 4 |
 | `hiv/0` | The structure of HIV | a2hiv (a2-hiv): model 1; key figure |
 | `hiv/1` | How HIV replicates | a2hiv (a2-hiv): model 2 |
-| `hiv/2` | Indirect ELISA | a2hiv (a2-hiv): model 5,6 |
+| `hiv/2` | Indirect ELISA | a2hiv (a2-hiv): model 6,7 |
 | `sexl/0` | Sex chromosomes | a7pedigree (a7-pedigree): model 1; key figure |
 | `sexl/1` | Writing sex-linked genotypes | a7pedigree (a7-pedigree): model 2,3 |
 | `sexl/2` | A sex-linked cross | a7pedigree (a7-pedigree): model 5,6 |

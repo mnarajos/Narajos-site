@@ -177,12 +177,16 @@ export const gcseLearnQuestionsB1 = {
    ["Why might therapeutic cloning reduce the chance of rejection?", "The embryo has the same genes as the patient", "Therapeutic cloning makes an embryo with the same genes as the patient. The stem cells are less likely to be rejected.",
     ["The stem cells are taken from adult bone marrow", "Adult stem cells are not made by therapeutic cloning. The embryo is made with the patient's genes."],
     ["The embryo is grown inside the patient's body", "Therapeutic cloning does not grow the embryo in the patient. It copies the patient's genes."],
-    ["The stem cells are all changed into blood cells", "The stem cells can differentiate into many types. The same genes are the reason there is less rejection."]]
+    ["The stem cells are all changed into blood cells", "The stem cells can differentiate into many types. The same genes are the reason there is less rejection."]],
+   ["Which answer gives an ethical objection to using embryonic stem cells, with its reason?", "Embryos are destroyed, and some people see them as a potential life", "This says what happens to the embryo and why some people think that it is wrong.",
+    ["Using embryos is unethical, so it should not be allowed", "This says that it is wrong but gives no reason. Say why, for example that the embryo is destroyed."],
+    ["A virus could be passed on when the cells are put into the patient", "This is a practical risk to the patient. An ethical objection is about what is right or wrong."],
+    ["The cells may not differentiate into the type of cell that is needed", "This is a practical problem with the treatment. It is not about what is right or wrong."]]
   ],
-  apply: ["Which statement is an argument against using embryonic stem cells?", "Some people object to using human embryos for research", "Some people object to the use of embryos, so this is an ethical argument against.",
-   ["The cells could cure many patients with paralysis", "This is an argument for using embryonic stem cells, because it is a possible benefit."],
-   ["Embryonic stem cells can only make blood cells", "Embryonic stem cells can differentiate into most types of human cell, not only blood cells."],
-   ["Embryonic stem cells cannot divide in a lab", "Stem cells can divide to make more cells, so this is not an argument against."]]
+  apply: ["A patient is treated with stem cells from their own bone marrow. Why does this avoid the main ethical objection to embryonic stem cells?", "No embryo is destroyed to collect the cells", "The cells come from the patient's own bone marrow, so no embryo is used.",
+   ["The cells can become any type of cell in the body", "Adult stem cells can form only some types of cell. This is also not about what is right or wrong."],
+   ["The cells will not be rejected by the patient", "This is true, but it is a medical benefit. It does not answer the ethical objection."],
+   ["The cells cannot pass on a virus to the patient", "Passing on a virus is a practical risk, not an ethical objection."]]
  },
  "b1-diffusion": {
   prior: ["Which gas do cells need for respiration?", "Oxygen", "Cells use oxygen in aerobic respiration to release energy from glucose.",
