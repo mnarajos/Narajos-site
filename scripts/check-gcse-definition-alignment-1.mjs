@@ -8,10 +8,6 @@ const pairs = [
     "SCI-0017"
   ],
   [
-    "gcse-concentration-gradient",
-    "SCI-0188"
-  ],
-  [
     "gcse-enzyme",
     "SCI-0323"
   ],
@@ -26,14 +22,6 @@ const pairs = [
   [
     "gcse-atomic-number",
     "SCI-0070"
-  ],
-  [
-    "gcse-compound",
-    "SCI-0185"
-  ],
-  [
-    "gcse-catalyst",
-    "SCI-0127"
   ],
   [
     "gcse-rate-reaction",
@@ -80,24 +68,8 @@ const pairs = [
     "SCI-0420"
   ],
   [
-    "gcse-resultant-force",
-    "SCI-0797"
-  ],
-  [
-    "gcse-weight",
-    "SCI-0976"
-  ],
-  [
     "gcse-acceleration",
     "SCI-0008"
-  ],
-  [
-    "gcse-amplitude",
-    "SCI-0043"
-  ],
-  [
-    "gcse-frequency",
-    "SCI-0376"
   ],
   [
     "gcse-strong-acid",
@@ -120,40 +92,12 @@ const pairs = [
     "SCI-0502"
   ],
   [
-    "gcse-displacement-reaction",
-    "SCI-0263"
-  ],
-  [
-    "gcse-specific-heat-capacity",
-    "SCI-0848"
-  ],
-  [
     "gcse-mean",
     "SCI-0530"
   ],
   [
-    "gcse-range",
-    "SCI-0740"
-  ],
-  [
     "gcse-accuracy",
     "SCI-0009"
-  ],
-  [
-    "gcse-precision",
-    "SCI-0698"
-  ],
-  [
-    "gcse-stem-cell",
-    "SCI-0869"
-  ],
-  [
-    "gcse-biodiversity",
-    "SCI-0092"
-  ],
-  [
-    "gcse-activation-energy",
-    "SCI-0015"
   ]
 ];
 const c={window:{}};runInNewContext(readFileSync(new URL('../public/assets/vocabulary-school-data.js',import.meta.url),'utf8'),c);

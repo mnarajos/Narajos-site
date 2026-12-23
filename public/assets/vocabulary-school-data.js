@@ -1678,7 +1678,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-active-transport", term:"Active transport", support:"selective",
       meaning:"Movement of substances across a membrane against a concentration gradient using energy from respiration."},
     {id:"gcse-concentration-gradient", term:"Concentration gradient", variants:["concentration gradients"],
-      meaning:"A change in the concentration of a substance over distance, giving different concentrations in different regions.", here:"A steeper gradient can increase the rate of diffusion."},
+      meaning:"A difference in concentration between two places.", here:"A steeper gradient can increase the rate of diffusion."},
     {id:"gcse-magnification", term:"Magnification",
       meaning:"How many times larger an image is than the actual object.", here:"Divide image size by actual size using the same units."},
     {id:"gcse-microscope-resolution", term:"Resolution (microscope)", variants:["resolution"],
@@ -1687,7 +1687,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-mitosis", term:"Mitosis", support:"selective",
       meaning:"A type of cell division that produces two genetically identical cells with the same number of chromosomes as the original cell."},
     {id:"gcse-stem-cell", term:"Stem cell", variants:["stem cells"],
-      meaning:"An unspecialised cell able to divide and produce specialised cells."}
+      meaning:"An undifferentiated cell that can divide and develop into specialised cell types."}
   ]);
 
   group("biology", ["b2","b4"], "/science-catch-up/lesson/?topic=enzymes", [
@@ -1794,7 +1794,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-transect", term:"Transect", variants:["transects"], support:"selective",
       meaning:"A line along which samples are taken to study how conditions or organisms change across an area."},
     {id:"gcse-biodiversity", term:"Biodiversity",
-      meaning:"The variety of living organisms in a habitat, ecosystem or the whole planet."}
+      meaning:"The variety of living organisms in an area or on Earth."}
   ]);
 
   group("chemistry", ["c1","c2","c3","c4","c5","c6","c7","c8","c9","c10"], "/science-catch-up/lesson/?topic=atomic-number", [
@@ -1803,7 +1803,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-element", term:"Element", variants:["elements"], status:"prerequisite",
       meaning:"A substance made of only one type of atom."},
     {id:"gcse-compound", term:"Compound", variants:["compounds"], status:"prerequisite",
-      meaning:"A substance formed when atoms of different elements are chemically bonded."},
+      meaning:"A substance made of two or more different elements chemically bonded together."},
     {id:"gcse-ion", term:"Ion", variants:["ions"], support:"selective",
       meaning:"A charged particle formed when an atom or group of atoms gains or loses electrons."},
     {id:"gcse-isotope", term:"Isotope", variants:["isotopes"], support:"selective",
@@ -1861,7 +1861,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-endothermic", term:"Endothermic", support:"selective",
       meaning:"Describes a reaction that takes in energy from the surroundings, often cooling them."},
     {id:"gcse-activation-energy", term:"Activation energy",
-      meaning:"The minimum energy that reacting particles must have for a successful collision to lead to a reaction."},
+      meaning:"The minimum energy particles need for a reaction to occur."},
   ]);
 
   group("chemistry", ["c6"], "/science-catch-up/lesson/?topic=reaction-rate", [
@@ -1876,7 +1876,7 @@ window.SiteVocabularyData.push({
       match:{cue:"reaction|reactant|product|gas|substance"},
       meaning:"The amount of product obtained from a reaction."},
     {id:"gcse-catalyst", term:"Catalyst", variants:["catalysts"],
-      meaning:"A substance that increases reaction rate without being used up overall."},
+      meaning:"A substance that increases the rate of a reaction without being used up."},
     {id:"gcse-dynamic-equilibrium", term:"Dynamic equilibrium", variants:["equilibrium"],
       match:{cue:"reaction|reactant|product|closed|forward|reverse"}, support:"selective",
       meaning:"In a closed system, the forward and reverse reactions continue at the same rate.", here:"The amounts of reactants and products stay constant."},
@@ -1971,11 +1971,11 @@ window.SiteVocabularyData.push({
 
   group("physics", ["p5"], "/science-catch-up/lesson/?topic=forces-motion", [
     {id:"gcse-resultant-force", term:"Resultant force", variants:["resultant forces"],
-      meaning:"The single force equivalent to all the forces acting on an object together."},
+      meaning:"The single force that has the same effect as all the forces acting on an object together."},
     {id:"gcse-mass", term:"Mass", match:{cue:"object|kilogram|weight|force|acceleration|inertia|gravit"},
       meaning:"A measure of the amount of matter in an object.", here:"It is measured in kilograms."},
     {id:"gcse-weight", term:"Weight", match:{cue:"mass|force|gravit|newton|object"},
-      meaning:"The gravitational force on an object, equal to mass times gravitational field strength.", here:"It is measured in newtons and depends on gravitational field strength."},
+      meaning:"The force on an object due to gravity.", here:"It is measured in newtons and depends on gravitational field strength."},
     {id:"gcse-extension-spring", term:"Extension (spring)", variants:["extension"],
       match:{cue:"spring|elastic|length|stretch|load"}, support:"selective",
       meaning:"The increase in length from the original length.", example:"Subtract the unloaded length from the stretched length."},
@@ -1991,9 +1991,9 @@ window.SiteVocabularyData.push({
     {id:"gcse-wavelength", term:"Wavelength", variants:["wavelengths"],
       meaning:"The distance between corresponding points on neighbouring waves."},
     {id:"gcse-frequency", term:"Frequency",
-      meaning:"Number of wave cycles passing a point each second, in hertz.", example:"It is measured in hertz."},
+      meaning:"The number of waves passing a point each second.", example:"It is measured in hertz."},
     {id:"gcse-amplitude", term:"Amplitude",
-      meaning:"Maximum displacement of a point on a wave from its equilibrium position."},
+      meaning:"The maximum displacement of a point on a wave from its undisturbed position."},
     {id:"gcse-infrared-radiation", term:"Infrared radiation", variants:["infrared"], support:"selective",
       meaning:"A type of electromagnetic radiation that can transfer energy by heating."},
     {id:"gcse-refraction-foundation", term:"Refraction", tiers:["F"], support:"selective",
@@ -2384,8 +2384,8 @@ window.SiteVocabularyData.push({
     {"id":"gcse-graphene","term":"Graphene","variants":["graphenes"],"subjects":["chemistry"],"topics":["c2"],"meaning":"A single layer of graphite, one atom thick."},
     {"id":"gcse-avogadro-constant","term":"Avogadro constant","subjects":["chemistry"],"topics":["c3"],"meaning":"The number of particles in one mole of a substance: 6.02 × 10²³.","tiers":["FH"]},
     {"id":"gcse-relative-formula-mass","term":"Relative formula mass","subjects":["chemistry"],"topics":["c3"],"meaning":"The sum of the relative atomic masses of all the atoms in a formula."},
-    {"id":"gcse-displacement-reaction","term":"Displacement reaction","variants":["displacement reactions"],"subjects":["chemistry"],"topics":["c4"],"meaning":"A reaction where a more reactive element replaces a less reactive element from a compound."},
-    {"id":"gcse-specific-heat-capacity","term":"Specific heat capacity","subjects":["physics"],"topics":["p1"],"meaning":"Energy required to raise the temperature of 1 kg of a substance by 1 °C without changing state."},
+    {"id":"gcse-displacement-reaction","term":"Displacement reaction","variants":["displacement reactions"],"subjects":["chemistry"],"topics":["c4"],"meaning":"A reaction where a more reactive element takes the place of a less reactive element in a compound."},
+    {"id":"gcse-specific-heat-capacity","term":"Specific heat capacity","subjects":["physics"],"topics":["p1"],"meaning":"The energy needed to raise the temperature of 1 kg of a substance by 1 °C."},
     {"id":"gcse-newton-s-first-law","term":"Newton's first law","subjects":["physics"],"topics":["p5"],"meaning":"An object stays still or keeps moving at the same speed in a straight line unless a resultant force acts on it."},
     {"id":"gcse-fleming-s-left-hand-rule","term":"Fleming's left-hand rule","subjects":["physics"],"topics":["p7"],"meaning":"A rule using the left hand to find the direction of the force on a wire carrying current in a magnetic field.","tiers":["FH"]},
     {"id":"gcse-plasmid","term":"Plasmid","variants":["plasmids"],"subjects":["biology"],"topics":["b1","b6"],"meaning":"A small, circular DNA molecule found in some bacteria."},
@@ -2571,10 +2571,10 @@ window.SiteVocabularyData.push({
     {id:"gcse-adrenal-gland", term:"Adrenal gland", variants:["adrenal glands"], subjects:["biology"], topics:["b5"], meaning:"A gland above each kidney that makes adrenaline."},
     {id:"gcse-heart-rate", term:"Heart rate", subjects:["biology"], topics:["b5"], meaning:"The number of times the heart beats in one minute."},
     {id:"gcse-mean", term:"Mean", subjects:["chemistry"], topics:["c3"], match:{cue:"reading|result|total|divid|average|repeat"}, meaning:"The sum of the values divided by the number of values."},
-    {id:"gcse-range", term:"Range", subjects:["chemistry"], topics:["c3"], match:{cue:"largest|smallest|value|reading|result|uncertain"}, meaning:"The difference between the highest and lowest values in a set of numerical data."},
+    {id:"gcse-range", term:"Range", subjects:["chemistry"], topics:["c3"], match:{cue:"largest|smallest|value|reading|result|uncertain"}, meaning:"The largest value minus the smallest value."},
     {id:"gcse-uncertainty", term:"Uncertainty", subjects:["chemistry"], topics:["c3"], meaning:"How far a result could be from the true value. Half the range is a simple estimate."},
     {id:"gcse-accuracy", term:"Accuracy", variants:["accurate"], subjects:["chemistry"], topics:["c3"], meaning:"How close a measured value is to the true or accepted value."},
-    {id:"gcse-precision", term:"Precision", variants:["precise"], subjects:["chemistry"], topics:["c3"], meaning:"How closely repeated measurements agree with one another under the stated conditions."},
+    {id:"gcse-precision", term:"Precision", variants:["precise"], subjects:["chemistry"], topics:["c3"], meaning:"How close repeated results are to each other."},
     {id:"gcse-ratio", term:"Ratio", variants:["ratios"], subjects:["chemistry"], topics:["c3"], meaning:"A comparison of two amounts, such as 2 : 1."},
     {id:"gcse-hydrogen", term:"Hydrogen", subjects:["chemistry"], topics:["c8"], meaning:"A gas that burns with a squeaky pop. Its formula is H₂."},
     {id:"gcse-oxygen", term:"Oxygen", subjects:["chemistry"], topics:["c8","c9"], meaning:"A gas that is needed for burning and respiration. About one-fifth of the air is oxygen. Its formula is O₂."},
