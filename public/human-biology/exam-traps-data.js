@@ -1361,6 +1361,28 @@ window.HumanExamTraps = {
    "why": "Separate the monitoring from the action. Monitoring gives information. People can then decide what to do.",
    "write": "Much air pollution cannot be seen. Monitoring gives information about it, so that risks to health can be found.",
    "from": "OCR examiners’ report, June 2026, Unit F171: some students chose actions that could follow monitoring, not the reasons why monitoring is needed."
+  },
+  {
+   "exam": "The process of analytics has six stages. The first two are data collection and interpretation. Name the next stage.",
+   "marks": 1,
+   "ask": "Which answer gains the mark?",
+   "opts": [
+    "Extraction",
+    "Reporting",
+    "Transformation",
+    "Analysis"
+   ],
+   "a": 1,
+   "fb": [
+    "Extraction is the fourth stage. The data are reported first.",
+    null,
+    "Transformation is the fifth stage. It comes after extraction.",
+    "Analysis is the last stage. It finds patterns in the data."
+   ],
+   "hint": "In this stage, the data are set out clearly, for example in a table.",
+   "why": "OCR gives marks for one order only. Learn all six stages in that order.",
+   "write": "Data collection, interpretation, reporting, extraction, transformation, analysis.",
+   "from": "OCR sample mark scheme, June 2024, and candidate style answers, July 2025, Unit F171: the stages gained marks only in OCR’s order. An example answer put extraction straight after interpretation."
   }
  ],
  "f171/2.2.therapies": [
