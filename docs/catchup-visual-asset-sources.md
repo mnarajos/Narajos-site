@@ -278,6 +278,16 @@ Reused from the GCSE lessons, with KS3 captions: `melting-ice-at-zero` (`states-
 
 Considered and not used: `potassium-under-oil`, because it would answer the first periodic table question; `universal-indicator-ph-tubes`, because the pH 7 tube looks yellow in the photo.
 
+### KS3 photographs of the real thing, second set, added 23 December 2026
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `germinating-conker.webp` (960 x 826) | [iNaturalist observation 50913238](https://www.inaturalist.org/observations/50913238), Marrowstone, Washington, USA, 23 June 2020 | Giselle Blythe | CC0 1.0 | Cropped, resized, WebP | KS3 `respiration`, paragraph 2 |
+
+Reused with KS3 captions: `sulfur-crystals` (`atoms-and-compounds`), `space-shuttle-lift-off` (`forces`), `toaster-elements-glowing`, the owner's photo (`energy-transfers`), `magnesium-in-hydrochloric-acid` (`chemical-reactions`), `leaf-starch-iodine`, the owner's photo (`photosynthesis`), and `peppered-moths-dark-and-pale` (the KS3 adaptation page).
+
+Considered and not used: `tug-of-war-team-pulling` for `work-done`, because the photo does not show that the rope moves; `villi-human-small-intestine` for `health-and-lifestyle`, because its false colours need explaining.
+
 ## Dr Narajos' own photographs, batch 1 (18 December 2026)
 
 Source: photographs taken by the site owner, Dr Narajos, on his own phone. Licence: own work (photographs the owner took); covered by the site's [Terms of Use](../public/terms/index.html) (personal study and classroom teaching; commercial reuse needs permission). Credit shown with each figure: "Author's own photograph", linked to `/terms/` with a faint dotted underline that is always visible (his decision, 18 December 2026; a hover-only link was rejected because it fails on touch screens, keyboards and screen readers). Registered in `public/assets/catchup-photos.js` with licence `author`; files in `public/assets/own-photos/`. All files were resized and converted to WebP, which removes location and date metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text.
