@@ -40,6 +40,14 @@ link to `molecular-biology/?tab=genex&view=…` is sent on to the same view on t
   saved on the device.
 - **Check:** `scripts/check-gene-mutations.mjs`.
 
+### Polypeptide bar (Gene mutations)
+
+Under the two genes, "The polypeptide: one bead for each amino acid" shows the original polypeptide above the one made
+after the mutation, with no bases. A round bead is the same amino acid, a square outlined bead is a different one, and a
+dashed outline is an amino acid that is not made (after a stop codon, or deleted). Each bead sits under the amino acid
+it replaces; an untouched triplet keeps its own column, so one missing or extra amino acid does not make everything
+after it look changed (`ppColumns` in the page script).
+
 ## Sister page: Gene technologies
 
 `public/teaching/simulations/gene-technologies/index.html` is a separate, hand-written page (it is not built from this

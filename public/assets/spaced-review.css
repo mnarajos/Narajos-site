@@ -119,6 +119,8 @@ body.course-dictionary{--skin-accent:#203b5d;--skin-accent-soft:#e6edf5;--kr-ora
 .kr-retype .kr-typed{width:100%;box-sizing:border-box}
 .kr-flag{display:inline-block;align-self:center;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:var(--kr-orange-soft,#fbe9dc);color:var(--kr-orange-ink,#7a3d12);font-weight:800;font-size:.9rem}
 .kr-relearn{margin:8px 0 0;text-align:center}
+.kr-backup h3{margin:20px 0 4px;font-size:1rem}
+.kr-backup .kr-subtle{margin:0 0 10px}
 .kr-topics{margin:14px 0 0;text-align:left}
 .kr-topics>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
 .kr-topics>summary::-webkit-details-marker{display:none}

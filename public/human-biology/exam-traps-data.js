@@ -1,6 +1,7 @@
 /* Exam traps for Human Biology Learn pages, keyed by the lesson address after #catchup/.
-   Each one is built on a point raised in OCR's 2026 material for F170 (January, June) and F171 (June): the examiners' reports,
-   mark schemes and candidate exemplars, read on 22 and 23 December 2026 (see docs/HUMAN_BIOLOGY_EXAM_EVIDENCE.md).
+   Each one is built on a point in OCR's own material for F170 and F171, read on 22 and 23 December 2026: the 2026 examiners' reports,
+   mark schemes and candidate exemplars, or the assessors' comments in the 2025 candidate style answers
+   (see docs/HUMAN_BIOLOGY_EXAM_EVIDENCE.md). Each "from" line says which.
    The questions, contexts and numbers are our own: no live-paper question or data is reproduced. Short credited phrases, such as
    "increased risk of side effects", are used on purpose, because students need the wording that gains marks. */
 window.HumanExamTraps = {
@@ -248,6 +249,30 @@ window.HumanExamTraps = {
    "write": "cm³ (or ml, dm³ or litres)",
    "from": "OCR examiners’ report, June 2026, Unit F170: a number of students could not recall a unit, and described events in breathing instead.",
    "fixed": true
+  },
+  {
+   "exam": "A patient with asthma blows into a peak flow meter three times. The readings are 380, 450 and 400 L/min. State the reading that should be recorded.",
+   "marks": 1,
+   "pupil": "410 L/min, because this is the mean.",
+   "ask": "Which answer is correct?",
+   "opts": [
+    "380 L/min",
+    "410 L/min",
+    "450 L/min",
+    "1230 L/min"
+   ],
+   "a": 2,
+   "fb": [
+    "This is the lowest reading. A weak blow does not show what the lungs can do.",
+    "This is the mean. A weak blow would pull the mean down.",
+    null,
+    "This is the three readings added together."
+   ],
+   "hint": "The meter measures the fastest flow that the patient can reach.",
+   "why": "Peak flow is the fastest flow of air out of the lungs. The highest of three good blows shows this best.",
+   "write": "450 L/min, because the highest of the three good blows is recorded.",
+   "from": "OCR candidate style answers, July 2025, Unit F170: OCR’s assessors say that some students think the average should be recorded. The highest value is correct.",
+   "fixed": true
   }
  ],
  "f170/3.1.1": [
@@ -273,6 +298,52 @@ window.HumanExamTraps = {
    "why": "Two things must be right: the concentration is high, and the pancreas detects it.",
    "write": "The pancreas (beta cells) detects a high blood glucose concentration.",
    "from": "OCR examiners’ report, June 2026, Unit F170: some students wrote that low blood glucose is the trigger, or included the nervous system."
+  },
+  {
+   "exam": "A person eats a large bowl of pasta, and the pancreas releases insulin. Describe what insulin causes the body to do with the glucose in the blood.",
+   "marks": 2,
+   "pupil": "Insulin turns the sugar into glucose.",
+   "ask": "Which answer gains both marks?",
+   "opts": [
+    "Insulin turns the sugar in the blood into glucose for the cells",
+    "Insulin digests the glucose, so that it can leave the blood",
+    "The liver releases more glucose, and the cells use it for energy",
+    "Cells take up more glucose, and the liver stores it as glycogen"
+   ],
+   "a": 3,
+   "fb": [
+    "The sugar in the blood is already glucose. Say where it goes.",
+    "Insulin is a hormone, not an enzyme. It does not digest glucose.",
+    "This would raise the blood glucose. Insulin lowers it.",
+    null
+   ],
+   "hint": "Where does the glucose go when it leaves the blood? What is it stored as?",
+   "why": "Insulin is a signal. It makes cells take up more glucose, and it makes the liver and muscles store glucose as glycogen.",
+   "write": "Cells take up more glucose from the blood. The liver and muscles convert glucose to glycogen and store it.",
+   "from": "OCR candidate exemplars, June 2026, Unit F170: an answer that said insulin turns sugar into glucose gained no mark for this. Storage as glycogen gained a mark."
+  },
+  {
+   "exam": "Two hours after a meal, the blood glucose concentration has returned to the set point. State what happens to the release of insulin, and why.",
+   "marks": 2,
+   "pupil": "Negative feedback makes the pancreas release more insulin.",
+   "ask": "Which answer gains both marks?",
+   "opts": [
+    "More insulin is released, because negative feedback increases it",
+    "Less insulin is released, because the blood glucose is no longer high",
+    "The same amount of insulin is released, because the set point is reached",
+    "No more insulin is made, because all of the glucose has been used up"
+   ],
+   "a": 1,
+   "fb": [
+    "Negative feedback opposes a change. It reduces the release when the change has been corrected.",
+    null,
+    "The release of insulin falls as the blood glucose falls. It does not stay the same.",
+    "There is always some glucose in the blood, and insulin is released again when it rises."
+   ],
+   "hint": "What caused the insulin to be released? Is that cause still there?",
+   "why": "High blood glucose is the trigger for insulin. When the glucose returns to the set point, the trigger has gone, so less insulin is released.",
+   "write": "Less insulin is released, because the blood glucose concentration has returned to the set point. This is negative feedback.",
+   "from": "OCR candidate style answers, July 2025, Unit F170: an example answer said that negative feedback makes the pancreas release more insulin. It reduces the release."
   }
  ],
  "f170/3.1.2.water": [
@@ -719,6 +790,29 @@ window.HumanExamTraps = {
    "why": "The specification lists Tinea for athlete’s foot, Candida for thrush and Aspergillus for aspergillosis.",
    "write": "Tinea causes athlete’s foot.",
    "from": "OCR examiners’ report, June 2026, Unit F170: many students gave Aspergillus, which causes aspergillosis."
+  },
+  {
+   "exam": "A mould grows through a slice of bread as a network of thin threads called hyphae. State the function of the hyphae.",
+   "marks": 1,
+   "pupil": "They help the mould to reproduce.",
+   "ask": "Which answer gains the mark?",
+   "opts": [
+    "They release spores so that the mould can reproduce",
+    "They digest the bread and absorb the nutrients",
+    "They make food for the mould by photosynthesis",
+    "They hold the cells of the bread together"
+   ],
+   "a": 1,
+   "fb": [
+    "Spores are for reproduction. Hyphae feed the mould.",
+    null,
+    "Fungi cannot photosynthesise. They feed on other material.",
+    "Hyphae belong to the mould. They break the bread down."
+   ],
+   "hint": "A mould cannot make its own food. How does it get food from the bread?",
+   "why": "Hyphae release enzymes, which digest the food outside the cell. The hyphae then absorb the products.",
+   "write": "The hyphae release enzymes that digest the bread, and then absorb the nutrients.",
+   "from": "OCR candidate style answers, July 2025, Unit F170: OCR’s assessors say that some students think hyphae are for reproduction, not for digestion and absorption."
   }
  ],
  "f171/1.2.1.pkd": [
@@ -766,7 +860,7 @@ window.HumanExamTraps = {
     "Pus in a wound points to bacteria, and antibiotics do not treat viruses."
    ],
    "hint": "What type of pathogen causes pus in a wound? What is the danger if it enters the blood?",
-   "why": "Use the clues. Name the type of infection, then say what it could lead to.",
+   "why": "Use the clues. Name the type of infection, then say what it could lead to. Sepsis is a life-threatening reaction to an infection.",
    "write": "The child has a bacterial infection in the cut. Bacteria could enter the blood, so the child is at risk of sepsis.",
    "from": "OCR examiners’ report and mark scheme, June 2026, Unit F171: ‘infection’ alone was too vague. ‘Bacterial infection’ was needed."
   },
@@ -816,6 +910,557 @@ window.HumanExamTraps = {
    "why": "Combine the data with your own knowledge. Most answers used the data alone, so they could not reach the highest level.",
    "write": "Quote figures from the table. Link the rise in vaccination to the fall in admissions. Explain that the vaccine causes memory cells to form, so fewer people become ill. Finish with a conclusion.",
    "from": "OCR examiners’ report, June 2026, Unit F171: in the 6-mark data question, students often used the data alone. Very few added their knowledge of how the vaccine works."
+  }
+ ],
+ "f170/1.1.1": [
+  {
+   "exam": "A drawing of a red blood cell has a thin line around its edge. Name the structure that the line shows.",
+   "marks": 1,
+   "pupil": "The cell wall.",
+   "ask": "Which answer is correct?",
+   "opts": [
+    "The cell wall",
+    "The nuclear envelope",
+    "The cell surface membrane",
+    "The cytoplasm"
+   ],
+   "a": 2,
+   "fb": [
+    "Human cells have no cell wall. Bacteria, fungi and plants have one.",
+    "This surrounds a nucleus. A mature red blood cell has no nucleus.",
+    null,
+    "The cytoplasm fills the cell. It is not the line around the edge."
+   ],
+   "hint": "Is this structure found in human cells, or only in cells such as bacteria and plants?",
+   "why": "Every cell has a cell surface membrane. Human cells have no cell wall outside it.",
+   "write": "The cell surface membrane. (‘Cell membrane’ and ‘plasma membrane’ are also accepted.)",
+   "from": "OCR examiners’ report, June 2026, Unit F170: a number of students named the membrane of a human cell as the cell wall."
+  }
+ ],
+ "f170/1.1.1.signals": [
+  {
+   "exam": "On an unlit road at night, a driver relies mainly on rod cells. Each rod cell packs its visual pigment into many layers. Explain how these layers help the driver to see.",
+   "marks": 1,
+   "pupil": "The pigment passes information to the brain.",
+   "ask": "Which answer gains the mark?",
+   "opts": [
+    "The pigment passes information to the brain more quickly at night",
+    "The layers hold more pigment, so more of the dim light is absorbed",
+    "The pigment releases more energy for the cell to use in the dark",
+    "The layers make the light that enters the eye seem brighter"
+   ],
+   "a": 1,
+   "fb": [
+    "The pigment absorbs light. Relaying information was not enough for the mark.",
+    null,
+    "Energy is released in the mitochondria, not by the pigment.",
+    "Nothing in the eye makes the light brighter. The cell must detect the little light there is."
+   ],
+   "hint": "What does the pigment do with the light that reaches it?",
+   "why": "Link the structure to its job. More layers hold more pigment, and more pigment absorbs more of the light.",
+   "write": "The many layers hold more light-sensitive pigment, so more of the dim light is absorbed (detected).",
+   "from": "OCR examiners’ report and candidate exemplars, June 2026, Unit F170: only some students said that the pigment traps or responds to light. ‘Relaying information’ was not enough."
+  }
+ ],
+ "f170/1.1.3.evidence": [
+  {
+   "exam": "A liver cell contains a lot of smooth endoplasmic reticulum. State one function of this organelle.",
+   "marks": 1,
+   "pupil": "It makes proteins.",
+   "ask": "Which answer is correct?",
+   "opts": [
+    "It makes proteins",
+    "It makes lipids",
+    "It makes ribosomes",
+    "It releases energy"
+   ],
+   "a": 1,
+   "fb": [
+    "This describes the rough endoplasmic reticulum, which has ribosomes on its surface.",
+    null,
+    "Ribosomes are made in the nucleolus.",
+    "This is the function of mitochondria."
+   ],
+   "hint": "‘Smooth’ means that there are no ribosomes on the surface. What do ribosomes make?",
+   "why": "Rough endoplasmic reticulum has ribosomes, so it is linked to proteins. Smooth endoplasmic reticulum has none. It makes lipids.",
+   "write": "The smooth endoplasmic reticulum makes lipids.",
+   "from": "OCR candidate style answers, July 2025, Unit F170: OCR’s assessors call the confusion between smooth and rough endoplasmic reticulum a common misconception."
+  }
+ ],
+ "f170/1.1.4": [
+  {
+   "exam": "Glucose enters a red blood cell by facilitated diffusion. State two features of this process.",
+   "marks": 2,
+   "pupil": "1. It uses a carrier protein. 2. It needs ATP.",
+   "ask": "Which change gains both marks?",
+   "opts": [
+    "Change ‘a carrier protein’ to ‘a phospholipid’",
+    "Change ‘needs ATP’ to ‘uses vesicles’",
+    "Change ‘needs ATP’ to ‘moves glucose to a higher concentration’",
+    "Change ‘needs ATP’ to ‘does not need ATP’"
+   ],
+   "a": 3,
+   "fb": [
+    "Glucose cannot pass between the phospholipids. The carrier protein was correct.",
+    "Vesicles are used in exocytosis, not in facilitated diffusion.",
+    "Facilitated diffusion moves particles down a concentration gradient, to a lower concentration.",
+    null
+   ],
+   "hint": "Is facilitated diffusion an active process or a passive process?",
+   "why": "Facilitated diffusion is passive. Particles move down their concentration gradient through a protein, so the cell does not supply ATP.",
+   "write": "1. It uses a carrier protein (or a channel protein). 2. It does not need ATP, because particles move down their concentration gradient.",
+   "from": "OCR candidate exemplars, June 2026, Unit F170: an answer lost a mark because it said that facilitated diffusion needs ATP."
+  }
+ ],
+ "f170/1.1.5": [
+  {
+   "exam": "A microscope image shows a cell with two groups of chromosomes, one at each end. A new nucleus is forming around each group. Name this stage of mitosis.",
+   "marks": 1,
+   "pupil": "Anaphase.",
+   "ask": "Which answer is correct?",
+   "opts": [
+    "Prophase",
+    "Metaphase",
+    "Anaphase",
+    "Telophase"
+   ],
+   "a": 3,
+   "fb": [
+    "In prophase the chromosomes condense, and the old nucleus breaks down.",
+    "In metaphase the chromosomes are in one line across the equator.",
+    "In anaphase the chromatids are still moving apart. No new nucleus has formed yet.",
+    null
+   ],
+   "hint": "Use both pieces of evidence. When do the new nuclei form?",
+   "why": "The new nuclei are the evidence. They form in telophase, after the chromatids have moved apart in anaphase.",
+   "write": "Telophase, because a new nucleus is forming around each group of chromosomes.",
+   "from": "OCR candidate style answers, July 2025, Unit F170: in an example answer, telophase was wrongly named as anaphase. OCR’s assessors point to the chromosomes at opposite ends of the cell.",
+   "fixed": true
+  }
+ ],
+ "f170/2.1.2.bonemuscle": [
+  {
+   "exam": "A skier breaks a leg bone. Name the type of cell that lays down fibres to bridge the break.",
+   "marks": 1,
+   "pupil": "Red blood cells.",
+   "ask": "Which answer is correct?",
+   "opts": [
+    "Red blood cells",
+    "Muscle cells",
+    "Neurones",
+    "Fibrocytes"
+   ],
+   "a": 3,
+   "fb": [
+    "Red blood cells stay inside the blood vessels. They bring oxygen, but they do not build new tissue.",
+    "Muscle cells contract. They do not repair bone.",
+    "Neurones carry impulses. They do not repair bone.",
+    null
+   ],
+   "hint": "The name of the cell tells you what it makes.",
+   "why": "Fibrocytes lay down fibres across the gap. Bone cells then build new bone on this framework.",
+   "write": "Fibrocytes lay down the fibres that bridge the break.",
+   "from": "OCR candidate style answers, July 2025, Unit F170: OCR’s assessors give red blood cells as a common wrong answer for the cells that repair bone."
+  }
+ ],
+ "f170/2.1.2.gut": [
+  {
+   "exam": "The wall of the oesophagus contains smooth muscle. State the function of this muscle.",
+   "marks": 1,
+   "pupil": "It lets the body move.",
+   "ask": "Which answer gains the mark?",
+   "opts": [
+    "It lets the body move from place to place",
+    "It makes enzymes that digest the food",
+    "It contracts in waves and pushes food along",
+    "It absorbs nutrients into the blood"
+   ],
+   "a": 2,
+   "fb": [
+    "This is the function of skeletal muscle, which is attached to bones.",
+    "Enzymes are made by glands, not by muscle.",
+    null,
+    "Absorption takes place through the lining of the small intestine, not through muscle."
+   ],
+   "hint": "Food moves down the oesophagus even when a person is lying down. What moves it?",
+   "why": "Smooth muscle is in the walls of hollow organs. In the gut it contracts in waves, which is called peristalsis. This pushes the food along.",
+   "write": "The smooth muscle contracts in waves (peristalsis), which pushes food along the gut.",
+   "from": "OCR examiners’ report, January 2026, Unit F170: few students could give a function of smooth muscle, such as peristalsis in the wall of the gut."
+  }
+ ],
+ "f170/2.1.3.defects": [
+  {
+   "exam": "A baby has a large hole between the two ventricles of the heart. State one effect on another organ.",
+   "marks": 1,
+   "pupil": "The heart has to work harder.",
+   "ask": "Which answer gains the mark?",
+   "opts": [
+    "The heart muscle has to work harder",
+    "More blood flows through the lungs",
+    "The heart valves can no longer close",
+    "Less blood enters the right ventricle"
+   ],
+   "a": 1,
+   "fb": [
+    "This is an effect on the heart itself. The question asks about another organ.",
+    null,
+    "A hole in the septum is not a fault in a valve, and this is not another organ.",
+    "More blood enters the right ventricle, through the hole. This is also part of the heart."
+   ],
+   "hint": "Blood passes from the left ventricle into the right ventricle. Where does the right ventricle pump it?",
+   "why": "A hole in the septum affects more than the heart. Extra blood enters the right ventricle, and from there it goes to the lungs.",
+   "write": "More blood flows through the lungs, because blood passes through the hole from the left ventricle to the right ventricle.",
+   "from": "OCR candidate style answers, July 2025, Unit F170: OCR’s assessors say that some students think a ventricular septal defect affects only the heart."
+  }
+ ],
+ "f170/2.2.1": [
+  {
+   "exam": "A first aider learns what each system of the body does. State the function of the respiratory system.",
+   "marks": 1,
+   "pupil": "The diaphragm contracts and air moves down the trachea.",
+   "ask": "Which answer gains the mark?",
+   "opts": [
+    "Air moves down the trachea and into the alveoli",
+    "It takes in oxygen and removes carbon dioxide",
+    "The diaphragm and the intercostal muscles contract",
+    "The alveoli have thin walls and a large surface area"
+   ],
+   "a": 1,
+   "fb": [
+    "This describes how air moves. It does not say what the system is for.",
+    null,
+    "This describes how a person breathes in. It is not the function of the system.",
+    "These are features of the alveoli. They help the system to do its job."
+   ],
+   "hint": "‘Function’ asks what the system does for the body, not how it does it.",
+   "why": "The function is the job that is done. The trachea, the alveoli and the muscles are how the job is done.",
+   "write": "The respiratory system takes oxygen into the body and removes carbon dioxide. (Or: it is where gas exchange takes place.)",
+   "from": "OCR candidate exemplars, June 2026, Unit F170: some students described the trachea, the alveoli or ventilation. This says how the system works. It is not the function."
+  }
+ ],
+ "f170/2.2.3.tools": [
+  {
+   "exam": "A nurse counts 26 beats at a patient’s wrist in 20 seconds. Calculate the pulse rate in beats per minute.",
+   "marks": 2,
+   "pupil": "1.3 beats per minute",
+   "ask": "Which answer is correct?",
+   "opts": [
+    "1.3 beats per minute",
+    "46 beats per minute",
+    "78 beats per minute",
+    "520 beats per minute"
+   ],
+   "a": 2,
+   "fb": [
+    "This is the number of beats in one second. Multiply by 60 to get beats per minute.",
+    "This divides the time by the number of beats. Divide the beats by the time.",
+    null,
+    "This multiplies the beats by the seconds. Find the beats in one second first."
+   ],
+   "hint": "How many beats are there in one second? How many seconds are there in one minute?",
+   "why": "The time is in seconds, but the answer must be per minute. Find the beats in one second, then multiply by 60.",
+   "write": "26 beats in 20 seconds is 1.3 beats per second. 1.3 × 60 = 78 beats per minute",
+   "from": "OCR candidate exemplars, June 2026, Unit F170: in a heart rate calculation, an answer that was not multiplied by 60 gained no marks.",
+   "fixed": true
+  }
+ ],
+ "f170/3.2.1": [
+  {
+   "exam": "A woman has multiple sclerosis, which damages the myelin sheath of some of her neurones. State the effect on impulses in these neurones.",
+   "marks": 1,
+   "pupil": "It causes various symptoms.",
+   "ask": "Which answer gains the mark?",
+   "opts": [
+    "They cause various symptoms in the body",
+    "They become stronger than normal",
+    "They travel in the opposite direction",
+    "They travel more slowly, or do not arrive"
+   ],
+   "a": 3,
+   "fb": [
+    "This is too vague. The question asks about the impulses.",
+    "An impulse does not become stronger or weaker. Its speed changes.",
+    "Damage to myelin does not reverse the direction of an impulse.",
+    null
+   ],
+   "hint": "What does myelin do for an impulse? What happens without it?",
+   "why": "Myelin speeds up impulses. Where the myelin is damaged, impulses are slowed, or are lost on the way.",
+   "write": "The impulses travel more slowly along the axon, or do not reach the end of it.",
+   "from": "OCR candidate style answers, July 2025, Unit F170: ‘various symptoms’ was too vague to gain a mark. The effect on the impulse was needed."
+  }
+ ],
+ "f170/3.3.1": [
+  {
+   "exam": "A micrograph shows a section through the wall of the uterus. One layer is next to the space inside, and it contains glands. Name this layer.",
+   "marks": 1,
+   "ask": "Which answer is correct?",
+   "opts": [
+    "The endometrium",
+    "The cervix",
+    "The ovarian follicle",
+    "The seminiferous tubule"
+   ],
+   "a": 0,
+   "fb": [
+    null,
+    "The cervix is the lower part of the uterus. It is not a layer of the wall.",
+    "An ovarian follicle surrounds an oocyte in the ovary.",
+    "Seminiferous tubules are in the testes."
+   ],
+   "hint": "This layer thickens in each menstrual cycle, and is lost in menstruation.",
+   "why": "Use the position and the glands as evidence. The endometrium is next to the space inside the uterus. The muscle of the wall is outside it.",
+   "write": "The endometrium is the layer that lines the uterus.",
+   "from": "OCR examiners’ report, January 2026, Unit F170: few students identified the endometrium in a section of the uterus wall. It is the layer next to the space inside."
+  }
+ ],
+ "f170/4.1.3": [
+  {
+   "exam": "A student swabs different places in a school to look for bacteria. Suggest one place where the student is likely to find them.",
+   "marks": 1,
+   "pupil": "On surfaces.",
+   "ask": "Which answer gains the mark?",
+   "opts": [
+    "On surfaces around the school",
+    "On the handle of a classroom door",
+    "On objects that people use often",
+    "In the environment of the school"
+   ],
+   "a": 1,
+   "fb": [
+    "‘Surfaces’ alone is not accepted. Name the surface.",
+    null,
+    "Name one object. ‘Objects’ is too vague.",
+    "This is too vague. The whole school is an environment."
+   ],
+   "hint": "Could another person go straight to the place that you have named?",
+   "why": "Name the surface. A door handle, a person’s skin and soil are precise. ‘Surfaces’ is not.",
+   "write": "On the handle of a classroom door.",
+   "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170: unqualified ‘surfaces’ was not accepted. Named surfaces, such as handrails or skin, were accepted."
+  }
+ ],
+ "f170/4.1.4": [
+  {
+   "exam": "Bacteria grow in a closed flask. The number of living cells rises quickly, and then stays level for several hours. Name the level phase, and explain why the number stays level.",
+   "marks": 2,
+   "pupil": "Exponential phase, because there are now many cells.",
+   "ask": "Which answer gains both marks?",
+   "opts": [
+    "Lag phase, because the cells have not started to divide yet",
+    "Exponential phase, because the number of cells is at its highest",
+    "Stationary phase, because all of the cells have stopped dividing",
+    "Stationary phase, because new cells form as fast as other cells die"
+   ],
+   "a": 3,
+   "fb": [
+    "The lag phase comes before the rapid rise, not after it.",
+    "In the exponential phase the number of cells rises quickly. Here it stays level.",
+    "The phase is correct, but some cells still divide. The number of new cells equals the number that die.",
+    null
+   ],
+   "hint": "The number of living cells is not changing. What does this tell you about new cells and dying cells?",
+   "why": "Nutrients and space are running out. Cells die as fast as new cells form, so the number of living cells stays level.",
+   "write": "The stationary phase. New cells form at the same rate as other cells die, because nutrients and space are limited.",
+   "from": "OCR candidate style answers, July 2025, Unit F170: in an example answer, the level part of a growth curve was wrongly named as the exponential phase."
+  }
+ ],
+ "f171/a1": [
+  {
+   "exam": "A doctor writes down the signs of a disease. State what is meant by a sign.",
+   "marks": 1,
+   "pupil": "A high temperature.",
+   "ask": "Which answer gains the mark?",
+   "opts": [
+    "A high temperature, a rash or a swelling",
+    "Something that the patient feels, such as pain",
+    "Something that can be observed or measured",
+    "A group of symptoms that occur together"
+   ],
+   "a": 2,
+   "fb": [
+    "These are examples of signs. The question asks what a sign is.",
+    "This is a symptom. The patient feels it and reports it.",
+    null,
+    "This describes a syndrome."
+   ],
+   "hint": "Who can notice a sign: only the patient, or the doctor too?",
+   "why": "A sign can be observed or measured by someone else. A symptom is felt by the patient. An example alone does not say what a sign is.",
+   "write": "A sign is something that can be observed or measured, such as a rash or a high temperature.",
+   "from": "OCR candidate style answers, July 2025, Unit F171: an example alone, such as ‘a high temperature’, does not gain the mark. OCR’s assessors warn that signs may be confused with symptoms."
+  }
+ ],
+ "f171/a3": [
+  {
+   "exam": "An antibody has two arms. The tip of each arm fits one antigen. Name the part at the tip.",
+   "marks": 1,
+   "pupil": "The active site.",
+   "ask": "Which answer is correct?",
+   "opts": [
+    "The active site",
+    "The constant region",
+    "The disulfide bond",
+    "The antigen-binding site"
+   ],
+   "a": 3,
+   "fb": [
+    "Enzymes have active sites. This term is not accepted for an antibody.",
+    "This part is the same in antibodies of the same class. It does not bind to the antigen.",
+    "This bond holds the chains of the antibody together.",
+    null
+   ],
+   "hint": "The name says what the site does.",
+   "why": "An antibody binds to an antigen, but it does not catalyse a reaction. It has an antigen-binding site, not an active site.",
+   "write": "The antigen-binding site is at the tip of each arm.",
+   "from": "OCR candidate style answers, July 2025, Unit F171: ‘active site’ is not accepted for an antibody. The correct term is antigen-binding site."
+  }
+ ],
+ "f171/a4": [
+  {
+   "exam": "A clinic may replace some blood pressure checks at the clinic with readings that patients take at home and send by an app. Discuss whether the clinic should make this change.",
+   "marks": 9,
+   "pupil": "Patients would take their own readings at home and send them to the clinic by an app.",
+   "ask": "Which rewrite would gain the most credit?",
+   "opts": [
+    "Patients would take their own readings at home, and the clinic would receive them through an app",
+    "Home readings can be daily, so a change is seen sooner, but a badly fitted cuff could mislead",
+    "Apps are popular, and most people now own a smartphone that they carry with them every day",
+    "The clinic should do whatever is best for each patient, and should think about it carefully"
+   ],
+   "a": 1,
+   "fb": [
+    "This repeats the question. It does not say why the change would be good or bad.",
+    null,
+    "This is not linked to blood pressure or to the care of the patients.",
+    "This gives no reason. A conclusion must follow from points on both sides."
+   ],
+   "hint": "‘Discuss’ needs points for and against. What would each point mean for the patient?",
+   "why": "Do not repeat the question. Take each fact and say what it leads to. Give both sides, then finish with a short conclusion that answers the question.",
+   "write": "Give points for and against, and say what each one means for the patient. Then finish with a conclusion. For example: use home readings between visits, and keep a clinic check to confirm them.",
+   "from": "OCR examiners’ report, June 2026, Unit F171: in the 9-mark question, answers with lower marks often repeated the information given. The points needed to be developed, with a short conclusion that answers the brief."
+  }
+ ],
+ "f171/a5": [
+  {
+   "exam": "A city measures the air pollution in its streets every hour. Explain why this monitoring is important for public health.",
+   "marks": 1,
+   "pupil": "So that cars can be banned from the city centre.",
+   "ask": "Which answer gains the mark?",
+   "opts": [
+    "It means that cars can be banned from the centre of the city",
+    "It removes the harmful gases from the air in the streets",
+    "It proves which people became ill because of the pollution",
+    "It shows pollution that people cannot see, so risks can be found"
+   ],
+   "a": 3,
+   "fb": [
+    "This is an action that could follow. It does not say why the monitoring itself is important.",
+    "Monitoring measures pollution. It does not remove it.",
+    "Monitoring can show a pattern. It cannot prove what caused one person’s illness.",
+    null
+   ],
+   "hint": "What does the city know, after it has measured the pollution, that it did not know before?",
+   "why": "Separate the monitoring from the action. Monitoring gives information. People can then decide what to do.",
+   "write": "Much air pollution cannot be seen. Monitoring gives information about it, so that risks to health can be found.",
+   "from": "OCR examiners’ report, June 2026, Unit F171: some students chose actions that could follow monitoring, not the reasons why monitoring is needed."
+  }
+ ],
+ "f171/2.2.therapies": [
+  {
+   "exam": "A woman of 60 has rheumatoid arthritis in her hands and knees. Explain how exercise could help to manage her disease.",
+   "marks": 2,
+   "pupil": "Hard workouts every day would cure her.",
+   "ask": "Which answer gains both marks?",
+   "opts": [
+    "Hard workouts every day would cure her disease within a few months",
+    "Gentle exercise keeps her joints moving, so daily tasks are easier",
+    "Exercise is good for everyone, so it would also be good for her",
+    "Exercise would replace her medicine, so she would have fewer side effects"
+   ],
+   "a": 1,
+   "fb": [
+    "Rheumatoid arthritis cannot be cured, and the exercise must suit the person.",
+    null,
+    "This is too general. Say what the exercise does for this woman.",
+    "Exercise works alongside medicine. It does not replace it."
+   ],
+   "hint": "What does the disease do to her joints? How could exercise help with that?",
+   "why": "Choose exercise that suits the condition, then explain the effect on this patient. Exercise manages the disease. It does not cure it.",
+   "write": "Gentle exercise that suits her keeps her joints moving and her muscles strong, so daily tasks are easier.",
+   "from": "OCR candidate style answers, July 2025, Unit F171: ‘intense workouts’ gained no mark. Exercise must suit the condition, and the answer must explain how it helps."
+  }
+ ],
+ "f171/2.3": [
+  {
+   "exam": "A baby’s weight follows the expected pattern on the growth chart for several months. At the next check, the baby weighs less than before. Explain why the clinician is concerned.",
+   "marks": 2,
+   "pupil": "The baby has lost weight and is below the expected pattern.",
+   "ask": "What must be added to gain both marks?",
+   "opts": [
+    "The growth chart shows the usual weight at each age",
+    "The baby was heavier at the last check than at this one",
+    "The baby may not be feeding well, or may have an illness",
+    "The same scales should be used at every check"
+   ],
+   "a": 2,
+   "fb": [
+    "This describes the chart. It does not explain the concern.",
+    "This repeats the first point in different words.",
+    null,
+    "This is about the method. It does not explain why a loss of weight matters."
+   ],
+   "hint": "Describing the change gains one mark. What could the change mean for the baby?",
+   "why": "‘Explain’ needs the meaning as well as the pattern. Say what has changed, then what could be the cause.",
+   "write": "The baby has lost weight and is not following the expected pattern. The baby may not be feeding well, or may have an illness.",
+   "from": "OCR examiners’ report, June 2026, Unit F171: students described a baby’s loss of weight, but did not explain what it could mean. No student gained full marks."
+  }
+ ],
+ "f171/4.1": [
+  {
+   "exam": "A nurse is about to measure a patient’s blood pressure. Give two things that the nurse should do so that the result can be trusted.",
+   "marks": 2,
+   "pupil": "1. Let the patient rest first. 2. Let the patient sit quietly for five minutes.",
+   "ask": "Which change gains both marks?",
+   "opts": [
+    "Change 2 to ‘let the patient relax in the chair’",
+    "Change 2 to ‘check that the patient has not been running’",
+    "Change 2 to ‘take more than one reading’",
+    "Change 2 to ‘be careful with the equipment’"
+   ],
+   "a": 2,
+   "fb": [
+    "This is still about rest. It is the same point as 1.",
+    "This is still about rest. It is the same point as 1.",
+    null,
+    "This is too vague. Say what the nurse does with the equipment."
+   ],
+   "hint": "Both answers are about rest. What else can affect a single reading?",
+   "why": "Two answers need two different points. Rest is one point. Repeat readings, the position of the arm and the fit of the cuff are others.",
+   "write": "1. Let the patient rest first. 2. Take more than one reading. (Or: use a cuff that fits.)",
+   "from": "OCR candidate style answers, July 2025, Unit F171: an answer that gave rest twice, in different words, gained one mark of the two."
+  }
+ ],
+ "f171/4.1.practitioners": [
+  {
+   "exam": "A GP sees a patient whose mole has grown and changed colour. Explain one action that the GP should take.",
+   "marks": 2,
+   "pupil": "Refer the patient.",
+   "ask": "Which answer gains both marks?",
+   "opts": [
+    "Refer the patient to a specialist as soon as an appointment is free",
+    "Refer the patient to a radiologist, who interprets X-rays and scans",
+    "Ask the patient to wait, because most moles are found to be harmless",
+    "Refer the patient to a dermatologist, who can decide if a biopsy is needed"
+   ],
+   "a": 3,
+   "fb": [
+    "‘A specialist’ is too vague, and no reason is given. Name the practitioner and say why.",
+    "A radiologist interprets images of the inside of the body. The problem here is in the skin.",
+    "The mole has already changed, so it should be checked now.",
+    null
+   ],
+   "hint": "‘Explain one action’ needs two parts: the action, and the reason for it.",
+   "why": "The action gains one mark and the reason gains the other. Name the practitioner, then say what that person can do for this patient.",
+   "write": "Refer the patient to a dermatologist, who specialises in the skin and can decide whether the mole needs a biopsy.",
+   "from": "OCR candidate style answers, July 2025, Unit F171: the right referrals with no reasons gained only half of the marks."
   }
  ]
 };
