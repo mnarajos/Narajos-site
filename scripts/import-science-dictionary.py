@@ -9,7 +9,7 @@ approvals = root / 'data/science-dictionary/approved.json'
 out = root / 'public/dictionary/data.json'
 columns = ['ks3', 'gcse', 'alevel-physics', 'alevel-chemistry', 'alevel-biology', 'aaq']
 # Reviewed abbreviations and lesson destinations; additions require editorial review.
-aliases = {'SCI-0099':['BMI'], 'SCI-0186':['CT'], 'SCI-0291':['ECG'], 'SCI-0294':['EEG'], 'SCI-0299':['emf'], 'SCI-0449':['IVF'], 'SCI-0687':['PCR'], 'SCI-1146':['aqueous', '(aq)', 'aq']}
+aliases = {'SCI-1167':['gene mutation'], 'SCI-0099':['BMI'], 'SCI-0186':['CT'], 'SCI-0291':['ECG'], 'SCI-0294':['EEG'], 'SCI-0299':['emf'], 'SCI-0449':['IVF'], 'SCI-0687':['PCR'], 'SCI-1146':['aqueous', '(aq)', 'aq']}
 links = {'SCI-0253':[{'label':'Learn about diffusion', 'href':'/gcse/#lesson-b1-diffusion', 'course':'gcse'}],
          'SCI-0622':[{'label':'Learn about osmosis', 'href':'/science-catch-up/lesson/?topic=osmosis', 'course':'gcse'}],
          'SCI-0323':[{'label':'Learn about enzymes', 'href':'/science-catch-up/lesson/?topic=enzymes', 'course':'gcse'}]}
