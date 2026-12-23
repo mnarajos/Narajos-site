@@ -28,18 +28,6 @@ try {
  await context.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,r=>r.abort());
  const page=await context.newPage();await page.addInitScript(()=>{window.name='kstest';});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- for(const pair of links){
-  await page.goto(base+`/gcse/#topic-${pair.topic}`);
-  const card=page.locator('.concept').filter({has:page.locator('h3 a.hub-row-title',{hasText:new RegExp('^'+pair.title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')})});
-  assert.equal(await card.count(),1,`${pair.id}: topic card`);assert.doesNotMatch(await card.innerText(),/Revise also includes|Learn covers/,`${pair.id}: a box has no scope note`);
-  const learn=card.getByRole('link',{name:new RegExp('((^|\\. )Learn: |^)'+String(pair.label).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')});
-  const url=new URL(await learn.getAttribute('href'),base);
-  assert.equal(url.searchParams.get('topic'),pair.learn);assert.equal(url.searchParams.get('from'),'gcse');assert.equal(url.searchParams.get('revise'),pair.id);assert.equal(url.searchParams.get('year'),null);
-  assert.equal(await card.getByRole('link',{name:`Revise: ${pair.title}`,exact:true}).getAttribute('href'),`#lesson-${pair.topic}-${pair.id}`);
-  await learn.press('Enter');await page.getByRole('heading',{name:pair.learnTitle,exact:true}).waitFor();
-  assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:`Revise: ${pair.title}`,exact:true}).getAttribute('href'),`/gcse/#lesson-${pair.topic}-${pair.id}`);
-  await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:`Revise: ${pair.title}`,exact:true}).press('Enter');await page.waitForURL(`**/gcse/#lesson-${pair.topic}-${pair.id}`);await page.locator('#qf').waitFor();
- }
  // Preserve original Year 9 catalogue, lesson URL, progress key and completion links.
  for(const topic of ['C1','P1']){
   await page.goto(base+`/science-catch-up/?year=9&topic=${topic}`);
@@ -60,13 +48,6 @@ try {
   await page.evaluate(prompt=>window.__k.ev(`L.queue=[L.c.qs.find(q=>q.q===${JSON.stringify(prompt)})];L.i=0;L.total=1;L.first=new Map();L.retried=new Set();L.phase="q";showQ()`),prompt);
   assert(await page.locator('#qf').isVisible());
  }
- for(const pair of links) for(const prompt of pair.positives){
-  await loadQuestion(pair.topic,pair.id,prompt);
-  await page.getByRole('button',{name:`Reteach: ${pair.label}`,exact:true}).press('Enter');
-  await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:pair.learnTitle,exact:true}).waitFor();
-  assert.equal(new URL(await page.locator('#gcse-learn-dialog iframe').getAttribute('src'),base).searchParams.get('revise'),pair.id);
-  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
- }
  for(const [topic,id,prompt] of [
   ['c1','isotopes','The bar chart shows the two isotopes of chlorine and their abundance. Calculate the relative atomic mass of chlorine.'],
   ['c1','isotopes','In this sample, 75% of the copper atoms are copper-63 and 25% are copper-65. Calculate the relative atomic mass of the copper.'],
@@ -79,18 +60,20 @@ try {
  await page.keyboard.press('Escape');
  await loadQuestion('p1','power','What is 1 watt equal to?');
  const tier=await page.evaluate(()=>window.__k.ev('L.tier'));const cPrompt=await page.locator('#qf legend').innerText();
- const cInput=page.locator('input[name=a][value="1"]');await cInput.press('Space');await page.getByRole('button',{name:'Reteach: Power as energy transferred per second'}).press('Enter');
- await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:'Power and energy',exact:true}).waitFor();
+ const cInput=page.locator('input[name=a][value="1"]');await cInput.press('Space');await page.getByRole('button',{name:'Reteach: Power',exact:true}).press('Enter');
+ await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:'Power',exact:true}).waitFor();
  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
  assert(await cInput.isChecked(),'Unchecked C1 response is preserved');assert.equal(await page.locator('#qf legend').innerText(),cPrompt);assert(await page.locator('#fb').isHidden());assert.equal(await page.evaluate(()=>window.__k.ev('L.tier')),tier);
  await loadQuestion('p1','conserve','Which statement about energy is correct?');
  const input=page.locator('input[name=a][value="1"]');await input.press('Space');await page.locator('#act').press('Enter');const feedback=await page.locator('#fb').innerText(), prompt=await page.locator('#qf legend').innerText();
- await page.getByRole('button',{name:'Reteach: Conservation and energy dissipated'}).press('Enter');await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:'Energy stores and transfers',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Reteach: Conservation and dissipation of energy'}).press('Enter');await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:'Conservation and dissipation of energy',exact:true}).waitFor();
  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
  assert(await input.isChecked());assert.equal(await page.locator('#fb').innerText(),feedback);assert.equal(await page.locator('#qf legend').innerText(),prompt);assert.equal(await page.evaluate(()=>window.__k.ev('L.tier')),tier);
  // Efficiency has its own written Learn page. The shared Power and energy lesson still links to its question set.
  await writtenLesson(page,base,'p1','efficiency','Efficiency');
  await writtenLesson(page,base,'p1','stores','Energy stores and systems');
+ await writtenLesson(page,base,'p1','conserve','Conservation and dissipation of energy');
+ await writtenLesson(page,base,'p1','power','Power');
  await writtenLesson(page,base,'c1','ptable','The periodic table');
  await writtenLesson(page,base,'c1','particles','Protons, neutrons, and electrons');
  await writtenLesson(page,base,'c1','isotopes','Isotopes and relative atomic mass');
