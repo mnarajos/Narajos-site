@@ -8,6 +8,7 @@ A keyword's definition can show one picture, in the lesson pop-up and in the Sci
 - **By course.** The same word can have a different picture in each course.
 - **Which picture:** the owner's photographs where they teach the word well, then any other photograph, diagram or image already used on the site.
 - Not every word needs one. Use a picture only where it fits.
+- *Acid rain* shows the owner's photograph of a weathered stone lion, and *deforestation* shows the forest from space. *Fractional distillation* shows the standard labelled fractionating column (`diagram-bank/fractionating-column.svg`), not a photograph of a refinery.
 - On the Science Dictionary page, students choose their course before they look up a word. "All sciences" shows a student's saved cards together in My flashcards.
 
 ## Choices made while building (not yet confirmed by Dr Narajos)
