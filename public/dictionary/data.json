@@ -751,7 +751,6 @@
       "courses": [
         "ks3",
         "gcse",
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -944,7 +943,6 @@
       "definition": "A substance or treatment that kills microorganisms or stops them growing.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -15689,7 +15687,6 @@
       "definition": "Pressure-driven filtering of small molecules from blood into the kidney's nephron.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
