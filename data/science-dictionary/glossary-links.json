@@ -711,7 +711,8 @@
     "entry": "SCI-0469"
   },
   "gcse-ion": {
-    "entry": "SCI-0474"
+    "entry": "SCI-0474",
+    "differs": "The glossary retains the charged-particle phrasing; both definitions describe electron gain or loss."
   },
   "gcse-ionic-bond": {
     "entry": "SCI-0475"
@@ -1182,7 +1183,8 @@
     "entry": "SCI-1141"
   },
   "hydrolysis": {
-    "entry": "SCI-1002"
+    "entry": "SCI-1002",
+    "differs": "The glossary retains AQA-style wording that a water molecule is used to break a chemical bond."
   },
   "independent-variable": {
     "entry": "SCI-0453"
@@ -1395,7 +1397,8 @@
     "entry": "SCI-1022"
   },
   "monomer": {
-    "entry": "SCI-0561"
+    "entry": "SCI-0561",
+    "differs": "AQA 7402 section 3.1.1 describes monomers as smaller units making larger molecules; the dictionary refers to making a polymer."
   },
   "monosaccharide": {
     "entry": "SCI-1003"
@@ -2313,7 +2316,8 @@
     "entry": "SCI-0961"
   },
   "ks3-vibrate": {
-    "entry": "SCI-0962"
+    "entry": "SCI-0962",
+    "differs": "The glossary defines the verb, while the dictionary defines the corresponding noun vibration."
   },
   "ks3-glucose": {
     "entry": null
@@ -2337,10 +2341,12 @@
     "entry": null
   },
   "aaq-infer": {
-    "entry": "SCI-0456"
+    "entry": "SCI-0456",
+    "differs": "The glossary defines the verb, while the dictionary defines the corresponding noun inference."
   },
   "aaq-autoimmune": {
-    "entry": "SCI-0073"
+    "entry": "SCI-0073",
+    "differs": "The glossary defines an adjective, while the dictionary defines autoimmunity as a process."
   },
   "aaq-physiology": {
     "entry": null
@@ -3054,7 +3060,8 @@
     "entry": "SCI-1046"
   },
   "infer": {
-    "entry": "SCI-0456"
+    "entry": "SCI-0456",
+    "differs": "The glossary defines the verb, while the dictionary defines the corresponding noun inference."
   },
   "supernatant": {
     "entry": null
@@ -3093,7 +3100,8 @@
     "entry": "SCI-0456"
   },
   "gcse-eukaryotic": {
-    "entry": "SCI-0334"
+    "entry": "SCI-0334",
+    "differs": "The glossary defines an adjective, while the dictionary defines a eukaryotic cell."
   },
   "gcse-alveolus": {
     "entry": null
@@ -3185,5 +3193,21 @@
   "partially-permeable": {
     "entry": null,
     "reason": "The available entry describes a membrane and says substances pass more readily; the glossary describes selective passage more generally."
+  },
+  "aaq-efficacy": {
+    "entry": null,
+    "reason": "The available entry describes drugs only, while the glossary covers treatments more generally."
+  },
+  "aaq-carbohydrate": {
+    "entry": null,
+    "reason": "The available entry describes a nutrient use rather than the chemical group, which also has structural roles."
+  },
+  "synapse": {
+    "entry": null,
+    "reason": "The available entry says signals pass to another neurone; the glossary also covers junctions with other target cells."
+  },
+  "aaq-synapse": {
+    "entry": null,
+    "reason": "The available entry says signals pass to another neurone; the glossary also covers junctions with other target cells."
   }
 }
