@@ -339,6 +339,18 @@
     "Which statement about acupuncture and fertility is most accurate?",
     [["Evidence that it helps fertility is limited", ""], ["It is proven to unblock oviducts", "There is no such evidence."], ["It replaces all medical fertility treatment", "It is used alongside medical care."], ["It is regulated by the HFEA", "The HFEA regulates fertility clinics."]],
     "Complementary therapies may reduce stress, but evidence for improved fertility is limited.", "How strong is the evidence?");
+  S("a3-polycystic-image", "3.2", "core", "recognise", "f175/3.2.images#findings", "C:M R:M A:M S:L",
+    "An ultrasound image of an ovary shows many small black circles around its edge. What does this suggest?",
+    [["A polycystic ovary", ""], ["A fibroid", "A fibroid is one large, solid, grey lump joined to the uterus."], ["A blocked oviduct", "A blocked oviduct is found by testing whether dye can pass through it."], ["A cyst caused by endometriosis", "That is usually one smooth, round shape filled with even grey."]],
+    "The small black circles are follicles that have stopped growing.", "Are there many shapes or just one?");
+  S("a3-pcos-limit", "3.2", "core", "produce", "f175/3.2.images#findings", "C:M R:M A:M S:M",
+    "Why is an ultrasound image not enough on its own to diagnose PCOS?",
+    [["Hormone levels and periods must be checked too", ""], ["Ultrasound cannot show the inside of an ovary", "Ultrasound does show follicles inside an ovary."], ["PCOS affects the oviducts and not the ovaries", "In PCOS, follicles in the ovaries stop growing."], ["Follicles look white, so they are easy to miss", "Follicles contain clear fluid, so they look black."]],
+    "Some people have ovaries that look polycystic but do not have the syndrome.", "What else is part of the syndrome?");
+  S("a3-laparoscopy-dye", "3.2", "core", "produce", "f175/3.2.images#laparoscopy", "C:M R:M A:M S:M",
+    "During a laparoscopy, how can a doctor tell that an oviduct is open?",
+    [["Dye put into the uterus comes out of its far end", ""], ["Progesterone in the blood rises before a period", "A rise in progesterone suggests that ovulation has happened."], ["The ovary on that side has many small follicles", "Follicles are in the ovary and do not show if the oviduct is open."], ["The uterus on that side looks smooth and pink", "The outside of the uterus does not show if the oviduct is open."]],
+    "Dye can only come out if the oviduct is open all the way along.", "What has to pass along the oviduct?");
   S("a4-clomiphene", "4.1", "core", "produce", "f175/4.1.treatments#options", "C:M R:M A:M S:M",
     "What is clomiphene used for in fertility treatment?",
     [["To start ovulation", ""], ["To unblock the oviducts", "Surgery, not clomiphene, treats blocked oviducts."], ["To increase sperm movement", "Clomiphene is used to bring about ovulation."], ["To prevent implantation", "That would prevent pregnancy."]],
