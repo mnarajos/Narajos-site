@@ -61,8 +61,9 @@ try {
   }
 
   // On a phone the share sheet is used. Closing it saves nothing and says nothing.
-  const phone = await open({ hasTouch: true, isMobile: true });
-  await phone.addInitScript(() => { window.shared = []; navigator.canShare = data => !!(data && data.files); navigator.share = data => { window.shared.push(data.files[0].name); return window.closed_ ? Promise.reject(new DOMException("closed", "AbortError")) : Promise.resolve(); }; });
+  // (Firefox's test engine has no phone mode, so the page is told it has a touch screen.)
+  const phone = await open({ hasTouch: true });
+  await phone.addInitScript(() => { const real = window.matchMedia.bind(window); window.matchMedia = query => /pointer:\s*coarse/.test(query) ? { matches: true, addEventListener() {}, removeEventListener() {} } : real(query); window.shared = []; navigator.canShare = data => !!(data && data.files); navigator.share = data => { window.shared.push(data.files[0].name); return window.closed_ ? Promise.reject(new DOMException("closed", "AbortError")) : Promise.resolve(); }; });
   await phone.goto(base + "/gcse/#flashcards"); await phone.locator(".kr-more summary").click(); let downloads = 0; phone.on("download", () => downloads++);
   await phone.getByRole("button", { name: "Save a copy" }).click(); await message(phone).filter({ hasText: "Copy sent." }).waitFor();
   await phone.evaluate(() => { window.closed_ = true; document.querySelector("[data-krbackup-message]").textContent = ""; }); await phone.getByRole("button", { name: "Save a copy" }).click(); await phone.waitForFunction(() => window.shared.length === 2); await phone.waitForTimeout(200);
