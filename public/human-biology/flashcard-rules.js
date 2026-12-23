@@ -15,7 +15,7 @@
 window.KeystoneHumanBiologyFlashRules={
  ALTS:{
   ok:[
-   ["Donor tissue",["donor organ","donor cells","graft","graft tissue","transplant","transplanted tissue","transplanted organ","transplanted cells"]],
+   ["Donor tissue",["donor organ","donor cells","graft","graft tissue","graft cells","grafted tissue","grafted organ","transplant","transplanted tissue","transplanted organ","transplanted cells"]],
    ["Golgi apparatus",["Golgi complex","Golgi","Golgi bodies"]],
    ["Transmission electron microscope",["transmission electron microscopy"]],
    ["Scanning electron microscope",["scanning electron microscopy"]],
