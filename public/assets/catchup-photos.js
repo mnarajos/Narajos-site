@@ -30,6 +30,8 @@ const photos = {
     "Three measuring cylinders of different heights and a metal can with a spout stand at the back. In front of them are a rubber stopper, two pale stones, a shell, a metal ball, a glass marble, a ruler, a digital balance that reads 0.00 and a wooden box of small cubes."],
   "density-by-displacement-steps": ["", "", "meade", 960, 722,
     "Four photos labelled A to D. A: a metal can full of water, with its spout over an empty plastic tub. B: an orange rubber stopper is under the water in the can, and there is water in the tub. C: a measuring cylinder with water up to just below the 30 mark, next to the tub and the can. D: the stopper on a digital balance."],
+  "pondweed-lamp-near-and-far": ["", "", "meade", 960, 1168,
+    "Two photos labelled A and B. In each, a green water plant is in a tube of water in a wooden rack. A lamp shines on it, a ruler lies between them, and a stop-clock reads one minute. A: the lamp is close to the tube. B: the lamp is much further away."],
   "acid-base-and-copper-sulfate": ["", "", "meade", 960, 960,
     "Three photos labelled A to C. A: a white plastic bottle labelled sulphuric acid 1M beside a measuring cylinder of colourless liquid. B: a small heap of black powder in a white weighing boat. C: deep blue crystals in blue solution in a white dish."],
   "making-copper-sulfate-steps": ["", "", "meade", 960, 960,

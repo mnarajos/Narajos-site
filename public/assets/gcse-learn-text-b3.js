@@ -406,5 +406,21 @@ export const gcseLearnTextB3 = {
    "Bacteria reproduce quickly, so resistant strains can evolve rapidly. MRSA is one example.",
    "To slow this down: prescribe antibiotics only when they are needed, complete the course, and use fewer antibiotics in farming."
   ]
+ },
+ "b4-rate": {
+  idea: "The rate of photosynthesis depends on light intensity, carbon dioxide concentration, temperature and the amount of chlorophyll.",
+  parts: [
+   ["Four factors", "The rate of photosynthesis is how fast a plant makes glucose and oxygen. Four factors affect it: the light intensity, the concentration of carbon dioxide, the temperature and the amount of chlorophyll."],
+   ["Limiting factors", "A limiting factor is the factor that is in short supply. It stops the rate from increasing. For example, as the light intensity increases, the rate increases. Then the line on the graph becomes level. Light is no longer the limiting factor. Something else, such as carbon dioxide, now limits the rate. The graph below shows this."],
+   ["Temperature", "Photosynthesis is controlled by enzymes. As the temperature increases, the rate increases. But at high temperatures, the enzymes are denatured, so the rate decreases."],
+   ["The pondweed practical", "Put a piece of pondweed in a tube of water. Place a lamp at a measured distance from the tube. Wait a few minutes. Then count the bubbles of oxygen that are produced in one minute. Repeat the count and calculate a mean. Then move the lamp to a new distance. The photos below show two distances."],
+   ["A fair and accurate test", "The distance of the lamp changes the light intensity. Keep the temperature and the carbon dioxide concentration the same. Bubbles can be different sizes and hard to count. It is more accurate to collect the gas and measure its volume."]
+  ],
+  watch: "Write ‘light intensity’, not ‘the amount of light’. And when the line on the graph is level, say which other factor is now limiting the rate.",
+  take: [
+   "Light intensity, carbon dioxide concentration, temperature and the amount of chlorophyll affect the rate.",
+   "A limiting factor is in short supply and stops the rate from increasing.",
+   "In the practical, change the distance of the lamp and count the bubbles of oxygen, or measure the volume of gas."
+  ]
  }
 };

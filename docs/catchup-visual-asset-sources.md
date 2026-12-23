@@ -138,7 +138,8 @@ Owner decision, 20 December 2026: narajos.com is a free, not-for-profit teaching
 | `micrographs/radiopaedia-polycystic-ovary-ultrasound.webp` (760 x 508) | [Polycystic ovaries, Radiopaedia](https://radiopaedia.org/cases/75514) | Mahmoud Nady Hassan Mostafa (rID 75514) | CC BY-NC-SA 3.0 | F175 lesson `3.2.images`, step "What to look for in the uterus and ovaries"; cropped |
 | `micrographs/radiopaedia-endometrioma-ultrasound.webp` (490 x 605) | [Endometrioma, Radiopaedia](https://radiopaedia.org/cases/12511) | Maulik S Patel (rID 12511) | CC BY-NC-SA 3.0 | Same step; cropped to the left of two views |
 | `micrographs/radiopaedia-fibroid-ultrasound.webp` (688 x 816) | [Subserosal uterine fibroid, Radiopaedia](https://radiopaedia.org/cases/12850) | Maulik S Patel (rID 12850) | CC BY-NC-SA 3.0 | F175 lesson `3.2.images`, question `read-ultrasound-report`, with a short extract reworded from the case findings; cropped to the left of two views |
-| `micrographs/radiopaedia-blocked-oviducts-hysterosalpingogram.webp` (760 x 571) | [Bilateral cornual block, Radiopaedia](https://radiopaedia.org/cases/35633) | Kewal Arunkumar Mistry (rID 35633) | CC BY-NC-SA 3.0 | F175 lesson `3.3.preconception`, question `read-dye-xray-report`, with a short extract reworded from the case findings; cropped |
+| `micrographs/radiopaedia-blocked-oviducts-hysterosalpingogram.webp` (760 x 571) | [Bilateral cornual block, Radiopaedia](https://radiopaedia.org/cases/35633) | Kewal Arunkumar Mistry (rID 35633) | CC BY-NC-SA 3.0 | Not used since 23 December 2026: the uterus lies to one side, which distracts from the comparison. Kept in the repository; cropped |
+| `micrographs/radiopaedia-one-blocked-oviduct-hysterosalpingogram.webp` (760 x 571) | [Unilateral cornual block, Radiopaedia](https://radiopaedia.org/cases/35635) | Kewal Arunkumar Mistry (rID 35635) | CC BY-NC-SA 3.0 | F175 lesson `3.3.preconception`, question `read-dye-xray-sides`, with a short extract reworded from the case findings; cropped |
 
 Supplied but not yet placed: sagittal normal cervical spine MRI (Bruno Di Muzio, rID 38418).
 
@@ -445,7 +446,8 @@ Source: practical-equipment photographs taken by Mr Robert ("Bob") Meade, a scho
 | `universal-indicator-ph-tubes.webp` (720 x 960) | tubes at pH 2, 7, 10 with chart | C4 pH and neutralisation, after "Measuring pH" |
 | `electrolysis-copper-chloride-solution.webp` (720 x 960) | electrolysis cell and power supply | C4 Half equations, after "At the negative electrode" |
 | `acid-base-and-copper-sulfate.webp` (960 x 960) | b1-108, b1-014 and b1-001: acid bottle and cylinder, black powder, blue crystals (23 December 2026) | C4 Neutralisation and salts (`c4-neutral`), after part 2 |
-| `making-copper-sulfate-steps.webp` (960 x 960) | b1-004, b1-048, b1-120 and b1-128: stirring, filtering, evaporating, crystals (23 December 2026) | Year 10 catch-up lesson `salts-and-reactivity`, step 2, which "Making soluble salts" opens |
+| `pondweed-lamp-near-and-far.webp` (960 x 1168) | b3-095 and b3-084: lamp close to the pondweed, lamp further away (23 December 2026) | B4 Rate of photosynthesis (`b4-rate`), after part 4 |
+| `making-copper-sulfate-steps.webp` (960 x 960) | b1-004, b1-048, b1-120 and b1-128: stirring, filtering, evaporating, crystals (23 December 2026) | Year 10 catch-up lesson `salts-and-reactivity`, step 2, and C4 Making soluble salts (`c4-solsalt`), after part 4 |
 | `melting-point-apparatus-panels.webp` (909 x 662) | crystals and apparatus, supplied as a four-panel image | C8 Pure substances, after "Melting and boiling points" |
 
 Not used: photographs with another school's name on equipment, a branded drink bottle, text overlays from a video, or people (quadrat fieldwork frames); duplicates of the same set-up; and images whose contents could not be identified from the photograph alone.

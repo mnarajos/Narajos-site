@@ -1521,7 +1521,7 @@
         "gcse",
         "alevel-biology"
       ],
-      "note": "In food-chain questions, biomass at a trophic level may refer only to living organisms; follow how the question defines it. A-level biomass may be measured as dry mass of tissue or mass of carbon per unit area.",
+      "note": "In food-chain questions, biomass at a trophic level may refer only to living organisms; follow how the question defines it. Biomass can be measured as the dry mass of tissue or the mass of carbon in a given area.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -16931,7 +16931,7 @@
     {
       "id": "SCI-1165",
       "term": "evolution",
-      "sense": "Evolution: A-level Biology",
+      "sense": "AQA A-level Biology",
       "definition": "A change in the allele frequency of a population.",
       "subject": "Biology",
       "courses": [
@@ -16945,7 +16945,7 @@
     {
       "id": "SCI-1166",
       "term": "meiosis",
-      "sense": "Meiosis: A-level Biology",
+      "sense": "AQA AS and A-level Biology",
       "definition": "Two nuclear divisions that usually produce four genetically different haploid daughter cells from one diploid parent cell.",
       "subject": "Biology",
       "courses": [
@@ -16959,7 +16959,7 @@
     {
       "id": "SCI-1167",
       "term": "mutation",
-      "sense": "Mutation: A-level Biology",
+      "sense": "AQA AS and A-level Biology",
       "definition": "A change in the DNA base sequence.",
       "subject": "Biology",
       "courses": [
@@ -16967,7 +16967,9 @@
       ],
       "note": "Gene mutations change a DNA base sequence; chromosome mutations can affect chromosome structure or number.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
-      "aliases": [],
+      "aliases": [
+        "gene mutation"
+      ],
       "links": []
     }
   ]

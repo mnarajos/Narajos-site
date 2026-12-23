@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alphaEquation, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionLattice, irradiationContamination, ivThreeGraphs, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, sameCurrentLoop, seriesParallelCompare, sexPunnettSquare, sodiumChlorideTransfer, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
+import { agarCubes, alphaEquation, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionLattice, irradiationContamination, ivThreeGraphs, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, seriesParallelCompare, sexPunnettSquare, sodiumChlorideTransfer, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -158,6 +158,16 @@ export const gcseLearnPhotos = {
     {after: 2, build: formulaMassSum},
     {after: 2, id: "carbon-dioxide-cylinder-label", title: "A cylinder of carbon dioxide",
       note: "This cylinder holds carbon dioxide for making fizzy drinks. The label gives the formula and the name."}
+  ],
+  "b4-rate": [
+    {after: 1, build: limitingOneLine},
+    {after: 3, id: "pondweed-lamp-near-and-far", title: "The pondweed practical",
+      note: "A: the lamp is close to the tube. B: the lamp is further away, so the light intensity at the pondweed is lower. A ruler measures the distance, and the stop-clock times one minute."}
+  ],
+  "c4-solsalt": [
+    {after: 2, build: saltThreeStages},
+    {after: 3, id: "making-copper-sulfate-steps", title: "Making copper sulfate crystals",
+      note: "A: warm sulfuric acid is stirred with black copper oxide. B: black solid stays in the filter paper, and a blue solution passes into the flask. C: the solution is heated over a beaker of hot water, which is a water bath. D: blue crystals of copper sulfate."}
   ],
   "c4-neutral": [
     {after: 1, id: "acid-base-and-copper-sulfate", title: "An acid, a base and the salt that they make",

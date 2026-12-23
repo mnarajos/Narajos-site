@@ -860,8 +860,116 @@ export function coilForces() {
     "The current flows one way in the left side of the coil and the other way in the right side. So the two forces are in opposite directions.");
 }
 
+// The three stages of making a soluble salt.
+export function saltThreeStages() {
+  const step = (y, n, title, text) => `<rect x="8" y="${y}" width="304" height="62" rx="8" fill="#fff" stroke="#59636f" stroke-width="2"/><circle cx="36" cy="${y + 31}" r="16" fill="#dce8f5" stroke="#2f5f96" stroke-width="2"/><text x="36" y="${y + 38}" font-size="19" font-weight="700" text-anchor="middle" fill="#000">${n}</text>${large(62, y + 26, title, "start")}<text x="62" y="${y + 50}" font-size="19" fill="#000">${text}</text>`;
+  const down = y => `<path d="M160 ${y}V${y + 10}" stroke="#000" stroke-width="3"/><path d="M160 ${y + 20}L153 ${y + 9}H167Z" fill="#000"/>`;
+  return picture("Making a soluble salt",
+    diagram("Three stages in order. Stage 1, react: add the solid to warm acid until it is in excess. Stage 2, filter: remove the excess solid. Stage 3, crystallise: heat gently, then leave to cool.", `
+      ${step(6, 1, "React", "solid in excess, warm acid")}${down(70)}
+      ${step(94, 2, "Filter", "removes the excess solid")}${down(158)}
+      ${step(182, 3, "Crystallise", "heat gently, then cool")}
+      `, 320, 250),
+    "After stage 2, the solution contains only the salt and water.");
+}
+
+// Electrolysis of molten lead bromide: which ion moves to which electrode.
+export function leadBromideCell() {
+  const ion = (x, y, label, fill, edge) => `<circle cx="${x}" cy="${y}" r="17" fill="${fill}" stroke="${edge}" stroke-width="2"/><text x="${x}" y="${y + 6}" font-size="16" font-weight="600" text-anchor="middle" fill="#000">${label}</text>`;
+  return picture("Electrolysis of molten lead bromide",
+    diagram("A container of molten lead bromide with two electrodes. The left electrode is the cathode, which is negative. The right electrode is the anode, which is positive. An arrow shows a lead ion, with a 2 plus charge, moving to the cathode. An arrow shows a bromide ion, with a 1 minus charge, moving to the anode.", `
+      <path d="M40 70V214H280V70" fill="#fbeee2" stroke="#59636f" stroke-width="2.4"/>
+      <rect x="70" y="40" width="16" height="150" fill="#59636f"/><rect x="234" y="40" width="16" height="150" fill="#59636f"/>
+      ${large(78, 28, "Cathode (−)")}${large(242, 28, "Anode (+)")}
+      ${ion(146, 112, "Pb²⁺", "#dce8f5", "#2f5f96")}<path d="M124 112H104" stroke="#000" stroke-width="3"/><path d="M92 112L105 105V119Z" fill="#000"/>
+      ${ion(174, 168, "Br⁻", "#e3f1dc", "#3f6b2a")}<path d="M196 168H216" stroke="#000" stroke-width="3"/><path d="M228 168L215 161V175Z" fill="#000"/>
+      ${large(78, 238, "lead")}${large(242, 238, "bromine")}
+      `, 320, 248),
+    "Lead is produced at the cathode. Bromine is produced at the anode.");
+}
+
+// Reaction profile of an exothermic reaction with the two energy changes marked.
+export function profileExothermic() {
+  const arrow = (x, y1, y2, c) => `<path d="M${x} ${y1}V${y2}" stroke="${c}" stroke-width="3"/><path d="M${x} ${y1 < y2 ? y2 + 10 : y2 - 10}L${x - 7} ${y2}H${x + 7}Z" fill="${c}"/>`;
+  return picture("Reaction profile of an exothermic reaction",
+    diagram("A reaction profile. Energy is on the vertical axis. The reactants are on a level line at the left. A curve rises from the reactants to a peak and falls to the products, which are on a lower level line at the right. An arrow from the reactants up to the peak is labelled activation energy. An arrow from the level of the reactants down to the products is labelled overall energy change.", `
+      <path d="M36 12V226H312" fill="none" stroke="#000" stroke-width="2"/>
+      <path d="M46 110H92C132 110 132 50 156 50C180 50 182 180 216 180H306" fill="none" stroke="#2f5f96" stroke-width="3.6"/>
+      <path d="M92 110H300M70 50H156" stroke="#8a949e" stroke-width="1.4" stroke-dasharray="5 4"/>
+      ${arrow(70, 106, 64, "#b4540a")}${arrow(292, 114, 166, "#3f6b2a")}
+      ${large(46, 132, "Reactants", "start")}${large(304, 204, "Products", "end")}
+      ${large(44, 34, "Activation energy", "start")}
+      <text x="282" y="136" font-size="19" font-weight="600" text-anchor="end" fill="#000">Overall</text><text x="282" y="158" font-size="19" font-weight="600" text-anchor="end" fill="#000">change</text>
+      <text transform="translate(22 120) rotate(-90)" font-size="19" font-weight="600" text-anchor="middle" fill="#000">Energy</text>${large(174, 248, "Progress of reaction")}
+      `, 320, 256),
+    "The products are lower than the reactants, so energy has been transferred to the surroundings. The activation energy is measured from the reactants to the top of the curve.");
+}
+
+// Water moves by osmosis from the dilute solution to the concentrated solution.
+export function osmosisMembrane() {
+  const water = pts => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#bcd4f0" stroke="#2f5f96" stroke-width="1.4"/>`).join("");
+  const sugar = pts => pts.map(([x, y]) => `<rect x="${x - 9}" y="${y - 9}" width="18" height="18" rx="3" fill="#f6dfae" stroke="#8c6410" stroke-width="1.6"/>`).join("");
+  return picture("Osmosis",
+    diagram("A box divided by a dashed line, which is a partially permeable membrane. The left side is a dilute solution, with many small water molecules and one large sugar molecule. The right side is a concentrated solution, with fewer water molecules and five large sugar molecules. An arrow labelled water points from left to right through the membrane.", `
+      <rect x="8" y="40" width="304" height="140" rx="6" fill="#fff" stroke="#59636f" stroke-width="2"/>
+      <path d="M160 40V180" stroke="#000" stroke-width="2.6" stroke-dasharray="8 7"/>
+      ${water([[26, 60], [50, 78], [80, 58], [112, 70], [138, 56], [30, 104], [62, 116], [96, 100], [130, 112], [24, 150], [54, 160], [88, 146], [118, 164], [142, 140], [70, 136]])}${sugar([[108, 134]])}
+      ${water([[184, 62], [226, 150], [270, 60], [296, 112], [200, 118], [252, 104]])}${sugar([[210, 86], [246, 62], [286, 84], [262, 146], [196, 156]])}
+      ${flow(128, 196, 198)}${large(160, 222, "water")}
+      ${large(84, 28, "Dilute")}${large(236, 28, "Concentrated")}
+      `, 320, 232),
+    "The small circles are water molecules. The squares are sugar molecules, which are too large to pass through the membrane.");
+}
+
+// Mineral ions are more concentrated inside the root hair cell than in the soil.
+export function ionGradientBars() {
+  return picture("Mineral ions in the soil and in a root hair cell",
+    diagram("A bar chart with two bars. The bar for the soil is short. The bar for the inside of the root hair cell is about five times taller. An arrow labelled active transport points from the soil bar to the cell bar.", `
+      <path d="M40 14V196H312" fill="none" stroke="#000" stroke-width="2"/>
+      <rect x="70" y="164" width="70" height="32" fill="#b98a5a" stroke="#000" stroke-width="1.4"/><rect x="210" y="46" width="70" height="150" fill="#8fbf6b" stroke="#000" stroke-width="1.4"/>
+      ${large(105, 220, "Soil")}${large(245, 220, "Root hair cell")}
+      <path d="M118 150L196 76" stroke="#000" stroke-width="3"/><path d="M206 66L190 70L200 82Z" fill="#000"/>
+      ${large(46, 62, "active", "start")}${large(46, 84, "transport", "start")}
+      <text transform="translate(24 105) rotate(-90)" font-size="19" font-weight="600" text-anchor="middle" fill="#000">Concentration of ions</text>
+      `, 320, 230),
+    "The ions move from a lower concentration to a higher concentration. This needs energy from respiration.");
+}
+
+// Rate of photosynthesis against light intensity: a rise, then a level line.
+export function limitingOneLine() {
+  return picture("Light intensity and the rate of photosynthesis",
+    diagram("A graph of rate of photosynthesis against light intensity. The line rises steadily from the origin and then becomes level. The rising part is labelled light is limiting. The level part is labelled another factor is limiting.", `
+      <path d="M40 14V196H312" fill="none" stroke="#000" stroke-width="2"/>
+      <path d="M40 196L132 84Q150 62 184 62H308" fill="none" stroke="#2f5f96" stroke-width="4"/>
+      ${large(128, 148, "light is", "start")}${large(128, 170, "limiting", "start")}
+      ${large(308, 36, "another factor is limiting", "end")}
+      ${large(176, 222, "Light intensity")}<text transform="translate(24 105) rotate(-90)" font-size="19" font-weight="600" text-anchor="middle" fill="#000">Rate</text>
+      `, 320, 232),
+    "Where the line is level, more light does not increase the rate.");
+}
+
+// Finding a half-life from a graph of count rate against time.
+export function halfLifeGraph() {
+  const X = t => 56 + t * 40, Y = c => 196 - c * 0.21;
+  const pts = [0, 1, 2, 3, 4, 5, 6].map(t => `${X(t)} ${Y(800 * Math.pow(0.5, t / 2)).toFixed(1)}`).join("L");
+  return picture("Finding a half-life",
+    diagram("A graph of count rate against time. The curve starts at 800 counts per second and falls less and less steeply: 400 at 2 days, 200 at 4 days and 100 at 6 days. A dashed line goes across from 400 to the curve and then down to 2 days.", `
+      ${[0, 200, 400, 600, 800].map(c => `<path d="M56 ${Y(c)}H304" stroke="#d5dbe1" stroke-width="1"/>${large(48, Y(c) + 7, c, "end")}`).join("")}
+      <path d="M56 18V196H304" fill="none" stroke="#000" stroke-width="2"/>
+      ${[0, 2, 4, 6].map(t => `<path d="M${X(t)} 196V202" stroke="#000" stroke-width="2"/>${large(X(t), 222, t)}`).join("")}
+      <path d="M${pts}" fill="none" stroke="#b4540a" stroke-width="3.6"/>
+      <path d="M56 ${Y(400)}H${X(2)}V196" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="6 5"/>
+      ${large(X(2) + 10, Y(400) - 8, "half of 800", "start")}
+      ${large(6, 14, "Count rate (counts per second)", "start")}${large(180, 248, "Time (days)")}
+      `, 320, 256),
+    "The count rate falls from 800 to 400 in 2 days, so the half-life is 2 days. It then falls to 200 after 4 days and to 100 after 6 days.");
+}
+
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
 export const gcseLearnFigures = {
+  "c4-electro": {after: 3, build: leadBromideCell},
+  "c5-profiles": {after: 2, build: profileExothermic},
+  "p4-halflife": {after: 2, build: halfLifeGraph},
   "p5-vtgraph": {after: 0, build: velocityTimeThree},
   "p7-motor": {after: 1, build: flemingDirections},
   "b2-digestion": [

@@ -763,5 +763,37 @@ export const gcseLearnQuestionsB3 = {
    ["Resistant bacteria become less common on the farm", "The antibiotic does not kill the resistant bacteria."],
    ["The bacteria stay the same, because the animals are healthy", "The antibiotic still kills the bacteria that are not resistant."],
    ["The animals become resistant, so the bacteria all die", "Bacteria become resistant, not animals."]]
+ },
+ "b4-rate": {
+  prior: ["Which gas is produced in photosynthesis?", "Oxygen", "Carbon dioxide and water are used. Glucose and oxygen are produced.",
+   ["Carbon dioxide", "This is used in photosynthesis."],
+   ["Nitrogen", "Nitrogen is not part of the equation."],
+   ["Hydrogen", "Hydrogen is not a product."]],
+  parts: [
+   ["Which of these affects the rate of photosynthesis?", "The concentration of carbon dioxide", "Carbon dioxide is one of the reactants.",
+    ["The concentration of oxygen in the soil", "This is not one of the four factors."],
+    ["The amount of nitrogen in the air", "Nitrogen is not used in photosynthesis."],
+    ["The number of flowers on the plant", "Photosynthesis takes place mainly in the leaves."]],
+   ["On a graph, the rate of photosynthesis increases with light intensity and then becomes level. Why does it become level?", "Another factor is now limiting the rate", "For example, the carbon dioxide concentration or the temperature.",
+    ["Light is still limiting the rate", "Then the rate would still increase with light intensity."],
+    ["The plant has run out of light", "The light intensity is still increasing."],
+    ["The enzymes have been denatured", "Then the rate would fall. Here it stays the same."]],
+   ["Why does the rate of photosynthesis decrease at very high temperatures?", "The enzymes are denatured", "Their active sites change shape.",
+    ["The enzymes are killed", "Enzymes are not alive. They are denatured."],
+    ["The light intensity decreases", "The temperature has changed, not the light."],
+    ["The plant runs out of water", "The question is about the effect of temperature on enzymes."]],
+   ["In the pondweed practical, what do you count to find the rate?", "The bubbles of oxygen produced in one minute", "More bubbles each minute means a faster rate.",
+    ["The leaves on the pondweed after one minute", "The leaves do not show the rate."],
+    ["The bubbles of carbon dioxide", "The gas produced is oxygen."],
+    ["The minutes until the lamp is hot", "This does not measure photosynthesis."]],
+   ["Why is measuring the volume of gas more accurate than counting bubbles?", "Bubbles can be different sizes", "They can also be too fast to count.",
+    ["Bubbles contain no oxygen", "The bubbles are mostly oxygen."],
+    ["The gas is carbon dioxide", "The gas produced is oxygen."],
+    ["Counting changes the light intensity", "Counting does not change the light."]]
+  ],
+  apply: ["A grower gives her plants more light, but they do not grow faster. The greenhouse is warm. What should she try next?", "Increase the concentration of carbon dioxide", "Light is no longer limiting, so another factor may be.",
+   ["Increase the light intensity for a second time", "Light is not the limiting factor now."],
+   ["Lower the temperature", "A lower temperature would slow down the enzymes."],
+   ["Give the plants less water", "Water is needed for photosynthesis."]]
  }
 };

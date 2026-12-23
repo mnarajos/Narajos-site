@@ -5,13 +5,8 @@ import { servePublic } from './browser-test-site.mjs';
 
 // Audited source positions against 8ca7020; each entry also asserts its
 // authored prompt, response type and tier before checking its Learn route.
-const photosynthesis=[
- ['rate',2,'multi','Which three factors affect the rate of photosynthesis?','F'],
- ['rate',3,'mcq','The graph shows the rate of photosynthesis at different light intensities. Why does the rate stop increasing at high light intensity?','F'],
- ['rate',6,'mcq','How is light intensity changed in the pondweed practical?','F'],
- ['rate',12,'mcq','A student investigates light intensity and photosynthesis in pondweed. Here are four steps from his method. Which step would make his results invalid?','F'],
- ['rate',15,'mcq','Which graph shows how light intensity affects the rate of photosynthesis, when carbon dioxide is in short supply?','F']
-];
+// Rate of photosynthesis has its own written Learn page, so none of its questions is matched to a shared lesson.
+const photosynthesis=[];
 const excluded=[
  ['photo',12,'mcq','A question asks: ‘Explain how the glucose made in photosynthesis increases the mass of a plant.’ Which answer stays on the question?','F'],
  ['glucose',1,'multi','Which three are uses of the glucose made in photosynthesis?','F'],
@@ -86,7 +81,7 @@ try{
   assert(await page.locator('#qf').isVisible());
   return q;
  }
- const labels={rate:'Limiting factors and the pondweed method',exercise:'Exercise, oxygen supply and recovery'};
+ const labels={exercise:'Exercise, oxygen supply and recovery'};
  for(const row of [...photosynthesis,...respiratory]){
   const [set,index,type,prompt,tier]=row;const source=await loadSource(set,index,prompt,type,tier);
   const label=labels[set];
@@ -151,6 +146,7 @@ try{
  // Aerobic and anaerobic respiration has its own written Learn page.
  await writtenLesson(page,base,'b4','resp','Aerobic and anaerobic respiration');
  await writtenLesson(page,base,'b4','photo','Photosynthesis');
+ await writtenLesson(page,base,'b4','rate','Rate of photosynthesis');
  await writtenLesson(page,base,'b4','limitht','Interacting factors, light, and greenhouses');
  // A bank draft and checked feedback survive a visit through Learn, a
  // particular pilot task, Reteach and Return to the original question.
@@ -176,42 +172,17 @@ try{
   assert.equal(await page.locator('#qf legend').innerText(),prompt);assert.equal(await page.evaluate(()=>window.__k.ev('L.tier')),tier);
   if(checked)assert.equal(await page.locator('#fb').innerText(),feedback);else assert(await page.locator('#fb').isHidden());
  }
- // Photosynthesis uses its existing pilot directly: Reteach returns to that
- // same pilot task, then the outer Return restores the bank response/feedback.
- for(const checked of [false,true]){
-  await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.10.photosynthesis-limits'));
-  await loadSource('rate',3,'The graph shows the rate of photosynthesis at different light intensities. Why does the rate stop increasing at high light intensity?','mcq','F');
-  const selected=page.locator('input[name=a]').first();await selected.press('Space');
-  const value=await selected.inputValue(),prompt=await page.locator('#qf legend').innerText(),tier=await page.evaluate(()=>window.__k.ev('L.tier'));
-  if(checked)await page.locator('#act').press('Enter');const feedback=checked?await page.locator('#fb').innerText():'';
-  await page.getByRole('button',{name:'Reteach: Limiting factors and the pondweed method',exact:true}).press('Enter');
-  const dialog=page.locator('#gcse-learn-dialog'),frame=page.frameLocator('#gcse-learn-dialog iframe'),task=frame.locator('.school-check');
-  await task.getByRole('heading',{name:photoTasks[0],exact:true}).waitFor();
-  const chooser=frame.locator('.school-b4-task-chooser');await chooser.locator('summary').press('Enter');
-  await chooser.getByRole('link',{name:photoTasks[1],exact:true}).press('Enter');
-  await task.getByRole('heading',{name:photoTasks[1],exact:true}).waitFor();
-  await task.getByRole('radio',{name:'It drops to zero.',exact:true}).press('Space');
-  const reteach=task.locator('.school-b4-teaching');await reteach.locator('summary').press('Enter');await reteach.getByRole('button',{name:'Return to question'}).press('Enter');
-  assert(await task.getByRole('radio',{name:'It drops to zero.',exact:true}).isChecked(),'Photo Reteach preserves the selected task response');
-  assert.match(await frame.locator('body').evaluate(()=>location.search),/[?&]task=2(?:&|$)/,'Photo pilot stays on the selected task');
-  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await dialog.waitFor({state:'detached'});
-  assert(await page.locator(`input[name=a][value="${value}"]`).isChecked(),'Photo Learn preserves bank response');
-  assert.equal(await page.locator('#qf legend').innerText(),prompt,'Photo Learn restores the exact bank question');
-  assert.equal(await page.evaluate(()=>window.__k.ev('L.tier')),tier,'Photo Learn preserves the bank tier');
-  if(checked)assert.equal(await page.locator('#fb').innerText(),feedback);else assert(await page.locator('#fb').isHidden());
- }
  // The photo pilot task chooser must retain a draft even when storage is blocked.
  const blocked=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});
  await blocked.addInitScript(()=>{window.name='kstest';Storage.prototype.getItem=function(){throw new Error('blocked');};Storage.prototype.setItem=function(){throw new Error('blocked');};});
- await blocked.goto(base+'/gcse/#lesson-b4-rate');
- await blocked.evaluate(()=>window.__k.ev('L.queue=[L.c.qs[2]];L.i=0;L.total=1;L.first=new Map();L.retried=new Set();L.phase="q";showQ()'));
- await blocked.getByRole('button',{name:'Reteach: Limiting factors and the pondweed method'}).press('Enter');
- const frame=blocked.frameLocator('#gcse-learn-dialog iframe'),task=frame.locator('.school-check');
+ // Rate of photosynthesis now has its own Learn page, so the pilot is opened at its own address.
+ await blocked.goto(base+photo+'&task=1');
+ const frame=blocked,task=frame.locator('.school-check');
  await task.getByRole('heading',{name:photoTasks[0],exact:true}).waitFor();await task.getByRole('radio',{name:'Carbon dioxide',exact:true}).check();
  let chooser=frame.locator('.school-b4-task-chooser');await chooser.locator('summary').press('Enter');await chooser.getByRole('link',{name:photoTasks[1],exact:true}).press('Enter');
  await task.getByRole('heading',{name:photoTasks[1],exact:true}).waitFor();await chooser.locator('summary').press('Enter');await chooser.getByRole('link',{name:photoTasks[0],exact:true}).press('Enter');
  await task.getByRole('heading',{name:photoTasks[0],exact:true}).waitFor();assert(await task.getByRole('radio',{name:'Carbon dioxide',exact:true}).isChecked(),'Pilot task chooser retains a draft when storage is unavailable');
- await blocked.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await blocked.locator('#gcse-learn-dialog').waitFor({state:'detached'});await blocked.close();
+ await blocked.close();
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Phone layout fits');assert.deepEqual(errors,[]);await context.close();
 }finally{await browser?.close();server.close();}
 console.log('GCSE B4 reviewed Learn and pilot return journeys passed.');
