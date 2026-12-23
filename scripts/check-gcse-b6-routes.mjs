@@ -7,8 +7,7 @@ import { servePublic } from './browser-test-site.mjs';
 // (the two build-it squares are Q13 and Q14 and the written question is Q15, so it is Q16).
 const lessons = {
   'inheritance-cross': {year:11, sets:{alleles:[2,3,4,6,7,10,11,16], traps:[2,3,12]}},
-  'selection-and-variation': {year:11, sets:{evolution:[1,2,3,5,6,8], traps:[5,6,11], resist:[12,13]}},
-  'prevention-and-medicines': {year:10, sets:{resist:[5,10]}}
+  'selection-and-variation': {year:11, sets:{evolution:[1,2,3,5,6,8], traps:[5,6,11]}}
 };
 const {server, base} = await servePublic();
 let browser;
@@ -73,14 +72,13 @@ try {
   // The Year 10 lesson serves both B3 and B6. From B6 its breadcrumb and
   // completion lead back into B6, even when the learner previously finished it.
   await page.evaluate(() => localStorage.setItem('narajos.catchup.v1.10.prevention-and-medicines', JSON.stringify({done:true,step:99})));
-  await page.goto(base+'/gcse/#topic-b6');
-  await page.getByRole('link',{name:/(^|\. )Learn: Preventing transmission and testing medicines$/}).tap();
+  await page.goto(base+'/science-catch-up/lesson/?topic=prevention-and-medicines&year=10&from=gcse&revise=resist');
   await page.locator('.resource-breadcrumb a[href="/gcse/#topic-b6"]').waitFor();
   await page.locator('.school-completion').getByRole('link',{name:'Revise: Resistant bacteria',exact:true}).press('Enter');
   await page.waitForURL('**/gcse/#lesson-b6-resist');
 
-  // Inherited disorders and Selective breeding have their own written Learn lessons: the topic row and Reteach open them.
-  for (const [set, title] of [['disorders', 'Inherited disorders and sex determination'], ['breeding', 'Selective breeding']]) {
+  // Inherited disorders, Selective breeding and Resistant bacteria have their own written Learn lessons: the topic row and Reteach open them.
+  for (const [set, title] of [['disorders', 'Inherited disorders and sex determination'], ['breeding', 'Selective breeding'], ['resist', 'Resistant bacteria']]) {
     await page.goto(base + '/gcse/#topic-b6');
     assert.match(await page.locator(`[data-lesson="b6-${set}"] a.hub-row-title`).getAttribute('href'), new RegExp('generic=1&topic=b6-' + set + '&'));
     await reach(set, 1);

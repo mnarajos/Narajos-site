@@ -385,7 +385,8 @@
       "phenotype": ["SCI-0666", "alevel-biology"], "homeostasis": ["SCI-0430", "alevel-biology"]
     };
     const card = (!policy || policy.completed) ? mappings[entry.id] : undefined;
-    panel.showDefinition({ ...entry, catchup, dictionaryCard: card }, { origin, excerpt });
+    // A labelled picture could give the answer away, so it waits until the question is answered.
+    panel.showDefinition({ ...entry, catchup, dictionaryCard: card, picture: !policy || Boolean(policy.completed) }, { origin, excerpt });
   }
 
   function open(entry, origin, block) {

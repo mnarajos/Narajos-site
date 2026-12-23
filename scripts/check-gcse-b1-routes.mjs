@@ -6,7 +6,6 @@ import { completeInlineLesson } from './senior-lesson-helpers.mjs';
 
 const pairs = [
   {id:'cells', learn:'cell-structures', title:'Animal and plant cells', learnTitle:'Cell structures'},
-  {id:'mitosis', learn:'mitosis', title:'Mitosis and the cell cycle', learnTitle:'Mitosis'},
   {id:'osmosis', learn:'osmosis', title:'Osmosis (part 1)', learnTitle:'Osmosis'},
   {id:'active', learn:'active-transport', title:'Active transport', learnTitle:'Active transport'}
 ];

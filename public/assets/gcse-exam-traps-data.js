@@ -741,6 +741,9 @@ window.GcseExamTraps = {
   "c4-series": [
     {"exam":"Copper is added to magnesium sulfate solution. There is no reaction. Explain why.","marks":1,"ask":"Which answer gains the mark?","opts":["Copper is less reactive than magnesium","Copper is more reactive than magnesium","Copper does not react with other elements","Magnesium does not form positive ions"],"a":0,"fb":[null,"This is the wrong way round. Look at the reactivity series.","Copper reacts with some elements, such as oxygen.","Magnesium forms Mg²⁺ ions easily. The solution contains these ions."],"hint":"Which metal is higher in the reactivity series?","why":"A metal can displace another metal only if it is more reactive.","write":"Copper is less reactive than magnesium, so it cannot displace magnesium.","from":"AQA report, June 2025, Chemistry Paper 1 Foundation: in a question about iron and carbon, a third of students gave the reactivity the wrong way round."},
     {"exam":"An iron nail is put into copper sulfate solution. Give one observation.","marks":1,"pupil":"The iron displaces the copper.","ask":"Which rewrite gains the mark?","opts":["A brown solid forms on the nail","Copper is less reactive than iron","Iron sulfate is made in the solution","The nail takes part in a reaction"],"a":0,"fb":[null,"This is the reason for the reaction. A student cannot see it.","This is the name of a product. A student cannot see which substance is in the solution.","This does not say what a student sees."],"hint":"What would you see on the nail?","why":"An observation is something that you can see, hear or feel. It is not the name of a reaction or a reason.","write":"A brown solid forms on the nail, and the blue colour of the solution fades.","from":"AQA report, June 2022, Chemistry Paper 1: ‘there was a reaction’ is not an observation."}
+  ],
+  "p2-current": [
+    {"exam":"The current in a circuit is 200 mA. Calculate the charge that flows in 30 s. Use: charge flow = current × time.","marks":3,"ask":"Which answer is correct?","opts":["6.0 C","6000 C","60 C","150 C"],"a":0,"fb":[null,"The current was left in milliamps. Change 200 mA into amps first.","200 mA is 0.200 A, not 2.00 A. Divide by 1000, not by 100.","Do not divide the time by the current. Multiply them."],"hint":"There are 1000 milliamps in one amp.","why":"The current must be in amps. 200 mA = 200 / 1000 = 0.200 A.","write":"200 mA = 0.200 A. Charge flow = 0.200 × 30 = 6.0 C","from":"AQA report, June 2023, Physics Paper 1: some students did not change milliamps to amps, or divided by 100."}
   ]
 };
 
@@ -749,14 +752,20 @@ window.GcseExamTraps = {
 (function (T) {
   var same = {
     "b1-spec": [["cell-structures", "Heart muscle cells contain"], ["plant-transport", "Explain one way that xylem"]],
+    "b1-mitosis": [["mitosis", "A cell copies its DNA"], ["mitosis", "Give one way that cell division"]],
+    "b4-photo": [["photosynthesis-limits", "Explain why a plant needs light"]],
     "b4-glucose": [["active-transport", "Explain why a plant needs nitrate"]],
     "b5-homeo": [["glucose-control", "What is homeostasis"]],
     "prevention-and-medicines": [["b3-fungprot", "Give one way to reduce the spread of malaria"], ["b3-drugs", "A doctor does not give antibiotics"], ["b3-devel", "Give two reasons why a new drug"]],
+    "b5-endocrine": [["reproductive-hormones", "Name the gland that releases FSH"]],
+    "b6-resist": [["selection-and-variation", "Some bacteria are no longer killed"]],
     "b7-factors": [["food-web-change", "Plants growing under a tree"]],
+    "c1-ptable": [["periodic-table", "Explain why the Group 7 elements"]],
     "b7-cycles": [["carbon-cycling", "Dead leaves decay"], ["carbon-cycling", "Describe how carbon passes"]],
     "b7-chains2": [["quadrat-evidence", "A student investigates how the number"], ["quadrat-evidence", "A student used one transect"]],
     "c3-conc": [["solution-concentration", "0.30 g of a salt"]],
     "c3-limiting": [["reacting-masses", "2Mg + O₂"]],
+    "c4-aqueous": [["salt-electrolysis", "Sodium chloride solution is electrolysed"]],
     "c5-exoendo2": [["temperature-evidence", "A student adds a solid to water"]],
     "c6-collision": [["reaction-rate", "The concentration of an acid"]],
     "c6-catalysts": [["reaction-rate", "Explain how a catalyst"]],

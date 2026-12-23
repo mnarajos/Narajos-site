@@ -199,6 +199,22 @@ Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-w
 
 Also used again: `chlorine-bromine-iodine-bulbs` in `c2-covalent`, `potassium-water` in `c4-series`, `wholemeal-bread` in `b4-resp` and `toaster-elements-glowing` in `p2-power`. Each has a new caption for its new lesson.
 
+### GCSE Learn pictures added 23 December 2026: photosynthesis and limiting factors
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `chloroplasts-in-leaf-cells.webp` (960 x 719) | [Arabidopsis thaliana plant cells containing chloroplasts, LM, Wellcome Collection](https://wellcomecollection.org/works/gwmfux6b) | Fernán Federici | CC BY 4.0 | Cropped at the bottom, resized, WebP. The source says that it is a confocal micrograph and that the chloroplasts are red. | GCSE Learn `b4-photo`, after part 2 |
+| `greenhouses-almeria-from-space.webp` (960 x 562) | [Poniente Almeriense, Spain (PIA25791), NASA](https://images.nasa.gov/details/PIA25791) | NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team | Public domain (NASA) | Resized, WebP. The source names the crops and says that greenhouses cover the area. The colours are false, and the caption says so. | GCSE Learn `b4-limitht`, after part 4 |
+
+`mitosis-three-stages.webp` is reused in GCSE Learn `b1-mitosis`, after part 3.
+
+### GCSE Learn pictures added 23 December 2026: current and electrolysis of solutions
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `contributed-photos/circuit-with-ammeter-and-lamp.webp` (960 x 766) | Photo bank `meade-b2-048.webp` | Mr R Meade | With permission | Cropped at the left edge, enlarged | GCSE Learn `p2-current`, after part 4 |
+| `contributed-photos/electrolysis-two-solutions.webp` (960 x 635) | Photo bank `meade-b1-009.webp` and `meade-b1-003.webp` | Mr R Meade | With permission | Two photos cropped to the beaker and the bottle, placed side by side and lettered A and B | GCSE Learn `c4-aqueous`, after part 4 |
+
 ### GCSE Learn pictures added 23 December 2026: density, changes of state, internal energy and contamination
 
 | File | Source | Creator | Licence | Changes | Used in |
@@ -271,6 +287,15 @@ Wikimedia Commons refused API requests from Claude's workspace on 22 December 20
 | `aircraft-in-level-flight.webp` (960 x 615) | [EC98-44444-006, NASA](https://images.nasa.gov/details/EC98-44444-006), DC-8 over the Sierra Nevada, 25 February 1998 | NASA | Public domain (NASA) | Cropped, resized, WebP | GCSE Learn `p5-freebody`, after part 1 |
 
 The impala caption follows the observer's own note, which says that the animals were running back and forth for the joy of it, so it does not claim that they were afraid. The cause of the pink colour was checked against Parks Victoria's explanation of the salt lake at Westgate Park. Emphysema is shown on its own: Wellcome's images of healthy alveoli give no magnification, so a side-by-side comparison could mislead.
+
+### Bank photographs for KS3 and Year 9, added 23 December 2026
+
+| File | Bank original | Changes | Used in |
+| --- | --- | --- | --- |
+| `own-photos/browned-avocado-slices.webp` (960 x 720) | `own-286` | Resized | Year 9 `enzymes`, section 1 |
+| `contributed-photos/universal-indicator-colour-chart.webp` (585 x 182) | `meade-b1-050` | Cropped to the chart | KS3 `acids-and-alkalis`, paragraph 1. The tubes in the photo are not shown, because the one labelled pH 7 looks yellow. |
+
+`root-hairs-on-seedling` is reused in Year 9 `active-transport`, section 2. No bank photo shows root hairs.
 
 ### Dr Narajos' own photographs, added 23 December 2026
 

@@ -7,7 +7,6 @@ import { completeInlineLesson } from './senior-lesson-helpers.mjs';
 const links=[
  {topic:'c1',id:'particles',title:'Protons, neutrons, and electrons',learn:'atomic-number',learnTitle:'Atomic number and isotopes',label:'Atomic number and charge',scope:/Revise also includes particle properties and mass-number/i, positives:['What is the atomic number of the atom in the diagram?','Why does an atom have no overall charge?']},
  {topic:'c1',id:'isotopes',title:'Isotopes and relative atomic mass',learn:'atomic-number',learnTitle:'Atomic number and isotopes',label:'Proton number and isotopes',scope:/Revise also includes relative atomic mass/i, positives:['What are isotopes?','Atom X has 6 protons and 6 neutrons. Atom Y has 6 protons and 8 neutrons. Are X and Y atoms of the same element?']},
- {topic:'c1',id:'ptable',title:'The periodic table',learn:'periodic-table',learnTitle:'Groups in the periodic table',label:'Groups and outer-shell electrons',scope:/Revise also includes.*history.*ordering/i,positives:['Why do elements in the same group have similar chemical properties?','Which group of the periodic table is the element in the diagram in?']},
  {topic:'p1',id:'stores',title:'Energy stores and systems',learn:'energy-stores',learnTitle:'Energy stores and transfers',label:'Energy stores in falling and braking',scope:/Revise also includes other stores/i,positives:['A car brakes and stops. Where does the energy from its kinetic store go?']},
  {topic:'p1',id:'conserve',title:'Conservation and dissipation of energy',learn:'energy-stores',learnTitle:'Energy stores and transfers',label:'Conservation and energy dissipated',scope:/Revise also includes insulation/i,positives:['Which statement about energy is correct?','Where does most ‘wasted’ energy end up?','A ball is dropped and hits the ground. Describe the energy transfers as it falls and when it lands.','A student wrote this about energy.','A bouncing ball rises a little lower after each bounce. Which explanation is correct?']},
  {topic:'p1',id:'power',title:'Power',learn:'energy-transfer',learnTitle:'Power and energy',label:'Power as energy transferred per second',scope:/Revise also includes power as work done per second/i,positives:['A motor transfers 1200 J in 60 s. Calculate its power.','What is 1 watt equal to?','Complete the sentences about power.','A 2000 W kettle is switched on for 90 s. Calculate the energy it transfers.']}
@@ -74,7 +73,6 @@ try {
  for(const [topic,id,prompt] of [
   ['c1','isotopes','The bar chart shows the two isotopes of chlorine and their abundance. Calculate the relative atomic mass of chlorine.'],
   ['c1','isotopes','In this sample, 75% of the copper atoms are copper-63 and 25% are copper-65. Calculate the relative atomic mass of the copper.'],
-  ['c1','ptable','Describe how Mendeleev developed his periodic table.'],
   ['p1','power','Two motors lift identical loads to the same height. Motor A takes 5 s and motor B takes 10 s. Which statement is correct?']
  ]){await loadQuestion(topic,id,prompt);assert.equal(await page.locator('#question-learn').count(),0,`${id}: unsupported question has no misleading Learn link`);}
  // Preserve an unchecked C1 answer and checked P1 feedback across Learn.
@@ -95,6 +93,7 @@ try {
  assert(await input.isChecked());assert.equal(await page.locator('#fb').innerText(),feedback);assert.equal(await page.locator('#qf legend').innerText(),prompt);assert.equal(await page.evaluate(()=>window.__k.ev('L.tier')),tier);
  // Efficiency has its own written Learn page. The shared Power and energy lesson still links to its question set.
  await writtenLesson(page,base,'p1','efficiency','Efficiency');
+ await writtenLesson(page,base,'c1','ptable','The periodic table');
  // Complete the real guided Power and energy lesson, then follow the exact
  // originating Efficiency destination rather than a generic topic link.
  await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.9.energy-transfer'));

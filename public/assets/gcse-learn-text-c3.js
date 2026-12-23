@@ -208,5 +208,21 @@ export const gcseLearnTextC3 = {
    "At the positive electrode, negative ions lose electrons (oxidation), for example 2Cl⁻ → Cl₂ + 2e⁻.",
    "A half equation must balance in atoms and in charge."
   ]
+ },
+ "c4-aqueous": {
+  idea: "In a solution, the water also supplies ions. So the products of electrolysis may not be the two elements in the compound.",
+  parts: [
+   ["Four types of ion", "An aqueous solution is a solution in water. Some water molecules break down to make hydrogen ions (H⁺) and hydroxide ions (OH⁻). So sodium chloride solution contains four types of ion: Na⁺, Cl⁻, H⁺ and OH⁻."],
+   ["At the cathode", "The cathode is the negative electrode, so it attracts positive ions. If the metal is more reactive than hydrogen, hydrogen is produced. If the metal is less reactive than hydrogen, the metal is produced. For example, sodium chloride solution makes hydrogen, but copper sulfate solution makes copper."],
+   ["At the anode", "The anode is the positive electrode, so it attracts negative ions. If the solution contains halide ions, the halogen is produced. Halide ions are chloride, bromide and iodide. If there are no halide ions, oxygen is produced from the hydroxide ions. The diagram below shows both rules."],
+   ["Using the rules", "Example: copper chloride solution. At the cathode, copper is less reactive than hydrogen, so copper is produced. At the anode, chloride is a halide ion, so chlorine is produced. The photos below show the electrolysis of two solutions."],
+   ["The practical", "Use inert electrodes, such as graphite. Inert means that they do not react. Test the gases. Hydrogen burns with a squeaky pop when you use a burning splint. Oxygen relights a glowing splint. Chlorine bleaches damp litmus paper. Copper is a brown solid that forms on the cathode."]
+  ],
+  watch: "Hydrogen comes from the water, not from the salt. Read the question to see if the compound is molten or in solution. Molten sodium chloride makes sodium, but sodium chloride solution makes hydrogen.",
+  take: [
+   "A solution also contains hydrogen ions and hydroxide ions from the water.",
+   "Cathode: hydrogen is produced if the metal is more reactive than hydrogen. If it is not, the metal is produced.",
+   "Anode: a halogen is produced if there are halide ions. If there are none, oxygen is produced."
+  ]
  }
 };

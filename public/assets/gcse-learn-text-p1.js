@@ -47,7 +47,7 @@ export const gcseLearnTextP1 = {
   idea: "As an object falls or rises, energy is transferred between the gravitational potential store and the kinetic store. The total energy is conserved.",
   parts: [
    ["Falling", "When an object falls, energy is transferred from its gravitational potential store to its kinetic store. So the object speeds up as it loses height. In the video below, a person on a zip wire speeds up as they lose height. Near the end of the wire they slow down."],
-   ["Rising", "When an object is thrown upwards, energy is transferred from its kinetic store to its gravitational potential store. So the object slows down as it gains height. In the video below, a person is lifted on a rope towards a net. As they rise, their gravitational potential store increases. When they come back down, energy is transferred from that store to their kinetic store."],
+   ["Rising", "When an object is thrown upwards, energy is transferred from its kinetic store to its gravitational potential store. So the object slows down as it gains height. In the video below, a person swings on a rope into a net. As they swing upwards, energy is transferred from their kinetic store to their gravitational potential store. When they swing back down, energy is transferred back to their kinetic store."],
    ["Conservation of energy", "Energy cannot be created or destroyed. It is only transferred. If we ignore air resistance, the energy lost from one store equals the energy gained by the other."],
    ["Worked example", "A 2 kg ball falls 5 m. Energy lost from the gravitational potential store = 2 × 10 × 5 = 100 J. This is transferred to the kinetic store, so 0.5 × 2 × v² = 100, so v² = 100 and v = 10 m/s."],
    ["Air resistance", "In real life, some energy is transferred to the thermal store of the air and the object. So the kinetic energy gained is a little less."]
@@ -460,6 +460,22 @@ export const gcseLearnTextP1 = {
    "Higher tier: momentum = mass × velocity, in kg m/s.",
    "In a closed system, total momentum before an event equals total momentum after.",
    "Momentum is a vector, so direction matters."
+  ]
+ },
+ "p2-current": {
+  idea: "An electric current is a flow of electrical charge around a closed circuit.",
+  parts: [
+   ["What a circuit needs", "Charge flows only in a closed circuit. A closed circuit is a complete loop with no gaps. The circuit must also include a source of potential difference, such as a cell or a battery. A battery is two or more cells that are joined together."],
+   ["What current is", "An electric current is a flow of electrical charge. The size of the current is the rate of flow of charge. This is the charge that passes a point each second. Current is measured in amps (A). Charge is measured in coulombs (C)."],
+   ["The equation for charge flow", "The equation is: charge flow = current × time. In symbols, Q = I t. Charge flow is in coulombs (C), current is in amps (A) and time is in seconds (s). For example, a current of 2 A flows for 30 s. The charge flow is 2 × 30 = 60 C."],
+   ["Measuring current", "An ammeter measures current. Connect it in series, so that all of the current flows through it. In the photo below, the ammeter is in the same loop as the lamp. The voltmeter is different. It measures potential difference, so it is connected across the lamp."],
+   ["The same all the way round", "In a single closed loop, the current is the same at every point. The lamp does not use up the charge. So an ammeter before the lamp and an ammeter after the lamp have the same reading. The diagram below shows this."]
+  ],
+  watch: "Current is not used up by a component. The component transfers energy, but the charge flows on around the circuit. Also check the time before you use Q = I t. Change minutes to seconds.",
+  take: [
+   "Electric current is the rate of flow of electrical charge. It needs a closed circuit and a source of potential difference.",
+   "charge flow = current × time (Q = I t). The time must be in seconds.",
+   "In a single closed loop, the current is the same at every point."
   ]
  }
 };

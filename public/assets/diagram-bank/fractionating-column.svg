@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 356" width="352" height="356" role="img" aria-label="A fractionating column for crude oil. Crude oil passes through a heater and enters near the bottom of a tall column. The column is hot at the bottom and cool at the top. Pipes leave the column at six heights. From the top to the bottom they carry refinery gases, petrol, kerosene, diesel oil, fuel oil and bitumen." font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#111">
+<rect width="352" height="356" fill="#fff"/>
+<defs><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="20" y2="330"><stop offset="0" stop-color="#cfe6f3"/><stop offset=".45" stop-color="#f7ecd2"/><stop offset="1" stop-color="#f0a57f"/></linearGradient><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="34" x2="92" y1="0" y2="0"><stop offset="0" stop-color="#6e5140"/><stop offset="1" stop-color="#f3bf9d"/></linearGradient></defs>
+<path d="M138 82 Q138 52 166.0 52 L184.0 52 Q212 52 212 82 V278 Q212 308 184.0 308 L166.0 308 Q138 308 138 278 Z" fill="none" stroke="#3f5a63" stroke-width="5" stroke-linejoin="round"/>
+<path d="M166.0 56 V34 Q166.0 21 181.0 21 H246 V39 H190.0 Q184.0 39 184.0 45 V56 Z" fill="none" stroke="#3f5a63" stroke-width="5" stroke-linejoin="round"/>
+<path d="M166.0 304 V324 Q166.0 339 181.0 339 H246 V321 H190.0 Q184.0 321 184.0 315 V304 Z" fill="none" stroke="#3f5a63" stroke-width="5" stroke-linejoin="round"/>
+<path d="M208 91 H246 V109 H208 Z" fill="none" stroke="#3f5a63" stroke-width="5" stroke-linejoin="round"/>
+<path d="M208 135 H246 V153 H208 Z" fill="none" stroke="#3f5a63" stroke-width="5" stroke-linejoin="round"/>
+<path d="M208 179 H246 V197 H208 Z" fill="none" stroke="#3f5a63" stroke-width="5" stroke-linejoin="round"/>
+<path d="M208 223 H246 V241 H208 Z" fill="none" stroke="#3f5a63" stroke-width="5" stroke-linejoin="round"/>
+<path d="M6 259 H142 V277 H6 Z" fill="none" stroke="#3f5a63" stroke-width="5" stroke-linejoin="round"/>
+<clipPath id="c"><path d="M138 82 Q138 52 166.0 52 L184.0 52 Q212 52 212 82 V278 Q212 308 184.0 308 L166.0 308 Q138 308 138 278 Z"/></clipPath>
+<path d="M138 82 Q138 52 166.0 52 L184.0 52 Q212 52 212 82 V278 Q212 308 184.0 308 L166.0 308 Q138 308 138 278 Z" fill="url(#t)"/>
+<path d="M166.0 56 V34 Q166.0 21 181.0 21 H246 V39 H190.0 Q184.0 39 184.0 45 V56 Z" fill="url(#t)"/>
+<path d="M208 91 H246 V109 H208 Z" fill="url(#t)"/>
+<path d="M208 135 H246 V153 H208 Z" fill="url(#t)"/>
+<path d="M208 179 H246 V197 H208 Z" fill="url(#t)"/>
+<path d="M208 223 H246 V241 H208 Z" fill="url(#t)"/>
+<path d="M166.0 304 V324 Q166.0 339 181.0 339 H246 V321 H190.0 Q184.0 321 184.0 315 V304 Z" fill="#6e5140"/><rect x="138" y="288" width="74" height="24" fill="#6e5140" clip-path="url(#c)"/><path d="M6 259 H142 V277 H6 Z" fill="url(#f)"/>
+<rect x="246" y="18" width="4" height="24" fill="#fff"/>
+<rect x="246" y="318" width="4" height="24" fill="#fff"/>
+<rect x="246" y="88" width="4" height="24" fill="#fff"/>
+<rect x="246" y="132" width="4" height="24" fill="#fff"/>
+<rect x="246" y="176" width="4" height="24" fill="#fff"/>
+<rect x="246" y="220" width="4" height="24" fill="#fff"/>
+<rect x="2" y="256" width="4" height="24" fill="#fff"/>
+<path d="M140 109H151.0M165.0 109H185.0M199.0 109H210" stroke="#3f5a63" stroke-width="2.5" fill="none"/><path d="M149.0 105V100Q158.0 92 167.0 100V105" stroke="#3f5a63" stroke-width="2" fill="none"/><path d="M183.0 105V100Q192.0 92 201.0 100V105" stroke="#3f5a63" stroke-width="2" fill="none"/>
+<path d="M140 153H151.0M165.0 153H185.0M199.0 153H210" stroke="#3f5a63" stroke-width="2.5" fill="none"/><path d="M149.0 149V144Q158.0 136 167.0 144V149" stroke="#3f5a63" stroke-width="2" fill="none"/><path d="M183.0 149V144Q192.0 136 201.0 144V149" stroke="#3f5a63" stroke-width="2" fill="none"/>
+<path d="M140 197H151.0M165.0 197H185.0M199.0 197H210" stroke="#3f5a63" stroke-width="2.5" fill="none"/><path d="M149.0 193V188Q158.0 180 167.0 188V193" stroke="#3f5a63" stroke-width="2" fill="none"/><path d="M183.0 193V188Q192.0 180 201.0 188V193" stroke="#3f5a63" stroke-width="2" fill="none"/>
+<path d="M140 241H151.0M165.0 241H185.0M199.0 241H210" stroke="#3f5a63" stroke-width="2.5" fill="none"/><path d="M149.0 237V232Q158.0 224 167.0 232V237" stroke="#3f5a63" stroke-width="2" fill="none"/><path d="M183.0 237V232Q192.0 224 201.0 232V237" stroke="#3f5a63" stroke-width="2" fill="none"/>
+<rect x="34" y="246" width="54" height="44" rx="5" fill="#f6c9a8" stroke="#3f5a63" stroke-width="2.5"/>
+<path d="M32 259 H90 V277 H32 Z" fill="url(#f)"/>
+<path d="M46 312c-7-6-4-11 0-17c1 5 7 8 0 17z" fill="#e8743b"/>
+<path d="M61 312c-7-6-4-11 0-17c1 5 7 8 0 17z" fill="#e8743b"/>
+<path d="M76 312c-7-6-4-11 0-17c1 5 7 8 0 17z" fill="#e8743b"/>
+<text x="254" y="27">Refinery</text><text x="254" y="46">gases</text>
+<text x="254" y="106">Petrol</text>
+<text x="254" y="150">Kerosene</text>
+<text x="254" y="194">Diesel oil</text>
+<text x="254" y="238">Fuel oil</text>
+<text x="254" y="336">Bitumen</text>
+<text x="4" y="234">Crude oil</text><text x="61" y="332" text-anchor="middle">Heater</text>
+<text x="126" y="82" text-anchor="end">Cool</text><text x="126" y="304" text-anchor="end">Hot</text>
+</svg>

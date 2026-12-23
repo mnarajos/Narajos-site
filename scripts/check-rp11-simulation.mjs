@@ -390,6 +390,9 @@ try {
  assert(await resumePractice.isVisible(),'Existing practice progress offers a resume link');
  assert.equal(await resumePractice.getAttribute('href'),'?activity=practice');
  await resumePractice.click();
+ // The link loads the practice page. Read at once, the task list was still empty in 8 of 40 WebKit tries
+ // (23 December 2026) and filled every time a moment later, so wait for it before reading.
+ await page.locator('#tasks').filter({hasText:/complete/i}).waitFor({timeout:10000});
  assert.match(await page.locator('#tasks').innerText(),/complete/i);
  assert.equal((await state()).st.adv.a9,true,'Resuming keeps the previous practice result');
 

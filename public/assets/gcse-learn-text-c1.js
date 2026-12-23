@@ -233,5 +233,21 @@ export const gcseLearnTextC1 = {
    "The intermolecular forces between polymer chains are relatively strong, so polymers are solids at room temperature.",
    "Poly(ethene) is an example of a polymer."
   ]
+ },
+ "c1-ptable": {
+  idea: "The periodic table puts the elements in order of atomic number, so that elements with similar properties are in the same group.",
+  parts: [
+   ["Groups and periods", "The elements are in order of atomic number. The columns are called groups and the rows are called periods. Elements with similar properties are in the same group. It is called a periodic table because similar properties occur at regular intervals."],
+   ["Electrons and groups", "Elements in the same group have the same number of electrons in their outer shell. This is why they have similar chemical properties. For example, sodium is 2,8,1 and potassium is 2,8,8,1. Each atom has one electron in its outer shell, so both elements are in Group 1."],
+   ["Early periodic tables", "Before scientists discovered protons, neutrons and electrons, they put the elements in order of atomic weight. These early tables were incomplete. Some elements were in the wrong group, because scientists followed the order of atomic weights strictly."],
+   ["Mendeleev’s gaps", "Mendeleev left gaps for elements that he thought had not been discovered. In some places, he also changed the order based on atomic weights. This let him put elements with similar properties in the same group. The diagram below shows part of his table."],
+   ["Why his table was right", "Later, elements were discovered that had the properties Mendeleev had predicted. They filled the gaps. This was strong evidence for his table. Later still, knowledge of isotopes explained why the order based on atomic weights was not always correct."]
+  ],
+  watch: "Mendeleev did not know about protons or atomic number. He used atomic weights and the properties of the elements. The modern periodic table is in order of atomic number.",
+  take: [
+   "The periodic table is in order of atomic number. The columns are groups and the rows are periods.",
+   "Elements in the same group have the same number of outer electrons, so they have similar chemical properties.",
+   "Mendeleev left gaps and changed the order of some elements. New elements later matched his predictions."
+  ]
  }
 };

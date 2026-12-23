@@ -439,5 +439,37 @@ export const gcseLearnQuestionsC3 = {
    ["More energy is taken in breaking bonds than is released", "That would make the reaction endothermic."],
    ["Bonds are made but no bonds are broken", "Bonds in the reactants are broken first."],
    ["The energies of making and breaking bonds are equal", "If they were equal, there would be no overall change."]]
+ },
+ "c4-aqueous": {
+  prior: ["Which ions move to the cathode (the negative electrode)?", "Positive ions", "Opposite charges attract.",
+   ["Negative ions", "These move to the anode, which is positive."],
+   ["Positive and negative ions", "Negative ions move to the other electrode."],
+   ["No ions, only electrons", "Electrons flow in the wires. Ions move in the solution."]],
+  parts: [
+   ["Which two ions does water add to a solution?", "Hydrogen ions and hydroxide ions", "Some water molecules break down to make H⁺ and OH⁻.",
+    ["Hydrogen ions and chloride ions", "Chloride ions come from the salt that is dissolved."],
+    ["Sodium ions and hydroxide ions", "Sodium ions come from the salt that is dissolved."],
+    ["Sodium ions and chloride ions", "Both of these come from the salt that is dissolved."]],
+   ["Potassium bromide solution is electrolysed. What is produced at the cathode?", "Hydrogen", "Potassium is more reactive than hydrogen, so the potassium ions stay in the solution.",
+    ["Potassium", "This is produced only if the potassium bromide is molten."],
+    ["Bromine", "Bromide ions are negative, so bromine is produced at the anode."],
+    ["Oxygen", "Oxygen can be produced at the anode, but not at the cathode."]],
+   ["Copper nitrate solution is electrolysed. What is produced at the anode?", "Oxygen", "Nitrate is not a halide ion, so oxygen is produced from the hydroxide ions.",
+    ["Nitrogen", "Nitrate ions stay in the solution."],
+    ["Copper", "Copper ions are positive, so copper is produced at the cathode."],
+    ["Hydrogen", "Hydrogen ions are positive, so they move to the cathode."]],
+   ["What are the products when sodium chloride solution is electrolysed?", "Hydrogen and chlorine", "Sodium is more reactive than hydrogen, and chloride is a halide ion.",
+    ["Sodium and chlorine", "These are the products when the sodium chloride is molten."],
+    ["Hydrogen and oxygen", "The solution contains halide ions, so chlorine is produced and not oxygen."],
+    ["Sodium and oxygen", "Sodium ions and hydroxide ions both stay in the solution."]],
+   ["A gas from the anode bleaches damp litmus paper. Which gas is it?", "Chlorine", "This is the test for chlorine.",
+    ["Hydrogen", "Hydrogen burns with a squeaky pop. It is produced at the cathode."],
+    ["Oxygen", "Oxygen relights a glowing splint."],
+    ["Carbon dioxide", "Carbon dioxide turns limewater cloudy."]]
+  ],
+  apply: ["Potassium iodide solution is electrolysed. Bubbles form at one electrode, and the solution turns brown around the other. What are the products?", "Hydrogen at the cathode and iodine at the anode", "Potassium is more reactive than hydrogen, and iodide is a halide ion.",
+   ["Iodine at the cathode and hydrogen at the anode", "Iodide ions are negative, so they move to the positive electrode, the anode."],
+   ["Potassium at the cathode and iodine at the anode", "Potassium is more reactive than hydrogen, so hydrogen is produced."],
+   ["Hydrogen at the cathode and oxygen at the anode", "Iodide is a halide ion, so iodine is produced and not oxygen."]]
  }
 };

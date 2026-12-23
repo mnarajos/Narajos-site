@@ -67,6 +67,27 @@ Question from Dr Narajos: would a student who writes that copper stops the sperm
 
 Watch-outs: energy is released or transferred, not made (June 2022 and June 2025, Biology Paper 1); kilowatts to watts and minutes to seconds (June 2019, Physics Paper 1H); an observation is something that you can see (June 2022, Chemistry Paper 1).
 
+## Written Learn lessons for hormones, current, the periodic table and electrolysis of solutions (23 December 2026)
+
+`b5-endocrine`, `p2-current`, `c1-ptable` and `c4-aqueous` now have their own Learn pages. The shared pages taught the menstrual cycle, parallel circuits, outer electrons, and molten salt with brine, so they left out the glands, charge flow, Mendeleev, and oxygen at the anode. The statements come from the specification (4.5.3.1, 6.2.1.2, 5.1.2.1, 5.1.2.2 and 5.4.3.4). No further paper was read. Findings already recorded in this file and in the exam traps are used:
+
+- `b5-endocrine`: FSH comes from the pituitary gland (June 2018, Biology Paper 2: some students named the pancreas or wrote "master gland"). The page names FSH before the trap asks about it.
+- `p2-current`: a lamp does not use up current (June 2018, Physics Paper 1: the idea that the current is weaker further from the battery).
+- `c1-ptable`: "outer shell", not only "7 electrons" (June 2022, Chemistry Paper 1).
+- `c4-aqueous`: hydrogen is less reactive than sodium (June 2023, Chemistry Paper 1).
+
+Three of these exam traps are shown on the new pages by reference. Each is still kept once.
+
+## Written Learn lessons for mitosis, photosynthesis, limiting factors and resistant bacteria (23 December 2026)
+
+`b1-mitosis`, `b4-photo`, `b4-limitht` and `b6-resist` now have their own Learn pages. The shared pages left out the growth of the cell before it divides, "endothermic" and the four formulae, the inverse square law and the cost of a greenhouse, and MRSA, finishing the course and farming. The statements come from the specification (4.1.2.2, 4.4.1.1, 4.4.1.2 and 4.6.3.4). No further paper was read. Findings already recorded in this file and in the exam traps are used:
+
+- `b1-mitosis`: "identical", not only "two daughter cells" (June 2022, Biology Paper 1).
+- `b4-photo`: light provides or transfers energy; it does not make, produce or use it (June 2022, Biology Paper 1).
+- `b6-resist`: "resistant", not "immune" (exam trap from `selection-and-variation`).
+
+Four of these exam traps are shown on the new pages by reference. `b4-limitht` has none.
+
 ## Number of Revise questions for each Learn page (23 December 2026)
 
 Dr Narajos' rule when a shared page is split: every Learn page has a Revise lesson with 10 to 20 questions. It now holds for all 241 GCSE Revise lessons, and `scripts/check-gcse-learn-questions.mjs` tests it. On 23 December, 143 questions were added to the 72 lessons that had fewer than 10: 53 in Biology, 62 in Chemistry and 28 in Physics.
@@ -123,6 +144,6 @@ GCSE topic pages link to two kinds of Learn page: 39 shared lessons (`?topic=mit
 - **Points used, Physics.** Squaring the speed or the extension; cm to m, g to kg, kHz to Hz; the temperature change; stores, not forces or sound; a closed system; temperature, not "heat"; light, not hot weather, for solar cells; mass, not weight, on a balance; direction for a velocity and a resultant force; zero resultant force at a constant velocity; labelled arrows of the right length; friction does work; a typical walking speed; the unit of acceleration; third-law pairs act on different objects; total momentum; rarefaction; light slows down in glass; another risk of ultraviolet; the order of the spectrum; the Earth's magnetic field; a current produces a circular field; the tesla.
 - **Added to a Learn page.** `p7-electro` now says that the unit of magnetic flux density is the tesla, because very few students knew it in June 2025.
 - **Higher tier label.** 29 questions on Higher-only content show "Higher tier" beside the marks (seven of them were already on the site).
-- **Lessons added later that day.** Six of the ten newest written lessons had no panel. `p3-states`, `p4-contam` and `c4-series` have four new questions, built on findings already in this file. `b5-homeo`, `p2-power`, `p3-states`, `p3-internal` and `p4-contam` show a question kept in another lesson, and so does the shared page `prevention-and-medicines`. No further paper was read for them.
-- **Coverage.** Of 152 written lessons, 150 have a panel. The other two are `b7-chains` and `p6-uses`: the reports read gave no clear evidence for food chains or for the uses of electromagnetic waves. "Digestive enzymes and bile" has no Learn lesson page of its own, so it has no panel.
+- **Lessons added later that day.** Eighteen more written lessons were added on the same day, and eight of them had no panel. `p3-states`, `p4-contam`, `c4-series` and `p2-current` have five new questions, built on findings already in this file. `b5-homeo`, `p2-power`, `p3-states`, `p3-internal` and `p4-contam` show a question kept in another lesson, and so does the shared page `prevention-and-medicines`. No further paper was read for them.
+- **Coverage.** Of 160 written lessons, 157 have a panel. The other three are `b4-limitht`, `b7-chains` and `p6-uses`: the reports read gave no clear evidence for interacting limiting factors, food chains or the uses of electromagnetic waves. "Digestive enzymes and bile" has no Learn lesson page of its own, so it has no panel.
 - **Wording.** The two National Grid answers now say that less energy is "wasted" or "transferred to the surroundings", not "lost", to match the table of credited terms.
