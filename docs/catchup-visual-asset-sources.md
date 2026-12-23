@@ -185,6 +185,19 @@ Owner decision, 22 December 2026: Narajos is non-commercial, so images under non
 
 Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-warming`, but the photograph is in `b7-land`. The sentence moved to `b7-land`.
 
+### GCSE Learn pictures added 23 December 2026: Infection and response
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `washing-hands-tippy-tap.webp` (800 x 850) | [Tippy tap for handwashing, Wellcome Collection](https://wellcomecollection.org/works/vg3yduy5) | John & Penny Hubley | CC BY 4.0 | Cropped, resized, WebP. The source says that it was taken in Zimbabwe. | GCSE Learn `b3-pathogens`, after part 4 |
+| `measles-rash-on-skin.webp` (800 x 437) | [Back of female with measles, Wellcome Collection](https://wellcomecollection.org/works/y4gzfn7x), plate XCIII of The Diagnosis of Smallpox | T. F. Ricketts, 1908 | CC BY 4.0 | Cropped so that only the rash shows and no person can be recognised, softened to hide the printing dots, resized, WebP | GCSE Learn `b3-viral`, after part 1 |
+| `salmonella-and-human-cell-sem.webp` (960 x 640) | [Salmonella Typhimurium infection of a human epithelial cell, Wellcome Collection](https://wellcomecollection.org/works/uh6uknxp) | David Goulding, Wellcome Trust Sanger Institute | CC BY-NC 4.0 | Resized, WebP. The source says that the cell takes the bacteria in. | GCSE Learn `b3-bacterial`, after part 1 |
+| `rose-black-spot-leaves.webp` (960 x 732) | [iNaturalist observation 330246032](https://www.inaturalist.org/observations/330246032), *Diplocarpon rosae*, research grade, three identifiers agree | Nicolas Schwab | CC BY-NC 4.0 | Cropped, brightened, resized, WebP | GCSE Learn `b3-fungprot`, after part 1 |
+| `anopheles-mosquito-feeding.webp` (960 x 715) | [iNaturalist observation 63867365](https://www.inaturalist.org/observations/63867365), *Anopheles annulipes*, research grade, Melbourne | bunyip | CC BY-NC 4.0 | Cropped, resized, WebP. The caption does not say that this mosquito carried malaria. | GCSE Learn `b3-fungprot`, after part 4 |
+| `penicillin-tubes-1940s.webp` (960 x 341) | [The high potency of penicillin when first partially purified, Wellcome Collection](https://wellcomecollection.org/works/wg86v8g7) | Photographer not recorded; given by L. P. Garrod | CC BY 4.0 | Cropped to the tubes, resized, WebP. The board above the tubes, left out here, reads penicillin one part in 16, 64, 256, 1024 and 4096 million, then control with no penicillin. | GCSE Learn `b3-drugs`, after part 1 |
+| `own-photos/painkiller-box-paracetamol.webp` (730 x 575) | Photo bank `own-169.webp` | Dr Narajos | Author's own photograph | Cropped to the top of the box | GCSE Learn `b3-drugs`, after part 4 |
+| `own-photos/white-foxglove-flowers.webp` (800 x 779) | Photo bank `own-216.webp` | Dr Narajos | Author's own photograph | Cropped to the flowers | GCSE Learn `b3-devel`, after part 1 |
+
 ### GCSE Learn pictures added 23 December 2026: contraception, infertility, inherited disorders, selective breeding, airways and transpiration
 
 | File | Source | Creator | Licence | Changes | Used in |

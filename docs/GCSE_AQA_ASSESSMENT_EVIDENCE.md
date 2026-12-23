@@ -30,6 +30,16 @@ These lessons now have their own Learn pages, so three traps sit there:
 - `b6-breeding`: the parasite-resistant fish question (June 2023, Paper 2H), moved from `selection-and-variation`.
 - `b5-fertility`: a new question on two disadvantages of IVF. June 2023 Paper 2H, question 05.7: report and mark scheme (above). Credited: a low success rate, stress linked to the treatment, multiple births linked to their risk, and embryos that are created but not used. Not enough: "might not work", "side effects", "unethical", "unnatural", "the embryo cannot consent" and "designer babies".
 
+## Written Learn lessons for Infection and response (23 December 2026)
+
+Six lessons that opened one shared page now have their own. The three traps that sat on the shared page (`prevention-and-medicines`) moved, unchanged, to the lesson that each belongs to:
+
+- `b3-drugs`: bacteria become resistant, not the patient or the antibiotic (June 2018 and June 2022).
+- `b3-devel`: toxicity and side effects count as one reason for testing a drug (June 2024 and June 2025).
+- `b3-fungprot`: a method against malaria needs its reason (June 2019).
+
+The watch-outs in these lessons use the same findings. No further paper was read for them.
+
 ## Chemistry lessons (22 December 2026)
 
 Seventeen more Chemistry lessons, from Combined Science: Trilogy Chemistry:
