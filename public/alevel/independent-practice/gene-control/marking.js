@@ -48,7 +48,7 @@
         ] },
         { id: '1b', marks: 3, any: 'any three', points: [
           { short: 'Oestrogen binds to a receptor (on a transcription factor)', small: 'Reject: “active site”.' },
-          'Receptor (or transcription factor) changes shape',
+          'Receptor (or transcription factor) changes shape or is activated',
           'Transcription factor binds to DNA (or the promoter)',
           { short: 'Stimulates __RNA__ polymerase', small: 'Reject: DNA polymerase.' }
         ] }

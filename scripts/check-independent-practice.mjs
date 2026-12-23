@@ -4,6 +4,7 @@
 //     point is complete, with no unfilled {placeholder}.
 //  2. Browser: start panel, default and chosen problem sets, values in the
 //     tables and figure, questions opening in order, tick-box marking points,
+//     Reject, Accept and Ignore opening their meanings without ticking a point,
 //     model answers, saved progress, next steps, print layout,
 //     accessibility and no overflow at 320 px.
 import assert from 'node:assert/strict';
@@ -119,6 +120,9 @@ for (const page of PAGES) {
       assert.ok(n('qV') < 0.75 * n('hV') && Math.abs(n('qP') - n('hP')) < 3 && n('pP') < 50 && n('pV') > 0.9 * n('hV'), `${set}: P fits asthma and Q fits fibrosis`);
       assert.notEqual(values.wrongInc, values.inc);
       assert.notEqual(values.wrongDec, values.dec);
+      // With 3000 adults a test would find a significant difference even where mean ± 2 SD overlaps,
+      // so the page gives no standard deviations for a learner to reach the wrong conclusion from.
+      assert.ok(!/standard deviation/i.test(html + JSON.stringify(cfg.questions)), 'lungs Q5: no standard deviations with so large a sample');
     }
     if (cfg.id === 'alevel/recombinant-dna') {
       const n = k => Number(values[k]), total = n('start') * 2 ** n('cycles');
@@ -145,9 +149,26 @@ async function markQuestion(page, q, values, all) {
   const box = page.locator(`#q${q.n}`);
   await openScheme(box);
   const labels = box.locator('.model-points-check label');
-  const shown = (await labels.locator(':scope > span').evaluateAll(a => a.map(x => (x.childNodes.length ? [...x.childNodes].filter(n => n.nodeName !== 'SMALL').map(n => n.textContent).join('').trim() : ''))));
+  const shown = (await labels.locator(':scope > span').allTextContents()).map(t => t.trim());
   assert.deepEqual(shown, [...q.parts].flatMap(p => [...pointsOf(p)].map(pt => fill(pt.short, values).replace(/\*\*|__/g, ''))), `Q${q.n}: the points are shown as written`);
   assert.deepEqual(await box.locator('.model-points-group').allTextContents(), [...q.parts].map(p => `Q${p.id} · ${p.marks} mark${p.marks > 1 ? 's' : ''}${p.any ? ' · ' + p.any : ''}`));
+  // The small lines and notes are shown as written, and every Reject, Accept or Ignore in them opens its meaning.
+  const small = [...q.parts].flatMap(p => [...pointsOf(p).map(pt => pt.small), p.note]).filter(Boolean).map(t => fill(t, values));
+  assert.deepEqual(await box.locator('.ip-small, .ip-part-note').allTextContents(), small, `Q${q.n}: the small lines are shown as written`);
+  const words = small.flatMap(t => t.match(/\b(?:Accept|Reject|Ignore)\b/g) || []), terms = box.locator('.ip-term');
+  assert.deepEqual(await terms.allTextContents(), words, `Q${q.n}: each mark-scheme word can be tapped`);
+  if (words.length) {
+    const word = terms.first(), meaning = page.locator('#' + await word.getAttribute('aria-controls'));
+    const ticked = () => labels.locator('input:checked').count(), before = await ticked();
+    assert.equal(await word.getAttribute('aria-expanded'), 'false'); assert.equal(await meaning.isVisible(), false);
+    await word.click();
+    assert.equal(await word.getAttribute('aria-expanded'), 'true');
+    assert.match(await meaning.innerText(), new RegExp(`^${words[0]}: .+\\.$`));
+    assert.equal(await ticked(), before, `Q${q.n}: opening a meaning does not tick a point`);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, `Q${q.n}: no overflow with a meaning open`);
+    await word.press('Enter');
+    assert.equal(await meaning.isVisible(), false, `Q${q.n}: the keyboard closes the meaning`);
+  }
   if (all) for (const tick of await labels.locator('input').all()) await tick.check();
   assert.equal(await box.locator('.ip-summary strong').innerText(), q.parts.map(p => `Q${p.id}: ${all ? p.marks : 0}/${p.marks}`).join(', '));
   assert.equal(await box.locator('.model-answer li').count(), q.model.length, `Q${q.n}: model answer follows the points`);
@@ -199,6 +220,7 @@ try {
     await pen.click(); assert.equal(await pen.count(), 0);
     assert.equal(await first.getByRole('button').filter({ hasText: /^(I got that|I didn't get that|Change)$/ }).count(), 0, 'points are tick boxes');
     await first.locator('.model-points-check input').first().check();
+    if (await first.locator('.ip-term').count()) await first.locator('.ip-term').first().click();
     await audit('marking');
     await page.reload();
     assert.equal(await first.locator('.model-points-check input').first().isChecked(), true, 'ticks are kept after a reload');
@@ -270,6 +292,17 @@ try {
   await end.getByRole('button', { name: 'Clear my marking and start again' }).click();
   await page.locator('#q1 .ip-primary').waitFor();
   assert.equal(await end.count(), 0);
+
+  // Ticks saved before a page was edited: one for a point that has since been removed does not count.
+  {
+    const old = await (await browser.newContext()).newPage();
+    await quiet(old);
+    await old.goto(base + PAGES[2].path);
+    await old.evaluate(() => localStorage.setItem('narajos-ip3:alevel/lung-function', JSON.stringify({ current: 'A', sets: { A: { started: '22/12/26', q: { 5: { open: true, pen: true, t: { 5: [true, false, false, false, true] } } } } } })));
+    await old.reload();
+    assert.equal(await old.locator('#q5 .ip-summary strong').innerText(), 'Q5: 1/3');
+    await old.context().close();
+  }
 
   // A link straight to a section opens its first question, not the ones after it.
   const direct = await (await browser.newContext()).newPage();
