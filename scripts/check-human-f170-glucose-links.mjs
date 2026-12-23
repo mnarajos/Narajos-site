@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
-import { returnToHumanQuestion } from "./human-learning-route-checks.mjs";
+import { returnToHumanQuestion, waitWithReturnState } from "./human-learning-route-checks.mjs";
 
 const {server,base}=await servePublic();
 const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
@@ -32,7 +32,7 @@ async function showTeachingAndReturn(page,origin,target,teaching,returnPath){
   assert.equal(new URL(page.url()).hash,`#${target}`,'Reteach opens the question-specific explanation');
   await page.getByText(teaching).first().waitFor({state:'visible'});
   await returnToHumanQuestion(page,returnPath);
-  await page.locator('.k-question-view').waitFor();
+  await waitWithReturnState(page, '.k-question-view');
   const learn=page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true});
   assert.equal(await learn.getAttribute('href'),`#${origin}`,'return retains the original Learn step');
 }
