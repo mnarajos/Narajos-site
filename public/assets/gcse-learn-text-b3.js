@@ -422,5 +422,37 @@ export const gcseLearnTextB3 = {
    "A limiting factor is in short supply and stops the rate from increasing.",
    "In the practical, change the distance of the lamp and count the bubbles of oxygen, or measure the volume of gas."
   ]
+ },
+ "b3-vaccination": {
+  idea: "A vaccine makes memory cells, so the body responds quickly if the real pathogen enters later.",
+  parts: [
+   ["What a vaccine contains", "Vaccination introduces small quantities of dead or inactive forms of a pathogen into the body. A pathogen is a microorganism that causes disease. The dead or inactive pathogen does not make the person ill."],
+   ["Making antibodies", "The vaccine stimulates white blood cells to produce antibodies. The antibodies are specific. This means they act against only this pathogen."],
+   ["Memory cells", "Some of the white blood cells become memory cells. Memory cells stay in the body for a long time."],
+   ["If the pathogen enters later", "If the same pathogen enters the body again, the memory cells recognise it. The white blood cells respond quickly and produce the correct antibodies. They also produce more of them. So the pathogen is destroyed before the person becomes ill. The graph below shows the two responses."],
+   ["Protecting a population", "If a large proportion of the population is vaccinated, the pathogen cannot spread easily. So people who are not vaccinated are less likely to meet an infected person. They are protected too."]
+  ],
+  watch: "Do not write that a vaccine contains antibodies. It contains a dead or inactive form of the pathogen, and the white blood cells produce the antibodies.",
+  take: [
+   "A vaccine contains a dead or inactive form of a pathogen.",
+   "White blood cells produce antibodies, and some become memory cells.",
+   "Later, the correct antibodies are produced quickly, so the person does not become ill."
+  ]
+ },
+ "b4-exercise": {
+  idea: "During exercise, the body supplies the muscles with more oxygen. If the supply is too low, the muscles respire anaerobically.",
+  parts: [
+   ["More energy is needed", "During exercise, the muscles contract more often and with more force. So they need more energy. The energy is transferred by respiration. So the muscle cells need more oxygen and more glucose."],
+   ["How the body responds", "During exercise, the heart rate, the breathing rate and the breath volume increase. So more oxygenated blood reaches the muscles. The graph below shows the heart rate of one person before, during and after exercise."],
+   ["Anaerobic respiration", "If the muscles do not get enough oxygen, they also respire anaerobically. In muscles: glucose → lactic acid. The glucose is not completely oxidised. So much less energy is transferred than in aerobic respiration."],
+   ["Lactic acid and fatigue", "Lactic acid builds up in the muscles. This creates an oxygen debt. During long periods of vigorous activity, the muscles become fatigued. They stop contracting efficiently."],
+   ["Higher tier: paying the oxygen debt", "Blood flowing through the muscles carries the lactic acid to the liver. In the liver, it is converted back into glucose. Oxygen debt is the extra oxygen needed after exercise to support recovery. This includes the processes that deal with the lactic acid. So the heart rate and breathing rate stay high for a few minutes after the exercise stops."]
+  ],
+  watch: "Write that respiration transfers energy. Do not write that it makes or produces energy. And the heart rate increases to supply more oxygen and glucose, not only to pump blood faster.",
+  take: [
+   "During exercise, the heart rate, breathing rate and breath volume increase.",
+   "Anaerobic respiration in muscles: glucose → lactic acid",
+   "Higher tier: oxygen debt is the extra oxygen needed after exercise to support recovery."
+  ]
  }
 };
