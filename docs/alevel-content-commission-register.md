@@ -1137,8 +1137,8 @@ outcomes are not established.
 `learn-control` and `learn-interpret`; the Challenge route provides
 `challenge-controls`, `challenge-method`, `challenge-rate` and
 `challenge-evidence`. The separate `/alevel/independent-practice/probe-screening/`
-has ten book-work questions and question-specific self-review. Its estimated
-25–45 minutes is not learner-tested. The original probe figure, recap URL,
+has four book-work questions in single-demand parts (24 marks, three problem
+sets) and question-specific self-review. Its estimated 35 to 45 minutes is not learner-tested. The original probe figure, recap URL,
 Revise bank, mixed risk practice and gene-expression investigation remain.
 An unsourced performance percentage was removed, and existing screening feedback
 now qualifies what a retained signal can establish. Original task IDs, numerical
@@ -1455,10 +1455,10 @@ and distinct Independent Practice, not missing whole-topic teaching.
 
 Added five tasks at `#challenge-a3-absorption`: `hydrolysis`, `calculate`, `locate`,
 `bypass`, `design` (one choice, one checked calculation, three written reviews).
-The separate `/alevel/independent-practice/lipid-evidence/` has eight numbered
-book-work questions using fresh droplet and pre-digested-label contexts, with
+The separate `/alevel/independent-practice/lipid-evidence/` has five numbered
+book-work questions in single-demand parts (28 marks, three problem sets) using fresh droplet and pre-digested-label contexts, with
 individual criteria/models. Existing bank IDs/positions and figures are
-unchanged. Thirteen new questions do not mean thirteen new learning objectives:
+unchanged. New questions do not mean as many new learning objectives:
 these deliberately revisit the five broad objectives of mechanism distinction,
 quantification, tracing stages, bypass inference and controlled investigation.
 The assignment duration is an estimate, not learner evidence. The broader Topic 1

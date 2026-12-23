@@ -441,6 +441,8 @@ jobs:
         run: node scripts/check-site-vocabulary.mjs
       - name: Test science dictionary and personal flashcards
         run: node scripts/check-science-dictionary.mjs
+      - name: Test pictures shown with keyword definitions
+        run: node scripts/check-keyword-pictures.mjs
       - name: Test wording review page
         run: node scripts/check-wording-review.mjs
       - name: Test flashcard topic choice

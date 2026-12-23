@@ -15,13 +15,14 @@ import { chromium } from 'playwright';
 import axe from 'axe-core';
 import { servePublic } from './browser-test-site.mjs';
 
-const PAGES = ['antimicrobial-evidence', 'co-transport', 'lung-function', 'recombinant-dna', 'gene-control', 'plant-transport-evidence'].map(name => ({
+const PAGES = ['antimicrobial-evidence', 'co-transport', 'lung-function', 'recombinant-dna', 'gene-control', 'plant-transport-evidence',
+  'haemoglobin-evidence', 'lipid-evidence', 'probe-screening'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
 const HELD_IN_PAGE = ['adh-evidence', 'auxin-evidence', 'diversity-evidence', 'enzyme-rate-evidence', 'fingerprint-evidence', 'fractionation-evidence',
-  'gene-expression-evidence', 'glucose-evidence', 'haemoglobin-evidence', 'heart-dissection-evidence', 'hiv-evidence', 'immunity-evidence',
-  'lipid-evidence', 'muscle-fibre-evidence', 'neural-evidence', 'nutrient-cycles', 'polymer-evidence', 'population-evidence',
-  'probe-screening', 'productivity-evidence', 'receptor-evidence', 'replication-evidence', 'stem-cell-evidence', 'transect-evidence'].map(name => ({
+  'gene-expression-evidence', 'glucose-evidence', 'heart-dissection-evidence', 'hiv-evidence', 'immunity-evidence',
+  'muscle-fibre-evidence', 'neural-evidence', 'nutrient-cycles', 'polymer-evidence', 'population-evidence',
+  'productivity-evidence', 'receptor-evidence', 'replication-evidence', 'stem-cell-evidence', 'transect-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
 async function loadConfig(page) {
@@ -130,6 +131,34 @@ for (const page of PAGES) {
       // With 3000 adults a test would find a significant difference even where mean ± 2 SD overlaps,
       // so the page gives no standard deviations for a learner to reach the wrong conclusion from.
       assert.ok(!/standard deviation/i.test(html + JSON.stringify(cfg.questions)), 'lungs Q5: no standard deviations with so large a sample');
+    }
+    if (cfg.id === 'alevel/haemoglobin-evidence') {
+      const n = k => Number(values[k]), fall = (s, p) => n(s + p) - n(s + '3');
+      assert.equal(n('cVol'), fall('c', 10) * 2); assert.equal(n('dVol'), fall('d', 10) * 2);
+      assert.equal(n('cFallLow'), fall('c', 5)); assert.equal(n('dFallLow'), fall('d', 5));
+      assert.equal(n('perMin'), n('cVol') * 5);
+      assert.equal(n('flow'), Number((n('perMin') / n('dVol')).toPrecision(2)));
+      assert.notEqual(values.flow, values.flow3);
+      // The data must support the answers: D has the higher affinity throughout, but always releases less.
+      assert.ok([10, 5, 3].every(p => n('d' + p) > n('c' + p)) && fall('c', 10) > fall('d', 10) && fall('c', 5) > fall('d', 5), `${set}: D loads more and releases less`);
+      assert.ok([1, 2, 3].every(i => n('w' + i) - n('b' + i) === n('gap')), `${set}: the same gradient at each position`);
+    }
+    if (cfg.id === 'alevel/lipid-evidence') {
+      const n = k => Number(values[k]);
+      assert.ok(Math.abs((n('small') - n('large')) / n('large') * 100 - n('inc')) < 1e-9, `${set}: a whole-number percentage increase`);
+      assert.equal(n('dec'), 100 - n('zOut'));
+      assert.ok(n('zIn') > 100 && n('zOut') < 50, `${set}: with Z, label builds up inside the cells and less is released`);
+      assert.notEqual(values.dec, values.zOut); assert.notEqual(values.inc, values.wrongInc);
+    }
+    if (cfg.id === 'alevel/probe-screening') {
+      const n = k => Number(values[k]), pair = { A: 'T', T: 'A', C: 'G', G: 'C' };
+      assert.equal(values.probe, [...values.target].map(b => pair[b]).join('')); assert.equal(values.probeRev, [...values.probe].reverse().join(''));
+      assert.ok(new Set([values.target, values.probe, values.probeRev]).size === 3, `${set}: the two directions can be told apart`);
+      assert.ok(n('rPos') > 2 && n('rX') > 2 && n('rNeg') < 2 && n('rY') < 2, `${set}: readings fit the 2.0 unit threshold`);
+      assert.equal(n('tp') + n('fn') + n('fp') + n('tn'), n('total'));
+      assert.ok(Math.abs(n('fn') / (n('tp') + n('fn')) * 100 - n('missed')) < 1e-9 && Math.abs(n('tp') / (n('tp') + n('fp')) * 100 - n('right')) < 1e-9, `${set}: whole-number percentages`);
+      assert.equal(n('right') + n('wrongCalls'), 100);
+      assert.notEqual(values.missed, values.wrongMissed); assert.notEqual(values.right, values.wrongRight);
     }
     if (cfg.id === 'alevel/recombinant-dna') {
       const n = k => Number(values[k]), total = n('start') * 2 ** n('cycles');
@@ -309,7 +338,7 @@ try {
     await dark.context().close();
   }
   // Links from lessons into a section or a question open it straight away.
-  for (const [path, ids] of [['glucose-evidence/#liver', ['q1', 'q4']], ['heart-dissection-evidence/#function', ['q1', 'q4']], ['haemoglobin-evidence/#fish-exchange', ['q1', 'q9']], ['stem-cell-evidence/#different-proteins', ['q1', 'q2']]]) {
+  for (const [path, ids] of [['glucose-evidence/#liver', ['q1', 'q4']], ['heart-dissection-evidence/#function', ['q1', 'q4']], ['haemoglobin-evidence/#fish-exchange', ['q1', 'q4']], ['stem-cell-evidence/#different-proteins', ['q1', 'q2']]]) {
     const linked = await (await browser.newContext()).newPage(); await quiet(linked);
     await linked.goto(base + '/alevel/independent-practice/' + path);
     assert.deepEqual(await linked.locator('.ip-q:visible').evaluateAll(a => a.map(x => x.id)), ids, path);

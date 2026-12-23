@@ -137,7 +137,7 @@ Owner decision, 20 December 2026: narajos.com is a free, not-for-profit teaching
 | `micrographs/radiopaedia-normal-uterus-ultrasound.webp` (760 x 497) | [Normal pelvic ultrasound - transvaginal, Radiopaedia](https://radiopaedia.org/cases/31750) | Bruno Di Muzio (rID 31750) | CC BY-NC-SA 3.0 | F175 lesson `3.2.images`, step "How to read an ultrasound image"; cropped |
 | `micrographs/radiopaedia-polycystic-ovary-ultrasound.webp` (760 x 508) | [Polycystic ovaries, Radiopaedia](https://radiopaedia.org/cases/75514) | Mahmoud Nady Hassan Mostafa (rID 75514) | CC BY-NC-SA 3.0 | F175 lesson `3.2.images`, step "What to look for in the uterus and ovaries"; cropped |
 | `micrographs/radiopaedia-endometrioma-ultrasound.webp` (490 x 605) | [Endometrioma, Radiopaedia](https://radiopaedia.org/cases/12511) | Maulik S Patel (rID 12511) | CC BY-NC-SA 3.0 | Same step; cropped to the left of two views |
-| `micrographs/radiopaedia-fibroid-ultrasound.webp` (688 x 816) | [Subserosal uterine fibroid, Radiopaedia](https://radiopaedia.org/cases/12850) | Maulik S Patel (rID 12850) | CC BY-NC-SA 3.0 | F175 lesson `3.2.images`, question `read-ultrasound`; cropped to the left of two views |
+| `micrographs/radiopaedia-fibroid-ultrasound.webp` (688 x 816) | [Subserosal uterine fibroid, Radiopaedia](https://radiopaedia.org/cases/12850) | Maulik S Patel (rID 12850) | CC BY-NC-SA 3.0 | F175 lesson `3.2.images`, question `read-ultrasound-report`, with a short extract reworded from the case findings; cropped to the left of two views |
 | `micrographs/radiopaedia-blocked-oviducts-hysterosalpingogram.webp` (760 x 571) | [Bilateral cornual block, Radiopaedia](https://radiopaedia.org/cases/35633) | Kewal Arunkumar Mistry (rID 35633) | CC BY-NC-SA 3.0 | F175 lesson `3.3.preconception`, question `read-dye-xray`; cropped |
 
 Supplied but not yet placed: sagittal normal cervical spine MRI (Bruno Di Muzio, rID 38418).
@@ -198,6 +198,22 @@ Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-w
 | `own-photos/ear-thermometer-screen.webp` (740 x 740) | Photo bank `own-185.webp` | Dr Narajos | Author's own photograph | Cropped to the screen | GCSE Learn `b5-homeo`, after part 2 |
 
 Also used again: `chlorine-bromine-iodine-bulbs` in `c2-covalent`, `potassium-water` in `c4-series`, `wholemeal-bread` in `b4-resp` and `toaster-elements-glowing` in `p2-power`. Each has a new caption for its new lesson.
+
+### GCSE Learn pictures added 23 December 2026: photosynthesis and limiting factors
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `chloroplasts-in-leaf-cells.webp` (960 x 719) | [Arabidopsis thaliana plant cells containing chloroplasts, LM, Wellcome Collection](https://wellcomecollection.org/works/gwmfux6b) | Fernán Federici | CC BY 4.0 | Cropped at the bottom, resized, WebP. The source says that it is a confocal micrograph and that the chloroplasts are red. | GCSE Learn `b4-photo`, after part 2 |
+| `greenhouses-almeria-from-space.webp` (960 x 562) | [Poniente Almeriense, Spain (PIA25791), NASA](https://images.nasa.gov/details/PIA25791) | NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team | Public domain (NASA) | Resized, WebP. The source names the crops and says that greenhouses cover the area. The colours are false, and the caption says so. | GCSE Learn `b4-limitht`, after part 4 |
+
+`mitosis-three-stages.webp` is reused in GCSE Learn `b1-mitosis`, after part 3.
+
+### GCSE Learn pictures added 23 December 2026: current and electrolysis of solutions
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `contributed-photos/circuit-with-ammeter-and-lamp.webp` (960 x 766) | Photo bank `meade-b2-048.webp` | Mr R Meade | With permission | Cropped at the left edge, enlarged | GCSE Learn `p2-current`, after part 4 |
+| `contributed-photos/electrolysis-two-solutions.webp` (960 x 635) | Photo bank `meade-b1-009.webp` and `meade-b1-003.webp` | Mr R Meade | With permission | Two photos cropped to the beaker and the bottle, placed side by side and lettered A and B | GCSE Learn `c4-aqueous`, after part 4 |
 
 ### GCSE Learn pictures added 23 December 2026: density, changes of state, internal energy and contamination
 

@@ -146,5 +146,21 @@ export const gcseLearnTextB1 = {
    "Where the graph crosses zero, the solution and the plant cells have the same concentration, so there is no net movement of water.",
    "Keep the size of the pieces, the volume of solution, the time and the temperature the same."
   ]
+ },
+ "b1-mitosis": {
+  idea: "The cell cycle is a series of stages. It makes two genetically identical cells from one cell.",
+  parts: [
+   ["Three stages", "A cell divides in a series of stages called the cell cycle. First, the cell grows and copies its DNA. Next is mitosis, when the nucleus divides. Last, the cytoplasm and the cell membrane divide. The diagram below shows the three stages."],
+   ["Getting ready to divide", "Before a cell can divide, it needs to grow. It makes more sub-cellular structures, such as ribosomes and mitochondria, so that each new cell has enough of them. The DNA replicates. This makes two copies of each chromosome."],
+   ["Mitosis", "In mitosis, one set of chromosomes is pulled to each end of the cell. Then the nucleus divides. The photo below shows three human cells during mitosis and the start of the next stage. The chromosomes are blue."],
+   ["Two identical cells", "In the last stage, the cytoplasm and the cell membrane divide. This makes two cells. Each cell has a full set of chromosomes, with the same genes as the original cell. So the two cells are genetically identical."],
+   ["Why mitosis is important", "Mitosis makes new cells, so multicellular organisms can grow and develop. It also replaces cells that are damaged or worn out, so tissues are repaired. Some organisms use mitosis for asexual reproduction."]
+  ],
+  watch: "The DNA is copied before mitosis starts, not during mitosis. When you describe the new cells, write that they are ‘genetically identical’.",
+  take: [
+   "The cell cycle has three stages: growth and DNA replication, mitosis, then division of the cytoplasm and cell membrane.",
+   "In mitosis, one set of chromosomes is pulled to each end of the cell and the nucleus divides.",
+   "Mitosis makes genetically identical cells for growth, development and repair."
+  ]
  }
 };
