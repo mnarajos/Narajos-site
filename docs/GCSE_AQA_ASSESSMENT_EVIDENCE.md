@@ -20,7 +20,7 @@ Eighteen more Biology lessons. Each trap names its series on the page. Reports a
 - June 2024: Paper 1H report and mark scheme (above).
 - June 2025: Paper 1H [report](https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoL6aim/cb8e6736869d8a46667bc73b2be3abe6488dee0a.pdf), [mark scheme](https://pmt.physicsandmathstutor.com/download/Science/GCSE/Past-Papers/AQA/Biology-1H/MS/June%202025%20MS.pdf); Paper 1F [report](https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoL6Y1l/b1ca7cc2f50a2196f8cdc2e754e3146850afc504.pdf).
 
-Not yet placed: Photosynthesis and limiting factors, and Respiration in muscles and yeast. These two lessons use a different page layout with no "What next?" section; their traps are drafted and held.
+Photosynthesis and limiting factors, and Respiration in muscles and yeast (added 23 December 2026). The points come from June 2022 and June 2025 Biology Paper 1H (reports and mark schemes above): light provides the energy, and is not "used up"; warmer particles have more kinetic energy; energy is released, not produced; respiration is not breathing; "less energy" alone does not explain muscle fatigue. The photosynthesis lesson is a staged page with no "What next?" box, so its panel sits last, after the tasks.
 
 ## Written Learn lessons for contraception, infertility and selective breeding (23 December 2026)
 
@@ -29,6 +29,16 @@ These lessons now have their own Learn pages, so three traps sit there:
 - `b5-contra`: the contraceptive patch question (June 2018, Paper 2H), moved from `reproductive-hormones`.
 - `b6-breeding`: the parasite-resistant fish question (June 2023, Paper 2H), moved from `selection-and-variation`.
 - `b5-fertility`: a new question on two disadvantages of IVF. June 2023 Paper 2H, question 05.7: report and mark scheme (above). Credited: a low success rate, stress linked to the treatment, multiple births linked to their risk, and embryos that are created but not used. Not enough: "might not work", "side effects", "unethical", "unnatural", "the embryo cannot consent" and "designer babies".
+
+## Written Learn lessons for Infection and response (23 December 2026)
+
+Six lessons that opened one shared page now have their own. The three traps that sat on the shared page (`prevention-and-medicines`) moved, unchanged, to the lesson that each belongs to:
+
+- `b3-drugs`: bacteria become resistant, not the patient or the antibiotic (June 2018 and June 2022).
+- `b3-devel`: toxicity and side effects count as one reason for testing a drug (June 2024 and June 2025).
+- `b3-fungprot`: a method against malaria needs its reason (June 2019).
+
+The watch-outs in these lessons use the same findings. No further paper was read for them.
 
 ## Chemistry lessons (22 December 2026)
 
@@ -57,4 +67,14 @@ Seventeen more Physics lessons, from Combined Science: Trilogy Physics (8464/P/1
 
 These three reports were read through fetch summaries, and their mark schemes were not read for this batch.
 
-Two Biology lessons still have no question: `photosynthesis-limits` and `respiration-exercise`. Their pages are staged journeys with no "What next?" box, so where a panel should sit is an open design decision. Drafted questions are held.
+Correction, 23 December 2026: the June 2019 report was read again. About one student in seven lost a mark in the kilowatt calculation, mostly because they did not convert to watts. The first version of that source line said "many students".
+
+## Written Learn lessons (23 December 2026)
+
+GCSE topic pages link to two kinds of Learn page: 39 shared lessons (`?topic=mitosis`) and 135 written lessons (`?generic=1&topic=c6-collision`). The first panels were built for the shared lessons only. Twenty-two of those shared lessons are not linked from a topic page: the written lesson on the same content is linked instead, and the shared one is reached from a required practical or from Science by year.
+
+- **Reused questions.** A written lesson now shows the questions of the shared lesson on the same content, by reference, at the end of `gcse-exam-traps-data.js`. Each question is kept once.
+- **Moved.** Drying the potato pieces before weighing moved to `b1-osmosis2`; the oxide ion moved to `c2-ionic`.
+- **Added.** `c3-measure`: the uncertainty in the mean is half of the range (June 2025 Physics Paper 2H report, above), with a gas volume instead of a current.
+- **Coverage.** 33 of the 135 written lessons have a panel. The other 102 do not yet.
+- **Wording.** The two National Grid answers now say that less energy is "wasted" or "transferred to the surroundings", not "lost", to match the table of credited terms.

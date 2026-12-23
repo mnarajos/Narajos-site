@@ -2,11 +2,13 @@
 // finish, come back the next day from the reminder bar, leave and resume. Then the rules for marking fairly:
 // which cards are typed, undoing a wrong tap in Flip it, and what a miss does to a secure card.
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 import { servePublic } from "./browser-test-site.mjs";
 
 const { server, base } = await servePublic();
-const browser = await chromium.launch({ args: ["--no-sandbox"] });
+// "node <this file> webkit" runs it in Safari's engine, "firefox" in Firefox's.
+const engine = process.argv[2] || "chromium", type = { chromium, firefox, webkit }[engine]; assert(type, "Choose chromium, firefox or webkit");
+const browser = await type.launch(engine === "chromium" ? { args: ["--no-sandbox"] } : {});
 const DAY = 86400000;
 const courses = [
   { name: "A-level", root: "/alevel/", topic: "a2", engine: "aqa-alevel-biology-7402", active: "narajos-alevel-spaced-active-v1", resume: "#spaced-resume" },
@@ -110,9 +112,11 @@ try {
   {
     const page = await open(); await page.goto(base + "/alevel/"); const other = await page.context().newPage(); await other.goto(base + "/alevel/");
     const mark = id => KeystoneReview.open("aqa-alevel-biology-7402").mark(id, true);
-    await page.evaluate(mark, "a1:one"); await other.evaluate(mark, "a1:two"); await page.evaluate(mark, "a1:three");
-    assert.deepEqual(Object.keys(await records(page, "aqa-alevel-biology-7402")).sort(), ["a1:one", "a1:three", "a1:two"]);
-    await other.waitForFunction(() => KeystoneReview.open("aqa-alevel-biology-7402").get("a1:three")); await page.context().close();
+    // Safari passes a saved change to other tabs a moment later, well before a student could switch to them.
+    const arrives = (tab, id) => tab.waitForFunction(id => KeystoneReview.open("aqa-alevel-biology-7402").get(id), id);
+    await page.evaluate(mark, "a1:one"); await arrives(other, "a1:one"); await other.evaluate(mark, "a1:two"); await arrives(page, "a1:two"); await page.evaluate(mark, "a1:three"); await arrives(other, "a1:three");
+    for (const tab of [page, other]) assert.deepEqual(Object.keys(await records(tab, "aqa-alevel-biology-7402")).sort(), ["a1:one", "a1:three", "a1:two"]);
+    await page.context().close();
   }
 
   // A miss brings a card back at once. A card that was secure then has a 3-day gap, a new one a 1-day gap.

@@ -73,6 +73,18 @@ Pilot lessons: Prokaryotic cells and viruses, Genetic diversity and natural sele
 
 A lesson has no panel where these reports gave no clear evidence for its content.
 
+### Paper 3 skills pages (added 23 December 2026)
+
+Sixteen questions on seven pages: Practical methods; Graphs, statistics and dilutions; Evaluating evidence; Essay checks and sentence drills; Building a paragraph; Planning the essay; Writing the essay. Each source line was checked again in the 7402/3 reports:
+
+- [June 2019](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74023-WRE-JUN19.PDF): "as a control" and "for comparison" (03.6), a hypothesis or a general null hypothesis (05.1, about 70% gained the mark), essays that recall facts without the importance at A-level depth (07).
+- June 2022 (link above): stock phrases such as "small sample size" where they did not apply (05.6), 68% of essays at 15 or below, long accounts of protein synthesis with ATP only at the end, and introductions and conclusions that gained no marks (06).
+- June 2023 (link above): control variables that the question had already listed, or vague words such as "amount" (02.1); a dilution calculation in which 15% gained both marks (03.2); a suggestion without an explanation (06.2); the whole organism in place of the cell, and ideas that stayed at GCSE level (07).
+- June 2024 ([mirrored copy](https://examsolutions.s3.eu-west-2.amazonaws.com/exam+papers/biology/June+2024/AQA-74023-WRE-JUN24.PDF)): "to compare" for a control (02), water by active transport and ions by osmosis (07.2), one specification topic counted as four (07.2), weak paragraphs added to essays that had reached 24 or 25 marks (07).
+- June 2025 (link above): "the results are significant" with no statement of what is significant, and "small sample size" without "not representative" (02.3), a suggestion or an explanation but not both (05.3), "correlation does not equal causation" without the information given (06.7), six or more essay topics in little detail (07).
+
+Essay titles in these questions are our own. AQA's past titles were checked in its [notes and guidance](https://www.aqa.org.uk/files/829c8012-6276-4ee2-a8f9-24fc2c18c720/7436cd47f318b57e8b9bf230da205ecc61916116.pdf), and two that matched a past title were changed.
+
 ### Paper 2 topics (added 22 December 2026)
 
 62 more lessons in Topics 5 to 8, from the 7402/2 reports. Credit was checked in the mark scheme for each series:

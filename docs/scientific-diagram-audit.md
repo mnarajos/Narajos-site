@@ -8647,3 +8647,13 @@ All five are in `public/assets/gcse-learn-figures.js` and are placed through `bu
 - **`sexPunnettSquare`** (`b6-disorders`, after "Male or female?"). Gametes along the top and down the side, as in AQA papers. Each box gives the sex chromosomes and the word, so colour is not the only cue.
 - **`alveolusGases`** (`b2-lungs2`, after "Out of the blood"). One job: oxygen diffuses into the blood and carbon dioxide diffuses out of it. One alveolus and one capillary, with a named arrow for each gas. The caption says that the walls are drawn thicker than they are.
 - **`vapourGradient`** (`b2-transpiration2`, after "Humidity and air movement"). One job: moving air carries water vapour away, so the concentration gradient stays steep. Two equal leaves with the same number of dots inside; only the air outside and the width of the arrow differ. The brown arrow is the moving air named in the heading above it.
+
+## 23 December 2026: five figures for the GCSE Infection and response Learn lessons
+
+In `public/assets/gcse-learn-figures.js`, placed through `build` entries in `gcse-learn-photos.js`. Labels are black at 19 units (17px on a 320px screen). Pathogens are blue, and resistant bacteria are orange. Checked in the lesson pages at 320 and 390px wide.
+
+- **`pathogenDamage`** (`b3-pathogens`, after "How pathogens make you ill"). One job: toxins reach body cells from outside, but viruses reproduce inside a cell. Sizes are not to scale: a virus is far smaller than a bacterium.
+- **`mosaicLeaf`** (`b3-viral`, after "Tobacco mosaic virus"). One job: what a mosaic pattern looks like beside a healthy leaf. Drawn because no openly licensed photograph with a confirmed identification was found.
+- **`malariaVector`** (`b3-fungprot`, after "Breaking the chain"). One job: the mosquito carries the protist from one person to another. The protist is drawn as dots, far larger than it is.
+- **`resistantStrain`** (`b3-drugs`, after "Resistant strains"). One job: one bacterium is resistant before the antibiotic is used, and it survives and reproduces. Resistant bacteria are orange and striped; killed ones are dashed outlines, so colour is not the only cue.
+- **`placeboCapsules`** (`b3-devel`, after "Placebos and double-blind trials"). One job: the outsides look the same, but only one contains the drug.

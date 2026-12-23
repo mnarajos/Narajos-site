@@ -11,19 +11,6 @@ const reviewed=[
  ['vaccination',11,'mcq','How does a vaccine protect a person from a disease?','vaccine-memory'],
  ['traps',8,'pick','A student wrote this about vaccination.','vaccine-memory'],
  ['traps',13,'two','Which explanation fits? Why are antibiotics not prescribed for a cold?','vaccine-memory','Why antibiotics do not treat viruses'],
- ['viral',1,'mcq','How is measles spread?','prevention-and-medicines'],
- ['bacterial',1,'mcq','How is Salmonella spread?','prevention-and-medicines'],
- ['fungprot',2,'mcq','What type of pathogen causes malaria?','prevention-and-medicines'],
- ['fungprot',3,'mcq','What is the role of the mosquito in malaria?','prevention-and-medicines','How mosquitoes carry the malaria pathogen'],
- ['fungprot',8,'two','Use the bar chart. What happened to the number of malaria cases after mosquito nets were given out?','prevention-and-medicines'],
- ['pathogens',7,'mcq','Use the table. What is X?','prevention-and-medicines'],
- ['drugs',1,'mcq','Why can’t antibiotics treat measles?','prevention-and-medicines'],
- ['drugs',2,'mcq','What do painkillers do?','prevention-and-medicines'],
- ['drugs',5,'cloze','Complete the sentences about medicines.','prevention-and-medicines'],
- ['drugs',6,'two','A patient has measles. Should the doctor prescribe antibiotics?','prevention-and-medicines'],
- ['drugs',7,'two','A patient has measles, which is caused by a virus. Use the table. Would penicillin cure the patient?','prevention-and-medicines'],
- ['drugs',8,'pick','A student wrote this about antibiotics.','prevention-and-medicines'],
- ['devel',2,'multi','Which three things are new drugs tested for?','prevention-and-medicines'],
  ['traps',7,'mcq','A person with flu takes a painkiller. What does the painkiller do?','prevention-and-medicines']
 ];
 const excluded=[
@@ -39,6 +26,9 @@ const lessons={
  'vaccine-memory':{title:'Vaccination and the immune response',sets:[['vaccination','Vaccination'],['traps','Exam traps: Infection and response']]},
  'prevention-and-medicines':{title:'Preventing transmission and testing medicines',sets:[['viral','Viral diseases'],['bacterial','Bacterial diseases'],['fungprot','Fungal and protist diseases'],['pathogens','Pathogens and how they spread'],['drugs','Antibiotics and painkillers'],['devel','Discovering and developing drugs'],['traps','Exam traps: Infection and response']]}
 };
+// These six lessons have their own written Learn page. The shared lesson still links to their question sets at its end,
+// but the topic row, the Learn tab and Reteach open the written page, and no question is matched to the shared lesson.
+const written={pathogens:'Pathogens and how they spread',viral:'Viral diseases',bacterial:'Bacterial diseases',fungprot:'Fungal and protist diseases',drugs:'Antibiotics and painkillers',devel:'Discovering and developing drugs'};
 const {server,base}=await servePublic();let browser;
 try {
  browser=await chromium.launch({headless:true,...(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{})});
@@ -59,6 +49,7 @@ try {
    await page.goto(base+`/science-catch-up/lesson/?topic=${id}&year=10`);
    await page.locator('.school-completion').waitFor();
    assert.equal(await page.locator('.school-completion').getByRole('link',{name:`Revise: ${title}`,exact:true}).getAttribute('href'),`/gcse/#lesson-b3-${set}`);
+   if(written[set])continue;
    await page.goto(base+'/gcse/#topic-b3');
    if(set==='traps'){
     await page.getByText('Exam technique',{exact:true}).press('Enter');
@@ -80,6 +71,18 @@ try {
    assert.equal(await completion.getByRole('link',{name:/^Revise:/}).count(),1,'Completion retains originating Revise set');
    assert.equal(await completion.getByRole('link',{name:`Revise: ${title}`,exact:true}).getAttribute('href'),`/gcse/#lesson-b3-${set}`);
   }
+ }
+ for(const [set,title] of Object.entries(written)){
+  await page.goto(base+'/gcse/#topic-b3');
+  assert.match(await page.locator(`[data-lesson="b3-${set}"] a.hub-row-title`).getAttribute('href'),new RegExp('generic=1&topic=b3-'+set+'&'));
+  await page.goto(base+'/gcse/#lesson-b3-'+set);
+  const lessonLearn=page.locator('#lesson-learn');await lessonLearn.waitFor();
+  assert.equal(await lessonLearn.getAttribute('aria-label'),'Reteach: '+title);
+  assert.equal(await page.locator('#question-learn').count(),0,set+': no question is matched to the shared lesson');
+  await lessonLearn.press('Enter');
+  await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:title,exact:true}).waitFor();
+  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
+  await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
  }
  // Complete an actual Year 10 vaccination teaching journey, preserving the
  // originating Exam traps destination through the full guided-check flow.

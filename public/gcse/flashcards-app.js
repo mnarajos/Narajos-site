@@ -64,7 +64,7 @@ function create(env){
    (topics?topics.markup(E.esc,{only:only,start:fresh?"#flashmixed"+suffix:""}):'')+
    '<details class="kr-more"><summary>More ways to practise</summary>'+runner.modeButtons()+
    (more.length?'<div class="kr-actions">'+more.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'')+
-   '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review. Progress stays in this browser.</p></details></section>';
+   '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review.</p>'+runner.backup(function(){menu(subject);})+'</details></section>';
   papers.forEach(function(p){
    var pcs=pool.filter(function(c){return p.topics.indexOf(c.topic)>=0;});
    h+='<section class="kr-section"><h2>'+E.esc(p.name)+'</h2><p class="kr-subtle">'+pcs.length+' recall cards</p>'+

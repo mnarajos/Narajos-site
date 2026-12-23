@@ -21,7 +21,7 @@
   function body(k) {
     var s = saved(k), q = data[k][s.at], r = s.q[s.at], n = data[k].length;
     var h = '<div class="et-head"><h2 id="et-h">Exam traps</h2>' + (human ? "" : '<p class="et-count">Question ' + (s.at + 1) + " of " + n + "</p>") + "</div>"; /* Human Biology lessons show no question counters. */
-    if (s.at === 0) h += '<p class="et-intro">' + (n > 1 ? "Each one" : "This question") + ' is based on an error that ' + (human ? "OCR" : "AQA") + ' examiners have reported. Decide what gains the marks.</p>';
+    if (s.at === 0) h += '<p class="et-intro">' + (n > 1 ? "Each one" : "This question") + ' is based on an error that ' + (human ? "OCR examiners have described" : "AQA examiners have reported") + '. Decide what gains the marks.</p>';
     h += '<p class="et-exam" id="et-q" tabindex="-1"><strong>Exam-style question:</strong> ' + esc(q.exam) + ' <span class="et-marks">(' + q.marks + (q.marks === 1 ? " mark)" : " marks)") + "</span></p>";
     if (q.table) h += '<div class="et-table"><table><thead><tr>' + q.table.head.map(function (c) { return '<th scope="col">' + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       q.table.rows.map(function (row) { return "<tr>" + row.map(function (c, i) { return i ? "<td>" + esc(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
@@ -47,11 +47,13 @@
     return !journey || wanted === k || !!journey.querySelector(".al-practice") || !!journey.querySelector(".al-scroll-finish:not([hidden])");
   }
   function placeGcse() {
-    var k = key(), end = document.querySelector("[data-catchup-lesson] .school-completion");
-    if (!k || !end || document.querySelector(".exam-traps")) return;
+    /* Photosynthesis is a staged Learn page with no "What next?" box: there the panel goes last, after the tasks. */
+    var k = key(), end = document.querySelector("[data-catchup-lesson] .school-completion"), staged = !end && document.querySelector("[data-catchup-lesson] .school-b4-pilot > .school-b4-route");
+    if (!k || !(end || staged) || document.querySelector(".exam-traps")) return;
     var box = document.createElement("section");
     box.className = "exam-traps et-gcse"; box.setAttribute("data-traps", k); box.setAttribute("aria-labelledby", "et-h");
-    end.before(box); draw(box);
+    if (end) end.before(box); else staged.parentNode.after(box);
+    draw(box);
   }
   /* Human Biology redraws the whole page on each address change, so the panel is checked against the address each time. */
   function placeHuman() {

@@ -21,6 +21,18 @@ const ks3Photos = {
       "Top row: helium, neon and argon. Bottom row: krypton and xenon. They glow here because a high voltage is applied to them. Normally they have no colour."]},
   "separating-techniques": {1: ["filtering-a-blue-liquid", "Filtering in the laboratory",
     "The filter paper is folded into a cone and sits in a funnel. The liquid that passes through the paper drips into the flask."]},
+  "atoms-and-compounds": {0: ["sulfur-crystals", "Sulfur is an element",
+    "Yellow crystals of sulfur from a mine in Bolivia. Sulfur is an element, so it has only one type of atom."]},
+  forces: {1: ["space-shuttle-lift-off", "A resultant force at lift-off",
+    "The Space Shuttle is leaving the ground. The upward force from its rockets is bigger than its weight, so the resultant force is upwards and it speeds up."]},
+  "energy-transfers": {0: ["toaster-elements-glowing", "Energy transfers in a toaster",
+    "The heating elements in this toaster glow red. They transfer energy by heating and by light. In a toaster, the useful transfer is heating, because the job is to toast bread."]},
+  "chemical-reactions": {0: ["magnesium-in-hydrochloric-acid", "Bubbles of a new gas",
+    "Magnesium metal is reacting with an acid. The bubbles are hydrogen, a gas that was not there before the reaction."]},
+  respiration: {1: ["germinating-conker", "A conker starting to grow",
+    "A conker is the seed of a horse chestnut tree. This one has split open and grown a root. It has no leaves yet."]},
+  photosynthesis: {1: ["leaf-starch-iodine", "A leaf tested for starch",
+    "The green colour was removed and iodine was added. The blue-black parts contain starch, a substance that the plant built from glucose."]},
   electricity: {1: ["lifting-magnet-railway-rails", "A magnet at work",
     "A round magnet on the arm of this machine is lifting old steel railway rails. Electromagnets are used for this job."]}
 };

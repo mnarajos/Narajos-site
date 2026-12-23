@@ -185,6 +185,19 @@ Owner decision, 22 December 2026: Narajos is non-commercial, so images under non
 
 Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-warming`, but the photograph is in `b7-land`. The sentence moved to `b7-land`.
 
+### GCSE Learn pictures added 23 December 2026: Infection and response
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `washing-hands-tippy-tap.webp` (800 x 850) | [Tippy tap for handwashing, Wellcome Collection](https://wellcomecollection.org/works/vg3yduy5) | John & Penny Hubley | CC BY 4.0 | Cropped, resized, WebP. The source says that it was taken in Zimbabwe. | GCSE Learn `b3-pathogens`, after part 4 |
+| `measles-rash-on-skin.webp` (800 x 437) | [Back of female with measles, Wellcome Collection](https://wellcomecollection.org/works/y4gzfn7x), plate XCIII of The Diagnosis of Smallpox | T. F. Ricketts, 1908 | CC BY 4.0 | Cropped so that only the rash shows and no person can be recognised, softened to hide the printing dots, resized, WebP | GCSE Learn `b3-viral`, after part 1 |
+| `salmonella-and-human-cell-sem.webp` (960 x 640) | [Salmonella Typhimurium infection of a human epithelial cell, Wellcome Collection](https://wellcomecollection.org/works/uh6uknxp) | David Goulding, Wellcome Trust Sanger Institute | CC BY-NC 4.0 | Resized, WebP. The source says that the cell takes the bacteria in. | GCSE Learn `b3-bacterial`, after part 1 |
+| `rose-black-spot-leaves.webp` (960 x 732) | [iNaturalist observation 330246032](https://www.inaturalist.org/observations/330246032), *Diplocarpon rosae*, research grade, three identifiers agree | Nicolas Schwab | CC BY-NC 4.0 | Cropped, brightened, resized, WebP | GCSE Learn `b3-fungprot`, after part 1 |
+| `anopheles-mosquito-feeding.webp` (960 x 715) | [iNaturalist observation 63867365](https://www.inaturalist.org/observations/63867365), *Anopheles annulipes*, research grade, Melbourne | bunyip | CC BY-NC 4.0 | Cropped, resized, WebP. The caption does not say that this mosquito carried malaria. | GCSE Learn `b3-fungprot`, after part 4 |
+| `penicillin-tubes-1940s.webp` (960 x 341) | [The high potency of penicillin when first partially purified, Wellcome Collection](https://wellcomecollection.org/works/wg86v8g7) | Photographer not recorded; given by L. P. Garrod | CC BY 4.0 | Cropped to the tubes, resized, WebP. The board above the tubes, left out here, reads penicillin one part in 16, 64, 256, 1024 and 4096 million, then control with no penicillin. | GCSE Learn `b3-drugs`, after part 1 |
+| `own-photos/painkiller-box-paracetamol.webp` (730 x 575) | Photo bank `own-169.webp` | Dr Narajos | Author's own photograph | Cropped to the top of the box | GCSE Learn `b3-drugs`, after part 4 |
+| `own-photos/white-foxglove-flowers.webp` (800 x 779) | Photo bank `own-216.webp` | Dr Narajos | Author's own photograph | Cropped to the flowers | GCSE Learn `b3-devel`, after part 1 |
+
 ### GCSE Learn pictures added 23 December 2026: contraception, infertility, inherited disorders, selective breeding, airways and transpiration
 
 | File | Source | Creator | Licence | Changes | Used in |
@@ -251,6 +264,10 @@ The impala caption follows the observer's own note, which says that the animals 
 
 Facts checked for captions: the comma's spread north ([Butterfly Conservation](https://www.butterfly-conservation.org/news-and-blog/have-you-seen-the-comeback-kid), which gives climate change and a change of caterpillar food plant as likely reasons, so the caption says "one of the reasons"); zinc uptake by alpine penny-cress ([PubMed 24976134](https://pubmed.ncbi.nlm.nih.gov/24976134/)).
 
+### Year 9 photographs of the real thing, added 23 December 2026
+
+All reused, with Year 9 captions, and placed by `public/assets/school-catchup-year9.js`: `mitochondria-in-a-cell-tem` (`cell-structures`, section 2), `potato-cylinder-balance`, the owner's photo (`osmosis`, section 5), `racing-car-hot-brakes` (`energy-stores`, section 3), `air-sacs-in-a-lung-sem` (`gas-exchange`, section 1) and `dry-ice-turning-to-gas` (`molecular-melting`, section 3).
+
 ### KS3 photographs of the real thing, added 23 December 2026
 
 Placed by `public/assets/ks3-photos.js`, after the diagram for the paragraph that they support.
@@ -264,6 +281,16 @@ Placed by `public/assets/ks3-photos.js`, after the diagram for the paragraph tha
 Reused from the GCSE lessons, with KS3 captions: `melting-ice-at-zero` (`states-of-matter`), `red-blood-cells-sem-close-up` (`the-body`), `newly-fertilised-human-egg` (`reproduction`), `chlorine-bromine-iodine-bulbs` and `noble-gases-glowing` (`periodic-table`), `lifting-magnet-railway-rails` (`electricity`).
 
 Considered and not used: `potassium-under-oil`, because it would answer the first periodic table question; `universal-indicator-ph-tubes`, because the pH 7 tube looks yellow in the photo.
+
+### KS3 photographs of the real thing, second set, added 23 December 2026
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `germinating-conker.webp` (960 x 826) | [iNaturalist observation 50913238](https://www.inaturalist.org/observations/50913238), Marrowstone, Washington, USA, 23 June 2020 | Giselle Blythe | CC0 1.0 | Cropped, resized, WebP | KS3 `respiration`, paragraph 2 |
+
+Reused with KS3 captions: `sulfur-crystals` (`atoms-and-compounds`), `space-shuttle-lift-off` (`forces`), `toaster-elements-glowing`, the owner's photo (`energy-transfers`), `magnesium-in-hydrochloric-acid` (`chemical-reactions`), `leaf-starch-iodine`, the owner's photo (`photosynthesis`), and `peppered-moths-dark-and-pale` (the KS3 adaptation page).
+
+Considered and not used: `tug-of-war-team-pulling` for `work-done`, because the photo does not show that the rope moves; `villi-human-small-intestine` for `health-and-lifestyle`, because its false colours need explaining.
 
 ## Dr Narajos' own photographs, batch 1 (18 December 2026)
 
