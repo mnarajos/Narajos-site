@@ -41,7 +41,7 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What is produced when an acid reacts with a metal?","A salt and hydrogen"],
  ["What is produced when an acid reacts with a carbonate?","A salt, water, and carbon dioxide"],
  ["What is a neutralisation reaction?","A reaction between an acid and a base that forms a salt and water",[]],
- ["What is the pH of a neutral aqueous solution at 25 °C?","7",["pH 7","7.0","pH 7.0","seven","pH seven"]],
+ ["What is the pH of a neutral aqueous solution at 25 °C?","7",["pH 7","seven","pH seven"]],
  ["What ions make an aqueous solution acidic?","Hydrogen ions (H⁺)",["H+ ions","H+","proton","protons","H+ ion","H ion","hydrogen ion","hydrogen ions","hydrogen ions H+"]],
  ["At which electrode do positive ions gain electrons during electrolysis?","Cathode",["the cathode","negative electrode"]],
  ["Which electrode is positive in an electrolytic cell?","Anode",["the anode","positive electrode"]],
