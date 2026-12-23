@@ -848,10 +848,11 @@
     "differs": "GCSE AQA describes movement from a dilute to a more concentrated solution; the shared dictionary uses A-level water-potential wording."
   },
   "gcse-oxidation": {
-    "entry": "SCI-0626"
+    "entry": null,
+    "reason": "two meanings: SCI-0626 and SCI-0627"
   },
   "gcse-oxidation-foundation": {
-    "entry": "SCI-0626"
+    "entry": "SCI-0627"
   },
   "gcse-parallel-circuit": {
     "entry": "SCI-0633"

@@ -10376,6 +10376,7 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
+        "gcse",
         "alevel-chemistry"
       ],
       "note": "Useful in simple reactions with oxygen; the more general redox model is loss of electrons.",
