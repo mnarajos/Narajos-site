@@ -293,7 +293,11 @@ table.ticks tr.right th,table.ticks tr.right td{border-color:var(--good)}table.t
 .actions .help-hint{min-height:44px;padding:.4rem .7rem;font:inherit;font-weight:700;color:var(--acc);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}
 .actions .help-hint:disabled{opacity:.65;cursor:default}
 /* One tidy row: Check (or Try again) full width, then Hint, Reteach and Show answer side by side. */
-.actions:has(#hint){display:flex;flex-wrap:wrap;gap:.5rem}.actions:has(#hint)>#act,.actions:has(#hint)>#continue-help{flex:1 1 100%}.actions:has(#hint)>.help-hint{flex:1 1 0;min-width:6.5rem;padding-inline:.5rem;text-align:center}.actions:has(#hint)>[hidden]{display:none}.question-help .dkbtn{margin:.25rem 0 .25rem .4rem}.actions:has(.question-help[open]){position:static;background:none}
+.actions:has(#hint){display:flex;flex-wrap:wrap;gap:.5rem}.actions:has(#hint)>#act,.actions:has(#hint)>#continue-help{flex:1 1 100%}.actions:has(#hint)>.help-hint{flex:1 1 0;min-width:6.5rem;padding-inline:.5rem;text-align:center}.actions:has(#hint)>[hidden]{display:none}
+/* Show answer arrives later than Hint and Reteach, so it takes its own line under them (owner decision, 23 December 2026). */
+.actions:has(#hint)>#help-answer{flex:1 1 100%;order:1}
+/* Feedback and the shown answer read as one block: tighter lines (owner request, 23 December 2026). */
+#fb p{line-height:1.4}.question-help .dkbtn{margin:.25rem 0 .25rem .4rem}.actions:has(.question-help[open]){position:static;background:none}
 
 .dcopts .dcsvg,.gopts .gsk{max-height:min(190px,24vh);width:auto;max-width:100%;margin:0 auto}
 .gopts.dcopts.wide .dcsvg{max-height:min(130px,15vh)}

@@ -28,8 +28,16 @@ try{
   assert(await answer.isChecked(),'Hint preserves the selected answer');
   const actionStyle=await panel.locator('.q-support').evaluate(el=>getComputedStyle(el).position);
   assert.equal(actionStyle,'static','Support controls must not inherit sticky task actions');
-  const buttons=await panel.locator('.q-support button').evaluateAll(bs=>bs.filter(b=>!b.hidden).map(b=>b.getBoundingClientRect().toJSON()));
-  if(buttons.length===2)assert(Math.abs(buttons[0].y-buttons[1].y)<8,'Support buttons share a tidy row');
+  // Hint and Reteach share one row. Show answer arrives later and takes its own line under them, so its label
+  // never wraps (owner decision, 23 December 2026).
+  const support=await panel.locator('.q-support').evaluate(el=>{const box=s=>{const b=el.querySelector(s);return b&&!b.hidden&&b.offsetParent?b.getBoundingClientRect().toJSON():null;};return {row:el.getBoundingClientRect().toJSON(),hint:box('#hint'),reteach:box('.q-reteach'),answer:box('#idk')};});
+  if(support.hint&&support.reteach)assert(Math.abs(support.hint.y-support.reteach.y)<8,'Hint and Reteach share a tidy row');
+  if(support.answer){
+    const above=[support.hint,support.reteach].filter(Boolean);
+    assert(above.every(b=>support.answer.y>=b.y+b.height-1),'Show answer sits on its own line under Hint and Reteach');
+    assert(support.answer.width>=support.row.width-2,'Show answer spans the row, so its label stays on one line');
+    assert(support.answer.height<=above.reduce((h,b)=>Math.max(h,b.height),48)+2,'Show answer is no taller than the buttons above it');
+  }
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await panel.screenshot({path:`/tmp/alevel-support-${width}.png`});
   await leave.screenshot({path:`/tmp/alevel-leave-${width}.png`});
