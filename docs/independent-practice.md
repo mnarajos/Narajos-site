@@ -1,6 +1,6 @@
 # Independent Practice model
 
-Status: used by all 30 A-level Independent Practice pages, December 2026. Six (antimicrobial evidence, co-transport, ventilation and lung disease, recombinant DNA and PCR, control of gene expression, xylem and phloem) were written for the model. The other 24 keep their earlier questions, marking points and model answers in the new layout: they have one problem set, some questions still ask for two or three things, and their points have not been set as marks. The research behind the model, the sort of the existing pages and the approved pilot wording are kept in the teacher's project documents.
+Status: used by all 30 A-level Independent Practice pages, December 2026. Nine (antimicrobial evidence, co-transport, ventilation and lung disease, recombinant DNA and PCR, control of gene expression, xylem and phloem, haemoglobin and fish gills, lipid digestion and absorption, DNA probes and screening) were written or rewritten for the model. The other 21 keep their earlier questions, marking points and model answers in the new layout: they have one problem set, some questions still ask for two or three things, and their points have not been set as marks. The research behind the model, the sort of the existing pages and the approved pilot wording are kept in the teacher's project documents.
 
 ## What Independent Practice is
 
@@ -37,7 +37,7 @@ Invented data should vary as real data do. Where a page asks about overlapping s
 
 - `public/assets/independent-practice.js` and `.css`: the shared component.
 - `public/alevel/independent-practice/<page>/marking.js`: one page's problem sets and mark scheme.
-- On the 24 earlier pages `marking.js` holds only the title, time, materials and links. The questions, points and model answers are read from `index.html`, so there is one copy of the wording. Each point counts as a point, not a mark; a group title with "any one" or "any two" limits how many count; "Creditworthy examples" are listed without tick boxes.
+- On the 21 earlier pages `marking.js` holds only the title, time, materials and links. The questions, points and model answers are read from `index.html`, so there is one copy of the wording. Each point counts as a point, not a mark; a group title with "any one" or "any two" limits how many count; "Creditworthy examples" are listed without tick boxes.
 - `scripts/independent-practice-content.mjs`: lets the earlier pages' content checks read the no-JavaScript view.
 - `scripts/check-independent-practice.mjs`: checks every problem set's numbers and mark points, then the page in a browser.
 
