@@ -160,6 +160,12 @@ The owner does not check every item. Each session makes review quick:
   the browser workflow on `main` take turns"). A browser run on main shown as
   cancelled, with no job started, was replaced by a newer merge's run and needs no
   action. Judge main by its latest finished browser run, not by your own commit's.
+- Guidance after the publishing stop of 23 December 2026 (08:11 to 11:43, five merges
+  unpublished). A merge to main is live only when its commit on main carries the
+  check **Workers Builds: twilight-haze-0914** with a pass. No such check on the
+  commit means Cloudflare did not publish it: say so to the owner and do not report
+  the change as live. Pull request branches no longer get that check, because
+  preview builds were turned off on 23 December 2026 (owner decision).
 - Guidance from the browser-checks work (22 December 2026; evidence in the pull
   requests named). When a browser check fails for a reason outside your change,
   update the branch from main and let the checks run afresh. Re-running the failed
