@@ -1,5 +1,5 @@
 // Optional demonstration videos for the written GCSE Learn pages. Each entry names a resource in lesson-media.js and the part it follows.
-// They open in a closed "Demonstration video" box, so the lesson and its questions must make sense without them.
+// They open in a closed box ("Demonstration video", or "Optional video" for an animation), so the lesson and its questions must make sense without them.
 // Record the review of each video in docs/reviews/watch-and-explore/README.md.
 export const gcseLearnVideos = {
   "b1-diffusion": [{after: 0, media: "diffusion-agar"}],

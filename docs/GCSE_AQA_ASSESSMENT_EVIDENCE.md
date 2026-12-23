@@ -88,6 +88,20 @@ Three of these exam traps are shown on the new pages by reference. Each is still
 
 Four of these exam traps are shown on the new pages by reference. `b4-limitht` has none.
 
+## Written Learn lessons for cells, digestion, energy stores, neutralisation and energy changes (23 December 2026)
+
+`b1-cells`, `b2-digestion`, `p1-stores`, `c4-neutral` and `c5-exoendo` now have their own Learn pages, and `c5-exoendo2` is rewritten so that part 1 teaches the ideas and part 2 teaches the practical. The statements come from the specification (4.1.1.2, 4.2.2.1, 6.1.1.1, 5.4.2.2 and 5.5.1.1). No further paper was read.
+
+- `b2-digestion`: the specification says that students should recall the sites of production of amylase, proteases and lipases. The site did not teach this. The page, one key point and two Revise questions now do.
+- `b1-cells`: the shared page left out the cytoplasm, the cell membrane, the cellulose cell wall and the permanent vacuole.
+- `p1-stores`: work is done by the friction force when a car brakes (June 2025, Physics Paper 2: "friction becomes thermal energy" was not enough). The trap on a falling ball (June 2022, Physics Paper 1) is shown by reference.
+- `c4-neutral`: the trap on fizzing (June 2022, Chemistry Paper 1) is shown by reference.
+- `c5-exoendo2`: the starting temperature is measured before mixing (June 2025, Chemistry Paper 1). The trap was already on this page.
+
+`b1-cells`, `b2-digestion` and `c5-exoendo` have no exam trap yet.
+
+Two shared pages now name an idea that their Revise questions test: `amylase-endpoint` gives the optimum pH, the active site and "denatured", and `respiration-exercise` gives breath volume and muscle fatigue (4.4.2.2).
+
 ## Number of Revise questions for each Learn page (23 December 2026)
 
 Dr Narajos' rule when a shared page is split: every Learn page has a Revise lesson with 10 to 20 questions. It now holds for all 241 GCSE Revise lessons, and `scripts/check-gcse-learn-questions.mjs` tests it. On 23 December, 143 questions were added to the 72 lessons that had fewer than 10: 53 in Biology, 62 in Chemistry and 28 in Physics.

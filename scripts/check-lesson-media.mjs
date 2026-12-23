@@ -43,7 +43,8 @@ try {
         assert.equal(await summary.count(), 0);
       } else {
         await summary.waitFor();
-        assert.match(await summary.innerText(), path.includes("generic=1") ? /^Demonstration video · / : /^Optional video · /);
+        // The clip on bile is an animation, not a demonstration, so its box keeps the "Optional video" label.
+        assert.match(await summary.innerText(), path.includes("generic=1") && id !== "bile-route" ? /^Demonstration video · / : /^Optional video · /);
         assert.equal(await frame.count(), 0);
         assert.equal(requests.length, 0);
         await summary.press("Enter");

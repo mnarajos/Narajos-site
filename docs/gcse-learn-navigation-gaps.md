@@ -1,6 +1,6 @@
 # GCSE lesson Learn navigation gaps
 
-This inventory records lesson cards without a linked Learn route after connecting existing teaching. It is a navigation inventory, not a claim that all linked lessons cover every revision question. B2 digestion and food tests have inline teaching. Practical routes and exam-technique sets are outside this inventory.
+This inventory records lesson cards without a linked Learn route after connecting existing teaching. It is a navigation inventory, not a claim that all linked lessons cover every revision question. B2 food tests has inline teaching. (B2 digestion had inline teaching until 23 December 2026, when it was given its own Learn page.) Practical routes and exam-technique sets are outside this inventory.
 
 129 lesson cards remain without linked Learn teaching. Each needs a scope review: some may reuse other existing teaching; others need new explanations, visuals and checks.
 
@@ -212,7 +212,7 @@ Every written GCSE Learn page now has at least one glossary-linked key word (603
 A fossil ammonite photo was added to the B6 Fossils lesson, so six written lessons now carry a photo. A second glossary pass added 35 hand-written entries and extended 14 existing entries, taking glossary links across the 129 written pages from 607 to 727. Nine pages still have fewer than three links (b1-micro2, b5-feedback, c3-measure, c3-eqmoles, c8-gases, c9-today, c10-waste, c10-lca, p5-resultant), mostly because their key words are generic or not yet in the glossary. The new definitions have not been through dictionary approval.
 ## Reteach on every Revise lesson question (14 Dec 2026)
 
-Every GCSE Revise lesson question now has a Reteach button. A question with its own reviewed teaching link keeps `#question-learn` and opens that link. Every other lesson question gets `#lesson-learn`, which opens the lesson's Learn page in the question dialog: its existing teaching, its in-page teaching (food tests, digestion), or the written generic page. Return to question closes the dialog and keeps the question and any answer. The lesson-level button has its own id so the route checks that assert "no misleading question-level link" still hold. The "Reteach: lesson key ideas" fold-out no longer appears where this button does. Skills practice, mixed practice and exam-technique lessons are unchanged. `scripts/check-gcse-lesson-reteach.mjs` covers 14 lessons at 320px.
+Every GCSE Revise lesson question now has a Reteach button. A question with its own reviewed teaching link keeps `#question-learn` and opens that link. Every other lesson question gets `#lesson-learn`, which opens the lesson's Learn page in the question dialog: its existing teaching, its in-page teaching (food tests), or the written generic page. Return to question closes the dialog and keeps the question and any answer. The lesson-level button has its own id so the route checks that assert "no misleading question-level link" still hold. The "Reteach: lesson key ideas" fold-out no longer appears where this button does. Skills practice, mixed practice and exam-technique lessons are unchanged. `scripts/check-gcse-lesson-reteach.mjs` covers 14 lessons at 320px.
 
 ## Third glossary pass (14 Dec 2026)
 

@@ -120,7 +120,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-099.webp` | 750 x 1000 | balance with a dish, wash bottle and measuring cylinder |
 | `meade-b1-100.webp` | 1000 x 750 | stop-clock above a petri dish marked with a black cross |
 | `meade-b1-101.webp` | 1000 x 965 | hand applying spots with a capillary tube to a white card |
-| `meade-b1-102.webp` | 750 x 1000 | bottles, measuring cylinder, thermometer and polystyrene cup |
+| `meade-b1-102.webp` | 750 x 1000 | bottles, measuring cylinder, thermometer and polystyrene cup. PLACED: GCSE Learn c5-exoendo2, 23 December 2026 (`temperature-change-equipment`, photo A). |
 | `meade-b1-103.webp` | 913 x 627 | four panels: water bath at 60 C, measuring cylinder, flask |
 | `meade-b1-104.webp` | 750 x 1000 | evaporating basin on a balance |
 | `meade-b1-105.webp` | 1000 x 750 | chromatogram with lanes labelled lime, grey, brown, black |
@@ -144,7 +144,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-123.webp` | 698 x 566 | chromatography strip in a beaker beside a stop-clock |
 | `meade-b1-124.webp` | 563 x 751 | electrodes in blue solution, hazard label behind |
 | `meade-b1-125.webp` | 750 x 1000 | water bath with a tube rack, stop-clock beside |
-| `meade-b1-126.webp` | 750 x 1000 | thermometer through the lid of an insulated cup |
+| `meade-b1-126.webp` | 750 x 1000 | thermometer through the lid of an insulated cup. PLACED: GCSE Learn c5-exoendo2, 23 December 2026 (`temperature-change-equipment`, photo B). |
 | `meade-b1-127.webp` | 863 x 514 | person holding a quadrat frame, orange strip on grass (head cropped) |
 | `meade-b1-128.webp` | 750 x 1000 | evaporating basin with blue crystals forming PLACED: keyword picture, 23 December 2026, `blue-crystals-forming-in-dish.webp` (crystallisation). |
 | `meade-b2-001.webp` | 750 x 1000 | dropper over a metal block in an insulating wrap, red power supply |
