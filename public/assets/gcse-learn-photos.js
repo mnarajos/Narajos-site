@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alveolusGases, aqueousRules, breedingLargerFlowers, cellCycleThree, contraceptionSites, controlSystem, heatingIce, hydrogenChlorideDotCross, irradiationContamination, limitingTwoLines, malariaVector, mosaicLeaf, motorEnergyFlow, muscleCell, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, sameCurrentLoop, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
+import { agarCubes, alveolusGases, aqueousRules, breedingLargerFlowers, cellCycleThree, contraceptionSites, controlSystem, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, irradiationContamination, limitingTwoLines, malariaVector, mosaicLeaf, motorEnergyFlow, muscleCell, pathogenDamage, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, sameCurrentLoop, sexPunnettSquare, stateChanges, statesDensity, vapourGradient } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -65,8 +65,11 @@ export const gcseLearnPhotos = {
     note: "From left: chlorine gas, bromine liquid with orange-brown vapour above it, and solid iodine with a little purple vapour. The bulbs are sealed because these substances are toxic."},
   "c6-catalysts": {after: 2, id: "catalytic-converter-cut-open", title: "Inside a catalytic converter",
     note: "A car's catalytic converter, cut open. The honeycomb gives a large surface area for a thin coating of catalyst. Harmful exhaust gases react there to form less harmful ones, and the catalyst is not used up."},
-  "c7-fractional": {after: 0, id: "oil-refinery-columns", title: "An oil refinery",
-    note: "Most of the shorter towers with pipes and platforms are fractionating columns. The three tallest, plain towers are chimneys."},
+  "c7-fractional": [
+    {after: 0, id: "oil-refinery-columns", title: "An oil refinery",
+      note: "Most of the shorter towers with pipes and platforms are fractionating columns. The three tallest, plain towers are chimneys."},
+    {after: 1, build: fractionatingColumn}
+  ],
   "b3-pathogens": [
     {after: 1, build: pathogenDamage},
     {after: 3, id: "washing-hands-tippy-tap", title: "Washing hands to remove pathogens",

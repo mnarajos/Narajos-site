@@ -428,6 +428,13 @@ export function endocrineGlands() {
     "The glands are purple. The grey organs help you to find them: the brain, the stomach, the kidneys and the uterus. A female has ovaries and a male has testes.");
 }
 
+// The drawing is one file, shared with the pop-up definition of fractional distillation (keyword-pictures.js).
+export function fractionatingColumn() {
+  return picture("Where each fraction leaves the column",
+    `<img src="/assets/diagram-bank/fractionating-column.svg" width="352" height="356" alt="A fractionating column for crude oil. Crude oil passes through a heater and enters near the bottom of a tall column, which is hot at the bottom and cool at the top. Pipes leave the column at six heights. From top to bottom they carry refinery gases, petrol, kerosene, diesel oil, fuel oil and bitumen.">`,
+    "Most fractions condense inside the column, and each one leaves at a different height. Refinery gases stay as gases and leave at the top. Bitumen stays liquid and leaves at the bottom.");
+}
+
 // One loop with an ammeter on each side of a lamp: both readings are the same.
 export function sameCurrentLoop() {
   const W = 'fill="none" stroke="#000" stroke-width="2.2"', meter = (x, y) => `<circle cx="${x}" cy="${y}" r="21" fill="#dce8f5" stroke="#2f5f96" stroke-width="2.2"/><text x="${x}" y="${y + 8}" font-size="22" font-weight="700" text-anchor="middle" fill="#000">A</text>`;

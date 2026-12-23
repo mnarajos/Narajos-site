@@ -8695,3 +8695,7 @@ In `public/assets/gcse-learn-figures.js`, placed through `build` entries in `gcs
 - **`limitingTwoLines`** (`b4-limitht`, after "A graph with two lines"). One job: where the lines are together and where they separate. The upper line is dashed, so colour is not the only cue.
 
 `resistantStrain` is reused in `b6-resist`, after "How a resistant strain spreads".
+
+## 23 December 2026: fractionating column in the fractional distillation Learn lesson
+
+- **`fractionatingColumn`** (`c7-fractional`, after "The fractions"). One job: the height at which each fraction leaves the column. The drawing is one file, `public/assets/diagram-bank/fractionating-column.svg`, shared with the pop-up definition of *fractional distillation*, so change it there only. The fraction names and their order follow the lesson text. The labels sit at the ends of the pipes, so there are no label lines. The fill fades from hot to cool, and the words "Hot" and "Cool" say the same. The question after it no longer asks which fraction is at the top, because the drawing shows that.
