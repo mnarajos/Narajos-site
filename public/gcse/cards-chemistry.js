@@ -2,7 +2,7 @@
    Entries: [prompt, answer, accepted exact alternatives, tier]. */
 window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  c1:[
- ["What is the relative charge of a proton?","+1",["positive 1","1","1+","plus 1","plus one","positive one"]],
+ ["What is the relative charge of a proton?","+1",["positive 1","1+","plus 1","plus one","positive one"]],
  ["What is the relative charge of a neutron?","0",["zero","neutral","uncharged","no charge","zero charge","no electrical charge"]],
  ["What is the relative charge of an electron?","−1",["-1","negative 1","minus 1","minus one","negative one"]],
  ["What does the atomic number tell you?","Number of protons in the nucleus"],

@@ -19,5 +19,5 @@ for(const [clue,answer,aliases=[]] of typed){
 function trial(answer,text,result,rejected=false){const card=typed.find(c=>c[1]===answer);assert(card,answer);assert.equal(marker.match(text,[card[1],...(card[2]||[])]),result,text);assert.equal(marker.reject(),rejected,text+' reject');}
 trial('Carbon monoxide','carbon monoxde','near');trial('Fractional distillation','fractional distilation','near');
 trial('78%','80%','exact');trial('21%','20%','exact');trial('78%','45%','');trial('21%','15%','');
-trial('−1','-1','exact');trial('−1','+1','',true);trial('+1','1+','exact');trial('+1','-1','',true);
+trial('−1','-1','exact');trial('−1','+1','',true);trial('+1','1+','exact');trial('+1','-1','',true);trial('+1','1-','');
 console.log('All 25 GCSE Chemistry typed cards accept their alternatives and reject their named wrong answers.');
