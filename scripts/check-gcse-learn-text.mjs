@@ -39,7 +39,7 @@ try {
     for (const entry of animationEntries) assert.equal(await page.locator('lesson-animation[resource="' + entry.animation + '"]').count(), 1, k + ' animation ' + entry.animation);
     assert.equal(await figures.count(), expectedFigures, k + ' figure count');
     if (wantsFigure || photoEntries.some(entry => entry.build)) {
-      assert.ok(await figures.locator('svg[role="img"]').evaluate(s => (s.getAttribute('aria-label') || '').length > 30), k + ' drawn figure needs a text alternative');
+      assert.ok(await figures.locator('svg[role="img"], .catchup-drawing img').evaluate(s => (s.getAttribute('aria-label') || s.alt || '').length > 30), k + ' drawn figure needs a text alternative');
     }
     if (wantsPhoto) {
       // The site owner's own photos (licence "own" in catchup-photos.js) carry no credit line.
