@@ -196,7 +196,11 @@ body.inl main{padding-top:.75rem}
 .hintic{flex:none;min-height:40px;padding:.3rem .9rem;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
 .hintic:hover{border-color:var(--acc)}.hintic.wait,.btn.wait{cursor:default;color:var(--muted,#667);border-color:var(--line)}
 /* Question controls in every course: Check, then one row of Hint, Reteach and Show answer (docs/course-skin-standard.md). Only Check stays in the sticky bar, so the bar is no taller on a phone. */
-.q-support{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .75rem}.q-support .btn{flex:1 1 0;width:auto;min-width:0;margin-top:0;text-align:center}.q-support .btn[hidden]{display:none}.q-support:not(:has(.btn:not([hidden]))){display:none}.hintic.wait:hover{border-color:var(--line)}
+.q-support{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .75rem}.q-support .btn{flex:1 1 0;width:auto;min-width:0;margin-top:0;text-align:center}.q-support .btn[hidden]{display:none}
+/* Show answer arrives later than Hint and Reteach, so it takes its own line under them and its label never wraps (owner decision, 23 December 2026). */
+.q-support #idk{flex:1 1 100%}
+/* Feedback and the shown answer read as one block: tighter lines (owner request, 23 December 2026). */
+#fb p{line-height:1.4}.q-support:not(:has(.btn:not([hidden]))){display:none}.hintic.wait:hover{border-color:var(--line)}
 details.sci{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:.6rem 0;padding:0 .9rem}
 details.sci summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;cursor:pointer;font-weight:700;font-size:1.1rem}
 details.sci .sprog{font-weight:400;font-size:.9rem;color:var(--muted)}details.sci[open]{padding-bottom:.6rem}
