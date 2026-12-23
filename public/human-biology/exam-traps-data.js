@@ -1,6 +1,8 @@
 /* Exam traps for Human Biology Learn pages, keyed by the lesson address after #catchup/.
-   Each one is built on a point raised in OCR's 2026 examiners' reports or mark schemes for F170 (January, June) and F171 (June), read in full on 22 December 2026 (internal evidence only;
-   see docs/HUMAN_BIOLOGY_EXAM_EVIDENCE.md). The questions and contexts are our own. No live-paper stem, data or mark-scheme wording is reproduced. */
+   Each one is built on a point raised in OCR's 2026 material for F170 (January, June) and F171 (June): the examiners' reports,
+   mark schemes and candidate exemplars, read on 22 and 23 December 2026 (see docs/HUMAN_BIOLOGY_EXAM_EVIDENCE.md).
+   The questions, contexts and numbers are our own: no live-paper question or data is reproduced. Short credited phrases, such as
+   "increased risk of side effects", are used on purpose, because students need the wording that gains marks. */
 window.HumanExamTraps = {
  "f170/4.1.1": [
   {
@@ -77,7 +79,7 @@ window.HumanExamTraps = {
  ],
  "f170/1.1.4.surface": [
   {
-   "exam": "A diagram shows part of a cell surface membrane. Explain how you can tell which side of the membrane faces the outside of the cell.",
+   "exam": "A student sees a drawing of a cell surface membrane. Explain how the student can tell which side faces the outside of the cell.",
    "marks": 1,
    "pupil": "The phospholipids are on the outside.",
    "ask": "Which answer gains the mark?",
@@ -100,7 +102,7 @@ window.HumanExamTraps = {
    "from": "OCR examiners’ report, June 2026, Unit F170: almost half of students used the glycoproteins or glycolipids. Others gave phospholipids, which are on both sides."
   },
   {
-   "exam": "Give one difference between exocytosis and facilitated diffusion.",
+   "exam": "A gland cell releases a hormone by exocytosis. Glucose enters the same cell by facilitated diffusion. Give one difference between these two processes.",
    "marks": 1,
    "pupil": "Exocytosis moves substances against a concentration gradient.",
    "ask": "Which answer gains the mark?",
@@ -145,12 +147,12 @@ window.HumanExamTraps = {
    "hint": "Which of these is true only for meiosis I?",
    "why": "Evidence must be something that mitosis does not show. Only in meiosis I do homologous chromosomes line up in pairs.",
    "write": "The chromosomes are lined up in homologous pairs. (Or: crossing over is taking place.)",
-   "from": "OCR mark scheme, June 2026, Unit F170: the marks were for homologous pairs lined up at the equator, or for crossing over."
+   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F170: credit was given for homologous pairs lined up at the equator, or for crossing over."
   }
  ],
  "f170/2.1.2": [
   {
-   "exam": "Outline two steps in the maintenance of the cardiac cycle.",
+   "exam": "A healthy heart keeps beating regularly, even during sleep. Explain how the heart itself maintains the cardiac cycle.",
    "marks": 2,
    "pupil": "The valves open and close, and blood flows from the atria to the ventricles.",
    "ask": "Which answer gains both marks?",
@@ -168,14 +170,14 @@ window.HumanExamTraps = {
     "This is the flow of blood. It does not keep the cycle regular."
    ],
    "hint": "What starts each heartbeat, and keeps the beats regular?",
-   "why": "‘Maintenance’ means the electrical control of the heartbeat: sinoatrial node, atrioventricular node, bundle of His, Purkyne fibres.",
-   "write": "The sinoatrial node starts an electrical impulse. The atrioventricular node passes the impulse to the ventricles through the bundle of His and the Purkyne fibres.",
-   "from": "OCR examiners’ report, June 2026, Unit F170: a common misconception was to read ‘maintenance’ as diet or exercise."
+   "why": "‘Maintains’ is about the electrical control of the heartbeat: the sinoatrial node, the atrioventricular node, the bundle of His and the Purkinje fibres.",
+   "write": "The sinoatrial node starts an electrical impulse. The atrioventricular node passes the impulse to the ventricles through the bundle of His and the Purkinje fibres.",
+   "from": "OCR examiners’ report and candidate exemplars, June 2026, Unit F170: some students described events in the cycle, such as valves opening. Others read ‘maintenance’ as diet or exercise."
   }
  ],
  "f170/2.1.2.airways": [
   {
-   "exam": "Explain how the ribs are moved when a person breathes in.",
+   "exam": "A swimmer takes a deep breath before a dive, and the rib cage moves up and out. Explain what causes the rib cage to move.",
    "marks": 1,
    "pupil": "The diaphragm contracts and flattens.",
    "ask": "Which answer gains the mark?",
@@ -190,12 +192,12 @@ window.HumanExamTraps = {
     "This is true, but the diaphragm does not move the ribs. It was ignored in the mark scheme.",
     null,
     "The lungs do not push the ribs. Air enters because the chest has already got bigger.",
-    "The abdominal muscles are not used to breathe in at rest."
+    "The abdominal muscles help a person to breathe out hard. They do not lift the ribs."
    ],
-   "hint": "The question is about the ribs. Which muscles are attached to the ribs?",
+   "hint": "The question is about the rib cage. Which muscles are attached to the ribs?",
    "why": "Answer the question that is asked. The diaphragm changes the volume of the chest, but the intercostal muscles move the ribs.",
-   "write": "The intercostal muscles contract and move the ribs up and out. (‘The muscles between the ribs’ is also accepted.)",
-   "from": "OCR examiners’ report, June 2026, Unit F170: only some students referred to the intercostal muscles. The diaphragm was ignored."
+   "write": "The intercostal muscles contract and move the rib cage up and out. (‘The muscles between the ribs’ is also accepted.)",
+   "from": "OCR examiners’ report, mark scheme and candidate exemplars, June 2026, Unit F170: a common misconception was to describe the diaphragm, or the direction the ribs move, and not the intercostal muscles."
   }
  ],
  "f170/2.1.4": [
@@ -295,12 +297,12 @@ window.HumanExamTraps = {
    "hint": "Which part of the nephron does ADH act on? What changes about it?",
    "why": "‘Tells the kidney’ is too vague. Name the collecting duct, and say that it becomes more permeable to water.",
    "write": "ADH makes the walls of the collecting duct more permeable to water. More water is reabsorbed into the blood.",
-   "from": "OCR examiners’ report, June 2026, Unit F170: students struggled to explain the role of ADH. The marks were for a more permeable collecting duct and more water reabsorbed."
+   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F170: students struggled to explain the role of ADH. Credit was given for a more permeable collecting duct, and for more water reabsorbed."
   }
  ],
  "f170/3.3.3": [
   {
-   "exam": "Hormone replacement therapy (HRT) is used during the menopause. Describe how HRT can reduce the impact of the menopause.",
+   "exam": "A woman of 52 has started hormone replacement therapy (HRT). Describe how this treatment could help her during the menopause.",
    "marks": 1,
    "pupil": "HRT contains oestrogen and progesterone.",
    "ask": "Which answer gains the mark?",
@@ -312,13 +314,13 @@ window.HumanExamTraps = {
    ],
    "a": 2,
    "fb": [
-    "This names the hormones in HRT. It does not say how the impact is reduced.",
+    "This names the hormones in HRT. It does not say how the treatment helps her.",
     "FSH and LH are not the hormones used in HRT.",
     null,
     "HRT does not make the ovaries release more eggs."
    ],
-   "hint": "The question asks about the impact of the menopause on the woman. What does she notice?",
-   "why": "Read the command. Naming the hormones answers a different question. The impact is reduced because the symptoms are reduced.",
+   "hint": "The question asks how the treatment helps her. What would she notice?",
+   "why": "Naming the hormones answers a different question. HRT helps because it reduces the symptoms of the menopause.",
    "write": "HRT reduces symptoms such as hot flushes and night sweats.",
    "from": "OCR examiners’ report, January 2026, Unit F170: some students wrote about the hormones in HRT, not about how it reduces the impact of the menopause."
   }
@@ -521,7 +523,7 @@ window.HumanExamTraps = {
  ],
  "f170/1.1.1.endosymbiosis": [
   {
-   "exam": "Mitochondria contain ribosomes. Explain why.",
+   "exam": "Some of the ribosomes in a human cell are inside its mitochondria. Explain why a mitochondrion needs its own ribosomes.",
    "marks": 2,
    "pupil": "Mitochondria evolved from bacteria, so they still have ribosomes.",
    "ask": "Which answer gains both marks?",
@@ -539,14 +541,14 @@ window.HumanExamTraps = {
     "Ribosomes do not store DNA. They make proteins."
    ],
    "hint": "What do ribosomes do in any cell? What would a mitochondrion use the product for?",
-   "why": "‘Explain why’ asks for the function here. Ribosomes make proteins, and the mitochondrion uses them as enzymes and structural proteins.",
+   "why": "The question asks what the ribosomes are for. Ribosomes make proteins, and the mitochondrion uses these proteins as enzymes and in its structure.",
    "write": "The ribosomes make proteins. The mitochondrion uses these proteins, for example as enzymes for aerobic respiration.",
-   "from": "OCR examiners’ report, January 2026, Unit F170: many students wrote that ribosomes make proteins, but few said that the mitochondrion uses these proteins. References to the origin of mitochondria were ignored."
+   "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170: many students wrote that ribosomes make proteins, but only those who did well overall said that the mitochondrion uses the proteins. References to the origin of mitochondria were ignored."
   }
  ],
  "f170/1.2.2": [
   {
-   "exam": "Bone is a specialised connective tissue. Give one feature of bone tissue that makes it a specialised connective tissue.",
+   "exam": "A technician looks at bone tissue under a microscope. Give one feature that makes bone a specialised connective tissue.",
    "marks": 1,
    "pupil": "Bone is strong, so it supports the body.",
    "ask": "Which answer gains the mark?",
@@ -563,7 +565,7 @@ window.HumanExamTraps = {
     null,
     "This is a function of the skeleton, not a feature of the tissue."
    ],
-   "hint": "The question asks about the tissue. What would you see in bone tissue under a microscope?",
+   "hint": "The question asks about the tissue. What would the technician see?",
    "why": "Give a structural feature of the tissue: its cells (osteocytes), its fibres, or its matrix. Do not give a job that bone does.",
    "write": "Bone has a calcified matrix. (Or: bone contains osteocytes.)",
    "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170: many students gave functions, such as strength or movement. Functions were not accepted."
@@ -596,13 +598,13 @@ window.HumanExamTraps = {
  ],
  "f170/2.1.4.artificial": [
   {
-   "exam": "Explain one disadvantage of an artificial organ for a patient.",
+   "exam": "A patient has a mechanical pump fitted to support a weak ventricle. Explain one disadvantage of this device for the patient.",
    "marks": 2,
-   "pupil": "It could malfunction. It is also very expensive.",
+   "pupil": "It could wear out. It could also cause blood clots.",
    "ask": "Which answer gains both marks?",
    "opts": [
-    "It could malfunction, and it could also wear out after a number of years",
-    "It could malfunction, so the patient may need another operation to replace it",
+    "It could wear out, and it could also cause blood clots inside the patient",
+    "It could wear out, so the patient may need another operation to replace it",
     "It is expensive, so not every hospital can afford to offer it to patients",
     "It is not natural, so some people think that it is wrong to use one"
    ],
@@ -615,13 +617,13 @@ window.HumanExamTraps = {
    ],
    "hint": "‘Explain one’ means one disadvantage and then what it means for the patient.",
    "why": "Give one disadvantage, then its impact on the patient. A second disadvantage does not gain the second mark.",
-   "write": "The artificial organ could malfunction, so the patient may need another operation to replace it.",
+   "write": "The pump could wear out, so the patient may need another operation to replace it.",
    "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170: some students gave two disadvantages with no impact on the patient. Cost and ethical issues were not accepted."
   }
  ],
  "f170/2.2.3.othertests": [
   {
-   "exam": "A person has asthma. Name the test that shows whether the airways are inflamed.",
+   "exam": "A doctor thinks that the airways of a patient with asthma are inflamed. Name a test that could show this.",
    "marks": 1,
    "pupil": "A sphygmomanometer test.",
    "ask": "Which answer is correct?",
@@ -641,13 +643,12 @@ window.HumanExamTraps = {
    "hint": "Which test measures a gas in the air that is breathed out?",
    "why": "A FeNO test measures nitric oxide in the breath. A high level points to inflamed airways.",
    "write": "A FeNO test.",
-   "from": "OCR examiners’ report, June 2026, Unit F170: a number of students chose the sphygmomanometer test.",
-   "fixed": false
+   "from": "OCR examiners’ report, June 2026, Unit F170: a number of students chose the sphygmomanometer test."
   }
  ],
  "f170/3.1.1.sources": [
   {
-   "exam": "Erythropoietin (EPO) is a hormone made by the kidney. Name the blood vessel that carries EPO away from the kidney.",
+   "exam": "The kidneys release the hormone erythropoietin (EPO) into the blood. Name the blood vessel that takes this blood out of each kidney.",
    "marks": 1,
    "pupil": "The renal artery.",
    "ask": "Which answer is correct?",
@@ -672,7 +673,7 @@ window.HumanExamTraps = {
  ],
  "f170/3.2.2": [
   {
-   "exam": "Name the chambers in the brain that contain cerebrospinal fluid.",
+   "exam": "A brain scan shows four connected chambers filled with cerebrospinal fluid. Name these chambers.",
    "marks": 1,
    "pupil": "The cerebellum.",
    "ask": "Which answer is correct?",
@@ -692,7 +693,7 @@ window.HumanExamTraps = {
    "hint": "The same word is used for two chambers of the heart.",
    "why": "The ventricles are chambers inside the brain. Cerebrospinal fluid moves between the ventricles and the central canal of the spinal cord.",
    "write": "The ventricles.",
-   "from": "OCR examiners’ report, June 2026, Unit F170: very few students were correct. Many named regions of the brain, such as the cerebellum."
+   "from": "OCR examiners’ report, June 2026, Unit F170: very few students were correct. Some named regions of the brain, such as the cerebellum."
   }
  ],
  "f170/4.1.2": [
@@ -742,7 +743,7 @@ window.HumanExamTraps = {
    "hint": "What is the cause of PKD? Do the treatments change that cause?",
    "why": "PKD is caused by a mutation. Treatments such as blood pressure medicines or dialysis manage its effects. They do not remove the cause.",
    "write": "The treatments manage the symptoms of PKD. They do not remove the inherited cause.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: most students did not gain this mark. Treatment manages the symptoms of a genetic disease."
+   "from": "OCR examiners’ report, June 2026, Unit F171: most students struggled to gain this mark. Treatment manages the symptoms of a genetic disease."
   }
  ],
  "f171/1.3.1.bacteria": [
@@ -799,7 +800,7 @@ window.HumanExamTraps = {
    "marks": 6,
    "ask": "Which plan could reach the highest level?",
    "opts": [
-    "Describe how each column of the table changes over the ten winters",
+    "Describe how each column of the table changes over the ten winters, with the highest and lowest values",
     "Use figures from the table to reach a conclusion about the programme",
     "Explain how a vaccine gives immunity, without using the table",
     "Use figures from the table, reach a conclusion, and explain how the vaccine gives immunity"
