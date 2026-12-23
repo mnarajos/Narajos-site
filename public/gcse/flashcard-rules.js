@@ -20,6 +20,11 @@ window.KeystoneGcseFlashRules={
   ],
   reject:[
    ["Nucleus", ["nucleolus", "cell membrane", "cytoplasm"]],
+   ["Amylase", ["protease", "lipase"]],
+   ["Liver", ["gallbladder", "gall bladder"]],
+   ["Arteries", ["veins", "vein"]],
+   ["Capillaries", ["arteries", "artery", "veins", "vein"]],
+   ["Left ventricle", ["right ventricle", "left atrium", "right atrium"]],
   ]
  },
  STRICT:[

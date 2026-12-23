@@ -20,8 +20,8 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What is the action of lipase?","Breaks down lipids into fatty acids and glycerol",["digests lipids"]],
  ["Where is bile produced?","Liver"],
  ["What are the two main actions of bile in digestion?","Neutralises stomach acid and emulsifies fats"],
- ["Which blood vessels carry blood away from the heart?","Arteries"],
- ["Which blood vessels have very thin walls for exchange of substances?","Capillaries"],
+ ["Which blood vessels carry blood away from the heart?","Arteries",["artery"]],
+ ["Which blood vessels have very thin walls for exchange of substances?","Capillaries",["capillary"]],
  ["Which part of the heart pumps oxygenated blood to the body?","Left ventricle"],
  ["What is the function of haemoglobin?","Transport oxygen in red blood cells",["carry oxygen"]],
  ["Name one lifestyle factor that increases coronary heart disease risk.","Smoking",["poor diet","lack of exercise","obesity"]]
