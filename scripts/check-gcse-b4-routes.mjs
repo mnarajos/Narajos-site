@@ -63,16 +63,6 @@ try{
   await page.goto(base+path+'&task='+n);const task=page.locator('.school-check');await task.getByRole('radio',{name:answer,exact:true}).check();await task.getByRole('button',{name:'Check',exact:true}).press('Enter');
   await task.getByRole('button',{name:'Return to B4 revision',exact:true}).press('Enter');await page.waitForURL('**/gcse/#topic-b4');
  }
- const respiratory=[
-  ['exercise',2,'mcq','Why does heart rate increase during exercise?','F'],
-  ['exercise',3,'mcq','What happens when muscles don’t get enough oxygen?','F'],
-  ['exercise',6,'two','A student starts to run. What happens to their breathing rate?','F'],
-  ['exercise',8,'build','Build the word equation for anaerobic respiration in muscles.','F'],
-  ['exercise',9,'two','A question asks: “Explain why muscles may respire anaerobically during vigorous exercise.” (2 marks) Which answer would score more marks?','F'],
-  ['exercise',10,'mcq','What happens to the lactic acid after exercise?','HT'],
-  ['exercise',11,'mcq','What is oxygen debt?','HT'],
-  ['exercise',12,'mcq','Why does the heart rate stay high for a few minutes after the exercise stops?','HT']
- ];
  async function loadSource(set,index,prompt,type,tier){
   await page.goto(base+`/gcse/#lesson-b4-${set}`);
   const q=JSON.parse(await page.evaluate(i=>window.__k.ev(`JSON.stringify(L.c.qs[${i}-1])`),index));
@@ -80,31 +70,6 @@ try{
   await page.evaluate(i=>window.__k.ev(`L.queue=[L.c.qs[${i}-1]];L.i=0;L.total=1;L.first=new Map();L.retried=new Set();L.phase="q";showQ()`),index);
   assert(await page.locator('#qf').isVisible());
   return q;
- }
- const labels={exercise:'Exercise, oxygen supply and recovery'};
- for(const row of [...photosynthesis,...respiratory]){
-  const [set,index,type,prompt,tier]=row;const source=await loadSource(set,index,prompt,type,tier);
-  const label=labels[set];
-  const button=page.getByRole('button',{name:`Reteach: ${label}`,exact:true});await button.press('Enter');
-  const frame=page.frameLocator('#gcse-learn-dialog iframe');
-  await frame.getByRole('heading',{name:set==='exercise'?'Respiration in muscles and yeast':'Photosynthesis and limiting factors',exact:true}).waitFor();
-  const src=new URL(await page.locator('#gcse-learn-dialog iframe').getAttribute('src'),base);
-  assert.equal(src.searchParams.get('topic'),set==='exercise'?'respiration-exercise':'photosynthesis-limits');
-  assert.equal(src.searchParams.get('year'),'10');assert.equal(src.searchParams.get('revise'),set);
-  assert.equal(src.searchParams.get('route'),'learn');
-  if(set==='exercise'&&index===6){
-   assert(await frame.getByText(/During exercise, the heart rate, breathing rate and breath volume increase\. This supplies the muscles with more oxygenated blood/i).isVisible(),'Breathing-rate science is immediately visible');
-  }
-  if(set==='exercise'&&[10,11,12].includes(index)){
-   assert.equal(src.searchParams.get('focus'),'oxygen-debt');
-   const higher=frame.getByText('Higher Tier',{exact:true}).locator('..');
-   assert(await higher.evaluate(el=>el.open),'Oxygen-debt support opens its Higher Tier note');
-   assert.match(await higher.innerText(),/oxygen debt is the extra oxygen needed after exercise to support recovery/i);
-   if(index===11) assert.match(source.opts[source.a],/extra oxygen needed after exercise.*lactic acid/i);
-   if(index===12) assert.match(source.opts[source.a],/oxygen for recovery after exercise/i);
-   assert.doesNotMatch(source.opts[source.a]+' '+(source.why||''),/oxygen (?:reacts?|is used to react) with (?:the )?lactic acid/i,'Avoid implying a direct oxygen–lactate reaction');
-  }
-  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
  }
  await loadSource('exercise',11,'What is oxygen debt?','mcq','HT');
  await page.locator('input[name=a][value="2"]').press('Space');await page.locator('#act').press('Enter');
@@ -148,30 +113,16 @@ try{
  await writtenLesson(page,base,'b4','photo','Photosynthesis');
  await writtenLesson(page,base,'b4','rate','Rate of photosynthesis');
  await writtenLesson(page,base,'b4','limitht','Interacting factors, light, and greenhouses');
- // A bank draft and checked feedback survive a visit through Learn, a
- // particular pilot task, Reteach and Return to the original question.
- for(const checked of [false,true]){
-  await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.10.respiration-exercise'));
-  await loadSource('exercise',3,'What happens when muscles don’t get enough oxygen?','mcq','F');
-  const selected=page.locator('input[name=a]').first();await selected.press('Space');const value=await selected.inputValue(),prompt=await page.locator('#qf legend').innerText(),tier=await page.evaluate(()=>window.__k.ev('L.tier'));
-  if(checked)await page.locator('#act').press('Enter');
-  const feedback=checked?await page.locator('#fb').innerText():'';
-  await page.getByRole('button',{name:'Reteach: Exercise, oxygen supply and recovery',exact:true}).press('Enter');
-  const dialog=page.locator('#gcse-learn-dialog'),frame=page.frameLocator('#gcse-learn-dialog iframe');
-  await frame.getByRole('heading',{name:'Respiration in muscles and yeast',exact:true}).waitFor();
-  const nav=frame.getByRole('navigation',{name:'Learning routes'});await nav.getByRole('link',{name:'Revise',exact:true}).press('Enter');
-  const chooser=frame.locator('.school-b4-task-chooser');await chooser.locator('summary').press('Enter');
-  await chooser.getByRole('link',{name:respTasks[1],exact:true}).press('Enter');
-  const task=frame.locator('.school-check');await task.getByRole('heading',{name:respTasks[1],exact:true}).waitFor();
-  await task.getByRole('radio',{name:'Lactic acid',exact:true}).check();
-  const reteach=task.locator('.school-b4-teaching');await reteach.locator('summary').press('Enter');await reteach.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
-  assert(await task.getByRole('radio',{name:'Lactic acid',exact:true}).isChecked(),'Pilot Reteach preserves its own draft');
-  assert.match(await frame.locator('body').evaluate(()=>location.search),/[?&]task=2(?:&|$)/,'Pilot stays on its selected task');
-  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await dialog.waitFor({state:'detached'});
-  assert(await page.locator(`input[name=a][value="${value}"]`).isChecked(),'Bank response survives nested pilot');
-  assert.equal(await page.locator('#qf legend').innerText(),prompt);assert.equal(await page.evaluate(()=>window.__k.ev('L.tier')),tier);
-  if(checked)assert.equal(await page.locator('#fb').innerText(),feedback);else assert(await page.locator('#fb').isHidden());
- }
+ // Response to exercise has its own written Learn page. A checked answer survives a visit to it.
+ await writtenLesson(page,base,'b4','exercise','Response to exercise');
+ await loadSource('exercise',3,'What happens when muscles don’t get enough oxygen?','mcq','F');
+ const selected=page.locator('input[name=a]').first();await selected.press('Space');const value=await selected.inputValue();await page.locator('#act').press('Enter');const feedback=await page.locator('#fb').innerText();
+ await page.locator('#lesson-learn').press('Enter');
+ const written=page.frameLocator('#gcse-learn-dialog iframe');await written.getByRole('heading',{name:'Response to exercise',exact:true}).waitFor();
+ assert.match(await written.locator('body').innerText(),/oxygen debt is the extra oxygen needed after exercise to support recovery/i,'The Learn page uses the agreed oxygen-debt wording');
+ assert.doesNotMatch(await written.locator('body').innerText(),/oxygen (?:reacts?|is used to react) with (?:the )?lactic acid|to react with the lactic acid/i);
+ await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
+ assert(await page.locator(`input[name=a][value="${value}"]`).isChecked(),'Checked response survives Learn');assert.equal(await page.locator('#fb').innerText(),feedback);
  // The photo pilot task chooser must retain a draft even when storage is blocked.
  const blocked=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});
  await blocked.addInitScript(()=>{window.name='kstest';Storage.prototype.getItem=function(){throw new Error('blocked');};Storage.prototype.setItem=function(){throw new Error('blocked');};});

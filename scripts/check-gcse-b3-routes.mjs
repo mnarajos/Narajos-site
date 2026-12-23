@@ -8,7 +8,6 @@ import { completeInlineLesson } from './senior-lesson-helpers.mjs';
 // authored prompt, type and tier as well so a future insertion cannot silently
 // move an approval to a different task.
 const reviewed=[
- ['vaccination',11,'mcq','How does a vaccine protect a person from a disease?','vaccine-memory'],
  ['traps',8,'pick','A student wrote this about vaccination.','vaccine-memory'],
  ['traps',13,'two','Which explanation fits? Why are antibiotics not prescribed for a cold?','vaccine-memory','Why antibiotics do not treat viruses'],
  ['traps',7,'mcq','A person with flu takes a painkiller. What does the painkiller do?','prevention-and-medicines']
@@ -26,9 +25,9 @@ const lessons={
  'vaccine-memory':{title:'Vaccination and the immune response',sets:[['vaccination','Vaccination'],['traps','Exam traps: Infection and response']]},
  'prevention-and-medicines':{title:'Preventing transmission and testing medicines',sets:[['viral','Viral diseases'],['bacterial','Bacterial diseases'],['fungprot','Fungal and protist diseases'],['pathogens','Pathogens and how they spread'],['drugs','Antibiotics and painkillers'],['devel','Discovering and developing drugs'],['traps','Exam traps: Infection and response']]}
 };
-// These six lessons have their own written Learn page. The shared lesson still links to their question sets at its end,
+// These seven lessons have their own written Learn page. The shared lesson still links to their question sets at its end,
 // but the topic row, the Learn tab and Reteach open the written page, and no question is matched to the shared lesson.
-const written={pathogens:'Pathogens and how they spread',viral:'Viral diseases',bacterial:'Bacterial diseases',fungprot:'Fungal and protist diseases',drugs:'Antibiotics and painkillers',devel:'Discovering and developing drugs'};
+const written={vaccination:'Vaccination',pathogens:'Pathogens and how they spread',viral:'Viral diseases',bacterial:'Bacterial diseases',fungprot:'Fungal and protist diseases',drugs:'Antibiotics and painkillers',devel:'Discovering and developing drugs'};
 const {server,base}=await servePublic();let browser;
 try {
  browser=await chromium.launch({headless:true,...(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{})});
@@ -117,8 +116,8 @@ try {
   assert.match(feedback,value==='1'?/stimulates the immune system/i:/antigens or instructions/i);
   const prompt=await page.locator('#qf legend').innerText();
   const tier=await page.evaluate(()=>window.__k.ev('L.tier'));
-  await page.getByRole('button',{name:'Reteach: Vaccination and the immune response',exact:true}).press('Enter');
-  await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:lessons['vaccine-memory'].title,exact:true}).waitFor();
+  await page.getByRole('button',{name:'Reteach: Vaccination',exact:true}).press('Enter');
+  await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:'Vaccination',exact:true}).waitFor();
   await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
   await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
   assert(await page.locator(`input[name=a][value="${value}"]`).isChecked(),'Checked MCQ selection survives Learn');
