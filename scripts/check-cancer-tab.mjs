@@ -95,19 +95,23 @@ try {
   await check(); await until(page, '#ca-fb', /Not yet\. Cell division is still controlled/);
   await page.locator('#ca-hintb').click(); await until(page, '#ca-hint', /Hint:/);
   await me('onc', 'fewer'); await check(); await until(page, '#ca-fb', /Not yet\. Change only the tumour suppressor gene/);
-  const doing = { 1: async () => { await reset(); await mut('tsg'); }, 4: async () => { await reset(); await me('onc', 'more'); await check(); await until(page, '#ca-fb', /Not yet\. Cell division is still controlled\. Try the other change/); await me('onc', 'fewer'); }, 6: async () => { await reset(); await oest(true); } };
-  const answers = { 2: 'The gene is not transcribed, so the protein that slows cell division is not made.', 3: 'The amino acid sequence of the protein is altered', 5: 'A tumour suppressor gene causes harm when its protein is not made', 7: 'Oestrogen binds to its receptor in the cell', 8: 'Cells of a malignant tumour can spread' };
-  for (let n = 1; n <= 8; n++) {
-    await until(page, '#ca-task', new RegExp(`Task ${n} of 8`, 'i'));
+  const doing = { 1: async () => { await reset(); await mut('tsg'); }, 4: async () => { await reset(); await me('onc', 'more'); await check(); await until(page, '#ca-fb', /Not yet\. Cell division is still controlled\. Try the other change/); await me('onc', 'fewer'); }, 7: async () => { await reset(); await oest(true); } };
+  const answers = { 2: 'The gene is not transcribed, so the protein that slows cell division is not made.', 3: 'The amino acid sequence of the protein is altered', 5: 'A tumour suppressor gene causes harm when its protein is not made', 6: 'It stays the same. Methylation is not a mutation.', 8: 'Oestrogen binds to its receptor in the cell', 9: 'Cells of a malignant tumour can spread' };
+  const places = new Set(); // where the correct option is shown: it must not always be first
+  for (let n = 1; n <= 9; n++) {
+    await until(page, '#ca-task', new RegExp(`Task ${n} of 9`, 'i'));
     if (answers[n]) {
       assert.equal(await page.locator('#ca-task input[type=radio]').count(), 4, 'four options in cancer task ' + n);
+      places.add(await page.locator('#ca-task input[type=radio]').evaluateAll(rs => rs.findIndex(r => r.value === '0')));
+      if (n === 6) { await choose('It changes, because methylation is a type of gene mutation.'); await check(); await until(page, '#ca-fb', /Not yet\..*leaves every base in place/); }
       if (n === 2) { await choose('The base sequence of the gene is changed'); await check(); await until(page, '#ca-fb', /Not yet\..*do not change the base sequence/); }
       await choose(answers[n]);
     } else await doing[n]();
     await check(); await until(page, '#ca-fb', /^Correct\./);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'ca-fb', 'feedback takes focus');
-    if (n < 8) await page.locator('#ca-next').click();
+    if (n < 9) await page.locator('#ca-next').click();
   }
+  assert.ok(places.size >= 3, 'the correct option is shown in different places from task to task');
   // ---- Investigate further ----
   await page.locator('#ca-areas').getByRole('button', { name: 'Investigate further' }).click();
   await until(page, '#ca-task', /Task 1 of 6/i);
@@ -171,7 +175,7 @@ try {
   }
   await page.close();
   assert.deepEqual(errors, [], 'no console errors');
-  console.log('Cancer tab: tumour suppressor gene and oncogene (methylation both ways and mutation), oestrogen and a receptor-blocking drug, benign and malignant, 16 tasks, keyboard, tabs, 1280 px and 320 px passed.');
+  console.log('Cancer tab: tumour suppressor gene and oncogene (methylation both ways and mutation), oestrogen and a receptor-blocking drug, benign and malignant, 17 tasks, keyboard, tabs, 1280 px and 320 px passed.');
 } finally {
   await browser.close();
   site.server.close();

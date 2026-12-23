@@ -164,10 +164,10 @@ try {
     if (make[n]) await make[n]();
     else {
       // multiple choice: a wrong answer gives its own feedback, then the right one is accepted
-      await task.locator('input[type=radio]').nth(1).check();
+      await task.locator('input[type=radio][value="1"]').check();
       await task.getByRole('button', { name: 'Check' }).click();
       assert.match(await task.locator('#mu-fb').innerText(), /^Not yet\. \S/);
-      await task.locator('input[type=radio]').nth(0).check();
+      await task.locator('input[type=radio][value="0"]').check();
     }
     await task.getByRole('button', { name: 'Check' }).click();
     assert.match(await task.locator('#mu-fb').innerText(), /^Correct\. \S/, `Core task ${n}`);
@@ -179,7 +179,7 @@ try {
   await task.getByRole('button', { name: 'Show the mutated gene' }).click();
   assert.match(await result(page), /72 bases before, 71 bases after\. Compare the two genes/);
   assert.doesNotMatch(await result(page), /Frame shift/);
-  await task.locator('input[type=radio]').nth(0).check();
+  await task.locator('input[type=radio][value="0"]').check();
   await task.getByRole('button', { name: 'Check' }).click();
   assert.match(await task.locator('#mu-fb').innerText(), /^Correct\./);
   assert.match(await result(page), /Frame shift\. From triplet 12 onwards/);

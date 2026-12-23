@@ -2340,6 +2340,8 @@ const MU=(function(){
 
   /* ---- tasks ---- */
   const inT=(m,t)=>m&&tripletOf(m.pos)===t;
+  /* Options are written with the correct one first; they are shown in a fixed, mixed order that differs from task to task. */
+  function optOrder(id,n){let h=7;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=(Math.imul(h,1103515245)+12345)>>>0;const j=(h>>>16)%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
   const K=t=>({t,ok:true}), X=(t,fb)=>({t,fb});
   const TASKS={core:[
     {id:"c1",at:3,type:"make",q:"Triplet 3 codes for His. Make a substitution in triplet 3 that leaves the sequence of amino acids unchanged.",
@@ -2430,7 +2432,7 @@ const MU=(function(){
       h+=`<p><label for="mu-w"><b>${esc(t.q)}</b> (${t.marks} marks)</label></p><textarea id="mu-w" aria-describedby="mu-wn"></textarea><p class="mu-note" id="mu-wn">Write your answer here or on paper. It is not saved or marked: compare it with the marking points yourself.</p>`
         +`<details><summary>Compare with the marking points</summary><ol>${t.points.map(p=>"<li>"+esc(p)+"</li>").join("")}</ol><p><b>An answer that gains full marks:</b> ${esc(t.model)}</p></details>`;
     } else {
-      if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${t.opts.map((o,j)=>`<label><input type="radio" name="mu-o" value="${j}"${M.pick[t.id]===j?" checked":""}${M.done[t.id]?" disabled":""}><span>${esc(o.t)}</span></label>`).join("")}</fieldset>`;
+      if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${optOrder("mu-o"+t.id,t.opts.length).map(j=>`<label><input type="radio" name="mu-o" value="${j}"${M.pick[t.id]===j?" checked":""}${M.done[t.id]?" disabled":""}><span>${esc(t.opts[j].t)}</span></label>`).join("")}</fieldset>`;
       else h+=`<p><b>${esc(t.q)}</b></p><p class="mu-note">Make the change in the model, then press Check.</p>`;
       if(t.mystery&&!M.done[t.id]) h+=`<div class="mu-row"><button type="button" class="act" id="mu-myst">Show the mutated gene</button></div>`;
       if(M.hint[t.id]&&!M.done[t.id]) h+=`<p class="mu-fb" id="mu-hint" tabindex="-1"><b>Hint:</b> ${esc(t.hint)}</p>`;
@@ -2770,7 +2772,7 @@ const CA=(function(){
         +fact("Methylation",dots(C.onc.me))+fact("Base sequence",C.onc.mut?"changed by a mutation":"normal")
         +fact("Transcription",oL==="more"?"transcribed more than normal":oL==="less"?"transcribed less than normal":"transcribed only when needed",oL==="more")
         +fact("Protein",C.onc.mut?"always active":oL==="more"?"too much is made":oL==="less"?"less is made":"made only when needed",oncOver())+"</dl></div>"
-      +'<p class="ca-key">More yellow dots mean more methylation of the gene. Methylation does not change the base sequence.</p>';
+      +'<p class="ca-key">Each yellow dot stands for methyl groups on the DNA of the gene. More dots mean more methylation. Methylation does not change the base sequence.</p>';
   }
   function divHTML(){
     const u=uncontrolled();
@@ -2806,6 +2808,7 @@ const CA=(function(){
   function reset(){ C.tsg={me:"normal",mut:false}; C.onc={me:"normal",mut:false}; C.oest=false; C.drug=false; draw(); }
 
   /* ---- tasks ---- */
+  function optOrder(id,n){let h=7;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=(Math.imul(h,1103515245)+12345)>>>0;const j=(h>>>16)%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
   const K=t=>({t,ok:true}), X=(t,fb)=>({t,fb});
   const onlyTsg=()=>C.onc.me==="normal"&&!C.onc.mut&&!C.oest&&!C.drug, onlyOnc=()=>C.tsg.me==="normal"&&!C.tsg.mut&&!C.oest&&!C.drug;
   const TASKS={core:[
@@ -2829,6 +2832,10 @@ const CA=(function(){
      hint:"Compare what goes wrong with each protein when cell division is not controlled.",
      opts:[K("A tumour suppressor gene causes harm when its protein is not made or does not work; a proto-oncogene when its protein is made too much or is always active."),X("Both genes cause harm when their methylation increases.","Increased methylation of the proto-oncogene means less of its protein, which does not cause a tumour."),X("Both genes code for proteins that slow cell division.","The protein of the proto-oncogene stimulates cell division."),X("A proto-oncogene causes harm when it is not transcribed.","With less of its protein, cell division is stimulated less.")],
      ok:"The two genes act in opposite ways, so opposite changes in methylation are the abnormal ones. In a cancer cell the proto-oncogene has already become an oncogene, so AQA's questions and mark schemes write oncogene. Proto-oncogene is not on the specification and is neither credited nor penalised."},
+    {id:"k9",type:"mcq",q:"When the methylation of a gene changes, what happens to the base sequence of the gene?",
+     hint:"Change the methylation of either gene, then read its Base sequence line.",
+     opts:[K("It stays the same. Methylation is not a mutation."),X("It changes, because methylation is a type of gene mutation.","A mutation is a change in the base sequence. Methylation adds methyl groups to the DNA and leaves every base in place."),X("Bases are deleted where the methyl groups are added.","No bases are removed. The methyl groups are added to bases that stay in the sequence."),X("The DNA base sequence stays the same, but mRNA with a different base sequence is made.","The mRNA has the same base sequence as before. Methylation changes how much mRNA is made.")],
+     ok:"Methylation changes whether a gene is transcribed, not its base sequence. AQA's mark schemes reject an answer that calls methylation a mutation."},
     {id:"k6",type:"make",q:"Start again. Find out what happens when a high concentration of oestrogen in the blood reaches a breast cell.",
      hint:"Use the oestrogen buttons, and change nothing else.",
      check:()=>C.oest&&!C.drug&&C.tsg.me==="normal"&&!C.tsg.mut&&C.onc.me==="normal"&&!C.onc.mut?true:"Set the oestrogen concentration to High and leave everything else unchanged.",
@@ -2884,7 +2891,7 @@ const CA=(function(){
       h+=`<p><label for="ca-w"><b>${esc(t.q)}</b> (${t.marks} marks)</label></p><textarea id="ca-w" aria-describedby="ca-wn"></textarea><p class="mu-note" id="ca-wn">Write your answer here or on paper. It is not saved or marked: compare it with the marking points yourself.</p>`
         +`<details><summary>Compare with the marking points</summary><ol>${t.points.map(p=>"<li>"+esc(p)+"</li>").join("")}</ol><p><b>An answer that gains full marks:</b> ${esc(t.model)}</p></details>`;
     } else {
-      if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${t.opts.map((o,j)=>`<label><input type="radio" name="ca-o" value="${j}"${C.pick[t.id]===j?" checked":""}${C.done[t.id]?" disabled":""}><span>${esc(o.t)}</span></label>`).join("")}</fieldset>`;
+      if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${optOrder("ca-o"+t.id,t.opts.length).map(j=>`<label><input type="radio" name="ca-o" value="${j}"${C.pick[t.id]===j?" checked":""}${C.done[t.id]?" disabled":""}><span>${esc(t.opts[j].t)}</span></label>`).join("")}</fieldset>`;
       else h+=`<p><b>${esc(t.q)}</b></p><p class="mu-note">Do it in the model, then press Check.</p>`;
       if(C.hint[t.id]&&!C.done[t.id]) h+=`<p class="mu-fb" id="ca-hint" tabindex="-1"><b>Hint:</b> ${esc(t.hint)}</p>`;
       if(C.done[t.id]) h+=`<p class="mu-fb ok" id="ca-fb" tabindex="-1"><b>Correct.</b> ${esc(t.ok)}</p>`;
