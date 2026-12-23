@@ -67,6 +67,15 @@ try {
     assert(dn.y > n.y, 'denominator sits under the numerator');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'no sideways scroll at ' + width);
     if (width === 320) await page.locator('#frac-test').screenshot({path: '/tmp/fractions-320.png'});
+    // A marker split by a power cannot be converted, but it must not freeze the page.
+    const alive = await Promise.race([
+      page.evaluate(() => new Promise(done => {
+        const p = document.createElement('p'); p.innerHTML = '⟦1 × 10<sup>−10</sup>|1 × 10<sup>−14</sup>⟧'; document.body.append(p);
+        setTimeout(() => { p.remove(); done(true); }, 300);
+      })),
+      new Promise(done => setTimeout(() => done(false), 5000))
+    ]);
+    assert.equal(alive, true, 'a split fraction marker must not freeze the page');
     // Check the real answer: a split R<sub>f</sub> label used to sit above its fraction.
     await page.goto(site.base + '/gcse/practicals/#chromatography');
     const answer = page.locator('article[data-vocabulary-topic="c8"] details');

@@ -75,6 +75,22 @@ export const gcseLearnTextC3 = {
    "A more concentrated solution has more solute in the same volume."
   ]
  },
+ "c4-series": {
+  idea: "The reactivity series puts metals in order, from the most reactive to the least reactive. The order comes from the way that the metals react.",
+  parts: [
+   ["The order", "The diagram below shows the reactivity series. Potassium is the most reactive metal in it, and copper is the least reactive. Carbon and hydrogen are not metals. They are included so that you can compare them with the metals."],
+   ["Why some metals are more reactive", "When a metal reacts, its atoms lose electrons and form positive ions. Some metals do this more easily than others. The greater the tendency of a metal to form positive ions, the more reactive it is."],
+   ["Reactions with water and acid", "Potassium, sodium, lithium and calcium react with cold water. They make a metal hydroxide and hydrogen. The photo below shows potassium. Magnesium, zinc and iron react very slowly with cold water, but they react with dilute acids. Copper does not react with water or with dilute acids."],
+   ["Displacement", "A more reactive metal can displace a less reactive metal from its compound. For example, iron is more reactive than copper. If you put iron into copper sulfate solution, a brown solid forms on the iron. The word equation is: iron + copper sulfate → iron sulfate + copper. If you put copper into iron sulfate solution, there is no reaction."],
+   ["Comparing metals in an experiment", "Add each metal to dilute hydrochloric acid and measure the highest temperature. Use the same volume of acid and the same mass of metal each time. The most reactive metal gives the largest rise in temperature."]
+  ],
+  watch: "Compare the two metals. A metal displaces another metal only if it is more reactive. If a question asks for an observation, write what you can see, such as a brown solid on the iron.",
+  take: [
+   "Most to least reactive: potassium, sodium, lithium, calcium, magnesium, (carbon), zinc, iron, (hydrogen), copper.",
+   "The greater the tendency of a metal to form positive ions, the more reactive it is.",
+   "A more reactive metal displaces a less reactive metal from its compound."
+  ]
+ },
  "c4-oxides": {
   idea: "Oxidation is the gain of oxygen and reduction is the loss of oxygen.",
   parts: [

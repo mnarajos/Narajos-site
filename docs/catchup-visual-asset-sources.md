@@ -190,6 +190,26 @@ Owner decision, 22 December 2026: Narajos is non-commercial, so images under non
 
 Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-warming`, but the photograph is in `b7-land`. The sentence moved to `b7-land`.
 
+### GCSE Learn pictures added 23 December 2026: bonding, reactivity, respiration, homeostasis, efficiency and electrical power
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `lorry-in-wind-tunnel.webp` (960 x 610) | [ARC-2010-ACD10-0020-065, NASA](https://images.nasa.gov/details/ARC-2010-ACD10-0020-065) | NASA/Dominic Hart | Public domain (NASA) | Converted from Adobe RGB to sRGB, cropped, resized, WebP. The source calls it a smoke test in a wind tunnel, for work to cut the fuel that lorries use. | GCSE Learn `p1-efficiency`, after part 5 |
+| `own-photos/ear-thermometer-screen.webp` (740 x 740) | Photo bank `own-185.webp` | Dr Narajos | Author's own photograph | Cropped to the screen | GCSE Learn `b5-homeo`, after part 2 |
+
+Also used again: `chlorine-bromine-iodine-bulbs` in `c2-covalent`, `potassium-water` in `c4-series`, `wholemeal-bread` in `b4-resp` and `toaster-elements-glowing` in `p2-power`. Each has a new caption for its new lesson.
+
+### GCSE Learn pictures added 23 December 2026: density, changes of state, internal energy and contamination
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `contributed-photos/density-equipment-and-objects.webp` (960 x 790) | Photo bank `meade-b2-064.webp` | Mr R Meade | With permission | Cropped, enlarged | GCSE Learn `p3-density`, after part 4 |
+| `contributed-photos/density-by-displacement-steps.webp` (960 x 722) | Photo bank `meade-b2-053.webp` | Mr R Meade | With permission | Four panels cropped, put in the order of the method and lettered A to D | GCSE Learn `p3-density`, after part 5 |
+| `icicles-on-a-chain.webp` (960 x 1013) | [KSC-2010-1047, NASA](https://images.nasa.gov/details/KSC-2010-1047) | NASA | Public domain (NASA) | Cropped, resized, WebP. The source gives the place (Kennedy Space Center, Florida) and the cold weather. | GCSE Learn `p3-states`, after part 5 |
+| `hot-laboratory-manipulator-arms.webp` (960 x 766) | [GRC-2001-C-01265, NASA](https://images.nasa.gov/details/GRC-2001-C-01265) | NASA | Public domain (NASA) | Cropped to leave out the NASA emblem and the printed title, resized, WebP. The source title is "Plum Brook Reactor Facility, manipulator arm control room". The caption explains what such arms are for. | GCSE Learn `p4-contam`, after part 4 |
+
+Also used again: `melting-ice-at-zero.webp`, in `p3-internal` after part 2. Its other uses are in Chemistry (`c2-states`) and KS3.
+
 ### GCSE Learn pictures added 23 December 2026: Infection and response
 
 | File | Source | Creator | Licence | Changes | Used in |
@@ -415,7 +435,8 @@ Non-commercial licences are allowed by the owner's decision of 22 December 2026 
 | `catchup-photos/pasqueflowers-on-grassland.webp` (960 x 720) | [iNaturalist observation 112519299](https://www.inaturalist.org/observations/112519299), photo 190056756, research grade *Pulsatilla vulgaris* | Jonathan Hughes | CC0 (read from the iNaturalist API) | Resized, WebP | A-level conservation, step "Why manage succession". Rarity and need for short grassland: [Plantlife](https://www.plantlife.org.uk/plants-and-fungi/pasqueflower/) |
 | `micrographs/ileum-villi-and-microvilli.webp` (960 x 1544; two panels) | A: [Inner surface of ileum](https://wellcomecollection.org/works/rmkkq4qs) (B0001113), scanning electron micrograph. B: [Gut](https://wellcomecollection.org/works/khrr6mne) (B0007599), transmission electron micrograph of mouse intestine | A: Prof Giorgio Gabella. B: Kevin Mackenzie, University of Aberdeen. Both Wellcome Collection | CC BY 4.0, both (read from the Wellcome catalogue API) | Cropped, letters A and B and labels added, WebP. The small letters Mv and M are in the original | A-level absorption in the ileum, notes |
 | `own-photos/barley-field-and-meadow.webp` (900 x 1055; two panels) | Author's own photographs, bank nos. 133 (A) and 128 (B) | Dr Narajos | Author's own | Cropped (houses removed), letters A and B added, WebP | A-level index of diversity, step "What d tells you" |
-| `own-photos/goats-on-grassland.webp` (970 x 652) | Author's own photograph, bank no. 029 | Dr Narajos | Author's own | Cropped (fence removed), slightly brightened, WebP | A-level conservation, step "Weighing the evidence" |
+| `own-photos/goats-on-grassland.webp` (970 x 652) | Author's own photograph, bank no. 029 | Dr Narajos | Author's own | Cropped (fence removed), slightly brightened, WebP | A-level conservation, step "Weighing the evidence". Taken near Blagdon, Somerset (Dr Narajos, 23 December 2026). The caption says that grazing is used there to hold back succession; it does not say that these two goats belong to a conservation herd. Sources: University of Bristol on [goats grazing scrub in limestone gorges](https://www.bristol.ac.uk/news/2006/11468378167.html) and on [fencing rare whitebeams against goats](https://bristol.ac.uk/cabot/what-we-do/more-case-studies/2012/6.html) |
+| `own-photos/heather-heathland-cliff-top.webp` (610 x 321) | Author's own photograph, bank no. 004 | Dr Narajos | Author's own | Cropped (to the heather, leaving out the photographer's shadow), WebP | A-level succession, step "Stopping succession" |
 
 Reused files already recorded for Human Biology: `hb-lung-mitochondrion-tem.webp` and `hb-blood-cells-sem.webp` (A-level microscopes, step "TEM and SEM") and `hb-gel-electrophoresis.webp` (A-level genetic fingerprinting notes). `hb-coeliac-biopsy.webp` (Coeliac_path.jpg, Samir, English Wikipedia, CC BY-SA 3.0; already used in Human Biology coursework) is also shown in Human Biology F174 biomarkers, step "Comparing samples".
 

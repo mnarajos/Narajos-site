@@ -2260,7 +2260,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "During succession, organisms can change the conditions so other species can establish. Biodiversity often increases as new habitats develop. The resulting community depends on local conditions.",
     keyFigure: 0,
     stepFigures: [null, null, 0, 1, null],
-    stepPhotos: {1: "lichen-granite"},
+    stepPhotos: {1: "lichen-granite", 4: "heather-heathland"},
     stepHeadings: [
       "",
       "Pioneer species",

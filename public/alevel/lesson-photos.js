@@ -152,7 +152,12 @@
   "goats-on-grassland": {
    dir: "own-photos", file: "goats-on-grassland", width: 970, height: 652, own: true,
    alt: "Two goats stand on short, rocky grassland. Behind them are taller grasses, shrubs and small trees.",
-   caption: "Goats on a grazed site, with shrubs behind. A fair comparison needs a similar site that is not grazed."
+   caption: "Goats near Blagdon in Somerset, where grazing is used to hold back succession. This keeps the grassland open, but rare trees may need fencing to protect them from goats."
+  },
+  "heather-heathland": {
+   dir: "own-photos", file: "heather-heathland-cliff-top", width: 610, height: 321, own: true,
+   alt: "Low heather bushes in pink-brown flower beside a cliff-top path. More heather and grass cover the slopes beyond, above the sea.",
+   caption: "Heathland with heather in flower, on the north Cornwall coast. In many places, heathland turns into scrub and then woodland if it is not managed."
   },
   "pasqueflowers": {
    dir: "catchup-photos", file: "pasqueflowers-on-grassland", width: 960, height: 720,
