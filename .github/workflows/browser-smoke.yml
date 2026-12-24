@@ -226,6 +226,10 @@ jobs:
         run: |
           node scripts/check-alevel-probe-screening.mjs
           node scripts/check-alevel-probe-integration.mjs
+      - name: Test take-home messages and guided calculations
+        run: |
+          node scripts/check-take-home.mjs
+          node scripts/check-skill-steps.mjs
       - name: Retain viewport screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
@@ -293,6 +297,15 @@ jobs:
         run: node scripts/check-alevel-practicals.mjs
       - name: Test RP3 water potential simulation
         run: node scripts/check-rp3-simulation.mjs
+      - name: Test course take-home messages, resuming and returning to a question
+        run: |
+          node scripts/check-alevel-take-home.mjs
+          node scripts/check-school-take-home.mjs
+          node scripts/check-activity-resume.mjs
+          node scripts/check-alevel-reteach.mjs
+          node scripts/check-question-return.mjs
+          node scripts/check-alevel-direct-revise.mjs
+          node scripts/check-ks3-take-home.mjs
       - name: Retain viewport screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
@@ -373,18 +386,6 @@ jobs:
       - name: Test required-practical navigation
         run: |
           node scripts/check-lesson-resume.mjs
-          node scripts/check-take-home.mjs
-          node scripts/check-alevel-exam-traps.mjs
-          node scripts/check-gcse-exam-traps.mjs
-          node scripts/check-skill-steps.mjs
-          node scripts/check-human-exam-traps.mjs
-          node scripts/check-alevel-take-home.mjs
-          node scripts/check-school-take-home.mjs
-          node scripts/check-activity-resume.mjs
-          node scripts/check-alevel-reteach.mjs
-          node scripts/check-question-return.mjs
-          node scripts/check-alevel-direct-revise.mjs
-          node scripts/check-ks3-take-home.mjs
           node scripts/check-practical-navigation.mjs
           node scripts/check-rp6-evidence.mjs
           node scripts/check-independent-practice.mjs
@@ -718,6 +719,11 @@ jobs:
           node scripts/check-gcse-practical-videos.mjs
           node scripts/check-lesson-activities.mjs
           node scripts/check-gcse-lesson-dotx.mjs
+      - name: Test exam traps in Learn
+        run: |
+          node scripts/check-alevel-exam-traps.mjs
+          node scripts/check-gcse-exam-traps.mjs
+          node scripts/check-human-exam-traps.mjs
       - name: Retain lesson-support screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4

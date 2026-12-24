@@ -8693,6 +8693,22 @@ These four topics had low Year 11 averages (27%, 29%, 30% and 32%). The Learn pa
 - **Oxides** (`c4-oxides`, `c4-extraction`): added the transfer of oxygen from copper oxide to carbon, and the reactivity series sorted by how each metal is extracted.
 - **Limits**: vessels and capillaries are not to scale. One vena cava is drawn. The valves at the bases of the aorta and pulmonary artery are not drawn. Copper oxide is drawn as pairs of circles, not as a lattice.
 
+## 24 December 2026: A-level Learn figures reviewed, and the misleading ones redrawn
+
+All 488 drawings in the A-level Learn lessons and step lessons were looked at by eye at phone width. Most were sound. These taught something wrongly or could not be followed, so they were changed. Status: Updated and verified at phone width.
+
+- **Transcription:** the RNA was drawn away from its template. It now has two stages: RNA nucleotides pair with the template strand, then RNA polymerase joins them from 5′ to 3′ (teacher review: a single picture suggested that a part-made RNA arrives first, and an enzyme over the whole bubble hid the steps).
+- **DCPIP:** the arrow showed electrons moving from one tube of dye to the other. They now come from the chloroplasts.
+- **Gill lamellae:** water flowed across the lamellae. It now flows through the gaps between them, in a named top-down view.
+- **Alveolus:** the two cell layers were single lines. They are now flat cells, with oxygen and carbon dioxide moving opposite ways. The red blood cell is labelled RBC inside the cell, and the plasma is labelled (teacher review).
+- **Meiosis, independent segregation and crossing over:** homologous chromosomes had the same colour, so the point could not be seen. They now have two colours. Independent segregation has a vertical midline, crossing over in the long pair, and ×2 beside the arrows for the two divisions (teacher review).
+- **Vaccine memory, HIV entering the host DNA, recognising an antigen, engulfing a pathogen, enzyme inhibitors, induced fit, ATP hydrolysis:** redrawn so the drawing shows the step that the caption describes.
+- **Water movement (nine figures):** blue wavy arrows, as in the rest of the site.
+- **Animal cell, bacterial cell and diffusion in the step lessons:** these used a wide drawing with labels of about 11 px on a phone. They now use the phone-sized drawings (about 18 px). The carrier protein step now shows a carrier, not a channel.
+- **Light-dependent reaction:** "NADPH" is now "reduced NADP", which is AQA's term.
+- **Smaller faults:** a condensation arrow hidden behind a circle, a leaf label line that crossed the lower epidermis, a stray black shape in the repressor figure, and a chi-squared caption whose fraction had swallowed a word.
+
+Not changed: the label size of question figures (recorded separately), and figures whose layout is plain but correct.
 ## 24 December 2026: GCSE figures for energy changes, defence against disease and energy resources
 
 The last three topics in the Year 11 results (35%, 39% and 40%). The Learn pages and the Year 9 to 11 lessons were reviewed by eye at phone width.

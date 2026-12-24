@@ -8777,7 +8777,7 @@
       "id": "SCI-0534",
       "term": "meiosis",
       "sense": "General",
-      "definition": "A form of cell division that makes gametes (sex cells like egg and sperm) with half the usual number of chromosomes that are found in the body's cells.",
+      "definition": "Cell division that makes gametes with half the usual number of chromosomes.",
       "subject": "Biology",
       "courses": [
         "gcse",
@@ -16044,7 +16044,7 @@
       "id": "SCI-0964",
       "term": "virus",
       "sense": "General",
-      "definition": "A tiny biological entity, often described as a microorganism, that is not made of cells, is non-living, but can only reproduce inside the cells of a living thing.",
+      "definition": "A tiny, non-living particle that can only reproduce inside living cells.",
       "subject": "Biology",
       "courses": [
         "gcse"
