@@ -28,8 +28,8 @@ try {
   assert(await page.locator('#gfig').isHidden());
   assert(!(await page.locator('#rfig').evaluate(el=>el.open)));
   assert(!(await page.locator('#raw-results').evaluate(el=>el.open)));
-  await page.getByText('They gain mass in water and lose mass in 1.0 mol dm⁻³',{exact:true}).click();
-  await page.getByText('Water moves by osmosis from a higher to a lower water potential, across the cell membranes',{exact:true}).click();
+  await page.getByText('They gain mass in water and lose mass in 1.0 mol dm⁻³',{exact:true}).filter({visible:true}).click();
+  await page.getByText('Water moves by osmosis from a higher to a lower water potential, across the cell membranes',{exact:true}).filter({visible:true}).click();
   await page.getByRole('button',{name:/Hint/}).focus();await page.keyboard.press('Enter');
   assert.match(await page.locator('#task-c3').innerText(),/inside and outside/);
   assert(await page.locator('#task-c3 input[name="c3o"][value="0"]').isChecked());assert(await page.locator('#task-c3 input[name="c3r"][value="0"]').isChecked());
@@ -83,17 +83,17 @@ try {
   await number('c9',await page.evaluate(z=>Math.round(window.__rp3.psiOf(z)/10)*10,model.zero));
   assert.equal(await page.locator('#journey [aria-current="step"]').innerText(),'Review');
   assert(await page.getByRole('tab',{name:'Osmosis cell'}).isVisible());
-  await page.getByText('Water molecules move into and out of the cells at the same rate: no net movement',{exact:true}).click();
+  await page.getByText('Water molecules move into and out of the cells at the same rate: no net movement',{exact:true}).filter({visible:true}).click();
   await page.locator('#tasks [data-act="check"]').click();await next();
   await next(); // Method review.
   await number('c2',6);
-  await page.getByText('The cylinders start with slightly different masses, so percentage change makes them comparable',{exact:true}).click();
+  await page.getByText('The cylinders start with slightly different masses, so percentage change makes them comparable',{exact:true}).filter({visible:true}).click();
   await page.locator('#tasks [data-act="check"]').click();await next();
   await page.locator('#task-c6 input[value="0"]').check();await page.getByRole('button',{name:/Hint/}).click();
   assert(await page.locator('#task-c6 input[value="0"]').isChecked());await page.locator('#task-c6 input[value="6"]').check();
   await page.locator('#task-c6 [data-act="multi"]').click();assert.match(await page.locator('#task-c6 .fb.bad').innerText(),/Some correct choices are still missing/);assert.doesNotMatch(await page.locator('#announce').innerText(),/Missing:/);assert.match(await page.locator('#task-c6 .fb.bad').innerText(),/Not this one/);
   await page.locator('#task-c6 input[value="6"]').uncheck();await page.locator('#task-c6 input[value="0"]').uncheck();
-  for(const text of ['Potato the cylinders are cut from','Length and diameter of the cylinders','Time in the solution','Temperature','Volume of solution, enough to cover the cylinder','How the cylinders are blotted before each weighing']) await page.getByText(text,{exact:true}).click();
+  for(const text of ['Potato the cylinders are cut from','Length and diameter of the cylinders','Time in the solution','Temperature','Volume of solution, enough to cover the cylinder','How the cylinders are blotted before each weighing']) await page.getByText(text,{exact:true}).filter({visible:true}).click();
   await page.locator('#tasks [data-act="multi"]').click();
   assert.match(await page.locator('#tasks').innerText(),/Correct/);await next();
   assert.match(await page.locator('#tasks').innerText(),/complete/i);
@@ -134,7 +134,7 @@ try {
   const assumed=await page.evaluate(()=>({fresh:window.__rp3.POT.new.psi,stored:window.__rp3.POT.stored.psi}));
   assert.deepEqual(assumed,{fresh:-350,stored:-620});
   await page.getByText("At a lower concentration than the stored potato's (about 0.23 mol dm⁻³)",{exact:true}).click();
-  await page.getByText('A weaker solution has the same, higher water potential as its cells',{exact:true}).click();
+  await page.getByText('A weaker solution has the same, higher water potential as its cells',{exact:true}).filter({visible:true}).click();
   await page.getByRole('button',{name:'Lock prediction and reason'}).click();
   assert.match(await page.locator('#tasks').innerText(), /Locked in/);
   await page.locator('input[name="speed"][value="fast"]').locator('..').click();
@@ -146,7 +146,7 @@ try {
   await page.locator('#nav [data-area="explore"]').click();
   await potatoes.getByRole('button',{name:'Continue'}).click();
   assert.match(await page.locator('#tasks').innerText(), /If a potato loses water during storage/);
-  await page.getByText('It could become more negative as cells lose turgor and their solutes become more concentrated',{exact:true}).click();
+  await page.getByText('It could become more negative as cells lose turgor and their solutes become more concentrated',{exact:true}).filter({visible:true}).click();
   await page.getByRole('button',{name:/Hint/}).focus();await page.keyboard.press('Enter');
   assert.match(await page.locator('#tasks').innerText(),/properties of potato cells/);assert(await page.locator('#task-p4 input[value="0"]').isChecked());
   await page.locator('#tasks [data-act="check"]').click();

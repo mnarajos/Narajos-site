@@ -9,7 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Narajos"><meta property="og:title" content="Trypsin and milk (RP1) – Narajos"><meta property="og:description" content="Investigate temperature and the rate of a simulated enzyme reaction."><meta property="og:url" content="https://narajos.com/alevel/enzyme-rate/"><meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Trypsin and milk (RP1) – Narajos"><meta name="twitter:description" content="Investigate temperature and the rate of a simulated enzyme reaction."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
-<script src="/assets/fractions.js"></script>
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-help.js"></script>
 <style>
 /* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -704,8 +704,26 @@ function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.l
  return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
   return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
 const nw=id=>fresh===id?" new":"";
-const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>`;
-const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint (counts as help)</button></div>`):"";
+const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>${afterRow(t)}`;
+/* Reteach: a short explanation of the idea behind each question, by question id. Worked examples use different values from
+   the question (site rule L5). Form: [heading, [steps], closing line, true for a plain list rather than an ordered one]. */
+const TEACH={
+ c2:["How a protease breaks down a protein",["A protein is a chain of amino acids joined by peptide bonds.","The protein binds to the active site of the protease, forming an enzyme–substrate complex.","A peptide bond is hydrolysed: a molecule of water is used to break it.","The shorter products are released, and the enzyme can be used again."],"Large protein particles scatter light, so the mixture looks cloudy. Small, soluble products do not."],
+ c3:["Starting a timed reaction",["Warm the enzyme and the substrate separately, so they cannot react yet.","The reaction begins at the moment they meet.","Mix them quickly but gently: enzyme must reach every part of the tube, and bubbles would hide what you are watching for.","Keep the tube at the chosen temperature while it reacts."],"Ask when the reaction begins. The timing should begin then too."],
+ c4:["Three kinds of variable",["<b>Independent:</b> the one you change on purpose.","<b>Dependent:</b> the one you measure.","<b>Control:</b> any other variable that could affect the result. Keep it the same."],"Example: to test the effect of pH on amylase, change the pH and measure the time for starch to be broken down. Keep the temperature, volumes, and concentrations the same.",true],
+ c5:["Temperature and enzyme activity",["At first, warming gives the molecules more kinetic energy.","Enzyme and substrate molecules collide more often, so more enzyme–substrate complexes form.","At high temperatures, bonds that hold the tertiary structure break and the active site changes shape.","Fewer complexes can then form."],"Decide what each of these changes does to the rate, then choose the graph that matches."],
+ c6:["What a boiled enzyme shows",["Boiling breaks the hydrogen and ionic bonds that hold the enzyme's tertiary structure.","The active site changes shape, so the substrate no longer fits.","Everything else in the tube stays the same.","A difference between the two tubes is then due to the active enzyme."],"Enzymes are molecules, not living things. They are denatured, not killed."],
+ c7:["Reaching the bath temperature",["A liquid from the bench starts at room temperature.","In a water bath it warms gradually, not at once.","While it is cooler, the molecules have less kinetic energy, so there are fewer successful collisions.","After enough time it is at the same temperature as the bath."],"Compare the temperature of the mixture in each tube during the first few minutes."],
+ c10:["From times to a rate",["Use only the times recorded for tubes that cleared.","Add them, then divide by how many there are. This is the mean time.","Divide 1 by the mean time. This is the comparative rate, in s⁻¹."],"Example: 48 s, 50 s, and 52 s have a mean of ⟦150|3⟧ = 50 s, so the rate is ⟦1|50⟧ = 0.020 s⁻¹."],
+ c11:["Results that do not fit",["Record what you observed, even if you did not expect it.","If the reaction had not finished when you stopped, you know only that it takes longer than that.","If one repeat is very different from the others, look for a reason and repeat the test.","Say which results are in the mean, and why."],"Never change a result, or delete it, so that the data fit.",true],
+ c12:["Finding an optimum from a graph",["Find the tested value with the highest rate.","The optimum could lie anywhere between the values tested on either side of it.","Testing smaller steps in that range narrows it down."],"Example: pH 6, 7, and 8 are tested, and pH 7 is the fastest. The optimum is somewhere between pH 6 and pH 8. It is not necessarily exactly pH 7."],
+ c13:["Why warming speeds up a reaction",["Molecules gain kinetic energy and move faster.","Enzyme and substrate molecules collide more often.","Substrate molecules bind to active sites more often.","More enzyme–substrate complexes form each second."],"Write about molecules and collisions. An enzyme does not try harder, and its active site does not get bigger."],
+ c14:["How a high temperature denatures an enzyme",["The atoms in the enzyme vibrate more as the temperature rises.","Hydrogen and ionic bonds that hold the tertiary structure break.","The active site changes shape and is no longer complementary to the substrate.","Fewer enzyme–substrate complexes form."],"The peptide bonds do not break. The enzyme is still a chain of amino acids, but it has lost its shape."],
+ c15:["Judging and measuring",["When a person judges an end point, two people may stop the clock at different times. The end point is subjective.","Judging against the same standard every time is more consistent.","Measuring with an instrument replaces the judgement."],"Repeats show how much the results vary. They do not change how each result is judged.",true],
+ c16:["Evaluating a conclusion",["Say what in the results supports it.","Say what the results cannot show. Think about the values tested and the spread of the repeats.","Say how the method limits your confidence.","Suggest what evidence would make it stronger."],"Use values from your own results for each point."]
+};
+/* Hint, Reteach and Show answer: shared with the other practicals, in /assets/sim-help.js. The explanations are in TEACH. */
+const HELP=simHelp({st:()=>ST,save:()=>save(),say,run:t=>taskRun(t),teach:TEACH}),{helpRow,afterRow}=HELP;
 const okIdx=opts=>opts.findIndex(o=>o.ok);
 
 function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;if(t.title)h+=`<h3>${t.title}${t.beyond?' <span class="badge b-beyond">Beyond the written exam</span>':""}</h3>`;if(t.beyond)h+=`<p class="beyondnote">${t.beyond}</p>`;h+=lostNote(t);
@@ -715,7 +733,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   return h+`<p>${t.text}</p>${R?`<div class="fb good${nw(t.id)}"><p>${t.res(R)}</p></div>`+nextBtn(t):needLine(t,help)}</div>`;}
  if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id],r=ST.seen[t.id];
   if(!r){h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset><fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
-   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+   if(!L)return h+`<div class="row ask"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock prediction and reason</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
    return h+`<p class="gate">Locked in. Now observe: run the method with this set-up.</p>${needLine(t,help)}</div>`;}
   const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];
   h+=`<p class="obs"><b>Observed</b> (run ${r.id}): ${t.res(r)}</p>`;
@@ -728,24 +746,24 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<p class="gate"><b>Correct your prediction</b> so it matches what you observed.</p>`;
   if(!oo.ok)h+=`<fieldset class="q"><legend>${t.cq||"What actually happened?"}</legend>${optList(t,t.id+"co",t.out,t.id+"o",false,wo)}</fieldset>`;
   if(!rr.ok)h+=`<fieldset class="q"><legend class="sub">Which reason explains it?</legend>${optList(t,t.id+"cr",t.why,t.id+"r",false,wr)}</fieldset>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p>${afterRow(t)}</div>`;}
  if(t.type==="mcq"){const vi=ST.vr[t.id]||0,V=t.v[vi],key=t.id+":"+vi,w=ST.wr[key]||[],res=ST.res[t.id],last=w[w.length-1];
   if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
-   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div>${afterRow(t)}</div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="control"){const res=ST.res[t.id],r=t.m?latestRun(t.m,t.need,t.filt):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   h+=`<p><b>${t.q}</b></p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id];if(wm)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p></div>`;
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div>${helpRow(t)}</div>`;}
  if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,res=ST.res[t.id];
   if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   if(t.worked)h+=`<div class="worked"><p class="wlab">Worked example</p>${t.worked}</div>`;
@@ -753,14 +771,14 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
   h+=`<p><b>${typeof V.q==="function"?V.q(r):V.q}</b></p>`;
   h+=`<label class="numlab" for="in-${t.id}">Your answer</label><div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" id="in-${t.id}" value="${esc(ST.txt[t.id+":"+vi]||"")}"${res?" disabled":""}><span class="unit">${t.unit}</span>${res?"":`<button type="button" class="btn primary" data-act="num" data-id="${t.id}">Check</button>`}</div>`;
-  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"Showing construction lines on the graph counts as help for this question."}</p>`;
+  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"You can show construction lines on the graph to help you read it."}</p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why(r)}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id+":"+vi];if(wm){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
    if(t.v&&vi+1<t.v.length)h+=`<div class="row"><button type="button" class="btn" data-act="freshq" data-id="${t.id}">Try a fresh question</button></div>`;}
-  return h+hintBtn(t)+"</div>";}
+  return h+helpRow(t)+"</div>";}
  if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
   h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
-  if(editing)return h+hintBtn(t)+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row ask"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
   h+=`<div class="crit"><p><b>Self-check (not marked automatically).</b> Tick each point your answer makes. You decide: the page does not judge your wording.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
   const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Revise my answer</button>`;
   if(res)return h+`<p class="spec">Saved: you judged that your answer makes ${res.slice(5)} points.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
@@ -814,7 +832,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="open"){ST.area="explore";ST.sec=+b.dataset.sec;const s=SECTIONS[ST.sec];if(s.start&&!secStarted(ST.sec))applyStart(s);renderTasks(true);return;}
  if(act==="start"){applyStart(SECTIONS[ST.sec]);toLab();renderTasks();return;}
  if(act==="adv"){ST.adv[t.id]=true;if(t.onAdv)t.onAdv();if(!ST.res[t.id])ST.res[t.id]="seen";renderTasks(true);return;}
- if(act==="hint"){ST.hint[t.id]=true;renderTasks();return;}
+ if(t&&HELP.press(act,t))return;
  if(act==="setup"){cApply(t.need);toLab();renderTasks();return;}
  if(act==="rebind"){const r=newerRun(t);if(r){ST.bind[t.id]=r.id;showRun=r;}renderTasks();return;}
  if(act==="lock"){if(ST.pick[t.id+"o"]==null||ST.pick[t.id+"r"]==null){$("#m-"+t.id).textContent="Choose a prediction and a reason first.";return;}
@@ -828,7 +846,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
   fresh=t.id;const ok=t.v[vi].opts[p].ok,anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":")&&ST.wr[k].length);
   if(ok)resolveCheck(t,anyWrong||vi>0);else(ST.wr[key]=w).push(p);
   renderTasks();say(ok?"Correct.":"Not quite. "+t.v[vi].opts[p].fb);return;}
- if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
+ if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;HELP.reset(t);renderTasks();return;}
  if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
   const issues=[];let missing=false;t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)missing=true;if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});if(missing)issues.push("Some correct choices are still missing. Revisit the question and hint.");
@@ -891,7 +909,8 @@ const SECTIONS=[
  {id:"c10",type:"control",title:"Mean time and rate",skill:"Calculate means and rates",panel:"data",m:"x",need:{ev:"all15",scen:"core"},missing:"Record all 15 tubes first.",
   hint:"Which tubes have an observed clearing time? How can you combine those times before finding the rate?",
   q:"In the Data tab, work out each mean time and rate = ⟦1|mean time⟧, then press Check.",get:()=>dataDone()?"ok":"no",ok:"ok",fb:{no:"Some rows are not checked yet. Fill them in and press Check in the Data tab."},
-  why:"For the same end point, 1 ÷ time is a comparative measure of rate, in s⁻¹. It is not an initial rate."},
+  why:"For the same end point, 1 ÷ time is a comparative measure of rate, in s⁻¹. It is not an initial rate.",
+  answer:()=>`<ul>${coreRun().d.rows.map(row=>{const c=rowCalc(row);return`<li><b>${row.T} °C:</b> ${c.n?`mean time ${c.mean.toFixed(1)} s, rate ${sig3(c.rate)} s⁻¹`:"no tube cleared, so there is no mean time or rate"}</li>`;}).join("")}</ul><p>Type these in the Data tab, then press Check.</p>`},
  {id:"c11",type:"mcq",title:"Tubes that did not clear",skill:"Handle a result with no end point",panel:"data",hint:"What was actually observed, and what should be checked before using a reading in a mean?",v:[
   {q:"A tube at 60 °C did not clear within 10 minutes. What should you do?",opts:[K("Record “did not clear within 600 s”, and leave it out of the mean"),O("Record 600 s and include it in the mean","It did not clear at 600 s, so 600 s is not its time; including it makes the mean wrong."),O("Delete it without recording it","Record it: the end point is later than the observation period; several factors could explain that outcome."),O("Record 0 s","0 s would mean it cleared at once.")],why:"Record what happened and say how the mean was worked out. It still contains information: the endpoint was not observed by 600 s. A mean of only cleared tubes does not represent all three, and denaturation is one possible explanation."},
   {q:"Another group's times at 30 °C were 140 s, 152 s and 61 s. What should they do with 61 s?",opts:[K("Flag it as unusual, investigate and repeat; document any justified exclusion"),O("Include it: every result counts","A result can be unusual without being wrong. Investigate it rather than assuming an error."),O("Average all three: 118 s","A mean need not match a particular result; check the observation before deciding whether to exclude it."),O("Change it to 146 s","Results are never changed to fit.")],why:"The result is unusual. Check for a documented error and repeat; report the result and justify any exclusion rather than deleting it merely because it differs."}]},

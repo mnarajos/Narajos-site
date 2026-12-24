@@ -1,0 +1,95 @@
+// Hint, Reteach and Show answer in the A-level practical simulations that load assets/sim-help.js, on every question.
+// Reteach is there from the start (U4) and its example does not give the answer (L5). Show answer appears 10 seconds after
+// Hint is opened (U3), keeps the response and does not mark the question. The shown answer is then given, and must be right.
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { chromium } from 'playwright';
+import { servePublic } from './browser-test-site.mjs';
+const site = await servePublic({ directory: 'public' });
+const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
+// hook: the page's test hook. runs: finished runs for the questions that use the student's own results.
+const setGraph = async (page, name, value) => { const d = page.locator('#graph-options'); if (!await d.evaluate(e => e.open)) await d.locator('summary').click(); await d.locator(`label:has(input[name="${name}"][value="${value}"])`).click(); };
+const PAGES = {
+  'enzyme-rate': { key: 'nj-rp1-v1', hook: '__rp1', runs: () => {
+    const x = window.__rp1;
+    for (const scen of ['core']) { x.cApply({ scen }); for (const T of x.BATHS) { const c = x.cr(); c.sel = T; for (let i = 0; i < 3; i++) { x.doStep(); for (let j = 0; j < 50; j++) x.cStep(.05); } for (let j = 0; j < 2500 && !c.baths[T].tubes.filter(t => t.kind === 'rep').every(t => t.done); j++) x.cStep(.05); } }
+    return x.runs();
+  }, control: { c10: async page => {
+    for (const li of await page.locator('#ans-c10 li').allInnerTexts()) { const m = li.match(/^(\d+) °C: mean time ([\d.]+) s, rate ([\d.]+)/); if (!m) { assert.match(li, /no tube cleared/); continue; } await page.locator(`[data-cell="${m[1]}m"]`).fill(m[2]); await page.locator(`[data-cell="${m[1]}r"]`).fill(m[3]); }
+    await page.locator('#dcheck').click();
+  } } },
+  'water-potential': { key: 'nj-rp3-v1', hook: '__rp3', runs: () => {
+    const x = window.__rp3, needs = x.SECTIONS.flatMap(s => s.tasks).filter(t => t.need).map(t => JSON.stringify(t.need));
+    return [...new Set(needs)].map((n, i) => ({ ...x.simRun(JSON.parse(n)), id: i + 1 }));
+  }, control: { c7: page => setGraph(page, 'gline', 'curve'), r2: page => setGraph(page, 'geb', 'sd') } },
+};
+const using = readdirSync('public/alevel').filter(d => existsSync(`public/alevel/${d}/index.html`) && readFileSync(`public/alevel/${d}/index.html`, 'utf8').includes('/assets/sim-help.js'));
+assert.deepEqual(using.sort(), Object.keys(PAGES).sort(), 'every practical that uses the shared help is tested here');
+const errors = []; let asked = 0, answered = 0;
+try {
+  for (const [name, P] of Object.entries(PAGES)) {
+    const path = `/alevel/${name}/`, page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    page.setDefaultTimeout(8000); page.on('pageerror', e => errors.push(`${path}: ${e.message}`));
+    await page.addInitScript(k => { if (window.name.startsWith('seed:')) { localStorage.setItem(k, window.name.slice(5)); window.name = ''; } }, P.key); // set the saved progress before the page reads it
+    await page.clock.install(); await page.goto(site.base + path); await page.clock.runFor(300);
+    const runs = await page.evaluate(P.runs);
+    const list = await page.evaluate(h => window[h].SECTIONS.flatMap((s, i) => s.tasks.map((t, n) => ({ id: t.id, type: t.type, hint: !!t.hint, area: s.area, sec: i, before: s.tasks.slice(0, n).map(x => x.id), needs: s.tasks.slice(0, n).filter(x => x.need && ['predict', 'run'].includes(x.type)).map(x => [x.id, x.need]), variants: t.v ? t.v.length : 1 }))), P.hook);
+    const open = async (q, extra = {}) => {
+      const st = { area: q.area, sec: q.sec, adv: Object.fromEntries(q.before.map(i => [i, true])), seen: Object.fromEntries(q.needs.map(([i, need]) => [i, runs.find(r => Object.keys(need).every(k => r.s[k] === need[k]))])), ...extra };
+      await page.evaluate(v => { window.name = 'seed:' + v; }, JSON.stringify({ st, runs, cid: runs.length }));
+      await page.goto(site.base + path); await page.clock.runFor(300);
+    };
+    for (const q of list.filter(t => t.type !== 'info' && t.type !== 'run')) for (let vi = 0; vi < (q.type === 'mcq' || q.type === 'num' ? q.variants : 1); vi++) {
+      const where = `${path} ${q.id}${vi ? ` (fresh question ${vi})` : ''}`; asked++;
+      await open(q, vi ? { vr: { [q.id]: vi } } : {});
+      const task = page.locator(`#task-${q.id}`), act = a => task.locator(`.rt-row [data-act="${a}"]`), ans = act('ans');
+      assert.equal(await act('teach').isVisible(), true, `${where}: Reteach is there from the start`);
+      assert.equal(await act('hint').count(), q.hint ? 1 : 0, `${where}: Hint`);
+      assert.doesNotMatch(await task.innerText(), /counts? as help|undefined|÷/, `${where}: wording`);
+      if (q.hint) { const [h, r] = [await act('hint').boundingBox(), await act('teach').boundingBox()]; assert.ok(Math.abs(h.y - r.y) < 2 && Math.abs(h.width - r.width) < 2, `${where}: Hint and Reteach side by side`); }
+      const pick = task.locator('input[type=radio]:enabled, input[type=checkbox]:enabled').first(), has = await pick.count(); if (has) await pick.check();
+      await act('teach').click();
+      const taught = await page.locator(`#teach-${q.id}`).innerText(); assert.ok(taught.length > 120, `${where}: an explanation is shown`);
+      assert.equal(await page.evaluate(i => document.activeElement.id === i, `teach-${q.id}`), true, `${where}: focus moves to the explanation`);
+      await page.locator(`#teach-${q.id} [data-act="teach"]`).click(); assert.equal(await page.locator(`#teach-${q.id}`).isHidden(), true, `${where}: Back closes it`);
+      if (has) assert.equal(await pick.isChecked(), true, `${where}: the response is kept`);
+      if (q.type === 'predict' || q.type === 'write') { await act('hint').click(); await page.clock.fastForward(11000); assert.equal(await ans.count(), 0, `${where}: settled by the run or the checklist`); continue; }
+      await page.clock.fastForward(12000); assert.equal(await ans.isHidden(), true, `${where}: waiting does not bring Show answer`);
+      if (q.hint) { await act('hint').click(); await page.clock.fastForward(9000); assert.equal(await ans.isHidden(), true, `${where}: not there after 9 seconds`); await page.clock.fastForward(1200); }
+      else { await task.locator('[data-act="ctl"]').click(); await page.clock.runFor(100); }
+      assert.equal(await ans.isVisible(), true, `${where}: Show answer is there`);
+      const bad = await task.locator('.fb').count();
+      await ans.click(); const shown = await page.locator(`#ans-${q.id}`).innerText(); assert.ok(shown.length > 25 && !/undefined|NaN|null/.test(shown), `${where}: an answer is shown`);
+      assert.equal(await task.locator('.fb').count(), bad, `${where}: showing the answer does not mark the question`);
+      if (q.type === 'mcq') { const right = await page.evaluate(([h, id, v]) => window[h].SECTIONS.flatMap(s => s.tasks).find(t => t.id === id).v[v].opts.findIndex(o => o.ok), [P.hook, q.id, vi]); await task.locator(`input[value="${right}"]`).check(); await task.locator('[data-act="check"]').click(); }
+      else if (q.type === 'multi') {
+        const right = (await page.locator(`#ans-${q.id} li`).allInnerTexts()).map(x => x.trim()); if (has) await pick.uncheck();
+        for (const label of await task.locator('label.opt').all()) if (right.includes((await label.locator('.otext').innerText()).trim())) await label.locator('input').check();
+        await task.locator('[data-act="multi"]').click();
+      } else if (q.type === 'num') {
+        const a = await page.evaluate(([h, id, v]) => { const t = window[h].SECTIONS.flatMap(s => s.tasks).find(x => x.id === id), V = t.v ? t.v[v] : t; return V.ans(t.m ? window[h].run(t) : null); }, [P.hook, q.id, vi]);
+        const plain = x => x.replace(/−/g, '-'), nums = plain(shown).match(/-?\d+(\.\d+)?/g).map(Number);
+        assert.ok(nums.includes(a), `${where}: the shown answer gives ${a}`);
+        assert.ok(!(plain(taught).match(/-?\d+(\.\d+)?/g) || []).map(Number).some(n => n === a && Math.abs(n) !== 1), `${where}: the Reteach example does not give ${a}`);
+        await task.locator(`#in-${q.id}`).fill(String(a)); await task.locator('[data-act="num"]').click();
+      } else { await P.control[q.id](page); await page.clock.runFor(100); await task.locator('[data-act="ctl"]').click(); }
+      await page.clock.runFor(200);
+      assert.match(await task.innerText(), /Correct\./, `${where}: the shown answer is correct`); answered++;
+      assert.equal(await ans.count(), 0, `${where}: Show answer has gone`); assert.equal(await act('teach').isVisible(), true, `${where}: Reteach stays for checking`);
+    }
+    { // After a wrong answer, Reteach is still there; a fresh question starts with everything closed.
+      const q = list.find(t => t.type === 'mcq' && t.variants > 1); await open(q); const task = page.locator(`#task-${q.id}`);
+      const wrong = await page.evaluate(([h, id]) => window[h].SECTIONS.flatMap(s => s.tasks).find(t => t.id === id).v[0].opts.findIndex(o => !o.ok), [P.hook, q.id]);
+      await task.locator('.rt-row [data-act="hint"]').click(); await page.clock.fastForward(10500);
+      await task.locator(`input[value="${wrong}"]`).check(); await task.locator('[data-act="check"]').click();
+      assert.match(await task.innerText(), /Not quite\./); assert.equal(await task.locator('.rt-row [data-act="teach"]').isVisible(), true, `${path}: Reteach after a wrong answer`);
+      await task.locator('.rt-row [data-act="teach"]').click(); await task.locator('[data-act="freshq"]').click();
+      assert.equal(await page.locator(`#teach-${q.id}, #hint-${q.id}, #ans-${q.id}`).filter({ visible: true }).count(), 0, `${path}: a fresh question starts closed`);
+      assert.equal(await task.locator('.rt-ans').isHidden(), true, `${path}: and Show answer waits again`);
+    }
+    for (const width of [320, 390, 1280]) { await page.setViewportSize({ width, height: 844 }); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path}: no sideways scrolling at ${width} px`); }
+    await page.close();
+  }
+  assert.deepEqual(errors, []);
+  console.log(`Practical help: Reteach on ${asked} questions, and ${answered} shown answers given and marked correct, in ${using.length} practicals.`);
+} finally { await browser.close(); site.server.close(); }
