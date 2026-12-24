@@ -171,6 +171,9 @@
   // could move a card to a different meaning (an electrical cell to a living cell). One line per split:
   // 'old ID|course': 'new ID'. A line does nothing until the data has made the change.
   const MOVED = {
+    'SCI-0869|gcse': 'SCI-1259', // gcse-stem-cell
+    'SCI-0869|ks3': 'SCI-1260', // dictionary-ks3-stem-cell
+    'SCI-0092|ks3': 'SCI-1261', // dictionary-ks3-biodiversity
     'SCI-0748|gcse': 'SCI-1200', // gcse-reactant
     'SCI-0583|gcse': 'SCI-1201', // gcse-newton
     'SCI-0602|gcse': 'SCI-1202', // gcse-nucleus-cell

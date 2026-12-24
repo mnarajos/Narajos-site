@@ -1477,7 +1477,6 @@
       "definition": "The variety of life in an area. It can include variety within species, between species and between habitats.",
       "subject": "Biology",
       "courses": [
-        "ks3",
         "alevel-biology",
         "aaq"
       ],
@@ -14459,8 +14458,6 @@
       "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "gcse",
         "aaq"
       ],
       "note": "",
@@ -17458,12 +17455,12 @@
       "id": "SCI-1199",
       "term": "metallic bonding",
       "sense": "AQA GCSE Combined Science: Trilogy",
-      "definition": "The strong attraction between positive metal ions and the free electrons around them.",
+      "definition": "Electrostatic attraction between positive metal ions and delocalised electrons.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
       ],
-      "note": "The attraction is electrostatic; the free electrons are delocalised.",
+      "note": "Metallic bonds are strong.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
       "aliases": [],
       "links": []
@@ -18285,6 +18282,48 @@
       "term": "enzyme",
       "sense": "Key Stage 3",
       "definition": "A protein that speeds up a chemical reaction in living things.",
+      "subject": "Biology",
+      "courses": [
+        "ks3"
+      ],
+      "note": "",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1259",
+      "term": "stem cell",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "An unspecialised cell able to divide and produce specialised cells.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "An unspecialised cell is also called undifferentiated.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1260",
+      "term": "stem cell",
+      "sense": "Key Stage 3",
+      "definition": "An unspecialised cell able to divide and produce specialised cells.",
+      "subject": "Biology",
+      "courses": [
+        "ks3"
+      ],
+      "note": "An unspecialised cell is also called undifferentiated.",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1261",
+      "term": "biodiversity",
+      "sense": "Key Stage 3",
+      "definition": "The variety of living organisms in a habitat, ecosystem or the whole planet.",
       "subject": "Biology",
       "courses": [
         "ks3"

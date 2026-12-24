@@ -77,7 +77,7 @@ const words=[...ctx.window.SiteVocabularyData,...ctx.window.ALevelVocabularyData
 const pairs={
   "gcse-concentration-gradient": "SCI-0188",
   "concentration-gradient": "SCI-0188",
-  "gcse-stem-cell": "SCI-0869",
+  "gcse-stem-cell": "SCI-1259",
   "gcse-frequency": "SCI-0376",
   "gcse-amplitude": "SCI-0043",
   "gcse-weight": "SCI-0976",
@@ -459,6 +459,6 @@ assert(pictures.includes('SCI-1192@alevel-biology'));
 assert(pictures.includes('SCI-1194@gcse'));
 assert(pictures.includes('SCI-1196@alevel-biology'));
 assert.match(row('SCI-1196').note,/specific immune responses/);
-assert.match(row('SCI-1199').note,/electrostatic.*delocalised/);
-assert.match(words.find(w=>w.id==='gcse-metallic-bonding').here,/electrostatic.*delocalised/);
+assert.match(row('SCI-1199').note,/strong/);
+assert.match(words.find(w=>w.id==='gcse-metallic-bonding').meaning,/electrostatic.*delocalised/i);
 console.log('Course-specific wording: course splits, thirty-five saved-card moves, picture links and reviewed glossary definitions checked.');

@@ -1688,7 +1688,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-mitosis", term:"Mitosis", support:"selective",
       meaning:"A type of cell division that produces two genetically identical cells with the same number of chromosomes as the original cell."},
     {id:"gcse-stem-cell", term:"Stem cell", variants:["stem cells"],
-      meaning:"An undifferentiated cell that can divide and develop into specialised cell types."}
+      meaning:"An unspecialised cell able to divide and produce specialised cells.", here:"An unspecialised cell is also called undifferentiated."}
   ]);
 
   group("biology", ["b2","b4"], "/science-catch-up/lesson/?topic=enzymes", [
@@ -2322,7 +2322,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-conservation","term":"Conservation","subjects":["biology"],"topics":["b7"],"meaning":"Protecting living things, their habitats and natural resources."},
     {"id":"gcse-sustainable-development","term":"Sustainable development","subjects":["chemistry"],"topics":["c10"],"meaning":"Meeting present needs without undermining future generations' ability to meet theirs."},
     {"id":"gcse-incomplete-combustion","term":"Incomplete combustion","subjects":["chemistry"],"topics":["c9"],"meaning":"Burning with insufficient oxygen, often producing carbon monoxide or soot.", here:"Incomplete combustion of a hydrocarbon can also produce water."},
-    {"id":"gcse-metallic-bonding","term":"Metallic bonding","subjects":["chemistry"],"topics":["c2"],"meaning":"The strong attraction between positive metal ions and the free electrons around them.", here:"The attraction is electrostatic; the free electrons are delocalised."},
+    {"id":"gcse-metallic-bonding","term":"Metallic bonding","subjects":["chemistry"],"topics":["c2"],"meaning":"Electrostatic attraction between positive metal ions and delocalised electrons.", here:"Metallic bonds are strong."},
     {"id":"gcse-ionic-lattice","term":"Ionic lattice","variants":["ionic lattices"],"subjects":["chemistry"],"topics":["c2"],"meaning":"A regular, repeating arrangement of positive and negative ions."},
     {"id":"gcse-clone","term":"Clone","variants":["clones"],"subjects":["biology"],"topics":["b1","b6"],"meaning":"A cell or organism with the same genetic information as another."},
     {"id":"gcse-crude-oil","term":"Crude oil","subjects":["chemistry"],"topics":["c10","c7","c9"],"meaning":"A mixture of hydrocarbons formed from ancient organic material over geological time.", here:"Crude oil is separated into useful fuels."},

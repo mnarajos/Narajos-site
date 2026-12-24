@@ -779,5 +779,55 @@
     "choice": "restore",
     "newEntry": "SCI-0635",
     "split": false
+  },
+  {
+    "id": "gcse-stem-cell",
+    "course": "gcse",
+    "entry": "SCI-0869",
+    "newEntry": "SCI-1259",
+    "term": "stem cell",
+    "definition": "An unspecialised cell able to divide and produce specialised cells.",
+    "oldDefinition": "An undifferentiated cell that can divide and develop into specialised cell types.",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "choice": "restored",
+    "split": true
+  },
+  {
+    "id": "dictionary-ks3-stem-cell",
+    "course": "ks3",
+    "entry": "SCI-0869",
+    "newEntry": "SCI-1260",
+    "term": "stem cell",
+    "definition": "An unspecialised cell able to divide and produce specialised cells.",
+    "oldDefinition": "An undifferentiated cell that can divide and develop into specialised cell types.",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "choice": "restored",
+    "split": true,
+    "dictionaryOnly": true
+  },
+  {
+    "id": "dictionary-ks3-biodiversity",
+    "course": "ks3",
+    "entry": "SCI-0092",
+    "newEntry": "SCI-1261",
+    "term": "biodiversity",
+    "definition": "The variety of living organisms in a habitat, ecosystem or the whole planet.",
+    "oldDefinition": "The variety of life in an area. It can include variety within species, between species and between habitats.",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "choice": "restored",
+    "split": true,
+    "dictionaryOnly": true
+  },
+  {
+    "id": "gcse-metallic-bonding",
+    "course": "gcse",
+    "entry": "SCI-1199",
+    "newEntry": "SCI-1199",
+    "term": "metallic bonding",
+    "definition": "Electrostatic attraction between positive metal ions and delocalised electrons.",
+    "oldDefinition": "The strong attraction between positive metal ions and the free electrons around them.",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "choice": "course",
+    "split": false
   }
 ]

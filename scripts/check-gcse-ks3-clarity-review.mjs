@@ -11,7 +11,7 @@ const app=read('public/dictionary/app.js'),context={window:{}};vm.createContext(
 const rows=new Map(entries.map(e=>[e.id,e]));
 for(const item of plan){
   const word=context.window.SiteVocabularyData.find(w=>w.id===item.id),entry=rows.get(item.newEntry);
-  assert(word&&entry,item.id+' exists');assert.equal(word.meaning,item.definition,item.id+' lesson');assert.equal(entry.definition,item.definition,item.id+' dictionary');assert.equal(links[item.id].entry,item.newEntry,item.id+' link');assert(entry.courses.includes(item.course),item.id+' course');
+  assert(entry,item.id+' exists');if(!item.dictionaryOnly){assert(word,item.id+' lesson exists');assert.equal(word.meaning,item.definition,item.id+' lesson');assert.equal(links[item.id].entry,item.newEntry,item.id+' link');}assert.equal(entry.definition,item.definition,item.id+' dictionary');assert(entry.courses.includes(item.course),item.id+' course');
   if(item.split){assert(!rows.get(item.entry).courses.includes(item.course),item.id+' old course removed');assert.equal(rows.get(item.entry).term,entry.term,item.id+' same sense');assert(app.includes(`'${item.entry}|${item.course}': '${item.newEntry}'`),item.id+' scoped move');}
 }
 const moved=plan.filter(x=>x.split),initial=moved.map((x,i)=>({id:x.entry,course:x.course,review:{seen:i+2,stage:2,due:1}}));
