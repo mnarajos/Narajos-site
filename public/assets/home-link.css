@@ -313,7 +313,7 @@ a.course-brand:focus-visible{outline:3px solid var(--narajos-focus-ring);outline
 .course-brand-logo{flex:none;width:2.4em;height:1.5em}
 .course-brand-logo .lg-arch{fill:currentColor;stroke:currentColor}
 .course-brand-text{display:flex;flex-direction:column;min-inline-size:0}
-.topbar a.course-brand .course-brand-text .eyebrow{color:inherit;margin-bottom:2px;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:lowercase;opacity:.85}
+.topbar a.course-brand .course-brand-text .eyebrow{color:inherit;margin-bottom:2px;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:lowercase}
 .topbar-inner.course-bar>a.narajos-home{flex:none;margin-left:auto}
 .topbar-inner.course-bar>a.header-dictionary{position:static;margin-left:0}
 @media(max-width:699px){.topbar-inner.course-bar>a.narajos-home{width:44px;padding:8px}.topbar-inner.course-bar>a.narajos-home span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
