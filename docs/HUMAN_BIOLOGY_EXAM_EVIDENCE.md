@@ -112,3 +112,6 @@ Fifty F170 and F171 Learn lessons end with an "Exam traps" panel (60 questions; 
   - `f171/4.1.practitioners`: action and reason at each stage of diagnosis (sample paper 13; practice 11); eye contact and a visible screen (sample paper 11).
 - **Error in a mark scheme.** The 2025 F170 practice paper, question 6(a), credits the statement that autonomic motor neurones "stimulate only glands". They also act on cardiac and smooth muscle. The site teaches the correct version.
 
+## Revise questions for the seven lessons (24 December 2026)
+
+`public/human-biology/examined-points-revise.js` holds 24 Revise questions, three or four for each lesson in `f170-f171-examined-points.js`. Contexts, numbers and drawings are our own. Drawings in the questions carry numbers, not letters, because the answer choices are already lettered. Reteach opens the matching lesson.
