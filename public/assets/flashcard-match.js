@@ -122,6 +122,8 @@ function create(options){
   if((k=listed(rejects,A,typed))){if(k[2])NOTE="Not accepted: "+board+" does not credit “"+String(typed).trim()+"”. Write "+k[0]+".";REJ=true;return "";}
   if((k=listed(avoid,A,typed))){NOTE="This card accepts that wording. Use “"+k[0]+"” in full when the question asks for the name.";return "exact";}
   ok.forEach(function(k){if(A.indexOf(norm(k[0]))>=0)k[1].forEach(function(x){all.push(x);A.push(norm(x));});});
+  /* Capitals matter in one place: Co is cobalt, not carbon monoxide. "co" is still taken as CO. */
+  if(String(typed).trim()==="Co"&&all.indexOf("CO")>=0&&all.indexOf("Co")<0){REJ=true;return "";}
   /* A course can settle special cases itself (for example ionic symbols, where case and charge matter). */
   if(o.special){var s=o.special(typed,answers);if(s==="exact"||s==="near"||s==="")return s;}
   /* A typed number or unit is right only if it says the same as an answer that is one. */
