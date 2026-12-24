@@ -41,6 +41,7 @@ load("human-biology/challenge-variety.js");
 load("human-biology/challenge-variety-2.js");
 load("human-biology/challenge-variety-3.js");
 load("human-biology/exam-unit-depth.js");
+load("human-biology/f171-long-answers.js");
 load("human-biology/mark-notes.js");
 load("human-biology/option-feedback.js");
 load("human-biology/scaffolds-f170-f171.js");
@@ -184,6 +185,23 @@ for(const q of db.questions){
 }
 assert(Object.keys(db.markNotes).every(id=>db.questions.some(q=>q.id===id&&q.type==="written")),"Marking notes refer to a missing written question");
 assert(db.questions.filter(q=>q.marks).every(q=>q.markNotes),"Every six- and nine-mark question needs marking notes");
+/* Long questions: short facts sit in caseNotes, so the stem stays within the 45-word limit. Keep the notes short too. A 9-mark question with
+   notes says what to write about. In a comparison, every quoted phrase must really be in the model answer. */
+{
+ const wordCount=t=>String(t).trim().split(/\s+/).length;
+ const noted=db.questions.filter(q=>q.caseNotes);
+ assert(noted.length>=8,"The F171 long questions should load");
+ for(const q of noted){
+  assert(q.marks&&/\n\n/.test(q.stem),"Case notes belong to a long question whose task is its own paragraph: "+q.id);
+  assert(q.caseNotes.length<=6&&q.caseNotes.every(n=>wordCount(n)<=20),"Use at most six case notes of at most 20 words: "+q.id);
+  if(q.marks===9)assert(q.writeAbout&&q.writeAbout.length===3&&/recommend/.test(q.writeAbout[2]),"A 9-mark question with notes asks for both sides and a recommendation: "+q.id);
+  assert(q.comparison,"A long question with notes needs a middle-level answer to compare: "+q.id);
+ }
+ for(const q of db.questions.filter(q=>q.comparison)){
+  assert.deepEqual([...q.comparison.order].sort(),["model","partial"],"A comparison sets one partial answer beside the model: "+q.id);
+  for(const note of q.comparison.notes)assert(q.model.includes(note[2]),"Quoted words are not in the model answer: "+q.id+" / "+note[2]);
+ }
+}
 {const clean=t=>String(t).replace(/\s*\(.*\)\s*$/,"").trim().toLowerCase();
  const ids=Object.keys(db.doNotCredit||{});
  assert(ids.length>=30,"Do-not-credit wordings should cover a worthwhile set of questions");
@@ -422,6 +440,8 @@ app.pause();app.route("challenge/f171/a2",html=>{main.innerHTML=html;});
 assert(main.innerHTML.includes("Revision after comparing.")&&main.innerHTML.includes('value="work" selected'));
 assert(main.innerHTML.includes("What counts for this point")&&main.innerHTML.includes("Not enough on its own"),"Each mark point with a marking note shows what counts and what is too vague");
 assert(main.innerHTML.includes('<option value="partly"'),"Self-review offers a Partly included rating");
+assert.equal((main.innerHTML.match(/data-review-level/g)||[]).length,3,"A long answer can be placed at one of three levels");
+assert(main.innerHTML.includes("It is not OCR’s mark scheme"),"The level guide says that it is our own");
 assert(main.innerHTML.includes('<details class="k-model-answer"><summary>Show the model answer</summary>')&&!main.innerHTML.includes("<h3>Expected ideas</h3>"),"The model answer is folded away until the student asks for it");
 assert(main.innerHTML.indexOf("k-review-guide")>=0&&main.innerHTML.match(/class="k-review-guide">([^<]*)</)[1].split(/\s+/).length<=40,"The review instruction is one short paragraph");
 assert(main.innerHTML.indexOf("k-model-answer")>main.innerHTML.indexOf("k-review-criteria"),"The model answer comes after the points the student rates");

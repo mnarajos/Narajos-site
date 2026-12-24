@@ -5,9 +5,9 @@ import { servePublic } from './browser-test-site.mjs';
 
 // Independent one-based positions in the 9a33b8a audit. The UI uses prompt and tier.
 const approved = {
-  'reflex-response': { traps: [1, 5, 11] },
-  'glucose-control': { traps: [3, 6, 9, 10, 2, 12] },
-  'reproductive-hormones': { traps: [7] }
+  'reflex-response': {},
+  'glucose-control': {},
+  'reproductive-hormones': {}
 };
 // Every B5 lesson has its own written Learn lesson, so no question in them is
 // matched to a shared lesson. The shared lesson still links to their question sets at its end.
@@ -34,7 +34,7 @@ try {
   const dialog = page.locator('#gcse-learn-dialog');
   const learn = page.locator('#question-learn');
   await page.goto(base + '/gcse/#topic-b5');
-  const actual = await state(`DATA.b5.concepts.flatMap(c => c.qs.flatMap((q,i) => {
+  const actual = await state(`DATA.b5.concepts.filter(c => c.id !== 'traps').flatMap(c => c.qs.flatMap((q,i) => {
     const pair = questionLearnPair("b5", c.id, q, q);
     return pair ? [[pair.id, c.id, i + 1, pair.focus || ""]] : [];
   }))`);

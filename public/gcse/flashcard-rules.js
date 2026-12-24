@@ -112,10 +112,8 @@ window.KeystoneGcseFlashRules={
  ],
  FHINT_AUTO:[
  ],
- TYPED:["They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons"],
+ TYPED:["They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons"],
  FLIP:[
-  "They repel",
-  "Carbon monoxide",
   "Site of aerobic respiration",
   "Protein synthesis",
   "Image size ÷ real size",
