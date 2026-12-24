@@ -1476,7 +1476,7 @@ function leafVapourPath() {
   const skin=(x,w)=>'<rect x="'+x+'" y="152" width="'+w+'" height="26" rx="6" fill="#dcefd9" stroke="'+wall+'" stroke-width="2"/>';
   const guard=s=>{const x=v=>112+s*v;return '<path d="M'+x(14)+' 148Q'+x(34)+' 146 '+x(34)+' 165Q'+x(34)+' 184 '+x(14)+' 182Q'+x(7)+' 165 '+x(14)+' 148Z" fill="'+green+'" stroke="'+wall+'" stroke-width="2"/>';};
   return fig('Water vapour leaves a leaf',
-    'The lower part of a leaf cut across. Rounded green cells surround an air space. Below them is a layer of flat cells with a stoma, a gap between two guard cells. A blue wavy arrow shows water vapour moving from the surface of a cell, through the air space and out through the stoma into the air below the leaf.',
+    'Water evaporates from moist leaf cells and leaves the leaf as water vapour. The figure shows the lower part of a leaf cut across. Rounded green cells surround an air space. Below them is a layer of flat cells with a stoma, a gap between two guard cells. A blue wavy arrow shows water vapour moving from the surface of a cell, through the air space and out through the stoma into the air below the leaf.',
     cell(46,36,36,21)+cell(122,34,36,21)+cell(182,40,28,21)+cell(36,84,28,19)+cell(181,92,28,19)+cell(40,128,30,17)+cell(181,132,28,15)+
     skin(6,34)+skin(42,34)+skin(148,34)+skin(184,28)+guard(-1)+guard(1)+
     photon(108,58,108,222,'#1f6fc4',3.6,17,2.6)+
