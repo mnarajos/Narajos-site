@@ -226,13 +226,10 @@ jobs:
         run: |
           node scripts/check-alevel-probe-screening.mjs
           node scripts/check-alevel-probe-integration.mjs
-      - name: Test take-home messages, exam traps and guided calculations
+      - name: Test take-home messages and guided calculations
         run: |
           node scripts/check-take-home.mjs
-          node scripts/check-alevel-exam-traps.mjs
-          node scripts/check-gcse-exam-traps.mjs
           node scripts/check-skill-steps.mjs
-          node scripts/check-human-exam-traps.mjs
       - name: Retain viewport screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
@@ -722,6 +719,11 @@ jobs:
           node scripts/check-gcse-practical-videos.mjs
           node scripts/check-lesson-activities.mjs
           node scripts/check-gcse-lesson-dotx.mjs
+      - name: Test exam traps in Learn
+        run: |
+          node scripts/check-alevel-exam-traps.mjs
+          node scripts/check-gcse-exam-traps.mjs
+          node scripts/check-human-exam-traps.mjs
       - name: Retain lesson-support screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
