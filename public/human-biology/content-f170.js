@@ -1226,16 +1226,16 @@ window.KeystoneHumanData={
         {
           "id": "3.2.1",
           "title": "Neurones and the reflex arc",
-          "summary": "Specialised neurones carry signals, and rapid reflex pathways can operate through the spinal cord.",
+          "summary": "Specialised neurones carry impulses, and rapid reflex pathways can operate through the spinal cord.",
           "points": [
-            "Sensory neurones transmit signals from receptors; relay neurones coordinate within the CNS; motor neurones transmit signals to effectors.",
+            "Sensory neurones transmit impulses from receptors; relay neurones coordinate within the CNS; motor neurones transmit impulses to effectors.",
             "An action potential involves depolarisation and repolarisation. Myelin increases conduction speed by supporting saltatory conduction between nodes of Ranvier.",
             "The autonomic nervous system is part of the peripheral nervous system, regulated through central pathways; it is not an alternative to the CNS."
           ],
           "cards": [
             {
               "id": "3.2.1-01",
-              "q": "Neurone carrying signals from a receptor towards the CNS",
+              "q": "Neurone carrying impulses from a receptor towards the CNS",
               "a": "Sensory neurone",
               "aliases": [
                 "Sensory neuron"
@@ -1244,7 +1244,7 @@ window.KeystoneHumanData={
             },
             {
               "id": "3.2.1-02",
-              "q": "Neurone carrying signals from the CNS to an effector",
+              "q": "Neurone carrying impulses from the CNS to an effector",
               "a": "Motor neurone",
               "aliases": [
                 "Motor neuron"
@@ -1270,7 +1270,7 @@ window.KeystoneHumanData={
           ],
           "scenario": {
             "prompt": "Multiple sclerosis can damage myelin. Predict the effect on nerve conduction.",
-            "answer": "Saltatory conduction becomes slower or disrupted, impairing signal transmission.",
+            "answer": "Saltatory conduction becomes slower or disrupted, impairing nerve impulse transmission.",
             "explain": "Do not describe nerve impulses as simply travelling inside the myelin."
           }
         },
