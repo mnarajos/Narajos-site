@@ -54,10 +54,11 @@ try {
     assert.equal(await page.locator('#eqshort .frac-eq').count(), 0, 'a very short equation stays in the sentence');
     const row = await page.evaluate(() => {
       const eq = document.querySelector('#eqlong .frac-eq'), f = eq.querySelector('.frac'), r = f.getBoundingClientRect();
-      const t = eq.querySelector('.frac-nb').firstChild, i = t.nodeValue.indexOf('='), rg = document.createRange(); rg.setStart(t, i); rg.setEnd(t, i + 1);
+      const nbs = eq.querySelectorAll('.frac-nb'), t = nbs[nbs.length - 1].firstChild, i = t.nodeValue.indexOf('='), rg = document.createRange(); rg.setStart(t, i); rg.setEnd(t, i + 1);
       const e = rg.getBoundingClientRect(), b = eq.getBoundingClientRect();
-      return {sameRow: e.top + e.height / 2 > r.top && e.top + e.height / 2 < r.bottom, ownLine: b.height >= r.height - 1, noOverflow: eq.scrollWidth <= eq.clientWidth + 1};
+      return {nameWhole: nbs.length === 2 && nbs[0].textContent === 'Volume of stock' && nbs[0].getClientRects().length === 1, sameRow: e.top + e.height / 2 > r.top && e.top + e.height / 2 < r.bottom, ownLine: b.height >= r.height - 1, noOverflow: eq.scrollWidth <= eq.clientWidth + 1};
     });
+    assert(row.nameWhole, 'the name before "=" is never split at ' + width);
     assert(row.sameRow, 'the = and its fraction stay on one row at ' + width);
     assert(row.noOverflow, 'equation fits its box at ' + width);
     assert.equal(await page.locator('#e .frac').count(), 1, 'one slash fraction, units left alone');
