@@ -183,8 +183,8 @@ Object.assign(pairs, {
   "gcse-efficiency": "SCI-0282",
   "gcse-pressure": "SCI-0702",
   "gcse-wavelength": "SCI-1229",
-  "gcse-refraction-foundation": "SCI-0769",
-  "gcse-refraction": "SCI-0769",
+  "gcse-refraction-foundation": "SCI-1262",
+  "gcse-refraction": "SCI-1262",
   "gcse-magnetic-field": "SCI-0514",
   "gcse-proportional": "SCI-1230",
   "gcse-resolution-measurement": "SCI-0791",
@@ -396,7 +396,7 @@ Object.assign(pairs, {
   "gcse-gravity": "SCI-1246",
   "gcse-north-pole": "SCI-1248",
   "gcse-south-pole": "SCI-1249",
-  "gcse-uncertainty": "SCI-0940"
+  "gcse-uncertainty": "SCI-1263"
 });
 Object.assign(pairs, {"gcse-yield":"SCI-0985", "gcse-carbon-footprint":"SCI-0119", "gcse-reaction-profile":"SCI-0750", "gcse-ionic-compound":"SCI-0476", "gcse-neutralisation":"SCI-0581", "gcse-electrolysis":"SCI-0295", "gcse-fractional-distillation":"SCI-0370", "amylase":"SCI-0044"});
 Object.assign(pairs, {
@@ -461,4 +461,17 @@ assert(pictures.includes('SCI-1196@alevel-biology'));
 assert.match(row('SCI-1196').note,/specific immune responses/);
 assert.match(row('SCI-1199').note,/strong/);
 assert.match(words.find(w=>w.id==='gcse-metallic-bonding').meaning,/electrostatic.*delocalised/i);
+// Owner-approved GCSE/KS3 follow-ups: keep help and the flashcard aligned.
+const homeostasis = "Keeping the body's internal conditions within a narrow range, so that cells work at their best.";
+assert.equal(row('SCI-1211').definition, homeostasis);
+assert.match(words.find(w=>w.id==='gcse-homeostasis').here, /internal and external changes/);
+const cardContext = {window:{}}; vm.createContext(cardContext);
+vm.runInContext(read('public/gcse/cards-biology.js'), cardContext);
+assert.equal(cardContext.window.KeystoneGcseDecks.b5.find(c=>c[0]==='Define homeostasis')[1], homeostasis);
+assert.equal(row('SCI-0409').definition, row('SCI-1246').definition);
+assert.match(words.find(w=>w.id==='gcse-refraction').here, /without changing direction/);
+for (const [oldId,newId] of [['SCI-0769','SCI-1262'],['SCI-0940','SCI-1263']]) {
+  assert(!row(oldId).courses.includes('gcse')); assert(row(newId).courses.includes('gcse'));
+  assert(app.includes(`'${oldId}|gcse': '${newId}'`));
+}
 console.log('Course-specific wording: course splits, thirty-five saved-card moves, picture links and reviewed glossary definitions checked.');

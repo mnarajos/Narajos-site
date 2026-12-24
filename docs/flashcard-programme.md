@@ -58,6 +58,8 @@ Change as little as possible. Keep the card in its position: never delete a row,
 
 ## One source for wording
 
+**Owner decision, 24 December 2026:** GCSE and KS3 definitions must be short enough to learn and must not ask for more than the course requires. Keep the scientific detail and exam marks the course does require.
+
 Measured on main on 21 December 2026, matching by word only (not by course or meaning): 412 of the 536 glossary entries share a word with the dictionary, and 338 of those have a different definition. Of 381 A-level cards, 164 have an answer that is a dictionary word, and 159 of those clues differ from the dictionary definition. Many differences are intended, but nothing recorded which.
 
 - **Dictionary**: the only place a definition is written. One row per meaning, with a separate row only where a course needs different wording.
