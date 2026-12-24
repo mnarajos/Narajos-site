@@ -229,7 +229,11 @@ export async function checkAssessmentJourneys(browser,base) {
     }
     await gcse.close();
 
+    // The lesson opens with a photo question, so its first calculation is moved to the front.
+    await page.evaluate(()=>{window.name="kstest";});
     await open("/gcse/#lesson-b1-micro2");
+    await page.locator("#qf").waitFor();
+    await page.evaluate(()=>{window.name="";const queue=window.__k.L().queue;queue.unshift(queue.splice(queue.findIndex(q=>q.t==="num"),1)[0]);window.__k.jump(0);});
     const number=page.locator("#numin"), check=page.locator("#act");
     await number.fill("0.1 kg");
     await check.click();
