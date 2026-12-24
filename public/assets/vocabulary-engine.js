@@ -370,7 +370,7 @@
       "ks3-balanced-forces": ["SCI-0081", "ks3"], "ks3-resultant-force": ["SCI-0797", "ks3"],
       "ks3-pollination": ["SCI-0685", "ks3"], "ks3-chemical-reaction": ["SCI-0151", "ks3"],
       "ks3-nutrient": ["SCI-0604", "ks3"], "ks3-group": ["SCI-0412", "ks3"],
-      "gcse-dependent-variable": ["SCI-0241", "gcse"], "gcse-control-variable": ["SCI-0214", "gcse"],
+      "gcse-dependent-variable": ["SCI-0241", "gcse"], "gcse-control-variable": ["SCI-1181", "gcse"],
       "gcse-repeatable": ["SCI-0781", "gcse"], "gcse-vector-gene": ["SCI-1156", "gcse"],
       "aaq-cell": ["SCI-0133", "aaq"], "aaq-tissue": ["SCI-0917", "aaq"],
       "aaq-homeostasis": ["SCI-0430", "aaq"], "aaq-antigen": ["SCI-0058", "aaq"],

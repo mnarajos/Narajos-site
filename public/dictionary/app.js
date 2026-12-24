@@ -171,6 +171,7 @@
   // could move a card to a different meaning (an electrical cell to a living cell). One line per split:
   // 'old ID|course': 'new ID'. A line does nothing until the data has made the change.
   const MOVED = {
+    'SCI-0214|gcse': 'SCI-1181', // control variable
     'SCI-0015|alevel-chemistry': 'SCI-1180', // activation energy
     'SCI-0057|aaq': 'SCI-1179', // antibody
     'SCI-0622|gcse': 'SCI-1177', // osmosis

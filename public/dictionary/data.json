@@ -3490,7 +3490,6 @@
       "subject": "Cross-Science",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-physics",
         "alevel-chemistry",
         "alevel-biology",
@@ -17277,6 +17276,20 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification/subject-content/physical-chemistry",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1181",
+      "term": "control variable",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A factor kept the same so its effect does not confuse the comparison.",
+      "subject": "Cross-Science",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification",
       "aliases": [],
       "links": []
     }

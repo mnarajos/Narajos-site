@@ -49,6 +49,7 @@ const moves=[
  ['SCI-0622','gcse','SCI-1177'],['SCI-0622','ks3','SCI-1177'],
  ['SCI-0670','gcse','SCI-1178'],['SCI-0670','ks3','SCI-1178'],
  ['SCI-0057','aaq','SCI-1179'],['SCI-0015','alevel-chemistry','SCI-1180'],
+ ['SCI-0214','gcse','SCI-1181'],
 ];
 for(const [from,course,to] of moves){assert(!row(from).courses.includes(course),from+' no longer supplies '+course);assert(row(to).courses.includes(course),to+' supplies '+course);assert(app.includes(`'${from}|${course}': '${to}'`),from+' saved-card move');assert.equal(row(from).term,row(to).term,from+' same term');}
 for(const [from,course,to] of moves.filter(([id,course])=>[['SCI-0686','alevel-biology'],['SCI-0092','gcse'],['SCI-0394','alevel-biology'],['SCI-0666','alevel-biology'],['SCI-0688','alevel-biology'],['SCI-0561','alevel-biology']].some(([a,b])=>a===id&&b===course))){assert(!pictures.includes(`${from}@${course}`));assert(pictures.includes(`${to}@${course}`));}
@@ -62,6 +63,7 @@ assert.match(row('SCI-0376').note,/hertz/i);
 for(const [from,course,to] of moves.filter(([id])=>id==='SCI-0622'||id==='SCI-0670'||id==='SCI-0057')){assert(!pictures.includes(`${from}@${course}`));assert(pictures.includes(`${to}@${course}`));}
 assert(engine.includes('"gcse-osmosis": ["SCI-1177", "gcse"]'));
 assert(engine.includes('"aaq-antibody": ["SCI-1179", "aaq"]'));
+assert(engine.includes('"gcse-control-variable": ["SCI-1181", "gcse"]'));
 assert.equal(row('SCI-1177').definition,'The net movement of water through a partially permeable membrane from a dilute solution to a more concentrated solution.');
 assert.equal(row('SCI-1178').definition,'A process in which plants and algae use light energy to make glucose from carbon dioxide and water, releasing oxygen.');
 assert(row('SCI-0622').courses.includes('alevel-biology') && row('SCI-0622').courses.includes('aaq'));
@@ -185,7 +187,7 @@ Object.assign(pairs, {
   "gcse-resolution-measurement": "SCI-0791",
   "gcse-independent-variable": "SCI-0453",
   "gcse-dependent-variable": "SCI-0241",
-  "gcse-control-variable": "SCI-0214",
+  "gcse-control-variable": "SCI-1181",
   "gcse-repeatable": "SCI-0781",
   "gcse-anomaly": "SCI-0051",
   "gcse-gamma-ray": "SCI-0385",
@@ -251,4 +253,4 @@ assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide cha
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
 assert.match(words.find(w=>w.id==='gcse-gamma-ray').here,/unstable atom/);
 assert.match(words.find(w=>w.id==='proportion').here,/Divide the part by the total/);
-console.log('Course-specific wording: course splits, sixteen saved-card moves, picture links and reviewed glossary definitions checked.');
+console.log('Course-specific wording: course splits, seventeen saved-card moves, picture links and reviewed glossary definitions checked.');

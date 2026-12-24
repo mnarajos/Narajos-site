@@ -2037,7 +2037,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-dependent-variable", term:"Dependent variable", variants:["dependent variables"],
       meaning:"The outcome that is measured or recorded to see whether it changes with the independent variable."},
     {id:"gcse-control-variable", term:"Control variable", variants:["control variables"],
-      meaning:"A factor other than the independent variable that could affect the outcome and is kept constant or monitored."},
+      meaning:"A factor kept the same so its effect does not confuse the comparison."},
     {id:"gcse-repeatable", term:"Repeatable", variants:["repeatability"],
       meaning:"Describes results that agree closely when the same person repeats the same procedure with the same apparatus."},
     {id:"gcse-anomaly", term:"Anomalous result", variants:["anomalous results","anomaly","anomalies"],
