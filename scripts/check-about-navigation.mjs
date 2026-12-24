@@ -67,22 +67,41 @@ export async function checkAboutNavigation(browser, base) {
  const page=await browser.newPage({viewport:{width:1280,height:800}});
  // Course highlighting follows the course entrance, including a Year 9 lesson
  // that is opened from GCSE.
- // Key Stage 3 pages carry a slim course bar like the other courses: home, course name and
- // dictionary, without the Learning Tools and Teaching Tools menus.
- for(const route of ["/ks3/","/ks3/lesson/?topic=states-of-matter&guided=1","/ks3/cells/"]){
-  await page.goto(base+route);
-  const bar=page.getByRole("banner");
-  await bar.getByRole("link",{name:"Science Dictionary",exact:true}).waitFor();
-  assert.equal(await page.locator(".site-nav").count(),0,route+" has no site menus");
-  assert.equal(await bar.getByText(/Learning Tools|Teaching Tools/).count(),0,route);
-  assert.equal(await bar.getByRole("link",{name:"KS3 Science",exact:true}).getAttribute("href"),"/ks3/");
-  assert.equal(await bar.getByRole("link",{name:"Narajos homepage",exact:true}).getAttribute("href"),"/");
+ // Key Stage 3 and Science by year pages carry a course bar like the GCSE, A-level and Human
+ // Biology apps: the keystone logo and course name lead to the course front, then the Narajos
+ // home link. The Learning Tools and Teaching Tools menus stay on the site's own pages.
+ for(const [width,height] of [[1280,800],[320,568]]){
+  await page.setViewportSize({width,height});
+  for(const [route,course,front,dictionary] of [
+   ["/ks3/","KS3 Science","/ks3/",true],["/ks3/lesson/?topic=states-of-matter&guided=1","KS3 Science","/ks3/",true],["/ks3/cells/","KS3 Science","/ks3/",true],
+   ["/science-catch-up/lesson/?topic=osmosis&from=gcse","GCSE Science","/gcse/",false],["/science-catch-up/?year=9","GCSE Science","/gcse/",false],
+   ["/science-catch-up/?year=8","KS3 Science","/ks3/",false],["/science-catch-up/","Science by year","/science-catch-up/",false]]){
+   const where=route+" at "+width+" px";
+   await page.goto(base+route);
+   const bar=page.getByRole("banner");
+   const brand=bar.locator("a.course-brand");
+   await brand.locator("[data-course-name]").filter({hasText:course}).waitFor();
+   assert.equal((await brand.innerText()).replace(/\s+/g," ").trim().toLowerCase(),("Narajos Keystone "+course).toLowerCase(),where);
+   assert.equal(await brand.getAttribute("href"),front,where);
+   assert(await brand.locator("svg").isVisible(),where+": keystone logo");
+   assert.equal(await page.locator(".site-nav").count(),0,where+" has no site menus");
+   assert.equal(await bar.getByText(/Learning Tools|Teaching Tools/).count(),0,where);
+   assert.equal(await bar.locator("a.narajos-course").count(),0,where+": one course name only");
+   const home=bar.getByRole("link",{name:"Narajos homepage",exact:true});
+   assert.equal(await home.getAttribute("href"),"/",where);
+   assert.equal(await bar.getByRole("link",{name:"Science Dictionary",exact:true}).count(),dictionary?1:0,where);
+   for(const link of await bar.getByRole("link").all()){const box=await link.boundingBox();assert(box.height>=44&&box.width>=44,where+": a bar link is too small to touch");}
+   assert((await bar.boundingBox()).height<=80,where+": the course bar is one row");
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),where+" scrolls sideways");
+  }
  }
- assert.equal(await page.getByRole("banner").evaluate(el=>el.getBoundingClientRect().height<=80),true,"The course bar is one row");
+ await page.setViewportSize({width:1280,height:800});
+ await page.goto(base+"/ks3/");
+ await page.getByRole("banner").locator("a.course-brand").click();
+ await page.waitForURL(base+"/ks3/");
  await page.goto(base+"/science-catch-up/lesson/?topic=osmosis&from=gcse");
- assert.equal(await page.locator('.site-nav [aria-current="location"]').textContent(),"GCSE Science");
- await page.goto(base+"/science-catch-up/?year=9");
- assert.equal(await page.locator('.site-nav [aria-current="page"]').textContent(),"Year 9");
+ await page.getByRole("banner").locator("a.course-brand").click();
+ await page.waitForURL(base+"/gcse/");
  await page.goto(base+"/about/");
  assert.deepEqual(await page.locator("main h2").allTextContents(),["About the resources","About me","Educational philosophy","Influences","Support the development of these resources","Feedback and suggestions"]);
  assert.match(await page.locator("main").innerText(),/not produced or endorsed by AQA or Cambridge OCR/);

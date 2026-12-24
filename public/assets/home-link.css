@@ -302,3 +302,19 @@ a.header-dictionary:focus-visible{outline:3px solid var(--narajos-focus-ring);ou
 @media print{a.header-dictionary{display:none}}
 .topbar-inner>a.header-dictionary{margin-left:auto}
 @media(max-width:699px){.topbar-inner:has(>a.header-dictionary){position:relative}.topbar-inner>a.header-dictionary{position:absolute;top:4px;right:0}}
+
+/* Course bar on Key Stage 3 and Science by year pages: keystone logo and course name, then
+   the Narajos home link and the dictionary, on one row (see assets/site-nav.js). */
+.topbar .topbar-inner.course-bar{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:8px;position:static}
+.topbar-inner.course-bar>.narajos-header-start{flex:1 1 auto;min-inline-size:0;max-inline-size:none;flex-wrap:nowrap}
+a.course-brand{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;min-inline-size:0;color:var(--skin-header-ink,var(--ink,#24323e));text-decoration:none;font-weight:800;font-size:1.02rem;line-height:1.15}
+a.course-brand:hover [data-course-name]{text-decoration:underline;text-underline-offset:.15em}
+a.course-brand:focus-visible{outline:3px solid var(--narajos-focus-ring);outline-offset:3px;border-radius:6px}
+.course-brand-logo{flex:none;width:2.4em;height:1.5em}
+.course-brand-logo .lg-arch{fill:currentColor;stroke:currentColor}
+.course-brand-text{display:flex;flex-direction:column;min-inline-size:0}
+.topbar a.course-brand .course-brand-text .eyebrow{color:inherit;margin-bottom:2px;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:lowercase}
+.topbar-inner.course-bar>a.narajos-home{flex:none;margin-left:auto}
+.topbar-inner.course-bar>a.header-dictionary{position:static;margin-left:0}
+@media(max-width:699px){.topbar-inner.course-bar>a.narajos-home{width:44px;padding:8px}.topbar-inner.course-bar>a.narajos-home span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media print{a.course-brand{display:none}}
