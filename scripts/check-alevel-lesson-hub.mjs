@@ -1,13 +1,20 @@
 // Lesson hub pilot (A-level Topic 2): one row per lesson with a Revise shortcut, "More for this lesson" on Learn pages,
 // an Independent Practice button after the teaching, and every earlier address still opening its page.
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 
 const site=await servePublic();
 const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
 const app=site.base+'/alevel/';
+// Every maths skill belongs to at least one lesson, under the same name, so the lesson can send students to it.
+{
+ const list=readFileSync('public/alevel/index.html','utf8').split('\nvar SKILLS=[')[1].split('\n];')[0],hub=readFileSync('public/alevel/lesson-hub.js','utf8');
+ const skills=[...list.matchAll(/\{id:"(\w+)",.*?name:"([^"]+)"/g)].map(m=>[m[1],m[2]]);
+ assert(skills.length>=25,'the maths skills list was read');
+ for(const [id,name] of skills)assert(hub.includes(`sk("${id}","${name}")`)||hub.includes(`skill:{id:"${id}",name:"${name}"}`),`${id}: no lesson links to this maths skill by its name`);
+}
 // Every address the Topic 2 lesson cards linked to before the pilot.
 const earlier=['#catchup-a2-euk','#lesson-a2-euk','#catchup-a2-prok','#lesson-a2-prok','#catchup-a2-membrane','#lesson-a2-membrane','#practical-4',
  '#catchup-a2-mitosis','#lesson-a2-mitosis','#catchup-a2-diffusion','#lesson-a2-diffusion','#theory-a2-osmosis','#lesson-a2-osmosis','#theory-a2-osmosis?route=challenge','#practical-3',
@@ -201,6 +208,18 @@ try{
   // A maths skill is reached from the lesson that uses it.
   await page.goto(app+'#catchup-a2-micro');
   assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Maths skill: Magnification and units'}).getAttribute('href'),'#practice-magu');
+  // The end of the lesson offers it again: alone, two skills together, and beside Independent Practice.
+  for(const [lesson,skills,practice] of [['catchup-a7-hardy',[['Hardy–Weinberg','hw']],0],['catchup-a4-aseptic',[['Area of a clear zone','zone'],['Logarithms','logs']],0],['catchup-a6-speed',[['Nerve impulses: speed and frequency','nerve']],1],['catchup-a5-chromat',[['Rf values','rf']],0],['catchup-a8-fragments',[['Restriction fragments','frag'],['Logarithms','logs']],1],['theory-a2-osmosis',[['Percentage change in mass','pct']],0],['practical-2?route=learn',[['Mitotic index','mitidx']],0]]){
+   await page.goto(app+'#'+lesson);const end=page.locator('main .lesson-next');await end.waitFor();
+   assert.equal(await end.count(),1,lesson);
+   assert.deepEqual(await end.locator('.lesson-next-skills a').evaluateAll(links=>links.map(a=>[a.textContent.replace('Practise: ',''),a.getAttribute('href').replace('#practice-','')])),skills,lesson);
+   assert.equal(/one step at a time/.test(await end.innerText()),!/chromat|fragments/.test(lesson),lesson+': steps are promised only where the skill has them');
+   assert.equal(await end.getByRole('link',{name:/^Next: Independent Practice/}).count(),practice,lesson);
+   assert.equal(await end.locator('a.primary').count(),1,lesson+': one main button');
+   assert(await fits(page),lesson);
+  }
+  await page.goto(app+'#catchup-a7-hardy');await page.locator('.lesson-next-skills a').click();
+  await page.locator('#tryone').waitFor();assert.match(await page.locator('main h1').innerText(),/Hardy–Weinberg/);
   await page.goto(app+'#immunity-humoral?route=learn');
   const stepMore=page.getByRole('navigation',{name:'More for this lesson'});await stepMore.waitFor();
   assert.equal(await stepMore.getByRole('link',{name:/^Video: Humoral response/}).getAttribute('href'),'https://www.youtube.com/watch?v=mrCnPEHFCs4');
