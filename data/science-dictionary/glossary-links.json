@@ -1757,13 +1757,13 @@
     "entry": null
   },
   "aaq-meninges": {
-    "entry": null
+    "entry": "SCI-1512"
   },
   "aaq-cerebrospinal-fluid": {
-    "entry": null
+    "entry": "SCI-1513"
   },
   "aaq-cirrhosis": {
-    "entry": null
+    "entry": "SCI-1494"
   },
   "aaq-spirometry": {
     "entry": null
@@ -2406,7 +2406,8 @@
     "differs": "The glossary defines an adjective, while the dictionary defines autoimmunity as a process."
   },
   "aaq-physiology": {
-    "entry": null
+    "entry": null,
+    "reason": "This lesson defines physiology for living organisms generally; the Human Biology flashcard entry is specifically about human physiology."
   },
   "aaq-assay": {
     "entry": null
@@ -2415,7 +2416,8 @@
     "entry": null
   },
   "aaq-alveolus": {
-    "entry": null
+    "entry": "SCI-1345",
+    "differs": "The dictionary includes gas exchange in the definition; the lesson gives the same context in its extra explanation."
   },
   "aaq-ventricle": {
     "entry": null
@@ -2452,13 +2454,13 @@
     "reason": "The available substrate entry is the substance acted on by an enzyme; the lesson means a respiratory fuel."
   },
   "aaq-oviduct": {
-    "entry": null
+    "entry": "SCI-1514"
   },
   "aaq-cleavage": {
     "entry": null
   },
   "aaq-cerebellum": {
-    "entry": null
+    "entry": "SCI-1511"
   },
   "aaq-cerebrum": {
     "entry": null
