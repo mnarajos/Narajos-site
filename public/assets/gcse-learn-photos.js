@@ -1,5 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
+import { antibodySpecific, outputOverTwoDays, phagocytosisStages } from "./gcse-learn-figures.js";
 import { bloodVesselSections, coronaryNarrowed, doubleCirculation, extractionByReactivity, heartSection, heatingWaterAluminium, oxygenToCarbon, resistorsTwoWays, specificHeatApparatus, thermistorLdrGraphs, wireLengthGraph } from "./gcse-learn-figures.js";
 import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureCellImage, metalStructure, plantCellLabelled, sodiumChlorideDotCross } from "./gcse-learn-figures.js";
 import { agarCubes, alphaEquation, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel, xylemPhloemArrows } from "./gcse-learn-figures.js";
@@ -506,8 +507,12 @@ export const gcseLearnPhotos = {
     note: "Two impala running in Namibia. The photographer thought that these two were running for fun. If a lion came near, adrenaline would increase their heart rate, and their muscles would get more oxygen and glucose for running like this."},
   "p5-freebody": {after: 0, id: "aircraft-in-level-flight", title: "Four forces on an aircraft",
     note: "Weight acts down and lift acts up. Thrust from the engines acts forwards and air resistance acts backwards. When an aircraft flies level at a steady speed, lift equals weight and thrust equals air resistance, so the resultant force is zero."},
-  "b3-defence": {after: 1, id: "phagocytosis-tem", title: "Phagocytosis in a white blood cell",
-    note: "A white blood cell has taken in another cell. The dark cell sits inside the cytoplasm, where it will be broken down."},
+  "b3-defence": [
+    {after: 1, build: phagocytosisStages},
+    {after: 1, id: "phagocytosis-tem", title: "Phagocytosis in a white blood cell",
+      note: "A white blood cell has taken in another cell. The dark cell sits inside the cytoplasm, where it will be broken down."},
+    {after: 2, build: antibodySpecific}
+  ],
   "c10-recycle": [
     {after: 1, id: "reduce-reuse-recycle-shelf", title: "Reduce, reuse, recycle",
     note: "At the Field Studies Council centre at Slapton Ley nature reserve, there were no plastic bags. People were encouraged to bring their own, or use paper bags. The notice asks them to reuse a bread bag for their lunch and then recycle it with soft plastics."},
@@ -529,6 +534,7 @@ export const gcseLearnPhotos = {
   "p1-resources": [
     {after: 1, id: "offshore-wind-farm", title: "An offshore wind farm",
     note: "Turbines at sea off the coast of North Wales. They generate electricity without burning fuel, but only while the wind blows."},
+    {after: 2, build: outputOverTwoDays},
     {after: 2, id: "solar-panels-florida", title: "Solar panels in Florida",
       note: "Solar panels generate electricity only when light falls on them. They generate none at night and less on a cloudy day, so they are not a reliable energy resource."}
   ],
