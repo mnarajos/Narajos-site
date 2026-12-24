@@ -1,4 +1,4 @@
-/* Keeps a number with its unit on one line, on every page.
+/* Keeps a number with its unit, and a short value such as "O = 16", on one line, on every page.
    Owner decision, 19 December 2026 (docs/visual-conventions.md, "Numbers and units").
    As the page draws, "190 µmol/L", "60–110 µmol/L", "37 °C" or "2 hours" is wrapped in a span that cannot
    break across lines. The wording is not changed: the span holds the same characters, so copying,
@@ -44,9 +44,12 @@ function buildPattern(){
   UNIT="(?:mL/min/1\\.73 m²|"+TERM+COMPOUND+"(?:"+PER+")?|"+WORDS+")",
   BASE="\\d+(?:[.,]\\d+)*",
   NUMBER="[+\\u2212-]?"+BASE+"(?:\\/\\d+(?:[.,]\\d+)*)?(?:\\s?[\\u2013\\u2212-]\\u2060?\\s?"+BASE+")?(?:\\s?±\\s?"+BASE+")?(?:\\s?[×x]\\s?10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?";
- var PRE="(^|[^\\p{L}\\d.,])",JOIN="[ \\u00a0\\u202f]";
+ var PRE="(^|[^\\p{L}\\d.,])",JOIN="[ \\u00a0\\u202f]",
+  // A value given for a symbol: "O = 16", "Cl = 35.5", "Aᵣ = 24", "v = 5 m/s".
+  SYMBOL="(?:\\p{Lu}\\p{Ll}|\\p{L})[ᵣₒ₀-₉]? = ";
  return {
-  pattern:new RegExp(PRE+"("+NUMBER+JOIN+UNIT+")(?![\\p{L}\\d⁰¹²³⁴⁵⁶⁷⁸⁹⁻])","gu"),
+  pattern:new RegExp(PRE+"("+SYMBOL+NUMBER+JOIN+UNIT+"|"+NUMBER+JOIN+UNIT+"|"+SYMBOL+"[+\\u2212-]?"+BASE+")(?![\\p{L}\\d⁰¹²³⁴⁵⁶⁷⁸⁹⁻])","gu"),
+  valueAfterSub:new RegExp("^[ ]?=[ ]"+NUMBER+"(?:"+JOIN+UNIT+")?(?![\\p{L}\\d⁰¹²³⁴⁵⁶⁷⁸⁹⁻])","u"),
   // The page turns "mol dm^-3" into "mol dm<sup>−3</sup>" and "10^-9 m" into "10<sup>−9</sup> m", so the exponent sits in
   // another element. These match the text before it (a number, then units whose last exponent is in the <sup>) ...
   unitBeforeSup:new RegExp(PRE+"("+NUMBER+JOIN+TERM+"(?:[ ](?:"+ATOMS+")(?:"+SUP+")?)*)$","u"),
@@ -97,18 +100,23 @@ function wrapText(node){
  text=node.nodeValue;
  if(!text||text.length<3)return;
  pattern.lastIndex=0;
- var found=null,m,last=0,host=null;
- while((m=pattern.exec(text))){
-  var start=m.index+m[1].length,end=start+m[2].length;
+ var found=null,m,last=0,host=null,before=node.previousSibling;
+ function hold(from,to){
   // The whole text node is replaced by one host span that holds the text and the joined pairs. Inside a flex or grid
   // box (an answer option laid out as a row, say) each loose text run becomes its own item, with the gap between
   // items and its trailing space trimmed; one host keeps the original single item, so the layout does not change.
   if(!host){host=document.createElement("span");host.className=HOST;}
-  if(start>last)host.appendChild(document.createTextNode(text.slice(last,start)));
+  if(from>last)host.appendChild(document.createTextNode(text.slice(last,from)));
   var span=document.createElement("span");
-  span.className=CLASS;span.style.whiteSpace="nowrap";span.textContent=m[2];
+  span.className=CLASS;span.style.whiteSpace="nowrap";span.textContent=text.slice(from,to);
   host.appendChild(span);
-  last=end;found=true;
+  last=to;found=true;
+ }
+ // "A<sub>r</sub> = 24": the symbol ends in its own element, so "= 24" is held to it.
+ if(before&&before.nodeName==="SUB"&&(m=GRAMMAR.valueAfterSub.exec(text))){hold(0,m[0].length);pattern.lastIndex=last;}
+ while((m=pattern.exec(text))){
+  var start=m.index+m[1].length,end=start+m[2].length;
+  hold(start,end);
   pattern.lastIndex=end;
  }
  if(!found)return;

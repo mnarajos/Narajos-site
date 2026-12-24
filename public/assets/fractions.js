@@ -356,14 +356,18 @@
       var visible = core.replace(new RegExp(HOLE, "g"), "").length + nodeLen, holeLen = 0, pre = (before.match(/[\uE000\uE001]/g) || []).length, hhs = holes.slice(hi + pre).filter(function (h) { return h.classList && h.classList.contains("frac"); }).slice(0, nh);
       hhs.forEach(function (h) { var a2 = h.querySelectorAll("[aria-hidden]"); holeLen += Math.max(a2[0] ? a2[0].textContent.length : 0, a2[1] ? a2[1].textContent.length : 0); });
       emit(before, out);
-      var eqi = core.indexOf("="), lastWord = core.slice(0, eqi).match(/\S+\s*$/), cutAt = lastWord ? lastWord.index : 0;
+      var eqi = core.indexOf("="), lastWord = core.slice(0, eqi).match(/\S+\s*$/), cutAt = lastWord ? lastWord.index : 0, name = core.slice(0, eqi).trim();
+      /* A name of several words stays whole: an equation that needs two lines breaks before "=", never inside the name. */
+      var whole = cutAt > 0 && name.length <= 26 && !PH.test(name); if (whole) cutAt = eqi;
       function nbSpan(txt) { var nb = document.createElement("span"); nb.className = (holeLen > 14 || visible + holeLen > 34) ? "frac-nb frac-wide" : "frac-nb"; emit(txt, nb); return nb; }
       /* After "Rearrange:" on the same line, a short equation stays on that line. */
       var midLine = lines && c > 0 && !/\n[ \t]*$/.test(flat.slice(0, cuts[c]));
       var wholeClause = !midLine && !before.replace(/[\s\uE001]/g, "") && /^[.,;:!?\s]*$/.test(after);
       if (wholeClause || visible + holeLen > SHORT_EQ) {
         var box = document.createElement("span"); box.className = "frac-eq";
-        emit(core.slice(0, cutAt), box); box.appendChild(nbSpan(core.slice(cutAt)));
+        if (whole) { var nm = document.createElement("span"); nm.className = "frac-nb"; nm.textContent = name; box.appendChild(nm); box.appendChild(document.createTextNode(" ")); }
+        else emit(core.slice(0, cutAt), box);
+        box.appendChild(nbSpan(core.slice(cutAt)));
         var pm = after.match(/^[.,;:!?]+/); if (pm) { box.appendChild(document.createTextNode(pm[0])); after = after.slice(pm[0].length).replace(/^\s+/, ""); }
         out.appendChild(box);
       } else out.appendChild(nbSpan(core));

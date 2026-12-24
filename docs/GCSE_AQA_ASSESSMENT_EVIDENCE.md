@@ -220,3 +220,7 @@ The first level of specific heat capacity, potential difference and resistance, 
 - Question 06.5: the majority did not convert 15 kJ to joules, and many rearranged the specific heat capacity equation incorrectly.
 
 Using the final temperature instead of the change, kilowatts to watts, and "no unit on a magnification" come from points already in this file. The report has no comment on charge flow or on minutes to seconds. Those slips, and the millimetre to micrometre slip, are teaching judgement.
+
+## 24 December 2026: percentage by mass
+
+Specification 8464, section 5.3.1.2, asks students to calculate the percentage by mass in a compound from the relative formula mass and the relative atomic masses. It is for both tiers. AQA added the statement for exams from 2020 (summary of changes, 2019). It was missing from the GCSE course. It is now taught in `c3-mr`, with four Revise questions and the maths skill `pmass`. The compounds in the skill all give whole-number percentages, so pupils do not need a rounding rule.
