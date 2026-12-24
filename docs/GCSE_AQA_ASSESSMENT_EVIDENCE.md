@@ -163,7 +163,7 @@ Dr Narajos' rule when a shared page is split: every Learn page has a Revise less
 One question about a photograph was added to each of 56 Revise lessons: 25 in Biology, 15 in Chemistry and 16 in Physics. Most of these lessons had 10 or 11 questions. All 241 Revise lessons had fewer than 20 questions before this. The other 185 lessons did not get one, because a photograph would not help to test their content.
 
 - The questions are in `public/gcse/photo-questions.js`. They follow the photo-stimulus question standard: the scene is in one paragraph, the question is in its own last paragraph, and the wrong answers come from common mistakes.
-- For most of the questions, a student has to look at the photograph to answer. For a few, the photograph shows the object that the question names, such as the kettle in `p3-states`.
+- The text says what the photograph shows, and points to the detail that matters. No question relies on recognising something from the photograph alone (Dr Narajos, 24 December 2026, about photo flashcards and photo questions). For example, the text names the nerve cell, the foxglove and the filter paper.
 - The wording of symptoms, adaptations, processes and definitions follows the specification. No further paper was read for them.
 - A photograph's credit is closed at first, because its title can give the answer.
 - Where a photograph is a real one with an invented story, such as the starting mass of the potato, the story is only the practical that the photograph shows.
