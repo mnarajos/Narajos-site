@@ -275,7 +275,7 @@ Each question can be answered from its lesson. No run of seven words is shared w
 
 ### Revise questions for 24 F170 lessons (24 December 2026)
 
-Twenty-four applied F170 lessons had between none and three Revise questions of their own, so Revise opened a whole section or one question. `public/human-biology/f170-lesson-revise.js` adds 73 questions, and `public/human-biology/f170-lesson-links.js` joins 33 older ones to the lesson that teaches them. Every applied F170 and F171 lesson now has at least four and opens its own set; `check-human-challenges.mjs` tests this. The first F170 lesson (`1.1.1`) opened a single question and now opens its section.
+Twenty-four applied F170 lessons had between none and three Revise questions of their own, so Revise opened a whole section or one question. `public/human-biology/f170-lesson-revise.js` adds 73 questions, and `public/human-biology/f170-lesson-links.js` joins 33 older ones to the lesson that teaches them. Every applied F170 and F171 lesson now has at least four and opens its own set; `check-human-challenges.mjs` tests this. The first F170 lesson (`1.1.1`) opened a single question and now opens its section. The Revise set of a main lesson took questions from its whole section, Challenge questions included. It now leaves them out; they open from the Challenge tab.
 
 | Lessons | New questions | What they practise |
 | --- | ---: | --- |
