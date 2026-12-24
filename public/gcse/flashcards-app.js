@@ -15,6 +15,11 @@ function create(env){
    cards.push(card);byId[card.id]=card;
   });
  });
+ /* Photo cards have their own IDs, so adding one never moves another card. */
+ (root.KeystoneFlashPhotos?root.KeystoneFlashPhotos.cards("gcse"):[]).forEach(function(p){
+  var c={id:p.deck+"-photo"+p.key,topic:p.deck,front:p.front,back:p.back,aliases:p.aliases,tier:"F",photos:p.photos};
+  cards.push(c);byId[c.id]=c;
+ });
  /* My topics: new cards come only from the topics the student has ticked. */
  var topics=root.KeystoneFlashTopics?root.KeystoneFlashTopics.create({key:"narajos-gcse-flashcard-topics-v1",
   groups:E.SCI.map(function(sc){return {title:sc.name,subject:sc.topics[0][0].charAt(0),topics:sc.topics.filter(function(t){return (root.KeystoneGcseDecks||{})[t[0]];}).map(function(t){return {id:t[0],label:t[2]};})};}),
@@ -120,7 +125,7 @@ function create(env){
   terms:function(){var t=[];cards.forEach(function(c){[c.back].concat(c.aliases||[]).forEach(function(w){t.push(w);});});return t;}});
  var runner=root.KeystoneFlashRunner.create({
   engineId:"gcse-trilogy-8464",storageKey:activeKey,modeKey:"narajos-gcse-review-mode-v1",
-  render:E.render,esc:E.esc,fmt:E.esc,lookup:function(id){var c=card(id);return c?{id:c.id,deck:c.topic,front:c.front,back:c.back,aliases:c.aliases||[],note:""}:null;},
+  render:E.render,esc:E.esc,fmt:E.esc,lookup:function(id){var c=card(id);return c?{id:c.id,deck:c.topic,front:c.front,back:c.back,aliases:c.aliases||[],note:"",photos:c.photos}:null;},
   get leaveHref(){return deckReturn;},
   /* Long definitions cannot be typed word for word, so those cards use Flip it even in Type it mode. */
   typeable:function(base){return String(base.back).trim().split(/\s+/).length<=5;},
@@ -129,7 +134,7 @@ function create(env){
   context:function(base){var c=card(base.id),t=c&&topicInfo[c.topic],paper=active&&E.PAPERS.find(function(p){return active.route==="paperflash-"+p.id;});return [paper&&paper.name,t?t.name:"Mixed science"].filter(Boolean).join(" · ");},
   fmatch:FM.match,fnote:FM.note,freject:FM.reject,fhintAuto:FM.hintAuto,flipOnly:FM.flipOnly,
   reportsUrl:function(){return "/api/answer-reports";},
-  reportRef:function(base){var m=/^([a-z0-9]+)-(\d+)$/.exec(base.id)||[];return {deck:m[1]||"gcse",id:(m[1]||"gcse")+":"+(m[2]||"0")};},
+  reportRef:function(base){var m=/^([a-z0-9]+)-([a-z0-9]+)$/.exec(base.id)||[];return {deck:m[1]||"gcse",id:(m[1]||"gcse")+":"+(m[2]||"0")};},
   quips:["Science-tific! 🔬","You’re on a roll! 🧪","Another set secured! 🌟","Recall power activated! ⚡"],
   finishLinks:function(ctx){
    var subject=active?subjectForRoute(active.route):"",suffix=subject?"-"+subject:"";

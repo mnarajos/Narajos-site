@@ -697,6 +697,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/assets/flashcard-topics.js"></script>
 <script src="/assets/flashcard-reminder.js"></script>
 <script src="/assets/flashcard-backup.js"></script>
+<script src="/assets/flashcard-photos.js"></script>
 <script src="/assets/flashcard-runner.js"></script>
 <script src="/alevel/teaching-data.js"></script>
 <script src="/alevel/question-interpretation.js"></script>
@@ -7271,7 +7272,7 @@ function startQuick(sc){var ks,pp=null;
  if(!ks||!ks.length)ks=["a1","a2","a3","a4","a5","a6","a7","a8"];
  ks=ks.filter(function(k){return CARDS[k];});FCP=pp;startTimed(ks,1);}
 
-var KSReview=window.KeystoneAlevelReview.create({CARDS:CARDS,render:render,esc:esc,fmt:fmt,guardOn:guardOn,fmatch:fmatch,fnote:function(){return FNOTE;},freject:freject,fhintAuto:fhintAuto,reportsUrl:function(){return ANSWER_REPORTS_URL;},homeHref:"#flashcards",home:function(){FCP=null;showFlash();},topicsKey:"narajos-alevel-flashcard-topics-v1",topicGroups:function(){return [{title:"Topics",topics:SCI[0].topics.filter(function(x){return DATA[x[0]]&&CARDS[x[0]];}).map(function(x){return {id:x[0],label:DATA[x[0]].code+": "+DATA[x[0]].title};})},{title:"Across the whole course",topics:FC_EXTRA.filter(function(x){return CARDS[x[0]];}).map(function(x){return {id:x[0],label:x[1]};})}];},learn:function(base){var con=fcLearnConcept(base.deck,[base.front,base.back]);if(con)return {href:"#catchup-a1-"+con.id};return /^a[1-8]$/.test(base.deck)&&DATA[base.deck]?{href:"#topic-"+base.deck}:null;}});
+var KSReview=window.KeystoneAlevelReview.create({CARDS:CARDS,photoCards:window.KeystoneFlashPhotos?KeystoneFlashPhotos.cards("alevel"):[],render:render,esc:esc,fmt:fmt,guardOn:guardOn,fmatch:fmatch,fnote:function(){return FNOTE;},freject:freject,fhintAuto:fhintAuto,reportsUrl:function(){return ANSWER_REPORTS_URL;},homeHref:"#flashcards",home:function(){FCP=null;showFlash();},topicsKey:"narajos-alevel-flashcard-topics-v1",topicGroups:function(){return [{title:"Topics",topics:SCI[0].topics.filter(function(x){return DATA[x[0]]&&CARDS[x[0]];}).map(function(x){return {id:x[0],label:DATA[x[0]].code+": "+DATA[x[0]].title};})},{title:"Across the whole course",topics:FC_EXTRA.filter(function(x){return CARDS[x[0]];}).map(function(x){return {id:x[0],label:x[1]};})}];},learn:function(base){var con=fcLearnConcept(base.deck,[base.front,base.back]);if(con)return {href:"#catchup-a1-"+con.id};return /^a[1-8]$/.test(base.deck)&&DATA[base.deck]?{href:"#topic-"+base.deck}:null;}});
 
 /* ---------- Views ---------- */
 function findNext(){
