@@ -216,7 +216,8 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 /* Reteach: the main action at full width, then Hint and Reteach side by side */
 .task .ask .btn{flex:1 1 100%}
 .rt-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
-.rt-row .btn:only-child{grid-column:1/-1}
+.rt-row .btn:only-child,.rt-row .rt-ans{grid-column:1/-1}
+.rt-row .rt-ans[hidden]{display:none}
 .rt-box{border:2px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.6rem 0;background:var(--bg)}
 .rt-box:focus{outline:3px solid var(--acc);outline-offset:2px}
 .rt-box h4{margin:0 0 .5rem;font-size:1.05rem}

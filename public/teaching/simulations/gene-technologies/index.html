@@ -74,7 +74,8 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 .rt-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.8rem 0}
 .rt-row .go{grid-column:1/-1}
 .rt-row .act{min-height:48px}
-.rt-row .act:only-child{grid-column:1/-1}
+.rt-row .act:only-child,.rt-row .rt-ans{grid-column:1/-1}
+.rt-row .rt-ans[hidden]{display:none}
 .rt-box{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin:.8rem 0;background:var(--panel2)}
 .rt-box:focus{outline:2px solid var(--accent);outline-offset:2px}
 .rt-box h4{margin:0 0 .6rem;font-size:1rem}
@@ -341,6 +342,16 @@ function optOrder(id,n){let h=7;for(const c of String(id))h=(h*31+c.charCodeAt(0
 const rtButton=(px,open)=>`<button type="button" class="act" id="${px}-teachb" aria-expanded="${!!open}" aria-controls="${px}-teach">Reteach</button>`;
 const rtBox=(px,T,open)=>T?`<section class="rt-box" id="${px}-teach" tabindex="-1" aria-labelledby="${px}-teachh"${open?"":" hidden"}><h4 id="${px}-teachh">${T[0]}</h4><ol${T[3]?' class="plain"':""}>${T[1].map(x=>"<li>"+x+"</li>").join("")}</ol><p>${T[2]}</p><button type="button" class="act" id="${px}-teachx">Back to the question</button></section>`:"";
 function rtToggle(store,id,btn,box){ const $=k=>document.getElementById(k), open=store[id]=!store[id]; $(btn).setAttribute("aria-expanded",open); $(box).hidden=!open; $(open?box:btn).focus(); }
+/* Show answer (site rule U3): appears 10 seconds after Hint is opened, with no countdown, on its own line under Hint and Reteach.
+   It shows the answer in place. It does not mark the task: the student still answers and presses Check. */
+const SHOW_AFTER=10000, ansReady=(at,id)=>at[id]!==undefined&&Date.now()-at[id]>=SHOW_AFTER;
+const ansButton=(px,at,open,id)=>`<button type="button" class="act rt-ans" id="${px}-ansb" aria-expanded="${!!open}" aria-controls="${px}-ans"${ansReady(at,id)?"":" hidden"}>Show answer</button><span class="sr-only" role="status" id="${px}-ansn"></span>`;
+const ansBox=(px,html,open)=>`<section class="rt-box" id="${px}-ans" tabindex="-1" aria-labelledby="${px}-ansh"${open?"":" hidden"}><h4 id="${px}-ansh">Answer</h4>${html}<button type="button" class="act" id="${px}-ansx">Back to the question</button></section>`;
+function ansWait(px,at,id,still){ // called when Hint opens and when a task is redrawn
+  if(at[id]===undefined||ansReady(at,id)) return;
+  setTimeout(()=>{ const b=document.getElementById(px+"-ansb"); if(!b||!b.hidden||still()!==id||!ansReady(at,id)) return;
+    b.hidden=false; document.getElementById(px+"-ansn").textContent="Show answer is available."; },SHOW_AFTER-(Date.now()-at[id])+20);
+}
 /* One short explanation for each idea, shared by the tasks that use it. IDEAS[panel][task] names the explanation. */
 const TEACHING={
   tube:["What PCR needs",["<b>DNA fragment:</b> the DNA to be copied.","<b>Primers:</b> short single strands of DNA that mark where copying starts.","<b>DNA nucleotides:</b> joined together to make the new strands.","<b>DNA polymerase:</b> the enzyme that joins the nucleotides."],"The new strands are DNA. That is why the enzyme is DNA polymerase, not RNA polymerase. If one of the four is missing, no new strands are completed.",true],
@@ -377,9 +388,32 @@ const IDEAS={
   rc:{r1:"cdna",r1b:"cdna",r2:"cdna",r3:"sticky",r4:"sticky",r5:"sticky",r6:"ligase",r7:"ligase",r8:"marker",r9:"marker",r10:"universal",s1:"sticky",s2:"cdna",s3:"promoter",s4:"invivo",x1:"recomb",x2:"cdna"},
   pq:{p1:"probe",p2:"probe",p3:"single",p4:"single",p5:"screen",p6:"screen",p7:"probe",p8:"long",p9:"uses",q1:"single",q2:"screen",q3:"screen",q4:"uses",y1:"probe",y2:"screen"}
 };
+/* Show answer for the tasks done in the model: what to press. */
+const HOWTO={
+  gt:{c1:"Put in the DNA fragment, primers, DNA nucleotides, and DNA polymerase. Then press Start PCR.",
+    c3:"Press Heat to 95 °C.",
+    c5:"After heating to 95 °C, press Reduce to 55 °C.",
+    c7:"After 95 °C and 55 °C, press Increase to 72 °C.",
+    m1:"Press Start again. Put in the DNA fragment, DNA nucleotides, and DNA polymerase, but no primers. Press Start PCR, then work through 95 °C, 55 °C, and 72 °C.",
+    m2:"Press Start again. Put in the DNA fragment, primers, and DNA polymerase, but no DNA nucleotides. Press Start PCR, then work through 95 °C, 55 °C, and 72 °C."},
+  ge:{g1:"Choose Negative electrode for the wells, then press Switch on the current.",
+    h1:"Press Reset the gel, choose Positive electrode for the wells, then press Switch on the current."},
+  rc:{r1:"In Step 1, choose Reverse transcriptase. Gene machine also works.",
+    r4:"In Step 3, choose Recognition site 1.",
+    r6:"After cutting the plasmid at recognition site 1, press Add ligase.",
+    r8:"In Step 4, press Add bacteria, then Add the antibiotic.",
+    s1:"Press Start again. Choose Reverse transcriptase in Step 1 and Recognition site 2 in Step 3, then press Add ligase.",
+    s2:"Press Start again. Choose Restriction endonuclease in Step 1 and Promoter in Step 2. Then choose Recognition site 1, Add ligase, Add bacteria, and Add the antibiotic.",
+    s3:"Press Start again. Choose Reverse transcriptase in Step 1 and leave out the promoter. Then choose Recognition site 1, Add ligase, Add bacteria, and Add the antibiotic."},
+  pq:{p1:"Choose GGACACCTC, then press Add a label.",
+    p3:"Press Heat the DNA, then Add the probe.",
+    p5:"Press Wash, then see which people still have the label.",
+    q1:"Press Start again. Choose GGACACCTC, then press Add the probe without heating the DNA.",
+    q2:"Press Start again. Choose GGACTCCTC, then press Add a label, Heat the DNA, Add the probe, and Wash."}
+};
 function TaskPanel(px,TASKS,root,onShow){
-  const TEACH=TEACHING, IDEA=IDEAS[px];
-  const T={area:"core",ti:{core:0,more:0,apply:0},done:{},hint:{},teach:{},pick:{},wrong:{}};
+  const TEACH=TEACHING, IDEA=IDEAS[px], HOW=HOWTO[px];
+  const T={area:"core",ti:{core:0,more:0,apply:0},done:{},hint:{},teach:{},ans:{},at:{},pick:{},wrong:{}};
   const $=id=>document.getElementById(id), esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const AREAS=[["core","Core"],["more","Investigate further"],["apply","Apply"]];
   const list=()=>TASKS[T.area], current=()=>list()[Math.min(T.ti[T.area],list().length-1)];
@@ -395,13 +429,14 @@ function TaskPanel(px,TASKS,root,onShow){
       else h+=`<p><b>${esc(t.q)}</b></p><p class="gt-note">Do it in the model, then press Check.</p>`;
       if(T.done[t.id]) h+=`<p class="gt-fb ok" id="${px}-fb" tabindex="-1"><b>Correct.</b> ${esc(t.ok)}</p>`;
       else if(T.wrong[t.id]) h+=`<p class="gt-fb no" id="${px}-fb" tabindex="-1"><b>Not quite.</b> ${esc(T.wrong[t.id])}</p>`;
-      h+=`<div class="rt-row">${T.done[t.id]?"":`<button type="button" class="act go" id="${px}-check">Check</button><button type="button" class="act" id="${px}-hintb" aria-expanded="${!!T.hint[t.id]}" aria-controls="${px}-hint">Hint</button>`}${rtButton(px,T.teach[t.id])}</div>`;
+      h+=`<div class="rt-row">${T.done[t.id]?"":`<button type="button" class="act go" id="${px}-check">Check</button><button type="button" class="act" id="${px}-hintb" aria-expanded="${!!T.hint[t.id]}" aria-controls="${px}-hint">Hint</button>`}${rtButton(px,T.teach[t.id])}${T.done[t.id]?"":ansButton(px,T.at,T.ans[t.id],t.id)}</div>`;
       if(!T.done[t.id]) h+=`<p class="gt-fb" id="${px}-hint" tabindex="-1"${T.hint[t.id]?"":" hidden"}><b>Hint:</b> ${esc(t.hint)}</p>`;
     }
     if(t.type==="write") h+=`<div class="rt-row">${rtButton(px,T.teach[t.id])}</div>`;
     h+=rtBox(px,TEACH[IDEA[t.id]],T.teach[t.id]);
+    if(t.type!=="write"&&!T.done[t.id]) h+=ansBox(px,`<p><b>${esc(t.type==="mcq"?t.opts.find(o=>o.ok).t:HOW[t.id])}</b></p><p>${esc(t.ok)}</p>`,T.ans[t.id]);
     h+=`<div class="gt-row">${i>0?`<button type="button" class="act" id="${px}-prev">← Previous task</button>`:""}${i<L.length-1?`<button type="button" class="act${T.done[t.id]?" go":""}" id="${px}-next">Next task →</button>`:""}</div>`;
-    $(px+"-task").innerHTML=h;
+    $(px+"-task").innerHTML=h; ansWait(px,T.at,t.id,()=>current().id);
     const now=$(px+"-now"), show=t.type==="make"&&!T.done[t.id]; now.hidden=!show; now.textContent=show?"Task: "+t.q:"";
     if(focusId){ const f=$(focusId); if(f) f.focus(); }
   }
@@ -417,7 +452,8 @@ function TaskPanel(px,TASKS,root,onShow){
     const b=e.target.closest("button"); if(!b||b.disabled) return;
     if(b.dataset.area){ T.area=b.dataset.area; if(onShow) onShow(current()); draw(); root.querySelector(`[data-area="${T.area}"]`).focus(); return; }
     if(b.id===px+"-check") return check();
-    if(b.id===px+"-hintb") return rtToggle(T.hint,current().id,px+"-hintb",px+"-hint");
+    if(b.id===px+"-hintb"){ const id=current().id; if(T.at[id]===undefined) T.at[id]=Date.now(); ansWait(px,T.at,id,()=>current().id); return rtToggle(T.hint,id,px+"-hintb",px+"-hint"); }
+    if(b.id===px+"-ansb"||b.id===px+"-ansx") return rtToggle(T.ans,current().id,px+"-ansb",px+"-ans");
     if(b.id===px+"-teachb"||b.id===px+"-teachx") return rtToggle(T.teach,current().id,px+"-teachb",px+"-teach");
     if(b.id===px+"-next"||b.id===px+"-prev"){ T.ti[T.area]+=b.id===px+"-next"?1:-1; if(onShow) onShow(current()); draw(); const h=$(px+"-task"); h.setAttribute("tabindex","-1"); h.focus(); return; }
   });
