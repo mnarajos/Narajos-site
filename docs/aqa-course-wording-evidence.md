@@ -44,3 +44,5 @@ Another 21 A-level Biology and practical-skills meanings use their existing cour
 Another 30 KS3 and OCR Human Biology lessons use existing course-tagged dictionary definitions. Simpler KS3 wording and context-rich Human Biology meanings are held where the dictionary would make the lesson less clear or omit an assessed detail.
 
 The GCSE control-variable entry keeps the existing lesson wording that a factor is held the same. AQA 8464/C/2F June 2023 Q04.2 asks pupils to identify the held-constant factors; the broader existing entry, including monitored observational factors, remains for other courses. GCSE saved cards move to the new entry.
+
+Eleven intentionally different KS3/GCSE wordings are recorded in the link inventory: the KS3 lessons keep introductory language or a plant-specific context, and the GCSE boiling-point lesson avoids A-level vapour-pressure terminology. These are not unreviewed discrepancies.

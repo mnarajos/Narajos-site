@@ -402,7 +402,8 @@
     "entry": "SCI-0097"
   },
   "gcse-boiling-point": {
-    "entry": "SCI-0101"
+    "entry": "SCI-0101",
+    "differs": "The GCSE lesson uses an observable boiling description rather than vapour pressure."
   },
   "gcse-braking-distance": {
     "entry": "SCI-0104"
@@ -1242,7 +1243,8 @@
     "entry": "SCI-0137"
   },
   "ks3-cell-wall": {
-    "entry": "SCI-0138"
+    "entry": "SCI-0138",
+    "differs": "The KS3 lesson describes the plant-cell context rather than the wider range of cell walls."
   },
   "ks3-chemical-reaction": {
     "entry": "SCI-0151"
@@ -1254,13 +1256,15 @@
     "entry": "SCI-0185"
   },
   "ks3-control-variable": {
-    "entry": "SCI-0214"
+    "entry": "SCI-0214",
+    "differs": "The KS3 lesson uses a simpler description of a controlled investigation."
   },
   "ks3-cytoplasm": {
     "entry": "SCI-0229"
   },
   "ks3-dependent-variable": {
-    "entry": "SCI-0241"
+    "entry": "SCI-0241",
+    "differs": "The KS3 lesson uses simpler language for younger pupils."
   },
   "ks3-diffusion": {
     "entry": "SCI-0253",
@@ -1273,7 +1277,8 @@
     "entry": "SCI-0269"
   },
   "ks3-electric-current": {
-    "entry": "SCI-0287"
+    "entry": "SCI-0287",
+    "differs": "The KS3 lesson uses the introductory description of a flow of charge."
   },
   "ks3-electromagnet": {
     "entry": "SCI-0297"
@@ -1300,7 +1305,8 @@
     "entry": "SCI-0412"
   },
   "ks3-independent-variable": {
-    "entry": "SCI-0453"
+    "entry": "SCI-0453",
+    "differs": "The KS3 lesson uses simpler language for younger pupils."
   },
   "ks3-inherited": {
     "entry": "SCI-0462"
@@ -1310,7 +1316,8 @@
     "differs": "KS3 explicitly includes moving particles and does not need the kinetic-energy formula in its definition."
   },
   "ks3-lipid": {
-    "entry": "SCI-0508"
+    "entry": "SCI-0508",
+    "differs": "The KS3 lesson retains the role of lipids in supplying energy as well as storage."
   },
   "ks3-mixture": {
     "entry": "SCI-0550"
@@ -1359,13 +1366,15 @@
     "differs": "KS3 uses the familiar overall-force wording for the same introductory concept."
   },
   "ks3-solution": {
-    "entry": "SCI-0841"
+    "entry": "SCI-0841",
+    "differs": "The KS3 lesson explains dissolving without requiring the terms solute and solvent."
   },
   "ks3-substrate": {
     "entry": "SCI-0886"
   },
   "ks3-vacuole": {
-    "entry": "SCI-0948"
+    "entry": "SCI-0948",
+    "differs": "The KS3 lesson uses the familiar term “space” for younger pupils."
   },
   "ks3-variation": {
     "entry": "SCI-0955"
@@ -2330,7 +2339,8 @@
     "entry": "SCI-0543"
   },
   "ks3-average-speed": {
-    "entry": "SCI-0852"
+    "entry": "SCI-0852",
+    "differs": "The lesson explicitly says total distance and total time for average speed."
   },
   "ks3-moment": {
     "entry": "SCI-0558",
@@ -3428,7 +3438,8 @@
     "entry": "SCI-0144"
   },
   "ks3-closed-system": {
-    "entry": "SCI-0168"
+    "entry": "SCI-0168",
+    "differs": "The KS3 lesson uses simpler language about substances entering and leaving."
   },
   "aaq-concentration": {
     "entry": "SCI-0187"
