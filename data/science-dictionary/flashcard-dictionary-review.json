@@ -213,7 +213,7 @@
       "q": "How do viruses reproduce?",
       "a": "They replicate inside living cells",
       "entry": "SCI-0964",
-      "definition": "A tiny biological entity, often described as a microorganism, that is not made of cells, is non-living, but can only reproduce inside the cells of a living thing.",
+      "definition": "A tiny, non-living particle that can only reproduce inside living cells.",
       "result": "agrees"
     },
     {
@@ -533,7 +533,7 @@
       "q": "Which type of cell division produces gametes with half the usual chromosome number?",
       "a": "Meiosis",
       "entry": "SCI-0534",
-      "definition": "A form of cell division that makes gametes (sex cells like egg and sperm) with half the usual number of chromosomes that are found in the body's cells.",
+      "definition": "Cell division that makes gametes with half the usual number of chromosomes.",
       "result": "agrees"
     },
     {
@@ -2541,7 +2541,7 @@
       "q": "Cell division that normally produces haploid gametes",
       "a": "Meiosis",
       "entry": "SCI-0534",
-      "definition": "A form of cell division that makes gametes (sex cells like egg and sperm) with half the usual number of chromosomes that are found in the body's cells.",
+      "definition": "Cell division that makes gametes with half the usual number of chromosomes.",
       "result": "agrees"
     },
     {
