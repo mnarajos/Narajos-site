@@ -45,10 +45,14 @@
           "Gene therapy supplies a working copy of the faulty gene.", "At what level is the fault?"],
         ["i", "suitable", "Which therapy is suitable?", [
           "The suitable therapy depends on where the fault is. A whole organ damaged beyond repair needs an organ transplant. If one type of cell is faulty, replacing those cells may be enough. If a single gene is faulty, gene therapy targets the cause itself.",
-          "Each has limits. Donor organs and matched donor cells are scarce and can be rejected, so immunosuppressant drugs are needed, and these raise the risk of infection. Gene therapy is new and expensive, is available for few conditions, and its effect may not last."]],
+          "The health of the patient matters too. A major operation may be too great a risk for a person who is frail or has another serious illness.",
+          "Each therapy has limits. Donor organs and matched donor cells are scarce. They can also be rejected, because the patient’s immune system recognises the antigens on the donor cells as foreign and attacks them. Immunosuppressant drugs reduce this, but they raise the risk of infection. Gene therapy is new and expensive, is available for few conditions, and its effect may not last."]],
         ["c", "marrow", "Why does a bone marrow transplant help in leukaemia?", "New stem cells make healthy blood cells.",
           [["It removes a faulty gene from every cell.", "The transplant replaces cells; it does not change the genes in other cells."], ["It kills the bacteria in the blood.", "Leukaemia is a cancer of blood cells, not a bacterial infection."], ["It adds a working copy of one gene.", "That is gene therapy. A bone marrow transplant replaces cells."]],
           "Bone marrow contains stem cells that make blood cells.", "What does bone marrow make?"],
+        ["w", "gene-kidney", "A person’s faulty gene has caused both kidneys to fail. The person is otherwise healthy. Explain why a kidney transplant is suitable.",
+          ["Both whole kidneys have failed, so an organ needs to be replaced.", "The cells of the donor kidney do not have the faulty gene, so it should not be damaged in the same way.", "The person is otherwise healthy, so is more likely to recover well from the operation."],
+          "Both whole kidneys have failed, so an organ needs to be replaced. The cells of the donor kidney do not have the faulty gene, so it should not be damaged in the same way. The person is otherwise healthy, so is more likely to recover well from the operation.", "Use each fact about the person. Where is the fault, and how healthy is the person?"],
         ["w", "limit", "Give one limitation of an organ transplant and explain it.",
           ["The organ can be rejected, because the immune system recognises the donor's antigens as foreign.", "Immunosuppressant drugs are needed, and these raise the risk of infection.", "Or: donor organs are scarce, so patients wait."],
           "A transplanted organ can be rejected, because the recipient's immune system recognises the antigens on the donor cells as foreign. Immunosuppressant drugs reduce this, but they raise the risk of infection.", "How does the immune system respond to donor cells?"]
@@ -83,10 +87,17 @@
       h: ["Preventive care promotes wellbeing and prevents disease, disability and death.", "Early detection of long-term disease improves outcomes.", "Each strategy has its own purpose: educate, protect, detect or support."],
       s: [
         ["i", "aims", "The aims of preventive care", [
-          "Preventive care aims to keep people well. It promotes wellbeing and aims to prevent disease, disability and early death. Finding a long-term (chronic) disease early usually improves the outcome, because treatment can begin before much damage is done."]],
+          "Preventive care aims to keep people well. It promotes wellbeing and aims to prevent disease, disability and early death. Finding a long-term (chronic) disease early usually improves the outcome, because treatment can begin before much damage is done. For example, a small tumour is easier to remove before the cancer has spread."]],
         ["i", "strategies", "A reason for each strategy", [
           "Health education programmes give people the knowledge to make choices, for example campaigns about smoking, healthy eating or checking for lumps. They reach many people at low cost, but they work only if people act on the message.",
-          "Vaccinations prevent infectious diseases and protect other people too. Screening tests people who seem healthy, to find disease early. Check-ups and well baby and child visits follow growth and development over time. Meal plans and counselling support a person to change habits. Allergy and food intolerance testing finds foods to avoid."]],
+          "The table gives the reason for each of the other strategies."],
+          null, { caption: "Preventive strategies and the reason for each", head: ["Strategy", "Reason"], rows: [
+            ["Vaccination", "Prevents infectious diseases and helps to protect other people"],
+            ["Screening", "Tests people who seem healthy, to find a disease early"],
+            ["Check-ups", "Find problems before the person notices them"],
+            ["Well baby and well child visits", "Follow growth and development over time, so that a change is noticed early"],
+            ["Meal plans and counselling", "Support a person to change habits"],
+            ["Allergy and food intolerance testing", "Finds foods to avoid. An allergy involves the immune system. An intolerance does not."]] }],
         ["c", "education", "What is the main aim of a health education programme?", "To help people make healthier choices.",
           [["To diagnose disease in each person.", "Diagnosis needs an assessment of the individual."], ["To cure people who are already ill.", "Education is preventive; it does not cure."], ["To test how well a new drug works.", "That is the aim of a drug trial."]],
           "Education gives people knowledge so that they can choose to lower their risk.", "Does education treat or prevent?"],
@@ -134,9 +145,20 @@
         ["c", "mammogram", "A mammogram shows an unusual area. Who interprets the image?", "A radiologist.",
           [["A pathologist.", "A pathologist studies samples, not images."], ["A dermatologist.", "A dermatologist specialises in the skin."], ["A practice nurse.", "Interpreting images needs a specialist doctor."]],
           "Radiologists interpret X-rays, mammograms and scans.", "Which specialist works with images?"],
+        ["i", "stages", "The stages of a diagnosis", [
+          "A diagnosis is made in stages. At each stage there is a reason for what the practitioner does."],
+          null, { caption: "Who does what at each stage, and why", head: ["Stage", "Action and reason"], rows: [
+            ["Medical history", "The GP asks about symptoms, habits and family illness, to find possible causes."],
+            ["Physical examination", "The GP looks at and feels the body (inspection and palpation), to find signs such as a swelling or a lump."],
+            ["First measurements", "A nurse measures blood pressure, temperature or oxygen level, to compare it with the normal range."],
+            ["Further tests", "A pathologist examines a biopsy or a blood sample, or a radiologist interprets an image, to find the cause."],
+            ["Referral", "The GP sends the patient to a specialist, such as a dermatologist, who knows more about that condition."]] }],
+        ["c", "referral-reason", "A GP feels a lump in a patient’s neck and refers the patient for a biopsy. Which reason best supports this action?", "A pathologist can find out whether the cells are cancer cells.",
+          [["A biopsy is the first stage of every diagnosis.", "The history and the examination come first."], ["A biopsy shows the size of the lump from outside the body.", "An image, such as an ultrasound scan, does this without taking a sample."], ["A radiologist can remove the lump and cure the patient.", "A radiologist interprets images. A biopsy is a test, not a cure."]],
+          "Feeling a lump does not show what it is made of. A biopsy lets a pathologist examine the cells.", "What does a biopsy show that feeling the lump cannot?"],
         ["i", "skills", "Interpersonal skills and the consultation room", [
           "Good interpersonal skills help diagnosis. A practitioner who listens, uses plain words and shows respect helps the patient to give a full and honest history.",
-          "The room matters too. A private, quiet consultation room, where the patient and practitioner sit facing each other without a desk between them, helps the patient to talk about sensitive matters."]],
+          "The room matters too. A private, quiet consultation room, where the patient and practitioner sit facing each other without a desk between them, helps the patient to talk about sensitive matters. They can make eye contact, and the practitioner can notice signs of illness more easily. If the patient can also see the computer screen, the patient knows what is being recorded."]],
         ["w", "skills-written", "Explain how a practitioner's interpersonal skills can make a diagnosis more accurate.",
           ["Listening and plain words help the patient to feel at ease and understood.", "The patient gives a fuller, more honest history.", "More complete information leads to a more accurate diagnosis."],
           "A practitioner who listens and uses plain words puts the patient at ease, so the patient gives a fuller and more honest history. More complete information makes the diagnosis more accurate.", "What does the practitioner need from the patient?"]

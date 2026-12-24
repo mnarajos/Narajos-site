@@ -527,7 +527,7 @@ function skillLinks(unit,id,lesson){
 function practiceLabel(unit,id,topic){
  var labels={"2.1":"Practise treatment decisions","2.3":"Practise prevention and early detection","3.2.1":"Practise immune dysfunction","3.2.2":"Practise vaccine types","4.2.1":"Practise interpreting screening results","4.2.2":"Practise monitoring and repeat measurements"};
  if(unit==="f170"&&id==="1.1.5.meiosis")return "Practise crossing over";
- return (unit==="f171"&&labels[id])||"Practise "+topic.toLowerCase();
+ return (unit==="f171"&&labels[id])||"Practise "+topic.replace(/\S+/g,function(w){return /[A-Z].*[A-Z]/.test(w)?w:w.toLowerCase();});
 }
 // Lessons that open the bacteria-and-antibiotics simulation: F170 4.1.3 and 4.1.4 (sampling, aseptic technique, bacterial growth) and F171 2.1 (treating disease).
 var simulationLessons={"f170/4.1.3":1,"f170/4.1.4":1,"f171/a2":1};

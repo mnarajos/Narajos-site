@@ -57,14 +57,24 @@
       s: [
         ["i", "nervous", "Nervous tissue", [
           "A cell is the smallest unit that can carry out the processes of life. A tissue is a group of similar cells that work together. Nervous tissue is made of neurones (nerve cells), which carry electrical impulses, and supporting cells that protect and insulate them.",
-          "A sensory neurone carries impulses from a receptor towards the central nervous system (the brain and spinal cord). A relay neurone lies inside the central nervous system and links neurones together. A motor neurone carries impulses from the central nervous system to an effector, which is a muscle or a gland. Long fibres carry impulses over a distance, and many branches make connections with other cells."],
+          "A sensory neurone carries impulses from a receptor towards the central nervous system (the brain and spinal cord). A relay neurone lies inside the central nervous system and links neurones together. A motor neurone carries impulses from the central nervous system to an effector, which is a muscle or a gland."],
           [F(hb + "reflex-pathway.svg", 300, 330, "A withdrawal reflex arc. A flame is the stimulus below a fingertip, where a receptor sits at the end of a sensory neurone. The sensory neurone runs to the spinal cord, where it meets a relay neurone at a synapse. The relay neurone meets a motor neurone at a second synapse, and the motor neurone runs out to a muscle, the effector. Each neurone and its name share a colour.", "Sensory, relay and motor neurones in a withdrawal reflex.")]],
         ["c", "motor", "Which neurone carries impulses from the spinal cord to a muscle?", "A motor neurone.",
           [["A sensory neurone.", "A sensory neurone carries impulses from a receptor towards the central nervous system."], ["A relay neurone.", "A relay neurone links neurones inside the central nervous system."], ["A receptor cell.", "A receptor detects a stimulus. It does not carry impulses to a muscle."]],
           "Motor neurones carry impulses out of the central nervous system to effectors.", "Which neurone ends at an effector?"],
+        ["i", "neurone-build", "Why the three neurones look different", [
+          "Every neurone has a cell body, which contains the nucleus, and fibres that carry impulses. A long fibre that carries impulses away from the cell body is called an axon. A layer called the myelin sheath insulates many long fibres, so impulses travel faster. The three types differ because their functions differ."],
+          [F(hb + "neurone-types.svg", 360, 492, "Three neurones, drawn from left to right in the direction of the impulse. The sensory neurone has a long fibre, with its cell body on a short stalk above the middle. The relay neurone is short and has many branches on both sides of its cell body. The motor neurone has a cell body with short dendrites on the left, then one long axon covered by sections of myelin sheath, which ends in several branches on the right.", "The three types of neurone. They are not drawn to the same scale. The arrows show the direction of the impulse.")],
+          { caption: "How the structure of each neurone suits its function", head: ["Neurone", "Structure and reason"], rows: [
+            ["Sensory", "One long fibre brings impulses from the receptor. It continues into the CNS. So impulses can travel a long way, for example from the skin."],
+            ["Relay", "It is short and has many branches. So it can connect with many other neurones close to it in the CNS."],
+            ["Motor", "Many short dendrites receive impulses from other neurones. One long axon carries impulses all the way to a muscle or a gland."]] }],
+        ["c", "motor-build", "Which feature lets a motor neurone carry an impulse from the spinal cord to a muscle in the foot?", "It has one long axon.",
+          [["It has many short dendrites.", "Dendrites receive impulses from other neurones. They are short."], ["It has a receptor at one end.", "Receptors pass impulses to sensory neurones."], ["Its whole length is in the CNS.", "That describes a relay neurone."]],
+          "The axon of a motor neurone is long, so it can reach a muscle that is far from the spinal cord.", "How far is it from the spinal cord to the foot?"],
         ["i", "blood", "Blood as a tissue", [
-          "Blood is a special tissue because its cells are carried in a liquid, the plasma. Red blood cells carry oxygen. White blood cells defend the body against infection. Platelets help blood to clot.",
-          "Plasma is mostly water. It carries dissolved molecules and ions, such as glucose, urea, hormones, antibodies and sodium ions."]],
+          "Blood is a special form of tissue. In most tissues the cells stay in place. In blood they are carried in a watery liquid, the plasma. Red blood cells carry oxygen. White blood cells defend the body against infection. Platelets help blood to clot.",
+          "Plasma is mostly water. It carries dissolved molecules and ions, such as glucose, amino acids, urea, hormones, antibodies and mineral ions."]],
         ["c", "plasma", "Which part of blood carries dissolved glucose, hormones and ions?", "The plasma.",
           [["The platelets.", "Platelets help blood to clot."], ["The red blood cells.", "Red blood cells carry oxygen."], ["The white blood cells.", "White blood cells defend against infection."]],
           "Plasma is the liquid part of blood and carries dissolved substances.", "Which part of blood is a liquid?"],
@@ -73,13 +83,13 @@
           "A tissue is a group of cells that work together. Blood contains red blood cells, white blood cells and platelets carried in plasma, and together they transport substances and defend the body.", "Start with what a tissue is."]
       ] },
     { k: "f170/2.1.2.vessels", p: false, t: "How does the structure of a blood vessel suit its function?",
-      g: "Compare arteries, veins and capillaries and link each structure to its function.",
+      g: "Compare arteries, veins and capillaries, link each structure to its function, and explain why each organ has its own artery and vein.",
       h: ["Arteries: thick, elastic walls for blood at high pressure.", "Veins: thin walls, wide lumen and valves for blood at low pressure.", "Capillaries: walls one cell thick for exchange."],
       s: [
         ["i", "three", "Three types of vessel", [
-          "Arteries carry blood away from the heart at high pressure. Their walls are thick, with muscle and elastic tissue. The wall stretches as blood surges through and then recoils.",
+          "Arteries carry blood away from the heart at high pressure. Their walls are thick, with smooth muscle and elastic tissue. The wall stretches as blood surges through and then recoils. The smooth muscle contracts or relaxes to control the flow of blood to each organ.",
           "Veins carry blood back to the heart at low pressure. Their walls are thinner, the lumen (the space inside) is wider, and valves stop blood flowing backwards.",
-          "Capillaries are tiny vessels with walls one cell thick, so substances diffuse only a short distance between the blood and the tissues. Every organ has its own blood supply: an artery brings blood in and a vein takes it away."],
+          "Capillaries are tiny vessels with walls one cell thick, so substances diffuse only a short distance between the blood and the tissues."],
           [F(bank + "blood-vessels-compared.svg", 374, 296, "Cross-sections of three blood vessels. The artery has a thick wall and a small lumen. The vein has a thin wall and a wide lumen. The capillary is tiny, with a wall one cell thick.", "Not to scale: a capillary is far smaller than an artery or a vein.")]],
         ["c", "valves", "Which feature helps a vein return blood to the heart at low pressure?", "Valves that stop backflow.",
           [["A wall one cell thick.", "That describes a capillary."], ["Thick layers of elastic tissue.", "That describes an artery."], ["A very narrow lumen.", "A vein has a wide lumen."]],
@@ -87,6 +97,16 @@
         ["c", "thin", "Why are capillary walls one cell thick?", "To give a short diffusion distance.",
           [["To withstand very high pressure.", "Thick walls, not thin ones, withstand high pressure."], ["To stop blood flowing backwards.", "Valves in veins do that."], ["To pump blood along the vessel.", "The heart pumps the blood."]],
           "Exchange between blood and tissues is by diffusion, which is faster over a short distance.", "What happens at capillaries?"],
+        ["i", "own", "Why each organ has its own artery and vein", [
+          "Each organ has its own route for blood. An artery brings blood to the organ and a vein takes blood away. For example, the renal artery brings blood to the kidney, and the renal vein takes blood away from it.",
+          "The cells in every organ need oxygen and glucose for respiration, and they make waste such as carbon dioxide. Because an organ has its own artery, it receives blood that has not already given up its oxygen to another organ. The vein takes away the waste, with any hormones that the organ has made. The flow to one organ can also change on its own. During exercise, for example, more blood goes to the muscles.",
+          "There are two special cases. The liver also receives blood from the gut. The pulmonary artery takes blood with little oxygen to the lungs, and the pulmonary veins bring blood with plenty of oxygen back to the heart."]],
+        ["c", "thyroid-vein", "The thyroid gland releases a hormone into the blood. What carries the hormone away from the gland?", "The vein that leaves the gland.",
+          [["The artery that enters the gland.", "An artery brings blood to an organ. The hormone has not been added yet."], ["A nerve that leaves the gland.", "Nerves carry impulses, not hormones."], ["A duct that leaves the gland.", "Endocrine glands such as the thyroid have no ducts. They release hormones into the blood."]],
+          "Blood leaves an organ in a vein, so the vein takes away the hormones that the organ has released.", "Does blood leave an organ in an artery or in a vein?"],
+        ["w", "own-supply", "Explain why each organ needs its own artery and its own vein.",
+          ["The artery brings oxygen and glucose, which the cells need for respiration.", "This blood has not already given up its oxygen to another organ.", "The vein takes away carbon dioxide and other waste."],
+          "The artery brings blood with oxygen and glucose, which the cells of the organ need for respiration. This blood has not already given up its oxygen to another organ. The vein takes away carbon dioxide and other waste.", "What do the cells need? What do they need to lose?"],
         ["w", "artery", "Explain how the structure of an artery suits its function.",
           ["An artery carries blood away from the heart at high pressure.", "The thick wall withstands the pressure.", "Elastic tissue stretches and recoils, which keeps the blood flowing."],
           "An artery carries blood away from the heart at high pressure. Its thick wall withstands this pressure, and its elastic tissue stretches and then recoils, which helps to keep the blood flowing.", "Think about pressure."]
@@ -176,35 +196,51 @@
           "Proteins are too large to be forced out of the blood during ultrafiltration, so they stay in the blood. Protein in the urine suggests that the filter has been damaged.", "Think about the size of protein molecules."]
       ] },
     { k: "f170/2.1.2.airways", p: false, t: "How does air reach the alveoli?",
-      g: "Trace the route of air to the alveoli and explain inspiration and expiration.",
-      h: ["Route: trachea, bronchi, bronchioles, alveoli.", "Inspiration: diaphragm and intercostal muscles contract, volume rises, pressure falls, air enters.", "Millions of alveoli give a large surface area."],
+      g: "Trace the route of air to the alveoli, and explain gas exchange, inspiration, expiration and why breathing rate increases during exercise.",
+      h: ["Route: trachea, bronchi, bronchioles, alveoli.", "Inspiration: diaphragm and intercostal muscles contract, volume rises, pressure falls, air enters.", "Oxygen diffuses from the alveoli into the blood. Carbon dioxide diffuses the other way."],
       s: [
         ["i", "route", "The route of air", [
-          "Air enters through the nose or mouth and passes down the trachea. The trachea divides into two bronchi, one to each lung. Each bronchus branches into smaller and smaller bronchioles, which end in tiny air sacs called alveoli. The millions of alveoli give a very large surface area for gas exchange. The right lung has three lobes and the left lung has two."],
+          "The function of the respiratory system is to bring oxygen into the body and to remove carbon dioxide. Air enters through the nose or mouth and passes down the trachea. The trachea divides into two bronchi, one to each lung. Each bronchus branches into smaller and smaller bronchioles, which end in tiny air sacs called alveoli. The millions of alveoli give a very large surface area for gas exchange. The right lung has three lobes and the left lung has two."],
           [F(hb + "f171-bronchiole-alveoli.svg", 280, 350, "A simplified airway branches into smaller and smaller bronchioles, all one continuous air passage. A selected small branch leads to a cluster of alveoli, shown enlarged.", "Airways branch again and again and end in alveoli.")]],
         ["c", "order", "Which is the correct route for air entering the lungs?", "Trachea, bronchi, bronchioles, alveoli.",
           [["Trachea, bronchioles, bronchi, alveoli.", "The bronchi come before the smaller bronchioles."], ["Bronchi, trachea, alveoli, bronchioles.", "Air passes down the trachea first."], ["Trachea, alveoli, bronchi, bronchioles.", "The alveoli are at the end of the route."]],
           "The tubes get smaller along the route and end at the alveoli.", "Which tube is the widest?"],
+        ["i", "exchange", "Gas exchange at the alveoli", [
+          "The wall of an alveolus is one cell thick. So is the wall of the capillary that touches it. Gases therefore diffuse only a short distance.",
+          "Oxygen diffuses from the air in the alveolus into the blood, because the concentration of oxygen is higher in the alveolus. Carbon dioxide diffuses the other way, from the blood into the alveolus. Breathing brings in fresh air and the blood keeps flowing, so these differences in concentration are maintained."]],
+        ["c", "oxygen-in", "Why does oxygen move from an alveolus into the blood?", "Its concentration is higher in the alveolus.",
+          [["Its concentration is higher in the blood.", "Oxygen would then diffuse out of the blood."], ["The alveolus contracts and pushes it out.", "Alveoli do not contract. Oxygen moves by diffusion."], ["The red blood cells pull it through the wall.", "Red blood cells carry oxygen after it has diffused into the blood."]],
+          "Oxygen diffuses from a higher concentration to a lower concentration, so it moves from the alveolus into the blood.", "In which direction do substances diffuse?"],
         ["i", "breathing", "Inspiration and expiration", [
           "Inspiration is breathing in. The diaphragm contracts and flattens. The intercostal muscles between the ribs contract and move the rib cage up and out. The volume of the chest increases, so the pressure inside falls below the pressure outside, and air moves in.",
           "Expiration is breathing out. At rest, these muscles relax. The volume of the chest decreases, the pressure inside rises, and air moves out."]],
         ["c", "diaphragm", "What happens to the diaphragm during inspiration?", "It contracts and flattens.",
           [["It relaxes and domes upwards.", "That happens during expiration."], ["It contracts and domes upwards.", "A contracting diaphragm flattens."], ["It relaxes and flattens.", "The diaphragm flattens because it contracts."]],
           "A contracting diaphragm flattens, which increases the volume of the chest.", "Does contracting raise or lower the diaphragm?"],
+        ["i", "exercise", "Why breathing rate increases during exercise", [
+          "During exercise, muscles contract more often, so muscle cells respire faster. They need more oxygen and they make more carbon dioxide.",
+          "Receptors detect the carbon dioxide in the blood. The medulla of the brain then sends more impulses to the diaphragm and the intercostal muscles, so breathing becomes faster and deeper. This brings more oxygen into the blood and removes the extra carbon dioxide."]],
+        ["c", "trigger", "Which substance in the blood acts as a signal to increase the breathing rate during exercise?", "Carbon dioxide.",
+          [["Glucose.", "The blood glucose level does not control the breathing rate."], ["Insulin.", "Insulin controls the blood glucose level, not breathing."], ["Urea.", "Urea is a waste product. The kidneys excrete it."]],
+          "Muscles that respire faster make more carbon dioxide. Receptors detect it, and the medulla increases the breathing rate.", "Which gas do respiring cells make?"],
         ["w", "pressure", "Explain how contraction of the diaphragm and intercostal muscles causes air to enter the lungs.",
           ["The volume of the chest increases.", "The pressure in the lungs falls below the pressure outside.", "Air moves in, from higher pressure to lower pressure."],
           "When these muscles contract, the volume of the chest increases. The pressure in the lungs falls below the pressure outside, so air moves into the lungs.", "Link volume to pressure."]
       ] },
     { k: "f170/2.1.2.bonemuscle", p: false, t: "How do muscle and bone work as organs?",
       g: "Describe muscle and bone as organs, explain how bone repairs, and explain the effects of muscle deterioration.",
-      h: ["A muscle is an organ; tendons attach it to bone.", "Bone repair needs calcium and glucose brought by the blood.", "Deteriorating muscle makes less force."],
+      h: ["A muscle is an organ; tendons attach it to bone.", "Bone repair: fibrocytes and osteocytes move into the break; the blood brings calcium ions and glucose.", "Deteriorating muscle makes less force."],
       s: [
         ["i", "organs", "Muscle and bone as organs", [
           "A muscle is an organ. It contains muscle tissue, connective tissue that wraps the fibres, nerves, and blood vessels lined with epithelial tissue. Tendons, made of tough connective tissue, attach muscle to bone. Ligaments join one bone to another. When the muscle contracts it pulls on the bone, which gives movement and helps balance.",
           "A bone is an organ too, and bone tissue is living. Cells called osteoblasts build a hard, calcified matrix, which contains collagen fibres and calcium salts. When the matrix surrounds an osteoblast, the cell becomes an osteocyte, which helps to maintain the bone. Bones support the body, store calcium and make blood cells in the bone marrow."],
           [F(hb + "bone-functions.svg", 280, 350, "A schematic long bone is attached to muscle by a tendon. A cutaway shows red marrow inside the bone. A note says that calcium moves between bone and blood and that red marrow makes blood cells.", "A tendon attaches muscle to bone. Bone stores calcium and its marrow makes blood cells.")]],
         ["i", "repair", "How a broken bone repairs", [
-          "When a bone breaks, a blood clot forms at the break. Cells called fibrocytes lay down fibres to bridge the gap. Bone cells then build new bone on this framework. The cells need calcium to harden the new bone, and glucose for the energy that this work takes, so a good blood supply is needed."]],
+          "When a bone breaks, a blood clot forms at the break. Two types of cell then migrate (move) into the gap: fibrocytes and osteocytes. The fibrocytes lay down collagen fibres that bridge the break. The bone cells, which start as osteoblasts and become osteocytes, build new bone on this framework.",
+          "The new bone needs calcium ions to form its hard matrix. The cells also need a lot of energy, so they need glucose and oxygen for aerobic respiration. The blood brings all of these, so a healing bone needs a good blood supply."]],
+        ["c", "fibrocytes", "What do fibrocytes do when a broken bone repairs?", "They lay down fibres across the break.",
+          [["They carry calcium ions to the break.", "The blood brings the calcium ions."], ["They contract to pull the bone together.", "Muscle cells contract. Fibrocytes do not."], ["They carry oxygen to the bone cells.", "Red blood cells carry oxygen."]],
+          "Fibrocytes move into the gap and lay down fibres. Bone cells then build new bone on the fibres.", "What does ‘fibro-’ in the name suggest?"],
         ["c", "supply", "Why does a healing bone need a good blood supply?", "It brings calcium and glucose.",
           [["It brings red blood cells to harden the bone.", "Calcium hardens the bone. Red blood cells carry oxygen."], ["It carries impulses to the bone.", "Nerves, not blood, carry impulses."], ["It makes the bone matrix softer.", "Repair makes new bone harder as calcium is added."]],
           "The repairing cells need calcium to harden bone and glucose for energy.", "What do the repairing cells need?"],
@@ -223,12 +259,23 @@
       s: [
         ["i", "examples", "Repair, support or replace", [
           "When an organ fails it may be repaired, supported by a device or replaced. A faulty heart valve can be replaced with a mechanical valve, and a pump can support a weak ventricle. Dialysis filters the blood in kidney failure. A ventilator supports failing lungs. A broken bone can be held with a metal plate, and a worn hip joint can be replaced with an artificial one.",
-          "A diseased part of the stomach or intestine can be removed by surgery. There is no long-term artificial liver, so liver failure needs a transplant. Part of a liver from a living donor can be used, because liver tissue regrows."],
+          "An artificial pancreas helps some people with type 1 diabetes. A sensor on the body measures the glucose level. A pump then delivers the insulin that is needed, so the person does not have to inject it.",
+          "A diseased part of the stomach or intestine can be removed by surgery. There is no long-term artificial liver, so liver failure needs a transplant. Part of a liver from a living donor can be used, because liver tissue regrows. The kidney, heart, lungs, pancreas and intestine can also be transplanted."],
           [C(mic + "hb-mechanical-heart-valves.webp", 720, 764, "Nine artificial heart valves of different designs laid out on purple cloth. Each has a pale fabric ring around a ball, disc or flap that opens and closes.", "Mechanical heart valves of several designs. Each lets blood through in one direction only.", "Mechanical_heart_valves.jpg", "Z22", ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "Resized and converted to WebP"),
            F(clin + "haemodialysis.webp", 640, 640, "A man sits in a reclining chair under a white blanket beside a haemodialysis machine. Tubing carries blood from his arm to the machine. A nurse in blue scrubs and gloves stands by the machine.", "Image: haemodialysis. A machine filters the blood and returns it to the body.")]],
         ["i", "compare", "Comparing artificial organs with transplants", [
           "Advantages of artificial organs and devices: there is no wait for a donor, and the immune system does not reject them in the way it rejects a donor organ, so immunosuppressant drugs are not needed.",
-          "Disadvantages: a device usually does only part of the organ's job. Dialysis filters the blood but does not make hormones. A device may need a power supply or several hospital visits a week, can wear out, and can cause blood clots or infection. A transplant can restore full function, but donors are scarce, the organ can be rejected, and immunosuppressant drugs raise the risk of infection."]],
+          "Devices also have disadvantages. A disadvantage matters because of its effect on the patient, so the table gives both.",
+          "A transplant can restore full function. But donors are scarce, and the organ can be rejected: the patient’s immune system recognises the antigens on the donor organ as foreign and attacks it. Immunosuppressant drugs reduce this, but they raise the risk of infection."],
+          null, { caption: "Disadvantages of artificial organs and devices", head: ["Disadvantage", "Effect on the patient"], rows: [
+            ["It does only part of the organ’s job", "The patient may still need medicines. Dialysis, for example, makes no hormones."],
+            ["Blood clots can form", "A clot can block a blood vessel, which can be life-threatening."],
+            ["It can wear out or fail", "The patient may need another operation to replace it."],
+            ["Microbes can enter the body around it", "The patient may get a serious infection."],
+            ["It may need a power supply or regular hospital visits", "The patient has less freedom in daily life."]] }],
+        ["c", "pancreas", "What is one advantage of an artificial pancreas for a person with type 1 diabetes?", "The pump delivers insulin, so the person does not need to inject it.",
+          [["It makes new insulin, so the pump never needs to be refilled.", "The pump holds insulin. It cannot make it."], ["It cures the diabetes, so the person no longer needs insulin.", "The person still needs insulin. The pump delivers it."], ["It is donor tissue, so the pancreas works normally again.", "It is a device: a sensor and a pump. It is not donor tissue."]],
+          "The sensor measures the glucose level and the pump delivers insulin, so the person does not have to inject it.", "What do the sensor and the pump do for the person?"],
         ["c", "valve", "Which is an advantage of a mechanical heart valve over a heart transplant?", "No immune rejection of a donor organ.",
           [["It can never cause blood clots.", "Clots can form on a mechanical valve."], ["It needs no surgery to be fitted.", "Fitting a valve needs surgery."], ["It does every job of the heart.", "A valve replaces only one part of the heart."]],
           "A mechanical valve is not donor tissue, so it is not rejected in the same way.", "What is the main problem with donor organs?"],
@@ -240,11 +287,11 @@
           "A transplant restores full kidney function, so the person no longer needs regular sessions on a machine. Dialysis does not need a donor and cannot be rejected, so immunosuppressant drugs are not needed.", "Think about function and rejection."]
       ] },
     { k: "f170/2.2.2.transport", p: false, t: "How do the blood and lymphatic systems serve the body?",
-      g: "Say what the blood circulatory system transports, how it and the nervous system support other systems, and how the lymphatic system differs.",
-      h: ["Blood transports cells, gases, glucose, hormones and antibodies, and helps control temperature.", "The nervous system coordinates other systems with fast impulses.", "Lymph flows one way, with no pump, and returns leaked fluid to the blood."],
+      g: "Say what the blood circulatory system transports, how it and the nervous system support other systems, and how the structure and the functions of the lymphatic system differ.",
+      h: ["Blood transports cells, gases, glucose, hormones and antibodies, and helps control temperature.", "The nervous system coordinates other systems with fast impulses.", "The lymphatic system returns fluid to the blood, defends the body and absorbs fats. It has no pump."],
       s: [
         ["i", "blood", "The blood circulatory system", [
-          "The blood circulatory system transports blood cells, gases (oxygen and carbon dioxide), glucose and other nutrients, hormones and antibodies. It also helps to control body temperature: more blood flows near the surface of the skin to lose heat.",
+          "The blood circulatory system transports red blood cells, white blood cells and platelets. It also transports oxygen and carbon dioxide, glucose, amino acids, hormones, antibodies and urea. It also helps to control body temperature: more blood flows near the surface of the skin to lose heat.",
           "Every other system depends on it. For example, it carries hormones from glands to their target organs and carries urea to the kidneys. The nervous system also supports other systems. It detects changes and sends fast impulses that coordinate organs, such as changing the heart rate and breathing rate during exercise."]],
         ["c", "hormone", "How does a hormone made in the pituitary gland reach the kidney?", "It is carried in the blood.",
           [["It passes along a nerve.", "Nerves carry impulses, not hormones."], ["It moves through lymph vessels.", "Hormones are released into the blood."], ["It diffuses from cell to cell.", "Diffusion alone is far too slow over this distance."]],
@@ -256,28 +303,46 @@
         ["c", "difference", "Which statement is true of the lymphatic system but not of the blood circulatory system?", "It has no pump of its own.",
           [["Some vessels have valves.", "Veins in the blood system have valves too."], ["It carries white blood cells.", "Blood carries white blood cells too."], ["It carries red blood cells.", "Lymph does not contain red blood cells."]],
           "The heart pumps blood. Lymph is moved by the squeezing of nearby muscles.", "What moves each fluid?"],
+        ["i", "lymph-functions", "Functions of the lymphatic system", [
+          "The lymphatic system has three main functions. It returns fluid from the tissues to the blood, which helps to keep the balance of water. It helps to defend the body, because white blood cells in the lymph nodes destroy pathogens. It also absorbs fats from the small intestine and carries them to the blood."],
+          null, { caption: "Comparing the two systems", head: ["Feature", "Blood circulatory system", "Lymphatic system"], rows: [
+            ["Pump", "The heart", "None"],
+            ["Route", "A circuit", "One way, from the tissues to the blood"],
+            ["Red blood cells", "Yes", "No"],
+            ["Main functions", "Transports oxygen, glucose, hormones and waste", "Returns fluid, defends against infection and absorbs fats"]] }],
+        ["c", "lymph-function", "Which of these is a function of the lymphatic system?", "Returning fluid from the tissues to the blood.",
+          [["Pumping blood from the heart to the lungs.", "The heart does this. The lymphatic system has no pump."], ["Carrying oxygen to the tissues in red blood cells.", "Lymph does not contain red blood cells."], ["Releasing hormones that control other organs.", "Endocrine glands do this."]],
+          "Lymph vessels collect fluid from the tissues and return it to the blood.", "Where does lymph come from, and where does it go?"],
         ["w", "two-differences", "Give two differences between the lymphatic system and the blood circulatory system.",
           ["The lymphatic system has no pump; the blood system has the heart.", "Lymph flows one way, from the tissues; blood flows round a circuit.", "Lymph has no red blood cells; blood has them."],
           "The blood system has a pump, the heart, and the lymphatic system has none. Blood flows round a circuit, but lymph flows one way from the tissues back to the blood.", "Compare the pump and the direction of flow."]
       ] },
     { k: "f170/2.2.3.heartchecks", p: false, t: "What do blood pressure and an ECG show?",
-      g: "Describe how a sphygmomanometer and an ECG are used, what each shows, and a benefit and a limit of each.",
+      g: "Describe how a sphygmomanometer and an ECG are used, what each shows, and a benefit and a limit of each, and calculate heart rate from an ECG.",
       h: ["Systolic: ventricles contract. Diastolic: heart relaxes.", "An ECG records the heart's electrical activity, not blood flow.", "Repeat readings at rest before drawing a conclusion."],
       s: [
         ["i", "bp", "Measuring blood pressure", [
-          "A sphygmomanometer measures blood pressure. A cuff is wrapped round the upper arm at the level of the heart and inflated, while the person sits still and relaxed. The reading has two numbers, in mmHg. Systolic pressure, the higher number, is the pressure when the ventricles contract. Diastolic pressure, the lower number, is the pressure when the heart relaxes between beats.",
+          "A sphygmomanometer measures blood pressure. The person sits and rests for about five minutes. A cuff is then wrapped round the upper arm at the level of the heart and inflated. At least two readings are taken. The reading has two numbers, in mmHg. Systolic pressure, the higher number, is the pressure when the ventricles contract. Diastolic pressure, the lower number, is the pressure when the heart relaxes between beats.",
           "Blood pressure that stays high (hypertension) raises the risk of heart disease and stroke. It usually has no symptoms, so the main benefit of the test is that it can find the problem early. It is also non-invasive, which means that no instrument enters the body or breaks the skin. But one reading can mislead: exercise, stress, caffeine or the wrong size of cuff all change it, so readings are repeated."],
           [F(hb + "f171-blood-pressure-reading.svg", 280, 320, "A fictional cuff reading of 128 over 76 millimetres of mercury is shown with a schematic pressure pulse. The first number is systolic pressure, as the ventricles contract. The second is diastolic pressure, between contractions.", "A fictional reading: 128 is the systolic pressure and 76 is the diastolic pressure.")]],
         ["c", "diastolic", "A reading is 128/76 mmHg. What does the 76 show?", "Pressure while the heart relaxes.",
           [["Pressure as the ventricles contract.", "That is the systolic pressure, 128."], ["The number of beats per minute.", "Blood pressure is not a count of beats."], ["The oxygen content of the blood.", "A cuff does not measure oxygen."]],
           "The lower number is the diastolic pressure, between beats.", "Which number is lower, and when is pressure lowest?"],
         ["i", "ecg", "Recording an ECG", [
-          "An electrocardiogram (ECG) records the electrical activity of the heart through electrodes stuck on the skin. The trace shows the heart rate and rhythm, and an unusual shape can point to damage, such as after a heart attack. The benefit is that it finds problems with rhythm that a pulse reading can miss, and it is non-invasive.",
+          "An electrocardiogram (ECG) records the electrical activity of the heart through electrodes stuck on the skin. In each heartbeat, an impulse starts at the sinoatrial node (SAN), spreads across the atria and then reaches the ventricles. The trace shows the heart rate and rhythm, and an unusual shape can point to damage, such as after a heart attack. The benefit is that it finds problems with rhythm that a pulse reading can miss, and it is non-invasive.",
           "An ECG records electrical activity only. It does not show blood flow or the structure of the valves, and a problem that comes and goes can be missed in a short recording."],
           [F(hb + "f171-ecg-electrical.svg", 280, 355, "Electrodes on the skin connect to a recorder. The recorder displays a schematic ECG trace of the electrical activity associated with heartbeats.", "An ECG records electrical activity. It is not a direct measure of blood flow.")]],
         ["c", "records", "What does an ECG record?", "The heart's electrical activity.",
           [["The pressure of blood in arteries.", "A sphygmomanometer measures blood pressure."], ["The flow of blood through valves.", "An ECG does not show blood flow."], ["The volume of air in the lungs.", "A spirometer measures air volumes."]],
           "Electrodes on the skin detect the electrical activity of the heart.", "What do the electrodes detect?"],
+        ["i", "ecg-rate-method", "Calculating heart rate from an ECG", [
+          "Each heartbeat makes the same pattern on the trace, with one tall peak. Count the beats in a known time. Then use this equation to find the number of beats in one minute.",
+          "Heart rate = ⟦number of beats|time in seconds⟧ × 60",
+          "For example, 5 beats in 4 seconds is ⟦5|4⟧ × 60 = 75 beats per minute."]],
+        ["c", "ecg-rate", "The trace shows 5 seconds of an ECG. What is the heart rate?", "84 beats per minute.",
+          [["35 beats per minute.", "This is 7 × 5. Divide the number of beats by the time, then multiply by 60."], ["43 beats per minute.", "This divides the time by the number of beats. Divide the beats by the time."], ["1.4 beats per minute.", "This is the number of beats in one second. Multiply it by 60."]],
+          "There are 7 beats in 5 seconds. ⟦7|5⟧ × 60 = 84 beats per minute.", "Count the tall peaks first.",
+          F(hb + "ecg-five-seconds.svg", 360, 250, "An ECG trace on a time axis from 0 to 5 seconds. The same pattern of a small bump, a tall narrow peak and a wider bump repeats seven times at almost equal intervals.", "Example data. Each tall peak is one heartbeat.")],
         ["w", "repeat", "Explain why blood pressure is measured more than once before high blood pressure is diagnosed.",
           ["A single reading can be raised by stress, exercise or caffeine.", "Repeated readings at rest show whether the pressure stays high.", "This makes the conclusion more reliable."],
           "One reading can be raised by stress, exercise or caffeine. Repeated readings taken at rest show whether the pressure stays high, so the diagnosis is more reliable.", "What can change a single reading?"]
@@ -313,16 +378,22 @@
           "A spirometer measures volumes and flow of air without harm, which helps to diagnose and monitor asthma or COPD. However, the result depends on the person's effort and technique.", "Think about what it measures and what the person must do."]
       ] },
     { k: "f170/3.2.1.divisions", p: false, t: "How is the nervous system organised, and how does it differ from hormonal control?",
-      g: "Relate the central and autonomic nervous systems, and compare nervous with hormonal control.",
-      h: ["CNS: brain and spinal cord. Autonomic nervous system: control without conscious thought.", "Nervous control is fast and short-lived; hormonal control is slower and longer-lasting.", "Both use receptors, a coordination centre and effectors."],
+      g: "Relate the central and autonomic nervous systems, name what each type of motor neurone controls, and compare nervous with hormonal control.",
+      h: ["Autonomic nervous system: sympathetic neurones speed up the heart; parasympathetic neurones slow it down.", "Nervous control is fast and short-lived; hormonal control is slower and longer-lasting.", "Both use receptors, a coordination centre and effectors."],
       s: [
         ["i", "divisions", "Central and autonomic nervous systems", [
-          "The central nervous system (CNS) is the brain and spinal cord. Nerves outside the CNS carry impulses to it and away from it. The autonomic nervous system (ANS) is the part that controls actions we do not consciously control, such as heart rate, breathing rate and digestion.",
+          "The central nervous system (CNS) is the brain and spinal cord. Nerves outside the CNS carry impulses to it and away from it. The autonomic nervous system (ANS) is the part that controls actions we do not consciously control, such as heart rate, digestion and sweating.",
           "The two are linked. Centres in the brain, such as the medulla, receive information from receptors and send impulses along autonomic nerves to organs. For example, during exercise the medulla sends impulses that speed up the heart."],
           [F(bank + "nervous-system-divisions.svg", 380, 246, "A branching chart. The nervous system divides into the central nervous system, CNS, and the nerves outside the CNS. The CNS divides into the brain and the spinal cord. The nerves outside the CNS include the autonomic nervous system, ANS.", "The autonomic nervous system is made of nerves outside the CNS, but centres in the brain control it.")]],
         ["c", "autonomic", "Which part of the nervous system changes the heart rate without conscious thought?", "The autonomic nervous system.",
           [["The sensory neurones alone.", "Sensory neurones carry information in; they do not control the heart."], ["The spinal reflex arc only.", "A spinal reflex arc controls actions such as withdrawing a hand."], ["The motor neurones to skeletal muscles.", "These control movements that we choose to make, not the heart rate."]],
           "The autonomic nervous system controls organs without conscious thought.", "Do you decide your own heart rate?"],
+        ["i", "two-parts", "Motor neurones and their effectors", [
+          "Motor neurones that control skeletal muscles are called somatic motor neurones. They control movements that we choose to make. Motor neurones of the autonomic nervous system control glands, heart muscle and smooth muscle, such as the muscle in the wall of the gut.",
+          "The autonomic nervous system has two parts, which often have opposite effects. Sympathetic neurones speed up the heart, for example during exercise. Parasympathetic neurones slow it down at rest."]],
+        ["c", "slow-heart", "A runner stops and rests. Which neurones carry the impulses that slow the heart?", "Parasympathetic neurones.",
+          [["Sympathetic neurones.", "These neurones speed up the heart."], ["Somatic motor neurones.", "These neurones control skeletal muscles."], ["Sensory neurones.", "These neurones carry impulses to the CNS."]],
+          "Parasympathetic neurones slow the heart. Sympathetic neurones speed it up.", "Which part of the autonomic nervous system acts at rest?"],
         ["i", "compare", "Nervous and hormonal control", [
           "A nerve impulse is electrical. It travels along neurones, arrives in a fraction of a second, acts on a precise place and has a short-lived effect. A hormone is a chemical carried in the blood. It is slower, it reaches the whole body but affects only target cells, and its effect usually lasts longer.",
           "In both, a receptor detects a change, a coordination centre such as the brain decides on the response, and an effector, which is a muscle or a gland, carries it out."]],
