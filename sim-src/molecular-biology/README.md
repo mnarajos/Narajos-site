@@ -129,3 +129,9 @@ Every task has Reteach beside Hint, under Check, available from the start (site 
 - An explanation belongs to an idea, not a task. `TEACH` (and `TEACHING` on the Gene technologies page) holds the explanations; `IDEA` (and `IDEAS`) says which one each task uses. A new task needs an entry, or `scripts/check-simulation-reteach.mjs` fails.
 - Form: a heading, up to four short steps linked by arrows, and one closing line. A fourth item, `true`, makes the steps a plain list, for things that do not follow one from another.
 - Hint and Reteach open in place. Do not redraw the panel to open them: that would clear a chosen option that has not been checked, or a written answer.
+
+## Show answer (both Topic 8 simulation pages and the antibiotic simulations)
+
+Follows site rule U3 (Marco, 24 December 2026): it appears 10 seconds after Hint is opened, with no countdown, on its own line under Hint and Reteach. It opens the answer in place and does not mark the task: the student still answers and presses Check. Written tasks have marking points instead, so they have no Show answer. In the antibiotic simulations a question with no hint offers it after a wrong answer.
+
+- For a choice question the answer comes from the correct option and its feedback. For a task done in the model, `HOW` (and `HOWTO` on the Gene technologies page) says what to press, using the words on the buttons. A new model task needs an entry there and in `PRESS` in `scripts/check-simulation-show-answer.mjs`, which follows each answer press by press and fails if the task is not then correct.
