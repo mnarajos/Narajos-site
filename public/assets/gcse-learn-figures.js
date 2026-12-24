@@ -1,6 +1,7 @@
 // Drawn figures for the written GCSE Learn pages. Each entry names the part it follows and builds the figure.
 // Cells follow docs/diagram-standard.md: soft colour at GCSE, black labels and straight black label lines.
 import { circle, diagram, line, picture, violet, waterArrow } from "./catchup-models.js";
+import { leafSection } from "./leaf-section.js";
 
 const K = "#000", WALL = "#b0735f", MITO = "#a8693c";
 const lab = (x, y, value, anchor = "middle") => `<text x="${x}" y="${y}" fill="${K}" font-size="17" text-anchor="${anchor}" font-weight="600">${value}</text>`;
@@ -1012,17 +1013,46 @@ export function powerTwoMotors() {
 }
 export function threeCoreCable() {
   return picture("The three wires in a mains cable",
-    diagram("A three-core cable with its outer cover cut back to show three wires. The brown wire is the live wire. The blue wire is the neutral wire. The green and yellow striped wire is the earth wire.", `
-      <rect x="10" y="70" width="110" height="64" rx="10" fill="#e6e8ea" stroke="#000" stroke-width="2"/>
-      <path d="M120 84C150 84 150 40 196 40" fill="none" stroke="#8a4b22" stroke-width="12"/>
-      <path d="M120 102H196" fill="none" stroke="#2a6fd0" stroke-width="12"/>
-      <path d="M120 120C150 120 150 164 196 164" fill="none" stroke="#3a9a3a" stroke-width="12"/>
-      <path d="M120 120C150 120 150 164 196 164" fill="none" stroke="#f1d530" stroke-width="12" stroke-dasharray="9 9"/>
-      ${large(204, 47, "live (brown)", "start")}${large(204, 109, "neutral (blue)", "start")}
-      ${large(204, 160, "earth (green", "start")}${large(204, 182, "and yellow)", "start")}
-      ${large(65, 60, "cable")}
-      `, 340, 194),
-    "The live wire is at about 230 V. The neutral wire and the earth wire are at, or close to, 0 V.");
+    diagram("A mains cable with its grey outer cover cut back. Three wires come out of the cut end. Each has its own coloured cover and a bare copper end. The live wire is brown, the neutral wire is blue and the earth wire has green and yellow stripes.", `
+      <path d="M8 74H112V146H8Z" fill="#c3c8cc"/><path d="M8 74H112M8 146H112" stroke="#59636f" stroke-width="2"/>
+      <path d="M8 82H112" stroke="#e3e6e8" stroke-width="7"/>
+      <ellipse cx="112" cy="110" rx="13" ry="36" fill="#eef0f1" stroke="#59636f" stroke-width="2"/>
+      <path d="M212 44H230M212 110H230M212 176H230" stroke="#c47a3d" stroke-width="6"/>
+      <path d="M112 90C150 90 150 44 214 44" fill="none" stroke="#8a4b22" stroke-width="14"/>
+      <path d="M112 110H214" fill="none" stroke="#2a6fd0" stroke-width="14"/>
+      <path d="M112 130C150 130 150 176 214 176" fill="none" stroke="#3a9a3a" stroke-width="14"/>
+      <path d="M112 130C150 130 150 176 214 176" fill="none" stroke="#f1d530" stroke-width="14" stroke-dasharray="9 9"/>
+      ${large(240, 50, "Live", "start")}${large(240, 116, "Neutral", "start")}${large(240, 182, "Earth", "start")}
+      `, 330, 200),
+    "The live wire is brown and is at about 230 V. The neutral wire is blue. The earth wire has green and yellow stripes. The neutral and earth wires are at, or close to, 0 V.");
+}
+
+// Potential difference against time for a direct and an alternating supply. No values, because a cell and the mains are not on one scale.
+export function directAlternating() {
+  const panel = (x, name, curve) => `<path d="M${x} 40V170" stroke="#000" stroke-width="2"/><path d="M${x} 105H${x + 116}" stroke="#000" stroke-width="2"/>` +
+    `${lab(x - 6, 111, "0", "end")}${large(x + 58, 24, name)}${lab(x + 58, 194, "Time")}<path d="${curve}" fill="none" stroke="#2f5f96" stroke-width="3.2"/>`;
+  let wave = "M196 105"; for (let t = 1; t <= 108; t++) wave += `L${196 + t} ${(105 - 48 * Math.sin(2 * Math.PI * t / 54)).toFixed(1)}`;
+  return picture("Direct and alternating potential difference",
+    diagram("Two graphs of potential difference against time. Direct: a horizontal line that stays above zero. Alternating: a smooth wave that rises above zero, falls below zero and repeats, shown for two complete cycles.", `
+      ${panel(48, "Direct", "M48 72H156")}${panel(196, "Alternating", wave)}
+      <text transform="translate(20 105) rotate(-90)" font-size="17" font-weight="600" text-anchor="middle" fill="#000">Potential difference</text>
+      `, 326, 204),
+    "The direct potential difference stays on one side of zero, so it is always in the same direction. The alternating potential difference changes direction each time the line crosses zero. This graph shows two cycles.");
+}
+
+// The tissues in a leaf, using the same section as the question figure, with a vein added.
+export function leafTissues() {
+  return picture("Tissues in a leaf",
+    diagram("A slice through a leaf from top to bottom. A single layer of epidermis cells is at the top, under a thin waxy layer. Below it is palisade mesophyll: tall, closely packed cells with many chloroplasts. Below that is spongy mesophyll: rounded cells with air spaces between them. A vein in this layer contains xylem above phloem. A lower layer of epidermis has a gap, a stoma, between two guard cells.", `
+      <g transform="translate(4 4)">${leafSection({vein: true})}</g>
+      ${lead(222, 22, 196, 22)}${lab(226, 28, "Epidermis", "start")}
+      ${lead(222, 56, 192, 56)}${lab(226, 56, "Palisade", "start")}${lab(226, 75, "mesophyll", "start")}
+      ${lead(222, 100, 190, 104)}${lab(226, 106, "Xylem", "start")}
+      ${lead(222, 126, 189, 123)}${lab(226, 132, "Phloem", "start")}
+      ${lead(222, 154, 200, 144)}${lab(226, 160, "Spongy", "start")}${lab(226, 179, "mesophyll", "start")}
+      ${lead(141, 192, 141, 162)}${lab(141, 208, "Stoma")}
+      `, 334, 216),
+    "The xylem and phloem are in a vein. The green dots are chloroplasts, and the palisade mesophyll cells contain the most. There are air spaces between the spongy mesophyll cells.");
 }
 export function nationalGridFlow() {
   const box = (y, t, fill) => `<rect x="60" y="${y}" width="200" height="34" rx="6" fill="${fill}" stroke="#000" stroke-width="2"/>${large(160, y + 24, t)}`;
@@ -1227,7 +1257,7 @@ export const gcseLearnFigures = {
   "b4-exercise": {after: 1, build: heartRateExercise},
   "p1-conserve": {after: 2, build: energyUsefulWasted},
   "p1-power": {after: 3, build: powerTwoMotors},
-  "p2-mains": {after: 2, build: threeCoreCable},
+  "p2-mains": [{after: 0, build: directAlternating}, {after: 2, build: threeCoreCable}],
   "p2-grid": {after: 1, build: nationalGridFlow},
   "p3-latent": {after: 1, build: heatingTwoFlats},
   "p3-gas": {after: 3, build: gasCollisions},
