@@ -111,12 +111,106 @@
           choose("Which calculation gives the efficiency?", [frac(f(u), f(T)), [frac(f(T), f(u)), "This is the wrong way round. An efficiency is never more than 1."], [f(T) + " − " + f(u), "This is the wasted energy."], [f(u) + " × " + f(T), "Do not multiply. Divide the useful energy by the total energy."]], "Efficiency = " + frac("useful output energy transfer", "total input energy transfer"), "Useful goes on the top. Total goes on the bottom."),
           num("What is the efficiency as a percentage?", p, "%", "Efficiency = " + frac(f(u), f(T)) + " × 100% = " + p + "%", [[p / 100, "This is correct as a decimal. Multiply by 100 to give a percentage."], [100 - p, "This is the percentage that is wasted."]], "Divide " + f(u) + " by " + f(T) + ". Then multiply by 100.")]
       };
+    },
+    shc: function (h) {
+      var s = pick([["water", 4200], ["aluminium", 900], ["iron", 450], ["copper", 385], ["oil", 2000]]), c = s[1], m = pick([0.2, 0.5, 0.8, 2]), t1 = pick([15, 18, 20, 22]), d = pick([5, 10, 15, 20, 40]), t2 = t1 + d, E = r(m * c * d), given = " The specific heat capacity of " + s[0] + " is " + f(c) + " J/kg °C. ";
+      if (h && Math.random() < 0.6) {
+        var kJ = r(E / 1000), mc = r(m * c);
+        return {
+          q: kJ + " kJ of energy is transferred to " + m + " kg of " + s[0] + "." + given + "Calculate the temperature change.",
+          steps: [
+            num("The specific heat capacity uses joules. Change " + kJ + " kJ into joules.", E, "J", "Energy = " + kJ + " × 1000 = " + f(E) + " J", [[E / 10, "There are 1000 J in 1 kJ, not 100 J."], [kJ / 1000, "Multiply by 1000. A joule is smaller than a kilojoule."]], "1 kJ = 1000 J."),
+            choose("Energy = mass × specific heat capacity × temperature change. Which calculation gives the temperature change?", [frac(f(E), m + " × " + c), [frac(m + " × " + c, f(E)), "This is the wrong way round. Divide the energy by mass × specific heat capacity."], [f(E) + " × " + m + " × " + c, "Do not multiply by the energy. The energy is what mass × specific heat capacity × temperature change gives."], [frac(f(E), m), "Divide by the specific heat capacity too."]], "Temperature change = " + frac("energy", "mass × specific heat capacity"), "Divide both sides of the equation by mass × specific heat capacity."),
+            num("Work out the bottom of the fraction: " + m + " × " + c + ".", mc, "", "Mass × specific heat capacity = " + m + " × " + c + " = " + f(mc), [[m + c, "Multiply the two numbers. Do not add them."]], "Multiply " + m + " by " + c + "."),
+            num("What is the temperature change?", d, "°C", "Temperature change = " + frac(f(E), f(mc)) + " = " + d + " °C", [[kJ / mc, "This uses the energy in kilojoules. Use " + f(E) + " J."], [mc / E, "This is the wrong way round. Divide the energy by " + f(mc) + "."]], "Divide " + f(E) + " by " + f(mc) + ".")]
+        };
+      }
+      var g = r(m * 1000);
+      return {
+        q: f(g) + " g of " + s[0] + " is heated from " + t1 + " °C to " + t2 + " °C." + given + "Calculate the energy transferred.",
+        steps: [
+          num("The specific heat capacity uses kilograms. Change " + f(g) + " g into kg.", m, "kg", "Mass = " + frac(f(g), 1000) + " = " + m + " kg", [[g / 100, "Divide by 1000, not by 100."], [g * 1000, "Divide by 1000. A kilogram is larger than a gram."]], "1 kg = 1000 g, so divide by 1000."),
+          num("What is the temperature change?", d, "°C", "Temperature change = " + t2 + " − " + t1 + " = " + d + " °C", [[t2, "This is the final temperature. Find how much it changed."], [t1 + t2, "Do not add. Find the difference between the two temperatures."]], "Subtract the starting temperature from the final temperature."),
+          choose("Which calculation gives the energy transferred?", [m + " × " + c + " × " + d, [m + " × " + c + " × " + t2, "This uses the final temperature. Use the temperature change."], [frac(m + " × " + c, d), "Do not divide. Multiply all three."], [m + " + " + c + " + " + d, "Do not add. Multiply all three."]], "Energy = mass × specific heat capacity × temperature change", "The equation multiplies the mass, the specific heat capacity and the temperature change."),
+          num("How much energy is transferred?", E, "J", "Energy = " + m + " × " + c + " × " + d + " = " + f(E) + " J", [[g * c * d, "This uses the mass in grams. Use " + m + " kg."], [m * c * t2, "This uses the final temperature. Use the change, " + d + " °C."], [m * c, "Multiply by the temperature change too."]], "Multiply " + m + " by " + c + ". Then multiply by " + d + ".")]
+      };
+    },
+    ohm: function (h) {
+      var I = pick([0.05, 0.1, 0.2, 0.25, 0.3, 0.4, 0.5]), R = pick([8, 12, 15, 20, 30, 40]), V = r(I * R), mA = r(I * 1000), find = h && Math.random() < 0.6;
+      var first = num("The equation uses amps. Change " + mA + " mA into amps.", I, "A", "Current = " + frac(mA, 1000) + " = " + I + " A", [[mA / 100, "Divide by 1000, not by 100."], [mA * 1000, "Divide by 1000. An amp is larger than a milliamp."]], "1 A = 1000 mA, so divide by 1000.");
+      if (find) return {
+        q: "The potential difference across a resistor is " + V + " V. The current in it is " + mA + " mA. Calculate its resistance.",
+        steps: [first,
+          choose("Potential difference = current × resistance. Which calculation gives the resistance?", [frac(V, I), [frac(I, V), "This is the wrong way round. Divide the potential difference by the current."], [V + " × " + I, "Do not multiply. You know the potential difference already, so divide it by the current."], [frac(V, mA), "This uses the current in milliamps. Use amps."]], "Resistance = " + frac("potential difference", "current"), "Divide both sides of the equation by the current."),
+          num("What is the resistance?", R, "Ω", "Resistance = " + frac(V, I) + " = " + R + " Ω", [[I / V, "This is the wrong way round. Divide " + V + " by " + I + "."], [V * I, "Do not multiply. Divide " + V + " by " + I + "."], [V / mA, "This uses the current in milliamps. Use " + I + " A."]], "Divide " + V + " by " + I + ".")]
+      };
+      return {
+        q: "The current in a " + R + " Ω resistor is " + mA + " mA. Calculate the potential difference across the resistor.",
+        steps: [first,
+          choose("Which calculation gives the potential difference?", [I + " × " + R, [frac(R, I), "Do not divide. Multiply the current by the resistance."], [frac(I, R), "Do not divide. Multiply the current by the resistance."], [mA + " × " + R, "This uses the current in milliamps. Use amps."]], "Potential difference = current × resistance", "In symbols, V = I R. The current must be in amps."),
+          num("What is the potential difference?", V, "V", "Potential difference = " + I + " × " + R + " = " + V + " V", [[mA * R, "This uses the current in milliamps. Use " + I + " A."], [R / I, "Do not divide. Multiply " + I + " by " + R + "."], [I / R, "Do not divide. Multiply " + I + " by " + R + "."]], "Multiply " + I + " by " + R + ".")]
+      };
+    },
+    charge: function (h) {
+      var I = pick([0.2, 0.3, 0.5, 1.5, 2, 4]), min = pick([2, 3, 4, 5, 10]), t = min * 60, Q = r(I * t), find = h && Math.random() < 0.6;
+      var first = num("The equation uses seconds. Change " + min + " minutes into seconds.", t, "s", "Time = " + min + " × 60 = " + t + " s", [[min * 100, "There are 60 seconds in a minute, not 100."], [min / 60, "Multiply by 60. A second is shorter than a minute."]], "1 minute = 60 s.");
+      if (find) return {
+        q: "A charge of " + f(Q) + " C flows through a lamp in " + min + " minutes. Calculate the current in the lamp.",
+        steps: [first,
+          choose("Charge flow = current × time. Which calculation gives the current?", [frac(f(Q), t), [frac(t, f(Q)), "This is the wrong way round. Divide the charge flow by the time."], [f(Q) + " × " + t, "Do not multiply. You know the charge flow already, so divide it by the time."], [frac(f(Q), min), "This uses the time in minutes. Use seconds."]], "Current = " + frac("charge flow", "time"), "Divide both sides of the equation by the time."),
+          num("What is the current?", I, "A", "Current = " + frac(f(Q), t) + " = " + I + " A", [[Q / min, "This uses the time in minutes. Use " + t + " s."], [t / Q, "This is the wrong way round. Divide " + f(Q) + " by " + t + "."]], "Divide " + f(Q) + " by " + t + ".")]
+      };
+      return {
+        q: "The current in a lamp is " + I + " A. Calculate the charge flow in " + min + " minutes.",
+        steps: [first,
+          choose("Which calculation gives the charge flow?", [I + " × " + t, [frac(t, I), "Do not divide. Multiply the current by the time."], [frac(I, t), "Do not divide. Multiply the current by the time."], [I + " × " + min, "This uses the time in minutes. Use seconds."]], "Charge flow = current × time", "In symbols, Q = I t. The time must be in seconds."),
+          num("What is the charge flow?", Q, "C", "Charge flow = " + I + " × " + t + " = " + f(Q) + " C", [[I * min, "This uses the time in minutes. Use " + t + " s."], [t / I, "Do not divide. Multiply " + I + " by " + t + "."]], "Multiply " + I + " by " + t + ".")]
+      };
+    },
+    epower: function (h) {
+      if (h && Math.random() < 0.5) {
+        var kW = pick([0.46, 0.92, 1.15, 2.3, 2.76]), P = r(kW * 1000), i = r(P / 230);
+        return {
+          q: pick(["A kettle", "A heater", "An oven"]) + " has a power of " + kW + " kW. The potential difference across it is 230 V. Calculate the current in it.",
+          steps: [
+            num("The equation uses watts. Change " + kW + " kW into watts.", P, "W", "Power = " + kW + " × 1000 = " + f(P) + " W", [[P / 10, "There are 1000 W in 1 kW, not 100 W."], [kW / 1000, "Multiply by 1000. A watt is smaller than a kilowatt."]], "1 kW = 1000 W."),
+            choose("Power = potential difference × current. Which calculation gives the current?", [frac(f(P), 230), [frac(230, f(P)), "This is the wrong way round. Divide the power by the potential difference."], [f(P) + " × 230", "Do not multiply. You know the power already, so divide it by the potential difference."], [frac(kW, 230), "This uses the power in kilowatts. Use watts."]], "Current = " + frac("power", "potential difference"), "Divide both sides of the equation by the potential difference."),
+            num("What is the current?", i, "A", "Current = " + frac(f(P), 230) + " = " + i + " A", [[230 / P, "This is the wrong way round. Divide " + f(P) + " by 230."], [kW / 230, "This uses the power in kilowatts. Use " + f(P) + " W."]], "Divide " + f(P) + " by 230.")]
+        };
+      }
+      var I = pick([0.2, 0.3, 0.4, 0.5]), mA = r(I * 1000), R = pick([10, 20, 50, 100]), sq = r(I * I), p = r(sq * R), wrong = "The question does not give the potential difference.";
+      return {
+        q: "The current in a " + R + " Ω resistor is " + mA + " mA. Calculate the power of the resistor.",
+        steps: [
+          num("The equation uses amps. Change " + mA + " mA into amps.", I, "A", "Current = " + frac(mA, 1000) + " = " + I + " A", [[mA / 100, "Divide by 1000, not by 100."], [mA * 1000, "Divide by 1000. An amp is larger than a milliamp."]], "1 A = 1000 mA, so divide by 1000."),
+          choose("You know the current and the resistance. Which equation do you need?", ["power = current^2 × resistance", ["power = potential difference × current", wrong], ["power = current × resistance", "Current × resistance gives the potential difference. For the power, square the current."], ["power = " + frac("energy transferred", "time"), "The question does not give the energy or the time."]], "Power = current^2 × resistance", "Look for the equation that has power, current and resistance."),
+          num("Square the current first. What is " + I + "^2?", sq, "", "Current^2 = " + I + " × " + I + " = " + sq, [[I * 2, "Squaring is not doubling. Multiply " + I + " by " + I + "."], [I * I * 10, "Check the decimal point. " + I + " × " + I + " is smaller than " + I + "."]], "Multiply " + I + " by itself."),
+          num("What is the power?", p, "W", "Power = " + sq + " × " + R + " = " + p + " W", [[I * R, "This uses the current without squaring it. Use " + sq + "."], [(I * R) * (I * R), "Square only the current, not the resistance."], [R / sq, "Do not divide. Multiply " + sq + " by " + R + "."]], "Multiply " + sq + " by " + R + ".")]
+      };
+    },
+    mag: function (h) {
+      var A = pick([20, 25, 40, 50, 60, 80]), M = pick([100, 200, 400, 500, 1000]), um = A * M, I = r(um / 1000), find = h && Math.random() < 0.6;
+      var first = num(find ? "The answer must be in µm. Change " + I + " mm into µm." : "Both lengths must have the same unit. Change " + I + " mm into µm.", um, "µm", "Image size = " + I + " × 1000 = " + f(um) + " µm", [[I * 100, "There are 1000 µm in 1 mm, not 100 µm."], [I / 1000, "Multiply by 1000. A micrometre is smaller than a millimetre."]], "1 mm = 1000 µm.");
+      if (find) return {
+        q: "In an image, a cell is " + I + " mm long. The magnification is ×" + M + ". Calculate the real length of the cell in micrometres (µm).",
+        steps: [first,
+          choose("Which calculation gives the real size?", [frac(f(um), M), [f(um) + " × " + M, "Do not multiply. The real cell is much smaller than its image."], [frac(M, f(um)), "This is the wrong way round. Divide the image size by the magnification."], [frac(I, M), "This uses the image size in mm. Use µm."]], "Real size = " + frac("image size", "magnification"), "The real cell is smaller than its image, so divide."),
+          num("What is the real length of the cell?", A, "µm", "Real size = " + frac(f(um), M) + " = " + A + " µm", [[I / M, "This is the length in mm. Use " + f(um) + " µm."], [um * M, "Do not multiply. The real cell is smaller than its image."], [M / um, "This is the wrong way round. Divide " + f(um) + " by " + M + "."]], "Divide " + f(um) + " by " + M + ".")]
+      };
+      return {
+        q: "In an image, a cell is " + I + " mm long. The real length of the cell is " + A + " µm. Calculate the magnification.",
+        steps: [first,
+          choose("Which calculation gives the magnification?", [frac(f(um), A), [frac(A, f(um)), "This is the wrong way round. Divide the image size by the real size."], [f(um) + " × " + A, "Do not multiply. Divide the image size by the real size."], [frac(I, A), "The units do not match. Use the image size in µm."]], "Magnification = " + frac("size of image", "size of real object"), "The image is larger than the real cell. The larger number goes on the top."),
+          num("What is the magnification?", M, "", "Magnification = " + frac(f(um), A) + " = " + M, [[I / A, "This uses the image size in mm. Use " + f(um) + " µm."], [A / um, "This is the wrong way round. Divide " + f(um) + " by " + A + "."]], "Divide " + f(um) + " by " + A + ".")],
+        why: "The image is " + M + " times larger than the real cell. Magnification has no unit."
+      };
     }
   };
   function capital(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function same(a, b) { return Math.abs(a - b) <= Math.max(1e-9, Math.abs(b) * 1e-6); }
-  function make(id) {
-    var q = GEN[id](); q.t = "steps"; q.a = q.steps[q.steps.length - 1].a;
+  /* higher: the pupil is on the Higher tier, so some questions rearrange the equation. */
+  function make(id, higher) {
+    var q = GEN[id](higher); q.t = "steps"; q.a = q.steps[q.steps.length - 1].a;
     /* A slip that happens to equal the right answer is never listed as a slip. */
     q.steps.forEach(function (s) { if (s.slips) s.slips = s.slips.filter(function (x) { return !same(x[0], s.a); }); });
     return q;

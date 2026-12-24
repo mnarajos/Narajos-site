@@ -7,7 +7,7 @@ import { servePublic } from './browser-test-site.mjs';
 const window = {};
 new Function('window', readFileSync(new URL('../public/gcse/skill-steps.js', import.meta.url), 'utf8'))(window);
 const steps = window.GcseSkillSteps;
-assert.deepEqual(steps.ids.sort(), ['conc', 'density', 'eff', 'mr', 'moles', 'pct', 'rmass'].sort());
+assert.deepEqual(steps.ids.sort(), ['conc', 'density', 'eff', 'mr', 'moles', 'pct', 'rmass', 'shc', 'ohm', 'charge', 'epower', 'mag'].sort());
 // Every line of working that is plain arithmetic must be true, for many random sets of values.
 const sums = (line, key) => {
   const plain = line.replace(/(\d) (?=\d{3})/g, '$1').replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '(($1)/($2))');
@@ -17,7 +17,7 @@ const sums = (line, key) => {
 };
 let checked = 0;
 for (const id of steps.ids) for (let i = 0; i < 400; i++) {
-  const q = steps.make(id);
+  const q = steps.make(id, i % 2 === 1);
   assert(q.q && q.steps.length >= 2, id); assert.doesNotMatch(JSON.stringify(q), /NaN|undefined|Infinity|e-\d/, id);
   for (const s of q.steps) {
     assert(s.hint.length > 10 && s.line, id); checked += sums(s.line, id);
@@ -34,7 +34,7 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [];
     page.on('pageerror', e => errors.push(e.message));
     // Keep each question as it is made, so the check knows its answers.
-    await page.addInitScript(() => { let api; Object.defineProperty(window, 'GcseSkillSteps', { get: () => api, set: v => { const make = v.make; v.make = x => (window.__q = make(x)); api = v; } }); });
+    await page.addInitScript(() => { let api; Object.defineProperty(window, 'GcseSkillSteps', { get: () => api, set: v => { const make = v.make; v.make = (x, higher) => (window.__q = make(x, higher)); api = v; } }); });
     await page.goto(`${base}/gcse/#practice-${id}`);
     const box = page.locator('#steps'), act = page.locator('#act'), msg = page.locator('#msg');
     await box.waitFor();
@@ -69,7 +69,7 @@ try {
   }
   // Learn sends pupils to the matching skill at the end of the lesson.
   const page = await browser.newPage();
-  for (const [topic, name, skill] of [['c3-moles', 'Moles', 'moles'], ['b1-osmosis', 'Percentage change in mass', 'pct'], ['c4-neutral', 'Naming salts', 'salts']]) {
+  for (const [topic, name, skill] of [['c3-moles', 'Moles', 'moles'], ['b1-osmosis', 'Percentage change in mass', 'pct'], ['c4-neutral', 'Naming salts', 'salts'], ['p1-shc', 'Specific heat capacity', 'shc'], ['p2-power', 'Electrical power', 'epower'], ['b1-micro', 'Magnification', 'mag']]) {
     await page.goto(`${base}/science-catch-up/lesson/?generic=1&topic=${topic}&title=T&code=4.1&year=10&from=gcse`);
     const link = page.locator('.school-completion').getByRole('link', { name: `Practise: ${name}`, exact: true });
     await link.waitFor(); assert.match(await link.getAttribute('href'), new RegExp(`#practice-${skill}$`));

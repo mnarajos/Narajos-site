@@ -6335,7 +6335,7 @@ SKH.ws="Accurate: close to the true value. Precise: repeat readings close togeth
 function lvGeneric(sk){var id=sk.id,out=[
   {name:"With the method shown",gen:function(){EASY=true;var q;try{q=GEN[id](false);}finally{EASY=false;}if(SKH[id])q.tip=SKH[id];return q;}},
   {name:"On your own",gen:function(){return GEN[id](false);}}];
- if(GcseSkillSteps.has(id))out.unshift({name:"One step at a time",need:1,gen:function(){return GcseSkillSteps.make(id);}});
+ if(GcseSkillSteps.has(id))out.unshift({name:"One step at a time",need:1,gen:function(){return GcseSkillSteps.make(id,S.tier!=="F");}});
  if(!sk.noh)out.push({name:"Higher questions",h:true,gen:function(){return GEN[id](true);}});
  return out;}
 function lvList(id){var lv=LEVELS[id];if(!lv){var sk=SKILLS.filter(function(x){return x.id===id;})[0];if(!sk)return null;lv=LEVELS[id]=lvGeneric(sk);}
