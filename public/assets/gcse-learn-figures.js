@@ -1,6 +1,6 @@
 // Drawn figures for the written GCSE Learn pages. Each entry names the part it follows and builds the figure.
 // Cells follow docs/diagram-standard.md: soft colour at GCSE, black labels and straight black label lines.
-import { circle, diagram, line, picture, violet } from "./catchup-models.js";
+import { circle, diagram, line, picture, violet, waterArrow } from "./catchup-models.js";
 
 const K = "#000", WALL = "#b0735f", MITO = "#a8693c";
 const lab = (x, y, value, anchor = "middle") => `<text x="${x}" y="${y}" fill="${K}" font-size="17" text-anchor="${anchor}" font-weight="600">${value}</text>`;
@@ -905,20 +905,40 @@ export function profileExothermic() {
     "The products are lower than the reactants, so energy has been transferred to the surroundings. The activation energy is measured from the reactants to the top of the curve.");
 }
 
+// The osmosis practical: percentage change in mass against concentration. The values are made up and do not sit exactly on the line.
+export function osmosisMassGraph() {
+  const X = c => 74 + c * 230, Y = v => 126 - v * 5;
+  const points = [[0, 14.2], [0.2, 4.1], [0.4, -4.4], [0.6, -9.3], [0.8, -13.8], [1, -15.6]];
+  const grid = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1].map(c => `M${X(c)} 26V226`).join("") + [20, 15, 10, 5, -5, -10, -15, -20].map(v => `M74 ${Y(v)}H304`).join("");
+  return picture("Percentage change in mass of potato",
+    diagram("A graph of percentage change in mass against concentration of sugar solution, from 0 to 1.0 moles per cubic decimetre. The line of best fit starts at about plus 14 percent in pure water and curves downwards. It crosses zero at 0.3 moles per cubic decimetre and reaches about minus 16 percent at 1.0. Six points lie on or close to the line.", `
+      <path d="${grid}" stroke="#d5dee2" stroke-width="1" fill="none"/>
+      <path d="M74 26V226" stroke="#000" stroke-width="2"/><path d="M74 126H304" stroke="#000" stroke-width="2"/>
+      ${[20, 10, 0, -10, -20].map(v => `<path d="M68 ${Y(v)}H74" stroke="#000" stroke-width="2"/>${lab(64, Y(v) + 6, (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v), "end")}`).join("")}
+      ${[0, 0.2, 0.4, 0.6, 0.8, 1].map(c => lab(X(c), 246, c === 0 ? "0" : c.toFixed(1))).join("")}
+      <path d="M${X(0)} ${Y(14)}C${X(0.1)} ${Y(9)} ${X(0.2)} ${Y(4.2)} ${X(0.3)} ${Y(0)}S${X(0.68)} ${Y(-13)} ${X(1)} ${Y(-16)}" fill="none" stroke="#2f5f96" stroke-width="3"/>
+      ${points.map(([c, v]) => `<path d="M${X(c) - 5} ${Y(v) - 5}l10 10m0 -10l-10 10" stroke="#000" stroke-width="2"/>`).join("")}
+      ${lead(176, 78, X(0.3) + 1, Y(0) - 2)}${lab(180, 72, "Crosses zero", "start")}
+      ${lab(189, 272, "Concentration (mol/dm³)")}
+      <text transform="translate(20 126) rotate(-90)" font-size="17" font-weight="600" text-anchor="middle" fill="#000">Change in mass (%)</text>
+      `, 320, 282),
+    "Above zero, the potato gained mass. Below zero, it lost mass. Here the line crosses zero at 0.3 mol/dm³, so the inside of the potato cells has a concentration of about 0.3 mol/dm³. The results are made up.");
+}
+
 // Water moves by osmosis from the dilute solution to the concentrated solution.
 export function osmosisMembrane() {
   const water = pts => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#bcd4f0" stroke="#2f5f96" stroke-width="1.4"/>`).join("");
   const sugar = pts => pts.map(([x, y]) => `<rect x="${x - 9}" y="${y - 9}" width="18" height="18" rx="3" fill="#f6dfae" stroke="#8c6410" stroke-width="1.6"/>`).join("");
   return picture("Osmosis",
-    diagram("A box divided by a dashed line, which is a partially permeable membrane. The left side is a dilute solution, with many small water molecules and one large sugar molecule. The right side is a concentrated solution, with fewer water molecules and five large sugar molecules. An arrow labelled water points from left to right through the membrane.", `
+    diagram("A box divided by a dashed line, which is a partially permeable membrane. The left side is a dilute solution, with many small water molecules and one large sugar molecule. The right side is a concentrated solution, with fewer water molecules and five large sugar molecules. A blue wavy arrow points from left to right through a gap in the membrane.", `
       <rect x="8" y="40" width="304" height="140" rx="6" fill="#fff" stroke="#59636f" stroke-width="2"/>
       <path d="M160 40V180" stroke="#000" stroke-width="2.6" stroke-dasharray="8 7"/>
-      ${water([[26, 60], [50, 78], [80, 58], [112, 70], [138, 56], [30, 104], [62, 116], [96, 100], [130, 112], [24, 150], [54, 160], [88, 146], [118, 164], [142, 140], [70, 136]])}${sugar([[108, 134]])}
-      ${water([[184, 62], [226, 150], [270, 60], [296, 112], [200, 118], [252, 104]])}${sugar([[210, 86], [246, 62], [286, 84], [262, 146], [196, 156]])}
-      ${flow(128, 196, 198)}${large(160, 222, "water")}
+      ${water([[26, 60], [50, 78], [80, 58], [112, 70], [138, 56], [30, 104], [62, 116], [92, 96], [112, 104], [24, 150], [54, 160], [88, 146], [118, 164], [142, 148], [70, 136]])}${sugar([[108, 134]])}
+      ${water([[184, 62], [226, 150], [270, 60], [296, 112], [212, 118], [252, 104]])}${sugar([[210, 86], [246, 62], [286, 84], [262, 146], [196, 156]])}
+      <rect x="156" y="108" width="8" height="22" fill="#fff"/>${waterArrow(128, 194, 119, 2.6)}
       ${large(84, 28, "Dilute")}${large(236, 28, "Concentrated")}
-      `, 320, 232),
-    "The small circles are water molecules. The squares are sugar molecules, which are too large to pass through the membrane.");
+      `, 320, 190),
+    "The small circles are water molecules. The blue wavy arrow shows the net movement of water. The squares are sugar molecules, which are too large to pass through the membrane.");
 }
 
 // Mineral ions are more concentrated inside the root hair cell than in the soil.

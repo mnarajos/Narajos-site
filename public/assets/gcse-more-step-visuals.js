@@ -806,13 +806,15 @@ function acidStrength() {
     'Compare the fraction ionised in equal volumes. Strength is not the same as the concentration of the acid solution.');
 }
 function molarRatio() {
-  return fig('Formula and reaction ratios',
-    'Two magnesium atoms react with one oxygen molecule to form two units of magnesium oxide. The balanced coefficient ratio is two magnesium to one oxygen molecule to two magnesium oxide, and also applies to amounts in moles.',
-    circle(38,72,10,'#d6e8f4',blue)+circle(62,72,10,'#d6e8f4',blue)+text(50,47,'2 Mg',blue,16)+
-    text(89,77,'+',ink,18)+circle(113,72,10,'#f4d7cb',rust)+circle(137,72,10,'#f4d7cb',rust)+line(123,69,127,69)+line(123,75,127,75)+text(125,47,'O₂',rust,16)+
-    arrow(152,72,188,72,ink,2)+circle(209,72,10,'#d6e8f4',blue)+circle(230,72,10,'#f4d7cb',rust)+circle(260,72,10,'#d6e8f4',blue)+circle(281,72,10,'#f4d7cb',rust)+text(245,47,'2 MgO',ink,16)+
-    text(160,127,'2 mol : 1 mol : 2 mol',ink,16)+text(160,159,'Compare mole amounts',ink,14),
-    'Use the balanced coefficients as an amount ratio. Convert mass to moles before applying it.');
+  const atom=(x,r,f,c,t)=>circle(x,76,r,f,c,2)+text(x,82,t,'#000',18);
+  const mg=x=>atom(x,17,'#d9dee3','#59636f','Mg'), o=x=>atom(x,14,'#f3b6a6','#9c3d27','O');
+  return fig('Moles in a balanced equation',
+    'Two magnesium atoms react with one oxygen molecule, which is two oxygen atoms joined together. They form two units of magnesium oxide, each with one magnesium atom and one oxygen atom. Below each substance is its number of moles: 2 mol of magnesium, 1 mol of oxygen and 2 mol of magnesium oxide.',
+    text(37,36,'2Mg',ink,18)+text(120,36,'O₂',ink,18)+text(250,36,'2MgO',ink,18)+
+    mg(19)+mg(55)+text(82,82,'+',ink,18)+o(107)+o(133)+arrow(152,76,180,76,ink,2)+
+    mg(201)+o(229)+mg(270)+o(298)+
+    text(37,130,'2 mol',ink,18)+text(120,130,'1 mol',ink,18)+text(250,130,'2 mol',ink,18),
+    'The large numbers in the equation give the ratio of moles. 2 mol of magnesium reacts with 1 mol of oxygen and makes 2 mol of magnesium oxide.',146);
 }
 
 function collisionFrequency() {
@@ -854,12 +856,27 @@ function equilibriumRateGraph() {
     'Read both lines at 4 minutes. They coincide at a non-zero rate; the reactions continue in both directions. Values are illustrative.',275);
 }
 function saltsApparatus() {
-  return fig('Making soluble salt crystals',
-    'Copper oxide is added in excess to warm sulfuric acid. The mixture is filtered to remove excess solid. The copper sulfate solution is evaporated to concentrate it and cooled to crystallise.',
-    '<path d="M18 50 H90 L84 117 H25 Z" fill="#d8edf1" stroke="'+ink+'" stroke-width="2"/>'+circle(41,88,3,ink,ink)+circle(57,100,3,ink,ink)+circle(70,88,3,ink,ink)+text(65,35,'Oxide',ink,13)+
-    arrow(96,84,127,84,rust,2)+'<path d="M130 48 H187 L164 78 V113 H153 V78 Z" fill="#edf5ee" stroke="'+ink+'" stroke-width="2"/>'+line(139,62,178,62,teal,2)+text(159,35,'Filter',ink,14)+
-    arrow(192,84,218,84,rust,2)+'<path d="M223 89 Q253 115 283 89 M226 89 H280" fill="#d8edf1" stroke="'+ink+'" stroke-width="2"/>'+text(253,35,'Evaporate',ink,14)+text(253,143,'then cool',ink,14),
-    'Add the oxide in excess, then follow the solid through filtration and the solution through concentration and cooling.');
+  const oxide='#262626', solution='#9fcdf0', stage=(y,n,t)=>'<text x="158" y="'+y+'" fill="#000" font-size="18" font-weight="650">'+n+' '+t+'</text>';
+  const grains=pts=>pts.map(([x,y])=>circle(x,y,3,oxide,oxide,1)).join('');
+  const down=y=>arrow(84,y,84,y+20,ink,2);
+  return fig('Making copper sulfate crystals',
+    'Four stages from top to bottom. Stage 1, react: a beaker of blue solution with black copper oxide left at the bottom. Stage 2, filter: black copper oxide stays in the filter paper and blue copper sulfate solution drips into a flask. Stage 3, evaporate: blue solution in a dish above a flame. Stage 4, cool: blue crystals in the dish.',
+    '<g transform="translate(-14 0)">'+
+    '<path d="M50 38 H118 V88 H50 Z" fill="'+solution+'"/>'+grains([[57,84],[65,85],[73,84],[81,85],[89,84],[97,85],[105,84],[112,85],[69,79],[85,79],[100,79]])+
+    '<path d="M48 14 V90 H120 V14" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+
+    down(97)+
+    '<path d="M52 126 L82 166 V184 H88 V166 L118 126" fill="#fff" stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 129 L85 164 L112 129" fill="#f3efe2" stroke="#8b8570" stroke-width="1.5"/>'+
+    grains([[85,157],[80,150],[86,149],[92,150],[76,143],[83,143],[89,143],[95,143]])+
+    circle(85,193,2.5,solution,blue,1)+'<path d="M61 228 H109 L118 248 H52 Z" fill="'+solution+'"/><path d="M76 178 V200 L50 250 H120 L94 200 V178" fill="none" stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"/>'+
+    down(257)+
+    '<path d="M46 300 H122 Q112 324 84 324 Q56 324 46 300 Z" fill="'+solution+'"/><path d="M38 292 H46 Q54 326 84 326 Q114 326 122 292 H130" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+
+    '<path d="M84 332 Q95 344 89 353 Q84 358 79 353 Q73 344 84 332Z" fill="#f0a63a" stroke="'+rust+'" stroke-width="1.5"/>'+
+    down(364)+
+    '<path d="M54 414 Q62 428 84 428 Q106 428 114 414 Z" fill="'+solution+'"/>'+
+    [[66,415],[80,410],[94,414],[86,419],[72,420],[103,419]].map(([x,y])=>'<path d="M'+(x-7)+' '+y+' L'+(x-2)+' '+(y-7)+' H'+(x+5)+' L'+(x+8)+' '+(y-1)+' L'+(x+2)+' '+(y+5)+' H'+(x-4)+' Z" fill="#2f74c9" stroke="#1b4c8c" stroke-width="1.2"/>').join('')+
+    '<path d="M38 396 H46 Q54 430 84 430 Q114 430 122 396 H130" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+'</g>'+
+    stage(34,1,'React')+labelUnit(158,76,['Excess','copper oxide'])+line(154,82,94,82,'#000',1.2)+stage(140,2,'Filter')+labelUnit(158,170,['Copper oxide'])+line(154,164,78,150,'#000',1.2)+labelUnit(158,226,['Copper sulfate','solution'])+line(154,238,92,238,'#000',1.2)+stage(304,3,'Evaporate')+labelUnit(158,330,['Gentle heat'])+line(154,324,78,344,'#000',1.2)+stage(406,4,'Cool')+labelUnit(158,434,['Crystals'])+line(154,428,86,415,'#000',1.2),
+    'Excess copper oxide is left after the reaction. It stays in the filter paper, and the copper sulfate solution passes through. Evaporate some of the water, then leave the solution to cool so that crystals form.',446);
 }
 function rulerDrop() {
   return fig('A ruler-drop test',
@@ -872,16 +889,18 @@ function rulerDrop() {
     'Align zero at the fingers before release; read the distance at the same level on catching.');
 }
 function brine() {
-  return fig('Electrolysis of brine',
-    'In concentrated sodium chloride solution, hydrogen bubbles form at the negative electrode and chlorine bubbles at the positive electrode. Sodium ions remain in solution, where they can still move. Water is present as well as the dissolved ions.',
-    '<path d="M36 48 V150 H284 V48" fill="none" stroke="'+ink+'" stroke-width="2"/><path d="M38 72 H282 V148 H38 Z" fill="#deeff3"/>'+
-    '<rect x="79" y="43" width="12" height="91" fill="#70848b"/><rect x="229" y="43" width="12" height="91" fill="#70848b"/>'+
-    text(85,29,'−',blue,21)+text(235,29,'+',rust,21)+
-    circle(70,112,5,'#fff',blue,1.5)+circle(68,96,5,'#fff',blue,1.5)+circle(72,80,5,'#fff',blue,1.5)+
-    circle(249,112,5,'#fff',rust,1.5)+circle(252,96,5,'#fff',rust,1.5)+circle(248,80,5,'#fff',rust,1.5)+
-    circle(139,111,19,'#e7ecf9',blue)+text(139,117,'Na⁺',blue,18)+text(198,117,'water',ink,18)+
-    text(85,177,'Hydrogen',blue,18)+text(235,177,'Chlorine',rust,18)+text(160,212,'Na⁺ remains in solution',ink,18),
-    'In concentrated solution, hydrogen forms at the negative electrode instead of sodium. The bubbles show the gaseous products; sodium ions remain free to move in solution.',230);
+  const ion=(x,y,t,c,f)=>circle(x,y,20,f,c,2)+'<text x="'+x+'" y="'+(y+6)+'" fill="#000" font-size="18" text-anchor="middle" font-weight="650">'+t+'</text>';
+  const plus=(x,y,t)=>ion(x,y,t,blue,'#dce8f5'), minus=(x,y,t)=>ion(x,y,t,rust,'#f8e2d6');
+  const bubbles=(xs,c)=>[[xs[0],152],[xs[1],128],[xs[0],104],[xs[1],82]].map(([x,y])=>circle(x,y,5,'#fff',c,1.5)).join('');
+  return fig('Electrolysis of sodium chloride solution',
+    'Four kinds of ion are in the solution between two electrodes: hydrogen ions, sodium ions, chloride ions and hydroxide ions. Hydrogen bubbles form at the negative electrode, and an arrow shows a hydrogen ion moving towards it. Chlorine bubbles form at the positive electrode, and an arrow shows a chloride ion moving towards it. The sodium ion and the hydroxide ion have no arrows. They stay in the solution, where they can still move.',
+    '<path d="M18 66 H302 V204 H18 Z" fill="#deeff3"/><path d="M16 44 V206 H304 V44" fill="none" stroke="'+ink+'" stroke-width="2"/>'+
+    '<rect x="58" y="36" width="12" height="150" fill="#70848b"/><rect x="250" y="36" width="12" height="150" fill="#70848b"/>'+
+    text(64,26,'−',ink,22)+text(256,26,'+',ink,22)+bubbles([46,38],blue)+bubbles([274,282],rust)+
+    plus(124,102,'H⁺')+arrow(100,102,74,102,ink,2)+minus(196,102,'Cl⁻')+arrow(220,102,246,102,ink,2)+
+    plus(124,164,'Na⁺')+minus(196,164,'OH⁻')+
+    text(64,232,'Hydrogen',ink,18)+text(256,232,'Chlorine',ink,18),
+    'Sodium chloride gives Na⁺ and Cl⁻ ions. Water gives H⁺ and OH⁻ ions. Sodium is more reactive than hydrogen, so hydrogen forms at the negative electrode. Chlorine forms at the positive electrode. Na⁺ and OH⁻ ions stay in the solution.',244);
 }
 function reflexMeasure(){return rulerDrop();}
 function treatmentTesting() {
@@ -914,16 +933,15 @@ function yeastFermentation() {
 }
 function metalDisplacement() {
   return fig('A more reactive metal displaces a less reactive one',
-    'A zinc rod stands in blue copper sulfate solution in a beaker. The part of the rod in the solution has a reddish-brown deposit of copper on its surface, displaced from the solution, and the solution is becoming zinc sulfate.',
-    '<path d="M20 70 V218 Q20 228 30 228 H128 Q138 228 138 218 V70" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+
-    '<path d="M23 112 H135 V218 Q135 225 128 225 H30 Q23 225 23 218 Z" fill="#bcd9f1"/>'+
-    '<rect x="68" y="34" width="22" height="172" rx="2" fill="#c9cfd3"/>'+
-    '<rect x="68" y="112" width="22" height="94" fill="#b5652f"/>'+
-    '<rect x="68" y="34" width="22" height="172" rx="2" fill="none" stroke="'+ink+'" stroke-width="2"/>'+
-    labelUnit(156,34,['More reactive','zinc rod'])+line(154,40,86,62,ink,1.3)+
-    labelUnit(156,94,['Copper deposit','on the surface','(displaced from','solution)'])+line(154,110,84,140,ink,1.3)+
-    labelUnit(156,198,['Copper sulfate','solution','(becoming','zinc sulfate)'])+line(154,204,120,212,ink,1.3),
-    'Zinc is more reactive than copper, so zinc displaces copper from copper sulfate solution. Over time the blue colour fades.',268);
+    'A grey zinc rod stands in blue copper sulfate solution in a beaker. The part of the rod in the solution is covered with a reddish-brown layer of copper.',
+    '<g transform="translate(-14 0)"><path d="M23 96 H147 V208 Q147 216 139 216 H31 Q23 216 23 208 Z" fill="#bcd9f1"/>'+
+    '<path d="M20 54 V208 Q20 219 31 219 H139 Q150 219 150 208 V54" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+
+    '<rect x="72" y="18" width="24" height="176" rx="2" fill="#c9cfd3" stroke="'+ink+'" stroke-width="2"/>'+
+    '<path d="M70 98 Q66 106 68 116 T67 138 T69 160 T67 182 Q66 199 76 200 H92 Q102 199 101 182 T99 160 T101 138 T100 116 Q102 106 98 98 Z" fill="#b5652f" stroke="#7d3f17" stroke-width="1.5"/></g>'+
+    labelUnit(158,44,['Zinc'])+line(154,38,74,38,'#000',1.2)+
+    labelUnit(158,134,['Copper'])+line(154,128,76,128,'#000',1.2)+
+    labelUnit(158,178,['Copper sulfate','solution'])+line(154,182,114,182,'#000',1.2),
+    'Zinc is more reactive than copper, so zinc displaces copper from copper sulfate solution. The copper coats the zinc. The blue colour fades as zinc sulfate solution forms.',232);
 }
 function respiratoryComparison() {
   return fig('Aerobic and anaerobic respiration',

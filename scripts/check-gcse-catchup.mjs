@@ -354,7 +354,7 @@ export async function checkGCSECatchup(browser, base) {
       await page.evaluate(key => localStorage.removeItem(key), key);
       await page.reload();
       const evidence = page.locator("#catchup-evidence");
-      const brine = evidence.locator("figure").filter({hasText: "Electrolysis of brine"});
+      const brine = evidence.locator("figure").filter({hasText: "Electrolysis of sodium chloride solution"});
       assert.equal(await brine.count(), 1);
       assert.match(await brine.locator("svg").getAttribute("aria-label"), /hydrogen bubbles.*negative electrode.*chlorine bubbles.*positive electrode.*can still move/i);
       const progressBefore = await page.evaluate(key => localStorage.getItem(key), key);
@@ -373,9 +373,9 @@ export async function checkGCSECatchup(browser, base) {
       assert.equal(await page.evaluate(key => localStorage.getItem(key), key), progressBefore,
         "opening Higher Tier visual must not change progress");
       await page.reload();
-      assert.equal(await page.locator("#catchup-evidence figure").filter({hasText: "Electrolysis of brine"}).count(), 1,
+      assert.equal(await page.locator("#catchup-evidence figure").filter({hasText: "Electrolysis of sodium chloride solution"}).count(), 1,
         "aqueous figure appears once, with the lesson teaching");
-      assert.equal(await page.locator("article.practice-card figure").filter({hasText: "Electrolysis of brine"}).count(), 0,
+      assert.equal(await page.locator("article.practice-card figure").filter({hasText: "Electrolysis of sodium chloride solution"}).count(), 0,
         "aqueous figure must not appear in the independent check");
       await page.evaluate(key => localStorage.removeItem(key), key);
     }

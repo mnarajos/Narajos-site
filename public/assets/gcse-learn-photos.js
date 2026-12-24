@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alphaEquation, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionLattice, irradiationContamination, ivThreeGraphs, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, sodiumChlorideTransfer, stateChanges, statesDensity, vapourGradient, voltmeterParallel, xylemPhloemArrows } from "./gcse-learn-figures.js";
+import { agarCubes, alphaEquation, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionLattice, irradiationContamination, ivThreeGraphs, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, sodiumChlorideTransfer, stateChanges, statesDensity, vapourGradient, voltmeterParallel, xylemPhloemArrows } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -543,8 +543,11 @@ export const gcseLearnPhotos = {
     {after: 1, id: "bar-magnet-on-compass-board", title: "Many small compasses around a magnet",
       note: "Each thin, dark line is a small magnetic needle that can turn, like a plotting compass. Each needle lines up with the field at that point. Together they show the shape of the field around the magnet."}
   ],
-  "b1-osmosis2": {after: 0, id: "potato-cylinder-balance", title: "Weighing a piece of potato",
-    note: "The balance reads to two decimal places, 6.70 g here, so it can detect small changes in mass. Weigh each piece before and after it has been in the solution."},
+  "b1-osmosis2": [
+    {after: 0, id: "potato-cylinder-balance", title: "Weighing a piece of potato",
+      note: "The balance reads to two decimal places, 6.70 g here, so it can detect small changes in mass. Weigh each piece before and after it has been in the solution."},
+    {after: 2, build: osmosisMassGraph}
+  ],
   "b4-glucose": {after: 2, id: "leaf-starch-iodine", title: "A leaf tested for starch",
     note: "The green colour has been removed so that the iodine colour shows. Blue-black areas contain starch. The yellow-brown areas contain little or no starch."},
   "b6-repro": [
