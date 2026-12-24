@@ -92,7 +92,7 @@
 
   add(5, "limiting", ["a5-calvin"], [biology + "8-3-using-light-energy-to-make-organic-molecules"], [
     {id: "limiting-factor", term: "Limiting factor", variants: ["limiting factors"],
-      meaning: "The condition currently holding a process back.", here: "If light is limiting photosynthesis, increasing light can raise the rate until another condition limits it."}
+      meaning: "A condition that restricts the rate of a process.", here: "If light is limiting photosynthesis, increasing light can raise the rate until another condition limits it."}
   ]);
 
   add(5, "chromat", ["a5-lightdep"], [practical, practicalHandbook], [
