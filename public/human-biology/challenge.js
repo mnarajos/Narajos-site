@@ -314,11 +314,11 @@ function intro(unit,mode="learn",areaCode){
  const compactTopic=mode==="learn"&&area&&(!f170||area.code==="a1");
  // Overview: whole-unit practice is one Mixed questions button. Lesson-level Revise and Challenge are on each lesson row and its tabs.
  // A short quiet list keeps the few other entries: mistakes (only when there are some),
- // Clinical case questions (F171) and Build Understanding.
+ // 6- and 9-mark questions (F171) and Build Understanding.
  const weakCount=unitStats(unit).weak;
  const shortcuts=[
   ...(weakCount?[[prefix+"weak","Practise "+weakCount+" question"+(weakCount===1?"":"s")+" you got wrong"]]:[]),
-  ...(!f170&&!knowledge?[[prefix+"clinical","Clinical case questions"]]:[]),
+  ...(!f170&&!knowledge?[[prefix+"clinical","6- and 9-mark questions"]]:[]),
   ...(!knowledge&&ladders?[[prefix+"build","Build Understanding"]]:[])
  ];
  const back=area?["challenge/"+unit,titleText]:["home","Human Biology overview"];
@@ -533,13 +533,18 @@ function showClinicalCases(){
  visible=false;
  const cases=all.filter(q=>q.unit==="f171"&&q.caseTitle);
  // Only this voluntary case-list entry has been reviewed as optional Stretch.
- const links=cases.map(q=>'<a class="k-action blue" href="#challenge/f171/'+esc(q.id)+'"><span class="k-icon">'+icon("book")+'</span><span><strong>'+esc(q.caseTitle)+(q.id===reviewedStretchCase?' <span class="stretch-icon" aria-hidden="true"></span><span class="sr-only"> (optional Stretch)</span>':'')+'</strong><small>'+q.marks+' marks · '+(q.marks===6?"Analyse":"Discuss")+'</small></span></a>');
- show('<div class="k-wrap"><p class="crumb"><a href="#challenge/f171">← F171</a></p><div class="k-unit-hero"><h1>Clinical case questions</h1><p>Write an answer, then compare your reasoning with an example and the key points.</p></div><details class="k-coverage"><summary>What the command words ask for</summary><dl>'+
+ const link=q=>'<a class="k-action blue" href="#challenge/f171/'+esc(q.id)+'"><span class="k-icon">'+icon("book")+'</span><span><strong>'+esc(q.caseTitle)+(q.id===reviewedStretchCase?' <span class="stretch-icon" aria-hidden="true"></span><span class="sr-only"> (optional Stretch)</span>':'')+'</strong><small>'+esc(areaName("f171",q.area))+'</small></span></a>';
+ const group=(marks,title,tips)=>'<section aria-labelledby="k-long-'+marks+'"><h2 id="k-long-'+marks+'">'+title+'</h2><ul class="k-long-tips">'+tips.map(tip=>'<li>'+esc(tip)+'</li>').join("")+'</ul><div class="k-action-grid">'+
+  cases.filter(q=>q.marks===marks).sort((a,b)=>a.area-b.area).map(link).join("")+'</div></section>';
+ show('<div class="k-wrap k-long-list"><p class="crumb"><a href="#challenge/f171">← F171</a></p><div class="k-unit-hero"><h1>6- and 9-mark questions</h1><p>So far, every F171 paper has ended with one 6‑mark question and one 9‑mark question. Write your answer first. Then compare it with an example and decide its level.</p></div>'+
+  group(6,"6 marks: Analyse",["Allow about 8 minutes.","Use the facts or data you are given and the biology you have learned.","For each point, say what it shows, then why."])+
+  group(9,"9 marks: Discuss",["Allow about 11 minutes.","Write about both sides.","Say what each point would lead to. Copying it from the question gains little.","Finish with what you would recommend and your main reason."])+
+  '<p><span class="stretch-icon" aria-hidden="true"></span> Stretch: optional, especially challenging practice.</p><details class="k-coverage"><summary>What the command words ask for</summary><dl>'+
   '<dt><strong>Describe</strong></dt><dd>State relevant observations, features or events.</dd>'+
   '<dt><strong>Explain</strong></dt><dd>Use a biological mechanism to show why something happens.</dd>'+
   '<dt><strong>Analyse</strong></dt><dd>Connect relevant information in this case and explain what the relationships mean.</dd>'+
   '<dt><strong>Discuss</strong></dt><dd>Weigh evidence, implications and limitations to reach a justified view.</dd>'+
-  '</dl></details><p><span class="stretch-icon" aria-hidden="true"></span> Stretch: optional, especially challenging practice.</p><div class="k-action-grid">'+links.join("")+'</div></div>');
+  '</dl></details></div>');
 }
 function progressionMenu(unit){
  visible=false;var points=ladders.points.filter(function(p){return p.unit===unit;});
@@ -722,7 +727,7 @@ function inputForm(q,answer){
  if(q.type==="match")return matchForm(q,answer);
  if(q.type==="number")return '<label class="k-field">Your calculation'+(q.answerUnit?' · '+esc(q.answerUnit):'')+'<input id="k-number" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter the number" value="'+esc(answer.text||"")+'"></label>';
  if(q.type==="short")return '<label class="k-field">Your answer<input id="k-text" type="text" autocomplete="off" spellcheck="false" placeholder="Type your answer" value="'+esc(answer.text||"")+'"></label>';
- return '<label class="k-field">Explain in your own words<textarea id="k-written" rows="5" placeholder="Write an explanation before seeing the suggested points">'+esc(answer.text||"")+'</textarea></label>';
+ return '<label class="k-field">Explain in your own words<textarea id="k-written" rows="'+(q.marks?12:5)+'" placeholder="Write an explanation before seeing the suggested points">'+esc(answer.text||"")+'</textarea></label>';
 }
 function answerKey(q){
  if(q.type==="best")return '<strong>'+esc(q.options[q.correct])+'</strong><p><strong>Why:</strong> '+esc(q.reasons[q.reasonCorrect])+'</p>';
@@ -733,7 +738,7 @@ function answerKey(q){
  if(q.type==="match")return '<ul>'+q.pairs.map(function(p){return '<li>'+esc(p[0])+' → '+esc(p[1])+'</li>';}).join("")+'</ul>';
  if(q.type==="number")return '<strong>'+esc(q.model)+'</strong>';
  if(q.type==="short")return '<strong>'+esc(q.model)+'</strong>';
- return '<div class="k-criteria"><p>'+esc(q.model)+'</p><strong>Key points to look for</strong><ul>'+q.markPoints.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul></div>';
+ return '<div class="k-criteria">'+paragraphs(q.model)+'<strong>Key points to look for</strong><ul>'+q.markPoints.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul></div>';
 }
 function currentAnswer(){var q=current();return q&&(session.answers[q.id]||{});}
 /* Hint is immediate. Help is available ten seconds after it opens. */
@@ -812,7 +817,9 @@ function questionPrompt(q){
   var parts=String(q.stem).split(/\n{2,}/).map(function(t){return t.trim();}).filter(Boolean);
   var task=parts.pop();
   return '<div id="f170-prompt" class="k-reading-prompt">'+parts.map(function(t){return '<p class="reading-copy k-reading-context">'+esc(t)+'</p>';}).join("")+
-   '<h1 data-word-help-text>'+esc(task)+'</h1></div>';
+   (q.caseNotes?'<ul class="k-case-notes" aria-label="Notes">'+q.caseNotes.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul>':'')+
+   '<h1 data-word-help-text>'+esc(task)+'</h1>'+
+   (q.writeAbout?'<div class="k-write-about"><p>In your answer, write about:</p><ul>'+q.writeAbout.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul></div>':'')+'</div>';
  }
  if(q.unit!=="f170")return '<h1 data-word-help-text>'+esc(q.stem)+'</h1>';
  // Keep the authored wording. Give standalone instructions their own line where
@@ -825,10 +832,34 @@ function questionPrompt(q){
   (context?'<p class="reading-copy k-reading-context">'+esc(context)+'</p>':'')+
   '<h1 data-word-help-text>'+esc(task)+'</h1></div>';
 }
+// A long model answer is written in paragraphs. Show them as paragraphs.
+function paragraphs(text){return String(text).split(/\n{2,}/).map(function(t){return '<p>'+esc(t)+'</p>';}).join("");}
+/* Six- and nine-mark answers are marked by levels: the examiner judges the whole answer and does not add up points.
+   This guide is in our own words. The student chooses a level; nothing is marked automatically and no score is kept.
+   Each entry is [level, marks, what the answer is like, what to do next]. */
+const answerLevels={
+ 6:[["3","5 to 6 marks","I explained several points in detail. I linked the information in the question to biology, with the correct terms.","Check that every term is exact. Then find any point without a ‘because’ or a ‘so’, and finish it."],
+  ["2","3 to 4 marks","I made some correct points, but I only stated some of them, or I did not link them to this case.","Choose one point that you only stated. Add ‘because’ and the biology, then say what it means in this case."],
+  ["1","1 to 2 marks","I made one or two simple points, or I mostly repeated the question.","Choose one fact from the question. Say what it shows, then explain why, using biology you have learned."]],
+ 9:[["3","7 to 9 marks","I explained points on both sides for this case. I finished with a clear recommendation and my reasons.","Check that your recommendation says which reason matters most, and why."],
+  ["2","4 to 6 marks","I wrote about both sides, but I did not explain every point, or my recommendation had weak reasons.","Choose one point on each side and add ‘so’ to say what it would lead to. Then give your main reason."],
+  ["1","1 to 3 marks","I listed a few points, mostly on one side or copied from the question, with little or no recommendation.","Add a point on the other side. Then finish with ‘I would recommend … because …’."]]
+};
+function levelTip(q,value){
+ var level=(answerLevels[q.marks]||[]).find(function(l){return l[0]===value;});
+ return level?'<strong>'+(value==="3"?'To make it stronger:':'To reach the next level:')+'</strong> '+esc(level[3]):'';
+}
+function levelGuide(q,review,finished){
+ var levels=answerLevels[q.marks];if(!levels)return '';
+ return '<fieldset class="k-answer-levels"><legend>Which level is your answer?</legend>'+
+  levels.map(function(l){return '<label><input type="radio" name="k-level" data-review-level value="'+l[0]+'"'+(review.level===l[0]?' checked':'')+(finished?' disabled':'')+'><span><strong>Level '+l[0]+'</strong> ('+l[1]+')<br>'+esc(l[2])+'</span></label>';}).join("")+
+  '<p class="k-level-tip" data-level-tip role="status">'+levelTip(q,review.level)+'</p>'+
+  '<p class="k-level-source">This is our own guide to how these questions are marked. It is not OCR’s mark scheme.</p></fieldset>';
+}
 function compareCase(q){
  var comparison=q.comparison;
  var responses=comparison.order.map(function(key,i){
-  return '<div><h4>Response '+String.fromCharCode(65+i)+'</h4><p>'+esc(key==="model"?q.model:comparison.partial)+'</p></div>';
+  return '<div><h4>Response '+String.fromCharCode(65+i)+'</h4>'+paragraphs(key==="model"?q.model:comparison.partial)+'</div>';
  }).join("");
  var annotations=comparison.notes.map(function(note){
   return '<li><strong>'+esc(note[0])+'</strong><blockquote>'+esc(note[2])+'</blockquote><p>'+esc(note[1])+'</p></li>';
@@ -843,7 +874,7 @@ function writtenReview(q,a){
  var review=a.review||{},finished=!!session.outcomes[session.index];
  var student='<section><h3>Your answer</h3><p class="k-review-draft">'+esc(a.text||"No draft was saved.")+'</p></section>';
  var model=q.comparison?compareCase(q):'';
- var foldedModel=q.comparison?'':'<details class="k-model-answer"><summary>Show the model answer</summary><p>'+esc(q.model)+'</p><p>'+esc(q.explain)+'</p></details>';
+ var foldedModel=q.comparison?'':'<details class="k-model-answer"><summary>Show the model answer</summary>'+paragraphs(q.model)+'<p>'+esc(q.explain)+'</p></details>';
  var notes=q.markNotes||[];
  var criteria=q.markPoints.map(function(point,i){
   var value=(review.criteria||{})[i],note=notes[i],noteHtml="";
@@ -859,11 +890,10 @@ function writtenReview(q,a){
  if(finished)q.markPoints.some(function(_,i){if((review.criteria||{})[i]!=="met"){gapIndex=i;return true;}return false;});
  var evenBetter=gapIndex>=0?'<p class="k-even-better"><strong>Even better if</strong> your answer also made this point: '+esc(q.markPoints[gapIndex])+'</p>':'';
  var result=finished?'<div class="k-review-result"><p role="status">Self-reviewed'+(session.outcomes[session.index]==="review-needs-work"?' · further practice useful':'')+'</p>'+evenBetter+'</div>':'';
- var guide=finished?'':'<p class="k-review-guide">Rate each point. Words in your answer that match it are highlighted: check they mean the same. Open a note to see what counts, then add one missing point in the box below.</p>';
+ var guide=finished?'':'<p class="k-review-guide">Rate each point. Words in your answer that match it are highlighted: check they mean the same. Open a note to see what counts, then add one missing point in the box below.'+(q.marks?' You do not need every point.':'')+'</p>';
  return '<div class="k-feedback pending"><h2 data-feedback-heading tabindex="-1">'+(finished?"Self-review complete":"Compare your reasoning")+'</h2>'+result+'<div class="k-review-grid">'+student+model+'</div>'+
   (q.levelsNote?'<p class="k-level-guidance">'+esc(q.levelsNote)+'</p>':'')+
-  (q.comparison?'<p>Use the criteria to assess how well your answer applies biology and evidence across the whole response.</p>':'')+
-  '<fieldset class="k-review-criteria"><legend>Key points to look for</legend>'+guide+criteria+'</fieldset>'+foldedModel+
+  '<fieldset class="k-review-criteria"><legend>Key points to look for</legend>'+guide+criteria+'</fieldset>'+levelGuide(q,review,finished)+foldedModel+
   '<label class="k-field" for="k-revised">Improve your answer</label><textarea id="k-revised" rows="5"'+(finished?' readonly':'')+'>'+esc(review.revised==null?a.text||"":review.revised)+'</textarea>'+
   '</div>';
 }
@@ -958,7 +988,8 @@ function drawQuestion(animateFeedback=false){
  if(session.point){var point=ladders.get(session.point);h+='<p class="k-sequence-note"><strong>'+esc(point.statement)+'</strong><br>'+esc(q.stage==="foundation"?"1 · Activate prior knowledge":q.stage==="diagnostic"?"2 · Check a misconception":q.stage==="challenge"?(tissue?"4 · Apply the idea":"4 · Transfer and challenge"):"3 · Use the idea")+'</p>';}
  h+='<div class="k-question-paper" data-word-help-scope><div class="k-question-tags"><span class="k-type">'+icon(iconFor(q))+esc(labelType(q))+'</span><span class="k-level '+esc(q.level)+'">'+esc(q.level==="warmup"?"Warm-up":q.level==="core"?"Core knowledge":q.level==="apply"||tissue?"Application":"Challenge")+'</span>'+(q.marks?'<span class="k-level stretch">'+q.marks+'-mark response</span>':'')+'</div>'+questionPrompt(q);
  if(q.type==="number"||q.calculator)h+='<div class="k-calculator-note">'+icon("calc")+'<span>Calculator may help</span></div>';
- if(q.figure&&!showing)h+=figure(q.figure);
+ // A written review keeps the figure in view, so the student can check an answer against it.
+ if(q.figure&&(!showing||q.type==="written"&&!session.wasSkipped))h+=figure(q.figure);
  if(q.graph&&skills)h+=skills.graphHTML(q.graph);
  if(q.evidenceTable)h+=evidenceTable(q.evidenceTable,showing&&(session.lastResult!==false||session.wasSkipped));
  if(isQuickCheck(q))h+='<p class="k-quick-label"><strong>Quick check:</strong> Apply the same idea independently.</p>';
@@ -1163,6 +1194,10 @@ function saveReviewField(target){
  var q=current();if(!q||q.type!=="written"||session.phase!=="feedback"||session.wasSkipped||session.outcomes[session.index])return;
  var a=currentAnswer();a.review=a.review||{criteria:{}};
  if(target.matches("#k-revised"))a.review.revised=target.value;
+ else if(target.matches("[data-review-level]")){
+  a.review.level=target.value;
+  var tip=main.querySelector("[data-level-tip]");if(tip)tip.innerHTML=levelTip(q,target.value);
+ }
  else a.review.criteria[target.dataset.reviewCriterion]=target.value;
  session.answers[q.id]=a;save();
 }
@@ -1272,7 +1307,7 @@ function route(r,renderer){
  return makeSession(unit,scope,r,origin);
 }
 main.addEventListener("change",function(e){
- if(session&&visible&&e.target.matches("[data-review-criterion]")){saveReviewField(e.target);return;}
+ if(session&&visible&&(e.target.matches("[data-review-criterion]")||e.target.matches("[data-review-level]"))){saveReviewField(e.target);return;}
  noteAnswerActivity();
  if(!session||session.phase!=="ask"||!visible)return;
  if(e.target.matches('input[name="kbest"],input[name="kreason"]')){

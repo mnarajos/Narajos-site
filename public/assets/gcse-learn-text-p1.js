@@ -657,7 +657,7 @@ export const gcseLearnTextP1 = {
  "p2-mains": {
   idea: "UK mains electricity is an alternating supply of about 230 V at 50 Hz.",
   parts: [
-   ["Direct and alternating", "A cell gives a direct potential difference (dc). It stays in one direction. Mains electricity gives an alternating potential difference (ac). It keeps changing direction."],
+   ["Direct and alternating", "A cell gives a direct potential difference (dc). It stays in one direction. Mains electricity gives an alternating potential difference (ac). It keeps changing direction. The graphs below show both."],
    ["The UK mains supply", "Mains electricity in the UK is an ac supply. It has a frequency of 50 Hz and a potential difference of about 230 V. A frequency of 50 Hz means 50 cycles every second."],
    ["Three-core cable", "Most appliances are connected to the mains by three-core cable. It has three wires. The live wire is brown. The neutral wire is blue. The earth wire has green and yellow stripes. The diagram below shows them."],
    ["The job of each wire", "The live wire carries the alternating potential difference from the supply. The neutral wire completes the circuit. The earth wire is a safety wire. It stops the appliance becoming live. It carries a current only if there is a fault."],
@@ -691,7 +691,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Flat parts of a heating graph", "Heat a solid at a steady rate and plot its temperature against time. The graph below shows the result. The line rises, then goes flat, then rises again. On each flat part, the substance is changing state. The temperature does not change."],
    ["Where the energy goes", "During a change of state, energy is still supplied. The energy changes the internal energy of the substance, but not its temperature. It increases the potential energy of the particles as they move apart. Their kinetic energy does not change."],
-   ["Specific latent heat", "The specific latent heat of a substance is the energy needed to change the state of 1 kg of the substance with no change in temperature. Its unit is J/kg."],
+   ["What specific latent heat means", "The specific latent heat of a substance is the energy needed to change the state of 1 kg of the substance with no change in temperature. Its unit is J/kg."],
    ["Fusion and vaporisation", "The specific latent heat of fusion is for the change between solid and liquid. The specific latent heat of vaporisation is for the change between liquid and vapour."],
    ["Calculating the energy", "energy for a change of state = mass × specific latent heat, or E = m L. This equation is on the equation sheet. For example, the specific latent heat of fusion of ice is 334 000 J/kg. To melt 2 kg of ice needs 2 × 334 000 = 668 000 J. The mass must be in kilograms."]
   ],

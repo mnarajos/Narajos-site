@@ -148,7 +148,7 @@ export async function checkALevelExam(browser, base) {
         let expected;
         if (first.kind === "choice") {
           const wrong = first.answer === 0 ? 1 : 0;
-          await card.getByRole("radio").nth(wrong).check();
+          await card.locator(`input[type="radio"][value="${wrong}"]`).check();
           expected = first.options[wrong][1];
         } else {
           const slip = Object.keys(first.numberFeedback)[0];
@@ -157,7 +157,7 @@ export async function checkALevelExam(browser, base) {
         }
         await card.getByRole("button", { name: "Check", exact: true }).click();
         assert.match(await card.locator(".al-feedback").innerText(), new RegExp(expected.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-        if (first.kind === "choice") await card.getByRole("radio").nth(first.answer).check();
+        if (first.kind === "choice") await card.locator(`input[type="radio"][value="${first.answer}"]`).check();
         else await card.getByRole("textbox").fill(String(first.answer));
         await card.getByRole("button", { name: "Try again", exact: true }).click();
         assert.equal(await card.locator('.al-feedback[data-kind="correct"]').count(), 1);

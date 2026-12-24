@@ -475,6 +475,8 @@ jobs:
         run: node scripts/check-gcse-lesson-reteach.mjs
       - name: GCSE Learn questions
         run: node scripts/check-gcse-learn-questions.mjs
+      - name: Check answer positions in lessons
+        run: node scripts/check-lesson-option-order.mjs
       - name: Test GCSE B1 Learn and Revise routes
         run: node scripts/check-gcse-b1-routes.mjs
       - name: Test GCSE B2 Learn and Revise routes

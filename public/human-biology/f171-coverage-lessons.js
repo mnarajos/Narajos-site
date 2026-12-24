@@ -14,6 +14,17 @@
         ["i", "causes", "Many causes", [
           "A physiological disorder is a condition in which part of the body does not work normally. Most disorders have more than one cause. Causes include inherited traits, diet and exercise, lifestyle, environment, infection, autoimmunity and occupation.",
           "Cystic fibrosis is inherited: a child receives a faulty allele from each parent. Hypertension (high blood pressure) is more likely with obesity, which is linked to diet and too little exercise. Smoking is a lifestyle cause of COPD. Air pollution is an environmental factor that can trigger asthma and make it worse. In rheumatoid arthritis the cause is autoimmunity: the immune system attacks the body's own tissues, in this case the joints."]],
+        ["i", "how", "How a factor leads to a disorder", [
+          "In an exam, naming the factor is only the start. Say what the factor does in the body, then how this causes the disorder."], null,
+          { caption: "From factor to disorder", head: ["Factor and disorder", "How the factor leads to the disorder"], rows: [
+            ["Smoking and COPD", "Smoke irritates and inflames the airways. It damages the cilia, so mucus builds up, and it damages the walls of the alveoli."],
+            ["Obesity and hypertension", "The heart has to pump blood to more body tissue, so the pressure in the arteries rises."],
+            ["Air pollution and asthma", "Polluted air irritates and inflames the airways, so they become narrower."],
+            ["Inherited alleles and cystic fibrosis", "With two faulty alleles, cells make thick, sticky mucus, which blocks the airways."],
+            ["Autoimmunity and rheumatoid arthritis", "The immune system attacks the joints, so they become inflamed."]] }],
+        ["c", "how-check", "Which sentence explains how smoking can lead to COPD?", "Smoke damages the walls of the alveoli.",
+          [["Smoking is bad for the lungs.", "This is true, but it does not say what smoke does in the lungs."], ["Many people with COPD smoke.", "This shows a link. It does not explain how smoking causes the damage."], ["The immune system attacks the lungs.", "Attacking the body’s own tissues is autoimmunity, as in rheumatoid arthritis."]],
+          "The answer says what smoke does in the body. Fewer alveolar walls mean less surface area for gas exchange.", "Which sentence says what happens inside the lungs?"],
         ["c", "match", "Which cause is correctly matched with its disorder?", "Autoimmunity and rheumatoid arthritis.",
           [["Air pollution and cystic fibrosis.", "Cystic fibrosis is inherited."], ["Inherited alleles and hydatid disease.", "Hydatid disease is an infection with a tapeworm."], ["Obesity and rheumatoid arthritis.", "Rheumatoid arthritis is an autoimmune disease."]],
           "In rheumatoid arthritis the immune system attacks the person's own joints.", "Which disorder involves the immune system attacking the body?"],
@@ -109,8 +120,8 @@
           "A health education campaign aims to prevent diabetes by helping people to change their diet and activity. It reaches many people cheaply but works only if they act. Screening finds people who already have early disease or a high risk, so that support starts early, but it does not prevent the disease on its own.", "One prevents, one detects."]
       ] },
     { k: "f171/3.2.2.classes", p: false, t: "How do subunit, toxoid and viral vector vaccines work, and why are boosters given?",
-      g: "Distinguish the vaccine types, give an advantage and a disadvantage of each, and explain priming and boosting.",
-      h: ["Subunit: chosen antigens only (protein, polysaccharide or conjugate). Toxoid: a toxin made harmless.", "Vaccines that are not live cannot cause the disease but may need boosters.", "The first dose primes; a booster activates memory cells."],
+      g: "Distinguish the vaccine types, give an advantage and a disadvantage of each, and explain priming, boosting and herd immunity.",
+      h: ["Subunit: chosen antigens only (protein, polysaccharide or conjugate). Toxoid: a toxin made harmless.", "Vaccines that are not live cannot cause the disease. The first dose primes; a booster activates memory cells.", "Herd immunity: when most people are immune, a disease spreads less, so people who are not vaccinated are protected too."],
       s: [
         ["i", "types", "Vaccines that contain part of a pathogen", [
           "A subunit vaccine contains chosen antigens, not whole organisms. The subunit may be a protein, a polysaccharide (a sugar chain from the coat of a bacterium) or a conjugate. In a conjugate vaccine, a polysaccharide is joined to a protein, so the immune system responds more strongly, especially in young children.",
@@ -128,6 +139,12 @@
         ["c", "booster", "What does a booster dose do?", "It activates memory cells again.",
           [["It kills the pathogen in the blood.", "A vaccine does not kill pathogens directly."], ["It supplies ready-made antibodies.", "A vaccine makes the body produce its own antibodies."], ["It removes the old memory cells.", "A booster activates memory cells; it does not remove them."]],
           "Memory cells from the first dose respond to the booster, giving more antibodies, faster.", "Which cells remain after the first dose?"],
+        ["i", "herd", "Herd immunity", [
+          "Some people cannot have a vaccine, for example because they are too young or have a weak immune system. They can still be protected if most of the people around them are vaccinated. Fewer people catch the disease, so fewer people can pass it on. This is called herd immunity.",
+          "If fewer people are vaccinated, herd immunity is lost and the number of cases can rise. The rise may come a few years later, because it takes time for the number of people who are not immune to build up."]],
+        ["c", "herd-check", "A baby is too young for a vaccine. How does herd immunity protect the baby?", "Fewer people around the baby can pass on the disease.",
+          [["The baby gets memory cells from other people.", "Memory cells stay in the person who had the vaccine or the infection."], ["The vaccine spreads from other people to the baby.", "Herd immunity is not the vaccine spreading. It is the disease spreading less."], ["The baby’s immune system becomes stronger over time.", "The baby is still not immune. The baby is just less likely to meet the pathogen."]],
+          "When most people are immune, the pathogen has fewer people to infect, so the baby is less likely to meet it.", "How does a disease reach the baby? What changes if most people are immune?"],
         ["w", "live-memory", "The chickenpox vaccine contains a live attenuated virus. Explain how it protects a child who meets the chickenpox virus years later.",
           ["The weakened virus has antigens that activate T cells and B cells.", "Memory cells form and stay in the body.", "When the child meets the virus, the memory cells respond faster and make more antibodies, so the virus is destroyed before symptoms develop."],
           "The weakened virus has antigens that activate the child’s T cells and B cells, and memory cells form. If the child meets the chickenpox virus later, the memory cells respond faster and more antibodies are made, so the virus is usually destroyed before symptoms develop.", "Which cells stay in the body after the vaccine? What do they do when the real virus arrives?"]

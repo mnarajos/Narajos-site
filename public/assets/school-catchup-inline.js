@@ -1,3 +1,4 @@
+import "./option-order.js";
 import { appendTransfer } from "./school-catchup-transfer.js";
 import { readCatchup, saveCatchup } from "./school-catchup-progress.js";
 import { removeRepeatedFigures } from "./figure-dedupe.js";
@@ -71,8 +72,10 @@ function questionCard(step, hintText, number, label, lessonId, teachHeadingId) {
   }
   card.append(heading);
 
-  const options = step.options.map(option => ({label: option.label, feedback: option.feedback, correct: false}));
-  options.splice((number * 2 + 1) % (options.length + 1), 0, {label: step.answer, feedback: step.reasoning, correct: true});
+  // The correct option must not sit in a predictable place: a fixed, mixed order for each question.
+  const written = [{label: step.answer, feedback: step.reasoning, correct: true},
+    ...step.options.map(option => ({label: option.label, feedback: option.feedback, correct: false}))];
+  const options = globalThis.NarajosOptionOrder.stable(written.map(option => option.label), step.prompt).map(i => written[i]);
   const choices = element("ul", "", "ks3-choices");
   choices.setAttribute("role", "radiogroup");
   choices.setAttribute("aria-labelledby", heading.id);

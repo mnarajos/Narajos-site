@@ -8645,6 +8645,19 @@ Second half of the label-size work. Measured at 320 px, the smallest labels were
 - Black labels at 19 units (14px or more at 320px); "Colourless" and "Pink" each have a straight line ending inside the part. No ratios are printed, because the next question asks for the ratio of the 3 cm cube.
 - Checked in the lesson page at 320, 390 and 768px wide. A drawn figure can now sit in a lesson's photo list (`build` entry in `gcse-learn-photos.js`).
 
+## 24 December 2026: GCSE figures for plant tissues, mains electricity, density and power
+
+The owner chose two new figures and all six redraws from a shortlist. The figures on 15 GCSE Learn pages and 6 by-year lessons were looked at by eye first; most were sound.
+
+- **`leafTissues` (`b2-ptissues`), new.** The page named five leaf tissues but the first leaf drawing pupils met was in a question. The art is `leafSection` in `leaf-section.js`.
+- **`practice-diagrams/leaf.svg`.** Now made from the same `leafSection` at twice the size, so the taught figure and the question figure match. The letters sit beside the leaf with straight lines. B used to cover the palisade cells and the line from C was bent.
+- **`directAlternating` (`p2-mains`), new.** Direct and alternating potential difference were explained in words only. The axes have no values, because a cell and the mains are not on one scale.
+- **`threeCoreCable`.** The outer cover is drawn cut back with the wires coming out of it. Labels are names; the colours are in the caption.
+- **`leafVapourPath`.** One cell floated above a line. It is now the lower part of a leaf with an air space, guard cells and a stoma. Water vapour is a blue wavy arrow.
+- **`plantPaths`.** Xylem and phloem are drawn as two tubes. Sugars move both up and down, as the GCSE lesson says; the old figure showed only down. Water vapour leaves from the lower side of the leaf.
+- **`gasPressure`.** The cooler arrows were hidden inside the particles. Each particle now keeps the same place and direction in both boxes and only the arrow length changes.
+- **`electricalPower`.** A box marked P is replaced by three one-second blocks of 10 J.
+
 ## 23 December 2026: GCSE figures for the weakest Year 11 topics
 
 The owner chose to redraw all six figures on the shortlist and add the missing osmosis graph. The figures on 28 GCSE Learn pages and 5 by-year lessons (ions and formulae, moles, acids, electrolysis, osmosis practical) were looked at by eye first; most were sound.

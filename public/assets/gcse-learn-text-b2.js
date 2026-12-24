@@ -132,7 +132,7 @@ export const gcseLearnTextB2 = {
  "b2-ptissues": {
   idea: "Plant organs, such as leaves, are made of tissues that each do a different job.",
   parts: [
-   ["Tissues in a leaf", "Epidermal tissue covers the surfaces of the leaf. Palisade mesophyll tissue carries out most of the photosynthesis. Spongy mesophyll tissue has air spaces between its cells, so gases can diffuse through the leaf. Xylem and phloem tissues form the veins of the leaf."],
+   ["Tissues in a leaf", "Epidermal tissue covers the surfaces of the leaf. Palisade mesophyll tissue carries out most of the photosynthesis. Spongy mesophyll tissue has air spaces between its cells, so gases can diffuse through the leaf. Xylem and phloem tissues form the veins of the leaf. The diagram below shows these tissues."],
    ["Transport tissues", "Xylem tissue carries water and mineral ions from the roots to the rest of the plant. Phloem tissue carries dissolved sugars from the leaves to the rest of the plant. Both have tubes made of specialised cells. The photo below shows a thin slice cut across part of a plant, where each ring of small cells with large round vessels is a bundle of transport tissue."],
    ["Meristem tissue", "Meristem tissue is found at the growing tips of shoots and roots. Its cells can differentiate into many types of plant cell, which lets the plant grow."]
   ],
