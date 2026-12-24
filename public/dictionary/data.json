@@ -7078,7 +7078,7 @@
       "courses": [
         "aaq"
       ],
-      "note": "Internal conditions are regulated within suitable limits.",
+      "note": "Keeping the body's internal conditions within a narrow range, so that cells and enzymes work at their best.",
       "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
       "aliases": [],
       "links": []
@@ -7428,7 +7428,6 @@
       "subject": "Cross-Science",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-physics",
         "alevel-chemistry",
         "alevel-biology",
@@ -14770,14 +14769,14 @@
       "id": "SCI-0891",
       "term": "surface area to volume ratio",
       "sense": "General",
-      "definition": "The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units.",
+      "definition": "The surface area of an object divided by its volume.",
       "subject": "Biology",
       "courses": [
         "ks3",
         "gcse",
         "alevel-biology"
       ],
-      "note": "A larger surface area to volume ratio usually makes exchange easier.",
+      "note": "The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units. A larger surface area to volume ratio usually makes exchange easier.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -17272,12 +17271,12 @@
       "id": "SCI-1188",
       "term": "gene",
       "sense": "AQA GCSE Combined Science: Trilogy",
-      "definition": "A gene is a small section of DNA on a chromosome. Each gene codes for a particular sequence of amino acids, to make a specific protein.",
+      "definition": "A small section of DNA that codes for a specific protein.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Each gene codes for a particular sequence of amino acids. Genes are found on chromosomes.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -17552,7 +17551,7 @@
       "id": "SCI-1208",
       "term": "aerobic respiration",
       "sense": "AQA GCSE Combined Science: Trilogy",
-      "definition": "Reactions in cells that use oxygen to transfer energy from substances such as glucose.",
+      "definition": "Reactions in cells that use oxygen to release energy from substances such as glucose.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -17566,7 +17565,7 @@
       "id": "SCI-1209",
       "term": "anaerobic respiration",
       "sense": "AQA GCSE Combined Science: Trilogy",
-      "definition": "Reactions in cells that transfer energy from glucose without using oxygen.",
+      "definition": "Reactions in cells that release energy from glucose without using oxygen.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -17580,7 +17579,7 @@
       "id": "SCI-1210",
       "term": "respiration",
       "sense": "AQA GCSE Combined Science: Trilogy",
-      "definition": "Chemical reactions in cells that transfer energy from substances such as glucose.",
+      "definition": "Chemical reactions in cells that release energy from substances such as glucose.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -17594,7 +17593,7 @@
       "id": "SCI-1211",
       "term": "homeostasis",
       "sense": "AQA GCSE Combined Science: Trilogy",
-      "definition": "Keeping the body's internal conditions within a narrow range, so that cells work at their best.",
+      "definition": "Keeping the body's internal conditions within a narrow range, so that cells and enzymes work at their best.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -17692,12 +17691,12 @@
       "id": "SCI-1218",
       "term": "natural selection",
       "sense": "AQA GCSE Combined Science: Trilogy",
-      "definition": "The process in which organisms with advantageous inherited features are more likely to survive and reproduce, so those features can become more common.",
+      "definition": "Organisms with helpful inherited features are more likely to survive, reproduce and pass them on.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Over many generations, those features can become more common.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -18266,12 +18265,12 @@
       "id": "SCI-1259",
       "term": "stem cell",
       "sense": "AQA GCSE Combined Science: Trilogy",
-      "definition": "An unspecialised cell able to divide and produce specialised cells.",
+      "definition": "An undifferentiated cell able to divide and produce specialised cells.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "An unspecialised cell is also called undifferentiated.",
+      "note": "Undifferentiated means it has not yet become a particular type of body cell.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -18686,7 +18685,7 @@
       "id": "SCI-1262",
       "term": "refraction",
       "sense": "AQA GCSE Combined Science: Trilogy",
-      "definition": "A change of direction caused by a change of speed.",
+      "definition": "A change in the direction of a wave, caused by a change in its speed.",
       "subject": "Physics",
       "courses": [
         "gcse"
@@ -18707,6 +18706,34 @@
       ],
       "note": "For repeated measurements, half the range is a simple estimate of uncertainty.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1264",
+      "term": "independent variable",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The variable you choose to change.",
+      "subject": "Cross-Science",
+      "courses": [
+        "gcse"
+      ],
+      "note": "In some investigations you select the values instead, such as comparing two age groups.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1265",
+      "term": "thermal energy",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The energy stored in an object because of its temperature.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "At a higher temperature, the particles have more kinetic energy.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
       "aliases": [],
       "links": []
     }

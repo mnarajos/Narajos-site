@@ -9,7 +9,7 @@
 window.simHelp=function({st,save,say,run,teach}){
  const SHOW_AFTER=10000,hintAt={},root=()=>document.getElementById("tasks"),bag=k=>st()[k]||(st()[k]={});
  const V=t=>t.v?t.v[st().vr[t.id]||0]:t,hintOf=t=>V(t).hint||t.hint,teachOf=t=>teach[t.id]||null;
- const kind=t=>["mcq","multi","num","control"].includes(t.type)&&!st().res[t.id];
+ const kind=t=>(["mcq","multi","num","control"].includes(t.type)||!!t.answer)&&!st().res[t.id];
  const wrong=t=>{const S=st(),w=S.wr[t.id+":"+(S.vr[t.id]||0)]||S.wr[t.id];return!!(w&&w.length)||!!S.tried[t.id];};
  const ready=t=>hintOf(t)?!!st().hint[t.id]&&Date.now()-(hintAt[t.id]||0)>=SHOW_AFTER:wrong(t);
  const btn=(t,act,label,open,extra="",cls="")=>`<button type="button" class="btn${cls}" data-act="${act}" data-id="${t.id}" aria-expanded="${open}" aria-controls="${act}-${t.id}"${extra}>${label}</button>`;

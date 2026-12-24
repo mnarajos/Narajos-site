@@ -226,9 +226,20 @@ export async function checkHumanCatchup(browser, base) {
     assert.equal(await micro.getAttribute("width"), "640");
     assert.equal(await micro.getAttribute("src"), "/assets/micrographs/hb-pancreas-tem.webp");
 
+    // Every applied F171 lesson has its own Revise set. Check that Practise opens this set and that it holds the named question,
+    // then open that question alone, with the lesson as its origin, for the checks below.
+    const openFromOwnSet = async (route, questionId) => {
+      const [unit, id] = route.split("/");
+      await page.locator("[data-hb-practice]").press("Enter");
+      await page.locator(".k-question-view").waitFor();
+      const set = (await saved(practiceKey + "-topic-" + unit + "/lesson-" + id + "-revise")).queue;
+      assert(set.length >= 4 && set.includes(questionId), `${route}: Practise opens the lesson's own set`);
+      await open("challenge/" + unit + "/" + questionId + "?from=catchup/" + route);
+    };
+
     // The exact linked item, its edited answers and corrected outcome survive reopening.
     await open("catchup/f171/1.3.1.fungi");
-    await page.locator("[data-hb-practice]").press("Enter");
+    await openFromOwnSet("f171/1.3.1.fungi", "f171-infection-group-transfer");
     const matches = page.locator("select[data-match]");
     await matches.first().waitFor();
     assert.equal(await matches.count(), 5);
@@ -262,8 +273,8 @@ export async function checkHumanCatchup(browser, base) {
         })).violations.map(rule => rule.id));
         assert.deepEqual(issues, []);
       }
-      const practice = page.locator("[data-hb-practice]");
-      await practice.press("Enter");
+      if (route.startsWith("f171/")) await openFromOwnSet(route, questionId);
+      else await page.locator("[data-hb-practice]").press("Enter");
       await page.locator(".k-question-view").waitFor();
       const itemKey = practiceKey + "-topic-" + route.split("/")[0] + "/" + questionId;
       assert.deepEqual((await saved(itemKey)).queue, [questionId]);

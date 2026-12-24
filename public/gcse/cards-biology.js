@@ -47,11 +47,11 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["Where does most aerobic respiration take place in eukaryotic cells?","Mitochondria"],
  ["What is the word equation for anaerobic respiration in human muscles?","Glucose → lactic acid"],
  ["Why does breathing rate stay elevated after intense exercise?","To help provide oxygen for recovery from anaerobic respiration"],
- ["Is respiration the same as breathing?","No; respiration is a chemical process that transfers energy in cells"],
+ ["Is respiration the same as breathing?","No; respiration is a chemical process that releases energy in cells"],
  ["Name one way a plant can use glucose made during photosynthesis.","Convert it to starch for storage",["use it in respiration","make cellulose","make fats or oils","make amino acids"]]
  ],
  b5:[
- ["Define homeostasis","Keeping the body's internal conditions within a narrow range, so that cells work at their best.",[]],
+ ["Define homeostasis","Keeping the body's internal conditions within a narrow range, so that cells and enzymes work at their best.",[]],
  ["Which type of neurone carries impulses from receptors to the CNS?","Sensory neurone",["sensory neuron"]],
  ["Which type of neurone carries impulses from the CNS to effectors?","Motor neurone",["motor neuron"]],
  ["What is a reflex action?","A rapid, automatic response to a stimulus",[]],

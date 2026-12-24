@@ -285,7 +285,7 @@
   ]);
 
   group(3, "sav", ["diffusion"], [biology + "33-3-homeostasis", biology + "39-2-gas-exchange-across-respiratory-surfaces"], [
-    word("surface-area-to-volume-ratio", "Surface area to volume ratio", "The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units.", { variants: ["surface area to volume ratios", "surface area : volume ratio", "surface-area-to-volume ratio"], synonyms: ["SA:V", "SA : V"], here: "A small cube has more surface area per unit of volume than a large cube." }),
+    word("surface-area-to-volume-ratio", "Surface area to volume ratio", "The surface area of an object divided by its volume.", { variants: ["surface area to volume ratios", "surface area : volume ratio", "surface-area-to-volume ratio"], synonyms: ["SA:V", "SA : V"], here: "The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units. A small cube has more surface area per unit of volume than a large cube." }),
     word("exchange-surface", "Exchange surface", "A boundary across which substances move between an organism and its surroundings, or between different parts of the organism.", { variants: ["exchange surfaces"] }),
   ]);
 

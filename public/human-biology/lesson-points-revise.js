@@ -232,7 +232,7 @@ s("f171-mrsa-arrival","1.3.1.hospital","apply","A hospital tests every patient f
 match("f171-two-sig-figs","4.1.calculations","core","Match each number to its value to 2 significant figures.",[["36.4","36"],["0.0748","0.075"],["5.96","6.0"],["1462","1500"]],
  "Start at the first digit that is not zero, and keep two digits. Look at the next digit to decide whether to round up.","Zeros at the start do not count. In 0.0748, the first significant figure is 7. In 6.0, the zero shows that there are two significant figures.","Find the first digit that is not zero. Then keep one more digit."),
 n("f171-flow-increase","4.1.calculations","core","A patient’s peak flow is 320 L/min before treatment and 384 L/min after it. Calculate the percentage increase.",20,"%",
- "The change is 64 L/min. ⟦64|320⟧ × 100% = 20%.",[[64,"This is the change in L/min. Now divide it by the starting value."],[16.7,"This divides by 384. Divide by the starting value, 320."],[16.67,"This divides by 384. Divide by the starting value, 320."],[120,"This compares the two readings. The question asks for the increase only."],[0.2,"This is a decimal. Multiply by 100%."]],
+ "Percentage change = ⟦change|starting value⟧ × 100%. The change is 64 L/min. Percentage change = ⟦64|320⟧ × 100% = 20%.",[[64,"This is the change in L/min. Now divide it by the starting value."],[16.7,"This divides by 384. Divide by the starting value, 320."],[16.67,"This divides by 384. Divide by the starting value, 320."],[120,"This compares the two readings. The question asks for the increase only."],[0.2,"This is a decimal. Multiply by 100%."]],
  "Divide the change by the starting value, not by the final value.","How much did the peak flow change? Divide this by the first reading."),
 match("f171-method-use","4.2.2.choosing","core","Match each method to what it can show.",[["24-hour monitor","Blood pressure while a patient is asleep"],["Continuous glucose monitor","Rises and falls in blood glucose during a day"],["Reagent strip","Glucose or protein in one urine sample"],["Peak flow meter","How fast a person can breathe out"]],
  "Choose the method that measures the correct variable at the correct time.","A reagent strip tests one sample. It cannot show changes during the day.","What does each method measure? How often does it take a reading?"),
@@ -258,5 +258,8 @@ match("f171-normal-values","4.1.ranges","core","Match each result to what it sho
  "Compare each result with the normal values: 90/60 to 120/80 mmHg, 18.5 to 24.9 kg/m², and about 37 °C.","Hypertension is high blood pressure. Hypothermia is a low body temperature. ‘Hyper’ means above and ‘hypo’ means below.","‘Hypo’ means below normal. ‘Hyper’ means above normal.")
 ];
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
-additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
+function add(list){list.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});}
+add(additions);
+// The same builders are used by f171-lesson-revise.js.
+window.KeystoneRevisePointKit={s:s,n:n,match:match,order:order,sort:sort,w:w,add:add};
 })();

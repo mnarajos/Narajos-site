@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Species distribution in sun and shade – Narajos Keystone"><meta name="twitter:description" content="Explore species distribution using simulated fieldwork and quadrats."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
-<script src="/assets/fractions.js"></script>
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-help.js"></script>
 <style>
 /* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -714,8 +714,43 @@ function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.l
  return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
   return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
 const nw=id=>fresh===id?" new":"";
-const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>`;
-const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint (counts as help)</button></div>`):"";
+const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>${afterRow(t)}`;
+/* Reteach: a short explanation of the idea behind each question, by question id. Worked examples use different values from
+   the question (site rule L5). Form: [heading, [steps], closing line, true for a plain list rather than an ordered one]. */
+const TEACH=(()=>{
+ const scale=["From a sample to a population",["Calculate the mean number per quadrat.","Find the area of the whole field and the area of one quadrat, in the same units.","Divide the area of the field by the area of a quadrat. This is how many quadrats would fit.","Multiply this by the mean."],"Example: a field of 50 m² and quadrats of 0.25 m² give ⟦50|0.25⟧ = 200 quadrats. With a mean of 7 plants per quadrat, the estimate is 7 × 200 = 1400 plants."];
+ const tests=["Choosing a statistical test",["<b>Frequencies in categories:</b> use the chi-squared test.","<b>A difference between two means:</b> use Student's t-test.","<b>An association between two sets of measurements:</b> use a correlation coefficient, such as Spearman's rank."],"First ask what was recorded: numbers in categories, two means, or pairs of measurements.",true];
+ const corr=["Reading a correlation coefficient",["The sign shows the direction. Positive: both variables increase together. Negative: one increases as the other decreases.","The closer the value is to +1 or −1, the stronger the correlation.","If P is less than 0.05, the correlation is significant. The probability that it is due to chance is less than 5%.","Even a significant correlation does not show cause."],"Example: rₛ = +0.15 and P = 0.60 is a weak positive correlation that is not significant.",true];
+ const sd=["Calculating a standard deviation",["Find the mean.","Find the difference between each value and the mean, then square it.","Add the squares.","Divide by n − 1, where n is the number of values.","Take the square root."],"Example: 5, 7, 9, and 11 have a mean of 8. The squares are 9, 1, 1, and 9, which add up to 20. ⟦20|3⟧ = 6.7, and its square root is 2.6."];
+ return{
+ c2:["Random sampling",["Lay two tapes at right angles along two edges of the area.","Use a random number generator to give a pair of coordinates.","Place the quadrat at those coordinates, whatever is growing there.","Repeat with new coordinates."],"Every position has the same chance of being chosen, so the person sampling cannot influence the result. This avoids bias."],
+ c4:["Counting at the edge",["Some plants lie partly inside a quadrat.","Counting all of them makes the count too high. Counting none of them makes it too low.","Choose one rule before you start, and use it in every quadrat."],"Percentage cover needs a rule too. Example: count a small square as covered only if more than half of it is covered."],
+ c5:["Calculating a mean per quadrat",["Add the counts from every quadrat in the area, including any zeros.","Count the quadrats.","Divide the total by the number of quadrats."],"Example: counts of 3, 0, 5, and 2 add up to 10. ⟦10|4⟧ = 2.5 plants per quadrat."],
+ c6:scale,a1:scale,
+ c7:["Choosing what to record",["<b>Number of individuals:</b> count them when separate plants can be told apart, such as daisies.","<b>Percentage cover:</b> estimate how much of the quadrat a species covers when separate plants are hard to tell apart."],"Ask whether two people would agree on where one plant ends and the next begins.",true],
+ c8:["Comparing two sets of counts",["Compare the means. Say which is higher, and by how much.","Compare the spread. A larger standard deviation means that the counts vary more.","Say whether the spreads overlap.","Say which areas your conclusion covers."],"Use values from your own results for each point."],
+ c9:["A difference does not show cause",["Two areas may differ in several ways at once, such as light, soil, and trampling.","More quadrats give a better estimate for each area.","They do not show which of the differences matters.","That needs many separate areas, or an experiment that changes only one factor."],"Ask what else could explain the result."],
+ c12:["Describing a sampling method",["Say how the positions are chosen without bias.","Say what is done and recorded at each position.","Say how many quadrats are used in each area.","Say how the results are compared."],"Give enough detail for someone else to repeat it, including the equipment and its size."],
+ n2:["A running mean",["After each new quadrat, calculate the mean of all the counts so far.","With few quadrats, one unusual count changes the mean a lot.","With more quadrats, each new count changes it less.","Once it hardly changes, extra quadrats add little."],"Example: counts of 2, 8, and 5 give running means of 2, 5, and 5."],
+ n3:["Evenly spread or in groups",["If plants are evenly spread, every quadrat has a similar count.","If plants grow in groups, some quadrats have many and others have none.","The mean of a few quadrats then depends a lot on chance."],"Compare 4, 5, and 4 with 0, 12, and 1. Which set makes you more confident in its mean?"],
+ b1:["Bias in a sample",["A sample should represent the whole area.","If a person chooses the positions, some kinds of place are more likely to be chosen than others.","The sample then differs from the whole area in one direction.","Taking more samples in the same way repeats the error."],"Example: a survey of sleep carried out only in a café late at night would not represent the whole town."],
+ b2:["What each quadrat should add",["Every quadrat should add new information about the area.","A place that is counted twice has double weight in the mean.","A position that a person chooses is no longer random."],"Check each option against all three points.",true],
+ b3:["Sampling and chance",["A sample is only part of the area.","Another set of random positions would include different plants.","Its mean would be slightly different, by chance.","Larger samples usually give means closer to the true value."],"Example: ten tosses of a fair coin often do not give exactly five heads."],
+ f2:["Percentage cover from pins",["Count the pins that touch the plant. These are hits.","Count all the pins used, at every position.","Divide the hits by the pins, then multiply by 100%."],"Example: 18 hits from 50 pins. ⟦18|50⟧ × 100% = 36%."],
+ f3:["What a hit shows",["Each pin shows whether the plant covers one point.","A large plant may be touched by several pins.","A small plant may be missed by all of them."],"Compare this with counting in a quadrat, where each plant is counted once."],
+ t2:["Random or systematic sampling",["<b>Random:</b> quadrats at random coordinates. Use it to compare areas that are each fairly uniform.","<b>Systematic:</b> quadrats at regular intervals along a transect. Use it where conditions change gradually across a habitat."],"Example: a transect up a rocky shore shows how species change with distance from the sea.",true],
+ t3:tests,a3:tests,t4:corr,a6:corr,
+ l1:["Readings that change with time",["Some abiotic factors stay steady during an investigation. Others change within minutes.","A reading then depends on when it was taken, as well as where.","Changes over time can hide differences between positions."],"Example: air temperature changes during the day, even if the thermometer stays in one place."],
+ l2:["Making readings comparable",["Conditions should be as steady as possible while the readings are taken.","The instrument should be used in the same way each time.","Repeated readings reduce the effect of short changes.","Every place being compared needs its own readings."],"Ask of each idea: does it remove a difference that has nothing to do with the position?",true],
+ a2:["Calculating a mean",["Add all the values.","Divide the total by the number of values."],"Example: 22%, 40%, 35%, and 11% add up to 108%. ⟦108|4⟧ = 27%."],
+ a4:["Using a P value",["The null hypothesis says that there is no difference, or no association.","Compare P with 0.05.","If P is less than 0.05, reject the null hypothesis. The result is significant.","If P is more than 0.05, do not reject it. The result is not significant."],"Example: P = 0.30 is more than 0.05, so the difference is not significant.",true],
+ a7:["What scaling up assumes",["The quadrats cover only a small part of the area.","The estimate treats the rest of the area as if it were like the quadrats.","If the quadrats are not typical, the estimate is too high or too low."],"Random positions, and a large number of quadrats, make the sample more reliable."],
+ a8:["Evaluating a method and a conclusion",["Check how the positions were chosen.","Check how many samples there were, and how each measurement was made.","Compare the conclusion with what the data can show.","Suggest what would make the evidence stronger."],"Give a reason for each point, not only the fault."],
+ a9:sd,
+ a10:["Spearman's rank correlation coefficient",["Rank each column from smallest to largest.","For each pair, find the difference between the two ranks, d.","Square each difference and add them to find Σd².","Put Σd² and the number of pairs, n, into the formula: rₛ = 1 − ⟦6Σd²|n(n² − 1)⟧."],"Example: n = 5 and Σd² = 10. rₛ = 1 − ⟦60|120⟧ = 0.50."]
+ };})();
+/* Hint, Reteach and Show answer: shared with the other practicals, in /assets/sim-help.js. The explanations are in TEACH. */
+const HELP=simHelp({st:()=>ST,save:()=>save(),say,run:t=>taskRun(t),teach:TEACH}),{helpRow,afterRow}=HELP;
 const okIdx=opts=>opts.findIndex(o=>o.ok);
 
 function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;if(t.title)h+=`<h3>${t.title}${t.beyond?' <span class="badge b-beyond">Beyond the written exam</span>':""}</h3>`;if(t.beyond)h+=`<p class="beyondnote">${t.beyond}</p>`;h+=lostNote(t);
@@ -725,7 +760,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   return h+`<p>${t.text}</p>${R?`<div class="fb good${nw(t.id)}"><p>${t.res(R)}</p></div>`+nextBtn(t):needLine(t,help)}</div>`;}
  if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id],r=ST.seen[t.id];
   if(!r){h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset><fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
-   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+   if(!L)return h+`<div class="row ask"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock prediction and reason</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
    return h+`<p class="gate">Locked in. Now observe: run the method with this set-up.</p>${needLine(t,help)}</div>`;}
   const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];
   h+=`<p class="obs"><b>Observed</b> (run ${r.id}): ${t.res(r)}</p>`;
@@ -738,19 +773,19 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<p class="gate"><b>Correct your prediction</b> so it matches what you observed.</p>`;
   if(!oo.ok)h+=`<fieldset class="q"><legend>${t.cq||"What actually happened?"}</legend>${optList(t,t.id+"co",t.out,t.id+"o",false,wo)}</fieldset>`;
   if(!rr.ok)h+=`<fieldset class="q"><legend class="sub">Which reason explains it?</legend>${optList(t,t.id+"cr",t.why,t.id+"r",false,wr)}</fieldset>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p>${afterRow(t)}</div>`;}
  if(t.type==="mcq"){const vi=ST.vr[t.id]||0,V=t.v[vi],key=t.id+":"+vi,w=ST.wr[key]||[],res=ST.res[t.id],last=w[w.length-1];
   if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
-   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div>${afterRow(t)}</div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="control"){const res=ST.res[t.id],r=t.m?latestRun(t.m,t.need,t.filt):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   h+=`<p><b>${t.q}</b></p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
@@ -763,14 +798,14 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
   h+=`<p><b>${typeof V.q==="function"?V.q(r):V.q}</b></p>`;
   h+=`<label class="numlab" for="in-${t.id}">Your answer</label><div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" id="in-${t.id}" value="${esc(ST.txt[t.id+":"+vi]||"")}"${res?" disabled":""}><span class="unit">${t.unit}</span>${res?"":`<button type="button" class="btn primary" data-act="num" data-id="${t.id}">Check</button>`}</div>`;
-  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"Showing construction lines on the graph counts as help for this question."}</p>`;
+  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"You can show construction lines on the graph to help you read it."}</p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why(r)}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id+":"+vi];if(wm){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
    if(t.v&&vi+1<t.v.length)h+=`<div class="row"><button type="button" class="btn" data-act="freshq" data-id="${t.id}">Try a fresh question</button></div>`;}
-  return h+hintBtn(t)+"</div>";}
+  return h+helpRow(t)+"</div>";}
  if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
   h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
-  if(editing)return h+hintBtn(t)+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row ask"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
   h+=`<div class="crit"><p><b>Self-check (not marked automatically).</b> Tick each point your answer makes. You decide: the page does not judge your wording.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
   const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Revise my answer</button>`;
   if(res)return h+`<p class="spec">Saved: you judged that your answer makes ${res.slice(5)} points.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
@@ -826,7 +861,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="open"){ST.area="explore";ST.sec=+b.dataset.sec;const s=SECTIONS[ST.sec];if(s.start&&!secStarted(ST.sec))applyStart(s);renderTasks(true);return;}
  if(act==="start"){applyStart(SECTIONS[ST.sec]);toLab();renderTasks();return;}
  if(act==="adv"){ST.adv[t.id]=true;if(t.onAdv)t.onAdv();if(!ST.res[t.id])ST.res[t.id]="seen";renderTasks(true);return;}
- if(act==="hint"){ST.hint[t.id]=true;renderTasks();return;}
+ if(t&&HELP.press(act,t))return;
  if(act==="setup"){cApply(t.need);toLab();renderTasks();return;}
  if(act==="rebind"){const r=newerRun(t);if(r){ST.bind[t.id]=r.id;showRun=r;}renderTasks();return;}
  if(act==="lock"){if(ST.pick[t.id+"o"]==null||ST.pick[t.id+"r"]==null){$("#m-"+t.id).textContent="Choose a prediction and a reason first.";return;}
@@ -840,7 +875,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
   fresh=t.id;const ok=t.v[vi].opts[p].ok,anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":")&&ST.wr[k].length);
   if(ok)resolveCheck(t,anyWrong||vi>0);else(ST.wr[key]=w).push(p);
   renderTasks();say(ok?"Correct.":"Not quite. "+t.v[vi].opts[p].fb);return;}
- if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
+ if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;HELP.reset(t);renderTasks();return;}
  if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
   const issues=[];let missing=false;t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)missing=true;if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});if(missing)issues.push("Some correct choices are still missing. Revisit the question and hint.");

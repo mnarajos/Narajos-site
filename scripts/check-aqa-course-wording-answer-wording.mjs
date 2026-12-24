@@ -165,7 +165,7 @@ const pairs={
   "glycogen": "SCI-0400",
   "disulfide-bridge": "SCI-1105",
   "transpiration": "SCI-0928",
-  "gcse-thermal-energy": "SCI-0469",
+  "gcse-thermal-energy": "SCI-1265",
   "gcse-photosynthesis": "SCI-1178"
 };
 Object.assign(pairs, {
@@ -188,7 +188,7 @@ Object.assign(pairs, {
   "gcse-magnetic-field": "SCI-0514",
   "gcse-proportional": "SCI-1230",
   "gcse-resolution-measurement": "SCI-0791",
-  "gcse-independent-variable": "SCI-0453",
+  "gcse-independent-variable": "SCI-1264",
   "gcse-dependent-variable": "SCI-0241",
   "gcse-control-variable": "SCI-1181",
   "gcse-repeatable": "SCI-1231",
@@ -409,7 +409,7 @@ Object.assign(pairs, {
 Object.assign(pairs,{"ks3-protein":"SCI-0720"});
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
-assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
+assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/particles have more kinetic energy/);
 assert.match(words.find(w=>w.id==='gcse-gamma-ray').here,/unstable atom/);
 assert.match(words.find(w=>w.id==='proportion').meaning,/Divide the part by the total/);
 assert.match(words.find(w=>w.id==='ks3-change-of-state').meaning,/substance stays the same/);
@@ -462,7 +462,7 @@ assert.match(row('SCI-1196').note,/specific immune responses/);
 assert.match(row('SCI-1199').note,/strong/);
 assert.match(words.find(w=>w.id==='gcse-metallic-bonding').meaning,/electrostatic.*delocalised/i);
 // Owner-approved GCSE/KS3 follow-ups: keep help and the flashcard aligned.
-const homeostasis = "Keeping the body's internal conditions within a narrow range, so that cells work at their best.";
+const homeostasis = "Keeping the body's internal conditions within a narrow range, so that cells and enzymes work at their best.";
 assert.equal(row('SCI-1211').definition, homeostasis);
 assert.match(words.find(w=>w.id==='gcse-homeostasis').here, /internal and external changes/);
 const cardContext = {window:{}}; vm.createContext(cardContext);

@@ -102,6 +102,12 @@ try {
   await run(page);
   assert.equal((await readRuns(page)).length,4);
   assert.deepEqual((await readRuns(page))[0],original);
+  await page.locator('#conclusion').fill('Pigment');
+  await page.locator('#reteach').click();
+  assert.match(await page.locator('#reteach-text').innerText(),/tonoplast/);
+  await page.locator('#reteach-back').click();
+  assert.equal(await page.locator('#reteach-text').isVisible(),false);
+  assert.equal(await page.locator('#conclusion').inputValue(),'Pigment');
   await page.locator('#hint').click();
   assert.equal(await page.locator('#help').isVisible(),false);
   await page.locator('#help').click({timeout:15000});

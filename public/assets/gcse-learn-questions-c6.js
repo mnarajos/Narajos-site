@@ -10,7 +10,7 @@ export const gcseLearnQuestionsC6 = {
     ["Time taken ÷ quantity of product formed", "This is upside down."],
     ["Quantity of product formed × time taken", "You divide by the time. You do not multiply."],
     ["Quantity of product formed + time taken", "A rate is a quantity divided by a time."]],
-   ["60 cm³ of gas is collected in 30 seconds. What is the mean rate?", "2 cm³/s", "Mean rate = ⟦60|30⟧ = 2 cm³/s.",
+   ["60 cm³ of gas is collected in 30 seconds. What is the mean rate?", "2 cm³/s", "Mean rate = ⟦quantity formed|time⟧ = ⟦60|30⟧ = 2 cm³/s.",
     ["0.5 cm³/s", "You divided the time by the volume. Divide the volume by the time."],
     ["90 cm³/s", "You added the two numbers. You must divide."],
     ["1800 cm³/s", "You multiplied the two numbers. You must divide."]],
@@ -23,7 +23,7 @@ export const gcseLearnQuestionsC6 = {
     ["Divide the total amount by the total time", "That gives the mean rate for the whole reaction."],
     ["Measure the length of the curve", "The length of the curve does not give a rate."]]
   ],
-  apply: ["A reaction makes 0.30 mol of product in 12 seconds. What is the mean rate?", "0.025 mol/s", "Mean rate = ⟦0.30|12⟧ = 0.025 mol/s.",
+  apply: ["A reaction makes 0.30 mol of product in 12 seconds. What is the mean rate?", "0.025 mol/s", "Mean rate = ⟦quantity formed|time⟧ = ⟦0.30|12⟧ = 0.025 mol/s.",
    ["0.4 mol/s", "You divided the time by the moles. Divide the moles by the time."],
    ["3.6 mol/s", "You multiplied the two numbers. You must divide."],
    ["0.25 mol/s", "The decimal point is in the wrong place. ⟦0.30|12⟧ = 0.025."]]
@@ -298,7 +298,7 @@ export const gcseLearnQuestionsC6 = {
     ["The dye is a pure substance", "A pure substance gives only one spot."],
     ["The solvent was too hot", "The number of spots shows the number of substances."],
     ["The paper was too short", "The number of spots shows the number of substances."]],
-   ["A spot moves 4.0 cm and the solvent moves 8.0 cm. What is the Rf value?", "0.5", "Rf = ⟦4.0|8.0⟧ = 0.5.",
+   ["A spot moves 4.0 cm and the solvent moves 8.0 cm. What is the Rf value?", "0.5", "Rf = ⟦distance moved by substance|distance moved by solvent⟧ = ⟦4.0|8.0⟧ = 0.5.",
     ["2.0", "You divided the solvent distance by the spot distance. Divide the spot distance by the solvent distance."],
     ["12", "You added the distances. You must divide."],
     ["32", "You multiplied the distances. You must divide."]],
@@ -307,7 +307,7 @@ export const gcseLearnQuestionsC6 = {
     ["Rf values are measured from the top of the paper", "Both distances are measured from the start line."],
     ["Rf values change if more of the sample is used", "The Rf value does not depend on how much sample is used."]]
   ],
-  apply: ["A spot moves 2.4 cm and the solvent front moves 6.0 cm. What is the Rf value?", "0.4", "Rf = ⟦2.4|6.0⟧ = 0.4.",
+  apply: ["A spot moves 2.4 cm and the solvent front moves 6.0 cm. What is the Rf value?", "0.4", "Rf = ⟦distance moved by substance|distance moved by solvent⟧ = ⟦2.4|6.0⟧ = 0.4.",
    ["2.5", "You divided the solvent distance by the spot distance. Rf is spot ÷ solvent."],
    ["3.6", "You subtracted the distances. You must divide."],
    ["14.4", "You multiplied the distances. You must divide."]]
