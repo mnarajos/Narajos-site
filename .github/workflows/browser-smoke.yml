@@ -222,6 +222,10 @@ jobs:
         run: node scripts/check-alevel-nutrient-cycles.mjs
       - name: Reteach and Show answer in the A-level practicals
         run: node scripts/check-practical-help.mjs
+      - name: Check Reteach on the Topic 8 simulations
+        run: node scripts/check-simulation-reteach.mjs
+      - name: Check Show answer on the simulations
+        run: node scripts/check-simulation-show-answer.mjs
       - name: Test A-level probe teaching and screening evidence
         run: |
           node scripts/check-alevel-probe-screening.mjs
@@ -363,10 +367,6 @@ jobs:
         run: node scripts/check-gene-mutations.mjs
       - name: Test the cancer simulation tab
         run: node scripts/check-cancer-tab.mjs
-      - name: Check Reteach on the Topic 8 simulations
-        run: node scripts/check-simulation-reteach.mjs
-      - name: Check Show answer on the simulations
-        run: node scripts/check-simulation-show-answer.mjs
       - name: Test the polymerase chain reaction simulation
         run: node scripts/check-gene-technologies.mjs
       - name: Check A-level Topic 8 gene-technology precision

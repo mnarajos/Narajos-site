@@ -1547,6 +1547,42 @@ SECTIONS.push(
   {q:"In 1984, Barry Marshall drank a pure culture of Helicobacter pylori. He developed stomach inflammation, and the same bacterium was found in his stomach. Which postulates did this test?",opts:[K("Postulates 3 and 4: the pure culture caused disease in a healthy host, and the same microorganism was isolated again"),O("Postulate 1 only","Postulate 1 is about finding it in every person with the disease."),O("Postulate 2 only","He had already grown the pure culture before drinking it."),O("None: Koch's postulates only apply to animals","They apply to people too.")],why:"Marshall's experiment helped show that H. pylori causes stomach inflammation and ulcers. He and Robin Warren won the Nobel Prize in 2005."}]},
  {id:"a6",type:"mcq",title:"Resistant bacteria in hospitals",skill:"Suggest how to reduce antibiotic resistance",v:[
   {q:"MRSA is resistant to many antibiotics. Which would best reduce its spread in a hospital?",opts:[K("Hand washing and disinfection, isolating infected patients, and prescribing antibiotics only when needed"),O("Giving every patient antibiotics to prevent infection","Overuse selects more resistant bacteria."),O("Using stronger doses of the same antibiotics","MRSA is resistant to them."),O("Keeping windows closed","Not an effective control.")],why:"Hygiene and isolation stop the bacteria spreading; careful prescribing stops new resistance being selected."}]}]});
+/* Hints for Investigate further and Apply, by question id. Core questions have theirs beside the question. */
+const HINTS={
+ g1:"Which method keeps other microbes out of the sample, and off the agar?",
+ g2:"Do you know which microbes are in a sample from the environment before you grow them?",
+ g3:"How many bacteria does the loop carry into each new section, compared with the one before?",
+ g4:"Which of these help to keep people safe?",
+ e2:"Look at where the unwanted growth is: in a few random places, smeared, or spread evenly. How could microbes have reached those places?",
+ e3:"What would you expect the offspring of the bacteria in the lawn to look like?",
+ e4:"How would growth inside a clear zone change the diameter you measure?",
+ e5:"Do you know what the mould is? What could escape if the plate were opened?",
+ r2:"Were any resistant bacteria there before the antibiotic was used? What happened to the others?",
+ r3:"Which of these use an antibiotic when it is not needed, or not in the way it was prescribed?",
+ s2:"What does each transfer do to the concentration, and how many transfers have there been?",
+ s4:"What makes a crowded plate hard to count? What could go wrong with only two or three colonies?",
+ s5:"How can you make sure that you count every colony, and count each one only once?",
+ s6:"Start with the volume you spread on the plate. Then undo the dilution.",
+ s7:"Does every bacterium on the plate always give its own separate colony?",
+ w1:"A well is a cylinder. Which measurement do you have, and which part of volume = πr²h do you need?",
+ w3:"How should the extract reach the bacteria? What other route would it have if it spilled?",
+ w4:"Which method lets you control exactly how much extract is used?",
+ w5:"What must you do with the values before you look for the middle one?",
+ w6:"Look for a value that does not fit the others. Which average does it change more?",
+ k1:"How many times more concentrated is the stock than the solution you need?",
+ k3:"Compare how much the diameter changes at low concentrations and at high concentrations.",
+ k4:"Which is the lowest concentration that gave a clear zone? Which is the highest that did not?",
+ k5:"Between which two concentrations does the answer lie, and what could you test there?",
+ b2:"What do the helpful bacteria in the gut normally do to harmful ones?",
+ b3:"What is in the yoghurt, and what did the antibiotics remove?",
+ a1:"Think through it in order: growing the lawn, adding the antibiotics, a control, incubating, and measuring.",
+ a2:"What should a control disc show if only the antibiotics stop growth?",
+ a3:"How many times do the bacteria divide in 5 hours? What does each division do to the number?",
+ a4:"Compare the two curves. When does growth begin, and how steep is it?",
+ a5:"Match each part of what he did to one of the four postulates.",
+ a6:"Which measures stop bacteria passing between people, and which stop resistant bacteria being selected?"
+};
+for(const s of SECTIONS)if(s.area!=="core")for(const t of s.tasks)if(!t.hint&&HINTS[t.id])t.hint=HINTS[t.id];
 /* ================= Animation loop and start-up ================= */
 window.__rp6={cset:(off,seed)=>{wc.plate=contamPlate(off,seed);wc.t=48;wc.play=false;wRender();},wst:()=>({wc,wd,ww,wn}),latestRun,find,goArea,cApply,doStep,cStep,st:()=>ST,cr:()=>cr,runs:()=>cRuns,SECTIONS,setPanel,renderTasks,at:()=>activeTask(),pv:()=>pv,cl:()=>cl,makePlate,meanD,zoneOf,plRender,clRender};
 let lastT=performance.now();
