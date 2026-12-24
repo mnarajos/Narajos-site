@@ -8658,6 +8658,29 @@ The owner chose two new figures and all six redraws from a shortlist. The figure
 - **`gasPressure`.** The cooler arrows were hidden inside the particles. Each particle now keeps the same place and direction in both boxes and only the arrow length changes.
 - **`electricalPower`.** A box marked P is replaced by three one-second blocks of 10 J.
 
+## 24 December 2026: GCSE figures for bonding, cells, Group 1, radiation and the photosynthesis practical
+
+The owner asked for both of the next sets of weak Year 11 topics. The figures on 28 GCSE Learn pages and 6 by-year lessons were looked at by eye; most were sound.
+
+New figures on Learn pages that had only photographs or words:
+
+- **`diamondStructure`, `graphiteLayers` (`c2-giantcov`).** The atom places in diamond are computed from the real lattice, at a viewing angle where no two atoms overlap and all four bonds of the marked atom can be seen.
+- **`metalStructure`, `alloyLayers` (`c2-metallic`).** Positive ions with delocalised electrons, then a pure metal beside an alloy.
+- **`sodiumChlorideDotCross` (`c2-ionic2`).** Outer shells only, with brackets and charges. The sodium ion shows its full second shell, and the caption says why.
+- **`groupOneShells` (`c1-g1`).** Lithium, sodium and potassium with the outer electron marked.
+- **`measureCellImage` (`b1-micro2`).** Uses the numbers in the page's worked example (30 mm, × 600, 50 µm).
+- **`plantCellLabelled` (`b1-cells`).** The page had a labelled animal cell but only a photograph of plant cells.
+- **`atomLithium` (`p4-atom`).** An existing figure, now also on the physics page.
+
+By-year lessons:
+
+- Irradiation and contamination drew people as stick figures. It now uses `irradiationContamination`, the figure already on the Learn page.
+- The muscle cell and root hair cell now match the detailed cells elsewhere. `root-hair-art.js` holds the one root hair drawing.
+- `cellDnaRibosomes`: the old label line to the nucleus ran through a ribosome.
+- Potassium omitted 18 of its 19 electrons. All are drawn, in the style of the lithium and sodium atoms.
+- `uraniumAlpha` writes nuclear symbols with the mass number above the atomic number, not "238 / 92".
+- `inverseSquare` shows the same light spread over one square and then four. `carbonDioxideComparison` has recognisable pondweed. The figure of dots in two boxes is replaced by `limitingTwoLines`.
+
 ## 23 December 2026: GCSE figures for the weakest Year 11 topics
 
 The owner chose to redraw all six figures on the shortlist and add the missing osmosis graph. The figures on 28 GCSE Learn pages and 5 by-year lessons (ions and formulae, moles, acids, electrolysis, osmosis practical) were looked at by eye first; most were sound.

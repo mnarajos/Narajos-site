@@ -4,6 +4,8 @@ import { gcseStepVisuals } from './gcse-step-visuals.js';
 import { gcseVisual, gcseChromatogramSetup, gcseChromatogramResult } from './gcse-catchup-visuals.js';
 import { investigationFigure } from './gcse-investigation-figures.js';
 import { photo } from './catchup-photos.js';
+import { rootHairArt } from './root-hair-art.js';
+import { irradiationContamination, limitingTwoLines, uraniumAlpha } from './gcse-learn-figures.js';
 // At phone widths a 320-unit SVG is scaled down inside its card. Use an
 // 18-unit label floor, then reflow individual figures where labels would overlap.
 const readableLabels = art => art.replace(/font-size="(\d+)"/g, (_, size) => `font-size="${Math.max(18, Number(size))}"`);
@@ -632,15 +634,6 @@ function temperaturePractical() {
 function temperatureAndDirection(){return grouped(temperaturePractical,energyTransferDirections);}
 
 
-function irradiation() {
-  return fig('Exposure and contamination',
-    'During irradiation radiation from a source reaches a person but radioactive material is not transferred. During contamination particles of radioactive material are deposited on the person and can continue emitting radiation.',
-    circle(33,64,13,'#e8d3cb',rust)+text(45,40,'Source',ink,13)+arrow(48,64,95,64,rust)+
-    '<circle cx="119" cy="42" r="10" fill="none" stroke="'+ink+'" stroke-width="2"/><path d="M119 52 V91 M102 68 H136 M119 91 L105 116 M119 91 L133 116" stroke="'+ink+'" stroke-width="2" fill="none"/>'+text(79,146,'Irradiation',ink,14)+
-    circle(195,64,13,'#e8d3cb',rust)+text(195,40,'Source',ink,13)+arrow(209,64,252,64,rust)+circle(250,75,4,rust,rust)+circle(264,84,4,rust,rust)+
-    '<circle cx="267" cy="42" r="10" fill="none" stroke="'+ink+'" stroke-width="2"/><path d="M267 52 V91 M250 68 H284 M267 91 L253 116 M267 91 L281 116" stroke="'+ink+'" stroke-width="2" fill="none"/>'+text(237,146,'Contamination',ink,14),
-    'Compare radiation reaching the person with radioactive material being deposited on them.');
-}
 function density() {
   return fig('Equal volume, different mass',
     'Two equal-size blocks each have volume 1 cubic centimetre. Block A has mass 2 grams and block B has mass 4 grams. Their densities are 2 and 4 grams per cubic centimetre respectively.',
@@ -1190,15 +1183,6 @@ function transmissionPrevention() {
     'Match each prevention to its route: bites, contaminated food or a vaccine-preventable infection.',270);
 }
 function transmissionAndPrevention(){return grouped(transmission,transmissionPrevention);}
-function alphaDecay() {
-  return fig('An example of alpha decay',
-    'A uranium-238 nucleus with atomic number 92 emits an alpha particle containing two protons and two neutrons. The remaining thorium nucleus has mass number 234 and atomic number 90.',
-    circle(58,75,42,'#dfe7f4',blue)+text(58,60,'U',blue,21)+text(58,90,'238 / 92',ink,13)+arrow(104,75,144,75,rust,2)+
-    circle(190,75,42,'#e0efe5',teal)+text(190,60,'Th',teal,18)+text(190,90,'234 / 90',ink,13)+text(249,80,'+',ink,18)+
-    circle(286,75,18,'#f3d8c9',rust)+text(286,80,'α',rust,16)+
-    text(160,145,'Mass: 238 = 234 + 4',ink,15)+text(160,175,'Protons: 92 = 90 + 2',ink,15),
-    'Compare the mass numbers and proton numbers before and after emission. The nuclei are simplified models.',195);
-}
 function electricalPower() {
   const second=(x,n)=>'<rect x="'+x+'" y="66" width="84" height="54" fill="#f6dfae" stroke="#8c6410" stroke-width="2"/>'+text(x+42,100,'10 J','#000',19)+text(x+42,144,n,'#000',18);
   return fig('Power and energy',
@@ -1457,10 +1441,7 @@ function rootHairOsmosis() {
   const lead = (x1,y1,x2,y2) => line(x1,y1,x2,y2,k,1.3);
   return fig('Water entering a root hair cell',
     'A root hair cell with a tall body and a long thin extension pointing right. The cell has a wall, a cell membrane close against the wall, cytoplasm, a white vacuole and a nucleus in the body. A wavy arrow shows water from the soil crossing the wall and membrane into the root hair. Water enters by osmosis when the soil solution is more dilute than the cell contents.',
-    '<g transform="translate(24 0)"><path d="M114 30 H170 Q176 30 176 36 V96 H244 A24 24 0 0 1 244 144 H176 V204 Q176 210 170 210 H114 Q108 210 108 204 V36 Q108 30 114 30 Z" fill="#efe6c8" stroke="#8a7a4a" stroke-width="1.6"/>'+
-    '<path d="M121 37 H163 Q169 37 169 43 V103 H244 A17 17 0 0 1 244 137 H169 V197 Q169 203 163 203 H121 Q115 203 115 197 V43 Q115 37 121 37 Z" fill="#e3f0dc" stroke="#5f8f55" stroke-width="1.6"/>'+
-    '<path d="M126 100 Q134 86 150 90 Q164 96 160 116 Q164 140 152 156 Q138 170 128 154 Q120 128 126 100 Z" fill="#fff" stroke="#8ab0cc" stroke-width="1.4"/>'+
-    '<ellipse cx="142" cy="62" rx="15" ry="12" fill="#9a86b8" stroke="#6e5a91" stroke-width="1.4"/></g>'+
+    rootHairArt+
     photon(256,76,256,120,water,2.2,14,2.6)+
     lab(256,66,'Water','middle')+
     lab(204,40,'Cell wall','start')+lead(214,46,214,96)+
@@ -1549,13 +1530,14 @@ export const gcseWorkedLineVisuals = {
 };
 
 function inverseSquare() {
+  const k='#000', edge='#8c6410', cell=(x,y,w,h)=>'<path d="M'+x+' '+y+' l'+w+' '+(-w*.45)+' v'+h+' l'+(-w)+' '+(w*.45)+' Z" fill="#ffe9a8" stroke="'+edge+'" stroke-width="1.6"/>';
+  const rays=[[250,33.4],[250,121.4],[206,53.2],[206,141.2]].map(([x,y])=>line(30,100,x,y,'#d29a1c',1.3)).join('');
   return fig('Doubling distance from a point source',
-    'At 10 centimetres an illustrative light intensity is one unit. At 20 centimetres, twice the distance from the same point source, the intensity is one quarter of that at 10 centimetres.',
-    circle(44,58,32,'#ffe1a2',rust)+text(44,64,'Lamp',rust,13)+arrow(80,58,129,58,rust,2)+text(104,44,'10 cm',ink,14)+
-    '<rect x="134" y="33" width="70" height="50" fill="#ecd197" stroke="'+rust+'"/>'+text(257,63,'1',ink,16)+
-    circle(44,137,32,'#ffe1a2',rust)+text(44,143,'Lamp',rust,13)+arrow(80,137,164,137,rust,2)+text(121,123,'20 cm',ink,14)+
-    '<rect x="169" y="112" width="20" height="50" fill="#ecd197" stroke="'+rust+'"/>'+text(257,142,'¼',ink,16),
-    'Compare intensities at twice the distance from the same point source. The bars use an illustrative starting intensity.',180);
+    'Light spreads out from a lamp. At 10 centimetres the light falls on one square. At 20 centimetres, twice the distance, the same light is spread over four squares of the same size, so the light intensity is one quarter.',
+    rays+cell(118,76.6,22,44)+cell(206,53.2,22,44)+cell(228,43.3,22,44)+cell(206,97.2,22,44)+cell(228,87.3,22,44)+
+    '<circle cx="30" cy="100" r="13" fill="#ffd45c" stroke="'+edge+'" stroke-width="2"/>'+text(34,138,'Lamp',k,18)+
+    '<path d="M30 160H128M30 154V166M128 154V166M30 192H228M30 186V198M228 186V198" stroke="#000" stroke-width="1.4"/>'+text(170,166,'10 cm',k,18)+text(270,198,'20 cm',k,18),
+    'At twice the distance, the same light is spread over four squares instead of one. So the light intensity is one quarter (¼).',212);
 }
 function glucagonResponse() {
   return fig('Response to low blood glucose',
@@ -1772,12 +1754,14 @@ function antibioticsAndSelection(){return grouped(painRelief,antibioticTargets,r
 
 
 function carbonDioxideComparison() {
-  const beaker=(x,bubbles)=>'<path d="M'+x+' 40 V142 H'+(x+100)+' V40" fill="none" stroke="'+ink+'" stroke-width="2"/><path d="M'+(x+2)+' 65 H'+(x+98)+' V140 H'+(x+2)+' Z" fill="#dceef5"/>'+
-    '<path d="M'+(x+50)+' 130 q-12 -18 0 -45 q12 12 0 45" fill="#d6edda" stroke="'+teal+'" stroke-width="2"/>'+Array.from({length:bubbles},(_,i)=>circle(x+55+(i%2)*8,74-i*11,3,'white',blue)).join('');
+  const leaf=(x,y,s,t)=>'<path transform="translate('+x+' '+y+') rotate('+t+')" d="M0 0Q'+(s*9)+' -7 '+(s*22)+' -3Q'+(s*11)+' 5 0 0Z" fill="#8cc98a" stroke="#2f6f4f" stroke-width="1.3"/>';
+  const beaker=(x,bubbles)=>'<path d="M'+(x+2)+' 62H'+(x+98)+'V166H'+(x+2)+'Z" fill="#dceef5"/><path d="M'+x+' 40V168H'+(x+100)+'V40" fill="none" stroke="'+ink+'" stroke-width="2"/>'+
+    '<path d="M'+(x+50)+' 160V96" stroke="#2f6f4f" stroke-width="4"/>'+[152,138,124,110].map(y=>leaf(x+50,y,1,-14)+leaf(x+50,y,-1,14)).join('')+
+    bubbles.map(([a,b])=>circle(x+50+a,b,3.6,'#fff',blue)).join('');
   return fig('Compare two carbon dioxide supplies',
-    'Two otherwise similar pondweed samples are compared at the same high light and temperature. The higher-carbon-dioxide setup shows more bubbles in the same time in this illustrative example. Bubble size can vary, so measuring the volume of gas collected gives a more accurate rate.',
-    beaker(20,1)+beaker(200,3)+text(70,24,'Less CO₂',blue,15)+text(250,24,'More CO₂',blue,15)+text(160,171,'Same light, heat and time',ink,15),
-    'More bubbles can suggest a faster rate, but bubble size varies. Measuring the volume of gas collected per minute gives a more accurate rate. These bubbles are illustrative.',190);
+    'Two otherwise similar pondweed samples, each in a beaker of water, are compared at the same high light and temperature. Bubbles rise from the cut end of each stem. The higher-carbon-dioxide setup shows more bubbles in the same time in this illustrative example.',
+    beaker(24,[[0,88],[4,72]])+beaker(196,[[0,90],[5,82],[-3,75],[3,67],[-5,86],[7,71]])+text(74,24,'Less CO₂','#000',18)+text(246,24,'More CO₂','#000',18),
+    'The light, the temperature and the time are the same. More bubbles suggest a faster rate, but bubbles vary in size. Collecting the gas and measuring its volume is more accurate.',182);
 }
 function testCarbonDioxide(){return grouped(highLightExperiment,carbonDioxideComparison);}
 function ovulationAndLining() {
@@ -1822,15 +1806,6 @@ function bondEnergyBalance() {
     'For this separate hypothetical reaction, subtract energy out from energy in. A negative result indicates an exothermic change.',255);
 }
 function bondsAndBalance(){return grouped(reactionBonds,bondEnergyBalance);}
-function lightLimitation() {
-  return fig('When another factor limits the rate',
-    'Under the same high light and temperature, the photosynthesis rate can be limited by the carbon dioxide supply. If carbon dioxide is increased while other factors are controlled, the rate may rise.',
-    text(83,26,'Same high light',ink,14)+text(244,26,'Same temp.',ink,14)+
-    '<path d="M29 42 H127 V135 H29 Z M192 42 H290 V135 H192 Z" fill="#e8f4f1" stroke="'+teal+'" stroke-width="2"/>'+
-    circle(57,75,5,blue,blue)+circle(91,104,5,blue,blue)+circle(213,65,5,blue,blue)+circle(234,89,5,blue,blue)+circle(255,65,5,blue,blue)+circle(276,104,5,blue,blue)+
-    text(78,160,'Less CO₂',blue,15)+text(241,160,'More CO₂',blue,15),
-    'Compare carbon dioxide supply when light and temperature are held the same. A higher supply may allow a higher rate; the dots are a model.',180);
-}
 function lightRatePlateau() {
   return fig('Light intensity and photosynthesis rate',
     'An illustrative graph shows photosynthesis rate rising with light intensity and then levelling off when another factor limits it. At the marked intensities I and one quarter I, both points lie on the same plateau, so this example has the same rate at both intensities.',
@@ -1840,7 +1815,7 @@ function lightRatePlateau() {
     text(105,173,'I ÷ 4',blue,15)+text(285,173,'I',blue,15)+text(165,205,'Light intensity',ink,15),
     'Compare the two marked intensities on the same illustrative plateau. Another factor limits the rate, so here the rate does not fall fourfold.',225);
 }
-function inverseSquareAndLimit(){return grouped(inverseSquare,lightLimitation,lightRatePlateau);}
+function inverseSquareAndLimit(){return grouped(inverseSquare,()=>limitingTwoLines(true),lightRatePlateau);}
 function distanceTangent() {
   return fig('Speed at an instant',
     'A curved distance–time graph has a straight tangent touching it at one point. The gradient of that tangent is the speed at that instant. The graph is qualitative and no numerical readings are implied.',
@@ -2045,7 +2020,7 @@ export const moreGcseStepVisuals = {
   'food-web-change': {2:quadrat},
   'wave-motion': {1:waveMeasures,2:waveCompare},
   'forces-motion': {1:forcesWithAcceleration,2:stopping},
-  'decay-half-life': {2:irradiation},
+  'decay-half-life': {2:irradiationContamination},
   'density-and-gas-pressure': {0:density,1:pressureAndImpacts},
   'photosynthesis-limits': {0:photosynthesisAndGlucose,2:testCarbonDioxide},
   'glucose-control': {0:homeostasis,1:glucoseResponseDetailed,2:diabetes},
@@ -2076,7 +2051,7 @@ export const moreGcseStepVisuals = {
       () => photo('painkiller-suspension-box', 'A painkiller for children', 'This medicine contains paracetamol, a painkiller. It relieves symptoms such as pain, but it does not kill pathogens.')),2:testingAndTrials},
   'radiation-types': {0:emissions,1:() => grouped(shieldingAndIonisation,
     () => photo('alpha-cloud-chamber', 'Alpha tracks in a cloud chamber', 'Each bright streak marks the path of an alpha particle. The tracks are short and thick because alpha is strongly ionising and is stopped quickly.'),
-    () => photo('beta-cloud-chamber', 'Beta tracks in a cloud chamber', 'Beta tracks are thinner and longer. Beta is less strongly ionising and travels further before it stops.')),2:alphaDecay},
+    () => photo('beta-cloud-chamber', 'Beta tracks in a cloud chamber', 'Beta tracks are thinner and longer. Beta is less strongly ionising and travels further before it stops.')),2:uraniumAlpha},
   'circuit-resistance': {0:circuitMeters,2:electricalPower},
   'reproductive-hormones': {0:menstrualHormones,1:hormonesAndEffects,2:contraception},
   'carbon-cycling': {1:carbonReturnPaths,2:habitatAndProtection}
