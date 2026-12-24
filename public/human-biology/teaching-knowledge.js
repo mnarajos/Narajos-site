@@ -107,7 +107,7 @@
       [["The unknown definitely contains no reducing sugar.", "The positive control failed, so this run cannot support that conclusion."], ["The unknown definitely contains reducing sugar.", "The expected positive colour was not produced."], ["The positive control failed and the unknown is inconclusive.", ""]],
       "A known positive needs to produce its expected result before the negative result is interpretable.", ["What should a valid positive control do?"]),
     apply: {...written("On this new chromatogram, positions were recorded from the bottom edge. Calculate the Rf of the unknown spot and explain what the run supports about its identity.",
-      ["Measure from the baseline at 1 cm, so the spot travelled 3 cm and the solvent front travelled 6 cm.", "The unknown Rf is ⟦3|6⟧ = 0.50. Its spot matches standard A under these conditions.", "The match is consistent with A. Different substances can have the same Rf, so this is not definitive identification."],
+      ["Measure from the baseline at 1 cm, so the spot travelled 3 cm and the solvent front travelled 6 cm.", "Rf = ⟦distance moved by spot|distance moved by solvent⟧, so the unknown Rf is ⟦3|6⟧ = 0.50. Its spot matches standard A under these conditions.", "The match is consistent with A. Different substances can have the same Rf, so this is not definitive identification."],
       "Subtract the baseline coordinate from each position before dividing. The unknown and A each have Rf 0.50 in the same run. A matching result is evidence consistent with A, rather than proof of identity.",
       ["Find the starting line before measuring travel."]),
       table: {caption: "Fictional dye chromatogram. Positions above the bottom edge.", head: ["Feature", "Position (cm)"], rows: [

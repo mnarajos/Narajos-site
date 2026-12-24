@@ -225,7 +225,7 @@ export const tryItPoints = {
     "Evaporate some water from the sugar solution and let crystals form."
   ],
   "work-done": [
-    "The first winch does 50 × 3 = 150 J.",
+    "Work done = force × distance. The first winch does 50 × 3 = 150 J.",
     "The second winch does 25 × 6 = 150 J.",
     "They do the same work."
   ],
@@ -255,7 +255,7 @@ export const tryItPoints = {
     "Iron displaces copper, so iron is more reactive than copper."
   ],
   "journey-speed": [
-    "The first pupil averages ⟦60|30⟧ = 2 m/s.",
+    "Speed = ⟦distance|time⟧. The first pupil averages ⟦60|30⟧ = 2 m/s.",
     "The second pupil averages ⟦100|50⟧ = 2 m/s.",
     "Their average speeds are the same. The second pupil goes further but takes proportionally longer."
   ],

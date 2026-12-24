@@ -210,13 +210,13 @@ export const year9 = {
         q("Why does B transfer more energy overall?", "It runs for longer, enough to make up for its lower power.", "B transfers 50 J each second for 10 s, which gives 500 J. A transfers 100 J each second for 2 s, which gives 200 J.", "Its power is higher.", "It wastes less energy.")),
       teach("Efficiency",
         "Efficiency compares the useful energy transferred with the total energy supplied: efficiency = ⟦useful energy transferred by the device|total energy supplied to the device⟧. Multiply by 100 to give a percentage.",
-        q("A device receives 200 J and transfers 70 J usefully. What is its efficiency?", "35%, because ⟦70|200⟧ = 0.35", "Efficiency compares useful output with total input.", "70%, because 70 J is useful.", "65%, because that is the fraction wasted.")),
+        q("A device receives 200 J and transfers 70 J usefully. What is its efficiency?", "35%, because ⟦70|200⟧ = 0.35", "Efficiency = ⟦useful output|total input⟧ = ⟦70|200⟧ = 0.35.", "70%, because 70 J is useful.", "65%, because that is the fraction wasted.")),
       {...teach("Put it together",
         "To compare devices, work out the total energy from power × time. To compare how well they use that energy, calculate the efficiency from the useful output and the total input.",
         q("One lamp transfers 24 J of useful light from 60 J supplied. What fraction of its input was useful?", "0.4, or 40%", "Divide the useful 24 J by the total 60 J.", "0.6, or 60%", "2.5, or 250%")),
         worked: {title: "Calculate efficiency", lines: [
           "Efficiency = ⟦useful output|total input⟧. Use the same unit for both.",
-          "A lamp transfers 30 J by useful light from 120 J supplied. ⟦30|120⟧ = 0.25.",
+          "A lamp transfers 30 J by useful light from 120 J supplied. Efficiency = ⟦useful output|total input⟧ = ⟦30|120⟧ = 0.25.",
           "0.25 is the decimal efficiency. Multiply by 100 to write it as 25%."], visual: efficiencyExample}}
     ]),
 

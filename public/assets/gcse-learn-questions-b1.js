@@ -74,7 +74,7 @@ export const gcseLearnQuestionsB1 = {
     ["0.005 µm", "You divided by 1000. To change millimetres to micrometres, multiply by 1000."],
     ["50 µm", "Multiply by 1000, not by 10. 5 × 1000 = 5000 µm."],
     ["500 000 µm", "Multiply by 1000, not by 100 000. 5 × 1000 = 5000 µm."]],
-   ["An image of a cell is 18 mm long. The magnification is × 300. What is the real length of the cell?", "60 µm", "18 mm = 18 000 µm. Real size = ⟦18 000|300⟧ = 60 µm.",
+   ["An image of a cell is 18 mm long. The magnification is × 300. What is the real length of the cell?", "60 µm", "Magnification = ⟦size of image|size of real object⟧, so size of real object = ⟦size of image|magnification⟧. 18 mm = 18 000 µm. Size of real object = ⟦18 000|300⟧ = 60 µm.",
     ["0.06 µm", "You divided 18 by 300 without changing the units first. Change 18 mm to 18 000 µm."],
     ["5 400 000 µm", "You multiplied by the magnification. You must divide the image size by the magnification."],
     ["6 µm", "You changed millimetres to micrometres by multiplying by 100. Multiply by 1000."]],
@@ -83,7 +83,7 @@ export const gcseLearnQuestionsB1 = {
     ["1000 times", "That would be correct if cell X were 1 µm across. Divide 1000 by 10."],
     ["990 times", "You subtracted. To find how many times larger, divide 1000 by 10."]]
   ],
-  apply: ["An image of a cell is 24 mm long. The magnification is × 800. What is the real length of the cell?", "30 µm", "24 mm = 24 000 µm. Real size = ⟦24 000|800⟧ = 30 µm.",
+  apply: ["An image of a cell is 24 mm long. The magnification is × 800. What is the real length of the cell?", "30 µm", "Magnification = ⟦size of image|size of real object⟧, so size of real object = ⟦size of image|magnification⟧. 24 mm = 24 000 µm. Size of real object = ⟦24 000|800⟧ = 30 µm.",
    ["0.03 µm", "You divided 24 by 800 without changing the units. Change 24 mm to 24 000 µm first."],
    ["19 200 000 µm", "You multiplied by the magnification. Divide the image size by the magnification."],
    ["3 µm", "You changed millimetres to micrometres by multiplying by 100. Multiply by 1000."]]
