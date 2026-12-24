@@ -155,7 +155,7 @@ async function checkCourseContexts(page) {
 
   await page.goto(base + "/science-catch-up/lesson/?topic=salts-and-reactivity&year=10");
   const foundationOxidation = await lookup(page, "oxidation", "Oxidation");
-  assert.match(foundationOxidation, /gaining oxygen/i);
+  assert.match(foundationOxidation, /gains oxygen/i);
   assert.doesNotMatch(foundationOxidation, /electron/i);
   await close(page).click();
   await page.locator("details > summary").filter({hasText:"Higher Tier"}).click();
@@ -229,7 +229,7 @@ async function checkCourseContexts(page) {
   await page.goto(base + "/science-catch-up/lesson/?topic=wave-motion&year=11");
   assert.match(await page.locator("h1").innerText(), /wave/i);
   const waveMeaning = await lookup(page, "wavelength", "Wavelength");
-  assert.match(waveMeaning, /distance.*neighbouring waves/i);
+  assert.match(waveMeaning, /distance.*points in the same phase/i);
   await close(page).click();
 
   const units = [
