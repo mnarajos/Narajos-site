@@ -77,13 +77,13 @@ const words=[...ctx.window.SiteVocabularyData,...ctx.window.ALevelVocabularyData
 const pairs={
   "gcse-concentration-gradient": "SCI-0188",
   "concentration-gradient": "SCI-0188",
-  "gcse-stem-cell": "SCI-0869",
+  "gcse-stem-cell": "SCI-1259",
   "gcse-frequency": "SCI-0376",
   "gcse-amplitude": "SCI-0043",
   "gcse-weight": "SCI-0976",
   "gcse-resultant-force": "SCI-0797",
   "gcse-compound": "SCI-0185",
-  "ks3-compound": "SCI-0185",
+  "ks3-compound": "SCI-1256",
   "gcse-catalyst": "SCI-0127",
   "catalyst": "SCI-0127",
   "gcse-specific-heat-capacity": "SCI-0848",
@@ -132,7 +132,7 @@ const pairs={
   "eukaryotic-cell": "SCI-1176",
   "gcse-graph-gradient": "SCI-0402",
   "gradient-maths": "SCI-0402",
-  "gcse-sound": "SCI-0844",
+  "gcse-sound": "SCI-1250",
   "gcse-electromagnet": "SCI-0297",
   "ks3-electromagnet": "SCI-0297",
   "gcse-radiation": "SCI-0733",
@@ -169,29 +169,29 @@ const pairs={
   "gcse-photosynthesis": "SCI-1178"
 };
 Object.assign(pairs, {
-  "gcse-covalent-bond": "SCI-0223",
+  "gcse-covalent-bond": "SCI-1222",
   "gcse-polymer": "SCI-0686",
-  "gcse-intermolecular-forces": "SCI-0468",
+  "gcse-intermolecular-forces": "SCI-1223",
   "gcse-oxidation-foundation": "SCI-0627",
   "gcse-reduction-foundation": "SCI-0763",
   "gcse-reactivity-series": "SCI-0753",
   "gcse-dynamic-equilibrium": "SCI-0275",
   "gcse-cracking": "SCI-0224",
-  "gcse-chromatography": "SCI-0158",
-  "gcse-solvent": "SCI-0842",
+  "gcse-chromatography": "SCI-1224",
+  "gcse-solvent": "SCI-1225",
   "gcse-conservation-energy": "SCI-0202",
   "gcse-efficiency": "SCI-0282",
   "gcse-pressure": "SCI-0702",
-  "gcse-wavelength": "SCI-0973",
+  "gcse-wavelength": "SCI-1229",
   "gcse-refraction-foundation": "SCI-0769",
   "gcse-refraction": "SCI-0769",
   "gcse-magnetic-field": "SCI-0514",
-  "gcse-proportional": "SCI-0718",
+  "gcse-proportional": "SCI-1230",
   "gcse-resolution-measurement": "SCI-0791",
   "gcse-independent-variable": "SCI-0453",
   "gcse-dependent-variable": "SCI-0241",
   "gcse-control-variable": "SCI-1181",
-  "gcse-repeatable": "SCI-0781",
+  "gcse-repeatable": "SCI-1231",
   "gcse-anomaly": "SCI-0051",
   "gcse-gamma-ray": "SCI-0385",
   "gcse-acid-rain": "SCI-0012"
@@ -258,28 +258,28 @@ Object.assign(pairs, {
   "aaq-ovulation": "SCI-0625"
 });
 Object.assign(pairs, {
-  "ks3-aerobic-respiration": "SCI-0026",
+  "ks3-aerobic-respiration": "SCI-1257",
   "ks3-neutralisation": "SCI-0581",
-  "ks3-enzyme": "SCI-0323",
+  "ks3-enzyme": "SCI-1258",
   "ks3-particle": "SCI-0635",
-  "ks3-change-of-state": "SCI-0144"
+  "ks3-change-of-state": "SCI-1255"
 });
 Object.assign(pairs, {
-  "gcse-genotype": "SCI-0394",
+  "gcse-genotype": "SCI-1215",
   "gcse-phenotype": "SCI-0666",
-  "gcse-dominant": "SCI-0271",
-  "gcse-recessive": "SCI-0756",
+  "gcse-dominant": "SCI-1216",
+  "gcse-recessive": "SCI-1217",
   "gcse-relative-mass": "SCI-0771",
-  "gcse-momentum": "SCI-0559",
+  "gcse-momentum": "SCI-1228",
   "gcse-sustainable-development": "SCI-0892",
   "gcse-ionic-lattice": "SCI-0477",
-  "gcse-transverse-wave": "SCI-0930",
+  "gcse-transverse-wave": "SCI-1234",
   "gcse-recycling": "SCI-0757",
   "gcse-temperature": "SCI-0901",
   "gcse-finite-resource": "SCI-0359",
   "gcse-electrode": "SCI-0293",
-  "gcse-electronic-structure": "SCI-0304",
-  "gcse-longitudinal-wave": "SCI-0512",
+  "gcse-electronic-structure": "SCI-1235",
+  "gcse-longitudinal-wave": "SCI-1236",
   "gcse-magnetic-flux": "SCI-0516",
   "gcse-desalination": "SCI-0246",
   "gcse-thinking-distance": "SCI-0913",
@@ -287,20 +287,20 @@ Object.assign(pairs, {
   "gcse-avogadro-constant": "SCI-0076",
   "gcse-newton-s-first-law": "SCI-0584",
   "gcse-mixture": "SCI-0550",
-  "gcse-noble-gases": "SCI-0588",
+  "gcse-noble-gases": "SCI-1238",
   "gcse-non-renewable": "SCI-0594",
-  "gcse-vector-physics": "SCI-0957",
-  "gcse-period-wave": "SCI-0652",
-  "gcse-solid": "SCI-0838",
-  "gcse-particle": "SCI-0635",
+  "gcse-vector-physics": "SCI-1239",
+  "gcse-period-wave": "SCI-1240",
+  "gcse-solid": "SCI-1241",
+  "gcse-particle": "SCI-1243",
   "gcse-metal": "SCI-0541",
   "gcse-fuel": "SCI-0379",
-  "gcse-distillation": "SCI-0267",
-  "gcse-joule": "SCI-0482",
+  "gcse-distillation": "SCI-1244",
+  "gcse-joule": "SCI-1245",
   "gcse-air-resistance": "SCI-0029",
-  "gcse-balanced-forces": "SCI-0081",
-  "gcse-light": "SCI-0499",
-  "gcse-unbalanced-forces": "SCI-0939"
+  "gcse-balanced-forces": "SCI-1247",
+  "gcse-light": "SCI-1251",
+  "gcse-unbalanced-forces": "SCI-1252"
 } );
 Object.assign(pairs, {
   "messenger-rna": "SCI-1089",
@@ -354,57 +354,57 @@ Object.assign(pairs, {
   "restriction-endonuclease": "SCI-1074"
 });
 Object.assign(pairs, {
-  "gcse-nucleus-cell": "SCI-0602",
+  "gcse-nucleus-cell": "SCI-1202",
   "gcse-microscope-resolution": "SCI-1159",
-  "gcse-bile": "SCI-0089",
-  "gcse-capillary": "SCI-0114",
+  "gcse-bile": "SCI-1206",
+  "gcse-capillary": "SCI-1207",
   "gcse-pathogen": "SCI-0638",
-  "gcse-aerobic-respiration": "SCI-0026",
-  "gcse-anaerobic-respiration": "SCI-0047",
-  "gcse-respiration": "SCI-0795",
-  "gcse-homeostasis": "SCI-0430",
-  "gcse-insulin": "SCI-0466",
-  "gcse-stimulus": "SCI-0874",
-  "gcse-chromosome": "SCI-0160",
+  "gcse-aerobic-respiration": "SCI-1208",
+  "gcse-anaerobic-respiration": "SCI-1209",
+  "gcse-respiration": "SCI-1210",
+  "gcse-homeostasis": "SCI-1211",
+  "gcse-insulin": "SCI-1212",
+  "gcse-stimulus": "SCI-1213",
+  "gcse-chromosome": "SCI-1214",
   "gcse-antibody": "SCI-0057",
   "gcse-antibiotic": "SCI-0055",
   "gcse-hormone": "SCI-0435",
   "gcse-limiting-factor": "SCI-0503"
 });
 Object.assign(pairs, {
-  "gcse-natural-selection": "SCI-0570",
-  "gcse-community": "SCI-0177",
-  "gcse-transect": "SCI-0920",
+  "gcse-natural-selection": "SCI-1218",
+  "gcse-community": "SCI-1219",
+  "gcse-transect": "SCI-1220",
   "gcse-atom": "SCI-0068",
-  "gcse-element": "SCI-0308",
+  "gcse-element": "SCI-1221",
   "gcse-isotope": "SCI-0481",
   "gcse-greenhouse-gas": "SCI-0411",
-  "gcse-work-done": "SCI-0980",
-  "gcse-resistance": "SCI-0790",
+  "gcse-work-done": "SCI-1226",
+  "gcse-resistance": "SCI-1227",
   "gcse-infrared-radiation": "SCI-0459",
-  "gcse-periodic-table": "SCI-0654",
+  "gcse-periodic-table": "SCI-1232",
   "gcse-gravitational-potential-energy": "SCI-0408",
   "gcse-incomplete-combustion": "SCI-0451",
   "gcse-crude-oil": "SCI-0225",
-  "gcse-combustion": "SCI-0174",
+  "gcse-combustion": "SCI-1233",
   "gcse-magnetic-field-line": "SCI-0515",
   "gcse-permanent-magnet": "SCI-0657",
   "gcse-newton-s-second-law": "SCI-0585",
-  "gcse-group-7": "SCI-0416",
+  "gcse-group-7": "SCI-1237",
   "gcse-fleming-s-left-hand-rule": "SCI-0362",
-  "gcse-liquid": "SCI-0510",
-  "gcse-gravity": "SCI-0409",
-  "gcse-north-pole": "SCI-0595",
-  "gcse-south-pole": "SCI-0845",
+  "gcse-liquid": "SCI-1242",
+  "gcse-gravity": "SCI-1246",
+  "gcse-north-pole": "SCI-1248",
+  "gcse-south-pole": "SCI-1249",
   "gcse-uncertainty": "SCI-0940"
 });
 Object.assign(pairs, {"gcse-yield":"SCI-0985", "gcse-carbon-footprint":"SCI-0119", "gcse-reaction-profile":"SCI-0750", "gcse-ionic-compound":"SCI-0476", "gcse-neutralisation":"SCI-0581", "gcse-electrolysis":"SCI-0295", "gcse-fractional-distillation":"SCI-0370", "amylase":"SCI-0044"});
 Object.assign(pairs, {
-  "ks3-particle-model": "SCI-0636",
-  "ks3-cytoplasm": "SCI-0229",
-  "gcse-cytoplasm": "SCI-0229",
-  "gcse-organ": "SCI-0617",
-  "gcse-digestion": "SCI-0254"
+  "ks3-particle-model": "SCI-1254",
+  "ks3-cytoplasm": "SCI-1253",
+  "gcse-cytoplasm": "SCI-1203",
+  "gcse-organ": "SCI-1204",
+  "gcse-digestion": "SCI-1205"
 });
 Object.assign(pairs,{"ks3-protein":"SCI-0720"});
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
@@ -412,10 +412,10 @@ assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide cha
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
 assert.match(words.find(w=>w.id==='gcse-gamma-ray').here,/unstable atom/);
 assert.match(words.find(w=>w.id==='proportion').here,/Divide the part by the total/);
-assert.match(words.find(w=>w.id==='ks3-change-of-state').here,/substance stays the same/);
+assert.match(words.find(w=>w.id==='ks3-change-of-state').meaning,/substance stays the same/);
 assert.match(words.find(w=>w.id==='ks3-enzyme').here,/Most enzymes are proteins/);
-assert.match(words.find(w=>w.id==='gcse-vector-physics').here,/magnitude means size/);
-assert.match(words.find(w=>w.id==='gcse-period-wave').here,/pass a point/);
+assert.match(words.find(w=>w.id==='gcse-vector-physics').meaning,/size and direction/);
+assert.match(words.find(w=>w.id==='gcse-period-wave').meaning,/pass a point/);
 assert.match(words.find(w=>w.id==='nitrogen-fixation').here,/ammonia/);
 assert.match(words.find(w=>w.id==='insulin').here,/pancreatic beta cells/);
 assert.match(words.find(w=>w.id==='mark-recapture').here,/marked and released/);
@@ -428,16 +428,16 @@ assert.match(row('SCI-0860').note,/standard deviation/);
 assert.match(words.find(w=>w.id==='mitosis').here,/two nuclei/);
 assert.match(words.find(w=>w.id==='active-transport').here,/ATP/);
 assert.match(words.find(w=>w.id==='krebs-cycle').here,/ATP/);
-assert.match(words.find(w=>w.id==='gcse-bile').here,/gall bladder/);
+assert.match(words.find(w=>w.id==='gcse-bile').meaning,/gall bladder/);
 assert.match(words.find(w=>w.id==='gcse-nucleus-cell').here,/controls cell activities/);
 assert.match(row('SCI-0055').note,/viral infections/);
-assert.match(words.find(w=>w.id==='gcse-greenhouse-gas').here,/emitted by Earth/);
+assert.match(words.find(w=>w.id==='gcse-greenhouse-gas').meaning,/emitted by Earth/);
 assert.match(words.find(w=>w.id==='gcse-surface-area').here,/rate of exchange/);
-assert.match(words.find(w=>w.id==='ks3-particle-model').here,/moving/);
-assert.match(words.find(w=>w.id==='ks3-protein').here,/many jobs/);
-assert.match(words.find(w=>w.id==='gcse-cytoplasm').here,/chemical reactions/);
-assert.match(words.find(w=>w.id==='gcse-organ').here,/different tissues/);
-assert.match(words.find(w=>w.id==='gcse-digestion').here,/absorbed/);
+assert.match(words.find(w=>w.id==='ks3-particle-model').meaning,/moving/);
+assert.match(words.find(w=>w.id==='ks3-protein').meaning,/many jobs/);
+assert.match(words.find(w=>w.id==='gcse-cytoplasm').meaning,/chemical reactions/);
+assert.match(words.find(w=>w.id==='gcse-organ').meaning,/different tissues/);
+assert.match(words.find(w=>w.id==='gcse-digestion').meaning,/absorbed/);
 for (const [id,expected] of [['SCI-0229',/chemical reactions/],['SCI-0636',/moving/],['SCI-0617',/different tissues/],['SCI-0254',/absorbed/]]) assert.match(row(id).note,expected);
 assert.match(words.find(w=>w.id==='gcse-newton-s-second-law').here,/constant mass/);
 assert.match(words.find(w=>w.id==='gcse-uncertainty').here,/half the range/);
@@ -454,11 +454,11 @@ assert(!pictures.includes('SCI-0388@gcse') && pictures.includes('SCI-1188@gcse')
 for (const [oldId,newId] of [['SCI-0678','SCI-1190'],['SCI-0157','SCI-1191']]) assert(!pictures.includes(oldId+'@alevel-biology') && pictures.includes(newId+'@alevel-biology'));
 assert.match(row('SCI-1191').note,/Chlorophyll absorbs light/);
 assert.match(row('SCI-1192').note,/DNA.*cytoplasm/);
-assert.match(row('SCI-0720').note,/many jobs/);
+assert.match(row('SCI-0720').definition,/many jobs/);
 assert(pictures.includes('SCI-1192@alevel-biology'));
 assert(pictures.includes('SCI-1194@gcse'));
 assert(pictures.includes('SCI-1196@alevel-biology'));
 assert.match(row('SCI-1196').note,/specific immune responses/);
-assert.match(row('SCI-1199').note,/electrostatic.*delocalised/);
-assert.match(words.find(w=>w.id==='gcse-metallic-bonding').here,/electrostatic.*delocalised/);
+assert.match(row('SCI-1199').note,/strong/);
+assert.match(words.find(w=>w.id==='gcse-metallic-bonding').meaning,/electrostatic.*delocalised/i);
 console.log('Course-specific wording: course splits, thirty-five saved-card moves, picture links and reviewed glossary definitions checked.');

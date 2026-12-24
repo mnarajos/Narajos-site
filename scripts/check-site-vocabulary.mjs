@@ -141,7 +141,7 @@ async function checkCourseContexts(page) {
   await close(page).click();
   await page.goto(base + "/science-catch-up/lesson/?topic=energy-stores");
   const physics = await lookup(page, "work done", "Work done");
-  assert.match(physics, /force.*movement/i);
+  assert.match(physics, /force.*moves/i);
   await close(page).click();
   await page.goto(base + "/science-catch-up/lesson/?topic=atomic-number");
   const atomicNucleus = await lookup(page, "nucleus", "Nucleus (atom)");
@@ -149,7 +149,7 @@ async function checkCourseContexts(page) {
   await close(page).click();
   await page.goto(base + "/science-catch-up/lesson/?topic=cell-structures");
   const cellNucleus = await lookup(page, "nucleus", "Nucleus (cell)");
-  assert.match(cellNucleus, /cell.*DNA/i);
+  assert.match(cellNucleus, /cell.*genetic material/i);
   assert.notEqual(atomicNucleus, cellNucleus);
   await close(page).click();
 
@@ -223,13 +223,13 @@ async function checkCourseContexts(page) {
   await page.goto(base + "/science-catch-up/lesson/?topic=respiration-exercise&year=10&route=learn");
   assert.match(await lookup(page, "aerobic respiration", "Aerobic respiration"), /use oxygen/i);
   await close(page).click();
-  assert.match(await lookup(page, "anaerobic respiration", "Anaerobic respiration"), /without oxygen/i);
+  assert.match(await lookup(page, "anaerobic respiration", "Anaerobic respiration"), /without using oxygen/i);
   await close(page).click();
 
   await page.goto(base + "/science-catch-up/lesson/?topic=wave-motion&year=11");
   assert.match(await page.locator("h1").innerText(), /wave/i);
   const waveMeaning = await lookup(page, "wavelength", "Wavelength");
-  assert.match(waveMeaning, /distance.*points in the same phase/i);
+  assert.match(waveMeaning, /distance.*corresponding points/i);
   await close(page).click();
 
   const units = [
@@ -397,7 +397,7 @@ async function checkAssessment(page) {
     await respirationCheck.getByRole("button", {name:"Hint",exact:true}).click();
     await contextualTerm.press("Enter");
     const definition = await panel(page).locator(".vocabulary-meaning").innerText();
-    assert.match(definition, /without oxygen/i);
+    assert.match(definition, /without using oxygen/i);
     assert.doesNotMatch(definition, task === 3 ? /carbon dioxide/i : /partly|incomplete/i,
       "The definition must not disclose this task's answer");
     await close(page).click();
@@ -433,7 +433,7 @@ async function checkMobile(page) {
   const scrollBefore = await page.evaluate(() => scrollY);
   await target.tap();
   assert.equal(await panel(page).locator(".vocabulary-excerpt").count(), 0);
-  assert.match(await panel(page).innerText(), /elements chemically combined/i);
+  assert.match(await panel(page).innerText(), /types of atom chemically bonded/i);
   const bounds = await panel(page).boundingBox();
   assert(Math.abs(bounds.y + bounds.height - 844) < 3);
   await capture(page, "ks3-phone");

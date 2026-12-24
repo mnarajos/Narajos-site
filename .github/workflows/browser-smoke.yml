@@ -444,6 +444,8 @@ jobs:
         run: node scripts/check-site-vocabulary.mjs
       - name: Test science dictionary and personal flashcards
         run: node scripts/check-science-dictionary.mjs
+      - name: Test GCSE and KS3 clarity and saved-card moves
+        run: node scripts/check-gcse-ks3-clarity-review.mjs
       - name: Test pictures shown with keyword definitions
         run: node scripts/check-keyword-pictures.mjs
       - name: Test wording review page
