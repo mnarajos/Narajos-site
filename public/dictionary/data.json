@@ -6752,7 +6752,7 @@
       "id": "SCI-1058",
       "term": "gross primary productivity",
       "sense": "General",
-      "definition": "The total chemical energy fixed by producers through photosynthesis per unit time.",
+      "definition": "The total chemical energy fixed by producers through photosynthesis per unit area per unit time.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -9474,7 +9474,7 @@
       "id": "SCI-1061",
       "term": "net primary productivity",
       "sense": "General",
-      "definition": "Producer energy remaining after subtracting energy used in their respiration.",
+      "definition": "The chemical energy left in producers after their respiratory losses, per unit area per unit time.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
