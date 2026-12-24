@@ -3123,10 +3123,6 @@
     {
       "lesson": "p6-uses",
       "reason": "Relevant applications are split across several spectrum videos; no single concise match selected for this overview."
-    },
-    {
-      "lesson": "p2-power",
-      "reason": "Cognito’s Energy & Power Formulas page (2.9) has notes but no video. The Power & Work Done video does not teach P = VI, P = I²R or E = QV."
     }
   ],
   "gcseAddedMappings": {
@@ -3770,6 +3766,13 @@
       {
         "id": "LUHGFLR2p8k",
         "name": "Internal energy & specific heat capacity"
+      }
+    ],
+    "p2-power": [
+      {
+        "id": "WKvQLrXOqik",
+        "name": "Electrical power and energy: E = QV and P = VI",
+        "creator": "Foster’s Physics"
       }
     ]
   },
