@@ -5622,5 +5622,56 @@
       "errors": [],
       "metadata_available": true
     }
+  },
+  "Y0eDQ0dOpTM": {
+    "creator": "Freesciencelessons",
+    "source": "https://www.youtube.com/watch?v=Y0eDQ0dOpTM",
+    "title": "GCSE Chemistry Revision \"Bonding in Polymers\"",
+    "uploadDate": "2024-04-25",
+    "duration": "PT3M34S",
+    "description": "Teaches the structure of polymers, the repeating unit, and why most polymers are solids at room temperature. The transcript was read in full on 24 December 2026.",
+    "linkCheck": {
+      "id": "Y0eDQ0dOpTM",
+      "embed": "https://www.youtube-nocookie.com/embed/Y0eDQ0dOpTM",
+      "checked_at": "2026-12-24",
+      "http": 200,
+      "title": "GCSE Chemistry Revision \"Bonding in Polymers\"",
+      "errors": [],
+      "metadata_available": true
+    }
+  },
+  "8DUP4bXqwb0": {
+    "creator": "The Science Break",
+    "source": "https://www.youtube.com/watch?v=8DUP4bXqwb0",
+    "title": "AQA GCSE Biology: Metabolism Explained | GCSE 9-1 Revision",
+    "uploadDate": "2019-01-16",
+    "duration": "PT5M8S",
+    "description": "Teaches the metabolic reactions of plants and animals, and that enzymes control them. Does not say that respiration supplies the energy for the other reactions, which the Learn page covers. The transcript was read in full on 24 December 2026.",
+    "linkCheck": {
+      "id": "8DUP4bXqwb0",
+      "embed": "https://www.youtube-nocookie.com/embed/8DUP4bXqwb0",
+      "checked_at": "2026-12-24",
+      "http": 200,
+      "title": "AQA GCSE Biology: Metabolism Explained | GCSE 9-1 Revision",
+      "errors": [],
+      "metadata_available": true
+    }
+  },
+  "L0iivb-acqU": {
+    "creator": "Freesciencelessons",
+    "source": "https://www.youtube.com/watch?v=L0iivb-acqU",
+    "title": "GCSE Physics Revision \"Uses of EM waves\"",
+    "uploadDate": "2018-01-29",
+    "duration": "PT4M18S",
+    "description": "Teaches the uses of all seven types of wave, and why each type suits its use (Higher tier). Mentions diffraction and says that the word is not on the specification. The transcript was read in full on 24 December 2026.",
+    "linkCheck": {
+      "id": "L0iivb-acqU",
+      "embed": "https://www.youtube-nocookie.com/embed/L0iivb-acqU",
+      "checked_at": "2026-12-24",
+      "http": 200,
+      "title": "GCSE Physics Revision \"Uses of EM waves\"",
+      "errors": [],
+      "metadata_available": true
+    }
   }
 }
