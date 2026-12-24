@@ -13,7 +13,7 @@ A keyword's definition can show one picture, in the lesson pop-up and in the Sci
 
 ## Choices made while building (not yet confirmed by Dr Narajos)
 
-- Flashcards show no pictures, because a picture could give the answer away.
+- Flashcards show no pictures beside a definition, because a picture could give the answer away. Photo cards, where the photo is the question, are separate: see 5i in the [flashcard standard](flashcard-standard.md).
 - In a question that has not been answered yet, the pop-up shows the definition without its picture, for the same reason. The engine passes `picture: false`.
 
 ## Where things are
