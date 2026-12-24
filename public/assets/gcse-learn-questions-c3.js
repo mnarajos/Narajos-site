@@ -594,7 +594,7 @@ export const gcseLearnQuestionsC3 = {
     ["41", "You did not multiply the bracket by 2."],
     ["42", "You multiplied only the hydrogen by 2."],
     ["82", "You multiplied the magnesium by 2 as well."]],
-   ["The Mᵣ of methane, CH₄, is 16. What is the percentage by mass of hydrogen in methane? (Aᵣ: H = 1)", "25%", "Percentage by mass = ⟦Aᵣ × number of atoms|Mᵣ of the compound⟧ × 100 = ⟦1 × 4|16⟧ × 100 = 25%",
+   ["The Mᵣ of methane, CH₄, is 16. What is the percentage by mass of hydrogen in methane? (Aᵣ: H = 1)", "25%", "Percentage by mass = ⟦Aᵣ × number of atoms|Mᵣ of the compound⟧ × 100% = ⟦1 × 4|16⟧ × 100% = 25%",
     ["6.25%", "This is for one hydrogen atom. There are four."],
     ["75%", "This is the percentage by mass of carbon."],
     ["400%", "This is upside down. The Mᵣ of the compound goes on the bottom."]],
