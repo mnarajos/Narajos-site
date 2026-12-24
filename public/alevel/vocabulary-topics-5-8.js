@@ -531,9 +531,9 @@
   // 3.7 Inheritance, populations and ecosystems
   add(7, "genterms", ["a4-dnachrom", "a4-meiosis"], [genomics], [
     {id: "genotype", term: "Genotype", variants: ["genotypes", "genetic constitution"],
-      meaning: "The genetic constitution of an organism.", here: "It can also refer to an organism’s genetic make-up more generally."},
+      meaning: "The genetic constitution of an organism."},
     {id: "phenotype", term: "Phenotype", variants: ["phenotypes", "phenotypic"],
-      meaning: "The expression of an organism's genetic constitution and its interaction with the environment.", here: "They depend on the organism’s genes and its environment."},
+      meaning: "The expression of an organism's genetic constitution and its interaction with the environment."},
     {id: "dominant", term: "Dominant allele", variants: ["dominant alleles", "dominant"], meaning: "An allele that affects the trait even when just one copy is present.",
       match: {cue: "\\b(?:alleles?|genes?|genotypes?|phenotypes?|recessive|inherit\\w*|heterozyg\\w*)\\b"}},
     {id: "recessive", term: "Recessive allele", variants: ["recessive alleles", "recessive"], meaning: "An allele whose effect on the trait is hidden when a dominant allele is also present.",
