@@ -5748,23 +5748,23 @@ GEN.conc=function(h){
  var c=pick([5,10,15,20,25,40,50]);
  if(!h){var v=pick([0.5,2,4,5]),m=r6(c*v);return numQ(m+" g of solute is dissolved to make "+v+" dm³ of solution. Calculate the concentration in g/dm³.",c,"g/dm³","Concentration = ⟦mass|volume⟧ = "+"⟦"+m+"|"+v+"⟧"+" = "+c+" g/dm³.");}
  var vc=pick([100,200,250,500]),vd=vc/1000,m2=r6(c*vd);
- if(Math.random()<0.5)return numQ(m2+" g of solute is dissolved to make "+vc+" cm³ of solution. Calculate the concentration in g/dm³.",c,"g/dm³",vc+" cm³ = "+vd+" dm³. Concentration = "+"⟦"+m2+"|"+vd+"⟧"+" = "+c+" g/dm³.");
- return numQ("A solution has a concentration of "+c+" g/dm³. What mass of solute is in "+vc+" cm³ of this solution?",m2,"g",vc+" cm³ = "+vd+" dm³. Mass = concentration × volume = "+c+" × "+vd+" = "+m2+" g.");
+ if(Math.random()<0.5)return numQ(m2+" g of solute is dissolved to make "+vc+" cm³ of solution. Calculate the concentration in g/dm³.",c,"g/dm³","Concentration = ⟦mass|volume⟧. "+vc+" cm³ = "+vd+" dm³. Concentration = "+"⟦"+m2+"|"+vd+"⟧"+" = "+c+" g/dm³.");
+ return numQ("A solution has a concentration of "+c+" g/dm³. What mass of solute is in "+vc+" cm³ of this solution?",m2,"g","Concentration = ⟦mass|volume⟧, so mass = concentration × volume. "+vc+" cm³ = "+vd+" dm³. Mass = "+c+" × "+vd+" = "+m2+" g.");
 };
 var MOL=[["water","H_2O",18],["carbon dioxide","CO_2",44],["magnesium oxide","MgO",40],["sodium hydroxide","NaOH",40],["calcium carbonate","CaCO_3",100],["methane","CH_4",16],["sodium chloride","NaCl",58.5],["oxygen","O_2",32],["ammonia","NH_3",17]];
 GEN.moles=function(){
  var s=pick(MOL),n=pick([0.1,0.2,0.25,0.5,1.5,2,3,4]),m=r6(n*s[2]);
- if(Math.random()<0.5)return numQ("How many moles are in "+m+" g of "+s[0]+", "+s[1]+"? (M_r = "+s[2]+")",n,"mol","Moles = mass ÷ M_r = "+"⟦"+m+"|"+s[2]+"⟧"+" = "+n+" mol.");
- return numQ("What is the mass of "+n+" mol of "+s[0]+", "+s[1]+"? (M_r = "+s[2]+")",m,"g","Mass = moles × M_r = "+n+" × "+s[2]+" = "+m+" g.");
+ if(Math.random()<0.5)return numQ("How many moles are in "+m+" g of "+s[0]+", "+s[1]+"? (M_r = "+s[2]+")",n,"mol","Moles = ⟦mass|M_r⟧ = "+"⟦"+m+"|"+s[2]+"⟧"+" = "+n+" mol.");
+ return numQ("What is the mass of "+n+" mol of "+s[0]+", "+s[1]+"? (M_r = "+s[2]+")",m,"g","Moles = ⟦mass|M_r⟧, so mass = moles × M_r = "+n+" × "+s[2]+" = "+m+" g.");
 };
 
 /* Biology calculations */
 GEN.mag=function(h){
  var M=pick([50,100,200,400,500,1000]),A=pick([0.01,0.02,0.05,0.1,0.2]),I=r6(M*A),w=ri(0,2);
- if(h){var um=r6(A*1000);return numQ("The image of a cell is "+I+" mm long. The magnification is ×"+M+". Calculate the real length of the cell in micrometres (µm).",um,"µm","Real size = ⟦image|magnification⟧ = "+"⟦"+I+"|"+M+"⟧"+" = "+A+" mm. Then "+A+" × 1000 = "+um+" µm.");}
- if(w===0)return numQ("The image of a cell is "+I+" mm long. The real cell is "+A+" mm long. Calculate the magnification.",M,"times (×)","Magnification = ⟦image size|real size⟧ = "+"⟦"+I+"|"+A+"⟧"+" = ×"+M+".");
- if(w===1)return numQ("The image of a cell is "+I+" mm long. The magnification is ×"+M+". Calculate the real length of the cell in mm.",A,"mm","Real size = ⟦image size|magnification⟧ = "+"⟦"+I+"|"+M+"⟧"+" = "+A+" mm.");
- return numQ("A cell is "+A+" mm long. It is viewed at a magnification of ×"+M+". Calculate the length of the image in mm.",I,"mm","Image size = real size × magnification = "+A+" × "+M+" = "+I+" mm.");
+ if(h){var um=r6(A*1000);return numQ("The image of a cell is "+I+" mm long. The magnification is ×"+M+". Calculate the real length of the cell in micrometres (µm).",um,"µm","Magnification = ⟦size of image|size of real object⟧. Size of real object = ⟦size of image|magnification⟧ = "+"⟦"+I+"|"+M+"⟧"+" = "+A+" mm. Then "+A+" × 1000 = "+um+" µm.");}
+ if(w===0)return numQ("The image of a cell is "+I+" mm long. The real cell is "+A+" mm long. Calculate the magnification.",M,"times (×)","Magnification = ⟦size of image|size of real object⟧ = "+"⟦"+I+"|"+A+"⟧"+" = ×"+M+".");
+ if(w===1)return numQ("The image of a cell is "+I+" mm long. The magnification is ×"+M+". Calculate the real length of the cell in mm.",A,"mm","Magnification = ⟦size of image|size of real object⟧. Size of real object = ⟦size of image|magnification⟧ = "+"⟦"+I+"|"+M+"⟧"+" = "+A+" mm.");
+ return numQ("A cell is "+A+" mm long. It is viewed at a magnification of ×"+M+". Calculate the length of the image in mm.",I,"mm","Magnification = ⟦size of image|size of real object⟧. Size of image = magnification × size of real object = "+M+" × "+A+" = "+I+" mm.");
 };
 GEN.pct=function(){
  var s=pick([2,2.5,4,5,8]),p=pick([-30,-20,-10,10,20,25,40]),e=r6(s*(1+p/100)),up=p>0,d=r6(Math.abs(e-s));
@@ -5776,37 +5776,37 @@ GEN.pct=function(){
 GEN.ke=function(h){
  var m=pick([2,4,6,10,50,60,1000]),v=ri(2,12),E=0.5*m*v*v;
  if(!h)return numQ("A "+nf(m)+" kg object moves at "+v+" m/s. Calculate its kinetic energy.",E,"J","E_k = 0.5 × m × v^2 = 0.5 × "+nf(m)+" × "+v+"^2 = "+nf(E)+" J.");
- return numQ("A "+nf(m)+" kg object has "+nf(E)+" J of kinetic energy. Calculate its speed.",v,"m/s","v^2 = 2 × E_k ÷ m = 2 × "+"⟦"+nf(E)+"|"+nf(m)+"⟧"+" = "+(v*v)+", so v = "+v+" m/s.");
+ return numQ("A "+nf(m)+" kg object has "+nf(E)+" J of kinetic energy. Calculate its speed.",v,"m/s","E_k = 0.5 × m × v^2, so v^2 = ⟦2 × E_k|m⟧ = 2 × "+"⟦"+nf(E)+"|"+nf(m)+"⟧"+" = "+(v*v)+", so v = "+v+" m/s.");
 };
 GEN.gpe=function(h){
  var m=pick([0.5,2,5,10,20,50,60]),ht=ri(2,20),E=r6(m*9.8*ht);
  if(!h)return numQ("A "+m+" kg object is lifted "+ht+" m. Gravitational field strength = 9.8 N/kg. Calculate the gravitational potential energy it gains.",E,"J","E_p = m × g × h = "+m+" × 9.8 × "+ht+" = "+nf(E)+" J.");
- return numQ("A "+m+" kg object gains "+nf(E)+" J of gravitational potential energy. Gravitational field strength = 9.8 N/kg. Calculate the height it was lifted.",ht,"m","h = E_p ÷ (m × g) = "+nf(E)+" ÷ ("+m+" × 9.8) = "+ht+" m.");
+ return numQ("A "+m+" kg object gains "+nf(E)+" J of gravitational potential energy. Gravitational field strength = 9.8 N/kg. Calculate the height it was lifted.",ht,"m","E_p = m × g × h, so h = ⟦E_p|m × g⟧ = ⟦"+nf(E)+"|"+m+" × 9.8⟧ = "+ht+" m.");
 };
 GEN.power=function(h){
  var P=pick([20,40,60,100,500,1500,2000]),t=pick([5,10,20,30,60,120]),E=P*t;
  if(!h)return numQ("A device transfers "+nf(E)+" J of energy in "+t+" s. Calculate its power.",P,"W","Power = ⟦energy|time⟧ = "+"⟦"+nf(E)+"|"+t+"⟧"+" = "+nf(P)+" W.");
- if(Math.random()<0.5)return numQ("A "+nf(P)+" W device is switched on for "+t+" s. Calculate the energy it transfers.",E,"J","Energy = power × time = "+nf(P)+" × "+t+" = "+nf(E)+" J.");
- return numQ("A "+nf(P)+" W device transfers "+nf(E)+" J of energy. Calculate the time this takes.",t,"s","Time = ⟦energy|power⟧ = "+"⟦"+nf(E)+"|"+nf(P)+"⟧"+" = "+t+" s.");
+ if(Math.random()<0.5)return numQ("A "+nf(P)+" W device is switched on for "+t+" s. Calculate the energy it transfers.",E,"J","Power = ⟦energy|time⟧, so energy = power × time = "+nf(P)+" × "+t+" = "+nf(E)+" J.");
+ return numQ("A "+nf(P)+" W device transfers "+nf(E)+" J of energy. Calculate the time this takes.",t,"s","Power = ⟦energy|time⟧, so time = ⟦energy|power⟧ = "+"⟦"+nf(E)+"|"+nf(P)+"⟧"+" = "+t+" s.");
 };
 GEN.eff=function(h){
  var T=pick([200,400,500,800,1000,2000]),p=5*ri(2,18),u=r6(T*p/100),dec=r6(p/100);
  if(!h)return numQ("A device is supplied with "+nf(T)+" J of energy. It transfers "+nf(u)+" J usefully. Calculate its efficiency as a percentage.",p,"%","Efficiency = ⟦useful output|total input⟧ = "+"⟦"+nf(u)+"|"+nf(T)+"⟧"+" = "+dec+", which is "+p+"%.");
- if(Math.random()<0.5)return numQ("A device has an efficiency of "+dec+". It is supplied with "+nf(T)+" J of energy. Calculate the useful energy output.",u,"J","Useful output = efficiency × total input = "+dec+" × "+nf(T)+" = "+nf(u)+" J.");
- return numQ("A device has an efficiency of "+dec+". Its useful energy output is "+nf(u)+" J. Calculate the total energy input.",T,"J","Total input = ⟦useful output|efficiency⟧ = "+"⟦"+nf(u)+"|"+dec+"⟧"+" = "+nf(T)+" J.");
+ if(Math.random()<0.5)return numQ("A device has an efficiency of "+dec+". It is supplied with "+nf(T)+" J of energy. Calculate the useful energy output.",u,"J","Efficiency = ⟦useful output|total input⟧, so useful output = efficiency × total input = "+dec+" × "+nf(T)+" = "+nf(u)+" J.");
+ return numQ("A device has an efficiency of "+dec+". Its useful energy output is "+nf(u)+" J. Calculate the total energy input.",T,"J","Efficiency = ⟦useful output|total input⟧, so total input = ⟦useful output|efficiency⟧ = "+"⟦"+nf(u)+"|"+dec+"⟧"+" = "+nf(T)+" J.");
 };
 var SHC=[["water",4200],["aluminium",900],["iron",450],["copper",385],["oil",2000]];
 GEN.shc=function(h){
  var s=pick(SHC),m=pick([0.5,1,2,3]),dT=pick([5,10,20,40]),E=r6(m*s[1]*dT),eq=" Use ΔE = m × c × Δθ.";
- if(!h)return numQ(m+" kg of "+s[0]+" is heated so that its temperature rises by "+dT+" °C. The specific heat capacity of "+s[0]+" is "+s[1]+" J/kg °C. Calculate the energy transferred."+eq,E,"J","ΔE = "+m+" × "+s[1]+" × "+dT+" = "+nf(E)+" J.");
- if(Math.random()<0.5)return numQ(nf(E)+" J of energy is transferred to "+m+" kg of "+s[0]+". The specific heat capacity of "+s[0]+" is "+s[1]+" J/kg °C. Calculate the temperature rise."+eq,dT,"°C","Δθ = ΔE ÷ (m × c) = "+nf(E)+" ÷ ("+m+" × "+s[1]+") = "+dT+" °C.");
- return numQ(nf(E)+" J of energy raises the temperature of "+m+" kg of a substance by "+dT+" °C. Calculate its specific heat capacity."+eq,s[1],"J/kg °C","c = ΔE ÷ (m × Δθ) = "+nf(E)+" ÷ ("+m+" × "+dT+") = "+s[1]+" J/kg °C.");
+ if(!h)return numQ(m+" kg of "+s[0]+" is heated so that its temperature rises by "+dT+" °C. The specific heat capacity of "+s[0]+" is "+s[1]+" J/kg °C. Calculate the energy transferred."+eq,E,"J","ΔE = m × c × Δθ = "+m+" × "+s[1]+" × "+dT+" = "+nf(E)+" J.");
+ if(Math.random()<0.5)return numQ(nf(E)+" J of energy is transferred to "+m+" kg of "+s[0]+". The specific heat capacity of "+s[0]+" is "+s[1]+" J/kg °C. Calculate the temperature rise."+eq,dT,"°C","ΔE = m × c × Δθ, so Δθ = ⟦ΔE|m × c⟧ = ⟦"+nf(E)+"|"+m+" × "+s[1]+"⟧ = "+dT+" °C.");
+ return numQ(nf(E)+" J of energy raises the temperature of "+m+" kg of a substance by "+dT+" °C. Calculate its specific heat capacity."+eq,s[1],"J/kg °C","ΔE = m × c × Δθ, so c = ⟦ΔE|m × Δθ⟧ = ⟦"+nf(E)+"|"+m+" × "+dT+"⟧ = "+s[1]+" J/kg °C.");
 };
 GEN.epe=function(h){
  var k=pick([20,40,50,100,200,400]),e=pick([0.1,0.2,0.3,0.5]),E=r6(0.5*k*e*e),eq=" Use E_e = 0.5 × k × e^2.";
- if(!h)return numQ("A spring with a spring constant of "+k+" N/m is stretched by "+e+" m. Calculate the elastic potential energy stored."+eq,E,"J","E_e = 0.5 × "+k+" × "+e+"^2 = 0.5 × "+k+" × "+r6(e*e)+" = "+E+" J.");
+ if(!h)return numQ("A spring with a spring constant of "+k+" N/m is stretched by "+e+" m. Calculate the elastic potential energy stored."+eq,E,"J","E_e = 0.5 × k × e^2 = 0.5 × "+k+" × "+e+"^2 = 0.5 × "+k+" × "+r6(e*e)+" = "+E+" J.");
  var cm=r6(e*100);
- return numQ("A spring with a spring constant of "+k+" N/m is stretched by "+cm+" cm. Calculate the elastic potential energy stored."+eq,E,"J",cm+" cm = "+e+" m. E_e = 0.5 × "+k+" × "+e+"^2 = "+E+" J.");
+ return numQ("A spring with a spring constant of "+k+" N/m is stretched by "+cm+" cm. Calculate the elastic potential energy stored."+eq,E,"J",cm+" cm = "+e+" m. E_e = 0.5 × k × e^2 = 0.5 × "+k+" × "+e+"^2 = "+E+" J.");
 };
 
 /* More skills: surface area to volume, relative atomic mass, reacting masses, half equations, salts, electrolysis, electronic structure */
@@ -5892,7 +5892,7 @@ function three(h,a,b,c){return EASY||!h?a():(Math.random()<0.5?b():c());}
 GEN.rf=function(h){
  var sv=pick([8,10,12,20]),rf=pick([0.2,0.25,0.4,0.5,0.75,0.8]),d=r6(rf*sv);
  if(!h)return numQ("On a chromatogram, a spot moved "+d+" cm from the start line. The solvent moved "+sv+" cm. Calculate the R_f value.",rf,"","R_f = ⟦distance moved by substance|distance moved by solvent⟧ = "+"⟦"+d+"|"+sv+"⟧"+" = "+rf+".");
- return numQ("A dye has an R_f value of "+rf+". The solvent moved "+sv+" cm from the start line. How far did the dye move?",d,"cm","Distance moved by substance = R_f × distance moved by solvent = "+rf+" × "+sv+" = "+d+" cm.");
+ return numQ("A dye has an R_f value of "+rf+". The solvent moved "+sv+" cm from the start line. How far did the dye move?",d,"cm","R_f = ⟦distance moved by substance|distance moved by solvent⟧, so distance moved by substance = R_f × distance moved by solvent = "+rf+" × "+sv+" = "+d+" cm.");
 };
 GEN.rate=function(h){
  var t=pick([10,20,25,40,50]),r=pick([0.2,0.4,0.5,1.2,1.5,2]),v=r6(r*t);
@@ -5903,80 +5903,80 @@ GEN.rate=function(h){
 GEN.charge=function(h){
  var I=pick([0.2,0.5,2,3,5]),t=pick([10,20,30,60,120]),Q=r6(I*t);
  return three(h,function(){return numQ("A current of "+I+" A flows for "+t+" s. Calculate the charge that flows.",Q,"C","Q = I × t = "+I+" × "+t+" = "+Q+" C.");},
-  function(){return numQ("A charge of "+Q+" C flows through a lamp in "+t+" s. Calculate the current.",I,"A","I = ⟦Q|t⟧ = "+"⟦"+Q+"|"+t+"⟧"+" = "+I+" A.");},
-  function(){return numQ("A current of "+I+" A transfers a charge of "+Q+" C. Calculate the time this takes.",t,"s","t = ⟦Q|I⟧ = "+"⟦"+Q+"|"+I+"⟧"+" = "+t+" s.");});
+  function(){return numQ("A charge of "+Q+" C flows through a lamp in "+t+" s. Calculate the current.",I,"A","Q = I × t, so I = ⟦Q|t⟧ = "+"⟦"+Q+"|"+t+"⟧"+" = "+I+" A.");},
+  function(){return numQ("A current of "+I+" A transfers a charge of "+Q+" C. Calculate the time this takes.",t,"s","Q = I × t, so t = ⟦Q|I⟧ = "+"⟦"+Q+"|"+I+"⟧"+" = "+t+" s.");});
 };
 GEN.ohm=function(h){
  var I=pick([0.1,0.2,0.5,2,3]),R=pick([5,10,12,20,40]),V=r6(I*R);
  return three(h,function(){return numQ("A current of "+I+" A flows through a "+R+" Ω resistor. Calculate the potential difference across it.",V,"V","V = I × R = "+I+" × "+R+" = "+V+" V.",{calculation:"ohm-voltage"});},
-  function(){return numQ("The potential difference across a resistor is "+V+" V. The current through it is "+I+" A. Calculate its resistance.",R,"Ω","R = ⟦V|I⟧ = "+"⟦"+V+"|"+I+"⟧"+" = "+R+" Ω.",{calculation:"ohm-resistance"});},
-  function(){return numQ("The potential difference across a "+R+" Ω resistor is "+V+" V. Calculate the current through it.",I,"A","I = ⟦V|R⟧ = "+"⟦"+V+"|"+R+"⟧"+" = "+I+" A.",{calculation:"ohm-current"});});
+  function(){return numQ("The potential difference across a resistor is "+V+" V. The current through it is "+I+" A. Calculate its resistance.",R,"Ω","V = I × R, so R = ⟦V|I⟧ = "+"⟦"+V+"|"+I+"⟧"+" = "+R+" Ω.",{calculation:"ohm-resistance"});},
+  function(){return numQ("The potential difference across a "+R+" Ω resistor is "+V+" V. Calculate the current through it.",I,"A","V = I × R, so I = ⟦V|R⟧ = "+"⟦"+V+"|"+R+"⟧"+" = "+I+" A.",{calculation:"ohm-current"});});
 };
 GEN.epower=function(h){
  var V=pick([3,6,12,230]),I=pick([0.5,2,4,10]),P=r6(V*I);
  return three(h,function(){return numQ("The potential difference across a device is "+V+" V. The current through it is "+I+" A. Calculate its power.",P,"W","P = V × I = "+V+" × "+I+" = "+nf(P)+" W.",{calculation:"power-vi"});},
-  function(){return numQ("A "+nf(P)+" W device is connected to a "+V+" V supply. Calculate the current through it.",I,"A","I = ⟦P|V⟧ = "+"⟦"+nf(P)+"|"+V+"⟧"+" = "+I+" A.",{calculation:"power-current"});},
+  function(){return numQ("A "+nf(P)+" W device is connected to a "+V+" V supply. Calculate the current through it.",I,"A","P = V × I, so I = ⟦P|V⟧ = "+"⟦"+nf(P)+"|"+V+"⟧"+" = "+I+" A.",{calculation:"power-current"});},
   function(){var i2=pick([2,3,5]),R=pick([4,10,20]),p2=i2*i2*R;return numQ("A current of "+i2+" A flows through a "+R+" Ω resistor. Calculate the power. Use P = I^2 × R.",p2,"W","P = I^2 × R = "+i2+"^2 × "+R+" = "+(i2*i2)+" × "+R+" = "+p2+" W.",{calculation:"power-heating"});});
 };
 GEN.density=function(h){
  var rho=pick([0.8,1,2.7,7.9,8.9,11.3]),V=pick([10,20,50,100]),m=r6(rho*V);
  return three(h,function(){return numQ("A block has a mass of "+m+" g and a volume of "+V+" cm³. Calculate its density.",rho,"g/cm³","Density = ⟦mass|volume⟧ = "+"⟦"+m+"|"+V+"⟧"+" = "+rho+" g/cm³.");},
-  function(){return numQ("A material has a density of "+rho+" g/cm³. Calculate the mass of "+V+" cm³ of it.",m,"g","Mass = density × volume = "+rho+" × "+V+" = "+m+" g.");},
-  function(){return numQ("A material has a density of "+rho+" g/cm³. A piece of it has a mass of "+m+" g. Calculate its volume.",V,"cm³","Volume = ⟦mass|density⟧ = "+"⟦"+m+"|"+rho+"⟧"+" = "+V+" cm³.");});
+  function(){return numQ("A material has a density of "+rho+" g/cm³. Calculate the mass of "+V+" cm³ of it.",m,"g","Density = ⟦mass|volume⟧, so mass = density × volume = "+rho+" × "+V+" = "+m+" g.");},
+  function(){return numQ("A material has a density of "+rho+" g/cm³. A piece of it has a mass of "+m+" g. Calculate its volume.",V,"cm³","Density = ⟦mass|volume⟧, so volume = ⟦mass|density⟧ = "+"⟦"+m+"|"+rho+"⟧"+" = "+V+" cm³.");});
 };
 GEN.latent=function(h){
  var s=pick([["melt","ice","fusion",334000],["boil","water","vaporisation",2260000]]),m=pick([0.1,0.2,0.25,0.4,0.5,1.5,2,2.5,3,4,5]),E=r6(m*s[3]),eq=" Use E = m × L.";
  if(!h)return numQ("Calculate the energy needed to "+s[0]+" "+m+" kg of "+s[1]+" without changing its temperature. The specific latent heat of "+s[2]+" is "+nf(s[3])+" J/kg."+eq,E,"J","E = m × L = "+m+" × "+nf(s[3])+" = "+nf(E)+" J.");
- return numQ(nf(E)+" J of energy is used to "+s[0]+" some "+s[1]+" without changing its temperature. The specific latent heat of "+s[2]+" is "+nf(s[3])+" J/kg. Calculate the mass."+eq,m,"kg","m = ⟦E|L⟧ = "+"⟦"+nf(E)+"|"+nf(s[3])+"⟧"+" = "+m+" kg.");
+ return numQ(nf(E)+" J of energy is used to "+s[0]+" some "+s[1]+" without changing its temperature. The specific latent heat of "+s[2]+" is "+nf(s[3])+" J/kg. Calculate the mass."+eq,m,"kg","E = m × L, so m = ⟦E|L⟧ = "+"⟦"+nf(E)+"|"+nf(s[3])+"⟧"+" = "+m+" kg.");
 };
 GEN.weight=function(h){
  var m=pick([0.2,0.5,1,2,3,5,8,10,20,50,60,75,80,1200,1500]),W=r6(m*9.8);
  return three(h,function(){return numQ("Calculate the weight of a "+nf(m)+" kg object on Earth. Gravitational field strength = 9.8 N/kg.",W,"N","W = m × g = "+nf(m)+" × 9.8 = "+nf(W)+" N.");},
-  function(){return numQ("An object has a weight of "+nf(W)+" N on Earth. Gravitational field strength = 9.8 N/kg. Calculate its mass.",m,"kg","m = ⟦W|g⟧ = "+nf(W)+" ÷ 9.8 = "+nf(m)+" kg.");},
+  function(){return numQ("An object has a weight of "+nf(W)+" N on Earth. Gravitational field strength = 9.8 N/kg. Calculate its mass.",m,"kg","W = m × g, so m = ⟦W|g⟧ = "+"⟦"+nf(W)+"|9.8⟧ = "+nf(m)+" kg.");},
   function(){var wm=r6(m*1.6);return numQ("Calculate the weight of a "+nf(m)+" kg object on the Moon. Gravitational field strength on the Moon = 1.6 N/kg.",wm,"N","W = m × g = "+nf(m)+" × 1.6 = "+nf(wm)+" N. Its mass stays the same.");});
 };
 GEN.work=function(h){
  var Fo=pick([5,20,50,200,1500]),s=pick([2,5,10,40]),W=Fo*s;
  return three(h,function(){return numQ("A force of "+nf(Fo)+" N moves an object "+s+" m in the direction of the force. Calculate the work done.",W,"J","W = F × s = "+nf(Fo)+" × "+s+" = "+nf(W)+" J.");},
-  function(){return numQ(nf(W)+" J of work is done by a force of "+nf(Fo)+" N. Calculate the distance moved.",s,"m","s = ⟦W|F⟧ = "+"⟦"+nf(W)+"|"+nf(Fo)+"⟧"+" = "+s+" m.");},
-  function(){return numQ(nf(W)+" J of work is done moving an object "+s+" m. Calculate the force.",Fo,"N","F = ⟦W|s⟧ = "+"⟦"+nf(W)+"|"+s+"⟧"+" = "+nf(Fo)+" N.");});
+  function(){return numQ(nf(W)+" J of work is done by a force of "+nf(Fo)+" N. Calculate the distance moved.",s,"m","W = F × s, so s = ⟦W|F⟧ = "+"⟦"+nf(W)+"|"+nf(Fo)+"⟧"+" = "+s+" m.");},
+  function(){return numQ(nf(W)+" J of work is done moving an object "+s+" m. Calculate the force.",Fo,"N","W = F × s, so F = ⟦W|s⟧ = "+"⟦"+nf(W)+"|"+s+"⟧"+" = "+nf(Fo)+" N.");});
 };
 GEN.spring=function(h){
  var k=pick([20,25,50,100,200]),e=pick([0.02,0.05,0.1,0.2,0.4]),Fo=r6(k*e),cm=r6(e*100);
  return three(h,function(){return numQ("A spring with a spring constant of "+k+" N/m is stretched by "+e+" m. Calculate the force applied.",Fo,"N","F = k × e = "+k+" × "+e+" = "+Fo+" N.");},
   function(){return numQ("A spring with a spring constant of "+k+" N/m is stretched by "+cm+" cm. Calculate the force applied.",Fo,"N",cm+" cm = "+e+" m. F = k × e = "+k+" × "+e+" = "+Fo+" N.");},
-  function(){return numQ("A force of "+Fo+" N stretches a spring by "+e+" m. Calculate the spring constant.",k,"N/m","k = ⟦F|e⟧ = "+"⟦"+Fo+"|"+e+"⟧"+" = "+k+" N/m.");});
+  function(){return numQ("A force of "+Fo+" N stretches a spring by "+e+" m. Calculate the spring constant.",k,"N/m","F = k × e, so k = ⟦F|e⟧ = "+"⟦"+Fo+"|"+e+"⟧"+" = "+k+" N/m.");});
 };
 GEN.speed=function(h){
  var v=pick([1.5,3,6,12,20,30]),t=pick([10,20,60,120]),s=r6(v*t);
- if(!h)return Math.random()<0.5?numQ("An object travels at a steady speed of "+v+" m/s for "+t+" s. Calculate the distance it travels.",s,"m","s = v × t = "+v+" × "+t+" = "+nf(s)+" m."):numQ("An object travels "+nf(s)+" m in "+t+" s at a steady speed. Calculate its speed.",v,"m/s","v = ⟦s|t⟧ = "+"⟦"+nf(s)+"|"+t+"⟧"+" = "+v+" m/s.");
+ if(!h)return Math.random()<0.5?numQ("An object travels at a steady speed of "+v+" m/s for "+t+" s. Calculate the distance it travels.",s,"m","s = v × t = "+v+" × "+t+" = "+nf(s)+" m."):numQ("An object travels "+nf(s)+" m in "+t+" s at a steady speed. Calculate its speed.",v,"m/s","s = v × t, so v = ⟦s|t⟧ = "+"⟦"+nf(s)+"|"+t+"⟧"+" = "+v+" m/s.");
  var mins=pick([2,5,10]),s2=r6(v*mins*60);
- return Math.random()<0.5?numQ("An object travels "+nf(s)+" m at a steady speed of "+v+" m/s. Calculate the time taken.",t,"s","t = ⟦s|v⟧ = "+"⟦"+nf(s)+"|"+v+"⟧"+" = "+t+" s."):numQ("A cyclist travels at a steady speed of "+v+" m/s for "+mins+" minutes. Calculate the distance travelled in metres.",s2,"m",mins+" minutes = "+(mins*60)+" s. s = v × t = "+v+" × "+(mins*60)+" = "+nf(s2)+" m.");
+ return Math.random()<0.5?numQ("An object travels "+nf(s)+" m at a steady speed of "+v+" m/s. Calculate the time taken.",t,"s","s = v × t, so t = ⟦s|v⟧ = "+"⟦"+nf(s)+"|"+v+"⟧"+" = "+t+" s."):numQ("A cyclist travels at a steady speed of "+v+" m/s for "+mins+" minutes. Calculate the distance travelled in metres.",s2,"m",mins+" minutes = "+(mins*60)+" s. s = v × t = "+v+" × "+(mins*60)+" = "+nf(s2)+" m.");
 };
 GEN.accel=function(h){
  var t=pick([2,4,5,10]),a=pick([0.5,1,2,3]),u=pick([0,2,5,10]),v=r6(u+a*t);
- if(!h)return numQ("A car speeds up from "+u+" m/s to "+v+" m/s in "+t+" s. Calculate its acceleration.",a,"m/s²","a = ⟦change in velocity|time⟧ = ("+v+" − "+u+") ÷ "+t+" = "+a+" m/s².");
- if(Math.random()<0.5){var d=pick([2,4,5]),td=pick([2,3,5]),u2=d*td+pick([0,5,10]),v2=u2-d*td;return numQ("A car slows down from "+u2+" m/s to "+v2+" m/s in "+td+" s. Calculate its deceleration.",d,"m/s²","Change in velocity = "+v2+" − "+u2+" = −"+(d*td)+" m/s. −"+(d*td)+" ÷ "+td+" = −"+d+" m/s², a deceleration of "+d+" m/s².",{abs:true});}
+ if(!h)return numQ("A car speeds up from "+u+" m/s to "+v+" m/s in "+t+" s. Calculate its acceleration.",a,"m/s²","a = ⟦change in velocity|time⟧ = ⟦"+v+" − "+u+"|"+t+"⟧ = "+a+" m/s².");
+ if(Math.random()<0.5){var d=pick([2,4,5]),td=pick([2,3,5]),u2=d*td+pick([0,5,10]),v2=u2-d*td;return numQ("A car slows down from "+u2+" m/s to "+v2+" m/s in "+td+" s. Calculate its deceleration.",d,"m/s²","a = ⟦change in velocity|time⟧. Change in velocity = "+v2+" − "+u2+" = −"+(d*td)+" m/s. a = ⟦−"+(d*td)+"|"+td+"⟧ = −"+d+" m/s², a deceleration of "+d+" m/s².",{abs:true});}
  var vf=pick([4,6,10,20]),a2=pick([1,2,4,5]),s=r6(vf*vf/(2*a2));
- return numQ("A car starts from rest and accelerates at "+a2+" m/s² over a distance of "+s+" m. Calculate its final velocity. Use v^2 − u^2 = 2 × a × s.",vf,"m/s","u = 0, so v^2 = 2 × "+a2+" × "+s+" = "+(vf*vf)+". v = "+vf+" m/s.");
+ return numQ("A car starts from rest and accelerates at "+a2+" m/s² over a distance of "+s+" m. Calculate its final velocity. Use v^2 − u^2 = 2 × a × s.",vf,"m/s","v^2 − u^2 = 2 × a × s. u = 0, so v^2 = 2 × "+a2+" × "+s+" = "+(vf*vf)+". v = "+vf+" m/s.");
 };
 GEN.fma=function(h){
  var m=pick([2,5,50,800,1200]),a=pick([0.5,2,3,5]),Fo=r6(m*a);
  return three(h,function(){return numQ("A "+nf(m)+" kg object accelerates at "+a+" m/s². Calculate the resultant force on it.",Fo,"N","F = m × a = "+nf(m)+" × "+a+" = "+nf(Fo)+" N.");},
-  function(){return numQ("A resultant force of "+nf(Fo)+" N acts on a "+nf(m)+" kg object. Calculate its acceleration.",a,"m/s²","a = ⟦F|m⟧ = "+"⟦"+nf(Fo)+"|"+nf(m)+"⟧"+" = "+a+" m/s².");},
-  function(){return numQ("A resultant force of "+nf(Fo)+" N gives an object an acceleration of "+a+" m/s². Calculate its mass.",m,"kg","m = ⟦F|a⟧ = "+"⟦"+nf(Fo)+"|"+a+"⟧"+" = "+nf(m)+" kg.");});
+  function(){return numQ("A resultant force of "+nf(Fo)+" N acts on a "+nf(m)+" kg object. Calculate its acceleration.",a,"m/s²","F = m × a, so a = ⟦F|m⟧ = "+"⟦"+nf(Fo)+"|"+nf(m)+"⟧"+" = "+a+" m/s².");},
+  function(){return numQ("A resultant force of "+nf(Fo)+" N gives an object an acceleration of "+a+" m/s². Calculate its mass.",m,"kg","F = m × a, so m = ⟦F|a⟧ = "+"⟦"+nf(Fo)+"|"+a+"⟧"+" = "+nf(m)+" kg.");});
 };
 GEN.momentum=function(){
  var m=pick([0.5,2,60,800,1500]),v=pick([2,4,5,12,20]),p=r6(m*v);
  if(Math.random()<0.5)return numQ("A "+nf(m)+" kg object moves at "+v+" m/s. Calculate its momentum.",p,"kg m/s","p = m × v = "+nf(m)+" × "+v+" = "+nf(p)+" kg m/s.");
- return numQ("A "+nf(m)+" kg object has a momentum of "+nf(p)+" kg m/s. Calculate its velocity.",v,"m/s","v = ⟦p|m⟧ = "+"⟦"+nf(p)+"|"+nf(m)+"⟧"+" = "+v+" m/s.");
+ return numQ("A "+nf(m)+" kg object has a momentum of "+nf(p)+" kg m/s. Calculate its velocity.",v,"m/s","p = m × v, so v = ⟦p|m⟧ = "+"⟦"+nf(p)+"|"+nf(m)+"⟧"+" = "+v+" m/s.");
 };
 GEN.wave=function(h){
  var f=pick([2,5,50,200,500]),l=pick([0.1,0.4,1.5,3]),v=r6(f*l);
  if(!h)return numQ("A wave has a frequency of "+f+" Hz and a wavelength of "+l+" m. Calculate the wave speed.",v,"m/s","v = f × λ = "+f+" × "+l+" = "+nf(v)+" m/s.");
  var w=ri(0,2);
- if(w===0)return numQ("A wave travels at "+nf(v)+" m/s and has a wavelength of "+l+" m. Calculate its frequency.",f,"Hz","f = ⟦v|λ⟧ = "+"⟦"+nf(v)+"|"+l+"⟧"+" = "+f+" Hz.");
- if(w===1)return numQ("A wave travels at "+nf(v)+" m/s and has a frequency of "+f+" Hz. Calculate its wavelength.",l,"m","λ = ⟦v|f⟧ = "+"⟦"+nf(v)+"|"+f+"⟧"+" = "+l+" m.");
+ if(w===0)return numQ("A wave travels at "+nf(v)+" m/s and has a wavelength of "+l+" m. Calculate its frequency.",f,"Hz","v = f × λ, so f = ⟦v|λ⟧ = "+"⟦"+nf(v)+"|"+l+"⟧"+" = "+f+" Hz.");
+ if(w===1)return numQ("A wave travels at "+nf(v)+" m/s and has a frequency of "+f+" Hz. Calculate its wavelength.",l,"m","v = f × λ, so λ = ⟦v|f⟧ = "+"⟦"+nf(v)+"|"+f+"⟧"+" = "+l+" m.");
  var f2=pick([2,4,5,10,50]),T=r6(1/f2);return numQ("A wave has a frequency of "+f2+" Hz. Calculate its period. Use period = 1 ÷ frequency.",T,"s","T = 1 ÷ f = 1 ÷ "+f2+" = "+T+" s.");
 };
 GEN.prefix=function(h){

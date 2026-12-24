@@ -23,7 +23,7 @@ for (const id of steps.ids) for (let i = 0; i < 400; i++) {
   for (const [n, s] of q.steps.entries()) {
     const name = s.line.split(' = ')[0], next = q.steps[n + 1]?.line; if (next?.startsWith(name + ' = ') && /^[\d⟦(]/.test(s.line.slice(name.length + 3)) && !s.line.slice(name.length + 3).includes(' = ')) { const done = sums(`${s.line} = ${next.slice(name.length + 3)}`, id); assert(done, `${id}: ${s.line} was not checked`); checked += done; }
   }
-  if (['shc', 'ohm', 'charge', 'epower', 'mag'].includes(id)) { assert.match(q.steps[0].ask, /^Start with the equation/); const order = [/^Rearrange/, /^Check the units/, /^Put the numbers/].map(p => q.steps.findIndex(s => p.test(s.ask))).filter(n => n >= 0); assert.deepEqual(order, [...order].sort((a, b) => a - b), id); assert(order.length >= 2, id); }
+  if (!['mr', 'rmass'].includes(id)) { assert.match(q.steps[0].ask, /^Start with the equation/); const order = [/^Rearrange/, /^Check the units/, /^Put the numbers/].map(p => q.steps.findIndex(s => p.test(s.ask))).filter(n => n >= 0); assert.deepEqual(order, [...order].sort((a, b) => a - b), id); assert(q.steps.some(s => /^Put the numbers/.test(s.ask)), id); }
   for (const s of q.steps) {
     assert(s.hint.length > 10 && s.line, id); checked += sums(s.line, id);
     if (s.opts) { const shown = s.opts.map((o, n) => n ? o[0] : o); assert.equal(new Set(shown).size, 4, `${id}: ${shown}`); assert(s.opts.slice(1).every(o => o[1].length > 15), id); }

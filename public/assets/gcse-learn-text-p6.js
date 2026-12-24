@@ -32,7 +32,7 @@ export const gcseLearnTextP6 = {
   idea: "The wave speed is how fast the wave travels. It is the frequency multiplied by the wavelength.",
   parts: [
    ["The equations", "wave speed = frequency × wavelength. In symbols, v = f λ. Wave speed is in m/s, frequency in Hz and wavelength in m. Wave speed can also be found from distance ÷ time."],
-   ["Worked example", "A wave has a frequency of 5 Hz and a wavelength of 2 m. Wave speed = 5 × 2 = 10 m/s. If the wavelength is not in metres, change it first. For example, 40 cm = 0.40 m. One nanometre (nm) is 1 × 10⁻⁹ m, so 600 nm = 6 × 10⁻⁷ m."],
+   ["Worked example", "A wave has a frequency of 5 Hz and a wavelength of 2 m. What is its speed?\nwave speed = frequency × wavelength\nwave speed = 5 × 2\nwave speed = 10 m/s\nIf the wavelength is not in metres, change it first. For example, 40 cm = 0.40 m. One nanometre (nm) is 1 × 10⁻⁹ m, so 600 nm = 6 × 10⁻⁷ m."],
    ["Rearranging", "Frequency = ⟦wave speed|wavelength⟧. Wavelength = ⟦wave speed|frequency⟧."],
    ["Speed of sound", "The speed of sound in air is about 330 m/s. The speed of a wave in a medium depends on the medium, not on the frequency."]
   ],
@@ -186,7 +186,7 @@ export const gcseLearnTextP6 = {
    ["Fleming’s left-hand rule", "Fleming’s left-hand rule gives the direction of the force. Hold the thumb and the first two fingers of your left hand at right angles to each other. The first finger points along the field, from north to south. The second finger points along the current, from positive to negative. The thumb then shows the force. The diagram below shows this."],
    ["Reversing the force", "If you reverse the current, the force is reversed. If you reverse the magnetic field, the force is also reversed. If you reverse both, the direction of the force stays the same."],
    ["The size of the force", "The force is larger if the current is larger. It is larger if the magnetic field is stronger. It is also larger if a greater length of wire is in the field. The strength of a magnetic field is called the magnetic flux density. Its unit is the tesla (T)."],
-   ["The equation", "force = magnetic flux density × current × length. In symbols, F = B I l. The equation is for a wire at right angles to the field. For example, a wire of length 0.5 m carries a current of 4 A in a field of 0.2 T. The force is 0.2 × 4 × 0.5 = 0.4 N."]
+   ["The equation", "force = magnetic flux density × current × length. In symbols, F = B I l. The equation is for a wire at right angles to the field. For example, a wire of length 0.5 m carries a current of 4 A in a field of 0.2 T.\nF = B I l\nF = 0.2 × 4 × 0.5\nF = 0.4 N"]
   ],
   watch: "Use your left hand, not your right hand. And the current goes from positive to negative. Check that the length is in metres before you use F = B I l.",
   take: [
