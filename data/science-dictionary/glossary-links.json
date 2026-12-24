@@ -1787,8 +1787,7 @@
     "entry": null
   },
   "tropomyosin": {
-    "entry": "SCI-1446",
-    "differs": "The dictionary uses the A-level flashcard’s specific resting-muscle role; the lesson gives a shorter structural description."
+    "entry": "SCI-1446"
   },
   "myosin": {
     "entry": "SCI-1409"
@@ -2022,8 +2021,7 @@
     "entry": null
   },
   "endopeptidase": {
-    "entry": "SCI-1434",
-    "differs": "The dictionary retains peptide-bond and hydrolysis terminology; the lesson uses plainer wording."
+    "entry": "SCI-1434"
   },
   "exopeptidase": {
     "entry": "SCI-1346"
@@ -2191,8 +2189,7 @@
     "entry": "SCI-1400"
   },
   "acetylcholinesterase": {
-    "entry": "SCI-1444",
-    "differs": "The dictionary names hydrolysis and the synaptic cleft; the lesson uses a shorter explanatory context."
+    "entry": "SCI-1444"
   },
   "sarcoplasmic-reticulum": {
     "entry": "SCI-1377"
@@ -2234,8 +2231,7 @@
     "entry": null
   },
   "codominance": {
-    "entry": "SCI-1448",
-    "differs": "The dictionary keeps the allele and heterozygote terminology; the lesson uses plainer equivalent language."
+    "entry": "SCI-1448"
   },
   "dihybrid-cross": {
     "entry": null
@@ -2256,8 +2252,7 @@
     "entry": null
   },
   "dna-methylation": {
-    "entry": "SCI-1449",
-    "differs": "The dictionary adds the A-level transcription effect; the lesson introduces the chemical change."
+    "entry": "SCI-1449"
   },
   "histone-acetylation": {
     "entry": null
@@ -2272,8 +2267,7 @@
     "entry": null
   },
   "proto-oncogene": {
-    "entry": "SCI-1450",
-    "differs": "The dictionary includes the mutation to an oncogene; the lesson gives a shorter account."
+    "entry": "SCI-1450"
   },
   "oncogene": {
     "entry": null
@@ -2512,8 +2506,7 @@
     "entry": null
   },
   "co-transport": {
-    "entry": "SCI-1433",
-    "differs": "The dictionary includes the direction of both gradients; the lesson uses a shorter equivalent."
+    "entry": "SCI-1433"
   },
   "co-transporter": {
     "entry": null
@@ -2627,8 +2620,7 @@
     "entry": null
   },
   "taxis": {
-    "entry": "SCI-1369",
-    "differs": "The dictionary preserves the A-level flashcard’s directional whole-organism wording; the lesson uses a shorter equivalent."
+    "entry": "SCI-1369"
   },
   "kinesis": {
     "entry": "SCI-1370"
@@ -3032,8 +3024,7 @@
     "entry": null
   },
   "adh": {
-    "entry": "SCI-1447",
-    "differs": "The dictionary gives the collecting-duct mechanism; the lesson describes its effect on urine."
+    "entry": "SCI-1447"
   },
   "multiple-alleles": {
     "entry": null
@@ -3088,8 +3079,7 @@
     "entry": "SCI-1392"
   },
   "tumour-suppressor": {
-    "entry": "SCI-1451",
-    "differs": "The dictionary gives the reviewed examples; the lesson gives the general role."
+    "entry": "SCI-1451"
   },
   "in-vitro": {
     "entry": null
@@ -3256,12 +3246,10 @@
     "reason": "The available radioactivity entry describes emitted radiation rather than the nuclear change itself."
   },
   "gross-primary-production": {
-    "entry": "SCI-1443",
-    "differs": "The dictionary uses the AQA specification wording, including area or volume; the lesson uses its course context."
+    "entry": "SCI-1443"
   },
   "net-primary-production": {
-    "entry": "SCI-1442",
-    "differs": "The dictionary uses the AQA specification wording; the lesson uses a shorter equivalent."
+    "entry": "SCI-1442"
   },
   "partially-permeable": {
     "entry": null,

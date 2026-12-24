@@ -20514,12 +20514,12 @@
       "id": "SCI-1451",
       "term": "tumour suppressor gene",
       "sense": "AQA A-level Biology",
-      "definition": "A gene that slows cell division or helps repair DNA, preventing uncontrolled growth.",
+      "definition": "A gene whose normal product helps prevent uncontrolled growth.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
+      "note": "It may slow cell division, help repair DNA or help remove badly damaged cells.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
       "aliases": [],
       "links": []

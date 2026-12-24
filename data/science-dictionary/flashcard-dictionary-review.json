@@ -6889,7 +6889,7 @@
       "q": "A gene that slows cell division or helps repair DNA, preventing uncontrolled growth",
       "a": "tumour suppressor gene",
       "entry": "SCI-1451",
-      "definition": "A gene that slows cell division or helps repair DNA, preventing uncontrolled growth.",
+      "definition": "A gene whose normal product helps prevent uncontrolled growth.",
       "result": "fixed",
       "reason": "The clue implies every tumour suppressor gene both slows division and repairs DNA; existing A-level teaching says roles vary and includes limiting division or supporting DNA repair. The new A-level entry also covers the term.",
       "publishedWording": [

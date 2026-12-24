@@ -252,7 +252,7 @@
 
   group(2, "active", ["diffusion", "atp"], [biology + "5-3-active-transport"], [
     word("active-transport", "Active transport", "Movement of a substance across a membrane against its concentration or charge gradient, using energy.", { here: "Energy from ATP is used.", synonyms: ["active uptake"], topics: [2, 3, 5, 6] }),
-    word("co-transport", "Co-transport", "Transport in which movement of one substance down its gradient drives movement of a second substance across the same membrane.", { variants: ["cotransport"], topics: [1, 2, 3, 5, 6] }),
+    word("co-transport", "Co-transport", "Movement of one substance down its gradient that carries another substance against its gradient.", { variants: ["cotransport"], topics: [1, 2, 3, 5, 6] }),
     word("co-transporter", "Co-transporter", "A membrane protein that links the movement of two substances across the membrane.", { variants: ["co-transporters", "cotransporter", "co-transporter protein", "co-transporter proteins"], topics: [2, 3, 5, 6] }),
   ]);
 
@@ -327,7 +327,7 @@
     word("amylase", "Amylase", "An enzyme that breaks down starch into smaller sugars.", { here: "Amylase breaks bonds in starch.", variants: ["amylases"] }),
     word("lipase", "Lipase", "Lipase hydrolyses ester bonds in triglycerides, producing monoglycerides and fatty acids.", { variants: ["lipases"] }),
     word("trypsin", "Trypsin", "An enzyme that cuts bonds within protein chains during digestion.", { topics: [1, 3], support: "selective", here: "In the enzyme practical, trypsin cuts protein in the cloudy milk suspension." }),
-    word("endopeptidase", "Endopeptidase", "An enzyme that cuts bonds between amino acids within a protein chain.", { variants: ["endopeptidases"], support: "selective" }),
+    word("endopeptidase", "Endopeptidase", "The protease that hydrolyses peptide bonds within a polypeptide, not at the ends.", { variants: ["endopeptidases"], support: "selective" }),
     word("exopeptidase", "Exopeptidase", "An enzyme that cuts peptide bonds at the ends of protein chains.", { variants: ["exopeptidases"], support: "selective" }),
     word("dipeptidase", "Dipeptidase", "An enzyme that separates two amino acids joined in a dipeptide.", { variants: ["dipeptidases"] }),
     word("emulsify", "Emulsify", "Break up one liquid into tiny droplets spread through another liquid.", { variants: ["emulsifies", "emulsified", "emulsification"], support: "selective", here: "Bile salts disperse fat droplets, giving lipase a larger total surface to work on." }),
