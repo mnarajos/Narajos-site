@@ -693,7 +693,7 @@ function renderResults(){if(!run||!mb)return;$("#resh").textContent=lastModel===
  Types: info (worked example), predict (outcome + reason, then observe), mcq (variants: a fresh
  question after feedback), num (worked/faded calculations), multi (select all), write (short
  written answer with criteria), run. Options are shuffled per task so the correct position varies.
- Results: "ind" = right first time with no hint; "sup" = right after feedback, a hint or a fresh question. */
+ Results, recorded but never shown to the student: "ind" = right first time with no hint; "sup" = correct once a hint, feedback or a fresh question has been used. */
 const mmatch=(s,n)=>Object.keys(n).every(k=>s[k]===n[k]);
 function mbDesc(n){return MBTUBE[n.tube||"test"].toLowerCase()+", water bath at "+n.temp+" °C";}
 function curSet(m){return m==="mb"?mb.s:run.s;}
@@ -719,7 +719,6 @@ function optList(t,name,opts,seed,dis,wrongs){const ord=shuffled(opts.length,has
  return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=dis&&o.ok&&ST.res[t.id];
   return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
 const nw=id=>fresh===id?" new":"";
-const resultBadge=id=>{const r=ST.res[id];return r==="ind"?'<span class="badge b-ind">Answered correctly first time</span>':r==="sup"?'<span class="badge b-sup">Right after support</span>':String(r||"").startsWith("self")?`<span class="badge b-self">Self-checked: ${r.slice(5)} criteria</span>`:r==="seen"?'<span class="badge">Read</span>':"";};
 const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next task</button></div>`;
 const hintBtn=t=>{const V=t.v?t.v[ST.vr[t.id]||0]:null,H=(V&&V.hint)||t.hint;return H&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${H}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint</button></div>`):"";};
 
@@ -777,9 +776,8 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   return h+`<div class="row"><button type="button" class="btn primary" data-act="selfdone" data-id="${t.id}">Save my self-check</button></div></div>`;}
  return h+"</div>";}
 
-function sectionSummary(sec){const T=sec.tasks.filter(t=>t.skill),ind=T.filter(t=>ST.res[t.id]==="ind"),sup=T.filter(t=>ST.res[t.id]==="sup"),wr=sec.tasks.filter(t=>t.type==="write");
- return`<div class="task done"><h3>${sec.phase}: ${sec.name} complete</h3>${ind.length?`<p><b>Answered correctly first time:</b></p><ul>${ind.map(t=>`<li>${(ST.vr[t.id]&&retrySkills[t.id])||t.skill}</li>`).join("")}</ul>`:""}
- ${sup.length?`<p><b>Answered correctly after feedback, a hint or a fresh question:</b></p><ul>${sup.map(t=>`<li>${(ST.vr[t.id]&&retrySkills[t.id])||t.skill}</li>`).join("")}</ul>`:""}
+function sectionSummary(sec){const T=sec.tasks.filter(t=>t.skill),done=T.filter(t=>["ind","sup"].includes(ST.res[t.id])),wr=sec.tasks.filter(t=>t.type==="write");
+ return`<div class="task done"><h3>${sec.phase}: ${sec.name} complete</h3>${done.length?`<p><b>Answers checked:</b></p><ul>${done.map(t=>`<li>${(ST.vr[t.id]&&retrySkills[t.id])||t.skill}</li>`).join("")}</ul>`:""}
  ${wr.map(t=>{const r=ST.res[t.id]||"";return`<p><b>Written explanation:</b> you judged that your answer met ${r.slice(5)||"0/"+t.crit.length} criteria.</p>`;}).join("")}
  ${ST.sec<SECTIONS.length-1?`<div class="row"><button type="button" class="btn primary" data-act="nextsec">Go to ${SECTIONS[ST.sec+1].phase}: ${SECTIONS[ST.sec+1].name}</button></div>`:SECTIONS.every((_,i)=>secDone(i))?"<p>All sections complete.</p>":"<p>This section is complete. Use the section navigation to finish the others.</p>"}</div>`;}
 function activeTask(){const sec=SECTIONS[ST.sec];return sec.tasks.find(t=>!ST.adv[t.id])||null;}
@@ -787,7 +785,7 @@ function renderTasks(scroll){if(!run||!mb)return;const sec=SECTIONS[ST.sec],act=
  let h=`<div class="sechead"><p class="phase">${sec.phase}</p><h2>${sec.name}</h2><p class="spec">${sec.intro}</p><p class="prog">Task ${Math.min(i+1,sec.tasks.length)} of ${sec.tasks.length}</p><div class="pbar"><span style="width:${(i/sec.tasks.length*100).toFixed(0)}%"></span></div></div>`;
  h+=act?renderTask(act,help):sectionSummary(sec);
  const doneT=sec.tasks.filter(t=>ST.adv[t.id]);
- if(doneT.length)h+=`<details class="donelist"><summary>Completed in this section (${doneT.length})</summary><ul>${doneT.map(t=>`<li>${t.title||t.short||"Task"} ${resultBadge(t.id)}</li>`).join("")}</ul></details>`;
+ if(doneT.length)h+=`<details class="donelist"><summary>Completed in this section (${doneT.length})</summary><ul>${doneT.map(t=>`<li>${t.title||t.short||"Task"}</li>`).join("")}</ul></details>`;
  fresh=null;const ae=document.activeElement,aid=ae&&ae.id,pos=ae&&ae.selectionStart;
  $("#tasks").innerHTML=h;if(aid&&(aid.startsWith("in-")||aid.startsWith("wr-"))){const el=$("#"+aid);if(el&&!el.disabled){el.focus();try{el.setSelectionRange(pos,pos);}catch(e){}}}
  const tp=act&&act.panel?act.panel:null,want=act?(tp?"task":(act.m||sec.model)):sec.model;

@@ -28,6 +28,7 @@ on:
       - 'scripts/check-ks3-explanation-visuals.mjs'
       - 'scripts/check-co-transport-routes.mjs'
       - 'scripts/check-option-counts.mjs'
+      - 'scripts/check-no-support-labels.mjs'
       - 'scripts/check-option-order.mjs'
       - 'scripts/option-count-baseline.json'
       - 'scripts/browser-test-site.mjs'
@@ -58,6 +59,7 @@ on:
       - 'scripts/check-ks3-explanation-visuals.mjs'
       - 'scripts/check-co-transport-routes.mjs'
       - 'scripts/check-option-counts.mjs'
+      - 'scripts/check-no-support-labels.mjs'
       - 'scripts/check-option-order.mjs'
       - 'scripts/option-count-baseline.json'
       - 'scripts/browser-test-site.mjs'
@@ -99,5 +101,6 @@ jobs:
           node scripts/check-ks3-explanation-visuals.mjs
           node scripts/check-co-transport-routes.mjs
           node scripts/check-option-counts.mjs
+          node scripts/check-no-support-labels.mjs
           node scripts/check-option-order.mjs
 
