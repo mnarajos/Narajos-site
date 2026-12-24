@@ -352,6 +352,8 @@ jobs:
         run: node scripts/check-simulation-reteach.mjs
       - name: Check Show answer on the simulations
         run: node scripts/check-simulation-show-answer.mjs
+      - name: Reteach and Show answer in the A-level practicals
+        run: node scripts/check-practical-help.mjs
       - name: Test the polymerase chain reaction simulation
         run: node scripts/check-gene-technologies.mjs
       - name: Check A-level Topic 8 gene-technology precision

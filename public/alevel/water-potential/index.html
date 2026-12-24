@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Water potential of potato tissue – Narajos Keystone"><meta name="twitter:description" content="Explore osmosis and water potential using a guided potato practical simulation."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
-<script src="/assets/fractions.js"></script>
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-help.js"></script>
 
 <style>
 /* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
@@ -774,8 +774,46 @@ function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.l
  return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
   return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
 const nw=id=>fresh===id?" new":"";
-const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>`;
-const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint (counts as help)</button></div>`):"";
+const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>${afterRow(t)}`;
+/* Reteach: a short explanation of the idea behind each question, by question id. Worked examples use different values from
+   the question (site rule L5). Form: [heading, [steps], closing line, true for a plain list rather than an ordered one]. */
+const TEACH=(()=>{
+ const read=["Reading where a line crosses zero",["Find zero on the axis for percentage change in mass. A dashed line marks it.","Follow the dashed line until it meets your line of best fit.","Go straight down to the concentration axis and read the value."],"Example: a crossing point halfway between 0.6 and 0.8 is 0.70 mol dm⁻³. One quarter of the way is 0.65 mol dm⁻³."];
+ const curve=["Using a reference curve",["Find the concentration on the horizontal axis.","Go straight up to the curve.","Go straight across to the vertical axis and read the water potential.","Keep the minus sign."],"Example: a concentration of 0.40 mol dm⁻³ gives −1120 kPa."];
+ const percent=["Why a percentage is used",["Cylinders never start with exactly the same mass.","A larger cylinder can gain or lose more grams in the same solution.","Dividing by the initial mass shows how big the change is for that cylinder.","Cylinders with different starting masses can then be compared."],"Example: a loss of 0.20 g is 10% of 2.00 g, but 20% of 1.00 g."];
+ const errors=["Random and systematic errors",["<b>Random error:</b> makes results too high or too low by chance. Repeats and a mean reduce its effect.","<b>Systematic error:</b> shifts every result in the same direction. Every repeat has the same error, so the mean has it too."],"Example: a balance that always reads 0.05 g too high gives a systematic error. Air movement around a balance gives a random error.",true];
+ const mean=["Calculating a mean",["Add all the values, keeping any minus signs.","Divide the total by the number of values.","Round only at the end."],"Example: −2.0, −3.5, and −2.6 add up to −8.1. The mean is ⟦−8.1|3⟧ = −2.7."];
+ const sd=["Calculating a standard deviation",["Find the mean.","Find the difference between each value and the mean, then square it.","Add the squares.","Divide by n − 1, where n is the number of values.","Take the square root."],"Example: 5, 7, 9, and 11 have a mean of 8. The squares are 9, 1, 1, and 9, which add up to 20. ⟦20|3⟧ = 6.7, and its square root is 2.6."];
+ return{
+ c2:["Making a dilution",["Divide the concentration you want by the concentration of the stock solution.","Multiply this fraction by the total volume you need. This is the volume of stock solution.","Make up the rest of the volume with distilled water."],"Example: 20 cm³ of 0.25 mol dm⁻³ from a 1.0 mol dm⁻³ stock solution. ⟦0.25|1.0⟧ × 20 = 5 cm³ of stock solution, with 15 cm³ of water."],
+ c3:["Which way does water move?",["Pure water has the highest water potential, 0 kPa. Dissolved solutes make water potential more negative.","Compare the water potential of the solution with that of the cells.","There is a net movement of water from the higher to the lower water potential, through a partially permeable membrane.","Cells that take in water gain mass. Cells that lose water lose mass."],"Example: −200 kPa is higher than −500 kPa, so the net movement of water is from −200 kPa to −500 kPa."],
+ c4:["Calculating a percentage change",["Subtract the initial mass from the final mass, and keep the sign.","Divide by the initial mass.","Multiply by 100%."],"Example: 2.00 g falls to 1.85 g. The change is −0.15 g. ⟦−0.15|2.00⟧ × 100% = −7.5%."],
+ c5:percent,
+ c6:["Three kinds of variable",["<b>Independent:</b> the one you change on purpose.","<b>Dependent:</b> the one you measure.","<b>Control:</b> any other variable that could affect the result. Keep it the same."],"Example: to test the effect of temperature on beetroot membranes, change the temperature and measure the absorbance. Keep the size of the discs, the volume of water, and the time the same.",true],
+ c7:["Choosing a line of best fit",["Look at the pattern of all the points, not at any one point.","If the points rise or fall by even amounts, draw a straight line.","If the steps between points get larger or smaller along the graph, draw one smooth curve.","Leave about as many points on one side of the line as on the other."],"Do not join the points dot to dot. Do not draw beyond the first and last points."],
+ c8:read,n1:read,c9:curve,p2:curve,
+ c10:["Equal water potentials",["Water molecules are always moving through a membrane in both directions.","If one side has a higher water potential, more water molecules leave that side than enter it. This is a net movement.","If both sides have the same water potential, equal numbers cross each way.","There is then no net movement."],"No net movement does not mean that the molecules have stopped."],
+ t1:["How time affects osmosis",["There is a net movement of water while the water potentials of the cells and the solution differ.","With more time, more water can move, so the change in mass is larger.","There is no change in mass where the solution and the tissue have the same water potential at the start.","That concentration depends on the tissue, not on the time."],"This model keeps the tissue's initial water potential fixed. Real tissue can change over a long time."],
+ t2:["Why time is controlled",["Water moves until the water potentials are equal.","Tissue left for longer can therefore gain or lose more mass.","If both time and concentration differ, you cannot tell which one caused a difference in mass."],"Only the independent variable should differ between tubes."],
+ t3:["Uncertainty and the size of a change",["Every measurement of mass has some uncertainty.","This is about the same whether the change is small or large.","It is a smaller part of a large change.","Points with less uncertainty give more confidence in the position of the line."],"Example: an uncertainty of 0.02 g is 20% of a 0.10 g change, but only 5% of a 0.40 g change."],
+ p1:["Matching a solution to a tissue",["Adding sucrose to water makes its water potential more negative.","At the crossing point, the solution has the same water potential as the tissue.","A tissue with a higher water potential is therefore matched by a less concentrated solution."],"Less negative means higher: −260 kPa is higher than −970 kPa."],
+ p3:["Differences between samples",["Repeats from one sample differ mainly because of small measuring errors.","Samples from different organisms also differ from each other.","A mixture of samples adds this second difference to the repeats."],"Decide what you want to find first: the value for one potato, or how much potatoes vary."],
+ p4:["What affects a cell's water potential",["<b>Solutes:</b> a higher concentration of solutes makes water potential more negative.","<b>Pressure:</b> the cell wall of a turgid cell pushes back on its contents. This makes water potential less negative."],"Think about what losing water does to each one.",true],
+ r2:["Range and standard deviation",["<b>Range:</b> from the lowest result to the highest. It uses only two values.","<b>Standard deviation:</b> how spread out the results are around the mean. It uses every value."],"A small standard deviation means that the results are close to the mean.",true],
+ r3:["Spread compared with the change",["Repeats vary by a similar amount at every concentration.","Where the mean change is large, this spread is only a small part of it.","Where the mean change is close to zero, the spread may be larger than the change.","Some repeats may even gain mass while others lose it."],"Ask how sure you can be about the position of the line at that point."],
+ r4:errors,m2:errors,
+ m1:["Following an error through to the result",["Decide which measurement is affected, and whether it is too high or too low.","Work out what this does to the calculated change in mass.","Shift every point on the graph in that direction.","See where the line now crosses zero."],"Example: if a balance reads too low, but only at the second weighing, every final mass is too low. Every point moves down, so the line crosses zero at a lower concentration."],
+ m3:percent,
+ m4:["Surface area and osmosis",["Water enters and leaves a tissue through its outer surface.","A waterproof layer over part of that surface stops water passing there.","Less surface is left for osmosis, so water moves more slowly.","In the same time, less water is gained or lost."],"Potato peel contains cork cells, which have waterproof walls."],
+ n2:["Choosing the values to test",["A wide range shows roughly where the answer is.","A second test, with smaller steps around that value, gives more points close to it.","The position of the line there is then better supported."],"Example: an enzyme is fastest near pH 7. Testing pH 6.6, 6.8, 7.0, 7.2, and 7.4 finds the optimum more precisely than testing pH 3, 5, 7, 9, and 11."],
+ a1:mean,a5:mean,a2:sd,a3:sd,
+ a4:["What standard deviation bars show",["The point is the mean. The bar shows one standard deviation above it and one below it.","A longer bar means that the repeats are more spread out.","The ends of a bar are not the highest and lowest results.","Bars alone cannot show that a difference is significant. That needs a statistical test."],"Read the means first. Then use the bars to judge how much the repeats vary.",true],
+ a6:["Comparing two means",["Find the difference between the two means.","Compare this difference with the standard deviations.","If the difference is small and the spread is large, chance could easily explain it.","If the difference is much larger than the spread, there is stronger evidence of a real difference."],"A statistical test gives the probability that the difference is due to chance."],
+ a7:["Estimating between two table values",["Find the values in the table on each side of yours.","Work out how far along you are between them, as a fraction.","Multiply this fraction by the change in water potential.","Add the answer to the first water potential, keeping the signs."],"Example: 0.21 is ⟦1|5⟧ of the way from 0.20 to 0.25. The change is −680 − (−540) = −140 kPa. −540 + ⟦1|5⟧ × (−140) = −568, which is about −570 kPa."],
+ a8:["Evaluating a conclusion",["Say what in the data supports it.","Compare the difference between the means with the spread.","Say what limits the conclusion, such as the number or type of samples.","Suggest what evidence would make it stronger."],"Use values from the data for each point."]
+ };})();
+/* Hint, Reteach and Show answer: shared with the other practicals, in /assets/sim-help.js. The explanations are in TEACH. */
+const HELP=simHelp({st:()=>ST,save:()=>save(),say,run:t=>taskRun(t),teach:TEACH}),{helpRow,afterRow}=HELP;
 const okIdx=opts=>opts.findIndex(o=>o.ok);
 
 function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;if(t.title)h+=`<h3>${t.title}</h3>`;h+=lostNote(t);
@@ -785,7 +823,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   return h+`<p>${t.text}</p>${R?`<div class="fb good${nw(t.id)}"><p>${t.res(R)}</p></div>`+nextBtn(t):needLine(t,help)}</div>`;}
  if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id],r=ST.seen[t.id];
   if(!r){h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset><fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
-   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+   if(!L)return h+`<div class="row ask"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock prediction and reason</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
    return h+`<p class="gate">Locked in. Now observe: run the method with this set-up.</p>${needLine(t,help)}</div>`;}
   const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];
   h+=`<p class="obs"><b>Observed</b> (run ${r.id}): ${t.res(r)}</p>`;
@@ -798,24 +836,24 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<p class="gate"><b>Correct your prediction</b> so it matches what you observed.</p>`;
   if(!oo.ok)h+=`<fieldset class="q"><legend>${t.cq||"What actually happened?"}</legend>${optList(t,t.id+"co",t.out,t.id+"o",false,wo)}</fieldset>`;
   if(!rr.ok)h+=`<fieldset class="q"><legend class="sub">Which reason explains it?</legend>${optList(t,t.id+"cr",t.why,t.id+"r",false,wr)}</fieldset>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p>${afterRow(t)}</div>`;}
  if(t.type==="mcq"){const vi=ST.vr[t.id]||0,V=t.v[vi],key=t.id+":"+vi,w=ST.wr[key]||[],res=ST.res[t.id],last=w[w.length-1];
   if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
-   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div>${afterRow(t)}</div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="control"){const res=ST.res[t.id],r=t.m?latestRun(t.m,t.need,t.filt):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   h+=`<p><b>${t.q}</b></p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id];if(wm)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p></div>`;
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div>${helpRow(t)}</div>`;}
  if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,res=ST.res[t.id];
   if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   if(t.worked)h+=`<div class="worked"><p class="wlab">Worked example</p>${t.worked}</div>`;
@@ -823,14 +861,14 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
   h+=`<p><b>${typeof V.q==="function"?V.q(r):V.q}</b></p>`;
   h+=`<label class="numlab" for="in-${t.id}">Your answer</label><div class="numrow"><input type="text" inputmode="${/%|kPa/.test(t.unit)?"text":"decimal"}" autocomplete="off" id="in-${t.id}" value="${esc(ST.txt[t.id+":"+vi]||"")}"${res?" disabled":""}><span class="unit">${t.unit}</span>${res?"":`<button type="button" class="btn primary" data-act="num" data-id="${t.id}">Check</button>`}</div>`;
-  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"Showing construction lines on the graph counts as help for this question."}</p>`;
+  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"You can show construction lines on the graph to help you read it."}</p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why(r)}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id+":"+vi];if(wm){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
    if(t.v&&vi+1<t.v.length)h+=`<div class="row"><button type="button" class="btn" data-act="freshq" data-id="${t.id}">Try a fresh question</button></div>`;}
-  return h+hintBtn(t)+"</div>";}
+  return h+helpRow(t)+"</div>";}
  if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
   h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
-  if(editing)return h+hintBtn(t)+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row ask"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
   h+=`<div class="crit"><p><b>Self-check (not marked automatically).</b> Tick each point your answer makes. You decide: the page does not judge your wording.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
   const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Revise my answer</button>`;
   if(res)return h+`<p class="spec">Saved: you judged that your answer makes ${res.slice(5)} points.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
@@ -854,7 +892,7 @@ let shownFor=null;
 function syncTaskView(at){// graph shows the run the task uses; construction lines count as help on reading tasks
  const tr=at&&at.m&&(at.type==="num"||at.type==="predict")?taskRun(at):null;if(tr&&showRun!==tr)showRun=tr;
  if(at&&at.id!==shownFor){const saved=at.type==="control"&&ST.graphPick&&ST.graphPick[at.id];if(at.line)gLine=saved&&saved.line||at.line;if(at.eb)gEB=saved&&saved.eb||at.eb;syncGraphCtrls();if(at.zc!=null&&!zIs(at.zc))zSet(at.zc);
-  if(at.id==="c7")$("#graph-options").open=true;if(at.id==="c9"||at.id==="p2")$("#rfig").open=true;}
+  if(at.id==="c7"||at.id==="r2")$("#graph-options").open=true;if(at.id==="c9"||at.id==="p2")$("#rfig").open=true;}
  shownFor=at&&at.id;const gl=guidesLocked();$("#gguide").disabled=gl;$("#gguide").textContent=guides&&!gl?"Hide construction lines":"Show construction lines";$("#gguide").setAttribute("aria-pressed",guides&&!gl);
  $("#gfig").hidden=!curRun();
  if(at&&at.read&&tr&&guides&&!gl&&gLine!=="none"&&!ST.res[at.id])ST.peek[at.id]=1;
@@ -890,7 +928,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="open"){ST.area="explore";ST.sec=+b.dataset.sec;const s=SECTIONS[ST.sec];if(s.start&&!secStarted(ST.sec))applyStart(s);renderTasks(true);return;}
  if(act==="start"){applyStart(SECTIONS[ST.sec]);toLab();renderTasks();return;}
  if(act==="adv"){ST.adv[t.id]=true;if(t.onAdv)t.onAdv();if(!ST.res[t.id])ST.res[t.id]="seen";renderTasks(true);return;}
- if(act==="hint"){ST.hint[t.id]=true;renderTasks();return;}
+ if(t&&HELP.press(act,t))return;
  if(act==="setup"){cApply(t.need);toLab();renderTasks();return;}
  if(act==="rebind"){const r=newerRun(t);if(r){ST.bind[t.id]=r.id;showRun=r;}renderTasks();return;}
  if(act==="lock"){if(ST.pick[t.id+"o"]==null||ST.pick[t.id+"r"]==null){$("#m-"+t.id).textContent="Choose a prediction and a reason first.";return;}
@@ -904,7 +942,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
   fresh=t.id;const ok=t.v[vi].opts[p].ok,anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":")&&ST.wr[k].length);
   if(ok)resolveCheck(t,anyWrong||vi>0);else(ST.wr[key]=w).push(p);
   renderTasks();say(ok?"Correct.":"Not quite. "+t.v[vi].opts[p].fb);return;}
- if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
+ if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;HELP.reset(t);renderTasks();return;}
  if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
   const issues=[];let missing=false;t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)missing=true;if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});if(missing)issues.push("Some correct choices are still missing. Revisit the question and hint.");
@@ -1003,7 +1041,7 @@ const SECTIONS=[
   hint:"Does the overall trend look straight, or does its rate of change vary across the graph?",
   q:"Under the graph, choose a line of best fit through the means, then press Check.",get:()=>gLine,ok:"curve",
   fb:{none:"Choose a line under the graph first.",straight:"Your means curve: the changes level off in the strongest solutions. A straight line through all of them runs above some points and below others, and crosses zero in the wrong place."},
-  why:"The means curve, so a smooth curve of best fit follows the trend without joining every point. The part that matters most is where it crosses zero."},
+  why:"The means curve, so a smooth curve of best fit follows the trend without joining every point. The part that matters most is where it crosses zero.",answer:()=>`<p><b>Curve</b></p><p>The means get closer together in the stronger solutions, so one smooth curve follows them better than a straight line. Choose it in “Graph options and construction lines”, below the graph.</p>`},
  {id:"c8",type:"num",m:"lab",need:N({}),filt:full,read:true,line:"curve",title:"Where it crosses zero",skill:"Read where a calibration curve crosses zero",missing:"You need a finished run with the AQA set-up.",unit:"mol dm⁻³",tol:.021,
   hint:"Where does the curve meet the zero-change line, and how can you read the corresponding concentration?",
   q:()=>"Read the sucrose concentration where your curve crosses zero change in mass. Give 2 decimal places.",
@@ -1061,7 +1099,7 @@ const SECTIONS=[
   res:r=>{const S=runStats(r),w=S.reduce((a,s)=>s.max-s.min>a.max-a.min?s:a,S[0]);return`run ${r.id}: the widest range is at ${w.c.toFixed(1)} mol dm⁻³, from ${sgn1(w.min)}% to ${sgn1(w.max)}%.`;}},
  {id:"r2",type:"control",m:"lab",need:N({rep:"5"}),filt:full,eb:"range",title:"Standard deviation bars",skill:"Show spread as a standard deviation",missing:"You need a finished run with five cylinders per concentration.",
   q:"Under the graph, change the error bars to show ± 1 standard deviation, then press Check.",get:()=>gEB,ok:"sd",fb:{none:"Choose ± 1 standard deviation under the graph.",range:"The bars show the range. Choose ± 1 standard deviation."},
-  why:"The range uses the two most extreme values. Standard deviation uses all the values; both can be affected by an unusually extreme result."},
+  why:"The range uses the two most extreme values. Standard deviation uses all the values; both can be affected by an unusually extreme result.",answer:()=>`<p><b>± 1 standard deviation</b></p><p>Open “Graph options and construction lines” below the graph, then choose this under Error bars.</p>`},
  {id:"r3",type:"mcq",title:"Where spread matters most",skill:"Interpret spread near the crossing point",
   hint:"Compare the spread with the size of the change near zero.",
   v:[{q:"Near the crossing point the mean changes are small, but the spread is about the same as elsewhere. Why does that matter?",opts:[K("The spread is large compared with the change, so the crossing point is uncertain"),O("It does not matter, because the mean is used","What does the spread relative to a small mean change suggest about the crossing point?"),O("It shows that osmosis stops near the crossing point","Water still moves in and out; the net change is small."),O("It means the balance is less accurate at small masses","The cylinders all have similar masses.")],
@@ -1112,7 +1150,7 @@ const SECTIONS=[
   help:"Find each value's difference from the mean, square it, add the squares, divide by n − 1, then take the square root."},
  {id:"a3",type:"num",panel:{diag:"rep5"},title:"Five repeats",skill:"Calculate a standard deviation with more values",unit:"%",tol:.051,
   hint:"Find the mean first. How can you use the differences from it to calculate spread?",
-  v:[{q:"Calculate the standard deviation of the five percentage changes. 1 decimal place.",ans:()=>.5,errs:()=>[[.6,"That is the mean. Now find each value's difference from it."],[.46,"You divided by n (5). Divide by n − 1 (4)."],[.27,"That is the variance. Take the square root."],[1.06,"That is the sum of squared differences. Divide by 4, then take the square root."]],why:()=>"Mean = ⟦3.0|5⟧ = 0.6. Differences: +0.5, −0.2, +0.3, −0.8, +0.2. Squares: 0.25, 0.04, 0.09, 0.64, 0.04; sum ⟦1.06.|4⟧ = 0.265. √0.265 = 0.5%."}]},
+  v:[{q:"Calculate the standard deviation of the five percentage changes. 1 decimal place.",ans:()=>.5,errs:()=>[[.6,"That is the mean. Now find each value's difference from it."],[.46,"You divided by n (5). Divide by n − 1 (4)."],[.27,"That is the variance. Take the square root."],[1.06,"That is the sum of squared differences. Divide by 4, then take the square root."]],why:()=>"Mean = ⟦3.0|5⟧ = 0.6. Differences: +0.5, −0.2, +0.3, −0.8, +0.2. Squares: 0.25, 0.04, 0.09, 0.64, 0.04; sum ⟦1.06|4⟧ = 0.265. √0.265 = 0.5%."}]},
  {id:"a4",type:"mcq",panel:{diag:"bars"},title:"Reading error bars",skill:"Interpret standard deviation error bars",
   hint:"Compare the two mean points with zero. What do the bars measure about the repeats?",
   v:[{q:"Look at the means at 0.2 and 0.3 mol dm⁻³ and their bars. What can you conclude?",opts:[K("The mean changes sign between 0.2 and 0.3. The bars show the spread of the measurements."),O("At least one cylinder gained mass at 0.3 because its bar reaches zero","A standard deviation bar does not show the highest or lowest measured value."),O("Whether the bars overlap tells us whether the means are significantly different","Standard deviation describes spread among measurements. Bar overlap alone does not test for a difference in means."),O("Error bars show the mistakes in each measurement","They show how much the repeats vary.")],
