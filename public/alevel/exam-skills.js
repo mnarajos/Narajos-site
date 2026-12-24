@@ -2683,6 +2683,10 @@
   const catchupMap = {
     "a2-fract": "a2fractionation",
     "a2-osmosis": "osmosis",
+    "a1-water": "a1water",
+    "a4-investdiv": "a4investdiv",
+    "a5-glycolysis": "a5glycolysis",
+    "a6-homeo": "a6homeo",
     "a2-euk": "a2euk",
     "a2-prok": "a2prok",
     "a2-mitindex": "a2mitindex",
