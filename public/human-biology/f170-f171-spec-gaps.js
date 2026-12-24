@@ -253,7 +253,7 @@
     practice: "a2", revision: 1,
     explain: [
       "A dietary programme is a planned change to what a person eats or drinks. A clinician introduces one for a reason: to manage a condition, to replace a nutrient the body lacks, to reduce the risk of the condition getting worse, or to prepare for another treatment such as surgery.",
-      "For example, a person with type 2 diabetes may follow a programme that helps keep blood glucose steady. A person with iron-deficiency anaemia may be asked to eat more iron-rich foods. A programme supports other treatment. It does not by itself cure the cause of a disease, and it works only if the person can follow it."
+      "For example, a person with type 2 diabetes may follow a programme that helps keep blood glucose steady. A person with iron-deficiency anaemia may be asked to eat more iron-rich foods. A person with COPD uses more energy to breathe, so high-energy meals can prevent weight loss and keep the breathing muscles strong. A programme supports other treatment. It does not by itself cure the cause of a disease, and it works only if the person can follow it."
     ],
     takeHome: [
       "A dietary programme is introduced to manage a condition, replace a missing nutrient, reduce risk or prepare for treatment.",
@@ -265,7 +265,7 @@
       "A dietary programme is a planned change to what a person eats or drinks. A clinician introduces one for a reason: to manage a condition, to replace a nutrient the body lacks, to reduce the risk of the condition getting worse, or to prepare for another treatment such as surgery."
     ]},
     {type: "input", key: "limits", heading: "What can a dietary programme not do?", paragraphs: [
-      "For example, a person with type 2 diabetes may follow a programme that helps keep blood glucose steady. A person with iron-deficiency anaemia may be asked to eat more iron-rich foods.",
+      "For example, a person with type 2 diabetes may follow a programme that helps keep blood glucose steady. A person with iron-deficiency anaemia may be asked to eat more iron-rich foods. A person with COPD uses more energy to breathe, so high-energy meals can prevent weight loss and keep the breathing muscles strong.",
       "A programme supports other treatment. It does not by itself cure the cause of a disease, and it works only if the person can follow it."
     ]},
     {type: "ask", id: "role", q: kit.choice("role", "Interpret", "A clinic gives a dietary programme to a person with iron-deficiency anaemia. Which statement best describes its role?", 0, [
@@ -287,7 +287,7 @@
     goal: "Describe what exercise and cognitive therapy do in managing long-term disease and why they manage rather than cure.",
     practice: "a2", revision: 1,
     explain: [
-      "Some diseases cannot be cured, so treatment aims to manage symptoms and keep function for as long as possible. Exercise can help a person keep muscle strength, balance and joint movement, for example in rheumatoid arthritis or Parkinson’s disease. A physiotherapist can plan exercise that suits the person.",
+      "Some diseases cannot be cured, so treatment aims to manage symptoms and keep function for as long as possible. Exercise can help a person keep muscle strength, balance and joint movement, for example in rheumatoid arthritis or Parkinson’s disease. In COPD, regular exercise makes the muscles stronger, so the person becomes less breathless during daily tasks. A physiotherapist can plan exercise that suits the person.",
       "Cognitive therapy helps a person notice and change unhelpful thoughts and learn strategies to cope, for example with the worry or low mood that can come with a long-term disease. It can also teach strategies for memory and attention. It does not remove the disease. It can improve how well the person manages daily life."
     ],
     takeHome: [
@@ -297,7 +297,7 @@
     ]
   }, kit => [
     {type: "input", key: "exercise", heading: "What can exercise add?", paragraphs: [
-      "Some diseases cannot be cured, so treatment aims to manage symptoms and keep function for as long as possible. Exercise can help a person keep muscle strength, balance and joint movement, for example in rheumatoid arthritis or Parkinson’s disease. A physiotherapist can plan exercise that suits the person."
+      "Some diseases cannot be cured, so treatment aims to manage symptoms and keep function for as long as possible. Exercise can help a person keep muscle strength, balance and joint movement, for example in rheumatoid arthritis or Parkinson’s disease. In COPD, regular exercise makes the muscles stronger, so the person becomes less breathless during daily tasks. A physiotherapist can plan exercise that suits the person."
     ]},
     {type: "input", key: "cognitive", heading: "What can cognitive therapy add?", paragraphs: [
       "Cognitive therapy helps a person notice and change unhelpful thoughts and learn strategies to cope, for example with the worry or low mood that can come with a long-term disease. It can also teach strategies for memory and attention.",

@@ -339,7 +339,7 @@ const focusedLessons={
  "f175/1.4":{area:"a1",section:"1.4",title:"How do contraceptive methods differ?",practice:"a1",lines:["Trace the routes of the gametes to compare where contraceptive methods act."]},
  "f175/2.4":{area:"a2",section:"2.4",title:"Interpreting signs of pre-eclampsia",practice:"a2",lines:["Explain why the team assesses both the pregnant patient and the baby."]},
  "f175/4.2":{area:"a4",section:"4.2",title:"What does a fertility treatment success rate measure?",practice:"a4",lines:["Compare like outcomes for the group that answers the question."]},
- "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"a5",lines:["How researchers select groups determines which comparison they can make."]},
+ "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"5.2",lines:["How researchers select groups determines which comparison they can make."]},
  "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
   "A Coulter counter registers electrical pulses when particles pass through an aperture, allowing rapid counting and size estimation. Clumps and similarly sized debris can distort the result."
@@ -384,7 +384,15 @@ const focusedLessons={
  "f170/3.3.1.male":{area:"a3",section:"3.3.1",title:"What does the male reproductive system look like from the side?",practice:"3.3.1",lines:["Name the parts in a side view and trace the route of sperm."]},
  "f170/4.1.1.capsule":{area:"a4",section:"4.1.1",title:"What is the outermost layer of some bacteria?",practice:"4.1.1",lines:["Name the layers around a bacterial cell in order and describe the capsule."]},
  "f171/3.1.antibodies":{area:"a3",title:"How do antibodies help to destroy pathogens?",practice:"a3",lines:["Explain neutralisation, opsonisation and complement activation."]},
+ "f171/4.1.goodpractice":{area:"a4",title:"How do you take a measurement correctly?",practice:"a4",lines:["Describe good practice for six measurements and explain how a mistake changes a result."]},
  "f171/4.1.ranges":{area:"a4",title:"How do you compare a test result with the normal range?",practice:"a4",lines:["Compare results with a normal range and state the uncertainty of a reading."]},
+ "f171/1.3.1.hospital":{area:"a1",title:"How are infections in hospital found and prevented?",practice:"a1",lines:["Explain how a swab finds the cause of a wound infection, and give exact precautions."]},
+ "f171/2.1.plates":{area:"a2",title:"How do you test which antibiotic works best?",practice:"a2",lines:["Compare clear zones, explain the control disc and calculate an area."]},
+ "f171/2.1.casts":{area:"a2",title:"Plaster or fibreglass: which cast is better?",practice:"a2",lines:["Compare two types of cast and choose one for a patient."]},
+ "f171/2.2.nocure":{area:"a2",title:"Why can some diseases be managed but not cured?",practice:"a2",lines:["Explain why inherited, autoimmune and neurodegenerative diseases are managed."]},
+ "f171/4.1.calculations":{area:"a4",title:"How do you calculate with patient data?",practice:"a4",lines:["Round to significant figures, and calculate a percentage change, a fraction and a ratio."]},
+ "f171/4.2.2.choosing":{area:"a4",title:"Which monitoring method suits the patient?",practice:"a4",lines:["Compare ways to monitor a patient and give reasons that fit the patient."]},
+ "f171/5.2.trials":{area:"a5",title:"What makes a clinical trial fair?",practice:"a5",lines:["Explain control groups, placebos and samples, and find weaknesses in a plan."]},
  "f171/4.2.1.growth":{area:"a4",title:"What does a growth chart tell us about a child’s health?",practice:"4.2.1",lines:["Read percentile lines and explain what a fall across them could mean."]},
  "f171/2.1.diet":{area:"a2",title:"Why is a dietary programme introduced?",practice:"a2",lines:["Give reasons for introducing a dietary programme and say what it can and cannot do."]},
  "f171/2.2.therapies":{area:"a2",title:"What can exercise and cognitive therapy add to managing a disease?",practice:"a2",lines:["Say what exercise and cognitive therapy add to management, and why they do not cure."]},
@@ -430,7 +438,7 @@ const focusedLessons={
  "f173/4.3.recording":{area:"a1",section:"4.3",title:"How should data be recorded?",practice:"a1",lines:["Distinguish types of data and set out a results table."]},
  "f173/5.1.errors":{area:"a1",section:"5.1.2",title:"How are anomalies and errors recognised?",practice:"a1",lines:["Tell anomalies, measurement errors and systematic errors apart."]},
  "f173/2.1.count":{area:"a2",section:"2.1",title:"How many red blood cells are in a microlitre?",practice:"a2",lines:["Estimate red cell concentration from a known volume and dilution."]},
- "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
+ "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"5.3",lines:["Identify the purpose, the authority and the minimum information needed."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
   "In a sliding hiatus hernia, the junction between the oesophagus and stomach and part of the upper stomach move above the diaphragm.",
   "This can weaken the barrier to reflux. Reflux can irritate the oesophagus and cause heartburn, but a hernia may cause no symptoms."
@@ -499,6 +507,8 @@ function topicPracticeScope(unit,id){
   const own=(window.KeystoneHumanChallenges?.questions||[]).some(q=>q.unit===unit&&q.catchup===id&&q.level!=="stretch");
   return own?"lesson-"+id+"-revise":null;
  }
+ // An applied lesson (such as 4.1.ranges) with at least four Revise questions of its own opens those, not the set for the whole topic or section.
+ if(focusedLessons[unit+"/"+id]&&/^\d+(?:\.\d+)*\.[a-z]/.test(id)&&(window.KeystoneHumanChallenges?.questions||[]).filter(q=>q.unit===unit&&q.catchup===id&&q.level!=="stretch").length>=4)return "lesson-"+id+"-revise";
  return focusedLessons[unit+"/"+id]?.practice||lessonFor(unit,id)?.practice||({"f173/a3":"3.4","f177/a3":"2.6","f174/3.1.2":"a3","f174/4.3.3":"a4"})[unit+"/"+id]||id;
 }
 function buildLink(unit,id,origin){
@@ -670,7 +680,20 @@ function areaLessonItems(unit,a){
   const num=unit==="f170"?(/<span class="num">([\s\S]*?)<\/span>/.exec(m[4])||[])[1]:"";
   items.push({unit,id:m[3],area:a.code,title:stripTags(strong?strong[1]:m[4]),num:num||"",sub:/hb-lesson-sub/.test(m[1])});
  }
- return items;
+ return unit==="f170"?items:inSpecOrder(items);
+}
+/* Outside F170 the list is built in several parts, so lessons are put in the order of the specification numbers. Without this, a topic page repeats
+   its headings (2.1, 2.3, 2.2, 2.1 …). The topic overview stays first, and lessons with the same number keep the order in which they are registered. */
+const lessonAfter={"1.3.1.hospital":"1.3.1.bacteria"};
+function inSpecOrder(items){
+ const parts=id=>(/^\d+(?:\.\d+)*/.exec(id)||["0"])[0].split(".").map(Number);
+ const compare=(x,y)=>{const a=parts(x.id),b=parts(y.id);for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]??-1)-(b[i]??-1);if(d)return d;}return (/[a-z]/.test(x.id)&&/^\d/.test(x.id)?1:0)-(/[a-z]/.test(y.id)&&/^\d/.test(y.id)?1:0);};
+ const sorted=items.map((item,i)=>({item,i})).sort((x,y)=>compare(x.item,y.item)||x.i-y.i).map(x=>x.item);
+ for(const [id,after] of Object.entries(lessonAfter)){
+  const from=sorted.findIndex(x=>x.id===id),to=sorted.findIndex(x=>x.id===after);
+  if(from>=0&&to>=0&&from<to){const [moved]=sorted.splice(from,1);sorted.splice(to,0,moved);}
+ }
+ return sorted;
 }
 function lessonSequence(unit){
  const u=units.find(item=>item.id===unit);

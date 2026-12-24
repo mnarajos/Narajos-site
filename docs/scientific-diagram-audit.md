@@ -8895,3 +8895,8 @@ In `public/assets/gcse-learn-figures.js`. They replace `sodiumChlorideTransfer`,
 
 - **`ionChargeSteps`** (`c2-ionic2`). One job: the steps from the group to the charge, for a metal and a non-metal. It compares protons with electrons.
 - **`ionAttraction`** (`c2-ionic2`). One job: the ionic bond is the attraction between each ion and all of its oppositely charged neighbours. Dashed lines join all of the neighbours, so no pair looks like a molecule. The caption says that the lines are forces, not electrons.
+
+## 24 December 2026: figures for F171 short answers
+
+- **`f171-antibiotic-discs.svg`** (`f171/2.1.plates`). One job: compare the clear zones around three antibiotic discs with a control disc. Bacteria grow up to the edge of disc P (resistant) and of the control disc.
+- **`f171-lyme-cases-bars.svg`** (`sa-f171-lyme-chart`). One job: read four values and find the period with most cases. The axis starts at zero. Example data.

@@ -1,0 +1,10 @@
+/* "One step at a time" in the maths skills (assets/skill-steps.js). Uses the course colour --acc. */
+.stepwork{list-style:none;margin:.2rem 0 1rem;padding:.6rem .8rem;border-inline-start:4px solid var(--acc);background:rgba(127,127,127,.08)}
+.stepwork li{margin:.35rem 0}
+.stepcount{font-size:.95rem;color:var(--muted);margin:.4rem 0}
+.stepq{margin:0;padding:0;border:0;min-width:0}
+.stepq legend{font-size:1.05rem;max-width:100%}
+#steps{overflow-wrap:anywhere}
+#steps .frac-nb,#fb .stepwork .frac-nb{display:inline-block;max-width:100%;white-space:normal}
+#steps .numrow{flex-wrap:wrap}
+#steps .numrow input{min-width:0;width:9rem;max-width:100%}

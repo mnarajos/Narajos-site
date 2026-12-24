@@ -311,15 +311,6 @@ table.ticks tr.right th,table.ticks tr.right td{border-color:var(--good)}table.t
 .fb.dk{border-color:var(--acc);background:var(--card)}.fb.dk h2{color:var(--ink)}
 .tipbox{background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:.6rem .8rem;margin:.2rem 0 .8rem;font-size:.95rem}
 .lvtag{font-size:.85rem;color:var(--muted);font-weight:600}
-.stepwork{list-style:none;margin:.2rem 0 1rem;padding:.6rem .8rem;border-inline-start:4px solid var(--acc);background:rgba(127,127,127,.08)}
-.stepwork li{margin:.35rem 0}
-.stepcount{font-size:.95rem;color:var(--muted);margin:.4rem 0}
-.stepq{margin:0;padding:0;border:0;min-width:0}
-.stepq legend{font-size:1.05rem;max-width:100%}
-#steps{overflow-wrap:anywhere}
-#steps .frac-nb,#fb .stepwork .frac-nb{display:inline-block;max-width:100%;white-space:normal}
-#steps .numrow{flex-wrap:wrap}
-#steps .numrow input{min-width:0;width:9rem;max-width:100%}
 .lvup{font-weight:700;color:var(--good)}
 u.ask{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;font-weight:800}
 .lvdots{letter-spacing:2px;margin-left:.35em;color:var(--good);font-size:.95rem}
@@ -502,6 +493,8 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script src="/gcse/dotx.js"></script>
 <script src="/gcse/lesson-videos.js"></script>
 <script src="/gcse/lesson-extras.js"></script>
+<link rel="stylesheet" href="/assets/skill-steps.css">
+<script src="/assets/skill-steps.js"></script>
 <script src="/gcse/skill-steps.js"></script>
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
@@ -4893,7 +4886,7 @@ function qText(q){return [q.q,q.why,q.opts&&q.opts[q.a],q.opts2&&q.opts2[q.a2],q
 function bestKey(q){var ks=L.c&&L.c.key;if(!ks||!ks.length)return -1;var qs=stemSet(qText(q)),bi=0,bs=-1;
  ks.forEach(function(k,i){var sc=overlap(stemSet(k),qs);if(sc>bs){bs=sc;bi=i;}});return bi;}
 function dkAnswer(q){var A=function(t){return '<p><strong>Answer:</strong> '+t+'</p>';};
- if(q.t==="steps"){var sb=$("#steps");if(sb)sb.hidden=true;return '<p><strong>Working:</strong></p>'+GcseSkillSteps.working(q,q.steps.length,fmt);}
+ if(q.t==="steps"){var sb=$("#steps");if(sb)sb.hidden=true;return '<p><strong>Working:</strong></p>'+SkillSteps.working(q,q.steps.length,fmt);}
  if(q.t==="square")return sqAnswer(q);
  if(q.t==="two")return A(fmt(q.opts[q.a]))+'<p><strong>Reason:</strong> '+fmt(q.opts2[q.a2])+'</p>';
  if(q.t==="match")return '<p><strong>Answer:</strong></p><ul>'+q.pairs.map(function(p){return '<li>'+fmt(p[0])+' – '+fmt(p[1])+'</li>';}).join("")+'</ul>';
@@ -6335,7 +6328,7 @@ SKH.ws="Accurate: close to the true value. Precise: repeat readings close togeth
 function lvGeneric(sk){var id=sk.id,out=[
   {name:"With the method shown",gen:function(){EASY=true;var q;try{q=GEN[id](false);}finally{EASY=false;}if(SKH[id])q.tip=SKH[id];return q;}},
   {name:"On your own",gen:function(){return GEN[id](false);}}];
- if(GcseSkillSteps.has(id))out.unshift({name:"One step at a time",need:1,gen:function(){return GcseSkillSteps.make(id,S.tier!=="F");}});
+ if(SkillSteps.has(id))out.unshift({name:"One step at a time",need:1,gen:function(){return SkillSteps.make(id,S.tier!=="F");}});
  if(!sk.noh)out.push({name:"Higher questions",h:true,gen:function(){return GEN[id](true);}});
  return out;}
 function lvList(id){var lv=LEVELS[id];if(!lv){var sk=SKILLS.filter(function(x){return x.id===id;})[0];if(!sk)return null;lv=LEVELS[id]=lvGeneric(sk);}
@@ -6480,8 +6473,9 @@ function gPath(pts){return pts.map(function(p,i){return (i?"L":"M")+(16+p[0]*9.6
 function gSvg(q,i){var g=q.graphs[i],ln=(g[0]&&typeof g[0][0]==="object")?g:[g];
  return '<svg class="gsk" viewBox="0 0 120 90" aria-hidden="true"><path class="ax" d="'+(q.axc?'M16 39 H116 M66 4 V74':'M16 4 V74 H116')+'"/>'+ln.map(function(l){return '<path class="ln" d="'+gPath(l)+'"/>';}).join("")+
   '<text x="66" y="86" text-anchor="middle">'+esc(q.ax[0])+'</text><text x="12" y="40" text-anchor="middle" transform="rotate(-90 12 40)">'+esc(q.ax[1])+'</text></svg><span class="sr-only">'+fmt(q.opts[i])+'</span>';}
-/* "One step at a time" (gcse/skill-steps.js): Check marks one step; the question is finished after the last step. */
-function stepApi(){return {fmt:fmt,options:optHTML,say:say,parse:NarajosAssessment.parse,message:function(t){$("#msg").innerHTML=fmt(t);},finish:check};}
+/* "One step at a time" (assets/skill-steps.js): Check marks one step; the question is finished after the last step. */
+function stepApi(){return {fmt:fmt,options:optHTML,say:say,parse:NarajosAssessment.parse,message:function(t){$("#msg").innerHTML=fmt(t);},finish:check,
+ next:function(){var h=$("#hint"),b=$("#hintbox");if(b){b.hidden=true;b.innerHTML="";}if(h){h.hidden=false;hintWait(HINT_FIRST);}}};}
 function renderExtra(q){
  if(q.t==="steps")return '<div id="steps"></div>';
  if(q.t==="tick")return tickHTML(q);
@@ -6533,7 +6527,7 @@ function markOpts(box,name,a){
  return v===a;
 }
 function checkExtra(q,f){
- if(q.t==="steps")return GcseSkillSteps.check($("#steps"),q,L.cur,stepApi());
+ if(q.t==="steps")return SkillSteps.check($("#steps"),q,L.cur,stepApi());
  if(q.t==="square")return sqCheck(q);
  if(q.t==="dotx")return dxCheck(q,f);
  if(q.t==="match"&&q.tp){
@@ -7170,7 +7164,7 @@ function showQ(){
  }
  if(q.t==="short")L.cur.compareDraft=NarajosAssessment.bindWrittenDraft(q.q,$("#sa"));
  if(q.t==="order")drawOrder(false);
- var dkb=$("#dk");if(dkb)dkb.onclick=dontKnow;var rsb=$("#resbtn");if(rsb)rsb.onclick=function(){openRes(rsb.dataset.k);};if(q.t==="tap")wireTap(q);if(q.t==="build")wireBuild(q);if(q.t==="square")wireSquare(q);if(q.t==="match"&&q.tp)wirePairs(q);if(q.t==="dotx")wireDx(q);if(q.t==="steps")GcseSkillSteps.draw($("#steps"),q,L.cur,stepApi());
+ var dkb=$("#dk");if(dkb)dkb.onclick=dontKnow;var rsb=$("#resbtn");if(rsb)rsb.onclick=function(){openRes(rsb.dataset.k);};if(q.t==="tap")wireTap(q);if(q.t==="build")wireBuild(q);if(q.t==="square")wireSquare(q);if(q.t==="match"&&q.tp)wirePairs(q);if(q.t==="dotx")wireDx(q);if(q.t==="steps")SkillSteps.draw($("#steps"),q,L.cur,stepApi());
  $("#hint").onclick=showHint;if(L.cur.supportStandard){$("#help-answer").onclick=function(){if(current.q.t==="mcq"&&!L.rvMode)showAnswerChecked();else showAnswerHelp();};$("#continue-help").onclick=function(){
   if(!L.rvMode){
    if(!L.cur.pastRecorded){(L.past=L.past||[]).push({q:L.cur.q,q0:L.cur.q0});L.cur.pastRecorded=true;}
@@ -7262,7 +7256,7 @@ function legacyMarkOpts(box,name,a){
  return v===a;
 }
 function legacyCheckExtra(q,f){
- if(q.t==="steps")return GcseSkillSteps.check($("#steps"),q,L.cur,stepApi());
+ if(q.t==="steps")return SkillSteps.check($("#steps"),q,L.cur,stepApi());
  if(q.t==="square")return sqCheck(q);
  if(q.t==="dotx")return legacyDxCheck(q,f);
  if(q.t==="match"&&q.tp){

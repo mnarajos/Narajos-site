@@ -141,7 +141,7 @@ L("case-pollution-cohort-plan", "5.2", "5.2", 9, "Does traffic pollution cause a
     ["Recommends with reasons", "Makes a decision, gives the main reason, and says what to change.", "The main reason is that it is an ethical way to record pollution before asthma develops"]],
    comparison: "A has points on both sides, but most of them stop too early: ‘it takes 10 years, which is a long time’ does not say why that is a problem. B says what each point would do to the study, and its recommendation follows from those points." });
 
-L("case-mrsa-ward-plan", "1.3.1", "1.3.1.bacteria", 9, "Testing every patient for MRSA",
+L("case-mrsa-ward-plan", "1.3.1", "1.3.1.hospital", 9, "Testing every patient for MRSA",
  "A hospital ward cares for patients who have had surgery. The manager wants to test every patient for MRSA when they arrive. The notes give more information.\n\nDiscuss the manager’s plan.",
  { caseNotes: ["MRSA can live harmlessly on the skin or in the nose. The person feels well.", "A swab result takes about a day.", "Patients with MRSA would move to a single room and use an antibacterial body wash.", "The ward has 24 beds and four single rooms.", "Last year, 14 patients had an MRSA infection in their wound."],
    writeAbout: ["the benefits of the plan", "the limitations of the plan", "whether you would recommend the plan, and your reasons"] },
