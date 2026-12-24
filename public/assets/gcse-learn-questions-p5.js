@@ -42,7 +42,7 @@ export const gcseLearnQuestionsP5 = {
     ["W = ⟦m|g⟧", "You multiply the mass by g."],
     ["W = m + g", "You multiply. You do not add."],
     ["W = ⟦g|m⟧", "You multiply the mass by g."]],
-   ["A 5 kg object is on Earth. What is its weight?", "50 N", "W = 5 × 10 = 50 N.",
+   ["A 5 kg object is on Earth. What is its weight?", "50 N", "W = m g = 5 × 10 = 50 N.",
     ["5 N", "You did not multiply by g."],
     ["0.5 N", "You divided by g."],
     ["15 N", "You added g to the mass."]],
@@ -55,7 +55,7 @@ export const gcseLearnQuestionsP5 = {
     ["The point that is nearest the ground", "It is not about the ground."],
     ["The point where the mass is zero", "It is where the weight seems to act."]]
   ],
-  apply: ["An object weighs 120 N on Earth. What is its mass?", "12 kg", "m = ⟦W|g⟧ = ⟦120|10⟧ = 12 kg.",
+  apply: ["An object weighs 120 N on Earth. What is its mass?", "12 kg", "W = m g, so m = ⟦W|g⟧ = ⟦120|10⟧ = 12 kg.",
    ["1200 kg", "You multiplied by g. Divide the weight by g."],
    ["130 kg", "You added g to the weight."],
    ["110 kg", "You subtracted g from the weight."]]
@@ -130,7 +130,7 @@ export const gcseLearnQuestionsP5 = {
     ["W = ⟦F|s⟧", "You multiply force by distance."],
     ["W = F + s", "You multiply. You do not add."],
     ["W = ⟦s|F⟧", "You multiply force by distance."]],
-   ["A force of 20 N pushes a box 3 m. How much work is done?", "60 J", "W = 20 × 3 = 60 J.",
+   ["A force of 20 N pushes a box 3 m. How much work is done?", "60 J", "W = F s = 20 × 3 = 60 J.",
     ["23 J", "You added the numbers."],
     ["6.7 J", "You divided the force by the distance."],
     ["0.15 J", "You divided the distance by the force."]],
@@ -139,7 +139,7 @@ export const gcseLearnQuestionsP5 = {
     ["Energy goes to the kinetic store only", "The energy goes to the thermal store."],
     ["No energy is transferred", "Work done against friction transfers energy."]]
   ],
-  apply: ["A force of 50 N moves a trolley and 200 J of work is done. How far did it move?", "4 m", "s = ⟦W|F⟧ = ⟦200|50⟧ = 4 m.",
+  apply: ["A force of 50 N moves a trolley and 200 J of work is done. How far did it move?", "4 m", "W = F s, so s = ⟦W|F⟧ = ⟦200|50⟧ = 4 m.",
    ["10 000 m", "You multiplied the numbers."],
    ["250 m", "You added the numbers."],
    ["0.25 m", "You divided the force by the work."]]
@@ -158,7 +158,7 @@ export const gcseLearnQuestionsP5 = {
     ["F = ⟦k|e⟧", "You multiply k by e."],
     ["F = ⟦e|k⟧", "You multiply k by e."],
     ["F = k + e", "You multiply k by e."]],
-   ["A spring has k = 25 N/m. A force of 10 N is applied. What is the extension?", "0.4 m", "e = ⟦F|k⟧ = ⟦10|25⟧ = 0.4 m.",
+   ["A spring has k = 25 N/m. A force of 10 N is applied. What is the extension?", "0.4 m", "F = k e, so e = ⟦F|k⟧ = ⟦10|25⟧ = 0.4 m.",
     ["2.5 m", "You divided the spring constant by the force."],
     ["250 m", "You multiplied the numbers."],
     ["35 m", "You added the numbers."]],
@@ -198,12 +198,12 @@ export const gcseLearnQuestionsP5 = {
     ["The object moves at a steady speed", "That is a sloping straight line."],
     ["The object is speeding up", "That is a curve that gets steeper."],
     ["The object is moving back", "That would be a line that falls."]],
-   ["A runner covers 100 m in 20 s. What is the speed?", "5 m/s", "Speed = ⟦100|20⟧ = 5 m/s.",
+   ["A runner covers 100 m in 20 s. What is the speed?", "5 m/s", "Speed = ⟦distance|time⟧ = ⟦100|20⟧ = 5 m/s.",
     ["0.2 m/s", "You divided the time by the distance."],
     ["2000 m/s", "You multiplied the numbers."],
     ["80 m/s", "You subtracted the numbers."]]
   ],
-  apply: ["A cyclist travels 300 m at 6 m/s. How long does it take?", "50 s", "t = ⟦distance|speed⟧ = ⟦300|6⟧ = 50 s.",
+  apply: ["A cyclist travels 300 m at 6 m/s. How long does it take?", "50 s", "Distance = speed × time, so time = ⟦distance|speed⟧ = ⟦300|6⟧ = 50 s.",
    ["1800 s", "You multiplied the numbers."],
    ["0.02 s", "You divided the speed by the distance."],
    ["306 s", "You added the numbers."]]
@@ -218,7 +218,7 @@ export const gcseLearnQuestionsP5 = {
     ["a = ⟦time|change in velocity⟧", "This is upside down."],
     ["a = velocity × time", "You divide the change in velocity by the time."],
     ["a = ⟦distance|time⟧", "That is the equation for speed."]],
-   ["A car speeds up from 0 to 20 m/s in 5 s. What is its acceleration?", "4 m/s²", "a = ⟦20|5⟧ = 4 m/s².",
+   ["A car speeds up from 0 to 20 m/s in 5 s. What is its acceleration?", "4 m/s²", "a = ⟦change in velocity|time⟧ = ⟦20|5⟧ = 4 m/s².",
     ["100 m/s²", "You multiplied the numbers."],
     ["0.25 m/s²", "You divided the time by the speed."],
     ["25 m/s²", "You added the numbers."]],
@@ -235,7 +235,7 @@ export const gcseLearnQuestionsP5 = {
     ["The force", "The area shows distance."],
     ["The time taken", "The time is on the axis."]]
   ],
-  apply: ["A cyclist slows from 8 m/s to 2 m/s in 3 s. What is the acceleration?", "−2 m/s²", "a = ⟦2 − 8|3⟧ = −2 m/s². The negative sign shows slowing down.",
+  apply: ["A cyclist slows from 8 m/s to 2 m/s in 3 s. What is the acceleration?", "−2 m/s²", "a = ⟦change in velocity|time⟧ = ⟦2 − 8|3⟧ = −2 m/s². The negative sign shows slowing down.",
    ["2 m/s²", "The velocity falls, so the sign is negative."],
    ["−18 m/s²", "You multiplied the numbers."],
    ["3.3 m/s²", "You added the speeds."]]
@@ -310,7 +310,7 @@ export const gcseLearnQuestionsP5 = {
     ["F = ⟦m|a⟧", "You multiply the mass by the acceleration."],
     ["F = ⟦a|m⟧", "You multiply the mass by the acceleration."],
     ["F = m + a", "You multiply the mass by the acceleration."]],
-   ["A 1000 kg car has a resultant force of 3000 N. What is its acceleration?", "3 m/s²", "a = ⟦F|m⟧ = ⟦3000|1000⟧ = 3 m/s².",
+   ["A 1000 kg car has a resultant force of 3000 N. What is its acceleration?", "3 m/s²", "F = m a, so a = ⟦F|m⟧ = ⟦3000|1000⟧ = 3 m/s².",
     ["0.33 m/s²", "You divided the mass by the force."],
     ["3 000 000 m/s²", "You multiplied the numbers."],
     ["4000 m/s²", "You added the numbers."]],
@@ -319,7 +319,7 @@ export const gcseLearnQuestionsP5 = {
     ["Mass = ⟦acceleration|force⟧", "This is upside down."],
     ["Mass = force − acceleration", "You divide the force by the acceleration."]]
   ],
-  apply: ["A force of 12 N gives a trolley an acceleration of 4 m/s². What is its mass?", "3 kg", "m = ⟦F|a⟧ = ⟦12|4⟧ = 3 kg.",
+  apply: ["A force of 12 N gives a trolley an acceleration of 4 m/s². What is its mass?", "3 kg", "F = m a, so m = ⟦F|a⟧ = ⟦12|4⟧ = 3 kg.",
    ["48 kg", "You multiplied the numbers."],
    ["0.33 kg", "You divided the acceleration by the force."],
    ["8 kg", "You subtracted the numbers."]]
@@ -454,7 +454,7 @@ export const gcseLearnQuestionsP5 = {
     ["p = ⟦m|v⟧", "You multiply mass by velocity."],
     ["p = m + v", "You multiply mass by velocity."],
     ["p = ½ × m × v²", "That is kinetic energy."]],
-   ["A 2 kg trolley moves at 3 m/s. What is its momentum?", "6 kg m/s", "p = 2 × 3 = 6 kg m/s.",
+   ["A 2 kg trolley moves at 3 m/s. What is its momentum?", "6 kg m/s", "p = m v = 2 × 3 = 6 kg m/s.",
     ["1.5 kg m/s", "You divided the mass by the velocity."],
     ["5 kg m/s", "You added the numbers."],
     ["18 kg m/s", "You squared the velocity."]],
@@ -462,12 +462,12 @@ export const gcseLearnQuestionsP5 = {
     ["The velocity of each object", "Each velocity can change."],
     ["The speed of each object", "Each speed can change."],
     ["The force on each object", "The forces can change."]],
-   ["A 1 kg trolley at 4 m/s hits a stationary 1 kg trolley and they stick. What is the final velocity?", "2 m/s", "4 kg m/s = 2 kg × v, so v = 2 m/s.",
+   ["A 1 kg trolley at 4 m/s hits a stationary 1 kg trolley and they stick. What is the final velocity?", "2 m/s", "Momentum before = 1 × 4 = 4 kg m/s, and it is conserved. p = m v, so v = ⟦p|m⟧ = ⟦4|2⟧ = 2 m/s.",
     ["4 m/s", "The combined mass is bigger, so the velocity falls."],
     ["8 m/s", "The velocity does not increase."],
     ["1 m/s", "The momentum 4 kg m/s divided by 2 kg is 2 m/s."]]
   ],
-  apply: ["A 3 kg object has a momentum of 12 kg m/s. What is its velocity?", "4 m/s", "v = ⟦p|m⟧ = ⟦12|3⟧ = 4 m/s.",
+  apply: ["A 3 kg object has a momentum of 12 kg m/s. What is its velocity?", "4 m/s", "p = m v, so v = ⟦p|m⟧ = ⟦12|3⟧ = 4 m/s.",
    ["36 m/s", "You multiplied the numbers."],
    ["0.25 m/s", "You divided the mass by the momentum."],
    ["9 m/s", "You subtracted the numbers."]]

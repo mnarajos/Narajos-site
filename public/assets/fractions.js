@@ -196,7 +196,7 @@
       text = text.slice(m.index + m[0].length);
     }
     if (text) frag.appendChild(document.createTextNode(text));
-    frag = equations(frag); pullPrev(frag, node);
+    frag = equations(frag, lined(node)); pullPrev(frag, node); pullNext(frag, node);
     node.parentNode.replaceChild(frag, node);
   }
   /* A glossary term or other inline element just before "=" belongs to the equation, so it moves into the block. */
@@ -213,6 +213,18 @@
     if (!nb || nb.nodeType !== 1 || !/^\s*=/.test(nb.textContent)) return;
     while (frag.firstChild !== box) frag.removeChild(frag.firstChild);
     box.insertBefore(document.createTextNode(" "), box.firstChild); box.insertBefore(prev, box.firstChild);
+  }
+  /* A number with its unit can already sit in its own element, such as one that keeps "0.5 dm³" together. After "=" it
+     belongs to the equation, so it moves into the block. */
+  function pullNext(frag, node) {
+    var box = frag.lastChild, next = node.nextSibling;
+    while (box && box.nodeType === 3 && !box.nodeValue.trim()) box = box.previousSibling;
+    if (!box || box.nodeType !== 1 || !box.classList.contains("frac-eq") || !/=\s*$/.test(box.textContent)) return;
+    if (!next || next.nodeType !== 1 || !/^[−-]?\d[\d.\s]*\S{0,8}$/.test(next.textContent.trim())) return;
+    while (box.nextSibling) frag.removeChild(box.nextSibling);
+    box.appendChild(document.createTextNode(" ")); box.appendChild(next);
+    var after = node.nextSibling; /* the block ends the line, so drop the line break that followed the value */
+    if (after && after.nodeType === 3 && /^[ \t]*\n/.test(after.nodeValue) && /^(pre|break-spaces)/.test(getComputedStyle(node.parentNode).whiteSpace)) after.nodeValue = after.nodeValue.replace(/^[ \t]*\n/, "");
   }
   /* Reaction equations (word, symbol and nuclear) are read in one piece: the terms cannot break apart, a long one wraps only
      before "+" or the arrow, and one longer than a few characters sits on its own line. */
@@ -284,7 +296,7 @@
       if (typeof p === 'string') f.appendChild(document.createTextNode(p));
       else f.appendChild(fraction(p.n, p.d));
     });
-    f = equations(f); pullPrev(f, tn);
+    f = equations(f, lined(tn)); pullPrev(f, tn); pullNext(f, tn);
     if (/flex|grid/.test(getComputedStyle(tn.parentNode).display)) { /* stay one flex/grid item */
       var run = document.createElement('span'); run.appendChild(f); f = run;
     }
@@ -294,14 +306,16 @@
   /* An equation that contains a fraction is kept in one piece: the spaces around "=" cannot break, and an equation longer
      than a few characters sits on its own line instead of running on inside a paragraph. */
   var HOLE = "\uE000", NODE = "\uE001", SHORT_EQ = 14, PH = /[\uE000\uE001]/;
-  function equations(frag) {
+  /* Some text shows its line breaks (white-space: pre-line). There, a new line starts a new clause. */
+  function lined(node) { return node.nodeValue.indexOf("\n") > -1 && /^(pre|break-spaces)/.test(getComputedStyle(node.parentNode).whiteSpace); }
+  function equations(frag, lines) {
     var kids = Array.prototype.slice.call(frag.childNodes), flat = "", holes = [];
     kids.forEach(function (k) {
       if (k.nodeType === 3) flat += k.nodeValue;
       else { flat += (k.nodeType === 1 && k.classList.contains("frac")) ? HOLE : NODE; holes.push(k); }
     });
     if (flat.indexOf(HOLE) < 0 || flat.indexOf("=") < 0) return frag;
-    var cuts = [0], re = /(?<=[.;:])\s+|,\s+/g, m;
+    var cuts = [0], re = lines ? /(?<=[.;:])\s+|,\s+|[ \t]*\n/g : /(?<=[.;:])\s+|,\s+/g, m;
     while ((m = re.exec(flat))) cuts.push(m.index + m[0].length);
     cuts.push(flat.length);
     var out = document.createDocumentFragment(), hi = 0, changed = false;
@@ -344,7 +358,9 @@
       emit(before, out);
       var eqi = core.indexOf("="), lastWord = core.slice(0, eqi).match(/\S+\s*$/), cutAt = lastWord ? lastWord.index : 0;
       function nbSpan(txt) { var nb = document.createElement("span"); nb.className = (holeLen > 14 || visible + holeLen > 34) ? "frac-nb frac-wide" : "frac-nb"; emit(txt, nb); return nb; }
-      var wholeClause = !before.replace(/[\s\uE001]/g, "") && /^[.,;:!?\s]*$/.test(after);
+      /* After "Rearrange:" on the same line, a short equation stays on that line. */
+      var midLine = lines && c > 0 && !/\n[ \t]*$/.test(flat.slice(0, cuts[c]));
+      var wholeClause = !midLine && !before.replace(/[\s\uE001]/g, "") && /^[.,;:!?\s]*$/.test(after);
       if (wholeClause || visible + holeLen > SHORT_EQ) {
         var box = document.createElement("span"); box.className = "frac-eq";
         emit(core.slice(0, cutAt), box); box.appendChild(nbSpan(core.slice(cutAt)));
@@ -354,6 +370,10 @@
       emit(after, out);
       changed = true;
     }
+    /* The equation is already on its own line, so the line break after it would leave an empty line. */
+    if (lines) Array.prototype.forEach.call(out.querySelectorAll(".frac-eq"), function (b) {
+      var x = b.nextSibling; if (x && x.nodeType === 3) x.nodeValue = x.nodeValue.replace(/^[ \t]*\n/, "");
+    });
     return out;
   }
   function scan(root) {

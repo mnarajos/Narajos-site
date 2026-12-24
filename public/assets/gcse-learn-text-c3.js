@@ -21,7 +21,7 @@ export const gcseLearnTextC3 = {
    ["What a mole is", "Chemical amounts are measured in moles. One mole of a substance contains 6.02 × 10²³ particles. This number is the Avogadro constant. The particles may be atoms, molecules, ions or electrons."],
    ["Link to mass", "The relative atomic mass or relative formula mass (Mᵣ) of a substance, in grams, contains one mole. For carbon, the relative atomic mass is 12, so 12 g of carbon is one mole of carbon atoms. For carbon dioxide, Mᵣ is 12 + 16 + 16 = 44, so 44 g is one mole of CO₂. The photo below shows one mole of four different substances."],
    ["The equation", "number of moles = ⟦mass (g)|relative formula mass (Mᵣ)⟧\nRearranged: mass = number of moles × Mᵣ."],
-   ["Worked example", "How many moles are there in 4.4 g of carbon dioxide?\nMr of CO₂ = 44\nMoles = ⟦4.4|44⟧ = 0.1 mol\nTo find the number of molecules, multiply by the Avogadro constant: 0.1 × 6.02 × 10²³ = 6.02 × 10²² molecules."]
+   ["Worked example", "How many moles are there in 4.4 g of carbon dioxide?\nMoles = ⟦mass|Mᵣ⟧\nMr of CO₂ = 12 + 16 + 16 = 44\nMoles = ⟦4.4|44⟧\nMoles = 0.1 mol\nTo find the number of molecules, multiply by the Avogadro constant: 0.1 × 6.02 × 10²³ = 6.02 × 10²² molecules."]
   ],
   watch: "Work out the relative formula mass of the whole formula first. Add up the relative atomic masses of every atom in it.",
   take: [
@@ -35,7 +35,7 @@ export const gcseLearnTextC3 = {
   parts: [
    ["Reading the equation", "In a balanced equation, the big numbers in front of the formulae show the ratio of moles. In 2Mg + O₂ → 2MgO, 2 moles of magnesium react with 1 mole of oxygen to make 2 moles of magnesium oxide. The photo below shows this reaction."],
    ["Method", "Step 1: work out the moles of the substance you know, using moles = ⟦mass|Mᵣ⟧. Step 2: use the ratio in the equation to find the moles of the substance you want. Step 3: convert those moles to a mass, using mass = moles × Mᵣ."],
-   ["Worked example", "What mass of magnesium oxide forms from 12 g of magnesium?\nMoles of Mg = ⟦12|24⟧ = 0.5 mol\nThe ratio of Mg to MgO is 2 : 2, so 0.5 mol of MgO forms.\nMr of MgO = 24 + 16 = 40\nMass of MgO = 0.5 × 40 = 20 g."],
+   ["Worked example", "What mass of magnesium oxide forms from 12 g of magnesium?\nMoles = ⟦mass|Mᵣ⟧\nMoles of Mg = ⟦12|24⟧ = 0.5 mol\nThe ratio of Mg to MgO is 2 : 2, so 0.5 mol of MgO forms.\nMr of MgO = 24 + 16 = 40\nRearrange: mass = moles × Mᵣ\nMass of MgO = 0.5 × 40 = 20 g."],
    ["Balancing from masses", "If you know the masses of the reactants and products, work out the moles of each. Divide all the numbers by the smallest number to get the simplest ratio. The ratio gives the numbers to use in the balanced equation."]
   ],
   watch: "Use the ratio from the balanced equation. Do not assume that the ratio is 1 : 1.",
@@ -65,7 +65,7 @@ export const gcseLearnTextC3 = {
   parts: [
    ["Meaning", "In a more concentrated solution, there is more solute in the same volume. The solute is the substance that dissolves, and the solvent is the liquid that it dissolves in. The photo below shows one solute at different concentrations."],
    ["The equation", "concentration (g/dm³) = mass of solute (g) ÷ volume of solution (dm³). Volumes are often in cm³, so convert first: 1 dm³ = 1000 cm³, so divide cm³ by 1000 to get dm³."],
-   ["Worked example", "25 g of sugar is dissolved in 500 cm³ of solution.\nVolume = ⟦500|1000⟧ = 0.5 dm³\nConcentration = ⟦25|0.5⟧ = 50 g/dm³."],
+   ["Worked example", "25 g of sugar is dissolved to make 500 cm³ of solution. What is the concentration?\nconcentration = ⟦mass|volume⟧\nVolume = ⟦500|1000⟧ = 0.5 dm³\nConcentration = ⟦25|0.5⟧\nConcentration = 50 g/dm³"],
    ["Rearranging", "mass = concentration × volume, and volume = ⟦mass|concentration⟧. A solution with a concentration of 50 g/dm³ has 50 g of solute in each dm³."]
   ],
   watch: "A volume in cm³ has to be changed to dm³ before you use the equation.",

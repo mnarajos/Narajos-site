@@ -58,7 +58,7 @@ export const gcseLearnQuestionsP6 = {
     ["v = ⟦f|λ⟧", "You multiply the frequency by the wavelength."],
     ["v = f + λ", "You multiply the frequency by the wavelength."],
     ["v = ⟦λ|f⟧", "You multiply the frequency by the wavelength."]],
-   ["A wave has f = 5 Hz and λ = 2 m. What is its speed?", "10 m/s", "v = 5 × 2 = 10 m/s.",
+   ["A wave has f = 5 Hz and λ = 2 m. What is its speed?", "10 m/s", "v = f λ = 5 × 2 = 10 m/s.",
     ["2.5 m/s", "You divided the frequency by the wavelength."],
     ["7 m/s", "You added the numbers."],
     ["0.4 m/s", "You divided the wavelength by the frequency."]],
@@ -71,7 +71,7 @@ export const gcseLearnQuestionsP6 = {
     ["The amplitude", "The speed does not depend on the amplitude."],
     ["The colour", "The speed depends on the medium."]]
   ],
-  apply: ["A sound wave of speed 330 m/s has a frequency of 660 Hz. What is the wavelength?", "0.5 m", "λ = ⟦330|660⟧ = 0.5 m.",
+  apply: ["A sound wave of speed 330 m/s has a frequency of 660 Hz. What is the wavelength?", "0.5 m", "v = f λ, so λ = ⟦v|f⟧ = ⟦330|660⟧ = 0.5 m.",
    ["2 m", "You divided the frequency by the speed."],
    ["217 800 m", "You multiplied the numbers."],
    ["990 m", "You added the numbers."]]

@@ -29,7 +29,7 @@ for (const [course, steps] of Object.entries(courses)) for (const name of steps.
     if (next?.startsWith(`${label} = `) && /^[\d⟦(]/.test(sum) && !sum.includes(' = ') && !next.slice(label.length + 3).includes(' = ')) { const done = sums(`${s.line} = ${next.slice(label.length + 3)}`, id); assert(done, `${id}: ${s.line} was not checked`); checked += done; }
   }
   // Skills that use an equation follow the order taught in class: equation, rearrange, units, numbers in, answer.
-  if (course === 'gcse' && !['halflife', 'mr', 'pct', 'ram', 'rmass', 'sav'].includes(name)) {
+  if (course === 'gcse' && !['halflife', 'mr', 'ram', 'rmass', 'sav'].includes(name)) {
     assert.match(q.steps[0].ask, /^Start with the equation/, id);
     const order = [/^Rearrange/, /^Check the units/, /^Put the numbers/].map(p => q.steps.findIndex(s => p.test(s.ask))).filter(n => n >= 0);
     assert.deepEqual(order, [...order].sort((a, b) => a - b), id); assert(order.length >= 1, id);

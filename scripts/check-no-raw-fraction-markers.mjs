@@ -15,6 +15,12 @@ assert(routes.size > 50, 'expected the catch-up routes to be found');
 const walk = (dir) => readdirSync(dir, {withFileTypes: true}).flatMap((e) => e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]);
 const pages = walk('public').filter((f) => f.endsWith('.html')).map((f) => f.slice('public'.length).replace(/index\.html$/, ''));
 
+// The course apps turn _ and ^ into <sub> and <sup> elements. Inside a marker that splits it, so the marker would stay on screen. Use words or ᵣ, ².
+for (const f of ['gcse', 'alevel'].flatMap(c => [`public/${c}/index.html`, `public/${c}/skill-steps.js`])) {
+  const split = readFileSync(f, 'utf8').match(/⟦[^⟧\n]*[_^][^⟧\n]*⟧/g) || [];
+  assert.deepEqual(split, [], `${f}: _ or ^ inside a fraction marker`);
+}
+
 // Text a person can see: scripts and styles are not text, and a marker inside script source is expected.
 const visibleTextSource = `(root) => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (!/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(n.parentNode.nodeName) && /[⟦⟧]/.test(n.nodeValue)) return true; } return false; }`;
 

@@ -5,7 +5,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["What kinetic energy depends on", "Any moving object has energy in its kinetic energy store. The store gets bigger when the mass is bigger. It gets much bigger when the speed is bigger."],
    ["The equation", "kinetic energy = 0.5 × mass × speed². In symbols, Ek = ½ m v². Kinetic energy is in joules (J), mass is in kilograms (kg) and speed is in metres per second (m/s)."],
-   ["Worked example", "A 2 kg ball moves at 3 m/s. Ek = 0.5 × 2 × 3² = 0.5 × 2 × 9 = 9 J."],
+   ["Worked example", "A 6 kg ball moves at 2 m/s. What is its kinetic energy?\nEk = ½ m v²\nEk = 0.5 × 6 × 2²\nEk = 0.5 × 6 × 4 = 12 J"],
    ["Why speed matters most", "The speed is squared. If the speed doubles, the kinetic energy becomes four times bigger. The photo below shows a crater made by a meteorite. The meteorite was moving very fast, so it had a very large kinetic energy store."]
   ],
   watch: "Square the speed first, then multiply. Do not multiply the mass by the speed and then square.",
@@ -20,7 +20,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["What it depends on", "The gravitational potential energy depends on the mass of the object, the strength of gravity, and the height above the ground. The photo below shows water falling from a height."],
    ["The equation", "gravitational potential energy = mass × gravitational field strength × height. In symbols, Ep = m g h. Mass is in kg, height is in metres and energy is in joules. Gravitational field strength on Earth is about 9.8 N/kg. An exam question gives you the value to use. The examples here use 10 N/kg to keep the numbers simple."],
-   ["Worked example", "A 3 kg book is lifted 2 m. Ep = 3 × 10 × 2 = 60 J."]
+   ["Worked example", "A 2 kg book is lifted 4 m. How much gravitational potential energy does it gain?\nEp = m g h\nEp = 2 × 10 × 4\nEp = 80 J"]
   ],
   watch: "Use the height above the starting level, in metres. Do not use the distance travelled along a slope.",
   take: [
@@ -34,7 +34,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Stretching a spring", "When you stretch or compress an elastic object, you do work on it. The work done is stored as elastic potential energy, as long as the object is not stretched too far. The photo below shows a stretched spring."],
    ["The equation", "elastic potential energy = 0.5 × spring constant × extension². In symbols, Ee = ½ k e². The spring constant is in N/m and the extension is in metres."],
-   ["Worked example", "A spring has a spring constant of 40 N/m and is stretched by 0.1 m. Ee = 0.5 × 40 × 0.1² = 0.5 × 40 × 0.01 = 0.2 J."]
+   ["Worked example", "A spring has a spring constant of 200 N/m and is stretched by 10 cm. How much energy does it store?\nEe = ½ k e²\nExtension = ⟦10|100⟧ = 0.1 m\nEe = 0.5 × 200 × 0.1²\nEe = 0.5 × 200 × 0.01 = 1 J"]
   ],
   watch: "Extension is the change in length, not the total length. Change centimetres into metres before using the equation.",
   take: [
@@ -49,7 +49,7 @@ export const gcseLearnTextP1 = {
    ["Falling", "When an object falls, energy is transferred from its gravitational potential store to its kinetic store. So the object speeds up as it loses height. In the video below, a person on a zip wire speeds up as they lose height. Near the end of the wire they slow down."],
    ["Rising", "When an object is thrown upwards, energy is transferred from its kinetic store to its gravitational potential store. So the object slows down as it gains height. In the video below, a person swings on a rope into a net. As they swing upwards, energy is transferred from their kinetic store to their gravitational potential store. When they swing back down, energy is transferred back to their kinetic store."],
    ["Conservation of energy", "Energy cannot be created or destroyed. It is only transferred. If we ignore air resistance, the energy lost from one store equals the energy gained by the other."],
-   ["Worked example", "A 2 kg ball falls 5 m. Energy lost from the gravitational potential store = 2 × 10 × 5 = 100 J. This is transferred to the kinetic store, so 0.5 × 2 × v² = 100, so v² = 100 and v = 10 m/s."],
+   ["Worked example", "A 3 kg ball falls 20 m. How fast is it moving when it lands?\nEp = m g h\nEp = 3 × 10 × 20 = 600 J\nThis energy is transferred to the kinetic store.\nEk = ½ m v²\nRearrange: v² = ⟦2 × Ek|m⟧\nv² = ⟦2 × 600|3⟧ = 400\nv = 20 m/s"],
    ["Air resistance", "In real life, some energy is transferred to the thermal store of the air and the object. So the kinetic energy gained is a little less."]
   ],
   watch: "Energy is not 'used up'. It is transferred to other stores, and the total stays the same.",
@@ -64,7 +64,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["What it means", "Different materials need different amounts of energy to warm up. Water has a high specific heat capacity, so it needs a lot of energy to heat up. The graph below shows what happens when 1 kg of water and 1 kg of aluminium get the same energy."],
    ["The equation", "change in thermal energy = mass × specific heat capacity × temperature change. In symbols, ΔE = m c Δθ. Energy is in joules, mass in kg, specific heat capacity in J/kg °C and temperature change in °C."],
-   ["Worked example", "How much energy heats 2 kg of water by 10 °C? The specific heat capacity of water is 4200 J/kg °C. ΔE = 2 × 4200 × 10 = 84 000 J."],
+   ["Worked example", "How much energy heats 3 kg of water by 20 °C? The specific heat capacity of water is 4200 J/kg °C.\nΔE = m c Δθ\nΔE = 3 × 4200 × 20\nΔE = 252 000 J"],
    ["Required practical", "In the practical, you heat a block or a liquid with an electric heater. Insulate it to reduce energy losses. Measure the temperature rise and the energy supplied. Then calculate the specific heat capacity. The diagram below shows the apparatus. The photographs show a metal block on a balance (A), a dropper held over the smaller hole of the block (B), and the block in its insulation with a heater rod, a thermometer, meters and a stop-clock (C)."]
   ],
   watch: "The temperature change is the final temperature minus the starting temperature. Do not use the final temperature on its own.",
@@ -78,8 +78,8 @@ export const gcseLearnTextP1 = {
   idea: "Efficiency tells you what proportion of the energy supplied to a device is transferred usefully.",
   parts: [
    ["Useful and wasted energy", "No device transfers all of its input energy usefully. An electric motor is designed to transfer energy to a kinetic store. It also transfers some energy to the thermal store of the surroundings. This energy is wasted. It is dissipated, which means that it spreads out and becomes less useful. The diagram below shows an example."],
-   ["Efficiency from energy", "You can calculate efficiency from the energy transferred: efficiency = useful output energy transfer ÷ total input energy transfer. For the motor in the diagram, efficiency = 400 ÷ 500 = 0.8. To change this to a percentage, multiply by 100. The efficiency is 80%. Efficiency has no unit."],
-   ["Efficiency from power", "You can also calculate efficiency from power: efficiency = useful power output ÷ total power input. For example, a lamp has a total power input of 60 W and a useful power output of 15 W. Its efficiency = 15 ÷ 60 = 0.25, which is 25%."],
+   ["Efficiency from energy", "You can calculate efficiency from the energy transferred. For the motor in the diagram:\nefficiency = ⟦useful output energy transfer|total input energy transfer⟧\nefficiency = ⟦400|500⟧\nefficiency = 0.8\nTo change this to a percentage, multiply by 100. The efficiency is 80%. Efficiency has no unit."],
+   ["Efficiency from power", "You can also calculate efficiency from power. For example, a lamp has a total power input of 60 W and a useful power output of 15 W.\nefficiency = ⟦useful power output|total power input⟧\nefficiency = ⟦15|60⟧\nefficiency = 0.25, which is 25%"],
    ["Never more than 1", "Energy cannot be created. So the useful output cannot be more than the total input, and efficiency cannot be more than 1 (100%). If your answer is more than 1, you have probably divided the numbers the wrong way round."],
    ["Higher tier: increasing efficiency", "To increase the efficiency of a device, reduce the energy that it wastes. Lubrication reduces friction between moving parts. Thermal insulation reduces unwanted energy transfer to the surroundings. A streamlined shape reduces air resistance. The photo below shows a lorry being tested."]
   ],
@@ -109,10 +109,10 @@ export const gcseLearnTextP1 = {
   idea: "Electrical appliances transfer energy. The power of an appliance is the energy that it transfers each second.",
   parts: [
    ["Energy transfers in appliances", "Appliances transfer energy from the mains or from a battery. An electric motor transfers energy to a kinetic store. A heating device, such as the toaster in the photo below, transfers energy to a thermal store. The amount of energy depends on the power of the appliance and on how long it is switched on for."],
-   ["Power from potential difference and current", "The equation is: power = potential difference × current. In symbols, P = V I. Power is in watts (W), potential difference is in volts (V) and current is in amps (A). For example, a kettle has a potential difference of 230 V across it and a current of 10 A. Its power is 230 × 10 = 2300 W."],
-   ["Power from current and resistance", "The equation is: power = current² × resistance. In symbols, P = I² R. For example, the current in a 5 Ω resistor is 2 A. Square the current first: 2² = 4. The power is 4 × 5 = 20 W."],
-   ["Energy from power and time", "The equation is: energy transferred = power × time. In symbols, E = P t. Energy is in joules (J), power is in watts and time is in seconds. For example, a 2000 W kettle is switched on for 3 minutes. The time is 3 × 60 = 180 s. The energy transferred is 2000 × 180 = 360 000 J."],
-   ["Energy from charge", "When charge flows in a circuit, energy is transferred. The equation is: energy transferred = charge flow × potential difference. In symbols, E = Q V. Charge is in coulombs (C). For example, a charge of 30 C flows through a potential difference of 12 V. The energy transferred is 30 × 12 = 360 J."]
+   ["Power from potential difference and current", "The equation is: power = potential difference × current. In symbols, P = V I. Power is in watts (W), potential difference is in volts (V) and current is in amps (A). For example, a kettle has a potential difference of 230 V across it and a current of 10 A.\nP = V I\nP = 230 × 10\nP = 2300 W"],
+   ["Power from current and resistance", "The equation is: power = current² × resistance. In symbols, P = I² R. For example, the current in a 5 Ω resistor is 2 A.\nP = I² R\nP = 2² × 5\nSquare the current first: P = 4 × 5 = 20 W"],
+   ["Energy from power and time", "The equation is: energy transferred = power × time. In symbols, E = P t. Energy is in joules (J), power is in watts and time is in seconds. For example, a 2000 W kettle is switched on for 3 minutes.\nE = P t\nTime = 3 × 60 = 180 s\nE = 2000 × 180\nE = 360 000 J"],
+   ["Energy from charge", "When charge flows in a circuit, energy is transferred. The equation is: energy transferred = charge flow × potential difference. In symbols, E = Q V. Charge is in coulombs (C). For example, a charge of 30 C flows through a potential difference of 12 V.\nE = Q V\nE = 30 × 12\nE = 360 J"]
   ],
   watch: "Change kilowatts to watts, and minutes to seconds, before you use an equation. For example, 2.2 kW = 2200 W and 2 minutes = 120 s.",
   take: [
@@ -125,7 +125,7 @@ export const gcseLearnTextP1 = {
   idea: "Density is the mass of each unit of volume of a material. The particle model explains why a gas is much less dense than a solid or a liquid.",
   parts: [
    ["The equation", "density = mass ÷ volume. In symbols, ρ = m ÷ V. Mass is in kilograms (kg) and volume is in cubic metres (m³), so density is in kilograms per cubic metre (kg/m³). If the mass is in grams and the volume is in cm³, the density is in g/cm³."],
-   ["Worked example", "A steel block has a mass of 390 g and a volume of 50 cm³. To find its density, divide the mass by the volume: density = 390 ÷ 50 = 7.8 g/cm³. A larger block of the same steel has a larger mass, but it also has a larger volume. Its density is still 7.8 g/cm³, because density is a property of the material."],
+   ["Worked example", "A steel block has a mass of 390 g and a volume of 50 cm³.\ndensity = ⟦mass|volume⟧\ndensity = ⟦390|50⟧\ndensity = 7.8 g/cm³\nA larger block of the same steel has a larger mass, but it also has a larger volume. Its density is still 7.8 g/cm³, because density is a property of the material."],
    ["Density and particles", "In a solid, the particles are close together in a regular pattern. In a liquid, they are close together but randomly arranged. In a gas, they are far apart. The diagram below shows the same volume of each. The gas has far fewer particles in this volume. So its mass is much smaller, and its density is much lower."],
    ["Measuring a regular solid or a liquid", "Use a balance to measure the mass. If the solid is regular, such as a cube, use a ruler to measure its length, width and height. Multiply them to find the volume. For a liquid, find the mass of an empty measuring cylinder. Pour in the liquid, read its volume and find the new mass. The mass of the liquid is the difference between the two masses."],
    ["Measuring an irregular solid", "You cannot find the volume of a stone with a ruler. Fill a displacement can with water up to the spout. Lower the stone into the water. The volume of water that is pushed out is equal to the volume of the stone. Collect this water and measure its volume in a measuring cylinder. A beaker is not accurate enough. The photos below show the method with a rubber stopper."]
@@ -160,7 +160,7 @@ export const gcseLearnTextP1 = {
    ["What heating does", "Heating transfers energy to the particles, so the internal energy increases. This either raises the temperature or changes the state of the substance. The photo below shows ice in a warm room. Energy is being transferred to the ice, but the thermometer stays at 0 °C while the ice melts."],
    ["When the temperature rises", "The particles move faster, so their kinetic energy increases. The rise in temperature depends on three things: the mass that is heated, the type of material and the energy supplied. If two beakers of water are given the same amount of energy, the beaker with less water has the larger rise in temperature."],
    ["When the state changes", "The temperature stays the same, so the kinetic energy of the particles stays the same. The energy supplied overcomes the forces between the particles, so their potential energy increases. This means that the internal energy still increases. The graph below shows this for ice."],
-   ["Calculating the energy", "The specific heat capacity of a substance is the energy needed to raise the temperature of 1 kg of the substance by 1 °C. Use this equation: change in thermal energy = mass × specific heat capacity × temperature change. In symbols, ΔE = m c Δθ. For example, 2 kg of water is heated from 20 °C to 60 °C. The specific heat capacity of water is 4200 J/kg °C. The temperature change is 40 °C, so ΔE = 2 × 4200 × 40 = 336 000 J."]
+   ["Calculating the energy", "The specific heat capacity of a substance is the energy needed to raise the temperature of 1 kg of the substance by 1 °C. Use this equation: change in thermal energy = mass × specific heat capacity × temperature change. In symbols, ΔE = m c Δθ. For example, 2 kg of water is heated from 20 °C to 60 °C. The specific heat capacity of water is 4200 J/kg °C. \nΔE = m c Δθ\nTemperature change = 60 − 20 = 40 °C\nΔE = 2 × 4200 × 40\nΔE = 336 000 J"]
   ],
   watch: "Temperature and internal energy are not the same thing. While ice melts, its temperature stays the same but its internal energy increases.",
   take: [
@@ -236,7 +236,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Mass and weight", "Mass is the amount of matter in an object. It is measured in kilograms and does not change. Weight is a force, measured in newtons (N). It is the force of gravity on the object and it acts towards the centre of the Earth."],
    ["The equation", "weight = mass × gravitational field strength. In symbols, W = m g. On Earth, g is about 10 N/kg."],
-   ["Worked example", "A 5 kg object on Earth has a weight of 5 × 10 = 50 N. On the Moon, g is smaller, so the weight is smaller but the mass is still 5 kg. The photo below shows an astronaut jumping on the Moon."],
+   ["Worked example", "What is the weight of an 8 kg object on Earth?\nW = m g\nW = 8 × 10\nW = 80 N\nOn the Moon, g is smaller, so the weight is smaller but the mass is still 8 kg. The photo below shows an astronaut jumping on the Moon."],
    ["Measuring weight", "Weight is measured with a newtonmeter. Weight and mass are directly proportional."],
    ["Centre of mass", "The weight of an object acts as if it is all at one point, called the centre of mass."]
   ],
@@ -282,7 +282,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["The idea", "When a force makes an object move, energy is transferred. The work done is equal to the energy transferred."],
    ["The equation", "work done = force × distance moved along the line of action of the force. In symbols, W = F s. Work is in joules (J), force is in newtons (N) and distance is in metres (m). One joule is the work done when a force of one newton moves an object one metre."],
-   ["Worked example", "A force of 20 N pushes a box 3 m. Work done = 20 × 3 = 60 J."],
+   ["Worked example", "A force of 30 N pushes a box 5 m. How much work is done?\nwork done = force × distance\nwork done = 30 × 5\nwork done = 150 J"],
    ["Friction", "When you do work against friction, the energy is transferred to the thermal store of the object and the surroundings. This is why surfaces get warm when they rub together. The photo below shows how hot brakes can get."]
   ],
   watch: "Use the distance moved in the direction of the force. If the object does not move, no work is done.",
@@ -297,7 +297,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Elastic and inelastic", "An elastic object goes back to its original shape when the force is removed. If it is stretched too far, it does not go back to its original shape when the force is removed. This is inelastic deformation."],
    ["The equation", "force = spring constant × extension. In symbols, F = k e. Force is in newtons, extension is in metres and the spring constant is in N/m. A stiffer spring has a bigger spring constant."],
-   ["Worked example", "A spring has a spring constant of 25 N/m. A force of 10 N gives an extension of ⟦10|25⟧ = 0.4 m."],
+   ["Worked example", "A spring has a spring constant of 20 N/m. A force of 6 N is applied. What is its extension?\nF = k e\nRearrange: e = ⟦F|k⟧\ne = ⟦6|20⟧\ne = 0.3 m"],
    ["Limit of proportionality", "On a force–extension graph, the line is straight while the extension is directly proportional to the force. After the limit of proportionality, the graph curves."],
    ["Required practical", "Hang masses on a spring. Measure the extension for each weight and plot a graph of force against extension. The photographs show the apparatus, with the spring, pointer and rule (A), and a close view of masses hanging from the spring (B)."]
   ],
@@ -315,7 +315,7 @@ export const gcseLearnTextP1 = {
    ["Distance and displacement", "Distance is how far an object moves and is a scalar. Displacement includes the direction, so it is a vector. If you walk round a track and end where you started, your distance is large but your displacement is zero."],
    ["Velocity", "Velocity is speed in a given direction. Two objects can have the same speed but different velocities if they move in different directions, like the carousel horses in the photo below."],
    ["Distance–time graphs", "On a distance–time graph, a horizontal line means the object is stationary. A straight sloping line means constant speed. A steeper line means a faster speed. The gradient of the line is the speed."],
-   ["Worked example", "A runner covers 100 m in 20 s. Speed = ⟦100|20⟧ = 5 m/s."]
+   ["Worked example", "A runner covers 200 m in 25 s. What is the average speed?\ndistance = speed × time\nRearrange: speed = ⟦distance|time⟧\nspeed = ⟦200|25⟧\nspeed = 8 m/s"]
   ],
   watch: "Speed is a scalar and velocity is a vector. A change of direction is a change of velocity, even at constant speed.",
   take: [
@@ -328,7 +328,7 @@ export const gcseLearnTextP1 = {
   idea: "Acceleration is the rate of change of velocity. A negative acceleration is a deceleration.",
   parts: [
    ["The equation", "acceleration = ⟦change in velocity|time taken⟧. In symbols, a = ⟦Δv|t⟧. Acceleration is in metres per second squared (m/s²). The photo below shows a rocket sled, which was built to give a person a very large acceleration."],
-   ["Worked example", "A car speeds up from 0 to 20 m/s in 5 s. Acceleration = ⟦20|5⟧ = 4 m/s²."],
+   ["Worked example", "A car speeds up from 5 m/s to 25 m/s in 4 s. What is its acceleration?\nacceleration = ⟦change in velocity|time taken⟧\nChange in velocity = 25 − 5 = 20 m/s\nacceleration = ⟦20|4⟧\nacceleration = 5 m/s²"],
    ["Constant acceleration", "For an object with constant acceleration, final speed² − initial speed² = 2 × acceleration × distance. In symbols, v² − u² = 2 a s."],
    ["Velocity–time graphs", "On a velocity–time graph, the gradient is the acceleration. A horizontal line means constant velocity. A straight sloping line means constant acceleration."],
    ["Higher tier", "This is Higher tier content. The area under a velocity–time graph is the distance travelled. Also, you can measure the gradient of a curved graph with a tangent to find the acceleration at one moment."]
@@ -375,7 +375,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["The law", "A bigger resultant force gives a bigger acceleration. A bigger mass gives a smaller acceleration for the same force."],
    ["The equation", "resultant force = mass × acceleration. In symbols, F = m a. Force is in newtons, mass in kilograms and acceleration in m/s²."],
-   ["Worked example", "A 1000 kg car has a resultant force of 3000 N. Acceleration = ⟦3000|1000⟧ = 3 m/s²."],
+   ["Worked example", "A 1200 kg car has a resultant force of 2400 N. What is its acceleration?\nF = m a\nRearrange: a = ⟦F|m⟧\na = ⟦2400|1200⟧\na = 2 m/s²"],
    ["Rearranging", "Acceleration = ⟦force|mass⟧. Mass = ⟦force|acceleration⟧."]
   ],
   watch: "Use the resultant force, not just one force.",
@@ -451,9 +451,9 @@ export const gcseLearnTextP1 = {
   idea: "This is Higher tier content. Momentum is mass × velocity. In a closed system the total momentum before an event equals the total momentum after it.",
   parts: [
    ["What momentum is", "This is Higher tier content. Momentum is a property of moving objects. momentum = mass × velocity. In symbols, p = m v. It is measured in kilogram metres per second (kg m/s). Momentum is a vector, so it has a direction."],
-   ["Worked example", "A 2 kg trolley moves at 3 m/s. Momentum = 2 × 3 = 6 kg m/s."],
+   ["Worked example", "A 5 kg trolley moves at 2 m/s. What is its momentum?\nmomentum = mass × velocity\nmomentum = 5 × 2\nmomentum = 10 kg m/s"],
    ["Conservation", "In a closed system, the total momentum before an event is equal to the total momentum after the event. This is called conservation of momentum. The photo below shows an example."],
-   ["Collisions", "A 1 kg trolley moving at 4 m/s hits a stationary 1 kg trolley and they stick together. Momentum before = 1 × 4 = 4 kg m/s. After, the combined mass is 2 kg, so 2 × v = 4, so v = 2 m/s."]
+   ["Collisions", "A 2 kg trolley moving at 6 m/s hits a stationary 1 kg trolley and they stick together. What is their velocity?\np = m v\nMomentum before = 2 × 6 = 12 kg m/s\nMomentum is conserved, so momentum after = 12 kg m/s\nRearrange: v = ⟦p|m⟧\nThe combined mass is 3 kg, so v = ⟦12|3⟧\nv = 4 m/s"]
   ],
   watch: "Momentum has a direction. Choose one direction as positive, and give the other direction a negative sign.",
   take: [
@@ -467,7 +467,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["What a circuit needs", "Charge flows only in a closed circuit. A closed circuit is a complete loop with no gaps. The circuit must also include a source of potential difference, such as a cell or a battery. A battery is two or more cells that are joined together."],
    ["What current is", "An electric current is a flow of electrical charge. The size of the current is the rate of flow of charge. This is the charge that passes a point each second. Current is measured in amps (A). Charge is measured in coulombs (C)."],
-   ["The equation for charge flow", "The equation is: charge flow = current × time. In symbols, Q = I t. Charge flow is in coulombs (C), current is in amps (A) and time is in seconds (s). For example, a current of 2 A flows for 30 s. The charge flow is 2 × 30 = 60 C."],
+   ["The equation for charge flow", "The equation is: charge flow = current × time. In symbols, Q = I t. Charge flow is in coulombs (C), current is in amps (A) and time is in seconds (s). For example, a current of 2 A flows for 30 s.\nQ = I t\nQ = 2 × 30\nQ = 60 C"],
    ["Measuring current", "An ammeter measures current. Connect it in series, so that all of the current flows through it. In the photo below, the ammeter is in the same loop as the lamp. The voltmeter is different. It measures potential difference, so it is connected across the lamp."],
    ["The same all the way round", "In a single closed loop, the current is the same at every point. The lamp does not use up the charge. So an ammeter before the lamp and an ammeter after the lamp have the same reading. The diagram below shows this."]
   ],
@@ -498,7 +498,7 @@ export const gcseLearnTextP1 = {
   idea: "The current in a component depends on the potential difference across it and on its resistance.",
   parts: [
    ["What resistance does", "A potential difference across a component makes charge flow through it. Resistance opposes the flow of charge. For the same potential difference, a greater resistance gives a smaller current. Potential difference is measured in volts (V). Resistance is measured in ohms (Ω)."],
-   ["The equation", "potential difference = current × resistance. In symbols, V = I R. To find the resistance, divide the potential difference by the current. For example, the potential difference across a resistor is 6 V and the current is 0.3 A. The resistance is 6 ÷ 0.3 = 20 Ω."],
+   ["The equation", "potential difference = current × resistance. In symbols, V = I R. For example, the potential difference across a resistor is 6 V and the current is 300 mA. What is its resistance?\nV = I R\nRearrange: R = ⟦V|I⟧\nCurrent = ⟦300|1000⟧ = 0.3 A\nR = ⟦6|0.3⟧\nR = 20 Ω"],
    ["Using a voltmeter", "A voltmeter measures potential difference. Connect it in parallel with the component, which means across it. An ammeter is different. It is connected in series with the component. The diagram below shows both meters."],
    ["The length of a wire", "In the required practical, you find how the length of a wire affects its resistance. Connect the wire in a circuit with an ammeter and a voltmeter. Move a crocodile clip to change the length. For each length, record the current and the potential difference, and calculate the resistance."],
    ["Results and accuracy", "The resistance of the wire is directly proportional to its length. So if the length doubles, the resistance doubles. A current heats the wire, and this changes its resistance. So use a small current, and switch off the circuit between readings. This keeps the temperature of the wire constant. The graph below shows some results."]
@@ -579,8 +579,8 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Reading the graph", "On a distance–time graph, time is on the horizontal axis and distance is on the vertical axis. The line shows how far the object has travelled at each time. The graph below shows a journey in three parts."],
    ["What the line shows", "A straight line that slopes up shows a constant speed. A steeper line shows a faster speed. A horizontal line shows that the object is stationary, because the distance does not change."],
-   ["Calculating speed", "The speed is the gradient of the line. speed = change in distance ÷ change in time. For example, an object travels 40 m in the first 10 s. Its speed is 40 ÷ 10 = 4 m/s."],
-   ["Average speed", "For a whole journey, average speed = total distance ÷ total time. Include the time when the object was stationary. For example, an object travels 60 m in 30 s. Its average speed is 60 ÷ 30 = 2 m/s. The photo below shows the dashboard of a car that is stationary."],
+   ["Calculating speed", "The speed is the gradient of the line. For example, an object travels 40 m in the first 10 s.\nspeed = ⟦change in distance|change in time⟧\nspeed = ⟦40|10⟧\nspeed = 4 m/s"],
+   ["Average speed", "The average speed is for a whole journey. Include the time when the object was stationary. For example, an object travels 60 m in 30 s.\naverage speed = ⟦total distance|total time⟧\naverage speed = ⟦60|30⟧\naverage speed = 2 m/s\nThe photo below shows the dashboard of a car that is stationary."],
    ["Higher tier: curves", "If the line is a curve, the speed is changing. A curve that gets steeper shows that the object is accelerating. To find the speed at one time, draw a tangent to the curve at that time. Then calculate the gradient of the tangent."]
   ],
   watch: "A horizontal line means that the object is not moving. It does not mean a constant speed. And use the change in distance, not just the reading at the end of the section.",
@@ -595,9 +595,9 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Reading the graph", "On a velocity–time graph, time is on the horizontal axis and velocity is on the vertical axis. The line shows the velocity of the object at each time. The graph below shows a journey in three parts."],
    ["What the line shows", "A line that slopes up shows that the object is accelerating. A line that slopes down shows that it is decelerating. A horizontal line shows a constant velocity. The object is still moving."],
-   ["Calculating acceleration", "The acceleration is the gradient of the line. acceleration = change in velocity ÷ time taken. For example, the velocity increases from 0 m/s to 8 m/s in 4 s. The acceleration is 8 ÷ 4 = 2 m/s²."],
-   ["Deceleration", "If the velocity decreases, the change in velocity is negative. For example, the velocity falls from 8 m/s to 0 m/s in 2 s. The acceleration is −8 ÷ 2 = −4 m/s². So the deceleration is 4 m/s²."],
-   ["Higher tier: distance travelled", "The area under a velocity–time graph is the distance travelled. Split the area into rectangles and triangles. A rectangle is base × height. A triangle is ½ × base × height. For example, a triangle with a base of 4 s and a height of 8 m/s shows a distance of ½ × 4 × 8 = 16 m."]
+   ["Calculating acceleration", "The acceleration is the gradient of the line. For example, the velocity increases from 0 m/s to 8 m/s in 4 s.\nacceleration = ⟦change in velocity|time taken⟧\nacceleration = ⟦8 − 0|4⟧\nacceleration = 2 m/s²"],
+   ["Deceleration", "If the velocity decreases, the change in velocity is negative. For example, the velocity falls from 8 m/s to 0 m/s in 2 s.\nacceleration = ⟦change in velocity|time taken⟧\nacceleration = ⟦0 − 8|2⟧\nacceleration = −4 m/s²\nSo the deceleration is 4 m/s²."],
+   ["Higher tier: distance travelled", "The area under a velocity–time graph is the distance travelled. Split the area into rectangles and triangles. A rectangle is base × height. A triangle is ½ × base × height. For example, a triangle with a base of 4 s and a height of 8 m/s.\ndistance = ½ × base × height\ndistance = 0.5 × 4 × 8\ndistance = 16 m"]
   ],
   watch: "On a velocity–time graph, a horizontal line means a constant velocity. It does not mean that the object has stopped. Check which type of graph you have been given.",
   take: [
@@ -643,9 +643,9 @@ export const gcseLearnTextP1 = {
   parts: [
    ["What power is", "Power is the rate at which energy is transferred. It is also the rate at which work is done. A more powerful device transfers the same energy in less time."],
    ["The unit of power", "Power is measured in watts (W). A power of 1 watt is an energy transfer of 1 joule per second. So a 40 W lamp transfers 40 J every second. 1 kW is 1000 W."],
-   ["Calculating power", "power = energy transferred ÷ time, or P = E ÷ t. Also power = work done ÷ time, or P = W ÷ t. Both equations are on the equation sheet. For example, a motor transfers 1200 J in 60 s. Its power is 1200 ÷ 60 = 20 W."],
+   ["Calculating power", "power = energy transferred ÷ time, or P = E ÷ t. Also power = work done ÷ time, or P = W ÷ t. Both equations are on the equation sheet. For example, a motor transfers 1200 J in 60 s.\nP = ⟦E|t⟧\nP = ⟦1200|60⟧\nP = 20 W"],
    ["Comparing two motors", "Two motors lift the same load to the same height. So they do the same work. The motor that takes less time has the greater power. The bar chart below shows two motors that each do 1000 J of work."],
-   ["Calculating the energy", "Rearrange the equation to find the energy transferred: E = P × t. For example, a 2000 W kettle is switched on for 90 s. The energy transferred is 2000 × 90 = 180 000 J. The time must be in seconds."]
+   ["Calculating the energy", "You can also find the energy transferred. For example, a 2000 W kettle is switched on for 90 s. The time must be in seconds.\nP = ⟦E|t⟧\nRearrange: E = P × t\nE = 2000 × 90\nE = 180 000 J"]
   ],
   watch: "Change minutes to seconds, and kilowatts to watts, before you calculate. A motor with more power does not do more work. It does the work in less time.",
   take: [
@@ -693,7 +693,7 @@ export const gcseLearnTextP1 = {
    ["Where the energy goes", "During a change of state, energy is still supplied. The energy changes the internal energy of the substance, but not its temperature. It increases the potential energy of the particles as they move apart. Their kinetic energy does not change."],
    ["What specific latent heat means", "The specific latent heat of a substance is the energy needed to change the state of 1 kg of the substance with no change in temperature. Its unit is J/kg."],
    ["Fusion and vaporisation", "The specific latent heat of fusion is for the change between solid and liquid. The specific latent heat of vaporisation is for the change between liquid and vapour."],
-   ["Calculating the energy", "energy for a change of state = mass × specific latent heat, or E = m L. This equation is on the equation sheet. For example, the specific latent heat of fusion of ice is 334 000 J/kg. To melt 2 kg of ice needs 2 × 334 000 = 668 000 J. The mass must be in kilograms."]
+   ["Calculating the energy", "energy for a change of state = mass × specific latent heat, or E = m L. This equation is on the equation sheet. For example, the specific latent heat of fusion of ice is 334 000 J/kg. How much energy melts 2 kg of ice? The mass must be in kilograms.\nE = m L\nE = 2 × 334 000\nE = 668 000 J"]
   ],
   watch: "Do not use specific heat capacity for a change of state. Specific heat capacity is for a change in temperature. Specific latent heat is for a change of state.",
   take: [

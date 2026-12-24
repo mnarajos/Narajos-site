@@ -19,7 +19,7 @@ export const gcseLearnTextP6 = {
   parts: [
    ["Amplitude and wavelength", "The amplitude is the maximum displacement of a point on the wave from its rest position. The wavelength is the distance from a point on one wave to the same point on the next wave, such as from crest to crest. The photo below shows ripples on water."],
    ["Frequency", "The frequency is the number of waves passing a point each second. It is measured in hertz (Hz). 1 Hz is one wave per second."],
-   ["Period", "The period is the time for one wave to pass a point. period = ⟦1|frequency⟧. If the frequency is 50 Hz, the period is ⟦1|50⟧ = 0.02 s."]
+   ["Period", "The period is the time for one wave to pass a point. For example, a wave has a frequency of 50 Hz.\nperiod = ⟦1|frequency⟧\nperiod = ⟦1|50⟧\nperiod = 0.02 s"]
   ],
   watch: "Amplitude is measured from the rest position to a crest, not from the bottom of a trough to the top of a crest.",
   take: [
@@ -32,7 +32,7 @@ export const gcseLearnTextP6 = {
   idea: "The wave speed is how fast the wave travels. It is the frequency multiplied by the wavelength.",
   parts: [
    ["The equations", "wave speed = frequency × wavelength. In symbols, v = f λ. Wave speed is in m/s, frequency in Hz and wavelength in m. Wave speed can also be found from distance ÷ time."],
-   ["Worked example", "A wave has a frequency of 5 Hz and a wavelength of 2 m. Wave speed = 5 × 2 = 10 m/s. If the wavelength is not in metres, change it first. For example, 40 cm = 0.40 m. One nanometre (nm) is 1 × 10⁻⁹ m, so 600 nm = 6 × 10⁻⁷ m."],
+   ["Worked example", "A wave has a frequency of 4 Hz and a wavelength of 3 m. What is its speed?\nwave speed = frequency × wavelength\nwave speed = 4 × 3\nwave speed = 12 m/s\nIf the wavelength is not in metres, change it first. For example, 40 cm = 0.40 m. One nanometre (nm) is 1 × 10⁻⁹ m, so 600 nm = 6 × 10⁻⁷ m."],
    ["Rearranging", "Frequency = ⟦wave speed|wavelength⟧. Wavelength = ⟦wave speed|frequency⟧."],
    ["Speed of sound", "The speed of sound in air is about 330 m/s. The speed of a wave in a medium depends on the medium, not on the frequency."]
   ],
@@ -186,7 +186,7 @@ export const gcseLearnTextP6 = {
    ["Fleming’s left-hand rule", "Fleming’s left-hand rule gives the direction of the force. Hold the thumb and the first two fingers of your left hand at right angles to each other. The first finger points along the field, from north to south. The second finger points along the current, from positive to negative. The thumb then shows the force. The diagram below shows this."],
    ["Reversing the force", "If you reverse the current, the force is reversed. If you reverse the magnetic field, the force is also reversed. If you reverse both, the direction of the force stays the same."],
    ["The size of the force", "The force is larger if the current is larger. It is larger if the magnetic field is stronger. It is also larger if a greater length of wire is in the field. The strength of a magnetic field is called the magnetic flux density. Its unit is the tesla (T)."],
-   ["The equation", "force = magnetic flux density × current × length. In symbols, F = B I l. The equation is for a wire at right angles to the field. For example, a wire of length 0.5 m carries a current of 4 A in a field of 0.2 T. The force is 0.2 × 4 × 0.5 = 0.4 N."]
+   ["The equation", "force = magnetic flux density × current × length. In symbols, F = B I l. The equation is for a wire at right angles to the field. For example, a wire of length 0.5 m carries a current of 4 A in a field of 0.2 T.\nF = B I l\nF = 0.2 × 4 × 0.5\nF = 0.4 N"]
   ],
   watch: "Use your left hand, not your right hand. And the current goes from positive to negative. Check that the length is in metres before you use F = B I l.",
   take: [
