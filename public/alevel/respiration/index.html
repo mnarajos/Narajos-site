@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Investigating respiration in yeast – Narajos Keystone"><meta name="twitter:description" content="Investigate respiration in yeast using guided interactive models and practical questions."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
-<script src="/assets/fractions.js"></script>
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-help.js"></script>
 <style>
 /* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -719,8 +719,35 @@ function optList(t,name,opts,seed,dis,wrongs){const ord=shuffled(opts.length,has
  return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=dis&&o.ok&&ST.res[t.id];
   return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
 const nw=id=>fresh===id?" new":"";
-const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next task</button></div>`;
-const hintBtn=t=>{const V=t.v?t.v[ST.vr[t.id]||0]:null,H=(V&&V.hint)||t.hint;return H&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${H}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint</button></div>`):"";};
+const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next task</button></div>${afterRow(t)}`;
+/* Reteach: a short explanation of the idea behind each question, by question id. Worked examples use different values from
+   the question (site rule L5). Form: [heading, [steps], closing line, true for a plain list rather than an ordered one]. */
+const TEACH={};
+[
+ ["mb2 mb3",["Methylene blue in respiration", ["In respiration, dehydrogenase enzymes remove hydrogen from substrates.", "Methylene blue can accept this hydrogen. It is reduced, and changes from blue to colourless.", "Oxygen can oxidise it again, which turns it blue."], "Ask which of these two changes is happening faster at each point in the test."]],
+ ["mb4 mb11",["Temperature and respiration", ["Respiration is controlled by enzymes.", "Below the optimum temperature, warming gives enzymes and substrates more kinetic energy.", "More enzyme–substrate complexes form each second, so hydrogen is removed faster.", "Methylene blue is then reduced faster."], "At a lower temperature, each of these changes is the other way round."]],
+ ["mb5",["From a time to a rate", ["A shorter time means a faster rate.", "Divide 1 by the time in seconds.", "Give the answer to the number of significant figures you are asked for."], "Example: 250 s gives ⟦1|250⟧ = 0.0040 s⁻¹, or 4.0 × 10⁻³ s⁻¹."]],
+ ["mb6",["What a relative rate can show", ["1 divided by the time gives a value that can be compared between tubes.", "The comparison is fair only if everything else was the same, such as the volumes used.", "It does not measure a volume of gas."], "Example: the times of two runners can be compared only if they ran the same distance."]],
+ ["mb7",["What a boiled control shows", ["Boiling denatures enzymes, so the yeast cannot respire.", "Everything else in the tube stays the same.", "A change that happens only in the test tube is caused by living, respiring yeast."], "Ask which step in the colour change needs an enzyme."]],
+ ["mb8",["When the end point is not reached", ["You know only that it did not happen while you were watching.", "You do not know when, or whether, it would have happened.", "An unknown time cannot be used in a calculation."], "Example: a bus that has not come after 20 minutes did not take 20 minutes."]],
+ ["mb9",["Three kinds of variable", ["<b>Independent:</b> the one you change on purpose.", "<b>Dependent:</b> the one you measure.", "<b>Control:</b> any other variable that could affect the result. Keep it the same."], "Example: to test the effect of pH on an enzyme, change the pH and measure the rate. Keep the temperature, the volumes, and the concentrations the same.", true]],
+ ["mb10",["Was oxygen present?", ["Look at how the tube was prepared: was it shaken, sealed, or covered with oil?", "Shaking dissolves oxygen from the air.", "The colour shows whether the dye has been reduced. It does not show which type of respiration took place."], "Use the method, not the colour, to decide about oxygen."]],
+ ["g2 c2 a1",["How a respirometer works", ["Aerobic respiration takes up oxygen and releases carbon dioxide.", "A substance such as soda lime or potassium hydroxide absorbs the carbon dioxide.", "The volume of gas in the tube then falls, so its pressure falls.", "The coloured liquid moves towards the organism."], "A second tube without living organisms shows changes caused by temperature or air pressure."]],
+ ["g3",["Distance from two readings", ["Read the scale at the start.", "Read it again at the end of the time.", "Find the difference between the readings."], "Example: 72 mm at the start and 58 mm after 5 minutes gives 72 − 58 = 14 mm."]],
+ ["g4 c6",["Volume from a distance", ["The gas fills a length of the tube, which is a cylinder. Its volume is πr²l.", "If you are given the diameter, halve it to find the radius.", "Square the radius.", "Multiply by π and by the distance."], "Example: a radius of 0.4 mm and a distance of 20 mm. 3.14 × 0.4² × 20 = 10.05 mm³."]],
+ ["g5 a2",["Rate from a volume", ["Calculate the volume with πr²l.", "Divide it by the time.", "Give the units, such as mm³ min⁻¹."], "Example: a radius of 0.4 mm, and 25 mm in 5 minutes. 3.14 × 0.4² × 25 = 12.56 mm³. ⟦12.56|5⟧ = 2.5 mm³ min⁻¹."]],
+ ["g6 a3",["Measuring anaerobic respiration", ["Oxygen must be removed first, for example by boiling and cooling the solution and covering it with oil.", "In anaerobic respiration, yeast releases carbon dioxide and takes up no oxygen.", "If nothing absorbs the carbon dioxide, the volume of gas increases."], "Check two things in any set-up: whether oxygen was removed, and whether an absorber is present."]],
+ ["g7",["What an absorber does", ["An absorber removes one gas from the tube.", "The liquid then shows changes only in the gases that are left.", "It does not change the type of respiration."], "For each set-up, list the gases taken up and released. Then cross out the one that is absorbed."]],
+ ["g8 c1 c3 c4",["Net change in gas volume", ["Aerobic respiration of glucose takes up and releases equal volumes of gas: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O.", "With a CO₂ absorber, only the oxygen taken up changes the volume.", "Without an absorber, the reading shows the difference between the two gases."], "Before you use a small movement as evidence, check whether an absorber is present."]],
+ ["g9",["Temperature and gas volume", ["A gas expands when it is warmed.", "It stops expanding once it reaches the temperature of the water bath.", "Boiled yeast has denatured enzymes, so it cannot respire."], "Ask what could still move the liquid if there is no respiration."]],
+ ["c5",["Comparing two methods", ["Look at what each method measures, and at its units.", "Values with different units cannot be compared with each other.", "Each method can still show which of its own tubes was faster."], "Example: 12 s and 12 g are not equal, although both numbers are 12."]],
+ ["c7",["Width of the capillary tube", ["The volume of a cylinder is πr²l.", "For the same volume, a smaller radius means a greater length.", "The uncertainty in reading the scale is about the same for any distance."], "Example: an uncertainty of 1 mm matters less in 40 mm than in 10 mm."]],
+ ["a4",["Two indicators", ["<b>Methylene blue:</b> changes colour when it is reduced, which means that it gains hydrogen.", "<b>Bromothymol blue:</b> changes colour when the pH changes."], "Carbon dioxide dissolves in water to form an acid.", true]],
+ ["a5",["Judging a colour change", ["A colour may change gradually.", "Different people may then decide on a different end point.", "A fixed standard, or an instrument, gives everyone the same end point."], "Say what the problem is, then say how your change solves it."]],
+ ["a6",["Matching a method to a question", ["Decide which substance the question is about.", "Decide whether you need a measured value or only a judgement.", "Check the conditions: is oxygen present, and is anything absorbed?"], "Cross out any method that measures a different substance."]]
+].forEach(([ids,x])=>ids.split(" ").forEach(id=>TEACH[id]=x));
+/* Hint, Reteach and Show answer: shared with the other practicals, in /assets/sim-help.js. The explanations are in TEACH. */
+const HELP=simHelp({st:()=>ST,save:()=>save(),say,run:t=>evidence(t),teach:TEACH}),{helpRow,afterRow}=HELP;
 
 function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;
  if(t.title)h+=`<h3>${t.title}</h3>`;
@@ -733,8 +760,8 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
  if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset>`;
   h+=`<fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
-  if(!L&&ST.seen[t.id])return h+`<div class="row"><button type="button" class="btn primary" data-act="correct-prediction" data-id="${t.id}">Check revised response</button></div><p class="msg" id="m-${t.id}"></p></div>`;
-  if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  if(!L&&ST.seen[t.id])return h+`<div class="row ask"><button type="button" class="btn primary" data-act="correct-prediction" data-id="${t.id}">Check revised response</button></div><p class="msg" id="m-${t.id}"></p>${afterRow(t)}</div>`;
+  if(!L)return h+`<div class="row ask"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock prediction and reason</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
   if(!res&&!ST.seen[t.id])return h+`<p class="gate">Locked in. Now observe: build the set-up and run it.</p>${ST.review[t.id]?`<p class="msg">${esc(ST.review[t.id])}</p>`:""}${needLine(t,help)}</div>`;
   if(!res&&ST.seen[t.id]){const observed=ST.seen[t.id];return h+`<div class="fb bad"><h3>Review the feedback</h3><p>${t.res(observed)}</p><p>${t.because}</p><p>Revise both choices and check them against this observation.</p></div><div class="row"><button type="button" class="btn primary" data-act="revise-prediction" data-id="${t.id}">Revise my response</button></div></div>`;}
 
@@ -747,13 +774,13 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why||t.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=(ST.rt&&ST.rt[key])||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${(V.help||t.help)?`<p class="help"><b>Catch-up:</b> ${V.help||t.help}</p>`:""}</div>`;
-   if(vi+1<t.v.length)return h+`<div class="row"><button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button><button type="button" class="btn" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+   if(vi+1<t.v.length)return h+`<div class="row"><button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button><button type="button" class="btn" data-act="retry" data-id="${t.id}">Try this one again</button></div>${afterRow(t)}</div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?evidence(t):null,res=ST.res[t.id];
   if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   if(r)h+=`<p class="spec">Using saved run ${r.id}: ${esc(t.m==="mb"?mbDesc(r.s):gdesc(r.s))}${t.m==="mb"?`, end point ${tStr(r)}`:`; readings at 0 and 5 min: ${r.readings[0]} and ${r.readings[5]} mm`}.</p>`;
@@ -765,10 +792,10 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why(r)}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id+":"+vi];if(wm){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
    if(t.v&&vi+1<t.v.length)h+=`<div class="row"><button type="button" class="btn" data-act="freshq" data-id="${t.id}">Try a fresh question</button></div>`;}
-  return h+hintBtn(t)+"</div>";}
+  return h+helpRow(t)+"</div>";}
  if(t.type==="write"){const sub=ST.self[t.id],res=ST.res[t.id];
   h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${res?" disabled":""}>${esc(ST.txt[t.id]||"")}</textarea>`;
-  if(!sub)return h+hintBtn(t)+`<p class="spec">Write 2 to 4 sentences. Then compare your answer with the criteria.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Check against the criteria</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  if(!sub)return h+`<p class="spec">Write 2 to 4 sentences. Then compare your answer with the criteria.</p><div class="row ask"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Check against the criteria</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
   const txt=ST.txt[t.id]||"";
   h+=`<div class="crit"><p><b>Criteria.</b> Tick each one your answer meets. "Related words found" is a keyword match. It can miss good wording and does not establish correctness; compare your answer with each criterion and decide for yourself.</p>${t.crit.map((c,i)=>{const hit=c.re.some(re=>re.test(txt));
    return`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(sub.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t} <em class="${hit?"ok":"notyet"}">${hit?"Related words found":"Related words not found"}</em></span></label>`;}).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
@@ -804,7 +831,7 @@ $("#tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id&&e.ta
 $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-act]");if(!b)return;const act=b.dataset.act,t=b.dataset.id?find(b.dataset.id):null;
  if(act==="nextsec"){ST.sec++;renderTasks(true);return;}
  if(act==="adv"){ST.adv[t.id]=true;if(!ST.res[t.id])ST.res[t.id]="seen";renderTasks(true);return;}
- if(act==="hint"){ST.hint[t.id]=true;renderTasks();return;}
+ if(t&&HELP.press(act,t))return;
  if(act==="setup"){const n=t.req&&!latestRun(t.req.m,t.req.need,t.req.filt)?t.req:t;if(n.m==="mb"||(!n.m&&SECTIONS[ST.sec].model==="mb")){mbApply(n.need);setPanel("mb");}else{gApply(n.need);setPanel("gas");}
   const col=$(".col-app");if(col&&getComputedStyle(col).position==="sticky")col.scrollTo({top:0,behavior:"smooth"});else $(".col-app").scrollIntoView({behavior:"smooth",block:"start"});renderTasks();return;}
  if(act==="revise-prediction"){delete ST.lock[t.id];renderTasks();return;}
@@ -815,7 +842,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
   fresh=t.id;const ok=t.v[vi].opts[p].ok,anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":")&&ST.wr[k].length);
   if(ok)resolveCheck(t,true,anyWrong||vi>0);else(ST.wr[key]=w).push(p);
   renderTasks();say(ok?"Correct.":"Not quite. "+t.v[vi].opts[p].fb);return;}
- if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
+ if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;HELP.reset(t);renderTasks();return;}
  if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt=ST.rt||{};ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
   const issues=[];let missing=false;t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)missing=true;if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});if(missing)issues.push("Some correct choices are still missing. Revisit the question and hint.");
@@ -1125,6 +1152,8 @@ if(saved&&saved.version===3){
  if(saved.mb&&["ready","running","paused","done"].includes(saved.mb.status)){mb=saved.mb;if(mb.status==="running")mb.status="paused";mbInitMech();mbDraw();mbMechStep(0,0);}
  if(saved.run&&Array.isArray(saved.run.readings)){run={...saved.run,rand:Math.random};if(run.status==="running")run.status="paused";initMols();drawSetup();syncGasParticles(0);}
 }
+/* read-only hook for automated checks */
+window.__rp9={SECTIONS,run:t=>evidence(t)};
 initialising=false;mbSync();gSync();syncSpeed();mbUpdate();gUpdate();renderResults();renderTasks();if(saved&&["mb","gas"].includes(saved.panel))setPanel(saved.panel);requestAnimationFrame(frame);
 setInterval(save,1000);window.addEventListener("pagehide",save);
 

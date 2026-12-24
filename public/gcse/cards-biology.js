@@ -75,7 +75,7 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What is speciation?","The formation of new species from existing populations"]
  ],
  b7:[
- ["Define ecosystem","The community of organisms and the non-living parts of their environment",[]],
+ ["Define ecosystem","A community of organisms interacting with each other and their non-living environment.",[]],
  ["What is a producer in a food chain?","An organism that makes its own organic substances, usually by photosynthesis",[]],
  ["What do arrows in a food chain represent?","Direction of biomass or energy transfer",["energy transfer"]],
  ["What is a quadrat used for?","Sampling the abundance or distribution of organisms"],

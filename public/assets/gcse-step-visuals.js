@@ -1,17 +1,15 @@
 // Original schematic teaching diagrams. Colours distinguish features rather than
 // representing their actual appearance; the drawings are not to scale.
+import { antibodyShape, pathogenWithAntigens } from "./gcse-learn-figures.js";
 import { arrow, blue, circle, diagram, ink, line, picture, red, rust, teal, text } from "./catchup-models.js";
 
 function antibody() {
   return picture("Antibody and antigen", diagram(
     "A simplified Y-shaped antibody has binding sites at its tips. One binding site fits a triangular antigen on the surface of a pathogen.",
-    '<ellipse cx="72" cy="46" rx="49" ry="28" fill="#fae6da" stroke="'+rust+'" stroke-width="2"/>' +
-    '<path d="M62 70 L72 85 L82 70 Z" fill="#fae6da" stroke="'+rust+'" stroke-width="2"/>' +
-    '<path d="M72 92 L110 130 L110 166 M110 130 L148 92" fill="none" stroke="'+blue+'" stroke-width="10" stroke-linecap="round"/>' +
-    '<path d="M62 84 L72 94 L82 84 M138 84 L148 94 L158 84" fill="none" stroke="'+blue+'" stroke-width="4"/>' +
-    text(72,51,"Pathogen",ink,16) + text(180,62,"Antigen",ink,17) + line(143,68,77,78,ink,1.5) +
-    text(110,190,"Antibody",blue,17), 240, 203),
-    "The antigen is on the pathogen. The antibody’s binding site has a complementary shape. The shapes are simplified.");
+    pathogenWithAntigens(120, 70) + antibodyShape(120, 70.5) +
+    text(120,53,"Pathogen",ink,17) + text(24,122,"Antigen",ink,17,"start") + line(56,106,95,77,ink,1.3) +
+    text(150,150,"Antibody",ink,17,"start") + line(148,144,122,132,ink,1.3), 240, 164),
+    "The antigens are on the surface of the pathogen. Each binding site has a complementary shape, so it fits the antigen. The shapes are simplified.");
 }
 
 function melting() {

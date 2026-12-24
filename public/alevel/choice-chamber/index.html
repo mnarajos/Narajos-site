@@ -9,7 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Narajos"><meta property="og:title" content="Woodlice in a choice chamber – Narajos Keystone"><meta property="og:description" content="Explore simulated animal responses in a choice chamber."><meta property="og:url" content="https://narajos.com/alevel/choice-chamber/"><meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Woodlice in a choice chamber – Narajos Keystone"><meta name="twitter:description" content="Explore simulated animal responses in a choice chamber."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
-<script src="/assets/fractions.js"></script>
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-help.js"></script>
 <style>
 /* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -644,7 +644,7 @@ function chiTable(r,showE,showC){const c=chiOf(r);
   `<tr${showE?"":' class="dim"'}><th scope="row">(O − E)² ÷ E</th><td>${showC?r2(c.c1):"–"}</td><td>${showC?r2(c.c2):"–"}</td></tr></table>`;}
 function chiWork(r){const c=chiOf(r),w=ST.chiw||{},cell=(k,ans)=>{const v=w[k]||"",ok=v!==""&&Math.abs(parseNum(v)-ans)<=.011;
   return`<td>${ok?`<span class="ok">${esc(v)} ✓</span>`:`<input inputmode="decimal" data-chiw="${k}" aria-label="${k}" value="${esc(v)}">`}</td>`;};
- return`<details class="chiw"${ST.chiwOpen?" open":""}><summary>Show the working: O − E and (O − E)²</summary><p class="spec">Optional working space. Each box is ticked when it is right; it does not count as help.</p><table class="dt"><tr><th></th><th>Damp</th><th>Dry</th></tr>`+
+ return`<details class="chiw"${ST.chiwOpen?" open":""}><summary>Show the working: O − E and (O − E)²</summary><p class="spec">Working space. Each box is ticked when it is right.</p><table class="dt"><tr><th></th><th>Damp</th><th>Dry</th></tr>`+
   `<tr><th scope="row">O − E</th>${cell("d1",c.O1-c.E)}${cell("d2",c.O2-c.E)}</tr><tr><th scope="row">(O − E)²</th>${cell("s1",(c.O1-c.E)**2)}${cell("s2",(c.O2-c.E)**2)}</tr>`+
   `<tr><th scope="row">(O − E)² ÷ E</th>${cell("q1",c.c1)}${cell("q2",c.c2)}</tr></table><div class="row"><button type="button" class="btn small" data-act="chiw">Check my working</button></div></details>`;}
 $("#tasks").addEventListener("input",e=>{const k=e.target.dataset.chiw;if(k){ST.chiw=ST.chiw||{};ST.chiw[k]=e.target.value;save();}});
@@ -717,11 +717,30 @@ function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.l
  return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
   return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
 const nw=id=>fresh===id?" new":"";
-const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>`;
-const hintTimers={};
-const hintBtn=t=>{if(ST.res[t.id])return "";const key=t.id+":"+(ST.vr[t.id]||0),shown=!!(ST.hintAt||{})[key];if(!shown)return `<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint</button></div>`;
- const since=ST.hintAt[key],remaining=10000-(Date.now()-since);if(remaining>0&&!hintTimers[key])hintTimers[key]=setTimeout(()=>{delete hintTimers[key];if(activeTask()===t)renderTasks();},remaining+20);let h=`<p class="hint"><b>Hint:</b> ${t.v?.[ST.vr[t.id]||0]?.hint||t.hint||`Focus on ${esc((t.skill||"the evidence and the question").toLowerCase())}.`}</p>`;
- if(Date.now()-since>=10000){h+=`<div class="row"><button type="button" class="btn small" data-act="explain" data-id="${t.id}">Show answer</button></div>`;if((ST.explain||{})[key]){const v=t.v?t.v[ST.vr[t.id]||0]:t;const why=v.why||t.because||t.why;const r=t.m?taskRun(t):null;const explanation=typeof why==="function"?why(r):why;const options=v.opts||t.opts;const correct=options?options.filter(o=>o.ok).map(o=>o.t).join("; "):"";h+=`<div class="worked"><p><b>Answer and explanation</b></p>${correct?`<p>${correct}</p>`:""}<p>${explanation||t.help||"Compare the evidence with the question."}</p></div>`;}}return h;};
+const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>${afterRow(t)}`;
+/* Reteach: a short explanation of the idea behind each question, by question id. Worked examples use different values from
+   the question (site rule L5). Form: [heading, [steps], closing line, true for a plain list rather than an ordered one]. */
+const TEACH={};
+[
+ ["c1 l1 l2 a1",["Taxis and kinesis", ["<b>Taxis:</b> the organism moves towards or away from a stimulus. The direction depends on where the stimulus is.", "<b>Kinesis:</b> the organism changes its speed, or how often it turns. The direction is random."], "Look at the path of the organism, not only at where it ends up.", true]],
+ ["c3",["Checking the independent variable", ["The two sides should differ in the variable you are testing.", "Check the difference before you start. Do not assume it.", "Cobalt chloride paper is blue when it is dry, and pink when it is moist."], "If the check does not show the difference you want, correct the set-up and check again."]],
+ ["c4 a5",["Three kinds of variable", ["<b>Independent:</b> the one you change on purpose.", "<b>Dependent:</b> the one you measure.", "<b>Control:</b> any other variable that could affect the result. Keep it the same."], "Example: to test the effect of wind on transpiration, change the speed of the air and measure the uptake of water. Keep the light, temperature, and humidity the same.", true]],
+ ["c5 c7",["How a kinesis gathers animals", ["In unfavourable conditions, the animal moves quickly, so it soon leaves.", "In favourable conditions, it moves slowly, turns more, or stops, so it stays for longer.", "Over time, more animals are found in the favourable conditions."], "The animal does not need to sense the favourable side from a distance, or to choose it."]],
+ ["c6 a2",["Mean speed from a track", ["Add the distances for all the periods.", "Add the times for the same periods.", "Divide the total distance by the total time.", "To compare two speeds, divide one by the other."], "Example: 25 mm, 20 mm, and 30 mm in three periods of 10 s. ⟦75 mm|30 s⟧ = 2.5 mm s⁻¹."]],
+ ["c9 q2",["Expected values", ["The null hypothesis says that the variable has no effect.", "If so, the animals should be spread evenly between the sections.", "Divide the total number of animals by the number of sections."], "Example: 60 animals and 3 sections. ⟦60|3⟧ = 20 expected in each section."]],
+ ["c10 q4 a3",["Calculating chi-squared", ["For each category, find the difference between observed and expected: O − E.", "Square it, then divide by E.", "Add the values for every category."], "Example: O is 14 and 26, so E is 20 for each. ⟦(−6)²|20⟧ + ⟦6²|20⟧ = 1.8 + 1.8 = 3.6."]],
+ ["c11 q5",["Using a critical value", ["Degrees of freedom = number of categories − 1.", "Find the critical value at p = 0.05.", "If χ² is greater than the critical value, there is a less than 5% probability that the difference is due to chance. Reject the null hypothesis.", "If χ² is smaller, do not reject it."], "Example: with 2 degrees of freedom, the critical value is 5.99. A χ² of 4.20 is smaller, so the null hypothesis is not rejected."]],
+ ["q3",["Degrees of freedom", ["Degrees of freedom depend on the number of categories, not on the number of animals.", "Subtract 1 from the number of categories."], "Example: a test with 6 categories has 6 − 1 = 5 degrees of freedom."]],
+ ["c12",["Validity and ethics", ["One result should not affect the next.", "Anything that could favour one side should be balanced or removed.", "Animals should be handled gently, disturbed as little as possible, and returned."], "For each idea, ask whether it improves the evidence or protects the animals.", true]],
+ ["l3",["Confounding variables", ["A confounding variable changes at the same time as the independent variable.", "Either of them could then have caused the result.", "Remove it, or measure it to show that it stayed the same."], "Example: moving a plant closer to a window changes its temperature as well as its light."]],
+ ["q6",["Two responses at once", ["An organism can respond to more than one stimulus.", "Work out what each response does on its own.", "Then find the conditions that suit both."], "Say which response is a taxis, which is a kinesis, and how you know."]],
+ ["v2 v3 s2 a4",["When to count", ["After being handled, animals may stop, hide, or roll up.", "They are not yet responding to the variable you are testing.", "Leave them undisturbed for long enough, then count.", "Record separately any that have not responded."], "Example: a pulse taken straight after climbing stairs is not a resting pulse."]],
+ ["v4",["What a model can show", ["A model follows the rules that were written for it.", "Its results show what those rules lead to.", "They are not evidence about real animals."], "Ask where a difference between two results in a model must come from."]],
+ ["s3",["Independent results", ["A statistical test treats each animal as separate evidence.", "If one animal follows another, their results are not separate.", "The evidence then looks stronger than it is."], "Example: asking one person the same question five times does not give you five opinions."]],
+ ["s4",["A representative sample", ["A small sample can be unusual by chance.", "A larger sample of different individuals is more likely to represent the population.", "Using the same individuals again adds nothing new about the others."], "Ask of each idea: does it include more different animals?"]]
+].forEach(([ids,x])=>ids.split(" ").forEach(id=>TEACH[id]=x));
+/* Hint, Reteach and Show answer: shared with the other practicals, in /assets/sim-help.js. The explanations are in TEACH. */
+const HELP=simHelp({st:()=>ST,save:()=>save(),say,run:t=>taskRun(t),teach:TEACH}),{helpRow,afterRow}=HELP;
 const okIdx=opts=>opts.findIndex(o=>o.ok);
 
 function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;if(t.title)h+=`<h3>${t.title}${t.beyond?' <span class="badge b-beyond">Beyond the written exam</span>':""}</h3>`;if(t.beyond)h+=`<p class="beyondnote">${t.beyond}</p>`;h+=lostNote(t);
@@ -731,7 +750,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   return h+`<p>${t.text}</p>${R?`<div class="fb good${nw(t.id)}"><p>${t.res(R)}</p></div>`+nextBtn(t):needLine(t,help)}</div>`;}
  if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id],r=ST.seen[t.id];
   if(!r){h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset><fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
-   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock in my prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+   if(!L)return h+`<div class="row ask"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock in my prediction and reason</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
    return h+`<p class="gate">Locked in. Now observe: run the method with this set-up.</p>${needLine(t,help)}</div>`;}
   const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];
   h+=`<p class="obs"><b>Observed</b> (run ${r.id}): ${t.res(r)}</p>`;
@@ -743,18 +762,18 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
-   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div>${afterRow(t)}</div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="control"){const res=ST.res[t.id],r=t.m?latestRun(t.m,t.need,t.filt):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   h+=`<p><b>${t.q}</b></p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id];if(wm)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p></div>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div>${helpRow(t)}</div>`;}
  if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,res=ST.res[t.id];
   if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   if(t.pre)h+=t.pre(r,res);
@@ -763,14 +782,14 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
   h+=`<p><b>${typeof V.q==="function"?V.q(r):V.q}</b></p>`;
   h+=`<label class="numlab" for="in-${t.id}">Your answer</label><div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" id="in-${t.id}" value="${esc(ST.txt[t.id+":"+vi]||"")}"${res?" disabled":""}><span class="unit">${t.unit}</span>${res?"":`<button type="button" class="btn primary" data-act="num" data-id="${t.id}">Check</button>`}</div>`;
-  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"Showing construction lines on the graph counts as help for this question."}</p>`;
+  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"You can show construction lines on the graph to help you read it."}</p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why(r)}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id+":"+vi];if(wm){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
    if(t.v&&vi+1<t.v.length)h+=`<div class="row"><button type="button" class="btn" data-act="freshq" data-id="${t.id}">Try a fresh question</button></div>`;}
-  return h+hintBtn(t)+"</div>";}
+  return h+helpRow(t)+"</div>";}
  if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
   h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
-  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row ask"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
   h+=`<div class="crit"><p><b>Self-check (not marked automatically).</b> Tick each point your answer makes. You decide: the page does not judge your wording.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
   const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Revise my answer</button>`;
   if(res)return h+`<p class="spec">Saved: you judged that your answer makes ${res.slice(5)} points.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
@@ -824,8 +843,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="open"){ST.area="explore";ST.sec=+b.dataset.sec;const s=SECTIONS[ST.sec];if(s.start&&!secStarted(ST.sec))applyStart(s);renderTasks(true);return;}
  if(act==="start"){applyStart(SECTIONS[ST.sec]);toLab();renderTasks();return;}
  if(act==="adv"){ST.adv[t.id]=true;if(t.onAdv)t.onAdv();if(!ST.res[t.id])ST.res[t.id]="seen";renderTasks(true);return;}
- if(act==="hint"){ST.hint[t.id]=true;ST.hintAt=ST.hintAt||{};ST.hintAt[t.id+":"+(ST.vr[t.id]||0)]=Date.now();renderTasks();setTimeout(()=>{if(activeTask()===t)renderTasks();},10020);return;}
- if(act==="explain"){const key=t.id+":"+(ST.vr[t.id]||0);if(Date.now()-((ST.hintAt||{})[key]||Date.now())<10000)return;ST.explain=ST.explain||{};ST.explain[key]=true;renderTasks();return;}
+ if(t&&HELP.press(act,t))return;
  if(act==="setup"){cApply(t.need);toLab();renderTasks();return;}
  if(act==="rebind"){const r=newerRun(t);if(r){ST.bind[t.id]=r.id;showRun=r;}renderTasks();return;}
  if(act==="lock"){if(ST.pick[t.id+"o"]==null||ST.pick[t.id+"r"]==null){$("#m-"+t.id).textContent="Choose a prediction and a reason first.";return;}
@@ -839,7 +857,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
   fresh=t.id;const ok=t.v[vi].opts[p].ok,anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":")&&ST.wr[k].length);
   if(ok)resolveCheck(t,anyWrong||vi>0);else(ST.wr[key]=w).push(p);
   renderTasks();say(ok?"Correct.":"Not quite. "+t.v[vi].opts[p].fb);return;}
- if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
+ if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;HELP.reset(t);renderTasks();return;}
  if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
   const issues=[];let missing=false;t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)missing=true;if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});if(missing)issues.push("Some correct choices are still missing. Revisit the question and hint.");

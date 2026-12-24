@@ -1,10 +1,16 @@
 # Independent Practice model
 
-Status: used by all 30 A-level Independent Practice pages, December 2026. Twelve (antimicrobial evidence, co-transport, ventilation and lung disease, recombinant DNA and PCR, control of gene expression, xylem and phloem, haemoglobin and fish gills, lipid digestion and absorption, DNA probes and screening, stem cells, genetic fingerprinting, heart dissection) were written or rewritten for the model. The other 18 keep their earlier questions, marking points and model answers in the new layout: they have one problem set, some questions still ask for two or three things, and their points have not been set as marks. The research behind the model, the sort of the existing pages and the approved pilot wording are kept in the teacher's project documents.
+Status: used by all 30 A-level Independent Practice pages, December 2026. Fifteen (antimicrobial evidence, co-transport, ventilation and lung disease, recombinant DNA and PCR, control of gene expression, xylem and phloem, haemoglobin and fish gills, lipid digestion and absorption, DNA probes and screening, stem cells, genetic fingerprinting, heart dissection, ADH and water balance, control of blood glucose, IAA and plant growth) were written or rewritten for the model. The other 15 keep their earlier questions, marking points and model answers in the new layout: they have one problem set, some questions still ask for two or three things, and their points have not been set as marks. The research behind the model, the sort of the existing pages and the approved pilot wording are kept in the teacher's project documents.
 
 ## What Independent Practice is
 
 Work a learner does alone, usually at home, in one sitting of about 30 to 60 minutes, at roughly the level already taught. It is open book in principle, but the page asks for a first attempt without notes. The learner writes in their exercise book in their usual pen, then self-marks in a second colour, for example purple, and corrects underneath without rubbing out. That marking in the book is the teacher's evidence; the site keeps no record beyond the learner's device.
+
+## What a page may ask for (owner decisions, 24 December 2026)
+
+- **No graph drawing.** A page never asks a learner to plot, draw or sketch a graph, and never lists graph paper as something to bring. Learners cannot reliably mark their own graph. Ask them to read, calculate from or explain data instead, or to describe how a graph would be used. The check enforces this.
+- **Nothing depends on printing.** Learners cannot always print. Every question must be answerable from the screen with an exercise book, a pen and a calculator. The print link on the start panel is an optional extra.
+- **Marks are for points worth learning.** A part can be worth more than AQA gave a similar question, up to about four marks, when every point is science that learners should know. The page should teach learners to understand what a question wants and build an answer. It should not train them to repeat a mark scheme.
 
 ## Page structure
 
@@ -24,6 +30,7 @@ The first pilot build showed one full-sentence point at a time with I got that a
 - Write values as they would appear on the learner's page, for example "452 (mm²)".
 - A small line under a point (`small` in `marking.js`) says what else to accept, what to reject, or what to ignore. Keep it to one line. Use Reject for the wording or value AQA's examiners report as the common error. Write Reject, Accept or Ignore with a capital letter so that the word becomes tappable.
 - When a question asks for significant figures or decimal places, that precision is part of the credit.
+- A part worth three or four marks that asks learners to explain, describe or evaluate has an `ask` line, shown above its points as "How to read the question". In one or two sentences it says what the command words or the context call for and how the ideas link, for example "Start with the data in the table. Then say what happens to the gradient, then to osmosis, then to the urine." It opens only after the learner has written. New on 24 December 2026: the ADH, blood glucose and IAA pages have it, and other pages gain it when they are next worked on.
 - Feedback that does not change the mark goes in a `note` after the part.
 - An evaluation that needs both sides uses `any: 'any three, from both sides'` with `needs`, so a one-sided answer cannot get full marks. `needs.point` is one point that must be ticked, or a list of groups with one tick needed from each, for example `[[0, 1], [2, 3]]` when two points support and two do not.
 
@@ -37,7 +44,7 @@ Invented data should vary as real data do. Where a page asks about overlapping s
 
 - `public/assets/independent-practice.js` and `.css`: the shared component.
 - `public/alevel/independent-practice/<page>/marking.js`: one page's problem sets and mark scheme.
-- On the 18 earlier pages `marking.js` holds only the title, time, materials and links. The questions, points and model answers are read from `index.html`, so there is one copy of the wording. Each point counts as a point, not a mark; a group title with "any one" or "any two" limits how many count; "Creditworthy examples" are listed without tick boxes.
+- On the 15 earlier pages `marking.js` holds only the title, time, materials and links. The questions, points and model answers are read from `index.html`, so there is one copy of the wording. Each point counts as a point, not a mark; a group title with "any one" or "any two" limits how many count; "Creditworthy examples" are listed without tick boxes.
 - `scripts/independent-practice-content.mjs`: lets the earlier pages' content checks read the no-JavaScript view.
 - `scripts/check-independent-practice.mjs`: checks every problem set's numbers and mark points, then the page in a browser.
 

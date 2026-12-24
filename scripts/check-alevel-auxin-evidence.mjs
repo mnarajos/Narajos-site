@@ -22,5 +22,5 @@ try{for(const width of [320,1280]){const page=await browser.newPage({viewport:{w
  assert.equal(await savedTask.getByRole('textbox').inputValue(),savedDesignResponse);
  await savedTask.getByRole('button',{name:'Review answer',exact:true}).press('Enter');
  assert.equal(await savedTask.locator('.osm-feedback').getAttribute('data-outcome'),'review');
- await page.goto(`${base}/alevel/independent-practice/auxin-evidence/`);assert.equal(await page.locator('main details').count(),9);for(const item of await page.locator('main details').all()){await item.locator('summary').press('Enter');assert(await item.evaluate(e=>e.open));}await checkAxe(page,'main');await page.screenshot({path:`/tmp/auxin-practice-${width}.png`,fullPage:true});
+ await page.goto(`${base}/alevel/independent-practice/auxin-evidence/`);assert.equal(await page.locator('main details').count(),4);for(const item of await page.locator('main details').all()){await item.locator('summary').press('Enter');assert(await item.evaluate(e=>e.open));}await checkAxe(page,'main');await page.screenshot({path:`/tmp/auxin-practice-${width}.png`,fullPage:true});
  }finally{await page.close();}}assert.deepEqual(errors,[]);}finally{await browser.close();await new Promise(r=>server.close(r));}console.log('Auxin self-contained lessons, science and accessible interaction passed.');

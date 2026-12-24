@@ -1,0 +1,2212 @@
+{
+  "courses": [
+    "gcse"
+  ],
+  "records": [
+    {
+      "course": "gcse",
+      "id": "b1-001",
+      "q": "What structure controls the activities of most animal cells?",
+      "a": "Nucleus",
+      "entry": "SCI-1202",
+      "definition": "The part of a plant or animal cell that contains its genetic material.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-002",
+      "q": "What is the function of mitochondria?",
+      "a": "Site of aerobic respiration",
+      "entry": "SCI-0548",
+      "definition": "A cell structure where most aerobic respiration takes place.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-003",
+      "q": "What is the function of ribosomes?",
+      "a": "Protein synthesis",
+      "entry": "SCI-0802",
+      "definition": "A tiny cell structure where proteins are made.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-004",
+      "q": "Define diffusion",
+      "a": "The net movement of particles from higher to lower concentration",
+      "entry": "SCI-0253",
+      "definition": "The net movement of particles from higher to lower concentration due to their random motion.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-005",
+      "q": "Define osmosis",
+      "a": "The net movement of water from a more dilute to a more concentrated solution through a partially permeable membrane",
+      "entry": "SCI-1177",
+      "definition": "The net movement of water through a partially permeable membrane from a dilute solution to a more concentrated solution.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-006",
+      "q": "Define active transport",
+      "a": "Movement of substances against their concentration gradient using energy from respiration",
+      "entry": "SCI-0017",
+      "definition": "Movement of substances across a membrane against a concentration gradient using energy from respiration.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-007",
+      "q": "Which type of cell division produces two genetically identical daughter cells?",
+      "a": "Mitosis",
+      "entry": "SCI-0549",
+      "definition": "Division of a eukaryotic cell's nucleus in which duplicated chromosomes are separated into two genetically identical sets.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-008",
+      "q": "What is the calculation for magnification?",
+      "a": "Image size ÷ real size",
+      "entry": "SCI-0519",
+      "definition": "How many times larger an image is than the object itself.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-009",
+      "q": "Which part of a bacterial cell contains most of its genetic material?",
+      "a": "A single circular loop of DNA",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "b1-010",
+      "q": "What is a stem cell?",
+      "a": "An undifferentiated cell that can divide and differentiate",
+      "entry": "SCI-1259",
+      "definition": "An undifferentiated cell able to divide and produce specialised cells.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-011",
+      "q": "What happens to an animal cell placed in a very dilute solution?",
+      "a": "It gains water by osmosis and may burst",
+      "entry": "SCI-1177",
+      "definition": "The net movement of water through a partially permeable membrane from a dilute solution to a more concentrated solution.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b2-001",
+      "q": "Which enzyme digests starch into sugars?",
+      "a": "Amylase",
+      "entry": "SCI-0044",
+      "definition": "An enzyme that breaks down starch into smaller sugars.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b2-002",
+      "q": "What is the action of protease?",
+      "a": "Breaks down proteins into amino acids",
+      "entry": "SCI-0719",
+      "definition": "An enzyme that breaks proteins into smaller peptides and amino acids.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b2-003",
+      "q": "What is the action of lipase?",
+      "a": "Breaks down lipids into fatty acids and glycerol",
+      "entry": "SCI-0507",
+      "definition": "An enzyme that breaks down lipids into fatty acids and glycerol.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b2-004",
+      "q": "Where is bile produced?",
+      "a": "Liver",
+      "entry": "SCI-1206",
+      "definition": "An alkaline fluid made by the liver and stored in the gall bladder.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b2-005",
+      "q": "What are the two main actions of bile in digestion?",
+      "a": "Neutralises stomach acid and emulsifies fats",
+      "entry": "SCI-1206",
+      "definition": "An alkaline fluid made by the liver and stored in the gall bladder.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b2-006",
+      "q": "Which blood vessels carry blood away from the heart?",
+      "a": "Arteries",
+      "entry": "SCI-0064",
+      "definition": "A thick-walled blood vessel that carries blood away from the heart.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b2-007",
+      "q": "Which blood vessels have very thin walls for exchange of substances?",
+      "a": "Capillaries",
+      "entry": "SCI-1207",
+      "definition": "A tiny blood vessel with a thin wall through which substances can be exchanged with nearby tissues or air sacs in the lungs.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b2-008",
+      "q": "Which part of the heart pumps oxygenated blood to the body?",
+      "a": "Left ventricle",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "b2-009",
+      "q": "What is the function of haemoglobin?",
+      "a": "Transport oxygen in red blood cells",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "b2-010",
+      "q": "Name one lifestyle factor that increases coronary heart disease risk.",
+      "a": "Smoking",
+      "entry": "SCI-0218",
+      "definition": "A disease where coronary arteries narrow, so less oxygenated blood reaches the heart muscle. This can lead to a heart attack.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-001",
+      "q": "Define pathogen",
+      "a": "A microorganism that causes disease",
+      "entry": "SCI-0638",
+      "definition": "A microorganism or other infectious agent that causes disease.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-002",
+      "q": "How do viruses reproduce?",
+      "a": "They replicate inside living cells",
+      "entry": "SCI-0964",
+      "definition": "A tiny biological entity, often described as a microorganism, that is not made of cells, is non-living, but can only reproduce inside the cells of a living thing.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-003",
+      "q": "Why do antibiotics not kill viruses?",
+      "a": "Antibiotics target bacterial structures or processes that viruses lack",
+      "entry": "SCI-0055",
+      "definition": "A medicine that kills bacteria or stops their growth.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-004",
+      "q": "What causes antibiotic-resistant bacterial populations to become more common?",
+      "a": "Natural selection of resistant bacteria",
+      "entry": "SCI-1218",
+      "definition": "Organisms with helpful inherited features are more likely to survive, reproduce and pass them on.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-005",
+      "q": "What is the function of phagocytes?",
+      "a": "Engulf and digest pathogens",
+      "entry": "SCI-0659",
+      "definition": "The process in which certain white blood cells (phagocytes) engulf and digest particles or pathogens.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-006",
+      "q": "What is the function of antibodies?",
+      "a": "Bind to specific antigens on pathogens",
+      "entry": "SCI-0057",
+      "definition": "A protein made by white blood cells that binds to a specific antigen.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-007",
+      "q": "What is the purpose of vaccination?",
+      "a": "Stimulate an immune response and memory cells to protect against future infection",
+      "entry": "SCI-0947",
+      "definition": "Giving a vaccine to prepare the immune system to respond to a pathogen.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-008",
+      "q": "What does a placebo control help scientists assess?",
+      "a": "Whether the treatment has an effect beyond expectation or other factors",
+      "entry": "SCI-0673",
+      "definition": "An inactive treatment used for comparison in some clinical trials.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-009",
+      "q": "What is a communicable disease?",
+      "a": "A disease that can spread between organisms",
+      "entry": "SCI-0176",
+      "definition": "A disease that can spread from one organism to another by infection.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-010",
+      "q": "What causes malaria?",
+      "a": "A protist transmitted by mosquitoes",
+      "entry": "SCI-0721",
+      "definition": "A eukaryotic organism that is not classified as an animal, plant or fungus; some cause disease.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b4-001",
+      "q": "What is the word equation for photosynthesis?",
+      "a": "Carbon dioxide + water → glucose + oxygen",
+      "entry": "SCI-1178",
+      "definition": "A process in which plants and algae use light energy to make glucose from carbon dioxide and water, releasing oxygen.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b4-002",
+      "q": "What provides energy for photosynthesis?",
+      "a": "Light",
+      "entry": "SCI-1178",
+      "definition": "A process in which plants and algae use light energy to make glucose from carbon dioxide and water, releasing oxygen.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b4-003",
+      "q": "What is chlorophyll's role in photosynthesis?",
+      "a": "Absorbs light energy",
+      "entry": "SCI-0156",
+      "definition": "A green pigment in chloroplasts that absorbs light energy for photosynthesis.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b4-004",
+      "q": "Name three limiting factors for photosynthesis.",
+      "a": "Light intensity, carbon dioxide concentration, and temperature",
+      "entry": "SCI-1178",
+      "definition": "A process in which plants and algae use light energy to make glucose from carbon dioxide and water, releasing oxygen.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b4-005",
+      "q": "What is the word equation for aerobic respiration?",
+      "a": "Glucose + oxygen → carbon dioxide + water",
+      "entry": "SCI-1208",
+      "definition": "Reactions in cells that use oxygen to release energy from substances such as glucose.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b4-006",
+      "q": "Where does most aerobic respiration take place in eukaryotic cells?",
+      "a": "Mitochondria",
+      "entry": "SCI-1208",
+      "definition": "Reactions in cells that use oxygen to release energy from substances such as glucose.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b4-007",
+      "q": "What is the word equation for anaerobic respiration in human muscles?",
+      "a": "Glucose → lactic acid",
+      "entry": "SCI-1209",
+      "definition": "Reactions in cells that release energy from glucose without using oxygen.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b4-008",
+      "q": "Why does breathing rate stay elevated after intense exercise?",
+      "a": "To help provide oxygen for recovery from anaerobic respiration",
+      "entry": "SCI-1209",
+      "definition": "Reactions in cells that release energy from glucose without using oxygen.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b4-009",
+      "q": "Is respiration the same as breathing?",
+      "a": "No; respiration is a chemical process that releases energy in cells",
+      "entry": "SCI-1210",
+      "definition": "Chemical reactions in cells that release energy from substances such as glucose.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b4-010",
+      "q": "Name one way a plant can use glucose made during photosynthesis.",
+      "a": "Convert it to starch for storage",
+      "entry": "SCI-1178",
+      "definition": "A process in which plants and algae use light energy to make glucose from carbon dioxide and water, releasing oxygen.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-001",
+      "q": "Define homeostasis",
+      "a": "Keeping the body's internal conditions within a narrow range, so that cells and enzymes work at their best.",
+      "entry": "SCI-1211",
+      "definition": "Keeping the body's internal conditions within a narrow range, so that cells and enzymes work at their best.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-002",
+      "q": "Which type of neurone carries impulses from receptors to the CNS?",
+      "a": "Sensory neurone",
+      "entry": "SCI-0826",
+      "definition": "A nerve cell carrying impulses from receptors towards the central nervous system.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-003",
+      "q": "Which type of neurone carries impulses from the CNS to effectors?",
+      "a": "Motor neurone",
+      "entry": "SCI-0563",
+      "definition": "A nerve cell carrying impulses from the central nervous system to effectors.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-004",
+      "q": "What is a reflex action?",
+      "a": "A rapid, automatic response to a stimulus",
+      "entry": "SCI-0767",
+      "definition": "A rapid, automatic response to a stimulus without conscious decision-making.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-005",
+      "q": "Which organ detects changes in blood glucose concentration?",
+      "a": "Pancreas",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-006",
+      "q": "Which hormone reduces blood glucose concentration?",
+      "a": "Insulin",
+      "entry": "SCI-1212",
+      "definition": "A hormone released by the pancreas that helps reduce blood glucose concentration.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-007",
+      "q": "How does insulin lower blood glucose concentration?",
+      "a": "It promotes uptake of glucose by cells and conversion to glycogen",
+      "entry": "SCI-1212",
+      "definition": "A hormone released by the pancreas that helps reduce blood glucose concentration.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-008",
+      "q": "What is the function of the kidneys?",
+      "a": "Remove urea and regulate water and ion balance in the blood",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-009",
+      "q": "What is the gap between two neurones called?",
+      "a": "Synapse",
+      "entry": "SCI-0894",
+      "definition": "The gap between two neurones. A chemical diffuses across the gap and starts a new electrical impulse in the next neurone.",
+      "result": "fixed",
+      "reason": "The GCSE synapse entry used signals. GCSE Biology Paper 2 June 2018 examiner evidence requires electrical impulses along a neurone; the existing GCSE lesson explains chemical transmission and a new impulse.",
+      "previousDefinition": "A junction where signals pass from one neurone to another, usually using chemicals."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-010",
+      "q": "What do effectors do in a response?",
+      "a": "Muscles contract or glands secrete",
+      "entry": "SCI-0280",
+      "definition": "A muscle or gland that brings about a response.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-001",
+      "q": "What is a gene?",
+      "a": "A small section of DNA that codes for a protein",
+      "entry": "SCI-1188",
+      "definition": "A small section of DNA that codes for a specific protein.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-002",
+      "q": "What is an allele?",
+      "a": "An alternative form of a gene",
+      "entry": "SCI-0035",
+      "definition": "One of the different versions of a gene.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-003",
+      "q": "Define genotype",
+      "a": "The combination of alleles an organism has for a characteristic",
+      "entry": "SCI-1215",
+      "definition": "The alleles an organism has for a particular gene.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-004",
+      "q": "Define phenotype",
+      "a": "The observable characteristics of an organism",
+      "entry": "SCI-0666",
+      "definition": "The observable characteristics produced by genes and the environment.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-005",
+      "q": "What does a heterozygous genotype contain?",
+      "a": "Two different alleles of a gene",
+      "entry": "SCI-0428",
+      "definition": "Having two different alleles for a particular gene.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-006",
+      "q": "What are the two main sources of variation between individuals?",
+      "a": "Genetic and environmental factors",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-007",
+      "q": "Which type of cell division produces gametes with half the usual chromosome number?",
+      "a": "Meiosis",
+      "entry": "SCI-0534",
+      "definition": "A form of cell division that makes gametes (sex cells like egg and sperm) with half the usual number of chromosomes that are found in the body's cells.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-008",
+      "q": "What is a mutation?",
+      "a": "A change in the DNA sequence",
+      "entry": "SCI-0568",
+      "definition": "A change in the DNA sequence.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-009",
+      "q": "What is natural selection?",
+      "a": "Individuals with advantageous inherited characteristics are more likely to survive and reproduce",
+      "entry": "SCI-1218",
+      "definition": "Organisms with helpful inherited features are more likely to survive, reproduce and pass them on.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-010",
+      "q": "What is speciation?",
+      "a": "The formation of new species from existing populations",
+      "entry": "SCI-0847",
+      "definition": "The formation of new species, often when populations become reproductively isolated.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-001",
+      "q": "Define ecosystem",
+      "a": "A community of organisms interacting with each other and their non-living environment.",
+      "entry": "SCI-0278",
+      "definition": "A community of organisms interacting with each other and their non-living environment.",
+      "result": "fixed",
+      "reason": "AQA 8464 Biology §4.7.1.1 defines an ecosystem through interaction between the community and the non-living environment. The earlier flashcard answer omitted interaction.",
+      "previousAnswer": "The community of organisms and the non-living parts of their environment"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-002",
+      "q": "What is a producer in a food chain?",
+      "a": "An organism that makes its own organic substances, usually by photosynthesis",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-003",
+      "q": "What do arrows in a food chain represent?",
+      "a": "Direction of biomass or energy transfer",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-004",
+      "q": "What is a quadrat used for?",
+      "a": "Sampling the abundance or distribution of organisms",
+      "entry": "SCI-0727",
+      "definition": "A frame used to sample organisms and estimate their abundance or distribution.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-005",
+      "q": "What is a transect used to investigate?",
+      "a": "Changes in the distribution of organisms across an area",
+      "entry": "SCI-1220",
+      "definition": "A line along which samples are taken to study how conditions or organisms change across an area.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-006",
+      "q": "Why are decomposers important in ecosystems?",
+      "a": "They break down dead material and recycle nutrients",
+      "entry": "SCI-1161",
+      "definition": "A microorganism such as a fungus or bacterium that breaks down dead material, causing decay.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-007",
+      "q": "Name two gases exchanged during photosynthesis and respiration.",
+      "a": "Carbon dioxide and oxygen",
+      "entry": "SCI-1178",
+      "definition": "A process in which plants and algae use light energy to make glucose from carbon dioxide and water, releasing oxygen.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-008",
+      "q": "What is biodiversity?",
+      "a": "The variety of different species in an ecosystem or on Earth",
+      "entry": "SCI-1169",
+      "definition": "The variety of all the different species of organisms on Earth, or within an ecosystem.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-009",
+      "q": "How can deforestation increase atmospheric carbon dioxide?",
+      "a": "Less photosynthesis and release of carbon dioxide when trees are burnt or decay",
+      "entry": "SCI-0237",
+      "definition": "Cutting down large areas of forest or woodland.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-010",
+      "q": "Why are stable communities usually able to persist?",
+      "a": "Species and environmental conditions are relatively balanced",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-001",
+      "q": "What is the relative charge of a proton?",
+      "a": "+1",
+      "entry": "SCI-0722",
+      "definition": "A positively charged particle found in an atomic nucleus.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c1-002",
+      "q": "What is the relative charge of a neutron?",
+      "a": "0",
+      "entry": "SCI-0582",
+      "definition": "An uncharged particle found in most atomic nuclei.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c1-003",
+      "q": "What is the relative charge of an electron?",
+      "a": "−1",
+      "entry": "SCI-0300",
+      "definition": "A negatively charged particle found around the nucleus of an atom.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c1-004",
+      "q": "What does the atomic number tell you?",
+      "a": "Number of protons in the nucleus",
+      "entry": "SCI-0070",
+      "definition": "The number of protons in an atom's nucleus.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c1-005",
+      "q": "What does the mass number tell you?",
+      "a": "Total number of protons and neutrons",
+      "entry": "SCI-0527",
+      "definition": "The total number of protons and neutrons in a nucleus.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c1-006",
+      "q": "Define isotope",
+      "a": "Atoms of the same element with different numbers of neutrons",
+      "entry": "SCI-0481",
+      "definition": "Atoms of the same element with the same number of protons but different numbers of neutrons.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c1-007",
+      "q": "How are electrons arranged in an atom?",
+      "a": "In energy levels or shells around the nucleus",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-008",
+      "q": "Why do elements in the same group have similar chemical properties?",
+      "a": "They have the same number of outer-shell electrons",
+      "entry": "SCI-1232",
+      "definition": "A table of all the elements, arranged by atomic number, so that elements with similar properties are in the same column.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c1-009",
+      "q": "Which group of the periodic table contains the noble gases?",
+      "a": "Group 0",
+      "entry": "SCI-0413",
+      "definition": "The noble gases, which have full outer electron shells and are usually unreactive.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c1-010",
+      "q": "What happened in Rutherford's alpha-scattering experiment?",
+      "a": "A few alpha particles were deflected through large angles or bounced back",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "c2-001",
+      "q": "What is an ionic bond?",
+      "a": "Strong electrostatic attraction between oppositely charged ions",
+      "entry": "SCI-0475",
+      "definition": "The strong electrostatic attraction between oppositely charged ions.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c2-002",
+      "q": "What happens to electrons when a metal forms a positive ion?",
+      "a": "The metal atom loses electrons",
+      "entry": "SCI-0541",
+      "definition": "An element that typically conducts electricity well and forms positive ions when reacting.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c2-003",
+      "q": "What is a covalent bond?",
+      "a": "A shared pair of electrons between atoms",
+      "entry": "SCI-1222",
+      "definition": "A shared pair of electrons that holds atoms together.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c2-004",
+      "q": "What is metallic bonding?",
+      "a": "Electrostatic attraction between positive metal ions and delocalised electrons",
+      "entry": "SCI-1199",
+      "definition": "Electrostatic attraction between positive metal ions and delocalised electrons.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c2-005",
+      "q": "Why do ionic compounds conduct electricity when molten?",
+      "a": "Their ions can move and carry charge",
+      "entry": "SCI-0476",
+      "definition": "A compound made of positive and negative ions held together by strong electrostatic attraction.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c2-006",
+      "q": "Why does graphite conduct electricity?",
+      "a": "It contains delocalised electrons that can move",
+      "entry": "SCI-0405",
+      "definition": "A form of carbon made of sheets of atoms, with delocalised electrons and weak forces between sheets.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c2-007",
+      "q": "Why is diamond very hard?",
+      "a": "Each carbon atom forms four strong covalent bonds in a giant structure",
+      "entry": "SCI-0251",
+      "definition": "A form of carbon where each atom bonds to four others in a rigid giant structure.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c2-008",
+      "q": "Why do simple molecular substances often have low boiling points?",
+      "a": "Weak intermolecular forces require little energy to overcome",
+      "entry": "SCI-1223",
+      "definition": "Forces of attraction between molecules.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c2-009",
+      "q": "Why are metals usually good electrical conductors?",
+      "a": "They have mobile delocalised electrons",
+      "entry": "SCI-0541",
+      "definition": "An element that typically conducts electricity well and forms positive ions when reacting.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c2-010",
+      "q": "What happens to a polymer's monomers during polymerisation?",
+      "a": "They join to form long-chain molecules",
+      "entry": "SCI-0686",
+      "definition": "A large molecule made by joining many smaller repeating units.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c3-001",
+      "q": "State the law of conservation of mass.",
+      "a": "Mass is neither created nor destroyed in a closed system",
+      "entry": "SCI-0203",
+      "definition": "Mass stays constant during a reaction in a closed system because the numbers of each type of atom stay the same.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c3-002",
+      "q": "How do you calculate relative formula mass (Mr)?",
+      "a": "Add the relative atomic masses of all atoms in the formula",
+      "entry": "SCI-0772",
+      "definition": "The sum of the relative atomic masses in a chemical formula.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c3-003",
+      "q": "Why can mass appear to decrease during a reaction in an open container?",
+      "a": "A gas may escape",
+      "entry": "SCI-0203",
+      "definition": "Mass stays constant during a reaction in a closed system because the numbers of each type of atom stay the same.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c3-004",
+      "q": "What must be equal on both sides of a balanced chemical equation?",
+      "a": "The number of atoms of each element",
+      "entry": "SCI-0080",
+      "definition": "A chemical equation with the same number of each kind of atom on both sides.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c3-005",
+      "q": "What is the unit of amount of substance?",
+      "a": "Mole",
+      "entry": "SCI-0555",
+      "definition": "The amount of substance containing exactly 6.02214076 × 10²³ specified particles.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c3-006",
+      "q": "How do you calculate moles from mass?",
+      "a": "Mass (g) ÷ relative formula mass",
+      "entry": "SCI-0555",
+      "definition": "The amount of substance containing exactly 6.02214076 × 10²³ specified particles.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c3-007",
+      "q": "What is the Avogadro constant approximately?",
+      "a": "6.02 × 10²³ mol⁻¹",
+      "entry": "SCI-0076",
+      "definition": "The number of specified particles in one mole: approximately 6.02 × 10²³ per mole.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c3-008",
+      "q": "How do you calculate concentration in g/dm³?",
+      "a": "Mass of solute (g) ÷ volume of solution (dm³)",
+      "entry": "SCI-0187",
+      "definition": "The amount of a substance per unit volume; in cells, concentration differences help drive passive movement.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c3-009",
+      "q": "What is a limiting reactant?",
+      "a": "The reactant used up first, which limits the amount of product formed",
+      "entry": "SCI-0504",
+      "definition": "The reactant that is used up first and determines the maximum product that can form.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c3-010",
+      "q": "Why must a reaction system be closed when checking conservation of mass?",
+      "a": "To prevent substances entering or escaping",
+      "entry": "SCI-0203",
+      "definition": "Mass stays constant during a reaction in a closed system because the numbers of each type of atom stay the same.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c4-001",
+      "q": "What is produced when an acid reacts with a metal?",
+      "a": "A salt and hydrogen",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-002",
+      "q": "What is produced when an acid reacts with a carbonate?",
+      "a": "A salt, water, and carbon dioxide",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-003",
+      "q": "What is a neutralisation reaction?",
+      "a": "A reaction between an acid and a base that forms a salt and water",
+      "entry": "SCI-0581",
+      "definition": "A reaction between an acid and base that produces a salt and usually water.",
+      "result": "agrees",
+      "reason": "AQA 8464 Chemistry §5.4.2.2 explicitly teaches acids neutralised by bases/alkalis to produce salts and water. The shared dictionary allows broader exceptions, but the card is appropriate to this course."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-004",
+      "q": "What is the pH of a neutral aqueous solution at 25 °C?",
+      "a": "7",
+      "entry": "SCI-0658",
+      "definition": "A measure of how acidic or alkaline an aqueous solution is, related to its hydrogen-ion concentration.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c4-005",
+      "q": "What ions make an aqueous solution acidic?",
+      "a": "Hydrogen ions (H⁺)",
+      "entry": "SCI-0658",
+      "definition": "A measure of how acidic or alkaline an aqueous solution is, related to its hydrogen-ion concentration.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c4-006",
+      "q": "At which electrode do positive ions gain electrons during electrolysis?",
+      "a": "Cathode",
+      "entry": "SCI-0129",
+      "definition": "The electrode at which reduction takes place.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c4-007",
+      "q": "Which electrode is positive in an electrolytic cell?",
+      "a": "Anode",
+      "entry": "SCI-0050",
+      "definition": "The electrode at which oxidation takes place.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c4-008",
+      "q": "What is oxidation in terms of electrons?",
+      "a": "Loss of electrons",
+      "entry": "SCI-0626",
+      "definition": "A chemical change in which a species loses electrons.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c4-009",
+      "q": "What is reduction in terms of electrons?",
+      "a": "Gain of electrons",
+      "entry": "SCI-0762",
+      "definition": "A chemical change in which a species gains electrons.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c4-010",
+      "q": "What happens when metals more reactive than hydrogen react with dilute acids?",
+      "a": "They produce a salt and hydrogen",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "c5-001",
+      "q": "What happens to the surroundings in an exothermic reaction?",
+      "a": "They gain energy and become warmer",
+      "entry": "SCI-0343",
+      "definition": "Describes a reaction that transfers energy to the surroundings, usually heating them.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c5-002",
+      "q": "What happens to the surroundings in an endothermic reaction?",
+      "a": "They lose energy and become cooler",
+      "entry": "SCI-0315",
+      "definition": "Describes a reaction that takes in energy from the surroundings, often cooling them.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c5-003",
+      "q": "Give one example of an exothermic reaction.",
+      "a": "Combustion",
+      "entry": "SCI-0343",
+      "definition": "Describes a reaction that transfers energy to the surroundings, usually heating them.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c5-004",
+      "q": "Give one example of an endothermic process.",
+      "a": "Thermal decomposition",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "c5-005",
+      "q": "What is activation energy?",
+      "a": "The minimum energy particles need to react",
+      "entry": "SCI-0015",
+      "definition": "The minimum amount of energy that particles must have to react.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c5-006",
+      "q": "Is energy absorbed or released when bonds break?",
+      "a": "Absorbed",
+      "entry": "SCI-0102",
+      "definition": "The energy needed to break one mole of a specified covalent bond in gaseous molecules.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c5-007",
+      "q": "Is energy absorbed or released when bonds form?",
+      "a": "Released",
+      "entry": "SCI-0102",
+      "definition": "The energy needed to break one mole of a specified covalent bond in gaseous molecules.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c5-008",
+      "q": "How can bond energies estimate overall energy change?",
+      "a": "Energy needed to break bonds − energy released forming bonds",
+      "entry": "SCI-0102",
+      "definition": "The energy needed to break one mole of a specified covalent bond in gaseous molecules.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c5-009",
+      "q": "What stores energy in a chemical cell?",
+      "a": "Chemical reactants",
+      "entry": "SCI-0132",
+      "definition": "A device in which chemical reactions establish a potential difference between two electrodes, allowing electrical energy to be supplied to a circuit.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c5-010",
+      "q": "What does a negative overall energy change indicate?",
+      "a": "An exothermic reaction",
+      "entry": "SCI-0343",
+      "definition": "Describes a reaction that transfers energy to the surroundings, usually heating them.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c6-001",
+      "q": "Define rate of reaction",
+      "a": "Change in amount of reactant used or product formed per unit time",
+      "entry": "SCI-0745",
+      "definition": "The amount of reactant used up or product formed per unit time.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c6-002",
+      "q": "How does increased temperature usually affect reaction rate?",
+      "a": "Increases it",
+      "entry": "SCI-0745",
+      "definition": "The amount of reactant used up or product formed per unit time.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c6-003",
+      "q": "How does increased concentration usually affect reaction rate?",
+      "a": "Increases it",
+      "entry": "SCI-0745",
+      "definition": "The amount of reactant used up or product formed per unit time.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c6-004",
+      "q": "How does increased surface area usually affect reaction rate?",
+      "a": "Increases it",
+      "entry": "SCI-0745",
+      "definition": "The amount of reactant used up or product formed per unit time.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c6-005",
+      "q": "Why do catalysts speed up reactions?",
+      "a": "They provide an alternative pathway with lower activation energy",
+      "entry": "SCI-0127",
+      "definition": "A substance that increases the rate of a reaction without being used up.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c6-006",
+      "q": "Does a catalyst get used up in the overall reaction?",
+      "a": "No",
+      "entry": "SCI-0127",
+      "definition": "A substance that increases the rate of a reaction without being used up.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c6-007",
+      "q": "What is a reversible reaction?",
+      "a": "A reaction in which products can react to form reactants",
+      "entry": "SCI-0800",
+      "definition": "A reaction in which products can react to form the original reactants.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c6-008",
+      "q": "What happens at dynamic equilibrium?",
+      "a": "Forward and reverse reactions occur at the same rate",
+      "entry": "SCI-0275",
+      "definition": "The state in a closed system in which the forward and reverse reactions continue at equal rates, so concentrations remain constant.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c6-009",
+      "q": "How does increasing pressure affect an equilibrium involving gases?",
+      "a": "It favours the side with fewer gas molecules",
+      "entry": "SCI-0325",
+      "definition": "A state in which opposing processes occur at equal rates so there is no net change in the quantities considered.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c6-010",
+      "q": "What is collision theory?",
+      "a": "Particles must collide with enough energy for a reaction to occur",
+      "entry": "SCI-0171",
+      "definition": "Particles can only react if they collide with enough energy.",
+      "result": "fixed",
+      "reason": "The GCSE-only dictionary required particle orientation, which AQA 8464 Chemistry §5.6.1.3 does not require. Its definition now uses the existing concise GCSE lesson wording.",
+      "previousDefinition": "The idea that particles must collide with enough energy and suitable orientation for reaction."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-001",
+      "q": "What is crude oil?",
+      "a": "A mixture of hydrocarbons",
+      "entry": "SCI-0225",
+      "definition": "A mixture of hydrocarbons formed from ancient organic material over geological time.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c7-002",
+      "q": "What is a hydrocarbon?",
+      "a": "A compound containing only hydrogen and carbon",
+      "entry": "SCI-0438",
+      "definition": "A compound containing only hydrogen and carbon atoms.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c7-003",
+      "q": "What separates crude oil into fractions?",
+      "a": "Fractional distillation",
+      "entry": "SCI-0370",
+      "definition": "Separating a mixture into fractions using differences in boiling points.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c7-004",
+      "q": "What property determines where hydrocarbons condense in a fractionating column?",
+      "a": "Boiling point",
+      "entry": "SCI-0370",
+      "definition": "Separating a mixture into fractions using differences in boiling points.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c7-005",
+      "q": "What is the general formula for alkanes?",
+      "a": "CₙH₂ₙ₊₂",
+      "entry": "SCI-0033",
+      "definition": "A hydrocarbon with only single bonds between its carbon atoms.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c7-006",
+      "q": "What happens in cracking?",
+      "a": "Long-chain hydrocarbons break into shorter alkanes and alkenes",
+      "entry": "SCI-0224",
+      "definition": "Breaking long-chain hydrocarbons into smaller, more useful molecules using heat and often a catalyst.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c7-007",
+      "q": "What is a saturated hydrocarbon?",
+      "a": "A hydrocarbon with only single carbon–carbon bonds",
+      "entry": "SCI-0811",
+      "definition": "Describes a compound with no carbon–carbon double or triple bonds.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c7-008",
+      "q": "Why are shorter-chain hydrocarbons usually more volatile?",
+      "a": "They have lower boiling points",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-009",
+      "q": "What is complete combustion of a hydrocarbon?",
+      "a": "Reaction with oxygen producing carbon dioxide and water",
+      "entry": "SCI-1233",
+      "definition": "Burning. A substance reacts with oxygen and transfers energy to the surroundings.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c7-010",
+      "q": "Which gas is produced during incomplete combustion and is toxic?",
+      "a": "Carbon monoxide",
+      "entry": "SCI-0451",
+      "definition": "Burning with insufficient oxygen, often producing carbon monoxide or soot.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c8-001",
+      "q": "What is a pure substance in chemistry?",
+      "a": "A single element or compound not mixed with another substance",
+      "entry": "SCI-0726",
+      "definition": "A single element or compound, not mixed with another substance.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c8-002",
+      "q": "What is a formulation?",
+      "a": "A mixture made with components in carefully measured proportions",
+      "entry": "SCI-0367",
+      "definition": "A useful mixture designed with specific components in measured proportions.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c8-003",
+      "q": "What is chromatography used for?",
+      "a": "Separating dissolved substances in a mixture",
+      "entry": "SCI-1224",
+      "definition": "A method for separating substances in a mixture as they move through or over another material.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c8-004",
+      "q": "In paper chromatography, what is the stationary phase?",
+      "a": "The paper",
+      "entry": "SCI-0865",
+      "definition": "The part of chromatography that stays in place as substances move through it.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c8-005",
+      "q": "How do you calculate Rf?",
+      "a": "Distance travelled by substance ÷ distance travelled by solvent front",
+      "entry": "SCI-0801",
+      "definition": "The distance a substance moves divided by the distance the solvent front moves, measured from the same starting line.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c8-006",
+      "q": "What does a single spot in a chromatogram suggest?",
+      "a": "The sample may contain one substance",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-007",
+      "q": "What gas gives a squeaky pop with a lit splint?",
+      "a": "Hydrogen",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-008",
+      "q": "Which gas relights a glowing splint?",
+      "a": "Oxygen",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-009",
+      "q": "Which gas turns limewater cloudy?",
+      "a": "Carbon dioxide",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-010",
+      "q": "What colour does damp blue litmus paper turn in chlorine gas?",
+      "a": "Red then bleached white",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "c9-001",
+      "q": "What is the main gas in Earth's atmosphere?",
+      "a": "Nitrogen",
+      "entry": "SCI-0067",
+      "definition": "The layer of gases surrounding Earth.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c9-002",
+      "q": "What is the second most abundant gas in dry air?",
+      "a": "Oxygen",
+      "entry": "SCI-0067",
+      "definition": "The layer of gases surrounding Earth.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c9-003",
+      "q": "Roughly what percentage of dry air is nitrogen?",
+      "a": "78%",
+      "entry": "SCI-0067",
+      "definition": "The layer of gases surrounding Earth.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c9-004",
+      "q": "Roughly what percentage of dry air is oxygen?",
+      "a": "21%",
+      "entry": "SCI-0067",
+      "definition": "The layer of gases surrounding Earth.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c9-005",
+      "q": "Name two important greenhouse gases.",
+      "a": "Carbon dioxide and methane",
+      "entry": "SCI-0411",
+      "definition": "A gas that absorbs infrared radiation emitted by Earth and contributes to warming the atmosphere.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c9-006",
+      "q": "What causes the enhanced greenhouse effect?",
+      "a": "Increased atmospheric greenhouse gases trapping more infrared radiation",
+      "entry": "SCI-0410",
+      "definition": "Warming caused when atmospheric gases absorb and re-emit infrared radiation.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c9-007",
+      "q": "What is a carbon footprint?",
+      "a": "The total greenhouse gas emissions attributable to an activity or product",
+      "entry": "SCI-0119",
+      "definition": "The total greenhouse gas emissions associated with a product, activity or person, expressed as carbon dioxide equivalent.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c9-008",
+      "q": "What gas forms when sulfur-containing fuels burn?",
+      "a": "Sulfur dioxide",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "c9-009",
+      "q": "What causes acid rain from sulfur dioxide?",
+      "a": "It dissolves and reacts in rainwater to form acids",
+      "entry": "SCI-0012",
+      "definition": "Precipitation made unusually acidic, largely by sulfur dioxide and nitrogen oxides reacting in the atmosphere.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c9-010",
+      "q": "What is a major source of atmospheric carbon dioxide?",
+      "a": "Combustion of fossil fuels",
+      "entry": "SCI-1233",
+      "definition": "Burning. A substance reacts with oxygen and transfers energy to the surroundings.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c10-001",
+      "q": "What is potable water?",
+      "a": "Water safe to drink",
+      "entry": "SCI-0693",
+      "definition": "Water safe to drink, although it need not be chemically pure.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c10-002",
+      "q": "Why is potable water not necessarily pure H₂O?",
+      "a": "It can contain small amounts of dissolved substances",
+      "entry": "SCI-0693",
+      "definition": "Water safe to drink, although it need not be chemically pure.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c10-003",
+      "q": "Name two stages of wastewater treatment.",
+      "a": "Sedimentation and biological treatment",
+      "entry": "SCI-0968",
+      "definition": "Removing contaminants from used water before release or reuse.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c10-004",
+      "q": "Why is desalination usually energy intensive?",
+      "a": "Removing dissolved salts requires substantial energy",
+      "entry": "SCI-0246",
+      "definition": "Removing dissolved salts from seawater or salty water to obtain fresh water.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c10-005",
+      "q": "What is a life cycle assessment (LCA)?",
+      "a": "Assessment of environmental impacts across the life of a product",
+      "entry": "SCI-0496",
+      "definition": "Estimating environmental effects from obtaining raw materials through manufacture, use and disposal.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c10-006",
+      "q": "What is recycling?",
+      "a": "Processing waste materials to make new products",
+      "entry": "SCI-0757",
+      "definition": "Turning waste material into usable material for new products.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c10-007",
+      "q": "Name one advantage of recycling metals.",
+      "a": "Less mining and extraction needed",
+      "entry": "SCI-0757",
+      "definition": "Turning waste material into usable material for new products.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c10-008",
+      "q": "What is corrosion?",
+      "a": "A chemical reaction that damages a material, often involving oxygen",
+      "entry": "SCI-0221",
+      "definition": "The gradual chemical deterioration of a material, often through reactions with oxygen and water.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c10-009",
+      "q": "How can iron be protected against rusting?",
+      "a": "Coating it to prevent contact with water and oxygen",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-010",
+      "q": "What is a finite resource?",
+      "a": "A resource that cannot be replenished on a human timescale",
+      "entry": "SCI-0359",
+      "definition": "A resource that will run out because it cannot be replaced quickly enough.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p1-001",
+      "q": "What is the SI unit of energy?",
+      "a": "Joule",
+      "entry": "SCI-0316",
+      "definition": "A conserved physical quantity that can be transferred between systems or energy stores, measured in joules.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p1-002",
+      "q": "What is the equation for kinetic energy?",
+      "a": "Ek = ½mv²",
+      "entry": "SCI-0487",
+      "definition": "Energy held by a moving object, calculated as half its mass times speed squared.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p1-003",
+      "q": "What is the equation for gravitational potential energy?",
+      "a": "Ep = mgh",
+      "entry": "SCI-0408",
+      "definition": "Energy in the gravitational potential store because of an object's position in a gravitational field.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p1-004",
+      "q": "What is the equation for power?",
+      "a": "Power = ⟦energy transferred|time⟧",
+      "entry": "SCI-0695",
+      "definition": "The rate at which energy is transferred or work is done.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p1-005",
+      "q": "What is efficiency?",
+      "a": "Useful energy output ÷ total energy input",
+      "entry": "SCI-0282",
+      "definition": "The useful energy output divided by total energy input, often given as a percentage.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p1-006",
+      "q": "Name one way energy can be transferred between stores.",
+      "a": "Heating",
+      "entry": "SCI-0318",
+      "definition": "A way of describing how energy is held in a system, such as kinetic or gravitational potential stores.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p1-007",
+      "q": "What is the energy store of a moving object?",
+      "a": "Kinetic energy store",
+      "entry": "SCI-0487",
+      "definition": "Energy held by a moving object, calculated as half its mass times speed squared.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p1-008",
+      "q": "What is the energy store of a stretched spring?",
+      "a": "Elastic potential energy store",
+      "entry": "SCI-0285",
+      "definition": "Energy stored when an elastic object is stretched or compressed.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p1-009",
+      "q": "How can the rate of energy transfer through a wall be reduced?",
+      "a": "Add insulation or use a material with low thermal conductivity",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "p1-010",
+      "q": "What happens to energy during a transfer?",
+      "a": "It is conserved, although some may be dissipated into less useful stores",
+      "entry": "SCI-0202",
+      "definition": "Energy cannot be created or destroyed; it is transferred between stores.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p2-001",
+      "q": "What is the SI unit of electric current?",
+      "a": "Ampere",
+      "entry": "SCI-0228",
+      "definition": "The rate at which electric charge flows past a point, measured in amperes.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p2-002",
+      "q": "What is the SI unit of potential difference?",
+      "a": "Volt",
+      "entry": "SCI-0694",
+      "definition": "Energy transferred per unit charge between two points, measured in volts.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p2-003",
+      "q": "What is the SI unit of resistance?",
+      "a": "Ohm",
+      "entry": "SCI-1227",
+      "definition": "A measure of how much a component restricts current for a given potential difference.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p2-004",
+      "q": "What is the equation linking potential difference, current, and resistance?",
+      "a": "V = IR",
+      "entry": "SCI-1227",
+      "definition": "A measure of how much a component restricts current for a given potential difference.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p2-005",
+      "q": "How is electric current defined?",
+      "a": "Rate of flow of electric charge",
+      "entry": "SCI-0228",
+      "definition": "The rate at which electric charge flows past a point, measured in amperes.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p2-006",
+      "q": "What is the equation for charge transferred?",
+      "a": "Q = It",
+      "entry": "SCI-0286",
+      "definition": "A property of matter that causes electric interactions, measured in coulombs.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p2-007",
+      "q": "In a series circuit, what happens to current at different points?",
+      "a": "It is the same at every point",
+      "entry": "SCI-0828",
+      "definition": "A circuit with one current path, so the same current flows through each component.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p2-008",
+      "q": "In a parallel circuit, what happens to potential difference across each branch?",
+      "a": "It is the same across each branch",
+      "entry": "SCI-0633",
+      "definition": "A circuit with branches, so current can split between paths.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p2-009",
+      "q": "What is the UK's nominal mains frequency?",
+      "a": "50 Hz",
+      "entry": "SCI-0376",
+      "definition": "The number of waves passing a point each second.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p2-010",
+      "q": "What is the nominal UK mains potential difference?",
+      "a": "230 V",
+      "entry": "SCI-0694",
+      "definition": "Energy transferred per unit charge between two points, measured in volts.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p3-001",
+      "q": "What is the equation for density?",
+      "a": "Density = ⟦mass|volume⟧",
+      "entry": "SCI-0240",
+      "definition": "Mass per unit volume of a material.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p3-002",
+      "q": "What is the SI unit of density?",
+      "a": "kg/m³",
+      "entry": "SCI-0240",
+      "definition": "Mass per unit volume of a material.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p3-003",
+      "q": "What happens to the particles when a solid melts?",
+      "a": "They gain energy and move more freely; the particles themselves do not change",
+      "entry": "SCI-0535",
+      "definition": "The change of state from solid to liquid.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p3-004",
+      "q": "What is internal energy?",
+      "a": "The total kinetic and potential energy of particles in a system",
+      "entry": "SCI-0469",
+      "definition": "The total kinetic and potential energy of the particles in a system.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p3-005",
+      "q": "What is specific heat capacity?",
+      "a": "Energy needed to raise the temperature of 1 kg of substance by 1 °C",
+      "entry": "SCI-0848",
+      "definition": "The energy needed to raise the temperature of 1 kg of a substance by 1 °C.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p3-006",
+      "q": "What is the equation for change in thermal energy?",
+      "a": "ΔE = mcΔθ",
+      "entry": "SCI-1265",
+      "definition": "The energy stored in an object because of its temperature.",
+      "result": "agrees",
+      "reason": "The owner-approved GCSE thermal-energy entry was added in #1482; this equation specifies a way to calculate the thermal energy change."
+    },
+    {
+      "course": "gcse",
+      "id": "p3-007",
+      "q": "What is specific latent heat?",
+      "a": "Energy needed to change the state of 1 kg without changing its temperature",
+      "entry": "SCI-0849",
+      "definition": "Energy required to change the state of 1 kg of a substance without changing its temperature.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p3-008",
+      "q": "What is the equation for energy transferred during a change of state?",
+      "a": "E = mL",
+      "entry": "SCI-0849",
+      "definition": "Energy required to change the state of 1 kg of a substance without changing its temperature.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p3-009",
+      "q": "What causes pressure in a gas?",
+      "a": "Particles colliding with the walls of the container",
+      "entry": "SCI-0703",
+      "definition": "Force per unit area caused by gas particles colliding with surfaces.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p3-010",
+      "q": "What happens to the pressure of a fixed mass of gas when heated at constant volume?",
+      "a": "Pressure increases",
+      "entry": "SCI-0703",
+      "definition": "Force per unit area caused by gas particles colliding with surfaces.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p4-001",
+      "q": "What is an isotope?",
+      "a": "Atoms of an element with the same number of protons but different numbers of neutrons",
+      "entry": "SCI-0481",
+      "definition": "Atoms of the same element with the same number of protons but different numbers of neutrons.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p4-002",
+      "q": "What does alpha radiation consist of?",
+      "a": "Two protons and two neutrons",
+      "entry": "SCI-0038",
+      "definition": "A particle made of two protons and two neutrons emitted during some nuclear decays.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p4-003",
+      "q": "What does beta-minus radiation consist of?",
+      "a": "Fast-moving electrons emitted from the nucleus",
+      "entry": "SCI-0087",
+      "definition": "A fast electron or positron emitted from a nucleus during some radioactive decays.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p4-004",
+      "q": "What is gamma radiation?",
+      "a": "Electromagnetic radiation emitted from an unstable nucleus",
+      "entry": "SCI-0385",
+      "definition": "High-energy electromagnetic radiation emitted by some atomic nuclei.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p4-005",
+      "q": "Which type of nuclear radiation is the most ionising?",
+      "a": "Alpha radiation",
+      "entry": "SCI-0038",
+      "definition": "A particle made of two protons and two neutrons emitted during some nuclear decays.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p4-006",
+      "q": "Which type of nuclear radiation is the most penetrating?",
+      "a": "Gamma radiation",
+      "entry": "SCI-0385",
+      "definition": "High-energy electromagnetic radiation emitted by some atomic nuclei.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p4-007",
+      "q": "Define half-life",
+      "a": "Time taken for the number of undecayed nuclei, or the activity, to halve",
+      "entry": "SCI-0420",
+      "definition": "The time taken for the activity or number of undecayed nuclei in a sample to halve.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p4-008",
+      "q": "What happens to atomic number during alpha decay?",
+      "a": "Decreases by 2",
+      "entry": "SCI-0038",
+      "definition": "A particle made of two protons and two neutrons emitted during some nuclear decays.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p4-009",
+      "q": "What happens to mass number during beta-minus decay?",
+      "a": "It stays the same",
+      "entry": "SCI-0087",
+      "definition": "A fast electron or positron emitted from a nucleus during some radioactive decays.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p4-010",
+      "q": "What is background radiation?",
+      "a": "Ionising radiation always present in the environment",
+      "entry": "SCI-0077",
+      "definition": "Ionising radiation normally present in the environment from natural and human-made sources.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p5-001",
+      "q": "What is the SI unit of force?",
+      "a": "Newton",
+      "entry": "SCI-1201",
+      "definition": "The unit of force. Its symbol is N.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p5-002",
+      "q": "What is the equation for weight?",
+      "a": "W = mg",
+      "entry": "SCI-0976",
+      "definition": "The force on an object due to gravity.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p5-003",
+      "q": "What is the difference between mass and weight?",
+      "a": "Mass measures matter; weight is a gravitational force",
+      "entry": "SCI-0976",
+      "definition": "The force on an object due to gravity.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p5-004",
+      "q": "What is the equation for acceleration?",
+      "a": "Acceleration = ⟦change in velocity|time⟧",
+      "entry": "SCI-0008",
+      "definition": "Change in velocity divided by the time taken.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p5-005",
+      "q": "State Newton's first law.",
+      "a": "If resultant force is zero, velocity remains constant",
+      "entry": "SCI-0584",
+      "definition": "An object stays still or keeps moving at the same speed in a straight line unless a resultant force acts on it.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p5-006",
+      "q": "State Newton's second law.",
+      "a": "Resultant force = mass × acceleration",
+      "entry": "SCI-0585",
+      "definition": "The resultant force equals mass times acceleration for constant mass.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p5-007",
+      "q": "What is stopping distance?",
+      "a": "Thinking distance + braking distance",
+      "entry": "SCI-0876",
+      "definition": "The total distance travelled during thinking time and braking time.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p5-008",
+      "q": "What is Hooke's law?",
+      "a": "Extension is proportional to force up to the limit of proportionality",
+      "entry": "SCI-0434",
+      "definition": "For a spring within its limit of proportionality, extension is proportional to force.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p5-009",
+      "q": "What is the equation for moment of a force?",
+      "a": "Moment = force × perpendicular distance from pivot",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-010",
+      "q": "What is the equation for work done?",
+      "a": "Work done = force × distance moved in its direction",
+      "entry": "SCI-1226",
+      "definition": "Energy transferred when a force moves an object through a distance.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p6-001",
+      "q": "What is a transverse wave?",
+      "a": "A wave with oscillations perpendicular to the direction of energy transfer",
+      "entry": "SCI-1234",
+      "definition": "A wave where the vibrations are at right angles to the direction the wave travels.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p6-002",
+      "q": "What is a longitudinal wave?",
+      "a": "A wave with oscillations parallel to the direction of energy transfer",
+      "entry": "SCI-1236",
+      "definition": "A wave where the vibrations are in the same direction as the wave travels.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p6-003",
+      "q": "What is wavelength?",
+      "a": "The distance between corresponding points on successive waves",
+      "entry": "SCI-1229",
+      "definition": "The distance between corresponding points on neighbouring waves.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p6-004",
+      "q": "What is frequency?",
+      "a": "Number of complete waves or oscillations per second",
+      "entry": "SCI-0376",
+      "definition": "The number of waves passing a point each second.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p6-005",
+      "q": "What is the SI unit of frequency?",
+      "a": "Hertz",
+      "entry": "SCI-0376",
+      "definition": "The number of waves passing a point each second.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p6-006",
+      "q": "What is the equation for wave speed?",
+      "a": "Wave speed = frequency × wavelength",
+      "entry": "SCI-0972",
+      "definition": "Distance travelled by a wave per second; equal to frequency times wavelength.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p6-007",
+      "q": "What is amplitude?",
+      "a": "Maximum displacement from the equilibrium position",
+      "entry": "SCI-0043",
+      "definition": "The maximum displacement of a point on a wave from its undisturbed position.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p6-008",
+      "q": "What happens during refraction?",
+      "a": "A wave changes direction when its speed changes as it enters a different medium",
+      "entry": "SCI-1262",
+      "definition": "A change in the direction of a wave, caused by a change in its speed.",
+      "result": "agrees",
+      "reason": "The owner-approved GCSE refraction wording in #1482 describes the direction change; the lesson retains the normal-incidence exception."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-009",
+      "q": "Which electromagnetic waves have the shortest wavelength?",
+      "a": "Gamma rays",
+      "entry": "SCI-0385",
+      "definition": "High-energy electromagnetic radiation emitted by some atomic nuclei.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p6-010",
+      "q": "Which electromagnetic waves are used in thermal imaging?",
+      "a": "Infrared radiation",
+      "entry": "SCI-0459",
+      "definition": "Electromagnetic radiation longer in wavelength than visible red light, commonly emitted by warm objects.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p7-001",
+      "q": "What happens when two like magnetic poles are brought together?",
+      "a": "They repel",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-002",
+      "q": "What happens when two unlike magnetic poles are brought together?",
+      "a": "They attract",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-003",
+      "q": "What do magnetic field lines show?",
+      "a": "The direction of force on a north pole",
+      "entry": "SCI-0515",
+      "definition": "A line drawn to show the direction of a magnetic field. Lines that are closer together show a stronger field.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p7-004",
+      "q": "What is a permanent magnet?",
+      "a": "A magnet that produces its own magnetic field",
+      "entry": "SCI-0657",
+      "definition": "A magnet that always has its own magnetic field.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p7-005",
+      "q": "What is an induced magnet?",
+      "a": "A material that becomes magnetic in a magnetic field",
+      "entry": "SCI-0455",
+      "definition": "Magnetism produced in a material by an external magnetic field, often temporary.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p7-006",
+      "q": "How can you make an electromagnet stronger?",
+      "a": "Increase current or increase the number of coil turns",
+      "entry": "SCI-0297",
+      "definition": "A magnet produced by an electric current, often in a coil around an iron core.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p7-007",
+      "q": "What produces a magnetic field around a conducting wire?",
+      "a": "An electric current",
+      "entry": "SCI-0514",
+      "definition": "A region where magnetic forces can act on magnets, magnetic materials or moving charges.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p7-008",
+      "q": "What does Fleming’s left-hand rule show?",
+      "a": "Relative directions of current, magnetic field, and force",
+      "entry": "SCI-0362",
+      "definition": "A rule using the left hand to find the direction of the force on a wire carrying current in a magnetic field.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p7-009",
+      "q": "What happens to the magnetic field strength as you move away from a magnet?",
+      "a": "It decreases",
+      "entry": "SCI-0514",
+      "definition": "A region where magnetic forces can act on magnets, magnetic materials or moving charges.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p7-010",
+      "q": "In which direction do magnetic field lines point outside a bar magnet?",
+      "a": "From north pole to south pole",
+      "entry": "SCI-0515",
+      "definition": "A line drawn to show the direction of a magnetic field. Lines that are closer together show a stronger field.",
+      "result": "agrees"
+    }
+  ]
+}

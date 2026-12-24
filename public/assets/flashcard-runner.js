@@ -20,7 +20,9 @@ function create(E){
  function hash(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619);}return(x>>>0).toString(36);}
  Object.keys(E.CARDS||{}).forEach(function(deck){
   E.CARDS[deck].forEach(function(c){
-   var id=deck+":"+hash(String(c[0])+"|"+String(c[1]));
+   /* The ID comes from the wording the card was first published with. A reworded card carries that wording in c[4].was
+      ([clue, answer]), so a student's progress, saved set and backup file still find it. */
+   var first=c[4]&&c[4].was||c,id=deck+":"+hash(String(first[0])+"|"+String(first[1]));
    var o={id:id,deck:deck,front:String(c[0]),back:String(c[1]),aliases:Array.isArray(c[2])?c[2]:[],note:typeof c[3]==="string"?c[3]:""};
    if(!byId[id]){byId[id]=o;cards.push(o);}
    byRef.set(c,id);

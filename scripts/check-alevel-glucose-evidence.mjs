@@ -53,13 +53,13 @@ try{for(const width of [320,1280]){
  await pilot.locator('textarea').fill('Measure membrane carriers independently of uptake.');
  await p.reload();
  assert.equal(await pilot.locator('textarea').inputValue(),'Measure membrane carriers independently of uptake.');
- await p.goto(base+'/alevel/independent-practice/glucose-evidence/');assert.equal(await p.locator('.ip-q').count(),9);assert.equal(await p.locator('.ip-q details[open]').count(),0);
+ await p.goto(base+'/alevel/independent-practice/glucose-evidence/');assert.equal(await p.locator('.ip-q').count(),3);assert.equal(await p.locator('details.answer[open]').count(),0);
  const numbers=await p.locator('table tbody').evaluateAll(bs=>bs.map(b=>[...b.querySelectorAll('tr')].map(r=>[...r.children].map(c=>c.textContent.trim()))));
  assert.equal(((+numbers[0][1][1]-+numbers[0][2][1])/+numbers[0][1][1]*100).toFixed(1),'37.5');assert.equal(((+numbers[0][1][2]-+numbers[0][2][2])/+numbers[0][1][2]*100).toFixed(1),'14.3');
- const slope=(+numbers[2][2][1])/(+numbers[2][2][0]);assert.equal(slope,0.08);assert(Math.abs(0.28/slope-3.5)<1e-10);assert.equal(Math.round(0.28/slope*4),14);
- for(let n=1;n<=9;n++){await p.locator(`#q${n} summary`).press('Enter');assert(await p.locator(`#q${n} details`).getAttribute('open')!==null);}
- assert.equal(await p.locator('.model-points').count(),9,'each answer has model points to tick');assert.equal(await p.locator('.model-answer').count(),9,'each answer has a set-out model answer');assert.equal(await p.locator('#q3 .model-points-group').count(),2,'two-part questions separate their points');assert((await p.locator('#q1 .model-answer .working').count())>=2,'calculations are set out as working');
- assert.match(await p.locator('#q5 details').innerText(),/does not|not established/);assert.match(await p.locator('#q8 details').innerText(),/method,.*standards|own standards/);
+ const absorbance=numbers[2].map(r=>+r[1]);assert(absorbance.every((x,k)=>!k||x<absorbance[k-1]),'absorbance falls as glucose increases, as in required practical 11');
+ const reviews=p.locator('details.answer');assert.equal(await reviews.count(),3);for(let n=0;n<3;n++)await reviews.nth(n).locator('summary').press('Enter');
+ assert.equal(await p.locator('.model-points').count(),3,'each answer has model points to tick');assert.equal(await p.locator('.model-answer').count(),3,'each answer has a set-out model answer');
+ assert.match(await reviews.nth(1).innerText(),/adenylate cyclase.*protein kinase/is);assert.match(await reviews.nth(2).innerText(),/14 mmol dm⁻³/);
  await audit(p,'main');await p.screenshot({path:`/tmp/glucose-assignment-${width}.png`,fullPage:true});
  assert.deepEqual(errors,[]);await p.close();
  }

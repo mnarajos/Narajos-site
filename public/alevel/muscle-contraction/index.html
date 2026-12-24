@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Muscle contraction – Narajos Keystone"><meta name="twitter:description" content="Explore muscle contraction from nerve impulse to sliding filaments."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
-<script src="/assets/fractions.js"></script>
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-help.js"></script>
 <style>
 /* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -1070,8 +1070,29 @@ function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.l
  return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
   return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
 const nw=id=>fresh===id?" new":"";
-const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Continue</button></div>`;
-const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint</button></div>`):"";
+const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Continue</button></div>${afterRow(t)}`;
+/* Reteach: a short explanation of the idea behind each question, by question id. Worked examples use different values from
+   the question (site rule L5). Form: [heading, [steps], closing line, true for a plain list rather than an ordered one]. */
+const TEACH={};
+[
+ ["a2 h3",["At a synapse", ["An action potential depolarises the presynaptic membrane.", "Voltage-gated calcium ion channels open, and Ca²⁺ diffuses in.", "Vesicles fuse with the membrane and release acetylcholine.", "Acetylcholine diffuses across the cleft and binds to receptors on the next membrane."], "A neuromuscular junction works in a similar way. There, the next membrane belongs to a muscle fibre, and it must be depolarised before Ca²⁺ is released inside the fibre."]],
+ ["a3",["Calcium ions in two places", ["<b>In the neurone:</b> Ca²⁺ enters from outside, and vesicles release acetylcholine.", "<b>In the muscle fibre:</b> Ca²⁺ comes out of a store inside the fibre, and acts on the thin filaments.", "<b>Between them:</b> acetylcholine carries the signal, not Ca²⁺."], "On both kinds of membrane, depolarisation happens when positive ions diffuse in.", true]],
+ ["a4",["Following the signal", ["In the neurone, the signal is electrical.", "Across the cleft, it is chemical.", "Along the membrane of the muscle fibre, it is electrical again.", "Inside the muscle fibre, it is a change in calcium ion concentration."], "Decide which stage each event belongs to. Then put the events within each stage in order."]],
+ ["b2 d4 r4 h4",["Tropomyosin and binding sites", ["Actin has binding sites for myosin heads.", "In a resting muscle, tropomyosin covers these sites.", "Ca²⁺ causes tropomyosin to move, which uncovers them.", "Myosin heads can then bind to form cross-bridges."], "Ask how many binding sites are uncovered in this situation."]],
+ ["b4 b5 d2 r3 h1",["The cross-bridge cycle", ["A cocked myosin head binds to actin, forming a cross-bridge.", "The head bends and pulls the actin along.", "A molecule of ATP binds to the head, and the head detaches.", "The ATP is hydrolysed, and the head returns to its cocked position."], "The cycle repeats while Ca²⁺ and ATP are present. ATP is also needed to pump Ca²⁺ back into its store. Ask which of these steps could still happen."]],
+ ["c3 r1 r2",["Bands of a sarcomere", ["<b>A-band:</b> the full length of the thick myosin filaments.", "<b>I-band:</b> thin actin filaments only.", "<b>H-zone:</b> thick filaments only, in the middle of the A-band.", "<b>Z-line:</b> the end of a sarcomere, where thin filaments are attached."], "The filaments slide past each other and do not change length. Ask which bands depend on how far they overlap.", true]],
+ ["c4",["How a muscle relaxes", ["Impulses stop, and acetylcholine is broken down.", "Ca²⁺ is actively transported back into its store, using ATP.", "Tropomyosin covers the binding sites again.", "No new cross-bridges form."], "Pumping ions takes time, so these changes are not instant."]],
+ ["c6",["Adding contractions together", ["One impulse causes one release of Ca²⁺, and a small force.", "The Ca²⁺ is then pumped back into its store.", "If the next impulse arrives before this is finished, more Ca²⁺ is added to what is left."], "Ask what a higher Ca²⁺ concentration does to the number of cross-bridges."]],
+ ["c7",["From sarcomere to whole muscle", ["A myofibril is a long chain of sarcomeres.", "A muscle fibre contains many myofibrils, and a muscle contains many fibres.", "A small change in every link of a chain adds up to a large change in the whole chain."], "Example: if 1000 links each become 0.2 µm shorter, the chain becomes 200 µm shorter."]],
+ ["d5 r7",["Keeping up the supply of ATP", ["A muscle fibre stores only a little ATP, and contraction uses it quickly.", "Phosphocreatine is a store of phosphate.", "It can pass its phosphate to ADP."], "Ask what is made when ADP gains a phosphate, and what happens to the store."]],
+ ["d6",["Two different jobs", ["<b>Ca²⁺:</b> controls whether the binding sites on actin are uncovered.", "<b>ATP:</b> is needed for a head to let go of actin and to cock again."], "For each statement, picture one myosin head. Is it trying to attach, or to let go?", true]],
+ ["r5 h2",["Breaking down acetylcholine", ["Acetylcholine binds to receptors on the next membrane.", "The enzyme acetylcholinesterase hydrolyses it.", "The receptors are then free, and the membrane is no longer stimulated."], "Ask what would happen if acetylcholine stayed in the cleft."]],
+ ["r6",["Widths in a sarcomere", ["A sarcomere runs from one Z-line to the next.", "The A-band is in the middle.", "On each side of it is half of an I-band.", "So sarcomere length = A-band + one complete I-band."], "Example: a sarcomere 2.50 µm long has an A-band of 1.60 µm. The I-band is 2.50 − 1.60 = 0.90 µm."]],
+ ["h5",["Widths during contraction", ["The A-band stays the same width.", "Thin filaments slide towards the middle from both sides.", "The H-zone becomes narrower by the same amount as the sarcomere becomes shorter."], "Example: a sarcomere shortens from 2.80 µm to 2.40 µm, which is 0.40 µm. An H-zone of 0.75 µm becomes 0.75 − 0.40 = 0.35 µm."]],
+ ["r8 h6",["Writing a sequence", ["List the events in the order they happen.", "For each event, name the substance and where it is.", "Say what each event causes.", "Check that you have used the key terms: sarcoplasmic reticulum, tropomyosin, binding sites, cross-bridges, and ATP."], "Link each sentence to the next with “so” or “this causes”."]]
+].forEach(([ids,x])=>ids.split(" ").forEach(id=>TEACH[id]=x));
+/* Hint, Reteach and Show answer: shared with the other practicals, in /assets/sim-help.js. The explanations are in TEACH. */
+const HELP=simHelp({st:()=>ST,save:()=>save(),say,run:t=>taskRun(t),teach:TEACH}),{helpRow,afterRow}=HELP;
 const okIdx=opts=>opts.findIndex(o=>o.ok);
 
 function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;if(t.title)h+=`<h3>${t.title}${t.beyond?' <span class="badge b-beyond">Beyond the written exam</span>':""}</h3>`;if(t.beyond)h+=`<p class="beyondnote">${t.beyond}</p>`;h+=lostNote(t);
@@ -1081,7 +1102,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   return h+`<p>${t.text}</p>${R?`<div class="fb good${nw(t.id)}"><p>${t.res(R)}</p></div>`+nextBtn(t):needLine(t,help)}</div>`;}
  if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id],r=ST.seen[t.id];
   if(!r){h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset><fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
-   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+   if(!L)return h+`<div class="row ask"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock prediction and reason</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
    return h+`<p class="gate">Locked in. Now observe it in the model.</p>${needLine(t,help)}</div>`;}
   const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];
   h+=`<p class="obs"><b>Observed:</b> ${t.res(r)}</p>`;
@@ -1094,24 +1115,24 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<p class="gate"><b>Correct your prediction</b> so it matches what you observed.</p>`;
   if(!oo.ok)h+=`<fieldset class="q"><legend>${t.cq||"What actually happened?"}</legend>${optList(t,t.id+"co",t.out,t.id+"o",false,wo)}</fieldset>`;
   if(!rr.ok)h+=`<fieldset class="q"><legend class="sub">Which reason explains it?</legend>${optList(t,t.id+"cr",t.why,t.id+"r",false,wr)}</fieldset>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p>${afterRow(t)}</div>`;}
  if(t.type==="mcq"){const vi=ST.vr[t.id]||0,V=t.v[vi],key=t.id+":"+vi,w=ST.wr[key]||[],res=ST.res[t.id],last=w[w.length-1];
   if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Spot on!</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
-   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div>${afterRow(t)}</div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Spot on!</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="control"){const res=ST.res[t.id],r=t.m?latestRun(t.m,t.need,t.filt):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   h+=`<p><b>${t.q}</b></p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Spot on!</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id];if(wm)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p></div>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div>${helpRow(t)}</div>`;}
  if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,res=ST.res[t.id];
   if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   if(t.worked)h+=`<div class="worked"><p class="wlab">Worked example</p>${t.worked}</div>`;
@@ -1123,10 +1144,10 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Spot on!</h3><p>${V.why(r)}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id+":"+vi];if(wm){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
    if(t.v&&vi+1<t.v.length)h+=`<div class="row"><button type="button" class="btn" data-act="freshq" data-id="${t.id}">Try a fresh question</button></div>`;}
-  return h+hintBtn(t)+"</div>";}
+  return h+helpRow(t)+"</div>";}
  if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
   h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
-  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row ask"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
   h+=`<div class="crit"><p><b>Self-check (not marked automatically).</b> Tick each point your answer makes. You decide: the page does not judge your wording.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
   const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Revise my answer</button>`;
   if(res)return h+`<p class="spec">Saved: you judged that your answer makes ${res.slice(5)} points.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Continue</button></div></div>`;
@@ -1135,7 +1156,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   const wr=ST.wr[t.id]||[];h+=`<p><b>${t.q}</b></p><ol class="ordl">${ord.map((it,pos)=>{const tx=t.items[it];return`<li class="${res?"right":wr.includes(pos)?"wrong":""}"><span class="otext">${tx}</span>${res?"":`<span class="ob"><button type="button" class="btn small" data-act="up" data-id="${t.id}" data-pos="${pos}" aria-label="Move up: ${esc(tx.replace(/<[^>]+>/g,""))}"${pos===0?" disabled":""}>↑</button><button type="button" class="btn small" data-act="down" data-id="${t.id}" data-pos="${pos}" aria-label="Move down: ${esc(tx.replace(/<[^>]+>/g,""))}"${pos===ord.length-1?" disabled":""}>↓</button></span>`}</li>`;}).join("")}</ol>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct order.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   if(wr.length)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wr.length} ${wr.length===1?"step is":"steps are"} in the wrong place (marked). ${t.help||""}</p></div>`;
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="order" data-id="${t.id}">Check the order</button></div></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="order" data-id="${t.id}">Check the order</button></div>${helpRow(t)}</div>`;}
  return h+"</div>";}
 
 function sectionSummary(sec,i){const T=sec.tasks,done=T.filter(t=>t.skill&&["ind","sup"].includes(ST.res[t.id])),wr=T.filter(t=>t.type==="write");
@@ -1183,7 +1204,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="start"){applyStart(SECTIONS[ST.sec]);toLab();renderTasks();return;}
  if(act==="show"){if(t.show)t.show();toLab();renderTasks();return;}
  if(act==="adv"){ST.adv[t.id]=true;if(t.onAdv)t.onAdv();if(!ST.res[t.id])ST.res[t.id]="seen";renderTasks(true);return;}
- if(act==="hint"){ST.hint[t.id]=true;renderTasks();return;}
+ if(t&&HELP.press(act,t))return;
  if(act==="setup"){cApply(t.need);toLab();renderTasks();return;}
  if(act==="rebind"){const r=newerRun(t);if(r){ST.bind[t.id]=r.id;showRun=r;}renderTasks();return;}
  if(act==="lock"){if(ST.pick[t.id+"o"]==null||ST.pick[t.id+"r"]==null){$("#m-"+t.id).textContent="Choose a prediction and a reason first.";return;}
@@ -1197,7 +1218,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
   fresh=t.id;const ok=t.v[vi].opts[p].ok,anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":")&&ST.wr[k].length);
   if(ok)resolveCheck(t,anyWrong||vi>0);else(ST.wr[key]=w).push(p);
   renderTasks();say(ok?"Correct.":"Not quite. "+t.v[vi].opts[p].fb);return;}
- if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
+ if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;HELP.reset(t);renderTasks();return;}
  if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
   const issues=[];t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)issues.push(`Missing: ${o.t}. ${o.fb}`);if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});
@@ -1348,6 +1369,36 @@ const SECTIONS=[
  {id:"h6",type:"write",title:"An extended answer",q:"Explain how an action potential arriving at a neuromuscular junction leads to the shortening of a sarcomere, and what happens when the impulses stop.",
   crit:[{t:"Ca²⁺ enters the terminal; vesicles release ACh"},{t:"ACh binds to receptors; Na⁺ enters; the sarcolemma depolarises"},{t:"Ca²⁺ is released from the SR and causes tropomyosin to move, exposing binding sites"},{t:"Myosin heads bind, pivot and pull actin towards the M-line; ATP detaches and re-cocks them"},{t:"Thin filaments slide over thick filaments: Z-lines closer, I-band and H-zone narrower"},{t:"When impulses stop: ACh hydrolysed, Ca²⁺ pumped back into the SR using ATP, no new cross-bridges"}],
   model:"Ca²⁺ diffuses into the terminal and vesicles release ACh, which binds to receptors on the end plate; Na⁺ enters and the sarcolemma depolarises. Ca²⁺ is released from the SR and causes tropomyosin to move, exposing binding sites. Myosin heads bind and pivot, pulling actin towards the M-line; ATP binding detaches them and hydrolysis re-cocks them. Repeated cycles slide the thin filaments over the thick filaments, so the Z-lines move closer and the I-band and H-zone narrow. When impulses stop, acetylcholinesterase hydrolyses ACh, Ca²⁺ is pumped back into the SR using ATP, tropomyosin covers the sites and no new cross-bridges form."}]}];
+/* Hints, by question id. */
+const HINTS={a2:"Which ion makes vesicles release their contents at a synapse, and where does it come from?",
+ a3:"Think about where each group of ions starts, and which structure it acts on.",
+ a4:"Start at the neurone. Which events are electrical, and which are chemical?",
+ b2:"What covers the binding sites on actin in a resting muscle?",
+ b4:"Separate two events: ATP binding to the head, and ATP being hydrolysed.",
+ b5:"What must happen before a head can bind? What must happen before it can let go?",
+ c3:"Do the filaments change length, or only how far they overlap?",
+ c4:"What has to be removed from around the filaments, and does that happen at once?",
+ c6:"What happens to Ca²⁺ in the time between two impulses?",
+ c7:"How are the sarcomeres arranged along a myofibril?",
+ d2:"What does a myosin head need before it can let go of actin?",
+ d4:"What does Ca²⁺ do to the thin filament?",
+ d5:"One substance is a store that keeps the other topped up. Which is which?",
+ d6:"Which substance is needed to attach, and which is needed to let go?",
+ r1:"Picture where the thick and thin filaments overlap, and where they do not.",
+ r2:"Which widths depend on how far the filaments overlap?",
+ r3:"Think about the myosin head, and about how Ca²⁺ is returned to its store.",
+ r4:"What stops cross-bridges from forming when a muscle is resting?",
+ r5:"What would happen at the end plate if acetylcholine were not removed?",
+ r6:"Which parts of the sarcomere add up to its full length?",
+ r7:"What does ADP need in order to become ATP?",
+ r8:"Take each substance in turn. What does it act on, and what does that allow?",
+ h1:"Which step of the cross-bridge cycle cannot happen without ATP?",
+ h2:"What does this enzyme normally do, and where?",
+ h3:"What must happen at the end plate before Ca²⁺ is released inside the fibre?",
+ h4:"What does the amount of Ca²⁺ do to the number of binding sites that are uncovered?",
+ h5:"By how much does the sarcomere shorten? Which widths change, and which stays the same?",
+ h6:"Follow the signal: neurone, cleft, membrane of the fibre, then filaments. Then reverse it."};
+for(const t of ALL()){if(!t.hint)t.hint=HINTS[t.id];if(t.type==="order")t.answer=()=>`<ol>${t.items.map(x=>`<li>${x}</li>`).join("")}</ol><p>${t.why}</p>`;}
 window.__mc={A,UI,DT,renderTasks,drawAll,setView,st:()=>ST,at:()=>activeTask(),run:t=>taskRun(t),SECTIONS,PB:()=>PB,stageOf:()=>stageOf(),cApply,stepB,HL:()=>HL(),runs:()=>cRuns,aStepTo,BL:()=>BL,BS:()=>BS,setB:m=>{B=m==="live"?BL:BS;},impulse:()=>{B=BL;impulse();}};
 /* ================= Animation loop and start-up ================= */
 let lastT=performance.now();

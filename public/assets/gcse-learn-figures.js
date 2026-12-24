@@ -620,7 +620,7 @@ export function bileDroplets() {
 
 // Highest temperature against the volume of alkali added: a line up, then a line down.
 export function neutralisationGraph() {
-  const x = v => 52 + v * 6.2, y = t => 226 - (t - 18) * 18, up = [[0, 20], [5, 21.2], [10, 22.4], [15, 23.6], [20, 24.8], [25, 26], [30, 27.2]], down = [[35, 26.6], [40, 26]];
+  const x = v => 52 + v * 6.2, y = t => 226 - (t - 18) * 18, up = [[0, 20], [5, 21.4], [10, 22.3], [15, 23.4], [20, 25], [25, 26], [30, 27.1]], down = [[35, 26.7], [40, 25.9]];
   const cross = ([v, t]) => `<path d="M${x(v) - 5} ${y(t) - 5}L${x(v) + 5} ${y(t) + 5}M${x(v) - 5} ${y(t) + 5}L${x(v) + 5} ${y(t) - 5}" stroke="#000" stroke-width="2"/>`;
   return picture("Adding alkali to acid",
     diagram("A graph of temperature against the volume of alkali added. One straight line goes up from 20 degrees Celsius at 0 cubic centimetres. A second straight line goes down from about 27 degrees at 30 cubic centimetres. The lines meet at 30 cubic centimetres.", `
@@ -632,7 +632,7 @@ export function neutralisationGraph() {
       ${[...up, ...down].map(cross).join("")}
       ${large(6, 22, "Temperature (°C)", "start")}${large(179, 278, "Volume of alkali (cm³)")}
       `, 320, 288),
-    "The lines meet at 30 cm³. This volume of alkali just neutralises the acid. The values are made up to show the pattern.");
+    "The lines meet at 30 cm³. This volume of alkali just neutralises the acid. Each line is a line of best fit, so the points are close to it but not all on it. The values are made up.");
 }
 
 // A lithium atom: three protons and four neutrons in the nucleus, three electrons around it.
@@ -1165,12 +1165,12 @@ export function xylemPhloemArrows() {
 export function antibodyTwoResponses() {
   return picture("Antibodies after a vaccine and after an infection",
     diagram("A graph of the concentration of antibodies in the blood against time in days. The vaccine is given on day 0. The line then rises slowly to a low peak and falls. After the infection on day 30, the line rises quickly to a much higher peak.", `
-      <path d="M54 18V186H312" fill="none" stroke="#000" stroke-width="2"/>
+      <path d="M54 26V186H312" fill="none" stroke="#000" stroke-width="2"/>
       ${[0, 10, 20, 30, 40].map(t => `<path d="M${54 + t * 6} 186V192" stroke="#000" stroke-width="2"/>${large(54 + t * 6, 212, t)}`).join("")}
       <path d="M54 184C84 184 96 140 124 140C150 140 170 172 234 174C246 120 252 44 270 40C286 40 296 60 310 76" fill="none" stroke="#b4540a" stroke-width="3.6"/>
-      ${large(62, 122, "vaccine", "start")}
+      ${large(74, 62, "vaccine", "start")}<path d="M62 48V164" stroke="#000" stroke-width="2"/><path d="M62 174L56 162H68Z" fill="#000"/>
       ${large(226, 104, "infection", "end")}<path d="M232 112V164" stroke="#000" stroke-width="2"/><path d="M232 172L226 160H238Z" fill="#000"/>
-      ${large(6, 12, "Concentration of antibodies", "start")}${large(183, 238, "Time (days)")}
+      ${large(6, 16, "Concentration of antibodies", "start")}${large(183, 238, "Time (days)")}
       `, 320, 246),
     "After the infection, antibodies are made much more quickly and in a much larger amount. This is because memory cells respond to the pathogen.");
 }
@@ -1608,6 +1608,99 @@ export function extractionByReactivity() {
     "The most reactive metals are at the top. Find carbon first. Carbon can take the oxygen from a metal oxide only if the metal is below carbon.");
 }
 
+// White blood cells. The same soft lilac cell is used in each stage so that pupils can follow it.
+const WBC = "#e6def2", WBCEDGE = "#7a63a8", WBCNUC = "#9a86b8", GERM = "#f3b48c", GERMEDGE = "#a8521c";
+const germRod = (x, y, turn = 0) => `<rect x="-13" y="-6.5" width="26" height="13" rx="6.5" transform="translate(${x} ${y}) rotate(${turn})" fill="${GERM}" stroke="${GERMEDGE}" stroke-width="1.8"/>`;
+export function phagocytosisStages() {
+  const cell = (x, y, d) => `<g transform="translate(${x} ${y})"><path d="${d}" fill="${WBC}" stroke="${WBCEDGE}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-22 -8C-20 -20 -6 -22 -4 -12C-2 -4 -10 -2 -9 6C-8 16 -20 18 -23 9C-25 3 -23 -2 -22 -8Z" fill="${WBCNUC}" stroke="${violet}" stroke-width="1.6"/></g>`;
+  const round = "M-34 4C-38 -20 -16 -36 6 -33C26 -31 36 -14 34 6C32 26 10 36 -10 33C-26 30 -32 20 -34 4Z";
+  const arms = "M-34 4C-38 -20 -16 -36 8 -34C30 -33 46 -28 52 -17C48 -11 36 -14 26 -14C10 -13 10 11 24 12C36 13 48 9 52 15C46 29 24 37 -4 34C-26 31 -32 20 -34 4Z";
+  const step = (x1, x2) => `<path d="M${x1} 88H${x2 - 9}" stroke="#000" stroke-width="2.2"/><path d="M${x2} 88L${x2 - 11} 82V94Z" fill="#000"/>`;
+  return picture("Phagocytosis",
+    diagram("Three stages from left to right. First, a white blood cell is next to a rod-shaped pathogen. Next, two arms of the white blood cell reach around the pathogen. Last, the pathogen is inside the white blood cell and has been broken into pieces.", `
+      ${large(48, 24, "1")}${large(158, 24, "2")}${large(274, 24, "3")}
+      ${cell(40, 88, round)}${germRod(84, 72, 70)}
+      ${step(100, 119)}${cell(154, 88, arms)}${germRod(186, 87, 0)}
+      ${step(212, 234)}${cell(276, 88, round)}<circle cx="290" cy="90" r="14.5" fill="#fbfaf5" stroke="${WBCEDGE}" stroke-width="1.6"/>
+      <g fill="${GERM}" stroke="${GERMEDGE}" stroke-width="1.3"><path d="M282 85a4 4 0 0 1 7 -2l-1 5h-6Z"/><path d="M293 84l6 1a4 4 0 0 1 -1 6l-5 -1Z"/><path d="M285 94l6 0l1 6a4 4 0 0 1 -7 -1Z"/></g>
+      ${lab(4, 162, "White blood cell", "start")}${lead(36, 146, 36, 112)}
+      ${lab(186, 162, "Pathogen")}${lead(186, 146, 186, 91)}
+      `, 320, 174),
+    "The white blood cell surrounds the pathogen, takes it in and digests it.");
+}
+
+// A Y-shaped antibody whose two tips are notched to fit a triangular antigen. The top of the tips is at y.
+export const antibodyShape = (x, y, fill = "#8fb3dd", edge = "#2f5f96") => `<path transform="translate(${x} ${y})" d="M-31 0L-22 11L-13 0V13L0 28L13 13V0L22 11L31 0V20L7 46V82H-7V46L-31 20Z" fill="${fill}" stroke="${edge}" stroke-width="2" stroke-linejoin="round"/>`;
+// A rod-shaped pathogen with antigens on its surface. Its flat lower edge is at y.
+export const pathogenWithAntigens = (x, y, shape = "triangle") => {
+  const spot = (px, py, turn) => `<path transform="translate(${px} ${py}) rotate(${turn})" d="${shape === "triangle" ? "M-9 0L0 11L9 0Z" : "M-8 0A8 8 0 0 0 8 0Z"}" fill="${GERMEDGE}" stroke="${GERMEDGE}" stroke-width="1" stroke-linejoin="round"/>`;
+  return [[-22, 0, 0], [22, 0, 0], [-22, -44, 180], [22, -44, 180], [-55, -22, 90], [55, -22, -90]].map(([a, b, t]) => spot(x + a, y + b, t)).join("") +
+    `<rect x="${x - 55}" y="${y - 44}" width="110" height="44" rx="22" fill="${GERM}" stroke="${GERMEDGE}" stroke-width="2"/>`;
+};
+export function antibodySpecific() {
+  return picture("An antibody fits only one type of antigen",
+    diagram("The same antibody is shown twice. On the left, its two notched tips fit the triangular antigens on pathogen A. On the right, pathogen B has round antigens, and the antibody does not fit them.", `
+      ${large(80, 20, "Pathogen A")}${large(240, 20, "Pathogen B")}
+      <path d="M160 8V236" stroke="#8a949e" stroke-width="1.4" stroke-dasharray="4 4"/>
+      ${pathogenWithAntigens(80, 92)}${antibodyShape(80, 92.5)}
+      ${pathogenWithAntigens(240, 92, "round")}${antibodyShape(240, 112)}
+      ${lab(8, 150, "Antigen", "start")}${lead(38, 134, 55, 99)}
+      ${lab(4, 196, "Antibody", "start")}${lead(42, 180, 78, 158)}
+      ${large(80, 230, "Fits")}${large(240, 230, "Does not fit")}
+      `, 320, 240),
+    "The antibody binds to the antigens on pathogen A, so pathogen A can be destroyed. It has no effect on pathogen B. White blood cells must make a different antibody for pathogen B. The drawing is not to scale.");
+}
+
+export function profileEndothermic() {
+  const arrow = (x, y1, y2, c) => `<path d="M${x} ${y1}V${y2}" stroke="${c}" stroke-width="3"/><path d="M${x} ${y1 < y2 ? y2 + 10 : y2 - 10}L${x - 7} ${y2}H${x + 7}Z" fill="${c}"/>`;
+  return picture("Reaction profile of an endothermic reaction",
+    diagram("A reaction profile. Energy is on the vertical axis. The reactants are on a level line at the left. A curve rises to a peak and falls a little to the products, which are on a higher level line at the right. An arrow from the reactants up to the peak is labelled activation energy. An arrow from the level of the reactants up to the products is labelled overall energy change.", `
+      <path d="M36 12V226H312" fill="none" stroke="#000" stroke-width="2"/>
+      <path d="M46 180H88C130 180 130 50 160 50C184 50 184 110 212 110H306" fill="none" stroke="#2f5f96" stroke-width="3.6"/>
+      <path d="M88 180H300M70 50H160" stroke="#8a949e" stroke-width="1.4" stroke-dasharray="5 4"/>
+      ${arrow(70, 176, 64, "#b4540a")}${arrow(292, 176, 124, "#3f6b2a")}
+      ${large(46, 204, "Reactants", "start")}${large(304, 98, "Products", "end")}
+      ${large(44, 34, "Activation energy", "start")}
+      <text x="280" y="142" font-size="19" font-weight="600" text-anchor="end" fill="#000">Overall</text><text x="280" y="164" font-size="19" font-weight="600" text-anchor="end" fill="#000">change</text>
+      <text transform="translate(22 120) rotate(-90)" font-size="19" font-weight="600" text-anchor="middle" fill="#000">Energy</text>${large(174, 248, "Progress of reaction")}
+      `, 320, 256),
+    "The products are higher than the reactants, so energy has been taken in from the surroundings. The activation energy is still measured from the reactants to the top of the curve.");
+}
+
+// Bond energies as levels, to scale: 0.2 units for 1 kJ/mol.
+export function bondEnergyLevels() {
+  const top = 48, react = top + 679 * .2, prod = top + 864 * .2;
+  const level = (x1, x2, y) => `<path d="M${x1} ${y}H${x2}" stroke="#2f5f96" stroke-width="4"/>`;
+  const arrow = (x, y1, y2, c) => `<path d="M${x} ${y1}V${y2 + (y1 < y2 ? -10 : 10)}" stroke="${c}" stroke-width="3.4"/><path d="M${x} ${y2}L${x - 8} ${y2 + (y1 < y2 ? -13 : 13)}H${x + 8}Z" fill="${c}"/>`;
+  return picture("Breaking and making bonds for H₂ + Cl₂ → 2HCl",
+    diagram("An energy diagram with three levels. The reactants, H2 and Cl2, are at the middle level on the left. An arrow goes up 679 kilojoules per mole to the separate atoms at the top: bonds break and energy is taken in. A longer arrow goes down 864 kilojoules per mole to the products, 2HCl, at the lowest level: bonds form and energy is released. The products are 185 kilojoules per mole lower than the reactants.", `
+      ${level(14, 100, react)}${level(70, 250, top)}${level(218, 306, prod)}
+      <path d="M100 ${react}H300" stroke="#8a949e" stroke-width="1.4" stroke-dasharray="5 4"/>
+      ${arrow(84, react - 3, top + 3, "#b4540a")}${arrow(234, top + 3, prod - 3, "#3f6b2a")}
+      ${large(160, 32, "2H + 2Cl")}${large(48, react + 24, "H₂ + Cl₂")}${large(262, prod + 24, "2HCl")}
+      ${lab(94, 98, "Break bonds", "start")}${lab(94, 118, "679 in", "start")}
+      ${lab(246, 98, "Form", "start")}${lab(246, 118, "bonds", "start")}${lab(246, 138, "864 out", "start")}
+      <path d="M296 ${react + 2}V${prod - 12}" stroke="#000" stroke-width="2.2"/><path d="M296 ${prod - 3}L290 ${prod - 14}H302Z" fill="#000"/>${lab(266, react + 25, "185")}
+      `, 320, 256),
+    "The numbers are in kJ/mol. More energy is released than is taken in: 679 − 864 = −185 kJ/mol. So the products are 185 kJ/mol lower than the reactants, and the reaction is exothermic.");
+}
+
+// Output over two days. The shapes are made up; the timing of the tides (about every 6 hours) is realistic.
+export function outputOverTwoDays() {
+  const X = h => 26 + h * 5.7, row = (base, name, d, colour) => `<path d="M26 ${base - 54}V${base}H304" fill="none" stroke="#000" stroke-width="1.8"/><path d="${d}" fill="none" stroke="${colour}" stroke-width="3"/>${large(26, base - 62, name, "start")}`;
+  const hump = (a, b, base, h) => `M${X(a).toFixed(1)} ${base}C${X(a + (b - a) * .28).toFixed(1)} ${base} ${X(a + (b - a) * .3).toFixed(1)} ${base - h} ${X((a + b) / 2).toFixed(1)} ${base - h}S${X(a + (b - a) * .72).toFixed(1)} ${base} ${X(b).toFixed(1)} ${base}`;
+  const solar = `M${X(0)} 82H${X(6).toFixed(1)}` + hump(6, 18, 82, 46).replace("M", "L") + `H${X(30).toFixed(1)}` + hump(30, 42, 82, 17).replace("M", "L") + `H${X(48).toFixed(1)}`;
+  const wind = `M26 140C38 124 50 126 62 146S84 165 98 164S120 122 140 124S158 160 176 167H226C240 167 246 128 262 128S286 144 ${X(48).toFixed(1)} 138`;
+  let tide = ""; for (let i = 0; i < 7; i++) tide += hump(1.5 + i * 6.2, 1.5 + (i + 1) * 6.2, 254, i % 2 ? 40 : 43).replace("M", i ? "L" : "M");
+  return picture("Electricity generated over two days",
+    diagram("Three graphs of electricity generated against time for 48 hours. Solar: zero at night, a high peak in the middle of day 1 and a much lower peak on day 2. Wind: goes up and down with no pattern and is sometimes zero. Tidal: seven peaks of nearly the same height, about 6 hours apart.", `
+      ${row(82, "Solar", solar, "#b4540a")}${row(168, "Wind", wind, "#2f6db0")}${row(254, "Tidal", tide, "#3f6b2a")}
+      <path d="M${X(24).toFixed(1)} 24V260" stroke="#8a949e" stroke-width="1.4" stroke-dasharray="4 4"/>
+      ${large(X(12), 278, "Day 1")}${large(X(36), 278, "Day 2")}
+      `, 320, 288),
+    "Each graph shows the electricity generated from midnight to midnight. Solar cells generate none at night, and day 2 was cloudy. Wind has no pattern. The tides follow a pattern, so we can predict when tidal power will be generated. The values are made up.");
+}
+
 export const gcseLearnFigures = {
   "b5-nervous": [{after: 2, build: reflexArcFlow}, {after: 3, build: synapseGap}],
   "b5-glucose": {after: 2, build: glucoseAfterMeal},
@@ -1625,7 +1718,8 @@ export const gcseLearnFigures = {
   "p3-gas": {after: 3, build: gasCollisions},
   "b1-active": {after: 2, build: ionGradientBars},
   "c4-electro": {after: 3, build: leadBromideCell},
-  "c5-profiles": {after: 2, build: profileExothermic},
+  "c5-profiles": [{after: 2, build: profileExothermic}, {after: 3, build: profileEndothermic}],
+  "c5-bonds": {after: 2, build: bondEnergyLevels},
   "p4-halflife": {after: 2, build: halfLifeGraph},
   "p5-vtgraph": {after: 0, build: velocityTimeThree},
   "p7-motor": {after: 1, build: flemingDirections},

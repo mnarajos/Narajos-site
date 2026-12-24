@@ -327,7 +327,7 @@ export const gcseLearnTextC3 = {
    ["Activation energy", "Particles can react only when they collide with enough energy. The minimum amount of energy that particles must have to react is called the activation energy."],
    ["What a reaction profile shows", "A reaction profile is a diagram. It shows the energy of the reactants and the energy of the products. A curved line joins them. The curve rises to a peak, and then it falls to the products."],
    ["Exothermic reactions", "In an exothermic reaction, energy is transferred to the surroundings. So the products have less energy than the reactants. On the profile, the products are lower than the reactants. The diagram below shows this."],
-   ["Endothermic reactions", "In an endothermic reaction, energy is taken in from the surroundings. So the products have more energy than the reactants. On the profile, the products are higher than the reactants."],
+   ["Endothermic reactions", "In an endothermic reaction, energy is taken in from the surroundings. So the products have more energy than the reactants. On the profile, the products are higher than the reactants. The diagram below shows this."],
    ["Reading the values", "The activation energy is the difference between the energy of the reactants and the top of the curve. The overall energy change is the difference between the reactants and the products. For example, the reactants are at 50 kJ and the top of the curve is at 120 kJ. The activation energy is 120 − 50 = 70 kJ."]
   ],
   watch: "Measure the activation energy from the reactants up to the top of the curve. Do not measure it from the products, or from zero.",
