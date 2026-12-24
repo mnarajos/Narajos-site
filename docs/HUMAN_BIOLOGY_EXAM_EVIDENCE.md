@@ -256,5 +256,20 @@ Smaller additions to lessons already on the site: normal values for adults (`f17
 
 **Still open.**
 
-- The disease lessons in 1.2.1 (movement, aorta, digestive, renal, oxygen, tissues) have between none and three Revise questions of their own.
+- 22 applied F170 lessons still have fewer than four Revise questions of their own, so they open a section set or one question.
 - Named maths skills with no teaching or practice yet: order of magnitude, the slope and intercept of a line, and mode.
+
+### Revise questions for 15 F171 lessons (24 December 2026)
+
+Fifteen applied F171 lessons had between none and three Revise questions of their own, so Revise opened a whole section, a whole topic or one question. `public/human-biology/f171-lesson-revise.js` adds 47 questions. Every applied F171 lesson now has at least four and opens its own set; `check-human-challenges.mjs` tests this.
+
+| Lessons | New questions | What they practise |
+| --- | --- | --- |
+| 1.2.1 movement, aorta, digestive, renal, oxygen, tissues | 26 | From the first change to the symptom, two diseases compared, signs and symptoms, and effects on the person, the family and society |
+| 1.2.1 hiatus, hodgkin | 5 | Reflux step by step, a hernia without symptoms, signs, symptoms and the steps in a diagnosis |
+| 1.3.1 viruses, fungi | 4 | Routes of spread, HIV and AIDS, an undetectable viral load, spores in dust |
+| 2.1 diet, 2.2 therapies | 5 | Reasons for a dietary programme, why a plan may not work, exercise and cognitive therapy |
+| 3.2.1 cancer | 3 | Immunodeficiency and cancer, what a white blood cell count shows |
+| 4.2.1 growth, 5.2 method | 4 | A percentile as a number of children, types of evidence and research, whether a study is feasible |
+
+Each question can be answered from its lesson. No run of seven words is shared with the 18 OCR documents checked.

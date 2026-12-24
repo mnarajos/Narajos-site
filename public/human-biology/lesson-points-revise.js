@@ -258,5 +258,8 @@ match("f171-normal-values","4.1.ranges","core","Match each result to what it sho
  "Compare each result with the normal values: 90/60 to 120/80 mmHg, 18.5 to 24.9 kg/m², and about 37 °C.","Hypertension is high blood pressure. Hypothermia is a low body temperature. ‘Hyper’ means above and ‘hypo’ means below.","‘Hypo’ means below normal. ‘Hyper’ means above normal.")
 ];
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
-additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
+function add(list){list.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});}
+add(additions);
+// The same builders are used by f171-lesson-revise.js.
+window.KeystoneRevisePointKit={s:s,n:n,match:match,order:order,sort:sort,w:w,add:add};
 })();
