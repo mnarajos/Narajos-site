@@ -43,6 +43,7 @@ load("human-biology/challenge-variety-2.js");
 load("human-biology/challenge-variety-3.js");
 load("human-biology/exam-unit-depth.js");
 load("human-biology/f171-long-answers.js");
+load("human-biology/f170-short-answers.js");
 load("human-biology/mark-notes.js");
 load("human-biology/option-feedback.js");
 load("human-biology/scaffolds-f170-f171.js");
@@ -163,6 +164,8 @@ for(const q of db.questions){
  if(q.numberFeedback){
   assert.equal(q.type,"number",q.id);
   for(const [value,message] of q.numberFeedback)assert(Number.isFinite(value)&&value!==q.correct&&message,q.id);
+  // Feedback shown before Help must not contain the answer.
+  for(const i of q.safeNumberFeedback||[])assert(q.numberFeedback[i]&&!q.numberFeedback[i][1].replace(/,/g,"").split(/[^\d.]+/).map(t=>t.replace(/\.$/,"")).includes(String(q.correct)),q.id+" shows the answer in early feedback "+i);
  }
  if(q.comparison){
   assert(q.caseTitle&&q.comparison.order.includes("model")&&q.comparison.order.includes("partial"),q.id);
@@ -193,16 +196,34 @@ assert(db.questions.filter(q=>q.marks).every(q=>q.markNotes),"Every six- and nin
  const noted=db.questions.filter(q=>q.caseNotes);
  assert(noted.length>=8,"The F171 long questions should load");
  for(const q of noted){
-  assert(q.marks&&/\n\n/.test(q.stem),"Case notes belong to a long question whose task is its own paragraph: "+q.id);
+  assert((q.marks||q.tariff)&&/\n\n/.test(q.stem),"Case notes belong to a question with marks whose task is its own paragraph: "+q.id);
   assert(q.caseNotes.length<=6&&q.caseNotes.every(n=>wordCount(n)<=20),"Use at most six case notes of at most 20 words: "+q.id);
   if(q.marks===9)assert(q.writeAbout&&q.writeAbout.length===3&&/recommend/.test(q.writeAbout[2]),"A 9-mark question with notes asks for both sides and a recommendation: "+q.id);
-  assert(q.comparison,"A long question with notes needs a middle-level answer to compare: "+q.id);
+  if(q.marks)assert(q.comparison,"A long question with notes needs a middle-level answer to compare: "+q.id);
  }
  for(const q of db.questions.filter(q=>q.comparison)){
   assert.deepEqual([...q.comparison.order].sort(),["model","partial"],"A comparison sets one partial answer beside the model: "+q.id);
   for(const note of q.comparison.notes)assert(q.model.includes(note[2]),"Quoted words are not in the model answer: "+q.id+" / "+note[2]);
  }
 }
+/* F170 short answers: no part of an F170 paper has been worth more than 4 marks. The marks shown must match what the student is asked to give. */
+{
+ const short=db.questions.filter(q=>q.tariff);
+ assert(short.length>=25,"The F170 short answers should load");
+ for(const q of short){
+  assert(q.unit==="f170"&&!q.marks&&q.tariff>=1&&q.tariff<=4,"A short answer is worth 1 to 4 marks: "+q.id);
+  assert(q.listTitle&&["outline","describe","sentences","calculate"].includes(q.listGroup),"A short answer needs a title and a group for the list page: "+q.id);
+  if(q.type==="written")assert(q.tariffNote&&(q.needPoints||q.markPoints.length>=q.tariff),"Say how the marks are shared, with at least one point for each mark: "+q.id);
+  if(q.type==="number")assert.equal(q.working.length,q.tariff,"Show one line of working for each mark: "+q.id);
+  if(q.gaps){
+   assert.equal(q.pairs.length,q.tariff,"One mark for each missing word: "+q.id);
+   assert(q.pairs.every(p=>p[0].split("____").length===2),"Each sentence has one gap: "+q.id);
+   const words=q.pairs.map(p=>p[1]).concat(q.extras);
+   assert(q.extras.length>=2&&new Set(words).size===words.length,"Offer at least two extra words, all different: "+q.id);
+  }
+ }
+}
+assert.equal(db.questions.filter(q=>q.marks&&!q.comparison).map(q=>q.id).join(", "),"","Every 6- and 9-mark question sets a middle-level answer beside the model answer");
 {const clean=t=>String(t).replace(/\s*\(.*\)\s*$/,"").trim().toLowerCase();
  const ids=Object.keys(db.doNotCredit||{});
  assert(ids.length>=30,"Do-not-credit wordings should cover a worthwhile set of questions");
@@ -430,6 +451,29 @@ const dncQuestion=forcedQuestion("var3-f171-dialysis-management");
 main.querySelector=selector=>selector==="#k-number, #k-text, #k-written"?{value:"Dialysis helps."}:null;
 clickAction("reveal");
 assert(main.innerHTML.includes("Do not credit:")&&main.innerHTML.includes("dialysis repairs the kidneys"),"A mark point with a do-not-credit wording shows it in its note: "+dncQuestion.id);
+{// F170 short answers: the marks are shown, and two correct points are enough for 2 marks when three are listed.
+ const rate=(i,value)=>mainEvents.change({target:{matches:selector=>selector==="[data-review-criterion]",dataset:{reviewCriterion:String(i)},value}});
+ const answerThenRate=(id,ratings)=>{
+  const q=forcedQuestion(id);
+  assert(main.innerHTML.includes(q.tariff+" marks</span>"),"A short answer shows its marks: "+id);
+  main.querySelector=selector=>selector==="#k-number, #k-text, #k-written"?{value:"My answer."}:null;
+  clickAction("reveal");
+  assert(main.innerHTML.includes('<p class="k-tariff-note"><strong>'+q.tariff+" marks:</strong>"),"The review says how the marks are shared: "+id);
+  assert(main.innerHTML.includes('<details class="k-model-answer"><summary>Show the model answer</summary>')&&!main.innerHTML.includes("<h3>Expected ideas</h3>"),"The model answer is folded away until the student asks for it");
+  assert(main.innerHTML.indexOf("k-model-answer")>main.innerHTML.indexOf("k-review-criteria"),"The model answer comes after the points the student rates");
+  ratings.forEach((value,i)=>value&&rate(i,value));
+  clickAction("finish-review");
+  return !main.innerHTML.includes("Even better if")&&!main.innerHTML.includes("further practice useful");
+ };
+ assert.equal(answerThenRate("sa-f170-dna-compare",["met","","met"]),true,"Any two of three differences are enough for 2 marks");
+ assert.equal(answerThenRate("sa-f170-dna-compare",["met","work","work"]),false,"One difference is not enough for 2 marks");
+ assert.equal(answerThenRate("sa-f170-muscle-compare",["work","met","met"]),false,"Two differences do not replace the similarity");
+ assert.equal(answerThenRate("sa-f170-method-mistakes",["met","met","work","work"]),true,"Two mistakes with reasons are enough for 4 marks");
+ const gap=forcedQuestion("sa-f170-gap-glucose");
+ assert.equal((main.innerHTML.match(/<option value="\d"/g)||[]).length,gap.pairs.length*(gap.pairs.length+gap.extras.length),"Each gap offers every word, including the extra words");
+ main.innerHTML="";app.route("challenge/f170/short-answers",html=>{main.innerHTML=html;});
+ for(const q of db.questions.filter(q=>q.tariff))assert(main.innerHTML.includes('href="#challenge/f170/'+q.id+'"'),"The list of 1- to 4-mark questions includes "+q.id);
+}
 const written=forcedQuestion("health-parkinsons-therapy");
 main.querySelector=selector=>selector==="#k-number, #k-text, #k-written"?{value:"Treatment can reduce tremor."}:null;
 clickAction("reveal");
@@ -443,9 +487,8 @@ assert(main.innerHTML.includes("What counts for this point")&&main.innerHTML.inc
 assert(main.innerHTML.includes('<option value="partly"'),"Self-review offers a Partly included rating");
 assert.equal((main.innerHTML.match(/data-review-level/g)||[]).length,3,"A long answer can be placed at one of three levels");
 assert(main.innerHTML.includes("It is not OCR’s mark scheme"),"The level guide says that it is our own");
-assert(main.innerHTML.includes('<details class="k-model-answer"><summary>Show the model answer</summary>')&&!main.innerHTML.includes("<h3>Expected ideas</h3>"),"The model answer is folded away until the student asks for it");
+assert(main.innerHTML.includes("Compare two answers")&&main.innerHTML.includes("<details><summary>Read responses A and B</summary>"),"The model answer to a long question sits beside a middle-level answer, folded away until the student asks for it");
 assert(main.innerHTML.indexOf("k-review-guide")>=0&&main.innerHTML.match(/class="k-review-guide">([^<]*)</)[1].split(/\s+/).length<=40,"The review instruction is one short paragraph");
-assert(main.innerHTML.indexOf("k-model-answer")>main.innerHTML.indexOf("k-review-criteria"),"The model answer comes after the points the student rates");
 clickAction("finish-review");
 assert(main.innerHTML.includes("Self-review complete"));
 assert(main.innerHTML.includes("Even better if")&&main.innerHTML.includes(written.markPoints[0].replace(/&/g,"&amp;")),"Finished review names the first point that was not fully included");

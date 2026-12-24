@@ -215,7 +215,86 @@ L("case-aaa-screening-decision", "4.2.1", "4.2.1", 9, "Should Alan go for his sc
     ["Weighs both sides", "Sets a limitation against a benefit before deciding.", "Yearly scans may worry him, but they would also show whether the AAA was getting wider"]],
    comparison: "B uses the right facts but copies most of them, including two rows of the table. A says what the facts mean for Alan, and it weighs his worry against his risk before it recommends the scan." });
 
-/* Two long questions that were already in the bank had no title, so they could not be listed with the others. */
-var titles = { "health-care-records": "Paper or electronic health records?", "health-parkinsons-therapy": "Treatments for early Parkinson’s" };
-bank.questions.forEach(function (q) { if (titles[q.id] && !q.caseTitle) q.caseTitle = titles[q.id]; });
+/* Long questions that were already in the bank: a title for each, and a middle-level answer to set beside the model answer.
+   Entries are [title, order, middle-level answer, notes, comparison]. The variants (-v2, -v3) are not listed separately on the page. */
+var older = {
+ "health-care-records": ["Paper or electronic health records?", ["model", "partial"],
+  "Electronic records are faster than paper and can be shared with hospitals, so this is a benefit. However, the system costs a lot to set up and staff would need training. There is also a risk of hacking, and the system might go down. Overall I think the clinic should introduce the system because it is faster.",
+  [["Says what the benefit leads to", "Does not stop at ‘faster’. It says how care improves.", "care would be better joined up when a patient moves between services"],
+   ["Explains a risk", "Says what could happen to patients when the system stops working.", "staff may not be able to see a record when a patient needs treatment"],
+   ["Deals with the risks", "The recommendation says how to reduce a limitation, not only yes or no.", "the clinic should keep secure backups that can be used if the system fails"]],
+  "B has points on both sides, but it only lists them. ‘The system might go down’ needs a ‘so’. A says what each point means for patients, and its recommendation deals with the risks."],
+ "health-care-records-v2": ["Electronic records at a busy clinic", ["partial", "model"],
+  "The clinic has duplicate paper records and slow access to results, so an electronic system would be better because it can share results. Staff need training, which takes time. Internet outages occur, so the system might not work. Confidentiality could also be a problem. I would recommend the system because it is better than paper.",
+  [["Says what the benefit leads to", "Joins faster results to better care for patients.", "should improve continuity of care and reduce repeated tests"],
+   ["Explains the limitation", "Says why an outage matters.", "internet outages that could make results unavailable when they are needed"],
+   ["Weighs both sides", "Compares the problems now with the risks later, and uses this as the reason.", "the present delays and duplication are a certain cost, whereas the risks can be managed"]],
+  "A repeats facts from the question and gives ‘better than paper’ as its reason. B says what each fact would lead to, and it weighs the problems the clinic has now against the risks of the new system."],
+ "health-care-records-v3": ["Electronic records at a rural practice", ["model", "partial"],
+  "Electronic records are quick to search and take up less space than paper. They can also be shared with other services. The disadvantages are the cost, staff training and security. Connectivity is unreliable. I think the practice should have electronic records because paper storage takes up a lot of space.",
+  [["Says what the benefit leads to", "Joins sharing records to better care.", "share it securely with other services, which supports coordination of care"],
+   ["Finds the limitation that matters most", "Chooses the most important limitation for this practice, and gives a reason.", "connectivity is the most serious limitation for this rural practice"],
+   ["Sets a condition", "The recommendation depends on solving that problem.", "only if the system works offline or keeps a local backup"]],
+  "B names the right points but treats them as equal. ‘Connectivity is unreliable’ is copied from the question and never used. A decides that this is the main problem and builds its recommendation on it."],
+ "health-parkinsons-therapy": ["Treatments for early Parkinson’s", ["partial", "model"],
+  "The patient could take levodopa, which helps with the tremor and slow movement. Physiotherapy would help them to move and occupational therapy would help with daily tasks. They could also have counselling for anxiety. Medication can have side effects. These treatments would help the patient to be more independent.",
+  [["Explains a limit", "Does not promise that the medicine will work all the time.", "it can wear off between doses"],
+   ["Gives an example", "Says what occupational therapy would change for this patient.", "with easy-grip cutlery, so that a tremor is less of a problem"],
+   ["Joins the treatments", "Says why more than one treatment is needed.", "each treatment acts on a different problem"]],
+  "A matches the right treatment to each problem but says only that it ‘would help’. B says how each one helps and what the patient could then do more easily."],
+ "health-parkinsons-therapy-v2": ["Parkinson’s and preparing meals", ["model", "partial"],
+  "Medication can reduce stiffness and slow movement, so the person can move more easily. Physiotherapy also helps movement and balance. This would make the person more independent and able to cook. However, medication can have side effects, and Parkinson’s cannot be cured.",
+  [["Uses the case", "Names the parts of cooking that would be easier.", "can make tasks such as cutting, stirring and carrying easier"],
+   ["Says what follows", "Joins better balance to safety in the kitchen.", "supports safer movement in the kitchen and reduces the risk of falls"],
+   ["Explains the limit", "Says what the treatment can do and what it cannot do.", "treatment relieves symptoms without stopping the disease"]],
+  "B is correct but general: it could be about anyone with Parkinson’s. A keeps returning to this person and to preparing meals. This is what ‘in context’ means."],
+ "health-parkinsons-therapy-v3": ["Parkinson’s, falls and social isolation", ["partial", "model"],
+  "Medication would help the person to move better, so they would fall less. Physiotherapy would also help with balance. A support group would help with social isolation because they would meet other people. Medication can have side effects. Overall, the treatments would help with both concerns.",
+  [["Links the two concerns", "Shows that moving better can also reduce isolation.", "may make the person less afraid to go out"],
+   ["Uses a named side effect", "Chooses the side effect that matters for this person.", "some medication causes adverse effects such as dizziness, which could increase falls"],
+   ["Looks ahead", "Says why the plan must change over time.", "support should be reviewed as needs change"]],
+  "A deals with falls and isolation one at a time. B links them: a person who is less afraid of falling may go out more. ‘Side effects’ in A earns more when you name one and say what it would do."],
+ "case-follow-up-response": [null, ["model", "partial"],
+  "At clinic A 64 people attended and at clinic B only 35 attended, so the reminder worked. Clinic A was 80% and clinic B was 70%. This is a difference of 10%. However, the clinics might be different and there were more patients at clinic A. More people should be tested to make it more reliable.",
+  [["Is careful about the claim", "Says that the figures fit the claim, but do not prove it.", "This is consistent with a benefit, but the comparison also changes the clinic"],
+   ["Names another cause", "Gives an example of how the clinics could differ.", "Easier transport or more convenient appointments at clinic A could explain part of the difference"],
+   ["Suggests a better test", "Changes the design, not only the number of people.", "randomly allocated to reminder and no-reminder groups within the same clinic"]],
+  "B calculates both percentages correctly but decides too soon that ‘the reminder worked’. Testing more people would not remove the difference between the clinics. A gives an example of another cause and a design that deals with it."],
+ "case-analytics-missing-records": [null, ["partial", "model"],
+  "Site A had 36 returns and site B had 28, so site B looks worse. But site B has 15 unknown records, which is a lot more than site A, which has 2. This means the data is not reliable. The report should not say that site B is worse. They should find out about the unknown records.",
+  [["Uses the total", "Says how many loans each site had, so that the figures can be compared.", "out of 50 loans each"],
+   ["Tests the conclusion", "Uses a number to show how the result could change.", "B's total would rise to 38 and the comparison could change"],
+   ["Says how to check", "Treats both sites in the same way.", "verify the missing records in both sites using the same rules"]],
+  "A finds the problem but says only that the data is ‘not reliable’. B uses the figures to show what the unknown records could do to the conclusion."],
+ "case-sharing-service-data": [null, ["model", "partial"],
+  "Option one is better because it protects privacy. It only gives the number in each age band and location, so nobody’s name is shown. Option two has more detail, which would be more useful, but it has exact ages and dates, so it is less private. I would recommend option one because privacy is important and it is the law.",
+  [["Finds a risk in its own choice", "Notices that grouped counts are not always private.", "Local counts can still disclose information where a group contains only one or two visits"],
+   ["Explains the privacy risk", "Says how a person could be identified without a name.", "exact dates and ages could be combined with other information to work out who attended"],
+   ["Uses the purpose", "Chooses the option that gives enough detail for the aim, and no more.", "the purpose is to explain overall patterns in attendance"]],
+  "B says that nobody’s name is shown, but removing names is not always enough. A explains how someone could still be identified, and it says what to do about small groups."],
+ "case-visual-rested-pressure": [null, ["partial", "model"],
+  "The readings after walking are higher than the readings at rest. This is because exercise raises blood pressure. The trainee is wrong, because the monitor is reliable. To check it, they should repeat the readings more times and work out a mean.",
+  [["Uses the readings", "Gives figures to show that repeated readings agree.", "122 to 124 mmHg at rest and 146 to 150 mmHg after walking"],
+   ["Does not go too far", "Says which cause is more likely, not that it is certain.", "the change in condition is the more likely cause"],
+   ["Says exactly how to check", "Keeps every other condition the same.", "the same person with the same device, arm, posture and rest time"]],
+  "A has the right idea about exercise but no figures. ‘Repeat it and work out a mean’ does not test repeatability. For that you keep the conditions the same and see how much the readings vary."],
+ "case-visual-cast-comparison": [null, ["model", "partial"],
+  "The external cast is better because 90% were aligned compared with 86% for internal fixation. More patients had internal fixation, so this is not a fair test. The fixation group had more unstable fractures, 34 compared with 6. A benefit of a cast is that there is no operation. I would recommend the cast because it has a higher percentage.",
+  [["Uses the difference between the groups", "Says how the starting condition could change the result.", "the starting condition may explain much of the difference"],
+   ["Looks beyond one result", "Says what else matters to a patient.", "recovery, pain and complications matter"],
+   ["Thinks about the new patient", "The recommendation depends on that person’s fracture.", "fracture stability and results in comparable cases should guide the choice"]],
+  "B notices that more of the fixation group had unstable fractures, but then ignores this and chooses the higher percentage. A uses it to explain why the two percentages cannot be compared directly."],
+ "case-f171-peak-flow-pattern": [null, ["partial", "model"],
+  "Peak flow went up from 260 on day 1 to 320 on day 2, then fell to 300 on day 3. Overall it is higher, and the person says that breathing is easier, so the inhaler is working. They did not breathe in fully on day 2, so that reading is not accurate. They should take more readings and work out a mean.",
+  [["Describes the pattern carefully", "Compares days 1 and 3 but does not claim a trend.", "the record does not show a steady rise"],
+   ["Says why the cause is not proved", "Names what is missing from the evidence.", "there is no comparison without it"],
+   ["Knows the method", "Uses the correct way to record peak flow.", "taking three attempts at each measurement and recording the highest valid reading"]],
+  "A reads the figures correctly but decides that the inhaler is working without a comparison. It also asks for a mean. For peak flow, you record the highest valid reading."]
+};
+bank.questions.forEach(function (q) {
+ var o = older[q.id];
+ if (!o || q.comparison) return;
+ if (o[0]) q.caseTitle = o[0];
+ q.comparison = { order: o[1], partial: o[2], notes: o[3], comparison: o[4] };
+});
 })();
