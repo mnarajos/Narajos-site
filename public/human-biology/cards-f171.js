@@ -36,7 +36,7 @@ window.KeystoneF171Recall = [
 ,
   ["1.1", "Signs, symptoms and risk", [
     ["How does a clinical sign differ from a symptom?", "A sign can be observed or measured. A symptom is experienced and reported."],
-    ["What does a risk factor tell you about disease?", "It is associated with a change in the chance of disease, rather than determining who develops it."],
+    ["What does a risk factor tell you about disease?", "It is associated with a higher chance of disease, rather than determining who develops it."],
     ["What distinguishes an infectious cause from an inherited cause?", "An infectious cause involves a transmissible agent. An inherited cause involves genetic variation passed between generations."],
     ["What aspects of well-being appear in the WHO definition of health?", "Physical, mental and social well-being. The definition describes complete well-being, not merely the absence of disease or infirmity."],
     ["A person with a long-term condition has improved mobility but says they feel isolated. Why is mobility alone insufficient to describe their health?", "Mobility gives evidence about physical function. The person's reported isolation is relevant to social and mental well-being. A broader picture needs the person's experience as well as physical measures."],

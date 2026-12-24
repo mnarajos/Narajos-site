@@ -234,19 +234,20 @@ try {
    const practicePath='/alevel/independent-practice/muscle-fibre-evidence/';
    await page.locator(`.lesson-more a[href="${practicePath}"]`).press('Enter');
    await page.waitForURL(base+practicePath);
-   await page.getByRole('heading',{name:'Muscle fibre evidence',exact:true}).waitFor();
-   assert.equal(await page.locator('.ip-q').count(),7);
+   await page.getByRole('heading',{name:'Muscle contraction and fibre types',exact:true}).waitFor();
+   assert.equal(await page.locator('.ip-q').count(),3);
    assert.equal(await page.locator('main .model-answer').count(),0);
-   for(let number=1;number<=7;number++){
+   for(let number=1;number<=3;number++){
     const answer=page.locator('#q'+number);
-    await answer.getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
+    await answer.getByRole('button',{name:"I've written my answers",exact:true}).press('Enter');
     if(number===1)assert.match(await answer.innerText(),/25%.*60%/s);
-    if(number===5)assert.match(await answer.innerText(),/62%/);
+    if(number===2)assert.match(await answer.innerText(),/tropomyosin to move[\s\S]*detaches from actin/);
+    if(number===3)assert.match(await answer.innerText(),/62%/);
     await reflows(page);
-    await answer.getByRole('button',{name:number<7?'Continue to Q'+(number+1):'Finish',exact:true}).press('Enter');
+    await answer.getByRole('button',{name:number<3?'Continue to Q'+(number+1):'Finish',exact:true}).press('Enter');
    }
    await page.screenshot({path:`/tmp/narajos-muscle-fibre-evidence-${width}.png`,fullPage:true});
-   await page.getByRole('link',{name:'Return to fibre types Learn',exact:true}).press('Enter');
+   await page.goto(`${base}/alevel/#catchup-a6-fibres`);
    await page.waitForURL(`${base}/alevel/#catchup-a6-fibres`);
    // Read the two corrected Learn explanations, and exercise both parts of
    // the existing synapse question with the keyboard at both widths.

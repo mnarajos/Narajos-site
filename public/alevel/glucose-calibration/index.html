@@ -283,9 +283,11 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
           <label for="estimate" id="unknown-prompt"></label>
           <div class="number-unit"><input id="estimate" type="text" inputmode="decimal" autocomplete="off"><span>mmol dm⁻³</span></div>
           <p id="format-error" role="status"></p>
-          <div class="actions"><button class="btn primary" id="estimate-check">Check</button><button type="button" class="btn" id="support-hint">Hint</button></div>
+          <div class="actions"><button class="btn primary" id="estimate-check" style="flex:1 1 100%">Check</button></div>
         </form>
-        <div id="estimate-support" hidden><p>Start at the sample’s absorbance on the vertical axis. Move across to the fitted curve, then down to the concentration axis.</p><button type="button" class="btn" id="support-help" hidden>Show answer</button></div>
+        <div class="rt-row" id="support-row"><button type="button" class="btn" id="support-hint" aria-expanded="false" aria-controls="estimate-support">Hint</button><button type="button" class="btn" id="support-reteach" aria-expanded="false" aria-controls="estimate-reteach">Reteach</button><button type="button" class="btn rt-ans" id="support-help" hidden>Show answer</button></div>
+        <div id="estimate-support" hidden><p><b>Hint:</b> Start at the sample’s absorbance on the vertical axis. Move across to the fitted curve, then down to the concentration axis.</p></div>
+        <section class="rt-box" id="estimate-reteach" tabindex="-1" aria-labelledby="estimate-reteach-title" hidden></section>
         <div id="estimate-feedback" role="status"></div>
         <div class="actions"><button type="button" class="btn" hidden id="retry">Try again</button><button type="button" class="btn" id="repeat">New run</button></div>
       </div>
@@ -1554,7 +1556,7 @@ if (section < 0 && activity !== "practice" && !closeup) {
  $("#investigation").hidden = false;
  const state = ST.investigation ||= {method:"qual", prediction:"", runId:null};
  mountGlucoseInvestigation({
-   state, runs:cRuns, save, readOff, calSVG,
+   state, runs:cRuns, save, readOff, calSVG, teach:TEACH.c6,
    resumePractice: ST.sec != null || Object.keys(ST.txt).length > 0,
    measure(method) {
      const run = simRun(stdFor(method), Math.floor(mr()*1e9));

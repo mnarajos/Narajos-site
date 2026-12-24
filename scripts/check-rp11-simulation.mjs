@@ -152,6 +152,10 @@ async function checkInvestigation(width,height){
   assert.equal((await shownRun()).investigation.status,'incorrect','Reload restores the review state');
 
   await p.clock.install();await p.clock.pauseAt((await p.evaluate(()=>Date.now()))+1000);
+  await p.locator('#support-reteach').press('Enter');
+  assert.match(await p.locator('#estimate-reteach').innerText(),/line of best fit/,'Reteach is there from the start');
+  await p.locator('#estimate-reteach-back').press('Enter');
+  assert(!(await p.locator('#estimate-reteach').isVisible()));assert.equal(await p.locator('#estimate').inputValue(),outside,'Reteach keeps the response');
   await p.locator('#support-hint').press('Enter');
   assert(!(await p.locator('#support-help').isVisible()),'Help follows Hint without a visible timer');
   await p.clock.fastForward(9999);assert(!(await p.locator('#support-help').isVisible()));

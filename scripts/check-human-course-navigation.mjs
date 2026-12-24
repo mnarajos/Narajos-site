@@ -34,8 +34,10 @@ try {
     const course = page.locator('main a[href="/human-biology/"]');
     if (device === "phone") await course.tap();
     else await course.press("Enter");
-    await heading.filter({ hasText: /^Human Biology$/ }).waitFor();
-    // Eight unit links, plus the Flashcards button under the two exam units.
+    // The course front greets the student and asks what to revise; the course name sits under it.
+    await heading.filter({ hasText: /^What are we revising today\?$/ }).waitFor();
+    assert.equal(await main.locator(".cf-sub").innerText(), "Human Biology · Cambridge OCR AAQ");
+    // Eight unit links, plus the Flashcards card under the two exam units.
     assert.equal(await main.locator('.hb-unit-list a:not([href="#flashcards"])').count(), 8);
     assert.equal(await main.locator('.hb-unit-list a[href="#flashcards"]').count(), 1);
     await snapshot("course");

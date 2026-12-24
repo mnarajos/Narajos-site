@@ -126,6 +126,13 @@ for(const unit of ["f170","f171","f172","f173","f174","f175","f176","f177"]){
   assert(db.questions.filter(q=>q.unit===unit&&q.catchup===item.id&&q.level!=="stretch").length>=4,"Fewer than four Revise questions of its own: "+unit+"/"+item.id);
   assert.equal(companion.topicPracticeScope(unit,item.id),"lesson-"+item.id+"-revise",unit+"/"+item.id+" opens its own Revise set");
  }
+ // The Revise set of a main lesson has no Challenge questions.
+ for(const unit of ["f170","f171"])for(const item of companion.lessonSequence(unit))if(/^\d+(?:\.\d+)+$/.test(item.id)){
+  const scope=companion.topicPracticeScope(unit,item.id);if(!/^\d/.test(scope||""))continue;
+  app.route("challenge/"+unit+"/"+scope+"?from=catchup/"+unit+"/"+item.id,h=>{main.innerHTML=h;});
+  const queue=JSON.parse(data.get("narajos-human-challenge-v2-session-topic-"+unit+"/"+scope)).queue;
+  assert(queue.length>=8&&queue.every(id=>db.questions.find(q=>q.id===id).level!=="stretch"),unit+"/"+item.id+": Revise has no Challenge questions");app.discard();
+ }
  for(const [lesson,ids] of Object.entries(db.f170LessonLinks))for(const id of ids)assert(db.questions.some(q=>q.id===id&&q.unit==="f170"&&q.catchup===lesson&&q.level!=="stretch"),"Check f170-lesson-links.js: "+lesson+" / "+id);
  assert(db.questions.some(q=>q.unit==="f171"&&q.level==="stretch"&&(q.catchup||q.section)==="1.2.1"),"1.2.1 keeps a Challenge");
  for(const [lesson,ids] of Object.entries(db.f171LessonLinks))for(const id of ids)assert(db.questions.some(q=>q.id===id&&q.catchup),"Unknown question in f171-lesson-links.js: "+lesson+" / "+id);
@@ -294,8 +301,9 @@ assert(knowledgeQuestions.every(q=>!q.marks&&!q.levelsNote&&!q.caseTitle),
 assert(!knowledgeQuestions.some(q=>/draft|complete the coursework|report for your assignment|submit your assignment|meet the assessment criteria/i.test(q.stem)),"Assessment-writing task leaked into knowledge bank");
 assert(knowledgeQuestions.filter(q=>q.figure).length>=6,"Each NEA-unit knowledge bank needs visual understanding checks");
 assert(db.questions.filter(q=>["single","diagram","best"].includes(q.type)&&!q.classification).every(q=>q.options.length===4),"Four-option rule not met");
+load("assets/course-front.js");
 load("human-biology/app.js");
-assert(main.innerHTML.includes("<h1>Human Biology</h1>"));
+assert(main.innerHTML.includes("What are we revising today?")&&main.innerHTML.includes("Human Biology · Cambridge OCR AAQ"));
 for(const unit of db.units)assert(main.innerHTML.includes('href="#challenge/'+unit.id+'"'),"Missing overview link for "+unit.id);
 assert(!main.innerHTML.includes("Continue learning"),"An empty browser should not show a resume panel");
 

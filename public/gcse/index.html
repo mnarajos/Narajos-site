@@ -487,6 +487,8 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <link rel="stylesheet" href="/assets/course-skins.css">
 <link rel="stylesheet" href="/assets/exam-countdown.css">
 <script defer src="/assets/exam-countdown.js"></script>
+<link rel="stylesheet" href="/assets/course-front.css">
+<script src="/assets/course-front.js"></script>
 <link rel="stylesheet" href="/gcse/gcse-skin.css">
 <link rel="stylesheet" href="/gcse/lesson-hub.css">
 <link rel="stylesheet" href="/gcse/dotx.css">
@@ -1359,7 +1361,7 @@ DATA.c3={
    {"t":"mcq","tier":"H","q":"Same idea, new context: steel wool is heated strongly in air on a balance. The reading goes up. Why?","opts":["Oxygen atoms from the air join the iron","Mass is created when the iron gets hot","The iron absorbs heat, and heat has mass","Carbon dioxide from the flame is trapped"],"a":0,"fb":[null,"Mass is never created in a reaction.","Heat is energy; it has no mass to add.","The product is iron oxide: the extra mass is oxygen."],"mt":[null,"Wrong idea","Wrong idea","Wrong substance"],"why":"A reactant (oxygen) is a gas from the air. Its atoms join the iron to make iron oxide, so the mass on the balance increases.","seq":"mass"}
   ]},
 
- {id:"mr",st:1,title:"Relative formula mass",spec:"5.3.1.2",needs:[],key:["<b>Relative formula mass (M_r)</b> = the sum of the relative atomic masses (A_r) of the atoms in the formula.","Example: M_r of CO_2 = 12 + (2 × 16) = 44.","Multiply anything in brackets: Ca(OH)_2 has 1 Ca, 2 O and 2 H.","In a balanced equation, the total M_r of the reactants equals the total M_r of the products."],gate:"M_r turns formulae into masses – needed for moles and concentration.",
+ {id:"mr",st:1,title:"Relative formula mass",spec:"5.3.1.2",needs:[],key:["<b>Relative formula mass (M_r)</b> = the sum of the relative atomic masses (A_r) of the atoms in the formula.","Example: M_r of CO_2 = 12 + (2 × 16) = 44.","Multiply anything in brackets: Ca(OH)_2 has 1 Ca, 2 O and 2 H.","<b>Percentage by mass</b> of an element = ⟦Aᵣ × number of atoms|Mᵣ⟧ × 100%.","In a balanced equation, the total M_r of the reactants equals the total M_r of the products."],gate:"M_r turns formulae into masses – needed for moles and concentration.",
   qs:[
    {"t":"num","tier":"F","q":"Calculate the M_r of water, H_2O. (A_r: H = 1, O = 16)","a":18,"why":"(2 × 1) + 16 = 18."},
    {"t":"num","tier":"F","q":"Calculate the M_r of carbon dioxide, CO_2. (A_r: C = 12, O = 16)","a":44,"why":"12 + (2 × 16) = 44."},
@@ -1370,7 +1372,11 @@ DATA.c3={
    {"t":"num","tier":"H","q":"Calculate the M_r of calcium hydroxide, Ca(OH)_2. (A_r: Ca = 40, O = 16, H = 1)","a":74,"why":"40 + 2 × (16 + 1) = 40 + 34 = 74."},
    {"t":"num","tier":"H","q":"Calculate the M_r of ammonium sulfate, (NH_4)_2SO_4. (A_r: N = 14, H = 1, S = 32, O = 16)","a":132,"why":"2 × (14 + 4) + 32 + (4 × 16) = 36 + 32 + 64 = 132."},
    {"t":"gen","tier":"H","g":"mr","h":true},
-   {"t":"short","tier":"F","q":"Show that the relative formula mass (M_r) of sulfuric acid, H_2SO_4, is 98. Relative atomic masses: H = 1, S = 32, O = 16.","marks":["(2 × 1) + 32 + (4 × 16)","= 2 + 32 + 64 = 98"],"why":"There are 4 oxygen atoms, so multiply 16 by 4. Show your working."}
+   {"t":"short","tier":"F","q":"Show that the relative formula mass (M_r) of sulfuric acid, H_2SO_4, is 98. Relative atomic masses: H = 1, S = 32, O = 16.","marks":["(2 × 1) + 32 + (4 × 16)","= 2 + 32 + 64 = 98"],"why":"There are 4 oxygen atoms, so multiply 16 by 4. Show your working."},
+   {"t":"mcq","tier":"F","q":"Which equation gives the percentage by mass of an element in a compound?","opts":["⟦Aᵣ × number of atoms|Mᵣ⟧ × 100%","⟦Mᵣ|Aᵣ × number of atoms⟧ × 100%","⟦number of atoms of the element|total number of atoms⟧ × 100%","⟦Aᵣ|number of atoms of the element⟧ × 100%"],"a":0,"fb":[null,"This is upside down. The mass of the whole compound goes on the bottom.","This is a percentage of the atoms, not of the mass. Atoms of different elements have different masses.","Compare the element with the whole compound. Divide by the relative formula mass."],"why":"The mass from the element goes on the top. The mass of the whole compound goes on the bottom."},
+   {"t":"num","tier":"F","q":"The M_r of magnesium oxide, MgO, is 40. Calculate the percentage by mass of magnesium in magnesium oxide. (A_r: Mg = 24)","a":60,"unit":"%","why":"Percentage by mass = ⟦Aᵣ × number of atoms|Mᵣ⟧ × 100% = ⟦24 × 1|40⟧ × 100% = 60%."},
+   {"t":"short","tier":"F","q":"The formula of sulfur trioxide is SO_3. Calculate the percentage by mass of oxygen in sulfur trioxide. Relative atomic masses: S = 32, O = 16. Show your working.","marks":["M_r = 32 + (3 × 16) = 80","Percentage by mass = (3 × 16) ÷ 80 × 100%","= 60%"],"model":["percentage by mass = ⟦Aᵣ × number of atoms|Mᵣ⟧ × 100%","relative formula mass = 32 + (3 × 16) = 80","percentage by mass = ⟦16 × 3|80⟧ × 100%","percentage by mass = 60%"],"why":"There are 3 oxygen atoms, so use 3 × 16 on the top."},
+   {"t":"num","tier":"H","q":"Ammonium nitrate, NH_4NO_3, is a fertiliser. Calculate the percentage by mass of nitrogen in ammonium nitrate. (A_r: N = 14, H = 1, O = 16)","a":35,"unit":"%","why":"Percentage by mass = ⟦Aᵣ × number of atoms|Mᵣ⟧ × 100%. M_r = (2 × 14) + (4 × 1) + (3 × 16) = 80. Percentage by mass = ⟦14 × 2|80⟧ × 100% = 35%."}
   ]},
 
  {id:"gasmass",st:3,title:"Mass changes when gases are involved",spec:"5.3.1.3",needs:["conserve"],key:["Some reactions <b>appear</b> to change mass in an open container, because a gas is a reactant or a product.","If a <b>reactant is a gas</b> – for example, a metal reacting with oxygen – the mass of the oxide produced is greater than the mass of the metal, because oxygen atoms from the air have been added.","If a <b>product is a gas</b> – for example, carbon dioxide from a carbonate – the mass in the container goes down as the gas escapes.","In a sealed container, the mass would not change."],gate:"This stops you thinking mass is ever really created or destroyed.",
@@ -4834,7 +4840,7 @@ function dcOptSvg(q,i){var isCov=q.dc[i].k==="cov",description=isCov?q.opts[i]:q
 function eqSheet(){return '<div class="fig eqs"><details><summary>Physics equations</summary><div class="question-table-scroll" role="region" tabindex="0" aria-label="Physics equations"><table><tbody>'+EQS.map(function(e){return '<tr><th scope="row">'+esc(e[0])+'</th><td>'+fmt(e[1])+'</td></tr>';}).join("")+'</tbody></table></div></details></div>';}
 var SKH={bond:"Bonding diagrams show only the outer shell. A metal ion has lost its outer electrons, so its outer shell is empty (or show the full shell underneath). A non-metal ion has 8 outer electrons, including the ones it gained. Each ion goes in square brackets with its charge.",ioncharge:"Groups 1, 2 and 3 lose electrons: charges 1+, 2+ and 3+. Groups 6 and 7 gain electrons: charges 2− and 1−. A Roman numeral gives the charge: iron(III) is Fe^3+. Learn: hydroxide OH^-, nitrate NO_3^-, sulfate SO_4^2-, carbonate CO_3^2-.",gastest:"Hydrogen: a burning splint gives a squeaky pop. Oxygen: a glowing splint relights. Carbon dioxide: limewater turns milky (cloudy). Chlorine: damp litmus paper is bleached white.",rxprod:"metal + acid → salt + hydrogen. acid + metal oxide or hydroxide → salt + water. acid + metal carbonate → salt + water + carbon dioxide. metal + oxygen → metal oxide. Group 1 metal + water → metal hydroxide + hydrogen. Complete combustion of a hydrocarbon → carbon dioxide + water.",circsym:"Lamp: circle with a cross. Resistor: rectangle. Fuse: rectangle with a line through. Diode: triangle and bar (LED adds arrows out). LDR: arrows pointing in. Thermistor: bent line. Ammeter A and voltmeter V in circles.",units:"Every quantity has an SI unit used in equations: metre (m), kilogram (kg), second (s), newton (N), joule (J), watt (W), ampere (A), volt (V), ohm (Ω), hertz (Hz), and units made from these such as m/s.",ptread:"On the AQA periodic table, the relative atomic mass is at the top and the atomic number at the bottom. The group is the column (outer-shell electrons); the period is the row (number of shells).",eqpick:"List what you are given and what you need to find. Choose the equation that links exactly those quantities.",dotx:"Electrons = atomic number (for an ion, take away the electrons lost or add the electrons gained). Fill the shells 2, 8, 8. Ions go in square brackets with the charge at the top right.",ions:"The total positive charge must equal the total negative charge.",prefix:"Convert to the base unit first. kilo = × 1000; centi = ÷ 100; milli = ÷ 1000. Higher: micro = × 10^-6; nano = × 10^-9; mega = × 10^6.",mag:"magnification = ⟦size of image|size of real object⟧",pct:"percentage change = ⟦change in mass|starting mass⟧ × 100%",sav:"A cube has 6 faces. Surface area = 6 × side × side. Volume = side × side × side.",
  pne:"Protons = atomic number. Neutrons = mass number − atomic number. In an atom, electrons = protons.",estruct:"Fill the shells in order: up to 2, then 8, then 8.",ram:"Multiply each mass number by its percentage, add the results, then divide by 100.",
- mr:"Add up the relative atomic masses of every atom in the formula.",conc:"concentration = ⟦mass|volume⟧. 1 dm³ = 1000 cm³.",moles:"moles = ⟦mass|relative formula mass⟧",rmass:"Change the mass to moles, use the ratio in the equation, then change back to mass.",
+ mr:"Add up the relative atomic masses of every atom in the formula.",pmass:"percentage by mass = ⟦Aᵣ × number of atoms|Mᵣ⟧ × 100%",conc:"concentration = ⟦mass|volume⟧. 1 dm³ = 1000 cm³.",moles:"moles = ⟦mass|relative formula mass⟧",rmass:"Change the mass to moles, use the ratio in the equation, then change back to mass.",
  salts:"The acid gives the second part of the name: hydrochloric → chloride, sulfuric → sulfate, nitric → nitrate.",elec:"Cathode: hydrogen forms if the metal is more reactive than hydrogen. Anode: oxygen forms unless halide ions are present.",
  halfeq:"Positive ions gain electrons at the cathode. Negative ions lose electrons at the anode.",rate:"mean rate = ⟦quantity|time⟧",rf:"R_f = ⟦distance moved by the substance|distance moved by the solvent⟧",
  ke:"kinetic energy = 0.5 × mass × speed^2",gpe:"gravitational potential energy = mass × gravitational field strength × height",epe:"elastic potential energy = 0.5 × spring constant × extension^2. The extension must be in metres.",
@@ -5737,6 +5743,14 @@ GEN.mr=function(h){
  return numQ("Calculate the relative formula mass (M_r) of "+f+". (A_r: "+ks.map(function(k){return k+" = "+AR[k];}).join(", ")+")",tot,"",
   ks.map(function(k){return k+": "+a[k]+" × "+AR[k]+" = "+r6(a[k]*AR[k]);}).join(". ")+". Total = "+r6(tot)+".");
 };
+/* Compounds and elements whose percentage by mass is exact, so no rounding rule is needed. */
+var PMASS_F=[["MgO","Mg"],["MgO","O"],["CaCO_3","Ca"],["NaOH","O"],["CH_4","C"],["C_2H_6","C"],["Fe_2O_3","Fe"],["SO_2","O"]];
+var PMASS_H=[["Fe_2O_3","O"],["NH_4NO_3","O"],["CaCO_3","O"],["CaBr_2","Br"],["KHCO_3","O"],["C_2H_6","H"],["SO_3","S"]];
+GEN.pmass=function(h){
+ var p=pick(h?PMASS_H:PMASS_F),a=atoms(p[0]),ks=Object.keys(a),tot=0,n=a[p[1]],el={H:"hydrogen",C:"carbon",O:"oxygen",Na:"sodium",Mg:"magnesium",S:"sulfur",Ca:"calcium",Fe:"iron",Br:"bromine"}[p[1]];ks.forEach(function(k){tot+=a[k]*AR[k];});
+ return numQ(h?"Calculate the percentage by mass of "+el+" in "+p[0]+". (A_r: "+ks.map(function(k){return k+" = "+AR[k];}).join(", ")+")":"The M_r of "+p[0]+" is "+tot+". Calculate the percentage by mass of "+el+" in "+p[0]+". (A_r: "+p[1]+" = "+AR[p[1]]+")",r6(n*AR[p[1]]/tot*100),"%",
+  "Percentage by mass = ⟦Aᵣ × number of atoms|Mᵣ⟧ × 100%. "+(h?"M_r = "+ks.map(function(k){return a[k]>1?"("+a[k]+" × "+AR[k]+")":AR[k];}).join(" + ")+" = "+tot+". Percentage by mass":"Percentage by mass")+" = ⟦"+AR[p[1]]+" × "+n+"|"+tot+"⟧ × 100% = "+r6(n*AR[p[1]]/tot*100)+"%.");
+};
 GEN.conc=function(h){
  var c=pick([5,10,15,20,25,40,50]);
  if(!h){var v=pick([0.5,2,4,5]),m=r6(c*v);return numQ(m+" g of solute is dissolved to make "+v+" dm³ of solution. Calculate the concentration in g/dm³.",c,"g/dm³","Concentration = ⟦mass|volume⟧ = "+"⟦"+m+"|"+v+"⟧"+" = "+c+" g/dm³.");}
@@ -6002,6 +6016,7 @@ var SKILLS=[
  {id:"ptread",sci:"Chemistry",t:"c1",name:"Using the periodic table",d:"Symbols, atomic numbers, masses, groups and periods – with the AQA periodic table."},
  {id:"ram",sci:"Chemistry",t:"c1",name:"Relative atomic mass",d:"From isotope masses and abundances."},
  {id:"mr",sci:"Chemistry",t:"c3",name:"Relative formula mass",d:"Add up the relative atomic masses."},
+ {id:"pmass",sci:"Chemistry",t:"c3",name:"Percentage by mass",d:"How much of a compound is one element."},
  {id:"conc",sci:"Chemistry",t:"c3",name:"Concentration",d:"Mass, volume and concentration in g/dm³."},
  {id:"moles",sci:"Chemistry",t:"c3",name:"Moles",d:"Moles, mass, and relative formula mass.",ht:true,noh:true},
  {id:"rmass",sci:"Chemistry",t:"c3",name:"Reacting masses",d:"Use moles and the equation to find a mass.",ht:true,noh:true},
@@ -6367,7 +6382,7 @@ function masteredHTML(sk){var nx=skNext(sk.id),isCh={};for(var k in CHALLENGE)is
  return '<div class="mastered"><p class="lvup">Practice level complete: '+esc(sk.name)+'.</p>'+(nx.length?'<p>Practise next:</p><p class="sklinks">'+nx.map(function(x){return '<a class="btn'+(isCh[x.id]?' chal':'')+'" href="#practice-'+x.id+'">'+(isCh[x.id]?'⭐ ':'')+esc(x.name)+' →</a>';}).join("")+'</p>':'')+'<p class="small">Or keep going here for more questions.</p></div>';}
 /* Skills practice page: short sections. A basic skill can lead to a "challenge" skill that covers the same ground in more depth. */
 var SKSEC=[["All sciences",[["Working scientifically",["ws"]]]],["Biology",[["Biology calculations",["mag","pct","sav"]]]],
- ["Chemistry",[["Quick recall",["ioncharge","gastest","rxprod"]],["Atoms and the periodic table",["pne","ptread","estruct","dotx","bond","ram"]],["Formulae and reactions",["ions","salts","balance","elec","halfeq"]],["Chemistry calculations",["mr","conc","moles","rmass","rate","rf"]]]],
+ ["Chemistry",[["Quick recall",["ioncharge","gastest","rxprod"]],["Atoms and the periodic table",["pne","ptread","estruct","dotx","bond","ram"]],["Formulae and reactions",["ions","salts","balance","elec","halfeq"]],["Chemistry calculations",["mr","pmass","conc","moles","rmass","rate","rf"]]]],
  ["Physics",[["Quick recall",["units","prefix","eqpick","circsym"]],["Energy",["ke","gpe","epe","shc","power","eff"]],["Electricity",["charge","ohm","epower"]],["Particles, waves, and atoms",["density","latent","wave","halflife"]],["Forces and motion",["weight","work","spring","speed","accel","fma","momentum"]]]]];
 var CHALLENGE={pne:"ptread",estruct:"dotx",dotx:"bond",units:"prefix",ioncharge:"ions"};
 function skById(id){return SKILLS.filter(function(x){return x.id===id;})[0];}
@@ -6684,13 +6699,18 @@ function toolSubjects(tool){
 function fcRemind(){return window.KeystoneFlashReminder&&typeof KGFC!=="undefined"&&KGFC.dueCount?KeystoneFlashReminder.markup({count:KGFC.dueCount(),href:"#flashreview",key:"narajos-gcse-flashcard-reminder-hidden-v1",esc:esc}):"";}
 function showHome(focus){
  L=null;
- var h=fcRemind()+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>Choose a subject</h1><exam-countdown data-course="gcse" hidden></exam-countdown>'+subjectShortcuts(null,"topics")+
+ var front=window.NarajosCourseFront;
+ var h=fcRemind()+'<div class="cf-front">'+front.heading("What are we revising today?")+
   '<nav class="subject-choices" aria-label="GCSE Science subjects">';
  SCI.forEach(function(sci){
-  var name=esc(sci.name);
-  h+='<a class="hsci '+sci.topics[0][0].charAt(0)+'" href="#subject-'+sci.name.toLowerCase()+'"><strong>'+name+'</strong><span>'+sci.topics.length+' topics</span><span class="subject-arrow" aria-hidden="true">→</span></a>';
+  var name=esc(sci.name),code=sci.topics[0][0].charAt(0);
+  h+='<a class="hsci '+code+'" href="#subject-'+sci.name.toLowerCase()+'">'+front.drawing(code)+'<span class="cf-choice-text"><strong>'+name+'</strong><span>'+sci.topics.length+' topics</span></span><span class="subject-arrow" aria-hidden="true">→</span></a>';
  });
- h+='</nav>';
+ // Flashcards has its own card, set apart from the three subjects; the other shortcuts share one row.
+ h+='</nav>'+front.label("Quick practice",true)+front.flashcards("#flashcards")+
+  front.label("Or go straight to")+'<nav class="cf-row" style="--cf-columns:2" aria-label="Study resources"><a href="#practicals">Practicals</a><a href="#papers">By paper</a></nav>'+
+  '<exam-countdown data-course="gcse" data-layout="panel" hidden></exam-countdown>'+
+  (window.NarajosTopicFinder?front.label("Looking for something?")+window.NarajosTopicFinder.markup:"")+'</div>';
  render(h,focus);
  mountStudyFinder();
 }

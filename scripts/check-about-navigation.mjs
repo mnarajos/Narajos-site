@@ -67,8 +67,18 @@ export async function checkAboutNavigation(browser, base) {
  const page=await browser.newPage({viewport:{width:1280,height:800}});
  // Course highlighting follows the course entrance, including a Year 9 lesson
  // that is opened from GCSE.
- await page.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1");
- assert.equal(await page.locator('.site-nav [aria-current="location"]').textContent(),"KS3 Science");
+ // Key Stage 3 pages carry a slim course bar like the other courses: home, course name and
+ // dictionary, without the Learning Tools and Teaching Tools menus.
+ for(const route of ["/ks3/","/ks3/lesson/?topic=states-of-matter&guided=1","/ks3/cells/"]){
+  await page.goto(base+route);
+  const bar=page.getByRole("banner");
+  await bar.getByRole("link",{name:"Science Dictionary",exact:true}).waitFor();
+  assert.equal(await page.locator(".site-nav").count(),0,route+" has no site menus");
+  assert.equal(await bar.getByText(/Learning Tools|Teaching Tools/).count(),0,route);
+  assert.equal(await bar.getByRole("link",{name:"KS3 Science",exact:true}).getAttribute("href"),"/ks3/");
+  assert.equal(await bar.getByRole("link",{name:"Narajos homepage",exact:true}).getAttribute("href"),"/");
+ }
+ assert.equal(await page.getByRole("banner").evaluate(el=>el.getBoundingClientRect().height<=80),true,"The course bar is one row");
  await page.goto(base+"/science-catch-up/lesson/?topic=osmosis&from=gcse");
  assert.equal(await page.locator('.site-nav [aria-current="location"]').textContent(),"GCSE Science");
  await page.goto(base+"/science-catch-up/?year=9");

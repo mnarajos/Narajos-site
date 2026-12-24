@@ -67,6 +67,20 @@
           num("How many moles is this?", n, "mol", "Number of moles = " + n + " mol", [[M / m, "This is upside down. Divide " + m + " by " + M + "."], [m * M, "Do not multiply. Divide " + m + " by " + M + "."]], "Divide " + m + " by " + M + ".")]
       };
     },
+    pmass: function () {
+      var e = pick([["CaCO_3", "O"], ["CaCO_3", "C"], ["Fe_2O_3", "Fe"], ["Fe_2O_3", "O"], ["SO_3", "O"], ["CH_4", "H"], ["C_2H_6", "C"], ["SO_2", "O"], ["NH_4NO_3", "O"], ["NH_4NO_3", "N"]]), list = atoms(e[0]), total = mass(list), A = AR[e[1]], el = NAME[e[1]];
+      var n = list.reduce(function (t, x) { return t + (x.el === e[1] ? x.inner * x.outer : 0); }, 0), part = n * A, a = r(part / total * 100), word = "percentage by mass", top = A + " × " + n, wrong = [];
+      if (n > 1) wrong.push([frac(A + " × 1", total) + " × 100%", "The formula shows " + n + " " + el + " atoms."]); else wrong.push([frac(A + " × 3", total) + " × 100%", "The formula shows only 1 " + el + " atom."]);
+      return {
+        q: "Calculate the percentage by mass of " + el + " in " + e[0] + ". (A_r: " + values(list) + ")",
+        steps: [
+          equation(word + " = " + frac("Aᵣ × number of atoms", "Mᵣ") + " × 100%", "", [[word + " = " + frac("Mᵣ", "Aᵣ × number of atoms") + " × 100%", "This is upside down. The whole compound goes on the bottom."], [word + " = " + frac("number of atoms", "total number of atoms") + " × 100%", "This compares numbers of atoms. The question is about mass."], [word + " = Aᵣ × number of atoms", "Compare this with the whole compound. Divide by the relative formula mass."]], "Compare the mass from one element with the mass of the whole compound."),
+          num("What is the relative formula mass (M_r) of " + e[0] + "?", total, "", "M_r = " + sum(list) + " = " + total, once(list) === total ? [] : [[once(list), "This counts each type of atom once. Multiply by the number of atoms."]], "Multiply each relative atomic mass by the number of atoms. Then add."),
+          put([frac(top, total) + " × 100%"].concat(wrong, [[frac(total, top) + " × 100%", "This is upside down. The relative formula mass goes on the bottom."], [top + " × 100%", "Divide by the relative formula mass too."]]), capital(word) + " = " + frac(top, total) + " × 100%", "There " + (n > 1 ? "are " + n + " " + el + " atoms" : "is 1 " + el + " atom") + " in the formula."),
+          num("Calculate the percentage by mass.", a, "%", capital(word) + " = " + a + "%", [[r(part / total), "Multiply by 100 to give a percentage."]].concat(n > 1 ? [[r(A / total * 100), "This is for one atom. The formula shows " + n + "."]] : []), "Work out " + top + ". Divide by " + total + ". Then multiply by 100.")],
+        why: "The rest of the mass, " + r(100 - a) + "%, comes from the other element" + (values(list).split(",").length > 2 ? "s" : "") + " in the compound."
+      };
+    },
     rmass: function () {
       /* equation, reactant, its relative mass, number in front, product, its relative mass, number in front */
       var e = pick([["N_2 + 3H_2 → 2NH_3", "nitrogen", 28, 1, "ammonia", 17, 2], ["Fe_2O_3 + 3CO → 2Fe + 3CO_2", "iron oxide", 160, 1, "iron", 56, 2], ["CH_4 + 2O_2 → CO_2 + 2H_2O", "methane", 16, 1, "water", 18, 2], ["2H_2 + O_2 → 2H_2O", "oxygen", 32, 1, "water", 18, 2], ["4Al + 3O_2 → 2Al_2O_3", "aluminium", 27, 4, "aluminium oxide", 102, 2], ["CaCO_3 → CaO + CO_2", "calcium carbonate", 100, 1, "calcium oxide", 56, 1]]);

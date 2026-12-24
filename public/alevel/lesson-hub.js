@@ -38,13 +38,13 @@
  },a6:{
   glucose:{video:{"id":"4V83xLUxCWg","name":"Control of blood glucose"}},
   synapse:{video:{id:"DVqHoZTZedw",name:"Synaptic transmission",start:1872}},
-  speed:{skill:sk("nerve","Nerve impulses: speed and frequency")},glucal:{skill:sk("dilb","Dilutions with large dilution factors")},
+  speed:{skill:sk("nerve","Nerve impulses: speed and frequency"),practice:{href:"/alevel/independent-practice/neural-evidence/",name:"nerve impulses and synapses"}},glucal:{skill:sk("dilb","Dilutions with large dilution factors")},
   secondmsg:{video:{"id":"4V83xLUxCWg","name":"Hormones and the second messenger model"},practice:{href:"/alevel/independent-practice/glucose-evidence/#liver",name:"glucagon and second messenger evidence"}},
   /* The action potential lesson holds its video and its optional PhET simulation in the page itself. */
   actionpot:{video:true,simulation:"#catchup-a6-actionpot",inPage:true},
   heartrate:{simulation:"/teaching/simulations/cardiac-cycle/",inPage:true},
-  muscle:{simulation:MUSCLE},sliding:{video:{"id":"_9slpKP_5kM","name":"Neuromuscular junction and contraction"},simulation:MUSCLE},sliding2:{video:{"id":"_9slpKP_5kM","name":"Neuromuscular junction and contraction"},simulation:MUSCLE},
-  fibres:{practice:{href:"/alevel/independent-practice/muscle-fibre-evidence/",name:"muscle fibre evidence"}}
+  muscle:{simulation:MUSCLE},sliding:{video:{"id":"_9slpKP_5kM","name":"Neuromuscular junction and contraction"},simulation:MUSCLE,practice:{href:"/alevel/independent-practice/muscle-fibre-evidence/#contraction",name:"contraction of a myofibril"}},sliding2:{video:{"id":"_9slpKP_5kM","name":"Neuromuscular junction and contraction"},simulation:MUSCLE},
+  fibres:{practice:{href:"/alevel/independent-practice/muscle-fibre-evidence/",name:"muscle contraction and fibre types"}}
  },a7:{
   interact:{video:{"id":"g0QoqPGBEkk","name":"Competition and predation"}},
   ecosys:{video:{"id":"g0QoqPGBEkk","name":"Populations and environmental factors"}},

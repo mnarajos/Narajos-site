@@ -32,7 +32,9 @@ try {
     const hashes=locator=>locator.evaluateAll(links=>links.map(a=>a.hash));
     const crumb=()=>main.locator('.crumb a');
     const go=hash=>page.goto(base+'/alevel/'+hash);
-    const home=async()=>{await go('');await heading('A-level Biology');};
+    // The course front greets the student and asks what to revise; other course pages keep the course name.
+    const frontHeading='What are we revising today?';
+    const home=async()=>{await go('');await heading(frontHeading);};
     const shortcuts=main.getByRole('navigation',{name:'Course content',exact:true});
     const courseTabs=main.getByRole('navigation',{name:'Course content',exact:true});
     const ranges=[[1,2,3,4],[5,6,7,8],[1,2,3,4,5,6,7,8]];
@@ -62,18 +64,24 @@ try {
     }
     await page.goto(base+'/');
     await activate(page.locator('main a[href="/alevel/"]'));
-    await heading('A-level Biology');
+    await heading(frontHeading);
+    assert.match(await main.locator('.cf-greet').innerText(),/^Good (morning|afternoon|evening)$/);
+    assert.equal(await main.locator('.cf-sub').innerText(),'A-level Biology');
     await capture('course');
     await checkAccessibility();
     const shortcutLinks=shortcuts.getByRole('link');
+    // Flashcards has its own card above the row; the row holds the other course sections.
+    const flashCard=main.getByRole('link',{name:'Flashcards',exact:true});
+    assert.equal(await flashCard.getAttribute('href'),'#flashcards');
+    assert.match(await flashCard.innerText(),/Practise little and often\./);
     assert.deepEqual(await shortcutLinks.evaluateAll(links=>links.map(a=>[a.textContent.trim(),a.getAttribute('href')])),[
-      ['Topics','#topics'],['Practicals','#practicals'],['Flashcards','#flashcards'],['Exam Skills','#exam'],['By paper','#papers']
+      ['Practicals','#practicals'],['Exam Skills','#exam'],['By paper','#papers']
     ]);
     const dictionary=page.getByRole('banner').getByRole('link',{name:'Dictionary and flashcards',exact:true});
     assert.equal(await dictionary.getAttribute('href'),'/dictionary/?course=alevel-biology');
     if(!touch) {
       await shortcutLinks.first().focus();
-      for(let index=1;index<5;index++) {
+      for(let index=1;index<3;index++) {
         await page.keyboard.press('Tab');
         assert(await shortcutLinks.nth(index).evaluate(el=>el===document.activeElement),'Shortcuts must follow their visible keyboard order');
       }
@@ -84,10 +92,9 @@ try {
     await page.getByRole('heading',{name:'Science Dictionary',exact:true}).waitFor();
     await page.waitForFunction(()=>document.querySelector('#course')?.value==='alevel-biology');
     await home();
-    assert.deepEqual(await hashes(courseTabs.getByRole('link')),['#topics','#practicals','#flashcards','#exam','#papers']);
-    await courseTabs.locator('[aria-current="page"]').getByText('Topics',{exact:true}).waitFor();
+    assert.deepEqual(await hashes(courseTabs.getByRole('link')),['#practicals','#exam','#papers']);
     assert.equal(await main.locator('.topics a').count(),8);
-    for(const action of await shortcuts.getByRole('link').all()) {
+    for(const action of [flashCard,...await shortcuts.getByRole('link').all()]) {
       const box=await action.boundingBox();
       assert(box && box.width>=44 && box.height>=44 && box.y+box.height<height,device+' shortcuts near the heading');
     }
@@ -103,8 +110,8 @@ try {
     assert(await content.locator('a[href="#lesson-a2-ctx2"]').first().isVisible());
     assert(await content.locator('a.lesson-row-title[href="#catchup-a2-ctx2"]').isVisible());
     await activate(crumb());
-    await heading('A-level Biology');
-    await activate(shortcuts.getByRole('link',{name:'Flashcards',exact:true}));
+    await heading(frontHeading);
+    await activate(main.getByRole('link',{name:'Flashcards',exact:true}));
     await heading('Flashcards');
     await capture('flashcards');
     assert.deepEqual(await hashes(main.locator('.resource-choices a')),['#cards-p1','#cards-p2','#cards-p3','#flash-topics']);

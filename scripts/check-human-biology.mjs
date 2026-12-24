@@ -43,9 +43,10 @@ const required=["1.1.1","1.1.2","1.1.3","1.1.4","1.1.5","1.2.1","1.2.2","1.2.3",
 assert.deepEqual([...sectionIds].sort(),required.slice().sort(),"F170 specification subtopic map differs");
 assert(D.areas[3].sections.some(s=>s.id==="4.1.2"&&s.cards.some(c=>c.a==="Tinea pedis")),"Fungal infection naming correction missing");
 assert(!JSON.stringify(D).match(/set assignment task|complete.*coursework|submit.*NEA/i),"Coursework content detected");
+load("assets/course-front.js");
 load("human-biology/app.js");
 assert.equal(window.KeystoneHumanApp.stats().cards,cards.length,"F170 app count differs from source data");
-assert(main.innerHTML.includes("<h1>Human Biology</h1>")&&main.innerHTML.includes("Fundamentals of human biology"),"Unit overview failed");
+assert(main.innerHTML.includes("What are we revising today?")&&main.innerHTML.includes("Human Biology · Cambridge OCR AAQ")&&main.innerHTML.includes("Fundamentals of human biology"),"Unit overview failed");
 location.hash="#topics";listeners.hashchange();
 assert(main.innerHTML.includes("Explore the specification")&&main.innerHTML.includes("Basics of microbiology"));
 for(const area of D.areas){
