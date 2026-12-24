@@ -62,7 +62,9 @@ An answer with a character that keyboards lack, such as kg/m³, is typed only if
 
 In every course, typing a different real term from the course (another card's answer) is a definite reject, so "my answer was right too" is not offered. When you add or reword a card, check whether another card's answer would also be right for it, and accept it if so. For example, "myocardium" is a fair answer to "Muscle tissue that forms the wall of the heart". Cards saved from the Science Dictionary are the exception: there, a different term is an ordinary miss.
 
-Never reorder or delete cards in a deck: saved progress refers to a card by its position. Add new cards at the end.
+Never reorder or delete cards in a deck. In GCSE and Human Biology, saved progress refers to a card by its position or ID. Add new cards at the end.
+
+In A-level, saved progress refers to a card by the clue and answer it was first published with. To reword one, change the clue or answer and add its first wording as the fifth item: `["new clue","answer",[],1,{was:["first clue","first answer"]}]`. If the card has no third or fourth item, put `[]` and its present value or `null` there. Copy the first wording exactly and never change it again, even if the card is reworded a second time. `check-alevel-card-ids.mjs` fails if any published card's progress would be lost.
 
 ## What to do, per card
 

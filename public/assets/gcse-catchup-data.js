@@ -961,7 +961,7 @@ modelLayout("reaction-rate", {
   worked: {title: "Compare two trials", lines: [
     "Trial A makes 9 cm³ of gas in 3 s. Trial B makes 9 cm³ of gas in 5 s.",
     "Both make the same total volume, so the amount of reactant used up is the same.",
-    "Mean rate for A = ⟦9|3⟧ = 3 cm³/s. Mean rate for B = ⟦9|5⟧ = 1.8 cm³/s. Trial A is faster."]}});
+    "Mean rate = ⟦volume of gas|time⟧. Mean rate for A = ⟦9|3⟧ = 3 cm³/s. Mean rate for B = ⟦9|5⟧ = 1.8 cm³/s. Trial A is faster."]}});
 modelLayout("crude-oil", {
   together: "Fractional distillation separates crude oil into fractions by boiling point, which is a physical change: the molecules stay the same. Cracking is a chemical change: long-chain hydrocarbons are broken into shorter alkanes and alkenes. Alkenes turn bromine water from orange to colourless.",
   worked: {title: "Crack a long hydrocarbon", lines: [
@@ -972,7 +972,7 @@ modelLayout("chromatography", {
   together: "Measure from the baseline to the centre of each spot and to the solvent front. Rf = ⟦distance moved by the spot|distance moved by the solvent front⟧. Matching Rf values, or spots at the same height in the same run, suggest the same substance.",
   worked: {title: "Calculate and use an Rf value", lines: [
     "A spot moves 2.4 cm and the solvent front moves 8.0 cm.",
-    "Rf = ⟦2.4|8.0⟧ = 0.30.",
+    "Rf = ⟦distance moved by substance|distance moved by solvent⟧ = ⟦2.4|8.0⟧ = 0.30.",
     "A reference dye run on the same paper has an Rf of 0.30, so the ink may contain that dye."]}});
 modelLayout("greenhouse", {
   together: "The Earth’s surface absorbs radiation from the Sun and emits infrared radiation. Greenhouse gases such as carbon dioxide and methane absorb some of that infrared and re-emit it in all directions, including back towards the surface. More greenhouse gas means more energy is returned to the surface, so the surface warms.",
@@ -991,12 +991,12 @@ modelLayout("forces-motion", {
   worked: {title: "Resultant force and acceleration", lines: [
     "A cyclist and bike of total mass 80 kg move right. The driving force is 60 N right and the resistive force is 60 N left. The resultant is 0 N, so the velocity is constant.",
     "The cyclist stops pedalling and the resultant becomes 20 N left.",
-    "a = ⟦20|80⟧ = 0.25 m/s². The acceleration is to the left, opposite to the motion, so the cyclist slows down."]}});
+    "F = m a, so a = ⟦F|m⟧ = ⟦20|80⟧ = 0.25 m/s². The acceleration is to the left, opposite to the motion, so the cyclist slows down."]}});
 modelLayout("wave-motion", {
   together: "A wave transfers energy without transferring matter: the particles oscillate about fixed positions while the wave travels. Wave speed = frequency × wavelength. In a transverse wave the oscillation is perpendicular to the direction of travel. In a longitudinal wave it is parallel.",
   worked: {title: "Calculate a wave speed", lines: [
     "A wave on a rope has a frequency of 5 Hz and a wavelength of 0.4 m.",
-    "Wave speed = 5 × 0.4 = 2 m/s.",
+    "Wave speed = frequency × wavelength = 5 × 0.4 = 2 m/s.",
     "A marker on the rope oscillates up and down five times each second but stays at the same place along the rope. Only the energy travels at 2 m/s."]}});
 modelLayout("electromagnet-switch", {
   together: "A current in a wire produces a magnetic field. A coil makes the field stronger, a larger current makes it stronger still, and a soft iron core strengthens it further. Reversing the current reverses the field. Soft iron loses most of its magnetism when the current is switched off.",
@@ -1013,7 +1013,7 @@ modelLayout("inheritance-cross", {
 modelLayout("density-and-gas-pressure", {
   together: "Density = ⟦mass|volume⟧. Gas pressure comes from particles colliding with the walls of the container. Heating a gas in a sealed rigid container increases the average speed of the particles, so they collide with the walls more often and with more force, and the pressure rises.",
   worked: {title: "Calculate a density and explain a pressure change", lines: [
-    "A metal block has a mass of 135 g and a volume of 50 cm³. Density = ⟦135|50⟧ = 2.7 g/cm³.",
+    "A metal block has a mass of 135 g and a volume of 50 cm³. Density = ⟦mass|volume⟧ = ⟦135|50⟧ = 2.7 g/cm³.",
     "A sealed rigid bottle of gas is heated. The number of particles and the volume stay the same.",
     "The particles move faster, so they hit the walls more often and with more force. The pressure increases."]}});
 modelLayout("salts-and-reactivity", {
@@ -1037,9 +1037,9 @@ modelLayout("radiation-types", {
 modelLayout("circuit-resistance", {
   together: "Resistance = ⟦potential difference|current⟧. If the same rise in potential difference gives a smaller rise in current, the resistance has increased. Electrical power = potential difference × current, and energy transferred = power × time.",
   worked: {title: "Use the filament lamp graph", lines: [
-    "On the graph, the filament lamp carries 2 A at 1 V. Its resistance is ⟦1|2⟧ = 0.5 Ω.",
+    "On the graph, the filament lamp carries 2 A at 1 V. V = I R, so R = ⟦V|I⟧ = ⟦1|2⟧ = 0.5 Ω.",
     "At 4 V the current is 4.2 A, so the resistance is ⟦4|4.2⟧ ≈ 0.95 Ω. The filament has warmed, so its resistance has increased.",
-    "At 4 V the power is 4 × 4.2 = 16.8 W. In 5 s the energy transferred is 16.8 × 5 = 84 J."]}});
+    "At 4 V, P = V I = 4 × 4.2 = 16.8 W. In 5 s, E = P t = 16.8 × 5 = 84 J."]}});
 modelLayout("electromagnetic-spectrum", {
   together: "From long to short wavelength the bands are radio, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays. Shorter wavelength means higher frequency. All electromagnetic waves are transverse and travel at the same speed in a vacuum. Ultraviolet, X-rays and gamma rays are ionising, so exposure is limited.",
   worked: {title: "Compare two bands", lines: [

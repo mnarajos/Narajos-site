@@ -1201,7 +1201,7 @@ additions.push({
  id:"f171-method-baseline-change",unit:"f171",area:5,section:"5.1.2",methodOrder:2,type:"number",level:"apply",
  stem:"A fictional monitoring service recorded 80 late reports at baseline and 68 after a reminder. What percentage of the baseline count was the fall? Give your answer to the nearest whole percent.",
  correct:15,answerUnit:"%",tolerance:1e-6,model:"15%",
- explain:"The fall is 80 − 68 = 12. Relative to the original count, ⟦12|80⟧ × 100% = 15%.",
+ explain:"The fall is 80 − 68 = 12. Percentage decrease = ⟦decrease|starting value⟧ × 100% = ⟦12|80⟧ × 100% = 15%.",
  numberFeedback:[[12,"12 is the number of reports, not the percentage."],[18,"This uses 68 as the denominator. The baseline count is 80."],[85,"This is the proportion that remained. Use the amount of change."]],
  safeNumberFeedback:[1],
  misconception:"The baseline is the denominator.",

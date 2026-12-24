@@ -14,6 +14,8 @@ on:
       - 'scripts/check-*-answer-wording.mjs'
       - 'workers/**'
       - 'scripts/check-alevel-topic1-key-terms.mjs'
+      - 'scripts/check-alevel-card-ids.mjs'
+      - 'scripts/fixtures/alevel-card-ids.json'
       - 'scripts/check-alevel-flashcard-learn-links.mjs'
       - 'scripts/check-human-biology.mjs'
       - 'scripts/check-human-key-terms.mjs'
@@ -45,6 +47,8 @@ on:
       - 'scripts/check-*-answer-wording.mjs'
       - 'workers/**'
       - 'scripts/check-alevel-topic1-key-terms.mjs'
+      - 'scripts/check-alevel-card-ids.mjs'
+      - 'scripts/fixtures/alevel-card-ids.json'
       - 'scripts/check-alevel-flashcard-learn-links.mjs'
       - 'scripts/check-human-biology.mjs'
       - 'scripts/check-human-key-terms.mjs'
@@ -89,6 +93,7 @@ jobs:
           node scripts/check-flashcard-match.mjs
           for check in scripts/check-*-answer-wording.mjs; do node "$check"; done # every answer-wording check, by name
           node scripts/check-alevel-topic1-key-terms.mjs
+          node scripts/check-alevel-card-ids.mjs
           node scripts/check-alevel-flashcard-learn-links.mjs
           node scripts/check-human-biology.mjs
           node scripts/check-human-key-terms.mjs

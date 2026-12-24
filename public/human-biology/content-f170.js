@@ -1111,7 +1111,7 @@ window.KeystoneHumanData={
           ],
           "scenario": {
             "prompt": "A person takes 15 breaths each minute, each with a tidal volume of 500 cm³. Calculate ventilation rate.",
-            "answer": "15 × 500 = 7500 cm³ min⁻¹ (7.5 L min⁻¹).",
+            "answer": "Ventilation rate = breathing rate × tidal volume = 15 × 500 = 7500 cm³ min⁻¹ (7.5 L min⁻¹).",
             "explain": "Include the time and volume units."
           }
         }
