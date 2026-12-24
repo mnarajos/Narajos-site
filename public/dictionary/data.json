@@ -8275,7 +8275,8 @@
       "definition": "A condition that restricts the rate of a process.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "Light intensity, temperature and carbon dioxide concentration can limit photosynthesis.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -11176,6 +11177,7 @@
       "definition": "An activated B lymphocyte that produces large amounts of antibody.",
       "subject": "Biology",
       "courses": [
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -15569,6 +15571,7 @@
       "definition": "Pressure-driven filtering of small molecules from blood into the kidney's nephron.",
       "subject": "Biology",
       "courses": [
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -16561,7 +16564,10 @@
       ],
       "note": "",
       "source": "https://cdn.sanity.io/files/p28bar15/green/5dc276802d32b2bed2c83109fcbfb3a9ce5b8724.pdf",
-      "aliases": [],
+      "aliases": [
+        "linked",
+        "linked genes"
+      ],
       "links": []
     },
     {
@@ -18735,6 +18741,2041 @@
       "note": "At a higher temperature, the particles have more kinetic energy.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
       "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1332",
+      "term": "rough endoplasmic reticulum",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A network of membranes with ribosomes attached. It helps make and process proteins for membranes or export.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1333",
+      "term": "Golgi apparatus",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A stack of membrane sacs that modifies, sorts and packages molecules such as proteins.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [
+        "Golgi",
+        "Golgi body"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1334",
+      "term": "lysosome",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A membrane-enclosed structure containing enzymes that break down substances inside a cell.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1335",
+      "term": "capsid",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A protein shell that encloses the genetic material of a virus.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1336",
+      "term": "acellular",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Having no cells as part of its structure.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1337",
+      "term": "supernatant",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The liquid above the solid material that has settled.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1338",
+      "term": "mitotic index",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The fraction of cells counted that are in mitosis.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1339",
+      "term": "passive immunity",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Protection from antibodies received from another source.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1340",
+      "term": "herd immunity",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Indirect protection that occurs when enough people are immune to make a disease less likely to spread.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1341",
+      "term": "reverse transcriptase",
+      "sense": "AQA A-level Biology",
+      "definition": "An enzyme that makes DNA by using RNA as the template.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1342",
+      "term": "spiracle",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "An opening on the body of an insect that lets air enter or leave its internal tubes.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1343",
+      "term": "countercurrent flow",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The flow of blood and water in opposite directions in gills.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "counter-current flow"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1344",
+      "term": "xerophyte",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A plant with features that help it survive where water is hard to obtain.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1345",
+      "term": "alveolus",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A tiny air sac in a lung. Oxygen and carbon dioxide move between its air and the nearby blood.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "alveoli"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1346",
+      "term": "exopeptidase",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "An enzyme that cuts peptide bonds at the ends of protein chains.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1347",
+      "term": "micelle",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A tiny cluster that lets products of fat digestion travel through watery fluid in the intestine.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "micelles"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1348",
+      "term": "lacteal",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A small lymph vessel inside a villus that takes up particles carrying absorbed fats.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1349",
+      "term": "tissue fluid",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The liquid in the spaces around tissue cells.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "Interstitial fluid"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1350",
+      "term": "cohesion",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Attraction between particles of the same substance.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Hydrogen bonds make water molecules stick to one another.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1351",
+      "term": "histones",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A protein that DNA wraps around to help package it in the nucleus.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [
+        "Histone"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1352",
+      "term": "splicing",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Removing introns from an RNA copy and joining the remaining sections together.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [
+        "RNA splicing"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1353",
+      "term": "non-disjunction",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Failure of chromosomes or sister chromatids to separate during cell division.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [
+        "nondisjunction"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1354",
+      "term": "haploid",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Having one complete set of chromosomes.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1355",
+      "term": "independent segregation",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The members of each chromosome pair separate independently of the other pairs in meiosis.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1356",
+      "term": "photoionisation",
+      "sense": "AQA A-level Biology",
+      "definition": "Light gives an electron enough energy to leave a molecule.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1357",
+      "term": "ribulose bisphosphate",
+      "sense": "AQA A-level Biology",
+      "definition": "The five-carbon molecule that combines with carbon dioxide in the Calvin cycle.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [
+        "RuBP"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1358",
+      "term": "glycerate 3-phosphate",
+      "sense": "AQA A-level Biology",
+      "definition": "A three-carbon molecule formed when carbon dioxide reacts with RuBP.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [
+        "GP"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1359",
+      "term": "glycolysis",
+      "sense": "AQA A-level Biology",
+      "definition": "A series of reactions that split glucose into two three-carbon molecules of pyruvate.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1360",
+      "term": "lactate",
+      "sense": "AQA A-level Biology",
+      "definition": "A three-carbon substance made when animal cells convert pyruvate without using oxygen.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1361",
+      "term": "link reaction",
+      "sense": "AQA A-level Biology",
+      "definition": "The step between glycolysis and the Krebs cycle that converts pyruvate to acetyl coenzyme A.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1362",
+      "term": "electron acceptor",
+      "sense": "AQA A-level Biology",
+      "definition": "A substance that takes up electrons.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1363",
+      "term": "ammonification",
+      "sense": "AQA A-level Biology",
+      "definition": "The release of ammonia or ammonium as decomposers break down nitrogen-containing compounds in dead material and waste.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1364",
+      "term": "mycorrhizae",
+      "sense": "AQA A-level Biology",
+      "definition": "An association between a fungus and the roots of a plant.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Fungal threads can help the plant take up water and mineral ions. The plant supplies sugars.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [
+        "Mycorrhiza"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1365",
+      "term": "leaching",
+      "sense": "AQA A-level Biology",
+      "definition": "Water moving through a material carries dissolved substances out of it.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1366",
+      "term": "saprobionts",
+      "sense": "AQA A-level Biology",
+      "definition": "An organism that feeds on dead material by releasing enzymes outside itself and absorbing the soluble products.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [
+        "Saprobiont"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1367",
+      "term": "tropism",
+      "sense": "AQA A-level Biology",
+      "definition": "Growth towards or away from the direction of a stimulus.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1368",
+      "term": "indoleacetic acid",
+      "sense": "AQA A-level Biology",
+      "definition": "A plant growth regulator that can change how much cells lengthen.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "IAA"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1369",
+      "term": "taxis",
+      "sense": "AQA A-level Biology",
+      "definition": "Directional movement of a whole organism towards or away from a stimulus.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1370",
+      "term": "kinesis",
+      "sense": "AQA A-level Biology",
+      "definition": "A change in speed or how often an organism turns in response to a stimulus.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "The movement itself has no fixed direction towards or away from the stimulus.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1371",
+      "term": "Pacinian corpuscle",
+      "sense": "AQA A-level Biology",
+      "definition": "A pressure receptor with layered tissue wrapped round a nerve ending.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1372",
+      "term": "generator potential",
+      "sense": "AQA A-level Biology",
+      "definition": "A change in voltage across the membrane of a sensory receptor when it detects a stimulus.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1373",
+      "term": "visual acuity",
+      "sense": "AQA A-level Biology",
+      "definition": "How clearly the eye can distinguish fine details.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1374",
+      "term": "myogenic",
+      "sense": "AQA A-level Biology",
+      "definition": "Starting within the muscle itself.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "The heartbeat starts in heart muscle without an impulse from a nerve.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1375",
+      "term": "sinoatrial node",
+      "sense": "AQA A-level Biology",
+      "definition": "A group of specialised cells in the right atrium that starts each normal heartbeat.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "SAN",
+        "SA node"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1376",
+      "term": "atrioventricular node",
+      "sense": "AQA A-level Biology",
+      "definition": "A group of heart cells that briefly delays the wave of electrical activity travelling from the atria to the ventricles.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "AVN",
+        "AV node"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1377",
+      "term": "sarcoplasmic reticulum",
+      "sense": "AQA A-level Biology",
+      "definition": "A network inside muscle fibres that stores calcium ions.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1378",
+      "term": "glycogenolysis",
+      "sense": "AQA A-level Biology",
+      "definition": "Breaking down stored glycogen.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "The liver can release glucose into the blood as a result.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1379",
+      "term": "glycogenesis",
+      "sense": "AQA A-level Biology",
+      "definition": "Making glycogen from glucose.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1380",
+      "term": "gluconeogenesis",
+      "sense": "AQA A-level Biology",
+      "definition": "Making new glucose from molecules that are not carbohydrates.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1381",
+      "term": "glomerulus",
+      "sense": "AQA A-level Biology",
+      "definition": "A knot of tiny blood vessels at the start of a nephron, where fluid is filtered out of the blood.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1382",
+      "term": "sex-linked",
+      "sense": "AQA A-level Biology",
+      "definition": "Inheritance of a gene carried on a sex chromosome.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+      "aliases": [
+        "Sex linkage",
+        "sex linked"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1383",
+      "term": "epistasis",
+      "sense": "AQA A-level Biology",
+      "definition": "When one gene affects how another gene shows up in a trait.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1384",
+      "term": "chi-squared",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A statistical test that compares observed counts in categories with counts expected under a starting claim.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/mathematical-requirements-and-exemplifications",
+      "aliases": [
+        "Chi-squared test",
+        "chi squared"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1385",
+      "term": "allopatric speciation",
+      "sense": "AQA A-level Biology",
+      "definition": "The formation of new species after populations are separated by a physical barrier.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1386",
+      "term": "intraspecific competition",
+      "sense": "AQA A-level Biology",
+      "definition": "Competition among members of the same species.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1387",
+      "term": "interspecific competition",
+      "sense": "AQA A-level Biology",
+      "definition": "Competition between members of different species.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1388",
+      "term": "pioneer species",
+      "sense": "AQA A-level Biology",
+      "definition": "A species among the first to establish itself in a newly available area.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1389",
+      "term": "climax community",
+      "sense": "AQA A-level Biology",
+      "definition": "A relatively stable late stage of succession for the conditions in that area.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1390",
+      "term": "frame shift",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A change in how bases are grouped into sets of three when the instructions for a protein are read.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Adding or removing a number of bases that is not a multiple of three can change the groups that follow.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [
+        "Frameshift"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1391",
+      "term": "totipotent",
+      "sense": "AQA A-level Biology",
+      "definition": "Able to give rise to all cell types needed for a whole organism, including supporting tissues such as the placenta in mammals.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1392",
+      "term": "induced pluripotent stem cells",
+      "sense": "AQA A-level Biology",
+      "definition": "A specialised cell that has been changed so it can again give rise to many types of body cell.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [
+        "Induced pluripotent stem cell",
+        "iPS cells",
+        "iPS"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1393",
+      "term": "siRNA",
+      "sense": "AQA A-level Biology",
+      "definition": "A short RNA that helps a cell find and silence messenger RNA with a matching sequence.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [
+        "Small interfering RNA"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1394",
+      "term": "sticky ends",
+      "sense": "AQA A-level Biology",
+      "definition": "Short, single-stranded tails at the ends of some DNA fragments.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1395",
+      "term": "transformation",
+      "sense": "AQA A-level Biology: genetic transformation",
+      "definition": "A cell takes up DNA from its surroundings.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [
+        "Transformation (genetics)"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1396",
+      "term": "marker gene",
+      "sense": "AQA A-level Biology",
+      "definition": "A gene whose easily identified effect can help show whether cells carry particular DNA.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1397",
+      "term": "hybridisation",
+      "sense": "AQA A-level Biology",
+      "definition": "Two strands of DNA, or a strand of DNA and one of RNA, pair where their base sequences match.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [
+        "DNA hybridisation"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1398",
+      "term": "VNTRs",
+      "sense": "AQA A-level Biology",
+      "definition": "A short DNA sequence repeated directly next to itself, with the number of copies varying between individuals.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [
+        "Variable number tandem repeat",
+        "VNTR",
+        "variable number tandem repeats"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1399",
+      "term": "threshold",
+      "sense": "AQA A-level Biology: action potential",
+      "definition": "The membrane voltage at which an action potential is triggered.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "Threshold potential"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1400",
+      "term": "acetylcholine",
+      "sense": "AQA A-level Biology",
+      "definition": "A chemical messenger released by some neurones, including those that activate skeletal muscle.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1401",
+      "term": "node of Ranvier",
+      "sense": "AQA A-level Biology",
+      "definition": "A small gap in the myelin coating of an axon.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "nodes of Ranvier"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1402",
+      "term": "power stroke",
+      "sense": "AQA A-level Biology",
+      "definition": "The movement of an attached myosin head that pulls on the thin actin filament.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "powerstroke"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1403",
+      "term": "aquaporins",
+      "sense": "AQA A-level Biology",
+      "definition": "A channel protein in a cell membrane that allows water to pass through.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "ADH increases the number of water channels in the collecting duct’s surface facing the filtrate.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "Aquaporin"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1404",
+      "term": "peptidoglycan",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A strong mesh of sugar chains linked by short chains of amino acids. It supports bacterial cell walls.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1405",
+      "term": "palindromic",
+      "sense": "AQA A-level Biology",
+      "definition": "A DNA sequence that reads the same on both strands when each is read in its usual direction.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [
+        "Palindromic DNA sequence"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1406",
+      "term": "I band",
+      "sense": "AQA A-level Biology",
+      "definition": "The region containing thin actin filaments without overlapping thick myosin filaments.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "I-band"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1407",
+      "term": "H zone",
+      "sense": "AQA A-level Biology",
+      "definition": "The central part of the thick filament region where the thin filaments do not overlap.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "H-zone"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1408",
+      "term": "actin",
+      "sense": "AQA A-level Biology",
+      "definition": "The protein that makes up most of the thin filaments in muscle.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1409",
+      "term": "myosin",
+      "sense": "AQA A-level Biology",
+      "definition": "The protein that makes up most of the thick filaments in muscle.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1410",
+      "term": "dipeptidase",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "An enzyme that separates two amino acids joined in a dipeptide.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1411",
+      "term": "DNA helicase",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "An enzyme that separates the two strands of DNA so each strand can be copied.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1412",
+      "term": "RNA polymerase",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "An enzyme that joins RNA nucleotides using a DNA strand as the template.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1413",
+      "term": "ATP synthase",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "An enzyme that joins ADP and inorganic phosphate to make ATP.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1414",
+      "term": "lysozyme",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "An enzyme that breaks bonds in bacterial cell walls.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1415",
+      "term": "mitochondrial matrix",
+      "sense": "AQA A-level Biology",
+      "definition": "The enclosed space inside the inner membrane of a mitochondrion.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1416",
+      "term": "smooth endoplasmic reticulum",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A network of membranes without attached ribosomes. One of its jobs is making lipids.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1417",
+      "term": "lamellae",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "One of the small, thin plates on a gill filament where gases diffuse between water and blood.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "Gill lamella",
+        "gill lamellae",
+        "lamella"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1418",
+      "term": "ileum",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The last part of the small intestine. It absorbs products of digestion.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1419",
+      "term": "proximal convoluted tubule",
+      "sense": "AQA A-level Biology",
+      "definition": "The folded section of a kidney tubule nearest Bowman’s capsule.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Most reabsorption takes place here.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "proximal tubule"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1420",
+      "term": "collecting duct",
+      "sense": "AQA A-level Biology",
+      "definition": "A tube that receives fluid from several kidney tubules.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Water can leave the duct before the remaining fluid passes out as urine.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "collecting ducts"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1421",
+      "term": "hypothalamus",
+      "sense": "AQA A-level Biology",
+      "definition": "A region at the base of the brain that helps coordinate automatic body functions.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "It detects changes in the concentration of the blood and makes ADH.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1422",
+      "term": "posterior pituitary",
+      "sense": "AQA A-level Biology",
+      "definition": "The rear part of a small gland under the brain.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "It stores and releases ADH made in the hypothalamus.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "posterior pituitary gland"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1423",
+      "term": "synaptic cleft",
+      "sense": "AQA A-level Biology",
+      "definition": "The narrow space between the cells at a synapse.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "A chemical messenger diffuses across it.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1424",
+      "term": "root nodules",
+      "sense": "AQA A-level Biology",
+      "definition": "A small swelling on some plant roots that houses microbes.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "In legumes, the microbes fix nitrogen.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [
+        "Root nodule"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1425",
+      "term": "NAD",
+      "sense": "AQA A-level Biology",
+      "definition": "A molecule that carries electrons between reactions.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1426",
+      "term": "active immunity",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Protection developed when your immune system responds to an antigen and can remember it.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1427",
+      "term": "sympathetic",
+      "sense": "AQA A-level Biology",
+      "definition": "A branch of the nervous system that automatically adjusts organs during activity or stress.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Its nerve impulses to the heart’s pacemaker can speed the heartbeat up.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "Sympathetic nervous system"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1428",
+      "term": "parasympathetic",
+      "sense": "AQA A-level Biology",
+      "definition": "A branch of the nervous system that automatically adjusts organs, especially when the body is at rest.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Its nerve impulses to the heart’s pacemaker can slow the heartbeat down.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "Parasympathetic nervous system"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1429",
+      "term": "sympatric speciation",
+      "sense": "AQA A-level Biology",
+      "definition": "The formation of new species within the same geographical area.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1430",
+      "term": "pluripotent",
+      "sense": "AQA A-level Biology",
+      "definition": "Able to give rise to all the main cell types of the body.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1431",
+      "term": "S phase",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The stage of the cell cycle in which DNA replicates.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [
+        "Synthesis phase"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1432",
+      "term": "anaphase",
+      "sense": "AQA AS and A-level Biology: mitosis",
+      "definition": "The stage of mitosis in which sister chromatids are pulled to opposite poles.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1433",
+      "term": "co-transport",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Movement of one substance down its gradient that carries another substance against its gradient.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "cotransport"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1434",
+      "term": "endopeptidase",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The protease that hydrolyses peptide bonds within a polypeptide, not at the ends.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1435",
+      "term": "chylomicron",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The lipoprotein made in ileum epithelial cells that carries triglycerides into the lymph.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "chylomicrons"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1436",
+      "term": "affinity",
+      "sense": "AQA A-level Biology: haemoglobin and oxygen",
+      "definition": "How readily haemoglobin associates with oxygen.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1437",
+      "term": "coronary arteries",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The blood vessels that supply the heart muscle with oxygenated blood.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "coronary artery"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1438",
+      "term": "atrioventricular valve",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The valve between an atrium and a ventricle.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1439",
+      "term": "mass flow",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Movement of a whole solution caused by a difference in pressure.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1440",
+      "term": "potometer",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Apparatus that measures the rate of water uptake by a leafy shoot.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1441",
+      "term": "chiasma",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Point where non-sister chromatids cross over.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [
+        "chiasmata"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1442",
+      "term": "net primary production",
+      "sense": "AQA A-level Biology",
+      "definition": "The chemical energy store in plant biomass after respiratory losses to the environment have been taken into account.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1443",
+      "term": "gross primary production",
+      "sense": "AQA A-level Biology",
+      "definition": "The chemical energy store in plant biomass, in a given area or volume.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1444",
+      "term": "acetylcholinesterase",
+      "sense": "AQA A-level Biology",
+      "definition": "The enzyme that hydrolyses acetylcholine in the synaptic cleft.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1445",
+      "term": "sarcolemma",
+      "sense": "AQA A-level Biology",
+      "definition": "The cell-surface membrane of a muscle fibre.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1446",
+      "term": "tropomyosin",
+      "sense": "AQA A-level Biology",
+      "definition": "The protein that blocks the myosin-binding sites on actin when a muscle is relaxed.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1447",
+      "term": "antidiuretic hormone",
+      "sense": "AQA A-level Biology",
+      "definition": "The hormone that makes the collecting duct more permeable to water.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "ADH"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1448",
+      "term": "codominant",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Describes two alleles that are both expressed in the phenotype of a heterozygote.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [
+        "codominance"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1449",
+      "term": "methylation",
+      "sense": "AQA A-level Biology",
+      "definition": "Adding methyl groups to DNA, which can stop a gene being transcribed.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1450",
+      "term": "proto-oncogene",
+      "sense": "AQA A-level Biology",
+      "definition": "A normal gene that stimulates cell division and can mutate into an oncogene.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [
+        "protooncogene"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1451",
+      "term": "tumour suppressor gene",
+      "sense": "AQA A-level Biology",
+      "definition": "A gene that slows cell division or helps repair DNA, preventing uncontrolled growth.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1452",
+      "term": "Schwann cell",
+      "sense": "AQA A-level Biology",
+      "definition": "Cell that wraps around an axon to form the myelin sheath.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "Schwann cells"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1453",
+      "term": "Taq polymerase",
+      "sense": "AQA A-level Biology",
+      "definition": "Heat-stable DNA polymerase used in PCR.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [
+        "Taq"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1454",
+      "term": "bivalent",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A pair of homologous chromosomes together in meiosis I.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1455",
+      "term": "allosteric site",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A site away from the active site where binding changes the enzyme’s activity.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1456",
+      "term": "translocation",
+      "sense": "AQA A-level Biology: ribosome during translation",
+      "definition": "The ribosome moving along mRNA one codon at a time.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [
+        "ribosomal translocation"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1457",
+      "term": "nucleoid",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Region of a prokaryotic cell containing the circular DNA.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1458",
+      "term": "capsomere",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "One protein subunit of a virus capsid.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [
+        "capsomeres"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1459",
+      "term": "trisomy",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Three copies of one chromosome.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1460",
+      "term": "glycoprotein",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Protein with a carbohydrate chain attached.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1461",
+      "term": "attachment protein",
+      "sense": "AQA AS and A-level Biology: virus",
+      "definition": "Viral protein that binds to a receptor on a host cell.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1462",
+      "term": "pulmonary ventilation rate",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The volume of air breathed per minute.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Tidal volume × breathing rate.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "PVR"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1463",
+      "term": "trachea",
+      "sense": "AQA AS and A-level Biology: insect respiratory system",
+      "definition": "One of the tubes that carries air into an insect from an opening in its body.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "tracheae"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1464",
+      "term": "oestrogen",
+      "sense": "AQA A-level Biology: steroid hormone",
+      "definition": "A group of steroid hormones involved in reproduction and other body functions.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "estrogen"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1465",
+      "term": "maltase",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The enzyme that hydrolyses maltose into two α-glucose molecules.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1466",
+      "term": "adenylate cyclase",
+      "sense": "AQA A-level Biology",
+      "definition": "The enzyme that converts ATP to cyclic AMP.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1467",
+      "term": "phagocytosis",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A cell surrounds and takes in a particle, such as a bacterium, inside a membrane sac.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Digestive enzymes can then break down the particle.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1468",
+      "term": "trachea",
+      "sense": "AQA AS and A-level Biology: mammalian respiratory system",
+      "definition": "The main tube leading from the throat towards the lungs.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "windpipe"
+      ],
       "links": []
     }
   ]

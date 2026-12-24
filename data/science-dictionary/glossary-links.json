@@ -1787,25 +1787,26 @@
     "entry": null
   },
   "tropomyosin": {
-    "entry": null
+    "entry": "SCI-1446",
+    "differs": "The dictionary uses the A-level flashcard’s specific resting-muscle role; the lesson gives a shorter structural description."
   },
   "myosin": {
-    "entry": null
+    "entry": "SCI-1409"
   },
   "actin": {
-    "entry": null
+    "entry": "SCI-1408"
   },
   "osmoreceptor": {
     "entry": null
   },
   "aquaporin": {
-    "entry": null
+    "entry": "SCI-1403"
   },
   "podocyte": {
     "entry": null
   },
   "glomerulus": {
-    "entry": null
+    "entry": "SCI-1381"
   },
   "bowmans-capsule": {
     "entry": null
@@ -1814,19 +1815,19 @@
     "entry": null
   },
   "glycogenesis": {
-    "entry": null
+    "entry": "SCI-1379"
   },
   "glycogenolysis": {
-    "entry": null
+    "entry": "SCI-1378"
   },
   "gluconeogenesis": {
-    "entry": null
+    "entry": "SCI-1380"
   },
   "autosome": {
     "entry": null
   },
   "epistasis": {
-    "entry": null
+    "entry": "SCI-1383"
   },
   "oestrogen-receptor-positive": {
     "entry": null
@@ -1898,28 +1899,28 @@
     "entry": null
   },
   "rough-endoplasmic-reticulum": {
-    "entry": null
+    "entry": "SCI-1332"
   },
   "smooth-endoplasmic-reticulum": {
-    "entry": null
+    "entry": "SCI-1416"
   },
   "golgi-apparatus": {
-    "entry": null
+    "entry": "SCI-1333"
   },
   "vesicle": {
     "entry": null
   },
   "lysosome": {
-    "entry": null
+    "entry": "SCI-1334"
   },
   "chitin": {
     "entry": null
   },
   "peptidoglycan": {
-    "entry": null
+    "entry": "SCI-1404"
   },
   "capsid": {
-    "entry": null
+    "entry": "SCI-1335"
   },
   "bacteriophage": {
     "entry": null
@@ -1961,7 +1962,7 @@
     "entry": null
   },
   "mitotic-index": {
-    "entry": null
+    "entry": "SCI-1338"
   },
   "tonoplast": {
     "entry": null
@@ -1973,7 +1974,7 @@
     "entry": null
   },
   "lysozyme": {
-    "entry": null
+    "entry": "SCI-1414"
   },
   "clonal-selection": {
     "entry": null
@@ -1985,7 +1986,7 @@
     "entry": null
   },
   "spiracle": {
-    "entry": null
+    "entry": "SCI-1342"
   },
   "tracheole": {
     "entry": null
@@ -1994,7 +1995,7 @@
     "entry": null
   },
   "gill-lamella": {
-    "entry": null
+    "entry": "SCI-1417"
   },
   "guard-cell": {
     "entry": null
@@ -2003,7 +2004,7 @@
     "entry": null
   },
   "xerophyte": {
-    "entry": null
+    "entry": "SCI-1344"
   },
   "cartilage": {
     "entry": null
@@ -2021,22 +2022,23 @@
     "entry": null
   },
   "endopeptidase": {
-    "entry": null
+    "entry": "SCI-1434",
+    "differs": "The dictionary retains peptide-bond and hydrolysis terminology; the lesson uses plainer wording."
   },
   "exopeptidase": {
-    "entry": null
+    "entry": "SCI-1346"
   },
   "dipeptidase": {
-    "entry": null
+    "entry": "SCI-1410"
   },
   "micelle": {
-    "entry": null
+    "entry": "SCI-1347"
   },
   "ileum": {
-    "entry": null
+    "entry": "SCI-1418"
   },
   "lacteal": {
-    "entry": null
+    "entry": "SCI-1348"
   },
   "systole": {
     "entry": null
@@ -2054,22 +2056,22 @@
     "entry": null
   },
   "histone": {
-    "entry": null
+    "entry": "SCI-1351"
   },
   "rna-splicing": {
-    "entry": null
+    "entry": "SCI-1352"
   },
   "frameshift": {
-    "entry": null
+    "entry": "SCI-1390"
   },
   "non-disjunction": {
-    "entry": null
+    "entry": "SCI-1353"
   },
   "polyploid": {
     "entry": null
   },
   "haploid": {
-    "entry": null
+    "entry": "SCI-1354"
   },
   "diploid": {
     "entry": null
@@ -2081,7 +2083,7 @@
     "entry": null
   },
   "glycerate-phosphate": {
-    "entry": null
+    "entry": "SCI-1358"
   },
   "triose-phosphate": {
     "entry": null
@@ -2093,7 +2095,7 @@
     "entry": null
   },
   "glycolysis": {
-    "entry": null
+    "entry": "SCI-1359"
   },
   "hexose-bisphosphate": {
     "entry": null
@@ -2102,7 +2104,7 @@
     "entry": null
   },
   "lactate": {
-    "entry": null
+    "entry": "SCI-1360"
   },
   "decarboxylation": {
     "entry": null
@@ -2120,13 +2122,13 @@
     "entry": null
   },
   "saprobiont": {
-    "entry": null
+    "entry": "SCI-1366"
   },
   "root-nodule": {
-    "entry": null
+    "entry": "SCI-1424"
   },
   "mycorrhiza": {
-    "entry": null
+    "entry": "SCI-1364"
   },
   "hypha": {
     "entry": null
@@ -2150,22 +2152,22 @@
     "entry": null
   },
   "pacinian-corpuscle": {
-    "entry": null
+    "entry": "SCI-1371"
   },
   "generator-potential": {
-    "entry": null
+    "entry": "SCI-1372"
   },
   "visual-acuity": {
-    "entry": null
+    "entry": "SCI-1373"
   },
   "fovea": {
     "entry": null
   },
   "sinoatrial-node": {
-    "entry": null
+    "entry": "SCI-1375"
   },
   "atrioventricular-node": {
-    "entry": null
+    "entry": "SCI-1376"
   },
   "medulla-oblongata": {
     "entry": null
@@ -2177,22 +2179,23 @@
     "entry": null
   },
   "threshold-potential": {
-    "entry": null
+    "entry": "SCI-1399"
   },
   "node-of-ranvier": {
-    "entry": null
+    "entry": "SCI-1401"
   },
   "synaptic-cleft": {
-    "entry": null
+    "entry": "SCI-1423"
   },
   "acetylcholine": {
-    "entry": null
+    "entry": "SCI-1400"
   },
   "acetylcholinesterase": {
-    "entry": null
+    "entry": "SCI-1444",
+    "differs": "The dictionary names hydrolysis and the synaptic cleft; the lesson uses a shorter explanatory context."
   },
   "sarcoplasmic-reticulum": {
-    "entry": null
+    "entry": "SCI-1377"
   },
   "glut4": {
     "entry": null
@@ -2201,7 +2204,7 @@
     "entry": null
   },
   "proximal-tubule": {
-    "entry": null
+    "entry": "SCI-1419"
   },
   "distal-tubule": {
     "entry": null
@@ -2219,19 +2222,20 @@
     "entry": null
   },
   "collecting-duct": {
-    "entry": null
+    "entry": "SCI-1420"
   },
   "hypothalamus": {
-    "entry": null
+    "entry": "SCI-1421"
   },
   "posterior-pituitary": {
-    "entry": null
+    "entry": "SCI-1422"
   },
   "monohybrid-cross": {
     "entry": null
   },
   "codominance": {
-    "entry": null
+    "entry": "SCI-1448",
+    "differs": "The dictionary keeps the allele and heterozygote terminology; the lesson uses plainer equivalent language."
   },
   "dihybrid-cross": {
     "entry": null
@@ -2240,10 +2244,10 @@
     "entry": null
   },
   "totipotent": {
-    "entry": null
+    "entry": "SCI-1391"
   },
   "pluripotent": {
-    "entry": null
+    "entry": "SCI-1430"
   },
   "multipotent": {
     "entry": null
@@ -2252,7 +2256,8 @@
     "entry": null
   },
   "dna-methylation": {
-    "entry": null
+    "entry": "SCI-1449",
+    "differs": "The dictionary adds the A-level transcription effect; the lesson introduces the chemical change."
   },
   "histone-acetylation": {
     "entry": null
@@ -2261,37 +2266,38 @@
     "entry": null
   },
   "sirna": {
-    "entry": null
+    "entry": "SCI-1393"
   },
   "metastasis": {
     "entry": null
   },
   "proto-oncogene": {
-    "entry": null
+    "entry": "SCI-1450",
+    "differs": "The dictionary includes the mutation to an oncogene; the lesson gives a shorter account."
   },
   "oncogene": {
     "entry": null
   },
   "reverse-transcriptase": {
-    "entry": null
+    "entry": "SCI-1341"
   },
   "cdna": {
     "entry": null
   },
   "palindromic-sequence": {
-    "entry": null
+    "entry": "SCI-1405"
   },
   "transgenic": {
     "entry": null
   },
   "dna-hybridisation": {
-    "entry": null
+    "entry": "SCI-1397"
   },
   "colorimeter": {
     "entry": null
   },
   "chi-squared-test": {
-    "entry": null
+    "entry": "SCI-1384"
   },
   "degrees-of-freedom": {
     "entry": null
@@ -2473,13 +2479,13 @@
     "entry": null
   },
   "dna-helicase": {
-    "entry": null
+    "entry": "SCI-1411"
   },
   "template-strand": {
     "entry": null
   },
   "atp-synthase": {
-    "entry": null
+    "entry": "SCI-1413"
   },
   "lactase": {
     "entry": null
@@ -2506,7 +2512,8 @@
     "entry": null
   },
   "co-transport": {
-    "entry": null
+    "entry": "SCI-1433",
+    "differs": "The dictionary includes the direction of both gradients; the lesson uses a shorter equivalent."
   },
   "co-transporter": {
     "entry": null
@@ -2524,13 +2531,13 @@
     "entry": null
   },
   "insect-trachea": {
-    "entry": null
+    "entry": "SCI-1463"
   },
   "mammal-trachea": {
-    "entry": null
+    "entry": "SCI-1468"
   },
   "alveolus": {
-    "entry": null
+    "entry": "SCI-1345"
   },
   "villus": {
     "entry": null
@@ -2548,7 +2555,7 @@
     "entry": null
   },
   "interstitial-fluid": {
-    "entry": null
+    "entry": "SCI-1349"
   },
   "mass-flow-hypothesis": {
     "entry": null
@@ -2563,7 +2570,7 @@
     "entry": null
   },
   "independent-segregation": {
-    "entry": null
+    "entry": "SCI-1355"
   },
   "courtship": {
     "entry": null
@@ -2581,7 +2588,7 @@
     "entry": null
   },
   "rubp": {
-    "entry": null
+    "entry": "SCI-1357"
   },
   "origin-line": {
     "entry": null
@@ -2608,22 +2615,23 @@
     "entry": null
   },
   "leaching": {
-    "entry": null
+    "entry": "SCI-1365"
   },
   "tropism": {
-    "entry": null
+    "entry": "SCI-1367"
   },
   "auxin": {
-    "entry": null
+    "entry": "SCI-1368"
   },
   "elongation": {
     "entry": null
   },
   "taxis": {
-    "entry": null
+    "entry": "SCI-1369",
+    "differs": "The dictionary preserves the A-level flashcard’s directional whole-organism wording; the lesson uses a shorter equivalent."
   },
   "kinesis": {
-    "entry": null
+    "entry": "SCI-1370"
   },
   "transducer": {
     "entry": null
@@ -2635,16 +2643,16 @@
     "entry": null
   },
   "myogenic": {
-    "entry": null
+    "entry": "SCI-1374"
   },
   "apex": {
     "entry": null
   },
   "sympathetic": {
-    "entry": null
+    "entry": "SCI-1427"
   },
   "parasympathetic": {
-    "entry": null
+    "entry": "SCI-1428"
   },
   "all-or-nothing": {
     "entry": null
@@ -2668,10 +2676,10 @@
     "entry": null
   },
   "i-band": {
-    "entry": null
+    "entry": "SCI-1406"
   },
   "h-zone": {
-    "entry": null
+    "entry": "SCI-1407"
   },
   "cross-bridge": {
     "entry": null
@@ -2701,7 +2709,7 @@
     "entry": null
   },
   "sex-linkage": {
-    "entry": null
+    "entry": "SCI-1382"
   },
   "segregation": {
     "entry": null
@@ -2719,7 +2727,7 @@
     "entry": null
   },
   "pioneer-species": {
-    "entry": null
+    "entry": "SCI-1388"
   },
   "insertion-mutation": {
     "entry": null
@@ -2734,7 +2742,7 @@
     "entry": null
   },
   "sticky-ends": {
-    "entry": null
+    "entry": "SCI-1394"
   },
   "in-vivo": {
     "entry": null
@@ -2743,7 +2751,7 @@
     "entry": null
   },
   "marker-gene": {
-    "entry": null
+    "entry": "SCI-1396"
   },
   "personalised-medicine": {
     "entry": null
@@ -2837,7 +2845,7 @@
     "entry": null
   },
   "mitochondrial-matrix": {
-    "entry": null
+    "entry": "SCI-1415"
   },
   "camp": {
     "entry": null
@@ -2846,7 +2854,7 @@
     "entry": null
   },
   "transformation": {
-    "entry": null
+    "entry": "SCI-1395"
   },
   "control-treatment": {
     "entry": null,
@@ -2880,13 +2888,13 @@
     "entry": null
   },
   "cohesion": {
-    "entry": null
+    "entry": "SCI-1350"
   },
   "immobilised-enzyme": {
     "entry": null
   },
   "acellular": {
-    "entry": null
+    "entry": "SCI-1336"
   },
   "cell-fractionation": {
     "entry": null
@@ -2895,13 +2903,13 @@
     "entry": null
   },
   "active-immunity": {
-    "entry": null
+    "entry": "SCI-1426"
   },
   "passive-immunity": {
-    "entry": null
+    "entry": "SCI-1339"
   },
   "herd-immunity": {
-    "entry": null
+    "entry": "SCI-1340"
   },
   "countercurrent-exchange": {
     "entry": null
@@ -2928,7 +2936,7 @@
     "entry": null
   },
   "rna-polymerase": {
-    "entry": null
+    "entry": "SCI-1412"
   },
   "taxon": {
     "entry": null
@@ -2940,7 +2948,7 @@
     "entry": null
   },
   "photoionisation": {
-    "entry": null
+    "entry": "SCI-1356"
   },
   "reduced-nadp": {
     "entry": null
@@ -2952,7 +2960,7 @@
     "entry": null
   },
   "electron-acceptor": {
-    "entry": null
+    "entry": "SCI-1362"
   },
   "carbon-fixation": {
     "entry": null
@@ -2961,7 +2969,7 @@
     "entry": null
   },
   "link-reaction": {
-    "entry": null
+    "entry": "SCI-1361"
   },
   "acetyl-coa": {
     "entry": null
@@ -2982,7 +2990,7 @@
     "entry": null
   },
   "ammonification": {
-    "entry": null
+    "entry": "SCI-1363"
   },
   "glucose-carrier": {
     "entry": null
@@ -3018,13 +3026,14 @@
     "entry": null
   },
   "power-stroke": {
-    "entry": null
+    "entry": "SCI-1402"
   },
   "insulin-resistance": {
     "entry": null
   },
   "adh": {
-    "entry": null
+    "entry": "SCI-1447",
+    "differs": "The dictionary gives the collecting-duct mechanism; the lesson describes its effect on urine."
   },
   "multiple-alleles": {
     "entry": null
@@ -3036,16 +3045,16 @@
     "entry": null
   },
   "allopatric-speciation": {
-    "entry": null
+    "entry": "SCI-1385"
   },
   "sympatric-speciation": {
-    "entry": null
+    "entry": "SCI-1429"
   },
   "intraspecific-competition": {
-    "entry": null
+    "entry": "SCI-1386"
   },
   "interspecific-competition": {
-    "entry": null
+    "entry": "SCI-1387"
   },
   "percentage-cover": {
     "entry": null
@@ -3057,7 +3066,7 @@
     "entry": null
   },
   "climax-community": {
-    "entry": null
+    "entry": "SCI-1389"
   },
   "colonisation": {
     "entry": null
@@ -3076,10 +3085,11 @@
     "entry": null
   },
   "ips-cell": {
-    "entry": null
+    "entry": "SCI-1392"
   },
   "tumour-suppressor": {
-    "entry": null
+    "entry": "SCI-1451",
+    "differs": "The dictionary gives the reviewed examples; the lesson gives the general role."
   },
   "in-vitro": {
     "entry": null
@@ -3088,7 +3098,7 @@
     "entry": null
   },
   "vntr": {
-    "entry": null
+    "entry": "SCI-1398"
   },
   "sampling-interval": {
     "entry": null
@@ -3125,7 +3135,7 @@
     "differs": "The glossary defines the verb, while the dictionary defines the corresponding noun inference."
   },
   "supernatant": {
-    "entry": null
+    "entry": "SCI-1337"
   },
   "emulsify": {
     "entry": null
@@ -3142,8 +3152,7 @@
     "reason": "The available entry defines a non-competitive inhibitor molecule; the lesson defines the inhibition process."
   },
   "nad": {
-    "entry": null,
-    "reason": "The available entry is specifically reduced NAD; the lesson describes NAD more generally."
+    "entry": "SCI-1425"
   },
   "frequency-ecology": {
     "entry": null
@@ -3235,8 +3244,8 @@
     "reason": "The available entry describes a person; this glossary meaning includes individuals of other species."
   },
   "limiting-factor": {
-    "entry": null,
-    "reason": "The available GCSE wording says the factor is in shortest supply, which is not a suitable general description for this A-level context."
+    "entry": "SCI-0503",
+    "differs": "The dictionary uses a fuller equivalent explanation of the A-level lesson meaning."
   },
   "gcse-protein": {
     "entry": null,
@@ -3247,12 +3256,12 @@
     "reason": "The available radioactivity entry describes emitted radiation rather than the nuclear change itself."
   },
   "gross-primary-production": {
-    "entry": null,
-    "reason": "The available gross primary productivity entry is a rate, while the glossary describes total energy over a period."
+    "entry": "SCI-1443",
+    "differs": "The dictionary uses the AQA specification wording, including area or volume; the lesson uses its course context."
   },
   "net-primary-production": {
-    "entry": null,
-    "reason": "The available net primary productivity entry does not explicitly describe the total amount over the period."
+    "entry": "SCI-1442",
+    "differs": "The dictionary uses the AQA specification wording; the lesson uses a shorter equivalent."
   },
   "partially-permeable": {
     "entry": null,
@@ -3735,12 +3744,10 @@
     "entry": "SCI-0053"
   },
   "phagocytosis": {
-    "entry": null,
-    "reason": "The available entry restricts phagocytosis to certain white blood cells, while the lesson uses the broader cellular process."
+    "entry": "SCI-1467"
   },
   "oestrogen": {
-    "entry": null,
-    "reason": "The available entry emphasises menstrual and female secondary sex roles, while the lesson describes the wider group of hormones."
+    "entry": "SCI-1464"
   },
   "random-sampling": {
     "entry": null,
