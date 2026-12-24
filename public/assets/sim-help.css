@@ -1,0 +1,15 @@
+/* Layout of the help row in the A-level practical simulations: see sim-help.js. */
+.task .ask .btn{flex:1 1 100%}
+.rt-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.rt-row .btn:only-child,.rt-row .btn:first-child:has(+.rt-ans),.rt-row .rt-ans{grid-column:1/-1}
+.rt-row .rt-ans[hidden]{display:none}
+.rt-box{border:2px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.6rem 0;background:var(--bg)}
+.rt-box:focus{outline:3px solid var(--acc);outline-offset:2px}
+.rt-box h4{margin:0 0 .5rem;font-size:1.05rem}
+.rt-box ol{margin:0 0 .7rem;padding:0;list-style:none}
+.rt-box li{position:relative;padding-left:1.6rem;margin:.5rem 0}
+.rt-box ol li::before{content:"↓";content:"↓"/"";position:absolute;left:.2rem;color:var(--acc);font-weight:700}
+.rt-box ol li:first-child::before,.rt-box ol.plain li::before{content:"•";content:"•"/"";left:.35rem}
+.rt-box ul{margin:.4rem 0;padding-left:1.2rem}
+.rt-box ul li{padding-left:.2rem}
+.rt-box p{margin:.6rem 0}
