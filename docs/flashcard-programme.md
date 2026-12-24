@@ -117,6 +117,8 @@ Done by 23 December 2026: one flashcard review in every course, topics chosen by
    If a difference is deliberate, add `"differs": "the reason"` to the link. Work in batches of about 40. Most of these choose between two wordings already on the site, so Codex can merge them. Put any that need new wording of Codex's own in a separate pull request for Claude.
 6. **Extend the check** so that it fails when a linked keyword and its dictionary entry differ and no reason is recorded. That check is what keeps one definition per course. Lesson pages do not need to load the dictionary.
 
+The live definition-link guard now runs on every pull request and on main. It checks the full keyword inventory, course flags, matching definitions and documented exceptions; fixture tests exercise failures. A separate reviewed-sense check preserves the explicit mappings from earlier batches, and the original GCSE sense check remains independent. The superseded batch-by-batch equality checks and their two A-level workflows are retired.
+
 **Claude's list:** read Codex's merged and waiting pull requests; switch on "a different real term is wrong" for GCSE and Human Biology once items 1 and 2 are merged; fix engine faults found on the way.
 
 Not planned: AI marking of meaning, personalised scheduling, four rating buttons, timed games, public student-made sets.
