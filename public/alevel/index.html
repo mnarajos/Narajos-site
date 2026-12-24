@@ -301,6 +301,8 @@ footer{padding-bottom:2.5rem;color:var(--muted);font-size:.9rem}
 .fig{overflow-x:auto;margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem}
 .gel-legend{margin:.45rem 0 0;font-size:.95rem;line-height:1.4;color:var(--ink)}
 .fig svg{display:block;width:100%;height:auto;max-width:28rem;margin:0 auto}
+.fig img{display:block;width:auto;height:auto;max-width:100%;max-height:22rem;margin:0 auto;border-radius:8px}
+.stem-part{display:block}.stem-part+.stem-part{margin-top:.6rem}
 .fig details{margin-top:.4rem;font-size:.9rem}
 .fig summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
 .fig table{border-collapse:collapse;margin:.4rem 0;font-size:.92rem}
@@ -762,6 +764,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/yeast-evidence/learning.js"></script>
 <script src="/alevel/membrane-pilot.js"></script>
 <script src="/alevel/plant-transport/plant-transport.js"></script>
+<script src="/alevel/photo-questions.js"></script>
 <script src="/alevel/essay-practice.js"></script>
 <script src="/alevel/drawing-bank.js"></script>
 <script src="/alevel/drawing-worked.js"></script>
@@ -5805,6 +5808,16 @@ P3GROUPS.forEach(function(g){
  g.members.forEach(function(id){P3ALIAS[g.t+"-"+id]=g.id;});
 });
 
+/* Photo-stimulus questions (alevel/photo-questions.js): each photograph is a figure named "photo:<name>". */
+(function(){
+ var bank=window.ALEVEL_PHOTO_QUESTIONS;if(!bank)return;
+ Object.keys(bank.photos).forEach(function(name){var p=bank.photos[name];FIGS["photo:"+name]=function(){
+  return '<img src="'+esc(p.src)+'" width="'+p.w+'" height="'+p.h+'" alt="'+esc(p.alt)+'">'+
+   '<details class="photo-credit"><summary>Photo credit</summary><p>'+p.credit.map(function(c){return c[1]?'<a href="'+esc(c[1])+'">'+esc(c[0])+'</a>':esc(c[0]);}).join(" · ")+'</p></details>';};});
+ bank.questions.forEach(function(entry){var at=entry[0].indexOf("-"),id=entry[0].slice(at+1);
+  DATA[entry[0].slice(0,at)].concepts.find(function(c){return c.id===id;}).qs.push(entry[1]);});
+})();
+
 /* ---------- Prepare data ---------- */
 Object.keys(DATA).forEach(function(t){
  var T=DATA[t];T.byId={};
@@ -5832,6 +5845,8 @@ function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAl
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function sup(h){return h.replace(/\^(-?\d+[+-]?|[+-])/g,function(m,p){return "<sup>"+p.replace("-","−")+"</sup>";}).replace(/(^|[^_])_([a-z0-9]+)/g,"$1<sub>$2</sub>");}
 function fmt(s){return sup(esc(s)).replace(/\bNOT\b/g,"<strong>not</strong>");}
+/* A question can start with a paragraph about its photograph: a line break in q.q separates the paragraphs. */
+function stemHTML(s){var parts=String(s).split("\n");return parts.length<2?fmt(s):parts.map(function(x){return '<span class="stem-part">'+fmt(x)+'</span>';}).join(" ");}
 function rich(s){return sup(String(s));}
 function plain(s){return String(s).replace(/<[^>]+>/g,"").replace(/_/g,"").replace(/\^(-?\d+)/g," to the power $1");}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -8327,7 +8342,7 @@ function showQ(){
   (L.c&&L.c.passage?passageHTML(L.c.passage,L.psgOpen!==false):'')+
   (q.fig&&q.t!=="tap"?figHTML(q.fig):'')+
   (L.slop&&q.lv?(q.t==="steps"?(L.ex?exHTML(L.ex,false):''):slopEx(q,q.lv===1)):'')+
-  '<fieldset class="q"><legend>'+fmt(q.q)+(q.t==="short"?' <span class="mk">('+q.marks.length+' marks)</span>':'')+'</legend>'+(q.criticalValues?'<div class="question-table-scroll" role="region" tabindex="0" aria-label="Critical values"><table><caption>Upper critical values of χ²</caption><thead><tr><th scope="col">Degrees of freedom</th><th scope="col">P = 0.05</th><th scope="col">P = 0.01</th></tr></thead><tbody>'+q.criticalValues.map(function(row){return '<tr><th scope="row">'+esc(String(row[0]))+'</th><td>'+esc(Number(row[1]).toFixed(2))+'</td><td>'+esc(Number(row[2]).toFixed(2))+'</td></tr>';}).join('')+'</tbody></table></div>':'')+body+'</fieldset>'+
+  '<fieldset class="q"><legend>'+stemHTML(q.q)+(q.t==="short"?' <span class="mk">('+q.marks.length+' marks)</span>':'')+'</legend>'+(q.criticalValues?'<div class="question-table-scroll" role="region" tabindex="0" aria-label="Critical values"><table><caption>Upper critical values of χ²</caption><thead><tr><th scope="col">Degrees of freedom</th><th scope="col">P = 0.05</th><th scope="col">P = 0.01</th></tr></thead><tbody>'+q.criticalValues.map(function(row){return '<tr><th scope="row">'+esc(String(row[0]))+'</th><td>'+esc(Number(row[1]).toFixed(2))+'</td><td>'+esc(Number(row[2]).toFixed(2))+'</td></tr>';}).join('')+'</tbody></table></div>':'')+body+'</fieldset>'+
   /* (GCSE physics equation sheet removed: Paper 3 ids also start with p) */
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
   '<div class="actions"><button class="btn primary big" id="act" type="submit">'+(q.t==="short"?"Review answer":"Check")+'</button></div><div class="q-support"><button type="button" class="btn" id="hint">Hint</button>'+(function(rt){return rt?'<a class="btn q-reteach"'+(rt.fallback?' data-fallback="1"':'')+' href="'+esc(rt.href)+'">'+esc(rt.label)+'</a>':'';})(reteachTarget(q))+'<button class="btn" id="idk" type="button"'+(window.__ksNoSupportWait?'':' hidden')+'>Show answer</button></div><div id="hintbox" class="hintbox" tabindex="-1" hidden></div></form>';

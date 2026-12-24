@@ -488,6 +488,8 @@ jobs:
         run: node scripts/check-gcse-learn-questions.mjs
       - name: GCSE photo questions in Revise
         run: node scripts/check-gcse-photo-questions.mjs
+      - name: A-level photo questions in Revise
+        run: node scripts/check-alevel-photo-questions.mjs
       - name: Check answer positions in lessons
         run: node scripts/check-lesson-option-order.mjs
       - name: Test GCSE B1 Learn and Revise routes
