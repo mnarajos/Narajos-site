@@ -129,14 +129,12 @@ try {
     const assignment='independent-practice/glucose-evidence/#liver';
     await p.locator('.lesson-more a[href="/alevel/'+assignment+'"]').press('Enter');
     await p.waitForURL(course+assignment);
-    const signalling=p.locator('section[aria-labelledby="liver"]');
+    const signalling=p.locator('#liver');
     // The link opens the section's first question; the next opens once that one is marked.
-    const write=async q=>signalling.locator(q).getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
-    await write('#q4');
-    assert.equal(await signalling.locator('#q5').isVisible(),false);
-    await signalling.getByRole('button',{name:'Continue to Q5',exact:true}).press('Enter');
-    await write('#q5');
-    assert.match(await signalling.innerText(),/do not prove.*blocks the glucagon receptor/i);
+    const write=async q=>signalling.locator(q).getByRole('button',{name:/^I've written my answers?$/}).press('Enter');
+    await write('#q2');
+    assert.equal(await p.locator('#q3').isVisible(),false);
+    assert.match(await signalling.innerText(),/How to read the question.*converts ATP to cyclic AMP/is);
     await signalling.getByRole('link',{name:'The second messenger model',exact:true}).press('Enter');
     await p.waitForURL(course+'#catchup-a6-secondmsg');
 

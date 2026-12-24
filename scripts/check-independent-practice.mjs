@@ -17,11 +17,12 @@ import { servePublic } from './browser-test-site.mjs';
 
 const PAGES = ['antimicrobial-evidence', 'co-transport', 'lung-function', 'recombinant-dna', 'gene-control', 'plant-transport-evidence',
   'haemoglobin-evidence', 'lipid-evidence', 'probe-screening',
-  'stem-cell-evidence', 'fingerprint-evidence', 'heart-dissection-evidence'].map(name => ({
+  'stem-cell-evidence', 'fingerprint-evidence', 'heart-dissection-evidence',
+  'adh-evidence', 'glucose-evidence', 'auxin-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
-const HELD_IN_PAGE = ['adh-evidence', 'auxin-evidence', 'diversity-evidence', 'enzyme-rate-evidence', 'fractionation-evidence',
-  'gene-expression-evidence', 'glucose-evidence', 'hiv-evidence', 'immunity-evidence',
+const HELD_IN_PAGE = ['diversity-evidence', 'enzyme-rate-evidence', 'fractionation-evidence',
+  'gene-expression-evidence', 'hiv-evidence', 'immunity-evidence',
   'muscle-fibre-evidence', 'neural-evidence', 'nutrient-cycles', 'polymer-evidence', 'population-evidence',
   'productivity-evidence', 'receptor-evidence', 'replication-evidence', 'transect-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
@@ -35,6 +36,13 @@ const fill = (text, values) => String(text).replace(/\{(\w+)\}/g, (m, k) => (k i
 const plain = html => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
 
 // ---------- 1. data ----------
+// Owner rule, 24 December 2026: no graph drawing in Independent Practice, and nothing that needs a printed copy.
+for (const page of [...PAGES, ...HELD_IN_PAGE]) {
+  const html = await readFile(page.dir + 'index.html', 'utf8'), asked = html.replace(/<details[\s\S]*?<\/details>/g, '').replace(/<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
+  assert.doesNotMatch(await readFile(page.dir + 'marking.js', 'utf8'), /graph paper/i, `${page.path}: no graph paper needed`);
+  assert.doesNotMatch(asked, /\b(plot|draw|sketch)\b[^.]*\b(graph|curves?|axes)\b|\bprint(ed)? (out|copy|sheet)\b/i, `${page.path}: nothing to plot or print`);
+}
+
 for (const page of PAGES) {
   const cfg = await loadConfig(page);
   const html = await readFile(page.dir + 'index.html', 'utf8');
@@ -94,6 +102,7 @@ for (const page of PAGES) {
       // Without JavaScript the page shows set A and a plain review: keep it in step with marking.js.
       for (const m of html.matchAll(/data-ip-v="(\w+)">([^<]*)</g)) assert.equal(m[2], values[m[1]], `${cfg.id} page value ${m[1]}`);
       const review = plain(html);
+      for (const q of cfg.questions) for (const p of q.parts) if (p.ask) assert.ok(review.includes(p.ask), `${cfg.id}: no-JavaScript review explains how to read Q${p.id}`);
       for (const q of cfg.questions) for (const p of q.parts) for (const pt of p.points) { const short = fill(pt.short || pt, values).replace(/__/g, ''); assert.ok(review.includes(short), `${cfg.id}: no-JavaScript review has "${short}"`); }
     }
     if (cfg.id === 'alevel/gene-control') {
@@ -191,6 +200,32 @@ for (const page of PAGES) {
       assert.ok(n('ve3') > n('ao3') && n('ve3') > n('at3'), `${set}: ejection at time 3`);
       assert.equal(n('lMean'), mean('l')); assert.equal(n('rMean'), mean('r')); assert.equal(n('ratio'), mean('l') / mean('r'));
     }
+    if (cfg.id === 'alevel/adh-evidence') {
+      const n = k => Number(values[k].replace('−', '-'));
+      for (const k of ['A', 'B', 'C']) assert.equal(n('gap' + k), -100 - n('out' + k));
+      assert.equal(n('pct'), Math.round((n('rateB') - n('rateC')) / n('rateB') * 100)); assert.equal(n('drop').toFixed(1), (n('rateB') - n('rateC')).toFixed(1));
+      // Rate rises with channel proteins at one gradient, and with the gradient at one number of channel proteins.
+      assert.equal(n('gapA'), n('gapB')); assert.ok(Math.abs(n('rateB') / n('rateA') - n('chB') / n('chA')) < 1e-9, `${set}: A and B`);
+      assert.equal(n('chB'), n('chC')); assert.ok(Math.abs(n('rateB') / n('rateC') - n('gapB') / n('gapC')) < 1e-9, `${set}: B and C`);
+      assert.ok(n('chZ') > n('chA') && n('chZ') < n('chB'), `${set}: Z has a small response`);
+      assert.notEqual(values.pct, values.wrongPct);
+    }
+    if (cfg.id === 'alevel/glucose-evidence') {
+      const n = k => Number(values[k]);
+      for (const g of ['c', 'y']) assert.equal(values[g + 'Pct'], ((n(g + '30') - n(g + '120')) / n(g + '30') * 100).toFixed(1));
+      assert.equal(n('c0'), n('y0')); assert.ok(n('cPct') > n('yPct'), `${set}: glucose falls less in group Y`);
+      assert.ok(n('t2') > 3 * n('t3') && n('t4') > 3 * n('t3') && n('t3') > n('t1'), `${set}: Z acts before cAMP`);
+      const step = n('abs0') - n('abs2');
+      for (const c of [2, 4, 6]) assert.ok(Math.abs(n('abs' + c) - n('abs' + (c + 2)) - step) < 1e-9 && step > 0, `${set}: absorbance falls in a straight line`);
+      assert.equal(n('urine'), n('dilute') * (n('water') + 1)); assert.ok(n('dilute') < 8, `${set}: inside the calibration range`);
+    }
+    if (cfg.id === 'alevel/auxin-evidence') {
+      const n = k => Number(values[k]), all = k => [0, 1, 2, 3, 4].map(i => n(k + i));
+      assert.ok(all('root').every((x, i, a) => !i || x < a[i - 1]), `${set}: IAA inhibits roots`);
+      const sh = all('shoot'); assert.ok(sh[1] > sh[0] && sh[2] > sh[1] && sh[3] < sh[2] && sh[4] < sh[0], `${set}: shoots peak at 0.04`);
+      assert.ok(Math.abs((n('root0') - n('root2')) / n('root0') * 100 - n('pct')) < 1e-9, `${set}: whole-number percentage`);
+      assert.equal(n('pct') + n('wrongPct'), 100); assert.notEqual(values.pct, values.wrongPct);
+    }
     if (cfg.id === 'alevel/recombinant-dna') {
       const n = k => Number(values[k]), total = n('start') * 2 ** n('cycles');
       const [mantissa, exponent] = total.toExponential(2).split('e+');
@@ -238,6 +273,7 @@ async function markQuestion(page, q, values, all) {
   }
   if (all) for (const tick of await labels.locator('input').all()) await tick.check();
   assert.equal(await box.locator('.ip-summary strong').innerText(), q.parts.map(p => `Q${p.id}: ${all ? p.marks : 0}/${p.marks}`).join(', '));
+  assert.equal(await box.locator('.ip-ask').count(), q.parts.filter(p => p.ask).length, `Q${q.n}: how to read the longer parts`);
   assert.equal(await box.locator('.model-answer li').count(), q.model.length, `Q${q.n}: model answer follows the points`);
 }
 
@@ -370,7 +406,7 @@ try {
     await dark.context().close();
   }
   // Links from lessons into a section or a question open it straight away.
-  for (const [path, ids] of [['glucose-evidence/#liver', ['q1', 'q4']], ['heart-dissection-evidence/#function', ['q1', 'q2']], ['haemoglobin-evidence/#fish-exchange', ['q1', 'q4']], ['stem-cell-evidence/#different-proteins', ['q1', 'q2']]]) {
+  for (const [path, ids] of [['glucose-evidence/#liver', ['q1', 'q2']], ['heart-dissection-evidence/#function', ['q1', 'q2']], ['haemoglobin-evidence/#fish-exchange', ['q1', 'q4']], ['stem-cell-evidence/#different-proteins', ['q1', 'q2']]]) {
     const linked = await (await browser.newContext()).newPage(); await quiet(linked);
     await linked.goto(base + '/alevel/independent-practice/' + path);
     assert.deepEqual(await linked.locator('.ip-q:visible').evaluateAll(a => a.map(x => x.id)), ids, path);

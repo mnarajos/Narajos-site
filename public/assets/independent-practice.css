@@ -54,7 +54,6 @@
 .ip-q .ip-review-h{margin:.25rem 0 .5rem;font-size:1.05rem}
 .ip-answer-figure{margin:.5rem 0 1rem;max-width:32rem}
 .ip-answer-figure img{display:block;width:100%;height:auto}
-.ip-ask{margin:.35rem 0 .1rem;font-weight:700}
 .ip-line{margin:.35rem 0}
 .ip-ratings{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
 .ip-link-btn{font:inherit;background:none;border:0;padding:.2rem;color:var(--skin-accent,#1f6f68);text-decoration:underline;cursor:pointer;min-height:44px}
@@ -101,5 +100,7 @@
   h2,figure,.data-table{break-after:avoid}
   .data-table{overflow:visible}
 }
+/* What a longer question wants, above its marking points. */
+.model-points-check .ip-ask,.model-points .ip-ask{font-weight:400;margin:.2rem 0 .6rem;padding:.5rem .7rem;border-inline-start:3px solid var(--ip-card-on-line,#41857d);background:var(--ip-card-on,#ebf5f4)}
 /* A long word in the page title wraps when text is enlarged on a phone. */
 .homework h1{overflow-wrap:break-word;hyphens:auto}
