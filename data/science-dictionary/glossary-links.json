@@ -51,7 +51,8 @@
     "entry": "SCI-0446"
   },
   "aaq-neurotransmitter": {
-    "entry": "SCI-0578"
+    "entry": "SCI-0578",
+    "differs": "This lesson retains the synapse context for the broader nearby-target-cell dictionary meaning."
   },
   "aaq-ovulation": {
     "entry": "SCI-0625"
@@ -66,7 +67,8 @@
     "entry": "SCI-0666"
   },
   "aaq-placebo": {
-    "entry": "SCI-0673"
+    "entry": "SCI-0673",
+    "differs": "This lesson specifies the absence of the active substance being tested in a medicine trial."
   },
   "aaq-placenta": {
     "entry": "SCI-0674"
@@ -78,7 +80,8 @@
     "entry": "SCI-0816"
   },
   "aaq-serial-dilution": {
-    "entry": "SCI-0827"
+    "entry": "SCI-0827",
+    "differs": "The lesson explains that each dilution is made from the preceding solution, a useful practical step."
   },
   "aaq-tissue": {
     "entry": "SCI-0917"
@@ -3445,7 +3448,8 @@
     "entry": "SCI-0187"
   },
   "aaq-erythrocyte": {
-    "entry": "SCI-0758"
+    "entry": "SCI-0758",
+    "differs": "The keyword is a scientific synonym of the dictionary heading, so naming the red blood cell in this lesson would make the dictionary definition circular."
   },
   "aaq-partial-pressure": {
     "entry": "SCI-1031"
@@ -3517,7 +3521,8 @@
     "entry": "SCI-0507"
   },
   "erythrocyte": {
-    "entry": "SCI-0758"
+    "entry": "SCI-0758",
+    "differs": "The keyword is a scientific synonym of the dictionary heading, so naming the red blood cell in this lesson would make the dictionary definition circular."
   },
   "capillary": {
     "entry": "SCI-0114"

@@ -248,6 +248,12 @@ Object.assign(pairs, {
   "aaq-adverse-effect": "SCI-0024",
   "aaq-dose-response": "SCI-0272"
 });
+Object.assign(pairs, {
+  "aaq-microscopy-resolution": "SCI-1159",
+  "aaq-screening": "SCI-0816",
+  "aaq-immunosuppression": "SCI-0446",
+  "aaq-ovulation": "SCI-0625"
+});
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);

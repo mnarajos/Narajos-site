@@ -47,4 +47,10 @@ for (const [keyword, id] of pairs) {
   assert(rows[0].courses.includes('aaq'),id+': Human Biology course');
   assert.equal(lesson[0].meaning,rows[0].definition,keyword+': definition matches');
 }
-console.log('Human Biology glossary: '+pairs.length+' reviewed definitions match the dictionary.');
+const links=JSON.parse(read('data/science-dictionary/glossary-links.json'));
+for(const word of c.window.SiteVocabularyData.filter(word=>word.id.startsWith('aaq-'))){
+  const link=links[word.id];assert(link,word.id+': inventory record');if(link.entry===null)continue;
+  const entry=entries.find(row=>row.id===link.entry);assert(entry?.courses.includes('aaq'),word.id+': Human Biology entry');
+  if(word.meaning!==entry.definition)assert(typeof link.differs==='string'&&link.differs.trim(),word.id+': unreviewed definition difference');
+}
+console.log('Human Biology glossary: reviewed links, meanings and deliberate differences checked.');

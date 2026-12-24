@@ -46,3 +46,5 @@ Another 30 KS3 and OCR Human Biology lessons use existing course-tagged dictiona
 The GCSE control-variable entry keeps the existing lesson wording that a factor is held the same. AQA 8464/C/2F June 2023 Q04.2 asks pupils to identify the held-constant factors; the broader existing entry, including monitored observational factors, remains for other courses. GCSE saved cards move to the new entry.
 
 Eleven intentionally different KS3/GCSE wordings are recorded in the link inventory: the KS3 lessons keep introductory language or a plant-specific context, and the GCSE boiling-point lesson avoids A-level vapour-pressure terminology. These are not unreviewed discrepancies.
+
+The remaining Human Biology meanings are reviewed: microscope resolution and screening use the existing dictionary wording; immunosuppression and ovulation use the existing Human Biology lesson wording. The OCR specification lists ovulation and screening but does not supply a detailed definition. Documented exceptions retain the erythrocyte synonym, serial-dilution procedure, synapse context and medicine-trial placebo context.

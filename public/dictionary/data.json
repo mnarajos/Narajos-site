@@ -7366,12 +7366,12 @@
       "id": "SCI-0446",
       "term": "immunosuppression",
       "sense": "General",
-      "definition": "Reducing immune-system activity, for example to prevent transplanted organ rejection.",
+      "definition": "A reduction in immune activity.",
       "subject": "Biology",
       "courses": [
         "aaq"
       ],
-      "note": "",
+      "note": "Medicines used after a transplant can reduce rejection risk but increase vulnerability to infection.",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
       "aliases": [],
       "links": []
@@ -10326,7 +10326,7 @@
       "id": "SCI-0625",
       "term": "ovulation",
       "sense": "General",
-      "definition": "Release of a mature egg cell from an ovary.",
+      "definition": "Release of an egg cell from an ovary.",
       "subject": "Biology",
       "courses": [
         "gcse",
