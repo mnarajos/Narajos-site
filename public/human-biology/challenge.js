@@ -314,12 +314,12 @@ function intro(unit,mode="learn",areaCode){
  const compactTopic=mode==="learn"&&area&&(!f170||area.code==="a1");
  // Overview: whole-unit practice is one Mixed questions button. Lesson-level Revise and Challenge are on each lesson row and its tabs.
  // A short quiet list keeps the few other entries: mistakes (only when there are some),
- // 1- to 4-mark questions (F170), 6- and 9-mark questions (F171) and Build Understanding.
+ // 1- to 4-mark questions, 6- and 9-mark questions (F171) and Build Understanding.
  const weakCount=unitStats(unit).weak;
  const shortcuts=[
   ...(weakCount?[[prefix+"weak","Practise "+weakCount+" question"+(weakCount===1?"":"s")+" you got wrong"]]:[]),
+  ...(!knowledge?[[prefix+"short-answers","1- to 4-mark questions"]]:[]),
   ...(!f170&&!knowledge?[[prefix+"clinical","6- and 9-mark questions"]]:[]),
-  ...(f170?[[prefix+"short-answers","1- to 4-mark questions"]]:[]),
   ...(!knowledge&&ladders?[[prefix+"build","Build Understanding"]]:[])
  ];
  const back=area?["challenge/"+unit,titleText]:["home","Human Biology overview"];
@@ -472,7 +472,7 @@ function adaptQuickMixEnd(){
 function makeSession(unit,scope,route,origin){
  if(ladders&&scope==="build")return progressionMenu(unit);
  if(unit==="f171"&&scope==="clinical")return showClinicalCases();
- if(unit==="f170"&&scope==="short-answers")return showShortAnswers();
+ if(shortAnswerPages[unit]&&scope==="short-answers")return showShortAnswers(unit);
  var point=ladders&&ladders.get(scope);
  if(point&&point.unit!==unit)return intro(unit);
  var selected=filter(unit,scope);if(scope!=="focus-ventilation")selected=rotatePool(selected);if(!selected.length){show('<div class="k-wrap"><p class="crumb"><a href="#challenge/'+unit+'">← Exam unit</a></p><div class="paper panel"><h1>No questions here yet</h1><p>Try a mixed set or choose another area.</p><a class="button primary" href="#challenge/'+unit+'/all">Start mixed questions</a></div></div>');return;}
@@ -549,19 +549,29 @@ function showClinicalCases(){
   '<dt><strong>Discuss</strong></dt><dd>Weigh evidence, implications and limitations to reach a justified view.</dd>'+
   '</dl></details></div>');
 }
-// F170 has no long questions: every part of the papers read so far is worth 1 to 4 marks. Questions with a tariff are listed by command word.
-function showShortAnswers(){
+// Short questions with a tariff (1 to 4 marks), listed by what the student has to do. F170 has no longer questions; F171 also has 6- and 9-mark questions.
+const shortAnswerPages={
+ f170:{intro:"So far, every part of an F170 question has been worth 1 to 4 marks. The number of marks tells you how many points to make. Allow about 1 minute for each mark.",groups:[
+  ["outline","State and outline",["State: write a short fact. You do not need a reason.","Outline: write one short sentence for each mark.","For a difference, say something about both things. Use ‘but’."]],
+  ["describe","Describe and explain",["Describe: say what happens, in order.","Explain: give a reason. Use ‘because’ or ‘so’.","If a question has two or three parts, answer every part."]],
+  ["sentences","Complete the sentences",["Read the whole sentence before you choose a word.","Never leave a gap. A guess can earn a mark."]],
+  ["calculate","Calculate",["Write every step. Your working can earn marks, even if the final answer is wrong.","Put lengths in the same unit before you divide."]]]},
+ f171:{intro:"On every F171 paper so far, questions worth 1 to 4 marks have made up 45 of the 60 marks. Many of them describe a patient, a set of results or a method. Allow about 1 minute for each mark.",groups:[
+  ["outline","State, identify and outline",["Write as many points as the question asks for.","Be exact: write ‘vitamin D’, not ‘D’, and ‘increased risk of side effects’, not ‘side effects’."]],
+  ["describe","Explain",["Give a reason for each point. Use ‘because’ or ‘so’.","Use the correct term: ‘inflammation’, not ‘swelling’."]],
+  ["case","Use a case, a table or a method",["Underline the facts about the patient. Use them in your answer.","Compare results: ‘91% is lower than the normal range of 95 to 100%’.","For a mistake, say what is wrong and then how it changes the result."]],
+  ["sentences","Complete the sentences and choose two",["Never leave a gap. A guess can earn a mark.","If a question asks for two boxes, tick two. If you tick three, you score 0."]],
+  ["calculate","Calculate",["Write every step. Your working can earn marks, even if the final answer is wrong.","Look at how the question asks you to round the answer."]]]}
+};
+function showShortAnswers(unit){
  visible=false;
- const items=all.filter(q=>q.unit==="f170"&&q.tariff&&q.listTitle);
- const link=q=>'<a class="k-action blue" href="#challenge/f170/'+esc(q.id)+'"><span class="k-icon">'+icon(iconFor(q))+'</span><span><strong>'+esc(q.listTitle)+'</strong><small>'+q.tariff+' mark'+(q.tariff===1?'':'s')+' · '+esc(areaName("f170",q.area))+'</small></span></a>';
+ const items=all.filter(q=>q.unit===unit&&q.tariff&&q.listTitle),page=shortAnswerPages[unit];
+ const link=q=>'<a class="k-action blue" href="#challenge/'+unit+'/'+esc(q.id)+'"><span class="k-icon">'+icon(iconFor(q))+'</span><span><strong>'+esc(q.listTitle)+'</strong><small>'+q.tariff+' mark'+(q.tariff===1?'':'s')+' · '+esc(areaName(unit,q.area))+'</small></span></a>';
  const group=(id,title,tips)=>'<section aria-labelledby="k-short-'+id+'"><h2 id="k-short-'+id+'">'+title+'</h2><ul class="k-long-tips">'+tips.map(tip=>'<li>'+esc(tip)+'</li>').join("")+'</ul><div class="k-action-grid">'+
   items.filter(q=>q.listGroup===id).sort((a,b)=>a.area-b.area).map(link).join("")+'</div></section>';
- show('<div class="k-wrap k-long-list"><p class="crumb"><a href="#challenge/f170">← F170</a></p><div class="k-unit-hero"><h1>1- to 4-mark questions</h1><p>So far, every part of an F170 question has been worth 1 to 4 marks. The number of marks tells you how many points to make. Allow about 1 minute for each mark.</p></div>'+
-  group("outline","State and outline",["State: write a short fact. You do not need a reason.","Outline: write one short sentence for each mark.","For a difference, say something about both things. Use ‘but’."])+
-  group("describe","Describe and explain",["Describe: say what happens, in order.","Explain: give a reason. Use ‘because’ or ‘so’.","If a question has two or three parts, answer every part."])+
-  group("sentences","Complete the sentences",["Read the whole sentence before you choose a word.","Never leave a gap. A guess can earn a mark."])+
-  group("calculate","Calculate",["Write every step. Your working can earn marks, even if the final answer is wrong.","Put lengths in the same unit before you divide."])+
-  '<p><a href="#skills/f170/commands">Practise what each command word means</a></p></div>');
+ show('<div class="k-wrap k-long-list"><p class="crumb"><a href="#challenge/'+unit+'">← '+unit.toUpperCase()+'</a></p><div class="k-unit-hero"><h1>1- to 4-mark questions</h1><p>'+esc(page.intro)+'</p></div>'+
+  page.groups.map(g=>group(g[0],g[1],g[2])).join("")+
+  '<p><a href="#skills/f170/commands">Practise what each command word means</a></p>'+(unit==="f171"?'<p><a href="#challenge/f171/clinical">6- and 9-mark questions</a></p>':'')+'</div>');
 }
 function progressionMenu(unit){
  visible=false;var points=ladders.points.filter(function(p){return p.unit===unit;});

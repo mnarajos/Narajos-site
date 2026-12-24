@@ -12,10 +12,12 @@ var bank = window.KeystoneHumanChallenges;
 if (!bank || !Array.isArray(bank.questions)) return;
 var byId = {};
 bank.questions.forEach(function (q) { byId[q.id] = q; });
+/* The same builders make the F171 set (f171-short-answers.js). */
+function kit(unit) {
 function add(id, catchup, type, level, tariff, group, title, stem, more) {
- var section = catchup.split(".").filter(function (p) { return /^\d+$/.test(p); }).join("."), key = "sa-f170-" + id;
+ var section = catchup.split(".").filter(function (p) { return /^\d+$/.test(p); }).join("."), key = "sa-" + unit + "-" + id;
  if (byId[key]) return;
- bank.questions.push(byId[key] = Object.assign({ id: key, unit: "f170", area: +section.charAt(0), section: section, catchup: catchup, type: type, level: level,
+ bank.questions.push(byId[key] = Object.assign({ id: key, unit: unit, area: +section.charAt(0), section: section, catchup: catchup, type: type, level: level,
   tariff: tariff, listGroup: group, listTitle: title, stem: stem }, more));
 }
 /* points: [marking point, [answers to accept], [not enough on its own]] */
@@ -31,6 +33,10 @@ function calculate(id, catchup, level, title, stem, correct, unit, working, feed
  add(id, catchup, "number", level, working.length, "calculate", title, stem, Object.assign({ correct: correct, answerUnit: unit, tolerance: 1e-6, model: String(correct) + (unit ? " " + unit : ""),
   working: working, explain: explain, numberFeedback: feedback, safeNumberFeedback: feedback.map(function (_, i) { return i; }), misconception: misconception, hintCue: hintCue }, more));
 }
+return { add: add, written: written, sentences: sentences, calculate: calculate };
+}
+window.KeystoneShortAnswerKit = kit;
+var made = kit("f170"), written = made.written, sentences = made.sentences, calculate = made.calculate;
 
 /* ---------- State and outline ---------- */
 written("muscle-compare", "1.1.1.muscle", "apply", 2, "outline", "Cardiac and skeletal muscle",
@@ -164,10 +170,14 @@ sentences("gap-fungi", "4.1.2", "How fungi grow and feed", "Complete the sentenc
  "One thread is a hypha. The whole network is a mycelium.", "Which word means one thread, and which means the whole network?");
 
 /* ---------- Calculate ---------- */
-calculate("sphere-volume", "1.1.2.units", "apply", "The volume of a cell", "A white blood cell is a sphere with a diameter of 12 µm. Volume of a sphere = ⟦4|3⟧ × π × r³. Use π = 3.14. Calculate the volume to the nearest whole number.",
+calculate("sphere-volume", "1.1.2.units", "apply", "The volume of a cell", "A white blood cell is a sphere with a diameter of 12 µm.\n\nVolume = ⟦4|3⟧ × π × r³\n\nUse π = 3.14 to calculate the volume. Give your answer to the nearest whole number.",
  904, "µm³", ["Radius = half of 12 µm = 6 µm", "r³ = 6 × 6 × 6 = 216", "⟦4|3⟧ × 3.14 × 216 = 904 µm³"],
  [[7235, "This uses the diameter, 12. The equation needs the radius."], [7234.56, "This uses the diameter, 12. The equation needs the radius."], [151, "This uses 6 × 6. The equation has r³, so use 6 × 6 × 6."], [150.72, "This uses 6 × 6. The equation has r³, so use 6 × 6 × 6."], [678, "This leaves out ⟦4|3⟧."], [678.24, "This leaves out ⟦4|3⟧."]],
  "Halve the diameter first. If you use the π button on a calculator you get 905, which is also accepted.", "The equation uses the radius, not the diameter.", "Halve the diameter first. Then multiply the radius by itself three times.", { tolerance: 1 });
+calculate("surface-ratio", "1.1.2.units", "apply", "A surface area to volume ratio", "A round bacterium has a diameter of 2 µm.\n\nSurface area = 4 × π × r²\n\nVolume = ⟦4|3⟧ × π × r³\n\nUse π = 3.14. Find the ratio of surface area to volume, and write the missing number: ___ : 1",
+ 3, "", ["Surface area = 4 × 3.14 × 1 × 1 = 12.56 µm²", "Volume = ⟦4|3⟧ × 3.14 × 1 × 1 × 1 = 4.19 µm³", "⟦12.56|4.19⟧ = 3, so the ratio is 3 : 1"],
+ [[1.5, "This uses the diameter, 2. The equations need the radius."], [0.33, "This divides the volume by the surface area. Divide the surface area by the volume."], [12.56, "This is the surface area. Now divide it by the volume."], [4.19, "This is the volume. Divide the surface area by it."]],
+ "Halve the diameter first. The ratio is large because a bacterium is very small.", "‘Surface area to volume’ means surface area divided by volume.", "What is the radius? Calculate both values before you divide.", { tolerance: 0.02 });
 calculate("hand-gel-percentage", "4.1.4.cultures", "apply", "A percentage decrease", "A student presses her fingers on agar before and after using hand gel. Before, 250 colonies grow. After, 40 colonies grow. Calculate the percentage decrease.",
  84, "%", ["Decrease = 250 − 40 = 210", "Percentage decrease = ⟦210|250⟧ × 100% = 84%"],
  [[16, "This is the percentage that remains. Find the decrease first."], [525, "This divides by 40. Divide by the starting number, 250."], [210, "This is the decrease in colonies. Change it into a percentage of 250."], [0.84, "This is a decimal. Multiply by 100%."]],
@@ -176,7 +186,7 @@ calculate("growth-rate", "4.1.4", "apply", "A rate of growth", "In the log phase
  500, "bacteria per minute", ["Increase = 48,000 − 3,000 = 45,000", "Rate = ⟦45,000|90⟧ = 500 bacteria per minute"],
  [[533, "This divides 48,000 by 90. Find the increase first."], [45000, "This is the increase. Divide it by the time."], [30000, "This is the rate for each hour. The question asks for each minute."], [0.002, "This divides the time by the increase. Divide the increase by the time."]],
  "A rate is a change divided by the time it takes.", "Find the change first. Do not divide the final number by the time.", "How many more bacteria are there at the end? How long did this take?");
-calculate("drawing-scale", "1.1.2", "apply", "The magnification of a diagram", "In a textbook diagram a kidney is 44 mm long. The real kidney is 11 cm long. Magnification = ⟦image size|actual size⟧. Calculate the magnification.",
+calculate("drawing-scale", "1.1.2", "apply", "The magnification of a diagram", "In a textbook diagram a kidney is 44 mm long. The real kidney is 11 cm long.\n\nMagnification = ⟦image size|actual size⟧\n\nCalculate the magnification.",
  0.4, "×", ["Same unit: 11 cm = 110 mm", "Magnification = ⟦44|110⟧ = × 0.4"],
  [[4, "The units are different. Change 11 cm into mm first."], [2.5, "This divides the actual size by the image size."], [0.04, "Check the conversion: 1 cm = 10 mm, so 11 cm = 110 mm."], [40, "Check the conversion: 1 cm = 10 mm."]],
  "The diagram is smaller than the real kidney, so the magnification is less than 1.", "A magnification can be less than 1 when the drawing is smaller than the real object.", "Put both lengths in mm before you divide.");

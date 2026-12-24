@@ -208,3 +208,53 @@ What the evidence says (sample paper, 2025 practice paper, January 2026, June 20
 **Command words.** Two examples in the command-words practice were too close to live papers and were replaced with our own.
 
 **F171.** The 12 older long questions now have a middle-level answer to compare with the model answer, as the eight newer ones do. The two short model answers (`health-care-records`, `health-parkinsons-therapy`) were rewritten so that they reach the top level.
+
+## F171 short answers and gaps (24 December 2026)
+
+Every part of the F171 sample paper, 2025 practice paper and June 2026 paper was compared with two things: the forms of question in the bank, and the text of the Learn lessons.
+
+What the evidence says:
+
+- The three papers have 65 parts worth 1 to 4 marks. They carry 45 of the 60 marks on each paper; the 6- and 9-mark questions carry the other 15.
+- Command words: Explain 20, Identify 12, State 9, Calculate 8, Outline 5, tick boxes 3, Describe 2, complete the sentences 2, others 4. Of the bank's 82 shorter written F171 questions, 59 said "Explain", 2 said "State" and none said "Outline".
+- Marks often come in pairs: a mistake and its effect, a precaution and its reason, a choice and what in the case supports it. Many parts use a case, a table or a method. Few of our questions did.
+
+**Questions.** `public/human-biology/f171-short-answers.js` adds 25 questions. With seven older ones they are listed at `#challenge/f171/short-answers` ("1- to 4-mark questions"). The builders and marking rules are those of the F170 list. Contexts, numbers and drawings are our own; no run of seven words is shared with the 18 OCR documents checked.
+
+| Group | Questions |
+| --- | --- |
+| State and outline | `sa-f171-terms`, `sa-f171-hypertension-harm`, `sa-f171-toxoplasmosis-risk`, `sa-f171-pathogen-errors` |
+| Describe and explain | `sa-f171-crohns-medicine`, `sa-f171-sickle-cure`, `sa-f171-rickets-risk`, `sa-f171-copd-plan`, `sa-f171-lymph-node`, `sa-f171-large-tumour` |
+| Use a case, a method or a table | `sa-f171-home-pressure`, `sa-f171-thermometer-method`, `sa-f171-urgent-asthma`, `sa-f171-glucose-choice`, `sa-f171-pin-infection`, `sa-f171-cream-trial`, `sa-f171-lyme-chart` |
+| Complete or select | `sa-f171-gap-vaccine`, `sa-f171-gap-immune-problems`, `sa-f171-social-media` |
+| Calculate | `sa-f171-mean-sigfig`, `sa-f171-infection-fall`, `sa-f171-one-in-eighty`, `sa-f171-clear-zone-area`, `sa-f171-cell-ratio` |
+
+**Gaps in Learn, now taught.** Eight short lessons are in `public/human-biology/f171-examined-skills.js`. Each has 5 to 10 Revise questions (`lesson-points-revise.js`, the list above, and older questions).
+
+| Lesson | Why it was added |
+| --- | --- |
+| `f171/4.1.goodpractice` | The largest gap: 17 of the 135 short marks on the three papers ask for good practice when taking a measurement, with a reason. |
+| `f171/4.1.calculations` | Two significant figures, percentage change, "1 in n" and surface area to volume ratio. The specification names all four skills for F171. |
+| `f171/4.2.2.choosing` | Choosing a monitoring method for one patient, with reasons from the case. |
+| `f171/2.1.plates` | Reading an antibiotic plate: the control disc, the clear zone and its area. |
+| `f171/2.1.casts` | Plaster and fibreglass casts, compared for one patient. |
+| `f171/2.2.nocure` | Why genetic and autoimmune diseases are managed and not cured, and what an immunosuppressant does. |
+| `f171/1.3.1.hospital` | Swabs, sepsis and exact precautions for an operation. |
+| `f171/5.2.trials` | Control, placebo, random groups and sample size. |
+
+Smaller additions to lessons already on the site: normal values for adults (`f171/4.1.ranges`), surface area to volume ratio (`f170/1.1.2.units`), effects of hypertension, problems of polycystic kidney disease, sunlight and rickets, precautions for toxoplasmosis, diet and exercise in COPD, lymph nodes, and chemotherapy before surgery.
+
+**Three exam traps** were added from the June 2026 examiners' report: an exact precaution (`1.3.1.hospital`), "reduces" and not "stops" the immune system (`2.2.nocure`), and showing working (`4.1.calculations`). The panel now covers 61 lessons.
+
+**Finding the right practice.**
+
+- `public/human-biology/f171-lesson-links.js` joins older questions to the lesson that teaches them, so that Reteach opens that lesson.
+- An applied lesson with at least four Revise questions of its own now opens those. Before, many opened the set for the whole topic (84 questions for topic 4).
+- F171 topic pages list lessons in the order of the specification. Before, headings repeated (2.1, 2.3, 2.2, 2.1, 2.2).
+
+**Sources for the health facts** (read 24 December 2026): NHS pages on the [blood pressure test](https://www.nhs.uk/conditions/blood-pressure-test/), [hypothermia](https://www.nhs.uk/conditions/hypothermia/), [toxoplasmosis](https://www.nhs.uk/conditions/toxoplasmosis/), [prevention of rickets](https://www.nhs.uk/conditions/rickets-and-osteomalacia/prevention/) and [polycystic kidney disease](https://www.nhs.uk/conditions/autosomal-dominant-polycystic-kidney-disease-adpkd/symptoms/).
+
+**Still open.**
+
+- The disease lessons in 1.2.1 (movement, aorta, digestive, renal, oxygen, tissues) have between none and three Revise questions of their own.
+- Named maths skills with no teaching or practice yet: order of magnitude, the slope and intercept of a line, and mode.

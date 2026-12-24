@@ -129,7 +129,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M0.3-r01 | Use ratios, fractions and percentages | Calculate/interpret | — | — | `skills:division` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| M0.3-r01 | Use ratios, fractions and percentages | Calculate/interpret | [f171/4.1.calculations](https://narajos.com/human-biology/#catchup/f171/4.1.calculations) | worked percentage change, "1 in n" and ratio | `sa-f171-infection-fall`, `sa-f171-one-in-eighty`, `sa-f171-cell-ratio`, `lp-f171-flow-increase`; `skills:percentage` | — | Percentage change, a proportion written as 1 in n, and a ratio are taught and practised (24 December 2026). Teacher review of breadth still needed. | Practised | Medium | Review |
 
 ## M0.4
 
@@ -153,7 +153,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M1.1-r01 | Round and report appropriate significant figures | Knowledge | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
+| M1.1-r01 | Round and report appropriate significant figures | Knowledge | [f171/4.1.calculations](https://narajos.com/human-biology/#catchup/f171/4.1.calculations) | worked mean, rounded to two significant figures | `sa-f171-mean-sigfig`, `lp-f171-two-sig-figs` | — | Rounding to a stated number of significant figures is taught and practised (24 December 2026). Choosing a suitable number from the raw data is not practised yet. | Practised | Medium | Review |
 
 ## M1.2
 
@@ -313,7 +313,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M4.2-r01 | Calculate circumference, area and related surface quantities | Calculate/interpret | [f170/1.1.2.units](https://narajos.com/human-biology/#catchup/f170/1.1.2.units) | worked volume of a round cell | `sa-f170-sphere-volume` | — | The volume of a sphere is taught and practised (24 December 2026). Surface area, cylinders and blocks are not practised yet. | Review | Medium | Add surface area |
+| M4.2-r01 | Calculate circumference, area and related surface quantities | Calculate/interpret | [f170/1.1.2.units](https://narajos.com/human-biology/#catchup/f170/1.1.2.units) | worked volume, surface area and surface area to volume ratio of a round cell | `sa-f170-sphere-volume`, `sa-f170-surface-ratio`, `sa-f171-cell-ratio`, `sa-f171-clear-zone-area` | — | The volume and surface area of a sphere, the ratio of the two, and the area of a circle are taught and practised (24 December 2026). Cylinders and blocks are not practised yet. | Practised | Medium | Review |
 
 ## E
 

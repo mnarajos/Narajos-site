@@ -44,6 +44,8 @@ load("human-biology/challenge-variety-3.js");
 load("human-biology/exam-unit-depth.js");
 load("human-biology/f171-long-answers.js");
 load("human-biology/f170-short-answers.js");
+load("human-biology/f171-short-answers.js");
+load("human-biology/f171-lesson-links.js");
 load("human-biology/mark-notes.js");
 load("human-biology/option-feedback.js");
 load("human-biology/scaffolds-f170-f171.js");
@@ -99,12 +101,24 @@ for(const unit of ["f170","f171","f172","f173","f174","f175","f176","f177"]){
   assert(main.innerHTML.includes('href="#'+topic+'"')&&main.innerHTML.includes("Return to lesson"));
   assert(state.queue.every(id=>{
    const q=db.questions.find(q=>q.id===id);
-   return q&&q.unit===unit&&(scope.startsWith("a")?q.area===+scope.slice(1):q.id===scope||q.section===scope);
+   return q&&q.unit===unit&&(/^lesson-.+-revise$/.test(scope)?q.catchup===scope.slice(7,-7)&&q.level!=="stretch":scope.startsWith("a")?q.area===+scope.slice(1):q.id===scope||q.section===scope);
   }),topic);
   app.pause();app.route(href,h=>{main.innerHTML=h;});
   assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-topic-"+unit+"/"+scope)).queue,state.queue);
   app.discard();
  }
+}
+/* F171: a topic page lists lessons in the order of the specification, so no heading is repeated. Older questions open the lesson that teaches them. */
+{
+ const parts=id=>(/^\d+(?:\.\d+)*/.exec(id)||["0"])[0].split(".").map(Number);
+ const inOrder=(a,b)=>{for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]??-1)-(b[i]??-1);if(d)return d<0;}return true;};
+ for(const area of ["a1","a2","a3","a4","a5"]){
+  const ids=companion.lessonSequence("f171").filter(item=>item.area===area).map(item=>item.id);
+  assert.equal(ids[0],area,"The topic overview comes first: "+area);
+  for(let i=2;i<ids.length;i++)assert(inOrder(parts(ids[i-1]),parts(ids[i])),"Lessons out of specification order: "+ids[i-1]+", "+ids[i]);
+ }
+ assert(db.questions.some(q=>q.unit==="f171"&&q.level==="stretch"&&(q.catchup||q.section)==="1.2.1"),"1.2.1 keeps a Challenge");
+ for(const [lesson,ids] of Object.entries(db.f171LessonLinks))for(const id of ids)assert(db.questions.some(q=>q.id===id&&q.catchup),"Unknown question in f171-lesson-links.js: "+lesson+" / "+id);
 }
 const baselineIds=JSON.parse(readFileSync(new URL("./fixtures/human-question-baseline.json",import.meta.url),"utf8"));
 const loadedIds=new Set(db.questions.map(q=>q.id));
@@ -206,14 +220,15 @@ assert(db.questions.filter(q=>q.marks).every(q=>q.markNotes),"Every six- and nin
   for(const note of q.comparison.notes)assert(q.model.includes(note[2]),"Quoted words are not in the model answer: "+q.id+" / "+note[2]);
  }
 }
-/* F170 short answers: no part of an F170 paper has been worth more than 4 marks. The marks shown must match what the student is asked to give. */
+/* Short answers (1 to 4 marks) for F170 and F171. The marks shown must match what the student is asked to give. */
 {
  const short=db.questions.filter(q=>q.tariff);
- assert(short.length>=25,"The F170 short answers should load");
+ for(const [unit,least] of [["f170",25],["f171",30]])assert(short.filter(q=>q.unit===unit).length>=least,"The short answers should load: "+unit);
  for(const q of short){
-  assert(q.unit==="f170"&&!q.marks&&q.tariff>=1&&q.tariff<=4,"A short answer is worth 1 to 4 marks: "+q.id);
-  assert(q.listTitle&&["outline","describe","sentences","calculate"].includes(q.listGroup),"A short answer needs a title and a group for the list page: "+q.id);
+  assert(["f170","f171"].includes(q.unit)&&!q.marks&&q.tariff>=1&&q.tariff<=4,"A short answer is worth 1 to 4 marks: "+q.id);
+  assert(q.listTitle&&["outline","describe","sentences","calculate",...(q.unit==="f171"?["case"]:[])].includes(q.listGroup),"A short answer needs a title and a group for the list page: "+q.id);
   if(q.type==="written")assert(q.tariffNote&&(q.needPoints||q.markPoints.length>=q.tariff),"Say how the marks are shared, with at least one point for each mark: "+q.id);
+  if(q.type==="multi")assert.equal(q.correct.length,q.tariff,"One mark for each correct choice: "+q.id);
   if(q.type==="number")assert.equal(q.working.length,q.tariff,"Show one line of working for each mark: "+q.id);
   if(q.gaps){
    assert.equal(q.pairs.length,q.tariff,"One mark for each missing word: "+q.id);
@@ -471,8 +486,12 @@ assert(main.innerHTML.includes("Do not credit:")&&main.innerHTML.includes("dialy
  assert.equal(answerThenRate("sa-f170-method-mistakes",["met","met","work","work"]),true,"Two mistakes with reasons are enough for 4 marks");
  const gap=forcedQuestion("sa-f170-gap-glucose");
  assert.equal((main.innerHTML.match(/<option value="\d"/g)||[]).length,gap.pairs.length*(gap.pairs.length+gap.extras.length),"Each gap offers every word, including the extra words");
- main.innerHTML="";app.route("challenge/f170/short-answers",html=>{main.innerHTML=html;});
- for(const q of db.questions.filter(q=>q.tariff))assert(main.innerHTML.includes('href="#challenge/f170/'+q.id+'"'),"The list of 1- to 4-mark questions includes "+q.id);
+ assert.equal(answerThenRate("sa-f171-urgent-asthma",["work","met","met","met"]),false,"Reasons do not replace the choice of patient");
+ assert.equal(answerThenRate("sa-f171-pin-infection",["met","met","met","","met"]),true,"A test, its reason and any two precautions are enough for 4 marks");
+ for(const unit of ["f170","f171"]){
+  main.innerHTML="";app.route("challenge/"+unit+"/short-answers",html=>{main.innerHTML=html;});
+  for(const q of db.questions.filter(q=>q.tariff&&q.unit===unit))assert(main.innerHTML.includes('href="#challenge/'+unit+'/'+q.id+'"'),"The list of 1- to 4-mark questions includes "+q.id);
+ }
 }
 const written=forcedQuestion("health-parkinsons-therapy");
 main.querySelector=selector=>selector==="#k-number, #k-text, #k-written"?{value:"Treatment can reduce tremor."}:null;
@@ -782,6 +801,7 @@ load("human-biology/gap-lesson-kit.js");
 load("human-biology/f170-coverage-lessons.js");
 load("human-biology/f171-coverage-lessons.js");
 load("human-biology/f170-f171-examined-points.js");
+load("human-biology/f171-examined-skills.js");
 load("human-biology/nea-coverage-lessons.js");
 load("human-biology/teaching-flow-f171-evidence.js");
 load("human-biology/f172-copying-and-expression.js");

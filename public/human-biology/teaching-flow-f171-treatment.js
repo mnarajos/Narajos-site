@@ -109,6 +109,8 @@
       { type: "input", key: "chemotherapy", heading: "Why can chemotherapy affect both a tumour and healthy tissue?", paragraphs: [
         "Many cytotoxic chemotherapy drugs interfere with cell division or damage DNA. Cancer cells that are dividing can be killed, but some healthy cells also divide frequently. For example, damage to cells that renew the lining of the mouth can cause soreness. The balance of benefit and harm depends on the cancer, the medicine and the person.",
         "Consider a tumour removed by surgery. Small groups of cancer cells may remain elsewhere. Chemotherapy carried in the blood may reach those cells and reduce the chance that the cancer returns. Completing a planned course gives the treatment an opportunity to work; even a clear scan cannot establish that every cancer cell has gone.",
+        "Cancer cells can also enter the lymphatic system and travel to the nearest lymph nodes. So a surgeon may remove a lymph node near the tumour, and a pathologist checks it for cancer cells. If it contains cancer cells, the cancer has started to spread.",
+        "The order of treatment can depend on size. A small tumour can often be removed straight away. Chemotherapy before surgery can make a large tumour smaller, so that it is easier to remove.",
         "If cure is unlikely, shrinking a tumour may still relieve pressure or slow progression. A smaller tumour can therefore be evidence that treatment is meeting a management goal. To evaluate the result, identify the original aim and consider effects on the person’s daily life."
       ] },
       { type: "ask", id: "treatment-burden", q: mc("treatment-burden", "Interpret",
