@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const c={window:{}};vm.createContext(c);vm.runInContext(read('public/assets/vocabulary-school-data.js'),c);
+const entries=JSON.parse(read('public/dictionary/data.json')).entries,pairs={
+  "gcse-cell-membrane": "SCI-0137",
+  "gcse-ribosome": "SCI-0802",
+  "gcse-tissue": "SCI-0917",
+  "gcse-organ-system": "SCI-0618",
+  "gcse-magnification": "SCI-0519",
+  "gcse-gas-exchange": "SCI-0387",
+  "gcse-vaccination": "SCI-0947",
+  "gcse-reflex": "SCI-0767",
+  "gcse-ecosystem": "SCI-0278",
+  "gcse-population": "SCI-0688",
+  "gcse-reaction-time": "SCI-1149",
+  "gcse-aerobic": "SCI-0025",
+  "gcse-anaerobic": "SCI-0046",
+  "gcse-alkene": "SCI-0034",
+  "gcse-product-chemistry": "SCI-0712",
+  "gcse-product": "SCI-0712",
+  "gcse-solute": "SCI-0840",
+  "gcse-alkane": "SCI-0033",
+  "gcse-formulation": "SCI-0367",
+  "gcse-potable-water": "SCI-0693",
+  "gcse-life-cycle-assessment": "SCI-0496",
+  "gcse-electrolyte": "SCI-0296",
+  "gcse-fraction": "SCI-0369",
+  "gcse-limiting-reactant": "SCI-0504",
+  "gcse-relative-formula-mass": "SCI-0772",
+  "gcse-period": "SCI-0653",
+  "gcse-salt": "SCI-0807",
+  "gcse-molecule": "SCI-0557",
+  "gcse-electric-current": "SCI-0228",
+  "gcse-alternating-current": "SCI-0039",
+  "gcse-mass": "SCI-0525",
+  "gcse-motor-effect": "SCI-0562",
+  "gcse-ultraviolet": "SCI-0938",
+  "gcse-climate-change": "SCI-0165",
+  "gcse-vibration": "SCI-0962",
+  "gcse-heart-rate": "SCI-1029",
+  "gcse-wave": "SCI-0971",
+  "gcse-greenhouse-effect": "SCI-0410",
+  "gcse-renewable-resource": "SCI-0778",
+  "gcse-newton": "SCI-0583",
+  "gcse-proton": "SCI-0722",
+  "gcse-neutron": "SCI-0582",
+  "gcse-melting": "SCI-0535",
+  "gcse-freezing": "SCI-0375",
+  "gcse-cell-wall": "SCI-0138",
+  "gcse-organism": "SCI-0620",
+  "gcse-adaptation": "SCI-0021",
+  "gcse-reactant": "SCI-0748"
+};
+for(const [keyword,id] of Object.entries(pairs)){const words=c.window.SiteVocabularyData.filter(w=>w.id===keyword),rows=entries.filter(e=>e.id===id);assert.equal(words.length,1,keyword);assert.equal(rows.length,1,id);assert(rows[0].courses.includes('gcse'),id+' course');assert.equal(words[0].meaning,rows[0].definition,keyword+' definition');}
+console.log('GCSE glossary: '+Object.keys(pairs).length+' further definitions match the dictionary.');
