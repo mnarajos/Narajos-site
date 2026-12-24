@@ -6,8 +6,8 @@ import { servePublic } from './browser-test-site.mjs';
 // Independent one-based audit positions, including the Punnett-square question added after the initial alleles array
 // (the two build-it squares are Q13 and Q14 and the written question is Q15, so it is Q16).
 const lessons = {
-  'inheritance-cross': {year:11, sets:{traps:[2,3,12]}},
-  'selection-and-variation': {year:11, sets:{traps:[5,6,11]}}
+  'inheritance-cross': {year:11, sets:{}},
+  'selection-and-variation': {year:11, sets:{}}
 };
 // Every B6 lesson has its own written Learn lesson. The Year 11 lesson still links to these question sets at its end.
 const endLinks = {'inheritance-cross':['alleles'], 'selection-and-variation':['evolution']};
@@ -33,7 +33,7 @@ try {
     await state(`L.i=${index};showQ()`);
   }
   await page.goto(base + '/gcse/#topic-b6');
-  const actual = await state(`DATA.b6.concepts.flatMap(c => c.qs.flatMap((q,i) => {
+  const actual = await state(`DATA.b6.concepts.filter(c => c.id !== 'traps').flatMap(c => c.qs.flatMap((q,i) => {
     const pair = questionLearnPair("b6",c.id,q,q);
     return pair ? [[pair.id,c.id,i+1,q.tier]] : [];
   }))`);
@@ -127,7 +127,7 @@ try {
   await dialog.waitFor({state:'detached'});
   await reach('traps',13);
   assert.match(await legend.innerText(),/Ff × ff.*probability that a child will have cystic fibrosis/);
-  assert.equal(await learn.count(),0);
+  assert.equal(await learn.getAttribute('aria-label'),'Reteach: Inherited disorders and sex determination');
   await reach('resist',7);
   assert.match(await legend.innerText(),/Explain how a strain of bacteria becomes resistant/);
   assert.equal(await learn.count(),0);

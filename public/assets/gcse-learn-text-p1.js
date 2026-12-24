@@ -691,7 +691,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Flat parts of a heating graph", "Heat a solid at a steady rate and plot its temperature against time. The graph below shows the result. The line rises, then goes flat, then rises again. On each flat part, the substance is changing state. The temperature does not change."],
    ["Where the energy goes", "During a change of state, energy is still supplied. The energy changes the internal energy of the substance, but not its temperature. It increases the potential energy of the particles as they move apart. Their kinetic energy does not change."],
-   ["Specific latent heat", "The specific latent heat of a substance is the energy needed to change the state of 1 kg of the substance with no change in temperature. Its unit is J/kg."],
+   ["What specific latent heat means", "The specific latent heat of a substance is the energy needed to change the state of 1 kg of the substance with no change in temperature. Its unit is J/kg."],
    ["Fusion and vaporisation", "The specific latent heat of fusion is for the change between solid and liquid. The specific latent heat of vaporisation is for the change between liquid and vapour."],
    ["Calculating the energy", "energy for a change of state = mass × specific latent heat, or E = m L. This equation is on the equation sheet. For example, the specific latent heat of fusion of ice is 334 000 J/kg. To melt 2 kg of ice needs 2 × 334 000 = 668 000 J. The mass must be in kilograms."]
   ],

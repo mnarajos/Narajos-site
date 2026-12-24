@@ -3,16 +3,16 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
-// Source positions are an independent oracle for the prompt-and-tier lookup.
+// No question in these topics opens a shared lesson. Exam traps are checked in check-gcse-lesson-reteach.mjs.
 const audit = {
   c2: {
-    'ionic-conduction': {traps:[4,5,12]},
-    'molecular-melting': {traps:[11]}
+    'ionic-conduction': {},
+    'molecular-melting': {}
   },
   p2: {
-    'parallel-circuits': {traps:[2,3,4,10]},
-    'current-potential-difference': {traps:[1,6,7,8,11]},
-    'national-grid': {traps:[9]}
+    'parallel-circuits': {},
+    'current-potential-difference': {},
+    'national-grid': {}
   }
 };
 // These lessons have their own written Learn page, so no question in them is matched to a shared lesson.
@@ -48,7 +48,7 @@ try {
   const frame = dialog.frameLocator('iframe');
   for (const [topic, lessons] of Object.entries(audit)) {
     await page.goto(base + '/gcse/#topic-' + topic);
-    const actual = await state(`DATA.${topic}.concepts.flatMap(c=>c.qs.flatMap((q,i)=>{
+    const actual = await state(`DATA.${topic}.concepts.filter(c=>c.id!=='traps').flatMap(c=>c.qs.flatMap((q,i)=>{
       if(q.t==='gen') return [];
       const target=questionLearnPair('${topic}',c.id,q,q);
       return target ? [[target.id,c.id,i+1]] : [];
@@ -96,7 +96,7 @@ try {
     await page.getByRole('radio',{name:tier==='F'?'Foundation only':'Higher',exact:true}).check();
     await page.keyboard.press('Escape');
     for (const [topic,set,position,prompt,lesson,input,value] of [
-      ['p2','traps',7,'A resistor has a potential difference of 2 V','The current–potential difference practical','#numin','20']
+      ['p2','traps',7,'A resistor has a potential difference of 2 V','Potential difference and resistance','#numin','20']
     ]) {
       await reach(topic,set,position);
       const legend = page.locator('#qf legend');

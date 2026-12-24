@@ -103,7 +103,7 @@ try{
  assert.match(key,/AQA’s definition: “Oxygen debt is the amount of extra oxygen the body needs after exercise to react with the accumulated lactic acid/i);
  assert.doesNotMatch(key,/oxygen (?:reacts?|is used to react) with (?:the )?lactic acid/i);
  const trap=await loadSource('traps',10,'After a race, a runner keeps breathing deeply for several minutes. Why?','mcq','HT');
- assert.equal(await page.locator('#question-learn').count(),0,'Exam traps Q10 remains outside the audited mapping');
+ assert.equal(await page.locator('#question-learn').getAttribute('aria-label'),'Reteach: Response to exercise','Exam traps Q10 opens the lesson it tests');
  assert.doesNotMatch(trap.opts[trap.a]+' '+(trap.why||''),/oxygen (?:reacts?|is used to react) with (?:the )?lactic acid/i);
  // Questions needing further content review are explicitly not paired.
  for(const [set,index,type,prompt,tier] of excluded){
