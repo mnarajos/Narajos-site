@@ -8,7 +8,7 @@ const load = course => { const window = {};
   for (const folder of ['assets', course]) new Function('window', readFileSync(new URL(`../public/${folder}/skill-steps.js`, import.meta.url), 'utf8'))(window);
   return window.SkillSteps; };
 const courses = { gcse: load('gcse'), alevel: load('alevel') };
-assert.deepEqual(courses.gcse.ids().sort(), ['accel', 'charge', 'conc', 'density', 'eff', 'epe', 'epower', 'halflife', 'ke', 'mag', 'moles', 'mr', 'ohm', 'pct', 'power', 'ram', 'rate', 'rmass', 'sav', 'shc']);
+assert.deepEqual(courses.gcse.ids().sort(), ['accel', 'charge', 'conc', 'density', 'eff', 'epe', 'epower', 'halflife', 'ke', 'mag', 'moles', 'mr', 'ohm', 'pct', 'pmass', 'power', 'ram', 'rate', 'rmass', 'sav', 'shc']);
 assert.deepEqual(courses.alevel.ids().sort(), ['chi', 'hw', 'indiv', 'magu', 'mitidx', 'mrr', 'pct', 'respvol', 'savc', 'ventco', 'zone']);
 // Every line of working that is plain arithmetic must be true, for many random sets of values.
 const sums = (line, key) => {
