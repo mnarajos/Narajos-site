@@ -398,8 +398,6 @@
       "definition": "Reactions in cells that use oxygen to release energy from glucose, producing carbon dioxide and water.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "gcse",
         "aaq"
       ],
       "note": "",
@@ -498,7 +496,7 @@
       "id": "SCI-0033",
       "term": "alkane",
       "sense": "General",
-      "definition": "A saturated hydrocarbon containing only single carbon–carbon bonds.",
+      "definition": "A hydrocarbon with only single bonds between its carbon atoms.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
@@ -750,7 +748,6 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
         "aaq"
       ],
       "note": "",
@@ -1305,8 +1302,7 @@
       "definition": "Forces whose resultant is zero, so an object's velocity does not change.",
       "subject": "Physics",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -1439,8 +1435,7 @@
       "definition": "An alkaline fluid made by the liver that neutralises stomach acid and emulsifies fats.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -1847,7 +1842,6 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -2352,7 +2346,6 @@
       "definition": "A physical change between solid, liquid and gas.",
       "subject": "Physics",
       "courses": [
-        "ks3",
         "gcse"
       ],
       "note": "",
@@ -2581,7 +2574,6 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-chemistry",
         "alevel-biology",
         "aaq"
@@ -2614,7 +2606,6 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-biology",
         "aaq"
       ],
@@ -2841,8 +2832,7 @@
       "definition": "Reaction with oxygen that releases energy; complete combustion of a hydrocarbon forms carbon dioxide and water.",
       "subject": "Chemistry",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -2885,7 +2875,6 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -3032,7 +3021,6 @@
       "definition": "A substance containing two or more elements chemically combined in fixed proportions.",
       "subject": "Chemistry",
       "courses": [
-        "ks3",
         "gcse",
         "alevel-chemistry"
       ],
@@ -3625,7 +3613,6 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -3712,8 +3699,6 @@
       "definition": "The material inside the cell membrane, excluding the nucleus, where many reactions occur.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "gcse",
         "alevel-biology"
       ],
       "note": "Many chemical reactions take place in the cytoplasm.",
@@ -4136,8 +4121,7 @@
       "definition": "The breakdown of large, insoluble food molecules into small, soluble molecules.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "The small, soluble molecules can be absorbed.",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -4384,8 +4368,7 @@
       "definition": "Separation using evaporation and condensation, usually because substances boil at different temperatures.",
       "subject": "Chemistry",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -4498,7 +4481,6 @@
       "definition": "An allele whose effect appears in a heterozygous individual for a simple dominant–recessive trait.",
       "subject": "Biology",
       "courses": [
-        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -4993,8 +4975,7 @@
       "definition": "The arrangement of electrons in an atom's energy levels or shells.",
       "subject": "Chemistry",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -5051,7 +5032,6 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-chemistry"
       ],
       "note": "",
@@ -5282,7 +5262,6 @@
       "definition": "A biological catalyst that speeds up a reaction without being used up.",
       "subject": "Biology",
       "courses": [
-        "ks3",
         "gcse",
         "alevel-biology",
         "aaq"
@@ -5921,7 +5900,7 @@
       "id": "SCI-0359",
       "term": "finite resource",
       "sense": "General",
-      "definition": "A resource available in limited amounts and not replaced quickly enough for continued use.",
+      "definition": "A resource that will run out because it cannot be replaced quickly enough.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
@@ -5963,7 +5942,7 @@
       "id": "SCI-0362",
       "term": "Fleming's left-hand rule",
       "sense": "General",
-      "definition": "A hand rule that gives the directions of force, field and conventional current for the motor effect.",
+      "definition": "A rule using the left hand to find the direction of the force on a wire carrying current in a magnetic field.",
       "subject": "Physics",
       "courses": [
         "gcse"
@@ -6512,7 +6491,6 @@
       "definition": "The alleles or genetic makeup of an organism, often for a particular gene.",
       "subject": "Biology",
       "courses": [
-        "gcse",
         "aaq"
       ],
       "note": "",
@@ -6748,8 +6726,7 @@
       "definition": "An attractive interaction between objects that have mass.",
       "subject": "Physics",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -6774,12 +6751,12 @@
       "id": "SCI-0411",
       "term": "greenhouse gas",
       "sense": "General",
-      "definition": "A gas that absorbs and emits infrared radiation, contributing to warming of the lower atmosphere.",
+      "definition": "A gas that absorbs infrared radiation emitted by Earth and contributes to warming the atmosphere.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Greenhouse gases also emit infrared radiation.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
       "aliases": [],
       "links": []
@@ -6863,8 +6840,7 @@
       "definition": "The halogens, which are reactive non-metals and typically form 1− ions.",
       "subject": "Chemistry",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -7113,7 +7089,6 @@
       "definition": "The regulation of internal conditions to keep them within limits needed for healthy functioning.",
       "subject": "Biology",
       "courses": [
-        "gcse",
         "aaq"
       ],
       "note": "",
@@ -7686,7 +7661,6 @@
       "definition": "A hormone that lowers blood glucose concentration by promoting uptake and storage of glucose.",
       "subject": "Biology",
       "courses": [
-        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -7716,7 +7690,6 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-chemistry"
       ],
       "note": "",
@@ -7962,8 +7935,7 @@
       "definition": "Joules (J) are units used to measure energy transferred or stored.",
       "subject": "Physics",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -8246,8 +8218,7 @@
       "definition": "Electromagnetic radiation that can be detected by the human eye.",
       "subject": "Physics",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -8422,8 +8393,7 @@
       "definition": "A state of matter with a fixed volume but no fixed shape.",
       "subject": "Chemistry",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -8451,8 +8421,7 @@
       "definition": "A wave with vibrations parallel to its direction of energy transfer.",
       "subject": "Physics",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
@@ -8507,12 +8476,12 @@
       "id": "SCI-0515",
       "term": "magnetic field line",
       "sense": "General",
-      "definition": "An imaginary line showing magnetic field direction and relative strength.",
+      "definition": "A line drawn to show the direction of a magnetic field. Lines that are closer together show a stronger field.",
       "subject": "Physics",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Field lines are imaginary lines used to represent a magnetic field.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
       "aliases": [],
       "links": []
@@ -9224,7 +9193,6 @@
       "definition": "Mass multiplied by velocity; a vector quantity conserved in a closed system with no resultant external force.",
       "subject": "Physics",
       "courses": [
-        "gcse",
         "alevel-physics"
       ],
       "note": "",
@@ -9426,7 +9394,6 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-biology",
         "aaq"
       ],
@@ -9646,8 +9613,7 @@
       "definition": "The newton (N) is the unit used to measure force.",
       "subject": "Physics",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -9658,7 +9624,7 @@
       "id": "SCI-0584",
       "term": "Newton's first law",
       "sense": "General",
-      "definition": "An object remains at rest or moves at constant velocity unless a resultant force acts.",
+      "definition": "An object stays still or keeps moving at the same speed in a straight line unless a resultant force acts on it.",
       "subject": "Physics",
       "courses": [
         "gcse"
@@ -9745,8 +9711,7 @@
       "definition": "An element in Group 0 (Group 18), such as helium or neon, that is very unreactive.",
       "subject": "Chemistry",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -9860,8 +9825,7 @@
       "definition": "One end of a magnet; outside a bar magnet field lines point away from it.",
       "subject": "Physics",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -9977,7 +9941,6 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-biology",
         "aaq"
       ],
@@ -10195,7 +10158,6 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-biology",
         "aaq"
       ],
@@ -10510,14 +10472,13 @@
       "id": "SCI-0635",
       "term": "particle",
       "sense": "General",
-      "definition": "A tiny piece of matter; in chemistry this may be an atom, molecule or ion.",
+      "definition": "A tiny piece of a substance.",
       "subject": "Chemistry",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
-      "source": "https://lfatq.org.uk/curriculum-copy/",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
       "aliases": [],
       "links": []
     },
@@ -10528,7 +10489,6 @@
       "definition": "A model that represents matter as tiny particles with spaces and forces between them.",
       "subject": "Physics",
       "courses": [
-        "ks3",
         "gcse"
       ],
       "note": "The particles are moving.",
@@ -10778,7 +10738,6 @@
       "definition": "The time taken for one complete cycle or oscillation.",
       "subject": "Physics",
       "courses": [
-        "gcse",
         "alevel-physics"
       ],
       "note": "The oscillation period is measured in seconds; unrelated to a row of the periodic table.",
@@ -10809,7 +10768,6 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-chemistry"
       ],
       "note": "",
@@ -10849,7 +10807,7 @@
       "id": "SCI-0657",
       "term": "permanent magnet",
       "sense": "General",
-      "definition": "A material that produces its own magnetic field without a continuous external current.",
+      "definition": "A magnet that always has its own magnetic field.",
       "subject": "Physics",
       "courses": [
         "gcse"
@@ -11948,7 +11906,6 @@
       "subject": "Cross-Science",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -11975,13 +11932,13 @@
       "id": "SCI-0720",
       "term": "protein",
       "sense": "General",
-      "definition": "A nutrient needed for growth and repair, made from amino acids.",
+      "definition": "A substance needed for many jobs in the body. Proteins in food supply building blocks for growth and repair.",
       "subject": "Biology",
       "courses": [
         "ks3"
       ],
-      "note": "Proteins do many jobs in the body. Proteins in food supply building blocks for growth and repair.",
-      "source": "https://lfatq.org.uk/curriculum-copy/",
+      "note": "Proteins are made from amino acids.",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
       "aliases": [],
       "links": []
     },
@@ -12422,8 +12379,7 @@
       "definition": "A substance present at the start of a chemical reaction that is used to form products.",
       "subject": "Chemistry",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -12537,7 +12493,6 @@
       "definition": "An allele whose effect in a simple dominant–recessive trait appears when no dominant allele is present.",
       "subject": "Biology",
       "courses": [
-        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -12948,7 +12903,6 @@
       "subject": "Cross-Science",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-physics",
         "alevel-chemistry",
         "alevel-biology",
@@ -13098,7 +13052,6 @@
       "subject": "Physics",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-physics"
       ],
       "note": "Electrical resistance and biological resistance are different senses. For a non-ohmic component R can change with operating conditions.",
@@ -13175,7 +13128,6 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-biology",
         "aaq"
       ],
@@ -13985,8 +13937,7 @@
       "definition": "A state of matter with a fixed shape and volume under ordinary conditions.",
       "subject": "Chemistry",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -14048,7 +13999,6 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-chemistry",
         "alevel-biology"
       ],
@@ -14079,8 +14029,7 @@
       "definition": "A vibration that travels as a wave through a material such as air or water.",
       "subject": "Physics",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -14108,8 +14057,7 @@
       "definition": "The end of a magnet towards which field lines point outside the magnet.",
       "subject": "Physics",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -14583,7 +14531,6 @@
       "definition": "A change in the internal or external environment that can be detected.",
       "subject": "Biology",
       "courses": [
-        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -14682,7 +14629,7 @@
       "id": "SCI-0881",
       "term": "strong acid",
       "sense": "General",
-      "definition": "An acid that ionises completely in aqueous solution.",
+      "definition": "An acid that splits up (ionises) completely when it dissolves in water.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
@@ -15226,7 +15173,7 @@
       "id": "SCI-0913",
       "term": "thinking distance",
       "sense": "General",
-      "definition": "The distance travelled before a driver begins braking after seeing a hazard.",
+      "definition": "The distance a vehicle travels while the driver reacts to a hazard, before the brakes are used.",
       "subject": "Physics",
       "courses": [
         "gcse"
@@ -15364,7 +15311,6 @@
       "definition": "A line across a habitat along which samples are taken to study changes in distribution.",
       "subject": "Biology",
       "courses": [
-        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -15540,8 +15486,7 @@
       "definition": "A wave with vibrations perpendicular to its direction of energy transfer.",
       "subject": "Physics",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
@@ -15711,8 +15656,7 @@
       "definition": "Forces that produce a non-zero resultant and cause acceleration.",
       "subject": "Physics",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -16033,7 +15977,6 @@
       "definition": "A physical quantity that has both magnitude and direction.",
       "subject": "Physics",
       "courses": [
-        "gcse",
         "alevel-physics"
       ],
       "note": "Not an organism that transmits a pathogen.",
@@ -16284,7 +16227,6 @@
       "subject": "Physics",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-physics"
       ],
       "note": "",
@@ -16296,7 +16238,7 @@
       "id": "SCI-0974",
       "term": "weak acid",
       "sense": "General",
-      "definition": "An acid that ionises only partly in aqueous solution.",
+      "definition": "An acid that only partly splits up (ionises) when it dissolves in water.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
@@ -16389,7 +16331,6 @@
       "subject": "Physics",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-physics"
       ],
       "note": "",
@@ -17524,6 +17465,832 @@
       ],
       "note": "The attraction is electrostatic; the free electrons are delocalised.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1200",
+      "term": "reactant",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A starting substance used in a chemical reaction.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1201",
+      "term": "Newton",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The unit of force. Its symbol is N.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1202",
+      "term": "nucleus",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The part of a plant or animal cell that contains its genetic material.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Distinguish a cell nucleus from an atomic nucleus.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1203",
+      "term": "cytoplasm",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The material inside a cell where many chemical reactions take place.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1204",
+      "term": "organ",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A group of different tissues that work together to do a job.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1205",
+      "term": "digestion",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "Digestive enzymes break down large, insoluble molecules into small, soluble molecules, which can be absorbed into the blood.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1206",
+      "term": "bile",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "An alkaline fluid made by the liver and stored in the gall bladder.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Bile neutralises stomach acid and emulsifies fats.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1207",
+      "term": "capillary",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A tiny blood vessel with a thin wall through which substances can be exchanged with nearby tissues or air sacs in the lungs.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1208",
+      "term": "aerobic respiration",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "Reactions in cells that use oxygen to transfer energy from substances such as glucose.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1209",
+      "term": "anaerobic respiration",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "Reactions in cells that transfer energy from glucose without using oxygen.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1210",
+      "term": "respiration",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "Chemical reactions in cells that transfer energy from substances such as glucose.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1211",
+      "term": "homeostasis",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The regulation of the internal conditions of a cell or organism to maintain optimum conditions for function in response to internal and external changes.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Homeostasis maintains optimum conditions for enzyme action and cell functions.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1212",
+      "term": "insulin",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A hormone released by the pancreas that helps reduce blood glucose concentration.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1213",
+      "term": "stimulus",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A change in the environment that can be detected by a receptor.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1214",
+      "term": "chromosome",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A long, coiled DNA molecule carrying many genes.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1215",
+      "term": "genotype",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The alleles an organism has for a particular gene.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1216",
+      "term": "dominant allele",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A dominant allele is always expressed, even if only one copy is present.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1217",
+      "term": "recessive allele",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A recessive allele is only expressed if two copies are present (therefore no dominant allele present).",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1218",
+      "term": "natural selection",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The process in which organisms with advantageous inherited features are more likely to survive and reproduce, so those features can become more common.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1219",
+      "term": "community",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "All the populations of different species living and interacting in an area.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1220",
+      "term": "transect",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A line along which samples are taken to study how conditions or organisms change across an area.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1221",
+      "term": "element",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A substance made of only one type of atom.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1222",
+      "term": "covalent bonding",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A shared pair of electrons that holds atoms together.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1223",
+      "term": "intermolecular force",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "Forces of attraction between molecules.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1224",
+      "term": "chromatography",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A method for separating substances in a mixture as they move through or over another material.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "The substances travel different distances with the solvent.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1225",
+      "term": "solvent",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A liquid that dissolves another substance.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1226",
+      "term": "Work done",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "Energy transferred when a force moves an object through a distance.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1227",
+      "term": "resistance",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A measure of how much a component restricts current for a given potential difference.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Resistance can be calculated by dividing potential difference by current.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1228",
+      "term": "momentum",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "Mass multiplied by velocity.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Momentum has direction. It is conserved in a closed system with no resultant external force.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1229",
+      "term": "wavelength",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The distance between corresponding points on neighbouring waves.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1230",
+      "term": "proportional",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "Two quantities change by the same multiplying factor.",
+      "subject": "Cross-Science",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/working-scientifically",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1231",
+      "term": "repeatable",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "Giving similar results when the same person repeats a measurement with the same method and equipment.",
+      "subject": "Cross-Science",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/working-scientifically",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1232",
+      "term": "periodic table",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A table of all the elements, arranged by atomic number, so that elements with similar properties are in the same column.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1233",
+      "term": "combustion",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "Burning. A substance reacts with oxygen and transfers energy to the surroundings.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1234",
+      "term": "transverse wave",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A wave where the vibrations are at right angles to the direction the wave travels.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1235",
+      "term": "electronic structure",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The way the electrons in an atom are arranged in shells.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1236",
+      "term": "longitudinal wave",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A wave where the vibrations are in the same direction as the wave travels.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1237",
+      "term": "group 7",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The halogens: reactive non-metals in the same column of the periodic table.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Halogens typically form ions with a charge of 1−.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1238",
+      "term": "Noble Gas",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "One of the very unreactive gases in Group 0, such as helium, neon and argon.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1239",
+      "term": "vector",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A quantity that has both size and direction, such as force, velocity or displacement.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Not an organism that transmits a pathogen.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1240",
+      "term": "period",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The time taken for one complete wave to pass a point.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "The oscillation period is measured in seconds; unrelated to a row of the periodic table.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1241",
+      "term": "solid",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A state of matter with a fixed shape and a fixed volume.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1242",
+      "term": "liquid",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A state of matter with a fixed volume that flows to take the shape of its container.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1243",
+      "term": "particle",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A very small piece of matter, such as an atom, a molecule or an ion.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1244",
+      "term": "distillation",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "Separating a liquid from a mixture by evaporating it and then condensing the vapour.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1245",
+      "term": "Joules",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The unit of energy. Its symbol is J.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1246",
+      "term": "gravity",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The force of attraction between objects that have mass.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1247",
+      "term": "balanced forces",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "Forces that cancel each other out, so the resultant force is zero.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "With no resultant force, an object’s velocity does not change.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1248",
+      "term": "north pole",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The end of a magnet that points north when the magnet is free to swing.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1249",
+      "term": "south pole",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The end of a magnet that points south when the magnet is free to swing.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1250",
+      "term": "Sound",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A vibration that travels as a longitudinal wave through a material.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "In air, sound travels as a longitudinal wave.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1251",
+      "term": "Light",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "An electromagnetic wave that we can see.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1252",
+      "term": "unbalanced forces",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "Forces that do not cancel out, so there is a resultant force.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "A resultant force causes acceleration.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1253",
+      "term": "cytoplasm",
+      "sense": "Key Stage 3",
+      "definition": "The material inside the cell where many chemical reactions happen.",
+      "subject": "Biology",
+      "courses": [
+        "ks3"
+      ],
+      "note": "",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1254",
+      "term": "particle model",
+      "sense": "Key Stage 3",
+      "definition": "An explanation of matter using tiny moving particles.",
+      "subject": "Physics",
+      "courses": [
+        "ks3"
+      ],
+      "note": "The particles have spaces and forces between them.",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1255",
+      "term": "change of state",
+      "sense": "Key Stage 3",
+      "definition": "A change between solid, liquid, and gas. The substance stays the same.",
+      "subject": "Physics",
+      "courses": [
+        "ks3"
+      ],
+      "note": "",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1256",
+      "term": "compound",
+      "sense": "Key Stage 3",
+      "definition": "A substance made of two or more types of atom chemically bonded together.",
+      "subject": "Chemistry",
+      "courses": [
+        "ks3"
+      ],
+      "note": "",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1257",
+      "term": "aerobic respiration",
+      "sense": "Key Stage 3",
+      "definition": "A chemical process in cells that uses oxygen to transfer energy from glucose.",
+      "subject": "Biology",
+      "courses": [
+        "ks3"
+      ],
+      "note": "",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1258",
+      "term": "enzyme",
+      "sense": "Key Stage 3",
+      "definition": "A protein that speeds up a chemical reaction in living things.",
+      "subject": "Biology",
+      "courses": [
+        "ks3"
+      ],
+      "note": "",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
       "aliases": [],
       "links": []
     }
