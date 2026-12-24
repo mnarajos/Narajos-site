@@ -461,6 +461,7 @@ jobs:
         run: node scripts/check-flashcard-topics.mjs
       - name: Test flashcard reminder bar and a whole review journey
         run: |
+          node scripts/check-flashcard-photos.mjs browser
           node scripts/check-flashcard-reminder.mjs
           node scripts/check-flashcard-journey.mjs
           node scripts/check-flashcard-backup.mjs
