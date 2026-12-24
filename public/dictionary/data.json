@@ -222,8 +222,7 @@
       "definition": "The minimum amount of energy that particles must have to react.",
       "subject": "Chemistry",
       "courses": [
-        "gcse",
-        "alevel-chemistry"
+        "gcse"
       ],
       "note": "Chemical reactions can occur only when reacting particles collide with each other and with sufficient energy.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -17264,6 +17263,20 @@
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1180",
+      "term": "activation energy",
+      "sense": "AQA AS and A-level Chemistry",
+      "definition": "The minimum energy that reacting particles must have for a successful collision to lead to a reaction.",
+      "subject": "Chemistry",
+      "courses": [
+        "alevel-chemistry"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification/subject-content/physical-chemistry",
       "aliases": [],
       "links": []
     }

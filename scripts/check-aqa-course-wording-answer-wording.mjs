@@ -48,11 +48,12 @@ const moves=[
  ['SCI-0897','alevel-biology','SCI-1174'],['SCI-0561','alevel-biology','SCI-1175'],
  ['SCI-0622','gcse','SCI-1177'],['SCI-0622','ks3','SCI-1177'],
  ['SCI-0670','gcse','SCI-1178'],['SCI-0670','ks3','SCI-1178'],
- ['SCI-0057','aaq','SCI-1179'],
+ ['SCI-0057','aaq','SCI-1179'],['SCI-0015','alevel-chemistry','SCI-1180'],
 ];
 for(const [from,course,to] of moves){assert(!row(from).courses.includes(course),from+' no longer supplies '+course);assert(row(to).courses.includes(course),to+' supplies '+course);assert(app.includes(`'${from}|${course}': '${to}'`),from+' saved-card move');assert.equal(row(from).term,row(to).term,from+' same term');}
 for(const [from,course,to] of moves.filter(([id,course])=>[['SCI-0686','alevel-biology'],['SCI-0092','gcse'],['SCI-0394','alevel-biology'],['SCI-0666','alevel-biology'],['SCI-0688','alevel-biology'],['SCI-0561','alevel-biology']].some(([a,b])=>a===id&&b===course))){assert(!pictures.includes(`${from}@${course}`));assert(pictures.includes(`${to}@${course}`));}
 for(const [term,id] of [['homeostasis','SCI-1170'],['genotype','SCI-1171'],['phenotype','SCI-1172']])assert(engine.includes(`"${term}": ["${id}", "alevel-biology"]`),term+' dictionary link');
+assert.equal(row('SCI-1180').definition,'The minimum energy that reacting particles must have for a successful collision to lead to a reaction.');
 assert.equal(row('SCI-1173').definition,'A group of organisms of the same species in a particular area at a particular time that can potentially interbreed.');
 assert.equal(row('SCI-1174').definition,'Readings differ from the true value by a consistent amount each time a measurement is made.');
 assert(row('SCI-0897').courses.includes('alevel-physics')&&row('SCI-0897').courses.includes('aaq')&&row('SCI-0897').courses.includes('ks3'));
@@ -165,4 +166,4 @@ const pairs={
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
-console.log('Course-specific wording: course splits, fifteen saved-card moves, picture links and reviewed glossary definitions checked.');
+console.log('Course-specific wording: course splits, sixteen saved-card moves, picture links and reviewed glossary definitions checked.');

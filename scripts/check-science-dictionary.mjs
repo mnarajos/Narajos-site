@@ -240,15 +240,17 @@ try {
       {id:'SCI-0622',course:'alevel-biology',review:{seen:6,stage:3,due:1}},
       {id:'SCI-0670',course:'aaq',review:{seen:7,stage:3,due:1}},
       {id:'SCI-0057',course:'aaq',review:{seen:8,stage:3,due:1}},
-      {id:'SCI-0057',course:'gcse',review:{seen:9,stage:3,due:1}}
+      {id:'SCI-0057',course:'gcse',review:{seen:9,stage:3,due:1}},
+      {id:'SCI-0015',course:'alevel-chemistry',review:{seen:10,stage:3,due:1}},
+      {id:'SCI-0015',course:'gcse',review:{seen:11,stage:3,due:1}}
     ]})));
     await page.goto(base+'/dictionary/?course=gcse#saved');
     await page.getByRole('heading',{name:'Saved cards'}).waitFor();
     const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('narajos-dictionary-cards-v1')).cards);
-    for(const [id,course,seen] of [['SCI-1177','gcse',5],['SCI-1177','ks3',2],['SCI-1178','gcse',3],['SCI-1178','ks3',4],['SCI-0622','alevel-biology',6],['SCI-0670','aaq',7],['SCI-1179','aaq',8],['SCI-0057','gcse',9]]) {
+    for(const [id,course,seen] of [['SCI-1177','gcse',5],['SCI-1177','ks3',2],['SCI-1178','gcse',3],['SCI-1178','ks3',4],['SCI-0622','alevel-biology',6],['SCI-0670','aaq',7],['SCI-1179','aaq',8],['SCI-0057','gcse',9],['SCI-1180','alevel-chemistry',10],['SCI-0015','gcse',11]]) {
       const found=after.filter(c=>c.id===id&&c.course===course);assert.equal(found.length,1,id+' '+course);assert.equal(found[0].review.seen,seen,id+' history');
     }
-    assert.equal(after.length,8,'only the collision is deduplicated');
+    assert.equal(after.length,10,'only the collision is deduplicated');
     await context.close();
   }
   console.log('Science dictionary checks passed: search, senses, persistence, shared review, retry, layouts, accessibility, storage failure and saved cards following a term to its new entry.');
