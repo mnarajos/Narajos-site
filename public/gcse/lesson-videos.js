@@ -547,6 +547,13 @@
   ]
 };
  var CONCEPTS={
+  "p2-power": [
+    {
+      "id": "WKvQLrXOqik",
+      "name": "Electrical power and energy: E = QV and P = VI",
+      "creator": "Foster’s Physics"
+    }
+  ],
   "b5-homeo": [
     {
       "id": "zvDwNd_aKsk",

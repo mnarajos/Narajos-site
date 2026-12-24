@@ -5174,5 +5174,23 @@
       "http": 200
     },
     "reception": "Views/likes unavailable; selected by owner-preferred creator and AQA metadata."
+  },
+  "WKvQLrXOqik": {
+    "creator": "Foster’s Physics",
+    "source": "https://www.youtube.com/watch?v=WKvQLrXOqik",
+    "title": "AQA GCSE Physics (9-1): Electrical Power and Energy.",
+    "uploadDate": "2018-03-01",
+    "duration": "PT4M14S",
+    "description": "Teaches Q = It, E = QV and P = IV, with practice questions. Does not teach P = I²R or E = Pt, which the Learn page covers. The transcript was read in full on 24 December 2026. The owner chose this video.",
+    "linkCheck": {
+      "id": "WKvQLrXOqik",
+      "embed": "https://www.youtube-nocookie.com/embed/WKvQLrXOqik",
+      "checked_at": "2026-12-24",
+      "http": 200,
+      "title": "AQA GCSE Physics (9-1): Electrical Power and Energy.",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reception": "16,722 views on 24 December 2026. Not a selection reason."
   }
 }
