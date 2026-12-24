@@ -708,7 +708,7 @@ export const keywordPictures = [
   ["rainbow-in-waterfall-spray", "/assets/own-photos/rainbow-in-waterfall-spray.webp", 595, 303, "A wide, shallow rainbow arches through pale spray in front of green, tree-covered hillsides.", "own", 
     "SCI-0499@ks3 gcse-light"],
   ["pencil-refraction-in-water", "/assets/catchup-photos/pencil-refraction-in-water.webp", 750, 1000, "A red pencil standing in a glass of water. At the surface of the water, the pencil looks broken, and the part under water does not line up with the part above.", ["Pencil in glass of water showing refraction", "https://commons.wikimedia.org/wiki/File:Pencil_in_glass_of_water_showing_refraction.JPG", "Meganbeckett27", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/", "resized, WebP"], 
-    "SCI-0769@alevel-physics SCI-0769@gcse SCI-0769@ks3 gcse-refraction gcse-refraction-foundation"],
+    "SCI-0769@alevel-physics SCI-1262@gcse SCI-0769@ks3 gcse-refraction gcse-refraction-foundation"],
   ["limiting-factor", "/assets/keyword-pictures/limiting-factor.webp", 824, 798, "A schematic graph plots relative photosynthesis rate against light intensity. The line rises as light increases, then levels off. The graph has no numerical data and illustrates one set of conditions.", 0, 
     "SCI-0503@gcse gcse-limiting-factor limiting-factor"],
   ["ripples-on-still-water", "/assets/catchup-photos/ripples-on-still-water.webp", 960, 640, "Clear, shallow water over pale rock. Several sets of circular ripples spread across the surface, and some of the circles overlap.", ["Water ripples", "https://commons.wikimedia.org/wiki/File:Water_ripples.jpg", "Georgios Orfeas Katsouris", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/", "resized, WebP"], 

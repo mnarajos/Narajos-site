@@ -1749,7 +1749,7 @@ window.SiteVocabularyData.push({
 
   group("biology", ["b5"], "/science-catch-up/lesson/?topic=glucose-control", [
     {id:"gcse-homeostasis", term:"Homeostasis", support:"selective",
-      meaning:"The regulation of the internal conditions of a cell or organism to maintain optimum conditions for function in response to internal and external changes.", here:"It maintains suitable conditions for cells and enzymes."},
+      meaning:"Keeping the body's internal conditions within a narrow range, so that cells work at their best.", here:"The regulation of the internal conditions of a cell or organism to maintain optimum conditions for function in response to internal and external changes."},
     {id:"gcse-hormone", term:"Hormone", variants:["hormones"],
       meaning:"A chemical messenger carried in the blood from a gland to target organs."},
     {id:"gcse-insulin", term:"Insulin",
@@ -1998,9 +1998,9 @@ window.SiteVocabularyData.push({
     {id:"gcse-infrared-radiation", term:"Infrared radiation", variants:["infrared"], support:"selective",
       meaning:"Electromagnetic radiation longer in wavelength than visible red light, commonly emitted by warm objects.", here:"Infrared radiation can transfer energy by heating."},
     {id:"gcse-refraction-foundation", term:"Refraction", tiers:["F"], support:"selective",
-      meaning:"A wave changing speed, and often direction, when entering a new medium."},
+      meaning:"A change of direction caused by a change of speed."},
     {id:"gcse-refraction", term:"Refraction", tiers:["FH"], support:"selective",
-      meaning:"A wave changing speed, and often direction, when entering a new medium.", here:"A wave travelling straight across the boundary may change speed without changing direction."}
+      meaning:"A change of direction caused by a change of speed.", here:"A wave travelling straight across the boundary may change speed without changing direction."}
   ]);
 
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
@@ -2573,7 +2573,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-heart-rate", term:"Heart rate", subjects:["biology"], topics:["b5"], meaning:"The number of heartbeats per minute."},
     {id:"gcse-mean", term:"Mean", subjects:["chemistry"], topics:["c3"], match:{cue:"reading|result|total|divid|average|repeat"}, meaning:"The sum of the values divided by the number of values."},
     {id:"gcse-range", term:"Range", subjects:["chemistry"], topics:["c3"], match:{cue:"largest|smallest|value|reading|result|uncertain"}, meaning:"The largest value minus the smallest value."},
-    {id:"gcse-uncertainty", term:"Uncertainty", subjects:["chemistry"], topics:["c3"], meaning:"A quantified estimate of the doubt associated with a measurement.", here:"For repeated measurements, half the range is a simple estimate of uncertainty."},
+    {id:"gcse-uncertainty", term:"Uncertainty", subjects:["chemistry"], topics:["c3"], meaning:"The range within which the true value can be expected to lie.", here:"For repeated measurements, half the range is a simple estimate of uncertainty."},
     {id:"gcse-accuracy", term:"Accuracy", variants:["accurate"], subjects:["chemistry"], topics:["c3"], meaning:"How close a measured value is to the true or accepted value."},
     {id:"gcse-precision", term:"Precision", variants:["precise"], subjects:["chemistry"], topics:["c3"], meaning:"How close repeated results are to each other."},
     {id:"gcse-ratio", term:"Ratio", variants:["ratios"], subjects:["chemistry"], topics:["c3"], meaning:"A comparison of two amounts, such as 2 : 1."},

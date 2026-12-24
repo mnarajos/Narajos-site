@@ -6710,7 +6710,7 @@
       "id": "SCI-0409",
       "term": "gravity",
       "sense": "General",
-      "definition": "An attractive interaction between objects that have mass.",
+      "definition": "The force of attraction between objects that have mass.",
       "subject": "Physics",
       "courses": [
         "ks3"
@@ -12682,7 +12682,6 @@
       "subject": "Physics",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-physics"
       ],
       "note": "",
@@ -15641,7 +15640,6 @@
       "definition": "A quantified estimate of the doubt associated with a measurement.",
       "subject": "Cross-Science",
       "courses": [
-        "gcse",
         "alevel-physics",
         "alevel-chemistry",
         "aaq"
@@ -17596,7 +17594,7 @@
       "id": "SCI-1211",
       "term": "homeostasis",
       "sense": "AQA GCSE Combined Science: Trilogy",
-      "definition": "The regulation of the internal conditions of a cell or organism to maintain optimum conditions for function in response to internal and external changes.",
+      "definition": "Keeping the body's internal conditions within a narrow range, so that cells work at their best.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -18681,6 +18679,34 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/professional-development/inside-assessment/bringing-assessment-to-life/biology",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1262",
+      "term": "refraction",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A change of direction caused by a change of speed.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "A wave travelling straight across the boundary can change speed without changing direction.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1263",
+      "term": "uncertainty",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The range within which the true value can be expected to lie.",
+      "subject": "Cross-Science",
+      "courses": [
+        "gcse"
+      ],
+      "note": "For repeated measurements, half the range is a simple estimate of uncertainty.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification",
       "aliases": [],
       "links": []
     }

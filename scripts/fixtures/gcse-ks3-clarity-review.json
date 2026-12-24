@@ -157,7 +157,7 @@
     "id": "gcse-homeostasis",
     "course": "gcse",
     "entry": "SCI-0430",
-    "definition": "The regulation of the internal conditions of a cell or organism to maintain optimum conditions for function in response to internal and external changes.",
+    "definition": "Keeping the body's internal conditions within a narrow range, so that cells work at their best.",
     "oldDefinition": "The regulation of internal conditions to keep them within limits needed for healthy functioning.",
     "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
     "choice": "board",
@@ -829,5 +829,38 @@
     "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
     "choice": "course",
     "split": false
+  },
+  {
+    "id": "gcse-refraction",
+    "course": "gcse",
+    "entry": "SCI-0769",
+    "newEntry": "SCI-1262",
+    "definition": "A change of direction caused by a change of speed.",
+    "split": true
+  },
+  {
+    "id": "gcse-refraction-foundation",
+    "course": "gcse",
+    "entry": "SCI-0769",
+    "newEntry": "SCI-1262",
+    "definition": "A change of direction caused by a change of speed.",
+    "split": false
+  },
+  {
+    "id": "gcse-uncertainty",
+    "course": "gcse",
+    "entry": "SCI-0940",
+    "newEntry": "SCI-1263",
+    "definition": "The range within which the true value can be expected to lie.",
+    "split": true
+  },
+  {
+    "id": "dictionary-ks3-gravity",
+    "course": "ks3",
+    "entry": "SCI-0409",
+    "newEntry": "SCI-0409",
+    "definition": "The force of attraction between objects that have mass.",
+    "split": false,
+    "dictionaryOnly": true
   }
 ]
