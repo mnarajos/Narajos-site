@@ -620,6 +620,54 @@
       "name": "Balancing equations"
     }
   ],
+  "p5-work": [
+    {
+      "id": "PY80j_iNT9Y",
+      "name": "Work done and energy transfer",
+      "creator": "Freesciencelessons"
+    }
+  ],
+  "b5-feedback": [
+    {
+      "id": "_Mts354VC7A",
+      "name": "Adrenaline, thyroxine & negative feedback",
+      "creator": "Freesciencelessons",
+      "higher": true
+    }
+  ],
+  "c10-metals": [
+    {
+      "id": "b5RVPauf4oM",
+      "name": "Phytomining & bioleaching",
+      "creator": "Freesciencelessons",
+      "higher": true
+    }
+  ],
+  "p1-kegpe": [
+    {
+      "id": "lbp01HgTBNc",
+      "name": "Energy transfers in a pendulum",
+      "creator": "Freesciencelessons"
+    }
+  ],
+  "c3-measure": [
+    {
+      "id": "uvtGJ4sSbdU",
+      "name": "Uncertainty & types of error",
+      "creator": "Flash Revision Lab"
+    }
+  ],
+  "c2-ionic2": [
+    {
+      "id": "fHvg1pMosKM",
+      "name": "How ions form & what the ionic bond is",
+      "creator": "The Science Break"
+    },
+    {
+      "id": "ybi6kQHKVws",
+      "name": "Ionic compounds"
+    }
+  ],
   "p2-power": [
     {
       "id": "WKvQLrXOqik",
@@ -1682,7 +1730,6 @@
   "p1-conserve": [["energy-stores",[1]]],
   "p1-power": [["energy-transfer",[0]]],
   "p1-efficiency": [["energy-transfer",[1]]],
-  "c2-ionic2": [["ionic-conduction",[0]]],
   "c2-ioniccmp": [["ionic-conduction",[0]]],
   "c2-covalent": [["molecular-melting",[0]]],
   "c3-mr": [["mass-conservation",[1]]],

@@ -65,8 +65,22 @@ const nw=id=>fresh===id?" new":"";
 const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>${teachOf(t)?`<div class="rt-row">${teachBtn(t)}</div>${teachBox(t)}`:""}`;
 const hintOf=t=>{const V=t.v?t.v[ST.vr[t.id]||0]:null;return(V&&V.hint)||t.hint;};
 /* The help row sits under the main action: Hint and Reteach side by side, each opening below the row. */
-const helpRow=t=>{const H=ST.res[t.id]?"":hintOf(t),open=!!ST.hint[t.id],hint=H?`<button type="button" class="btn" data-act="hint" data-id="${t.id}" aria-expanded="${open}" aria-controls="hint-${t.id}">Hint</button>`:"",row=hint+teachBtn(t);
- return row?`<div class="rt-row">${row}</div>${H?`<p class="hint" id="hint-${t.id}" tabindex="-1"${open?"":" hidden"}><b>Hint:</b> ${H}</p>`:""}${teachBox(t)}`:"";};
+const helpRow=t=>{const H=ST.res[t.id]?"":hintOf(t),open=!!ST.hint[t.id],hint=H?`<button type="button" class="btn" data-act="hint" data-id="${t.id}" aria-expanded="${open}" aria-controls="hint-${t.id}">Hint</button>`:"",row=hint+teachBtn(t)+ansBtn(t);
+ return row?`<div class="rt-row">${row}</div>${H?`<p class="hint" id="hint-${t.id}" tabindex="-1"${open?"":" hidden"}><b>Hint:</b> ${H}</p>`:""}${teachBox(t)}${ansBox(t)}`:"";};
+/* Show answer (site rule U3): appears 10 seconds after Hint is opened, with no countdown. A question with no hint offers it
+   after a wrong answer. It shows the answer in place and does not mark the question. Written answers have a checklist instead. */
+const SHOW_AFTER=10000,hintAt={};
+const ansKind=t=>["mcq","multi","num","measure"].includes(t.type)&&!ST.res[t.id];
+const triedWrong=t=>{const w=ST.wr[t.id+":"+(ST.vr[t.id]||0)]||ST.wr[t.id];return!!(w&&w.length)||!!ST.tried[t.id];};
+const ansReady=t=>hintOf(t)?!!ST.hint[t.id]&&Date.now()-(hintAt[t.id]||0)>=SHOW_AFTER:triedWrong(t);
+const ansBtn=t=>ansKind(t)?`<button type="button" class="btn rt-ans" data-act="ans" data-id="${t.id}" aria-expanded="${!!(ST.ans&&ST.ans[t.id])}" aria-controls="ans-${t.id}"${ansReady(t)?"":" hidden"}>Show answer</button>`:"";
+function ansHTML(t){const V=t.v?t.v[ST.vr[t.id]||0]:t;
+ if(t.type==="mcq")return`<p><b>${V.opts[okIdx(V.opts)].t}</b></p><p>${V.why}</p>`;
+ if(t.type==="multi")return`<ul>${t.opts.filter(o=>o.ok).map(o=>`<li>${o.t}</li>`).join("")}</ul><p>${t.why}</p>`;
+ if(t.type==="num")return`<p>${V.why(t.m?taskRun(t):null)}</p>`;
+ const pl=runPlate(plateRun());return`<ul>${MEAS.map(L=>{const z=zoneOf(pl,L);return`<li><b>${L}:</b> ${Math.round(z.d1)} mm across, ${Math.round(z.d2)} mm up and down</li>`;}).join("")}</ul><p>${t.why}</p>`;}
+const ansBox=t=>ansKind(t)?`<section class="rt-box" id="ans-${t.id}" tabindex="-1" aria-labelledby="ansh-${t.id}"${ST.ans&&ST.ans[t.id]?"":" hidden"}><h4 id="ansh-${t.id}">Answer</h4>${ansHTML(t)}<button type="button" class="btn" data-act="ans" data-id="${t.id}">Back to the question</button></section>`:"";
+function ansWait(t){if(ansReady(t)||!hintOf(t)||!hintAt[t.id])return;setTimeout(()=>{const b=$(`#tasks .rt-ans[data-id="${t.id}"]`);if(b&&b.hidden&&ansReady(t)){b.hidden=false;say("Show answer is available.");}},SHOW_AFTER-(Date.now()-hintAt[t.id])+20);}
 const okIdx=opts=>opts.findIndex(o=>o.ok);
 
 function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;if(t.title)h+=`<h3>${t.title}${t.beyond?' <span class="badge b-beyond">Beyond the written exam</span>':""}</h3>`;if(t.beyond)h+=`<p class="beyondnote">${t.beyond}</p>`;h+=lostNote(t);if(t.panel&&!ST.res[t.id]){const k=typeof t.panel==="object"?"task":t.panel,nm=k==="task"?(String(t.panel.diag).startsWith("w:")?"Activity":"Diagram"):({lab:"Practical",plate:"Plate",data:"Data"})[k]||($(`#ptabs button[data-p="${k}"]`)||{}).textContent||"view";h+=`<button type="button" class="btn small jump" data-act="jump" data-id="${t.id}">Go to the ${nm} ↓</button>`;}
@@ -95,7 +109,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
-   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div>${teachOf(t)?`<div class="rt-row">${teachBtn(t)}</div>${teachBox(t)}`:""}</div>`;}
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div><div class="rt-row">${teachBtn(t)}${ansBtn(t)}</div>${teachBox(t)}${ansBox(t)}</div>`;}
   return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>`+helpRow(t)+"</div>";}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
@@ -184,9 +198,10 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="open"){ST.area="explore";ST.sec=+b.dataset.sec;const s=SECTIONS[ST.sec];if(s.start&&!secStarted(ST.sec))applyStart(s);renderTasks(true);return;}
  if(act==="start"){applyStart(SECTIONS[ST.sec]);toLab();renderTasks();return;}
  if(act==="adv"){ST.adv[t.id]=true;if(t.onAdv)t.onAdv();if(!ST.res[t.id])ST.res[t.id]="seen";renderTasks(true);return;}
- if(act==="hint"||act==="teach"){ // opened in place, so a chosen option or a typed answer is kept
-  const S=act==="hint"?ST.hint:(ST.teach=ST.teach||{}),box=$("#"+act+"-"+t.id),btn=$(`#tasks .rt-row button[data-act="${act}"][data-id="${t.id}"]`),open=box.hidden;
-  box.hidden=!open;btn.setAttribute("aria-expanded",open);if(act==="hint"){if(open)S[t.id]=true;}else S[t.id]=open;(open?box:btn).focus({preventScroll:open});save();return;}
+ if(act==="hint"||act==="teach"||act==="ans"){ // opened in place, so a chosen option or a typed answer is kept
+  if(act==="hint"&&!ST.hint[t.id])hintAt[t.id]=Date.now();
+  const S=act==="hint"?ST.hint:(ST[act]=ST[act]||{}),box=$("#"+act+"-"+t.id),btn=$(`#tasks .rt-row button[data-act="${act}"][data-id="${t.id}"]`),open=box.hidden;
+  box.hidden=!open;btn.setAttribute("aria-expanded",open);if(act==="hint"){if(open)S[t.id]=true;}else S[t.id]=open;(open?box:btn).focus({preventScroll:open});save();if(act==="hint")ansWait(t);return;}
  if(act==="setup"){cApply(t.need);toLab();renderTasks();return;}
  if(act==="rebind"){const r=newerRun(t);if(r){ST.bind[t.id]=r.id;showRun=r;}renderTasks();return;}
  if(act==="lock"){if(ST.pick[t.id+"o"]==null||ST.pick[t.id+"r"]==null){$("#m-"+t.id).textContent="Choose a prediction and a reason first.";return;}
@@ -200,7 +215,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
   fresh=t.id;const ok=t.v[vi].opts[p].ok,anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":")&&ST.wr[k].length);
   if(ok)resolveCheck(t,anyWrong||vi>0);else(ST.wr[key]=w).push(p);
   renderTasks();say(ok?"Correct.":"Not quite. "+t.v[vi].opts[p].fb);return;}
- if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;delete ST.hint[t.id];if(ST.teach)delete ST.teach[t.id];renderTasks();return;}
+ if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;delete ST.hint[t.id];if(ST.teach)delete ST.teach[t.id];if(ST.ans)delete ST.ans[t.id];delete hintAt[t.id];renderTasks();return;}
  if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
 //@@ alevel

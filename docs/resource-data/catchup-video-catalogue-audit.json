@@ -3093,32 +3093,12 @@
   ],
   "unfilledGcseObjectives": [
     {
-      "lesson": "p1-kegpe",
-      "reason": "No sufficiently specific video for the falling/rising transfer task; general conservation and separate equation videos are not substituted."
-    },
-    {
       "lesson": "c2-polymers",
       "reason": "Available addition-polymerisation video focuses on separate-science reactions rather than this Combined Science bonding/properties objective."
     },
     {
-      "lesson": "c3-measure",
-      "reason": "No directly matching video identified for the local measurement/uncertainty task."
-    },
-    {
       "lesson": "b4-metab",
       "reason": "Photosynthesis and respiration links do not cover the complete metabolism objective."
-    },
-    {
-      "lesson": "b5-feedback",
-      "reason": "The precise adrenaline/thyroxine catalogue entry has no video metadata; general endocrine teaching is not substituted."
-    },
-    {
-      "lesson": "c10-metals",
-      "reason": "The alternative-extraction entry has no video metadata; carbon reduction/electrolysis is a different objective."
-    },
-    {
-      "lesson": "p5-work",
-      "reason": "The exact work-done catalogue entry has no video metadata."
     },
     {
       "lesson": "p6-uses",
@@ -3846,6 +3826,54 @@
       {
         "id": "oQalH_mfOfg",
         "name": "Balancing equations"
+      }
+    ],
+    "p5-work": [
+      {
+        "id": "PY80j_iNT9Y",
+        "name": "Work done and energy transfer",
+        "creator": "Freesciencelessons"
+      }
+    ],
+    "b5-feedback": [
+      {
+        "id": "_Mts354VC7A",
+        "name": "Adrenaline, thyroxine & negative feedback",
+        "creator": "Freesciencelessons",
+        "higher": true
+      }
+    ],
+    "c10-metals": [
+      {
+        "id": "b5RVPauf4oM",
+        "name": "Phytomining & bioleaching",
+        "creator": "Freesciencelessons",
+        "higher": true
+      }
+    ],
+    "p1-kegpe": [
+      {
+        "id": "lbp01HgTBNc",
+        "name": "Energy transfers in a pendulum",
+        "creator": "Freesciencelessons"
+      }
+    ],
+    "c3-measure": [
+      {
+        "id": "uvtGJ4sSbdU",
+        "name": "Uncertainty & types of error",
+        "creator": "Flash Revision Lab"
+      }
+    ],
+    "c2-ionic2": [
+      {
+        "id": "fHvg1pMosKM",
+        "name": "How ions form & what the ionic bond is",
+        "creator": "The Science Break"
+      },
+      {
+        "id": "ybi6kQHKVws",
+        "name": "Ionic compounds"
       }
     ]
   },

@@ -8681,6 +8681,18 @@ By-year lessons:
 - `uraniumAlpha` writes nuclear symbols with the mass number above the atomic number, not "238 / 92".
 - `inverseSquare` shows the same light spread over one square and then four. `carbonDioxideComparison` has recognisable pondweed. The figure of dots in two boxes is replaced by `limitingTwoLines`.
 
+## 24 December 2026: GCSE figures for resistors, the heart, specific heat capacity and oxides
+
+These four topics had low Year 11 averages (27%, 29%, 30% and 32%). The Learn pages were reviewed by eye at phone width.
+
+- **Heart** (`b2-heart`): the page had two photographs and no labelled drawing. Added a labelled section and a drawing of the two circuits. Each side of the heart is one unbroken blood space, and the left ventricle has the thicker wall.
+- **Blood vessels** (`b2-vessels`): added cross-sections of an artery, a vein and a capillary, and a valve in a vein.
+- **Coronary heart disease** (`b2-chd`): added a healthy and a narrowed artery. The fatty material lies inside the wall, under the lining, as in the corrected Human Biology figure.
+- **Specific heat capacity** (`p1-shc`): added a temperature graph for 1 kg of water and 1 kg of aluminium, calculated from 4200 and 900 J/kg °C, and a labelled drawing of the practical.
+- **Resistors** (`p2-resistance`, `p2-components`, `p2-series`): added a graph of resistance against length with made-up, slightly scattered results, thermistor and LDR graphs, and the same two resistors in series and in parallel. The three current graphs now have I and V on their axes.
+- **Oxides** (`c4-oxides`, `c4-extraction`): added the transfer of oxygen from copper oxide to carbon, and the reactivity series sorted by how each metal is extracted.
+- **Limits**: vessels and capillaries are not to scale. One vena cava is drawn. The valves at the bases of the aorta and pulmonary artery are not drawn. Copper oxide is drawn as pairs of circles, not as a lattice.
+
 ## 23 December 2026: GCSE figures for the weakest Year 11 topics
 
 The owner chose to redraw all six figures on the shortlist and add the missing osmosis graph. The figures on 28 GCSE Learn pages and 5 by-year lessons (ions and formulae, moles, acids, electrolysis, osmosis practical) were looked at by eye first; most were sound.

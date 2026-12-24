@@ -68,10 +68,14 @@ async function tryReteach(page) {
     const before = given(), closed = box.hidden; btn.click();
     const open = !box.hidden && btn.getAttribute('aria-expanded') === 'true' && document.activeElement === box, words = box.innerText.split(/\s+/).length, kept = given() === before;
     box.querySelector('button').click();
-    return {title: t.title, course: location.pathname, closed, open, kept, words, back: box.hidden && document.activeElement === btn};
+    // Show answer: hidden until Hint has been open for 10 seconds (timing: check-simulation-show-answer.mjs); written answers have a checklist.
+    const ab = document.querySelector(`#tasks .rt-ans[data-id="${t.id}"]`), ax = document.querySelector(`#ans-${t.id}`), hinted = !!window.__rp6.st().hint[t.id];
+    const answer = t.type === 'write' ? (ab ? 'unexpected' : 'none') : !ab || !ax ? 'missing' : !hinted && !ab.hidden && !Object.keys(window.__rp6.st().wr).some(k => k.startsWith(t.id)) ? 'too early' : /undefined|NaN|null/.test(ax.textContent) || ax.textContent.length < 45 ? 'broken: ' + ax.textContent : 'ok';
+    return {answer, title: t.title, course: location.pathname, closed, open, kept, words, back: box.hidden && document.activeElement === btn};
   });
   assert.ok(!r.missing, `${r.title}: no Reteach explanation (add one in sim-src/bacteria-antibiotics/shared/teach.js)`);
   assert.deepEqual([r.closed, r.open, r.kept, r.back], [true, true, true, true], `${r.title}: Reteach starts closed, opens with focus, keeps the answer, closes back`);
+  assert.ok(['ok', 'none'].includes(r.answer), `${r.title}: Show answer is ${r.answer}`);
   assert.ok(r.words <= 115, `${r.title}: the explanation is short (${r.words} words)`);
   retaught.set(r.course, (retaught.get(r.course) || new Set()).add(r.title));
 }
