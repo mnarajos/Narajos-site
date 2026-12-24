@@ -15,3 +15,5 @@ The course flag review establishes that an existing sense is suitable for the co
 
 Later course-specific wording moved the A-level Biology mitochondrion sense from SCI-0548 to SCI-1182; this table records the original course-flag review. Saved A-level cards follow the new entry, while SCI-0548 remains for KS3 and GCSE.
 The A-level Biology resolving-power sense later moved from SCI-1159 to SCI-1186; SCI-1159 retains the owner-selected GCSE and Human Biology wording.
+
+Subsequent course splits preserve these historical IDs for other courses: A-level Biology prokaryotic cell moved from SCI-0716 to SCI-1192, lymphocyte from SCI-0513 to SCI-1196, lipase from SCI-0507 to SCI-1198, and serial dilution from SCI-0827 to SCI-1197. Their shared-course checks follow the new entries.

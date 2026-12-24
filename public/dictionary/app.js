@@ -171,6 +171,19 @@
   // could move a card to a different meaning (an electrical cell to a living cell). One line per split:
   // 'old ID|course': 'new ID'. A line does nothing until the data has made the change.
   const MOVED = {
+    'SCI-0542|gcse': 'SCI-1199', // metallic bonding
+    'SCI-0507|alevel-biology': 'SCI-1198', // lipase
+    'SCI-0513|alevel-biology': 'SCI-1196', // lymphocyte
+    'SCI-0827|alevel-biology': 'SCI-1197', // serial dilution
+    'SCI-0940|alevel-biology': 'SCI-1195', // uncertainty
+    'SCI-0846|gcse': 'SCI-1194', // specialised cell
+    'SCI-0720|alevel-biology': 'SCI-1193', // protein
+    'SCI-0716|alevel-biology': 'SCI-1192', // prokaryotic cell
+    'SCI-0678|alevel-biology': 'SCI-1190', // plasmid
+    'SCI-0157|alevel-biology': 'SCI-1191', // chloroplast
+    'SCI-0890|gcse': 'SCI-1189', // surface area
+    'SCI-0388|gcse': 'SCI-1188', // gene
+    'SCI-0179|alevel-biology': 'SCI-1187', // compare
     'SCI-1159|alevel-biology': 'SCI-1186', // resolving power
     'SCI-0548|alevel-biology': 'SCI-1182', // mitochondrion
     'SCI-0802|alevel-biology': 'SCI-1183', // ribosome

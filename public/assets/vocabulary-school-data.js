@@ -95,7 +95,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-cytoplasm",
     "term": "cytoplasm",
-    "meaning": "The material inside the cell where many chemical reactions happen.",
+    "meaning": "The material inside the cell membrane, excluding the nucleus, where many reactions occur.", here:"Many chemical reactions happen in the cytoplasm.",
     "variants": [],
     "courses": [
       "ks3"
@@ -271,7 +271,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-particle-model",
     "term": "particle model",
-    "meaning": "An explanation of matter using tiny moving particles.",
+    "meaning": "A model that represents matter as tiny particles with spaces and forces between them.", here:"The particles are moving.",
     "variants": [
       "particles model"
     ],
@@ -918,7 +918,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-protein",
     "term": "protein",
-    "meaning": "A substance needed for many jobs in the body. Proteins in food supply building blocks for growth and repair.",
+    "meaning": "A nutrient needed for growth and repair, made from amino acids.", here:"Proteins do many jobs in the body. Proteins in food supply building blocks for growth and repair.",
     "variants": [
       "proteins"
     ],
@@ -1649,7 +1649,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-nucleus-cell", term:"Nucleus (cell)", variants:["nucleus","nuclei"], status:"prerequisite",
       meaning:"The membrane-bound structure in most eukaryotic cells that contains most of the cell's DNA.", here:"It controls cell activities."},
     {id:"gcse-cytoplasm", term:"Cytoplasm", status:"prerequisite",
-      meaning:"The material inside a cell where many chemical reactions take place."},
+      meaning:"The material inside the cell membrane, excluding the nucleus, where many reactions occur.", here:"Many chemical reactions take place in the cytoplasm."},
     {id:"gcse-mitochondria", term:"Mitochondria", variants:["mitochondrion"], support:"selective",
       meaning:"Structures in cells where most aerobic respiration takes place.", here:"Respiration transfers energy for cell processes."},
     {id:"gcse-ribosome", term:"Ribosome", variants:["ribosomes"], status:"prerequisite",
@@ -1661,7 +1661,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-tissue", term:"Tissue", variants:["tissues"],
       meaning:"A group of similar cells working together to perform a function.", example:"Muscle tissue can contract."},
     {id:"gcse-organ", term:"Organ", variants:["organs"],
-      meaning:"A structure made of different tissues working together.", example:"The heart is an organ that pumps blood."},
+      meaning:"A structure made of several tissues working together for a function.", here:"An organ is made of different tissues.", example:"The heart is an organ that pumps blood."},
     {id:"gcse-organ-system", term:"Organ system", variants:["organ systems"],
       meaning:"A group of organs working together to carry out a major body function."},
     {id:"gcse-specialised-cell", term:"Specialised cell", variants:["specialised cells","specialized cell"],
@@ -1705,7 +1705,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-denatured", term:"Denatured", variants:["denature","denatures","denaturation"], support:"selective",
       meaning:"Changed in shape so that a protein no longer works properly.", here:"If an enzyme's active site changes shape, its substrate may no longer fit."},
     {id:"gcse-digestion", term:"Digestion", variants:["digest","digested"],
-      meaning:"The breakdown of large food molecules into smaller soluble molecules that can be absorbed."},
+      meaning:"The breakdown of large, insoluble food molecules into small, soluble molecules.", here:"The small, soluble molecules can be absorbed."},
     {id:"gcse-bile", term:"Bile",
       meaning:"An alkaline fluid made by the liver that neutralises stomach acid and emulsifies fats.", here:"It is stored in the gall bladder. Emulsification breaks fat into small droplets."}
   ]);
@@ -1769,7 +1769,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-chromosome", term:"Chromosome", variants:["chromosomes"],
       meaning:"A long DNA molecule associated with proteins and carrying genes.", here:"The DNA is coiled."},
     {id:"gcse-gene", term:"Gene", variants:["genes"],
-      meaning:"A section of DNA that codes for a particular protein."},
+      meaning:"A gene is a small section of DNA on a chromosome. Each gene codes for a particular sequence of amino acids, to make a specific protein."},
     {id:"gcse-allele", term:"Allele", variants:["alleles"], support:"selective",
       meaning:"One of the different versions of a gene."},
     {id:"gcse-genotype", term:"Genotype", variants:["genotypes"], support:"selective",
@@ -2323,7 +2323,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-conservation","term":"Conservation","subjects":["biology"],"topics":["b7"],"meaning":"Protecting living things, their habitats and natural resources."},
     {"id":"gcse-sustainable-development","term":"Sustainable development","subjects":["chemistry"],"topics":["c10"],"meaning":"Meeting present needs without undermining future generations' ability to meet theirs."},
     {"id":"gcse-incomplete-combustion","term":"Incomplete combustion","subjects":["chemistry"],"topics":["c9"],"meaning":"Burning with insufficient oxygen, often producing carbon monoxide or soot.", here:"Incomplete combustion of a hydrocarbon can also produce water."},
-    {"id":"gcse-metallic-bonding","term":"Metallic bonding","subjects":["chemistry"],"topics":["c2"],"meaning":"The strong attraction between positive metal ions and the free electrons around them."},
+    {"id":"gcse-metallic-bonding","term":"Metallic bonding","subjects":["chemistry"],"topics":["c2"],"meaning":"The strong attraction between positive metal ions and the free electrons around them.", here:"The attraction is electrostatic; the free electrons are delocalised."},
     {"id":"gcse-ionic-lattice","term":"Ionic lattice","variants":["ionic lattices"],"subjects":["chemistry"],"topics":["c2"],"meaning":"A regular, repeating arrangement of positive and negative ions."},
     {"id":"gcse-clone","term":"Clone","variants":["clones"],"subjects":["biology"],"topics":["b1","b6"],"meaning":"A cell or organism with the same genetic information as another."},
     {"id":"gcse-crude-oil","term":"Crude oil","subjects":["chemistry"],"topics":["c10","c7","c9"],"meaning":"A mixture of hydrocarbons formed from ancient organic material over geological time.", here:"Crude oil is separated into useful fuels."},

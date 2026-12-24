@@ -52,7 +52,7 @@ const moves=[
  ['SCI-0214','gcse','SCI-1181'],
  ['SCI-0548','alevel-biology','SCI-1182'],['SCI-0802','alevel-biology','SCI-1183'],
  ['SCI-0269','alevel-biology','SCI-1184'],['SCI-0057','alevel-biology','SCI-1185'],
- ['SCI-1159','alevel-biology','SCI-1186'],
+ ['SCI-1159','alevel-biology','SCI-1186'],['SCI-0179','alevel-biology','SCI-1187'],['SCI-0388','gcse','SCI-1188'],['SCI-0890','gcse','SCI-1189'],['SCI-0678','alevel-biology','SCI-1190'],['SCI-0157','alevel-biology','SCI-1191'],['SCI-0716','alevel-biology','SCI-1192'],['SCI-0720','alevel-biology','SCI-1193'],['SCI-0846','gcse','SCI-1194'],['SCI-0940','alevel-biology','SCI-1195'],['SCI-0513','alevel-biology','SCI-1196'],['SCI-0827','alevel-biology','SCI-1197'],['SCI-0507','alevel-biology','SCI-1198'],['SCI-0542','gcse','SCI-1199'],
 ];
 for(const [from,course,to] of moves){assert(!row(from).courses.includes(course),from+' no longer supplies '+course);assert(row(to).courses.includes(course),to+' supplies '+course);assert(app.includes(`'${from}|${course}': '${to}'`),from+' saved-card move');assert.equal(row(from).term,row(to).term,from+' same term');}
 for(const [from,course,to] of moves.filter(([id,course])=>[['SCI-0686','alevel-biology'],['SCI-0092','gcse'],['SCI-0394','alevel-biology'],['SCI-0666','alevel-biology'],['SCI-0688','alevel-biology'],['SCI-0561','alevel-biology']].some(([a,b])=>a===id&&b===course))){assert(!pictures.includes(`${from}@${course}`));assert(pictures.includes(`${to}@${course}`));}
@@ -336,7 +336,7 @@ Object.assign(pairs, {
   "facilitated-diffusion": "SCI-0992"
 });
 Object.assign(pairs, {"mitochondrion":"SCI-1182","ribosome":"SCI-1183","dna":"SCI-1184","antibody":"SCI-1185","phospholipid":"SCI-1006","bohr-effect":"SCI-1026","reflex-arc":"SCI-0768","activation-energy":"SCI-1106"});
-Object.assign(pairs, {"microscopy-resolution":"SCI-1186"});
+Object.assign(pairs, {"microscopy-resolution":"SCI-1186", "compare":"SCI-1187", "explain":"SCI-0344", "gcse-gene":"SCI-1188", "gcse-surface-area":"SCI-1189", "plasmid":"SCI-1190", "chloroplast":"SCI-1191", "prokaryotic-cell":"SCI-1192", "gcse-specialised-cell":"SCI-1194", "measurement-uncertainty":"SCI-1195", "lymphocyte":"SCI-1196", "serial-dilution":"SCI-1197", "lipase":"SCI-1198", "gcse-metallic-bonding":"SCI-1199"});
 Object.assign(pairs, {
   "surface-area-to-volume-ratio": "SCI-0891",
   "allele": "SCI-0035",
@@ -399,6 +399,14 @@ Object.assign(pairs, {
   "gcse-uncertainty": "SCI-0940"
 });
 Object.assign(pairs, {"gcse-yield":"SCI-0985", "gcse-carbon-footprint":"SCI-0119", "gcse-reaction-profile":"SCI-0750", "gcse-ionic-compound":"SCI-0476", "gcse-neutralisation":"SCI-0581", "gcse-electrolysis":"SCI-0295", "gcse-fractional-distillation":"SCI-0370", "amylase":"SCI-0044"});
+Object.assign(pairs, {
+  "ks3-particle-model": "SCI-0636",
+  "ks3-cytoplasm": "SCI-0229",
+  "gcse-cytoplasm": "SCI-0229",
+  "gcse-organ": "SCI-0617",
+  "gcse-digestion": "SCI-0254"
+});
+Object.assign(pairs,{"ks3-protein":"SCI-0720"});
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
@@ -424,13 +432,33 @@ assert.match(words.find(w=>w.id==='gcse-bile').here,/gall bladder/);
 assert.match(words.find(w=>w.id==='gcse-nucleus-cell').here,/controls cell activities/);
 assert.match(row('SCI-0055').note,/viral infections/);
 assert.match(words.find(w=>w.id==='gcse-greenhouse-gas').here,/emitted by Earth/);
+assert.match(words.find(w=>w.id==='gcse-surface-area').here,/rate of exchange/);
+assert.match(words.find(w=>w.id==='ks3-particle-model').here,/moving/);
+assert.match(words.find(w=>w.id==='ks3-protein').here,/many jobs/);
+assert.match(words.find(w=>w.id==='gcse-cytoplasm').here,/chemical reactions/);
+assert.match(words.find(w=>w.id==='gcse-organ').here,/different tissues/);
+assert.match(words.find(w=>w.id==='gcse-digestion').here,/absorbed/);
+for (const [id,expected] of [['SCI-0229',/chemical reactions/],['SCI-0636',/moving/],['SCI-0617',/different tissues/],['SCI-0254',/absorbed/]]) assert.match(row(id).note,expected);
 assert.match(words.find(w=>w.id==='gcse-newton-s-second-law').here,/constant mass/);
 assert.match(words.find(w=>w.id==='gcse-uncertainty').here,/half the range/);
 assert.match(words.find(w=>w.id==='gcse-work-done').here,/force × distance/);
 assert.match(words.find(w=>w.id==='gcse-neutralisation').here,/metal hydroxide/);
 assert.match(words.find(w=>w.id==='amylase').here,/breaks bonds/);
+assert.match(words.find(w=>w.id==='compare').here,/similarities, differences or both/);
+assert.match(words.find(w=>w.id==='explain').here,/how a process happens/);
 assert.match(row('SCI-0295').note,/electric current/);
 assert.match(row('SCI-0119').note,/direct and indirect/);
 assert.match(row('SCI-0750').note,/activation-energy peak/);
 assert(pictures.includes('SCI-1182@alevel-biology'));
-console.log('Course-specific wording: course splits, twenty-two saved-card moves, picture links and reviewed glossary definitions checked.');
+assert(!pictures.includes('SCI-0388@gcse') && pictures.includes('SCI-1188@gcse'));
+for (const [oldId,newId] of [['SCI-0678','SCI-1190'],['SCI-0157','SCI-1191']]) assert(!pictures.includes(oldId+'@alevel-biology') && pictures.includes(newId+'@alevel-biology'));
+assert.match(row('SCI-1191').note,/Chlorophyll absorbs light/);
+assert.match(row('SCI-1192').note,/DNA.*cytoplasm/);
+assert.match(row('SCI-0720').note,/many jobs/);
+assert(pictures.includes('SCI-1192@alevel-biology'));
+assert(pictures.includes('SCI-1194@gcse'));
+assert(pictures.includes('SCI-1196@alevel-biology'));
+assert.match(row('SCI-1196').note,/specific immune responses/);
+assert.match(row('SCI-1199').note,/electrostatic.*delocalised/);
+assert.match(words.find(w=>w.id==='gcse-metallic-bonding').here,/electrostatic.*delocalised/);
+console.log('Course-specific wording: course splits, thirty-five saved-card moves, picture links and reviewed glossary definitions checked.');

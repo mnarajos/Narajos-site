@@ -2566,8 +2566,7 @@
       "definition": "A plant cell structure containing chlorophyll that absorbs light for photosynthesis.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "alevel-biology"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -2915,8 +2914,7 @@
       "definition": "Identify similarities and differences using both items being compared.",
       "subject": "Cross-Science",
       "courses": [
-        "ks3",
-        "alevel-biology"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -3718,7 +3716,7 @@
         "gcse",
         "alevel-biology"
       ],
-      "note": "",
+      "note": "Many chemical reactions take place in the cytoplasm.",
       "source": "https://lfatq.org.uk/curriculum-copy/",
       "aliases": [],
       "links": []
@@ -4141,7 +4139,7 @@
         "ks3",
         "gcse"
       ],
-      "note": "",
+      "note": "The small, soluble molecules can be absorbed.",
       "source": "https://lfatq.org.uk/curriculum-copy/",
       "aliases": [],
       "links": []
@@ -6372,7 +6370,6 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
         "aaq"
       ],
       "note": "",
@@ -8383,8 +8380,7 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
-        "alevel-biology"
+        "gcse"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -8470,7 +8466,6 @@
       "definition": "A white blood cell involved in specific immune responses, including B cells and T cells.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -8976,8 +8971,7 @@
       "definition": "The attraction between positive metal ions and delocalised electrons.",
       "subject": "Chemistry",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -10205,7 +10199,7 @@
         "alevel-biology",
         "aaq"
       ],
-      "note": "",
+      "note": "An organ is made of different tissues.",
       "source": "https://lfatq.org.uk/curriculum-copy/",
       "aliases": [],
       "links": []
@@ -10537,7 +10531,7 @@
         "ks3",
         "gcse"
       ],
-      "note": "",
+      "note": "The particles are moving.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
       "aliases": [],
       "links": []
@@ -11259,8 +11253,7 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
-        "alevel-biology"
+        "gcse"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -11925,8 +11918,7 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
-        "alevel-biology"
+        "gcse"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -11986,10 +11978,9 @@
       "definition": "A nutrient needed for growth and repair, made from amino acids.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "alevel-biology"
+        "ks3"
       ],
-      "note": "",
+      "note": "Proteins do many jobs in the body. Proteins in food supply building blocks for growth and repair.",
       "source": "https://lfatq.org.uk/curriculum-copy/",
       "aliases": [],
       "links": []
@@ -13819,7 +13810,6 @@
       "definition": "Repeated dilution in stages to make a series of decreasing concentrations.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -14133,8 +14123,7 @@
       "definition": "A cell with structures suited to a particular job.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -14853,8 +14842,7 @@
       "definition": "The total area of a substance exposed to possible collisions or contact.",
       "subject": "Chemistry / Physics",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification",
@@ -15741,7 +15729,6 @@
         "gcse",
         "alevel-physics",
         "alevel-chemistry",
-        "alevel-biology",
         "aaq"
       ],
       "note": "A quantitative statement about measurement doubt; it is not the same as the difference from a known true value.",
@@ -17355,6 +17342,188 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1187",
+      "term": "compare",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Identify similarities and/or differences.",
+      "subject": "Cross-Science",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/60ce3c0bab0c88cbe7b43ae93ef1488352e95df3.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1188",
+      "term": "gene",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A gene is a small section of DNA on a chromosome. Each gene codes for a particular sequence of amino acids, to make a specific protein.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1189",
+      "term": "Surface area",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The total area of the exposed surfaces of an object.",
+      "subject": "Chemistry / Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1190",
+      "term": "plasmid",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A DNA molecule that can be copied independently of a cell’s main chromosome. In bacteria it is usually a small ring.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1191",
+      "term": "chloroplast",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A structure in plants and algae where photosynthesis takes place.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Chlorophyll absorbs light for photosynthesis.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1192",
+      "term": "prokaryotic cell",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A cell without a membrane-enclosed nucleus.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Its DNA is found in the cytoplasm, not a nucleus.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1193",
+      "term": "protein",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Proteins are polymers of amino acids.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1194",
+      "term": "specialised cell",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A cell with features that help it carry out a particular function.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1195",
+      "term": "uncertainty",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The interval within which the true value can be expected to lie, with a given level of confidence or probability.",
+      "subject": "Cross-Science",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/resources/science/as-and-a-level/teach/subject-specific-vocabulary",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1196",
+      "term": "lymphocyte",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A white blood cell involved in the immune response. B cells and T cells are types of lymphocyte.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Lymphocytes are involved in specific immune responses.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1197",
+      "term": "serial dilution",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A sequence of dilutions made by taking some solution from each step to make the next, weaker solution.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/practical-assessment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1198",
+      "term": "lipase",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Lipase hydrolyses ester bonds in triglycerides, producing monoglycerides and fatty acids.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1199",
+      "term": "metallic bonding",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The strong attraction between positive metal ions and the free electrons around them.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "The attraction is electrostatic; the free electrons are delocalised.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
       "aliases": [],
       "links": []
     }

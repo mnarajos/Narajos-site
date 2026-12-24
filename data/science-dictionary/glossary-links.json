@@ -169,7 +169,7 @@
     "entry": "SCI-1048"
   },
   "chloroplast": {
-    "entry": "SCI-0157"
+    "entry": "SCI-1191"
   },
   "chromosome": {
     "entry": "SCI-0160"
@@ -181,7 +181,7 @@
     "entry": "SCI-1027"
   },
   "compare": {
-    "entry": "SCI-0179"
+    "entry": "SCI-1187"
   },
   "complementary-base-pairing": {
     "entry": "SCI-1115"
@@ -646,7 +646,7 @@
     "entry": "SCI-0385"
   },
   "gcse-gene": {
-    "entry": "SCI-0388"
+    "entry": "SCI-1188"
   },
   "gcse-genetic-engineering": {
     "entry": "SCI-1157"
@@ -793,7 +793,7 @@
     "entry": "SCI-0540"
   },
   "gcse-metallic-bonding": {
-    "entry": "SCI-0542"
+    "entry": "SCI-1199"
   },
   "gcse-microscope-resolution": {
     "entry": "SCI-1159"
@@ -1069,7 +1069,7 @@
     "entry": "SCI-0887"
   },
   "gcse-surface-area": {
-    "entry": "SCI-0890"
+    "entry": "SCI-1189"
   },
   "gcse-surface-area-to-volume-ratio": {
     "entry": "SCI-0891"
@@ -1427,7 +1427,7 @@
     "entry": "SCI-1084"
   },
   "measurement-uncertainty": {
-    "entry": "SCI-0940"
+    "entry": "SCI-1195"
   },
   "meiosis": {
     "entry": "SCI-1166"
@@ -1524,7 +1524,7 @@
     "entry": "SCI-1041"
   },
   "plasmid": {
-    "entry": "SCI-0678"
+    "entry": "SCI-1190"
   },
   "plasmolysis": {
     "entry": "SCI-1024"
@@ -3298,7 +3298,7 @@
     "entry": "SCI-0618"
   },
   "gcse-specialised-cell": {
-    "entry": "SCI-0846"
+    "entry": "SCI-1194"
   },
   "gcse-magnification": {
     "entry": "SCI-0519"
@@ -3522,13 +3522,13 @@
     "entry": "SCI-1182"
   },
   "prokaryotic-cell": {
-    "entry": "SCI-0716"
+    "entry": "SCI-1192"
   },
   "magnification": {
     "entry": "SCI-0519"
   },
   "lymphocyte": {
-    "entry": "SCI-0513"
+    "entry": "SCI-1196"
   },
   "surface-area-to-volume-ratio": {
     "entry": "SCI-0891"
@@ -3540,7 +3540,7 @@
     "entry": "SCI-0044"
   },
   "lipase": {
-    "entry": "SCI-0507"
+    "entry": "SCI-1198"
   },
   "erythrocyte": {
     "entry": "SCI-0758",
@@ -3685,7 +3685,7 @@
     "entry": "SCI-0198"
   },
   "serial-dilution": {
-    "entry": "SCI-0827"
+    "entry": "SCI-1197"
   },
   "absorbance": {
     "entry": "SCI-0004"

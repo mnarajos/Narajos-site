@@ -58,7 +58,7 @@
       id: "measurement-uncertainty", term: "Measurement uncertainty", variants: ["uncertainty", "measurement uncertainties"],
       topics: allTopics, status: "core", support: "selective",
       match: { cue: "measur|read|estimate|true value|result|ruler|sample|half|uncertaint|instrument" },
-      meaning: "An interval around a measured value within which the true value is expected to lie at a stated level of confidence.",
+      meaning: "The interval within which the true value can be expected to lie, with a given level of confidence or probability.",
       example: "A reported length of 20.0 ± 0.5 mm gives an interval from 19.5 mm to 20.5 mm.",
       sources: [measurement], catchup: "#catchup-p3s-uncert",
     },
@@ -620,13 +620,13 @@
     {
       id: "explain", term: "Explain",
       topics: allTopics, status: "prerequisite", support: "lookup",
-      meaning: "Give a reason for what happens or show how it happens.",
+      meaning: "Use scientific ideas to give reasons for what happens.", here: "Questions may ask how a process happens.",
       sources: [commands],
     },
     {
       id: "compare", term: "Compare",
       topics: allTopics, status: "prerequisite", support: "lookup",
-      meaning: "Identify relevant similarities, differences or both, depending on what the question asks.",
+      meaning: "Identify similarities and/or differences.", here: "Check whether the question asks for similarities, differences or both.",
       sources: [commands],
     },
     {
