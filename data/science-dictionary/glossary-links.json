@@ -9,7 +9,7 @@
     "entry": "SCI-0045"
   },
   "aaq-antibody": {
-    "entry": "SCI-0057"
+    "entry": "SCI-1179"
   },
   "aaq-antigen": {
     "entry": "SCI-0058"
@@ -51,7 +51,8 @@
     "entry": "SCI-0446"
   },
   "aaq-neurotransmitter": {
-    "entry": "SCI-0578"
+    "entry": "SCI-0578",
+    "differs": "This lesson retains the synapse context for the broader nearby-target-cell dictionary meaning."
   },
   "aaq-ovulation": {
     "entry": "SCI-0625"
@@ -66,7 +67,8 @@
     "entry": "SCI-0666"
   },
   "aaq-placebo": {
-    "entry": "SCI-0673"
+    "entry": "SCI-0673",
+    "differs": "This lesson specifies the absence of the active substance being tested in a medicine trial."
   },
   "aaq-placenta": {
     "entry": "SCI-0674"
@@ -78,7 +80,8 @@
     "entry": "SCI-0816"
   },
   "aaq-serial-dilution": {
-    "entry": "SCI-0827"
+    "entry": "SCI-0827",
+    "differs": "The lesson explains that each dilution is made from the preceding solution, a useful practical step."
   },
   "aaq-tissue": {
     "entry": "SCI-0917"
@@ -99,7 +102,8 @@
     "entry": "SCI-0016"
   },
   "active-transport": {
-    "entry": "SCI-0017"
+    "entry": "SCI-0017",
+    "differs": "The A-level lesson also covers movement against a charge gradient; the shared dictionary describes a concentration gradient."
   },
   "allele": {
     "entry": "SCI-0035"
@@ -117,7 +121,7 @@
     "entry": "SCI-0051"
   },
   "antibody": {
-    "entry": "SCI-0057"
+    "entry": "SCI-1185"
   },
   "anticodon": {
     "entry": "SCI-1035"
@@ -165,7 +169,7 @@
     "entry": "SCI-1048"
   },
   "chloroplast": {
-    "entry": "SCI-0157"
+    "entry": "SCI-1191"
   },
   "chromosome": {
     "entry": "SCI-0160"
@@ -177,7 +181,7 @@
     "entry": "SCI-1027"
   },
   "compare": {
-    "entry": "SCI-0179"
+    "entry": "SCI-1187"
   },
   "complementary-base-pairing": {
     "entry": "SCI-1115"
@@ -238,7 +242,7 @@
     "entry": "SCI-1105"
   },
   "dna": {
-    "entry": "SCI-0269"
+    "entry": "SCI-1184"
   },
   "dna-ligase": {
     "entry": "SCI-1068"
@@ -268,7 +272,8 @@
     "entry": "SCI-0329"
   },
   "ester-bond": {
-    "entry": "SCI-1101"
+    "entry": "SCI-1101",
+    "differs": "The lesson describes ester formation more generally; the dictionary gives the A-level lipid context."
   },
   "estimate": {
     "entry": "SCI-0331"
@@ -392,7 +397,7 @@
     "entry": "SCI-0089"
   },
   "gcse-biodiversity": {
-    "entry": "SCI-0092"
+    "entry": "SCI-1169"
   },
   "gcse-biomass": {
     "entry": "SCI-0095"
@@ -401,7 +406,8 @@
     "entry": "SCI-0097"
   },
   "gcse-boiling-point": {
-    "entry": "SCI-0101"
+    "entry": "SCI-0101",
+    "differs": "The GCSE lesson uses an observable boiling description rather than vapour pressure."
   },
   "gcse-braking-distance": {
     "entry": "SCI-0104"
@@ -453,7 +459,8 @@
     "entry": "SCI-0168"
   },
   "gcse-collision-theory": {
-    "entry": "SCI-0171"
+    "entry": "SCI-0171",
+    "differs": "The GCSE lesson retains the AQA course emphasis on collisions with enough energy; the dictionary also mentions particle orientation."
   },
   "gcse-combustion": {
     "entry": "SCI-0174"
@@ -468,7 +475,8 @@
     "entry": "SCI-0185"
   },
   "gcse-concentration-chemistry": {
-    "entry": "SCI-0187"
+    "entry": "SCI-0187",
+    "differs": "The GCSE chemistry lesson defines concentration for a solution; the shared dictionary entry covers concentration more generally."
   },
   "gcse-concentration-gradient": {
     "entry": "SCI-0188"
@@ -480,13 +488,14 @@
     "entry": "SCI-0202"
   },
   "gcse-conservation-of-mass": {
-    "entry": "SCI-0203"
+    "entry": "SCI-0203",
+    "differs": "The lesson states the general closed-system principle; the dictionary explains its application to chemical reactions."
   },
   "gcse-contact-force": {
     "entry": "SCI-0205"
   },
   "gcse-control-variable": {
-    "entry": "SCI-0214"
+    "entry": "SCI-1181"
   },
   "gcse-coronary-heart-disease": {
     "entry": "SCI-0218"
@@ -513,7 +522,8 @@
     "entry": "SCI-0238"
   },
   "gcse-denatured": {
-    "entry": "SCI-0239"
+    "entry": "SCI-0239",
+    "differs": "The lesson defines the adjective “denatured”; the dictionary defines the verb “denature”."
   },
   "gcse-density": {
     "entry": "SCI-0240"
@@ -636,7 +646,7 @@
     "entry": "SCI-0385"
   },
   "gcse-gene": {
-    "entry": "SCI-0388"
+    "entry": "SCI-1188"
   },
   "gcse-genetic-engineering": {
     "entry": "SCI-1157"
@@ -714,8 +724,7 @@
     "entry": "SCI-0469"
   },
   "gcse-ion": {
-    "entry": "SCI-0474",
-    "differs": "The glossary retains the charged-particle phrasing; both definitions describe electron gain or loss."
+    "entry": "SCI-0474"
   },
   "gcse-ionic-bond": {
     "entry": "SCI-0475"
@@ -784,7 +793,7 @@
     "entry": "SCI-0540"
   },
   "gcse-metallic-bonding": {
-    "entry": "SCI-0542"
+    "entry": "SCI-1199"
   },
   "gcse-microscope-resolution": {
     "entry": "SCI-1159"
@@ -801,7 +810,8 @@
     "differs": "The GCSE lesson describes liquid chromatography; the dictionary also covers a gas mobile phase."
   },
   "gcse-mole": {
-    "entry": "SCI-0555"
+    "entry": "SCI-0555",
+    "differs": "The GCSE lesson introduces the unit and uses the rounded particle count required at this level; the dictionary gives the exact defined value."
   },
   "gcse-momentum": {
     "entry": "SCI-0559"
@@ -846,8 +856,7 @@
     "entry": "SCI-0602"
   },
   "gcse-osmosis": {
-    "entry": "SCI-0622",
-    "differs": "GCSE AQA describes movement from a dilute to a more concentrated solution; the shared dictionary uses A-level water-potential wording."
+    "entry": "SCI-1177"
   },
   "gcse-oxidation": {
     "entry": null,
@@ -860,7 +869,8 @@
     "entry": "SCI-0633"
   },
   "gcse-partially-permeable": {
-    "entry": "SCI-0634"
+    "entry": "SCI-0634",
+    "differs": "The lesson describes a partially permeable boundary generally; the dictionary uses the membrane context."
   },
   "gcse-particulate": {
     "entry": "SCI-0637"
@@ -887,8 +897,7 @@
     "entry": "SCI-0666"
   },
   "gcse-photosynthesis": {
-    "entry": "SCI-0670",
-    "differs": "The GCSE glossary retains both products, glucose and oxygen, from the AQA word equation; the dictionary omits oxygen."
+    "entry": "SCI-1178"
   },
   "gcse-plasma": {
     "entry": "SCI-0676"
@@ -1060,7 +1069,7 @@
     "entry": "SCI-0887"
   },
   "gcse-surface-area": {
-    "entry": "SCI-0890"
+    "entry": "SCI-1189"
   },
   "gcse-surface-area-to-volume-ratio": {
     "entry": "SCI-0891"
@@ -1166,7 +1175,7 @@
     "entry": "SCI-1071"
   },
   "genotype": {
-    "entry": "SCI-0394"
+    "entry": "SCI-1171"
   },
   "glucagon": {
     "entry": "SCI-1154"
@@ -1187,14 +1196,13 @@
     "entry": "SCI-1083"
   },
   "homeostasis": {
-    "entry": "SCI-0430"
+    "entry": "SCI-1170"
   },
   "homologous-chromosomes": {
     "entry": "SCI-1141"
   },
   "hydrolysis": {
-    "entry": "SCI-1002",
-    "differs": "The glossary retains AQA-style wording that a water molecule is used to break a chemical bond."
+    "entry": "SCI-1002"
   },
   "independent-variable": {
     "entry": "SCI-0453"
@@ -1222,19 +1230,23 @@
     "entry": "SCI-1059"
   },
   "ks3-adaptation": {
-    "entry": "SCI-0021"
+    "entry": "SCI-0021",
+    "differs": "KS3 retains simpler wording for younger pupils."
   },
   "ks3-aerobic-respiration": {
     "entry": "SCI-0026"
   },
   "ks3-atom": {
-    "entry": "SCI-0068"
+    "entry": "SCI-0068",
+    "differs": "The KS3 lesson describes the element retaining its identity in introductory language."
   },
   "ks3-balanced-forces": {
-    "entry": "SCI-0081"
+    "entry": "SCI-0081",
+    "differs": "The KS3 lesson explains cancellation and zero total force before velocity terminology."
   },
   "ks3-carbohydrate": {
-    "entry": "SCI-0115"
+    "entry": "SCI-0115",
+    "differs": "The KS3 lesson retains the familiar examples sugars and starch."
   },
   "ks3-cell": {
     "entry": "SCI-0133",
@@ -1244,7 +1256,8 @@
     "entry": "SCI-0137"
   },
   "ks3-cell-wall": {
-    "entry": "SCI-0138"
+    "entry": "SCI-0138",
+    "differs": "The KS3 lesson describes the plant-cell context rather than the wider range of cell walls."
   },
   "ks3-chemical-reaction": {
     "entry": "SCI-0151"
@@ -1253,17 +1266,18 @@
     "entry": "SCI-0156"
   },
   "ks3-compound": {
-    "entry": "SCI-0185",
-    "differs": "KS3 uses familiar atom and bond language for the same introductory meaning."
+    "entry": "SCI-0185"
   },
   "ks3-control-variable": {
-    "entry": "SCI-0214"
+    "entry": "SCI-0214",
+    "differs": "The KS3 lesson uses a simpler description of a controlled investigation."
   },
   "ks3-cytoplasm": {
     "entry": "SCI-0229"
   },
   "ks3-dependent-variable": {
-    "entry": "SCI-0241"
+    "entry": "SCI-0241",
+    "differs": "The KS3 lesson uses simpler language for younger pupils."
   },
   "ks3-diffusion": {
     "entry": "SCI-0253",
@@ -1273,10 +1287,12 @@
     "entry": "SCI-0261"
   },
   "ks3-dna": {
-    "entry": "SCI-0269"
+    "entry": "SCI-0269",
+    "differs": "The introductory KS3 lesson uses familiar material language before molecular detail."
   },
   "ks3-electric-current": {
-    "entry": "SCI-0287"
+    "entry": "SCI-0287",
+    "differs": "The KS3 lesson uses the introductory description of a flow of charge."
   },
   "ks3-electromagnet": {
     "entry": "SCI-0297"
@@ -1297,13 +1313,15 @@
     "differs": "KS3 introduces the joining of sex cells; the shared dictionary gives the more specific fusion of their nuclei."
   },
   "ks3-filtration": {
-    "entry": "SCI-0358"
+    "entry": "SCI-0358",
+    "differs": "The KS3 lesson retains the insoluble solid and liquid context of the school practical."
   },
   "ks3-group": {
     "entry": "SCI-0412"
   },
   "ks3-independent-variable": {
-    "entry": "SCI-0453"
+    "entry": "SCI-0453",
+    "differs": "The KS3 lesson uses simpler language for younger pupils."
   },
   "ks3-inherited": {
     "entry": "SCI-0462"
@@ -1313,7 +1331,8 @@
     "differs": "KS3 explicitly includes moving particles and does not need the kinetic-energy formula in its definition."
   },
   "ks3-lipid": {
-    "entry": "SCI-0508"
+    "entry": "SCI-0508",
+    "differs": "The KS3 lesson retains the role of lipids in supplying energy as well as storage."
   },
   "ks3-mixture": {
     "entry": "SCI-0550"
@@ -1326,10 +1345,12 @@
     "differs": "KS3 names plant and animal cells rather than using the broader term eukaryotic."
   },
   "ks3-nutrient": {
-    "entry": "SCI-0604"
+    "entry": "SCI-0604",
+    "differs": "The KS3 lesson retains the explicit role of nutrients in supplying energy."
   },
   "ks3-orbit": {
-    "entry": "SCI-0613"
+    "entry": "SCI-0613",
+    "differs": "The KS3 keyword covers both the path and the movement along it; the dictionary describes the path."
   },
   "ks3-particle": {
     "entry": "SCI-0635"
@@ -1339,7 +1360,8 @@
     "differs": "KS3 uses the simpler acidity and alkalinity meaning before the hydrogen-ion detail."
   },
   "ks3-photosynthesis": {
-    "entry": "SCI-0670"
+    "entry": "SCI-1178",
+    "differs": "KS3 uses a simpler introductory wording for the same process."
   },
   "ks3-pollination": {
     "entry": "SCI-0685"
@@ -1348,7 +1370,8 @@
     "entry": "SCI-0688"
   },
   "ks3-pressure": {
-    "entry": "SCI-0702"
+    "entry": "SCI-0702",
+    "differs": "The introductory KS3 lesson explains force per unit area before perpendicular-force terminology."
   },
   "ks3-protein": {
     "entry": "SCI-0720"
@@ -1357,16 +1380,19 @@
     "entry": "SCI-0752"
   },
   "ks3-resultant-force": {
-    "entry": "SCI-0797"
+    "entry": "SCI-0797",
+    "differs": "KS3 uses the familiar overall-force wording for the same introductory concept."
   },
   "ks3-solution": {
-    "entry": "SCI-0841"
+    "entry": "SCI-0841",
+    "differs": "The KS3 lesson explains dissolving without requiring the terms solute and solvent."
   },
   "ks3-substrate": {
     "entry": "SCI-0886"
   },
   "ks3-vacuole": {
-    "entry": "SCI-0948"
+    "entry": "SCI-0948",
+    "differs": "The KS3 lesson uses the familiar term “space” for younger pupils."
   },
   "ks3-variation": {
     "entry": "SCI-0955"
@@ -1375,10 +1401,12 @@
     "entry": "SCI-0962"
   },
   "ks3-volume": {
-    "entry": "SCI-0967"
+    "entry": "SCI-0967",
+    "differs": "The introductory KS3 lesson uses simpler language for space occupied."
   },
   "ks3-work-done": {
-    "entry": "SCI-0980"
+    "entry": "SCI-0980",
+    "differs": "The KS3 lesson retains movement through a distance in the force direction."
   },
   "lactose": {
     "entry": "SCI-1096"
@@ -1399,7 +1427,7 @@
     "entry": "SCI-1084"
   },
   "measurement-uncertainty": {
-    "entry": "SCI-0940"
+    "entry": "SCI-1195"
   },
   "meiosis": {
     "entry": "SCI-1166"
@@ -1414,11 +1442,11 @@
     "entry": "SCI-0549"
   },
   "monoclonal-antibody": {
-    "entry": "SCI-1022"
+    "entry": "SCI-1022",
+    "differs": "The A-level lesson includes antibodies made using copies of antibody-producing DNA; the dictionary describes the cloned-cell context."
   },
   "monomer": {
-    "entry": "SCI-0561",
-    "differs": "AQA 7402 section 3.1.1 describes monomers as smaller units making larger molecules; the dictionary refers to making a polymer."
+    "entry": "SCI-1175"
   },
   "monosaccharide": {
     "entry": "SCI-1003"
@@ -1469,7 +1497,7 @@
     "entry": "SCI-1005"
   },
   "phenotype": {
-    "entry": "SCI-0666"
+    "entry": "SCI-1172"
   },
   "phloem-sink": {
     "entry": "SCI-1032"
@@ -1496,13 +1524,13 @@
     "entry": "SCI-1041"
   },
   "plasmid": {
-    "entry": "SCI-0678"
+    "entry": "SCI-1190"
   },
   "plasmolysis": {
     "entry": "SCI-1024"
   },
   "polymer": {
-    "entry": "SCI-0686"
+    "entry": "SCI-1168"
   },
   "polypeptide": {
     "entry": "SCI-1092"
@@ -1511,7 +1539,7 @@
     "entry": "SCI-1007"
   },
   "population": {
-    "entry": "SCI-0688"
+    "entry": "SCI-1173"
   },
   "positive-feedback": {
     "entry": "SCI-1052"
@@ -1568,7 +1596,7 @@
     "entry": "SCI-1074"
   },
   "ribosome": {
-    "entry": "SCI-0802"
+    "entry": "SCI-1183"
   },
   "rna": {
     "entry": "SCI-1088"
@@ -1583,7 +1611,8 @@
     "entry": "SCI-1054"
   },
   "saturated-fatty-acid": {
-    "entry": "SCI-1102"
+    "entry": "SCI-1102",
+    "differs": "The lesson defines a saturated fatty acid; the dictionary heading is the adjective in its fatty-acid context."
   },
   "second-messenger": {
     "entry": "SCI-1055"
@@ -1604,7 +1633,8 @@
     "entry": "SCI-0842"
   },
   "species": {
-    "entry": "SCI-1094"
+    "entry": "SCI-1094",
+    "differs": "The A-level lesson uses the biological-species interbreeding criterion; the dictionary also covers organisms for which that criterion is not appropriate."
   },
   "species-richness": {
     "entry": "SCI-1042"
@@ -1634,7 +1664,7 @@
     "entry": "SCI-1095"
   },
   "systematic-error": {
-    "entry": "SCI-0897"
+    "entry": "SCI-1174"
   },
   "taxonomy": {
     "entry": "SCI-1043"
@@ -1670,7 +1700,8 @@
     "entry": "SCI-1013"
   },
   "unsaturated-fatty-acid": {
-    "entry": "SCI-1103"
+    "entry": "SCI-1103",
+    "differs": "The lesson defines an unsaturated fatty acid; the dictionary heading is the adjective in its fatty-acid context."
   },
   "validity": {
     "entry": "SCI-0951"
@@ -2332,7 +2363,8 @@
     "entry": "SCI-0543"
   },
   "ks3-average-speed": {
-    "entry": "SCI-0852"
+    "entry": "SCI-0852",
+    "differs": "The lesson explicitly says total distance and total time for average speed."
   },
   "ks3-moment": {
     "entry": "SCI-0558",
@@ -3181,8 +3213,7 @@
     "reason": "The existing dictionary entry names amino and carboxyl groups, beyond the GCSE wording needed here."
   },
   "gcse-thermal-energy": {
-    "entry": null,
-    "reason": "The glossary describes moving particles while the existing dictionary uses internal energy, which includes potential energy; the meanings need review."
+    "entry": "SCI-0469"
   },
   "precipitate": {
     "entry": null,
@@ -3267,7 +3298,7 @@
     "entry": "SCI-0618"
   },
   "gcse-specialised-cell": {
-    "entry": "SCI-0846"
+    "entry": "SCI-1194"
   },
   "gcse-magnification": {
     "entry": "SCI-0519"
@@ -3297,7 +3328,8 @@
     "entry": "SCI-0417"
   },
   "gcse-mitochondria": {
-    "entry": "SCI-0548"
+    "entry": "SCI-0548",
+    "differs": "The lesson uses the plural “mitochondria”; the dictionary defines the singular mitochondrion."
   },
   "gcse-anaerobic": {
     "entry": "SCI-0046"
@@ -3431,13 +3463,15 @@
     "entry": "SCI-0144"
   },
   "ks3-closed-system": {
-    "entry": "SCI-0168"
+    "entry": "SCI-0168",
+    "differs": "The KS3 lesson uses simpler language about substances entering and leaving."
   },
   "aaq-concentration": {
     "entry": "SCI-0187"
   },
   "aaq-erythrocyte": {
-    "entry": "SCI-0758"
+    "entry": "SCI-0758",
+    "differs": "The keyword is a scientific synonym of the dictionary heading, so naming the red blood cell in this lesson would make the dictionary definition circular."
   },
   "aaq-partial-pressure": {
     "entry": "SCI-1031"
@@ -3485,16 +3519,16 @@
     "entry": "SCI-0619"
   },
   "mitochondrion": {
-    "entry": "SCI-0548"
+    "entry": "SCI-1182"
   },
   "prokaryotic-cell": {
-    "entry": "SCI-0716"
+    "entry": "SCI-1192"
   },
   "magnification": {
     "entry": "SCI-0519"
   },
   "lymphocyte": {
-    "entry": "SCI-0513"
+    "entry": "SCI-1196"
   },
   "surface-area-to-volume-ratio": {
     "entry": "SCI-0891"
@@ -3506,10 +3540,11 @@
     "entry": "SCI-0044"
   },
   "lipase": {
-    "entry": "SCI-0507"
+    "entry": "SCI-1198"
   },
   "erythrocyte": {
-    "entry": "SCI-0758"
+    "entry": "SCI-0758",
+    "differs": "The keyword is a scientific synonym of the dictionary heading, so naming the red blood cell in this lesson would make the dictionary definition circular."
   },
   "capillary": {
     "entry": "SCI-0114"
@@ -3650,7 +3685,7 @@
     "entry": "SCI-0198"
   },
   "serial-dilution": {
-    "entry": "SCI-0827"
+    "entry": "SCI-1197"
   },
   "absorbance": {
     "entry": "SCI-0004"
@@ -3691,10 +3726,11 @@
     "differs": "The lesson defines the verb neutralise, while the dictionary defines the related process neutralisation."
   },
   "microscopy-resolution": {
-    "entry": "SCI-1159"
+    "entry": "SCI-1186"
   },
   "stoma": {
-    "entry": "SCI-0875"
+    "entry": "SCI-0875",
+    "differs": "The singular A-level lesson names gas exchange; the plural dictionary entry emphasises guard-cell control."
   },
   "antagonistic-pair": {
     "entry": "SCI-0053"
@@ -3719,7 +3755,6 @@
     "entry": "SCI-0317"
   },
   "eukaryotic-cell": {
-    "entry": null,
-    "reason": "The available entry does not distinguish the main nuclear DNA from organelle DNA; the A-level lesson uses that more specific meaning."
+    "entry": "SCI-1176"
   }
 }
