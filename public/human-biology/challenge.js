@@ -247,7 +247,8 @@ function canReviseLesson(unit,id,scope){
  const paired=window.KeystoneHumanCatchup?.topicPracticeScope(unit,id)===scope;
  const topicScope=(id===scope||paired)&&/^(?:a[1-5]|\d+(?:\.\d+)*)$/.test(scope);
  if(paired&&reviseLessonId(scope)===id)return filter(unit,scope).length>0;
- const exactQuestion=paired&&byId[scope]?.unit===unit&&byId[scope].catchup===id;
+ // One question opens with a lesson as its origin when that lesson teaches it, so a link saved before the lesson had its own set still works.
+ const exactQuestion=byId[scope]?.unit===unit&&byId[scope].catchup===id;
  return (topicScope||exactQuestion)&&filter(unit,scope).length>0;
 }
 function lessonChallengeRoute(unit,id,origin){
