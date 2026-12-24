@@ -25,9 +25,6 @@
         ["c", "times", "A human cell is 20 µm across. A virus is 100 nm across. How many times larger is the human cell?", "200 times",
           [["0.2 times", "This divides 20 by 100. Change 20 µm into nm first."], ["20 times", "This uses 1 µm = 100 nm. There are 1000 nm in 1 µm."], ["2000 times", "This uses 1 µm = 10 000 nm. There are 1000 nm in 1 µm."]],
           "20 µm = 20 000 nm. Then 20 000 divided by 100 is 200.", "Put both sizes in nanometres first."],
-        ["w", "units-written", "A white blood cell is 12 µm across. A bacterial toxin molecule is 6 nm across. Calculate how many times larger the white blood cell is. Show your working.",
-          ["12 × 1000 = 12 000 nm.", "12 000 divided by 6.", "2000 times larger."],
-          "12 µm = 12 × 1000 = 12 000 nm. 12 000 divided by 6 = 2000. The white blood cell is 2000 times larger.", "Start by changing 12 µm into nm."],
         ["i", "volume", "The volume of a round cell", [
           "Some cells, such as an egg cell, are almost the shape of a ball (a sphere). You can calculate the volume of a sphere with this equation, where r is the radius and π is 3.14:",
           "Volume = ⟦4|3⟧ × π × r³",
@@ -39,7 +36,10 @@
           "Write every step. Your working can earn marks even if the final answer is wrong. Use the same steps with the equation for another shape, or for a surface area."]],
         ["c", "volume-check", "A round cell has a diameter of 8 µm. What is its volume, to the nearest whole number? Use π = 3.14.", "268 µm³",
           [["2144 µm³", "This uses the diameter, 8. The equation needs the radius."], ["67 µm³", "This uses 4 × 4. The equation has r³, so use 4 × 4 × 4."], ["201 µm³", "This leaves out ⟦4|3⟧."]],
-          "The radius is 4 µm, and 4 × 4 × 4 = 64. Volume = ⟦4|3⟧ × 3.14 × 64 = 268 µm³.", "Halve the diameter first."]
+          "The radius is 4 µm, and 4 × 4 × 4 = 64. Volume = ⟦4|3⟧ × 3.14 × 64 = 268 µm³.", "Halve the diameter first."],
+        ["w", "units-written", "A white blood cell is 12 µm across. A bacterial toxin molecule is 6 nm across. Calculate how many times larger the white blood cell is. Show your working.",
+          ["12 × 1000 = 12 000 nm.", "12 000 divided by 6.", "2000 times larger."],
+          "12 µm = 12 × 1000 = 12 000 nm. 12 000 divided by 6 = 2000. The white blood cell is 2000 times larger.", "Start by changing 12 µm into nm."]
       ] },
     { k: "f170/4.1.1.capsule", p: "4.1.1", t: "What is the outermost layer of some bacteria?",
       g: "Name the layers around a bacterial cell in order and describe the capsule.",
