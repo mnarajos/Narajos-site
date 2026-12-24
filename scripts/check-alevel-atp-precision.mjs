@@ -49,12 +49,13 @@ async function seek(page, topic, prompt) {
   // Start a fresh lesson even when the previous run used this same hash.
   await page.goto(`${base}/alevel/`);
   // A grouped quiz asks a rotating selection, so a set may not include this question.
+  // About two sets in five include it, so eight tries sometimes missed it by chance. Forty tries do not.
   for (let attempt = 1; ; attempt++) {
     try {
       await findQuestion(page, `${base}/alevel/#lesson-${topic}`, page.locator('#qf legend').filter({hasText:prompt}));
       break;
     } catch (error) {
-      if (attempt === 8) throw error;
+      if (attempt === 40) throw error;
       await page.goto(`${base}/alevel/`);
     }
   }
