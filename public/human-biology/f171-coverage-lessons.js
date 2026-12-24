@@ -121,7 +121,7 @@
       ] },
     { k: "f171/3.2.2.classes", p: false, t: "How do subunit, toxoid and viral vector vaccines work, and why are boosters given?",
       g: "Distinguish the vaccine types, give an advantage and a disadvantage of each, and explain priming, boosting and herd immunity.",
-      h: ["Subunit: chosen antigens only (protein, polysaccharide or conjugate). Toxoid: a toxin made harmless.", "Vaccines that are not live cannot cause the disease but may need boosters.", "The first dose primes; a booster activates memory cells.", "Herd immunity: when most people are immune, a disease spreads less, so people who are not vaccinated are protected too."],
+      h: ["Subunit: chosen antigens only (protein, polysaccharide or conjugate). Toxoid: a toxin made harmless.", "Vaccines that are not live cannot cause the disease. The first dose primes; a booster activates memory cells.", "Herd immunity: when most people are immune, a disease spreads less, so people who are not vaccinated are protected too."],
       s: [
         ["i", "types", "Vaccines that contain part of a pathogen", [
           "A subunit vaccine contains chosen antigens, not whole organisms. The subunit may be a protein, a polysaccharide (a sugar chain from the coat of a bacterium) or a conjugate. In a conjugate vaccine, a polysaccharide is joined to a protein, so the immune system responds more strongly, especially in young children.",
