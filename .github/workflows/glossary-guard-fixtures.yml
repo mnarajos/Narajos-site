@@ -1,28 +1,25 @@
-name: Test glossary definition guard
+name: Check glossary definition links
 
 on:
   push:
     branches: [main]
-    paths:
-      - 'scripts/check-glossary-definition-links.mjs'
-      - 'scripts/test-glossary-definition-links.mjs'
-      - '.github/workflows/glossary-guard-fixtures.yml'
   pull_request:
-    paths:
-      - 'scripts/check-glossary-definition-links.mjs'
-      - 'scripts/test-glossary-definition-links.mjs'
-      - '.github/workflows/glossary-guard-fixtures.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  fixtures:
+  glossary-links:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/test-glossary-definition-links.mjs
+      - name: Test the guard
+        run: node scripts/test-glossary-definition-links.mjs
+      - name: Check every live link and definition
+        run: node scripts/check-glossary-definition-links.mjs
+      - name: Preserve reviewed dictionary senses
+        run: node scripts/check-reviewed-glossary-senses.mjs
