@@ -21,7 +21,8 @@ function s(id,unit,section,catchup,level,stem,right,wrong,model,explain,misconce
 }
 function n(id,unit,section,catchup,level,stem,correct,unitText,explain,feedback,misconception,hintCue,figure){
  var q={id:id,unit:unit,area:+section.charAt(0),section:section,catchup:catchup,type:"number",level:level,stem:stem,correct:correct,answerUnit:unitText,
-  tolerance:1e-6,model:String(correct)+(unitText?" "+unitText:""),explain:explain,numberFeedback:feedback,misconception:misconception,hintCue:hintCue};
+  tolerance:1e-6,model:String(correct)+(unitText?" "+unitText:""),explain:explain,numberFeedback:feedback,
+  safeNumberFeedback:feedback.map(function(_,i){return i;}),misconception:misconception,hintCue:hintCue};
  if(figure)q.figure=figure;
  return q;
 }

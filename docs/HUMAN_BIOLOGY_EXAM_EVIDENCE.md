@@ -179,3 +179,32 @@ Every point added to a lesson in pull requests 1433, 1450 and 1457 was checked a
 | `f171/4.1.practitioners` | `lp-f171-diagnosis-reasons`, `lp-f171-visible-screen` | — |
 
 Points left alone because the lesson already had a question on them: FSH and LH in males, remission and cure, polypharmacy, urinalysis, and the septal defects.
+
+## F170 short answers (24 December 2026)
+
+`public/human-biology/f170-short-answers.js` adds 19 questions in the forms that F170 papers use and the bank did not have. They are listed with eight older questions at `#challenge/f170/short-answers` ("1- to 4-mark questions"), grouped by command word. Contexts and numbers are our own; no run of seven words is shared with the 18 OCR documents checked.
+
+What the evidence says (sample paper, 2025 practice paper, January 2026, June 2026):
+
+- The four papers have 130 parts. Every part is worth 1 to 4 marks: 47 for one mark, 59 for two, 21 for three and 3 for four. None is marked by levels.
+- "Outline" (25 parts) and "State" (24) are the most common command words. Of the bank's 133 written F170 questions, 79 said "Explain", 2 said "State" and none said "Outline".
+- Other forms the bank did not have: complete the sentences, find and explain mistakes in a method, link the functions of two structures, give a similarity as well as a difference, and calculations in which the working earns marks.
+- Examiners' advice used in the tips: write the working, attempt every selection task, answer each part of a question, and write that energy is released, not produced.
+
+| Form | Questions |
+| --- | --- |
+| State and outline | `sa-f170-muscle-compare`, `sa-f170-dna-compare`, `sa-f170-bone-connective`, `sa-f170-hrt-symptoms`, `sa-f170-skeleton-functions` |
+| Describe and explain | `sa-f170-insulin-organelles`, `sa-f170-smooth-muscle-places`, `sa-f170-one-heartbeat`, `sa-f170-cell-division-bacteria`, `sa-f170-virus-cycle`, `sa-f170-later-pregnancy`, `sa-f170-method-mistakes` |
+| Complete the sentences | `sa-f170-gap-glucose`, `sa-f170-gap-spinal-cord`, `sa-f170-gap-fungi` |
+| Calculate | `sa-f170-sphere-volume`, `sa-f170-hand-gel-percentage`, `sa-f170-growth-rate`, `sa-f170-drawing-scale` |
+
+**Marks.** `tariff` shows the marks and `tariffNote` says how they are shared. A self-review is complete when the student has as many points as there are marks, not every point listed. `mustInclude` names a point that cannot be replaced (a similarity). Calculations show one line of working for each mark.
+
+**Teaching added so that the questions can be answered from Learn.**
+
+- `f170/1.1.2.units`: the volume of a round cell. January 2026 asked for the volume of a sphere (3 marks), and no F170 lesson taught it.
+- `f170/1.2.2.nervousblood`: why bone and cartilage are special connective tissues. January 2026 credited cells, matrix and fibres, not a function; the older lesson described them only as hard or firm.
+
+**Command words.** Two examples in the command-words practice were too close to live papers and were replaced with our own.
+
+**F171.** The 12 older long questions now have a middle-level answer to compare with the model answer, as the eight newer ones do. The two short model answers (`health-care-records`, `health-parkinsons-therapy`) were rewritten so that they reach the top level.

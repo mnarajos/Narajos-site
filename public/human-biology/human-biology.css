@@ -314,6 +314,12 @@ main[tabindex="-1"]:focus{outline:none}
 .k-level-tip { margin: .4rem 0; }
 .k-level-tip:empty { display: none; }
 .k-level-source { margin: .4rem 0 0; font-size: .95rem; }
+/* Short answers: how the marks are shared, sentences to complete, and working that earns marks. */
+.k-tariff-note { margin: .2rem 0 .6rem; }
+.k-gaps .k-match { grid-template-columns: 1fr; font-size: 1.05rem; }
+.k-working-title { margin: .7rem 0 .2rem; font-weight: 600; }
+.k-working { margin: 0 0 .4rem; padding-inline-start: 1.35rem; }
+.k-working li + li { margin-block-start: .3rem; }
 .k-long-list h2 { margin-block: 1.6rem .5rem; }
 
 .k-skill-example{background:#eff6fc;border:1px solid #9bbad5;border-inline-start:4px solid #3f6f95}

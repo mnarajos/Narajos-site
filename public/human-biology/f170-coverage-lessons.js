@@ -49,12 +49,23 @@
           ["Nuclear DNA comes from the mother and the father.", "Mitochondrial DNA comes from the donor of the egg.", "So the child has DNA from three people."],
           "The child's nuclear DNA comes from the mother and the father. The mitochondria, with their mtDNA, come from the donor egg. The child therefore has DNA from three people.", "Where does each kind of DNA come from?"]
       ] },
-    { k: "f170/1.2.2.nervousblood", p: false, t: "How are nervous tissue and blood organised?",
-      g: "Explain why sensory, relay and motor neurones differ in function, and why blood is a special tissue.",
-      h: ["A cell is the smallest living unit; a tissue is a group of cells working together.",
+    { k: "f170/1.2.2.nervousblood", p: false, t: "How are bone, nervous tissue and blood organised?",
+      g: "Explain why bone and cartilage are special connective tissues, why sensory, relay and motor neurones differ, and why blood is a special tissue.",
+      h: ["Bone and cartilage are special connective tissues: both have cells in a matrix that contains fibres.",
           "Sensory neurones carry impulses to the CNS, relay neurones link neurones in it, motor neurones carry impulses to effectors.",
           "Blood is a tissue: red cells, white cells and platelets carried in plasma."],
       s: [
+        ["i", "connective", "Bone and cartilage: special connective tissues", [
+          "Connective tissue holds the body together. All connective tissue has cells, and the cells sit in a material called the matrix. The matrix contains fibres, such as collagen and elastin.",
+          "Bone and cartilage have these same three parts, so they are connective tissues. They are special types because each has its own cells and its own kind of matrix. The table compares them.",
+          "In an exam, name the cells, the matrix or the fibres. A function, such as ‘bone is strong’, does not say why the tissue is special."],
+          null, { caption: "Bone and cartilage compared", head: ["Feature", "Bone", "Cartilage"], rows: [
+            ["Cells", "Osteocytes", "Chondrocytes"],
+            ["Matrix", "Hardened with calcium (calcified)", "Firm, like a stiff gel (gelatinous)"],
+            ["Fibres", "Collagen", "Collagen, and elastin in some types"]] }],
+        ["c", "bone-special", "Which statement explains why bone is a type of connective tissue?", "It has cells in a matrix that contains fibres.",
+          [["It is strong and it supports the body.", "These are functions. The question is about what the tissue is made of."], ["It contracts to pull on tendons.", "Muscle contracts. Bone does not."], ["It has a sheet of cells on a basement membrane.", "This describes epithelial tissue."]],
+          "All connective tissue has cells, a matrix and fibres. Bone has osteocytes in a matrix with collagen fibres, hardened by calcium.", "Look for the three parts that every connective tissue has."],
         ["i", "nervous", "Nervous tissue", [
           "A cell is the smallest unit that can carry out the processes of life. A tissue is a group of similar cells that work together. Nervous tissue is made of neurones (nerve cells), which carry electrical impulses, and supporting cells that protect and insulate them.",
           "A sensory neurone carries impulses from a receptor towards the central nervous system (the brain and spinal cord). A relay neurone lies inside the central nervous system and links neurones together. A motor neurone carries impulses from the central nervous system to an effector, which is a muscle or a gland."],

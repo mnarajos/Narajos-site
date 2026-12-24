@@ -313,7 +313,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M4.2-r01 | Calculate circumference, area and related surface quantities | Calculate/interpret | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
+| M4.2-r01 | Calculate circumference, area and related surface quantities | Calculate/interpret | [f170/1.1.2.units](https://narajos.com/human-biology/#catchup/f170/1.1.2.units) | worked volume of a round cell | `sa-f170-sphere-volume` | — | The volume of a sphere is taught and practised (24 December 2026). Surface area, cylinders and blocks are not practised yet. | Review | Medium | Add surface area |
 
 ## E
 

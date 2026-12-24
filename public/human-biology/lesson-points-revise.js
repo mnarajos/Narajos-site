@@ -19,7 +19,8 @@ function s(id,catchup,level,stem,right,wrong,model,explain,misconception,hintCue
 }
 function n(id,catchup,level,stem,correct,unitText,explain,feedback,misconception,hintCue,more){
  return base(id,catchup,"number",level,stem,Object.assign({correct:correct,answerUnit:unitText,tolerance:1e-6,model:String(correct)+(unitText?" "+unitText:""),
-  explain:explain,numberFeedback:feedback,misconception:misconception,hintCue:hintCue},more));
+  // None of these messages gives the answer, so a student sees the one for their own slip straight away.
+  explain:explain,numberFeedback:feedback,safeNumberFeedback:feedback.map(function(_,i){return i;}),misconception:misconception,hintCue:hintCue},more));
 }
 function match(id,catchup,level,stem,pairs,explain,misconception,hintCue){
  return base(id,catchup,"match",level,stem,{pairs:pairs,model:pairs.map(function(p){return p[0]+" → "+p[1].charAt(0).toLowerCase()+p[1].slice(1);}).join("; ")+".",
@@ -41,7 +42,7 @@ var neurones=fig("neurone-types-numbers",360,340,"Three neurones. Neurone 1 is s
 var additions=[
 /* ---------- F170 1.1.5: reading a dihybrid Punnett square ---------- */
 n("f170-dihybrid-count","1.1.5.inheritance","apply","Both parents are AaFf. Allele a causes albinism and allele f causes cystic fibrosis. Both are recessive. How many of the 16 boxes show a child with albinism but not cystic fibrosis?",3,"boxes",
- "The boxes aaFF, aaFf and aaFf have two a alleles and at least one F.",[[4,"Four boxes have aa. One of these is aaff, and that child also has cystic fibrosis."],[1,"The box aaff shows a child with both conditions."],[9,"Nine boxes show a child with neither condition."],[6,"This counts the children with cystic fibrosis only as well."]],
+ "The boxes aaFF, aaFf and aaFf have two a alleles and at least one F.",[[4,"This counts every box with aa. Check which of these children also have cystic fibrosis."],[1,"The box aaff shows a child with both conditions."],[9,"Nine boxes show a child with neither condition."],[6,"This counts the children with cystic fibrosis only as well."]],
  "A recessive condition appears only when the child has two recessive alleles.","Find the boxes with aa first. Then leave out any box with ff.",{figure:square}),
 w("f170-dihybrid-one-carrier","1.1.5.inheritance","stretch","Alleles a (albinism) and f (cystic fibrosis) are both recessive. The two genes are on different chromosomes.\n\nOne parent is AaFf. The other parent is aaff. Find the chance that their child has neither condition.",
  [["The parent who is AaFf makes four kinds of gamete: AF, Af, aF and af.",["the four gametes in any order"],["A, a, F and f (one allele in each gamete)"]],

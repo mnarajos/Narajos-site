@@ -592,7 +592,7 @@ var additions=[
       "A fairer comparison allocates reminder or no reminder within the same clinic, ideally at random.",
       "Follow-up should be recorded over the same period using the same definition of attendance."
     ],
-    "model": "Attendance was 80% at clinic A and 70% at clinic B, so the reminder clinic was 10 percentage points higher. This is consistent with a benefit, but the comparison also changes the clinic. Easier transport or more convenient appointments at clinic A could explain part of the difference. Comparing people randomly allocated to reminder and no-reminder groups within the same clinic would give better evidence about the effect of reminders.",
+    "model": "Attendance was 80% at clinic A and 70% at clinic B, so the reminder clinic was 10 percentage points higher. This is consistent with a benefit, but the comparison also changes the clinic. Easier transport or more convenient appointments at clinic A could explain part of the difference.\n\nComparing people randomly allocated to reminder and no-reminder groups within the same clinic would give better evidence about the effect of reminders.",
     "explain": "Compare proportions because the groups differ in size. Then explain exactly what else differs and why it matters.",
     "misconception": "A higher percentage in a different clinic is evidence of an association. Other differences between clinics can contribute.",
     "hints": [
@@ -643,7 +643,7 @@ var additions=[
       "The unknown records should be checked against original records using the same rules at both sites.",
       "Until they are checked, unknowns should stay visible or be reported as a range, not as a single figure."
     ],
-    "model": "Site A has 36 confirmed returns and Site B has 28, out of 50 loans each. However, B also has 15 unknown records and A only two. If ten of B's unknown records were confirmed as returned, B's total would rise to 38 and the comparison could change. I would verify the missing records in both sites using the same rules and report unresolved cases separately.",
+    "model": "Site A has 36 confirmed returns and Site B has 28, out of 50 loans each. However, B also has 15 unknown records and A only two. If ten of B's unknown records were confirmed as returned, B's total would rise to 38 and the comparison could change.\n\nI would verify the missing records in both sites using the same rules and report unresolved cases separately.",
     "explain": "A missing value should stay visible. Check how it could alter the comparison before ranking the sites.",
     "misconception": "An empty field cannot be interpreted as a confirmed non-return.",
     "hints": [
@@ -673,7 +673,7 @@ var additions=[
       "The purpose is to explain overall patterns, so aggregated data may be enough to meet it.",
       "A justified recommendation weighs the benefit of detail against the privacy risk and states the safeguards."
     ],
-    "model": "I would publish grouped counts because the purpose is to explain overall patterns in attendance. Local counts can still disclose information where a group contains only one or two visits, so I would combine small groups and explain how the figures were prepared. Coded visit records could help an authorised team check causes in more detail, but exact dates and ages could be combined with other information to work out who attended. Restrict those records to staff with a defined need and share only the fields required for that analysis.",
+    "model": "I would publish grouped counts because the purpose is to explain overall patterns in attendance. Local counts can still disclose information where a group contains only one or two visits, so I would combine small groups and explain how the figures were prepared.\n\nCoded visit records could help an authorised team check causes in more detail, but exact dates and ages could be combined with other information to work out who attended. Restrict those records to staff with a defined need and share only the fields required for that analysis.",
     "explain": "Tie the recommendation to the intended audience, the required detail and the possibility of identifying someone from several fields together.",
     "misconception": "Replacing a name with a code does not always prevent identification.",
     "hints": [
@@ -1062,7 +1062,7 @@ additions.push(...[
     "area": 4,
     "section": "4.2.2",
     "stem": "A trainee says the higher readings after a walk show that a monitor is unreliable. Analyse the evidence and suggest a better check of repeatability.",
-    "model": "Readings within each condition are close together: 122 to 124 mmHg at rest and 146 to 150 mmHg after walking, so the monitor gives repeatable results. The mean rises from about 123 to 148 mmHg, which is the direction expected after exercise, so the data do not support the claim that the monitor is unreliable; the change in condition is the more likely cause. To check repeatability properly, take several readings from the same person with the same device, arm, posture and rest time, and compare how far they vary. Accuracy would need a separate comparison with a validated reference device.",
+    "model": "Readings within each condition are close together: 122 to 124 mmHg at rest and 146 to 150 mmHg after walking, so the monitor gives repeatable results. The mean rises from about 123 to 148 mmHg, which is the direction expected after exercise, so the data do not support the claim that the monitor is unreliable; the change in condition is the more likely cause.\n\nTo check repeatability properly, take several readings from the same person with the same device, arm, posture and rest time, and compare how far they vary. Accuracy would need a separate comparison with a validated reference device.",
     "explain": "Compare both sets and separate measurement variation from changes in the person.",
     "misconception": "Higher readings under a different condition do not by themselves show an instrument fault.",
     "level": "stretch",
@@ -1105,7 +1105,7 @@ additions.push(...[
     "area": 5,
     "section": "5.2",
     "stem": "A fictional service compares outcomes for two approaches to supporting fractures. Discuss whether the results justify choosing either approach for a new patient.",
-    "model": "Alignment was maintained in 90% of external cast cases (36/40) and 86% of internal fixation cases (43/50), a small difference. However, only 15% of cast cases were unstable at the start, compared with 68% of fixation cases, so the groups are not comparable and the starting condition may explain much of the difference. Fixation kept alignment in most cases despite the far higher proportion of unstable fractures, but the table does not give outcomes separately for stable and unstable fractures. Alignment is also only one outcome: recovery, pain and complications matter, and alignment should be measured in the same way and at the same time in both groups. For a new patient, fracture stability and results in comparable cases should guide the choice; these data alone do not show which approach is better.",
+    "model": "Alignment was maintained in 90% of external cast cases (36/40) and 86% of internal fixation cases (43/50), a small difference.\n\nHowever, only 15% of cast cases were unstable at the start, compared with 68% of fixation cases, so the groups are not comparable and the starting condition may explain much of the difference. Fixation kept alignment in most cases despite the far higher proportion of unstable fractures, but the table does not give outcomes separately for stable and unstable fractures. Alignment is also only one outcome: recovery, pain and complications matter, and alignment should be measured in the same way and at the same time in both groups.\n\nFor a new patient, fracture stability and results in comparable cases should guide the choice; these data alone do not show which approach is better.",
     "explain": "Weigh what the comparison shows, the systematic group differences and the information needed for a decision.",
     "misconception": "A higher percentage in one group does not remove confounding by the initial severity.",
     "level": "stretch",
@@ -1769,7 +1769,7 @@ additions.push({
       ]
     }
   ],
-  "model": "The recorded day 3 value is 40 L/min above day 1, although day 2 was higher, so the record does not show a steady rise. Easier breathing is useful information alongside the readings, but neither establishes what happened throughout each day. The day 2 attempt without a full prior breath and one attempt per day make comparisons less reliable. The inhaler might reduce airway narrowing and improve airflow, but other influences and measurement variation are not controlled, the timing relative to each reading is unknown, and there is no comparison without it. Using the agreed method, taking three attempts at each measurement and recording the highest valid reading, noting inhaler timing and tracking symptoms would give the clinician a more useful pattern. The record alone does not prove the inhaler caused the change.",
+  "model": "The recorded day 3 value is 40 L/min above day 1, although day 2 was higher, so the record does not show a steady rise. Easier breathing is useful information alongside the readings, but neither establishes what happened throughout each day. The day 2 attempt without a full prior breath and one attempt per day make comparisons less reliable.\n\nThe inhaler might reduce airway narrowing and improve airflow, but other influences and measurement variation are not controlled, the timing relative to each reading is unknown, and there is no comparison without it.\n\nUsing the agreed method, taking three attempts at each measurement and recording the highest valid reading, noting inhaler timing and tracking symptoms would give the clinician a more useful pattern. The record alone does not prove the inhaler caused the change.",
   "explain": "Separate observations and reported symptoms from a causal explanation. Consider the timing, technique and what the measurements do not cover before suggesting comparable follow-up.",
   "misconception": "A higher reading after a treatment does not by itself show that the treatment caused the difference or that function stayed improved all day.",
   "hintCue": "What changed in the readings and how comparable are the attempts?",

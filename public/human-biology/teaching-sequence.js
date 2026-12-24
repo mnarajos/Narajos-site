@@ -54,8 +54,8 @@
     if (item.media) parts.push('<lesson-media resource="' + esc(item.media) + '"></lesson-media>');
     if (item.graph && lesson.graph && window.KeystoneHumanSkills?.graphHTML) parts.push(window.KeystoneHumanSkills.graphHTML(lesson.graph));
     if (item.table) parts.push(table(lesson.compare || lesson.table, item.focus));
-    // The lesson's own data table (`dataTable: true`), when the comparison table is a different one.
-    if (item.dataTable) parts.push(table(lesson.table, item.focus));
+    // The lesson's own data table (`dataTable: true`), when the comparison table is a different one. A step can also carry its own table.
+    if (item.dataTable) parts.push(table(item.dataTable === true ? lesson.table : item.dataTable, item.focus));
     // Photos and figures that belong after a table, such as the examples of each image type.
     (typeof item.afterTable === "function" ? item.afterTable() : item.afterTable || []).forEach(figure =>
       parts.push(figure.credit || figure.source ? T().renderPhoto(figure) : T().renderDiagram(figure)));
