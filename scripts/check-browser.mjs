@@ -396,12 +396,14 @@ try{
  assert(await homeMenu.locator('a[href="/human-biology/"]').isVisible(),"Human Biology missing from homepage dropdown");
  assert.equal(await homeMenu.getByRole("link",{name:/^Year (7|8|9|10|11)$/}).count(),5);
  for(const [label, route, heading] of [
+ // Each course front asks what the student is revising and names the course under the heading.
   ["A-level Biology", "/alevel/", "A-level Biology"],
-  ["Human Biology", "/human-biology/", "Human Biology"]
+  ["Human Biology", "/human-biology/", "Human Biology · Cambridge OCR AAQ"]
  ]){
   await homeMenu.getByRole("link",{name:label,exact:true}).press("Enter");
   await desktop.waitForURL(base+route);
-  await desktop.getByRole("heading",{name:heading,exact:true}).waitFor();
+  await desktop.getByRole("heading",{name:"What are we revising today?",exact:true,level:1}).waitFor();
+  await desktop.locator("main .cf-sub").getByText(heading,{exact:true}).waitFor();
   await desktop.goto(base+"/");
   await homeMenu.locator("summary").press("Enter");
  }

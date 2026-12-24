@@ -284,8 +284,9 @@ assert(knowledgeQuestions.every(q=>!q.marks&&!q.levelsNote&&!q.caseTitle),
 assert(!knowledgeQuestions.some(q=>/draft|complete the coursework|report for your assignment|submit your assignment|meet the assessment criteria/i.test(q.stem)),"Assessment-writing task leaked into knowledge bank");
 assert(knowledgeQuestions.filter(q=>q.figure).length>=6,"Each NEA-unit knowledge bank needs visual understanding checks");
 assert(db.questions.filter(q=>["single","diagram","best"].includes(q.type)&&!q.classification).every(q=>q.options.length===4),"Four-option rule not met");
+load("assets/course-front.js");
 load("human-biology/app.js");
-assert(main.innerHTML.includes("<h1>Human Biology</h1>"));
+assert(main.innerHTML.includes("What are we revising today?")&&main.innerHTML.includes("Human Biology · Cambridge OCR AAQ"));
 for(const unit of db.units)assert(main.innerHTML.includes('href="#challenge/'+unit.id+'"'),"Missing overview link for "+unit.id);
 assert(!main.innerHTML.includes("Continue learning"),"An empty browser should not show a resume panel");
 
