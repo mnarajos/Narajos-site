@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { chromium } from "playwright";
 import axe from "axe-core";
-import { servePublic } from "./browser-test-site.mjs";
+import { openFresh, servePublic } from "./browser-test-site.mjs";
 
 // The module on its own.
 {
@@ -149,12 +149,12 @@ try {
     }
     await page.locator('input[data-krtopic="f171-a4"]').check(); await page.locator('input[data-krtopic="area-2"]').check();
     const kinds = new Set(); for (let i = 0; i < 6 && kinds.size < 2; i++) {
-      await page.goto(base + "/human-biology/#home"); await page.evaluate(() => localStorage.removeItem("narajos-human-biology-session-v1")); await page.goto(base + "/human-biology/#cards/new"); await page.reload(); await page.locator("#kr-input, #kr-reveal").first().waitFor();
+      await page.goto(base + "/human-biology/#home"); await page.evaluate(() => localStorage.removeItem("narajos-human-biology-session-v1")); await openFresh(page, base + "/human-biology/#cards/new"); await page.locator("#kr-input, #kr-reveal").first().waitFor();
       for (const id of await page.evaluate(() => JSON.parse(localStorage.getItem("narajos-human-biology-session-v1")).queue)) kinds.add(id.startsWith("f171-4.") ? "F171" : id.startsWith("f171-") ? "wrong" : "F170");
     }
     assert.deepEqual([...kinds].sort(), ["F170", "F171"], "new cards come from the ticked topics of both units");
     // From the F171 page, new cards are F171 only.
-    await page.goto(base + "/human-biology/#home"); await page.evaluate(() => localStorage.removeItem("narajos-human-biology-session-v1")); await page.goto(base + "/human-biology/#flashcards/f171"); await page.reload();
+    await page.goto(base + "/human-biology/#home"); await page.evaluate(() => localStorage.removeItem("narajos-human-biology-session-v1")); await openFresh(page, base + "/human-biology/#flashcards/f171");
     await page.getByRole("link", { name: "Learn new cards" }).click(); await page.locator("#kr-input, #kr-reveal").first().waitFor();
     assert((await page.evaluate(() => JSON.parse(localStorage.getItem("narajos-human-biology-session-v1")).queue)).every(id => id.startsWith("f171-4.")), "F171 page: only the ticked F171 topic");
     await page.close();

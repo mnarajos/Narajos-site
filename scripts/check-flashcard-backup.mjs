@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { chromium, firefox, webkit } from "playwright";
 import axe from "axe-core";
-import { servePublic } from "./browser-test-site.mjs";
+import { openFresh, servePublic } from "./browser-test-site.mjs";
 
 const NOW = Date.now(), DAY = 86400000;
 const review = (over = {}) => ({ seen: 3, good: 2, again: 1, last: NOW - DAY, stage: 2, due: NOW + DAY, lastGood: true, first: NOW - 9 * DAY, evidence: { matched: 2, again: 1 }, lastEvidence: "matched", ...over });
@@ -36,7 +36,7 @@ try {
   // The first device has progress in all three courses, two ticked topics and a saved dictionary word.
   const one = await open(); await one.goto(base + "/gcse/");
   await put(one, { [E.a]: { v: 1, cards: { "a1:abc": review() } }, [E.g]: { v: 1, cards: { "b1-001": review({ stage: 5 }), "b1-002": review(), "b1-003": review({ due: NOW - 1000 }) } }, [E.h]: { v: 1, cards: { "1.1.1-01": review() } }, [E.gt]: { v: 1, ids: ["b1", "b2"] }, [E.d]: { version: 1, cards: [{ id: "SCI-0388", course: "gcse", review: review() }] } });
-  await one.goto(base + "/gcse/#flashcards"); await one.reload(); await one.locator(".kr-more summary").press("Enter");
+  await openFresh(one, base + "/gcse/#flashcards"); await one.locator(".kr-more summary").press("Enter");
   await one.addScriptTag({ content: axe.source }); assert.deepEqual((await one.evaluate(() => window.axe.run(document.querySelector(".kr-backup"), { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa"] } }))).violations.map(v => v.id), []);
   const [download] = await Promise.all([one.waitForEvent("download"), one.getByRole("button", { name: "Save a copy" }).press("Enter")]);
   assert.match(download.suggestedFilename(), /^narajos-flashcards-\d{4}-\d\d-\d\d\.txt$/); await message(one).filter({ hasText: "Saved as" }).waitFor();
@@ -47,7 +47,7 @@ try {
   for (const [root, hash] of [["/gcse/", "#flashcards"], ["/alevel/", "#flashcards"], ["/human-biology/", "#flashcards"]]) {
     const two = await open(); await two.goto(base + root); const newer = review({ last: NOW - 3600000, stage: 1, seen: 8, good: 5 });
     await put(two, { [E.g]: { v: 1, cards: { "b1-001": newer, "b1-002": review({ last: NOW - 5 * DAY, stage: 1 }), "c1-001": review() } }, [E.gt]: { v: 1, ids: ["c1"] } });
-    await two.goto(base + root + hash); await two.reload(); await two.locator(".kr-more summary").click();
+    await openFresh(two, base + root + hash); await two.locator(".kr-more summary").click();
     const choose = async files => { const [chooser] = await Promise.all([two.waitForEvent("filechooser"), two.getByRole("button", { name: "Open a saved copy" }).click()]); await chooser.setFiles(files); };
     await choose({ name: "holiday.txt", mimeType: "text/plain", buffer: Buffer.from("{}") }); await message(two).filter({ hasText: "That is not a Narajos flashcards file." }).waitFor();
     assert.deepEqual((await get(two, E.g)).cards["b1-001"], newer, "a wrong file changes nothing");

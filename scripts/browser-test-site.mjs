@@ -3,6 +3,14 @@ import {readFile,stat} from "node:fs/promises";
 import {gzipSync} from "node:zlib";
 import {resolve,extname,sep} from "node:path";
 
+// Open an address as a fresh page load, even when only the part after "#" differs from the page already open.
+// Do not use page.goto(url) followed by page.reload() for this: the goto only changes the "#" part, and in Firefox
+// a reload that overlaps that change loads the old address, so the test waits on the wrong page.
+export async function openFresh(page,url){
+ await page.goto("about:blank");
+ return page.goto(url);
+}
+
 export async function servePublic({directory="public", compress=false, resume=false, supportWait=false}={}) {
  // Most checks use Show answer to move through a lesson, so the wait before it appears is skipped; the wait is checked on its own.
  // Most checks re-enter lessons expecting a fresh start; lesson resume is checked on its own.
