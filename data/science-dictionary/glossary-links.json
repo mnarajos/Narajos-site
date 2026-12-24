@@ -9,7 +9,7 @@
     "entry": "SCI-0045"
   },
   "aaq-antibody": {
-    "entry": "SCI-0057"
+    "entry": "SCI-1179"
   },
   "aaq-antigen": {
     "entry": "SCI-0058"
@@ -268,7 +268,8 @@
     "entry": "SCI-0329"
   },
   "ester-bond": {
-    "entry": "SCI-1101"
+    "entry": "SCI-1101",
+    "differs": "The lesson describes ester formation more generally; the dictionary gives the A-level lipid context."
   },
   "estimate": {
     "entry": "SCI-0331"
@@ -392,7 +393,7 @@
     "entry": "SCI-0089"
   },
   "gcse-biodiversity": {
-    "entry": "SCI-0092"
+    "entry": "SCI-1169"
   },
   "gcse-biomass": {
     "entry": "SCI-0095"
@@ -714,8 +715,7 @@
     "entry": "SCI-0469"
   },
   "gcse-ion": {
-    "entry": "SCI-0474",
-    "differs": "The glossary retains the charged-particle phrasing; both definitions describe electron gain or loss."
+    "entry": "SCI-0474"
   },
   "gcse-ionic-bond": {
     "entry": "SCI-0475"
@@ -846,8 +846,7 @@
     "entry": "SCI-0602"
   },
   "gcse-osmosis": {
-    "entry": "SCI-0622",
-    "differs": "GCSE AQA describes movement from a dilute to a more concentrated solution; the shared dictionary uses A-level water-potential wording."
+    "entry": "SCI-1177"
   },
   "gcse-oxidation": {
     "entry": null,
@@ -887,8 +886,7 @@
     "entry": "SCI-0666"
   },
   "gcse-photosynthesis": {
-    "entry": "SCI-0670",
-    "differs": "The GCSE glossary retains both products, glucose and oxygen, from the AQA word equation; the dictionary omits oxygen."
+    "entry": "SCI-1178"
   },
   "gcse-plasma": {
     "entry": "SCI-0676"
@@ -1166,7 +1164,7 @@
     "entry": "SCI-1071"
   },
   "genotype": {
-    "entry": "SCI-0394"
+    "entry": "SCI-1171"
   },
   "glucagon": {
     "entry": "SCI-1154"
@@ -1187,14 +1185,13 @@
     "entry": "SCI-1083"
   },
   "homeostasis": {
-    "entry": "SCI-0430"
+    "entry": "SCI-1170"
   },
   "homologous-chromosomes": {
     "entry": "SCI-1141"
   },
   "hydrolysis": {
-    "entry": "SCI-1002",
-    "differs": "The glossary retains AQA-style wording that a water molecule is used to break a chemical bond."
+    "entry": "SCI-1002"
   },
   "independent-variable": {
     "entry": "SCI-0453"
@@ -1222,7 +1219,8 @@
     "entry": "SCI-1059"
   },
   "ks3-adaptation": {
-    "entry": "SCI-0021"
+    "entry": "SCI-0021",
+    "differs": "KS3 retains simpler wording for younger pupils."
   },
   "ks3-aerobic-respiration": {
     "entry": "SCI-0026"
@@ -1253,8 +1251,7 @@
     "entry": "SCI-0156"
   },
   "ks3-compound": {
-    "entry": "SCI-0185",
-    "differs": "KS3 uses familiar atom and bond language for the same introductory meaning."
+    "entry": "SCI-0185"
   },
   "ks3-control-variable": {
     "entry": "SCI-0214"
@@ -1339,7 +1336,8 @@
     "differs": "KS3 uses the simpler acidity and alkalinity meaning before the hydrogen-ion detail."
   },
   "ks3-photosynthesis": {
-    "entry": "SCI-0670"
+    "entry": "SCI-1178",
+    "differs": "KS3 uses a simpler introductory wording for the same process."
   },
   "ks3-pollination": {
     "entry": "SCI-0685"
@@ -1357,7 +1355,8 @@
     "entry": "SCI-0752"
   },
   "ks3-resultant-force": {
-    "entry": "SCI-0797"
+    "entry": "SCI-0797",
+    "differs": "KS3 uses the familiar overall-force wording for the same introductory concept."
   },
   "ks3-solution": {
     "entry": "SCI-0841"
@@ -1417,8 +1416,7 @@
     "entry": "SCI-1022"
   },
   "monomer": {
-    "entry": "SCI-0561",
-    "differs": "AQA 7402 section 3.1.1 describes monomers as smaller units making larger molecules; the dictionary refers to making a polymer."
+    "entry": "SCI-1175"
   },
   "monosaccharide": {
     "entry": "SCI-1003"
@@ -1469,7 +1467,7 @@
     "entry": "SCI-1005"
   },
   "phenotype": {
-    "entry": "SCI-0666"
+    "entry": "SCI-1172"
   },
   "phloem-sink": {
     "entry": "SCI-1032"
@@ -1502,7 +1500,7 @@
     "entry": "SCI-1024"
   },
   "polymer": {
-    "entry": "SCI-0686"
+    "entry": "SCI-1168"
   },
   "polypeptide": {
     "entry": "SCI-1092"
@@ -1511,7 +1509,7 @@
     "entry": "SCI-1007"
   },
   "population": {
-    "entry": "SCI-0688"
+    "entry": "SCI-1173"
   },
   "positive-feedback": {
     "entry": "SCI-1052"
@@ -1634,7 +1632,7 @@
     "entry": "SCI-1095"
   },
   "systematic-error": {
-    "entry": "SCI-0897"
+    "entry": "SCI-1174"
   },
   "taxonomy": {
     "entry": "SCI-1043"
@@ -3181,8 +3179,7 @@
     "reason": "The existing dictionary entry names amino and carboxyl groups, beyond the GCSE wording needed here."
   },
   "gcse-thermal-energy": {
-    "entry": null,
-    "reason": "The glossary describes moving particles while the existing dictionary uses internal energy, which includes potential energy; the meanings need review."
+    "entry": "SCI-0469"
   },
   "precipitate": {
     "entry": null,
@@ -3719,7 +3716,6 @@
     "entry": "SCI-0317"
   },
   "eukaryotic-cell": {
-    "entry": null,
-    "reason": "The available entry does not distinguish the main nuclear DNA from organelle DNA; the A-level lesson uses that more specific meaning."
+    "entry": "SCI-1176"
   }
 }

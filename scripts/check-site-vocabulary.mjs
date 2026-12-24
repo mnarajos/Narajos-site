@@ -165,7 +165,7 @@ async function checkCourseContexts(page) {
 
   await page.goto(base + "/teaching/enzyme-investigations/ks3/");
   await term(page, "ks3-substrate").first().press("Enter");
-  assert.match(await panel(page).innerText(), /substance.*enzyme acts on/i);
+  assert.match(await panel(page).innerText(), /substance.*enzyme binds and acts on/i);
   await close(page).click();
   await page.goto(base + "/teaching/enzyme-investigations/gcse/");
   await term(page, "gcse-enzyme").first().press("Enter");
@@ -433,7 +433,7 @@ async function checkMobile(page) {
   const scrollBefore = await page.evaluate(() => scrollY);
   await target.tap();
   assert.equal(await panel(page).locator(".vocabulary-excerpt").count(), 0);
-  assert.match(await panel(page).innerText(), /bonded/i);
+  assert.match(await panel(page).innerText(), /elements chemically combined/i);
   const bounds = await panel(page).boundingBox();
   assert(Math.abs(bounds.y + bounds.height - 844) < 3);
   await capture(page, "ks3-phone");

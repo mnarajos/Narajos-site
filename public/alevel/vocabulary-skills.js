@@ -43,7 +43,7 @@
       id: "precision", term: "Precision", variants: ["precise"],
       topics: allTopics, prerequisites: ["uncert"], status: "core", support: "increased",
       match: { cue: "measur|value|reading|method|estimate|repeat|result|instrument|error|accuracy|precision" },
-      meaning: "How closely repeated measurements agree with one another under the stated conditions.",
+      meaning: "How close repeated results are to each other.",
       here: "Readings can cluster closely around the same wrong value. This gives high precision and low accuracy.",
       sources: [measurement], catchup: measurementLesson,
     },
@@ -78,7 +78,7 @@
     {
       id: "systematic-error", term: "Systematic error", variants: ["systematic errors"],
       topics: allTopics, prerequisites: ["uncert"], status: "core", support: "selective",
-      meaning: "An error that shifts readings in a consistent direction.",
+      meaning: "Readings differ from the true value by a consistent amount each time a measurement is made.",
       example: "A balance that reads 0.2 g with nothing on it adds the same error to each mass. Repeating the measurement leaves that shift in place.",
       sources: [measurement], catchup: measurementLesson,
     },
@@ -500,7 +500,7 @@
     {
       id: "correlation-coefficient", term: "Correlation coefficient", variants: ["correlation coefficients", "Spearman’s rank correlation", "Spearman's rank correlation"],
       topics: allTopics, prerequisites: ["graphs"], status: "core", support: "selective",
-      meaning: "A number from −1 to +1 summarising the direction and strength of an association between two measured variables.",
+      meaning: "A number from −1 to +1 that shows the direction and strength of a correlation between two variables.",
       here: "Read it in light of the method. Pearson's coefficient describes straight-line association. Spearman's compares ranks.",
       sources: [maths, statistics + "12-3-the-regression-equation", "https://www.itl.nist.gov/div898/software/dataplot/refman2/ch2/rankcorr.pdf"], catchup: statsLesson,
     },

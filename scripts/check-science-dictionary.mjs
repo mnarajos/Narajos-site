@@ -118,7 +118,7 @@ try {
     await article(second,'osmosis').getByRole('button',{name:'Add flashcard',exact:true}).click();
     await article(second,'osmosis').getByRole('button',{name:'Saved — remove flashcard',exact:true}).waitFor();
     const snapshot = () => first.evaluate(() => JSON.parse(localStorage.getItem('narajos-dictionary-cards-v1')).cards);
-    assert.deepEqual((await snapshot()).map(c=>c.id).sort(),['SCI-0253','SCI-0622']);
+    assert.deepEqual((await snapshot()).map(c=>c.id).sort(),['SCI-0253','SCI-1177']);
     await first.getByRole('button',{name:'My flashcards'}).click();
     await first.getByRole('link',{name:'Learn new cards'}).click();
     assert.equal(await revealed(first), 'diffusion');
@@ -140,7 +140,7 @@ try {
     assert.equal(await revealed(first), 'osmosis');
     await first.getByRole('button',{name:'I knew it'}).click();
     await first.getByText('This flashcard was removed in another tab, so this review was not saved.').waitFor();
-    assert(!(await snapshot()).some(c=>c.id==='SCI-0622'));
+    assert(!(await snapshot()).some(c=>c.id==='SCI-1177'));
     // A second review must advance the latest history, not the stale queued card.
     await second.locator('#search').fill('diffusion');
     await second.getByRole('button',{name:'My flashcards'}).click();
@@ -226,6 +226,30 @@ try {
     await still.goto(base + '/dictionary/?course=gcse#saved'); await still.getByRole('heading', {name: 'Saved cards'}).waitFor();
     assert.deepEqual(await still.evaluate(() => JSON.parse(localStorage.getItem('narajos-dictionary-cards-v1')).cards), [{id: 'SCI-0253', course: 'gcse', review: {seen: 2, stage: 1, due: 1}}]);
     await plain.close();
+  }
+  // Real GCSE/KS3 osmosis and photosynthesis splits: review history and a destination collision survive,
+  // while A-level and Human Biology cards for the old, still-valid senses remain unchanged.
+  for (const width of [390, 1200]) {
+    const context = await browser.newContext({viewport:{width,height:850}}), page = await context.newPage();
+    await page.addInitScript(() => localStorage.setItem('narajos-dictionary-cards-v1', JSON.stringify({version:1,cards:[
+      {id:'SCI-0622',course:'gcse',review:{seen:5,stage:3,due:1}},
+      {id:'SCI-1177',course:'gcse',review:{seen:1,stage:1,due:1}},
+      {id:'SCI-0622',course:'ks3',review:{seen:2,stage:1,due:1}},
+      {id:'SCI-0670',course:'gcse',review:{seen:3,stage:2,due:1}},
+      {id:'SCI-0670',course:'ks3',review:{seen:4,stage:2,due:1}},
+      {id:'SCI-0622',course:'alevel-biology',review:{seen:6,stage:3,due:1}},
+      {id:'SCI-0670',course:'aaq',review:{seen:7,stage:3,due:1}},
+      {id:'SCI-0057',course:'aaq',review:{seen:8,stage:3,due:1}},
+      {id:'SCI-0057',course:'gcse',review:{seen:9,stage:3,due:1}}
+    ]})));
+    await page.goto(base+'/dictionary/?course=gcse#saved');
+    await page.getByRole('heading',{name:'Saved cards'}).waitFor();
+    const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('narajos-dictionary-cards-v1')).cards);
+    for(const [id,course,seen] of [['SCI-1177','gcse',5],['SCI-1177','ks3',2],['SCI-1178','gcse',3],['SCI-1178','ks3',4],['SCI-0622','alevel-biology',6],['SCI-0670','aaq',7],['SCI-1179','aaq',8],['SCI-0057','gcse',9]]) {
+      const found=after.filter(c=>c.id===id&&c.course===course);assert.equal(found.length,1,id+' '+course);assert.equal(found[0].review.seen,seen,id+' history');
+    }
+    assert.equal(after.length,8,'only the collision is deduplicated');
+    await context.close();
   }
   console.log('Science dictionary checks passed: search, senses, persistence, shared review, retry, layouts, accessibility, storage failure and saved cards following a term to its new entry.');
 } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }

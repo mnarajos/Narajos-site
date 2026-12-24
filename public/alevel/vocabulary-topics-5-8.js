@@ -288,13 +288,13 @@
     {id: "sensory-neurone", term: "Sensory neurone", variants: ["sensory neurones", "sensory neuron", "sensory neurons"],
       meaning: "A nerve cell carrying impulses from receptors towards the central nervous system."},
     {id: "relay-neurone", term: "Relay neurone", variants: ["relay neurones", "intermediate neurone", "intermediate neurones", "interneurone"],
-      meaning: "A nerve cell in the central nervous system that connects other neurones."},
+      meaning: "A nerve cell that carries impulses between other nerve cells within the brain or spinal cord."},
     {id: "motor-neurone", term: "Motor neurone", variants: ["motor neurones", "motor neuron", "motor neurons"],
       meaning: "A nerve cell carrying impulses from the central nervous system to effectors."}
   ]);
 
   add(6, "pacinian", ["a6-reflex"], [biology + "36-1-sensory-processes"], [
-    {id: "sensory-receptor", term: "Sensory receptor", variants: ["sensory receptors"], meaning: "A cell or nerve ending that detects a particular kind of change, such as light or pressure."},
+    {id: "sensory-receptor", term: "Sensory receptor", variants: ["sensory receptors"], meaning: "A cell or structure that detects a change in the environment.", here: "A cell or nerve ending detects a particular kind of change, such as light or pressure."},
     {id: "pacinian-corpuscle", term: "Pacinian corpuscle", variants: ["Pacinian corpuscles"], support: "selective",
       meaning: "A pressure receptor with layered tissue wrapped round a nerve ending.", here: "Pressure distorts the ending and opens ion channels."},
     {id: "generator-potential", term: "Generator potential", variants: ["generator potentials"], support: "selective",
@@ -405,7 +405,7 @@
     {id: "inhibitory-synapse", term: "Inhibitory synapse", variants: ["inhibitory synapses"],
       meaning: "A synapse that makes the receiving neurone less likely to fire an action potential."},
     {id: "neuromuscular-junction", term: "Neuromuscular junction", variants: ["neuromuscular junctions", "NMJ"],
-      meaning: "The synapse where a motor neurone signals a muscle fibre."}
+      meaning: "The synapse between a motor neurone and a muscle fibre."}
   ]);
 
   add(6, "muscle", ["a6-synapse"], [biology + "38-4-muscle-contraction-and-locomotion"], [
@@ -447,7 +447,7 @@
   ]);
 
   add(6, "homeo", [], [biology + "33-3-homeostasis"], [
-    {id: "homeostasis", term: "Homeostasis", meaning: "Keeping conditions inside the body within suitable limits as things change."},
+    {id: "homeostasis", term: "Homeostasis", meaning: "Keeping the internal environment within restricted limits, using physiological control systems."},
     {id: "negative-feedback", term: "Negative feedback", meaning: "A control process in which a change triggers responses that reduce that change.", here: "This brings the measured condition back towards its usual range."},
     {id: "positive-feedback", term: "Positive feedback", meaning: "A process where a change causes responses that amplify the original change.", example: "During birth, contractions trigger a hormone release that increases contractions."},
     {id: "set-point", term: "Set point", variants: ["set-point", "set points"], meaning: "A value a control system tends to return a measurement towards."}
@@ -531,9 +531,9 @@
   // 3.7 Inheritance, populations and ecosystems
   add(7, "genterms", ["a4-dnachrom", "a4-meiosis"], [genomics], [
     {id: "genotype", term: "Genotype", variants: ["genotypes", "genetic constitution"],
-      meaning: "The version or combination of versions of a gene an organism carries.", here: "It can also refer to an organism’s genetic make-up more generally."},
+      meaning: "The genetic constitution of an organism.", here: "It can also refer to an organism’s genetic make-up more generally."},
     {id: "phenotype", term: "Phenotype", variants: ["phenotypes", "phenotypic"],
-      meaning: "The characteristics of an organism that can be observed or measured.", here: "They depend on the organism’s genes and its environment."},
+      meaning: "The expression of an organism's genetic constitution and its interaction with the environment.", here: "They depend on the organism’s genes and its environment."},
     {id: "dominant", term: "Dominant allele", variants: ["dominant alleles", "dominant"], meaning: "An allele that affects the trait even when just one copy is present.",
       match: {cue: "\\b(?:alleles?|genes?|genotypes?|phenotypes?|recessive|inherit\\w*|heterozyg\\w*)\\b"}},
     {id: "recessive", term: "Recessive allele", variants: ["recessive alleles", "recessive"], meaning: "An allele whose effect on the trait is hidden when a dominant allele is also present.",
@@ -585,7 +585,7 @@
 
   add(7, "hardy", ["a7-genterms"], [biology + "19-1-population-evolution", biology + "19-2-population-genetics"], [
     {id: "population", term: "Population", variants: ["populations"], topics: [4, 7], status: "prerequisite",
-      meaning: "The individuals of one species living in an area at the same time."},
+      meaning: "A group of organisms of the same species in a particular area at a particular time that can potentially interbreed."},
     {id: "gene-pool", term: "Gene pool", variants: ["gene pools"], support: "selective",
       meaning: "All the alleles present in a population."},
     {id: "allele-frequency", term: "Allele frequency", variants: ["allele frequencies"], meaning: "The proportion of all copies of a gene in a population represented by a particular allele.",
@@ -646,7 +646,7 @@
 
   add(7, "fieldwork", ["a7-ecosys"], [practical, practicalHandbook], [
     {id: "quadrat", term: "Quadrat", variants: ["quadrats", "frame quadrat", "frame quadrats", "point quadrat", "point quadrats"],
-      meaning: "A tool for sampling organisms in a small, known area.", here: "A frame outlines the area. A point quadrat records which organisms are touched at fixed points."},
+      meaning: "A frame used to sample organisms and estimate their abundance or distribution.", here: "A frame outlines the area. A point quadrat records which organisms are touched at fixed points."},
     {id: "transect", term: "Transect", variants: ["transects", "line transect", "line transects", "belt transect", "belt transects"], support: "selective",
       meaning: "A line across a habitat along which samples are taken to study changes in distribution.", here: "A belt transect samples a strip along the line, often using a series of quadrats."},
     {id: "abundance", term: "Abundance", status: "prerequisite",
@@ -666,7 +666,7 @@
 
   add(7, "succession", ["a7-ecosys"], [biology + "45-6-community-ecology"], [
     {id: "succession", term: "Ecological succession", variants: ["succession"], support: "selective",
-      meaning: "Change in the species living in an area over time as organisms arrive, die and alter the environment."},
+      meaning: "The change in the species in a community over time, as some species change the environment so that it suits others better."},
     {id: "primary-succession", term: "Primary succession", support: "selective",
       meaning: "Ecological succession beginning on a surface where soil has yet to form, such as new bare rock."},
     {id: "secondary-succession", term: "Secondary succession", meaning: "Ecological succession beginning after a disturbance in a place where soil remains."},

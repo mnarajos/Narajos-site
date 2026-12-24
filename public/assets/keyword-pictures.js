@@ -3,7 +3,7 @@
  * Choose a picture that is clear from the definition alone, at the level of that course. See docs/keyword-pictures.md.
  *
  * One row per picture: [name, file, width, height, description, credit, words]
- * - words: lesson keyword IDs ("gcse-osmosis") and Dictionary word@course ("SCI-0622@gcse"), separated by spaces.
+ * - words: lesson keyword IDs ("gcse-osmosis") and Dictionary word@course ("SCI-1177@gcse"), separated by spaces.
  *   One word has one picture in each course.
  * - credit: 0 for a drawing made for this site; "own", "generated", "meade" or "gray";
  *   or [title, link, creator, licence, licence link, changes].
@@ -92,7 +92,7 @@ export const keywordPictures = [
   ["antibiotic-resistance", "/assets/keyword-pictures/antibiotic-resistance.webp", 860, 547, "Three circles in a row. Before: seven bacteria, one of them striped. With the antibiotic: the striped bacterium is still there and the other six are dashed outlines. Later: seven bacteria, all striped. A label names the striped one as a resistant bacterium.", 0, 
     "SCI-0056@gcse"],
   ["f171-igg-structure", "/human-biology/f171-igg-structure.svg", 400, 340, "A schematic Y-shaped IgG has two heavy chains and two shorter light chains linked by disulfide bonds. Each arm tip combines variable parts of one heavy and one light chain to form a binding site; the two sites have the same specificity. Heavy-chain constant regions form the lower stem.", 0, 
-    "SCI-0057@aaq SCI-0057@alevel-biology aaq-antibody antibody"],
+    "SCI-1179@aaq SCI-0057@alevel-biology aaq-antibody antibody"],
   ["antibody", "/assets/practice-diagrams/antibody.svg", 600, 360, "A Y-shaped antibody with an antigen bound at the tip of each arm.", 0, 
     "SCI-0057@gcse gcse-antibody"],
   ["anticodon", "/assets/keyword-pictures/anticodon.webp", 860, 605, "A single RNA strand folds into a cloverleaf representation. The amino acid attachment site is at the 3-prime end and an anticodon at the opposite end pairs with a complementary mRNA codon.", 0, 
@@ -178,7 +178,7 @@ export const keywordPictures = [
   ["binary-fission", "/assets/keyword-pictures/binary-fission.webp", 860, 578, "A bacterium replicates its circular DNA. The cell elongates as the DNA copies separate, and the cytoplasm divides to produce two daughter cells. The sketch omits plasmids.", 0, 
     "binary-fission"],
   ["meadow-beside-new-houses", "/assets/own-photos/meadow-beside-new-houses.webp", 960, 720, "A meadow of tall grasses with pink seed heads and purple thistle-like flowers. Red-brick houses stand beside it, and one is still a timber frame with scaffolding.", "own", 
-    "SCI-0092@aaq SCI-0092@alevel-biology SCI-0092@gcse SCI-0092@ks3 biodiversity gcse-biodiversity"],
+    "SCI-0092@aaq SCI-0092@alevel-biology SCI-1169@gcse SCI-0092@ks3 biodiversity gcse-biodiversity"],
   ["colorimeter-zero-absorbance-reading", "/assets/own-photos/colorimeter-zero-absorbance-reading.webp", 1280, 720, "Two colorimeters. The bench colorimeter on the right reads 0.00 Abs; the handheld one on the left has a blank screen.", "own", 
     "colorimeter colorimeter-blank"],
   ["f171-bmi-example", "/human-biology/f171-bmi-example.svg", 280, 260, "A fictional person of mass 80 kilograms and height 2.00 metres has BMI 80 divided by 2.00 squared, giving 20 kilograms per square metre. BMI alone does not distinguish muscle from fat or diagnose disease.", 0, 
@@ -378,7 +378,7 @@ export const keywordPictures = [
   ["communicable-disease", "/assets/keyword-pictures/communicable-disease.webp", 860, 602, "Three pictures joined by arrows. A person labelled infected person contains many blue dots. An arrow leads to a mosquito with a few blue dots in its body. A second arrow leads to another person with a few blue dots. A label names the dots as the protist.", 0, 
     "SCI-0176@gcse SCI-0956@gcse gcse-communicable-disease gcse-vector"],
   ["ecosystem", "/assets/keyword-pictures/ecosystem.webp", 824, 798, "A schematic ecosystem includes non-living surroundings and a community of different species. Within that community a population consists of members of one species in the same place. Different shapes identify species.", 0, 
-    "SCI-0177@ks3 SCI-0278@alevel-biology SCI-0278@ks3 SCI-0688@alevel-biology SCI-0688@ks3 community-ecology ecosystem gcse-community gcse-ecosystem gcse-population ks3-population population"],
+    "SCI-0177@ks3 SCI-0278@alevel-biology SCI-0278@ks3 SCI-1173@alevel-biology SCI-0688@ks3 community-ecology ecosystem gcse-community gcse-ecosystem gcse-population ks3-population population"],
   ["conifer-mixed-woodland-light", "/assets/own-photos/conifer-mixed-woodland-light.webp", 720, 540, "A woodland edge. On the right, rows of dark conifer trees stand over bare brown ground. On the left, lighter broadleaved trees stand over a thick layer of green ground plants.", "own", 
     "SCI-0417@ks3 gcse-habitat habitat"],
   ["water-birds-crowding", "/assets/own-photos/water-birds-crowding.webp", 960, 830, "Swans, a brown young swan and many gulls crowd together on dark water. Several gulls have their wings raised, and one is flying.", "own", 
@@ -402,7 +402,7 @@ export const keywordPictures = [
   ["hydrolysis", "/assets/keyword-pictures/hydrolysis.webp", 824, 798, "A bond between two linked units is broken by hydrolysis. Water supplies an H group to one unit and an OH group to the other; the units are schematic.", 0, 
     "SCI-1002@alevel-biology hydrolysis"],
   ["monomer", "/assets/keyword-pictures/monomer.webp", 824, 798, "One circle represents a single monomer. Five joined circles represent repeated monomer units in one polymer. Monosaccharides, amino acids and nucleotides are examples of biological monomers.", 0, 
-    "SCI-0561@alevel-biology SCI-0561@gcse SCI-0561@ks3 SCI-0686@alevel-biology SCI-0686@gcse SCI-0686@ks3 gcse-polymer monomer polymer"],
+    "SCI-1175@alevel-biology SCI-0561@gcse SCI-0561@ks3 SCI-1168@alevel-biology SCI-0686@gcse SCI-0686@ks3 gcse-polymer monomer polymer"],
   ["disaccharide", "/assets/keyword-pictures/disaccharide.webp", 824, 798, "A model compares two joined monosaccharides for each disaccharide. Maltose contains glucose and glucose; sucrose contains glucose and fructose; lactose contains glucose and galactose.", 0, 
     "SCI-0999@alevel-biology SCI-1095@alevel-biology SCI-1096@alevel-biology SCI-1097@alevel-biology disaccharide lactose maltose sucrose"],
   ["glycosidic-bond", "/assets/keyword-pictures/glycosidic-bond.webp", 860, 578, "Two monosaccharide units join through condensation to form a disaccharide with a glycosidic bond; water is released.", 0, 
@@ -644,9 +644,9 @@ export const keywordPictures = [
   ["rna-interference", "/assets/keyword-pictures/rna-interference.webp", 824, 798, "An siRNA strand in a protein complex binds a complementary target messenger RNA. The target mRNA is cut into fragments, so the intact mRNA is not available for translation.", 0, 
     "SCI-1075@alevel-biology rna-interference"],
   ["f172-genotype-phenotype", "/human-biology/f172-genotype-phenotype.svg", 280, 315, "In this fictional single-gene trait, RR and Rr both give the dominant phenotype; rr gives the recessive phenotype. The Rr genotype carries a recessive r allele that can be passed on. Filled and outlined circles are symbols, not real appearances.", 0, 
-    "SCI-0394@aaq SCI-0394@alevel-biology SCI-0394@gcse aaq-genotype gcse-genotype genotype"],
+    "SCI-0394@aaq SCI-1171@alevel-biology SCI-0394@gcse aaq-genotype gcse-genotype genotype"],
   ["pea-flowers-purple-white", "/assets/clinical-photos/pea-flowers-purple-white.webp", 800, 800, "Two patches of garden pea plants side by side. The plants on the left have purple and blue-purple flowers. The plants on the right have white flowers. Green pods hang on both.", "generated", 
-    "SCI-0666@aaq SCI-0666@alevel-biology SCI-0666@gcse aaq-phenotype gcse-phenotype phenotype"],
+    "SCI-0666@aaq SCI-1172@alevel-biology SCI-0666@gcse aaq-phenotype gcse-phenotype phenotype"],
   ["germinating-conker", "/assets/catchup-photos/germinating-conker.webp", 960, 826, "A shiny brown conker lies on dark soil. Its shell has split, and a thick, pale root curves out of it towards the ground.", ["iNaturalist observation 50913238", "https://www.inaturalist.org/observations/50913238", "Giselle Blythe", "Public domain (CC0 1.0)", "https://creativecommons.org/publicdomain/zero/1.0/", "cropped, resized, WebP"], 
     "germination"],
   ["gill-filament", "/assets/keyword-pictures/gill-filament.webp", 860, 834, "A simplified gill filament carries many thin lamellae on both sides. Water that entered the mouth flows over the lamellae, providing a large exchange surface and a short diffusion path. Only a few lamellae are shown.", 0, 
@@ -774,7 +774,7 @@ export const keywordPictures = [
   ["frog-on-hand", "/assets/own-photos/frog-on-hand.webp", 720, 960, "A small yellow-orange frog with dark markings and a dark patch behind the eye, sitting on the back of a hand in front of green grass.", "own", 
     "SCI-0620@aaq SCI-0620@alevel-biology SCI-0620@ks3 gcse-organism"],
   ["osmosis", "/assets/keyword-pictures/osmosis.webp", 527, 414, "A U-shaped tube with a partially permeable membrane at the bottom. The left side holds a dilute solution and the right side a concentrated solution. Water moves to the right, so the level on the right is higher.", 0, 
-    "SCI-0622@gcse SCI-0622@ks3 SCI-0634@gcse SCI-0634@ks3 gcse-osmosis gcse-partially-permeable"],
+    "SCI-1177@gcse SCI-1177@ks3 SCI-0634@gcse SCI-0634@ks3 gcse-osmosis gcse-partially-permeable"],
   ["osmosis-2", "/assets/keyword-pictures/osmosis-2.webp", 860, 496, "Osmosis. Water crosses a partially permeable membrane in both directions. The thicker arrow shows net movement from higher to lower water potential.", 0, 
     "SCI-0622@aaq"],
   ["osmosis-2-2", "/assets/keyword-pictures/osmosis-2-2.webp", 824, 798, "A cell at minus 600 kilopascals is surrounded by solution at minus 200 kilopascals. Water crosses the partially permeable membrane in both directions, but net movement is into the cell, from higher to lower water potential.", 0, 
@@ -800,7 +800,7 @@ export const keywordPictures = [
   ["photolysis", "/assets/keyword-pictures/photolysis.webp", 824, 798, "In the light-dependent reaction, water is split by photolysis into protons, electrons and oxygen. Electrons replace those lost from chlorophyll; the light-dependent reactions also produce ATP and reduced NADP.", 0, 
     "SCI-1064@alevel-biology photolysis"],
   ["photosynthesis", "/assets/ks3-diagrams/photosynthesis.svg", 520, 305, "A leaf takes in light energy, carbon dioxide and water. Glucose is made in the leaf and oxygen leaves it.", 0, 
-    "SCI-0670@aaq SCI-0670@gcse SCI-0670@ks3 gcse-photosynthesis ks3-photosynthesis"],
+    "SCI-0670@aaq SCI-1178@gcse SCI-1178@ks3 gcse-photosynthesis ks3-photosynthesis"],
   ["photosynthesis-2", "/assets/keyword-pictures/photosynthesis-2.webp", 860, 372, "Light and water support light-dependent reactions in the thylakoid membranes, generating oxygen, ATP, and reduced NADP. ATP and reduced NADP support the Calvin cycle in the stroma where carbon dioxide is fixed.", 0, 
     "SCI-0670@alevel-biology SCI-1060@alevel-biology light-dependent-reaction"],
   ["physiotherapy-resistance-band", "/assets/clinical-photos/physiotherapy-resistance-band.webp", 640, 640, "A physiotherapist in dark scrubs kneels beside a man seated on a treatment couch. She steadies his knee while his foot pushes against a blue resistance band.", "generated", 

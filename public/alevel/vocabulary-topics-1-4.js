@@ -41,7 +41,7 @@
 
   group(1, "monopoly", [], [biology + "3-1-synthesis-of-biological-macromolecules"], [
     word("monomer", "Monomer", "A small unit that can join to other units to form a larger molecule.", { variants: ["monomers"], topics: [1, 4] }),
-    word("polymer", "Polymer", "A large molecule made from many smaller units joined together.", { variants: ["polymers"], example: "Starch is a polymer of glucose.", topics: [1, 2] }),
+    word("polymer", "Polymer", "A molecule made from a large number of monomers joined together.", { variants: ["polymers"], example: "Starch is a polymer of glucose.", topics: [1, 2] }),
     word("condensation-reaction", "Condensation reaction", "A reaction that joins molecules by forming a bond and releases a small molecule. In this course that small molecule is water.", { variants: ["condensation", "condensation reactions"], match: { cue: "reaction|join|bond|molecule|nucleotide|glycerol|glucose|peptide|synthesis|water" } }),
     word("hydrolysis", "Hydrolysis", "A reaction in which a molecule of water is used to break a chemical bond.", { support: "selective", variants: ["hydrolyse", "hydrolyses", "hydrolysed", "hydrolysing", "hydrolytic"], topics: [1, 3, 5, 6], example: "Splitting maltose into two glucose molecules uses one water molecule." }),
     word("covalent-bond", "Covalent bond", "A bond formed when atoms share a pair of electrons.", { status: "prerequisite", variants: ["covalent bonds"], sources: [biology + "2-1-atoms-isotopes-ions-and-molecules-the-building-blocks"] }),
@@ -49,8 +49,8 @@
 
   group(1, "sugars", ["monopoly"], [biology + "3-2-carbohydrates"], [
     word("monosaccharide", "Monosaccharide", "A single sugar unit, such as glucose.", { variants: ["monosaccharides"] }),
-    word("disaccharide", "Disaccharide", "A sugar made from two single sugar units joined together.", { variants: ["disaccharides"], example: "Di- means two. Maltose contains two glucose units." }),
-    word("glycosidic-bond", "Glycosidic bond", "The chemical bond that joins sugar units in a carbohydrate.", { variants: ["glycosidic bonds", "glycosidic link", "glycosidic links"] }),
+    word("disaccharide", "Disaccharide", "A sugar formed by the condensation of two monosaccharides.", { variants: ["disaccharides"], example: "Di- means two. Maltose contains two glucose units." }),
+    word("glycosidic-bond", "Glycosidic bond", "The bond formed by a condensation reaction between two monosaccharides.", { variants: ["glycosidic bonds", "glycosidic link", "glycosidic links"] }),
     word("isomer", "Isomer", "One of two or more compounds with the same molecular formula and different arrangements of atoms.", { status: "additional", support: "selective", variants: ["isomers"], sources: ["https://goldbook.iupac.org/terms/view/I03289"] }),
     word("pentose", "Pentose", "A sugar with five carbon atoms.", { variants: ["pentoses", "pentose sugar", "pentose sugars"], example: "Ribose is a pentose." }),
     word("hexose", "Hexose", "A sugar with six carbon atoms.", { status: "additional", variants: ["hexoses"], example: "Glucose is a hexose." }),
@@ -61,7 +61,7 @@
 
   group(1, "polysac", ["monopoly", "sugars"], [biology + "3-2-carbohydrates"], [
     word("polysaccharide", "Polysaccharide", "A large carbohydrate made of many monosaccharide units joined together.", { variants: ["polysaccharides"], example: "Poly- means many." }),
-    word("glycogen", "Glycogen", "A highly branched chain of glucose units. Animals store glucose in this form.", { topics: [1, 5, 6] }),
+    word("glycogen", "Glycogen", "A highly branched storage polysaccharide made of α-glucose in animals, especially in liver and muscle.", { topics: [1, 5, 6] }),
     word("starch", "Starch", "A storage polysaccharide in plants, made of many α-glucose units.", { topics: [1, 3, 5] }),
     word("cellulose", "Cellulose", "A carbohydrate made of long, straight chains of β-glucose. Bundles of these chains strengthen plant cell walls.", { topics: [1, 2, 3] }),
     word("amylose", "Amylose", "The part of starch made mostly of long, unbranched chains of α-glucose."),
@@ -80,7 +80,7 @@
 
   group(1, "lipids", ["monopoly"], [biology + "3-3-lipids", biology + "5-1-components-and-structure"], [
     word("lipid", "Lipid", "A member of a group of molecules, including fats and phospholipids, which have parts that mix poorly with water.", { variants: ["lipids"], topics: [1, 2, 3] }),
-    word("triglyceride", "Triglyceride", "A lipid with three fatty acids attached to one glycerol molecule.", { variants: ["triglycerides"], topics: [1, 3, 5] }),
+    word("triglyceride", "Triglyceride", "A lipid formed by the condensation of one glycerol molecule and three fatty acid molecules.", { variants: ["triglycerides"], topics: [1, 3, 5] }),
     word("fatty-acid", "Fatty acid", "A molecule with a chain of carbon atoms and an acidic group at one end. It can form part of a fat or phospholipid.", { variants: ["fatty acids"], topics: [1, 3, 5] }),
     word("ester-bond", "Ester bond", "A bond formed between an acid group and an alcohol group, releasing water.", { variants: ["ester bonds", "ester linkage", "ester linkages"], here: "An ester bond joins each of the three fatty acids to glycerol in a triglyceride." }),
     word("saturated-fatty-acid", "Saturated fatty acid", "A fatty acid with no carbon–carbon double bonds in its chain.", { variants: ["saturated fatty acids", "saturated"], match: { cue: "fatty acid|glycerol|lipid|triglyceride|carbon[–-]carbon|double bond|C=C" } }),
@@ -93,19 +93,19 @@
   group(1, "proteins", ["monopoly"], [biology + "3-4-proteins"], [
     word("amino-acid", "Amino acid", "A small molecule with an amino group and carboxyl group; amino acids build proteins.", { variants: ["amino acids"], topics: [1, 3, 4, 8] }),
     word("peptide-bond", "Peptide bond", "A bond that forms between two amino acids in a condensation reaction.", { here: "Peptide bonds are covalent.", variants: ["peptide bonds", "peptide link", "peptide links"], topics: [1, 3, 4] }),
-    word("dipeptide", "Dipeptide", "Two amino acids linked by one peptide bond.", { variants: ["dipeptides"], topics: [1, 3] }),
-    word("polypeptide", "Polypeptide", "A chain of many amino acids joined by peptide bonds. One or more of these chains make up a protein.", { support: "selective", variants: ["polypeptides", "polypeptide chain", "polypeptide chains"], topics: [1, 3, 4, 8] }),
+    word("dipeptide", "Dipeptide", "Two amino acids joined by a peptide bond, which forms in a condensation reaction.", { variants: ["dipeptides"], topics: [1, 3] }),
+    word("polypeptide", "Polypeptide", "A chain of many amino acids joined by peptide bonds.", { support: "selective", here: "One or more of these chains make up a protein.", variants: ["polypeptides", "polypeptide chain", "polypeptide chains"], topics: [1, 3, 4, 8] }),
     word("r-group", "R group (amino acid)", "The part of an amino acid that varies between different amino acids.", { variants: ["R group", "R groups", "R-group", "R-groups"], match: { cue: "amino acid|protein|peptide|fold" }, synonyms: ["side chain"] }),
     word("primary-structure", "Primary structure", "The sequence of amino acids in a polypeptide joined together by peptide bonds.", { variants: ["primary protein structure"] }),
     word("secondary-structure", "Secondary structure", "Local folding of a polypeptide, such as alpha helices and beta sheets, stabilised by hydrogen bonds."),
     word("tertiary-structure", "Tertiary structure", "The overall three-dimensional folding of a single polypeptide chain.", { topics: [1, 4, 6, 8] }),
     word("quaternary-structure", "Quaternary structure", "The arrangement of two or more polypeptide subunits in a protein.", { topics: [1, 3], example: "Haemoglobin contains four protein chains." }),
-    word("disulfide-bridge", "Disulfide bridge", "A strong bond that can form between sulfur atoms in two cysteine side chains and help hold a protein in shape.", { support: "selective", variants: ["disulfide bridges", "disulphide bridge", "disulphide bridges", "disulfide bond", "disulfide bonds", "disulphide bond", "disulphide bonds"] }),
+    word("disulfide-bridge", "Disulfide bridge", "A strong covalent bond between sulfur atoms in two cysteine side chains that helps stabilise a protein's shape.", { here: "Disulfide bridges can join polypeptide chains in quaternary structure.", support: "selective", variants: ["disulfide bridges", "disulphide bridge", "disulphide bridges", "disulfide bond", "disulfide bonds", "disulphide bond", "disulphide bonds"] }),
   ]);
 
   group(1, "enzymes", ["proteins"], [biology + "6-5-enzymes"], [
-    word("enzyme", "Enzyme", "A biological catalyst. Most enzymes are proteins that speed up a reaction and can be used again.", { variants: ["enzymes"], topics: [1, 2, 3, 4, 5, 6, 8] }),
-    word("catalyst", "Catalyst", "A substance that speeds up a reaction and is still available at the end.", { status: "prerequisite", variants: ["catalyse", "catalyses", "catalysed", "catalytic", "catalysts"] }),
+    word("enzyme", "Enzyme", "A biological catalyst that speeds up a reaction without being used up.", { variants: ["enzymes"], here: "Most enzymes are proteins.", topics: [1, 2, 3, 4, 5, 6, 8] }),
+    word("catalyst", "Catalyst", "A substance that increases the rate of a reaction without being used up.", { status: "prerequisite", variants: ["catalyse", "catalyses", "catalysed", "catalytic", "catalysts"] }),
     word("active-site", "Active site", "The region of an enzyme that binds its substrate during a reaction.", { variants: ["active sites"], topics: [1, 5, 6] }),
     word("enzyme-substrate", "Substrate (enzyme)", "The substance an enzyme binds and acts on in a reaction.", { support: "selective", variants: ["substrate", "substrates"], match: { cue: "enzyme|cataly|active site|inhibit|product|reaction|bind|amylase|lipase|lactase|reactant|hydroly" }, topics: [1, 3, 5, 6] }),
     word("activation-energy", "Activation energy", "The energy needed for reacting particles to reach a state from which the reaction can proceed.", { here: "An enzyme lowers the activation energy for its reaction." }),
@@ -149,9 +149,9 @@
     word("metabolism", "Metabolism", "All the chemical reactions occurring in a cell or organism.", { status: "prerequisite", variants: ["metabolic reactions", "metabolic reaction"], topics: [1, 5, 6] }),
     word("solute", "Solute", "A substance dissolved in a liquid.", { status: "prerequisite", support: "selective", variants: ["solutes"], topics: [1, 2, 3, 6] }),
     word("solvent", "Solvent", "A substance that dissolves another substance. Water is the main solvent in cells.", { status: "prerequisite", variants: ["solvents"], topics: [1, 2, 5] }),
-    word("ion", "Ion", "An atom or group of atoms with an overall electric charge.", { status: "prerequisite", variants: ["ions"], topics: [1, 2, 3, 5, 6], sources: [biology + "2-1-atoms-isotopes-ions-and-molecules-the-building-blocks"] }),
+    word("ion", "Ion", "A charged particle formed when an atom or group of atoms gains or loses electrons.", { status: "prerequisite", variants: ["ions"], topics: [1, 2, 3, 5, 6], sources: [biology + "2-1-atoms-isotopes-ions-and-molecules-the-building-blocks"] }),
     word("cohesion", "Cohesion", "Attraction between particles of the same substance.", { here: "Hydrogen bonds make water molecules stick to one another.", topics: [1, 3] }),
-    word("specific-heat-capacity", "Specific heat capacity", "The energy needed to raise the temperature of one kilogram of a substance by one degree Celsius."),
+    word("specific-heat-capacity", "Specific heat capacity", "The energy needed to raise the temperature of 1 kg of a substance by 1 °C."),
     word("latent-heat-of-vaporisation", "Latent heat of vaporisation", "The energy needed for a liquid to turn into vapour at the same temperature.", { variants: ["latent heat of evaporation", "latent heat of vaporization"], support: "selective", here: "Water needs a relatively large amount of energy to evaporate, so evaporation can cool a surface." }),
   ]);
 
@@ -375,8 +375,8 @@
 
   group(3, "xylem", ["leafgas", "osmosis", "water"], [biology + "30-5-transport-of-water-and-solutes-in-plants"], [
     word("xylem", "Xylem", "Plant tissue that transports water and mineral ions, mostly from the roots towards the leaves.", { topics: [3, 5] }),
-    word("transpiration", "Transpiration", "Loss of water vapour from a plant, mainly through pores in the leaves.", { topics: [3, 5] }),
-    word("transpiration-stream", "Transpiration stream", "The flow of water through a plant from the roots to the leaves, where water is lost to the air."),
+    word("transpiration", "Transpiration", "The loss of water vapour from a plant, mainly through stomata in its leaves.", { topics: [3, 5] }),
+    word("transpiration-stream", "Transpiration stream", "The movement of water through the xylem from roots towards leaves.", { here: "Water is lost to the air from the leaves." }),
     word("cohesion-tension-theory", "Cohesion–tension theory", "The idea that loss of water from leaves pulls a continuous column of water up the xylem.", { variants: ["cohesion-tension theory", "cohesion tension theory", "cohesion-tension mechanism"], support: "selective", here: "Water molecules attract one another, so pulling at the top can move the column below." }),
   ]);
 
@@ -385,8 +385,8 @@
     word("translocation", "Translocation (plants)", "Movement of dissolved sugars and other substances through the phloem.", { variants: ["translocation", "translocated"], match: { cue: "phloem|sucrose|plant|sieve|source|sink|aphid" }, support: "selective" }),
     word("sieve-tube-element", "Sieve tube element", "A living cell that joins others end to end to form a tube carrying dissolved substances through the phloem.", { variants: ["sieve tube elements", "sieve tube", "sieve tubes"] }),
     word("companion-cell", "Companion cell", "A cell alongside a sieve tube that helps it function and can help move sugars into or out of the phloem.", { variants: ["companion cells"] }),
-    word("phloem-source", "Source (phloem)", "A part of a plant that supplies sugars to the phloem.", { variants: ["source", "sources"], match: { cue: "phloem|sieve|translocat|sucrose|sink" }, example: "A mature leaf can supply sugar made in photosynthesis." }),
-    word("phloem-sink", "Sink (phloem)", "A part of a plant that takes up sugar from the phloem to use or store.", { variants: ["sink", "sinks"], match: { cue: "phloem|sieve|translocat|sucrose|source" }, support: "selective", example: "A growing bud uses sugar to build new tissue." }),
+    word("phloem-source", "Source (phloem)", "A part of a plant where assimilates are produced or released into phloem.", { variants: ["source", "sources"], match: { cue: "phloem|sieve|translocat|sucrose|sink" }, here: "Assimilates include sugars and amino acids.", example: "A mature leaf can supply sugar made in photosynthesis." }),
+    word("phloem-sink", "Sink (phloem)", "A part of a plant where assimilates are used or stored after transport in phloem.", { variants: ["sink", "sinks"], match: { cue: "phloem|sieve|translocat|sucrose|source" }, support: "selective", here: "Assimilates include sugars and amino acids.", example: "A growing bud uses sugar to build new tissue." }),
     word("mass-flow-hypothesis", "Mass flow hypothesis", "The idea that a pressure difference pushes dissolved substances through the phloem from sources to sinks.", { variants: ["mass-flow hypothesis", "pressure-flow hypothesis"], support: "selective" }),
     word("aphid-stylet", "Stylet (aphid)", "A slender feeding structure that an aphid pushes into a plant.", { status: "additional", variants: ["stylet", "stylets"], support: "selective", match: { cue: "aphid|sap|phloem|sieve|mouthpart" }, sources: ["https://pmc.ncbi.nlm.nih.gov/articles/PMC4552766/"], catchup: "#catchup-a3-pass3b" }),
   ]);
@@ -407,7 +407,7 @@
   ]);
 
   group(4, "rnas", ["dnachrom"], [biology + "15-1-the-genetic-code", biology + "17-3-whole-genome-sequencing", biology + "17-5-genomics-and-proteomics"], [
-    word("genome", "Genome", "The complete set of genetic material in a cell or organism, including DNA that does not code for proteins.", { variants: ["genomes"], topics: [4, 8] }),
+    word("genome", "Genome", "All of the genetic material (DNA) that an organism has in its cells, including all its genes.", { variants: ["genomes"], here: "The genome includes DNA that does not code for proteins.", topics: [4, 8] }),
     word("proteome", "Proteome", "The full range of proteins that a cell or organism can produce.", { variants: ["proteomes"], support: "selective", topics: [4, 8], here: "Which of them are present at a given time depends on the cell type and conditions. Different cells can contain different proteins even though they have the same genome." }),
     word("messenger-rna", "Messenger RNA", "An RNA copy of genetic instructions that a ribosome can read to make a protein chain.", { variants: ["mRNA"], topics: [4, 8] }),
     word("transfer-rna", "Transfer RNA", "An RNA molecule that brings an amino acid to the ribosome and matches it to the messenger RNA instruction.", { variants: ["tRNA"], topics: [4, 8] }),
@@ -416,7 +416,7 @@
   group(4, "transcription", ["rnas", "replication"], [biology + "15-3-eukaryotic-transcription", biology + "15-4-rna-processing-in-eukaryotes"], [
     word("transcription", "Transcription", "Making an RNA copy from the base sequence of a DNA strand.", { variants: ["transcribe", "transcribed", "transcribing"], topics: [4, 8], here: "In eukaryotes the first RNA copy of a protein-coding gene is usually edited before it is translated." }),
     word("rna-polymerase", "RNA polymerase", "An enzyme that joins RNA nucleotides using a DNA strand as the template.", { topics: [4, 8] }),
-    word("intron", "Intron", "A section copied from DNA into the first RNA transcript but removed when that RNA is spliced.", { variants: ["introns"], support: "selective", topics: [4, 8] }),
+    word("intron", "Intron", "A non-coding base sequence within a gene. Introns separate the exons.", { variants: ["introns"], here: "It is copied into pre-mRNA, then removed by splicing.", support: "selective", topics: [4, 8] }),
     word("exon", "Exon", "A base sequence in a gene that codes for a sequence of amino acids.", { variants: ["exons"], here: "It remains in mature mRNA after splicing.", support: "selective", topics: [4, 8], here: "Exons can include parts that do not specify amino acids." }),
     word("rna-splicing", "RNA splicing", "Removing introns from an RNA copy and joining the remaining sections together.", { variants: ["splicing", "spliced"], match: { cue: "RNA|intron|exon|transcript" }, support: "selective", topics: [4, 8] }),
   ]);
@@ -441,7 +441,7 @@
 
   group(4, "meiosis", ["mitosis", "dnachrom"], [biology + "11-1-the-process-of-meiosis"], [
     word("meiosis", "Meiosis", "Two nuclear divisions that usually produce four genetically different haploid daughter cells from one diploid parent cell.", { variants: ["meiotic"], topics: [4, 7], here: "In animals this process makes the cells that form gametes." }),
-    word("gamete", "Gamete", "A reproductive cell with one set of chromosomes. Two gametes can fuse at fertilisation.", { variants: ["gametes"], topics: [4, 7], example: "Sperm cells and egg cells are gametes." }),
+    word("gamete", "Gamete", "A sex cell with one set of chromosomes, such as a sperm or egg cell.", { here: "Two gametes can fuse at fertilisation.", variants: ["gametes"], topics: [4, 7] }),
     word("haploid", "Haploid", "Having one complete set of chromosomes.", { topics: [4, 7] }),
     word("diploid", "Diploid", "Having two complete sets of chromosomes.", { topics: [4, 7] }),
     word("homologous-chromosomes", "Homologous chromosomes", "A pair of chromosomes carrying the same genes at the same positions. They can carry different alleles of those genes.", { variants: ["homologous chromosome", "homologous pairs", "homologous pair"], support: "selective", topics: [4, 7] }),
@@ -486,8 +486,8 @@
 
   group(4, "biodiv", ["species"], [biology + "47-1-the-biodiversity-crisis"], [
     word("biodiversity", "Biodiversity", "The variety of life in an area. It can include variety within species, between species and between habitats.", { topics: [4, 7] }),
-    word("species-richness", "Species richness", "The number of different species in a place.", { topics: [4, 7], here: "Richness does not depend on how many individuals of each species are present." }),
+    word("species-richness", "Species richness", "The number of different species in a community.", { topics: [4, 7], here: "Richness does not depend on how many individuals of each species are present." }),
     word("species-diversity", "Species diversity", "The variety of species in a community, taking into account both the number of species and how many individuals of each are present.", { topics: [4, 7] }),
-    word("index-of-diversity", "Index of diversity", "A value that combines how many species are present and how evenly individuals are spread among them.", { variants: ["diversity index"], support: "selective" }),
+    word("index-of-diversity", "Index of diversity", "A value that describes the relationship between the number of species in a community and the number of individuals in each species.", { variants: ["diversity index"], support: "selective" }),
   ]);
 }());

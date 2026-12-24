@@ -424,7 +424,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-compound",
     "term": "compound",
-    "meaning": "A substance made of two or more types of atom chemically bonded together.",
+    "meaning": "A substance containing two or more elements chemically combined in fixed proportions.",
     "variants": [
       "compounds"
     ],
@@ -1358,7 +1358,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-metamorphic-rock",
     "term": "metamorphic rock",
-    "meaning": "Rock changed by heat or pressure while it remains solid.",
+    "meaning": "Describes rock that has been changed by heat, pressure or both, without melting.",
     "variants": [
       "metamorphic rocks"
     ],
@@ -1465,7 +1465,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-electromagnet",
     "term": "electromagnet",
-    "meaning": "A magnet produced by an electric current, usually through a coil of wire.",
+    "meaning": "A magnet produced by an electric current, often in a coil around an iron core.",
     "variants": [],
     "courses": [
       "ks3"
@@ -1607,7 +1607,7 @@ window.SiteVocabularyData.push({
     {id:"ks3-enzyme", term:"Enzyme", variants:["enzymes"], topics:["enzyme-investigation","respiration","the-body"],
       meaning:"A protein that speeds up a chemical reaction in living things."},
     {id:"ks3-substrate", term:"Substrate", variants:["substrates"], topics:["enzyme-investigation"], support:"selective",
-      meaning:"A substance that an enzyme acts on."},
+      meaning:"The substance an enzyme binds and acts on in a reaction."},
     {id:"ks3-particle", term:"Particle", variants:["particles"], topics:["states-of-matter","particles","particles-writing"],
       meaning:"A tiny piece of a substance.", example:"The particle model uses particles to explain how solids, liquids and gases behave."}
   ];
@@ -1668,7 +1668,7 @@ window.SiteVocabularyData.push({
 
   group("biology", ["b1","b2","b4","b5"], "/science-catch-up/lesson/?topic=osmosis", [
     {id:"gcse-diffusion", term:"Diffusion", variants:["diffuse","diffuses","diffused","diffusing"], support:"selective",
-      meaning:"The net movement of particles from a region of higher concentration to one of lower concentration.", here:"Particles move down a concentration difference without using energy from respiration.",
+      meaning:"The net movement of particles from higher to lower concentration due to their random motion.", here:"Particles move down a concentration difference without using energy from respiration.",
       sources:[refs.biology,"https://openstax.org/books/biology-2e/pages/5-2-passive-transport"]},
     {id:"gcse-osmosis", term:"Osmosis", support:"selective",
       meaning:"The net movement of water through a partially permeable membrane from a dilute solution to a more concentrated solution.", here:"Only water is being described.",
@@ -1697,7 +1697,7 @@ window.SiteVocabularyData.push({
       meaning:"A biological catalyst that speeds up a reaction without being used up.", here:"Enzymes are proteins."},
     {id:"gcse-substrate-enzyme", term:"Substrate (enzyme)", variants:["substrate","substrates"],
       match:{cue:"enzyme|active site|catalys|catalyz|amylase|digest"},
-      meaning:"The substance an enzyme acts on.", here:"Its shape allows it to fit the enzyme's active site."},
+      meaning:"The substance an enzyme binds and acts on in a reaction.", here:"Its shape allows it to fit the enzyme's active site."},
     {id:"gcse-active-site", term:"Active site", variants:["active sites"], support:"selective",
       meaning:"The region of an enzyme that binds its substrate during a reaction."},
     {id:"gcse-denatured", term:"Denatured", variants:["denature","denatures","denaturation"], support:"selective",
@@ -1728,7 +1728,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-vaccine", term:"Vaccine", variants:["vaccines"],
       meaning:"A preparation that trains the immune system to recognise a particular pathogen.", here:"It can contain harmless antigens or instructions for making them."},
     {id:"gcse-vaccination", term:"Vaccination", variants:["vaccinated"],
-      meaning:"Giving a vaccine to stimulate immune protection against a disease."},
+      meaning:"Giving a vaccine to prepare the immune system to respond to a pathogen."},
     {id:"gcse-antibiotic", term:"Antibiotic", variants:["antibiotics"],
       meaning:"A medicine that kills bacteria or stops their growth.", here:"Antibiotics do not treat viral infections."}
   ]);
@@ -1790,11 +1790,11 @@ window.SiteVocabularyData.push({
     {id:"gcse-community", term:"Community", variants:["communities"], match:{cue:"ecosystem|species|organism|population|habitat"},
       meaning:"All the populations of different species living and interacting in an area."},
     {id:"gcse-quadrat", term:"Quadrat", variants:["quadrats"], support:"selective",
-      meaning:"A frame used to sample organisms in a measured area.", example:"A quadrat can be used to count daisies in part of a field."},
+      meaning:"A frame used to sample organisms and estimate their abundance or distribution.", example:"A quadrat can be used to count daisies in a measured area of a field."},
     {id:"gcse-transect", term:"Transect", variants:["transects"], support:"selective",
       meaning:"A line along which samples are taken to study how conditions or organisms change across an area."},
     {id:"gcse-biodiversity", term:"Biodiversity",
-      meaning:"The variety of living organisms in an area or on Earth."}
+      meaning:"The variety of all the different species of organisms on Earth, or within an ecosystem."}
   ]);
 
   group("chemistry", ["c1","c2","c3","c4","c5","c6","c7","c8","c9","c10"], "/science-catch-up/lesson/?topic=atomic-number", [
@@ -1803,7 +1803,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-element", term:"Element", variants:["elements"], status:"prerequisite",
       meaning:"A substance made of only one type of atom."},
     {id:"gcse-compound", term:"Compound", variants:["compounds"], status:"prerequisite",
-      meaning:"A substance made of two or more different elements chemically bonded together."},
+      meaning:"A substance containing two or more elements chemically combined in fixed proportions."},
     {id:"gcse-ion", term:"Ion", variants:["ions"], support:"selective",
       meaning:"A charged particle formed when an atom or group of atoms gains or loses electrons."},
     {id:"gcse-isotope", term:"Isotope", variants:["isotopes"], support:"selective",
@@ -1861,7 +1861,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-endothermic", term:"Endothermic", support:"selective",
       meaning:"Describes a reaction that takes in energy from the surroundings, often cooling them."},
     {id:"gcse-activation-energy", term:"Activation energy",
-      meaning:"The minimum energy particles need for a reaction to occur."},
+      meaning:"The minimum amount of energy that particles must have to react."},
   ]);
 
   group("chemistry", ["c6"], "/science-catch-up/lesson/?topic=reaction-rate", [
@@ -1955,7 +1955,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-specific-latent-heat", term:"Specific latent heat", support:"selective",
       meaning:"Energy required to change the state of 1 kg of a substance without changing its temperature."},
     {id:"gcse-internal-energy", term:"Internal energy",
-      meaning:"The total kinetic and potential energy of the particles in a system."},
+      meaning:"The total kinetic and potential energy of the particles in a system.", here:"Heating a substance either raises its temperature or changes its state."},
     {id:"gcse-pressure", term:"Pressure", match:{cue:"gas|force|area|particle|liquid|surface"},
       meaning:"Force per unit area.", here:"In a gas, collisions with a surface exert pressure."}
   ]);
@@ -2014,7 +2014,7 @@ window.SiteVocabularyData.push({
   group("science", ["c1", "p4"], "/science-catch-up/lesson/?topic=atomic-number", [
     {id:"gcse-nucleus-atom", term:"Nucleus (atom)", variants:["nucleus","nuclei"],
       match:{cue:"atom|atomic|proton|neutron|electron|radiation|radioactiv"},
-      meaning:"The small central part of an atom containing protons and neutrons.",
+      meaning:"The small, dense, positively charged central part of an atom, containing protons and usually neutrons.",
       sources:[refs.chemistry, refs.physics]}
   ]);
 
@@ -2025,7 +2025,7 @@ window.SiteVocabularyData.push({
       meaning:"Slow down or prevent a process."},
     {id:"gcse-graph-gradient", term:"Gradient (graph)", variants:["gradient"],
       match:{cue:"graph|axis|line|slope|velocity|distance|time"}, support:"selective",
-      meaning:"The steepness of a graph.", here:"Calculate change in the vertical quantity divided by change in the horizontal quantity."},
+      meaning:"The change vertically on a graph divided by the corresponding change horizontally.", here:"The gradient describes the steepness of the graph."},
     {id:"gcse-proportional", term:"Directly proportional", variants:["directly proportional","direct proportion"], support:"selective",
       meaning:"Two quantities change by the same multiplying factor.", example:"If one doubles, the other doubles."},
     {id:"gcse-resolution-measurement", term:"Resolution (instrument)", variants:["resolution"],
@@ -2122,9 +2122,9 @@ window.SiteVocabularyData.push({
     {id:"aaq-alveolus", term:"Alveolus", variants:["alveoli","alveolar"], support:"selective",
       meaning:"A tiny air sac in the lung.", here:"Oxygen and carbon dioxide diffuse between alveolar air and blood."},
     {id:"aaq-diffusion", term:"Diffusion", variants:["diffuses","diffuse","diffused"],
-      meaning:"The net movement of particles from higher to lower concentration.", example:"Oxygen diffuses from alveolar air into blood when the relevant gradient favours it."},
+      meaning:"The net movement of particles from higher to lower concentration due to their random motion.", example:"Oxygen diffuses from alveolar air into blood when the relevant gradient favours it."},
     {id:"aaq-partial-pressure", term:"Partial pressure", variants:["partial pressures"], support:"selective",
-      meaning:"The contribution made by one gas to the total pressure of a gas mixture.", here:"Differences in oxygen partial pressure help predict its net diffusion."},
+      meaning:"The share of the total pressure contributed by one gas in a mixture.", here:"Differences in oxygen partial pressure help predict its net diffusion."},
     {id:"aaq-ventricle", term:"Ventricle (heart)", variants:["ventricle","ventricles","ventricular"],
       match:{cue:"heart|atri|blood|pump|arter|cardiac|valve"}, support:"selective",
       meaning:"A heart chamber that pumps blood out of the heart.", example:"The left ventricle pumps blood into the aorta."},
@@ -2149,7 +2149,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-antigen", term:"Antigen", variants:["antigens"], support:"selective",
       meaning:"A molecule recognised by the immune system that can trigger a specific immune response."},
     {id:"aaq-antibody", term:"Antibody", variants:["antibodies"],
-      meaning:"A protein produced by B cells that binds specifically to an antigen."},
+      meaning:"A protein secreted by plasma cells, which develop from B cells. It binds specifically to an antigen."},
     {id:"aaq-pathogen", term:"Pathogen", variants:["pathogens"],
       meaning:"A microorganism or other infectious agent that can cause disease."},
     {id:"aaq-immunosuppression", term:"Immunosuppression", variants:["immunosuppressed"], support:"selective",
@@ -2343,7 +2343,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-permanent-magnet","term":"Permanent magnet","variants":["permanent magnets"],"subjects":["physics"],"topics":["p7"],"meaning":"A magnet that always has its own magnetic field."},
     {"id":"gcse-solvent-front","term":"Solvent front","subjects":["chemistry"],"topics":["c8"],"meaning":"The furthest position reached by the solvent during paper chromatography."},
     {"id":"gcse-energy-level","term":"Energy level","variants":["energy levels"],"subjects":["chemistry"],"topics":["c1"],"meaning":"A shell in an atom where electrons are found.","match":{"cue":"electron|shell|atom"}},
-    {"id":"gcse-energy-level-profile","term":"Energy level","variants":["energy levels"],"subjects":["chemistry"],"topics":["c5","c6"],"meaning":"On a reaction profile it shows how much energy the chemicals have.","match":{"cue":"reaction|profile"}},
+    {"id":"gcse-energy-level-profile","term":"Energy level","variants":["energy levels"],"subjects":["chemistry"],"topics":["c5","c6"],"meaning":"The relative energy of reactants or products, shown by the height of the line on a reaction profile.","match":{"cue":"reaction|profile"}},
     {"id":"gcse-recycling","term":"Recycling","subjects":["chemistry"],"topics":["c10"],"meaning":"Processing waste materials so they can be used again to make new things."},
     {"id":"gcse-interdependence","term":"Interdependence","subjects":["biology"],"topics":["b7"],"meaning":"The idea that all organisms rely on other living things for food, shelter, or other needs."},
     {"id":"gcse-temperature","term":"Temperature","subjects":["physics"],"topics":["p1","p5","p6"],"meaning":"How hot or cold something is. It is linked to the average energy of the particles."},
@@ -2423,7 +2423,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-particulate","term":"Particulate","variants":["particulates"],"subjects":["chemistry"],"topics":["c9"],"meaning":"A tiny solid or liquid particle suspended in the air."},
     {"id":"gcse-elastic-potential-energy","term":"Elastic potential energy","subjects":["physics"],"topics":["p1"],"meaning":"Energy stored when an elastic object is stretched or compressed."},
     {"id":"gcse-stopping-distance","term":"Stopping distance","subjects":["physics"],"topics":["p5"],"meaning":"The total distance travelled during thinking time and braking time."},
-    {"id":"gcse-cell-cycle","term":"Cell cycle","subjects":["biology"],"topics":["b1"],"meaning":"The series of stages in which a cell grows, copies its DNA and divides."},
+    {"id":"gcse-cell-cycle","term":"Cell cycle","subjects":["biology"],"topics":["b1"],"meaning":"The sequence in which a cell grows, copies its DNA and divides."},
     {"id":"gcse-benign-tumour","term":"Benign tumour","variants":["benign tumours"],"subjects":["biology"],"topics":["b2"],"meaning":"A growth of abnormal cells that does not invade neighbouring tissues."},
     {"id":"gcse-acid","term":"Acid","variants":["acids"],"subjects":["chemistry"],"topics":["c4","c5","c9"],"meaning":"A substance that produces hydrogen ions, H⁺, when dissolved in water."},
     {"id":"gcse-balanced-equation","term":"Balanced equation","variants":["balanced equations"],"subjects":["chemistry"],"topics":["c3"],"meaning":"A chemical equation with the same number of each kind of atom on both sides."},
@@ -2458,7 +2458,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-cell-division","term":"Cell division","subjects":["biology"],"topics":["b1","b6"],"meaning":"The process by which one cell splits to produce two new daughter cells."},
     {"id":"gcse-artery","term":"Artery","variants":["arteries"],"subjects":["biology"],"topics":["b2"],"meaning":"A thick-walled blood vessel that carries blood away from the heart."},
     {"id":"gcse-vein","term":"Vein","variants":["veins"],"subjects":["biology"],"topics":["b2"],"match":{"cue":"blood|heart|artery|arteries|vessel|circulat|capillar"},"meaning":"A thin-walled blood vessel that carries blood towards the heart."},
-    {"id":"gcse-eukaryotic-cell","term":"Eukaryotic cell","variants":["eukaryotic cells"],"subjects":["biology"],"topics":["b1"],"meaning":"A cell belonging to a eukaryote, so its DNA is contained in a nucleus."}
+    {"id":"gcse-eukaryotic-cell","term":"Eukaryotic cell","variants":["eukaryotic cells"],"subjects":["biology"],"topics":["b1"],"meaning":"A cell containing genetic material enclosed in a nucleus."}
   ];
   for (const word of added) {
     entries.push({
@@ -2529,7 +2529,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-fuel", term:"Fuel", variants:["fuels"], subjects:["chemistry"], topics:["c7","c9"], meaning:"A substance that is burned to release useful energy."},
     {id:"gcse-distillation", term:"Distillation", variants:["distil","distilling"], subjects:["chemistry"], topics:["c10"], meaning:"Separating a liquid from a mixture by evaporating it and then condensing the vapour."},
     {id:"gcse-joule", term:"Joule", variants:["joules"], subjects:["physics"], topics:["p1"], meaning:"The unit of energy. Its symbol is J."},
-    {id:"gcse-thermal-energy", term:"Thermal energy", subjects:["physics"], topics:["p1"], meaning:"Energy stored in the moving particles of an object. A hotter object stores more."},
+    {id:"gcse-thermal-energy", term:"Thermal energy", subjects:["physics"], topics:["p1"], meaning:"The total kinetic and potential energy of the particles in a system.", here:"Heating a substance either raises its temperature or changes its state."},
     {id:"gcse-air-resistance", term:"Air resistance", subjects:["physics"], topics:["p1","p5"], meaning:"The force of the air pushing against a moving object and slowing it down."},
     {id:"gcse-newton", term:"Newton", variants:["newtons"], subjects:["physics"], topics:["p5"], meaning:"The newton (N) is the unit used to measure force."},
     {id:"gcse-gravity", term:"Gravity", subjects:["physics"], topics:["p5"], meaning:"The force of attraction between objects that have mass."},
@@ -2538,7 +2538,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-south-pole", term:"South pole", variants:["south poles"], subjects:["physics"], topics:["p7"], meaning:"The end of a magnet that points south when the magnet is free to swing."},
     {id:"gcse-radiation", term:"Radiation", subjects:["physics"], topics:["p4","p6"], meaning:"Energy that travels away from a source as waves or particles."},
     {id:"gcse-wave", term:"Wave", variants:["waves"], subjects:["physics"], topics:["p6"], match:{cue:"energy|vibrat|frequency|wavelength|transfer|sound|light"}, meaning:"A disturbance that transfers energy without transferring matter overall."},
-    {id:"gcse-sound", term:"Sound", subjects:["physics"], topics:["p6"], match:{cue:"wave|vibrat|ear|hear|air"}, meaning:"A vibration that travels as a longitudinal wave through a material."},
+    {id:"gcse-sound", term:"Sound", subjects:["physics"], topics:["p6"], match:{cue:"wave|vibrat|ear|hear|air"}, meaning:"A vibration that travels as a wave through a material such as air or water.", here:"Sound waves travelling through air are longitudinal."},
     {id:"gcse-light", term:"Light", subjects:["physics"], topics:["p6"], match:{cue:"wave|spectrum|visible|eye|ray|colour"}, meaning:"An electromagnetic wave that we can see."},
     {id:"gcse-vibration", term:"Vibration", variants:["vibrations","vibrate","vibrates"], subjects:["physics"], topics:["p6"], meaning:"A repeated back-and-forth movement around a position."}
   ];

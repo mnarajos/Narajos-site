@@ -219,13 +219,13 @@
       "id": "SCI-0015",
       "term": "activation energy",
       "sense": "General",
-      "definition": "The minimum energy that reacting particles must have for a successful collision to lead to a reaction.",
+      "definition": "The minimum amount of energy that particles must have to react.",
       "subject": "Chemistry",
       "courses": [
         "gcse",
         "alevel-chemistry"
       ],
-      "note": "",
+      "note": "Chemical reactions can occur only when reacting particles collide with each other and with sufficient energy.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
       "aliases": [],
       "links": []
@@ -572,7 +572,7 @@
       "id": "SCI-1047",
       "term": "allosteric regulation",
       "sense": "General",
-      "definition": "Changing a protein's activity when a molecule binds at a site other than its active site.",
+      "definition": "A molecule binds at one site on a protein and changes how another site works.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -686,7 +686,7 @@
       "id": "SCI-0043",
       "term": "amplitude",
       "sense": "General",
-      "definition": "Maximum displacement of a point on a wave from its equilibrium position.",
+      "definition": "The maximum displacement of a point on a wave from its undisturbed position.",
       "subject": "Physics",
       "courses": [
         "ks3",
@@ -901,8 +901,7 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "alevel-biology",
-        "aaq"
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -927,7 +926,7 @@
       "id": "SCI-0058",
       "term": "antigen",
       "sense": "General",
-      "definition": "A molecule recognised by the immune system and capable of triggering a specific response.",
+      "definition": "A molecule recognised by the immune system that can trigger a specific immune response.",
       "subject": "Biology",
       "courses": [
         "gcse",
@@ -1482,16 +1481,15 @@
       "id": "SCI-0092",
       "term": "biodiversity",
       "sense": "General",
-      "definition": "The variety of living organisms in a habitat, ecosystem or the whole planet.",
+      "definition": "The variety of life in an area. It can include variety within species, between species and between habitats.",
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-biology",
         "aaq"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
       "aliases": [],
       "links": []
     },
@@ -2060,7 +2058,7 @@
       "id": "SCI-0127",
       "term": "catalyst",
       "sense": "General",
-      "definition": "A substance that increases reaction rate without being used up overall.",
+      "definition": "A substance that increases the rate of a reaction without being used up.",
       "subject": "Chemistry",
       "courses": [
         "gcse",
@@ -2176,7 +2174,7 @@
       "id": "SCI-0134",
       "term": "cell cycle",
       "sense": "General",
-      "definition": "The series of stages in which a cell grows, copies its DNA and divides.",
+      "definition": "The sequence in which a cell grows, copies its DNA and divides.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -2269,7 +2267,7 @@
       "id": "SCI-1099",
       "term": "cellulose",
       "sense": "carbohydrates",
-      "definition": "A polysaccharide of β-glucose units that strengthens plant cell walls.",
+      "definition": "A carbohydrate made of long, straight chains of β-glucose. Bundles of these chains strengthen plant cell walls.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -3035,7 +3033,7 @@
       "id": "SCI-0185",
       "term": "compound",
       "sense": "General",
-      "definition": "A substance formed when atoms of different elements are chemically bonded.",
+      "definition": "A substance containing two or more elements chemically combined in fixed proportions.",
       "subject": "Chemistry",
       "courses": [
         "ks3",
@@ -3084,7 +3082,7 @@
       "id": "SCI-0188",
       "term": "concentration gradient",
       "sense": "General",
-      "definition": "A change in the concentration of a substance over distance, giving different concentrations in different regions.",
+      "definition": "A difference in concentration between two places.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -3144,7 +3142,7 @@
       "id": "SCI-0998",
       "term": "condensation reaction",
       "sense": "General",
-      "definition": "A reaction that joins molecules together and releases water.",
+      "definition": "A reaction that joins molecules by forming a bond and releases a small molecule. In this course that small molecule is water.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -3585,14 +3583,14 @@
       "id": "SCI-0220",
       "term": "correlation coefficient",
       "sense": "General",
-      "definition": "A number showing the direction and strength of a linear relationship between two variables.",
+      "definition": "A number from −1 to +1 that shows the direction and strength of a correlation between two variables.",
       "subject": "Cross-Science",
       "courses": [
         "ks3",
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://lfatq.org.uk/curriculum-copy/",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
       "aliases": [],
       "links": []
     },
@@ -4117,7 +4115,7 @@
       "id": "SCI-0253",
       "term": "diffusion",
       "sense": "General",
-      "definition": "The net movement of particles from a region of higher concentration to one of lower concentration as a result of their random motion.",
+      "definition": "The net movement of particles from higher to lower concentration due to their random motion.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -4170,7 +4168,7 @@
       "id": "SCI-1104",
       "term": "dipeptide",
       "sense": "proteins",
-      "definition": "A molecule made of two amino acids joined by a peptide bond.",
+      "definition": "Two amino acids joined by a peptide bond, which forms in a condensation reaction.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -4198,7 +4196,7 @@
       "id": "SCI-1080",
       "term": "directional selection",
       "sense": "General",
-      "definition": "Selection favouring one end of a range of phenotypes.",
+      "definition": "Natural selection in which individuals near one end of a range of inherited features tend to leave more offspring.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -4212,7 +4210,7 @@
       "id": "SCI-0999",
       "term": "disaccharide",
       "sense": "General",
-      "definition": "A carbohydrate formed when two monosaccharides join.",
+      "definition": "A sugar formed by the condensation of two monosaccharides.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -4315,7 +4313,7 @@
       "id": "SCI-0263",
       "term": "displacement reaction",
       "sense": "General",
-      "definition": "A reaction where a more reactive element replaces a less reactive element from a compound.",
+      "definition": "A reaction where a more reactive element takes the place of a less reactive element in a compound.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
@@ -4417,13 +4415,13 @@
       "id": "SCI-1105",
       "term": "disulfide bridge",
       "sense": "proteins",
-      "definition": "A strong covalent bond between sulfur atoms in two R groups, helping to hold a protein's tertiary structure.",
+      "definition": "A strong covalent bond between sulfur atoms in two cysteine side chains that helps stabilise a protein's shape.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74011-W-MS-NOV20.PDF",
       "aliases": [],
       "links": []
     },
@@ -4460,7 +4458,7 @@
       "id": "SCI-1116",
       "term": "DNA polymerase",
       "sense": "nucleic acids",
-      "definition": "The enzyme that joins nucleotides to make a new DNA strand during replication.",
+      "definition": "An enzyme that builds a new DNA strand by joining nucleotides in the order set by an existing strand.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -4893,7 +4891,7 @@
       "id": "SCI-0297",
       "term": "electromagnet",
       "sense": "General",
-      "definition": "A magnetic field produced by an electric current, often using a coil and iron core.",
+      "definition": "A magnet produced by an electric current, often in a coil around an iron core.",
       "subject": "Physics",
       "courses": [
         "ks3",
@@ -5202,7 +5200,7 @@
       "id": "SCI-0317",
       "term": "energy level",
       "sense": "General",
-      "definition": "The energy of a substance or particle, often shown vertically on a reaction profile.",
+      "definition": "The relative energy of reactants or products, shown by the height of the line on a reaction profile.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
@@ -5442,13 +5440,13 @@
       "id": "SCI-1101",
       "term": "ester bond",
       "sense": "lipids",
-      "definition": "The bond between glycerol and a fatty acid in a triglyceride, formed by condensation.",
+      "definition": "A covalent bond formed between a fatty acid and glycerol in a condensation reaction.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74011-W-MS-NOV20.PDF",
       "aliases": [],
       "links": []
     },
@@ -5514,7 +5512,7 @@
       "id": "SCI-0334",
       "term": "eukaryotic cell",
       "sense": "General",
-      "definition": "A cell belonging to a eukaryote, so its DNA is contained in a nucleus.",
+      "definition": "A cell containing genetic material enclosed in a nucleus.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -6185,14 +6183,14 @@
       "id": "SCI-0376",
       "term": "frequency",
       "sense": "General",
-      "definition": "Number of wave cycles passing a point each second, in hertz.",
+      "definition": "The number of waves passing a point each second.",
       "subject": "Physics",
       "courses": [
         "ks3",
         "gcse",
         "alevel-physics"
       ],
-      "note": "",
+      "note": "It is measured in hertz.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
       "aliases": [],
       "links": []
@@ -6287,7 +6285,7 @@
       "id": "SCI-0383",
       "term": "gamete",
       "sense": "General",
-      "definition": "A sex cell, such as a sperm or egg cell.",
+      "definition": "A sex cell with one set of chromosomes, such as a sperm or egg cell.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -6522,7 +6520,6 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -6605,7 +6602,7 @@
       "id": "SCI-0400",
       "term": "glycogen",
       "sense": "General",
-      "definition": "A storage carbohydrate made from glucose, found especially in liver and muscle cells.",
+      "definition": "A highly branched storage polysaccharide made of α-glucose in animals, especially in liver and muscle.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -6619,7 +6616,7 @@
       "id": "SCI-1001",
       "term": "glycosidic bond",
       "sense": "General",
-      "definition": "A covalent link between sugar units in a carbohydrate.",
+      "definition": "The bond formed by a condensation reaction between two monosaccharides.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -6647,7 +6644,7 @@
       "id": "SCI-0402",
       "term": "gradient",
       "sense": "graph / mathematics",
-      "definition": "The rate at which one graph variable changes with another, shown by the slope of the graph.",
+      "definition": "The change vertically on a graph divided by the corresponding change horizontally.",
       "subject": "Cross-Science",
       "courses": [
         "ks3",
@@ -6655,7 +6652,7 @@
         "alevel-biology"
       ],
       "note": "Graph gradient is a ratio of changes; a spatial gradient describes how a property varies with position.",
-      "source": "https://lfatq.org.uk/curriculum-copy/",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
       "aliases": [],
       "links": []
     },
@@ -7124,7 +7121,6 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -7268,7 +7264,7 @@
       "id": "SCI-1002",
       "term": "hydrolysis",
       "sense": "General",
-      "definition": "Breaking a chemical bond by reacting it with water.",
+      "definition": "A reaction in which a molecule of water is used to break a chemical bond.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -7492,7 +7488,7 @@
       "id": "SCI-1039",
       "term": "index of diversity",
       "sense": "General",
-      "definition": "A numerical measure combining the number of species and their relative abundances.",
+      "definition": "A value that describes the relationship between the number of species in a community and the number of individuals in each species.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -7822,12 +7818,12 @@
       "id": "SCI-1040",
       "term": "intron",
       "sense": "General",
-      "definition": "A section of a eukaryotic gene's primary transcript removed during RNA splicing.",
+      "definition": "A non-coding base sequence within a gene. Introns separate the exons.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
+      "note": "It is copied into pre-mRNA, then removed by splicing.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
       "aliases": [],
       "links": []
@@ -7836,7 +7832,7 @@
       "id": "SCI-0474",
       "term": "ion",
       "sense": "General",
-      "definition": "An atom or group of atoms that has gained or lost electrons and carries a charge.",
+      "definition": "A charged particle formed when an atom or group of atoms gains or loses electrons.",
       "subject": "Chemistry",
       "courses": [
         "ks3",
@@ -7912,7 +7908,7 @@
       "id": "SCI-0479",
       "term": "ionising radiation",
       "sense": "General",
-      "definition": "Radiation with enough energy to remove electrons from atoms or molecules.",
+      "definition": "Radiation that can remove electrons from atoms or molecules, forming ions.",
       "subject": "Physics",
       "courses": [
         "gcse"
@@ -8996,13 +8992,13 @@
       "id": "SCI-0543",
       "term": "Metamorphic",
       "sense": "General",
-      "definition": "Describes rock changed by heat and pressure without melting completely.",
+      "definition": "Describes rock that has been changed by heat, pressure or both, without melting.",
       "subject": "Chemistry",
       "courses": [
         "ks3"
       ],
       "note": "",
-      "source": "https://lfatq.org.uk/curriculum-copy/",
+      "source": "https://education.nationalgeographic.org/resource/metamorphic-rocks/",
       "aliases": [],
       "links": []
     },
@@ -9283,8 +9279,7 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "gcse",
-        "alevel-biology"
+        "gcse"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -9555,7 +9550,7 @@
       "id": "SCI-1051",
       "term": "neuromuscular junction",
       "sense": "General",
-      "definition": "The synapse where a motor neurone signals a muscle fibre.",
+      "definition": "The synapse between a motor neurone and a muscle fibre.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -10285,24 +10280,16 @@
       "id": "SCI-0622",
       "term": "osmosis",
       "sense": "General",
-      "definition": "The net movement of water through a partially permeable membrane from a region of higher water potential to a region of lower water potential.",
+      "definition": "The net movement of water from a higher to a lower water potential across a partially permeable membrane.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "gcse",
         "alevel-biology",
         "aaq"
       ],
-      "note": "AQA Trilogy's description uses 'diffusion of water' and dilute/concentrated solutions; this definition uses water potential, a more general explanatory framework.",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
       "aliases": [],
-      "links": [
-        {
-          "label": "Learn about osmosis",
-          "href": "/science-catch-up/lesson/?topic=osmosis",
-          "course": "gcse"
-        }
-      ]
+      "links": []
     },
     {
       "id": "SCI-0623",
@@ -10504,7 +10491,7 @@
       "id": "SCI-1031",
       "term": "partial pressure",
       "sense": "General",
-      "definition": "The pressure a gas would exert if it alone occupied the volume of a gas mixture.",
+      "definition": "The share of the total pressure contributed by one gas in a mixture.",
       "subject": "Biology",
       "courses": [
         "alevel-biology",
@@ -11006,7 +10993,6 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -11148,8 +11134,6 @@
       "definition": "The process by which plants and some other organisms use light to make glucose from carbon dioxide and water.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "gcse",
         "alevel-biology",
         "aaq"
       ],
@@ -11409,8 +11393,7 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "gcse",
-        "alevel-biology"
+        "gcse"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -11451,7 +11434,7 @@
       "id": "SCI-1092",
       "term": "polypeptide",
       "sense": "proteins",
-      "definition": "A chain of amino acids linked by peptide bonds.",
+      "definition": "A chain of many amino acids joined by peptide bonds.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -11483,8 +11466,7 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
-        "alevel-biology"
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -11641,7 +11623,7 @@
       "id": "SCI-0698",
       "term": "precision",
       "sense": "General",
-      "definition": "How closely repeated measurements agree with one another under the stated conditions.",
+      "definition": "How close repeated results are to each other.",
       "subject": "Cross-Science",
       "courses": [
         "ks3",
@@ -12109,7 +12091,7 @@
       "id": "SCI-0727",
       "term": "quadrat",
       "sense": "General",
-      "definition": "A sampling frame used to estimate organisms in a defined area.",
+      "definition": "A frame used to sample organisms and estimate their abundance or distribution.",
       "subject": "Biology",
       "courses": [
         "gcse",
@@ -12220,7 +12202,7 @@
       "id": "SCI-0733",
       "term": "radiation",
       "sense": "General",
-      "definition": "Transfer of energy by waves or particles; thermal radiation is mainly infrared.",
+      "definition": "Energy that travels away from a source as waves or particles.",
       "subject": "Physics",
       "courses": [
         "ks3",
@@ -12326,7 +12308,7 @@
       "id": "SCI-0740",
       "term": "range",
       "sense": "data spread",
-      "definition": "The difference between the highest and lowest values in a set of numerical data.",
+      "definition": "The largest value minus the smallest value.",
       "subject": "Cross-Science",
       "courses": [
         "ks3",
@@ -12537,7 +12519,7 @@
       "id": "SCI-0754",
       "term": "receptor",
       "sense": "General",
-      "definition": "A cell or structure that detects a change in a stimulus.",
+      "definition": "A cell or structure that detects a change in the environment.",
       "subject": "Biology",
       "courses": [
         "gcse",
@@ -12851,7 +12833,7 @@
       "id": "SCI-0773",
       "term": "relay neurone",
       "sense": "General",
-      "definition": "A nerve cell in the central nervous system that connects other neurones.",
+      "definition": "A nerve cell that carries impulses between other nerve cells within the brain or spinal cord.",
       "subject": "Biology",
       "courses": [
         "gcse",
@@ -13249,7 +13231,7 @@
       "id": "SCI-0797",
       "term": "resultant force",
       "sense": "General",
-      "definition": "The single force equivalent to all the forces acting on an object together.",
+      "definition": "The single force that has the same effect as all the forces acting on an object together.",
       "subject": "Physics",
       "courses": [
         "ks3",
@@ -14199,7 +14181,7 @@
       "id": "SCI-1042",
       "term": "species richness",
       "sense": "General",
-      "definition": "The number of different species in an area.",
+      "definition": "The number of different species in a community.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -14213,7 +14195,7 @@
       "id": "SCI-0848",
       "term": "specific heat capacity",
       "sense": "General",
-      "definition": "Energy required to raise the temperature of 1 kg of a substance by 1 °C without changing state.",
+      "definition": "The energy needed to raise the temperature of 1 kg of a substance by 1 °C.",
       "subject": "Physics",
       "courses": [
         "ks3",
@@ -14221,7 +14203,7 @@
         "alevel-physics",
         "alevel-biology"
       ],
-      "note": "",
+      "note": "The substance does not change state.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
       "aliases": [],
       "links": []
@@ -14316,7 +14298,7 @@
       "id": "SCI-1086",
       "term": "stabilising selection",
       "sense": "General",
-      "definition": "Selection favouring intermediate phenotypes over extreme ones.",
+      "definition": "Natural selection in which individuals with intermediate values of an inherited feature tend to leave more offspring than those at the extremes.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -14543,7 +14525,7 @@
       "id": "SCI-0869",
       "term": "stem cell",
       "sense": "General",
-      "definition": "An unspecialised cell able to divide and produce specialised cells.",
+      "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -14787,7 +14769,7 @@
       "id": "SCI-0886",
       "term": "substrate",
       "sense": "General",
-      "definition": "The substance upon which an enzyme acts.",
+      "definition": "The substance an enzyme binds and acts on in a reaction.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -14818,7 +14800,7 @@
       "id": "SCI-1087",
       "term": "succession",
       "sense": "General",
-      "definition": "The gradual change in species composition of a community over time.",
+      "definition": "The change in the species in a community over time, as some species change the environment so that it suits others better.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -14993,10 +14975,7 @@
       "subject": "Cross-Science",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-physics",
-        "alevel-chemistry",
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -15372,7 +15351,7 @@
       "id": "SCI-1044",
       "term": "transcription",
       "sense": "gene expression",
-      "definition": "Making an RNA copy of a DNA sequence.",
+      "definition": "Making an RNA copy from the base sequence of a DNA strand.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -15531,7 +15510,7 @@
       "id": "SCI-0928",
       "term": "transpiration",
       "sense": "General",
-      "definition": "Water loss from leaves, mainly as water vapour through stomata.",
+      "definition": "The loss of water vapour from a plant, mainly through stomata in its leaves.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -15620,7 +15599,7 @@
       "id": "SCI-1013",
       "term": "triglyceride",
       "sense": "General",
-      "definition": "A lipid made from glycerol joined to three fatty acids.",
+      "definition": "A lipid formed by the condensation of one glycerol molecule and three fatty acid molecules.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -15896,7 +15875,7 @@
       "id": "SCI-0947",
       "term": "vaccination",
       "sense": "General",
-      "definition": "Giving a vaccine to stimulate immune protection against a disease.",
+      "definition": "Giving a vaccine to prepare the immune system to respond to a pathogen.",
       "subject": "Biology",
       "courses": [
         "gcse",
@@ -16364,14 +16343,14 @@
       "id": "SCI-0976",
       "term": "weight",
       "sense": "General",
-      "definition": "The gravitational force on an object, equal to mass times gravitational field strength.",
+      "definition": "The force on an object due to gravity.",
       "subject": "Physics",
       "courses": [
         "ks3",
         "gcse",
         "alevel-physics"
       ],
-      "note": "",
+      "note": "Weight = mass × gravitational field strength.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
       "aliases": [],
       "links": []
@@ -17108,6 +17087,184 @@
       "aliases": [
         "gene mutation"
       ],
+      "links": []
+    },
+    {
+      "id": "SCI-1168",
+      "term": "polymer",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A molecule made from a large number of monomers joined together.",
+      "subject": "Chemistry",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1169",
+      "term": "biodiversity",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The variety of all the different species of organisms on Earth, or within an ecosystem.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1170",
+      "term": "homeostasis",
+      "sense": "AQA A-level Biology",
+      "definition": "Keeping the internal environment within restricted limits, using physiological control systems.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1171",
+      "term": "genotype",
+      "sense": "AQA A-level Biology",
+      "definition": "The genetic constitution of an organism.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1172",
+      "term": "phenotype",
+      "sense": "AQA A-level Biology",
+      "definition": "The expression of an organism's genetic constitution and its interaction with the environment.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1173",
+      "term": "population",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A group of organisms of the same species in a particular area at a particular time that can potentially interbreed.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2024/june/AQA-74023-W-MS-JUN24.PDF",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1174",
+      "term": "systematic error",
+      "sense": "AQA GCSE and A-level Biology/Chemistry",
+      "definition": "Readings differ from the true value by a consistent amount each time a measurement is made.",
+      "subject": "Cross-Science",
+      "courses": [
+        "gcse",
+        "alevel-chemistry",
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1175",
+      "term": "monomer",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A small unit that can join to other units to form a larger molecule.",
+      "subject": "Chemistry",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1176",
+      "term": "eukaryotic cell",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A cell with its main store of DNA enclosed inside a nucleus.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1177",
+      "term": "osmosis",
+      "sense": "KS3 and AQA GCSE Combined Science: Trilogy",
+      "definition": "The net movement of water through a partially permeable membrane from a dilute solution to a more concentrated solution.",
+      "subject": "Biology",
+      "courses": [
+        "ks3",
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": [
+        {
+          "label": "Learn about osmosis",
+          "href": "/science-catch-up/lesson/?topic=osmosis",
+          "course": "gcse"
+        }
+      ]
+    },
+    {
+      "id": "SCI-1178",
+      "term": "photosynthesis",
+      "sense": "KS3 and AQA GCSE Combined Science: Trilogy",
+      "definition": "A process in which plants and algae use light energy to make glucose from carbon dioxide and water, releasing oxygen.",
+      "subject": "Biology",
+      "courses": [
+        "ks3",
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1179",
+      "term": "antibody",
+      "sense": "Cambridge OCR AAQ Human Biology",
+      "definition": "A protein secreted by plasma cells, which develop from B cells. It binds specifically to an antigen.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
       "links": []
     }
   ]

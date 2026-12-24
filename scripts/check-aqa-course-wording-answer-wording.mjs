@@ -1,0 +1,168 @@
+// Verify course-specific dictionary splits and the exact saved-card moves.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const entries=JSON.parse(read('public/dictionary/data.json')).entries;
+const app=read('public/dictionary/app.js'),pictures=read('public/assets/keyword-pictures.js'),engine=read('public/assets/vocabulary-engine.js');
+const row=id=>{const found=entries.filter(e=>e.id===id);assert.equal(found.length,1,id+' unique');return found[0]};
+const expectedDefinitions={
+  "SCI-0188": "A difference in concentration between two places.",
+  "SCI-0869": "An undifferentiated cell that can divide and develop into specialised cell types.",
+  "SCI-0376": "The number of waves passing a point each second.",
+  "SCI-0043": "The maximum displacement of a point on a wave from its undisturbed position.",
+  "SCI-0976": "The force on an object due to gravity.",
+  "SCI-0797": "The single force that has the same effect as all the forces acting on an object together.",
+  "SCI-0185": "A substance containing two or more elements chemically combined in fixed proportions.",
+  "SCI-0127": "A substance that increases the rate of a reaction without being used up.",
+  "SCI-0848": "The energy needed to raise the temperature of 1 kg of a substance by 1 °C.",
+  "SCI-0263": "A reaction where a more reactive element takes the place of a less reactive element in a compound.",
+  "SCI-0698": "How close repeated results are to each other.",
+  "SCI-0740": "The largest value minus the smallest value.",
+  "SCI-0015": "The minimum amount of energy that particles must have to react.",
+  "SCI-0317": "The relative energy of reactants or products, shown by the height of the line on a reaction profile.",
+  "SCI-0999": "A sugar formed by the condensation of two monosaccharides.",
+  "SCI-1001": "The bond formed by a condensation reaction between two monosaccharides.",
+  "SCI-1013": "A lipid formed by the condensation of one glycerol molecule and three fatty acid molecules.",
+  "SCI-1104": "Two amino acids joined by a peptide bond, which forms in a condensation reaction.",
+  "SCI-1040": "A non-coding base sequence within a gene. Introns separate the exons.",
+  "SCI-1042": "The number of different species in a community.",
+  "SCI-1039": "A value that describes the relationship between the number of species in a community and the number of individuals in each species.",
+  "SCI-1087": "The change in the species in a community over time, as some species change the environment so that it suits others better.",
+  "SCI-0220": "A number from −1 to +1 that shows the direction and strength of a correlation between two variables.",
+  "SCI-0543": "Describes rock that has been changed by heat, pressure or both, without melting.",
+  "SCI-0474": "A charged particle formed when an atom or group of atoms gains or loses electrons.",
+  "SCI-1002": "A reaction in which a molecule of water is used to break a chemical bond.",
+  "SCI-1031": "The share of the total pressure contributed by one gas in a mixture.",
+  "SCI-0886": "The substance an enzyme binds and acts on in a reaction.",
+  "SCI-0253": "The net movement of particles from higher to lower concentration due to their random motion.",
+  "SCI-0134": "The sequence in which a cell grows, copies its DNA and divides.",
+  "SCI-0727": "A frame used to sample organisms and estimate their abundance or distribution."
+};
+for(const [id,definition] of Object.entries(expectedDefinitions)) assert.equal(row(id).definition,definition,id+' reviewed definition');
+const moves=[
+ ['SCI-0686','alevel-biology','SCI-1168'],['SCI-0092','gcse','SCI-1169'],
+ ['SCI-0430','alevel-biology','SCI-1170'],['SCI-0394','alevel-biology','SCI-1171'],
+ ['SCI-0666','alevel-biology','SCI-1172'],['SCI-0688','alevel-biology','SCI-1173'],
+ ['SCI-0897','gcse','SCI-1174'],['SCI-0897','alevel-chemistry','SCI-1174'],
+ ['SCI-0897','alevel-biology','SCI-1174'],['SCI-0561','alevel-biology','SCI-1175'],
+ ['SCI-0622','gcse','SCI-1177'],['SCI-0622','ks3','SCI-1177'],
+ ['SCI-0670','gcse','SCI-1178'],['SCI-0670','ks3','SCI-1178'],
+ ['SCI-0057','aaq','SCI-1179'],
+];
+for(const [from,course,to] of moves){assert(!row(from).courses.includes(course),from+' no longer supplies '+course);assert(row(to).courses.includes(course),to+' supplies '+course);assert(app.includes(`'${from}|${course}': '${to}'`),from+' saved-card move');assert.equal(row(from).term,row(to).term,from+' same term');}
+for(const [from,course,to] of moves.filter(([id,course])=>[['SCI-0686','alevel-biology'],['SCI-0092','gcse'],['SCI-0394','alevel-biology'],['SCI-0666','alevel-biology'],['SCI-0688','alevel-biology'],['SCI-0561','alevel-biology']].some(([a,b])=>a===id&&b===course))){assert(!pictures.includes(`${from}@${course}`));assert(pictures.includes(`${to}@${course}`));}
+for(const [term,id] of [['homeostasis','SCI-1170'],['genotype','SCI-1171'],['phenotype','SCI-1172']])assert(engine.includes(`"${term}": ["${id}", "alevel-biology"]`),term+' dictionary link');
+assert.equal(row('SCI-1173').definition,'A group of organisms of the same species in a particular area at a particular time that can potentially interbreed.');
+assert.equal(row('SCI-1174').definition,'Readings differ from the true value by a consistent amount each time a measurement is made.');
+assert(row('SCI-0897').courses.includes('alevel-physics')&&row('SCI-0897').courses.includes('aaq')&&row('SCI-0897').courses.includes('ks3'));
+assert.match(row('SCI-0976').note,/mass.*gravitational field strength/i);
+assert.match(row('SCI-0376').note,/hertz/i);
+for(const [from,course,to] of moves.filter(([id])=>id==='SCI-0622'||id==='SCI-0670'||id==='SCI-0057')){assert(!pictures.includes(`${from}@${course}`));assert(pictures.includes(`${to}@${course}`));}
+assert(engine.includes('"gcse-osmosis": ["SCI-1177", "gcse"]'));
+assert(engine.includes('"aaq-antibody": ["SCI-1179", "aaq"]'));
+assert.equal(row('SCI-1177').definition,'The net movement of water through a partially permeable membrane from a dilute solution to a more concentrated solution.');
+assert.equal(row('SCI-1178').definition,'A process in which plants and algae use light energy to make glucose from carbon dioxide and water, releasing oxygen.');
+assert(row('SCI-0622').courses.includes('alevel-biology') && row('SCI-0622').courses.includes('aaq'));
+assert(row('SCI-0670').courses.includes('alevel-biology') && row('SCI-0670').courses.includes('aaq'));
+assert(read('scripts/import-science-dictionary.py').includes("'SCI-1177':[{'label':'Learn about osmosis'"));
+const ctx={window:{}};vm.createContext(ctx);for(const f of ['public/assets/vocabulary-school-data.js','public/alevel/vocabulary-topics-1-4.js','public/alevel/vocabulary-topics-5-8.js','public/alevel/vocabulary-skills.js'])vm.runInContext(read(f),ctx);
+const words=[...ctx.window.SiteVocabularyData,...ctx.window.ALevelVocabularyData],links=JSON.parse(read('data/science-dictionary/glossary-links.json'));
+const pairs={
+  "gcse-concentration-gradient": "SCI-0188",
+  "concentration-gradient": "SCI-0188",
+  "gcse-stem-cell": "SCI-0869",
+  "gcse-frequency": "SCI-0376",
+  "gcse-amplitude": "SCI-0043",
+  "gcse-weight": "SCI-0976",
+  "gcse-resultant-force": "SCI-0797",
+  "gcse-compound": "SCI-0185",
+  "ks3-compound": "SCI-0185",
+  "gcse-catalyst": "SCI-0127",
+  "catalyst": "SCI-0127",
+  "gcse-specific-heat-capacity": "SCI-0848",
+  "specific-heat-capacity": "SCI-0848",
+  "gcse-displacement-reaction": "SCI-0263",
+  "gcse-precision": "SCI-0698",
+  "precision": "SCI-0698",
+  "gcse-range": "SCI-0740",
+  "gcse-activation-energy": "SCI-0015",
+  "gcse-energy-level-profile": "SCI-0317",
+  "disaccharide": "SCI-0999",
+  "glycosidic-bond": "SCI-1001",
+  "triglyceride": "SCI-1013",
+  "dipeptide": "SCI-1104",
+  "intron": "SCI-1040",
+  "species-richness": "SCI-1042",
+  "index-of-diversity": "SCI-1039",
+  "succession": "SCI-1087",
+  "correlation-coefficient": "SCI-0220",
+  "ks3-metamorphic-rock": "SCI-0543",
+  "gcse-ion": "SCI-0474",
+  "ion": "SCI-0474",
+  "hydrolysis": "SCI-1002",
+  "aaq-partial-pressure": "SCI-1031",
+  "partial-pressure": "SCI-1031",
+  "ks3-substrate": "SCI-0886",
+  "gcse-substrate-enzyme": "SCI-0886",
+  "enzyme-substrate": "SCI-0886",
+  "gcse-diffusion": "SCI-0253",
+  "aaq-diffusion": "SCI-0253",
+  "diffusion": "SCI-0253",
+  "gcse-cell-cycle": "SCI-0134",
+  "cell-cycle": "SCI-0134",
+  "gcse-quadrat": "SCI-0727",
+  "quadrat": "SCI-0727",
+  "polymer": "SCI-1168",
+  "gcse-biodiversity": "SCI-1169",
+  "biodiversity": "SCI-0092",
+  "homeostasis": "SCI-1170",
+  "genotype": "SCI-1171",
+  "phenotype": "SCI-1172",
+  "population": "SCI-1173",
+  "systematic-error": "SCI-1174",
+  "monomer": "SCI-1175",
+  "gcse-eukaryotic-cell": "SCI-0334",
+  "eukaryotic-cell": "SCI-1176",
+  "gcse-graph-gradient": "SCI-0402",
+  "gradient-maths": "SCI-0402",
+  "gcse-sound": "SCI-0844",
+  "gcse-electromagnet": "SCI-0297",
+  "ks3-electromagnet": "SCI-0297",
+  "gcse-radiation": "SCI-0733",
+  "gcse-nucleus-atom": "SCI-0601",
+  "gcse-receptor": "SCI-0754",
+  "gcse-antigen": "SCI-0058",
+  "aaq-antigen": "SCI-0058",
+  "gcse-ionising-radiation": "SCI-0479",
+  "sensory-receptor": "SCI-0754",
+  "condensation-reaction": "SCI-0998",
+  "allosteric-regulation": "SCI-1047",
+  "directional-selection": "SCI-1080",
+  "stabilising-selection": "SCI-1086",
+  "enzyme": "SCI-0323",
+  "genome": "SCI-0393",
+  "phloem-source": "SCI-1033",
+  "phloem-sink": "SCI-1032",
+  "transpiration-stream": "SCI-1034",
+  "gcse-osmosis": "SCI-1177",
+  "osmosis": "SCI-0622",
+  "cellulose": "SCI-1099",
+  "polypeptide": "SCI-1092",
+  "dna-polymerase": "SCI-1116",
+  "transcription": "SCI-1044",
+  "relay-neurone": "SCI-0773",
+  "neuromuscular-junction": "SCI-1051",
+  "gcse-vaccination": "SCI-0947",
+  "aaq-antibody": "SCI-1179",
+  "gamete": "SCI-0383",
+  "glycogen": "SCI-0400",
+  "disulfide-bridge": "SCI-1105",
+  "transpiration": "SCI-0928",
+  "gcse-thermal-energy": "SCI-0469",
+  "gcse-photosynthesis": "SCI-1178"
+};
+for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
+assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
+assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
+console.log('Course-specific wording: course splits, fifteen saved-card moves, picture links and reviewed glossary definitions checked.');
