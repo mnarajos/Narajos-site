@@ -37,7 +37,7 @@ export const gcseLearnTextB1 = {
   parts: [
    ["The equation", "magnification = ⟦size of image|size of real object⟧. Written as a triangle, the image size is on top, and the magnification and the real size are on the bottom. Cover the quantity you want, and the triangle shows what to do."],
    ["Make the units match", "Measure the image with a ruler, usually in millimetres. Convert the image size to micrometres by multiplying by 1000. Then both sizes are in the same unit, and you can divide."],
-   ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. First change 30 mm into micrometres: 30 × 1000 = 30 000 µm. Real size = ⟦image size|magnification⟧ = ⟦30 000|600⟧ = 50 µm. The diagram below shows the measurement. The photo below shows why you need to know the magnification."],
+   ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. What is the real length of the cell?\nmagnification = ⟦size of image|size of real object⟧\nRearrange: size of real object = ⟦size of image|magnification⟧\nSize of image = 30 × 1000 = 30 000 µm\nSize of real object = ⟦30 000|600⟧\nSize of real object = 50 µm\nThe diagram below shows the measurement. The photo below shows why you need to know the magnification."],
    ["Order of magnitude", "To compare sizes, find how many times larger one is than the other. Writing each size in standard form shows the difference in powers of ten. So you can say that one is about ten, one hundred or one thousand times bigger."]
   ],
   watch: "Do not divide until both lengths are in the same unit. Millimetres and micrometres are the most common mix-up.",

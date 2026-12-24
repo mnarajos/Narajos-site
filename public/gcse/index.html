@@ -5761,7 +5761,7 @@ GEN.moles=function(){
 /* Biology calculations */
 GEN.mag=function(h){
  var M=pick([50,100,200,400,500,1000]),A=pick([0.01,0.02,0.05,0.1,0.2]),I=r6(M*A),w=ri(0,2);
- if(h){var um=r6(A*1000);return numQ("The image of a cell is "+I+" mm long. The magnification is ×"+M+". Calculate the real length of the cell in micrometres (µm).",um,"µm","Magnification = ⟦size of image|size of real object⟧. Size of real object = ⟦size of image|magnification⟧ = "+"⟦"+I+"|"+M+"⟧"+" = "+A+" mm. Then "+A+" × 1000 = "+um+" µm.");}
+ if(h){var um=r6(A*1000);return numQ("The image of a cell is "+I+" mm long. The magnification is ×"+M+". Calculate the real length of the cell in micrometres (µm).",um,"µm","Magnification = ⟦size of image|size of real object⟧. Size of real object = ⟦size of image|magnification⟧. Size of image = "+I+" × 1000 = "+nf(I*1000)+" µm. Size of real object = ⟦"+nf(I*1000)+"|"+M+"⟧ = "+um+" µm.");}
  if(w===0)return numQ("The image of a cell is "+I+" mm long. The real cell is "+A+" mm long. Calculate the magnification.",M,"times (×)","Magnification = ⟦size of image|size of real object⟧ = "+"⟦"+I+"|"+A+"⟧"+" = ×"+M+".");
  if(w===1)return numQ("The image of a cell is "+I+" mm long. The magnification is ×"+M+". Calculate the real length of the cell in mm.",A,"mm","Magnification = ⟦size of image|size of real object⟧. Size of real object = ⟦size of image|magnification⟧ = "+"⟦"+I+"|"+M+"⟧"+" = "+A+" mm.");
  return numQ("A cell is "+A+" mm long. It is viewed at a magnification of ×"+M+". Calculate the length of the image in mm.",I,"mm","Magnification = ⟦size of image|size of real object⟧. Size of image = magnification × size of real object = "+M+" × "+A+" = "+I+" mm.");
@@ -5776,7 +5776,7 @@ GEN.pct=function(){
 GEN.ke=function(h){
  var m=pick([2,4,6,10,50,60,1000]),v=ri(2,12),E=0.5*m*v*v;
  if(!h)return numQ("A "+nf(m)+" kg object moves at "+v+" m/s. Calculate its kinetic energy.",E,"J","E_k = 0.5 × m × v^2 = 0.5 × "+nf(m)+" × "+v+"^2 = "+nf(E)+" J.");
- return numQ("A "+nf(m)+" kg object has "+nf(E)+" J of kinetic energy. Calculate its speed.",v,"m/s","E_k = 0.5 × m × v^2, so v^2 = ⟦2 × E_k|m⟧ = 2 × "+"⟦"+nf(E)+"|"+nf(m)+"⟧"+" = "+(v*v)+", so v = "+v+" m/s.");
+ return numQ("A "+nf(m)+" kg object has "+nf(E)+" J of kinetic energy. Calculate its speed.",v,"m/s","E_k = 0.5 × m × v^2, so v^2 = ⟦2 × E_k|m⟧ = ⟦2 × "+nf(E)+"|"+nf(m)+"⟧"+" = "+(v*v)+", so v = "+v+" m/s.");
 };
 GEN.gpe=function(h){
  var m=pick([0.5,2,5,10,20,50,60]),ht=ri(2,20),E=r6(m*9.8*ht);
@@ -5806,7 +5806,7 @@ GEN.epe=function(h){
  var k=pick([20,40,50,100,200,400]),e=pick([0.1,0.2,0.3,0.5]),E=r6(0.5*k*e*e),eq=" Use E_e = 0.5 × k × e^2.";
  if(!h)return numQ("A spring with a spring constant of "+k+" N/m is stretched by "+e+" m. Calculate the elastic potential energy stored."+eq,E,"J","E_e = 0.5 × k × e^2 = 0.5 × "+k+" × "+e+"^2 = 0.5 × "+k+" × "+r6(e*e)+" = "+E+" J.");
  var cm=r6(e*100);
- return numQ("A spring with a spring constant of "+k+" N/m is stretched by "+cm+" cm. Calculate the elastic potential energy stored."+eq,E,"J",cm+" cm = "+e+" m. E_e = 0.5 × k × e^2 = 0.5 × "+k+" × "+e+"^2 = "+E+" J.");
+ return numQ("A spring with a spring constant of "+k+" N/m is stretched by "+cm+" cm. Calculate the elastic potential energy stored."+eq,E,"J","E_e = 0.5 × k × e^2. "+cm+" cm = "+e+" m. E_e = 0.5 × "+k+" × "+e+"^2 = "+E+" J.");
 };
 
 /* More skills: surface area to volume, relative atomic mass, reacting masses, half equations, salts, electrolysis, electronic structure */
@@ -5944,14 +5944,14 @@ GEN.work=function(h){
 GEN.spring=function(h){
  var k=pick([20,25,50,100,200]),e=pick([0.02,0.05,0.1,0.2,0.4]),Fo=r6(k*e),cm=r6(e*100);
  return three(h,function(){return numQ("A spring with a spring constant of "+k+" N/m is stretched by "+e+" m. Calculate the force applied.",Fo,"N","F = k × e = "+k+" × "+e+" = "+Fo+" N.");},
-  function(){return numQ("A spring with a spring constant of "+k+" N/m is stretched by "+cm+" cm. Calculate the force applied.",Fo,"N",cm+" cm = "+e+" m. F = k × e = "+k+" × "+e+" = "+Fo+" N.");},
+  function(){return numQ("A spring with a spring constant of "+k+" N/m is stretched by "+cm+" cm. Calculate the force applied.",Fo,"N","F = k × e. "+cm+" cm = "+e+" m. F = "+k+" × "+e+" = "+Fo+" N.");},
   function(){return numQ("A force of "+Fo+" N stretches a spring by "+e+" m. Calculate the spring constant.",k,"N/m","F = k × e, so k = ⟦F|e⟧ = "+"⟦"+Fo+"|"+e+"⟧"+" = "+k+" N/m.");});
 };
 GEN.speed=function(h){
  var v=pick([1.5,3,6,12,20,30]),t=pick([10,20,60,120]),s=r6(v*t);
  if(!h)return Math.random()<0.5?numQ("An object travels at a steady speed of "+v+" m/s for "+t+" s. Calculate the distance it travels.",s,"m","s = v × t = "+v+" × "+t+" = "+nf(s)+" m."):numQ("An object travels "+nf(s)+" m in "+t+" s at a steady speed. Calculate its speed.",v,"m/s","s = v × t, so v = ⟦s|t⟧ = "+"⟦"+nf(s)+"|"+t+"⟧"+" = "+v+" m/s.");
  var mins=pick([2,5,10]),s2=r6(v*mins*60);
- return Math.random()<0.5?numQ("An object travels "+nf(s)+" m at a steady speed of "+v+" m/s. Calculate the time taken.",t,"s","s = v × t, so t = ⟦s|v⟧ = "+"⟦"+nf(s)+"|"+v+"⟧"+" = "+t+" s."):numQ("A cyclist travels at a steady speed of "+v+" m/s for "+mins+" minutes. Calculate the distance travelled in metres.",s2,"m",mins+" minutes = "+(mins*60)+" s. s = v × t = "+v+" × "+(mins*60)+" = "+nf(s2)+" m.");
+ return Math.random()<0.5?numQ("An object travels "+nf(s)+" m at a steady speed of "+v+" m/s. Calculate the time taken.",t,"s","s = v × t, so t = ⟦s|v⟧ = "+"⟦"+nf(s)+"|"+v+"⟧"+" = "+t+" s."):numQ("A cyclist travels at a steady speed of "+v+" m/s for "+mins+" minutes. Calculate the distance travelled in metres.",s2,"m","s = v × t. "+mins+" minutes = "+(mins*60)+" s. s = "+v+" × "+(mins*60)+" = "+nf(s2)+" m.");
 };
 GEN.accel=function(h){
  var t=pick([2,4,5,10]),a=pick([0.5,1,2,3]),u=pick([0,2,5,10]),v=r6(u+a*t);

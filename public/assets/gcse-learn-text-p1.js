@@ -5,7 +5,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["What kinetic energy depends on", "Any moving object has energy in its kinetic energy store. The store gets bigger when the mass is bigger. It gets much bigger when the speed is bigger."],
    ["The equation", "kinetic energy = 0.5 × mass × speed². In symbols, Ek = ½ m v². Kinetic energy is in joules (J), mass is in kilograms (kg) and speed is in metres per second (m/s)."],
-   ["Worked example", "A 2 kg ball moves at 3 m/s. What is its kinetic energy?\nEk = ½ m v²\nEk = 0.5 × 2 × 3²\nEk = 0.5 × 2 × 9 = 9 J"],
+   ["Worked example", "A 6 kg ball moves at 2 m/s. What is its kinetic energy?\nEk = ½ m v²\nEk = 0.5 × 6 × 2²\nEk = 0.5 × 6 × 4 = 12 J"],
    ["Why speed matters most", "The speed is squared. If the speed doubles, the kinetic energy becomes four times bigger. The photo below shows a crater made by a meteorite. The meteorite was moving very fast, so it had a very large kinetic energy store."]
   ],
   watch: "Square the speed first, then multiply. Do not multiply the mass by the speed and then square.",
@@ -20,7 +20,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["What it depends on", "The gravitational potential energy depends on the mass of the object, the strength of gravity, and the height above the ground. The photo below shows water falling from a height."],
    ["The equation", "gravitational potential energy = mass × gravitational field strength × height. In symbols, Ep = m g h. Mass is in kg, height is in metres and energy is in joules. Gravitational field strength on Earth is about 9.8 N/kg. An exam question gives you the value to use. The examples here use 10 N/kg to keep the numbers simple."],
-   ["Worked example", "A 3 kg book is lifted 2 m. How much gravitational potential energy does it gain?\nEp = m g h\nEp = 3 × 10 × 2\nEp = 60 J"]
+   ["Worked example", "A 2 kg book is lifted 4 m. How much gravitational potential energy does it gain?\nEp = m g h\nEp = 2 × 10 × 4\nEp = 80 J"]
   ],
   watch: "Use the height above the starting level, in metres. Do not use the distance travelled along a slope.",
   take: [
@@ -34,7 +34,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Stretching a spring", "When you stretch or compress an elastic object, you do work on it. The work done is stored as elastic potential energy, as long as the object is not stretched too far. The photo below shows a stretched spring."],
    ["The equation", "elastic potential energy = 0.5 × spring constant × extension². In symbols, Ee = ½ k e². The spring constant is in N/m and the extension is in metres."],
-   ["Worked example", "A spring has a spring constant of 40 N/m and is stretched by 10 cm. How much energy does it store?\nEe = ½ k e²\nExtension = ⟦10|100⟧ = 0.1 m\nEe = 0.5 × 40 × 0.1²\nEe = 0.5 × 40 × 0.01 = 0.2 J"]
+   ["Worked example", "A spring has a spring constant of 200 N/m and is stretched by 10 cm. How much energy does it store?\nEe = ½ k e²\nExtension = ⟦10|100⟧ = 0.1 m\nEe = 0.5 × 200 × 0.1²\nEe = 0.5 × 200 × 0.01 = 1 J"]
   ],
   watch: "Extension is the change in length, not the total length. Change centimetres into metres before using the equation.",
   take: [
@@ -49,7 +49,7 @@ export const gcseLearnTextP1 = {
    ["Falling", "When an object falls, energy is transferred from its gravitational potential store to its kinetic store. So the object speeds up as it loses height. In the video below, a person on a zip wire speeds up as they lose height. Near the end of the wire they slow down."],
    ["Rising", "When an object is thrown upwards, energy is transferred from its kinetic store to its gravitational potential store. So the object slows down as it gains height. In the video below, a person swings on a rope into a net. As they swing upwards, energy is transferred from their kinetic store to their gravitational potential store. When they swing back down, energy is transferred back to their kinetic store."],
    ["Conservation of energy", "Energy cannot be created or destroyed. It is only transferred. If we ignore air resistance, the energy lost from one store equals the energy gained by the other."],
-   ["Worked example", "A 2 kg ball falls 5 m. How fast is it moving when it lands?\nEp = m g h\nEp = 2 × 10 × 5 = 100 J\nThis energy is transferred to the kinetic store.\nEk = ½ m v²\nRearrange: v² = ⟦2 × Ek|m⟧\nv² = ⟦2 × 100|2⟧ = 100\nv = 10 m/s"],
+   ["Worked example", "A 3 kg ball falls 20 m. How fast is it moving when it lands?\nEp = m g h\nEp = 3 × 10 × 20 = 600 J\nThis energy is transferred to the kinetic store.\nEk = ½ m v²\nRearrange: v² = ⟦2 × Ek|m⟧\nv² = ⟦2 × 600|3⟧ = 400\nv = 20 m/s"],
    ["Air resistance", "In real life, some energy is transferred to the thermal store of the air and the object. So the kinetic energy gained is a little less."]
   ],
   watch: "Energy is not 'used up'. It is transferred to other stores, and the total stays the same.",
@@ -64,7 +64,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["What it means", "Different materials need different amounts of energy to warm up. Water has a high specific heat capacity, so it needs a lot of energy to heat up. The graph below shows what happens when 1 kg of water and 1 kg of aluminium get the same energy."],
    ["The equation", "change in thermal energy = mass × specific heat capacity × temperature change. In symbols, ΔE = m c Δθ. Energy is in joules, mass in kg, specific heat capacity in J/kg °C and temperature change in °C."],
-   ["Worked example", "How much energy heats 2 kg of water by 10 °C? The specific heat capacity of water is 4200 J/kg °C.\nΔE = m c Δθ\nΔE = 2 × 4200 × 10\nΔE = 84 000 J"],
+   ["Worked example", "How much energy heats 3 kg of water by 20 °C? The specific heat capacity of water is 4200 J/kg °C.\nΔE = m c Δθ\nΔE = 3 × 4200 × 20\nΔE = 252 000 J"],
    ["Required practical", "In the practical, you heat a block or a liquid with an electric heater. Insulate it to reduce energy losses. Measure the temperature rise and the energy supplied. Then calculate the specific heat capacity. The diagram below shows the apparatus. The photographs show a metal block on a balance (A), a dropper held over the smaller hole of the block (B), and the block in its insulation with a heater rod, a thermometer, meters and a stop-clock (C)."]
   ],
   watch: "The temperature change is the final temperature minus the starting temperature. Do not use the final temperature on its own.",
@@ -236,7 +236,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Mass and weight", "Mass is the amount of matter in an object. It is measured in kilograms and does not change. Weight is a force, measured in newtons (N). It is the force of gravity on the object and it acts towards the centre of the Earth."],
    ["The equation", "weight = mass × gravitational field strength. In symbols, W = m g. On Earth, g is about 10 N/kg."],
-   ["Worked example", "A 5 kg object on Earth has a weight of 5 × 10 = 50 N. On the Moon, g is smaller, so the weight is smaller but the mass is still 5 kg. The photo below shows an astronaut jumping on the Moon."],
+   ["Worked example", "What is the weight of an 8 kg object on Earth?\nW = m g\nW = 8 × 10\nW = 80 N\nOn the Moon, g is smaller, so the weight is smaller but the mass is still 8 kg. The photo below shows an astronaut jumping on the Moon."],
    ["Measuring weight", "Weight is measured with a newtonmeter. Weight and mass are directly proportional."],
    ["Centre of mass", "The weight of an object acts as if it is all at one point, called the centre of mass."]
   ],
@@ -282,7 +282,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["The idea", "When a force makes an object move, energy is transferred. The work done is equal to the energy transferred."],
    ["The equation", "work done = force × distance moved along the line of action of the force. In symbols, W = F s. Work is in joules (J), force is in newtons (N) and distance is in metres (m). One joule is the work done when a force of one newton moves an object one metre."],
-   ["Worked example", "A force of 20 N pushes a box 3 m. How much work is done?\nwork done = force × distance\nwork done = 20 × 3\nwork done = 60 J"],
+   ["Worked example", "A force of 30 N pushes a box 5 m. How much work is done?\nwork done = force × distance\nwork done = 30 × 5\nwork done = 150 J"],
    ["Friction", "When you do work against friction, the energy is transferred to the thermal store of the object and the surroundings. This is why surfaces get warm when they rub together. The photo below shows how hot brakes can get."]
   ],
   watch: "Use the distance moved in the direction of the force. If the object does not move, no work is done.",
@@ -297,7 +297,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Elastic and inelastic", "An elastic object goes back to its original shape when the force is removed. If it is stretched too far, it does not go back to its original shape when the force is removed. This is inelastic deformation."],
    ["The equation", "force = spring constant × extension. In symbols, F = k e. Force is in newtons, extension is in metres and the spring constant is in N/m. A stiffer spring has a bigger spring constant."],
-   ["Worked example", "A spring has a spring constant of 25 N/m. A force of 10 N gives an extension of ⟦10|25⟧ = 0.4 m."],
+   ["Worked example", "A spring has a spring constant of 20 N/m. A force of 6 N is applied. What is its extension?\nF = k e\nRearrange: e = ⟦F|k⟧\ne = ⟦6|20⟧\ne = 0.3 m"],
    ["Limit of proportionality", "On a force–extension graph, the line is straight while the extension is directly proportional to the force. After the limit of proportionality, the graph curves."],
    ["Required practical", "Hang masses on a spring. Measure the extension for each weight and plot a graph of force against extension. The photographs show the apparatus, with the spring, pointer and rule (A), and a close view of masses hanging from the spring (B)."]
   ],
@@ -315,7 +315,7 @@ export const gcseLearnTextP1 = {
    ["Distance and displacement", "Distance is how far an object moves and is a scalar. Displacement includes the direction, so it is a vector. If you walk round a track and end where you started, your distance is large but your displacement is zero."],
    ["Velocity", "Velocity is speed in a given direction. Two objects can have the same speed but different velocities if they move in different directions, like the carousel horses in the photo below."],
    ["Distance–time graphs", "On a distance–time graph, a horizontal line means the object is stationary. A straight sloping line means constant speed. A steeper line means a faster speed. The gradient of the line is the speed."],
-   ["Worked example", "A runner covers 100 m in 20 s. Speed = ⟦100|20⟧ = 5 m/s."]
+   ["Worked example", "A runner covers 200 m in 25 s. What is the average speed?\ndistance = speed × time\nRearrange: speed = ⟦distance|time⟧\nspeed = ⟦200|25⟧\nspeed = 8 m/s"]
   ],
   watch: "Speed is a scalar and velocity is a vector. A change of direction is a change of velocity, even at constant speed.",
   take: [
@@ -328,7 +328,7 @@ export const gcseLearnTextP1 = {
   idea: "Acceleration is the rate of change of velocity. A negative acceleration is a deceleration.",
   parts: [
    ["The equation", "acceleration = ⟦change in velocity|time taken⟧. In symbols, a = ⟦Δv|t⟧. Acceleration is in metres per second squared (m/s²). The photo below shows a rocket sled, which was built to give a person a very large acceleration."],
-   ["Worked example", "A car speeds up from 0 to 20 m/s in 5 s. Acceleration = ⟦20|5⟧ = 4 m/s²."],
+   ["Worked example", "A car speeds up from 5 m/s to 25 m/s in 4 s. What is its acceleration?\nacceleration = ⟦change in velocity|time taken⟧\nChange in velocity = 25 − 5 = 20 m/s\nacceleration = ⟦20|4⟧\nacceleration = 5 m/s²"],
    ["Constant acceleration", "For an object with constant acceleration, final speed² − initial speed² = 2 × acceleration × distance. In symbols, v² − u² = 2 a s."],
    ["Velocity–time graphs", "On a velocity–time graph, the gradient is the acceleration. A horizontal line means constant velocity. A straight sloping line means constant acceleration."],
    ["Higher tier", "This is Higher tier content. The area under a velocity–time graph is the distance travelled. Also, you can measure the gradient of a curved graph with a tangent to find the acceleration at one moment."]
@@ -375,7 +375,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["The law", "A bigger resultant force gives a bigger acceleration. A bigger mass gives a smaller acceleration for the same force."],
    ["The equation", "resultant force = mass × acceleration. In symbols, F = m a. Force is in newtons, mass in kilograms and acceleration in m/s²."],
-   ["Worked example", "A 1000 kg car has a resultant force of 3000 N. Acceleration = ⟦3000|1000⟧ = 3 m/s²."],
+   ["Worked example", "A 1200 kg car has a resultant force of 2400 N. What is its acceleration?\nF = m a\nRearrange: a = ⟦F|m⟧\na = ⟦2400|1200⟧\na = 2 m/s²"],
    ["Rearranging", "Acceleration = ⟦force|mass⟧. Mass = ⟦force|acceleration⟧."]
   ],
   watch: "Use the resultant force, not just one force.",
@@ -451,9 +451,9 @@ export const gcseLearnTextP1 = {
   idea: "This is Higher tier content. Momentum is mass × velocity. In a closed system the total momentum before an event equals the total momentum after it.",
   parts: [
    ["What momentum is", "This is Higher tier content. Momentum is a property of moving objects. momentum = mass × velocity. In symbols, p = m v. It is measured in kilogram metres per second (kg m/s). Momentum is a vector, so it has a direction."],
-   ["Worked example", "A 2 kg trolley moves at 3 m/s. What is its momentum?\nmomentum = mass × velocity\nmomentum = 2 × 3\nmomentum = 6 kg m/s"],
+   ["Worked example", "A 5 kg trolley moves at 2 m/s. What is its momentum?\nmomentum = mass × velocity\nmomentum = 5 × 2\nmomentum = 10 kg m/s"],
    ["Conservation", "In a closed system, the total momentum before an event is equal to the total momentum after the event. This is called conservation of momentum. The photo below shows an example."],
-   ["Collisions", "A 1 kg trolley moving at 4 m/s hits a stationary 1 kg trolley and they stick together. What is their velocity?\np = m v\nMomentum before = 1 × 4 = 4 kg m/s\nMomentum after = 4 kg m/s\nRearrange: v = ⟦p|m⟧\nThe combined mass is 2 kg, so v = ⟦4|2⟧\nv = 2 m/s"]
+   ["Collisions", "A 2 kg trolley moving at 6 m/s hits a stationary 1 kg trolley and they stick together. What is their velocity?\np = m v\nMomentum before = 2 × 6 = 12 kg m/s\nMomentum is conserved, so momentum after = 12 kg m/s\nRearrange: v = ⟦p|m⟧\nThe combined mass is 3 kg, so v = ⟦12|3⟧\nv = 4 m/s"]
   ],
   watch: "Momentum has a direction. Choose one direction as positive, and give the other direction a negative sign.",
   take: [

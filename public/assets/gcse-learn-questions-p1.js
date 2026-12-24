@@ -14,7 +14,7 @@ export const gcseLearnQuestionsP1 = {
     ["Ek = ½ × m × v", "The speed must be squared."],
     ["Ek = m × g × h", "That is gravitational potential energy."],
     ["Ek = ½ × k × e²", "That is elastic potential energy."]],
-   ["A 2 kg ball moves at 3 m/s. What is its kinetic energy?", "9 J", "Ek = 0.5 × 2 × 3² = 0.5 × 2 × 9 = 9 J.",
+   ["A 2 kg ball moves at 3 m/s. What is its kinetic energy?", "9 J", "Ek = ½ m v² = 0.5 × 2 × 3² = 0.5 × 2 × 9 = 9 J.",
     ["18 J", "You did not multiply by one half."],
     ["36 J", "You squared the product of mass and speed, instead of squaring the speed."],
     ["3 J", "You did not square the speed."]],
@@ -23,7 +23,7 @@ export const gcseLearnQuestionsP1 = {
     ["It becomes eight times bigger", "Doubling the speed gives 2² = 4, not 8."],
     ["It stays the same", "The kinetic energy changes when the speed changes."]]
   ],
-  apply: ["A 4 kg trolley moves at 5 m/s. What is its kinetic energy?", "50 J", "Ek = 0.5 × 4 × 5² = 0.5 × 4 × 25 = 50 J.",
+  apply: ["A 4 kg trolley moves at 5 m/s. What is its kinetic energy?", "50 J", "Ek = ½ m v² = 0.5 × 4 × 5² = 0.5 × 4 × 25 = 50 J.",
    ["100 J", "You did not multiply by one half."],
    ["10 J", "You did not square the speed."],
    ["2500 J", "You squared the product of mass and speed."]]
@@ -42,12 +42,12 @@ export const gcseLearnQuestionsP1 = {
     ["Ep = ½ × m × v²", "That is kinetic energy."],
     ["Ep = m × g ÷ h", "You multiply by the height."],
     ["Ep = m + g + h", "The quantities are multiplied."]],
-   ["A 3 kg book is lifted 2 m. What is the gain in gravitational potential energy?", "60 J", "Ep = 3 × 10 × 2 = 60 J.",
+   ["A 3 kg book is lifted 2 m. What is the gain in gravitational potential energy?", "60 J", "Ep = m g h = 3 × 10 × 2 = 60 J.",
     ["6 J", "You did not use the gravitational field strength of 10 N/kg."],
     ["15 J", "You added the numbers instead of multiplying."],
     ["30 J", "You used the mass and g but left out the height."]]
   ],
-  apply: ["A 5 kg box is lifted 4 m up a slope that is 10 m long. What is its gain in gravitational potential energy?", "200 J", "Use the height, which is 4 m. Ep = 5 × 10 × 4 = 200 J.",
+  apply: ["A 5 kg box is lifted 4 m up a slope that is 10 m long. What is its gain in gravitational potential energy?", "200 J", "Use the height, which is 4 m. Ep = m g h = 5 × 10 × 4 = 200 J.",
    ["500 J", "You used the length of the slope instead of the height."],
    ["20 J", "You left out the gravitational field strength."],
    ["50 J", "You used the length of the slope and left out g."]]
@@ -66,12 +66,12 @@ export const gcseLearnQuestionsP1 = {
     ["Ee = ½ × k × e", "The extension must be squared."],
     ["Ee = k × e", "That is the force on a spring."],
     ["Ee = m × g × h", "That is gravitational potential energy."]],
-   ["A spring with k = 40 N/m is stretched by 0.1 m. What is the energy stored?", "0.2 J", "Ee = 0.5 × 40 × 0.1² = 0.5 × 40 × 0.01 = 0.2 J.",
+   ["A spring with k = 40 N/m is stretched by 0.1 m. What is the energy stored?", "0.2 J", "Ee = ½ k e² = 0.5 × 40 × 0.1² = 0.5 × 40 × 0.01 = 0.2 J.",
     ["2 J", "You did not square the extension."],
     ["0.4 J", "You did not multiply by one half."],
     ["200 J", "You squared the wrong number."]]
   ],
-  apply: ["A spring has a spring constant of 100 N/m. Its length changes from 20 cm to 24 cm. What is the energy stored?", "0.08 J", "e = 4 cm = 0.04 m. Ee = 0.5 × 100 × 0.04² = 0.08 J.",
+  apply: ["A spring has a spring constant of 100 N/m. Its length changes from 20 cm to 24 cm. What is the energy stored?", "0.08 J", "e = 4 cm = 0.04 m. Ee = ½ k e² = 0.5 × 100 × 0.04² = 0.08 J.",
    ["0.8 J", "You used 0.4 m for the extension."],
    ["80 J", "You used 4 for the extension in cm, and did not change to metres."],
    ["1.2 J", "You used 24 cm, the total length, instead of the extension."]]
@@ -131,7 +131,7 @@ export const gcseLearnQuestionsP1 = {
     ["To lower the specific heat capacity", "Insulation does not change a property of the material."],
     ["To make the temperature fall faster", "Insulation slows cooling."]]
   ],
-  apply: ["A 0.5 kg block warms from 20 °C to 50 °C. Its c is 400 J/kg °C. How much energy was transferred?", "6000 J", "Temperature change = 50 − 20 = 30 °C. ΔE = 0.5 × 400 × 30 = 6000 J.",
+  apply: ["A 0.5 kg block warms from 20 °C to 50 °C. Its c is 400 J/kg °C. How much energy was transferred?", "6000 J", "Temperature change = 50 − 20 = 30 °C. ΔE = m c Δθ = 0.5 × 400 × 30 = 6000 J.",
    ["10 000 J", "You used 50 °C as the temperature change."],
    ["4000 J", "You used 20 °C as the temperature change."],
    ["12 000 J", "You did not use the mass correctly."]]
