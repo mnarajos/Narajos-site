@@ -12,7 +12,7 @@ const pairs = [
   ],
   [
     "aaq-antibody",
-    "SCI-0057"
+    "SCI-1179"
   ],
   [
     "aaq-false-positive",
