@@ -1028,9 +1028,9 @@ function showTaskPanel(tp){curTaskPanel=tp||null;if(tp)$("#p-task").innerHTML=di
 /* ================= Task engine (from RP11) =================
  Areas: Core investigation (what every student should do), Investigate further (independent cards, any order), Apply.
  Task types: info, predict (outcome + reason, locked, observed in a run; a wrong prediction must be corrected before
- it counts as "right after support"), mcq (variants: a fresh question after feedback), num (bound to one saved run),
+ it is recorded as "sup"), mcq (variants: a fresh question after feedback), num (bound to one saved run),
  multi, control (set something in the model, then check), write (self-checked against criteria: never automatic).
- Results: "ind" right first time with no help; "sup" right after feedback, a hint, a fresh question, a correction or
+ Results, recorded but never shown to the student: "ind" right first time with no help; "sup" right after feedback, a hint, a fresh question, a correction or
  a revealed answer (construction lines or the results table); "self:n/m"; "seen" for information.
  Runs are saved with progress, so evidence survives reloads and later experiments. */
 let ST={area:"learn",sec:null,res:{},adv:{},pick:{},vr:{},wr:{},lock:{},hint:{},txt:{},self:{},seen:{},bind:{},peek:{},rt:{},tried:{},lost:{}},fresh=null;
@@ -1070,7 +1070,6 @@ function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.l
  return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
   return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
 const nw=id=>fresh===id?" new":"";
-const resultBadge=id=>{const r=ST.res[id];return r==="ind"||r==="sup"?'<span class="badge">Answer checked</span>':String(r||"").startsWith("self")?`<span class="badge b-self">Self-checked: ${r.slice(5)} points</span>`:r==="seen"?'<span class="badge">Viewed</span>':"";};
 const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Continue</button></div>`;
 const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint</button></div>`):"";
 const okIdx=opts=>opts.findIndex(o=>o.ok);
@@ -1088,7 +1087,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<p class="obs"><b>Observed:</b> ${t.res(r)}</p>`;
   h+=`<p class="spec">Your prediction: ${oo.t}. Your reason: ${rr.t}.</p>`;
   if(oo.ok&&rr.ok)return h+`<div class="fb good${nw(t.id)}"><h3>Your prediction and reason were right.</h3><p>${t.because}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
-  // correction needed before it can count as right after support
+  // correction needed before the task is complete
   const wo=[ST.pick[t.id+"o"]],wr=[ST.pick[t.id+"r"]];
   h+=`<div class="fb bad${nw(t.id)}"><h3>${oo.ok?"Your prediction was right, but your reason has a missing link.":"That is not what happened."}</h3>${oo.ok?"":`<p>${oo.fb||""}</p>`}${rr.ok?"":`<p>${rr.fb||""}</p>`}</div>`;
   if(res)return h+`<div class="fb good"><h3>Corrected.</h3><p>${t.because}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
@@ -1139,9 +1138,9 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="order" data-id="${t.id}">Check the order</button></div></div>`;}
  return h+"</div>";}
 
-function sectionSummary(sec,i){const T=sec.tasks,ind=T.filter(t=>t.skill&&ST.res[t.id]==="ind"),sup=T.filter(t=>t.skill&&ST.res[t.id]==="sup"),wr=T.filter(t=>t.type==="write");
+function sectionSummary(sec,i){const T=sec.tasks,done=T.filter(t=>t.skill&&["ind","sup"].includes(ST.res[t.id])),wr=T.filter(t=>t.type==="write");
  let h=`<div class="task done"><h3>${sec.name}: complete</h3>`;
- if(ind.length||sup.length)h+=`<p><b>Answers checked:</b></p><ul>${ind.concat(sup).map(t=>`<li>${t.skill}</li>`).join("")}</ul>`;
+ if(done.length)h+=`<p><b>Answers checked:</b></p><ul>${done.map(t=>`<li>${t.skill}</li>`).join("")}</ul>`;
  wr.forEach(t=>{const r=ST.res[t.id]||"";h+=`<p><b>Written answer:</b> self-checked, ${r.slice(5)} points.</p>`;});
  h+=sec.outro||"";
  const ix=inArea(sec.area),nx=ix[ix.indexOf(i)+1];
@@ -1161,7 +1160,7 @@ function renderTasks(scroll){if(!B)return;const hub=false;if(ST.sec==null||SECTI
   h+=`<p class="prog">Task ${Math.min(i+1,sec.tasks.length)} of ${sec.tasks.length}</p><div class="pbar"><span style="width:${(i/sec.tasks.length*100).toFixed(0)}%"></span></div></div>`;
   h+=at?renderTask(at,help):sectionSummary(sec,ST.sec);
   const doneT=sec.tasks.filter(t=>ST.adv[t.id]);
-  if(doneT.length)h+=`<details class="donelist"><summary>Completed here (${doneT.length})</summary><ul>${doneT.map(t=>`<li>${t.title} ${resultBadge(t.id)}</li>`).join("")}</ul></details>`;}
+  if(doneT.length)h+=`<details class="donelist"><summary>Completed here (${doneT.length})</summary><ul>${doneT.map(t=>`<li>${t.title}</li>`).join("")}</ul></details>`;}
  fresh=null;const ae=document.activeElement,aid=ae&&ae.id,pos=ae&&ae.selectionStart;
  $("#tasks").innerHTML=h;if(aid&&(aid.startsWith("in-")||aid.startsWith("wr-"))){const el=$("#"+aid);if(el&&!el.disabled){el.focus();try{el.setSelectionRange(pos,pos);}catch(e){}}}
  const sec=hub?null:SECTIONS[ST.sec],raw=at&&at.panel?at.panel:null,isS=typeof raw==="string",tp=raw&&!isS?raw:null,want=at?(isS?raw:tp?"task":sec.model):(sec?sec.model:"live:BC");

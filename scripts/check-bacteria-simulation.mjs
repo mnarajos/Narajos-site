@@ -333,7 +333,7 @@ async function lessonLinks() {
   assert.equal(await row.getAttribute('target'), '_blank');
   assert.match(await row.getAttribute('rel'), /noopener/);
   assert.match((await row.textContent()).replace(/\s+/g, ' '), /Simulation ?Bacteria and antibiotics: open simulation \(opens in a new tab\)/);
-  assert.equal(await row.evaluate(e => e.previousElementSibling && e.previousElementSibling.getAttribute('href')), '#catchup/f170/4.1.4', 'row sits directly under lesson 4.1.4');
+  assert.match(await row.evaluate(e => (e.previousElementSibling && e.previousElementSibling.getAttribute('href')) || ''), /^#catchup\/f170\/4\.1\.4(\.|$)/, 'row sits directly under lesson 4.1.4 and its In context lessons');
   // And once on the F171 overview, in Area 2 (treating disease), after the Area 2 lesson buttons.
   await page.goto(`${base}/human-biology/#catchup/f171`);
   await page.waitForSelector('main h1');
