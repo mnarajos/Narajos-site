@@ -79,7 +79,7 @@
     {id: "carbon-fixation", term: "Carbon fixation", variants: ["fixed carbon", "fixes carbon dioxide", "carbon dioxide is fixed"],
       meaning: "Taking carbon from carbon dioxide and making it part of an organic molecule.", here: "In the Calvin cycle, rubisco helps attach carbon dioxide to RuBP."},
     {id: "rubisco", term: "Rubisco",
-      meaning: "An enzyme that catalyses carbon fixation in the Calvin cycle.", here: "Rubisco helps carbon dioxide react with RuBP."},
+      meaning: "The enzyme that helps carbon dioxide react with RuBP at the start of the Calvin cycle."},
     {id: "rubp", term: "Ribulose bisphosphate", variants: ["RuBP", "ribulose-1,5-bisphosphate"],
       meaning: "The five-carbon molecule that combines with carbon dioxide in the Calvin cycle.", here: "The cycle makes new RuBP so it can continue."},
     {id: "glycerate-phosphate", term: "Glycerate 3-phosphate", variants: ["glycerate-3-phosphate", "glycerate phosphate", "GP"],
@@ -97,7 +97,7 @@
 
   add(5, "chromat", ["a5-lightdep"], [practical, practicalHandbook], [
     {id: "chromatography", term: "Chromatography", variants: ["paper chromatography"],
-      meaning: "Separating a mixture because different substances move at different rates through a stationary medium.", here: "The mobile phase can be a liquid or a gas."},
+      meaning: "A way to separate a mixture by letting it travel with a liquid or gas over a material that stays still.", here: "Different substances move at different rates."},
     {id: "solvent-front", term: "Solvent front", variants: ["solvent fronts"], support: "selective",
       meaning: "The furthest position reached by the solvent during paper chromatography."},
     {id: "origin-line", term: "Origin line", variants: ["pencil line", "baseline"], synonyms: ["start line"],
@@ -108,7 +108,7 @@
     {id: "chromatogram", term: "Chromatogram", variants: ["chromatograms"], support: "selective",
       meaning: "The pattern of spots or bands produced when chromatography separates a mixture."},
     {id: "mobile-phase", term: "Mobile phase", meaning: "The liquid or gas that moves and carries sample components in chromatography."},
-    {id: "stationary-phase", term: "Stationary phase", meaning: "The part of chromatography that stays in place as substances move through it.", here: "It interacts differently with each substance in the sample."}
+    {id: "stationary-phase", term: "Stationary phase", meaning: "The material that stays in place during chromatography. It interacts differently with each substance in the sample."}
   ]);
 
   add(5, "dcpip", ["a5-lightdep", "a2-osmosis"], [practical, practicalHandbook, biology + "8-2-the-light-dependent-reactions-of-photosynthesis"], [
@@ -211,7 +211,7 @@
     {id: "nitrification", term: "Nitrification", variants: ["nitrifying bacteria"], support: "selective",
       meaning: "Microbial oxidation of ammonium to nitrite and then nitrate.", here: "The conversions usually take place where oxygen is available."},
     {id: "nitrogen-fixation", term: "Nitrogen fixation", variants: ["nitrogen fixing", "nitrogen-fixing bacteria"], support: "selective",
-      meaning: "Conversion of nitrogen gas into nitrogen-containing compounds organisms can use.", here: "Some microorganisms, including bacteria in legume root nodules, convert nitrogen gas to ammonia."},
+      meaning: "The conversion of nitrogen gas into ammonia.", here: "Some microorganisms, including bacteria in legume root nodules, convert nitrogen gas to ammonia."},
     {id: "denitrification", term: "Denitrification", variants: ["denitrifying bacteria"], support: "selective",
       meaning: "Microbial reduction of nitrates to nitrogen-containing gases, often nitrogen gas.", here: "It usually takes place where very little oxygen is available."},
     {id: "nitrate", term: "Nitrate", variants: ["nitrates", "nitrate ions"],
@@ -294,7 +294,7 @@
   ]);
 
   add(6, "pacinian", ["a6-reflex"], [biology + "36-1-sensory-processes"], [
-    {id: "sensory-receptor", term: "Sensory receptor", variants: ["sensory receptors"], meaning: "A cell or structure that detects a change in the environment.", here: "A cell or nerve ending detects a particular kind of change, such as light or pressure."},
+    {id: "sensory-receptor", term: "Sensory receptor", variants: ["sensory receptors"], meaning: "A cell or nerve ending that detects a particular kind of change, such as light or pressure."},
     {id: "pacinian-corpuscle", term: "Pacinian corpuscle", variants: ["Pacinian corpuscles"], support: "selective",
       meaning: "A pressure receptor with layered tissue wrapped round a nerve ending.", here: "Pressure distorts the ending and opens ion channels."},
     {id: "generator-potential", term: "Generator potential", variants: ["generator potentials"], support: "selective",
@@ -460,7 +460,7 @@
       meaning: "Breaking down stored glycogen.", here: "The liver can release glucose into the blood as a result.", example: "The ending ‘lysis’ means splitting."},
     {id: "gluconeogenesis", term: "Gluconeogenesis", support: "selective",
       meaning: "Making new glucose from molecules that are not carbohydrates.", example: "The liver can make glucose from lactate, glycerol and some amino acids."},
-    {id: "insulin", term: "Insulin", meaning: "A hormone that lowers blood glucose concentration by promoting uptake and storage of glucose.", here: "It is released by pancreatic beta cells and promotes storage of glucose as glycogen."},
+    {id: "insulin", term: "Insulin", meaning: "A hormone made by pancreatic beta cells that lowers blood glucose concentration.", here: "It promotes glucose uptake and storage as glycogen."},
     {id: "glucagon", term: "Glucagon", meaning: "The hormone from the pancreas that raises blood glucose concentration.", here: "It is released by pancreatic alpha cells and signals the liver to release glucose."},
     {id: "target-cell", term: "Target cell", variants: ["target cells"], topics: [2, 6, 8], status: "prerequisite",
       meaning: "A cell that carries the right receptor to respond to a particular messenger."},
@@ -493,7 +493,7 @@
     {id: "filtrate", term: "Filtrate", variants: ["glomerular filtrate"], support: "selective",
       meaning: "The fluid that has passed through a filter.", here: "Kidney filtrate starts as water and small dissolved substances filtered from blood."},
     {id: "selective-reabsorption", term: "Selective reabsorption", support: "selective",
-      meaning: "The controlled return of useful substances from kidney tubules to the blood.", example: "Glucose is normally taken back rather than lost in urine."},
+      meaning: "Taking particular substances back into the blood from the fluid in a kidney tubule.", example: "Glucose is normally taken back rather than lost in urine."},
     {id: "proximal-tubule", term: "Proximal convoluted tubule", variants: ["PCT", "proximal tubule"],
       meaning: "The folded section of a kidney tubule nearest Bowman’s capsule.", here: "Most reabsorption takes place here."},
     {id: "distal-tubule", term: "Distal convoluted tubule", variants: ["DCT", "distal tubule"],
@@ -534,9 +534,9 @@
       meaning: "The genetic constitution of an organism."},
     {id: "phenotype", term: "Phenotype", variants: ["phenotypes", "phenotypic"],
       meaning: "The expression of an organism's genetic constitution and its interaction with the environment."},
-    {id: "dominant", term: "Dominant allele", variants: ["dominant alleles", "dominant"], meaning: "An allele whose effect appears in a heterozygous individual for a simple dominant–recessive trait.",
+    {id: "dominant", term: "Dominant allele", variants: ["dominant alleles", "dominant"], meaning: "An allele that affects the trait even when just one copy is present.",
       match: {cue: "\\b(?:alleles?|genes?|genotypes?|phenotypes?|recessive|inherit\\w*|heterozyg\\w*)\\b"}},
-    {id: "recessive", term: "Recessive allele", variants: ["recessive alleles", "recessive"], meaning: "An allele whose effect in a simple dominant–recessive trait appears when no dominant allele is present.",
+    {id: "recessive", term: "Recessive allele", variants: ["recessive alleles", "recessive"], meaning: "An allele whose effect on the trait is hidden when a dominant allele is also present.",
       here: "In an ordinary two-copy example, two recessive copies are needed to show the recessive trait."},
     {id: "heterozygous", term: "Heterozygous", variants: ["heterozygote", "heterozygotes"],
       meaning: "Having two different alleles for a particular gene.", example: "Aa represents a heterozygous genotype.", here: "The alleles are at the same position on homologous chromosomes."},
@@ -588,7 +588,7 @@
       meaning: "A group of organisms of the same species in a particular area at a particular time that can potentially interbreed."},
     {id: "gene-pool", term: "Gene pool", variants: ["gene pools"], support: "selective",
       meaning: "All the alleles present in a population."},
-    {id: "allele-frequency", term: "Allele frequency", variants: ["allele frequencies"], meaning: "The proportion of all copies of a gene in a population represented by a particular allele.",
+    {id: "allele-frequency", term: "Allele frequency", variants: ["allele frequencies"], meaning: "The fraction of a gene’s copies in a population that are a particular version.",
       example: "If 30 of 100 copies are allele A, the frequency of A is 0.30."},
     {id: "hardy-weinberg", term: "Hardy–Weinberg principle", variants: ["Hardy-Weinberg principle", "Hardy–Weinberg", "Hardy-Weinberg", "Hardy–Weinberg equation", "Hardy-Weinberg equation"], support: "selective",
       meaning: "A model predicting stable allele frequencies between generations under specified ideal conditions.", here: "The model can be used to predict genotype frequencies from allele frequencies."}
@@ -680,7 +680,7 @@
   ]);
 
   add(7, "conserve", ["a7-succession"], [biology + "47-4-preserving-biodiversity"], [
-    {id: "conservation", term: "Conservation", meaning: "Protecting living things, their habitats and natural resources.", here: "Conservation helps protect biodiversity."},
+    {id: "conservation", term: "Conservation", meaning: "Protecting or managing species, habitats and biodiversity."},
     {id: "deflected-succession", term: "Deflected succession", variants: ["plagioclimax"], status: "additional", support: "selective",
       meaning: "Succession changes course because of repeated disturbance or management, such as grazing or cutting."}
   ]);
@@ -727,7 +727,7 @@
       here: "A cell can change which genes it uses and how much product it makes.",
       match: {cue: "\\b(?:genes?|transcription|translation|DNA|mRNA|protein|promoter|epigen\\w*|alleles?)\\b"}},
     {id: "transcription-factor", term: "Transcription factor", variants: ["transcription factors", "transcriptional factor", "transcriptional factors"], support: "selective",
-      meaning: "A protein that influences transcription by binding DNA or interacting with transcription machinery.", here: "Transcription factors can increase or decrease transcription."},
+      meaning: "A protein that binds to particular DNA sequences and helps increase or decrease transcription."},
     {id: "promoter", term: "Promoter", variants: ["promoters", "promoter region", "promoter regions"],
       meaning: "A region of DNA near the start of a gene where the machinery that copies DNA into RNA can assemble."},
     {id: "oestrogen", term: "Oestrogen", variants: ["estrogen"], meaning: "A group of steroid hormones involved in reproduction and other body functions.", here: "Some oestrogens change gene activity in cells that contain the appropriate receptor."}
@@ -746,7 +746,7 @@
 
   add(8, "rnai", ["a8-transfac", "a4-translation"], [genomics, biology + "16-6-eukaryotic-translational-and-post-translational-gene-regulation"], [
     {id: "rna-interference", term: "RNA interference", variants: ["RNAi"],
-      meaning: "A process where small RNAs reduce expression of matching genes.",
+      meaning: "Small RNA molecules reduce the amount of protein made using a particular messenger RNA.",
       here: "They can guide proteins to break down the messenger RNA or prevent it from being read, reducing the amount of protein made."},
     {id: "sirna", term: "Small interfering RNA", variants: ["siRNA", "siRNAs"],
       meaning: "A short RNA that helps a cell find and silence messenger RNA with a matching sequence."}
@@ -832,7 +832,7 @@
       meaning: "Two strands of DNA, or a strand of DNA and one of RNA, pair where their base sequences match.",
       match: {cue: "\\b(?:DNA|RNA|base\\w*|strands?|alleles?|probes?|sequence)\\b"}},
     {id: "genetic-screening", term: "Genetic screening", meaning: "Testing for particular DNA variants in people who may have a related condition or risk."},
-    {id: "genetic-counselling", term: "Genetic counselling", variants: ["genetic counseling"], meaning: "Helping people understand inherited conditions, testing options and possible outcomes.", here: "It can help people consider inherited risks and possible next steps."},
+    {id: "genetic-counselling", term: "Genetic counselling", variants: ["genetic counseling"], meaning: "Support that helps people understand inherited risks, genetic test results and possible next choices."},
     {id: "personalised-medicine", term: "Personalised medicine", variants: ["personalized medicine"], meaning: "Using information about a person, such as their genetic variants, to guide their treatment."}
   ]);
 

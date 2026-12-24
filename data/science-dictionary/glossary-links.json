@@ -3,7 +3,7 @@
     "entry": "SCI-0024"
   },
   "aaq-allele": {
-    "entry": "SCI-0035"
+    "entry": "SCI-1304"
   },
   "aaq-anabolism": {
     "entry": "SCI-0045"
@@ -58,7 +58,7 @@
     "entry": "SCI-0625"
   },
   "aaq-pathogen": {
-    "entry": "SCI-0638"
+    "entry": "SCI-1303"
   },
   "aaq-pharmacokinetics": {
     "entry": "SCI-0661"
@@ -199,7 +199,7 @@
     "entry": "SCI-0214"
   },
   "correlation": {
-    "entry": "SCI-0219"
+    "entry": "SCI-1330"
   },
   "correlation-coefficient": {
     "entry": "SCI-0220"
@@ -269,7 +269,7 @@
     "entry": "SCI-1069"
   },
   "error-bars": {
-    "entry": "SCI-0329"
+    "entry": "SCI-1329"
   },
   "ester-bond": {
     "entry": "SCI-1101",
@@ -279,7 +279,7 @@
     "entry": "SCI-0331"
   },
   "evaluate": {
-    "entry": "SCI-0336"
+    "entry": "SCI-1331"
   },
   "evolution": {
     "entry": "SCI-1165"
@@ -1439,7 +1439,7 @@
     "entry": "SCI-1119"
   },
   "mitosis": {
-    "entry": "SCI-0549"
+    "entry": "SCI-1311"
   },
   "monoclonal-antibody": {
     "entry": "SCI-1022",
@@ -1554,10 +1554,10 @@
     "entry": "SCI-1073"
   },
   "proportion": {
-    "entry": "SCI-0717"
+    "entry": "SCI-1327"
   },
   "proportional": {
-    "entry": "SCI-0718"
+    "entry": "SCI-1326"
   },
   "proteome": {
     "entry": "SCI-1129"
@@ -1627,10 +1627,10 @@
     "entry": "SCI-1011"
   },
   "significant-figures": {
-    "entry": "SCI-0833"
+    "entry": "SCI-1328"
   },
   "solvent": {
-    "entry": "SCI-0842"
+    "entry": "SCI-1310"
   },
   "species": {
     "entry": "SCI-1094",
@@ -2989,7 +2989,7 @@
     "entry": null
   },
   "sensory-receptor": {
-    "entry": "SCI-0754"
+    "entry": "SCI-1318"
   },
   "photoreceptor": {
     "entry": null
@@ -3467,7 +3467,7 @@
     "differs": "The KS3 lesson uses simpler language about substances entering and leaving."
   },
   "aaq-concentration": {
-    "entry": "SCI-0187"
+    "entry": "SCI-1301"
   },
   "aaq-erythrocyte": {
     "entry": "SCI-0758",
@@ -3489,13 +3489,13 @@
     "entry": "SCI-0519"
   },
   "aaq-chromatography": {
-    "entry": "SCI-0158"
+    "entry": "SCI-1306"
   },
   "aaq-amino-acid": {
     "entry": "SCI-0995"
   },
   "aaq-metabolism": {
-    "entry": "SCI-0540"
+    "entry": "SCI-1307"
   },
   "aaq-gamete": {
     "entry": "SCI-0383"
@@ -3504,10 +3504,10 @@
     "entry": "SCI-0127"
   },
   "metabolism": {
-    "entry": "SCI-0540"
+    "entry": "SCI-1308"
   },
   "solute": {
-    "entry": "SCI-0840"
+    "entry": "SCI-1309"
   },
   "ion": {
     "entry": "SCI-0474"
@@ -3547,13 +3547,13 @@
     "differs": "The keyword is a scientific synonym of the dictionary heading, so naming the red blood cell in this lesson would make the dictionary definition circular."
   },
   "capillary": {
-    "entry": "SCI-0114"
+    "entry": "SCI-1312"
   },
   "xylem": {
     "entry": "SCI-0984"
   },
   "phloem": {
-    "entry": "SCI-0667"
+    "entry": "SCI-1313"
   },
   "genome": {
     "entry": "SCI-0393"
@@ -3562,13 +3562,13 @@
     "entry": "SCI-0383"
   },
   "natural-selection": {
-    "entry": "SCI-0570"
+    "entry": "SCI-1314"
   },
   "adaptation": {
     "entry": "SCI-0021"
   },
   "aseptic-technique": {
-    "entry": "SCI-0065"
+    "entry": "SCI-1315"
   },
   "zone-of-inhibition": {
     "entry": "SCI-0988"
@@ -3583,7 +3583,7 @@
     "entry": "SCI-0626"
   },
   "chromatography": {
-    "entry": "SCI-0158"
+    "entry": "SCI-1316"
   },
   "solvent-front": {
     "entry": "SCI-0843"
@@ -3595,7 +3595,7 @@
     "entry": "SCI-0551"
   },
   "stationary-phase": {
-    "entry": "SCI-0865"
+    "entry": "SCI-1317"
   },
   "buffer": {
     "entry": "SCI-0105"
@@ -3631,7 +3631,7 @@
     "entry": "SCI-0466"
   },
   "selective-reabsorption": {
-    "entry": "SCI-0823"
+    "entry": "SCI-1320"
   },
   "dominant": {
     "entry": "SCI-0271"
@@ -3664,7 +3664,7 @@
     "entry": "SCI-0920"
   },
   "conservation": {
-    "entry": "SCI-0201"
+    "entry": "SCI-1323"
   },
   "differentiation": {
     "entry": "SCI-0135"
@@ -3676,7 +3676,7 @@
     "entry": "SCI-0270"
   },
   "genetic-counselling": {
-    "entry": "SCI-0390"
+    "entry": "SCI-1324"
   },
   "percentage-uncertainty": {
     "entry": "SCI-0649"
@@ -3688,10 +3688,10 @@
     "entry": "SCI-1197"
   },
   "absorbance": {
-    "entry": "SCI-0004"
+    "entry": "SCI-1325"
   },
   "aaq-microscopy-resolution": {
-    "entry": "SCI-1159"
+    "entry": "SCI-1302"
   },
   "anaerobic-respiration": {
     "entry": null,

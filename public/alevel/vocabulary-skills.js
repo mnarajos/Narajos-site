@@ -261,8 +261,8 @@
     {
       id: "absorbance", term: "Absorbance", variants: ["absorbance reading", "absorbance readings"],
       topics: [1, 2, 5, 6], prerequisites: ["tests"], status: "core", support: "selective",
-      meaning: "A logarithmic measure of how much light a sample prevents from passing through.",
-      here: "A higher absorbance means less light passes through compared with a reference reading. In a clear coloured solution, more absorbing substance usually gives higher absorbance at the same wavelength.",
+      meaning: "A number that rises as less light passes through a sample, compared with a reference reading.",
+      here: "Absorbance is a logarithmic measure. In a clear coloured solution, more absorbing substance usually gives higher absorbance at the same wavelength.",
       sources: [practicals, colorimetry, assay], catchup: glucoseLesson,
     },
     {
@@ -357,7 +357,7 @@
     {
       id: "proportional", term: "Directly proportional", variants: ["directly proportional to", "direct proportion", "proportional"],
       topics: allTopics, status: "prerequisite", support: "selective",
-      meaning: "Describes quantities that change in a fixed ratio.",
+      meaning: "Two quantities change by the same factor, so their ratio stays constant.",
       example: "If one quantity doubles, the other doubles too.",
       sources: [maths, dictionary + "proportional"], catchup: graphsLesson,
     },
@@ -371,8 +371,7 @@
     {
       id: "proportion", term: "Proportion", variants: ["proportions"],
       topics: allTopics, status: "prerequisite", support: "increased",
-      meaning: "The amount of something considered relative to the whole.",
-      here: "Divide the part by the total.",
+      meaning: "The share of a whole made up by one part. Divide the part by the total.",
       example: "If 3 out of 12 cells are dividing, the proportion is ⟦3|12⟧ = 0.25, or 25%.",
       sources: [maths, dictionary + "proportion"], catchup: "#catchup-a2-mitindex",
     },
@@ -386,7 +385,7 @@
     {
       id: "significant-figures", term: "Significant figures", variants: ["significant figure"],
       topics: allTopics, status: "prerequisite", support: "increased",
-      meaning: "Digits used to express a measured or calculated value at a justified level of detail.", here: "Count from the first non-zero digit.",
+      meaning: "The digits that show how far a number is given or rounded. Count from the first non-zero digit.",
       example: "0.036 has two significant figures, 3 and 6.",
       sources: [maths, "https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures"],
     },
@@ -428,7 +427,7 @@
     {
       id: "error-bars", term: "Error bars", variants: ["error bar", "SD bars", "SD bar"],
       topics: [4, 7], prerequisites: ["graphs", "sampling"], status: "core", support: "selective",
-      meaning: "A mark on a graph indicating the uncertainty or variability associated with a plotted value.",
+      meaning: "Lines extending from plotted values to show spread or uncertainty.",
       here: "Check the figure legend to see whether the lines show standard deviation, standard error or another quantity.",
       sources: [maths, "https://pmc.ncbi.nlm.nih.gov/articles/PMC2064100/"], catchup: statsEvidenceLesson,
     },
@@ -494,8 +493,8 @@
     {
       id: "correlation", term: "Correlation", variants: ["correlated", "positive correlation", "negative correlation", "correlations"],
       topics: allTopics, prerequisites: ["graphs"], status: "core", support: "selective",
-      meaning: "A relationship where two measured variables change together; it does not by itself prove cause.",
-      here: "As one variable increases, the other can tend to increase or decrease.",
+      meaning: "A pattern where higher values of one variable tend to go with higher or lower values of another.",
+      here: "Correlation does not by itself prove cause.",
       sources: [maths, statistics + "12-2-scatter-plots"], catchup: statsLesson,
     },
     {
@@ -607,7 +606,7 @@
     {
       id: "evaluate", term: "Evaluate", variants: ["evaluate the claim", "evaluate the conclusion"],
       topics: allTopics, status: "prerequisite", support: "lookup",
-      meaning: "Judge how strong something is by considering evidence, strengths and limitations.",
+      meaning: "Make a judgement based on evidence.",
       sources: [commands, aqa + "/scheme-of-assessment"],
     },
     {

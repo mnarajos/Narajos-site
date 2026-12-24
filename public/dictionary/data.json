@@ -54,7 +54,6 @@
       "definition": "A logarithmic measure of how much light a sample prevents from passing through.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -366,13 +365,13 @@
       "id": "SCI-0024",
       "term": "adverse effect",
       "sense": "General",
-      "definition": "A harmful or unwanted effect resulting from treatment.",
+      "definition": "An unwanted harmful effect associated with a treatment.",
       "subject": "Biology",
       "courses": [
         "aaq"
       ],
       "note": "",
-      "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
       "aliases": [],
       "links": []
     },
@@ -529,8 +528,7 @@
       "courses": [
         "ks3",
         "gcse",
-        "alevel-biology",
-        "aaq"
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -541,13 +539,13 @@
       "id": "SCI-1078",
       "term": "allele frequency",
       "sense": "General",
-      "definition": "The proportion of all copies of a gene in a population represented by a particular allele.",
+      "definition": "The fraction of a gene’s copies in a population that are a particular version.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
       "aliases": [],
       "links": []
     },
@@ -1030,7 +1028,6 @@
       "definition": "Methods used to prevent unwanted microorganisms contaminating materials or samples.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -1840,8 +1837,7 @@
       "definition": "A tiny blood vessel with thin walls allowing substances to exchange with tissues.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "alevel-biology"
+        "ks3"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -2573,9 +2569,7 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "alevel-chemistry",
-        "alevel-biology",
-        "aaq"
+        "alevel-chemistry"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -3053,8 +3047,7 @@
       "courses": [
         "ks3",
         "gcse",
-        "alevel-chemistry",
-        "aaq"
+        "alevel-chemistry"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification",
@@ -3273,8 +3266,7 @@
       "definition": "Protecting living things, their habitats and natural resources.",
       "subject": "Biology",
       "courses": [
-        "gcse",
-        "alevel-biology"
+        "gcse"
       ],
       "note": "Not the conservation law for a physical quantity. Conservation can include managing habitats and species.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -3553,7 +3545,6 @@
         "gcse",
         "alevel-physics",
         "alevel-chemistry",
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -4477,13 +4468,13 @@
       "id": "SCI-0271",
       "term": "dominant allele",
       "sense": "General",
-      "definition": "An allele whose effect appears in a heterozygous individual for a simple dominant–recessive trait.",
+      "definition": "An allele that affects the trait even when just one copy is present.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
       "aliases": [],
       "links": []
     },
@@ -5400,7 +5391,6 @@
         "gcse",
         "alevel-physics",
         "alevel-chemistry",
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -5517,8 +5507,7 @@
       "definition": "Judge how strong something is by considering evidence, strengths and limitations.",
       "subject": "Cross-Science",
       "courses": [
-        "ks3",
-        "alevel-biology"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -6404,7 +6393,6 @@
       "definition": "Helping people understand inherited conditions, testing options and possible outcomes.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -6487,13 +6475,13 @@
       "id": "SCI-0394",
       "term": "genotype",
       "sense": "General",
-      "definition": "The alleles or genetic makeup of an organism, often for a particular gene.",
+      "definition": "The alleles an individual has for a gene or genes.",
       "subject": "Biology",
       "courses": [
         "aaq"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
       "aliases": [],
       "links": []
     },
@@ -7085,13 +7073,13 @@
       "id": "SCI-0430",
       "term": "homeostasis",
       "sense": "General",
-      "definition": "The regulation of internal conditions to keep them within limits needed for healthy functioning.",
+      "definition": "The maintenance of a constant internal body environment.",
       "subject": "Biology",
       "courses": [
         "aaq"
       ],
-      "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "note": "Internal conditions are regulated within suitable limits.",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
       "aliases": [],
       "links": []
     },
@@ -7657,13 +7645,13 @@
       "id": "SCI-0466",
       "term": "insulin",
       "sense": "General",
-      "definition": "A hormone that lowers blood glucose concentration by promoting uptake and storage of glucose.",
+      "definition": "A hormone made by pancreatic beta cells that lowers blood glucose concentration.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "note": "Insulin promotes uptake and storage of glucose.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
       "aliases": [],
       "links": []
     },
@@ -8894,9 +8882,7 @@
       "definition": "The sum of all the chemical reactions occurring in an organism or cell.",
       "subject": "Biology",
       "courses": [
-        "gcse",
-        "alevel-biology",
-        "aaq"
+        "gcse"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -9043,7 +9029,6 @@
       "courses": [
         "ks3",
         "gcse",
-        "alevel-biology",
         "aaq"
       ],
       "note": "GCSE AQA uses 'cell division by mitosis' while explicitly separating nuclear division from cytoplasmic division; AAQ can require more detailed stage knowledge.",
@@ -9303,13 +9288,13 @@
       "id": "SCI-1089",
       "term": "mRNA",
       "sense": "protein synthesis",
-      "definition": "Messenger RNA: a copy of genetic information transcribed from DNA that carries codons to a ribosome.",
+      "definition": "A copy of genetic information transcribed from DNA that carries codons to a ribosome.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
       "aliases": [],
       "links": []
     },
@@ -9393,7 +9378,6 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -9679,13 +9663,13 @@
       "id": "SCI-1063",
       "term": "nitrogen fixation",
       "sense": "General",
-      "definition": "Conversion of nitrogen gas into nitrogen-containing compounds organisms can use.",
+      "definition": "The conversion of nitrogen gas into ammonia.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "note": "Some microorganisms, including bacteria in legume root nodules, convert nitrogen gas to ammonia.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
       "aliases": [],
       "links": []
     },
@@ -10516,8 +10500,7 @@
       "definition": "A microorganism or other infectious agent that causes disease.",
       "subject": "Biology",
       "courses": [
-        "gcse",
-        "aaq"
+        "gcse"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -10953,8 +10936,7 @@
       "definition": "Plant tissue that transports dissolved sugars and other organic substances.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "alevel-biology"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -11149,13 +11131,13 @@
       "id": "SCI-0674",
       "term": "placenta",
       "sense": "General",
-      "definition": "An organ linking maternal and foetal circulations for exchange without normally mixing their blood.",
+      "definition": "An organ that enables exchange between maternal and foetal blood supplies during pregnancy.",
       "subject": "Biology",
       "courses": [
         "aaq"
       ],
-      "note": "",
-      "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
+      "note": "Maternal and foetal blood do not normally mix.",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
       "aliases": [],
       "links": []
     },
@@ -11379,13 +11361,13 @@
       "id": "SCI-1092",
       "term": "polypeptide",
       "sense": "proteins",
-      "definition": "A chain of many amino acids joined by peptide bonds.",
+      "definition": "A chain of many amino acids joined by peptide bonds. One or more of these chains make up a protein.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
       "aliases": [],
       "links": []
     },
@@ -11889,8 +11871,7 @@
       "definition": "The amount of something considered relative to the whole.",
       "subject": "Cross-Science",
       "courses": [
-        "ks3",
-        "alevel-biology"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -11904,8 +11885,7 @@
       "definition": "Describes quantities that change in a fixed ratio.",
       "subject": "Cross-Science",
       "courses": [
-        "ks3",
-        "alevel-biology"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -12463,8 +12443,7 @@
       "definition": "A cell or structure that detects a change in the environment.",
       "subject": "Biology",
       "courses": [
-        "gcse",
-        "alevel-biology"
+        "gcse"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -12489,13 +12468,13 @@
       "id": "SCI-0756",
       "term": "recessive allele",
       "sense": "General",
-      "definition": "An allele whose effect in a simple dominant–recessive trait appears when no dominant allele is present.",
+      "definition": "An allele whose effect on the trait is hidden when a dominant allele is also present.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "note": "For a simple trait, two recessive copies are needed to show the recessive trait.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
       "aliases": [],
       "links": []
     },
@@ -13303,13 +13282,13 @@
       "id": "SCI-1075",
       "term": "RNA interference",
       "sense": "General",
-      "definition": "A process where small RNAs reduce expression of matching genes.",
+      "definition": "Small RNA molecules reduce the amount of protein made using a particular messenger RNA.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "note": "Small RNAs can guide proteins to break down the messenger RNA or prevent it from being read.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
       "aliases": [],
       "links": []
     },
@@ -13331,13 +13310,13 @@
       "id": "SCI-1067",
       "term": "RuBisCO",
       "sense": "General",
-      "definition": "An enzyme that catalyses carbon fixation in the Calvin cycle.",
+      "definition": "The enzyme that helps carbon dioxide react with RuBP at the start of the Calvin cycle.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
       "aliases": [],
       "links": []
     },
@@ -13688,7 +13667,6 @@
       "definition": "The controlled return of useful substances from kidney tubules to the blood.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -13849,7 +13827,6 @@
         "gcse",
         "alevel-physics",
         "alevel-chemistry",
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -13890,13 +13867,13 @@
       "id": "SCI-1032",
       "term": "sink",
       "sense": "phloem translocation",
-      "definition": "A part of a plant where assimilates are used or stored after transport in phloem.",
+      "definition": "A part of a plant that takes up sugar from the phloem to use or store. Assimilates include sugars and amino acids.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
       "aliases": [],
       "links": []
     },
@@ -13966,8 +13943,7 @@
       "courses": [
         "ks3",
         "gcse",
-        "alevel-chemistry",
-        "alevel-biology"
+        "alevel-chemistry"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -13998,8 +13974,7 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "alevel-chemistry",
-        "alevel-biology"
+        "alevel-chemistry"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -14039,13 +14014,13 @@
       "id": "SCI-1033",
       "term": "source",
       "sense": "phloem translocation",
-      "definition": "A part of a plant where assimilates are produced or released into phloem.",
+      "definition": "A part of a plant that supplies sugars to the phloem. Assimilates include sugars and amino acids.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
       "aliases": [],
       "links": []
     },
@@ -14401,8 +14376,7 @@
       "definition": "The part of chromatography that stays in place as substances move through it.",
       "subject": "Chemistry",
       "courses": [
-        "gcse",
-        "alevel-biology"
+        "gcse"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -15291,13 +15265,13 @@
       "id": "SCI-1076",
       "term": "transcription factor",
       "sense": "General",
-      "definition": "A protein that influences transcription by binding DNA or interacting with transcription machinery.",
+      "definition": "A protein that binds to particular DNA sequences and helps increase or decrease transcription.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
       "aliases": [],
       "links": []
     },
@@ -15551,13 +15525,13 @@
       "id": "SCI-1090",
       "term": "tRNA",
       "sense": "protein synthesis",
-      "definition": "Transfer RNA: a molecule with an anticodon that carries a specific amino acid to a ribosome during translation.",
+      "definition": "A molecule with an anticodon that carries a specific amino acid to a ribosome during translation.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
       "aliases": [],
       "links": []
     },
@@ -16457,13 +16431,13 @@
       "id": "SCI-0989",
       "term": "zygote",
       "sense": "General",
-      "definition": "The single cell formed when the nuclei of sperm and egg combine.",
+      "definition": "The cell formed when the nuclei of sperm and egg fuse.",
       "subject": "Biology",
       "courses": [
         "aaq"
       ],
       "note": "",
-      "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
       "aliases": [],
       "links": []
     },
@@ -16871,8 +16845,7 @@
       "definition": "How well a microscope can show two nearby objects as separate objects.",
       "subject": "Biology",
       "courses": [
-        "gcse",
-        "aaq"
+        "gcse"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -18330,6 +18303,384 @@
       ],
       "note": "",
       "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1301",
+      "term": "concentration",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The amount of a named substance per unit volume of a solution or mixture.",
+      "subject": "Biology / Chemistry",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1302",
+      "term": "resolving power",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The ability to distinguish two close points as separate in an image.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1303",
+      "term": "pathogen",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A microorganism or other infectious agent that can cause disease.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1304",
+      "term": "allele",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A version of a gene.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1306",
+      "term": "chromatography",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A method that separates substances as they move at different rates through or over another material.",
+      "subject": "Chemistry",
+      "courses": [
+        "aaq"
+      ],
+      "note": "A stationary phase stays in place while a mobile phase moves.",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1307",
+      "term": "metabolism",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "All the chemical reactions taking place in an organism or cell.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1308",
+      "term": "metabolism",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "All the chemical reactions occurring in a cell or organism.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1309",
+      "term": "solute",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A substance dissolved in a liquid.",
+      "subject": "Chemistry",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1310",
+      "term": "solvent",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A substance that dissolves another substance. Water is the main solvent in cells.",
+      "subject": "Chemistry",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1311",
+      "term": "mitosis",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Division of a nucleus into two nuclei, each with the same set of chromosomes as the original nucleus.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Duplicated chromosomes are separated into two genetically identical sets.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1312",
+      "term": "capillary",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A very small blood vessel with a thin wall through which substances can pass between blood and tissues.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "The wall is thin enough for exchange of substances.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1313",
+      "term": "phloem",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Plant tissue that transports dissolved substances such as sucrose between different parts of a plant.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Phloem also transports amino acids.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1314",
+      "term": "natural selection",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Individuals with certain inherited features tend to leave more offspring in a particular environment. Over generations those features can become more common.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1315",
+      "term": "aseptic technique",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Working in ways that reduce the chance that unwanted microorganisms enter a sample or spread from it.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1316",
+      "term": "chromatography",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A way to separate a mixture by letting it travel with a liquid or gas over a material that stays still.",
+      "subject": "Chemistry",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Different substances move at different rates through the stationary phase.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1317",
+      "term": "stationary phase",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The material that stays in place during chromatography. It interacts differently with each substance in the sample.",
+      "subject": "Chemistry",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1318",
+      "term": "receptor",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A cell or nerve ending that detects a particular kind of change, such as light or pressure.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1320",
+      "term": "selective reabsorption",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Taking particular substances back into the blood from the fluid in a kidney tubule.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1323",
+      "term": "Conservation",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Protecting or managing species, habitats and biodiversity.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Not the conservation law for a physical quantity. Conservation can include managing habitats and species.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1324",
+      "term": "genetic counselling",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Support that helps people understand inherited risks, genetic test results and possible next choices.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1325",
+      "term": "absorbance",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A number that rises as less light passes through a sample, compared with a reference reading.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Absorbance is a logarithmic measure.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/practical-assessment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1326",
+      "term": "proportional",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Two quantities change by the same factor, so their ratio stays constant.",
+      "subject": "Cross-Science",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/mathematical-requirements-and-exemplifications",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1327",
+      "term": "proportion",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The share of a whole made up by one part. Divide the part by the total.",
+      "subject": "Cross-Science",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/mathematical-requirements-and-exemplifications",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1328",
+      "term": "significant figures",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The digits that show how far a number is given or rounded. Count from the first non-zero digit.",
+      "subject": "Cross-Science",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/mathematical-requirements-and-exemplifications",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1329",
+      "term": "error bar",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Lines extending from plotted values to show spread or uncertainty.",
+      "subject": "Cross-Science",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/mathematical-requirements-and-exemplifications",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1330",
+      "term": "correlation",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A pattern where higher values of one variable tend to go with higher or lower values of another.",
+      "subject": "Cross-Science",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Correlation does not by itself prove cause.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/mathematical-requirements-and-exemplifications",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1331",
+      "term": "evaluate",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Make a judgement based on evidence.",
+      "subject": "Cross-Science",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/professional-development/inside-assessment/bringing-assessment-to-life/biology",
       "aliases": [],
       "links": []
     }
