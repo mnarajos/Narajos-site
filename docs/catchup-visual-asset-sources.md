@@ -509,6 +509,8 @@ Non-commercial licences are allowed by the owner's decision of 22 December 2026 
 | `flashcard-photos/cells-with-dark-nuclei.webp` (480 x 823) | Photo bank `own-303` | Dr Narajos | Author's own photograph | Cropped, WebP | GCSE photo flashcard, eukaryotic cells |
 | `flashcard-photos/outer-cell-layer.webp` (800 x 528) | Photo bank `own-139` | Dr Narajos | Author's own photograph | Cropped, WebP | GCSE photo flashcard, epidermis |
 | `flashcard-photos/spiral-bands.webp` (800 x 616) | Photo bank `own-145` | Dr Narajos | Author's own photograph | Cropped, WebP | A-level photo flashcard, lignin |
+| `own-photos/cockroach-tracheae-stained.webp` (960 x 791) | Still from the clip `own-cockroach-tracheae-close.mp4` (bank `own-304`) | Dr Narajos | Author's own photograph | Cropped, WebP | A-level insect gas exchange notes; photo flashcard, trachea |
+| `flashcard-photos/ringed-tube-edge.webp` (640 x 828) | Still from the same clip | Dr Narajos | Author's own photograph | Cropped, WebP | A-level photo flashcard, trachea |
 
 Reused files already recorded for Human Biology: `hb-lung-mitochondrion-tem.webp` and `hb-blood-cells-sem.webp` (A-level microscopes, step "TEM and SEM") and `hb-gel-electrophoresis.webp` (A-level genetic fingerprinting notes). `hb-coeliac-biopsy.webp` (Coeliac_path.jpg, Samir, English Wikipedia, CC BY-SA 3.0; already used in Human Biology coursework) is also shown in Human Biology F174 biomarkers, step "Comparing samples".
 

@@ -26,15 +26,18 @@ const records = (page, engine) => page.evaluate(engine => JSON.parse(localStorag
 const saved = (page, key) => page.evaluate(key => JSON.parse(localStorage.getItem(key) || "null"), key);
 const card = page => page.locator(".kr-review-card").waitFor();
 const typed = page => page.locator("#kr-form").count().then(Boolean);
+// Photo cards often share a question ("What are they called?"), so a card is known by its setting and its question.
+// Not by its photo: a card with several shows the next one when it comes back.
+const clueOf = page => page.locator(".kr-review-card").evaluate(c => [c.querySelector(".kr-setting")?.innerText, c.querySelector(".kr-question")?.innerText].filter(Boolean).join(" | "));
 const expected = page => page.locator(".kr-result .kr-answer").first().textContent();
 // Give one answer. "right" types the expected answer or taps "I knew it"; "wrong" misses the card.
 async function answer(page, how) {
-  await card(page); const clue = await page.locator(".kr-question").innerText(), right = await expected(page);
+  await card(page); const clue = await clueOf(page), right = await expected(page);
   if (await typed(page)) {
     await page.locator("#kr-input").fill(how === "right" ? right : "zzzz"); await page.locator("#kr-input").press("Enter");
     if (how !== "right") {
       await page.locator("#kr-retype").waitFor(); await page.locator("#kr-next").click();
-      assert.equal(await page.locator(".kr-question").innerText(), clue, "a missed card is typed before moving on");
+      assert.equal(await clueOf(page), clue, "a missed card is typed before moving on");
       await page.locator("#kr-retype").fill(right); await page.locator("#kr-retype").press("Enter");
     } else await page.locator("#kr-next").click();
   } else {
@@ -97,9 +100,9 @@ try {
     const box = page.locator('input[data-krtopic="' + course.topic + '"]'); await box.check(); await page.getByRole("link", { name: "Learn new cards" }).click();
     await card(page); assert.equal(await page.locator("#kr-undo").count(), 0, course.name + ": nothing to undo on the first card");
     const first = (await saved(page, course.active)).queue[0], { clue } = await answer(page, "right"); await card(page);
-    assert((await records(page, course.engine))[first], course.name); assert.notEqual(await page.locator(".kr-question").innerText(), clue);
+    assert((await records(page, course.engine))[first], course.name); assert.notEqual(await clueOf(page), clue);
     await page.reload(); await page.locator("#kr-undo").focus(); await page.keyboard.press("Enter"); await page.locator("#kr-again").waitFor();
-    assert.equal(await page.locator(".kr-question").innerText(), clue, course.name + ": the last card is back with its answer showing");
+    assert.equal(await clueOf(page), clue, course.name + ": the last card is back with its answer showing");
     assert.equal((await records(page, course.engine))[first], undefined, course.name + ": its record is as it was before");
     assert.equal(await page.locator("#kr-undo").count(), 0, course.name + ": one step only");
     assert.match(await page.locator(".kr-review-card").locator("xpath=preceding-sibling::p").last().innerText(), /^0 of/, course.name);
