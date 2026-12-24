@@ -33,6 +33,7 @@ Accepted answers, wrong answers, spelling rules, hints, the Flip list, labels, s
 
 - Start every pull request from `main`. Do not build one pull request on top of another. If the next item needs the same file as an open pull request, add it to that pull request or take a different item.
 - Cover a whole subject or unit in one pull request, not one topic. Each pull request runs about 20 browser jobs.
+- If a behaviour check fails only because it expects old wording, an old entry ID or a card that is no longer Flip it, Codex updates that expectation in its own pull request and names it under "Verification". The test must still check the same behaviour. The same goes for an entry ID in `scripts/import-science-dictionary.py`.
 - If a check fails, read its log. Fix it if the change caused it. If not, run it again once. If it fails again, note it on issue #1244 and carry on with the next item.
 - If a card or definition looks wrong, use "Clear mistakes in a flashcard" below. If the fix needs the owner, write it down and carry on.
 

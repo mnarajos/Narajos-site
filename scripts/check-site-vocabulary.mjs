@@ -145,7 +145,7 @@ async function checkCourseContexts(page) {
   await close(page).click();
   await page.goto(base + "/science-catch-up/lesson/?topic=atomic-number");
   const atomicNucleus = await lookup(page, "nucleus", "Nucleus (atom)");
-  assert.match(atomicNucleus, /atom.*protons and neutrons/i);
+  assert.match(atomicNucleus, /atom.*protons and (?:usually )?neutrons/i);
   await close(page).click();
   await page.goto(base + "/science-catch-up/lesson/?topic=cell-structures");
   const cellNucleus = await lookup(page, "nucleus", "Nucleus (cell)");
