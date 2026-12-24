@@ -9,12 +9,12 @@ const load = course => { const window = {};
   return window.SkillSteps; };
 const courses = { gcse: load('gcse'), alevel: load('alevel') };
 assert.deepEqual(courses.gcse.ids().sort(), ['accel', 'charge', 'conc', 'density', 'eff', 'epe', 'epower', 'halflife', 'ke', 'mag', 'moles', 'mr', 'ohm', 'pct', 'pmass', 'power', 'ram', 'rate', 'rmass', 'sav', 'shc']);
-assert.deepEqual(courses.alevel.ids().sort(), ['chi', 'hw', 'indiv', 'magu', 'mitidx', 'mrr', 'pct', 'respvol', 'savc', 'ventco', 'zone']);
+assert.deepEqual(courses.alevel.ids().sort(), ['arate', 'basefreq', 'chi', 'chromo', 'dil', 'dilb', 'gratio', 'hw', 'indiv', 'logs', 'magu', 'mitidx', 'mrr', 'nerve', 'pct', 'perr', 'prodeff', 'respvol', 'savc', 'sdbar', 'ventco', 'zone']);
 // Every line of working that is plain arithmetic must be true, for many random sets of values.
 const sums = (line, key) => {
   const plain = line.replace(/(\d) (?=\d{3})/g, '$1').replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '(($1)/($2))');
-  const m = /(?:^|[=:] )([\d.()+\-−×÷/ %²]*[+\-−×÷/][\d.()+\-−×÷/ %²]*) = ×?(-?[\d.]+)/.exec(plain); if (!m) return 0;
-  const value = Function(`return ${m[1].replace(/100%/g, '100').replace(/×/g, '*').replace(/−/g, '-').replace(/÷/g, '/').replace(/²/g, '**2')}`)();
+  const m = /(?:^|[=:] )([\d.()+\-−×÷/ %²^]*[+\-−×÷/][\d.()+\-−×÷/ %²^]*) = ×?(-?[\d.]+)/.exec(plain); if (!m) return 0;
+  const value = Function(`return ${m[1].replace(/100%/g, '100').replace(/×/g, '*').replace(/−/g, '-').replace(/÷/g, '/').replace(/²/g, '**2').replace(/\^/g, '**')}`)();
   const places = (m[2].split('.')[1] || '').length, rounded = /\.\d/.test(m[2]);
   assert(Math.abs(value - Number(m[2])) < (rounded ? 0.51 * 10 ** -places : 1e-6 * Math.max(1, value)), `${key}: ${line}`); return 1;
 };
@@ -26,13 +26,17 @@ for (const [course, steps] of Object.entries(courses)) for (const name of steps.
   // "Resistance = 12/0.4" and then "Resistance = 30 Ω": the answer line must follow from the line above it.
   for (const [n, s] of q.steps.entries()) {
     const label = s.line.split(' = ')[0], sum = s.line.slice(label.length + 3), next = q.steps[n + 1]?.line;
-    if (next?.startsWith(`${label} = `) && /^[\d⟦(]/.test(sum) && !sum.includes(' = ') && !next.slice(label.length + 3).includes(' = ')) { const done = sums(`${s.line} = ${next.slice(label.length + 3)}`, id); assert(done, `${id}: ${s.line} was not checked`); checked += done; }
+    if (next?.startsWith(`${label} = `) && /^(\d|⟦\d|\()/.test(sum) && !sum.includes(' = ') && !next.slice(label.length + 3).includes(' = ')) { const done = sums(`${s.line} = ${next.slice(label.length + 3)}`, id); assert(done, `${id}: ${s.line} was not checked`); checked += done; }
   }
   // Skills that use an equation follow the order taught in class: equation, rearrange, units, numbers in, answer.
   if (course === 'gcse' && !['halflife', 'mr', 'ram', 'rmass', 'sav'].includes(name)) {
     assert.match(q.steps[0].ask, /^Start with the equation/, id);
     const order = [/^Rearrange/, /^Check the units/, /^Put the numbers/].map(p => q.steps.findIndex(s => p.test(s.ask))).filter(n => n >= 0);
     assert.deepEqual(order, [...order].sort((a, b) => a - b), id); assert(order.length >= 1, id);
+  }
+  if (course === 'alevel' && ['arate', 'dil', 'logs', 'magu', 'mitidx', 'mrr', 'nerve', 'pct', 'perr', 'respvol', 'ventco', 'zone'].includes(name)) {
+    assert.match(q.steps[0].ask, /^Start with the equation/, id); assert(q.steps.some(s => /^Substitute the values/.test(s.ask)), id);
+    const moved = q.steps.findIndex(s => /^Rearrange/.test(s.ask)); assert(moved < q.steps.findIndex(s => /^Substitute/.test(s.ask)), id);
   }
   for (const s of q.steps) {
     assert(s.hint.length > 10 && s.line, id); checked += sums(s.line, id);

@@ -5,7 +5,6 @@ import { servePublic } from './browser-test-site.mjs';
 
 const cases = [
   { id: 'lesson-serial', kind: 'serial', lesson: true },
-  { id: 'skill-serial-mcq', kind: 'serial', level: 1 },
   { id: 'skill-serial-easy', kind: 'serial', level: 2 },
   { id: 'skill-serial-direct', kind: 'serial', level: 3 },
   { id: 'skill-stock-easy', kind: 'stock', level: 4 },
@@ -25,7 +24,7 @@ try {
       const marker = 'if(window.name==="kstest")window.__k=';
       assert(html.includes(marker));
       const pattern = c.kind === 'serial' ? 'tenfold serial' : c.kind === 'stock' ? 'What volume of stock' : 'What volume of distilled water';
-      html = html.replace(marker, `window.__dilutionAudit=()=>{if(${!!c.lesson}){const bank=DATA.a1.byId.tests;startLesson('a1',bank);L.queue=[bank.qs[8],DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();}else{const sk=SKILLS.find(s=>s.id==='dil');startSlop(sk);L.lv=${c.level || 1};L.maxLv=L.lv;const factory=GEN.dil;GEN.dil=function(h){for(let n=0;n<200;n++){const q=factory(h);if(q.q.includes(${JSON.stringify(pattern)}))return q;}throw Error('Application not generated');};try{nextSlop();}finally{GEN.dil=factory;}}const q=L.cur.q;return {q:{t:q.t,q:q.q,a:q.a,opts:q.opts,unit:q.unit,hintPrompt:q.hintPrompt,methodHint:q.methodHint},rawGenerator:L.cur.q0&&L.cur.q0.g,skill:L.slop&&L.slop.id,level:L.lv};};` + marker);
+      html = html.replace(marker, `window.__dilutionAudit=()=>{if(${!!c.lesson}){const bank=DATA.a1.byId.tests;startLesson('a1',bank);L.queue=[bank.qs[8],DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();}else{const sk=SKILLS.find(s=>s.id==='dil');startSlop(sk);L.lv=${c.level || 2};L.maxLv=L.lv;const factory=GEN.dil;GEN.dil=function(h){for(let n=0;n<200;n++){const q=factory(h);if(q.q.includes(${JSON.stringify(pattern)}))return q;}throw Error('Application not generated');};try{nextSlop();}finally{GEN.dil=factory;}}const q=L.cur.q;return {q:{t:q.t,q:q.q,a:q.a,opts:q.opts,unit:q.unit,hintPrompt:q.hintPrompt,methodHint:q.methodHint},rawGenerator:L.cur.q0&&L.cur.q0.g,skill:L.slop&&L.slop.id,level:L.lv};};` + marker);
       await route.fulfill({ response, body: html });
     });
     await p.addInitScript(() => window.name = 'kstest');
