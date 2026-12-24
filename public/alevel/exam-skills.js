@@ -345,7 +345,7 @@
         box.innerHTML = (registry ? window[registry]?.render(family.topics?.[0], fig, Number(figIndex))
           : window.ALevelGuidedFigures?.render(fig, Number(figIndex))) || "";
         // The key figure keeps any looping animations placed above that note group's still figure.
-        if (index < 0 && registry === "ALevelCatchupFigures" && box.firstElementChild)
+        if (index < 0 && ["ALevelCatchupFigures", "ALevelCompactCells"].includes(registry) && box.firstElementChild)
           box.insertAdjacentHTML("afterbegin", window.ALevelLessonAnimations?.render(family.topics?.[0], fig, Number(figIndex)) || "");
         // One figure per step; wide scrollable diagrams keep their own layout.
         [...box.querySelectorAll(":scope > figure")].slice(1).forEach(extra => extra.remove());
