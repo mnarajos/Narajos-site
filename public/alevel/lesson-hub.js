@@ -53,7 +53,7 @@
   dihybrid:{video:DI_VIDEO,exam:ex("dihybrid","Derive gametes and crosses")},linkage:{video:DI_VIDEO},epistasis:{video:{id:"PnKPj0pkzdU",name:"Epistasis"}},
   mrrc:{skill:sk("mrr","Mark–release–recapture")}
  },a8:{
-  fragments:{skill:sk("frag","Restriction fragments"),simulation:"/teaching/simulations/gene-technologies/"},transfac:{exam:ex("regulation","Regulate gene expression"),simulation:GENEX+"tf"},epigen:{simulation:GENEX+"epi"},rnai:{simulation:GENEX+"si"},cancer:{simulation:"/teaching/simulations/gene-expression-mutation/?tab=cancer"},mut8:{simulation:"/teaching/simulations/gene-expression-mutation/"},fingerprint:{simulation:"/teaching/simulations/gene-technologies/?tab=gel"},invivo:{simulation:"/teaching/simulations/gene-technologies/?tab=rec"},probes:{simulation:"/teaching/simulations/gene-technologies/?tab=probe"},
+  fragments:{skills:[sk("frag","Restriction fragments"),sk("logs","Logarithms")],simulation:"/teaching/simulations/gene-technologies/"},transfac:{exam:ex("regulation","Regulate gene expression"),simulation:GENEX+"tf"},epigen:{simulation:GENEX+"epi"},rnai:{simulation:GENEX+"si"},cancer:{simulation:"/teaching/simulations/gene-expression-mutation/?tab=cancer"},mut8:{simulation:"/teaching/simulations/gene-expression-mutation/"},fingerprint:{simulation:"/teaching/simulations/gene-technologies/?tab=gel"},invivo:{simulation:"/teaching/simulations/gene-technologies/?tab=rec"},probes:{simulation:"/teaching/simulations/gene-technologies/?tab=probe"},
   genome:{practice:{href:"/alevel/independent-practice/stem-cell-evidence/#different-proteins",name:"same DNA, different proteins"}}
  },a2:{
   /* video: the Learn page of these lessons opens with a linked video (the learnVideo list in index.html). */
@@ -246,10 +246,10 @@
  function sameTab(href){return /^\/alevel\//.test(href)&&href.split("?")[0]!==MUSCLE;}
  function lessonFromHash(){
   var h=location.hash.slice(1),m;
-  // RP2 keeps its own resource controls; only add its curated video on Learn.
-  if(/^practical-2\?route=learn(?:&.*)?$/.test(h))return {t:"a2",id:"mitindex",videoOnly:true};
+  // RP2 keeps its own resource controls; only add its curated video on Learn, and its maths skill at the end.
+  if(/^practical-2\?route=learn(?:&.*)?$/.test(h))return {t:"a2",id:"mitindex",videoOnly:true,bottom:true};
   if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)(?:-\d+)?(?:\?.*)?$/.exec(h)))return {t:m[1],id:m[2],bottom:!/[-?]/.test(h.slice(("catchup-"+m[1]+"-"+m[2]).length))};
-  if(/^theory-a2-osmosis(\?route=learn.*)?$/.test(h))return {t:"a2",id:"osmosis"};
+  if(/^theory-a2-osmosis(\?route=learn.*)?$/.test(h))return {t:"a2",id:"osmosis",bottom:true};
   if((m=/^immunity-([a-z0-9]+)(\?route=learn.*)?$/.exec(h)))return {t:"a2",id:m[1]};
   return window.ALevelHubLesson?window.ALevelHubLesson(location.hash):null;
  }
@@ -261,7 +261,7 @@
  function place(main){
   if(!main)return;
   var lesson=lessonFromHash(),x=lesson&&active(lesson.t)?extras(lesson.t,lesson.id):{skills:[]};
-  if(lesson&&lesson.videoOnly)x={video:x.video,skills:[]};
+  if(lesson&&lesson.videoOnly)x={video:x.video,skills:x.skills};
   var nav=main.querySelector("nav.learning-routes,.osm-routes");
   var anchor=nav||(x.video&&x.video.id?main.querySelector("h1"):null);
   var key=lesson&&anchor&&(x.practice||x.practical||x.skills.length||x.exam||(x.simulation&&!x.inPage)||(x.video&&x.video.id)||x.activity)?lesson.t+"-"+lesson.id:"";
@@ -275,7 +275,7 @@
   if(x.simulation&&!x.inPage)links.push('<a class="al-quiet-link" href="'+esc(x.simulation)+'"'+(sameTab(x.simulation)?'':' target="_blank" rel="noopener noreferrer"')+'>'+moreIcon("simulation")+'Simulation'+(sameTab(x.simulation)?'':'<span class="sr-only"> (opens in a new tab)</span>')+'</a>');
   /* A curated video: the same icon as on the topic page, then a short title. This replaces the older "play, title, name, arrow" link. */
   if(x.video&&x.video.id)links.push('<a class="al-quiet-link" href="https://www.youtube.com/watch?v='+x.video.id+(x.video.start?'&amp;t='+x.video.start+'s':'')+'" target="_blank" rel="noopener noreferrer">'+moreIcon("video")+'<span class="sr-only">Video: </span>'+esc(x.video.name)+'<span class="sr-only"> (opens YouTube in a new tab)</span></a>');
-  x.skills.forEach(function(k){links.push('<a class="al-quiet-link" href="#practice-'+k.id+'">'+moreIcon("skill")+'<span class="sr-only">Maths skill: </span>'+esc(k.name)+'</a>');});
+  if(!lesson.videoOnly)x.skills.forEach(function(k){links.push('<a class="al-quiet-link" href="#practice-'+k.id+'">'+moreIcon("skill")+'<span class="sr-only">Maths skill: </span>'+esc(k.name)+'</a>');});
   if(x.activity)links.push('<a class="al-quiet-link" href="'+esc(x.activity.href)+'">'+moreIcon("challenge")+'<span class="sr-only">Challenge activity: </span>'+esc(x.activity.name)+'</a>');
   if(x.exam)links.push('<a class="al-quiet-link" href="'+esc(x.exam.href)+'">'+moreIcon("exam")+'<span class="sr-only">Exam skill: </span>'+esc(x.exam.name)+'</a>');
   anchor.insertAdjacentHTML("afterend",'<nav class="lesson-more" data-lesson="'+key+'" aria-label="More for this lesson"><span class="lesson-more-label">More:</span><span class="lesson-more-clip"><span class="lesson-more-list">'+links.map(function(l){return '<span class="lesson-more-item">'+l+'</span>';}).join("")+'</span></span></nav>');
@@ -285,8 +285,13 @@
   var TIPS={practice:"Independent Practice",practical:"Required practical",simulation:"Simulation",video:"Video",skill:"Maths skill",exam:"Exam skill",challenge:"Challenge activity"};
   [].slice.call(main.querySelectorAll(".lesson-more a")).forEach(function(a){var svg=a.querySelector("svg[data-kind]");if(svg&&TIPS[svg.dataset.kind])a.dataset.tip=TIPS[svg.dataset.kind];});
   tidyDuplicates(main);
-  if(lesson.bottom&&x.practice){
-   var html='<section class="lesson-next" aria-labelledby="lesson-next-heading"><h2 id="lesson-next-heading">After this lesson</h2><p>Practise on your own, in your exercise book, without your notes.</p><p>'+practiceLink(x.practice,"btn primary","Next: Independent Practice")+(x.practice.time?' <span class="lesson-next-time">'+esc(x.practice.time)+'</span>':'')+'</p></section>';
+  /* "After this lesson": the maths skill comes first, because it is taught in steps; Independent Practice is without notes. */
+  if(lesson.bottom&&(x.practice||x.skills.length)){
+   var steps=window.SkillSteps,html='<section class="lesson-next" aria-labelledby="lesson-next-heading"><h2 id="lesson-next-heading">After this lesson</h2>';
+   if(x.skills.length)html+='<p>'+(steps&&x.skills.every(function(k){return steps.has(k.id);})?'Practise the calculation. The first question goes one step at a time.':'Practise the skill, with new values each time.')+'</p><p class="lesson-next-skills">'+
+    x.skills.map(function(k,i){return '<a class="btn'+(x.practice||i?'':' primary')+'" href="#practice-'+k.id+'">Practise: '+esc(k.name)+'</a>';}).join(" ")+'</p>';
+   if(x.practice)html+='<p>Practise on your own, in your exercise book, without your notes.</p><p>'+practiceLink(x.practice,"btn primary","Next: Independent Practice")+(x.practice.time?' <span class="lesson-next-time">'+esc(x.practice.time)+'</span>':'')+'</p>';
+   html+='</section>';
    var pager=main.querySelector(".lesson-pager");
    if(pager)pager.insertAdjacentHTML("beforebegin",html);else main.insertAdjacentHTML("beforeend",html);
   }
