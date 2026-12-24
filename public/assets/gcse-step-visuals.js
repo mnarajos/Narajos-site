@@ -118,18 +118,17 @@ function glucoseControl() {
 }
 
 function gasPressure() {
-  const points = [[30,52],[72,44],[112,61],[43,99],[95,108],[132,92]];
-  const panel = (offset, length) => {
-    const particles = points.map(([x,y],i) => {
-      const dx = i % 2 ? -length : length;
-      return circle(x+offset,y,5,"#c2dfed",blue)+arrow(x+offset,y,x+offset+dx,y,blue,1.2);
+  // Each particle keeps its position and direction. Only the length of its arrow changes.
+  const particles = [[34,58,-40],[88,46,-10],[124,66,130],[38,110,-60],[80,76,100],[120,114,-60]];
+  const panel = (offset, length) => '<rect x="'+(10+offset)+'" y="28" width="140" height="105" fill="none" stroke="'+ink+'" stroke-width="2"/>' +
+    particles.map(([x,y,turn]) => {
+      const c = Math.cos(turn*Math.PI/180), s = Math.sin(turn*Math.PI/180);
+      return arrow(+(x+offset+c*6).toFixed(1),+(y+s*6).toFixed(1),+(x+offset+c*(6+length)).toFixed(1),+(y+s*(6+length)).toFixed(1),blue,1.6)+circle(x+offset,y,5.5,"#c2dfed",blue);
     }).join("");
-    return '<rect x="'+(10+offset)+'" y="28" width="140" height="105" fill="none" stroke="'+ink+'" stroke-width="2"/>'+particles;
-  };
   return picture("Gas in the same rigid container", diagram(
-    "Two containers of equal volume contain the same number of gas particles. The arrows in the warmer container are longer, representing higher average particle speed. Faster particles collide with the walls more often and transfer more momentum per collision.",
-    panel(0,8)+panel(160,17)+text(80,157,"Cooler",ink,16)+text(240,157,"Warmer",ink,16),320,174),
-    "Compare the motion arrows. Particle number, particle size and container volume stay the same; particles move in many directions in a real gas.");
+    "Two containers of equal volume contain the same number of gas particles, moving in different directions. Each particle has an arrow. The arrows in the warmer container are more than twice as long, representing higher average particle speed. Faster particles collide with the walls more often and transfer more momentum per collision.",
+    panel(0,13)+panel(160,29)+text(80,157,"Cooler",ink,18)+text(240,157,"Warmer",ink,18),320,174),
+    "Longer arrows show faster particles. The number of particles, their size and the volume of the container stay the same.");
 }
 
 export const gcseStepVisuals = {

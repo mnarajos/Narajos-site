@@ -1200,11 +1200,12 @@ function alphaDecay() {
     'Compare the mass numbers and proton numbers before and after emission. The nuclei are simplified models.',195);
 }
 function electricalPower() {
+  const second=(x,n)=>'<rect x="'+x+'" y="66" width="84" height="54" fill="#f6dfae" stroke="#8c6410" stroke-width="2"/>'+text(x+42,100,'10 J','#000',19)+text(x+42,144,n,'#000',18);
   return fig('Power and energy',
-    'A device supplied at 5 volts drawing 2 amperes transfers energy at 10 watts, because power equals potential difference times current. Over 3 seconds it transfers 30 joules, because energy equals power times time.',
-    '<path d="M35 38 H138 V112 H35 Z" fill="#eef5f5" stroke="'+teal+'" stroke-width="2"/>'+circle(86,75,20,'white',ink)+text(86,81,'P',ink,18)+
-    text(212,42,'5 V × 2 A',blue,16)+text(212,70,'= 10 W',teal,17)+arrow(212,78,212,100,rust,2)+text(212,125,'10 W × 3 s',blue,16)+text(212,151,'= 30 J',teal,17),
-    'First calculate joules transferred each second, then multiply by time. These values are a worked example.',170);
+    'The power of a device is 5 volts times 2 amperes, which equals 10 watts. Three equal blocks side by side stand for the first, second and third seconds. Each block is 10 joules. Together the three blocks are 30 joules.',
+    text(160,34,'5 V × 2 A = 10 W','#000',19)+second(34,'1st s')+second(118,'2nd s')+second(202,'3rd s')+
+    '<path d="M34 158 V168 H286 V158" fill="none" stroke="#000" stroke-width="1.5"/>'+text(160,194,'30 J','#000',19),
+    'A power of 10 W means that 10 J is transferred every second. In 3 s, the energy transferred is 10 W × 3 s = 30 J.',206);
 }
 function contraception() {
   return fig('Two ways to prevent pregnancy',
@@ -1434,16 +1435,19 @@ function magnesiumOxideMass() {
 }
 function magnesiumYield(){return grouped(molarRatio,magnesiumOxideMass);}
 export function plantPaths() {
+  const water='#1f6fc4', sugar='#b4540a', k='#000';
+  const tube=(x,fill,edge)=>'<rect x="'+x+'" y="30" width="22" height="200" fill="'+fill+'"/><path d="M'+x+' 30V230M'+(x+22)+' 30V230" stroke="'+edge+'" stroke-width="1.8"/>';
   return fig('Water and sugar transport',
-    'Water enters roots and moves upwards in xylem to the leaf. Water vapour leaves the leaf. Sugars made in a mature source leaf are transported in phloem to a sink such as a growing root; phloem movement depends on source and sink. The stem is drawn as one continuous tube that carries on into the roots.',
-    '<path d="M137 53 Q87 15 49 48 Q76 84 137 68 M183 53 Q233 15 271 48 Q244 84 183 68" fill="#d8eddb" stroke="'+teal+'" stroke-width="2"/>'+
-    '<defs><linearGradient id="pp-sg" gradientUnits="userSpaceOnUse" x1="0" y1="47" x2="0" y2="178"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.1" stop-color="#fff"/><stop offset="0.72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="pp-sm" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="260"><rect width="320" height="260" fill="url(#pp-sg)"/></mask>'+
-    '<linearGradient id="pp-rg" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="220"><stop offset="0" stop-color="#fff"/><stop offset="0.6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="pp-rm" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="260"><rect width="320" height="260" fill="url(#pp-rg)"/></mask></defs>'+
-    '<g mask="url(#pp-sm)"><rect x="137" y="47" width="46" height="131" fill="#e9efe0"/><path d="M137 47V178M183 47V178" fill="none" stroke="'+teal+'" stroke-width="2"/></g>'+
-    '<g mask="url(#pp-rm)" fill="none" stroke-linecap="butt"><path d="M160 160 Q152 198 112 215 M160 160 Q168 198 208 215" stroke="'+teal+'" stroke-width="11"/><path d="M160 160 Q152 198 112 215 M160 160 Q168 198 208 215" stroke="#e9efe0" stroke-width="7"/></g>'+
-    arrow(149,150,149,65,blue,2)+arrow(171,72,171,150,rust,2)+arrow(69,40,49,17,blue,2)+arrow(239,40,259,17,blue,2)+
-    text(84,100,'Xylem',blue,15)+text(84,132,'water up',blue,14)+text(239,98,'Phloem',rust,15)+text(239,130,'sugar to',rust,14)+text(239,162,'root sink',rust,14)+text(160,241,'Roots',ink,15),
-    'Trace water up the xylem and sugar from the source leaf to a root sink. Phloem direction varies with source and sink.',255);
+    'A plant stem cut open to show two tubes side by side, with a leaf on each side and roots at the bottom. In the xylem, a blue wavy arrow shows water moving up from the roots. In the phloem, an orange arrow points down from the level of the leaves towards the roots and another points up towards the growing tip. A blue wavy arrow shows water vapour leaving a leaf. The stem carries on above and below the part shown.',
+    '<defs><linearGradient id="pp-sg" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="230"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.12" stop-color="#fff"/><stop offset="0.86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="pp-rg" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="232"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="pp-rm" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="290"><rect width="320" height="290" fill="url(#pp-rg)"/></mask><mask id="pp-sm" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="290"><rect width="320" height="290" fill="url(#pp-sg)"/></mask></defs>'+
+    '<g mask="url(#pp-rm)" fill="none" stroke-linecap="round"><path d="M146 196 V214 Q142 246 100 262 M160 196 V272 M174 196 V214 Q178 246 220 262" stroke="'+teal+'" stroke-width="13"/><path d="M146 196 V214 Q142 246 100 262 M160 196 V272 M174 196 V214 Q178 246 220 262" stroke="#e9e3cf" stroke-width="9"/></g>'+
+    '<path d="M126 92 Q92 44 26 62 Q58 116 126 108 Z M194 92 Q228 44 294 62 Q262 116 194 108 Z" fill="#cfe9cf" stroke="'+teal+'" stroke-width="2"/><path d="M126 100 Q84 84 40 67 M194 100 Q236 84 280 67" fill="none" stroke="'+teal+'" stroke-width="1.4"/>'+
+    '<g mask="url(#pp-sm)"><rect x="126" y="30" width="68" height="200" fill="#e3f0dc"/><path d="M126 30V92M126 108V230M194 30V92M194 108V230" stroke="'+teal+'" stroke-width="2"/>'+tube(134,'#e1effa','#23558c')+tube(164,'#fbe8d6','#b4540a')+'</g>'+
+    photon(145,212,145,52,water,3.2,15,2.4)+arrow(175,108,175,212,sugar,2.4)+arrow(175,92,175,50,sugar,2.4)+
+    photon(62,84,62,128,water,3,13,2.4)+labelUnit(28,146,['Water','vapour']).replace('font-weight="400"','font-weight="650"').replace(ink,k)+
+    text(56,204,'Xylem',k,18)+line(88,198,137,198,k,1.3)+text(264,204,'Phloem',k,18)+line(228,198,183,198,k,1.3)+
+    text(252,30,'Leaf',k,18)+line(252,36,246,66,k,1.3)+text(264,248,'Roots',k,18)+line(236,244,201,252,k,1.3),
+    'Xylem carries water up from the roots (blue wavy arrow). Phloem carries dissolved sugars from the leaves to the rest of the plant, both up and down (orange arrows).',284);
 }
 function rootHairOsmosis() {
   // Cell drawn as on AQA papers: pale wall band, membrane close against it, pale cytoplasm,
@@ -1467,12 +1471,21 @@ function rootHairOsmosis() {
     'Follow water across the wall and the cell membrane into the cytoplasm. Net osmosis occurs when the soil solution is more dilute than the cell contents.',250);
 }
 function leafVapourPath() {
+  const k='#000', wall='#2f6f4f', green='#c4e6bd';
+  const cell=(x,y,rx,ry)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+green+'" stroke="'+wall+'" stroke-width="2"/>'+[[-.55,-.2],[-.15,.4],[.3,-.35],[.6,.25]].map(([a,b])=>'<ellipse cx="'+(x+rx*a).toFixed(1)+'" cy="'+(y+ry*b).toFixed(1)+'" rx="4" ry="2.6" fill="#3b8a45"/>').join('');
+  const skin=(x,w)=>'<rect x="'+x+'" y="152" width="'+w+'" height="26" rx="6" fill="#dcefd9" stroke="'+wall+'" stroke-width="2"/>';
+  const guard=s=>{const x=v=>112+s*v;return '<path d="M'+x(14)+' 148Q'+x(34)+' 146 '+x(34)+' 165Q'+x(34)+' 184 '+x(14)+' 182Q'+x(7)+' 165 '+x(14)+' 148Z" fill="'+green+'" stroke="'+wall+'" stroke-width="2"/>';};
   return fig('Water vapour leaves a leaf',
-    'Water evaporates from moist leaf cells into an internal air space, then water vapour diffuses out through the stoma, the pore between guard cells. The leaf section is simplified.',
-    '<ellipse cx="160" cy="55" rx="56" ry="31" fill="#d9eedc" stroke="'+teal+'" stroke-width="2"/>'+text(160,61,'Leaf cell',ink,15)+text(65,135,'Air space',ink,15)+
-    '<path d="M25 185 H142 M178 185 H295" fill="none" stroke="'+ink+'" stroke-width="3"/><path d="M142 173 Q128 185 142 197 Q150 185 142 173 Z M178 173 Q192 185 178 197 Q170 185 178 173 Z" fill="#b5dec9" stroke="'+teal+'" stroke-width="2"/>'+
-    arrow(160,92,160,216,blue,3)+text(80,235,'Water vapour',blue,14)+text(247,235,'Stoma',ink,15)+line(222,222,168,185,ink,1.5),
-    'Follow the vapour arrow from the leaf air space through the pore. The stoma is the opening between the two guard cells.',255);
+    'The lower part of a leaf cut across. Rounded green cells surround an air space. Below them is a layer of flat cells with a stoma, a gap between two guard cells. A blue wavy arrow shows water vapour moving from the surface of a cell, through the air space and out through the stoma into the air below the leaf.',
+    cell(46,36,36,21)+cell(122,34,36,21)+cell(182,40,28,21)+cell(36,84,28,19)+cell(181,92,28,19)+cell(40,128,30,17)+cell(181,132,28,15)+
+    skin(6,34)+skin(42,34)+skin(148,34)+skin(184,28)+guard(-1)+guard(1)+
+    photon(108,58,108,222,'#1f6fc4',3.6,17,2.6)+
+    text(108,244,'Water vapour',k,18)+
+    text(221,46,'Leaf cell',k,18,'start')+line(217,40,198,40,k,1.3)+
+    text(221,118,'Air space',k,18,'start')+line(217,112,140,112,k,1.3)+
+    labelUnit(221,164,['Guard','cell']).replace('font-weight="400"','font-weight="650"').replace(ink,k)+line(217,158,139,162,k,1.3)+
+    text(186,216,'Stoma',k,18,'start')+line(182,208,117,166,k,1.3),
+    'Water evaporates from the surfaces of the cells into the air space. The water vapour then diffuses out through the stoma, the gap between the two guard cells.',256);
 }
 function hollowXylem() {
   return fig('A hollow xylem vessel',
