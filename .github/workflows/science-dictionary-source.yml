@@ -5,16 +5,32 @@ on:
     branches: [main]
     paths:
       - 'data/science-dictionary/**'
+      - 'public/gcse/cards-*.js'
+      - 'public/human-biology/content-f170.js'
+      - 'public/human-biology/cards-f171.js'
+      - 'public/alevel/flashcard-data.js'
       - 'public/dictionary/data.json'
       - 'scripts/import-science-dictionary.py'
       - 'scripts/check-science-dictionary-source.py'
+      - 'scripts/check-flashcard-dictionary-answer-wording.mjs'
+      - 'scripts/check-alevel-flashcard-terms-answer-wording.mjs'
+      - 'scripts/check-human-flashcard-terms-answer-wording.mjs'
+      - 'scripts/check-gcse-flashcard-terms-answer-wording.mjs'
       - '.github/workflows/science-dictionary-source.yml'
   pull_request:
     paths:
       - 'data/science-dictionary/**'
+      - 'public/gcse/cards-*.js'
+      - 'public/human-biology/content-f170.js'
+      - 'public/human-biology/cards-f171.js'
+      - 'public/alevel/flashcard-data.js'
       - 'public/dictionary/data.json'
       - 'scripts/import-science-dictionary.py'
       - 'scripts/check-science-dictionary-source.py'
+      - 'scripts/check-flashcard-dictionary-answer-wording.mjs'
+      - 'scripts/check-alevel-flashcard-terms-answer-wording.mjs'
+      - 'scripts/check-human-flashcard-terms-answer-wording.mjs'
+      - 'scripts/check-gcse-flashcard-terms-answer-wording.mjs'
       - '.github/workflows/science-dictionary-source.yml'
   workflow_dispatch:
 
@@ -32,6 +48,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -39,3 +58,9 @@ jobs:
         run: python -m pip install openpyxl==3.1.5
       - name: Check approved source reproduces published data
         run: python scripts/check-science-dictionary-source.py
+      - name: Check flashcard reviews and added-term searches
+        run: |
+          node scripts/check-flashcard-dictionary-answer-wording.mjs
+          node scripts/check-alevel-flashcard-terms-answer-wording.mjs
+          node scripts/check-human-flashcard-terms-answer-wording.mjs
+          node scripts/check-gcse-flashcard-terms-answer-wording.mjs

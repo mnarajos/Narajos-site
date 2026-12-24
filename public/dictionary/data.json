@@ -15105,7 +15105,8 @@
       "definition": "A chemical change in which heating causes a compound to break down into simpler substances.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -21195,10 +21196,11 @@
     {
       "id": "SCI-1492",
       "term": "Pancreas",
-      "sense": "OCR Cambridge Advanced National Human Biology",
+      "sense": "General",
       "definition": "An organ that releases digestive enzymes and hormones, including insulin.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
@@ -21934,6 +21936,88 @@
       "aliases": [
         "atria",
         "the atria"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1542",
+      "term": "left ventricle",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The heart chamber that pumps oxygenated blood to the body.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1543",
+      "term": "hydrogen",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A gas that burns with a squeaky pop. Its formula is H₂.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "H2",
+        "H₂"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1544",
+      "term": "oxygen",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A gas, O₂, that supports combustion and is used in aerobic respiration.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "A glowing splint relights in oxygen.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "O2",
+        "O₂"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1545",
+      "term": "carbon dioxide",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A gas, CO₂, produced in aerobic respiration and when carbon-containing fuels burn completely. It turns limewater cloudy.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "CO2",
+        "CO₂"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1546",
+      "term": "sulfur dioxide",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A gas, SO₂, formed when sulfur burns in oxygen; it can contribute to acid rain.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "SO2",
+        "SO₂"
       ],
       "links": []
     }

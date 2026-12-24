@@ -86,7 +86,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes bacterial chromosome structure rather than asking for a named term."
     },
     {
       "course": "gcse",
@@ -174,10 +174,11 @@
       "id": "b2-008",
       "q": "Which part of the heart pumps oxygenated blood to the body?",
       "a": "Left ventricle",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "entry": "SCI-1542",
+      "definition": "The heart chamber that pumps oxygenated blood to the body.",
+      "result": "agrees",
+      "reason": "The GCSE entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-gcse-2026-12"
     },
     {
       "course": "gcse",
@@ -187,7 +188,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "States haemoglobin's function rather than asking for its name."
     },
     {
       "course": "gcse",
@@ -419,10 +420,11 @@
       "id": "b5-005",
       "q": "Which organ detects changes in blood glucose concentration?",
       "a": "Pancreas",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "entry": "SCI-1492",
+      "definition": "An organ that releases digestive enzymes and hormones, including insulin.",
+      "result": "agrees",
+      "reason": "The GCSE entry covers the technical term tested in this card. AQA 8464 biology specification: https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "dictionaryAddition": "flashcard-key-term-gcse-2026-12"
     },
     {
       "course": "gcse",
@@ -450,7 +452,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Lists kidney functions rather than asking for a term."
     },
     {
       "course": "gcse",
@@ -525,7 +527,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Names two sources of variation rather than a single term."
     },
     {
       "course": "gcse",
@@ -582,7 +584,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Defines a producer rather than asking for the term."
     },
     {
       "course": "gcse",
@@ -592,7 +594,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Explains the meaning of food-chain arrows rather than naming a term."
     },
     {
       "course": "gcse",
@@ -656,7 +658,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Explains stability of a community rather than naming a term."
     },
     {
       "course": "gcse",
@@ -720,7 +722,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes the arrangement of electrons rather than asking for a term."
     },
     {
       "course": "gcse",
@@ -748,7 +750,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes an experimental observation rather than naming a term."
     },
     {
       "course": "gcse",
@@ -938,7 +940,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Lists products of an acid-metal reaction rather than naming a single term."
     },
     {
       "course": "gcse",
@@ -948,7 +950,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Lists products of an acid-carbonate reaction rather than naming a single term."
     },
     {
       "course": "gcse",
@@ -1022,7 +1024,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes products of a metal-acid reaction rather than naming a term."
     },
     {
       "course": "gcse",
@@ -1056,10 +1058,11 @@
       "id": "c5-004",
       "q": "Give one example of an endothermic process.",
       "a": "Thermal decomposition",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "entry": "SCI-0908",
+      "definition": "A chemical change in which heating causes a compound to break down into simpler substances.",
+      "result": "agrees",
+      "reason": "The GCSE entry covers the technical term tested in this card. AQA 8464 chemistry specification: https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "dictionaryAddition": "flashcard-key-term-gcse-2026-12"
     },
     {
       "course": "gcse",
@@ -1278,7 +1281,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Explains a hydrocarbon boiling-point trend rather than naming a term."
     },
     {
       "course": "gcse",
@@ -1351,37 +1354,40 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Interprets a chromatogram rather than naming a term."
     },
     {
       "course": "gcse",
       "id": "c8-007",
       "q": "What gas gives a squeaky pop with a lit splint?",
       "a": "Hydrogen",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "entry": "SCI-1543",
+      "definition": "A gas that burns with a squeaky pop. Its formula is H₂.",
+      "result": "agrees",
+      "reason": "The GCSE entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-gcse-2026-12"
     },
     {
       "course": "gcse",
       "id": "c8-008",
       "q": "Which gas relights a glowing splint?",
       "a": "Oxygen",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "entry": "SCI-1544",
+      "definition": "A gas, O₂, that supports combustion and is used in aerobic respiration.",
+      "result": "agrees",
+      "reason": "The GCSE entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-gcse-2026-12"
     },
     {
       "course": "gcse",
       "id": "c8-009",
       "q": "Which gas turns limewater cloudy?",
       "a": "Carbon dioxide",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "entry": "SCI-1545",
+      "definition": "A gas, CO₂, produced in aerobic respiration and when carbon-containing fuels burn completely. It turns limewater cloudy.",
+      "result": "agrees",
+      "reason": "The GCSE entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-gcse-2026-12"
     },
     {
       "course": "gcse",
@@ -1391,7 +1397,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes a litmus colour change rather than naming a term."
     },
     {
       "course": "gcse",
@@ -1461,10 +1467,11 @@
       "id": "c9-008",
       "q": "What gas forms when sulfur-containing fuels burn?",
       "a": "Sulfur dioxide",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "entry": "SCI-1546",
+      "definition": "A gas, SO₂, formed when sulfur burns in oxygen; it can contribute to acid rain.",
+      "result": "agrees",
+      "reason": "The GCSE entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-gcse-2026-12"
     },
     {
       "course": "gcse",
@@ -1564,7 +1571,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes how to prevent rust rather than asking for a term."
     },
     {
       "course": "gcse",
@@ -1655,7 +1662,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Gives ways to reduce heat transfer rather than naming a term."
     },
     {
       "course": "gcse",
@@ -2017,7 +2024,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Gives an equation for moment rather than asking for a term."
     },
     {
       "course": "gcse",
@@ -2127,7 +2134,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes how like magnetic poles interact rather than naming a term."
     },
     {
       "course": "gcse",
@@ -2137,7 +2144,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes how unlike magnetic poles interact rather than naming a term."
     },
     {
       "course": "gcse",
