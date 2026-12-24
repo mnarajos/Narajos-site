@@ -1915,12 +1915,12 @@
       "id": "SCI-0119",
       "term": "carbon footprint",
       "sense": "General",
-      "definition": "The total greenhouse gas emissions caused directly and indirectly by an activity, often expressed as CO₂ equivalent.",
+      "definition": "The total greenhouse gas emissions associated with a product, activity or person, expressed as carbon dioxide equivalent.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "This includes direct and indirect emissions.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
       "aliases": [],
       "links": []
@@ -7860,13 +7860,13 @@
       "id": "SCI-0476",
       "term": "ionic compound",
       "sense": "General",
-      "definition": "A compound made of positive and negative ions held together by ionic bonding.",
+      "definition": "A compound made of positive and negative ions held together by strong electrostatic attraction.",
       "subject": "Chemistry",
       "courses": [
         "ks3",
         "gcse"
       ],
-      "note": "",
+      "note": "This attraction is ionic bonding.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
       "aliases": [],
       "links": []
@@ -12457,12 +12457,12 @@
       "id": "SCI-0750",
       "term": "reaction profile",
       "sense": "General",
-      "definition": "A diagram showing how the energies of reactants and products vary during a reaction.",
+      "definition": "A diagram showing the energy of the chemicals before, during and after a reaction.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "A reaction profile shows the relative energies of reactants and products and the activation-energy peak.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
       "aliases": [],
       "links": []
@@ -16471,7 +16471,7 @@
       "id": "SCI-0985",
       "term": "yield",
       "sense": "General",
-      "definition": "The quantity of useful product obtained from a chemical reaction.",
+      "definition": "The amount of product obtained from a reaction.",
       "subject": "Chemistry",
       "courses": [
         "gcse"

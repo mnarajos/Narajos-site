@@ -371,6 +371,34 @@ Object.assign(pairs, {
   "gcse-hormone": "SCI-0435",
   "gcse-limiting-factor": "SCI-0503"
 });
+Object.assign(pairs, {
+  "gcse-natural-selection": "SCI-0570",
+  "gcse-community": "SCI-0177",
+  "gcse-transect": "SCI-0920",
+  "gcse-atom": "SCI-0068",
+  "gcse-element": "SCI-0308",
+  "gcse-isotope": "SCI-0481",
+  "gcse-greenhouse-gas": "SCI-0411",
+  "gcse-work-done": "SCI-0980",
+  "gcse-resistance": "SCI-0790",
+  "gcse-infrared-radiation": "SCI-0459",
+  "gcse-periodic-table": "SCI-0654",
+  "gcse-gravitational-potential-energy": "SCI-0408",
+  "gcse-incomplete-combustion": "SCI-0451",
+  "gcse-crude-oil": "SCI-0225",
+  "gcse-combustion": "SCI-0174",
+  "gcse-magnetic-field-line": "SCI-0515",
+  "gcse-permanent-magnet": "SCI-0657",
+  "gcse-newton-s-second-law": "SCI-0585",
+  "gcse-group-7": "SCI-0416",
+  "gcse-fleming-s-left-hand-rule": "SCI-0362",
+  "gcse-liquid": "SCI-0510",
+  "gcse-gravity": "SCI-0409",
+  "gcse-north-pole": "SCI-0595",
+  "gcse-south-pole": "SCI-0845",
+  "gcse-uncertainty": "SCI-0940"
+});
+Object.assign(pairs, {"gcse-yield":"SCI-0985", "gcse-carbon-footprint":"SCI-0119", "gcse-reaction-profile":"SCI-0750", "gcse-ionic-compound":"SCI-0476", "gcse-neutralisation":"SCI-0581"});
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
@@ -395,5 +423,12 @@ assert.match(words.find(w=>w.id==='krebs-cycle').here,/ATP/);
 assert.match(words.find(w=>w.id==='gcse-bile').here,/gall bladder/);
 assert.match(words.find(w=>w.id==='gcse-nucleus-cell').here,/controls cell activities/);
 assert.match(row('SCI-0055').note,/viral infections/);
+assert.match(words.find(w=>w.id==='gcse-greenhouse-gas').here,/emitted by Earth/);
+assert.match(words.find(w=>w.id==='gcse-newton-s-second-law').here,/constant mass/);
+assert.match(words.find(w=>w.id==='gcse-uncertainty').here,/half the range/);
+assert.match(words.find(w=>w.id==='gcse-work-done').here,/force × distance/);
+assert.match(words.find(w=>w.id==='gcse-neutralisation').here,/metal hydroxide/);
+assert.match(row('SCI-0119').note,/direct and indirect/);
+assert.match(row('SCI-0750').note,/activation-energy peak/);
 assert(pictures.includes('SCI-1182@alevel-biology'));
 console.log('Course-specific wording: course splits, twenty-two saved-card moves, picture links and reviewed glossary definitions checked.');

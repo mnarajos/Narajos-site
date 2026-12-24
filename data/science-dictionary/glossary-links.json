@@ -459,7 +459,8 @@
     "entry": "SCI-0168"
   },
   "gcse-collision-theory": {
-    "entry": "SCI-0171"
+    "entry": "SCI-0171",
+    "differs": "The GCSE lesson retains the AQA course emphasis on collisions with enough energy; the dictionary also mentions particle orientation."
   },
   "gcse-combustion": {
     "entry": "SCI-0174"
@@ -474,7 +475,8 @@
     "entry": "SCI-0185"
   },
   "gcse-concentration-chemistry": {
-    "entry": "SCI-0187"
+    "entry": "SCI-0187",
+    "differs": "The GCSE chemistry lesson defines concentration for a solution; the shared dictionary entry covers concentration more generally."
   },
   "gcse-concentration-gradient": {
     "entry": "SCI-0188"
@@ -486,7 +488,8 @@
     "entry": "SCI-0202"
   },
   "gcse-conservation-of-mass": {
-    "entry": "SCI-0203"
+    "entry": "SCI-0203",
+    "differs": "The lesson states the general closed-system principle; the dictionary explains its application to chemical reactions."
   },
   "gcse-contact-force": {
     "entry": "SCI-0205"
@@ -519,7 +522,8 @@
     "entry": "SCI-0238"
   },
   "gcse-denatured": {
-    "entry": "SCI-0239"
+    "entry": "SCI-0239",
+    "differs": "The lesson defines the adjective “denatured”; the dictionary defines the verb “denature”."
   },
   "gcse-density": {
     "entry": "SCI-0240"
@@ -806,7 +810,8 @@
     "differs": "The GCSE lesson describes liquid chromatography; the dictionary also covers a gas mobile phase."
   },
   "gcse-mole": {
-    "entry": "SCI-0555"
+    "entry": "SCI-0555",
+    "differs": "The GCSE lesson introduces the unit and uses the rounded particle count required at this level; the dictionary gives the exact defined value."
   },
   "gcse-momentum": {
     "entry": "SCI-0559"

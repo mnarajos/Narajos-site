@@ -141,7 +141,7 @@ async function checkCourseContexts(page) {
   await close(page).click();
   await page.goto(base + "/science-catch-up/lesson/?topic=energy-stores");
   const physics = await lookup(page, "work done", "Work done");
-  assert.match(physics, /force.*distance/i);
+  assert.match(physics, /force.*movement/i);
   await close(page).click();
   await page.goto(base + "/science-catch-up/lesson/?topic=atomic-number");
   const atomicNucleus = await lookup(page, "nucleus", "Nucleus (atom)");
