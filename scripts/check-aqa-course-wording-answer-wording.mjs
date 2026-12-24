@@ -261,6 +261,44 @@ Object.assign(pairs, {
   "ks3-particle": "SCI-0635",
   "ks3-change-of-state": "SCI-0144"
 });
+Object.assign(pairs, {
+  "gcse-genotype": "SCI-0394",
+  "gcse-phenotype": "SCI-0666",
+  "gcse-dominant": "SCI-0271",
+  "gcse-recessive": "SCI-0756",
+  "gcse-relative-mass": "SCI-0771",
+  "gcse-momentum": "SCI-0559",
+  "gcse-sustainable-development": "SCI-0892",
+  "gcse-ionic-lattice": "SCI-0477",
+  "gcse-transverse-wave": "SCI-0930",
+  "gcse-recycling": "SCI-0757",
+  "gcse-temperature": "SCI-0901",
+  "gcse-finite-resource": "SCI-0359",
+  "gcse-electrode": "SCI-0293",
+  "gcse-electronic-structure": "SCI-0304",
+  "gcse-longitudinal-wave": "SCI-0512",
+  "gcse-magnetic-flux": "SCI-0516",
+  "gcse-desalination": "SCI-0246",
+  "gcse-thinking-distance": "SCI-0913",
+  "gcse-graphene": "SCI-0404",
+  "gcse-avogadro-constant": "SCI-0076",
+  "gcse-newton-s-first-law": "SCI-0584",
+  "gcse-mixture": "SCI-0550",
+  "gcse-noble-gases": "SCI-0588",
+  "gcse-non-renewable": "SCI-0594",
+  "gcse-vector-physics": "SCI-0957",
+  "gcse-period-wave": "SCI-0652",
+  "gcse-solid": "SCI-0838",
+  "gcse-particle": "SCI-0635",
+  "gcse-metal": "SCI-0541",
+  "gcse-fuel": "SCI-0379",
+  "gcse-distillation": "SCI-0267",
+  "gcse-joule": "SCI-0482",
+  "gcse-air-resistance": "SCI-0029",
+  "gcse-balanced-forces": "SCI-0081",
+  "gcse-light": "SCI-0499",
+  "gcse-unbalanced-forces": "SCI-0939"
+} );
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
@@ -268,4 +306,6 @@ assert.match(words.find(w=>w.id==='gcse-gamma-ray').here,/unstable atom/);
 assert.match(words.find(w=>w.id==='proportion').here,/Divide the part by the total/);
 assert.match(words.find(w=>w.id==='ks3-change-of-state').here,/substance stays the same/);
 assert.match(words.find(w=>w.id==='ks3-enzyme').here,/Most enzymes are proteins/);
+assert.match(words.find(w=>w.id==='gcse-vector-physics').here,/magnitude means size/);
+assert.match(words.find(w=>w.id==='gcse-period-wave').here,/pass a point/);
 console.log('Course-specific wording: course splits, seventeen saved-card moves, picture links and reviewed glossary definitions checked.');
