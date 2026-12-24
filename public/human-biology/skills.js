@@ -10,10 +10,12 @@ var definitions=[
  ["ventilation","f170",2,"2.2.3","Pulmonary ventilation","Use breathing rate and tidal volume, including litre conversions.","M2.3, M2.4"],
  ["growth","f170",4,"4.1.4","Bacterial growth","Use doubling, generations and the time for each division.","M0.5, M2.5"],
  ["genetics","f170",1,"1.1.5","Inheritance probabilities","Use parental genotypes, then interpret conditional information.","M1.3"],
+ ["magnitude","f170",1,"1.1.2","Orders of magnitude","Use standard form, and find how many times larger one size is than another.","M0.2, M1.4"],
+ ["linegraph","f170",1,"1.1.4","Straight-line graphs","Find the slope and the intercept, and use them to predict a value.","M3.3, M3.4"],
  ["uncertainty","f170",1,"1.1.2","Measurement uncertainty","Use stated uncertainties; distinguish one reading from a difference.","M1.5"],
  ["cardiac","f171",2,"2.2","Cardiac output","Apply a supplied equation and compare changes in circulation.","M3.3"],
  ["percentage","f171",5,"5.1.2","Percentage change","Keep the starting value as the denominator, including decreases.","M0.3"],
- ["averages","f171",4,"4.2.1","Means, medians, and repeat readings","Calculate summaries and distinguish the purpose of repeats.","M1.2"],
+ ["averages","f171",4,"4.2.1","Mean, median and mode","Find each average, and see how one very large value changes the mean.","M1.2"],
  ["graph","f171",5,"5.2","Read a graph","Read axes and values, then compare groups and changes.","M1.6, M3.1"],
  ["rate","f171",3,"3.2.2","Rates from graphs","Calculate change over time using a labelled graph.","M3.5"],
  ["variables","f171",5,"5.2","Practical design","Identify variables, controls, fair comparisons, and useful repeats.","HSW3, HSW4, HSW6"],
@@ -32,6 +34,8 @@ function random(seed){var n=seed>>>0;return function(){n=(Math.imul(n,1664525)+1
 function round(n){return Math.round(n*1e6)/1e6;}
 function fmt(n){return String(round(n));}
 function number(stem,a,unit,explain,wrong){return {type:"number",stem:stem,correct:round(a),answerUnit:unit,model:fmt(a)+(unit?" "+unit:""),explain:explain,slips:wrong||[],tolerance:1e-6};}
+function sup(n){return String(n).replace("-","⁻").replace(/\d/g,function(d){return "⁰¹²³⁴⁵⁶⁷⁸⁹".charAt(Number(d));});}
+function sci(a,p){return fmt(a)+" × 10"+sup(p);}
 function choice(stem,options,explain,misconception){return {type:"single",stem:stem,options:options,correct:0,model:options[0],explain:explain,misconception:misconception};}
 var practicals=[
  {context:"A culture study changes glucose concentration and measures bacterial cell number after six hours.",iv:"Glucose concentration",dv:"Bacterial cell number after six hours",control:"Incubation temperature",why:"Temperature also affects bacterial growth."},
@@ -85,11 +89,54 @@ function generate(id,level,seed){
   a=int(10,80)*10;b=pick([10,20,25,40,50]);n=level<3?1:pick([-1,1]);out=a*(1+n*b/100);
   q=number("A study count changes from "+a+" to "+fmt(out)+". Calculate the percentage change, using a minus sign for a decrease.",n*b,"%","(Final − initial) ÷ initial × 100% = ("+fmt(out)+" − "+a+") ÷ "+a+" × 100% = "+n*b+"%.",[(out-a)/out*100,out-a,out/a*100]);
   q.hintCue="Calculate the change first; divide by the starting value, then multiply by 100.";
+ }else if(id==="magnitude"){
+  if(level===1){
+   a=int(2,9);n=int(5,8);var zeros="0."+new Array(n).join("0")+a;
+   q=choice("A "+["cell","bacterium","small bacterium","virus"][n-5]+" is "+zeros+" m long. How do you write this in standard form?",[sci(a,-n)+" m",sci(a,n)+" m",sci(a,-(n-1))+" m",sci(a/10,-(n-1))+" m"],"The "+a+" is in place number "+n+" after the decimal point, so the power is −"+n+". The size is less than 1 m, so the power is negative.","The first number must be 1 or more, but less than 10. A size smaller than 1 has a negative power.");
+   q.hintCue="In which place after the decimal point is the "+a+"?";
+  }else if(level===2){
+   var g1=-int(6,9),g2=g1+int(1,4);a=int(1,9);out=g2-g1;
+   q=number("Structure P is "+sci(a,g1)+" m long. Structure Q is "+sci(a,g2)+" m long. How many orders of magnitude longer is structure Q?",out,out===1?"order of magnitude":"orders of magnitude","The power goes from −"+(-g1)+" to −"+(-g2)+". The difference is "+out+", so structure Q is 10"+sup(out)+" = "+Math.pow(10,out)+" times longer.",[Math.pow(10,out),-g1-g2]);
+   q.hintCue="Find the difference between the two powers of 10.";
+  }else if(level===3){
+   a=pick([1.5,2,2.5,3,4]);b=pick([2,3,4]);while(a*b>=10)b=2;n=int(1,3);var low=-int(5,6)-n;out=b*Math.pow(10,n);
+   q=number("A cell is "+sci(a*b,low+n)+" m long. A structure inside it is "+sci(a,low)+" m long. How many times longer is the cell?",out,"times","Times longer = ⟦larger size|smaller size⟧. "+fmt(a*b)+" divided by "+fmt(a)+" is "+b+". The powers differ by "+n+", so multiply by 10"+sup(n)+". The answer is "+fmt(out)+".",[b,Math.pow(10,n),1/out]);
+   q.hintCue="Divide the first numbers. Then use the difference between the two powers.";
+  }else{
+   a=pick([20,40,50,80,100,200]);b=pick([100,200,250,400,500]);out=b;var um=a*b/1000;
+   q=number("A virus is "+a+" nm wide. A cell is "+fmt(um)+" µm wide. How many times wider is the cell?",out,"times","Use the same unit. "+fmt(um)+" µm × 1000 = "+fmt(a*b)+" nm. Times wider = ⟦"+fmt(a*b)+"|"+a+"⟧ = "+b+".",[um/a,um*a,b/1000]);
+   q.hintCue="Change the size of the cell into nanometres first. There are 1000 nm in 1 µm.";
+  }
+  q.misconception=q.misconception||"One order of magnitude means 10 times larger, not one more.";
+ }else if(id==="linegraph"){
+  a=int(1,6);b=int(1,9);n=pick([2,4,5]);var lt=[0,n,2*n],lv=lt.map(function(v){return a*v+b;});
+  var top4=Math.ceil(lv[2]/20)*20;
+  if(level===1)q=number("The graph shows the concentration of a substance in a cell. What is the intercept?",b,"mmol/L","The line meets the vertical axis at "+b+" mmol/L. This is the concentration when the time is zero.",[lv[1],lv[2],a]);
+  else if(level===2)q=number("The graph shows the concentration of a substance in a cell. Calculate the slope of the line.",a,"mmol/L per minute","Slope = ⟦change in y|change in x⟧ = ⟦"+lv[2]+" − "+b+"|"+2*n+"⟧ = "+a+" mmol/L per minute.",[lv[2]-b,lv[2]/(2*n),2*n/(lv[2]-b)]);
+  else if(level===3){var later=2*n+int(1,6);q=number("The concentration in a cell is y = "+(a===1?"":a)+"x + "+b+", where x is the time in minutes. Use the equation to find the concentration after "+later+" minutes.",a*later+b,"mmol/L","y = "+a+" × "+later+" + "+b+" = "+(a*later+b)+" mmol/L.",[a*later,a*later-b,(a+b)*later]);}
+  else{var when=2*n+int(1,6);q=number("The concentration in a cell is y = "+(a===1?"":a)+"x + "+b+", where x is the time in minutes. After how many minutes is the concentration "+(a*when+b)+" mmol/L?",when,"minutes","Subtract the intercept: "+(a*when+b)+" − "+b+" = "+a*when+". Then divide by the slope: ⟦"+a*when+"|"+a+"⟧ = "+when+" minutes.",[(a*when+b)/a,a*when,a*when+2*b]);}
+  if(level<3)q.graph={times:lt,values:lv,scaleMax:top4,xLabel:"Time / minutes",yLabel:"Concentration / mmol/L",caption:"Concentration in the cell"};
+  q.hintCue=["Where does the line meet the vertical axis?","Read the value at the start and at the end. Divide the change in concentration by the change in time.","Put the time in place of x. Multiply first, and then add.","Take away the intercept first. Then divide by the slope."][level-1];
+  q.misconception="The intercept is the value at time zero. The slope is the change for each minute.";
  }else if(id==="averages"){
-  a=int(10,30);b=int(2,6);var values=[a-b,a,a+b];
-  if(level===4){values=[a-b,a,a,a+b,a+5*b];q=number("Study measurements are "+values.join(", ")+" arbitrary units. Find the median.",a,"arbitrary units","Put the values in order. The middle of five readings is the third reading: "+a+". A median is not the sum divided by five.",[values.reduce(function(x,y){return x+y;},0)/5,5,a+5*b]);}
-  else q=number("Three separate samples give measurements of "+values.join(", ")+" arbitrary units. Calculate the mean.",a,"arbitrary units","Mean = ("+values.join(" + ")+") ÷ 3 = "+a+". Averaging describes these readings; it does not remove systematic error.",[a*3,a/3,b]);
-  q.hintCue=level===4?"Order the measurements and locate the middle value.":"Add the separate measurements, then divide by how many measurements there are.";
+  a=int(10,30);b=int(2,6);
+  var mix=function(list){list=list.slice();for(var k=list.length-1;k>0;k--){var r=int(0,k),h=list[k];list[k]=list[r];list[r]=h;}return list;};
+  var ctx=pick([["Nights in hospital","nights"],["Waiting times","minutes"],["Days to recover","days"]]),values,shown;
+  if(level===1){
+   shown=mix([a-b,a,a+b]);q=number(ctx[0]+" for three patients: "+shown.join(", ")+" "+ctx[1]+". Calculate the mean.",a,ctx[1],"Mean = ⟦"+shown.join(" + ")+"|3⟧ = ⟦"+3*a+"|3⟧ = "+a+" "+ctx[1]+".",[a*3,shown[1],2*b]);
+   q.hintCue="Add the values. How many values are there?";
+  }else if(level===2){
+   shown=mix([a,a,a,a+b,a+b,a+2*b,a-1]);q=number(ctx[0]+" for seven patients: "+shown.join(", ")+" "+ctx[1]+". What is the mode?",a,ctx[1],a+" appears three times. No other value appears so often.",[a+b,3,a+2*b]);
+   q.hintCue="Which value appears most often?";
+  }else if(level===3){
+   values=[a-b,a-1,a,a+1,a+b+3];shown=mix(values);q=number(ctx[0]+" for five patients: "+shown.join(", ")+" "+ctx[1]+". What is the median?",a,ctx[1],"In order: "+values.join(", ")+". The middle value is "+a+".",[shown[2]===a?a+1:shown[2],(5*a+3)/5,2*b+3]);
+   q.hintCue="Write the values in order. Which one is in the middle?";
+  }else{
+   values=[a-2,a-1,a,a+1,a+40+5*b];n=values.reduce(function(x,y){return x+y;},0)/5;shown=mix(values);
+   q=number(ctx[0]+" for five patients: "+shown.join(", ")+" "+ctx[1]+". One value is very large. By how much is the mean higher than the median?",n-a,ctx[1],"Mean = ⟦"+5*n+"|5⟧ = "+fmt(n)+". In order, the middle value is "+a+", so the median is "+a+". Difference = "+fmt(n)+" − "+a+" = "+fmt(n-a)+".",[n,a,values[4]-a]);
+   q.hintCue="Find the mean and the median. Then subtract.";
+  }
+  q.misconception="Put the values in order before you find the median. One very large value changes the mean, but not the median.";q.assessmentRevision=1;
  }else if(id==="graph"||id==="rate"){
   a=int(2,8)*10;b=int(1,4)*10;n=pick([2,4,5,10]);var vals=[a,a+b,a+3*b],times=[0,n,2*n];
   q=number(id==="rate"?"Use the graph: calculate mean rate of increase from "+n+" to "+2*n+" days.":level<3?"Use the graph: what is the response at "+n+" days?":"Use the graph: how much does the response increase between "+n+" and "+2*n+" days?",id==="rate"?2*b/n:level<3?a+b:2*b,id==="rate"?"arbitrary units/day":"arbitrary units",id==="rate"?"Mean rate = ⟦change in response|change in time⟧ = ("+(a+3*b)+" − "+(a+b)+") ÷ ("+2*n+" − "+n+") = "+fmt(2*b/n)+" arbitrary units/day.":level<3?"Read the response on the vertical axis at "+n+" days: "+(a+b)+" arbitrary units.":"Final − initial = "+(a+3*b)+" − "+(a+b)+" = "+2*b+" arbitrary units.",[a+3*b,2*b,3*b]);

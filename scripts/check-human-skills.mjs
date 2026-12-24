@@ -22,7 +22,7 @@ function fixture(data=new Map()){
  return {skills,api,main,route,start,action,state,answer,data,window};
 }
 const f=fixture(),S=f.skills;
-assert.equal(S.definitions.length,22);
+assert.equal(S.definitions.length,24);
 assert(S.definitions.every(s=>["f170","f171"].includes(s.unit)),"Generated practice must stay within examined-unit support");
 // Check many genuinely different values, all levels, and all numeric choice distractors.
 for(const sk of S.definitions){
@@ -47,6 +47,19 @@ for(const sk of S.definitions){
   if(sk.id==="heartrate"&&level===2){const [beats,secs]=q.stem.match(/\d+/g).map(Number);assert(Math.abs(q.correct-beats/secs*60)<1e-6);}
   if(sk.id==="heartrate"&&level===4){const v=q.stem.match(/\d+(?:\.\d+)?/g).map(Number);assert(Math.abs(q.correct-(v[2]-1)/(v[3]-v[1])*60)<1e-6,q.stem);}
   if(sk.id==="anomaly"&&level>=3){const vals=q.stem.split(": ")[1].split(".")[0]===undefined?[]:q.stem.match(/: ([\d., ]+)\./)[1].split(", ").map(Number);const med=[...vals].sort((a,b)=>a-b)[Math.floor(vals.length/2)];const far=vals.reduce((m,v)=>Math.abs(v-med)>Math.abs(m-med)?v:m);const kept=vals.filter(v=>v!==far);assert.equal(q.correct,Math.round(kept.reduce((a,b)=>a+b,0)/kept.length*100)/100,q.stem);}
+  const answerValue=q.type==="number"?q.correct:q.numericAnswer;
+  if(sk.id==="averages"){const v=q.stem.match(/: ([\d, ]+) /)[1].split(", ").map(Number),s=[...v].sort((a,b)=>a-b),mean=v.reduce((a,b)=>a+b,0)/v.length,median=s[(s.length-1)/2];
+   const mode=v.reduce((m,x)=>v.filter(y=>y===x).length>v.filter(y=>y===m).length?x:m);
+   assert(Math.abs(answerValue-[mean,mode,median,mean-median][level-1])<1e-6,q.stem);}
+  if(sk.id==="linegraph"){
+   if(level<3){const {times:t,values:v}=q.graph;assert.equal(answerValue,level===1?v[0]:(v[2]-v[0])/(t[2]-t[0]));assert(Math.max(...v)<=q.graph.scaleMax);}
+   else{const [,m,c]=q.stem.match(/y = (\d*)x \+ (\d+)/),last=Number(q.stem.match(/(?:after|concentration) (\d+) (?:minutes|mmol)/)[1]);assert.equal(answerValue,level===3?Number(m||1)*last+Number(c):(last-Number(c))/Number(m||1),q.stem);}
+  }
+  if(sk.id==="magnitude"&&level>1){
+   const up="⁰¹²³⁴⁵⁶⁷⁸⁹",sizes=[...q.stem.matchAll(/([\d.]+) × 10⁻([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g)].map(m=>Number(m[1])*10**-Number([...m[2]].map(d=>up.indexOf(d)).join("")));
+   const ratio=level===4?Number(q.stem.match(/([\d.]+) µm/)[1])*1000/Number(q.stem.match(/(\d+) nm/)[1]):level===3?sizes[0]/sizes[1]:Math.log10(sizes[1]/sizes[0]);
+   assert(Math.abs(answerValue-ratio)<1e-6*Math.max(1,ratio),q.stem);
+  }
   if(sk.id==="rate"){const [start,end]=q.stem.match(/\d+/g).map(Number);const v=q.graph.values;assert.equal(q.type==="number"?q.correct:q.numericAnswer,(v[2]-v[1])/(end-start));}
  }
  assert(stems.size>=(sk.id==="variables"?19:sk.id==="genetics"?7:sk.id==="precise"?24:sk.id==="commands"?18:sk.id==="casestudy"?18:sk.id==="diagrams"?15:sk.id==="extended"?10:30),sk.id+" has too few meaningful variants");

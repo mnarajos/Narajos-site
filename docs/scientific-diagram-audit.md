@@ -8918,3 +8918,8 @@ In `public/assets/gcse-learn-figures.js`. They replace `sodiumChlorideTransfer`,
 
 - **`f170-impulse-points.svg`** (`lp-f170-trace-match`, `lp-f170-trace-change`, `lp-f170-hyperpolar-harder`). One job: name the stage at four points and read values. B and C are at the same value, −20 mV, so the direction of the line has to be used.
 - **`f170-three-arteries.svg`** (`lp-f170-artery-three`). One job: tell a plaque from a bulge. The plaque lies inside the wall, under the lining. Numbers only, so the drawing does not give the answer.
+
+## 24 December 2026: figures for the Human Biology maths lessons
+
+- **`f170-diffusion-line.svg`** (`f170/1.1.4.linegraph`) and **`f171-urea-line.svg`** (`f171/2.2.lines`). One job: read the slope and the intercept of a line of best fit. The line crosses grid lines at whole numbers, so both can be read exactly. The crosses do not all lie on the line.
+- **`f170-four-sketches.svg`** (`f170/2.2.2.sketches`). One job: compare four shapes. Numbers only, so that the drawing can be used in questions.
