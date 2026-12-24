@@ -9,7 +9,7 @@ function antibody() {
     pathogenWithAntigens(120, 70) + antibodyShape(120, 70.5) +
     text(120,53,"Pathogen",ink,17) + text(24,122,"Antigen",ink,17,"start") + line(56,106,95,77,ink,1.3) +
     text(150,150,"Antibody",ink,17,"start") + line(148,144,122,132,ink,1.3), 240, 164),
-    "The antigens are on the surface of the pathogen. The antibody’s binding sites have a complementary shape, so they fit. The shapes are simplified.");
+    "The antigens are on the surface of the pathogen. Each binding site has a complementary shape, so it fits the antigen. The shapes are simplified.");
 }
 
 function melting() {

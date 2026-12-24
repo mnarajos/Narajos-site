@@ -1904,9 +1904,9 @@ function clinicalTrials() {
   const row=(n,x,y,fill,edge)=>Array.from({length:n},(_,i)=>person(x+i*26,y,fill,edge)).join('');
   return fig('Clinical trials progress in stages',
     'Early clinical testing examines safety and dose in small groups: three healthy volunteers. Larger controlled trials compare effectiveness and monitor side effects, using a treatment group and a control group with the same number of patients.',
-    text(8,24,'Healthy volunteers: small group',ink,18,'start')+row(3,20,46,'#f1ece2','#59636f')+
+    text(8,24,'A few healthy volunteers',ink,18,'start')+row(3,20,46,'#f1ece2','#59636f')+
     line(50,86,50,104,ink,2)+'<path d="M50 114L44 102H56Z" fill="'+ink+'"/>'+
-    text(8,140,'Patients: larger groups',ink,18,'start')+
+    text(8,140,'Many more patients',ink,18,'start')+
     row(7,20,162,'#d3e8e4',teal)+text(206,182,'Treatment',ink,18,'start')+
     row(7,20,212,'#f6dccb',rust)+text(206,232,'Control',ink,18,'start'),
     'The first trials use very low doses in a few healthy volunteers to test for safety. Later trials use more patients. The treatment group gets the drug and the control group gets a placebo.',250);
