@@ -601,3 +601,10 @@ New original figures, drawn by script, for `public/human-biology/lesson-points-r
 - `public/human-biology/ecg-after-exercise.svg` and `public/human-biology/ecg-two-rhythms.svg`: example ECG traces in the style of `ecg-five-seconds.svg`. The traces are calculated curves and are not recordings from patients.
 - `public/human-biology/neurone-types-numbers.svg`: the three neurones of `neurone-types.svg` in one colour and a different order, with numbers instead of names, so that the drawing does not give the answer.
 - `public/human-biology/dihybrid-cross-plain.svg`: the AaFf x AaFf Punnett square without colours or a key, so that the student has to read the boxes.
+
+### Human Biology F171 short answers: figures added 24 December 2026
+
+New original figures, drawn by script:
+
+- `public/human-biology/f171-antibiotic-discs.svg`: a plate with three antibiotic discs (P, Q and R) and a control disc (C). The sizes of the clear zones are example data.
+- `public/human-biology/f171-lyme-cases-bars.svg`: example data (12, 96, 141 and 33 cases in four periods of three months). It is not a copy of a published chart, and the values are not real counts.

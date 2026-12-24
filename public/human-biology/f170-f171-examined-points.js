@@ -8,8 +8,8 @@
   const F = window.KeystoneGapFigure, hb = "/human-biology/";
   window.KeystoneGapLessons([
     { k: "f170/1.1.2.units", p: "1.1.2", t: "How do we compare sizes and find the volume of a cell?",
-      g: "Convert micrometres to nanometres, calculate how many times larger one structure is than another, and calculate the volume of a round cell.",
-      h: ["1 micrometre (µm) = 1000 nanometres (nm). Use the same unit before you compare two sizes.", "To find how many times larger, divide the larger size by the smaller size.", "For the volume of a round cell, halve the diameter to find the radius first."],
+      g: "Convert micrometres to nanometres, compare two sizes, and calculate the volume and the surface area to volume ratio of a round cell.",
+      h: ["1 micrometre (µm) = 1000 nanometres (nm). Use the same unit before you compare two sizes.", "To find how many times larger, divide the larger size by the smaller size.", "For a round cell, halve the diameter to find the radius first. A smaller cell has a larger surface area to volume ratio."],
       s: [
         ["i", "units", "Two units for very small things", [
           "A micrometre (µm) is one thousandth of a millimetre. Cells are measured in micrometres. A red blood cell is about 7 µm across.",
@@ -37,6 +37,19 @@
         ["c", "volume-check", "A round cell has a diameter of 8 µm. What is its volume, to the nearest whole number? Use π = 3.14.", "268 µm³",
           [["2144 µm³", "This uses the diameter, 8. The equation needs the radius."], ["67 µm³", "This uses 4 × 4. The equation has r³, so use 4 × 4 × 4."], ["201 µm³", "This leaves out ⟦4|3⟧."]],
           "The radius is 4 µm, and 4 × 4 × 4 = 64. Volume = ⟦4|3⟧ × 3.14 × 64 = 268 µm³.", "Halve the diameter first."],
+        ["i", "ratio", "Surface area to volume ratio", [
+          "Substances enter a cell through its surface. A small cell has a large surface area for its volume, so substances can diffuse in and out quickly. You can show this with a ratio. For a round cell, use this equation:",
+          "Surface area = 4 × π × r²",
+          "Example: a cell has a radius of 2 µm.",
+          "Surface area = 4 × 3.14 × 2 × 2 = 50.2 µm²",
+          "r³ = 2 × 2 × 2 = 8",
+          "Volume = ⟦4|3⟧ × 3.14 × 8",
+          "Volume = 33.5 µm³",
+          "Ratio = ⟦50.2|33.5⟧ = 1.5",
+          "The ratio is 1.5 : 1. For a cell with a radius of 5 µm, the ratio is only 0.6 : 1."]],
+        ["c", "ratio-check", "Cell A has a surface area to volume ratio of 3 : 1. Cell B has a ratio of 0.5 : 1. What does this show?", "Cell A has more surface for its volume.",
+          [["Cell A is larger than cell B.", "A smaller cell has a larger ratio."], ["Cell B can exchange substances faster for its size.", "Cell B has less surface for its volume, so exchange is slower for its size."], ["Cell B has no surface area.", "The ratio compares two values. It does not mean that one is zero."]],
+          "The first number is larger for cell A, so it has more surface area for each unit of volume. It is the smaller cell.", "What does the first number in the ratio stand for?"],
         ["w", "units-written", "A white blood cell is 12 µm across. A bacterial toxin molecule is 6 nm across. Calculate how many times larger the white blood cell is. Show your working.",
           ["12 × 1000 = 12 000 nm.", "12 000 divided by 6.", "2000 times larger."],
           "12 µm = 12 × 1000 = 12 000 nm. 12 000 divided by 6 = 2000. The white blood cell is 2000 times larger.", "Start by changing 12 µm into nm."]
@@ -144,6 +157,17 @@
         ["c", "reason", "Which reason best supports the choice of patient A as the woman with anaemia?", "Her red blood cell count is lower than the normal range.",
           [["Her red blood cell count is 3.1, as the table shows.", "This describes the result. It does not compare it with anything."], ["Her white blood cell count is lower than patient B’s.", "This is true, but it is not evidence of anaemia. Her white cell count is normal."], ["Her results are worse than the results of patient B.", "This is too vague. Name the test, and compare the values."]],
           "The reason names the test and compares the result with the normal range.", "Which answer compares the right test with the normal range?"],
+        ["i", "values", "Normal values for most adults", [
+          "Many exam questions give you the normal range. Some do not, so learn the values in this table.",
+          "The BMI limits are lower for people from some ethnic groups. A normal peak flow depends on age, height and sex, so a patient’s reading is compared with their own best reading."],
+          null, { caption: "Normal values for most adults", head: ["Normal value", "Outside this range"], rows: [
+            ["Blood pressure: 90/60 to 120/80 mmHg", "140/90 mmHg or more at a clinic is high. This is hypertension."],
+            ["BMI: 18.5 to 24.9 kg/m²", "Below 18.5 is underweight. 25 to 29.9 is overweight. 30 or more is obese."],
+            ["Oxygen saturation: 95 to 100%", "A lower value means that the blood carries less oxygen."],
+            ["Body temperature: about 37 °C", "Below 35 °C is hypothermia. 38 °C or more is a fever."]] }],
+        ["c", "cold-room", "A woman is found in a very cold room. Her body temperature is 34.1 °C. What does this show?", "She has hypothermia.",
+          [["She has a fever.", "A fever is a high temperature, 38 °C or more."], ["Her temperature is normal.", "A normal body temperature is about 37 °C."], ["She has hypertension.", "Hypertension is high blood pressure. It is not measured with a thermometer."]],
+          "A body temperature below 35 °C is hypothermia. She needs urgent treatment.", "Compare 34.1 °C with 35 °C and 37 °C."],
         ["i", "limits", "What a result cannot show", [
           "A result outside the normal range does not prove that a person has a disease. Some healthy people have results just outside it. A doctor also uses symptoms and other tests.",
           "Patient B’s white blood cell count is higher than the normal range. This could be a sign of an infection, but the table does not show which one."]],

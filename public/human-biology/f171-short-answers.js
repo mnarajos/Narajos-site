@@ -1,0 +1,195 @@
+/* F171: exam-style short answers (24 December 2026).
+   The three F171 papers read (sample, 2025 practice, June 2026) have 65 parts worth 1 to 4 marks: 45 of the 60 marks on each paper. "Explain" and "Identify"
+   are the most common command words, and most parts are about a named person, a set of results or a method. The marks often come in pairs: a mistake and its
+   effect, an action and its reason, a choice and the facts that support it. The bank had very few questions of this kind, so this file adds them.
+   All contexts and numbers are our own: see docs/HUMAN_BIOLOGY_EXAM_EVIDENCE.md. Fields are described in f170-short-answers.js, which also holds the builders.
+   listGroup: outline | describe | case | sentences | calculate. Hints and sentence starters: scaffolds-f170-f171.js. Load after f170-short-answers.js. */
+(function () {
+"use strict";
+var bank = window.KeystoneHumanChallenges;
+if (!bank || !Array.isArray(bank.questions) || !window.KeystoneShortAnswerKit) return;
+var made = window.KeystoneShortAnswerKit("f171"), add = made.add, written = made.written, sentences = made.sentences, calculate = made.calculate, hb = "/human-biology/";
+
+/* ---------- State, identify and outline ---------- */
+written("terms", "1.1", "core", 2, "outline", "Two medical terms", "State what is meant by a medical sign and by a medical syndrome.",
+ [["Sign: something about a disease that another person can see or measure.", ["a finding from an examination or a test, such as a rash or a high temperature"], ["something that the patient feels"]],
+  ["Syndrome: a group of signs and symptoms that occur together.", ["a set of signs and symptoms"], ["a disease", "several diseases"]]],
+ "one for each term.", "A sign is something that another person can see or measure, such as a rash. A syndrome is a group of signs and symptoms that occur together.",
+ "A symptom is different. It is something that the patient feels, such as pain.", "‘Sign’ and ‘symptom’ are easy to mix up. A doctor can measure a sign. Only the patient can feel a symptom.", "Who notices a sign: the patient or the doctor?");
+written("hypertension-harm", "1.2.1.aorta", "apply", 2, "outline", "The effects of hypertension", "Hypertension usually has no symptoms, so a person may not have treatment for years. Outline two ways that it can harm the heart or the blood vessels.",
+ [["The walls of the arteries become thicker and harder.", ["the artery walls are damaged", "atherosclerosis"], ["it damages the body"]],
+  ["A weak part of an artery wall can widen and form an aneurysm.", ["an aneurysm may burst"], ["the artery gets bigger"]],
+  ["The heart has to work harder, so it can become larger.", ["the heart muscle thickens", "the heart may fail"], ["the heart beats"]],
+  ["A blood vessel can block or burst, which can cause a heart attack or a stroke.", ["heart attack", "stroke"], ["it is dangerous"]]],
+ "any two of these effects.", "The walls of the arteries become thicker and harder. The heart also has to work harder to pump blood, so it can become larger.",
+ "The question asks about the heart and the blood vessels, so kidney damage earns nothing here.", "Causes of hypertension, such as too much salt, do not answer this question. It asks for the effects.", "What does high pressure do to the walls of an artery? What does it do to the heart?");
+written("toxoplasmosis-risk", "1.3.1.protozoa", "apply", 3, "outline", "Reducing the risk of toxoplasmosis", "Priya is pregnant. She has a cat, and she grows vegetables in her garden. Outline three ways for her to reduce her risk of toxoplasmosis.",
+ [["Ask another person to empty the cat litter tray, or wear gloves to do it.", ["avoid contact with cat faeces"], ["avoid cats"]],
+  ["Wear gloves in the garden, and wash her hands afterwards.", ["wash hands after touching soil"], ["be careful in the garden"]],
+  ["Wash the vegetables before she eats them.", ["wash fruit and salad to remove soil"], ["eat healthy food"]],
+  ["Cook meat thoroughly.", ["do not eat raw or undercooked meat", "wash knives and hands after touching raw meat"], ["do not eat meat"]]],
+ "one for each way. You need three.", "Priya should ask another person to empty the cat litter tray. She should wear gloves in the garden and wash her hands afterwards. She should also wash the vegetables before she eats them, because the soil may contain the parasite.",
+ "The parasite can be in cat faeces, in soil and in undercooked meat. Each answer must stop it from reaching her mouth.", "Contact with a healthy cat is not the main risk. The parasite is in the faeces.", "Where can the parasite be? Think about the cat, the soil and her food.");
+add("pathogen-errors", "1.3.1.fungi", "multi", "core", 2, "outline", "Two errors in a list", "A student has written the type of organism that causes each disease. Which TWO lines are wrong?",
+ { options: ["Malaria: a protozoan", "Tuberculosis (TB): a virus", "Vaginal thrush: a fungus", "HIV infection: a bacterium", "Lyme disease: a bacterium"], correct: [1, 3], model: "TB is caused by a bacterium, and HIV is a virus.",
+   optionFeedback: ["Malaria is caused by a protozoan, so this line is correct.", "", "Vaginal thrush is caused by a fungus, so this line is correct.", "", "Lyme disease is caused by a bacterium, so this line is correct."],
+   explain: "TB is caused by a bacterium. HIV is a virus: the V stands for virus. In the exam, if you tick more boxes than the question asks for, you score 0.",
+   misconception: "TB spreads through the air, as many viruses do, but it is caused by a bacterium.", hintCue: "What does the V in HIV stand for? Which medicines treat TB?" });
+
+/* ---------- Describe and explain ---------- */
+written("crohns-medicine", "2.2.nocure", "apply", 3, "describe", "Crohn’s disease: a benefit and a risk", "A patient with Crohn’s disease starts to take an immunosuppressant. Explain how it can reduce her symptoms, and give one risk.",
+ [["It reduces the activity of her immune system.", ["the immune system attacks the gut less"], ["it stops the immune system", "it kills immune cells"]],
+  ["There is less inflammation in her gut, so she has less pain or diarrhoea.", ["remission is more likely"], ["less swelling (without saying where)", "it reduces pain"]],
+  ["Risk: she is more likely to get infections.", ["her defence against pathogens is weaker"], ["side effects"]]],
+ "two for how it works and one for a risk.", "The immunosuppressant reduces the activity of her immune system, so there is less inflammation in her gut and she has less pain. One risk is that she is more likely to get infections.",
+ "Crohn’s disease is autoimmune. The medicine reduces the attack on the gut, but it also reduces the defence against pathogens.", "An immunosuppressant reduces the activity of the immune system. It does not stop it.", "What does the immune system do to the gut in this disease? What else does the immune system do?");
+written("sickle-cure", "2.2.nocure", "apply", 3, "describe", "Why sickle cell anaemia is hard to cure", "Sickle cell anaemia is an inherited disease. Explain why blood transfusions cannot cure it, but gene therapy might.",
+ [["The faulty DNA (allele) is in the cells of the patient.", ["it is in the bone marrow cells that make red blood cells"], ["it is genetic"]],
+  ["A transfusion does not change this DNA, so the patient continues to make faulty red blood cells.", ["the new blood cells do not last"], ["it is only temporary"]],
+  ["Gene therapy can add a working copy of the gene, or change the faulty gene, in the patient’s cells.", ["the cells can then make normal haemoglobin"], ["it fixes the disease"]]],
+ "one for the cause, one for the transfusion and one for gene therapy.", "The faulty allele is in the DNA of the patient’s bone marrow cells. A transfusion adds healthy red blood cells, but it does not change the DNA, so the patient continues to make faulty cells. Gene therapy can add a working copy of the gene, so that the cells make normal haemoglobin.",
+ "To cure an inherited disease, a treatment has to change the DNA or replace the cells that contain it.", "‘It is genetic’ is a start, but it does not explain why a transfusion fails.", "Where is the fault? Does each treatment change it?");
+written("rickets-risk", "1.2.1.tissues", "apply", 3, "describe", "A child at risk of rickets", "Ola is four and lives in the north of Scotland. She plays indoors, and she does not like fish, eggs or milk. Explain why she has a higher risk of rickets.",
+ [["Her skin gets little sunlight, so it makes little vitamin D.", ["she does not go outside enough to make vitamin D"], ["she does not go outside (without vitamin D)"]],
+  ["Her diet is low in vitamin D or calcium.", ["fish and eggs contain vitamin D", "milk contains calcium"], ["she has a bad diet", "she needs D"]],
+  ["Less calcium is absorbed, so her bones are weak (poorly mineralised).", ["her bones become soft"], ["her bones do not grow"]]],
+ "one for sunlight, one for diet and one for the effect on bone.", "Ola gets little sunlight, so her skin makes little vitamin D. She also gets little vitamin D or calcium from her food. Without enough vitamin D, she absorbs less calcium, so her bones are soft and weak.",
+ "Write ‘vitamin D’, not only ‘D’. Sunlight and diet are two separate reasons. Low vitamin D and low calcium in the diet count as one reason.", "Rickets is usually a deficiency disease. It is not usually inherited.", "Where does the body get vitamin D? There are two sources. What does it do?");
+written("copd-plan", "2.2.therapies", "apply", 2, "describe", "Diet and exercise in COPD", "Marek has COPD and is losing weight. His care plan has high-energy meals and a walk every day. Explain how each part of the plan could help him.",
+ [["Meals: breathing uses more energy in COPD, so he needs more energy from food.", ["they help him to keep his weight or his breathing muscles"], ["he needs to eat well"]],
+  ["Walk: exercise makes his muscles stronger, so he becomes less breathless.", ["he can do more before he is out of breath"], ["exercise is healthy", "it cures his lungs"]]],
+ "one for the meals and one for the walk.", "Marek uses more energy to breathe, so high-energy meals can stop his weight loss and keep his breathing muscles strong. The daily walk makes his muscles stronger, so he becomes less breathless.",
+ "Neither part repairs the alveoli. The plan manages the disease.", "‘It is healthy’ is too vague. Say what it does for a person with COPD.", "Why does he use more energy than other people? What does exercise do to muscles?");
+written("lymph-node", "2.1", "apply", 2, "describe", "Why a lymph node is tested", "A surgeon removes a melanoma from a patient’s arm. She also removes the nearest lymph node, and a pathologist examines it. Explain why.",
+ [["Cancer cells can enter the lymphatic system and travel to the nearest lymph node.", ["the cancer can spread through the lymph"], ["it might be damaged"]],
+  ["If there are cancer cells in the node, the cancer has started to spread and more treatment is needed.", ["the result helps doctors to choose the next treatment"], ["to be safe"]]],
+ "one for how cancer spreads and one for what the result shows.", "Cancer cells can enter the lymphatic system and travel to the nearest lymph node. If the pathologist finds cancer cells in it, the cancer has started to spread, so the patient may need more treatment, such as chemotherapy.",
+ "The lymph node is tested because of where cancer cells can go, not because the operation could damage it.", "The question is not about damage during the operation.", "Which system are lymph nodes part of? What could travel through it?");
+written("large-tumour", "2.1", "apply", 2, "describe", "Chemotherapy before surgery", "A patient has a large tumour in the bowel. He has chemotherapy first, and surgery three months later. Explain why the treatments are in this order.",
+ [["Chemotherapy kills dividing cancer cells, so the tumour gets smaller.", ["it shrinks the tumour"], ["it kills the cancer"]],
+  ["A smaller tumour is easier to remove.", ["the surgeon can remove less healthy tissue"], ["surgery is better"]]],
+ "one for the effect of chemotherapy and one for why this helps.", "Chemotherapy kills dividing cancer cells, so the tumour gets smaller. The surgeon can then remove it more easily, and can leave more of the healthy bowel.",
+ "Doctors use the size of a tumour to help them to choose the order. A small tumour can often be removed straight away.", "Chemotherapy may not kill every cancer cell, so the patient still needs surgery.", "What does chemotherapy do to the size of a tumour?");
+
+/* ---------- Use a case, a table or a method ---------- */
+written("home-pressure", "4.1.goodpractice", "apply", 4, "case", "Mistakes in measuring blood pressure", "The notes show how Dev measures his blood pressure at home.\n\nIdentify two mistakes. For each one, explain how it affects the reading.",
+ [["He measures his blood pressure straight after he runs upstairs. The reading is higher than his resting blood pressure.", ["he should sit and rest for five minutes first"], ["he is tired"]],
+  ["He puts the cuff over a thick jumper. The cuff cannot press on the arm properly, so the reading may be too high or wrong.", ["the cuff should go on a bare arm"], ["he is wearing a jumper (without an effect)"]],
+  ["He talks during the reading. Talking raises blood pressure, so the reading is too high.", ["he should sit quietly"], ["he is distracted"]]],
+ "two for each mistake: one for the mistake and one for its effect. You need two mistakes.",
+ "Dev measures his blood pressure straight after he runs upstairs. Exercise raises blood pressure, so the reading is higher than his resting value. He also talks during the reading. Talking can raise blood pressure, so the reading is too high.",
+ "Writing down the date and time is good practice, so it is not a mistake.", "‘The reading is wrong’ is weak. Say if it is too high or too low, and why.", "What should he do before he starts? Where should the cuff go?",
+ { needPoints: 2, caseNotes: ["He runs upstairs to find the monitor.", "He sits down, and puts the cuff over his thick jumper.", "He presses ‘start’ at once.", "He talks to his sister during the reading.", "He writes down the reading, the date and the time."] });
+written("thermometer-method", "4.1.goodpractice", "apply", 3, "case", "Improving a method", "A web page explains how to use a digital thermometer.\n\nIdentify three changes that would improve this method.",
+ [["Clean the thermometer with an antiseptic wipe, before and after use.", ["water does not kill microbes"], ["wash it"]],
+  ["Do not have a hot drink just before the reading.", ["wait after a hot drink"], ["do not drink"]],
+  ["Leave it in place until it beeps, or until the number stops changing.", ["five seconds is too short"], ["leave it longer (without saying when to stop)"]],
+  ["Repeat the reading, and record the time or the unit as well.", ["take more than one reading", "write °C"], ["write more"]]],
+ "one for each improvement. You need three.",
+ "The person should clean the thermometer with an antiseptic wipe, because cold water does not kill microbes. They should not have a hot drink just before the reading. They should leave the thermometer in place until it beeps.",
+ "Go through the method one step at a time. For each step, ask: could this make the reading wrong, or spread an infection?", "The question asks for improvements, so say what the person should do. Do not only say what is wrong.", "Check each step. Could it change the temperature of the mouth? Could it spread microbes?",
+ { needPoints: 3, caseNotes: ["Step 1: Rinse the thermometer with cold water.", "Step 2: Have a hot drink, to help you relax.", "Step 3: Put the thermometer under your tongue.", "Step 4: Take it out after five seconds.", "Step 5: Write down the number."] });
+written("urgent-asthma", "4.1.ranges", "apply", 3, "case", "Which patient needs help first?", "The table shows test results for two patients with asthma.\n\nChoose the patient who needs treatment more urgently. Explain two reasons for your choice.",
+ [["Patient 1.", ["the first patient"], []],
+  ["Peak flow: 210 is much lower than the normal range of 430 to 490.", ["210 is about half of patient 2’s 415"], ["patient 1’s peak flow is 210 (without a comparison)"]],
+  ["Oxygen level: 91% is lower than the normal range of 95 to 100%.", ["lower than patient 2’s 96%"], ["the oxygen is 91% (without a comparison)"]],
+  ["Breathing: 29 breaths per minute is higher than the normal range of 12 to 20.", ["higher than patient 2’s 19"], ["the patient breathes fast"]]],
+ "one for the choice and one for each reason. You need two reasons.",
+ "I would choose patient 1. The peak flow of 210 L/min is much lower than the normal range of 430 to 490. The oxygen level of 91% is also lower than the normal range of 95 to 100%.",
+ "Compare each value with the normal range or with the other patient. Body temperature is normal in both patients, so it does not help you to choose.", "Copying ‘91%’ from the table earns nothing. Write ‘91% is lower than the normal range of 95 to 100%’.", "Which results are outside the normal range? Write ‘higher than’ or ‘lower than’.",
+ { needPoints: 3, mustInclude: [0], evidenceTable: { caption: "Results for two patients (example data)", columns: ["Test", "Normal range", "Patient 1", "Patient 2"], rows: [["Peak flow (L/min)", "430 to 490", "210", "415"], ["Oxygen level (%)", "95 to 100", "91", "96"], ["Breaths per minute", "12 to 20", "29", "19"], ["Body temp. (°C)", "about 37", "37.1", "36.9"]] } });
+written("glucose-choice", "4.2.2.choosing", "apply", 3, "case", "Choosing a glucose monitor", "Hana has type 1 diabetes. Her blood glucose level often falls while she sleeps.\n\nChoose the better option for Hana. Explain two reasons for your choice.",
+ [["Option 2 (or option 1, with two reasons that support it).", ["the sensor"], []],
+  ["It takes readings while she sleeps, so it can find a low glucose level at night.", ["finger-prick tests only show the times when she is awake"], ["it takes more readings"]],
+  ["It warns her, so she can eat or drink something before the level gets dangerous.", ["the phone alarm wakes her"], ["it is modern"]],
+  ["She does not have to remember to do a test, or to prick her finger.", ["it is less painful"], ["it is easier (without saying why)"]]],
+ "one for the choice and one for each reason. You need two reasons.",
+ "I would choose option 2. The sensor takes readings while Hana sleeps, so it can find a low glucose level at night. It also sends a warning to her phone, so she can eat or drink something before the level gets dangerous.",
+ "An examiner can accept either option if the reasons support it. The best reasons use a fact from the question: her glucose falls at night.", "‘It is better’ or ‘it is easier’ is not a reason. Say what it does for Hana.", "What is Hana’s problem? Which option can help while she is asleep?",
+ { needPoints: 3, mustInclude: [0], caseNotes: ["Option 1: she pricks her finger and tests her blood four times each day.", "Option 2: a sensor on her arm takes a reading every five minutes.", "The sensor sends a warning to her phone if the level is low."] });
+written("pin-infection", "1.3.1.hospital", "apply", 4, "case", "An infection in hospital", "Ben has a broken leg, held in place by metal pins through his skin. After a week in hospital, the skin around one pin is red and there is pus.\n\nExplain how to find the cause. Then describe two precautions.",
+ [["Take a swab of the pus and test it for bacteria.", ["test for MRSA", "take a blood sample and test it for bacteria"], ["do a test"]],
+  ["The result shows which bacteria are there, or which antibiotic will kill them.", ["so he gets the correct antibiotic"], ["to see what is wrong"]],
+  ["Staff wash their hands before and after they touch the pins.", ["they wear sterile gloves"], ["staff are clean"]],
+  ["Staff clean the skin around the pins regularly, with a sterile solution.", ["they change sterile dressings regularly"], ["clean the wound (without saying how often or with what)"]],
+  ["Use sterile pins and instruments during the operation, or clean the skin with antiseptic first.", ["sterilise the equipment"], ["sterilise the environment"]]],
+ "one for the test, one for the reason and one for each precaution. You need two precautions.",
+ "Staff should take a swab of the pus and test it for bacteria. The result shows which antibiotic will kill the bacteria. To prevent this, staff should wash their hands before and after they touch the pins. They should also change the sterile dressings regularly.",
+ "Give exact precautions. Name an object and an action, and say when it is done.", "‘Keep the ward clean’ is too vague to earn a mark.", "The first part needs a test and a reason. For the second part, think about hands, dressings and instruments.",
+ { needPoints: 4, mustInclude: [0, 1] });
+written("cream-trial", "5.2.trials", "apply", 4, "case", "Weaknesses of a trial", "The notes describe a trial of a new cream for painful joints.\n\nIdentify two weaknesses of this trial. Suggest an improvement for each one.",
+ [["There is no control group. Give half of the patients a placebo cream.", ["the patients may feel better because they expect to"], ["it is not fair"]],
+  ["The sample is small. Use many more patients.", ["one unusual result has a large effect"], ["there are 24 patients"]],
+  ["All of the patients are from one hospital. Use patients from several hospitals.", ["the sample may not represent all patients"], ["they are all the same"]],
+  ["The trial is short. Continue it for several months.", ["later effects would be missed"], ["one week is a week"]],
+  ["Patients score their own pain, and people describe pain differently. Measure something as well, such as grip strength.", ["use DAS28"], ["the patients may lie"]]],
+ "two for each weakness: one for the weakness and one for the improvement. You need two weaknesses.",
+ "There is no control group, so the patients may feel better because they expect to. The company should give half of the patients a placebo cream. The sample is also small, so one unusual result has a large effect. The company should use many more patients, from several hospitals.",
+ "Consent is good practice, so it is not a weakness.", "‘Make it more reliable’ is not an improvement. Say what the company should change.", "Think about the groups, the number of patients, where they are from, and the time.",
+ { needPoints: 2, caseNotes: ["24 patients from one hospital agree to take part.", "All of them use the new cream for one week.", "They give their pain a score from 0 to 10, before and after."] });
+written("lyme-chart", "1.3.1.bacteria", "apply", 3, "case", "Three points from a bar chart", "The bar chart shows the number of cases of Lyme disease in one region in one year.\n\nIdentify three things that the bar chart shows.",
+ [["Most cases are in July to September (141).", ["the peak is in July to September"], ["there are 141 cases (without saying when)"]],
+  ["The fewest cases are in January to March (12).", ["cases are low in winter"], ["some months are low"]],
+  ["There are about four times as many cases in July to September as in October to December.", ["141 compared with 33"], ["there are more cases"]],
+  ["Cases rise from January to September and then fall.", ["cases rise and then fall during the year"], ["it changes"]],
+  ["More than 80% of the cases are in April to September.", ["237 of 282 cases"], ["most cases are in summer (without figures)"]]],
+ "one for each point. You need three.",
+ "Most cases are in July to September, when there are 141. The fewest cases are in January to March, when there are 12. There are about four times as many cases in July to September as in October to December.",
+ "‘Identify’ asks for what the chart shows. You do not have to explain why ticks are more active in warm months.", "Compare bars. One value from the chart, without a comparison, is not enough.", "Find the highest bar and the lowest bar. Then compare two other bars.",
+ { needPoints: 3, figure: { src: hb + "f171-lyme-cases-bars.svg", width: 320, height: 330, alt: "A bar chart of the number of cases of Lyme disease in four parts of the year. January to March: 12. April to June: 96. July to September: 141. October to December: 33." } });
+
+/* ---------- Complete the sentences and choose two ---------- */
+sentences("gap-vaccine", "3.2.2", "A live attenuated vaccine", "Complete the sentences about a live attenuated vaccine. You do not need every word.",
+ [["The vaccine contains a ____ form of the pathogen.", "weakened"], ["The pathogen’s ____ cause an immune response.", "antigens"], ["Some lymphocytes stay in the body as ____.", "memory cells"], ["If the same pathogen enters later, antibodies are made ____.", "faster"]],
+ ["dead", "antibiotics", "slower"], "The weakened pathogen does not usually cause the disease, but its antigens still cause an immune response.",
+ "‘Attenuated’ means weakened. An inactivated vaccine contains a dead form of the pathogen.", "What does ‘attenuated’ mean? Which cells remember a pathogen?");
+sentences("gap-immune-problems", "3.2.1", "When the immune system goes wrong", "Complete the sentences about problems with the immune system. You do not need every word.",
+ [["A reaction to a harmless substance, such as pollen, is an ____.", "allergy"], ["In an ____ disease, the immune system attacks the body’s own cells.", "autoimmune"], ["A person who is born with a weak immune system has ____ immunodeficiency.", "primary"], ["HIV can cause ____ immunodeficiency later in life.", "acquired"]],
+ ["infection", "attenuated"], "‘Primary’ means that the person is born with it. ‘Acquired’ means that it starts later, for example because of an infection or malnutrition.",
+ "An allergy is a strong reaction to something harmless. Immunodeficiency is a weak defence.", "Which word means ‘against the self’? Which word means ‘gained later’?");
+add("social-media", "5.1.1", "multi", "apply", 2, "sentences", "Health data from social media", "A health team wants to use social media posts to count how many people have flu. Which TWO statements are limitations of this method?",
+ { options: ["People may write ‘flu’ when they have a cold.", "Older people may post less often than younger people.", "The team can collect many posts quickly.", "Posts can show where people are ill.", "A doctor has checked each post."], correct: [0, 1], model: "People may write ‘flu’ when they have a cold, and older people may post less often than younger people.",
+   optionFeedback: ["", "", "This is a benefit. The question asks for limitations.", "This is a benefit. It can help the team to plan.", "This is not true. Nobody checks the posts."],
+   explain: "The posts are not checked by a doctor, and the people who post do not represent the whole population. In the exam, if you tick more boxes than the question asks for, you score 0.",
+   misconception: "A large amount of data can still be wrong, or can miss out some groups of people.", hintCue: "A limitation is a problem with the data. Which people are missing? Is the diagnosis correct?" });
+
+/* ---------- Calculate ---------- */
+calculate("mean-sigfig", "4.1.calculations", "apply", "A mean to 2 significant figures", "A patient’s blood glucose readings are 5.8, 7.4, 6.6, 8.9 and 7.1 mmol/L.\n\nCalculate the mean. Round it to 2 significant figures.",
+ 7.2, "mmol/L", ["Mean = ⟦35.8|5⟧", "= 7.16, which is 7.2 mmol/L to 2 significant figures"],
+ [[7.16, "The mean is correct. Now round it to 2 significant figures."], [7.1, "The next digit is 6, so round up."], [35.8, "This is the total. Divide it by the number of readings."], [7, "This has 1 significant figure. Keep two digits."]],
+ "Add the five readings, and divide by 5. Then round only the final answer.", "Read the last part of the question again before you write the answer. It often says how to round.", "What is the total? How many readings are there?");
+calculate("infection-fall", "4.1.calculations", "apply", "A percentage decrease in infections", "A hospital had 84 wound infections in one year. After a hand-washing campaign, it had 57 in the next year.\n\nCalculate the percentage decrease. Round it to 2 significant figures.",
+ 32, "%", ["Decrease = 84 − 57 = 27", "⟦27|84⟧ × 100% = 32.1%, which is 32% to 2 significant figures"],
+ [[47, "This divides by 57. Divide by the starting value, 84."], [68, "This is the percentage that remains. Use the change."], [27, "This is the decrease in the number of infections. Change it into a percentage of 84."], [32.1, "The calculation is correct. Now round it to 2 significant figures."], [32.14, "The calculation is correct. Now round it to 2 significant figures."]],
+ "Divide the change by the starting value.", "Do not divide by the final value. The starting value is the number before the campaign.", "How many fewer infections were there? Divide this by the first number.");
+calculate("one-in-eighty", "4.1.calculations", "apply", "Using ‘1 in 80’", "In a screening programme, 1 in 80 men has an abdominal aortic aneurysm (example data). The programme screens 14,400 men.\n\nCalculate how many of these men are likely to have an aneurysm.",
+ 180, "men", ["⟦1|80⟧ × 14,400 = 180 men"],
+ [[1152000, "This multiplies by 80. The answer cannot be more than 14,400."], [11520, "This is 80% of the men. ‘1 in 80’ means divide by 80."], [14320, "This subtracts 80. ‘1 in 80’ means divide by 80."]],
+ "‘1 in 80’ is the fraction 1 divided by 80.", "‘1 in 80’ is not 80%.", "How many groups of 80 are there in 14,400?");
+calculate("clear-zone-area", "2.1.plates", "apply", "The area of a clear zone", "The clear zone around an antibiotic disc has a diameter of 24 mm.\n\nArea = π × r²\n\nUse π = 3.14 to calculate the area. Give your answer to the nearest whole number.",
+ 452, "mm²", ["Radius = half of 24 mm = 12 mm", "3.14 × 12 × 12 = 452 mm²"],
+ [[1809, "This uses the diameter, 24. The equation needs the radius."], [1808.64, "This uses the diameter, 24. The equation needs the radius."], [37.68, "This uses 3.14 × 12. The equation has r², so use 12 × 12."], [38, "This uses 3.14 × 12. The equation has r², so use 12 × 12."], [75, "This multiplies the diameter by π. The equation has r²."], [75.36, "This multiplies the diameter by π. The equation has r²."]],
+ "Halve the diameter first. Then multiply the radius by itself.", "The equation uses the radius, not the diameter.", "What is half of 24? Multiply it by itself.", { tolerance: 1 });
+calculate("cell-ratio", "4.1.calculations", "apply", "A surface area to volume ratio", "A B cell is a sphere with a radius of 4 µm. Its volume is 268 µm³.\n\nSurface area = 4 × π × r²\n\nUse π = 3.14. Find the ratio of surface area to volume, and write the missing number: ___ : 1",
+ 0.75, "", ["4 × 3.14 × 4 × 4 = 201 µm²", "⟦201|268⟧ = 0.75, so the ratio is 0.75 : 1"],
+ [[1.33, "This divides the volume by the surface area. Divide the surface area by the volume."], [201, "This is the surface area. Now divide it by the volume."], [0.19, "This leaves out r². Multiply by 4 × 4."], [3, "This is not a ratio of surface area to volume. Divide the surface area by the volume."]],
+ "Calculate the surface area, and then divide it by the volume.", "The order matters. ‘Surface area to volume’ means surface area divided by volume.", "Calculate the surface area first. Which number do you divide by?", { tolerance: 0.01 });
+
+/* Questions that were already in the bank, in the same style and with one point for each mark, join the list. */
+var byId = {};
+bank.questions.forEach(function (q) { byId[q.id] = q; });
+var existing = {
+ "f171-practitioner-roles": [2, "outline", "The roles of two doctors"],
+ "health-ethics-data-v3": [2, "outline", "Protecting patients’ information"],
+ "f171-wearable-records-v3": [2, "outline", "Wearable devices: a benefit and a limitation"],
+ "health-copd-v3": [2, "describe", "How smoking leads to COPD"],
+ "f171-malaria-anaemia": [2, "describe", "How malaria causes anaemia"],
+ "f171-skin-barrier-v3": [2, "describe", "Why a cut can become infected"],
+ "f171-remission-explain": [3, "describe", "Remission and cure"]
+};
+Object.keys(existing).forEach(function (id) {
+ var q = byId[id], e = existing[id];
+ if (!q || !q.markPoints || q.markPoints.length !== e[0]) return;
+ q.tariff = e[0]; q.listGroup = e[1]; q.listTitle = e[2]; q.tariffNote = "one for each point.";
+});
+})();

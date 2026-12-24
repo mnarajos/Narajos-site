@@ -550,7 +550,7 @@
   comparison("aorta", "Abdominal aortic aneurysm and hypertension",
     "The aorta carries blood from the left ventricle. Its elastic wall stretches under pressure and recoils between beats.",
     ["An abdominal aortic aneurysm is a local widening of a weakened section of the aortic wall. It often causes no symptoms. Rupture can cause severe pain and rapid internal blood loss.",
-     "Hypertension is persistently raised arterial blood pressure. It usually has no symptoms. Over time it increases strain on the heart and risk of damage to vessels and organs. Higher body mass can increase risk, but it cannot establish someone’s blood pressure."],
+     "Hypertension is persistently raised arterial blood pressure. It usually has no symptoms. Over time it can harm the heart and the blood vessels. The walls of the arteries become thicker and harder. A weak part of a wall can widen and form an aneurysm. A blood vessel can also block or burst. The heart has to work harder, so it can become larger. Higher body mass can increase risk, but it cannot establish someone’s blood pressure."],
     "Monitoring an aneurysm can require repeat scans and time away from work. Hypertension may require long-term monitoring even when a person feels well. Complications can increase family and health-service support needs.",
     ["A fictional scan shows a local widening of the abdominal aorta. This is evidence about diameter.",
      "A pressure cuff measures arterial pressure. Repeated readings under comparable conditions address persistent pressure; they do not measure the width of the aorta."],
@@ -593,7 +593,7 @@
   comparison("renal", "Nephritis and polycystic kidney disease",
     "Glomeruli filter water and small solutes from blood. Healthy filtration barriers retain blood cells and most large proteins.",
     ["Nephritis means kidney inflammation. In glomerulonephritis the inflamed filters may leak blood cells or protein into urine. Reduced filtration and salt and water retention can contribute to swelling.",
-     "In polycystic kidney disease, enlarging fluid-filled cysts can damage functioning tissue. Blood pressure may rise and clearance of waste may decline. Pain or blood in urine can occur."],
+     "In polycystic kidney disease, enlarging fluid-filled cysts can damage functioning tissue. Blood pressure may rise and clearance of waste may decline. The patient may have pain in the back or side, blood in the urine, kidney stones or urinary tract infections. In time, the kidneys can fail."],
     "Swelling or fatigue can restrict daily activities. Appointments and, in advanced disease, kidney replacement therapy can affect family routines and demand on services.",
     ["Protein in urine suggests a problem retaining protein, but does not show the shape of the kidney.",
      "A scan can reveal cysts. To assess function, consider evidence about waste clearance as well as structure."],
@@ -616,7 +616,7 @@
   comparison("tissues", "Multiple sclerosis, rheumatoid arthritis, melanoma and rickets",
     "Nerves transmit signals, joints permit movement, pigment cells produce melanin and growing bones need mineral for strength.",
     ["In multiple sclerosis, immune-mediated damage to myelin in the central nervous system disrupts nerve conduction. Weakness, visual difficulties or fatigue can vary over time. In rheumatoid arthritis, the immune system mistakenly attacks joint tissues. The resulting inflammation affects joints, causing swelling, pain and stiffness.",
-     "Melanoma develops when melanocytes grow uncontrollably and may spread. A changing pigmented lesion is an observable sign needing assessment, not a diagnosis. Vitamin D deficiency can reduce calcium absorption. In rickets, poor mineralisation weakens growing bones, sometimes causing bowed legs, bone pain or difficulty walking."],
+     "Melanoma develops when melanocytes grow uncontrollably and may spread. A changing pigmented lesion is an observable sign needing assessment, not a diagnosis. Vitamin D deficiency can reduce calcium absorption. In rickets, poor mineralisation weakens growing bones, sometimes causing bowed legs, bone pain or difficulty walking. The skin makes most of the body’s vitamin D in sunlight. Some foods, such as oily fish and eggs, also contain it. So a child has a higher risk of rickets if the skin gets little sunlight, or if the diet is low in vitamin D or calcium."],
     "Walking difficulties can have nervous, joint or bone causes. School access, transport, family support and treatment needs depend on the particular functional limitation.",
     ["A clinician observes swollen finger joints. The patient reports pain when gripping a handle. Swelling is a sign; pain is a symptom.",
      "Inflammation can restrict joint movement. This differs from disrupted nerve signalling or reduced bone strength."],
@@ -696,7 +696,7 @@
     explain:["Protozoans are single-celled parasites. A mosquito transmits the malaria parasite; the mosquito itself is not the cause of malaria. Toxoplasmosis shows why a mosquito-control measure cannot prevent all protozoan infections."],
     compare:{caption:"Contrasting protozoan infections",head:["Example","Route and prevention","Possible findings"],rows:[
       ["Malaria","Infected mosquitoes transmit Plasmodium through bites. Bite avoidance, including suitable nets, addresses the vector.","Fever and chills are possible. Red-cell loss can cause anaemia and fatigue. A laboratory can examine a blood film for malaria parasites."],
-      ["Toxoplasmosis","Toxoplasma can be acquired through undercooked infected meat or accidentally ingesting material contaminated by infected cat faeces. Cook meat thoroughly and wash hands after handling soil. A new infection during pregnancy can cross the placenta.","Often there are no symptoms. Swollen lymph nodes can be observed; aches and tiredness may be reported. Contact with a cat does not itself establish infection."]
+      ["Toxoplasmosis","Toxoplasma can be acquired through undercooked infected meat or accidentally ingesting material contaminated by infected cat faeces. Cook meat thoroughly. Wash fruit and vegetables. Wear gloves to garden or to empty a cat litter tray, and then wash your hands. A new infection during pregnancy can cross the placenta.","Often there are no symptoms. Swollen lymph nodes can be observed; aches and tiredness may be reported. Contact with a cat does not itself establish infection."]
     ]},
     model:["A measured fever and reported chills after travel are compatible with malaria but overlap with other illnesses.",
       "A laboratory report identifying malaria parasites in blood is direct evidence of the organism. It does not establish exactly when or where a bite occurred."],

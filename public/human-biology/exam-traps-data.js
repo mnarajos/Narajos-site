@@ -1707,5 +1707,80 @@ window.HumanExamTraps = {
    "write": "Her weight has dropped from the 50th to the 15th percentile. She may have an illness, or she may not be feeding properly.",
    "from": "OCR examiners’ report, June 2026, Unit F171: most candidates described the fall, but no candidate explained what it could mean."
   }
+ ],
+ "f171/1.3.1.hospital": [
+  {
+   "exam": "A patient will have an operation on her knee. Describe one precaution that staff can take to prevent an infection during the operation.",
+   "marks": 1,
+   "pupil": "Sterilise the environment.",
+   "ask": "Which rewrite gains the mark?",
+   "opts": [
+    "Sterilise the instruments before the operation",
+    "Make sure that everything is very clean",
+    "Sterilise the whole hospital every morning",
+    "Take good care of the wound afterwards"
+   ],
+   "a": 0,
+   "fb": [
+    null,
+    "This does not say what is cleaned, or how.",
+    "A whole hospital cannot be sterilised. Name the instruments or the operating theatre.",
+    "This is after the operation, and it does not name an action."
+   ],
+   "hint": "Name an object that touches the wound.",
+   "why": "‘The environment’ is too vague. An exact answer names what is sterilised.",
+   "write": "Staff sterilise the instruments before the operation.",
+   "from": "OCR examiners’ report, June 2026, Unit F171: ‘sterilise the environment’ was too vague. Answers had to name the equipment or the operating theatre."
+  }
+ ],
+ "f171/2.2.nocure": [
+  {
+   "exam": "A patient with multiple sclerosis takes an immunosuppressant. State how this medicine helps to manage her disease.",
+   "marks": 1,
+   "pupil": "It stops her immune system.",
+   "ask": "Which rewrite gains the mark?",
+   "opts": [
+    "It switches off her immune system for a time",
+    "It reduces the activity of her immune system",
+    "It makes her immune system stronger",
+    "It reduces the pain that she feels"
+   ],
+   "a": 1,
+   "fb": [
+    "‘Switches off’ has the same problem as ‘stops’. Her immune system still works.",
+    null,
+    "A stronger response would cause more damage to the myelin.",
+    "This medicine is not a painkiller. Say what it does to the immune system."
+   ],
+   "hint": "Does her immune system still work?",
+   "why": "The medicine reduces the activity of the immune system. It does not stop it.",
+   "write": "It reduces the activity of her immune system, so there is less inflammation and less damage.",
+   "from": "OCR examiners’ report, June 2026, Unit F171: answers that said an immunosuppressant stops the immune system gained no credit."
+  }
+ ],
+ "f171/4.1.calculations": [
+  {
+   "exam": "Three pulse readings, in beats per minute, are 72, 75 and 69. Calculate the mean.",
+   "marks": 2,
+   "pupil": "71",
+   "ask": "The answer is wrong. What could still have gained one mark?",
+   "opts": [
+    "The unit, beats per minute",
+    "The answer to two decimal places",
+    "The working: the total, and the division by 3",
+    "A sentence that says that 71 is the mean"
+   ],
+   "a": 2,
+   "fb": [
+    "A unit does not show how the student found the answer.",
+    "More decimal places do not make a wrong answer correct.",
+    null,
+    "The examiner needs to see the method."
+   ],
+   "hint": "What would show the examiner that the student used the correct method?",
+   "why": "In a calculation with 2 marks, correct working often earns one mark, even with a wrong final answer.",
+   "write": "72 + 75 + 69 = 216. Then 216 divided by 3 = 72. The unit is beats per minute.",
+   "from": "OCR examiners’ report, June 2026, Unit F171: a wrong final answer without any working could not gain a method mark."
+  }
  ]
 };
