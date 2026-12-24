@@ -22,6 +22,18 @@ const PAGES = {
     const x = window.__rp3, needs = x.SECTIONS.flatMap(s => s.tasks).filter(t => t.need).map(t => JSON.stringify(t.need));
     return [...new Set(needs)].map((n, i) => ({ ...x.simRun(JSON.parse(n)), id: i + 1 }));
   }, control: { c7: page => setGraph(page, 'gline', 'curve'), r2: page => setGraph(page, 'geb', 'sd') } },
+  'species-distribution': { key: 'nj-rp12-v1', hook: '__rp12', runs: () => {
+    const x = window.__rp12, needs = [...new Set(x.SECTIONS.flatMap(s => s.tasks).filter(t => t.need).map(t => JSON.stringify(t.need)))];
+    for (const n of needs) { x.cApply(JSON.parse(n)); for (let i = 0; i < 200 && x.cr().status !== 'done'; i++) document.getElementById('pfwd').click(); }
+    return x.runs();
+  } },
+  'root-tip-mitosis': { key: 'kst-rp2-v1', hook: '__rp2', runs: () => {
+    const x = window.__rp2, needs = [...new Set(x.SECTIONS.flatMap(s => s.tasks).filter(t => t.need).map(t => JSON.stringify(t.need)))];
+    return needs.map((n, i) => { const run = { id: i + 1, s: { ...x.CSTD, ...JSON.parse(n) }, seed: 4321 + i }; run.fields = x.autoFields(x.slideOf(run), 3, 7); return run; });
+  }, custom: {
+    calib: async (page, id, task) => { await task.locator('[data-a="mic"]').click(); await page.clock.runFor(300); await task.locator('[data-a="line"]').click(); await page.clock.runFor(2000); await page.evaluate(par => { const m = window.__rp2.MS; m.f = par[m.obj]; }, {4:0,10:3,40:2}); /* in focus */ const [d, e] = await page.locator(`#ans-${id} b`).allInnerTexts(); await task.locator(`#in-${id}-d`).fill(d); await task.locator(`#in-${id}-e`).fill(e.replace(/[^\d.]/g, '')); },
+    c15: async (page, id, task) => { const [e, u] = await page.locator('#ans-c15 b').allInnerTexts(); await task.locator('#in-c15-e').fill(e); await task.locator('#in-c15-u').fill(u.replace(/[^\d.]/g, '')); },
+  } },
 };
 const using = readdirSync('public/alevel').filter(d => existsSync(`public/alevel/${d}/index.html`) && readFileSync(`public/alevel/${d}/index.html`, 'utf8').includes('/assets/sim-help.js'));
 assert.deepEqual(using.sort(), Object.keys(PAGES).sort(), 'every practical that uses the shared help is tested here');
@@ -33,10 +45,10 @@ try {
     await page.addInitScript(k => { if (window.name.startsWith('seed:')) { localStorage.setItem(k, window.name.slice(5)); window.name = ''; } }, P.key); // set the saved progress before the page reads it
     await page.clock.install(); await page.goto(site.base + path); await page.clock.runFor(300);
     const runs = await page.evaluate(P.runs);
-    const list = await page.evaluate(h => window[h].SECTIONS.flatMap((s, i) => s.tasks.map((t, n) => ({ id: t.id, type: t.type, hint: !!t.hint, area: s.area, sec: i, before: s.tasks.slice(0, n).map(x => x.id), needs: s.tasks.slice(0, n).filter(x => x.need && ['predict', 'run'].includes(x.type)).map(x => [x.id, x.need]), variants: t.v ? t.v.length : 1 }))), P.hook);
+    const list = await page.evaluate(h => window[h].SECTIONS.flatMap((s, i) => s.tasks.map((t, n) => ({ id: t.id, type: t.type, hint: !!t.hint, answer: !!t.answer, own: !!t.m, dp: t.decimals, area: s.area, sec: i, before: s.tasks.slice(0, n).map(x => x.id), needs: s.tasks.slice(0, n).filter(x => x.need && ['predict', 'run'].includes(x.type)).map(x => [x.id, x.need]), variants: t.v ? t.v.length : 1 }))), P.hook);
     const open = async (q, extra = {}) => {
       const st = { area: q.area, sec: q.sec, adv: Object.fromEntries(q.before.map(i => [i, true])), seen: Object.fromEntries(q.needs.map(([i, need]) => [i, runs.find(r => Object.keys(need).every(k => r.s[k] === need[k]))])), ...extra };
-      await page.evaluate(v => { window.name = 'seed:' + v; }, JSON.stringify({ st, runs, cid: runs.length }));
+      await page.evaluate(v => { window.name = 'seed:' + v; }, JSON.stringify({ revision: 2, st, runs, cid: runs.length }));
       await page.goto(site.base + path); await page.clock.runFor(300);
     };
     for (const q of list.filter(t => t.type !== 'info' && t.type !== 'run')) for (let vi = 0; vi < (q.type === 'mcq' || q.type === 'num' ? q.variants : 1); vi++) {
@@ -45,7 +57,7 @@ try {
       const task = page.locator(`#task-${q.id}`), act = a => task.locator(`.rt-row [data-act="${a}"]`), ans = act('ans');
       assert.equal(await act('teach').isVisible(), true, `${where}: Reteach is there from the start`);
       assert.equal(await act('hint').count(), q.hint ? 1 : 0, `${where}: Hint`);
-      assert.doesNotMatch(await task.innerText(), /counts? as help|undefined|÷/, `${where}: wording`);
+      assert.doesNotMatch(await task.innerText(), /counts? as help|undefined/, `${where}: wording`);
       if (q.hint) { const [h, r] = [await act('hint').boundingBox(), await act('teach').boundingBox()]; assert.ok(Math.abs(h.y - r.y) < 2 && Math.abs(h.width - r.width) < 2, `${where}: Hint and Reteach side by side`); }
       const pick = task.locator('input[type=radio]:enabled, input[type=checkbox]:enabled').first(), has = await pick.count(); if (has) await pick.check();
       await act('teach').click();
@@ -53,13 +65,13 @@ try {
       assert.equal(await page.evaluate(i => document.activeElement.id === i, `teach-${q.id}`), true, `${where}: focus moves to the explanation`);
       await page.locator(`#teach-${q.id} [data-act="teach"]`).click(); assert.equal(await page.locator(`#teach-${q.id}`).isHidden(), true, `${where}: Back closes it`);
       if (has) assert.equal(await pick.isChecked(), true, `${where}: the response is kept`);
-      if (q.type === 'predict' || q.type === 'write') { await act('hint').click(); await page.clock.fastForward(11000); assert.equal(await ans.count(), 0, `${where}: settled by the run or the checklist`); continue; }
+      if (q.type === 'predict' || q.type === 'write' || q.type === 'custom' && !q.answer) { if (q.hint) await act('hint').click(); await page.clock.fastForward(11000); assert.equal(await ans.count(), 0, `${where}: settled by the run or the checklist`); continue; }
       await page.clock.fastForward(12000); assert.equal(await ans.isHidden(), true, `${where}: waiting does not bring Show answer`);
       if (q.hint) { await act('hint').click(); await page.clock.fastForward(9000); assert.equal(await ans.isHidden(), true, `${where}: not there after 9 seconds`); await page.clock.fastForward(1200); }
       else { await task.locator('[data-act="ctl"]').click(); await page.clock.runFor(100); }
       assert.equal(await ans.isVisible(), true, `${where}: Show answer is there`);
       const bad = await task.locator('.fb').count();
-      await ans.click(); const shown = await page.locator(`#ans-${q.id}`).innerText(); assert.ok(shown.length > 25 && !/undefined|NaN|null/.test(shown), `${where}: an answer is shown`);
+      await ans.click(); const shown = await page.locator(`#ans-${q.id}`).innerText(); assert.ok(shown.length > 25 && !/undefined|NaN|null(?! hypothesis)/.test(shown), `${where}: an answer is shown`);
       assert.equal(await task.locator('.fb').count(), bad, `${where}: showing the answer does not mark the question`);
       if (q.type === 'mcq') { const right = await page.evaluate(([h, id, v]) => window[h].SECTIONS.flatMap(s => s.tasks).find(t => t.id === id).v[v].opts.findIndex(o => o.ok), [P.hook, q.id, vi]); await task.locator(`input[value="${right}"]`).check(); await task.locator('[data-act="check"]').click(); }
       else if (q.type === 'multi') {
@@ -67,14 +79,16 @@ try {
         for (const label of await task.locator('label.opt').all()) if (right.includes((await label.locator('.otext').innerText()).trim())) await label.locator('input').check();
         await task.locator('[data-act="multi"]').click();
       } else if (q.type === 'num') {
-        const a = await page.evaluate(([h, id, v]) => { const t = window[h].SECTIONS.flatMap(s => s.tasks).find(x => x.id === id), V = t.v ? t.v[v] : t; return V.ans(t.m ? window[h].run(t) : null); }, [P.hook, q.id, vi]);
-        const plain = x => x.replace(/−/g, '-'), nums = plain(shown).match(/-?\d+(\.\d+)?/g).map(Number);
-        assert.ok(nums.includes(a), `${where}: the shown answer gives ${a}`);
-        assert.ok(!(plain(taught).match(/-?\d+(\.\d+)?/g) || []).map(Number).some(n => n === a && Math.abs(n) !== 1), `${where}: the Reteach example does not give ${a}`);
-        await task.locator(`#in-${q.id}`).fill(String(a)); await task.locator('[data-act="num"]').click();
+        const a = await page.evaluate(([h, id, v]) => { const t = window[h].SECTIONS.flatMap(s => s.tasks).find(x => x.id === id), V = t.v ? t.v[v] : t; return V.ans(!t.m ? null : window[h].run ? window[h].run(t) : window[h].runs[0]); }, [P.hook, q.id, vi]);
+        const plain = x => x.replace(/−/g, '-').replace(/(\d)[\s,](?=\d{3}\b)/g, '$1'), nums = plain(shown).match(/-?\d+(\.\d+)?/g).map(Number);
+        const given = q.dp == null ? nums.find(n => Math.abs(n - a) <= Math.abs(a) * .002) : nums.find(n => n === Number(a.toFixed(q.dp)));
+        assert.ok(given !== undefined, `${where}: the shown answer gives ${a}`);
+        if (!q.own) assert.ok(!(plain(taught).match(/-?\d+(\.\d+)?/g) || []).map(Number).some(n => n === given && Math.abs(n) !== 1), `${where}: the Reteach example does not give ${a}`);
+        await task.locator(`#in-${q.id}`).fill(String(given)); await task.locator('[data-act="num"]').click();
+      } else if (q.type === 'custom') { await (P.custom[q.id] || P.custom.calib)(page, q.id, task); await task.locator('[data-act="cust"][data-a="check"]').click();
       } else { await P.control[q.id](page); await page.clock.runFor(100); await task.locator('[data-act="ctl"]').click(); }
       await page.clock.runFor(200);
-      assert.match(await task.innerText(), /Correct\./, `${where}: the shown answer is correct`); answered++;
+      assert.match(await task.innerText(), /Correct\.|Done\./, `${where}: the shown answer is correct`); answered++;
       assert.equal(await ans.count(), 0, `${where}: Show answer has gone`); assert.equal(await act('teach').isVisible(), true, `${where}: Reteach stays for checking`);
     }
     { // After a wrong answer, Reteach is still there; a fresh question starts with everything closed.

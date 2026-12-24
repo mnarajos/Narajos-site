@@ -9,7 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Narajos"><meta property="og:title" content="Mitosis in root tips (RP2) – Narajos"><meta property="og:description" content="Prepare a simulated root-tip squash and calculate a mitotic index."><meta property="og:url" content="https://narajos.com/alevel/root-tip-mitosis/"><meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mitosis in root tips (RP2) – Narajos"><meta name="twitter:description" content="Prepare a simulated root-tip squash and calculate a mitotic index."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
-<script src="/assets/fractions.js"></script>
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-help.js"></script>
 <style>
 /* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -607,19 +607,63 @@ function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.l
  return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
   return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
 const nw=id=>fresh===id?" new":"";
-const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>`;
-const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint (counts as help)</button></div>`):"";
+const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>${afterRow(t)}`;
+/* Reteach: a short explanation of the idea behind each question, by question id. Worked examples use different values from
+   the question (site rule L5). Form: [heading, [steps], closing line, true for a plain list rather than an ordered one]. */
+const TEACH=(()=>{
+ const field=["Finding cells under the microscope",["Start with a low power objective lens. Use the coarse focus, then the fine focus.","Move the slide until the area you want is in the centre.","Change to a higher power, and use the fine focus only.","Choose an area where small, square cells lie in a single layer."],"Low power shows a wider area, so the specimen is easier to find. Small, square cells are in the meristem."];
+ const stages=["Recognising the stages",["<b>Interphase:</b> a whole nucleus, with no separate chromosomes.","<b>Prophase:</b> chromosomes condense and look like threads.","<b>Metaphase:</b> chromosomes line up on the equator of the cell.","<b>Anaphase:</b> chromatids move apart towards opposite poles.","<b>Telophase:</b> there is one group at each pole, and new nuclei form."],"Look for a nucleus first. If there is none, look at where the chromosomes are.",true];
+ const index=["Calculating a mitotic index",["Count the cells in mitosis: prophase, metaphase, anaphase, and telophase.","Count all the cells, including those in interphase.","Divide the number in mitosis by the total number."],"Example: 12 of 80 cells are in mitosis. ⟦12|80⟧ = 0.15."];
+ const time=["From a proportion to a time",["Divide the number of cells in the stage by the total number of cells.","Multiply by the length of the cell cycle.","Multiply by 60 to change hours into minutes."],"Example: 5 of 200 cells are in metaphase, and the cell cycle takes 24 hours. ⟦5|200⟧ × 24 × 60 = 36 minutes."];
+ const calib=["Calibrating a graticule",["The units on an eyepiece graticule have no fixed length.","The divisions on a stage micrometer have a known length.","Line up the zero marks, then find where the two scales line up again.","Change the micrometer divisions to µm, then divide by the number of eyepiece units."],"Example: 40 eyepiece units line up with 8 divisions of 10 µm. ⟦80 µm|40⟧ = 2 µm for each eyepiece unit."];
+ const draw=["Rules for a scientific drawing",["Use a sharp pencil, with single, clear, continuous lines.","Do not shade or colour.","Draw only what you can see, in the correct proportions.","Rule label lines that touch the structure and do not cross.","Add a title, and the magnification or a scale bar."],"Check one rule at a time.",true];
+ const fault=["From a fault to its cause",["Look at the arrangement of the cells. Are they separate, or in clumps?","Look at how dark the chromosomes are.","Look for smears, tears, or round bubbles.","Match what you see to one step: acid, breaking up, staining, adding the coverslip, or pressing."],"Then ask what change to that step would prevent the fault.",true];
+ const zones=["Where cells divide in a root",["New cells are made in the meristem, close to the tip.","As the root grows, older cells are left further behind the tip.","These cells stop dividing. They get longer, then become specialised."],"Only cells that are dividing add to the mitotic index."];
+ const fair=["A fair comparison of two conditions",["Change only one thing.","Use several separate plants in each condition.","Treat and sample every plant in the same way.","Choose which cells to count without looking for a particular result."],"Check each idea against these four points.",true];
+ const sd=["Calculating a standard deviation",["Find the mean.","Find the difference between each value and the mean, then square it.","Add the squares.","Divide by n − 1, where n is the number of values.","Take the square root."],"Example: 5, 7, 9, and 11 have a mean of 8. The squares are 9, 1, 1, and 9, which add up to 20. ⟦20|3⟧ = 6.7, and its square root is 2.6."];
+ return{
+ c3:["Getting a single layer of cells",["Root tip cells are held together by the middle lamella between their walls.","The cells must be separated before they can spread out.","A single layer lets light through, so each cell can be seen clearly.","The cells must not be damaged, or the stages cannot be identified."],"Ask of each step: does it separate the cells, spread them, or stain them?"],
+ c4:["Stains and reagents",["Most cell contents are colourless, so little can be seen without a stain.","A stain binds to some substances more than others.","What it binds to then stands out from the rest of the cell."],"Chromosomes contain DNA. Compare other reagents: iodine solution shows starch, and biuret reagent shows protein."],
+ c5:field,t7:field,c6:stages,c9s:stages,a1:stages,
+ c7:["Why some stages are seen more often",["A slide shows the cells at one moment.","At that moment, the cells are at different points in the cell cycle.","A stage that lasts longer contains more of the cells."],"Example: a photograph of a street shows more parked cars than cars turning a corner, because cars stay parked for longer."],
+ c9:["Counting several fields",["One field shows only a small part of the tissue.","By chance, it may have more or fewer dividing cells than usual.","Several fields that do not overlap give a more representative total.","Use the same counting rule in each field."],"Finish one stage before you start the next, so that no cell is missed or counted twice."],
+ c10:index,a2:index,
+ c11:["What a mitotic index tells you",["It is the proportion of cells that were in mitosis at one moment.","A higher value means that a larger share of the cells were in mitosis.","It includes no measurement of time, so it is not a rate."],"Example: 0.05 means that 5 in every 100 cells were in mitosis. It does not say how long they took."],
+ c12:time,a3:time,
+ c13:["What the estimate assumes",["The method treats the proportion of cells in a stage as the proportion of time spent in it.","Every cell counted must be going through the cell cycle.","The cells must be spread through the cycle, not all at the same point.","Their cycles must take about the same time."],"Example: if every cell divided together, a slide made at that moment would show every cell in mitosis.",true],
+ c14:calib,m1:calib,
+ c15:["Measuring with a graticule",["Line up one end of the cell with a mark on the graticule.","Count the eyepiece units to the other end.","Multiply by the length of one eyepiece unit at this magnification."],"Example: 3 eyepiece units, at a magnification where 1 unit is 10.4 µm, is 3 × 10.4 = 31.2 µm."],
+ c16:draw,c17:draw,
+ t2:fault,t3:fault,t4:fault,t5:fault,
+ t6:["Keeping air out",["Air trapped under a coverslip forms bubbles with dark edges.","Bubbles hide the cells beneath them.","Air can escape only if one side of the coverslip is still open as it goes down."],"Ask which way of adding the coverslip leaves the air a way out."],
+ d1:["Zones of a root tip",["<b>Root cap:</b> protects the tip.","<b>Meristem:</b> cells divide, so they are small and square.","<b>Zone of elongation:</b> cells have stopped dividing and grow longer.","<b>Zone of differentiation:</b> cells become specialised, for example as xylem."],"Compare the length and width of the cells in each image.",true],
+ d2:zones,d5:zones,
+ d4:["What a squash cannot show",["Squashing separates the cells and mixes them.","A cell's place on the slide no longer shows where it was in the root."],"Ask what you need to know about each cell to compare distances from the tip."],
+ m2:["Calculating magnification",["Change both sizes to the same units. 1 mm = 1000 µm.","Divide the size of the image by the actual size."],"Example: a drawing 30 mm long shows a cell that is 20 µm long. ⟦30 000 µm|20 µm⟧ = ×1500."],
+ m3:["Using a scale bar",["Measure the scale bar on the image and change this to µm.","Divide by the length the bar stands for. This is the magnification.","Measure the object on the image and change this to µm.","Divide by the magnification."],"Example: a 20 µm scale bar is 40 mm long. ⟦40 000|20⟧ = ×2000. An object 50 mm long on the image is ⟦50 000|2000⟧ = 25 µm."],
+ m4:["Magnification and resolution",["<b>Magnification:</b> how many times larger the image is than the object.","<b>Resolution:</b> how close together two points can be and still be seen as separate."],"Making a blurred image larger does not add detail. A structure must also be stained to stand out.",true],
+ s1:["One plant or many plants",["Several fields from one root show how much that root varies.","They all come from the same plant, grown in the same conditions.","Other plants may be different.","Only samples from separate plants show how much plants vary."],"Example: measuring one person ten times does not give the mean height of a class."],
+ s2:["Calculating a mean",["Add all the values.","Divide the total by the number of values."],"Example: 0.30, 0.42, and 0.33 add up to 1.05. ⟦1.05|3⟧ = 0.35."],
+ s3:sd,s4:fair,a7:fair,
+ s5:["Why samples are repeated",["Say what could be unusual about a single field.","Say what could be unusual about a single plant.","Say how the fields should be chosen.","Say what you can calculate once you have several values."],"Explain each kind of repeat separately.",true],
+ a4:["The spindle in mitosis",["Spindle fibres attach to the centromere of each chromosome.","They move the chromosomes to the equator in metaphase.","In anaphase they shorten, and sister chromatids are pulled to opposite poles.","Mitosis cannot be completed until this has happened."],"The mitotic index counts every cell that has started mitosis but not finished it."],
+ a5:["When DNA is replicated",["DNA is replicated in the S phase of interphase.","The cell then goes through G2, followed by mitosis.","Cells in the same tissue are at different points in this cycle."],"Imagine one cell before the S phase and one cell after it. Ask what happens to each when replication stops."],
+ a6:["Using a calibrated graticule",["Change the length on the stage micrometer to µm. 1 mm = 1000 µm.","Divide by the number of eyepiece units that line up with it.","Multiply by the number of eyepiece units across the object."],"Example: 50 eyepiece units line up with 0.2 mm, which is 200 µm. ⟦200|50⟧ = 4 µm for each unit. A cell 6 units across is 6 × 4 = 24 µm."],
+ a8:["Evaluating a conclusion",["Check how many samples the evidence comes from.","Check what was measured, and what it can and cannot show.","Compare this with the words used in the conclusion.","Suggest what evidence would make it stronger."],"Give a reason for each point, not only the fault."]
+ };})();
+/* Hint, Reteach and Show answer: shared with the other practicals, in /assets/sim-help.js. The explanations are in TEACH. */
+const HELP=simHelp({st:()=>ST,save:()=>save(),say,run:t=>taskRun(t),teach:TEACH}),{helpRow,afterRow}=HELP;
 const okIdx=opts=>opts.findIndex(o=>o.ok);
 
 function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;if(t.title)h+=`<h3>${t.title}</h3>`;h+=lostNote(t);
  if(t.type==="info"){h+=(t.html||"")+(t.steps?`<ol class="steps">${t.steps.map(s=>`<li>${s}</li>`).join("")}</ol>`:"")+(t.text?`<p>${t.text}</p>`:"");
   if(t.need)h+=`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">${t.btn||"Use this set-up"}</button></div>`;return h+nextBtn(t)+"</div>";}
- if(t.type==="custom")return h+t.render(t,help)+"</div>";
+ if(t.type==="custom")return h+t.render(t,help)+(ST.res[t.id]||t.m&&!taskRun(t)?"":helpRow(t))+"</div>";
  if(t.type==="run"){const r=latestRun(t.m,t.need,t.filt);if(r&&!ST.res[t.id]){ST.res[t.id]="seen";ST.seen[t.id]=r;delete ST.lost[t.id];save();}const R=ST.seen[t.id]||r;
   return h+`<p>${t.text}</p>${R?`<div class="fb good${nw(t.id)}"><p>${t.res(R)}</p></div>`+nextBtn(t):needLine(t,help)}</div>`;}
  if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id],r=ST.seen[t.id];
   if(!r){h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset><fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
-   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+   if(!L)return h+`<div class="row ask"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock prediction and reason</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
    return h+`<p class="gate">Locked in. ${t.gate||"Now observe: make a slide with this set-up."}</p>${t.obs?(t.during?t.during(t):""):needLine(t,help)}</div>`;}
   const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];
   h+=`<p class="obs"><b>Observed</b> ${t.obs==="dist"?"(simulated samples)":`(slide ${r.id})`}: ${t.res(r)}</p>`;
@@ -632,19 +676,19 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<p class="gate"><b>Correct your prediction</b> so it matches what you observed.</p>`;
   if(!oo.ok)h+=`<fieldset class="q"><legend>${t.cq||"What actually happened?"}</legend>${optList(t,t.id+"co",t.out,t.id+"o",false,wo)}</fieldset>`;
   if(!rr.ok)h+=`<fieldset class="q"><legend class="sub">Which reason explains it?</legend>${optList(t,t.id+"cr",t.why,t.id+"r",false,wr)}</fieldset>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p>${afterRow(t)}</div>`;}
  if(t.type==="mcq"){const vi=ST.vr[t.id]||0,V=t.v[vi],key=t.id+":"+vi,w=ST.wr[key]||[],res=ST.res[t.id],last=w[w.length-1];
   if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
   if(t.html)h+=t.html;h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
-   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div>${afterRow(t)}</div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="control"){const res=ST.res[t.id],r=t.m?latestRun(t.m,t.need,t.filt):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   h+=`<p><b>${t.q}</b></p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
@@ -657,14 +701,14 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
   h+=`<p><b>${typeof V.q==="function"?V.q(r):V.q}</b></p>`;
   h+=`<label class="numlab" for="in-${t.id}">Your answer</label><div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" id="in-${t.id}" value="${esc(ST.txt[t.id+":"+vi]||"")}"${res?" disabled":""}><span class="unit">${t.unit}</span>${res?"":`<button type="button" class="btn primary" data-act="num" data-id="${t.id}">Check</button>`}</div>`;
-  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"Showing construction lines on the graph counts as help for this question."}</p>`;
+  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"You can show construction lines on the graph to help you read it."}</p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why(r)}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id+":"+vi];if(wm){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
    if(t.v&&vi+1<t.v.length)h+=`<div class="row"><button type="button" class="btn" data-act="freshq" data-id="${t.id}">Try a fresh question</button></div>`;}
-  return h+hintBtn(t)+"</div>";}
+  return h+helpRow(t)+"</div>";}
  if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
   h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
-  if(editing)return h+hintBtn(t)+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row ask"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
   h+=`<div class="crit"><p><b>Self-check (not marked automatically).</b> Tick each point your answer makes. You decide: the page does not judge your wording.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
   const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Revise my answer</button>`;
   if(res)return h+`<p class="spec">Saved: you judged that your answer makes ${res.slice(5)} points.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
@@ -722,7 +766,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="open"){ST.area="explore";ST.sec=+b.dataset.sec;const s=SECTIONS[ST.sec];if(s.start&&!secStarted(ST.sec))applyStart(s);renderTasks(true);return;}
  if(act==="start"){applyStart(SECTIONS[ST.sec]);toLab();renderTasks();return;}
  if(act==="adv"){ST.adv[t.id]=true;if(t.onAdv)t.onAdv();if(!ST.res[t.id])ST.res[t.id]="seen";renderTasks(true);return;}
- if(act==="hint"){ST.hint[t.id]=true;renderTasks();return;}
+ if(t&&HELP.press(act,t))return;
  if(act==="setup"){cApply(t.need);toLab();renderTasks();return;}
  if(act==="rebind"){const r=newerRun(t);if(r){ST.bind[t.id]=r.id;MS.rid=r.id;}renderTasks();return;}
  if(act==="lock"){if(ST.pick[t.id+"o"]==null||ST.pick[t.id+"r"]==null){$("#m-"+t.id).textContent="Choose a prediction and a reason first.";return;}
@@ -736,7 +780,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
   fresh=t.id;const ok=t.v[vi].opts[p].ok,anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":")&&ST.wr[k].length);
   if(ok)resolveCheck(t,anyWrong||vi>0);else(ST.wr[key]=w).push(p);
   renderTasks();say(ok?"Correct.":"Not quite. "+t.v[vi].opts[p].fb);return;}
- if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
+ if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;HELP.reset(t);renderTasks();return;}
  if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
   const issues=[];let missing=false;t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)missing=true;if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});if(missing)issues.push("Some correct choices are still missing. Revisit the question and hint.");
@@ -1314,7 +1358,8 @@ function calibTask(id,obj){const ans=obj===40?{n:100,d:26,e:2.6}:{n:50,d:52,e:10
   let h=`<p>The eyepiece graticule's units have no fixed size: one eyepiece unit covers a different length of specimen with each objective. A stage micrometer is a slide with a scale 1 mm long in 100 divisions, so <b>1 division = 10 µm</b>.</p>
   <ol class="steps"><li class="${on?"ok":""}">${on?"Stage micrometer on the stage.":btn(t,"mic","Put the stage micrometer on the stage")}</li><li class="${fo?"ok":""}">Magnification ×${obj*10}, in focus, graticule on.</li><li class="${lined?"ok":""}">${lined?"Zero marks lined up.":btn(t,"line","Line up the zero marks")}</li><li>Read where the two scales line up exactly again.${matchMedia("(pointer:coarse)").matches?" Pinch to zoom to read the scales.":""}</li></ol>`;
   if(ST.res[t.id])return h+doneFb(t,`${ans.n} eyepiece units = ${ans.d} divisions = ${ans.d*10} µm, so 1 eyepiece unit = ⟦${ans.d*10}|${ans.n}⟧ = ${ans.e} µm at ×${obj*10}.`);
-  return h+numIn(t,"d",`How many stage micrometer divisions line up with ${ans.n} eyepiece units?`,"divisions")+numIn(t,"e","So one eyepiece unit at this magnification is","µm")+hintBtn(t)+badFb(t)+`<div class="row">${btn(t,"check","Check",1)}</div>`;},
+  return h+numIn(t,"d",`How many stage micrometer divisions line up with ${ans.n} eyepiece units?`,"divisions")+numIn(t,"e","So one eyepiece unit at this magnification is","µm")+badFb(t)+`<div class="row">${btn(t,"check","Check",1)}</div>`;},
+ answer:()=>`<p>${ans.n} eyepiece units line up with <b>${ans.d}</b> divisions, which is ${ans.d*10} µm.</p><p>1 eyepiece unit = ⟦${ans.d*10}|${ans.n}⟧ = <b>${ans.e} µm</b></p>`,
  act(a){const t=this;if(a==="mic"){if(Object.keys(MS.marks).length){MS.note="Record or clear your marks first.";return mUI();}MS.rid="mic";MS.obj=obj;MS.grat=true;setPanel("micro");mSize();mUI();renderTasks();return;}
   if(a==="line"){if(MS.rid!=="mic"){MS.rid="mic";}MS.obj=obj;MS.grat=true;setPanel("micro");moveTo(50*EPU[obj],-3,.6);setTimeout(()=>renderTasks(),900);return;}
   const p=P0();if(MS.rid!=="mic"||MS.obj!==obj||!MS.grat)return finish(t,false,`Put the stage micrometer on the stage at ×${obj*10}, with the graticule on.`);
@@ -1350,7 +1395,7 @@ const SECTIONS=[
    MS.guide=ST.gd.ids;MS.gi=ST.gi||0;MS.gres=ST.gres||[];if(!ST.gdone&&MS.rid===r.id){MS.obj=40;const c=sl.cells[MS.guide[MS.gi]];if(c)moveTo(c.x,c.y);}},
   render(t){const r=taskRun(t);if(!r)return needSlide(t);const g=ST.gres||[];
    if(ST.gdone){if(!ST.res[t.id]){ST.res[t.id]=g.every(x=>x===1)&&!ST.hint[t.id]?"ind":"sup";delete ST.lost[t.id];save();}return doneFb(t,`${g.filter(x=>x===1).length} of ${g.length} right first time. Each stage has features you can see: the shape and position of the chromosomes, and whether there is a nucleus.`);}
-   return`<p>The microscope moves to five cells in turn (Microscope tab). Tap the outlined cell or choose it below, then select its stage. Each answer gets feedback on what the cell shows.</p><p class="spec">Cell ${(ST.gi||0)+1} of ${ST.gd?ST.gd.ids.length:5}.</p>${hintBtn(t)}<div class="row">${btn(t,"show","Go to the microscope",1)}</div>`;},
+   return`<p>The microscope moves to five cells in turn (Microscope tab). Tap the outlined cell or choose it below, then select its stage. Each answer gets feedback on what the cell shows.</p><p class="spec">Cell ${(ST.gi||0)+1} of ${ST.gd?ST.gd.ids.length:5}.</p><div class="row">${btn(t,"show","Go to the microscope",1)}</div>`;},
   act(){if(MS.rid!==taskRun(this).id)MS.rid=taskRun(this).id;setPanel("micro");}},
  {id:"c7",type:"predict",obs:"field",panel:"micro",micro:()=>"c7" in ST.lock&&!ST.seen.c7?"count1":null,title:"Predict, then count field 1",skill:"Predict which stage most cells are in, and explain why",gate:"Now count field 1, cell by cell.",
   hint:"How might time spent in each stage affect a snapshot of many cells? Individual fields can vary.",
@@ -1397,7 +1442,8 @@ const SECTIONS=[
   render(t){const r=taskRun(t);if(!r)return needSlide(t);const c=slideOf(r).cells[ST.mt&&ST.mt.id],ep=c?c.h/2.6:0;
    let h=`<p>On slide ${r.id} at ×400, the outlined cell lies across the graticule. Measure its length from end wall to end wall in eyepiece units, then convert with your calibration (1 eyepiece unit = 2.6 µm at ×400).</p><div class="row">${btn(t,"go","Show the outlined cell under the scale")}</div>`;
    if(ST.res[t.id])return h+doneFb(t,`About ${ep.toFixed(1)} eyepiece units × 2.6 = ${(ep*2.6).toFixed(0)} µm. Meristem cells are about 15 to 25 µm long.`);
-   return h+numIn(t,"e","Length in eyepiece units (to the nearest half unit)","epu")+numIn(t,"u","Length in µm","µm")+hintBtn(t)+badFb(t)+`<div class="row">${btn(t,"check","Check",1)}</div>`;},
+   return h+numIn(t,"e","Length in eyepiece units (to the nearest half unit)","epu")+numIn(t,"u","Length in µm","µm")+badFb(t)+`<div class="row">${btn(t,"check","Check",1)}</div>`;},
+  answer(){const c=slideOf(taskRun(this)).cells[ST.mt.id],e=Math.round(c.h/2.6*2)/2;return`<p>The cell is about <b>${e}</b> eyepiece units long.</p><p>${e} × 2.6 = <b>${(e*2.6).toFixed(1)} µm</b></p>`;},
   act(a){const t=this,r=taskRun(t),sl=slideOf(r),c=sl.cells[ST.mt.id];
    if(a==="go"){MS.rid=r.id;MS.obj=40;MS.grat=true;MS.tgt=c.id;setPanel("micro");mSize();moveTo(c.x,c.y,.6);return;}
    const e=parseNum(ST.txt[t.id+"-e"]),u=parseNum(ST.txt[t.id+"-u"]),te=c.h/2.6;if(isNaN(e)||isNaN(u))return finish(t,false,"Type both numbers.");
