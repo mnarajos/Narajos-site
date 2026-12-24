@@ -40,3 +40,5 @@ For A-level Chemistry activation energy, SCI-1180 preserves the existing more sp
 A further 26 GCSE Chemistry, Physics and practical-skills lesson definitions use their existing course-tagged dictionary wording. The reaction-profile equilibrium help that repeated the definition is removed; the gamma-ray help keeps the original unstable-nucleus context. Electrolysis, fractional distillation and other fuller lesson meanings are held for separate evidence review.
 
 Another 21 A-level Biology and practical-skills meanings use their existing course-tagged dictionary definitions. The proportion help retains the part-divided-by-total calculation. Context-rich scientific meanings such as amylase, the Calvin cycle and serial dilution remain under review.
+
+Another 30 KS3 and OCR Human Biology lessons use existing course-tagged dictionary definitions. Simpler KS3 wording and context-rich Human Biology meanings are held where the dictionary would make the lesson less clear or omit an assessed detail.

@@ -72,7 +72,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-cell-membrane",
     "term": "cell membrane",
-    "meaning": "A thin boundary that controls what enters and leaves the cell.",
+    "meaning": "A thin boundary that controls what enters and leaves a cell.",
     "variants": [
       "cell membranes"
     ],
@@ -447,7 +447,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-mixture",
     "term": "mixture",
-    "meaning": "Two or more substances together without being chemically joined to each other.",
+    "meaning": "Two or more substances together that are not chemically bonded to each other.",
     "variants": [],
     "courses": [
       "ks3"
@@ -724,7 +724,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-chemical-reaction",
     "term": "chemical reaction",
-    "meaning": "A process that makes new substances by rearranging atoms.",
+    "meaning": "A process that rearranges atoms into new substances.",
     "variants": [
       "chemical reactions"
     ],
@@ -789,7 +789,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-vibration",
     "term": "vibration",
-    "meaning": "Movement back and forth around a fixed position.",
+    "meaning": "A repeated back-and-forth movement around a position.",
     "variants": [],
     "courses": [
       "ks3"
@@ -1093,7 +1093,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-inherited",
     "term": "inherited",
-    "meaning": "Passed from parents to their offspring through genetic information.",
+    "meaning": "Passed from parents to offspring through genetic information.",
     "variants": [
       "inherit"
     ],
@@ -1139,7 +1139,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-population",
     "term": "population",
-    "meaning": "The organisms of one species living in an area.",
+    "meaning": "All members of one species living in the same area at the same time.",
     "variants": [
       "populations"
     ],
@@ -1248,7 +1248,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-breathing",
     "term": "breathing",
-    "meaning": "Moving air into and out of the lungs.",
+    "meaning": "The movement of air into and out of the lungs.",
     "variants": [],
     "courses": [
       "ks3"
@@ -1402,7 +1402,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-chlorophyll",
     "term": "chlorophyll",
-    "meaning": "A green substance in chloroplasts that absorbs light for photosynthesis.",
+    "meaning": "A green pigment in chloroplasts that absorbs light energy for photosynthesis.",
     "variants": [],
     "courses": [
       "ks3"
@@ -1507,7 +1507,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-displacement",
     "term": "displacement",
-    "meaning": "A reaction in which a more reactive element takes the place of a less reactive element in a compound.",
+    "meaning": "A reaction in which a more reactive element replaces a less reactive element in a compound.",
     "variants": [],
     "courses": [
       "ks3"
@@ -2101,7 +2101,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-physiology", term:"Physiology", support:"selective",
       meaning:"The study of how living organisms and their parts function.", example:"Heart physiology includes how the heart pumps blood."},
     {id:"aaq-homeostasis", term:"Homeostasis", support:"selective",
-      meaning:"Regulation of internal conditions within suitable limits for normal body function."},
+      meaning:"The regulation of internal conditions to keep them within limits needed for healthy functioning."},
     {id:"aaq-infer", term:"Infer", variants:["inference","inferred"], support:"selective",
       meaning:"Use evidence and reasoning to reach a conclusion that is not stated directly."},
     {id:"aaq-inhibit", term:"Inhibit", variants:["inhibits","inhibited","inhibition"], support:"selective",
@@ -2112,7 +2112,7 @@ window.SiteVocabularyData.push({
 
   group(["f170","f171","f173"], [
     {id:"aaq-concentration", term:"Concentration", variants:["concentrations"], topics:["f170"], match:{contexts:["catchup/f170/1.1.4"]}, support:"selective",
-      meaning:"The amount of a named substance per unit volume of a solution or mixture."},
+      meaning:"The amount of a substance per unit volume; in cells, concentration differences help drive passive movement."},
     {id:"aaq-erythrocyte", term:"Erythrocyte", variants:["erythrocytes"], synonyms:["red blood cell"], support:"selective",
       meaning:"A red blood cell.", here:"Its haemoglobin carries oxygen in the blood."},
     {id:"aaq-epithelium", term:"Epithelium", variants:["epithelial"], support:"selective",
@@ -2151,7 +2151,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-antibody", term:"Antibody", variants:["antibodies"],
       meaning:"A protein secreted by plasma cells, which develop from B cells. It binds specifically to an antigen."},
     {id:"aaq-pathogen", term:"Pathogen", variants:["pathogens"],
-      meaning:"A microorganism or other infectious agent that can cause disease."},
+      meaning:"A microorganism or other infectious agent that causes disease."},
     {id:"aaq-immunosuppression", term:"Immunosuppression", variants:["immunosuppressed"], support:"selective",
       meaning:"A reduction in immune activity.", example:"Medicines used after a transplant can reduce rejection risk but increase vulnerability to infection.",
       sources:[spec,"https://openstax.org/books/pharmacology/pages/6-3-immunosuppressants-biologics-monoclonal-antibodies-and-biosimilar-drugs"]},
@@ -2170,13 +2170,13 @@ window.SiteVocabularyData.push({
   ]);
 
   group(["f170","f172"], [
-    {id:"aaq-allele", term:"Allele", variants:["alleles"], meaning:"A version of a gene."},
-    {id:"aaq-genotype", term:"Genotype", variants:["genotypes"], meaning:"The alleles an individual has for a gene or genes."},
-    {id:"aaq-phenotype", term:"Phenotype", variants:["phenotypes"], meaning:"An observable characteristic influenced by genotype and environment."},
+    {id:"aaq-allele", term:"Allele", variants:["alleles"], meaning:"One of the different versions of a gene."},
+    {id:"aaq-genotype", term:"Genotype", variants:["genotypes"], meaning:"The alleles or genetic makeup of an organism, often for a particular gene."},
+    {id:"aaq-phenotype", term:"Phenotype", variants:["phenotypes"], meaning:"The observable characteristics produced by genes and the environment."},
     {id:"aaq-homologous", term:"Homologous chromosomes", variants:["homologous chromosome","homologue","homologues"], support:"selective",
-      meaning:"A pair of chromosomes carrying the same genes at corresponding positions, potentially with different alleles."},
+      meaning:"A pair of chromosomes carrying the same genes at the same positions. They can carry different alleles of those genes."},
     {id:"aaq-heterozygous", term:"Heterozygous", support:"selective",
-      meaning:"Having two different alleles of a gene."},
+      meaning:"Having two different alleles for a particular gene."},
     {id:"aaq-haploid", term:"Haploid", support:"selective",
       meaning:"Having one set of chromosomes.", example:"Human gametes are haploid."},
     {id:"aaq-gene-expression", term:"Gene expression", variants:["expression"], match:{cue:"gene|protein|DNA|transcription|target cell|functional copy"},
@@ -2185,15 +2185,15 @@ window.SiteVocabularyData.push({
 
   group(["f173"], [
     {id:"aaq-microscope", term:"Microscope", variants:["microscopes"], status:"prerequisite",
-      meaning:"An instrument that produces a magnified image of a small object."},
+      meaning:"An instrument that makes small objects appear larger so their details can be seen."},
     {id:"aaq-magnification", term:"Magnification",
-      meaning:"How many times larger an image is than the actual object."},
+      meaning:"How many times larger an image is than the object itself."},
     {id:"aaq-centrifugation", term:"Centrifugation", support:"selective",
       meaning:"A method that spins a sample to separate components according to how they sediment."},
     {id:"aaq-supernatant", term:"Supernatant", support:"selective",
       meaning:"The liquid above material that has settled out of a sample."},
     {id:"aaq-chromatography", term:"Chromatography", support:"selective",
-      meaning:"A method that separates substances as they move at different rates through or over another material."},
+      meaning:"Separating a mixture because different substances move at different rates through a stationary medium."},
     {id:"aaq-pipette", term:"Pipette", variants:["pipettes"],
       meaning:"A laboratory device used to transfer a measured volume of liquid."},
     {id:"aaq-serial-dilution", term:"Serial dilution", variants:["serial dilutions"], support:"selective",
@@ -2204,14 +2204,14 @@ window.SiteVocabularyData.push({
     {id:"aaq-carbohydrate", term:"Carbohydrate", variants:["carbohydrates"],
       meaning:"A group of substances including sugars and starch.", here:"Cells can use glucose from carbohydrate as a respiratory fuel."},
     {id:"aaq-amino-acid", term:"Amino acid", variants:["amino acids"], support:"selective",
-      meaning:"A small molecule that can join with others to build a protein."},
+      meaning:"A small molecule with an amino group and carboxyl group; amino acids build proteins."},
     {id:"aaq-substrate-respiration", term:"Respiratory substrate", variants:["substrate","substrates"],
       match:{cue:"respiration|respiratory"}, support:"selective",
       meaning:"A substance broken down in respiration to transfer energy.", example:"Glucose is a respiratory substrate."},
     {id:"aaq-metabolism", term:"Metabolism", support:"selective",
-      meaning:"All the chemical reactions taking place in an organism or cell."},
+      meaning:"The sum of all the chemical reactions occurring in an organism or cell."},
     {id:"aaq-catabolism", term:"Catabolism", support:"selective",
-      meaning:"Reactions that break larger molecules into smaller ones."},
+      meaning:"Metabolic reactions that break down molecules, often releasing usable energy."},
     {id:"aaq-anabolism", term:"Anabolism", support:"selective",
       meaning:"Metabolic reactions that build larger molecules from smaller ones, requiring energy."},
     {id:"aaq-macronutrient", term:"Macronutrient", variants:["macronutrients"], support:"selective",
@@ -2224,22 +2224,22 @@ window.SiteVocabularyData.push({
     {id:"aaq-oviduct", term:"Oviduct", variants:["oviducts","Fallopian tube","Fallopian tubes","uterine tube","uterine tubes"], synonyms:["Fallopian tube","uterine tube"], support:"selective",
       meaning:"A tube connecting an ovary region to the uterus.", here:"Fertilisation usually occurs in an oviduct."},
     {id:"aaq-zygote", term:"Zygote", variants:["zygotes"], support:"selective",
-      meaning:"The cell formed when the nuclei of sperm and egg fuse."},
+      meaning:"The single cell formed when the nuclei of sperm and egg combine."},
     {id:"aaq-cleavage", term:"Cleavage (embryo)", variants:["cleavage"],
       match:{cue:"zygote|embryo|blastocyst|fertilis"}, support:"selective",
       meaning:"Early cell divisions of the embryo without an overall increase in its size."},
     {id:"aaq-blastocyst", term:"Blastocyst", variants:["blastocysts"], support:"selective",
       meaning:"An early stage of the embryo containing a fluid-filled cavity and distinct groups of cells.", here:"It can implant in the uterus lining."},
     {id:"aaq-gamete", term:"Gamete", variants:["gametes"], support:"selective",
-      meaning:"A reproductive cell, such as a sperm cell or an egg cell, with one set of chromosomes."},
+      meaning:"A sex cell with one set of chromosomes, such as a sperm or egg cell."},
     {id:"aaq-fertilisation", term:"Fertilisation", variants:["fertilization"],
-      meaning:"The fusion of male and female gamete nuclei."},
+      meaning:"The fusion of the nuclei of two gametes to form a zygote."},
     {id:"aaq-ovulation", term:"Ovulation", support:"selective",
       meaning:"Release of an egg cell from an ovary."},
     {id:"aaq-follicle", term:"Ovarian follicle", variants:["follicle","follicles"], match:{cue:"ovar|egg|oocyte|FSH|ovulat"},
       meaning:"A structure in the ovary containing a developing egg cell and surrounding support cells."},
     {id:"aaq-placenta", term:"Placenta",
-      meaning:"An organ that enables exchange between maternal and foetal blood supplies during pregnancy."}
+      meaning:"An organ linking maternal and foetal circulations for exchange without normally mixing their blood."}
   ]);
 
   group(["f176"], [
@@ -2265,15 +2265,15 @@ window.SiteVocabularyData.push({
     {id:"aaq-antagonist", term:"Antagonist", variants:["antagonists"], support:"selective",
       meaning:"A substance that binds to a receptor and blocks or reduces its response to an activator."},
     {id:"aaq-pharmacokinetics", term:"Pharmacokinetics", support:"selective",
-      meaning:"How a drug is absorbed, distributed, changed and removed by the body."},
+      meaning:"What the body does to a drug through absorption, distribution, metabolism and elimination."},
     {id:"aaq-efficacy", term:"Efficacy", support:"selective",
       meaning:"How well a treatment produces its intended effect under specified conditions."},
     {id:"aaq-placebo", term:"Placebo", variants:["placebos"],
       meaning:"A treatment without the active substance being tested, used for comparison."},
     {id:"aaq-adverse-effect", term:"Adverse effect", variants:["adverse effects"],
-      meaning:"An unwanted harmful effect associated with a treatment."},
+      meaning:"A harmful or unwanted effect resulting from treatment."},
     {id:"aaq-dose-response", term:"Dose–response relationship", variants:["dose-response relationship"],
-      meaning:"How the size of an effect changes as the dose changes."},
+      meaning:"The relationship between the amount of drug given and the effect produced."},
     {id:"aaq-randomised", term:"Random allocation", variants:["randomised","randomized"],
       match:{cue:"trial|group|treatment|allocation|participants|study"},
       meaning:"Assigning participants to study groups by chance to reduce selection bias.", here:"This helps make groups comparable, although chance differences can still occur."}

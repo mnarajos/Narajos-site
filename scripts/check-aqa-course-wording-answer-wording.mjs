@@ -214,6 +214,38 @@ Object.assign(pairs, {
   "error-bars": "SCI-0329",
   "evaluate": "SCI-0336"
 });
+Object.assign(pairs, {
+  "ks3-cell-membrane": "SCI-0137",
+  "ks3-mixture": "SCI-0550",
+  "ks3-chemical-reaction": "SCI-0151",
+  "ks3-vibration": "SCI-0962",
+  "ks3-inherited": "SCI-0462",
+  "ks3-population": "SCI-0688",
+  "ks3-breathing": "SCI-0961",
+  "ks3-chlorophyll": "SCI-0156",
+  "ks3-displacement": "SCI-0261",
+  "aaq-homeostasis": "SCI-0430",
+  "aaq-concentration": "SCI-0187",
+  "aaq-pathogen": "SCI-0638",
+  "aaq-allele": "SCI-0035",
+  "aaq-genotype": "SCI-0394",
+  "aaq-phenotype": "SCI-0666",
+  "aaq-homologous": "SCI-1141",
+  "aaq-heterozygous": "SCI-0428",
+  "aaq-microscope": "SCI-0546",
+  "aaq-magnification": "SCI-0519",
+  "aaq-chromatography": "SCI-0158",
+  "aaq-amino-acid": "SCI-0995",
+  "aaq-metabolism": "SCI-0540",
+  "aaq-catabolism": "SCI-0126",
+  "aaq-zygote": "SCI-0989",
+  "aaq-gamete": "SCI-0383",
+  "aaq-fertilisation": "SCI-0356",
+  "aaq-placenta": "SCI-0674",
+  "aaq-pharmacokinetics": "SCI-0661",
+  "aaq-adverse-effect": "SCI-0024",
+  "aaq-dose-response": "SCI-0272"
+});
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);

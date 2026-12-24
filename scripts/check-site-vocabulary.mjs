@@ -179,7 +179,7 @@ async function checkCourseContexts(page) {
   await close(page).click();
 
   await page.goto(base + "/human-biology/#catchup/f171/3.2.1");
-  assert.match(await lookup(page, "microscope", "Microscope"), /magnified image/i);
+  assert.match(await lookup(page, "microscope", "Microscope"), /small objects appear larger/i);
   await close(page).click();
   await toolbar(page).click();
   await search(page).fill("pipette");
@@ -197,7 +197,7 @@ async function checkCourseContexts(page) {
 
   await page.goto(base + "/human-biology/#catchup/f170/1.1.5.meiosis");
   for (const [query, name, meaning] of [
-    ["allele","Allele",/version of a gene/i],
+    ["allele","Allele",/versions? of a gene/i],
     ["homologues","Homologous chromosomes",/same genes/i],
     ["haploid","Haploid",/one set of chromosomes/i],
     ["antigen","Antigen",/immune system/i]
@@ -206,7 +206,7 @@ async function checkCourseContexts(page) {
     await close(page).click();
   }
   await page.goto(base + "/human-biology/#catchup/f172/a1");
-  assert.match(await lookup(page, "gamete", "Gamete"), /reproductive cell/i);
+  assert.match(await lookup(page, "gamete", "Gamete"), /sex cell/i);
   await close(page).click();
   await toolbar(page).click();
   await search(page).fill("zygote");
