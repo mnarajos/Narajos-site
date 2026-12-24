@@ -62,10 +62,10 @@ export const gcseLearnTextP1 = {
  "p1-shc": {
   idea: "Specific heat capacity is the amount of energy needed to raise the temperature of 1 kg of a substance by 1 °C.",
   parts: [
-   ["What it means", "Different materials need different amounts of energy to warm up. Water has a high specific heat capacity, so it needs a lot of energy to heat up."],
+   ["What it means", "Different materials need different amounts of energy to warm up. Water has a high specific heat capacity, so it needs a lot of energy to heat up. The graph below shows what happens when 1 kg of water and 1 kg of aluminium get the same energy."],
    ["The equation", "change in thermal energy = mass × specific heat capacity × temperature change. In symbols, ΔE = m c Δθ. Energy is in joules, mass in kg, specific heat capacity in J/kg °C and temperature change in °C."],
    ["Worked example", "How much energy heats 2 kg of water by 10 °C? The specific heat capacity of water is 4200 J/kg °C. ΔE = 2 × 4200 × 10 = 84 000 J."],
-   ["Required practical", "In the practical, you heat a block or a liquid with an electric heater. Insulate it to reduce energy losses. Measure the temperature rise and the energy supplied. Then calculate the specific heat capacity. The photographs show a metal block on a balance (A), a dropper held over the smaller hole of the block (B), and the block in its insulation with a heater rod, a thermometer, meters and a stop-clock (C)."]
+   ["Required practical", "In the practical, you heat a block or a liquid with an electric heater. Insulate it to reduce energy losses. Measure the temperature rise and the energy supplied. Then calculate the specific heat capacity. The diagram below shows the apparatus. The photographs show a metal block on a balance (A), a dropper held over the smaller hole of the block (B), and the block in its insulation with a heater rod, a thermometer, meters and a stop-clock (C)."]
   ],
   watch: "The temperature change is the final temperature minus the starting temperature. Do not use the final temperature on its own.",
   take: [
@@ -501,7 +501,7 @@ export const gcseLearnTextP1 = {
    ["The equation", "potential difference = current × resistance. In symbols, V = I R. To find the resistance, divide the potential difference by the current. For example, the potential difference across a resistor is 6 V and the current is 0.3 A. The resistance is 6 ÷ 0.3 = 20 Ω."],
    ["Using a voltmeter", "A voltmeter measures potential difference. Connect it in parallel with the component, which means across it. An ammeter is different. It is connected in series with the component. The diagram below shows both meters."],
    ["The length of a wire", "In the required practical, you find how the length of a wire affects its resistance. Connect the wire in a circuit with an ammeter and a voltmeter. Move a crocodile clip to change the length. For each length, record the current and the potential difference, and calculate the resistance."],
-   ["Results and accuracy", "The resistance of the wire is directly proportional to its length. So if the length doubles, the resistance doubles. A current heats the wire, and this changes its resistance. So use a small current, and switch off the circuit between readings. This keeps the temperature of the wire constant."]
+   ["Results and accuracy", "The resistance of the wire is directly proportional to its length. So if the length doubles, the resistance doubles. A current heats the wire, and this changes its resistance. So use a small current, and switch off the circuit between readings. This keeps the temperature of the wire constant. The graph below shows some results."]
   ],
   watch: "A voltmeter goes in parallel and an ammeter goes in series. Also check the unit of current. Change milliamps to amps before you use V = I R: 480 mA is 0.48 A.",
   take: [
@@ -517,7 +517,7 @@ export const gcseLearnTextP1 = {
    ["A filament lamp", "A current heats the filament of a lamp. As the temperature of the filament increases, its resistance increases. So the graph is a curve. It gets less steep as the potential difference increases. The graphs below compare a resistor, a filament lamp and a diode."],
    ["A diode", "In a diode, the current flows in one direction only. The diode has a very high resistance in the reverse direction. So the graph is flat at zero on one side, and it rises steeply on the other side."],
    ["A thermistor", "The resistance of a thermistor decreases as the temperature increases. So the current in it increases when it gets warmer. A thermistor is used in a thermostat, which can switch a heater on or off."],
-   ["A light-dependent resistor", "The resistance of a light-dependent resistor (LDR) decreases as the light intensity increases. In the dark, its resistance is high. An LDR is used to switch lights on when it gets dark."]
+   ["A light-dependent resistor", "The resistance of a light-dependent resistor (LDR) decreases as the light intensity increases. In the dark, its resistance is high. An LDR is used to switch lights on when it gets dark. The graphs below show a thermistor and an LDR."]
   ],
   watch: "For a filament lamp, say that the temperature increases, so the resistance increases. Do not write only that the lamp ‘gets hot’. And write ‘light intensity’, not ‘the amount of light’.",
   take: [
@@ -532,7 +532,7 @@ export const gcseLearnTextP1 = {
    ["Series circuits", "In a series circuit, the components are in one loop. The current is the same in every component. The potential difference of the supply is shared between the components. For example, a 12 V battery is connected to two lamps. If there is 4 V across one lamp, there is 8 V across the other."],
    ["Resistance in series", "The total resistance of components in series is the sum of their resistances. The equation is R total = R₁ + R₂. For example, a 4 Ω resistor and a 6 Ω resistor in series have a total resistance of 10 Ω."],
    ["Parallel circuits", "In a parallel circuit, the components are on separate branches. The potential difference across each branch is the same. The total current from the supply is the sum of the currents in the branches. The diagram below compares the two types of circuit. The photo shows an extension lead, which is a parallel circuit that many people use."],
-   ["Resistance in parallel", "When you add a resistor in parallel, the total resistance decreases. The total resistance of two resistors in parallel is less than the resistance of the smaller resistor. This is because there is another path for the current."],
+   ["Resistance in parallel", "When you add a resistor in parallel, the total resistance decreases. The total resistance of two resistors in parallel is less than the resistance of the smaller resistor. This is because there is another path for the current. The diagram below shows the same two resistors connected in both ways."],
    ["Why resistance changes", "In series, the current has to pass through every resistor, one after the other. So each resistor adds to the total resistance. In parallel, each new branch gives the charge another path. So more current can flow for the same potential difference."]
   ],
   watch: "Do not add the resistances of resistors in parallel. The total is less than the smallest one. You do not need to calculate it.",

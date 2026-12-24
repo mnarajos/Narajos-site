@@ -95,7 +95,7 @@ export const gcseLearnTextC3 = {
   idea: "Oxidation is the gain of oxygen and reduction is the loss of oxygen.",
   parts: [
    ["Oxidation", "Metals react with oxygen to form metal oxides. The metal is oxidised, because it gains oxygen. Magnesium + oxygen → magnesium oxide, or 2Mg + O₂ → 2MgO."],
-   ["Reduction", "A metal oxide is reduced when it loses oxygen. Iron oxide + carbon → iron + carbon dioxide. The iron oxide is reduced, because it loses oxygen. The carbon is oxidised, because it gains oxygen."],
+   ["Reduction", "A metal oxide is reduced when it loses oxygen. Iron oxide + carbon → iron + carbon dioxide. The iron oxide is reduced, because it loses oxygen. The carbon is oxidised, because it gains oxygen. The diagram below shows the same type of change with copper oxide."],
    ["Two changes together", "Oxidation and reduction happen at the same time in a reaction. When one substance gains oxygen, another substance loses it. The photo below shows a reaction where both happen."]
   ],
   watch: "In a reaction, say which substance is oxidised and which is reduced. Give the evidence: gain or loss of oxygen.",
@@ -111,7 +111,7 @@ export const gcseLearnTextC3 = {
    ["Ores", "A few unreactive metals, such as gold, are found as the metal itself. Most metals are found as compounds in ores. An ore is a rock that contains enough metal to make it worth extracting. The photo below shows an ore of iron."],
    ["The reactivity series", "The reactivity series lists metals in order of their reactivity: potassium, sodium, calcium, magnesium, aluminium, then carbon, zinc, iron, hydrogen, copper, silver and gold. A more reactive metal can displace a less reactive metal from its compound."],
    ["Using carbon", "Metals that are less reactive than carbon can be extracted by reduction with carbon. The carbon takes the oxygen from the metal oxide. For example, iron oxide + carbon → iron + carbon dioxide."],
-   ["More reactive than carbon", "Metals that are more reactive than carbon, such as aluminium, cannot be extracted with carbon. They are extracted by electrolysis, which needs a lot of energy and is expensive."]
+   ["More reactive than carbon", "Metals that are more reactive than carbon, such as aluminium, cannot be extracted with carbon. They are extracted by electrolysis, which needs a lot of energy and is expensive. The diagram below shows how the metals are sorted."]
   ],
   watch: "Carbon can only remove oxygen from metals that are below it in the reactivity series.",
   take: [

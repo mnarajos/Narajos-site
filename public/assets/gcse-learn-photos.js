@@ -1,5 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
+import { bloodVesselSections, coronaryNarrowed, doubleCirculation, extractionByReactivity, heartSection, heatingWaterAluminium, oxygenToCarbon, resistorsTwoWays, specificHeatApparatus, thermistorLdrGraphs, wireLengthGraph } from "./gcse-learn-figures.js";
 import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureCellImage, metalStructure, plantCellLabelled, sodiumChlorideDotCross } from "./gcse-learn-figures.js";
 import { agarCubes, alphaEquation, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel, xylemPhloemArrows } from "./gcse-learn-figures.js";
 
@@ -23,12 +24,14 @@ export const gcseLearnPhotos = {
   "p2-resistance": [
     {after: 2, build: voltmeterParallel},
     {after: 3, id: "resistance-wire-apparatus-and-clip", title: "Finding the resistance of a wire",
-      note: "A: the ammeter, the voltmeter and the power supply are behind a metre rule. B: the wire lies along the rule. A crocodile clip grips the wire, and you move the clip to change the length."}
+      note: "A: the ammeter, the voltmeter and the power supply are behind a metre rule. B: the wire lies along the rule. A crocodile clip grips the wire, and you move the clip to change the length."},
+    {after: 4, build: wireLengthGraph}
   ],
   "p2-series": [
     {after: 2, build: seriesParallelCompare},
     {after: 2, id: "extension-lead-four-sockets", title: "Sockets in parallel",
-      note: "The four sockets in this extension lead are connected in parallel. So each appliance that you plug in gets the full potential difference of the supply."}
+      note: "The four sockets in this extension lead are connected in parallel. So each appliance that you plug in gets the full potential difference of the supply."},
+    {after: 3, build: resistorsTwoWays}
   ],
   "p4-decay": [
     {after: 1, id: "geiger-counter-on-tree-chernobyl", title: "Measuring a count rate",
@@ -53,7 +56,8 @@ export const gcseLearnPhotos = {
   "p2-components": [
     {after: 1, id: "filament", title: "The filament of a lamp",
       note: "The filament is a thin coil of wire. A current makes it so hot that it glows. Its resistance increases as its temperature increases."},
-    {after: 1, build: ivThreeGraphs}
+    {after: 1, build: ivThreeGraphs},
+    {after: 4, build: thermistorLdrGraphs}
   ],
   "c2-ioniccmp": [
     {after: 0, build: ionLattice},
@@ -241,13 +245,18 @@ export const gcseLearnPhotos = {
     note: "The cut end of a leafy shoot is sealed into a tube of water. As the shoot takes up water, an air bubble moves along the thin tube. The distance it moves along the ruler shows how much water the shoot takes up."}
   ],
   "b2-heart": [
+    {after: 0, build: doubleCirculation},
+    {after: 1, build: heartSection},
     {after: 1, id: "lamb-heart-opened-valve", title: "Inside a heart",
     note: "A lamb heart cut open. The thin, pale flap is part of a valve, held by white cords. The cords stop the valve from being pushed the wrong way when the ventricle contracts."},
     {after: 2, id: "lamb-heart-outside", title: "The outside of a heart",
     note: "A whole lamb heart. Most of it is muscle. Blood vessels branch over the surface, and the pale areas are fat."}
   ],
-  "b2-vessels": {after: 0, id: "heart-large-vessel-openings", title: "Large blood vessels at the top of a heart",
-    note: "Two large blood vessels, cut across where they join a lamb heart. Their walls are thick, so the openings stay open. Thick walls are a feature of arteries."},
+  "b2-vessels": [
+    {after: 0, id: "heart-large-vessel-openings", title: "Large blood vessels at the top of a heart",
+      note: "Two large blood vessels, cut across where they join a lamb heart. Their walls are thick, so the openings stay open. Thick walls are a feature of arteries."},
+    {after: 2, build: bloodVesselSections}
+  ],
   "c8-gases": {after: 2, id: "limewater-turned-cloudy", title: "Limewater turning cloudy",
     note: "Gas from the middle tube, labelled Na₂CO₃ (sodium carbonate), passes through the delivery tube into limewater. The limewater has turned cloudy, so the gas is carbon dioxide."},
   "p1-epe": {after: 0, id: "spring-stretched-by-masses", title: "A stretched spring",
@@ -260,8 +269,11 @@ export const gcseLearnPhotos = {
     note: "The clear film around this broccoli is made of a polymer. Its very long molecules make it a solid at room temperature."},
   "c9-footprint": {after: 1, id: "household-recycling-boxes", title: "Recycling from a home",
     note: "Recycling cuts down on waste sent to landfill. It can also use less energy than making new materials, which reduces the carbon footprint."},
-  "b2-chd": {after: 1, id: "coronary-artery-before-after-stent", title: "Before and after a stent",
-    note: "Coronary angiograms (X-ray images) of arteries in one patient's heart. A dye makes the blood show up dark. In A, one artery is blocked, so little dye reaches the area to the right. In B, a stent holds the artery open, and blood reaches that area again."},
+  "b2-chd": [
+    {after: 0, build: coronaryNarrowed},
+    {after: 1, id: "coronary-artery-before-after-stent", title: "Before and after a stent",
+      note: "Coronary angiograms (X-ray images) of arteries in one patient's heart. A dye makes the blood show up dark. In A, one artery is blocked, so little dye reaches the area to the right. In B, a stent holds the artery open, and blood reaches that area again."}
+  ],
   "c1-g0": {after: 0, id: "noble-gases-glowing", title: "Five noble gases",
     note: "Top row: helium, neon and argon. Bottom row: krypton and xenon. Each gas is in a sealed glass tube. The gases glow because a high voltage is applied to them. Normally, all five gases are colourless."},
   "c4-alu": {after: 1, id: "aluminium-smelter-pouring", title: "Molten metal at an aluminium smelter",
@@ -286,8 +298,11 @@ export const gcseLearnPhotos = {
     note: "This bowl contains water and dry ice, which is solid carbon dioxide. Only weak forces hold its small molecules together, so it turns into a gas far below 0 °C. The white fog is water vapour from the air that has condensed in the cold."},
   "c3-eqmoles": {after: 0, id: "magnesium-ribbon-burning", title: "Magnesium burning",
     note: "This is the reaction in the equation 2Mg + O₂ → 2MgO. The magnesium reacts with oxygen from the air, and white magnesium oxide forms. Do not look directly at burning magnesium, because the light can damage your eyes."},
-  "c4-oxides": {after: 2, id: "thermite-reaction", title: "Aluminium taking oxygen from iron oxide",
-    note: "Aluminium + iron oxide → aluminium oxide + iron. The aluminium gains oxygen, so it is oxidised. The iron oxide loses oxygen, so it is reduced. The reaction gets so hot that the iron is molten, and the sparks are drops of it."},
+  "c4-oxides": [
+    {after: 1, build: oxygenToCarbon},
+    {after: 2, id: "thermite-reaction", title: "Aluminium taking oxygen from iron oxide",
+      note: "Aluminium + iron oxide → aluminium oxide + iron. The aluminium gains oxygen, so it is oxidised. The iron oxide loses oxygen, so it is reduced. The reaction gets so hot that the iron is molten, and the sparks are drops of it."}
+  ],
   "c4-redoxe": {after: 1, id: "copper-on-iron-wire", title: "Iron displacing copper",
     note: "An iron wire in copper chloride solution. The copper ions gain electrons from the iron and become copper metal, which coats the wire. The ionic equation is the same as for copper sulfate: Fe + Cu²⁺ → Fe²⁺ + Cu."},
   "c1-model": {after: 1, id: "gold-leaf-on-a-frame", title: "Gold leaf",
@@ -539,14 +554,21 @@ export const gcseLearnPhotos = {
       note: "A: the polystyrene cup and its lid, the acid, the alkali, two measuring cylinders, a beaker and a thermometer. B: the cup stands inside the beaker, so that it does not fall over. The thermometer goes through the lid, and a solution is being poured in from a measuring cylinder."},
     {after: 2, build: neutralisationGraph}
   ],
-  "p1-shc": {after: 3, id: "specific-heat-capacity-block-and-heater", title: "Apparatus for the specific heat capacity practical",
-    note: "A: the metal block stands on a balance. B: a dropper is held over the smaller hole. C: the block stands in thick insulation, with a rod in the larger hole and a thermometer in the smaller one. A voltmeter, an ammeter and a stop-clock are beside it."},
+  "p1-shc": [
+    {after: 0, build: heatingWaterAluminium},
+    {after: 3, build: specificHeatApparatus},
+    {after: 3, id: "specific-heat-capacity-block-and-heater", title: "Apparatus for the specific heat capacity practical",
+      note: "A: the metal block stands on a balance. B: a dropper is held over the smaller hole. C: the block stands in thick insulation, with a rod in the larger hole and a thermometer in the smaller one. A voltmeter, an ammeter and a stop-clock are beside it."}
+  ],
   "p5-springs": {after: 4, id: "spring-extension-apparatus-and-masses", title: "Measuring the extension of a spring",
     note: "A: the spring hangs from a stand next to an upright rule, with the masses on the bench. B: with a stack of masses hanging from the spring, the pointer on the spring shows its position on the rule."},
   "p6-waverp": {after: 2, id: "ripple-tank-and-string-waves", title: "Two ways to measure wave speed",
     note: "A: a motor fixed to a bar makes waves in a shallow tank of water. B: a vibration generator at the left end of a stretched string makes it vibrate in loops. A rule lies along the bench so that distances can be measured."},
-  "c4-extraction": {after: 0, id: "haematite-from-cumbria", title: "Haematite, an ore of iron",
-    note: "This piece of haematite is from Cumbria in England and is about 9 cm long. Haematite is a form of iron oxide. It contains enough iron to make the metal worth extracting."},
+  "c4-extraction": [
+    {after: 0, id: "haematite-from-cumbria", title: "Haematite, an ore of iron",
+      note: "This piece of haematite is from Cumbria in England and is about 9 cm long. Haematite is a form of iron oxide. It contains enough iron to make the metal worth extracting."},
+    {after: 3, build: extractionByReactivity}
+  ],
   "p4-atom": [
     {after: 0, id: "silicon-atoms-stm", title: "Real silicon atoms",
     note: "Silicon atoms on the surface of a crystal, seen with a scanning tunnelling microscope. Each bright spot is an atom. Atoms are far too small to see with a light microscope. The colour is added by computer, and the nucleus cannot be seen."},
