@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alphaEquation, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionLattice, irradiationContamination, leafTissues, ivThreeGraphs, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, sodiumChlorideTransfer, stateChanges, statesDensity, vapourGradient, voltmeterParallel, xylemPhloemArrows } from "./gcse-learn-figures.js";
+import { agarCubes, alphaEquation, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel, xylemPhloemArrows } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -162,7 +162,8 @@ export const gcseLearnPhotos = {
   "c2-ionic2": [
     {after: 0, id: "sodium-and-chlorine", title: "A metal and a non-metal",
       note: "A: sodium, a metal. B: chlorine, a non-metal. It is a pale green gas, sealed in a glass tube. Sodium reacts with chlorine to make sodium chloride."},
-    {after: 2, build: sodiumChlorideTransfer}
+    {after: 1, build: ionChargeSteps},
+    {after: 3, build: ionAttraction}
   ],
   "c3-conserve": [
     {after: 2, id: "lime-kilns-talybont", title: "Old lime kilns in Wales",

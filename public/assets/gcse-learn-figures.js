@@ -660,19 +660,31 @@ export function chlorineIsotopes() {
 }
 
 // A sodium atom transfers one electron to a chlorine atom.
-export function sodiumChlorideTransfer() {
-  const box = (x, y, top, low, fill, edge) => `<rect x="${x}" y="${y}" width="124" height="62" rx="8" fill="${fill}" stroke="${edge}" stroke-width="2"/>${large(x + 62, y + 26, top)}${large(x + 62, y + 50, low)}`;
-  return picture("One electron is transferred",
-    diagram("Before the reaction: a sodium atom, 2,8,1, and a chlorine atom, 2,8,7. An arrow labelled one electron points from the sodium atom to the chlorine atom. After the reaction: a sodium ion with a 1 plus charge, 2,8, and a chloride ion with a 1 minus charge, 2,8,8.", `
-      ${large(8, 22, "Atoms", "start")}${box(8, 32, "Na", "2,8,1", "#dce8f5", "#2f5f96")}${box(188, 32, "Cl", "2,8,7", "#e3f1dc", "#3f6b2a")}
-      ${flow(138, 184, 68)}${large(160, 52, "1 e⁻")}
-      <path d="M160 104V126" stroke="#000" stroke-width="3"/><path d="M160 138L153 125H167Z" fill="#000"/>
-      ${large(8, 164, "Ions", "start")}${box(8, 174, "Na⁺", "2,8", "#dce8f5", "#2f5f96")}${box(188, 174, "Cl⁻", "2,8,8", "#e3f1dc", "#3f6b2a")}
-      `, 320, 244),
-    "The numbers show the electrons in each shell. Both ions have a full outer shell, like a noble gas.");
+export function ionChargeSteps() {
+  const box = (x, y, a, b, fill) => `<rect x="${x}" y="${y}" width="154" height="58" rx="6" fill="${fill}" stroke="#000" stroke-width="2"/>${large(x + 77, y + 25, a)}${large(x + 77, y + 48, b)}`;
+  const down = (x, y) => `<path d="M${x} ${y}V${y + 10}" stroke="#000" stroke-width="3"/><path d="M${x} ${y + 18}L${x - 7} ${y + 7}H${x + 7}Z" fill="#000"/>`;
+  const col = (x, fill, rows) => rows.map(([a, b], n) => box(x, 34 + n * 78, a, b, fill) + (n < 3 ? down(x + 77, 93 + n * 78) : "")).join("");
+  return picture("Why the charges are 2+ and 2−",
+    diagram("Two columns of steps. Magnesium: Group 2, 2 outer electrons; loses 2 electrons; 12 protons, 10 electrons; the ion is Mg 2 plus. Oxygen: Group 6, 6 outer electrons; gains 2 electrons; 8 protons, 10 electrons; the ion is O 2 minus.", `
+      ${large(81, 22, "Magnesium")}${large(245, 22, "Oxygen")}
+      ${col(4, "#dce8f5", [["Group 2:", "2 outer electrons"], ["loses", "2 electrons"], ["12 protons,", "10 electrons"], ["ion:", "Mg²⁺"]])}
+      ${col(168, "#e3f1dc", [["Group 6:", "6 outer electrons"], ["gains 2 electrons", "to reach 8"], ["8 protons,", "10 electrons"], ["ion:", "O²⁻"]])}
+      `, 326, 336),
+    "Compare the protons with the electrons. More protons gives a positive ion. More electrons gives a negative ion.");
 }
-
-// Part of the giant lattice in sodium chloride: every ion is next to ions of the opposite charge.
+export function ionAttraction() {
+  const X = c => 48 + c * 76, Y = r => 34 + r * 76;
+  const ion = (c, r) => { const pos = (c + r) % 2 === 0; return `<circle cx="${X(c)}" cy="${Y(r)}" r="${pos ? 19 : 25}" fill="${pos ? "#dce8f5" : "#e3f1dc"}" stroke="${pos ? "#2f5f96" : "#3f6b2a"}" stroke-width="2"/>${large(X(c), Y(r) + 7, pos ? "Na⁺" : "Cl⁻")}`; };
+  const pull = d => `<path d="${d}" stroke="#b4540a" stroke-width="4" stroke-dasharray="6 5"/>`;
+  const rows = [0, 1, 2];
+  return picture("The ionic bond is an attraction",
+    diagram("One layer of sodium chloride, with nine ions in three rows of three. Sodium ions and chloride ions alternate. Dashed lines between all of the neighbouring ions show the forces of attraction. The lines also go past the outer ions, to show that the lattice continues.", `
+      ${rows.map(r => pull(`M4 ${Y(r)}H244`)).join("")}${rows.map(c => pull(`M${X(c)} 0V220`)).join("")}
+      ${rows.flatMap(r => rows.map(c => ion(c, r))).join("")}
+      ${pull("M254 92H284")}${large(250, 118, "attraction", "start")}
+      `, 340, 220),
+    "Every ion attracts all of the oppositely charged ions around it. The dashed lines show forces, not electrons. The lattice continues in all directions.");
+}
 export function ionLattice() {
   const ion = (c, r) => { const x = 46 + c * 48, y = 34 + r * 48, pos = (c + r) % 2 === 0; return `<circle cx="${x}" cy="${y}" r="${pos ? 14 : 20}" fill="${pos ? "#dce8f5" : "#e3f1dc"}" stroke="${pos ? "#2f5f96" : "#3f6b2a"}" stroke-width="2"/><text x="${x}" y="${y + 6}" font-size="19" font-weight="600" text-anchor="middle" fill="#000">${pos ? "+" : "−"}</text>`; };
   return picture("Part of a giant ionic lattice",
