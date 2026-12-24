@@ -8722,6 +8722,13 @@ The last three topics in the Year 11 results (35%, 39% and 40%). The Learn pages
 - **Year 9 to 11 lessons**: the antibody's two binding sites now both fit an antigen; two graphs drawn with straight lines and corners are now smooth curves; the axis of one reaction profile said "Time" and now says "Progress of reaction"; the clinical trials figure no longer uses stick figures.
 - **Limits**: cells, antibodies and pathogens are not to scale.
 
+## 24 December 2026: A-level heart conduction and cell drawings, and their dictionary pictures
+
+- **Heart conduction (3.6.1.3, three drawings):** SAN, AVN, bundle of His and Purkyne tissue were labelled on top of the heart. All labels are now outside it, each with one straight line. Non-conducting tissue and the apex are labelled. The meaning of the purple arrows moved from the drawing to the caption.
+- **Animal cell:** "Nucleolus" ran into "Mitochondrion", which was cut off at the edge, and "Ribosome" ran into "Golgi apparatus". The labels are now on separate rows.
+- **Bacterial cell:** the membrane label line crossed the words "Cell wall". The labels are spaced out, "Membrane" is now "Cell-surface membrane", and the flagellum is labelled.
+- **Science Dictionary:** 12 pictures copied from lesson drawings still showed the earlier versions. All were retaken with `scripts/capture-keyword-drawings.mjs`: apex of the heart, SAN, AVN, ATP, eukaryotic cell, prokaryotic cell, competitive and non-competitive inhibition, DCPIP, transcription, gill filament and independent segregation.
+
 ## 23 December 2026: GCSE figures for the weakest Year 11 topics
 
 The owner chose to redraw all six figures on the shortlist and add the missing osmosis graph. The figures on 28 GCSE Learn pages and 5 by-year lessons (ions and formulae, moles, acids, electrolysis, osmosis practical) were looked at by eye first; most were sound.
