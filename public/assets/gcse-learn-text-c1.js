@@ -117,14 +117,14 @@ export const gcseLearnTextC1 = {
  "c2-bonds": {
   idea: "There are three types of strong chemical bond: ionic, covalent and metallic.",
   parts: [
-   ["Ionic bonding", "Ionic bonding happens between a metal and a non-metal. The metal atoms lose electrons to form positive ions. The non-metal atoms gain electrons to form negative ions. The oppositely charged ions attract each other strongly."],
+   ["Ionic bonding", "Ionic bonding happens between a metal and a non-metal. The metal atoms lose electrons to form positive ions. The non-metal atoms gain electrons to form negative ions. The oppositely charged ions attract each other strongly. This attraction is the ionic bond."],
    ["Covalent bonding", "Covalent bonding happens between non-metal atoms. The atoms share pairs of electrons. Each shared pair is a covalent bond."],
    ["Metallic bonding", "Metallic bonding happens in metals and alloys. The outer electrons of the metal atoms are delocalised, which means they are free to move. The metal ions are held together by the attraction to these electrons."],
    ["Telling them apart", "Ask what the particles are. A metal and a non-metal gives ionic bonding. Two non-metals give covalent bonding. Only metal atoms give metallic bonding. Ionic compounds are made of ions. Substances such as water and carbon dioxide are made of small molecules. Diamond and graphite are giant structures of atoms."]
   ],
-  watch: "In ionic bonding, electrons are transferred. In covalent bonding, they are shared.",
+  watch: "Electrons are transferred when ions form. The ionic bond itself is the attraction between the ions. In covalent bonding, electrons are shared.",
   take: [
-   "Ionic: electrons are transferred from a metal to a non-metal, and oppositely charged ions attract.",
+   "Ionic: metal atoms lose electrons and non-metal atoms gain them. The bond is the attraction between the oppositely charged ions.",
    "Covalent: non-metal atoms share pairs of electrons.",
    "Metallic: positive metal ions are held together by delocalised electrons."
   ]
@@ -148,12 +148,12 @@ export const gcseLearnTextC1 = {
   idea: "An ionic compound is made of positive and negative ions held together by strong electrostatic attraction.",
   parts: [
    ["Making ions", "An atom becomes an ion when it loses or gains electrons. Metal atoms lose electrons and form positive ions. Non-metal atoms gain electrons and form negative ions. A sodium atom (2,8,1) loses one electron to become Na⁺ (2,8). A chlorine atom (2,8,7) gains one electron to become Cl⁻ (2,8,8). Both ions have a full outer shell."],
-   ["Charges in the groups", "The group number tells you the usual charge. Group 1 metals form 1+ ions, and Group 2 metals form 2+ ions. Group 6 non-metals form 2− ions, and Group 7 non-metals form 1− ions."],
+   ["Charges in the groups", "The group number tells you how many electrons are in the outer shell. Metals in Groups 1 and 2 lose these electrons, so they form 1+ and 2+ ions. Non-metals gain electrons until the outer shell has eight. Group 6 atoms have six, so they gain two and form 2− ions. Group 7 atoms have seven, so they gain one and form 1− ions."],
    ["The giant lattice", "In an ionic compound, the ions are arranged in a regular, repeating pattern that is called a giant ionic lattice. Strong electrostatic forces of attraction act between the oppositely charged ions in all directions. This is the ionic bond."],
    ["Formulae", "The total positive charge equals the total negative charge. Magnesium chloride has Mg²⁺ and Cl⁻ ions, so there are two chloride ions for each magnesium ion, and the formula is MgCl₂."],
    ["Properties", "Ionic compounds have high melting points and high boiling points, because a lot of energy is needed to break the many strong bonds. A solid ionic compound does not conduct electricity, because its ions are in fixed positions. When it is melted or dissolved in water, the ions are free to move, so it conducts. The images below show solid salt, a test of whether salt conducts, and another salt that has been melted."]
   ],
-  watch: "A dot and cross diagram shows electrons moving from the metal to the non-metal. Show the charge of each ion, and give each ion a full outer shell.",
+  watch: "A dot and cross diagram shows where the electrons in each ion came from. It does not show the ionic bond, which is the attraction between the ions. Show the charge of each ion, and give each ion a full outer shell.",
   take: [
    "Metal atoms lose electrons to form positive ions. Non-metal atoms gain electrons to form negative ions. Balance the charges to get the formula, for example MgCl₂.",
    "An ionic compound is a giant lattice with strong electrostatic forces between oppositely charged ions, so it has a high melting point.",
@@ -283,19 +283,19 @@ export const gcseLearnTextC1 = {
   ]
  },
  "c2-ionic2": {
-  idea: "When a metal reacts with a non-metal, electrons are transferred from the metal atoms to the non-metal atoms.",
+  idea: "Metal atoms lose electrons and non-metal atoms gain electrons. The ions that form have opposite charges. The attraction between them is the ionic bond.",
   parts: [
-   ["Transferring electrons", "A metal atom loses the electrons in its outer shell. A non-metal atom gains electrons in its outer shell. So electrons are transferred from the metal atom to the non-metal atom. Both atoms become ions, which are charged particles. The photos below show a metal and a non-metal that react in this way."],
-   ["Positive and negative ions", "Electrons have a negative charge. A metal atom loses electrons, so it becomes a positive ion. A non-metal atom gains electrons, so it becomes a negative ion. The ions have the electronic structure of a noble gas, with a full outer shell."],
-   ["Sodium and chlorine", "A sodium atom is 2,8,1. It loses one electron and becomes a sodium ion, Na⁺, which is 2,8. A chlorine atom is 2,8,7. It gains one electron and becomes a chloride ion, Cl⁻, which is 2,8,8. The diagram below shows the transfer."],
-   ["Charges from the group", "The group tells you the charge on the ion. Group 1 metals form 1+ ions, and Group 2 metals form 2+ ions. Group 6 non-metals form 2− ions, and Group 7 non-metals form 1− ions. For example, magnesium is in Group 2, so it forms Mg²⁺ ions."],
-   ["When the charges are different", "Magnesium is 2,8,2. Each magnesium atom loses two electrons. Each chlorine atom gains only one. So one magnesium atom transfers its electrons to two chlorine atoms. This makes one Mg²⁺ ion and two Cl⁻ ions."]
+   ["Metal atoms lose electrons", "The group number tells you how many electrons are in the outer shell. Magnesium is in Group 2, so a magnesium atom (2,8,2) has two electrons in its outer shell. When it reacts, it loses both of them. The ion is 2,8, so its outer shell is full. It still has 12 protons, but it now has only 10 electrons. That is two more positive charges than negative charges, so the ion is Mg²⁺."],
+   ["Non-metal atoms gain electrons", "Oxygen is in Group 6, so an oxygen atom (2,6) has six electrons in its outer shell. A full outer shell here has eight electrons, and 8 − 6 = 2. So the atom gains two electrons when it reacts with a metal. The ion is 2,8. It still has 8 protons, but it now has 10 electrons. That is two more negative charges than positive charges, so the ion is O²⁻. The diagram below compares magnesium and oxygen."],
+   ["Working out the charge", "For a metal in Group 1 or 2, the number of electrons lost is the same as the group number. For a non-metal in Group 6 or 7, the group number is not the charge. Work out how many electrons the atom gains to reach eight. Chlorine is in Group 7, and 8 − 7 = 1. So a chlorine atom gains one electron, and the ion is Cl⁻."],
+   ["What the ionic bond is", "Positive ions and negative ions attract each other. This strong electrostatic force of attraction is the ionic bond. The transfer of electrons makes the ions, but the transfer is not the bond. Each ion attracts all of the oppositely charged ions around it, as the diagram below shows. It does not matter which atom an electron came from."],
+   ["Counting the electrons", "The number of electrons lost must equal the number of electrons gained. A magnesium atom loses two electrons, but a chlorine atom gains only one. So there are two chloride ions for every magnesium ion. An arrow or a dot and cross diagram helps you to count the electrons. It does not show that one pair of atoms is joined together."]
   ],
-  watch: "In ionic bonding, electrons are transferred. They are not shared. Sharing electrons is covalent bonding. Say how many electrons move, and which atom loses them.",
+  watch: "Do not write that the ionic bond is the transfer of electrons. The ionic bond is the strong electrostatic force of attraction between oppositely charged ions.",
   take: [
-   "Metal atoms lose electrons and become positive ions. Non-metal atoms gain electrons and become negative ions.",
-   "The ions have the electronic structure of a noble gas.",
-   "Group 1 forms 1+ ions, Group 2 forms 2+, Group 6 forms 2− and Group 7 forms 1−."
+   "A metal in Group 1 or 2 loses its outer electrons, so its ion has more protons than electrons: 1+ or 2+.",
+   "A non-metal in Group 6 or 7 gains electrons until its outer shell has eight, so its ion has more electrons than protons: 2− or 1−.",
+   "The ionic bond is the electrostatic attraction between oppositely charged ions."
   ]
  },
  "c2-ioniccmp": {

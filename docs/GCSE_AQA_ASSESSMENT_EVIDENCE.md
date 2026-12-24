@@ -146,6 +146,10 @@ The owner asked for AQA's own definition beside the site wording. The Response t
 
 The owner agreed that every question in the 24 mixed Exam traps sets gets a Reteach button that opens the Learn page of the lesson it tests. Each question in `public/gcse/index.html` now has a `learn` field that names that lesson, for example `b1-osmosis`. A new trap question needs one too: `scripts/check-gcse-lesson-reteach.mjs` fails without it. One question has none, because no lesson teaches it: the meaning of the command word 'evaluate' (Chemistry topic 5). Five Learn pages gained the idea that their trap question tests: tubing that lets glucose through but not starch (Diffusion); ions, molecules and giant structures of atoms (Three types of strong bond); smaller pieces do not make more product (Factors affecting rate); a correlation does not prove a cause (Greenhouse gases and climate change); changing cm and nm to m (The wave equation and period).
 
+## Ionic bonding: ion charges and the bond itself (24 December 2026)
+
+The subject teacher reviewed `c2-ionic2`. Two rules follow, for every GCSE page on ions. (1) Do not write that the group number tells you the charge. For a non-metal, give the chain: electrons in the outer shell, electrons gained to reach eight, protons compared with electrons, charge. (2) Do not present the transfer of electrons as the ionic bond. The transfer makes the ions. The bond is the electrostatic attraction between oppositely charged ions (specification 5.2.1.3). The Royal Society of Chemistry's article on teaching ionic bonding at 14 to 16 gives the same advice. A dot and cross diagram is still taught, because specification 5.2.1.2 asks for it.
+
 ## Number of Revise questions for each Learn page (23 December 2026)
 
 Dr Narajos' rule when a shared page is split: every Learn page has a Revise lesson with 10 to 20 questions. It now holds for all 241 GCSE Revise lessons, and `scripts/check-gcse-learn-questions.mjs` tests it. On 23 December, 143 questions were added to the 72 lessons that had fewer than 10: 53 in Biology, 62 in Chemistry and 28 in Physics.
