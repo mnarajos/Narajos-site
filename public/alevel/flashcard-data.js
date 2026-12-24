@@ -3,9 +3,11 @@
    The matching code is in /assets/flashcard-match.js and must not be changed from here.
    Keep one entry per line so that changes are easy to review.
 
-   CARDS: deck -> [clue, answer, [extra accepted answers for this card], note-or-number]. The last two may be left out.
+   CARDS: deck -> [clue, answer, [extra accepted answers for this card], note-or-number, {was:[clue, answer]}]. The last three may be left out.
+   Saved progress refers to a card by its first clue and answer. If you change either, add {was:["first clue","first answer"]} as the
+   fifth item, exactly as first published, and never change it again: ["new clue","answer",[],1,{was:["first clue","answer"]}].
    ALTS also has a "beyond" list, used by written-answer feedback and not by flashcards.
-   Never reorder or delete a card: a student's saved progress refers to a card by its position in its deck.
+   Never delete a card.
    Add new cards at the end of a deck. */
 var CARDS={
  "a1":[
