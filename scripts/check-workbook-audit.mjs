@@ -54,6 +54,8 @@ try {
     await page.waitForURL(base + disease);
     await flashcards.press('Enter');
     for (let i = 0; i < initial.length; i++) {
+      // Wait for the card before asking which kind it is: count() does not wait.
+      await page.locator('#kr-input').waitFor();
       // Most of these cards are turned over. Photo cards have a short answer, which is typed and marked by the site.
       if (await page.locator('#kr-form').count()) {
         await page.locator('#kr-input').fill(await page.locator('.kr-result .kr-answer').textContent());
