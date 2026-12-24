@@ -47,8 +47,8 @@ export const gcseLearnTextB2 = {
  "b2-heart": {
   idea: "The heart is a double pump: the right side sends blood to the lungs and the left side sends blood to the body.",
   parts: [
-   ["Two circuits", "The circulatory system is a double circulatory system. In the first circuit, the right ventricle pumps deoxygenated blood to the lungs through the pulmonary artery. Blood picks up oxygen in the lungs and returns to the left atrium through the pulmonary vein. In the second circuit, the left ventricle pumps oxygenated blood to the body through the aorta."],
-   ["Chambers and valves", "The atria receive blood from the veins and pass it to the ventricles. The ventricles pump blood out of the heart into the arteries. Valves between the chambers and in the arteries stop blood flowing backwards. The wall of the left ventricle is thicker than the right, because it pumps blood at a higher pressure around the whole body. The photo below shows part of a valve inside a heart."],
+   ["Two circuits", "The circulatory system is a double circulatory system. In the first circuit, the right ventricle pumps deoxygenated blood to the lungs through the pulmonary artery. Blood picks up oxygen in the lungs and returns to the left atrium through the pulmonary vein. In the second circuit, the left ventricle pumps oxygenated blood to the body through the aorta. The diagram below shows the two circuits."],
+   ["Chambers and valves", "The atria receive blood from the veins and pass it to the ventricles. The ventricles pump blood out of the heart into the arteries. Valves between the chambers and in the arteries stop blood flowing backwards. The wall of the left ventricle is thicker than the right, because it pumps blood at a higher pressure around the whole body. The diagram below shows the parts of the heart. The photo shows part of a valve inside a lamb heart."],
    ["The heart muscle and its rhythm", "The heart is made of muscle tissue, and it needs its own blood supply. The coronary arteries on the surface of the heart supply it with oxygen and glucose. A group of cells in the right atrium acts as the natural pacemaker. It controls the resting heart rate. An artificial pacemaker can correct an irregular heart rate. The photo below shows the outside of a heart."]
   ],
   watch: "Do not mix up the sides. Remember that the right side sends blood to the lungs, and the left side sends it to the rest of the body.",
@@ -63,7 +63,7 @@ export const gcseLearnTextB2 = {
   parts: [
    ["Arteries", "Arteries carry blood away from the heart. The blood is at high pressure. The walls are thick and contain muscle and elastic fibres, so they can withstand the pressure and stretch and recoil. The lumen, the space in the middle, is narrow. The photo below shows large blood vessels with thick walls."],
    ["Veins", "Veins carry blood to the heart. The blood is at lower pressure. The walls are thinner and the lumen is larger, so blood flows easily. Veins have valves that stop the blood flowing backwards."],
-   ["Capillaries", "Capillaries are very small vessels that connect arteries to veins. They carry blood close to every cell. Their walls are only one cell thick and are permeable, so substances such as oxygen and glucose can diffuse in and out quickly."]
+   ["Capillaries", "Capillaries are very small vessels that connect arteries to veins. They carry blood close to every cell. Their walls are only one cell thick and are permeable, so substances such as oxygen and glucose can diffuse in and out quickly. The diagram below compares the three types of blood vessel."]
   ],
   watch: "Arteries carry blood away from the heart. Veins carry blood towards it. This is not about oxygen: the pulmonary artery carries deoxygenated blood.",
   take: [
@@ -89,7 +89,7 @@ export const gcseLearnTextB2 = {
  "b2-chd": {
   idea: "Coronary heart disease happens when the coronary arteries are narrowed, so less blood reaches the heart muscle.",
   parts: [
-   ["What goes wrong", "In coronary heart disease, layers of fatty material build up inside the coronary arteries. This narrows them and reduces the blood flow to the heart muscle. The muscle then gets less oxygen, so it cannot work as well."],
+   ["What goes wrong", "In coronary heart disease, layers of fatty material build up inside the coronary arteries. This narrows them and reduces the blood flow to the heart muscle. The muscle then gets less oxygen, so it cannot work as well. The diagram below compares a healthy artery with a narrowed one."],
    ["Treatments for narrowed arteries", "A stent is a tube that is put into an artery to keep it open, so blood can flow. The images below show the blood flow before and after a stent was put in. Statins are drugs that reduce the amount of cholesterol in the blood. This slows down the build-up of fatty material. Statins can have side effects, which may include effects on the liver or the muscles."],
    ["Heart failure and faulty valves", "In heart failure, the heart cannot pump enough blood. A donor heart can be transplanted, and artificial hearts are sometimes used to keep a patient alive while they wait for a donor. Faulty heart valves can be replaced with biological valves (from animals) or mechanical valves."]
   ],

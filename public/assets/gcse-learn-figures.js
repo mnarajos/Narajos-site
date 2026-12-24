@@ -766,14 +766,14 @@ export function voltmeterParallel() {
 
 // Current against potential difference for a resistor, a filament lamp and a diode.
 export function ivThreeGraphs() {
-  const axes = (x, name) => `<path d="M${x} 20V160M${x - 44} 90H${x + 44}" stroke="#000" stroke-width="1.8"/>${large(x, 188, name)}`;
+  const axes = (x, name) => `<path d="M${x} 20V160M${x - 44} 90H${x + 44}" stroke="#000" stroke-width="1.8"/><g font-family="Georgia,serif" font-style="italic" font-size="21" font-weight="600" text-anchor="middle" fill="#000"><text x="${x - 14}" y="34">I</text><text x="${x + 38}" y="112">V</text></g>${large(x, 188, name)}`;
   return picture("Three graphs of current against potential difference",
     diagram("Three small graphs, each with current on the vertical axis and potential difference on the horizontal axis. Resistor: a straight line through the origin. Filament lamp: an S-shaped curve through the origin that gets less steep at each end. Diode: a flat line along the axis on the left, which rises steeply on the right.", `
       ${axes(54, "Resistor")}<path d="M18 138L90 42" stroke="#2f5f96" stroke-width="3.4" fill="none"/>
       ${axes(160, "Lamp")}<path d="M118 122Q146 116 160 90Q174 64 202 58" stroke="#b4540a" stroke-width="3.4" fill="none"/>
       ${axes(266, "Diode")}<path d="M224 90H278Q288 90 292 70L298 36" stroke="#3f6b2a" stroke-width="3.4" fill="none"/>
       `, 320, 198),
-    "Each graph has current on the vertical axis and potential difference on the horizontal axis. The left half of each graph shows the current reversed.");
+    "I is current and V is potential difference. The left half of each graph shows the current reversed.");
 }
 
 // One loop with two lamps, and two branches with one lamp each.
@@ -1409,6 +1409,203 @@ export function cellDnaRibosomes() {
       ${lead(206, 40, 118, 72)}${lab(210, 46, "Nucleus", "start")}${lead(206, 90, 106, 86)}${lab(210, 96, "DNA", "start")}${lead(206, 142, 155, 141)}${lab(210, 148, "Ribosomes", "start")}
       `, 326, 178),
     "DNA is in the nucleus. Ribosomes, shown as dots, are in the cytoplasm, and they make proteins. They are drawn larger than they really are.");
+}
+
+// The heart in section, seen from the front, so its right side is on the left. Blue marks deoxygenated blood.
+const HEARTWALL = "#8f4a3c", MUSCLE = "#eabdb0", DEOXY = "#a9c0e6", OXY = "#e8918a";
+const vessel = (d, wall, inner) => `<path d="${d}" fill="none" stroke="${HEARTWALL}" stroke-width="${inner + 2 * wall + 3}"/><path d="${d}" fill="none" stroke="${MUSCLE}" stroke-width="${inner + 2 * wall}"/>`;
+const lumen = (d, blood, inner) => `<path d="${d}" fill="none" stroke="${blood}" stroke-width="${inner}"/>`;
+export function heartSection() {
+  const cava = "M101 34V146", lungVein = "M222 150H200", lungArtery = "M133 204V150C133 112 156 90 222 90";
+  const aorta = "M171 206C167 180 160 160 159 140C156 110 150 100 154 82C160 46 196 40 222 40", aortaRoot = "M171 206C167 180 160 160 158.6 140L157.6 127";
+  // Each side is outlined as one shape, so blood spaces that join have no line drawn across them.
+  const side = (shapes, tubes, blood) => shapes.map(d => `<path d="${d}" fill="${HEARTWALL}" stroke="${HEARTWALL}" stroke-width="3.2"/>`).join("") + tubes.map(([d, w]) => lumen(d, HEARTWALL, w + 3.2)).join("") +
+    shapes.map(d => `<path d="${d}" fill="${blood}"/>`).join("") + tubes.map(([d, w]) => lumen(d, blood, w)).join("");
+  const flap = (x1, y1, x2, y2, bend) => `<path d="M${x1} ${y1}Q${(x1 + x2) / 2 + bend} ${(y1 + y2) / 2 - 2} ${x2} ${y2}" fill="none" stroke="#5e2c22" stroke-width="3" stroke-linecap="round"/>`;
+  return picture("The heart in section",
+    diagram("The heart cut open, seen from the front, so the right side of the heart is on the left of the picture. The vena cava leads into the right atrium. A valve opens from the right atrium into the right ventricle, and the pulmonary artery leaves the right ventricle. On the other side, the pulmonary vein leads into the left atrium. A valve opens into the left ventricle, and the aorta leaves the left ventricle. The wall of the left ventricle is much thicker than the wall of the right ventricle.", `
+      ${vessel(aorta, 4, 13)}${lumen(aorta, OXY, 13)}${vessel(cava, 2, 15)}${vessel(lungVein, 2, 14)}${vessel(lungArtery, 4, 13)}
+      <path d="M80 140C74 170 74 214 84 244C98 280 140 312 172 318C200 310 222 262 223 214C224 180 222 150 212 134C202 122 186 120 170 130C160 136 146 136 126 134C116 122 92 120 80 140Z" fill="${MUSCLE}" stroke="${HEARTWALL}" stroke-width="2.2"/>
+      ${side(["M182 142Q194 130 208 142Q213 158 207 176L203 199H186L182 176Q177 158 182 142Z", "M162 200Q172 192 184 190Q194 194 203 188C204 212 197 244 186 264C176 248 166 226 162 200Z"], [[aortaRoot, 13], [lungVein, 14]], OXY)}
+      ${side(["M86 142Q98 130 116 142Q121 160 115 178L112 199H91L87 178Q82 160 86 142Z", "M90 188C100 194 108 194 114 190Q126 188 140 198C144 226 147 254 152 282C126 270 96 248 88 218C85 206 86 194 90 188Z"], [[cava, 15], [lungArtery, 13]], DEOXY)}
+      ${flap(91, 187, 98, 204, -3)}${flap(113, 187, 106, 204, 3)}${flap(185, 187, 191, 204, -3)}${flap(204, 187, 198, 204, 3)}
+      ${lab(4, 50, "Vena", "start")}${lab(4, 70, "cava", "start")}${lead(46, 56, 99, 56)}
+      ${lab(4, 136, "Right", "start")}${lab(4, 156, "atrium", "start")}${lead(62, 150, 100, 150)}
+      ${lab(4, 200, "Valve", "start")}${lead(52, 194, 95, 194)}
+      ${lab(4, 236, "Right", "start")}${lab(4, 256, "ventricle", "start")}${lead(52, 230, 114, 230)}
+      ${lab(236, 46, "Aorta", "start")}${lead(232, 40, 212, 40)}
+      ${lab(236, 88, "Pulmonary", "start")}${lab(236, 108, "artery", "start")}${lead(232, 90, 212, 90)}
+      ${lab(236, 142, "Pulmonary", "start")}${lab(236, 162, "vein", "start")}${lead(232, 148, 214, 148)}
+      ${lab(236, 188, "Left atrium", "start")}${lead(232, 182, 199, 170)}
+      ${lab(236, 216, "Valve", "start")}${lead(232, 210, 200.5, 197)}
+      ${lab(236, 248, "Left", "start")}${lab(236, 268, "ventricle", "start")}${lead(232, 243, 188, 234)}
+      `, 320, 322),
+    "The right side of the heart is on the left of the picture, as if the person is facing you. Blue shows deoxygenated blood and red shows oxygenated blood. Real blood is never blue: deoxygenated blood is dark red. Compare the thickness of the walls of the two ventricles.");
+}
+
+// The double circulation as two loops. Each side is one unbroken tube, so the route can be followed with a finger.
+export function doubleCirculation() {
+  const id = "gcse-double-circulation";
+  const head = (x, y, up) => `<path d="M${x} ${y}L${x - 8} ${y + (up ? 14 : -14)}H${x + 8}Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/>`;
+  const loop = (d, paint) => `<path d="${d}" fill="none" stroke="#59636f" stroke-width="23"/><path d="${d}" fill="none" stroke="${paint}" stroke-width="20"/>`;
+  return picture("Two circuits",
+    diagram("Blood flows in two loops that meet at the heart. In the top loop, the pulmonary artery carries deoxygenated blood from the right side of the heart up to the lungs, and the pulmonary vein carries oxygenated blood back to the left side. In the bottom loop, the aorta carries oxygenated blood from the left side of the heart to the body, and the vena cava carries deoxygenated blood back to the right side.", `
+      <defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="118" y1="0" x2="202" y2="0"><stop offset="0" stop-color="${DEOXY}"/><stop offset="1" stop-color="${OXY}"/></linearGradient></defs>
+      ${loop("M118 176V62Q118 44 136 44H184Q202 44 202 62V176", `url(#${id})`)}
+      ${loop("M118 200V314Q118 332 136 332H184Q202 332 202 314V200", `url(#${id})`)}
+      <path d="M160 150H100Q84 150 84 170V206Q84 228 104 228H160Z" fill="${DEOXY}"/><path d="M160 150H220Q236 150 236 170V206Q236 228 216 228H160Z" fill="${OXY}"/>
+      <path d="M100 150H220Q236 150 236 170V206Q236 228 216 228H104Q84 228 84 206V170Q84 150 100 150ZM160 150V228" fill="none" stroke="${HEARTWALL}" stroke-width="4"/>
+      ${head(118, 92, true)}${head(202, 116, false)}${head(118, 262, true)}${head(202, 286, false)}
+      ${large(160, 22, "Lungs")}${large(160, 368, "Body")}
+      ${lab(122, 184, "Right")}${lab(122, 204, "side")}${lab(198, 184, "Left")}${lab(198, 204, "side")}
+      ${lab(4, 96, "Pulmonary", "start")}${lab(4, 116, "artery", "start")}${lab(222, 96, "Pulmonary", "start")}${lab(222, 116, "vein", "start")}
+      ${lab(4, 266, "Vena", "start")}${lab(4, 286, "cava", "start")}${lab(222, 276, "Aorta", "start")}
+      `, 320, 378),
+    "Follow the arrows. Blood passes through the heart twice on each complete journey: once on the right side and once on the left side. Blue shows deoxygenated blood and red shows oxygenated blood.");
+}
+
+// Cross-sections of the three vessels, and a vein cut lengthways to show a valve.
+export function bloodVesselSections() {
+  const cells = [0, 60, 120, 180, 240, 300].map(a => { const t = a * Math.PI / 180, x = 74 + 23 * Math.cos(t), y = 256 + 23 * Math.sin(t); return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="2.4" transform="rotate(${a + 90} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${violet}"/>`; }).join("");
+  const joins = [30, 90, 150, 210, 270, 330].map(a => { const t = a * Math.PI / 180; return `<path d="M${(74 + 19.5 * Math.cos(t)).toFixed(1)} ${(256 + 19.5 * Math.sin(t)).toFixed(1)}L${(74 + 26.5 * Math.cos(t)).toFixed(1)} ${(256 + 26.5 * Math.sin(t)).toFixed(1)}" stroke="${HEARTWALL}" stroke-width="1.4"/>`; }).join("");
+  return picture("Three types of blood vessel",
+    diagram("Cross-sections of blood vessels. The artery has a thick wall and a narrow lumen. The vein has a thin wall and a large lumen. The capillary has a wall that is one cell thick. A fourth drawing shows a vein cut lengthways, with a valve made of two flaps.", `
+      ${large(74, 22, "Artery")}${large(238, 22, "Vein")}
+      <circle cx="74" cy="84" r="48" fill="${MUSCLE}" stroke="${HEARTWALL}" stroke-width="2"/><circle cx="74" cy="84" r="20" fill="${OXY}" stroke="${HEARTWALL}" stroke-width="1.6"/>
+      <ellipse cx="238" cy="84" rx="50" ry="46" fill="${MUSCLE}" stroke="${HEARTWALL}" stroke-width="2"/><ellipse cx="238" cy="84" rx="39" ry="35" fill="${DEOXY}" stroke="${HEARTWALL}" stroke-width="1.6"/>
+      ${lab(20, 164, "Wall")}${lead(24, 148, 45, 104)}${lab(104, 164, "Lumen")}${lead(100, 148, 80, 94)}
+      ${lab(188, 164, "Wall")}${lead(192, 148, 209, 116.5)}${lab(270, 164, "Lumen")}${lead(266, 148, 248, 96)}
+      ${large(74, 212, "Capillary")}${large(238, 212, "Valve in a vein")}
+      <circle cx="74" cy="256" r="26.5" fill="${MUSCLE}" stroke="${HEARTWALL}" stroke-width="1.6"/><circle cx="74" cy="256" r="19.5" fill="#f2b8b2" stroke="${HEARTWALL}" stroke-width="1.4"/>${joins}${cells}
+      ${lab(74, 326, "Wall one")}${lab(74, 346, "cell thick")}${lead(74, 310, 74, 279)}
+      <path d="M166 228H310V292H166Z" fill="${DEOXY}"/><path d="M166 228H310M166 292H310" stroke="${HEARTWALL}" stroke-width="9"/><path d="M166 228H310M166 292H310" stroke="${MUSCLE}" stroke-width="6"/>
+      <path d="M208 232Q222 246 252 247M208 288Q222 274 252 273" fill="none" stroke="#5e2c22" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M176 260H284" stroke="#000" stroke-width="2.4"/><path d="M298 260L284 253V267Z" fill="#000"/>
+      ${lab(238, 326, "Valve")}${lead(238, 310, 232, 276)}
+      `, 320, 356),
+    "The lumen is the space that blood flows through. The arrow shows blood pushing the valve open. If blood starts to flow backwards, the two flaps close. The drawings are not to scale: a capillary is far too small to see without a microscope.");
+}
+
+// Fatty material inside the wall of a coronary artery. Art follows human-biology/artery-plaque-comparison.svg.
+export function coronaryNarrowed() {
+  return picture("A narrowed coronary artery",
+    diagram("Two cross-sections of a coronary artery with the same outside width. The healthy artery has a round lumen. In the narrowed artery, fatty material inside the wall pushes the lining inwards, so the lumen is much smaller.", `
+      ${large(80, 22, "Healthy")}${large(240, 22, "Narrowed")}
+      <circle cx="80" cy="98" r="58" fill="${MUSCLE}" stroke="${HEARTWALL}" stroke-width="2.4"/><circle cx="80" cy="98" r="38" fill="${OXY}" stroke="${HEARTWALL}" stroke-width="1.8"/>
+      <circle cx="240" cy="98" r="58" fill="${MUSCLE}" stroke="${HEARTWALL}" stroke-width="2.4"/>
+      <g transform="translate(16.6 -34.4) scale(1.0545)"><path d="M203 85.3A37 37 0 1 1 203 158.7A6 6 0 0 1 198.4 148.8C207.4 138 214 131 214 122S207.4 106 198.4 95.2A6 6 0 0 1 203 85.3Z" fill="${OXY}" stroke="${HEARTWALL}" stroke-width="1.8"/><path d="M172.4 97.8A43 43 0 0 0 172.4 146.2Q176 152.5 183 151C196 148 207 138 207 122S196 96 183 93Q176 91.5 172.4 97.8Z" fill="#e6bf6e" stroke="#72502d" stroke-width="1.6"/></g>
+      ${lab(34, 196, "Wall")}${lead(38, 180, 49, 135)}${lab(112, 196, "Lumen")}${lead(108, 180, 90, 112)}
+      ${lab(206, 196, "Fatty")}${lab(206, 216, "material")}${lead(206, 180, 211, 116)}
+      `, 320, 226),
+    "The fatty material builds up in the wall of the artery and narrows the lumen. Less blood can flow through, so the heart muscle beyond it gets less oxygen.");
+}
+
+// Equal masses and equal energy, but different temperature rises. Lines follow c = 900 and 4200 J/kg °C from 20 °C.
+export function heatingWaterAluminium() {
+  const X = kj => 62 + kj * 5.6, Y = t => 206 - (t - 20) * 3.5;
+  const end = c => 20 + 40000 / c;
+  const grid = [10, 20, 30, 40].map(k => `M${X(k)} 31V206`).join("") + [30, 40, 50, 60, 70].map(t => `M62 ${Y(t)}H286`).join("");
+  return picture("Heating 1 kg of water and 1 kg of aluminium",
+    diagram("A graph of temperature against energy supplied for 1 kilogram of aluminium and 1 kilogram of water. Both start at 20 degrees Celsius. After 40 kilojoules, the aluminium is at about 64 degrees Celsius and the water is at about 30 degrees Celsius.", `
+      <path d="${grid}" stroke="#d5dee2" stroke-width="1" fill="none"/><path d="M62 31V206H290" stroke="#000" stroke-width="2" fill="none"/>
+      ${[20, 30, 40, 50, 60, 70].map(t => lab(54, Y(t) + 6, t, "end")).join("")}${[0, 10, 20, 30, 40].map(k => lab(X(k), 226, k)).join("")}
+      <path d="M${X(0)} ${Y(20)}L${X(40)} ${Y(end(900)).toFixed(1)}" stroke="#6b7785" stroke-width="3.6"/><path d="M${X(0)} ${Y(20)}L${X(40)} ${Y(end(4200)).toFixed(1)}" stroke="#2f6db0" stroke-width="3.6"/>
+      ${lab(166, 92, "Aluminium", "end")}${lab(X(30), Y(27) - 14, "Water")}
+      ${lab(6, 18, "Temperature (°C)", "start")}${lab(174, 252, "Energy supplied (kJ)")}
+      `, 320, 262),
+    "Both get the same energy. The aluminium warms up more, because it has a lower specific heat capacity: 900 J/kg °C, compared with 4200 J/kg °C for water. The lines assume that no energy is lost to the surroundings.");
+}
+
+// The practical as a labelled drawing. The meters measure the heater, so the circuit is kept clear of the block.
+export function specificHeatApparatus() {
+  return picture("Measuring specific heat capacity",
+    diagram("A metal block wrapped in insulation. A thermometer is in one hole and an electric heater is in the other. The heater is connected to a power supply. An ammeter is in series with the heater and a voltmeter is in parallel with it.", `
+      <rect x="66" y="196" width="188" height="128" rx="16" fill="#eadcc2" stroke="#8a7348" stroke-width="2"/>
+      <rect x="92" y="196" width="136" height="102" fill="#cdd5dc" stroke="#59636f" stroke-width="2"/>
+      <path d="M112 196V266Q112 272 118 272T124 266V196" fill="#eef7fb" stroke="#59636f" stroke-width="1.6"/><path d="M184 196V278H202V196" fill="#eef1f3" stroke="#59636f" stroke-width="1.6"/>
+      <rect x="114.5" y="122" width="7" height="144" rx="3.5" fill="#fff" stroke="#59636f" stroke-width="1.5"/><path d="M118 262V206" stroke="#c0392b" stroke-width="2.6"/><circle cx="118" cy="264" r="4.2" fill="#c0392b"/>
+      <rect x="187" y="172" width="12" height="104" rx="2" fill="#e39a5b" stroke="#8a4b18" stroke-width="1.6"/>
+      <path d="M190 172V152H156V40H252V152H196V172M156 112H252" ${WIRE}/>
+      <circle cx="156" cy="112" r="3.6" fill="#000"/><circle cx="252" cy="112" r="3.6" fill="#000"/>
+      ${meterSym(204, 112, "V")}${meterSym(252, 74, "A")}
+      <rect x="188" y="26" width="32" height="28" fill="#f3f7f6"/><circle cx="188" cy="40" r="4" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="220" cy="40" r="4" fill="#fff" stroke="#000" stroke-width="2"/>
+      ${lab(204, 20, "Power supply")}
+      ${lab(4, 116, "Thermometer", "start")}${lead(84, 122, 117, 140)}
+      ${lab(318, 178, "Heater", "end")}${lead(256, 180, 194, 184)}
+      ${lab(4, 348, "Insulation", "start")}${lead(58, 332, 80, 308)}
+      ${lab(250, 348, "Metal block")}${lead(232, 332, 212, 288)}
+      `, 320, 358),
+    "The ammeter (A) and the voltmeter (V) are used to work out the energy that the heater transfers: energy = potential difference × current × time. The insulation reduces the energy transferred to the surroundings.");
+}
+
+// The same two resistors, joined in two ways.
+export function resistorsTwoWays() {
+  return picture("The same two resistors in series and in parallel",
+    diagram("Two circuits that use the same two resistors, 4 ohms and 6 ohms. In series, they are in one loop and the total resistance is 10 ohms. In parallel, each is on its own branch and the total resistance is less than 4 ohms.", `
+      <path d="M160 6V236" stroke="#8a949e" stroke-width="1.4" stroke-dasharray="4 4"/>
+      ${large(80, 22, "Series")}${large(240, 22, "Parallel")}
+      <path d="M14 58H146V150H14Z" ${WIRE}/>${cellSym(74, 58)}${resistorSym(47, 150, 40)}${resistorSym(113, 150, 40)}
+      ${lab(47, 132, "4 Ω")}${lab(113, 132, "6 Ω")}
+      <path d="M176 58H304V176H176Z" ${WIRE}/><path d="M176 118H304" ${WIRE}/>${cellSym(234, 58)}${resistorSym(240, 118, 40)}${resistorSym(240, 176, 40)}
+      <circle cx="176" cy="118" r="3.6" fill="#000"/><circle cx="304" cy="118" r="3.6" fill="#000"/>
+      ${lab(240, 101, "4 Ω")}${lab(240, 159, "6 Ω")}
+      ${large(80, 210, "Total:")}${large(80, 232, "10 Ω")}${large(240, 210, "Total:")}${large(240, 232, "less than 4 Ω")}
+      `, 320, 242),
+    "In series, the current passes through both resistors, so add them: 4 + 6 = 10 Ω. In parallel, there are two paths, so the total is less than the smaller resistor.");
+}
+
+// Thermistor and LDR: the same shape of curve for two different causes.
+export function thermistorLdrGraphs() {
+  const panel = (x, name, cause) => `${large(x + 62, 22, name)}<path d="M${x} 62V176H${x + 128}" fill="none" stroke="#000" stroke-width="2"/><path d="M${x + 10} 70C${x + 22} 130 ${x + 60} 158 ${x + 122} 164" fill="none" stroke="#b4540a" stroke-width="3.4"/>${lab(x, 52, "Resistance", "start")}${lab(x + 64, 200, cause)}`;
+  return picture("How a thermistor and an LDR behave",
+    diagram("Two graphs with resistance on the vertical axis. For the thermistor, resistance falls in a curve as temperature increases. For the light-dependent resistor, LDR, resistance falls in a curve as light intensity increases.", `
+      ${panel(16, "Thermistor", "Temperature")}${panel(178, "LDR", "Light intensity")}
+      `, 320, 210),
+    "Both curves go down. The resistance of a thermistor decreases as the temperature increases. The resistance of an LDR decreases as the light intensity increases.");
+}
+
+// Results for the wire practical. The points scatter a little, as real readings do.
+export function wireLengthGraph() {
+  const X = cm => 58 + cm * 2.3, Y = r => 206 - r * 29;
+  const pts = [[20, 1.1], [40, 2.0], [60, 3.2], [80, 3.9], [100, 5.1]];
+  const grid = [20, 40, 60, 80, 100].map(c => `M${X(c)} 32V206`).join("") + [1, 2, 3, 4, 5, 6].map(r => `M58 ${Y(r)}H288`).join("");
+  return picture("Resistance of a wire at different lengths",
+    diagram("A graph of resistance against length of wire, from 0 to 100 centimetres. Five points lie close to a straight line of best fit that starts at the origin and reaches 5 ohms at 100 centimetres.", `
+      <path d="${grid}" stroke="#d5dee2" stroke-width="1" fill="none"/><path d="M58 32V206H292" stroke="#000" stroke-width="2" fill="none"/>
+      ${[0, 1, 2, 3, 4, 5, 6].map(r => lab(50, Y(r) + 6, r, "end")).join("")}${[0, 20, 40, 60, 80, 100].map(c => lab(X(c), 226, c)).join("")}
+      <path d="M${X(0)} ${Y(0)}L${X(100)} ${Y(5)}" stroke="#2f5f96" stroke-width="3"/>
+      ${pts.map(([c, r]) => `<path d="M${X(c) - 5} ${(Y(r) - 5).toFixed(1)}l10 10m0 -10l-10 10" stroke="#000" stroke-width="2"/>`).join("")}
+      ${lab(6, 18, "Resistance (Ω)", "start")}${lab(173, 252, "Length (cm)")}
+      `, 320, 262),
+    "The line of best fit is straight and goes through the origin, so resistance is directly proportional to length. At 40 cm the line reads 2 Ω and at 80 cm it reads 4 Ω. The results are made up.");
+}
+
+// Oxygen moves from the metal to the carbon. Copper oxide is used because its equation has the fewest atoms.
+export function oxygenToCarbon() {
+  const atom = (x, y, s, fill, ink = "#000") => `<circle cx="${x}" cy="${y}" r="17" fill="${fill}" stroke="#4a3a34" stroke-width="1.8"/><text x="${x}" y="${y + 6}" font-size="17" font-weight="600" text-anchor="middle" fill="${ink}">${s}</text>`;
+  const Cu = (x, y) => atom(x, y, "Cu", "#e3a57e"), O = (x, y) => atom(x, y, "O", "#f3a79f"), C = (x, y) => atom(x, y, "C", "#5d666e", "#fff");
+  return picture("Carbon takes the oxygen from copper oxide",
+    diagram("Before the reaction there are two units of copper oxide, each with one copper and one oxygen, and one carbon atom. After the reaction there are two copper atoms on their own and one carbon dioxide molecule, in which both oxygen atoms are joined to the carbon.", `
+      ${Cu(28, 30)}${O(61, 30)}${Cu(112, 30)}${O(145, 30)}${large(194, 37, "+")}${C(252, 30)}
+      ${lab(86, 74, "Copper oxide")}${lab(252, 74, "Carbon")}
+      <path d="M160 92V122" stroke="#000" stroke-width="3"/><path d="M160 136L152 122H168Z" fill="#000"/>
+      ${Cu(52, 166)}${Cu(102, 166)}${large(160, 173, "+")}${O(219, 166)}${C(252, 166)}${O(285, 166)}
+      ${lab(77, 210, "Copper")}${lab(252, 210, "Carbon dioxide", "middle")}
+      `, 320, 222),
+    "2CuO + C → 2Cu + CO₂. Follow the two oxygens. The copper oxide loses oxygen, so it is reduced. The carbon gains oxygen, so it is oxidised.");
+}
+
+// Where a metal sits against carbon decides how it is extracted.
+export function extractionByReactivity() {
+  const names = ["Potassium", "Sodium", "Calcium", "Magnesium", "Aluminium", "Carbon", "Zinc", "Iron", "Copper", "Gold"];
+  const row = (name, i) => { const y = 8 + i * 32, c = name === "Carbon"; return `<rect x="8" y="${y}" width="138" height="27" rx="4" fill="${c ? "#5d666e" : i < 5 ? "#dce8f5" : i < 9 ? "#f6dfae" : "#fff"}" stroke="#59636f" stroke-width="1.6"/><text x="77" y="${y + 19.5}" font-size="17" font-weight="600" text-anchor="middle" fill="${c ? "#fff" : "#000"}">${name}</text>`; };
+  const group = (from, to) => `<path d="M154 ${10 + from * 32}H162V${33 + to * 32}H154" fill="none" stroke="#000" stroke-width="1.6"/>`;
+  return picture("How each metal is extracted",
+    diagram("The reactivity series from potassium at the top to gold at the bottom, with carbon between aluminium and zinc. Potassium, sodium, calcium, magnesium and aluminium are above carbon and are extracted by electrolysis. Zinc, iron and copper are below carbon and can be extracted by reduction with carbon. Gold is found as the metal itself.", `
+      ${names.map(row).join("")}${group(0, 4)}${group(6, 8)}${group(9, 9)}
+      ${lab(172, 92, "Electrolysis", "start")}${lab(172, 242, "Reduction", "start")}${lab(172, 262, "with carbon", "start")}${lab(172, 308, "Found as", "start")}${lab(172, 326, "the metal itself", "start")}
+      `, 320, 336),
+    "The most reactive metals are at the top. Find carbon first. Carbon can take the oxygen from a metal oxide only if the metal is below carbon.");
 }
 
 export const gcseLearnFigures = {
