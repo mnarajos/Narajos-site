@@ -48,3 +48,5 @@ The GCSE control-variable entry keeps the existing lesson wording that a factor 
 Eleven intentionally different KS3/GCSE wordings are recorded in the link inventory: the KS3 lessons keep introductory language or a plant-specific context, and the GCSE boiling-point lesson avoids A-level vapour-pressure terminology. These are not unreviewed discrepancies.
 
 The remaining Human Biology meanings are reviewed: microscope resolution and screening use the existing dictionary wording; immunosuppression and ovulation use the existing Human Biology lesson wording. The OCR specification lists ovulation and screening but does not supply a detailed definition. Documented exceptions retain the erythrocyte synonym, serial-dilution procedure, synapse context and medicine-trial placebo context.
+
+A further five KS3 lessons use existing dictionary wording, retaining the unchanged-substance and most-enzymes-are-proteins explanations as help. Ten other KS3 links record deliberate introductory, practical or language-context differences. Cytoplasm, the particle model and protein remain under separate science review.

@@ -1230,13 +1230,16 @@
     "entry": "SCI-0026"
   },
   "ks3-atom": {
-    "entry": "SCI-0068"
+    "entry": "SCI-0068",
+    "differs": "The KS3 lesson describes the element retaining its identity in introductory language."
   },
   "ks3-balanced-forces": {
-    "entry": "SCI-0081"
+    "entry": "SCI-0081",
+    "differs": "The KS3 lesson explains cancellation and zero total force before velocity terminology."
   },
   "ks3-carbohydrate": {
-    "entry": "SCI-0115"
+    "entry": "SCI-0115",
+    "differs": "The KS3 lesson retains the familiar examples sugars and starch."
   },
   "ks3-cell": {
     "entry": "SCI-0133",
@@ -1277,7 +1280,8 @@
     "entry": "SCI-0261"
   },
   "ks3-dna": {
-    "entry": "SCI-0269"
+    "entry": "SCI-0269",
+    "differs": "The introductory KS3 lesson uses familiar material language before molecular detail."
   },
   "ks3-electric-current": {
     "entry": "SCI-0287",
@@ -1302,7 +1306,8 @@
     "differs": "KS3 introduces the joining of sex cells; the shared dictionary gives the more specific fusion of their nuclei."
   },
   "ks3-filtration": {
-    "entry": "SCI-0358"
+    "entry": "SCI-0358",
+    "differs": "The KS3 lesson retains the insoluble solid and liquid context of the school practical."
   },
   "ks3-group": {
     "entry": "SCI-0412"
@@ -1333,10 +1338,12 @@
     "differs": "KS3 names plant and animal cells rather than using the broader term eukaryotic."
   },
   "ks3-nutrient": {
-    "entry": "SCI-0604"
+    "entry": "SCI-0604",
+    "differs": "The KS3 lesson retains the explicit role of nutrients in supplying energy."
   },
   "ks3-orbit": {
-    "entry": "SCI-0613"
+    "entry": "SCI-0613",
+    "differs": "The KS3 keyword covers both the path and the movement along it; the dictionary describes the path."
   },
   "ks3-particle": {
     "entry": "SCI-0635"
@@ -1356,7 +1363,8 @@
     "entry": "SCI-0688"
   },
   "ks3-pressure": {
-    "entry": "SCI-0702"
+    "entry": "SCI-0702",
+    "differs": "The introductory KS3 lesson explains force per unit area before perpendicular-force terminology."
   },
   "ks3-protein": {
     "entry": "SCI-0720"
@@ -1386,10 +1394,12 @@
     "entry": "SCI-0962"
   },
   "ks3-volume": {
-    "entry": "SCI-0967"
+    "entry": "SCI-0967",
+    "differs": "The introductory KS3 lesson uses simpler language for space occupied."
   },
   "ks3-work-done": {
-    "entry": "SCI-0980"
+    "entry": "SCI-0980",
+    "differs": "The KS3 lesson retains movement through a distance in the force direction."
   },
   "lactose": {
     "entry": "SCI-1096"

@@ -357,7 +357,8 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-change-of-state",
     "term": "change of state",
-    "meaning": "A change between solid, liquid, and gas. The substance stays the same.",
+    "meaning": "A physical change between solid, liquid and gas.",
+    "here": "The substance stays the same.",
     "variants": [],
     "courses": [
       "ks3"
@@ -533,7 +534,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-aerobic-respiration",
     "term": "aerobic respiration",
-    "meaning": "A chemical process in cells that uses oxygen to transfer energy from glucose.",
+    "meaning": "Reactions in cells that use oxygen to release energy from glucose, producing carbon dioxide and water.",
     "variants": [],
     "courses": [
       "ks3"
@@ -703,7 +704,7 @@ window.SiteVocabularyData = [
   {
     "id": "ks3-neutralisation",
     "term": "neutralisation",
-    "meaning": "The reaction of an acid with a base such as an alkali.",
+    "meaning": "A reaction between an acid and base that produces a salt and usually water.",
     "variants": [],
     "courses": [
       "ks3"
@@ -1605,11 +1606,12 @@ window.SiteVocabularyData.push({
   const source = "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study";
   const words = [
     {id:"ks3-enzyme", term:"Enzyme", variants:["enzymes"], topics:["enzyme-investigation","respiration","the-body"],
-      meaning:"A protein that speeds up a chemical reaction in living things."},
+      meaning:"A biological catalyst that speeds up a reaction without being used up.",
+    "here": "Most enzymes are proteins."},
     {id:"ks3-substrate", term:"Substrate", variants:["substrates"], topics:["enzyme-investigation"], support:"selective",
       meaning:"The substance an enzyme binds and acts on in a reaction."},
     {id:"ks3-particle", term:"Particle", variants:["particles"], topics:["states-of-matter","particles","particles-writing"],
-      meaning:"A tiny piece of a substance.", example:"The particle model uses particles to explain how solids, liquids and gases behave."}
+      meaning:"A tiny piece of matter; in chemistry this may be an atom, molecule or ion.", example:"The particle model uses particles to explain how solids, liquids and gases behave."}
   ];
   for (const word of words) window.SiteVocabularyData.push({
     courses:["ks3"], subjects:[], tiers:["all"], status:"prerequisite", support:"increased", sources:[source], ...word

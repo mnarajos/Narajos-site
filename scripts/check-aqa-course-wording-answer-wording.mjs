@@ -254,9 +254,18 @@ Object.assign(pairs, {
   "aaq-immunosuppression": "SCI-0446",
   "aaq-ovulation": "SCI-0625"
 });
+Object.assign(pairs, {
+  "ks3-aerobic-respiration": "SCI-0026",
+  "ks3-neutralisation": "SCI-0581",
+  "ks3-enzyme": "SCI-0323",
+  "ks3-particle": "SCI-0635",
+  "ks3-change-of-state": "SCI-0144"
+});
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
 assert.match(words.find(w=>w.id==='gcse-gamma-ray').here,/unstable atom/);
 assert.match(words.find(w=>w.id==='proportion').here,/Divide the part by the total/);
+assert.match(words.find(w=>w.id==='ks3-change-of-state').here,/substance stays the same/);
+assert.match(words.find(w=>w.id==='ks3-enzyme').here,/Most enzymes are proteins/);
 console.log('Course-specific wording: course splits, seventeen saved-card moves, picture links and reviewed glossary definitions checked.');
