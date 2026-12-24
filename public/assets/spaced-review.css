@@ -150,7 +150,7 @@ body.course-dictionary{--skin-accent:#203b5d;--skin-accent-soft:#e6edf5;--kr-ora
 .kr-remind-go:focus-visible,.kr-remind-hide:focus-visible{outline:3px solid var(--skin-accent,var(--acc,#0f766e));outline-offset:2px}
 
 /* Photo cards: the photo comes first and is never cropped. Its height leaves room for the question and the answer box. */
-.kr-photo{display:block;width:auto;height:auto;max-width:100%;max-height:min(32vh,340px);border-radius:12px}
+.kr-photo{display:block;width:auto;height:auto;max-width:100%;max-height:min(30vh,340px);border-radius:12px}
 .kr-with-photo{gap:12px}
 .kr-with-photo:focus{outline:none}
 .kr-setting{margin:0;max-width:740px;font-size:1.08rem;line-height:1.45}
