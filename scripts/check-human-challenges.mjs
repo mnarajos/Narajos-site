@@ -34,6 +34,7 @@ load("human-biology/lesson-sets-nea.js");
 load("human-biology/photo-questions.js");
 load("human-biology/exam-precision-questions.js");
 load("human-biology/examined-points-revise.js");
+load("human-biology/lesson-points-revise.js");
 load("human-biology/revise-extra-f170.js");
 load("human-biology/question-families.js");
 load("human-biology/progressions.js");

@@ -8812,7 +8812,7 @@ In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on 
 
 - **`atomLithium`** (`c1-particles`). One job: where the three particles are. Protons carry a plus sign and electrons a minus sign, so colour is not the only cue. The caption says that it is not to scale.
 - **`chlorineIsotopes`** (`c1-isotopes`). One job: the same protons and different neutrons.
-- **`sodiumChlorideTransfer`** (`c2-ionic2`). One job: one electron moves from sodium to chlorine. Electronic structures are written as numbers.
+- **`sodiumChlorideTransfer`** (`c2-ionic2`). One job: one electron moves from sodium to chlorine. Electronic structures are written as numbers. **Removed on 24 December 2026:** the subject teacher found that it suggested that the transfer is the ionic bond.
 - **`ionLattice`** (`c2-ioniccmp`). One job: every ion is next to ions of the opposite charge. Ions carry their sign and differ in size. One layer only, and the caption says so.
 - **`balancedMagnesium`** (`c3-conserve`). One job: count the atoms on each side of 2Mg + O₂ → 2MgO. Magnesium oxide is drawn as pairs for counting, although it is a lattice.
 - **`formulaMassSum`** (`c3-mr`). One job: the sum for CO₂.
@@ -8877,3 +8877,9 @@ In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on 
 - **`punnettHeterozygous`** (`b6-alleles`). One job: the four outcomes of Bb × Bb. Each box gives the genotype and the phenotype in words, so shading is not the only cue.
 - **`selectionSteps`** (`b6-evolution`). One job: the four steps of natural selection in order. `b6-evolution` also reuses the photo `peppered-moths-dark-and-pale`.
 
+## 24 December 2026: figures for ionic bonding (part 2)
+
+In `public/assets/gcse-learn-figures.js`. They replace `sodiumChlorideTransfer`, after the subject teacher's review.
+
+- **`ionChargeSteps`** (`c2-ionic2`). One job: the steps from the group to the charge, for a metal and a non-metal. It compares protons with electrons.
+- **`ionAttraction`** (`c2-ionic2`). One job: the ionic bond is the attraction between each ion and all of its oppositely charged neighbours. Dashed lines join all of the neighbours, so no pair looks like a molecule. The caption says that the lines are forces, not electrons.
