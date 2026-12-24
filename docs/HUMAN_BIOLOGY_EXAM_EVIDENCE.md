@@ -110,8 +110,40 @@ Fifty F170 and F171 Learn lessons end with an "Exam traps" panel (60 questions; 
   - `f171/2.1.transplants`: why donor cells are rejected, now taught before it is asked; the patient's health as a factor (v8 2.1); a question on suitability for a described person (June 13a style of demand: choose and justify).
   - `f171/2.3.promotion`: a reason for each strategy in a table; allergy and intolerance separated (v8 2.3).
   - `f171/4.1.practitioners`: action and reason at each stage of diagnosis (sample paper 13; practice 11); eye contact and a visible screen (sample paper 11).
-- **Error in a mark scheme.** The 2025 F170 practice paper, question 6(a), credits the statement that autonomic motor neurones "stimulate only glands". They also act on cardiac and smooth muscle. The site teaches the correct version.
+- **Error in a mark scheme.** The 2025 F170 practice paper, question 6(a), credits the statement that autonomic motor neurones "stimulate only glands". They also act on cardiac and smooth muscle. The site teaches the correct version. Students are not given a warning about this one (owner decision, 24 December 2026).
 
 ## Revise questions for the seven lessons (24 December 2026)
 
 `public/human-biology/examined-points-revise.js` holds 24 Revise questions, three or four for each lesson in `f170-f171-examined-points.js`. Contexts, numbers and drawings are our own. Drawings in the questions carry numbers, not letters, because the answer choices are already lettered. Reteach opens the matching lesson.
+
+## F171 long questions (24 December 2026)
+
+`public/human-biology/f171-long-answers.js` adds eight questions in the style of the last two questions on an F171 paper. Contexts, people, and numbers are our own; no run of seven words is shared with any of the 18 OCR documents checked.
+
+What the evidence says:
+
+- The sample paper, the 2025 practice paper, and the June 2026 paper each end with one 6-mark "Analyse" question and one 9-mark "Discuss" question. Both are marked by three levels. The 9-mark question lists what to write about: one side, the other side, and a recommendation with reasons.
+- June 2026 report: many answers to the 6-mark question used only the graph and added little biology; lower 9-mark answers repeated the information given and did not say what it would lead to.
+- The bank's 16 long questions were on management, monitoring, and data. None was on causes of disease, infection, vaccination, screening as a choice, or the design of a study, and none joined a graph to biology.
+
+| Question | Marks | Section | What makes it harder than recall |
+| --- | --- | --- | --- |
+| `case-copd-hypertension-causes` | 6 | 1.2.2 | Sort five facts between two disorders, give the mechanism for each, find the link between them |
+| `case-hpv-vaccine-age` | 6 | 3.2.2 | Explain the pattern in a bar chart with antigens, memory cells, and time of exposure |
+| `case-mnd-therapies` | 6 | 2.2 | Match therapies to problems, say what each would change, state the limit of management |
+| `case-gut-results` | 6 | 4.1 | Compare five results with normal ranges, join them into one explanation, keep the diagnosis open |
+| `case-pollution-cohort-plan` | 9 | 5.2 | Judge a study plan: exposure before outcome, ethics, cost, missing data, other factors |
+| `case-mrsa-ward-plan` | 9 | 1.3.1 | Use route and portal of entry to judge a hospital plan with limited rooms |
+| `case-sickle-transplant` | 9 | 2.1 | Weigh a possible cure against infection, rejection, and fertility for one patient |
+| `case-aaa-screening-decision` | 9 | 4.2.1 | Use risk factors and a table of next steps to answer a patient who feels well |
+
+Facts that are not in the specification are given in the question (for example, what C-reactive protein shows). Each question has marking notes, three hints, sentence starters, a model answer, and a middle-level answer to compare with it.
+
+**Level self-check.** Every 6- and 9-mark question now asks "Which level is your answer?" after the key points. The three descriptions are in our own words and say so. The student chooses; nothing is marked automatically and no score is kept. Choosing a level gives one next step.
+
+**Teaching added so that the questions can be answered from Learn.**
+
+- `f171/3.2.2.classes`: herd immunity. The June 2026 mark scheme credits it, and no F171 lesson taught it.
+- `f171/1.2.2.causes`: how each named factor leads to its disorder. Version 8 asks how the factors "may influence the development" of the specified disorders; the lesson only named the pairs.
+
+Sources for facts: [NHS, AAA screening](https://www.nhs.uk/tests-and-treatments/abdominal-aortic-aneurysm-screening/) (widths and next steps); [NHS, sickle cell treatment](https://www.nhs.uk/conditions/sickle-cell-disease/treatment/); [NHS, MRSA](https://www.nhs.uk/conditions/mrsa/). The HPV chart is example data. Its pattern follows [Falcaro et al., Lancet 2021](https://pubmed.ncbi.nlm.nih.gov/34741816/), which found the largest fall in women offered the vaccine at 12 to 13; the values are invented.
