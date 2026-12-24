@@ -119,6 +119,11 @@
    alt: "The gills of a tuna on a white background. On each side are several overlapping layers of dark red gills. Each layer is made of many thin strips side by side, attached along a pale bar.",
    caption: "The gills of a tuna, shown without the rest of the fish. Each thin strip is a gill filament. The lamellae on the filaments are too small to see here."
   },
+  "cockroach-tracheae": {
+   dir: "own-photos", file: "cockroach-tracheae-stained", width: 960, height: 791, own: true,
+   alt: "Light microscope view of wide tubes that branch, stained blue. Fine parallel lines run across each tube.",
+   caption: "Tracheae of a Madagascan hissing cockroach, stained blue. The fine lines are rings of chitin in the wall, which keep the tubes open. Tracheoles are much narrower than these tubes."
+  },
   "potometer-ruler": {
    dir: "own-photos", file: "potometer-set-up-with-ruler", width: 960, height: 1280, own: true,
    alt: "A leafy cutting held to a wooden board with rubber bands. A bent glass tube with a water-filled reservoir runs from the cutting, with a clip on the tube and a metal ruler beside it for measuring the movement of an air bubble.",
@@ -200,6 +205,7 @@
   "a7/succession/0": ["lichen-rock"],
   "a7/mrrc/0": ["marked-snails"],
   "a6/tropisms/0": ["succulent-toward-window"],
+  "a3/insects/0": ["cockroach-tracheae"],
   "a3/xylem/1": ["potometer-ruler"],
   "a5/dcpip/1": ["dcpip-solutions"],
   "a8/fingerprint/1": ["gel-uv"],

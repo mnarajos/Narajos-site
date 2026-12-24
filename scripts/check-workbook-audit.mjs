@@ -54,6 +54,13 @@ try {
     await page.waitForURL(base + disease);
     await flashcards.press('Enter');
     for (let i = 0; i < initial.length; i++) {
+      // Most of these cards are turned over. Photo cards have a short answer, which is typed and marked by the site.
+      if (await page.locator('#kr-form').count()) {
+        await page.locator('#kr-input').fill(await page.locator('.kr-result .kr-answer').textContent());
+        await page.locator('#kr-input').press('Enter');
+        await page.locator('#kr-next').click();
+        continue;
+      }
       await page.locator('#kr-input').fill('my attempt');
       await page.getByRole('button', {name: 'Reveal answer'}).press('Enter');
       await page.getByRole('button', {name: 'I knew it', exact: true}).click();

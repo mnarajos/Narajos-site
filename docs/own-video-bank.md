@@ -14,7 +14,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 
 - **Picking up an unplaced clip.** "Possible use" notes are suggestions, not instructions. Check `public/assets/lesson-animation.js` and the lesson files first, watch the clip before captioning, apply the places and blur rules, check AQA wording, and update this file with where it was placed. Clips play muted.
 
-## Files (53)
+## Files (57)
 
 | File | Size (px) | Length | What is shown |
 | --- | --- | --- | --- |
@@ -71,6 +71,10 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 | `own-paper-recycling-bin.mp4` | 720 x 1280 | 7.1 s | a grey bin with a blue lid and a label saying recycle paper here, sheets of paper in the slot, beside a desk (no people) |
 | `own-pen-torch-light-on-wall.mp4` | 720 x 1280 | 12.3 s | a small pen torch held against a white wall, switched on and off; a cone of light spreads across the wall and a shadow of the hand and torch falls below. Possible use: light travels in straight lines, source and beam (KS3 light; GCSE Physics waves and light); also a light source versus an illuminated object. Fingers at the left edge only; no faces; audio removed. Home, no place. Credit when placed: "Author's own video". NOT PLACED. |
 | `own-fireworks-display.mp4` | 720 x 1280 | 20.0 s (first 20 s of a 49.7 s original) | fireworks bursting close by above a garden table, sparks and smoke, bangs audible; no people. Has an audio track (the only clip with sound): the user checked it on 21 Dec and confirmed it has no speech or strangers' voices. Plays muted; the "Sound on" button (info.sound in lesson-animation.js) turns it on. PLACED 21 Dec: KS3 Light and Sound lesson, part 0, after the model. Other possible use: GCSE Physics sound waves, or GCSE Chemistry flame colours of metal ions (the colours are not identified). Credit: "Author's own video". Home garden, no place. |
+| `own-cockroach-tracheae-close.mp4` | 720 x 1280 | 28.4 s | slow pan over tracheae from a Madagascan hissing cockroach under a light microscope, stained blue: wide tubes that branch, with fine rings across them. Possible use: A-level insect gas exchange. A still is placed there. The dye is probably methylene blue but not confirmed. |
+| `own-cockroach-tracheae-wide.mp4` | 720 x 1280 | 32.4 s | the same preparation at lower power: whole tracheae, with side branches and folds. |
+| `own-winged-ants-leaving-nest.mp4` | 720 x 1280 | 4.9 s | winged ants and small orange-brown wingless ants walking over a stone beside a plant. Possible use: social insects; variation within one species (KS3, GCSE b6, b7). Species not identified. No place. |
+| `own-grey-squirrel-foraging.mp4` | 720 x 1280 | 12.0 s | grey squirrel digging in fallen conifer needles in a garden (the parts filmed through a window frame are cut). Possible use: non-native species and competition (GCSE b7, A-level). Garden: no place. |
 
 ## Clips placed on lessons
 
