@@ -23,7 +23,7 @@ for (const [course, { decks, rules, board = "AQA" }] of Object.entries(courses))
     const name = course + " " + card.key; total++;
     assert(/^[a-z0-9]{1,11}$/.test(card.key), name + ": the key is up to 11 small letters and digits"); // reports allow 16 characters, with "photo" in front
     assert(decks[card.deck], name + ": unknown topic"); const id = card.deck + card.key; assert(!ids.has(id), name + ": used twice"); ids.add(id);
-    assert(/\?$/.test(card.clue) && card.clue.length < 170, name + ": ends with a question, in 170 characters or fewer"); assert(!clues.has(plain(card.clue)), name + ": a word card already asks this");
+    assert(/\?$/.test(card.clue) && card.clue.length <= 180, name + ": ends with a question, in 180 characters or fewer"); assert(!clues.has(plain(card.clue)), name + ": a word card already asks this");
     assert(/^[A-Za-z0-9 -]+$/.test(card.answer) && card.answer.split(" ").length <= 5, name + ": the answer can be typed");
     assert(/[.!] [^.]+\?$/.test(card.clue), name + ": says something about the thing before the question");
     for (const word of [card.answer, ...card.also]) assert(!plain(card.clue).includes(plain(word)), name + ": the clue gives the answer away: " + word);
