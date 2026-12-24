@@ -167,7 +167,7 @@ calculate("one-in-eighty", "4.1.calculations", "apply", "Using ‘1 in 80’", "
  [[1152000, "This multiplies by 80. The answer cannot be more than 14,400."], [11520, "This is 80% of the men. ‘1 in 80’ means divide by 80."], [14320, "This subtracts 80. ‘1 in 80’ means divide by 80."]],
  "‘1 in 80’ is the fraction 1 divided by 80.", "‘1 in 80’ is not 80%.", "How many groups of 80 are there in 14,400?");
 calculate("clear-zone-area", "2.1.plates", "apply", "The area of a clear zone", "The clear zone around an antibiotic disc has a diameter of 24 mm.\n\nArea = π × r²\n\nUse π = 3.14 to calculate the area. Give your answer to the nearest whole number.",
- 452, "mm²", ["Radius = half of 24 mm = 12 mm", "3.14 × 12 × 12 = 452 mm²"],
+ 452, "mm²", ["Radius = half of 24 mm = 12 mm", "Area = π × r² = 3.14 × 12 × 12 = 452 mm²"],
  [[1809, "This uses the diameter, 24. The equation needs the radius."], [1808.64, "This uses the diameter, 24. The equation needs the radius."], [37.68, "This uses 3.14 × 12. The equation has r², so use 12 × 12."], [38, "This uses 3.14 × 12. The equation has r², so use 12 × 12."], [75, "This multiplies the diameter by π. The equation has r²."], [75.36, "This multiplies the diameter by π. The equation has r²."]],
  "Halve the diameter first. Then multiply the radius by itself.", "The equation uses the radius, not the diameter.", "What is half of 24? Multiply it by itself.", { tolerance: 1 });
 calculate("cell-ratio", "4.1.calculations", "apply", "A surface area to volume ratio", "A B cell is a sphere with a radius of 4 µm. Its volume is 268 µm³.\n\nSurface area = 4 × π × r²\n\nUse π = 3.14. Find the ratio of surface area to volume, and write the missing number: ___ : 1",
