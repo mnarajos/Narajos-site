@@ -148,7 +148,7 @@ try {
   // 7. Tasks: Check, Hint, wrong then right, and the whole Core route
   const task = page.locator('#mu-task');
   await task.getByRole('button', { name: 'Check' }).press('Enter');
-  assert.match(await task.locator('#mu-fb').innerText(), /Not yet\. Make the change in triplet 3\./);
+  assert.match(await task.locator('#mu-fb').innerText(), /Not quite\. Make the change in triplet 3\./);
   assert.equal(await page.evaluate(() => document.activeElement.id), 'mu-fb', 'focus moves to the feedback');
   await task.getByRole('button', { name: 'Hint', exact: true }).press('Enter');
   assert.match(await task.locator('#mu-hint').innerText(), /^Hint: Open the genetic code/);
@@ -166,7 +166,7 @@ try {
       // multiple choice: a wrong answer gives its own feedback, then the right one is accepted
       await task.locator('input[type=radio][value="1"]').check();
       await task.getByRole('button', { name: 'Check' }).click();
-      assert.match(await task.locator('#mu-fb').innerText(), /^Not yet\. \S/);
+      assert.match(await task.locator('#mu-fb').innerText(), /^Not quite\. \S/);
       await task.locator('input[type=radio][value="0"]').check();
     }
     await task.getByRole('button', { name: 'Check' }).click();

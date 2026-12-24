@@ -110,14 +110,14 @@ try {
   const answers = { 2: 'DNA polymerase', 4: 'It breaks the hydrogen bonds between the two strands', 6: 'Its base sequence is complementary', 8: 'It joins DNA nucleotides together', 9: '32', 10: 'The nucleotides or primers have been used up' };
   const doing = { 1: async () => { await fill(page, NEEDED); await page.locator('#pc-start').click(); }, 3: () => temp(page, 95), 5: () => temp(page, 55),
     7: async () => { await temp(page, 72); await page.locator('#pc-cycles').waitFor({ state: 'visible', timeout: 8000 }); } };
-  await check(page); assert.match(await feedback(page), /Not yet\. Press Start PCR/);
+  await check(page); assert.match(await feedback(page), /Not quite\. Press Start PCR/);
   await page.locator('#gt-hintb').click(); assert.match(await page.locator('#gt-hint').innerText(), /Hint:/);
   for (let n = 1; n <= 10; n++) {
     assert.match(await page.locator('#gt-task h3').innerText(), new RegExp(`Task ${n} of 10`, 'i'));
     if (answers[n]) {
       assert.equal(await page.locator('#gt-task input[type=radio]').count(), 4, 'four options in task ' + n);
-      if (n === 2) { await choose(page, 'RNA polymerase'); await check(page); assert.match(await feedback(page), /Not yet\..*transcription/s); }
-      if (n === 4) { await choose(page, 'hydrolyses'); await check(page); assert.match(await feedback(page), /Not yet\..*broken by heating/s); }
+      if (n === 2) { await choose(page, 'RNA polymerase'); await check(page); assert.match(await feedback(page), /Not quite\..*transcription/s); }
+      if (n === 4) { await choose(page, 'hydrolyses'); await check(page); assert.match(await feedback(page), /Not quite\..*broken by heating/s); }
       if (n === 10) { await choose(page, 'has been used up.'); }
       await choose(page, answers[n]);
     } else await doing[n]();
@@ -128,7 +128,7 @@ try {
   }
   // ---- Investigate further ----
   await page.locator('#gt-areas').getByRole('button', { name: 'Investigate further' }).click();
-  await check(page); assert.match(await feedback(page), /Not yet\. Leave the primers out/);
+  await check(page); assert.match(await feedback(page), /Not quite\. Leave the primers out/);
   await reset(page); await fill(page, NEEDED.filter(n => n !== 'Primers')); await page.locator('#pc-start').click();
   await temp(page, 95); await temp(page, 55); await check(page); assert.match(await feedback(page), /^Correct\./);
   await next(page);
@@ -270,7 +270,7 @@ try {
 
   // ---- Core tasks, each bringing its own samples into view ----
   page = await gel({ width: 1280, height: 900 }, { reducedMotion: 'reduce' });
-  await gcheck(page); await until(page, '#ge-fb', /Not yet\. The fragments have not separated/);
+  await gcheck(page); await until(page, '#ge-fb', /Not quite\. The fragments have not separated/);
   await page.locator('#ge-hintb').click(); await until(page, '#ge-hint', /Hint:/);
   await page.locator('#ge-ends [data-end="neg"]').click(); await page.locator('#ge-run').click(); await until(page, '#ge-result', /separated into bands/);
   await gcheck(page); await until(page, '#ge-fb', /^Correct\./);
@@ -281,8 +281,8 @@ try {
     await until(page, '#ge-task', new RegExp(`Task ${n} of 10`, 'i'));
     assert.equal(await page.locator('#ge-task input[type=radio]').count(), 4, 'four options in gel task ' + n);
     if (gshown[n]) assert.equal(await page.locator(`#ge-gels [data-gel="${gshown[n]}"]`).getAttribute('aria-pressed'), 'true', 'task ' + n + ' shows its samples');
-    if (n === 7) { await gchoose(page, 'Man 1'); await gcheck(page); await until(page, '#ge-fb', /Not yet\..*700 base pairs/); }
-    if (n === 9) { await gchoose(page, 'Suspect 2'); await gcheck(page); await until(page, '#ge-fb', /Not yet\..*All the bands must match/); }
+    if (n === 7) { await gchoose(page, 'Man 1'); await gcheck(page); await until(page, '#ge-fb', /Not quite\..*700 base pairs/); }
+    if (n === 9) { await gchoose(page, 'Suspect 2'); await gcheck(page); await until(page, '#ge-fb', /Not quite\..*All the bands must match/); }
     await gchoose(page, ganswers[n]); await gcheck(page);
     await until(page, '#ge-fb', /^Correct\./);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'ge-fb', 'feedback takes focus');
@@ -290,7 +290,7 @@ try {
   // ---- Investigate further ----
   await page.locator('#ge-areas').getByRole('button', { name: 'Investigate further' }).click();
   await until(page, '#ge-task', /Task 1 of 4/i);
-  await gcheck(page); await until(page, '#ge-fb', /Not yet\. Reset the gel/);
+  await gcheck(page); await until(page, '#ge-fb', /Not quite\. Reset the gel/);
   await page.locator('#ge-reset').click(); await until(page, '#ge-result', /The samples are in the wells/);
   await page.locator('#ge-ends [data-end="pos"]').click(); await page.locator('#ge-run').click();
   await until(page, '#ge-result', /No bands form/);
@@ -437,10 +437,10 @@ try {
 
   // ---- tasks ----
   page = await rec();
-  await rcheck(page); await until(page, '#rc-fb', /Not yet\. Choose a way of making the fragment/);
+  await rcheck(page); await until(page, '#rc-fb', /Not quite\. Choose a way of making the fragment/);
   await page.locator('#rc-hintb').click(); await until(page, '#rc-hint', /Hint:/);
   // task 1 poses a problem: a fragment with introns is refused, either of the other two is accepted
-  await rclick(page, '[data-method="re"]'); await rcheck(page); await until(page, '#rc-fb', /Not yet\. This fragment contains introns/);
+  await rclick(page, '[data-method="re"]'); await rcheck(page); await until(page, '#rc-fb', /Not quite\. This fragment contains introns/);
   const rdo = { 1: () => rclick(page, '[data-method="gm"]'), 5: () => rclick(page, '[data-cut="A"]'), 7: () => rclick(page, '#rc-ligase'),
     9: async () => { await rclick(page, '#rc-mix'); await rres(page, /transformed/); await rclick(page, '#rc-select'); await rres(page, /Only the transformed/); } };
   const rans = { 2: 'The gene contains introns, and bacteria cannot remove introns.', 3: 'It makes cDNA from mRNA.', 4: 'It cuts DNA at a specific base sequence', 6: 'It produces sticky ends that are complementary', 8: 'It joins the fragment to the plasmid', 10: 'To detect the cells', 11: 'The genetic code is universal' };
@@ -448,7 +448,7 @@ try {
     await until(page, '#rc-task', new RegExp(`Task ${n} of 11`, 'i'));
     if (rans[n]) {
       assert.equal(await page.locator('#rc-task input[type=radio]').count(), 4, 'four options in recombinant task ' + n);
-      if (n === 8) { await rchoose(page, 'It forms hydrogen bonds'); await rcheck(page); await until(page, '#rc-fb', /Not yet\..*without an enzyme/); }
+      if (n === 8) { await rchoose(page, 'It forms hydrogen bonds'); await rcheck(page); await until(page, '#rc-fb', /Not quite\..*without an enzyme/); }
       await rchoose(page, rans[n]);
     } else await rdo[n]();
     await rcheck(page); await until(page, '#rc-fb', /^Correct\./);
@@ -456,7 +456,7 @@ try {
   }
   await page.locator('#rc-areas').getByRole('button', { name: 'Investigate further' }).click();
   await until(page, '#rc-task', /Task 1 of 4/i);
-  await rcheck(page); await until(page, '#rc-fb', /Not yet\. Cut the plasmid at recognition site 2/);
+  await rcheck(page); await until(page, '#rc-fb', /Not quite\. Cut the plasmid at recognition site 2/);
   await startAgain(page); await rclick(page, '[data-method="re"]'); await rclick(page, '[data-cut="B"]'); await rclick(page, '#rc-ligase'); await rres(page, /does not join/);
   await rcheck(page); await until(page, '#rc-fb', /^Correct\./);
   await page.locator('#rc-next').click(); await until(page, '#rc-task', /Task 2 of 4/i);
@@ -575,9 +575,9 @@ try {
 
   // ---- tasks: the first poses a problem and refuses each wrong probe with its own reason ----
   page = await prb();
-  await qcheck(page); await until(page, '#pq-fb', /Not yet\. Choose a probe in Step 1/);
+  await qcheck(page); await until(page, '#pq-fb', /Not quite\. Choose a probe in Step 1/);
   for (const [k, re] of [['same', /Identical bases do not pair/], ['N', /complementary to the normal allele/], ['short', /Three bases are too few/], ['S', /no way to see it/]]) {
-    await qclick(page, `[data-probe="${k}"]`); await qcheck(page); await until(page, '#pq-fb', new RegExp('Not yet\\..*' + re.source));
+    await qclick(page, `[data-probe="${k}"]`); await qcheck(page); await until(page, '#pq-fb', new RegExp('Not quite\\..*' + re.source));
   }
   await qclick(page, '#pq-label'); await qcheck(page); await until(page, '#pq-fb', /^Correct\./);
   const qdo = { 3: async () => { await qclick(page, '#pq-heat'); await qclick(page, '#pq-add'); await qres(page, /hybridisation/); }, 5: async () => { await qclick(page, '#pq-wash'); await qres(page, /Person 2: label on one allele/); } };
@@ -586,16 +586,16 @@ try {
     await page.locator('#pq-next').click(); await until(page, '#pq-task', new RegExp(`Task ${n} of 9`, 'i'));
     if (qans[n]) {
       assert.equal(await page.locator('#pq-task input[type=radio]').count(), 4, 'four options in probe task ' + n);
-      if (n === 2) { await qchoose(page, 'A primer that starts'); await qcheck(page); await until(page, '#pq-fb', /Not yet\..*used in PCR/); }
+      if (n === 2) { await qchoose(page, 'A primer that starts'); await qcheck(page); await until(page, '#pq-fb', /Not quite\..*used in PCR/); }
       await qchoose(page, qans[n]);
-    } else { if (n === 5) { await qcheck(page); await until(page, '#pq-fb', /Not yet\. The label is still everywhere/); } await qdo[n](); }
+    } else { if (n === 5) { await qcheck(page); await until(page, '#pq-fb', /Not quite\. The label is still everywhere/); } await qdo[n](); }
     await qcheck(page); await until(page, '#pq-fb', /^Correct\./);
   }
   await page.locator('#pq-areas').getByRole('button', { name: 'Investigate further' }).click();
   await until(page, '#pq-task', /Task 1 of 4/i);
   await screen(page, 'S', { heat: false }); await qres(page, /does not bind/); await qcheck(page); await until(page, '#pq-fb', /^Correct\./);
   await page.locator('#pq-next').click(); await until(page, '#pq-task', /Task 2 of 4/i);
-  await qcheck(page); await until(page, '#pq-fb', /Not yet\. Use GGACTCCTC with a label/);
+  await qcheck(page); await until(page, '#pq-fb', /Not quite\. Use GGACTCCTC with a label/);
   await screen(page, 'N'); await qclick(page, '#pq-wash'); await qres(page, /Person 3: no label/); await qcheck(page); await until(page, '#pq-fb', /^Correct\./);
   for (const a of ['Person 3 has two sickle cell alleles.', 'Personalised medicine.']) {
     await page.locator('#pq-next').click(); await page.locator('#pq-task input[type=radio]').first().waitFor();

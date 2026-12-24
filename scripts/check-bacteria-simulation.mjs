@@ -57,9 +57,27 @@ async function open(name, c, viewport, opts = {}) {
   await page.waitForTimeout(300);
   return {page, errors};
 }
-const act = async (page, a) => { const sel = `#tasks button[data-act="${a}"]`; await page.waitForSelector(sel, {state: 'attached', timeout: 4000}); await page.evaluate(s => document.querySelector(s).click(), sel); await page.waitForTimeout(80); };
+// Reteach: on every question, just before its answer is checked, it is there, starts closed, opens in place,
+// keeps the answer already given, and closes back to the button. Runs once for each question.
+const retaught = new Map();
+async function tryReteach(page) {
+  const r = await page.evaluate(() => {
+    const t = window.__rp6.at(), btn = t && document.querySelector(`#tasks .rt-row button[data-act="teach"][data-id="${t.id}"]`), box = t && document.querySelector(`#teach-${t.id}`);
+    if (!btn || !box) return {title: t && t.title, missing: true};
+    const given = () => JSON.stringify([...document.querySelectorAll('#tasks input, #tasks textarea')].map(e => [e.checked, e.value]));
+    const before = given(), closed = box.hidden; btn.click();
+    const open = !box.hidden && btn.getAttribute('aria-expanded') === 'true' && document.activeElement === box, words = box.innerText.split(/\s+/).length, kept = given() === before;
+    box.querySelector('button').click();
+    return {title: t.title, course: location.pathname, closed, open, kept, words, back: box.hidden && document.activeElement === btn};
+  });
+  assert.ok(!r.missing, `${r.title}: no Reteach explanation (add one in sim-src/bacteria-antibiotics/shared/teach.js)`);
+  assert.deepEqual([r.closed, r.open, r.kept, r.back], [true, true, true, true], `${r.title}: Reteach starts closed, opens with focus, keeps the answer, closes back`);
+  assert.ok(r.words <= 115, `${r.title}: the explanation is short (${r.words} words)`);
+  retaught.set(r.course, (retaught.get(r.course) || new Set()).add(r.title));
+}
+const act = async (page, a) => { if (['check', 'multi', 'meas', 'write', 'num'].includes(a)) await tryReteach(page); const sel = `#tasks button[data-act="${a}"]`; await page.waitForSelector(sel, {state: 'attached', timeout: 4000}); await page.evaluate(s => document.querySelector(s).click(), sel); await page.waitForTimeout(80); };
 const tick = async (page, sel) => page.evaluate(s => { const e = document.querySelector(s); if (e && !e.checked) e.click(); }, sel);
-const W = async (page, sel) => { await page.waitForSelector(sel, {state: 'attached', timeout: 4000}); await page.evaluate(s => document.querySelector(s).click(), sel); await page.waitForTimeout(60); };
+const W = async (page, sel) => { if (sel.includes('data-act="num"')) await tryReteach(page); await page.waitForSelector(sel, {state: 'attached', timeout: 4000}); await page.evaluate(s => document.querySelector(s).click(), sel); await page.waitForTimeout(60); };
 const current = page => page.evaluate(() => { const t = window.__rp6.at(); return t ? t.id : null; });
 const TI = (page, id, body) => page.evaluate(([i, b]) => { const t = window.__rp6.find(i); return new Function('t', b)(t); }, [id, body]);
 const result = (page, id) => page.evaluate(i => window.__rp6.st().res[i], id);
@@ -77,7 +95,7 @@ async function tryHint(page, t, typ, used) {
   await page.waitForTimeout(80);
   assert.match(await page.locator(`#hint-${t}`).innerText(), /^Hint: \S/, `${t}: hint text shown`);
   assert.equal(await page.evaluate(i => document.activeElement && document.activeElement.id, t), `hint-${t}`, `${t}: focus moves to the hint`);
-  assert.equal(await page.locator(`#tasks button[data-act="hint"][data-id="${t}"]`).count(), 0, `${t}: the Hint button is replaced by the hint`);
+  assert.equal(await btn.getAttribute('aria-expanded'), 'true', `${t}: the Hint button reports that the hint is open`);
   used.add(typ); used.add(t);
 }
 
@@ -94,6 +112,7 @@ async function doMulti(page, t) {
 async function doNum(page, t, withRun) {
   const v = await TI(page, t, withRun ? 'const r=t.m?window.__rp6.latestRun(t.m,t.need,t.filt):null;return String(Math.round(t.ans(r)*100)/100)' : 'return String(t.ans(null))');
   await page.fill(`#in-${t}`, v);
+  await tryReteach(page);
   await page.evaluate(() => document.querySelector('#tasks button[data-act="num"]').click());
   await page.waitForTimeout(80);
   assert.ok(await page.locator('#tasks button[data-act="adv"]').count(), `numerical task ${t}: the correct value ${v} was not accepted`);
@@ -205,7 +224,7 @@ async function investigate(name, c) {
         await tick(page, `input[name="${t}:${vi}"][value="${ok}"]`); await act(page, 'check'); await act(page, 'adv');
       } else if (typ === 'num') {
         const v = await TI(page, t, 'const r=t.m?window.__rp6.latestRun(t.m,t.need,t.filt):null;return String(t.ans(r))');
-        await page.fill(`#in-${t}`, v); await page.evaluate(() => document.querySelector('#tasks button[data-act="num"]').click()); await page.waitForTimeout(80);
+        await page.fill(`#in-${t}`, v); await tryReteach(page); await page.evaluate(() => document.querySelector('#tasks button[data-act="num"]').click()); await page.waitForTimeout(80);
         assert.ok(await page.locator('#tasks button[data-act="adv"]').count(), `numerical task ${t}: ${v} not accepted`);
         await act(page, 'adv');
       }
@@ -356,6 +375,13 @@ try {
     await apply(name, c);
     await benchLabels(name, c);
     await fadingLabels(name, c);
+    {
+      const {page} = await open(name, c, {width: 320, height: 800});
+      const titles = await page.evaluate(() => window.__rp6.SECTIONS.flatMap(s => s.tasks).filter(t => !['info', 'run'].includes(t.type)).map(t => t.title));
+      const seen = retaught.get(c.path) || new Set();
+      assert.deepEqual([...new Set(titles)].filter(t => !seen.has(t)), [], `${name}: every question's Reteach was opened`);
+      await page.close();
+    }
     console.log(`${name}: course banner, Going further link, Core (${c.counts.core}), Investigate further (${c.counts.explore}), Apply (${c.counts.apply}), bench labels and persistence passed.`);
   }
 } finally {

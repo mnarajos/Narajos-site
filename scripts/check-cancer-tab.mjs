@@ -92,10 +92,10 @@ try {
   assert.match(await page.locator('.ca-tum').innerText(), /cannot spread to other parts of the body.*invades neighbouring tissues.*spread to other parts of the body/s);
 
   // ---- Core tasks ----
-  await check(); await until(page, '#ca-fb', /Not yet\. Cell division is still controlled/);
+  await check(); await until(page, '#ca-fb', /Not quite\. Cell division is still controlled/);
   await page.locator('#ca-hintb').click(); await until(page, '#ca-hint', /Hint:/);
-  await me('onc', 'fewer'); await check(); await until(page, '#ca-fb', /Not yet\. Change only the tumour suppressor gene/);
-  const doing = { 1: async () => { await reset(); await mut('tsg'); }, 4: async () => { await reset(); await me('onc', 'more'); await check(); await until(page, '#ca-fb', /Not yet\. Cell division is still controlled\. Try the other change/); await me('onc', 'fewer'); }, 7: async () => { await reset(); await oest(true); } };
+  await me('onc', 'fewer'); await check(); await until(page, '#ca-fb', /Not quite\. Change only the tumour suppressor gene/);
+  const doing = { 1: async () => { await reset(); await mut('tsg'); }, 4: async () => { await reset(); await me('onc', 'more'); await check(); await until(page, '#ca-fb', /Not quite\. Cell division is still controlled\. Try the other change/); await me('onc', 'fewer'); }, 7: async () => { await reset(); await oest(true); } };
   const answers = { 2: 'The gene is not transcribed, so the protein that slows cell division is not made.', 3: 'The amino acid sequence of the protein is altered', 5: 'A tumour suppressor gene causes harm when its protein is not made', 6: 'It stays the same. Methylation is not a mutation.', 8: 'Oestrogen binds to its receptor in the cell', 9: 'Cells of a malignant tumour can spread' };
   const places = new Set(); // where the correct option is shown: it must not always be first
   for (let n = 1; n <= 9; n++) {
@@ -103,8 +103,8 @@ try {
     if (answers[n]) {
       assert.equal(await page.locator('#ca-task input[type=radio]').count(), 4, 'four options in cancer task ' + n);
       places.add(await page.locator('#ca-task input[type=radio]').evaluateAll(rs => rs.findIndex(r => r.value === '0')));
-      if (n === 6) { await choose('It changes, because methylation is a type of gene mutation.'); await check(); await until(page, '#ca-fb', /Not yet\..*leaves every base in place/); }
-      if (n === 2) { await choose('The base sequence of the gene is changed'); await check(); await until(page, '#ca-fb', /Not yet\..*do not change the base sequence/); }
+      if (n === 6) { await choose('It changes, because methylation is a type of gene mutation.'); await check(); await until(page, '#ca-fb', /Not quite\..*leaves every base in place/); }
+      if (n === 2) { await choose('The base sequence of the gene is changed'); await check(); await until(page, '#ca-fb', /Not quite\..*do not change the base sequence/); }
       await choose(answers[n]);
     } else await doing[n]();
     await check(); await until(page, '#ca-fb', /^Correct\./);
@@ -115,7 +115,7 @@ try {
   // ---- Investigate further ----
   await page.locator('#ca-areas').getByRole('button', { name: 'Investigate further' }).click();
   await until(page, '#ca-task', /Task 1 of 6/i);
-  await reset(); await check(); await until(page, '#ca-fb', /Not yet\. Change the methylation of one gene/);
+  await reset(); await check(); await until(page, '#ca-fb', /Not quite\. Change the methylation of one gene/);
   await me('tsg', 'fewer'); await check(); await until(page, '#ca-fb', /^Correct\./);
   for (const a of ['Methylation of the gene decreases, so it is transcribed', 'Not all cancers are caused by increased methylation', 'There is a positive correlation, but']) {
     await page.locator('#ca-next').click(); await page.locator('#ca-task input[type=radio]').first().waitFor();
@@ -123,12 +123,12 @@ try {
     await choose(a); await check(); await until(page, '#ca-fb', /^Correct\./);
   }
   await page.locator('#ca-next').click(); await until(page, '#ca-task', /Task 5 of 6/i);
-  await reset(); await check(); await until(page, '#ca-fb', /Not yet\. Set the oestrogen concentration to High first/);
-  await oest(true); await check(); await until(page, '#ca-fb', /Not yet\. Cell division is not controlled yet/);
+  await reset(); await check(); await until(page, '#ca-fb', /Not quite\. Set the oestrogen concentration to High first/);
+  await oest(true); await check(); await until(page, '#ca-fb', /Not quite\. Cell division is not controlled yet/);
   await page.locator('#can [data-drug]').click(); await check(); await until(page, '#ca-fb', /^Correct\./);
   await page.locator('#ca-next').click(); await page.locator('#ca-task input[type=radio]').first().waitFor();
   assert.equal(await page.locator('#ca-task input[type=radio]').count(), 4);
-  await choose('It binds to the active site'); await check(); await until(page, '#ca-fb', /Not yet\..*not an enzyme/);
+  await choose('It binds to the active site'); await check(); await until(page, '#ca-fb', /Not quite\..*not an enzyme/);
   await choose('It prevents oestrogen binding to the receptor'); await check(); await until(page, '#ca-fb', /^Correct\./);
   // ---- Apply ----
   await page.locator('#ca-areas').getByRole('button', { name: 'Apply' }).click();
