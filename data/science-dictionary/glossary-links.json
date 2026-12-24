@@ -706,7 +706,7 @@
     "entry": "SCI-0451"
   },
   "gcse-independent-variable": {
-    "entry": "SCI-0453"
+    "entry": "SCI-1264"
   },
   "gcse-infrared-radiation": {
     "entry": "SCI-0459"
@@ -3213,7 +3213,7 @@
     "reason": "The existing dictionary entry names amino and carboxyl groups, beyond the GCSE wording needed here."
   },
   "gcse-thermal-energy": {
-    "entry": "SCI-0469"
+    "entry": "SCI-1265"
   },
   "precipitate": {
     "entry": null,
@@ -3531,7 +3531,7 @@
     "entry": "SCI-1196"
   },
   "surface-area-to-volume-ratio": {
-    "entry": "SCI-0891"
+    "entry": "SCI-1266"
   },
   "tidal-volume": {
     "entry": "SCI-0915"
