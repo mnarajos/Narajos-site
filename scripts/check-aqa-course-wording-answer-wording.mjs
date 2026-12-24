@@ -398,7 +398,7 @@ Object.assign(pairs, {
   "gcse-south-pole": "SCI-0845",
   "gcse-uncertainty": "SCI-0940"
 });
-Object.assign(pairs, {"gcse-yield":"SCI-0985", "gcse-carbon-footprint":"SCI-0119", "gcse-reaction-profile":"SCI-0750", "gcse-ionic-compound":"SCI-0476", "gcse-neutralisation":"SCI-0581"});
+Object.assign(pairs, {"gcse-yield":"SCI-0985", "gcse-carbon-footprint":"SCI-0119", "gcse-reaction-profile":"SCI-0750", "gcse-ionic-compound":"SCI-0476", "gcse-neutralisation":"SCI-0581", "gcse-electrolysis":"SCI-0295", "gcse-fractional-distillation":"SCI-0370", "amylase":"SCI-0044"});
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
@@ -428,6 +428,8 @@ assert.match(words.find(w=>w.id==='gcse-newton-s-second-law').here,/constant mas
 assert.match(words.find(w=>w.id==='gcse-uncertainty').here,/half the range/);
 assert.match(words.find(w=>w.id==='gcse-work-done').here,/force × distance/);
 assert.match(words.find(w=>w.id==='gcse-neutralisation').here,/metal hydroxide/);
+assert.match(words.find(w=>w.id==='amylase').here,/breaks bonds/);
+assert.match(row('SCI-0295').note,/electric current/);
 assert.match(row('SCI-0119').note,/direct and indirect/);
 assert.match(row('SCI-0750').note,/activation-energy peak/);
 assert(pictures.includes('SCI-1182@alevel-biology'));

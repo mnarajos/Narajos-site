@@ -324,7 +324,7 @@
   ]);
 
   group(3, "digestion", ["monopoly", "enzymes", "lipids"], [biology + "34-3-digestive-system-processes"], [
-    word("amylase", "Amylase", "An enzyme that breaks bonds in starch to produce smaller sugars.", { variants: ["amylases"] }),
+    word("amylase", "Amylase", "An enzyme that breaks down starch into smaller sugars.", { here: "Amylase breaks bonds in starch.", variants: ["amylases"] }),
     word("lipase", "Lipase", "An enzyme that breaks bonds in lipids, releasing fatty acids.", { variants: ["lipases"] }),
     word("trypsin", "Trypsin", "An enzyme that cuts bonds within protein chains during digestion.", { topics: [1, 3], support: "selective", here: "In the enzyme practical, trypsin cuts protein in the cloudy milk suspension." }),
     word("endopeptidase", "Endopeptidase", "An enzyme that cuts bonds between amino acids within a protein chain.", { variants: ["endopeptidases"], support: "selective" }),

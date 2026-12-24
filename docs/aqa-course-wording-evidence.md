@@ -76,3 +76,5 @@ GCSE-only yield, carbon footprint and reaction-profile entries now use their exi
 The GCSE-only ionic-compound dictionary entry uses the existing GCSE lesson wording, retaining the strong electrostatic attraction between oppositely charged ions required by AQA 8464 §5.2.1.2; its note names ionic bonding. No separate ID or saved-card move is needed.
 
 The GCSE neutralisation lesson uses the shared dictionary wording, which correctly allows acid–base reactions that do not produce water. Its help retains the AQA 8464 §5.4.2.2 example of an acid reacting with a metal hydroxide to produce salt and water.
+
+GCSE-only electrolysis and fractional distillation use existing lesson definitions, preserving the molten-or-dissolved condition and boiling-point distinctions, respectively. The electrolysis note retains the electric-current detail; AQA 8464 §§5.4.3.1 and 5.7.1.2 cover these processes. The A-level amylase lesson uses the existing shared dictionary definition with its original bond-breaking detail retained as help; a fuller hydrolysis wording remains open to source review.

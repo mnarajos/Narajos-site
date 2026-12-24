@@ -4859,12 +4859,12 @@
       "id": "SCI-0295",
       "term": "electrolysis",
       "sense": "General",
-      "definition": "Decomposition of an ionic substance using an electric current.",
+      "definition": "Using electricity to break down an ionic compound that is molten or dissolved.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "An electric current passes through the molten or dissolved compound.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
       "aliases": [],
       "links": []
@@ -6094,7 +6094,7 @@
       "id": "SCI-0370",
       "term": "fractional distillation",
       "sense": "General",
-      "definition": "Separating a mixture into fractions because different components have different boiling ranges.",
+      "definition": "Separating a mixture into fractions using differences in boiling points.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
