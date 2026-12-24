@@ -301,6 +301,26 @@ main[tabindex="-1"]:focus{outline:none}
   border-end-start-radius: .3rem;
 }
 .k-reading-prompt h1 { margin-block: 0 .55rem; }
+/* Long questions: short facts before the task, and what a 9-mark answer must cover after it. */
+.k-case-notes, .k-write-about ul, .k-long-tips { margin: 0 0 1rem; padding-inline-start: 1.35rem; font-size: 1.08rem; line-height: 1.5; }
+.k-case-notes li + li, .k-write-about li + li, .k-long-tips li + li { margin-block-start: .35rem; }
+.k-write-about p { margin: .2rem 0 .3rem; font-size: 1.08rem; font-weight: 600; }
+/* Level self-check for 6- and 9-mark answers. */
+.k-answer-levels { min-width: 0; margin-block: 1rem; padding: .75rem; border: 1px solid currentColor; border-radius: .5rem; }
+.k-answer-levels legend { font-weight: 700; }
+.k-answer-levels label { display: flex; gap: .65rem; align-items: flex-start; padding-block: .6rem; cursor: pointer; }
+.k-answer-levels label + label { border-top: 1px solid #d5dde8; }
+.k-answer-levels input { flex: none; width: 1.25rem; height: 1.25rem; margin-block-start: .15rem; accent-color: var(--k-teal); }
+.k-level-tip { margin: .4rem 0; }
+.k-level-tip:empty { display: none; }
+.k-level-source { margin: .4rem 0 0; font-size: .95rem; }
+/* Short answers: how the marks are shared, sentences to complete, and working that earns marks. */
+.k-tariff-note { margin: .2rem 0 .6rem; }
+.k-gaps .k-match { grid-template-columns: 1fr; font-size: 1.05rem; }
+.k-working-title { margin: .7rem 0 .2rem; font-weight: 600; }
+.k-working { margin: 0 0 .4rem; padding-inline-start: 1.35rem; }
+.k-working li + li { margin-block-start: .3rem; }
+.k-long-list h2 { margin-block: 1.6rem .5rem; }
 
 .k-skill-example{background:#eff6fc;border:1px solid #9bbad5;border-inline-start:4px solid #3f6f95}
 .k-skill-example h2{color:#234e72}

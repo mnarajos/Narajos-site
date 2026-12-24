@@ -1,6 +1,7 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { agarCubes, alphaEquation, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionLattice, irradiationContamination, ivThreeGraphs, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, sodiumChlorideTransfer, stateChanges, statesDensity, vapourGradient, voltmeterParallel, xylemPhloemArrows } from "./gcse-learn-figures.js";
+import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureCellImage, metalStructure, plantCellLabelled, sodiumChlorideDotCross } from "./gcse-learn-figures.js";
+import { agarCubes, alphaEquation, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel, xylemPhloemArrows } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -78,8 +79,12 @@ export const gcseLearnPhotos = {
     {after: 0, id: "dinosaur-footprints-colorado", title: "Dinosaur footprints",
       note: "Footprints in rock in Colorado, USA. The ground was soft when the dinosaurs walked on it, and later it became rock. No part of a dinosaur is preserved here, only the marks that its feet made."}
   ],
-  "c2-giantcov": {after: 1, id: "diamond-graphite", title: "Graphite and diamond",
-    note: "Both are pure carbon. Graphite (left) is dark, shiny and soft. A diamond (right) is clear and very hard. The difference is in how the atoms are bonded."},
+  "c2-giantcov": [
+    {after: 0, build: diamondStructure},
+    {after: 1, build: graphiteLayers},
+    {after: 1, id: "diamond-graphite", title: "Graphite and diamond",
+    note: "Both are pure carbon. Graphite (left) is dark, shiny and soft. A diamond (right) is clear and very hard. The difference is in how the atoms are bonded."}
+  ],
   "b2-blood": [
     {after: 1, id: "red-blood-cells-sem-close-up", title: "The shape of red blood cells",
       note: "Red blood cells seen with a scanning electron microscope. The colour is added by computer. Look for the dip in the middle of each cell. There is one on each side, and this makes the biconcave disc shape."},
@@ -119,8 +124,11 @@ export const gcseLearnPhotos = {
     note: "The heating elements in this toaster are hot enough to glow. They also emit infrared radiation, which we cannot see. It heats the bread."},
   "c3-moles": {after: 1, id: "one-mole-of-four-substances", title: "One mole of four substances",
     note: "Each beaker holds one mole. From left: sucrose, labelled in Italian (342 g), copper sulfate, sodium chloride (58.5 g) and water (18 g). The number of moles is the same, but the masses and volumes differ. Blue copper sulfate crystals contain water, so their full formula is CuSO₄·5H₂O."},
-  "c1-g1": {after: 0, id: "potassium-under-oil", title: "Potassium stored in oil",
+  "c1-g1": [
+    {after: 0, id: "potassium-under-oil", title: "Potassium stored in oil",
     note: "Small balls of potassium in a sealed tube of oil. The largest is about 0.5 cm across. The oil keeps the potassium away from air and water, because it reacts with both."},
+    {after: 2, build: groupOneShells}
+  ],
   "c1-g7": {after: 0, id: "chlorine-bromine-iodine-bulbs", title: "Chlorine, bromine and iodine",
     note: "From left: chlorine gas, bromine liquid with orange-brown vapour above it, and solid iodine with a little purple vapour. The bulbs are sealed because these substances are toxic."},
   "c6-catalysts": {after: 2, id: "catalytic-converter-cut-open", title: "Inside a catalytic converter",
@@ -162,7 +170,9 @@ export const gcseLearnPhotos = {
   "c2-ionic2": [
     {after: 0, id: "sodium-and-chlorine", title: "A metal and a non-metal",
       note: "A: sodium, a metal. B: chlorine, a non-metal. It is a pale green gas, sealed in a glass tube. Sodium reacts with chlorine to make sodium chloride."},
-    {after: 2, build: sodiumChlorideTransfer}
+    {after: 1, build: ionChargeSteps},
+    {after: 3, build: ionAttraction},
+    {after: 4, build: sodiumChlorideDotCross}
   ],
   "c3-conserve": [
     {after: 2, id: "lime-kilns-talybont", title: "Old lime kilns in Wales",
@@ -307,8 +317,11 @@ export const gcseLearnPhotos = {
     note: "Rice is often grown in flooded fields. Microorganisms in the wet soil make methane, which is a greenhouse gas."},
   "c10-resources": {after: 1, id: "ewes-with-and-without-fleece", title: "Wool is a renewable resource",
     note: "The ewe that is standing has been shorn, which means that her wool has been cut off. The wool grows back, so it can be used again and again. Many synthetic fibres that replace wool are made from crude oil, which is finite."},
-  "b1-micro2": {after: 2, id: "root-tip-cells-no-scale", title: "Cells seen through a microscope",
-    note: "These are cells from a root tip. You can measure a cell in this image with a ruler, but you cannot work out its real size, because the magnification is not given. Always record the magnification with your image."},
+  "b1-micro2": [
+    {after: 2, build: measureCellImage},
+    {after: 2, id: "root-tip-cells-no-scale", title: "Cells seen through a microscope",
+    note: "These are cells from a root tip. You can measure a cell in this image with a ruler, but you cannot work out its real size, because the magnification is not given. Always record the magnification with your image."}
+  ],
   "p6-em": {after: 2, id: "rainbow-in-waterfall-spray", title: "Visible light in the spray of a waterfall",
     note: "Drops of water have spread sunlight into the colours of visible light. Red light has the longest wavelength and violet light has the shortest. The rest of the electromagnetic spectrum cannot be seen."},
   "c2-covalent": [
@@ -343,6 +356,7 @@ export const gcseLearnPhotos = {
   ],
   "b1-cells": [
     {after: 1, build: animalCellLabelled},
+    {after: 2, build: plantCellLabelled},
     {after: 2, id: "plant-cells-stained", title: "Plant cells under a light microscope",
       note: "The green lines are cell walls. The red ovals are nuclei, which have been stained. The small green shapes are chloroplasts. The large pale space inside each cell is the permanent vacuole."}
   ],
@@ -533,8 +547,11 @@ export const gcseLearnPhotos = {
     note: "A: a motor fixed to a bar makes waves in a shallow tank of water. B: a vibration generator at the left end of a stretched string makes it vibrate in loops. A rule lies along the bench so that distances can be measured."},
   "c4-extraction": {after: 0, id: "haematite-from-cumbria", title: "Haematite, an ore of iron",
     note: "This piece of haematite is from Cumbria in England and is about 9 cm long. Haematite is a form of iron oxide. It contains enough iron to make the metal worth extracting."},
-  "p4-atom": {after: 0, id: "silicon-atoms-stm", title: "Real silicon atoms",
+  "p4-atom": [
+    {after: 0, id: "silicon-atoms-stm", title: "Real silicon atoms",
     note: "Silicon atoms on the surface of a crystal, seen with a scanning tunnelling microscope. Each bright spot is an atom. Atoms are far too small to see with a light microscope. The colour is added by computer, and the nucleus cannot be seen."},
+    {after: 1, build: atomLithium}
+  ],
   "c3-measure": {after: 0, id: "burette-meniscus-at-20", title: "One reading on a burette",
     note: "Read the scale at the bottom of the curved surface, which is called the meniscus. Your eye must be level with it. This reading is 20.0 cm³. The numbers get bigger down the burette, because it measures the volume that has run out."},
   "p7-fields": [
@@ -603,6 +620,8 @@ export const gcseLearnPhotos = {
     {after: 2, animation: "own-bumblebee-on-blossom"}
   ],
   "c2-metallic": [
+    {after: 0, build: metalStructure},
+    {after: 2, build: alloyLayers},
     {after: 2, id: "bronze-lion-statue", title: "A bronze statue",
     note: "Bronze is an alloy, mostly copper with some tin, and is harder than pure copper. The green surface layer formed slowly as the copper reacted with the air and rain."},
     {after: 2, id: "steel-and-cast-iron-pans", title: "Two pans made from iron alloys",
@@ -654,6 +673,9 @@ export const gcseLearnPhotos = {
   ],
   "b1-diff": {after: 1, id: "xylem-cells-thick-red-walls", title: "Specialised plant cells",
     note: "The large cells with thick, red-stained walls and empty centres are xylem cells. Smaller cells beside them have a dark nucleus."},
-  "b2-ptissues": {after: 1, id: "plant-section-vascular-bundles", title: "A slice across a plant",
-    note: "A thin slice of plant tissue seen through a light microscope. Each ring of small cells contains large round vessels with red walls. These bundles carry water, mineral ions and sugars."},
+  "b2-ptissues": [
+    {after: 0, build: leafTissues},
+    {after: 1, id: "plant-section-vascular-bundles", title: "A slice across a plant",
+      note: "A thin slice of plant tissue seen through a light microscope. Each ring of small cells contains large round vessels with red walls. These bundles carry water, mineral ions and sugars."}
+  ],
 };

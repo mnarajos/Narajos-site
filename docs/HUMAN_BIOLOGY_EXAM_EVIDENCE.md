@@ -97,3 +97,114 @@ Fifty F170 and F171 Learn lessons end with an "Exam traps" panel (60 questions; 
   - `f171/2.2.autoimmune`: immunosuppressants reduce immune activity and inflammation and increase the chance of remission (June 9); what DAS28 combines (v8 4.2.2; the context of June 15).
   - `f171/1.2.2.causes`: "five or more" medicines, and "increased risk" of side effects or interactions (June 1).
 - **Errors in the specification.** Version 8 (October 2026) section 2.1.3 says "Ventral septal defect (VSD)", and one sample question uses both "ventricular" and "ventral". The correct term is ventricular septal defect; `f170/2.1.3.defects` warns students (owner decision, 23 December 2026). Version 2 (June 2024) section 2.1.2 said that muscle is connected to bones by ligaments and used "tracheoles" for the small airways. Versions 4 (May 2025) and 8 say tendons and bronchioles, so students need no warning about these.
+
+- **The other eleven coverage lessons tested against the evidence** (24 December 2026; same method and sources). Changes made:
+  - `f170/1.2.2.nervousblood`: why the three neurones differ in structure (v8 1.2.2), with a labelled drawing (sample paper 6a credits cell body, nucleus and axon); named substances in plasma (January 4a does not accept "nutrients").
+  - `f170/2.1.2.vessels`: why each organ has its own artery and vein (v8 2.1.2; June 5b on the vein that carries a hormone away).
+  - `f170/2.1.2.airways`: the function of the system (June 4a), gas exchange at the alveoli (v8 2.1.2), and why breathing rate rises in exercise (June 4d).
+  - `f170/2.1.2.bonemuscle`: migration of fibrocytes and osteocytes, calcium ions, glucose (v8 2.1.2; sample paper 3a).
+  - `f170/2.1.4.artificial`: each disadvantage with its effect on the patient (January 3c); why an organ is rejected (January 3b); the artificial pancreas (sample paper 5c). January 3c also credits "potential for rejection" of an artificial organ. The lesson does not teach this as a main disadvantage, because a device has no donor antigens.
+  - `f170/2.2.2.transport`: three functions of the lymphatic system (January 4b); table comparing components and functions (advice in the January report).
+  - `f170/2.2.3.heartchecks`: heart rate calculated from an ECG (June 3c(i)), which Learn did not teach; where the impulse starts and spreads (June 3c(ii)); rest and repeated readings (F171 sample paper 5a).
+  - `f170/3.2.1.divisions`: somatic, sympathetic and parasympathetic neurones (practice 6a; June 3c(ii)). Corrected: the lesson said that the autonomic nervous system controls breathing rate. The breathing muscles are skeletal, and the medulla controls them through somatic motor neurones.
+  - `f171/2.1.transplants`: why donor cells are rejected, now taught before it is asked; the patient's health as a factor (v8 2.1); a question on suitability for a described person (June 13a style of demand: choose and justify).
+  - `f171/2.3.promotion`: a reason for each strategy in a table; allergy and intolerance separated (v8 2.3).
+  - `f171/4.1.practitioners`: action and reason at each stage of diagnosis (sample paper 13; practice 11); eye contact and a visible screen (sample paper 11).
+- **Error in a mark scheme.** The 2025 F170 practice paper, question 6(a), credits the statement that autonomic motor neurones "stimulate only glands". They also act on cardiac and smooth muscle. The site teaches the correct version. Students are not given a warning about this one (owner decision, 24 December 2026).
+
+## Revise questions for the seven lessons (24 December 2026)
+
+`public/human-biology/examined-points-revise.js` holds 24 Revise questions, three or four for each lesson in `f170-f171-examined-points.js`. Contexts, numbers and drawings are our own. Drawings in the questions carry numbers, not letters, because the answer choices are already lettered. Reteach opens the matching lesson.
+
+## F171 long questions (24 December 2026)
+
+`public/human-biology/f171-long-answers.js` adds eight questions in the style of the last two questions on an F171 paper. Contexts, people, and numbers are our own; no run of seven words is shared with any of the 18 OCR documents checked.
+
+What the evidence says:
+
+- The sample paper, the 2025 practice paper, and the June 2026 paper each end with one 6-mark "Analyse" question and one 9-mark "Discuss" question. Both are marked by three levels. The 9-mark question lists what to write about: one side, the other side, and a recommendation with reasons.
+- June 2026 report: many answers to the 6-mark question used only the graph and added little biology; lower 9-mark answers repeated the information given and did not say what it would lead to.
+- The bank's 16 long questions were on management, monitoring, and data. None was on causes of disease, infection, vaccination, screening as a choice, or the design of a study, and none joined a graph to biology.
+
+| Question | Marks | Section | What makes it harder than recall |
+| --- | --- | --- | --- |
+| `case-copd-hypertension-causes` | 6 | 1.2.2 | Sort five facts between two disorders, give the mechanism for each, find the link between them |
+| `case-hpv-vaccine-age` | 6 | 3.2.2 | Explain the pattern in a bar chart with antigens, memory cells, and time of exposure |
+| `case-mnd-therapies` | 6 | 2.2 | Match therapies to problems, say what each would change, state the limit of management |
+| `case-gut-results` | 6 | 4.1 | Compare five results with normal ranges, join them into one explanation, keep the diagnosis open |
+| `case-pollution-cohort-plan` | 9 | 5.2 | Judge a study plan: exposure before outcome, ethics, cost, missing data, other factors |
+| `case-mrsa-ward-plan` | 9 | 1.3.1 | Use route and portal of entry to judge a hospital plan with limited rooms |
+| `case-sickle-transplant` | 9 | 2.1 | Weigh a possible cure against infection, rejection, and fertility for one patient |
+| `case-aaa-screening-decision` | 9 | 4.2.1 | Use risk factors and a table of next steps to answer a patient who feels well |
+
+Facts that are not in the specification are given in the question (for example, what C-reactive protein shows). Each question has marking notes, three hints, sentence starters, a model answer, and a middle-level answer to compare with it.
+
+**Level self-check.** Every 6- and 9-mark question now asks "Which level is your answer?" after the key points. The three descriptions are in our own words and say so. The student chooses; nothing is marked automatically and no score is kept. Choosing a level gives one next step.
+
+**Teaching added so that the questions can be answered from Learn.**
+
+- `f171/3.2.2.classes`: herd immunity. The June 2026 mark scheme credits it, and no F171 lesson taught it.
+- `f171/1.2.2.causes`: how each named factor leads to its disorder. Version 8 asks how the factors "may influence the development" of the specified disorders; the lesson only named the pairs.
+
+Sources for facts: [NHS, AAA screening](https://www.nhs.uk/tests-and-treatments/abdominal-aortic-aneurysm-screening/) (widths and next steps); [NHS, sickle cell treatment](https://www.nhs.uk/conditions/sickle-cell-disease/treatment/); [NHS, MRSA](https://www.nhs.uk/conditions/mrsa/). The HPV chart is example data. Its pattern follows [Falcaro et al., Lancet 2021](https://pubmed.ncbi.nlm.nih.gov/34741816/), which found the largest fall in women offered the vaccine at 12 to 13; the values are invented.
+
+## Revise and Challenge questions for the points added to Learn (24 December 2026)
+
+Every point added to a lesson in pull requests 1433, 1450 and 1457 was checked against the question bank. Many had no question at all: sympathetic and parasympathetic neurones, somatic motor neurones, egestion, ammonia and urea, absorption of fats into the lymph, the artificial pancreas, and heart rate from an ECG. Others had a question only in the set for the whole section, so a student who revised the lesson did not meet it.
+
+`public/human-biology/lesson-points-revise.js` adds 44 questions for 21 lessons: 40 for Revise and 4 for Challenge. Contexts, data and drawings are our own; no run of seven words is shared with the 18 OCR documents checked.
+
+| Lesson | Revise | Challenge |
+| --- | --- | --- |
+| `f170/1.1.5.inheritance` | `lp-f170-dihybrid-count` | `lp-f170-dihybrid-one-carrier` |
+| `f170/1.2.2.nervousblood` | `lp-f170-neurone-names`, `lp-f170-neurone-features` | — |
+| `f170/2.1.2.vessels` | `lp-f170-organ-blood-table`, `lp-f170-exercise-flow` | — |
+| `f170/2.1.2.liver` | `lp-f170-liver-ammonia`, `lp-f170-hepatic-artery-blocked` | — |
+| `f170/2.1.2.gut` | `lp-f170-excretion-egestion`, `lp-f170-peristalsis-lost` | — |
+| `f170/2.1.2.kidney` | `lp-f170-adh-after-drinking`, `lp-f170-kidney-tired` | — |
+| `f170/2.1.2.airways` | `lp-f170-alveolus-difference`, `lp-f170-exercise-breathing` | — |
+| `f170/2.1.2.bonemuscle` | `lp-f170-bone-repair-order`, `lp-f170-fibrocytes-lost` | — |
+| `f170/2.1.4.artificial` | `lp-f170-artificial-pancreas-order`, `lp-f170-device-effects` | — |
+| `f170/2.2.2.transport` | `lp-f170-lymph-fatty-meal`, `lp-f170-lymph-three-functions` | — |
+| `f170/2.2.3.heartchecks` | `lp-f170-ecg-ten-seconds`, `lp-f170-ecg-exercise-trace` | `lp-f170-ecg-two-rhythms` |
+| `f170/2.2.3.othertests` | `lp-f170-test-benefits` | — |
+| `f170/3.2.1.divisions` | `lp-f170-somatic-autonomic`, `lp-f170-asleep-heart` | `lp-f170-beta-blocker-run` |
+| `f170/3.3.2.timing` | `lp-f170-cycle-order`, `lp-f170-gamete-patterns-evolved` | — |
+| `f170/4.1.4.cultures` | `lp-f170-aseptic-reasons`, `lp-f170-streak-plate-order` | — |
+| `f171/1.2.2.causes` | `lp-f171-factor-mechanism`, `lp-f171-road-asthma` | — |
+| `f171/2.1.transplants` | `lp-f171-rejection-recognises`, `lp-f171-transplant-who` | — |
+| `f171/2.2.autoimmune` | `lp-f171-das28-trend`, `lp-f171-immunosuppressant-infection` | — |
+| `f171/2.3.promotion` | `lp-f171-strategy-habits`, `lp-f171-milk-intolerance` | — |
+| `f171/3.2.2.classes` | `lp-f171-live-vaccine-order`, `lp-f171-herd-table` | `lp-f171-herd-school` |
+| `f171/4.1.practitioners` | `lp-f171-diagnosis-reasons`, `lp-f171-visible-screen` | — |
+
+Points left alone because the lesson already had a question on them: FSH and LH in males, remission and cure, polypharmacy, urinalysis, and the septal defects.
+
+## F170 short answers (24 December 2026)
+
+`public/human-biology/f170-short-answers.js` adds 19 questions in the forms that F170 papers use and the bank did not have. They are listed with eight older questions at `#challenge/f170/short-answers` ("1- to 4-mark questions"), grouped by command word. Contexts and numbers are our own; no run of seven words is shared with the 18 OCR documents checked.
+
+What the evidence says (sample paper, 2025 practice paper, January 2026, June 2026):
+
+- The four papers have 130 parts. Every part is worth 1 to 4 marks: 47 for one mark, 59 for two, 21 for three and 3 for four. None is marked by levels.
+- "Outline" (25 parts) and "State" (24) are the most common command words. Of the bank's 133 written F170 questions, 79 said "Explain", 2 said "State" and none said "Outline".
+- Other forms the bank did not have: complete the sentences, find and explain mistakes in a method, link the functions of two structures, give a similarity as well as a difference, and calculations in which the working earns marks.
+- Examiners' advice used in the tips: write the working, attempt every selection task, answer each part of a question, and write that energy is released, not produced.
+
+| Form | Questions |
+| --- | --- |
+| State and outline | `sa-f170-muscle-compare`, `sa-f170-dna-compare`, `sa-f170-bone-connective`, `sa-f170-hrt-symptoms`, `sa-f170-skeleton-functions` |
+| Describe and explain | `sa-f170-insulin-organelles`, `sa-f170-smooth-muscle-places`, `sa-f170-one-heartbeat`, `sa-f170-cell-division-bacteria`, `sa-f170-virus-cycle`, `sa-f170-later-pregnancy`, `sa-f170-method-mistakes` |
+| Complete the sentences | `sa-f170-gap-glucose`, `sa-f170-gap-spinal-cord`, `sa-f170-gap-fungi` |
+| Calculate | `sa-f170-sphere-volume`, `sa-f170-hand-gel-percentage`, `sa-f170-growth-rate`, `sa-f170-drawing-scale` |
+
+**Marks.** `tariff` shows the marks and `tariffNote` says how they are shared. A self-review is complete when the student has as many points as there are marks, not every point listed. `mustInclude` names a point that cannot be replaced (a similarity). Calculations show one line of working for each mark.
+
+**Teaching added so that the questions can be answered from Learn.**
+
+- `f170/1.1.2.units`: the volume of a round cell. January 2026 asked for the volume of a sphere (3 marks), and no F170 lesson taught it.
+- `f170/1.2.2.nervousblood`: why bone and cartilage are special connective tissues. January 2026 credited cells, matrix and fibres, not a function; the older lesson described them only as hard or firm.
+
+**Command words.** Two examples in the command-words practice were too close to live papers and were replaced with our own.
+
+**F171.** The 12 older long questions now have a middle-level answer to compare with the model answer, as the eight newer ones do. The two short model answers (`health-care-records`, `health-parkinsons-therapy`) were rewritten so that they reach the top level.

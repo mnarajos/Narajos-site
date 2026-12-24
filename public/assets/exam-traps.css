@@ -33,3 +33,8 @@
 .et-gcse .et-row .btn:not(.primary):hover{border-color:currentColor}
 .et-gcse .btn.primary,.et-gcse .btn.primary:hover{background:var(--skin-accent,#1e7b34);color:#fff}
 @media(prefers-color-scheme:dark){body[data-skin-dark] .et-gcse .btn.primary{color:#14201d}}
+/* GCSE: Check across the full width, then Hint and Show answer, as in the question boxes. */
+.et-gcse .et-row:not(.et-nav){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.5rem}
+.et-gcse .et-row:not(.et-nav) .btn{margin:0;width:100%;min-height:48px;text-align:center;justify-content:center}
+.et-gcse .et-row:not(.et-nav) .btn.primary{grid-column:1/-1}
+.et-gcse .et-row:not(.et-nav) .btn[data-et="hint"]:last-child{grid-column:1/-1}

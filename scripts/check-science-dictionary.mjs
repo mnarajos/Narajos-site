@@ -118,7 +118,7 @@ try {
     await article(second,'osmosis').getByRole('button',{name:'Add flashcard',exact:true}).click();
     await article(second,'osmosis').getByRole('button',{name:'Saved — remove flashcard',exact:true}).waitFor();
     const snapshot = () => first.evaluate(() => JSON.parse(localStorage.getItem('narajos-dictionary-cards-v1')).cards);
-    assert.deepEqual((await snapshot()).map(c=>c.id).sort(),['SCI-0253','SCI-0622']);
+    assert.deepEqual((await snapshot()).map(c=>c.id).sort(),['SCI-0253','SCI-1177']);
     await first.getByRole('button',{name:'My flashcards'}).click();
     await first.getByRole('link',{name:'Learn new cards'}).click();
     assert.equal(await revealed(first), 'diffusion');
@@ -140,7 +140,7 @@ try {
     assert.equal(await revealed(first), 'osmosis');
     await first.getByRole('button',{name:'I knew it'}).click();
     await first.getByText('This flashcard was removed in another tab, so this review was not saved.').waitFor();
-    assert(!(await snapshot()).some(c=>c.id==='SCI-0622'));
+    assert(!(await snapshot()).some(c=>c.id==='SCI-1177'));
     // A second review must advance the latest history, not the stale queued card.
     await second.locator('#search').fill('diffusion');
     await second.getByRole('button',{name:'My flashcards'}).click();
@@ -207,7 +207,7 @@ try {
       {id: 'SCI-0388', course: 'alevel-biology', review: {seen: 3, stage: 2, due: 1}},
       {id: 'SCI-0058', course: 'alevel-biology', review: {seen: 5, stage: 3, due: 1}}, {id: 'SCI-1155', course: 'alevel-biology', review: {seen: 1, stage: 1, due: 1}},
       {id: 'SCI-0323', course: 'alevel-biology', review: {seen: 2, stage: 1, due: 1}},
-      {id: 'SCI-0388', course: 'gcse', review: {seen: 7, stage: 3, due: 1}}]})); });
+      {id: 'SCI-0388', course: 'ks3', review: {seen: 7, stage: 3, due: 1}}]})); });
     await tab.goto(base + '/dictionary/?course=alevel-biology#saved');
     await tab.getByRole('heading', {name: 'Saved cards'}).waitFor();
     const after = await tab.evaluate(() => JSON.parse(localStorage.getItem('narajos-dictionary-cards-v1')).cards);
@@ -216,7 +216,7 @@ try {
     assert.equal(after.filter(c => c.course === A && ['SCI-0058', 'SCI-1155'].includes(c.id)).length, 1, 'already saved under the new entry: one card is kept');
     assert.equal(after.find(c => c.id === 'SCI-1155').review.seen, 5, 'the history with more reviews is kept');
     assert(after.some(c => c.id === 'SCI-0323' && c.course === A) && !after.some(c => c.id === 'SCI-T003'), 'no reviewed pair: the card is not moved to a same-named entry');
-    assert.equal(after.find(c => c.id === 'SCI-0388' && c.course === 'gcse').review.seen, 7, 'other courses are untouched');
+    assert.equal(after.find(c => c.id === 'SCI-0388' && c.course === 'ks3').review.seen, 7, 'other courses are untouched');
     assert.equal(await tab.getByRole('heading', {name: 'Unavailable flashcard'}).count(), 1, 'only the unlisted one shows as unavailable');
     assert.deepEqual(errors, []);
     await moved.close();
@@ -226,6 +226,70 @@ try {
     await still.goto(base + '/dictionary/?course=gcse#saved'); await still.getByRole('heading', {name: 'Saved cards'}).waitFor();
     assert.deepEqual(await still.evaluate(() => JSON.parse(localStorage.getItem('narajos-dictionary-cards-v1')).cards), [{id: 'SCI-0253', course: 'gcse', review: {seen: 2, stage: 1, due: 1}}]);
     await plain.close();
+  }
+  // Real GCSE/KS3 osmosis and photosynthesis splits: review history and a destination collision survive,
+  // while A-level and Human Biology cards for the old, still-valid senses remain unchanged.
+  for (const width of [390, 1200]) {
+    const context = await browser.newContext({viewport:{width,height:850}}), page = await context.newPage();
+    await page.addInitScript(() => localStorage.setItem('narajos-dictionary-cards-v1', JSON.stringify({version:1,cards:[
+      {id:'SCI-0622',course:'gcse',review:{seen:5,stage:3,due:1}},
+      {id:'SCI-1177',course:'gcse',review:{seen:1,stage:1,due:1}},
+      {id:'SCI-0622',course:'ks3',review:{seen:2,stage:1,due:1}},
+      {id:'SCI-0670',course:'gcse',review:{seen:3,stage:2,due:1}},
+      {id:'SCI-0670',course:'ks3',review:{seen:4,stage:2,due:1}},
+      {id:'SCI-0622',course:'alevel-biology',review:{seen:6,stage:3,due:1}},
+      {id:'SCI-0670',course:'aaq',review:{seen:7,stage:3,due:1}},
+      {id:'SCI-0057',course:'aaq',review:{seen:8,stage:3,due:1}},
+      {id:'SCI-0057',course:'gcse',review:{seen:9,stage:3,due:1}},
+      {id:'SCI-0015',course:'alevel-chemistry',review:{seen:10,stage:3,due:1}},
+      {id:'SCI-0015',course:'gcse',review:{seen:11,stage:3,due:1}},
+      {id:'SCI-0214',course:'gcse',review:{seen:12,stage:3,due:1}},
+      {id:'SCI-0214',course:'alevel-biology',review:{seen:13,stage:3,due:1}},
+      {id:'SCI-0548',course:'alevel-biology',review:{seen:14,stage:3,due:1}},
+      {id:'SCI-0802',course:'alevel-biology',review:{seen:15,stage:3,due:1}},
+      {id:'SCI-0269',course:'alevel-biology',review:{seen:16,stage:3,due:1}},
+      {id:'SCI-0057',course:'alevel-biology',review:{seen:17,stage:3,due:1}},
+      {id:'SCI-0548',course:'ks3',review:{seen:18,stage:3,due:1}},
+      {id:'SCI-0802',course:'gcse',review:{seen:19,stage:3,due:1}},
+      {id:'SCI-0269',course:'ks3',review:{seen:20,stage:3,due:1}},
+      {id:'SCI-1159',course:'alevel-biology',review:{seen:21,stage:3,due:1}},
+      {id:'SCI-1159',course:'gcse',review:{seen:22,stage:3,due:1}},
+      {id:'SCI-1159',course:'aaq',review:{seen:23,stage:3,due:1}},
+      {id:'SCI-0179',course:'alevel-biology',review:{seen:24,stage:3,due:1}},
+      {id:'SCI-0179',course:'ks3',review:{seen:25,stage:3,due:1}},
+      {id:'SCI-0388',course:'gcse',review:{seen:26,stage:3,due:1}},
+      {id:'SCI-0388',course:'aaq',review:{seen:27,stage:3,due:1}},
+      {id:'SCI-0890',course:'gcse',review:{seen:28,stage:3,due:1}},
+      {id:'SCI-0890',course:'ks3',review:{seen:29,stage:3,due:1}},
+      {id:'SCI-0678',course:'alevel-biology',review:{seen:30,stage:3,due:1}},
+      {id:'SCI-0678',course:'gcse',review:{seen:31,stage:3,due:1}},
+      {id:'SCI-0157',course:'alevel-biology',review:{seen:32,stage:3,due:1}},
+      {id:'SCI-0157',course:'ks3',review:{seen:33,stage:3,due:1}},
+      {id:'SCI-0716',course:'alevel-biology',review:{seen:34,stage:3,due:1}},
+      {id:'SCI-0716',course:'gcse',review:{seen:35,stage:3,due:1}},
+      {id:'SCI-0720',course:'alevel-biology',review:{seen:36,stage:3,due:1}},
+      {id:'SCI-0720',course:'ks3',review:{seen:37,stage:3,due:1}},
+      {id:'SCI-0846',course:'gcse',review:{seen:38,stage:3,due:1}},
+      {id:'SCI-0846',course:'ks3',review:{seen:39,stage:3,due:1}},
+      {id:'SCI-0940',course:'alevel-biology',review:{seen:40,stage:3,due:1}},
+      {id:'SCI-0940',course:'gcse',review:{seen:41,stage:3,due:1}},
+      {id:'SCI-0513',course:'alevel-biology',review:{seen:42,stage:3,due:1}},
+      {id:'SCI-0513',course:'aaq',review:{seen:43,stage:3,due:1}},
+      {id:'SCI-0827',course:'alevel-biology',review:{seen:44,stage:3,due:1}},
+      {id:'SCI-0827',course:'aaq',review:{seen:45,stage:3,due:1}},
+      {id:'SCI-0507',course:'alevel-biology',review:{seen:46,stage:3,due:1}},
+      {id:'SCI-0507',course:'gcse',review:{seen:47,stage:3,due:1}},
+      {id:'SCI-0542',course:'gcse',review:{seen:48,stage:3,due:1}},
+      {id:'SCI-0542',course:'ks3',review:{seen:49,stage:3,due:1}}
+    ]})));
+    await page.goto(base+'/dictionary/?course=gcse#saved');
+    await page.getByRole('heading',{name:'Saved cards'}).waitFor();
+    const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('narajos-dictionary-cards-v1')).cards);
+    for(const [id,course,seen] of [['SCI-1177','gcse',5],['SCI-1177','ks3',2],['SCI-1178','gcse',3],['SCI-1178','ks3',4],['SCI-0622','alevel-biology',6],['SCI-0670','aaq',7],['SCI-1179','aaq',8],['SCI-0057','gcse',9],['SCI-1180','alevel-chemistry',10],['SCI-0015','gcse',11],['SCI-1181','gcse',12],['SCI-0214','alevel-biology',13],['SCI-1182','alevel-biology',14],['SCI-1183','alevel-biology',15],['SCI-1184','alevel-biology',16],['SCI-1185','alevel-biology',17],['SCI-0548','ks3',18],['SCI-0802','gcse',19],['SCI-0269','ks3',20],['SCI-1186','alevel-biology',21],['SCI-1159','gcse',22],['SCI-1302','aaq',23],['SCI-1187','alevel-biology',24],['SCI-0179','ks3',25],['SCI-1188','gcse',26],['SCI-0388','aaq',27],['SCI-1189','gcse',28],['SCI-0890','ks3',29],['SCI-1190','alevel-biology',30],['SCI-0678','gcse',31],['SCI-1191','alevel-biology',32],['SCI-0157','ks3',33],['SCI-1192','alevel-biology',34],['SCI-0716','gcse',35],['SCI-1193','alevel-biology',36],['SCI-0720','ks3',37],['SCI-1194','gcse',38],['SCI-0846','ks3',39],['SCI-1195','alevel-biology',40],['SCI-0940','gcse',41],['SCI-1196','alevel-biology',42],['SCI-0513','aaq',43],['SCI-1197','alevel-biology',44],['SCI-0827','aaq',45],['SCI-1198','alevel-biology',46],['SCI-0507','gcse',47],['SCI-1199','gcse',48],['SCI-0542','ks3',49]]) {
+      const found=after.filter(c=>c.id===id&&c.course===course);assert.equal(found.length,1,id+' '+course);assert.equal(found[0].review.seen,seen,id+' history');
+    }
+    assert.equal(after.length,48,'only the collision is deduplicated');
+    await context.close();
   }
   console.log('Science dictionary checks passed: search, senses, persistence, shared review, retry, layouts, accessibility, storage failure and saved cards following a term to its new entry.');
 } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }

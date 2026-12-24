@@ -8,9 +8,9 @@ import { completeInlineLesson } from './senior-lesson-helpers.mjs';
 // authored prompt, type and tier as well so a future insertion cannot silently
 // move an approval to a different task.
 const reviewed=[
- ['traps',8,'pick','A student wrote this about vaccination.','vaccine-memory'],
- ['traps',13,'two','Which explanation fits? Why are antibiotics not prescribed for a cold?','vaccine-memory','Why antibiotics do not treat viruses'],
- ['traps',7,'mcq','A person with flu takes a painkiller. What does the painkiller do?','prevention-and-medicines']
+ ['traps',8,'pick','A student wrote this about vaccination.','Vaccination'],
+ ['traps',13,'two','Which explanation fits? Why are antibiotics not prescribed for a cold?','Antibiotics and painkillers'],
+ ['traps',7,'mcq','A person with flu takes a painkiller. What does the painkiller do?','Antibiotics and painkillers']
 ];
 const excluded=[
  ['vaccination',8,'pick','Read the text about vaccination.','F'],
@@ -18,8 +18,7 @@ const excluded=[
  ['vaccination',4,'mcq','Why does vaccinating most of a population also protect people who are not vaccinated?','F'],
  ['vaccination',5,'mcq','After a vaccination, which cells stay in the body and respond quickly if the same pathogen enters?','F'],
  ['devel',4,'mcq','What is a placebo?','F'],
- ['devel',5,'mcq','In a double-blind trial, who knows which patients receive the drug?','F'],
- ['traps',9,'mcq','In a double-blind trial, who knows which patients are given the drug and which are given the placebo?','F']
+ ['devel',5,'mcq','In a double-blind trial, who knows which patients receive the drug?','F']
 ];
 const lessons={
  'vaccine-memory':{title:'Vaccination and the immune response',sets:[['vaccination','Vaccination'],['traps','Exam traps: Infection and response']]},
@@ -96,13 +95,10 @@ try {
   await page.evaluate(i=>window.__k.ev(`L.queue=[L.c.qs[${i}-1]];L.i=0;L.total=1;L.first=new Map();L.retried=new Set();L.phase="q";showQ()`),index);
   assert(await page.locator('#qf').isVisible());
  }
- for(const [set,index,type,prompt,target,special] of reviewed){
+ for(const [set,index,type,prompt,title] of reviewed){
   await loadSource(set,index,prompt,type);
-  const label=special||lessons[target].title;
-  await page.getByRole('button',{name:`Reteach: ${label}`,exact:true}).press('Enter');
-  const frame=page.frameLocator('#gcse-learn-dialog iframe');await frame.getByRole('heading',{name:lessons[target].title,exact:true}).waitFor();
-  const url=new URL(await page.locator('#gcse-learn-dialog iframe').getAttribute('src'),base);
-  assert.equal(url.searchParams.get('topic'),target);assert.equal(url.searchParams.get('revise'),set);assert.equal(url.searchParams.get('year'),'10');
+  await page.getByRole('button',{name:`Reteach: ${title}`,exact:true}).press('Enter');
+  await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:title,exact:true}).waitFor();
   await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
  }
  for(const [set,index,type,prompt,tier] of excluded){await loadSource(set,index,prompt,type,tier);assert.equal(await page.locator('#question-learn').count(),0,`${set} Q${index}: unsupported task remains unpaired`);}
@@ -132,7 +128,7 @@ try {
  const first=page.locator('#p1 input[name=a]').first();await first.press('Space');await page.locator('#act').press('Enter');
  assert(await page.locator('#p2').isVisible());const second=page.locator('#p2 input[name=b]').first();await second.press('Space');
  const firstValue=await first.inputValue(),secondValue=await second.inputValue(),firstFeedback=await page.locator('#p1').innerText();
- const goLearn=async()=>{await page.getByRole('button',{name:'Reteach: Why antibiotics do not treat viruses'}).press('Enter');await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:lessons['vaccine-memory'].title,exact:true}).waitFor();await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});};
+ const goLearn=async()=>{await page.getByRole('button',{name:'Reteach: Antibiotics and painkillers'}).press('Enter');await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:'Antibiotics and painkillers',exact:true}).waitFor();await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});};
  await goLearn();assert(await page.locator(`#p1 input[name=a][value="${firstValue}"]`).isChecked());assert(await page.locator(`#p2 input[name=b][value="${secondValue}"]`).isChecked());assert.equal(await page.locator('#p1').innerText(),firstFeedback);assert(await page.locator('#p2').isVisible());
  await page.locator('#act').press('Enter');const checked=await page.locator('#fb').innerText();assert(await page.locator('#fb').isVisible());await goLearn();assert.equal(await page.locator('#fb').innerText(),checked);assert(await page.locator('#fb').isVisible());
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Phone layout fits');assert.deepEqual(errors,[]);await context.close();

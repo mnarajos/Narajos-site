@@ -65,7 +65,7 @@ export const gcseLearnTextC5 = {
   idea: "The rate of a reaction depends on the temperature, the concentration (or pressure), the surface area of solids and the presence of a catalyst.",
   parts: [
    ["Four factors", "A higher temperature increases the rate. A higher concentration of a solution increases the rate. A higher pressure of a gas increases the rate. A larger surface area of a solid (smaller pieces) increases the rate. A catalyst increases the rate without being used up."],
-   ["Surface area", "A solid broken into small pieces has a larger surface area to volume ratio than the same mass in one lump. More of the solid is exposed to the other reactant, so the reaction is faster. Powders react much faster than lumps."],
+   ["Surface area", "A solid broken into small pieces has a larger surface area to volume ratio than the same mass in one lump. More of the solid is exposed to the other reactant, so the reaction is faster. Powders react much faster than lumps. Smaller pieces do not make more product. If the mass of the solid is the same, and the other reactant is in excess, the total amount of product is the same. It is only made faster."],
    ["Investigating", "To investigate one factor, change only that factor, which is the independent variable. Keep the other factors the same. You can measure the rate by the volume of gas made in a set time. You can also time how long it takes for a cross to disappear as a precipitate forms. In the photographs, a cross is drawn under a dish of liquid. In A the cross can be seen. In B the liquid has turned cloudy and the cross cannot be seen."]
   ],
   watch: "Describe the effect and then explain it with collision theory. 'Increases the rate' needs a reason.",

@@ -18,6 +18,7 @@ try {
   const context = await browser.newContext({viewport:{width:320,height:800}, hasTouch:true, reducedMotion:'reduce'});
   await context.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
   const page = await context.newPage();
+  await page.addInitScript(() => { window.name = 'kstest'; });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   for (const [id, title] of lessons) {
@@ -49,6 +50,34 @@ try {
     assert.equal(await page.locator('dialog#gcse-learn-dialog').count(), 0, id + ' dialog closes');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert(overflow <= 1, id + ' has no sideways scrolling at 320px: ' + overflow);
+  }
+  // Every question in the 24 mixed Exam traps sets opens the Learn page of the lesson it tests.
+  // The one exception asks what the command word 'evaluate' means, which no lesson teaches.
+  const traps = JSON.parse(await page.evaluate(() => window.__k.ev(`JSON.stringify(Object.keys(DATA).filter(t=>DATA[t].byId.traps).flatMap(t=>DATA[t].byId.traps.qs.map((q,i)=>{
+    const at=(q.learn||'').indexOf('-'),target=at>0&&DATA[q.learn.slice(0,at)]?.byId[q.learn.slice(at+1)];
+    return {topic:t,n:i+1,q:q.q,tier:q.tier,learn:q.learn||null,title:target?target.title:null,targetTier:target?target.tier||'':null,written:!!(target&&GCSE_WRITTEN_LEARN.has(q.learn))};
+  })))`)));
+  assert.equal(new Set(traps.map(q => q.topic)).size, 24, '24 mixed Exam traps sets');
+  assert.deepEqual(traps.filter(q => !q.learn).map(q => q.q), ['In an exam question, what does the command word ‘evaluate’ mean you must do?']);
+  const opened = new Set();
+  for (const q of traps.filter(q => q.learn)) {
+    const name = `${q.topic} exam trap ${q.n}`;
+    assert(q.written, name + ': its lesson has a written Learn page');
+    assert(q.targetTier !== 'HT' || q.tier === 'HT', name + ': a Foundation question does not open a Higher tier lesson');
+    if (!opened.has(q.topic)) await page.goto(base + '/gcse/#lesson-' + q.topic + '-traps', {waitUntil:'domcontentloaded'});
+    await page.locator('#qf').waitFor();
+    await page.evaluate(i => window.__k.ev(`L.queue=[L.c.qs[${i}]];L.i=0;L.total=1;L.first=new Map();L.retried=new Set();L.phase="q";showQ()`), q.n - 1);
+    const button = page.locator('#question-learn');
+    assert.equal(await button.getAttribute('aria-label'), 'Reteach: ' + q.title, name);
+    if (opened.has(q.topic)) continue;
+    opened.add(q.topic);
+    await button.click();
+    const inner = page.frameLocator('#gcse-learn-dialog iframe');
+    await inner.getByRole('heading', {name: q.title, exact: true}).waitFor();
+    await inner.locator('h2', {hasText: 'Key idea'}).waitFor();
+    await page.getByRole('button', {name: 'Return to question', exact: true}).click();
+    await page.locator('#gcse-learn-dialog').waitFor({state: 'detached'});
+    assert(await button.evaluate(el => el === document.activeElement), name + ': focus returns to Reteach');
   }
   assert.deepEqual(errors, [], 'No page errors');
   console.log('GCSE lesson Reteach: ' + lessons.length + ' lessons open their Learn page and return to the question at 320px.');

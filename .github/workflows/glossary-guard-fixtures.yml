@@ -1,0 +1,25 @@
+name: Check glossary definition links
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  glossary-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test the guard
+        run: node scripts/test-glossary-definition-links.mjs
+      - name: Check every live link and definition
+        run: node scripts/check-glossary-definition-links.mjs
+      - name: Preserve reviewed dictionary senses
+        run: node scripts/check-reviewed-glossary-senses.mjs

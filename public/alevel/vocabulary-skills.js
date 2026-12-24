@@ -43,7 +43,7 @@
       id: "precision", term: "Precision", variants: ["precise"],
       topics: allTopics, prerequisites: ["uncert"], status: "core", support: "increased",
       match: { cue: "measur|value|reading|method|estimate|repeat|result|instrument|error|accuracy|precision" },
-      meaning: "How closely repeated measurements agree with one another under the stated conditions.",
+      meaning: "How close repeated results are to each other.",
       here: "Readings can cluster closely around the same wrong value. This gives high precision and low accuracy.",
       sources: [measurement], catchup: measurementLesson,
     },
@@ -58,14 +58,14 @@
       id: "measurement-uncertainty", term: "Measurement uncertainty", variants: ["uncertainty", "measurement uncertainties"],
       topics: allTopics, status: "core", support: "selective",
       match: { cue: "measur|read|estimate|true value|result|ruler|sample|half|uncertaint|instrument" },
-      meaning: "An interval around a measured value within which the true value is expected to lie at a stated level of confidence.",
+      meaning: "The interval within which the true value can be expected to lie, with a given level of confidence or probability.",
       example: "A reported length of 20.0 ± 0.5 mm gives an interval from 19.5 mm to 20.5 mm.",
       sources: [measurement], catchup: "#catchup-p3s-uncert",
     },
     {
       id: "percentage-uncertainty", term: "Percentage uncertainty", variants: ["percent uncertainty"],
       topics: allTopics, prerequisites: ["uncert"], status: "core", support: "selective",
-      meaning: "The size of the uncertainty expressed as a percentage of the measured value.",
+      meaning: "Absolute uncertainty divided by the measured value, multiplied by 100%.",
       sources: [measurement, maths], catchup: "#catchup-p3s-uncert",
     },
     {
@@ -78,14 +78,14 @@
     {
       id: "systematic-error", term: "Systematic error", variants: ["systematic errors"],
       topics: allTopics, prerequisites: ["uncert"], status: "core", support: "selective",
-      meaning: "An error that shifts readings in a consistent direction.",
+      meaning: "Readings differ from the true value by a consistent amount each time a measurement is made.",
       example: "A balance that reads 0.2 g with nothing on it adds the same error to each mass. Repeating the measurement leaves that shift in place.",
       sources: [measurement], catchup: measurementLesson,
     },
     {
       id: "anomaly", term: "Anomaly", variants: ["anomalies", "anomalous result", "anomalous results"],
       synonyms: ["outlier"], topics: allTopics, status: "core", support: "selective",
-      meaning: "A result that stands out from the other results or from the pattern they show.",
+      meaning: "A value that appears inconsistent with the rest of a data set and should be investigated.",
       here: "Check whether there is a credible reason for it before deciding whether to exclude it.",
       sources: [measurement], catchup: measurementLesson,
     },
@@ -139,7 +139,7 @@
       id: "confounding-variable", term: "Confounding variable",
       variants: ["confounding variables", "confounding factor", "confounding factors", "confounded", "confounding"],
       topics: allTopics, prerequisites: ["controls"], status: "additional", support: "selective",
-      meaning: "A factor linked to both the groups being compared and the outcome, which can make their effects hard to separate.",
+      meaning: "A factor linked to both the exposure and outcome that can distort an observed association.", here: "It can make the effects of groups being compared hard to separate.",
       example: "If only the fertilised plants are in a sunnier spot, any extra growth could be due to the fertiliser, the light, or both.",
       sources: ["https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html", measurement],
       catchup: investigationLesson,
@@ -262,7 +262,7 @@
       id: "absorbance", term: "Absorbance", variants: ["absorbance reading", "absorbance readings"],
       topics: [1, 2, 5, 6], prerequisites: ["tests"], status: "core", support: "selective",
       meaning: "A number that rises as less light passes through a sample, compared with a reference reading.",
-      here: "In a clear coloured solution, more absorbing substance usually gives higher absorbance at the same wavelength.",
+      here: "Absorbance is a logarithmic measure. In a clear coloured solution, more absorbing substance usually gives higher absorbance at the same wavelength.",
       sources: [practicals, colorimetry, assay], catchup: glucoseLesson,
     },
     {
@@ -420,8 +420,8 @@
     {
       id: "confidence-interval", term: "Confidence interval", variants: ["confidence intervals", "95% confidence interval", "95% confidence intervals"],
       topics: [4, 7], prerequisites: ["sampling", "stats"], status: "additional", support: "selective",
-      meaning: "A range calculated from sample data to estimate a population value, such as a mean.",
-      here: "A 95% method would give intervals containing the true value in about 95% of repeated samples, under its assumptions.",
+      meaning: "A range calculated by a method that captures the true population value at a stated long-run rate.",
+      here: "It is calculated from sample data to estimate a population value, such as a mean. A 95% method would give intervals containing the true value in about 95% of repeated samples, under its assumptions.",
       sources: [statistics + "8-introduction", "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm"], catchup: statsEvidenceLesson,
     },
     {
@@ -434,7 +434,7 @@
     {
       id: "null-hypothesis", term: "Null hypothesis", variants: ["null hypotheses"],
       topics: [4, 7], prerequisites: ["graphs"], status: "core", support: "selective",
-      meaning: "The starting claim tested against the data. It often says there is no difference or association in the wider population.",
+      meaning: "A starting claim that there is no difference, association or effect of the specified kind.", here: "In statistical tests this often concerns a wider population.",
       sources: [maths, nist], catchup: statsLesson,
     },
     {
@@ -494,13 +494,13 @@
       id: "correlation", term: "Correlation", variants: ["correlated", "positive correlation", "negative correlation", "correlations"],
       topics: allTopics, prerequisites: ["graphs"], status: "core", support: "selective",
       meaning: "A pattern where higher values of one variable tend to go with higher or lower values of another.",
-      here: "Correlation describes how variables change together. Other evidence is needed to show that one causes the other.",
+      here: "Correlation does not by itself prove cause.",
       sources: [maths, statistics + "12-2-scatter-plots"], catchup: statsLesson,
     },
     {
       id: "correlation-coefficient", term: "Correlation coefficient", variants: ["correlation coefficients", "Spearman’s rank correlation", "Spearman's rank correlation"],
       topics: allTopics, prerequisites: ["graphs"], status: "core", support: "selective",
-      meaning: "A number from −1 to +1 summarising the direction and strength of an association between two measured variables.",
+      meaning: "A number from −1 to +1 that shows the direction and strength of a correlation between two variables.",
       here: "Read it in light of the method. Pearson's coefficient describes straight-line association. Spearman's compares ranks.",
       sources: [maths, statistics + "12-3-the-regression-equation", "https://www.itl.nist.gov/div898/software/dataplot/refman2/ch2/rankcorr.pdf"], catchup: statsLesson,
     },
@@ -607,7 +607,6 @@
       id: "evaluate", term: "Evaluate", variants: ["evaluate the claim", "evaluate the conclusion"],
       topics: allTopics, status: "prerequisite", support: "lookup",
       meaning: "Make a judgement based on evidence.",
-      here: "Consider what the evidence supports, what limits it and how strong a conclusion you can draw.",
       sources: [commands, aqa + "/scheme-of-assessment"],
     },
     {
@@ -620,13 +619,13 @@
     {
       id: "explain", term: "Explain",
       topics: allTopics, status: "prerequisite", support: "lookup",
-      meaning: "Give a reason for what happens or show how it happens.",
+      meaning: "Use scientific ideas to give reasons for what happens.", here: "Questions may ask how a process happens.",
       sources: [commands],
     },
     {
       id: "compare", term: "Compare",
       topics: allTopics, status: "prerequisite", support: "lookup",
-      meaning: "Identify relevant similarities, differences or both, depending on what the question asks.",
+      meaning: "Identify similarities and/or differences.", here: "Check whether the question asks for similarities, differences or both.",
       sources: [commands],
     },
     {

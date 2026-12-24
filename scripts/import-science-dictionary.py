@@ -11,7 +11,7 @@ columns = ['ks3', 'gcse', 'alevel-physics', 'alevel-chemistry', 'alevel-biology'
 # Reviewed abbreviations and lesson destinations; additions require editorial review.
 aliases = {'SCI-1167':['gene mutation'], 'SCI-0099':['BMI'], 'SCI-0186':['CT'], 'SCI-0291':['ECG'], 'SCI-0294':['EEG'], 'SCI-0299':['emf'], 'SCI-0449':['IVF'], 'SCI-0687':['PCR'], 'SCI-1146':['aqueous', '(aq)', 'aq']}
 links = {'SCI-0253':[{'label':'Learn about diffusion', 'href':'/gcse/#lesson-b1-diffusion', 'course':'gcse'}],
-         'SCI-0622':[{'label':'Learn about osmosis', 'href':'/science-catch-up/lesson/?topic=osmosis', 'course':'gcse'}],
+         'SCI-1177':[{'label':'Learn about osmosis', 'href':'/science-catch-up/lesson/?topic=osmosis', 'course':'gcse'}],
          'SCI-0323':[{'label':'Learn about enzymes', 'href':'/science-catch-up/lesson/?topic=enzymes', 'course':'gcse'}]}
 rows = list(load_workbook(source, read_only=True, data_only=True)['SCIENCE DICTIONARY'].values)
 expected = ['Word', 'Sense / context', 'Student-friendly definition', 'Discipline', 'KS3 Y7–9', 'GCSE Trilogy Y9–11', 'OCR A Physics KS5', 'AQA Chemistry KS5', 'AQA Biology KS5', 'AAQ Human Biology KS5', 'Usage / course note (if needed)', 'Specification / curriculum reference', 'Entry ID']

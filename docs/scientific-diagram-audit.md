@@ -8645,6 +8645,42 @@ Second half of the label-size work. Measured at 320 px, the smallest labels were
 - Black labels at 19 units (14px or more at 320px); "Colourless" and "Pink" each have a straight line ending inside the part. No ratios are printed, because the next question asks for the ratio of the 3 cm cube.
 - Checked in the lesson page at 320, 390 and 768px wide. A drawn figure can now sit in a lesson's photo list (`build` entry in `gcse-learn-photos.js`).
 
+## 24 December 2026: GCSE figures for plant tissues, mains electricity, density and power
+
+The owner chose two new figures and all six redraws from a shortlist. The figures on 15 GCSE Learn pages and 6 by-year lessons were looked at by eye first; most were sound.
+
+- **`leafTissues` (`b2-ptissues`), new.** The page named five leaf tissues but the first leaf drawing pupils met was in a question. The art is `leafSection` in `leaf-section.js`.
+- **`practice-diagrams/leaf.svg`.** Now made from the same `leafSection` at twice the size, so the taught figure and the question figure match. The letters sit beside the leaf with straight lines. B used to cover the palisade cells and the line from C was bent.
+- **`directAlternating` (`p2-mains`), new.** Direct and alternating potential difference were explained in words only. The axes have no values, because a cell and the mains are not on one scale.
+- **`threeCoreCable`.** The outer cover is drawn cut back with the wires coming out of it. Labels are names; the colours are in the caption.
+- **`leafVapourPath`.** One cell floated above a line. It is now the lower part of a leaf with an air space, guard cells and a stoma. Water vapour is a blue wavy arrow.
+- **`plantPaths`.** Xylem and phloem are drawn as two tubes. Sugars move both up and down, as the GCSE lesson says; the old figure showed only down. Water vapour leaves from the lower side of the leaf.
+- **`gasPressure`.** The cooler arrows were hidden inside the particles. Each particle now keeps the same place and direction in both boxes and only the arrow length changes.
+- **`electricalPower`.** A box marked P is replaced by three one-second blocks of 10 J.
+
+## 24 December 2026: GCSE figures for bonding, cells, Group 1, radiation and the photosynthesis practical
+
+The owner asked for both of the next sets of weak Year 11 topics. The figures on 28 GCSE Learn pages and 6 by-year lessons were looked at by eye; most were sound.
+
+New figures on Learn pages that had only photographs or words:
+
+- **`diamondStructure`, `graphiteLayers` (`c2-giantcov`).** The atom places in diamond are computed from the real lattice, at a viewing angle where no two atoms overlap and all four bonds of the marked atom can be seen.
+- **`metalStructure`, `alloyLayers` (`c2-metallic`).** Positive ions with delocalised electrons, then a pure metal beside an alloy.
+- **`sodiumChlorideDotCross` (`c2-ionic2`).** Outer shells only, with brackets and charges. The sodium ion is drawn with an empty outer shell, as the owner teaches it (24 December) and as the hint in the dot and cross practice says. The practice still accepts the full shell of eight underneath.
+- **`groupOneShells` (`c1-g1`).** Lithium, sodium and potassium with the outer electron marked.
+- **`measureCellImage` (`b1-micro2`).** Uses the numbers in the page's worked example (30 mm, × 600, 50 µm).
+- **`plantCellLabelled` (`b1-cells`).** The page had a labelled animal cell but only a photograph of plant cells.
+- **`atomLithium` (`p4-atom`).** An existing figure, now also on the physics page.
+
+By-year lessons:
+
+- Irradiation and contamination drew people as stick figures. It now uses `irradiationContamination`, the figure already on the Learn page.
+- The muscle cell and root hair cell now match the detailed cells elsewhere. `root-hair-art.js` holds the one root hair drawing.
+- `cellDnaRibosomes`: the old label line to the nucleus ran through a ribosome.
+- Potassium omitted 18 of its 19 electrons. All are drawn, in the style of the lithium and sodium atoms.
+- `uraniumAlpha` writes nuclear symbols with the mass number above the atomic number, not "238 / 92".
+- `inverseSquare` shows the same light spread over one square and then four. `carbonDioxideComparison` has recognisable pondweed. The figure of dots in two boxes is replaced by `limitingTwoLines`.
+
 ## 23 December 2026: GCSE figures for the weakest Year 11 topics
 
 The owner chose to redraw all six figures on the shortlist and add the missing osmosis graph. The figures on 28 GCSE Learn pages and 5 by-year lessons (ions and formulae, moles, acids, electrolysis, osmosis practical) were looked at by eye first; most were sound.
@@ -8776,7 +8812,7 @@ In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on 
 
 - **`atomLithium`** (`c1-particles`). One job: where the three particles are. Protons carry a plus sign and electrons a minus sign, so colour is not the only cue. The caption says that it is not to scale.
 - **`chlorineIsotopes`** (`c1-isotopes`). One job: the same protons and different neutrons.
-- **`sodiumChlorideTransfer`** (`c2-ionic2`). One job: one electron moves from sodium to chlorine. Electronic structures are written as numbers.
+- **`sodiumChlorideTransfer`** (`c2-ionic2`). One job: one electron moves from sodium to chlorine. Electronic structures are written as numbers. **Removed on 24 December 2026:** the subject teacher found that it suggested that the transfer is the ionic bond.
 - **`ionLattice`** (`c2-ioniccmp`). One job: every ion is next to ions of the opposite charge. Ions carry their sign and differ in size. One layer only, and the caption says so.
 - **`balancedMagnesium`** (`c3-conserve`). One job: count the atoms on each side of 2Mg + O₂ → 2MgO. Magnesium oxide is drawn as pairs for counting, although it is a lattice.
 - **`formulaMassSum`** (`c3-mr`). One job: the sum for CO₂.
@@ -8841,3 +8877,9 @@ In `public/assets/gcse-learn-figures.js`. Labels are black at 19 units (17px on 
 - **`punnettHeterozygous`** (`b6-alleles`). One job: the four outcomes of Bb × Bb. Each box gives the genotype and the phenotype in words, so shading is not the only cue.
 - **`selectionSteps`** (`b6-evolution`). One job: the four steps of natural selection in order. `b6-evolution` also reuses the photo `peppered-moths-dark-and-pale`.
 
+## 24 December 2026: figures for ionic bonding (part 2)
+
+In `public/assets/gcse-learn-figures.js`. They replace `sodiumChlorideTransfer`, after the subject teacher's review.
+
+- **`ionChargeSteps`** (`c2-ionic2`). One job: the steps from the group to the charge, for a metal and a non-metal. It compares protons with electrons.
+- **`ionAttraction`** (`c2-ionic2`). One job: the ionic bond is the attraction between each ion and all of its oppositely charged neighbours. Dashed lines join all of the neighbours, so no pair looks like a molecule. The caption says that the lines are forces, not electrons.

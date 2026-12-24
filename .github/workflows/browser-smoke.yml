@@ -348,6 +348,8 @@ jobs:
         run: node scripts/check-gene-mutations.mjs
       - name: Test the cancer simulation tab
         run: node scripts/check-cancer-tab.mjs
+      - name: Check Reteach on the Topic 8 simulations
+        run: node scripts/check-simulation-reteach.mjs
       - name: Test the polymerase chain reaction simulation
         run: node scripts/check-gene-technologies.mjs
       - name: Check A-level Topic 8 gene-technology precision
@@ -370,6 +372,7 @@ jobs:
           node scripts/check-take-home.mjs
           node scripts/check-alevel-exam-traps.mjs
           node scripts/check-gcse-exam-traps.mjs
+          node scripts/check-gcse-skill-steps.mjs
           node scripts/check-human-exam-traps.mjs
           node scripts/check-alevel-take-home.mjs
           node scripts/check-school-take-home.mjs
@@ -441,6 +444,10 @@ jobs:
         run: node scripts/check-site-vocabulary.mjs
       - name: Test science dictionary and personal flashcards
         run: node scripts/check-science-dictionary.mjs
+      - name: Test Human Biology and A-level clarity and saved-card moves
+        run: node scripts/check-aaq-alevel-clarity-review.mjs
+      - name: Test GCSE and KS3 clarity and saved-card moves
+        run: node scripts/check-gcse-ks3-clarity-review.mjs
       - name: Test pictures shown with keyword definitions
         run: node scripts/check-keyword-pictures.mjs
       - name: Test wording review page
@@ -474,6 +481,8 @@ jobs:
         run: node scripts/check-gcse-lesson-reteach.mjs
       - name: GCSE Learn questions
         run: node scripts/check-gcse-learn-questions.mjs
+      - name: Check answer positions in lessons
+        run: node scripts/check-lesson-option-order.mjs
       - name: Test GCSE B1 Learn and Revise routes
         run: node scripts/check-gcse-b1-routes.mjs
       - name: Test GCSE B2 Learn and Revise routes

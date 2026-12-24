@@ -7,9 +7,9 @@
   if (!window.KeystoneGapLessons) return;
   const F = window.KeystoneGapFigure, hb = "/human-biology/";
   window.KeystoneGapLessons([
-    { k: "f170/1.1.2.units", p: "1.1.2", t: "How do we compare sizes in micrometres and nanometres?",
-      g: "Convert micrometres to nanometres and calculate how many times larger one structure is than another.",
-      h: ["1 micrometre (µm) = 1000 nanometres (nm).", "Change both sizes into the same unit before you compare them.", "To find how many times larger, divide the larger size by the smaller size."],
+    { k: "f170/1.1.2.units", p: "1.1.2", t: "How do we compare sizes and find the volume of a cell?",
+      g: "Convert micrometres to nanometres, calculate how many times larger one structure is than another, and calculate the volume of a round cell.",
+      h: ["1 micrometre (µm) = 1000 nanometres (nm). Use the same unit before you compare two sizes.", "To find how many times larger, divide the larger size by the smaller size.", "For the volume of a round cell, halve the diameter to find the radius first."],
       s: [
         ["i", "units", "Two units for very small things", [
           "A micrometre (µm) is one thousandth of a millimetre. Cells are measured in micrometres. A red blood cell is about 7 µm across.",
@@ -25,6 +25,18 @@
         ["c", "times", "A human cell is 20 µm across. A virus is 100 nm across. How many times larger is the human cell?", "200 times",
           [["0.2 times", "This divides 20 by 100. Change 20 µm into nm first."], ["20 times", "This uses 1 µm = 100 nm. There are 1000 nm in 1 µm."], ["2000 times", "This uses 1 µm = 10 000 nm. There are 1000 nm in 1 µm."]],
           "20 µm = 20 000 nm. Then 20 000 divided by 100 is 200.", "Put both sizes in nanometres first."],
+        ["i", "volume", "The volume of a round cell", [
+          "Some cells, such as an egg cell, are almost the shape of a ball (a sphere). You can calculate the volume of a sphere with this equation, where r is the radius and π is 3.14:",
+          "Volume = ⟦4|3⟧ × π × r³",
+          "A cell has a diameter of 10 µm. Step 1: halve the diameter to find the radius. The radius is 5 µm.",
+          "Step 2: work out r³. This means 5 × 5 × 5 = 125.",
+          "Step 3: put the numbers into the equation.",
+          "Volume = ⟦4|3⟧ × 3.14 × 125",
+          "Volume = 523 µm³, to the nearest whole number. The unit is µm³, because this is a volume.",
+          "Write every step. Your working can earn marks even if the final answer is wrong. Use the same steps with the equation for another shape, or for a surface area."]],
+        ["c", "volume-check", "A round cell has a diameter of 8 µm. What is its volume, to the nearest whole number? Use π = 3.14.", "268 µm³",
+          [["2144 µm³", "This uses the diameter, 8. The equation needs the radius."], ["67 µm³", "This uses 4 × 4. The equation has r³, so use 4 × 4 × 4."], ["201 µm³", "This leaves out ⟦4|3⟧."]],
+          "The radius is 4 µm, and 4 × 4 × 4 = 64. Volume = ⟦4|3⟧ × 3.14 × 64 = 268 µm³.", "Halve the diameter first."],
         ["w", "units-written", "A white blood cell is 12 µm across. A bacterial toxin molecule is 6 nm across. Calculate how many times larger the white blood cell is. Show your working.",
           ["12 × 1000 = 12 000 nm.", "12 000 divided by 6.", "2000 times larger."],
           "12 µm = 12 × 1000 = 12 000 nm. 12 000 divided by 6 = 2000. The white blood cell is 2000 times larger.", "Start by changing 12 µm into nm."]

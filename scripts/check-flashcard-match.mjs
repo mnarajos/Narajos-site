@@ -80,6 +80,10 @@ for(const [answer,near,wrong] of [
  for(const typed of near)assert.equal(other.match(typed,[answer]),"near",typed+" is a slip for "+answer);
  for(const typed of wrong)assert.equal(other.match(typed,[answer]),"",typed+" is not a slip for "+answer);
 }
+// Co is cobalt.
+const gas=create({alts:{ok:[["Carbon monoxide",["CO"]]],avoid:[],reject:[]},terms:()=>["Carbon monoxide"]});
+for(const [typed,result,reject] of [["CO","exact",false],["co","exact",false],["Co","",true],["carbon monoxide","exact",false]]){assert.equal(gas.match(typed,["Carbon monoxide"]),result,typed);assert.equal(gas.reject(),reject,typed+" reject flag");}
+assert.equal(gas.match("Co",["Cobalt","Co"]),"exact");
 // The lists read numbers and units in the same way.
 const lists=create({alts:{ok:[["20 times",["20"]],["Newton",["N"]]],avoid:[],reject:[["230 V",["110 V"]],["Mole",["gram"]]]},otherTermRejects:false,terms:()=>[]});
 for(const [typed,answer,result,reject] of [["x20","20 times","exact",false],["n","Newton","exact",false],["110 volts","230 V","",true],["grams","Mole","",true]]){assert.equal(lists.match(typed,[answer]),result,typed+" for "+answer);assert.equal(lists.reject(),reject,typed+" reject flag");}

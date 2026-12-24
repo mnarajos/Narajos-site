@@ -3,7 +3,7 @@
 // which cards are typed, undoing a wrong tap in Flip it, and what a miss does to a secure card.
 import assert from "node:assert/strict";
 import { chromium, firefox, webkit } from "playwright";
-import { servePublic } from "./browser-test-site.mjs";
+import { openFresh, servePublic } from "./browser-test-site.mjs";
 
 const { server, base } = await servePublic();
 // "node <this file> webkit" runs it in Safari's engine, "firefox" in Firefox's.
@@ -67,7 +67,7 @@ try {
     } else assert.match(await page.locator(".kr-entry").innerText(), /You are all caught up\. Tick another topic to learn more/, course.name);
     // The next day the bar on the course home leads straight into the review.
     await page.evaluate(([engine, DAY]) => { const key = "narajos-keystone-review-v1-" + engine, all = JSON.parse(localStorage.getItem(key)); for (const r of Object.values(all.cards)) { r.due -= 1.1 * DAY; r.last -= 1.1 * DAY; } localStorage.setItem(key, JSON.stringify(all)); }, [course.engine, DAY]);
-    await page.goto(base + course.root); await page.reload(); const bar = page.locator(".kr-remind"); await bar.waitFor();
+    await openFresh(page, base + course.root); const bar = page.locator(".kr-remind"); await bar.waitFor();
     assert.equal((await bar.locator("strong").innerText()).trim(), size + " flashcards to review today", course.name);
     await bar.locator("a").click(); await answer(page, "right"); await card(page);
     // Leaving keeps the rest of the set.
@@ -76,11 +76,11 @@ try {
   }
 
   // Only cards with one right answer are typed. Each pair is [a typed card, a card a student could answer in other words].
-  for (const [course, one, open_] of [[courses[1], "b1-001", "p7-001"], [courses[2], "4.1.5-01", "4.1.3-03"], [courses[3], "f171-3.1-2", "f171-4.2.1-2"]]) {
+  for (const [course, one, open_] of [[courses[1], "b1-001", "p1-006"], [courses[2], "4.1.5-01", "4.1.3-03"], [courses[3], "f171-3.1-2", "f171-4.2.1-2"]]) {
     const page = await open(); await page.goto(base + course.root);
     const show = async id => {
       await page.evaluate(([key, id]) => localStorage.setItem(key, JSON.stringify({ route: "flashmixed", type: "cards", scope: id.startsWith("f171") ? "f171" : "all", original: [id], queue: [id], initial: 1, completed: 0, complete: 0, first: {}, over: false, phase: "front", mode: "type" })), [course.active, id]);
-      await page.goto(base + course.root + course.resume); await page.reload(); await card(page);
+      await openFresh(page, base + course.root + course.resume); await card(page);
     };
     for (const [id, typing] of [[one, true], [open_, false]]) { await show(id); assert.equal(await typed(page), typing, course.name + ": " + id + (typing ? " is typed" : " uses Flip it")); }
     // Another card's answer is wrong and cannot be claimed as right. A word the course does not know can be.

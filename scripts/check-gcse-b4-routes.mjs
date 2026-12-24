@@ -99,9 +99,11 @@ try{
  assert.doesNotMatch(q13.marks.join(' '),/oxygen (?:reacts?|is used to react) with (?:the )?lactic acid/i);
  const key=await page.evaluate(()=>window.__k.ev('DATA.b4.byId.exercise.key.join(" ")'));
  assert.match(key,/oxygen debt.*extra oxygen needed after exercise to support recovery/i);
+ // The owner asked for AQA's own definition beside the site wording (24 December 2026).
+ assert.match(key,/AQA’s definition: “Oxygen debt is the amount of extra oxygen the body needs after exercise to react with the accumulated lactic acid/i);
  assert.doesNotMatch(key,/oxygen (?:reacts?|is used to react) with (?:the )?lactic acid/i);
  const trap=await loadSource('traps',10,'After a race, a runner keeps breathing deeply for several minutes. Why?','mcq','HT');
- assert.equal(await page.locator('#question-learn').count(),0,'Exam traps Q10 remains outside the audited mapping');
+ assert.equal(await page.locator('#question-learn').getAttribute('aria-label'),'Reteach: Response to exercise','Exam traps Q10 opens the lesson it tests');
  assert.doesNotMatch(trap.opts[trap.a]+' '+(trap.why||''),/oxygen (?:reacts?|is used to react) with (?:the )?lactic acid/i);
  // Questions needing further content review are explicitly not paired.
  for(const [set,index,type,prompt,tier] of excluded){
@@ -120,6 +122,7 @@ try{
  await page.locator('#lesson-learn').press('Enter');
  const written=page.frameLocator('#gcse-learn-dialog iframe');await written.getByRole('heading',{name:'Response to exercise',exact:true}).waitFor();
  assert.match(await written.locator('body').innerText(),/oxygen debt is the extra oxygen needed after exercise to support recovery/i,'The Learn page uses the agreed oxygen-debt wording');
+ assert.match(await written.locator('body').innerText(),/AQA’s definition is: “Oxygen debt is the amount of extra oxygen the body needs after exercise to react with the accumulated lactic acid/i,'The Learn page also gives AQA’s definition');
  assert.doesNotMatch(await written.locator('body').innerText(),/oxygen (?:reacts?|is used to react) with (?:the )?lactic acid|to react with the lactic acid/i);
  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
  assert(await page.locator(`input[name=a][value="${value}"]`).isChecked(),'Checked response survives Learn');assert.equal(await page.locator('#fb').innerText(),feedback);

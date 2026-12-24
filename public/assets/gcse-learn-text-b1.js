@@ -37,7 +37,7 @@ export const gcseLearnTextB1 = {
   parts: [
    ["The equation", "magnification = ⟦size of image|size of real object⟧. Written as a triangle, the image size is on top, and the magnification and the real size are on the bottom. Cover the quantity you want, and the triangle shows what to do."],
    ["Make the units match", "Measure the image with a ruler, usually in millimetres. Convert the image size to micrometres by multiplying by 1000. Then both sizes are in the same unit, and you can divide."],
-   ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. First change 30 mm into micrometres: 30 × 1000 = 30 000 µm. Real size = ⟦image size|magnification⟧ = ⟦30 000|600⟧ = 50 µm. The photo below shows why you need to know the magnification."],
+   ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. First change 30 mm into micrometres: 30 × 1000 = 30 000 µm. Real size = ⟦image size|magnification⟧ = ⟦30 000|600⟧ = 50 µm. The diagram below shows the measurement. The photo below shows why you need to know the magnification."],
    ["Order of magnitude", "To compare sizes, find how many times larger one is than the other. Writing each size in standard form shows the difference in powers of ten. So you can say that one is about ten, one hundred or one thousand times bigger."]
   ],
   watch: "Do not divide until both lengths are in the same unit. Millimetres and micrometres are the most common mix-up.",
@@ -108,7 +108,7 @@ export const gcseLearnTextB1 = {
   idea: "Diffusion is the spreading out of particles from a region of higher concentration to a region of lower concentration.",
   parts: [
    ["What diffusion is", "Particles in a gas or in a solution move randomly. They spread out until they are evenly mixed. The net movement is from where there are more particles to where there are fewer, which is down the concentration gradient. Diffusion needs no energy from the cell."],
-   ["Diffusion in living things", "Dissolved substances such as oxygen and carbon dioxide move into and out of cells by diffusion. Urea, a waste substance, diffuses from cells into the blood plasma, and the kidneys remove it from the blood in urine."],
+   ["Diffusion in living things", "Dissolved substances such as oxygen and carbon dioxide move into and out of cells by diffusion. Urea, a waste substance, diffuses from cells into the blood plasma, and the kidneys remove it from the blood in urine. Size matters too. Partially permeable tubing has very small holes. Small molecules such as glucose can diffuse through it, but large molecules such as starch cannot."],
    ["What changes the rate", "The rate of diffusion is faster when the concentration gradient is steeper. It is faster when the temperature is higher, because the particles have more kinetic energy. It is faster when the surface area of the membrane is larger."]
   ],
   watch: "Particles move in both directions. Diffusion is the net movement from high to low concentration.",
@@ -168,7 +168,7 @@ export const gcseLearnTextB1 = {
   parts: [
    ["Nucleus, cytoplasm and cell membrane", "Most animal and plant cells have these three structures. The nucleus contains the genetic material, which controls the activities of the cell. The cytoplasm is where most of the chemical reactions take place. The cell membrane controls what enters and leaves the cell."],
    ["Mitochondria and ribosomes", "Both types of cell also have these two structures. Mitochondria are where aerobic respiration takes place, which releases energy for the cell. Ribosomes are where proteins are made. Both are too small to see clearly with a school microscope. The diagram below shows all five structures in an animal cell."],
-   ["Extra structures in plant cells", "A plant cell also has a cell wall. It is made of cellulose and it strengthens the cell. Many plant cells have chloroplasts, which absorb light for photosynthesis. Many also have a permanent vacuole, which is filled with cell sap. The photo below shows real plant cells."],
+   ["Extra structures in plant cells", "A plant cell also has a cell wall. It is made of cellulose and it strengthens the cell. Many plant cells have chloroplasts, which absorb light for photosynthesis. Many also have a permanent vacuole, which is filled with cell sap. The diagram below shows a plant cell. The photo below shows real plant cells."],
    ["Not every plant cell is green", "Chloroplasts are useful only where there is light. Root hair cells are underground, so they have no chloroplasts. They still have a cell wall and a permanent vacuole. So a plant cell without chloroplasts is still a plant cell."],
    ["Is it an animal cell or a plant cell?", "Animal and plant cells are eukaryotic cells, because their genetic material is inside a nucleus. To tell them apart, look for a cell wall, a permanent vacuole or chloroplasts. Mitochondria and ribosomes do not help you to decide, because both types of cell have them."]
   ],
@@ -180,17 +180,17 @@ export const gcseLearnTextB1 = {
   ]
  },
  "b1-osmosis": {
-  idea: "Osmosis is the diffusion of water through a partially permeable membrane.",
+  idea: "Osmosis is the movement of water from a higher water concentration to a lower water concentration, through a partially permeable membrane.",
   parts: [
-   ["What osmosis is", "Water can move into or out of a cell by osmosis. Osmosis is the diffusion of water from a dilute solution to a concentrated solution through a partially permeable membrane. A partially permeable membrane lets water molecules through, but not larger molecules such as sugar."],
+   ["What osmosis is", "Water can move into or out of a cell by osmosis. Water moves from a higher water concentration (a dilute solution) to a lower water concentration (a concentrated solution), through a partially permeable membrane. A partially permeable membrane lets water molecules through, but not larger molecules such as sugar."],
    ["Dilute and concentrated", "A dilute solution has a lot of water and only a little solute. So it has a high concentration of water. A concentrated solution has less water. Water moves from where its concentration is higher to where it is lower. The diagram below shows this."],
    ["Plant tissue in solutions", "Put a piece of potato into a concentrated sugar solution. Water moves out of the potato cells by osmosis, so the mass of the potato decreases. In water or a very dilute solution, water moves into the cells, so the mass increases."],
    ["The practical", "Cut potato cylinders to the same size. Blot each one dry and measure its mass. Put each cylinder into a different concentration of sugar solution. After a fixed time, take the cylinders out. Blot them dry again and measure the mass again. The photo below shows a piece of potato on a balance."],
-   ["Percentage change in mass", "The cylinders do not all start with the same mass. So calculate the percentage change in mass for each one. percentage change = change in mass ÷ initial mass × 100%. For example, a cylinder starts at 2.50 g and ends at 2.30 g. The change is −0.20 g. The percentage change is −0.20 ÷ 2.50 × 100% = −8%."]
+   ["Percentage change in mass", "The cylinders do not all start with the same mass. So calculate the percentage change in mass for each one.\nPercentage change = ⟦change in mass|initial mass⟧ × 100%\nFor example, a cylinder starts at 2.50 g and ends at 2.30 g.\nChange = 2.30 − 2.50 = −0.20 g\nPercentage change = ⟦−0.20|2.50⟧ × 100% = −8%"]
   ],
   watch: "Write that water moves by osmosis. Do not write that sugar or salt moves. And divide by the mass at the start, not the mass at the end.",
   take: [
-   "Osmosis is the diffusion of water from a dilute solution to a concentrated solution through a partially permeable membrane.",
+   "Osmosis is the movement of water from a higher water concentration to a lower water concentration, through a partially permeable membrane.",
    "Plant tissue loses mass in a concentrated solution and gains mass in a dilute solution.",
    "percentage change in mass = change in mass ÷ initial mass × 100%"
   ]

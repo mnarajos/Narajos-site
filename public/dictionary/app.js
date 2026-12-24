@@ -171,6 +171,130 @@
   // could move a card to a different meaning (an electrical cell to a living cell). One line per split:
   // 'old ID|course': 'new ID'. A line does nothing until the data has made the change.
   const MOVED = {
+    'SCI-0187|aaq': 'SCI-1301', // aaq-concentration
+    'SCI-1159|aaq': 'SCI-1302', // aaq-microscopy-resolution
+    'SCI-0638|aaq': 'SCI-1303', // aaq-pathogen
+    'SCI-0035|aaq': 'SCI-1304', // aaq-allele
+    'SCI-0158|aaq': 'SCI-1306', // aaq-chromatography
+    'SCI-0540|aaq': 'SCI-1307', // aaq-metabolism
+    'SCI-0540|alevel-biology': 'SCI-1308', // metabolism
+    'SCI-0840|alevel-biology': 'SCI-1309', // solute
+    'SCI-0842|alevel-biology': 'SCI-1310', // solvent
+    'SCI-0549|alevel-biology': 'SCI-1311', // mitosis
+    'SCI-0114|alevel-biology': 'SCI-1312', // capillary
+    'SCI-0667|alevel-biology': 'SCI-1313', // phloem
+    'SCI-0570|alevel-biology': 'SCI-1314', // natural-selection
+    'SCI-0065|alevel-biology': 'SCI-1315', // aseptic-technique
+    'SCI-0158|alevel-biology': 'SCI-1316', // chromatography
+    'SCI-0865|alevel-biology': 'SCI-1317', // stationary-phase
+    'SCI-0754|alevel-biology': 'SCI-1318', // sensory-receptor
+    'SCI-0823|alevel-biology': 'SCI-1320', // selective-reabsorption
+    'SCI-0201|alevel-biology': 'SCI-1323', // conservation
+    'SCI-0390|alevel-biology': 'SCI-1324', // genetic-counselling
+    'SCI-0004|alevel-biology': 'SCI-1325', // absorbance
+    'SCI-0718|alevel-biology': 'SCI-1326', // proportional
+    'SCI-0717|alevel-biology': 'SCI-1327', // proportion
+    'SCI-0833|alevel-biology': 'SCI-1328', // significant-figures
+    'SCI-0329|alevel-biology': 'SCI-1329', // error-bars
+    'SCI-0219|alevel-biology': 'SCI-1330', // correlation
+    'SCI-0336|alevel-biology': 'SCI-1331', // evaluate
+    'SCI-0869|gcse': 'SCI-1259', // gcse-stem-cell
+    'SCI-0869|ks3': 'SCI-1260', // dictionary-ks3-stem-cell
+    'SCI-0092|ks3': 'SCI-1261', // dictionary-ks3-biodiversity
+    'SCI-0748|gcse': 'SCI-1200', // gcse-reactant
+    'SCI-0583|gcse': 'SCI-1201', // gcse-newton
+    'SCI-0602|gcse': 'SCI-1202', // gcse-nucleus-cell
+    'SCI-0229|gcse': 'SCI-1203', // gcse-cytoplasm
+    'SCI-0617|gcse': 'SCI-1204', // gcse-organ
+    'SCI-0254|gcse': 'SCI-1205', // gcse-digestion
+    'SCI-0089|gcse': 'SCI-1206', // gcse-bile
+    'SCI-0114|gcse': 'SCI-1207', // gcse-capillary
+    'SCI-0026|gcse': 'SCI-1208', // gcse-aerobic-respiration
+    'SCI-0047|gcse': 'SCI-1209', // gcse-anaerobic-respiration
+    'SCI-0795|gcse': 'SCI-1210', // gcse-respiration
+    'SCI-0430|gcse': 'SCI-1211', // gcse-homeostasis
+    'SCI-0466|gcse': 'SCI-1212', // gcse-insulin
+    'SCI-0874|gcse': 'SCI-1213', // gcse-stimulus
+    'SCI-0160|gcse': 'SCI-1214', // gcse-chromosome
+    'SCI-0394|gcse': 'SCI-1215', // gcse-genotype
+    'SCI-0271|gcse': 'SCI-1216', // gcse-dominant
+    'SCI-0756|gcse': 'SCI-1217', // gcse-recessive
+    'SCI-0570|gcse': 'SCI-1218', // gcse-natural-selection
+    'SCI-0177|gcse': 'SCI-1219', // gcse-community
+    'SCI-0920|gcse': 'SCI-1220', // gcse-transect
+    'SCI-0308|gcse': 'SCI-1221', // gcse-element
+    'SCI-0223|gcse': 'SCI-1222', // gcse-covalent-bond
+    'SCI-0468|gcse': 'SCI-1223', // gcse-intermolecular-forces
+    'SCI-0158|gcse': 'SCI-1224', // gcse-chromatography
+    'SCI-0842|gcse': 'SCI-1225', // gcse-solvent
+    'SCI-0980|gcse': 'SCI-1226', // gcse-work-done
+    'SCI-0790|gcse': 'SCI-1227', // gcse-resistance
+    'SCI-0559|gcse': 'SCI-1228', // gcse-momentum
+    'SCI-0973|gcse': 'SCI-1229', // gcse-wavelength
+    'SCI-0718|gcse': 'SCI-1230', // gcse-proportional
+    'SCI-0781|gcse': 'SCI-1231', // gcse-repeatable
+    'SCI-0654|gcse': 'SCI-1232', // gcse-periodic-table
+    'SCI-0174|gcse': 'SCI-1233', // gcse-combustion
+    'SCI-0930|gcse': 'SCI-1234', // gcse-transverse-wave
+    'SCI-0304|gcse': 'SCI-1235', // gcse-electronic-structure
+    'SCI-0512|gcse': 'SCI-1236', // gcse-longitudinal-wave
+    'SCI-0416|gcse': 'SCI-1237', // gcse-group-7
+    'SCI-0588|gcse': 'SCI-1238', // gcse-noble-gases
+    'SCI-0957|gcse': 'SCI-1239', // gcse-vector-physics
+    'SCI-0652|gcse': 'SCI-1240', // gcse-period-wave
+    'SCI-0838|gcse': 'SCI-1241', // gcse-solid
+    'SCI-0510|gcse': 'SCI-1242', // gcse-liquid
+    'SCI-0635|gcse': 'SCI-1243', // gcse-particle
+    'SCI-0267|gcse': 'SCI-1244', // gcse-distillation
+    'SCI-0482|gcse': 'SCI-1245', // gcse-joule
+    'SCI-0409|gcse': 'SCI-1246', // gcse-gravity
+    'SCI-0081|gcse': 'SCI-1247', // gcse-balanced-forces
+    'SCI-0595|gcse': 'SCI-1248', // gcse-north-pole
+    'SCI-0845|gcse': 'SCI-1249', // gcse-south-pole
+    'SCI-0844|gcse': 'SCI-1250', // gcse-sound
+    'SCI-0499|gcse': 'SCI-1251', // gcse-light
+    'SCI-0939|gcse': 'SCI-1252', // gcse-unbalanced-forces
+    'SCI-0229|ks3': 'SCI-1253', // ks3-cytoplasm
+    'SCI-0636|ks3': 'SCI-1254', // ks3-particle-model
+    'SCI-0144|ks3': 'SCI-1255', // ks3-change-of-state
+    'SCI-0185|ks3': 'SCI-1256', // ks3-compound
+    'SCI-0026|ks3': 'SCI-1257', // ks3-aerobic-respiration
+    'SCI-0323|ks3': 'SCI-1258', // ks3-enzyme
+    'SCI-0542|gcse': 'SCI-1199', // metallic bonding
+    'SCI-0507|alevel-biology': 'SCI-1198', // lipase
+    'SCI-0513|alevel-biology': 'SCI-1196', // lymphocyte
+    'SCI-0827|alevel-biology': 'SCI-1197', // serial dilution
+    'SCI-0940|alevel-biology': 'SCI-1195', // uncertainty
+    'SCI-0846|gcse': 'SCI-1194', // specialised cell
+    'SCI-0720|alevel-biology': 'SCI-1193', // protein
+    'SCI-0716|alevel-biology': 'SCI-1192', // prokaryotic cell
+    'SCI-0678|alevel-biology': 'SCI-1190', // plasmid
+    'SCI-0157|alevel-biology': 'SCI-1191', // chloroplast
+    'SCI-0890|gcse': 'SCI-1189', // surface area
+    'SCI-0388|gcse': 'SCI-1188', // gene
+    'SCI-0179|alevel-biology': 'SCI-1187', // compare
+    'SCI-1159|alevel-biology': 'SCI-1186', // resolving power
+    'SCI-0548|alevel-biology': 'SCI-1182', // mitochondrion
+    'SCI-0802|alevel-biology': 'SCI-1183', // ribosome
+    'SCI-0269|alevel-biology': 'SCI-1184', // DNA
+    'SCI-0057|alevel-biology': 'SCI-1185', // antibody
+    'SCI-0214|gcse': 'SCI-1181', // control variable
+    'SCI-0015|alevel-chemistry': 'SCI-1180', // activation energy
+    'SCI-0057|aaq': 'SCI-1179', // antibody
+    'SCI-0622|gcse': 'SCI-1177', // osmosis
+    'SCI-0622|ks3': 'SCI-1177', // osmosis
+    'SCI-0670|gcse': 'SCI-1178', // photosynthesis
+    'SCI-0670|ks3': 'SCI-1178', // photosynthesis
+    'SCI-0686|alevel-biology': 'SCI-1168', // polymer
+    'SCI-0092|gcse': 'SCI-1169', // biodiversity
+    'SCI-0430|alevel-biology': 'SCI-1170', // homeostasis
+    'SCI-0394|alevel-biology': 'SCI-1171', // genotype
+    'SCI-0666|alevel-biology': 'SCI-1172', // phenotype
+    'SCI-0688|alevel-biology': 'SCI-1173', // population
+    'SCI-0897|gcse': 'SCI-1174', // systematic error
+    'SCI-0897|alevel-chemistry': 'SCI-1174', // systematic error
+    'SCI-0897|alevel-biology': 'SCI-1174', // systematic error
+    'SCI-0561|alevel-biology': 'SCI-1175', // monomer
     'SCI-0388|alevel-biology': 'SCI-1153', // gene
     'SCI-0058|alevel-biology': 'SCI-1155', // antigen
     'SCI-0340|alevel-biology': 'SCI-1165', // evolution

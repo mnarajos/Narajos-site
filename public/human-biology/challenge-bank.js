@@ -1381,12 +1381,11 @@ window.KeystoneHumanChallenges={
         "Role-based access, backups, audit trails and staff training can reduce these risks.",
         "A justified judgement weighs the benefits against the risks for this clinic and states conditions, such as a phased introduction with safeguards."
       ],
-      "model": "Electronic records could reduce delays and help clinicians share relevant results when patients move between services. However, training, cost, confidentiality and downtime are substantial practical issues. A phased rollout with access controls, secure backups, staff training and auditing may be justified if the clinic can sustain those safeguards; a different conclusion could be reasonable if supported.",
+      "model": "An electronic system would help the clinic in two main ways. Staff would see test results and histories from nearby hospitals faster, so care would be better joined up when a patient moves between services. Sharing one record would also mean fewer repeated tests and fewer mistakes when information is passed on.\n\nThere are limitations. The clinic would have to pay for the system and for training, and work could be slower while staff learn to use it. If cybersecurity is weak, a breach could reveal private information about patients. If the system stops working, staff may not be able to see a record when a patient needs treatment.\n\nI would recommend the system, but in stages and with safeguards. The main reason is that faster results improve care every day, while most of the risks can be reduced. Staff should see only the records they need, and the clinic should keep secure backups that can be used if the system fails.",
       "explain": "Strong evaluation weighs advantages against limitations, applies both to the scenario and reaches a supported judgement. There is no single mandatory conclusion.",
       "misconception": "'Digital is always better' is not an evaluation.",
       "samAligned": true,
       "marks": 9,
-      "levelsNote": "For OCR-style 9-mark DISCUSS practice, consider both sides in context, evaluate their relative importance and conclude with a reasoned judgement. This is not OCR's official mark scheme.",
       "hintCue": "Use the specific clinic context: access to results, training, security, continuity, and outages."
     },
     {
@@ -1405,12 +1404,11 @@ window.KeystoneHumanChallenges={
         "Psychological or social support may reduce anxiety about losing independence.",
         "A justified judgement favours a combination of approaches tailored to the person and reviewed as needs change."
       ],
-      "model": "Drug treatment may help some motor symptoms, although side effects and timing need individual consideration. Physiotherapy can support mobility and balance; occupational therapy can help daily activities, while psychological support may help anxiety. A tailored combination with regular review may protect independence better than assuming one intervention will address every need.",
+      "model": "Levodopa is changed into dopamine in the brain, so messages that control movement travel better. This may reduce the patient’s tremor and slow movement, which would make tasks such as writing and dressing easier. The benefit is not certain. It varies between patients, it can wear off between doses, and the medicine can have side effects.\n\nNon-drug therapies help in other ways. Physiotherapy uses exercise to support mobility and balance, so the patient can move more safely. Occupational therapy adapts daily tasks, for example with easy-grip cutlery, so that a tremor is less of a problem. This protects independence, which is the patient’s main worry. Counselling or a support group may also reduce the anxiety.\n\nA combination is likely to help most, because each treatment acts on a different problem. None of them cures Parkinson’s disease, so the plan should be reviewed as the patient’s needs change.",
       "explain": "Explain mechanisms or functions where relevant, link therapies to the patient's symptoms and compare benefits with limitations; there is no universal treatment sequence.",
       "misconception": "Do not equate supportive therapy with a lack of biological effect.",
       "samAligned": true,
       "marks": 6,
-      "levelsNote": "For OCR-style 6-mark ANALYSE practice, develop causal links between treatments, effects, benefits, and limitations in the given context. This is not OCR's official mark scheme.",
       "hintCue": "Compare how a medicine and a supportive intervention affect both motor signs and daily independence."
     },
     {

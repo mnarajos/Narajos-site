@@ -121,3 +121,11 @@ In the source, every multiple-choice task lists the correct option first. The pa
 ## Cancer tab: methylation is not a mutation
 
 Core task 6 asks what happens to the base sequence when methylation changes. AQA's mark schemes reject an answer that calls methylation a mutation (Paper 2, November 2021, question 06.2; Paper 3, June 2025, question 05.2). The line under the gene panel names the yellow dots as methyl groups, because AQA's question stems write "methyl groups" as well as "methylation".
+
+## Reteach (both Topic 8 simulation pages)
+
+Every task has Reteach beside Hint, under Check, available from the start (site rule U4; Marco, 24 December 2026). It opens a short explanation under the question instead of leaving for a lesson, because these pages save nothing: leaving would lose the model and the answers.
+
+- An explanation belongs to an idea, not a task. `TEACH` (and `TEACHING` on the Gene technologies page) holds the explanations; `IDEA` (and `IDEAS`) says which one each task uses. A new task needs an entry, or `scripts/check-simulation-reteach.mjs` fails.
+- Form: a heading, up to four short steps linked by arrows, and one closing line. A fourth item, `true`, makes the steps a plain list, for things that do not follow one from another.
+- Hint and Reteach open in place. Do not redraw the panel to open them: that would clear a chosen option that has not been checked, or a written answer.

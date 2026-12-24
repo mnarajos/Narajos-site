@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 300" role="img" aria-labelledby="title desc">
+<title id="title">A tissue slice with labels 1 to 4</title>
+<desc id="desc">Label 1 points to the dark H-shaped region. Label 2 points to the small hole in the centre. Label 3 points to the pale region around the H shape. Label 4 points to the thin layers on the outside.</desc>
+<rect width="310" height="300" rx="12" fill="#fff"/>
+<ellipse cx="150" cy="166" rx="92" ry="78" fill="#fff" stroke="#c0766b" stroke-width="5"/>
+<ellipse cx="150" cy="166" rx="82" ry="68" fill="#fbf1d9" stroke="#b99a52" stroke-width="2"/>
+<g fill="#a9b8dc"><path d="M150 158 L160 158 C164 150 168 138 172 122 C174 114 182 113 182 122 C182 136 178 148 178 160 C190 164 202 176 200 190 C198 202 182 204 174 194 C168 186 164 178 160 174 L150 174Z"/><path d="M150 158 L160 158 C164 150 168 138 172 122 C174 114 182 113 182 122 C182 136 178 148 178 160 C190 164 202 176 200 190 C198 202 182 204 174 194 C168 186 164 178 160 174 L150 174Z" transform="translate(300 0) scale(-1 1)"/></g>
+<path d="M150 98V144M150 190V234" stroke="#b99a52" stroke-width="2"/>
+<circle cx="150" cy="166" r="5" fill="#fff" stroke="#5d6f9d" stroke-width="2"/><text x="262" y="77" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="700" fill="#111">2</text><path d="M238 68L151 165" stroke="#111" stroke-width="1" fill="none"/><text x="36" y="77" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="700" fill="#111">1</text><path d="M52 84L117 186" stroke="#111" stroke-width="1" fill="none"/><text x="272" y="277" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="700" fill="#111">3</text><path d="M256 259L208 206" stroke="#111" stroke-width="1" fill="none"/><text x="48" y="282" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="700" fill="#111">4</text><path d="M62 266L82 220" stroke="#111" stroke-width="1" fill="none"/>
+</svg>

@@ -33,6 +33,7 @@ Accepted answers, wrong answers, spelling rules, hints, the Flip list, labels, s
 
 - Start every pull request from `main`. Do not build one pull request on top of another. If the next item needs the same file as an open pull request, add it to that pull request or take a different item.
 - Cover a whole subject or unit in one pull request, not one topic. Each pull request runs about 20 browser jobs.
+- If a behaviour check fails only because it expects old wording, an old entry ID or a card that is no longer Flip it, Codex updates that expectation in its own pull request and names it under "Verification". The test must still check the same behaviour. The same goes for an entry ID in `scripts/import-science-dictionary.py`.
 - If a check fails, read its log. Fix it if the change caused it. If not, run it again once. If it fails again, note it on issue #1244 and carry on with the next item.
 - If a card or definition looks wrong, use "Clear mistakes in a flashcard" below. If the fix needs the owner, write it down and carry on.
 
@@ -115,6 +116,8 @@ Done by 23 December 2026: one flashcard review in every course, topics chosen by
 
    If a difference is deliberate, add `"differs": "the reason"` to the link. Work in batches of about 40. Most of these choose between two wordings already on the site, so Codex can merge them. Put any that need new wording of Codex's own in a separate pull request for Claude.
 6. **Extend the check** so that it fails when a linked keyword and its dictionary entry differ and no reason is recorded. That check is what keeps one definition per course. Lesson pages do not need to load the dictionary.
+
+The live definition-link guard now runs on every pull request and on main. It checks the full keyword inventory, course flags, matching definitions and documented exceptions; fixture tests exercise failures. A separate reviewed-sense check preserves the explicit mappings from earlier batches, and the original GCSE sense check remains independent. The superseded batch-by-batch equality checks and their two A-level workflows are retired.
 
 **Claude's list:** read Codex's merged and waiting pull requests; switch on "a different real term is wrong" for GCSE and Human Biology once items 1 and 2 are merged; fix engine faults found on the way.
 

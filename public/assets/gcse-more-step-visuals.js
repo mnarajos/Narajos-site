@@ -4,6 +4,8 @@ import { gcseStepVisuals } from './gcse-step-visuals.js';
 import { gcseVisual, gcseChromatogramSetup, gcseChromatogramResult } from './gcse-catchup-visuals.js';
 import { investigationFigure } from './gcse-investigation-figures.js';
 import { photo } from './catchup-photos.js';
+import { rootHairArt } from './root-hair-art.js';
+import { irradiationContamination, limitingTwoLines, uraniumAlpha } from './gcse-learn-figures.js';
 // At phone widths a 320-unit SVG is scaled down inside its card. Use an
 // 18-unit label floor, then reflow individual figures where labels would overlap.
 const readableLabels = art => art.replace(/font-size="(\d+)"/g, (_, size) => `font-size="${Math.max(18, Number(size))}"`);
@@ -632,15 +634,6 @@ function temperaturePractical() {
 function temperatureAndDirection(){return grouped(temperaturePractical,energyTransferDirections);}
 
 
-function irradiation() {
-  return fig('Exposure and contamination',
-    'During irradiation radiation from a source reaches a person but radioactive material is not transferred. During contamination particles of radioactive material are deposited on the person and can continue emitting radiation.',
-    circle(33,64,13,'#e8d3cb',rust)+text(45,40,'Source',ink,13)+arrow(48,64,95,64,rust)+
-    '<circle cx="119" cy="42" r="10" fill="none" stroke="'+ink+'" stroke-width="2"/><path d="M119 52 V91 M102 68 H136 M119 91 L105 116 M119 91 L133 116" stroke="'+ink+'" stroke-width="2" fill="none"/>'+text(79,146,'Irradiation',ink,14)+
-    circle(195,64,13,'#e8d3cb',rust)+text(195,40,'Source',ink,13)+arrow(209,64,252,64,rust)+circle(250,75,4,rust,rust)+circle(264,84,4,rust,rust)+
-    '<circle cx="267" cy="42" r="10" fill="none" stroke="'+ink+'" stroke-width="2"/><path d="M267 52 V91 M250 68 H284 M267 91 L253 116 M267 91 L281 116" stroke="'+ink+'" stroke-width="2" fill="none"/>'+text(237,146,'Contamination',ink,14),
-    'Compare radiation reaching the person with radioactive material being deposited on them.');
-}
 function density() {
   return fig('Equal volume, different mass',
     'Two equal-size blocks each have volume 1 cubic centimetre. Block A has mass 2 grams and block B has mass 4 grams. Their densities are 2 and 4 grams per cubic centimetre respectively.',
@@ -1190,21 +1183,13 @@ function transmissionPrevention() {
     'Match each prevention to its route: bites, contaminated food or a vaccine-preventable infection.',270);
 }
 function transmissionAndPrevention(){return grouped(transmission,transmissionPrevention);}
-function alphaDecay() {
-  return fig('An example of alpha decay',
-    'A uranium-238 nucleus with atomic number 92 emits an alpha particle containing two protons and two neutrons. The remaining thorium nucleus has mass number 234 and atomic number 90.',
-    circle(58,75,42,'#dfe7f4',blue)+text(58,60,'U',blue,21)+text(58,90,'238 / 92',ink,13)+arrow(104,75,144,75,rust,2)+
-    circle(190,75,42,'#e0efe5',teal)+text(190,60,'Th',teal,18)+text(190,90,'234 / 90',ink,13)+text(249,80,'+',ink,18)+
-    circle(286,75,18,'#f3d8c9',rust)+text(286,80,'α',rust,16)+
-    text(160,145,'Mass: 238 = 234 + 4',ink,15)+text(160,175,'Protons: 92 = 90 + 2',ink,15),
-    'Compare the mass numbers and proton numbers before and after emission. The nuclei are simplified models.',195);
-}
 function electricalPower() {
+  const second=(x,n)=>'<rect x="'+x+'" y="66" width="84" height="54" fill="#f6dfae" stroke="#8c6410" stroke-width="2"/>'+text(x+42,100,'10 J','#000',19)+text(x+42,144,n,'#000',18);
   return fig('Power and energy',
-    'A device supplied at 5 volts drawing 2 amperes transfers energy at 10 watts, because power equals potential difference times current. Over 3 seconds it transfers 30 joules, because energy equals power times time.',
-    '<path d="M35 38 H138 V112 H35 Z" fill="#eef5f5" stroke="'+teal+'" stroke-width="2"/>'+circle(86,75,20,'white',ink)+text(86,81,'P',ink,18)+
-    text(212,42,'5 V × 2 A',blue,16)+text(212,70,'= 10 W',teal,17)+arrow(212,78,212,100,rust,2)+text(212,125,'10 W × 3 s',blue,16)+text(212,151,'= 30 J',teal,17),
-    'First calculate joules transferred each second, then multiply by time. These values are a worked example.',170);
+    'The power of a device is 5 volts times 2 amperes, which equals 10 watts. Three equal blocks side by side stand for the first, second and third seconds. Each block is 10 joules. Together the three blocks are 30 joules.',
+    text(160,34,'5 V × 2 A = 10 W','#000',19)+second(34,'1st s')+second(118,'2nd s')+second(202,'3rd s')+
+    '<path d="M34 158 V168 H286 V158" fill="none" stroke="#000" stroke-width="1.5"/>'+text(160,194,'30 J','#000',19),
+    'A power of 10 W means that 10 J is transferred every second. In 3 s, the energy transferred is 10 W × 3 s = 30 J.',206);
 }
 function contraception() {
   return fig('Two ways to prevent pregnancy',
@@ -1434,16 +1419,19 @@ function magnesiumOxideMass() {
 }
 function magnesiumYield(){return grouped(molarRatio,magnesiumOxideMass);}
 export function plantPaths() {
+  const water='#1f6fc4', sugar='#b4540a', k='#000';
+  const tube=(x,fill,edge)=>'<rect x="'+x+'" y="30" width="22" height="200" fill="'+fill+'"/><path d="M'+x+' 30V230M'+(x+22)+' 30V230" stroke="'+edge+'" stroke-width="1.8"/>';
   return fig('Water and sugar transport',
-    'Water enters roots and moves upwards in xylem to the leaf. Water vapour leaves the leaf. Sugars made in a mature source leaf are transported in phloem to a sink such as a growing root; phloem movement depends on source and sink. The stem is drawn as one continuous tube that carries on into the roots.',
-    '<path d="M137 53 Q87 15 49 48 Q76 84 137 68 M183 53 Q233 15 271 48 Q244 84 183 68" fill="#d8eddb" stroke="'+teal+'" stroke-width="2"/>'+
-    '<defs><linearGradient id="pp-sg" gradientUnits="userSpaceOnUse" x1="0" y1="47" x2="0" y2="178"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.1" stop-color="#fff"/><stop offset="0.72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="pp-sm" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="260"><rect width="320" height="260" fill="url(#pp-sg)"/></mask>'+
-    '<linearGradient id="pp-rg" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="220"><stop offset="0" stop-color="#fff"/><stop offset="0.6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="pp-rm" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="260"><rect width="320" height="260" fill="url(#pp-rg)"/></mask></defs>'+
-    '<g mask="url(#pp-sm)"><rect x="137" y="47" width="46" height="131" fill="#e9efe0"/><path d="M137 47V178M183 47V178" fill="none" stroke="'+teal+'" stroke-width="2"/></g>'+
-    '<g mask="url(#pp-rm)" fill="none" stroke-linecap="butt"><path d="M160 160 Q152 198 112 215 M160 160 Q168 198 208 215" stroke="'+teal+'" stroke-width="11"/><path d="M160 160 Q152 198 112 215 M160 160 Q168 198 208 215" stroke="#e9efe0" stroke-width="7"/></g>'+
-    arrow(149,150,149,65,blue,2)+arrow(171,72,171,150,rust,2)+arrow(69,40,49,17,blue,2)+arrow(239,40,259,17,blue,2)+
-    text(84,100,'Xylem',blue,15)+text(84,132,'water up',blue,14)+text(239,98,'Phloem',rust,15)+text(239,130,'sugar to',rust,14)+text(239,162,'root sink',rust,14)+text(160,241,'Roots',ink,15),
-    'Trace water up the xylem and sugar from the source leaf to a root sink. Phloem direction varies with source and sink.',255);
+    'A plant stem cut open to show two tubes side by side, with a leaf on each side and roots at the bottom. In the xylem, a blue wavy arrow shows water moving up from the roots. In the phloem, an orange arrow points down from the level of the leaves towards the roots and another points up towards the growing tip. A blue wavy arrow shows water vapour leaving a leaf. The stem carries on above and below the part shown.',
+    '<defs><linearGradient id="pp-sg" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="230"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.12" stop-color="#fff"/><stop offset="0.86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="pp-rg" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="232"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="pp-rm" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="290"><rect width="320" height="290" fill="url(#pp-rg)"/></mask><mask id="pp-sm" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="290"><rect width="320" height="290" fill="url(#pp-sg)"/></mask></defs>'+
+    '<g mask="url(#pp-rm)" fill="none" stroke-linecap="round"><path d="M146 196 V214 Q142 246 100 262 M160 196 V272 M174 196 V214 Q178 246 220 262" stroke="'+teal+'" stroke-width="13"/><path d="M146 196 V214 Q142 246 100 262 M160 196 V272 M174 196 V214 Q178 246 220 262" stroke="#e9e3cf" stroke-width="9"/></g>'+
+    '<path d="M126 92 Q92 44 26 62 Q58 116 126 108 Z M194 92 Q228 44 294 62 Q262 116 194 108 Z" fill="#cfe9cf" stroke="'+teal+'" stroke-width="2"/><path d="M126 100 Q84 84 40 67 M194 100 Q236 84 280 67" fill="none" stroke="'+teal+'" stroke-width="1.4"/>'+
+    '<g mask="url(#pp-sm)"><rect x="126" y="30" width="68" height="200" fill="#e3f0dc"/><path d="M126 30V92M126 108V230M194 30V92M194 108V230" stroke="'+teal+'" stroke-width="2"/>'+tube(134,'#e1effa','#23558c')+tube(164,'#fbe8d6','#b4540a')+'</g>'+
+    photon(145,212,145,52,water,3.2,15,2.4)+arrow(175,108,175,212,sugar,2.4)+arrow(175,92,175,50,sugar,2.4)+
+    photon(62,84,62,128,water,3,13,2.4)+labelUnit(28,146,['Water','vapour']).replace('font-weight="400"','font-weight="650"').replace(ink,k)+
+    text(56,204,'Xylem',k,18)+line(88,198,137,198,k,1.3)+text(264,204,'Phloem',k,18)+line(228,198,183,198,k,1.3)+
+    text(252,30,'Leaf',k,18)+line(252,36,246,66,k,1.3)+text(264,248,'Roots',k,18)+line(236,244,201,252,k,1.3),
+    'Xylem carries water up from the roots (blue wavy arrow). Phloem carries dissolved sugars from the leaves to the rest of the plant, both up and down (orange arrows).',284);
 }
 function rootHairOsmosis() {
   // Cell drawn as on AQA papers: pale wall band, membrane close against it, pale cytoplasm,
@@ -1453,10 +1441,7 @@ function rootHairOsmosis() {
   const lead = (x1,y1,x2,y2) => line(x1,y1,x2,y2,k,1.3);
   return fig('Water entering a root hair cell',
     'A root hair cell with a tall body and a long thin extension pointing right. The cell has a wall, a cell membrane close against the wall, cytoplasm, a white vacuole and a nucleus in the body. A wavy arrow shows water from the soil crossing the wall and membrane into the root hair. Water enters by osmosis when the soil solution is more dilute than the cell contents.',
-    '<g transform="translate(24 0)"><path d="M114 30 H170 Q176 30 176 36 V96 H244 A24 24 0 0 1 244 144 H176 V204 Q176 210 170 210 H114 Q108 210 108 204 V36 Q108 30 114 30 Z" fill="#efe6c8" stroke="#8a7a4a" stroke-width="1.6"/>'+
-    '<path d="M121 37 H163 Q169 37 169 43 V103 H244 A17 17 0 0 1 244 137 H169 V197 Q169 203 163 203 H121 Q115 203 115 197 V43 Q115 37 121 37 Z" fill="#e3f0dc" stroke="#5f8f55" stroke-width="1.6"/>'+
-    '<path d="M126 100 Q134 86 150 90 Q164 96 160 116 Q164 140 152 156 Q138 170 128 154 Q120 128 126 100 Z" fill="#fff" stroke="#8ab0cc" stroke-width="1.4"/>'+
-    '<ellipse cx="142" cy="62" rx="15" ry="12" fill="#9a86b8" stroke="#6e5a91" stroke-width="1.4"/></g>'+
+    rootHairArt+
     photon(256,76,256,120,water,2.2,14,2.6)+
     lab(256,66,'Water','middle')+
     lab(204,40,'Cell wall','start')+lead(214,46,214,96)+
@@ -1467,12 +1452,21 @@ function rootHairOsmosis() {
     'Follow water across the wall and the cell membrane into the cytoplasm. Net osmosis occurs when the soil solution is more dilute than the cell contents.',250);
 }
 function leafVapourPath() {
+  const k='#000', wall='#2f6f4f', green='#c4e6bd';
+  const cell=(x,y,rx,ry)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+green+'" stroke="'+wall+'" stroke-width="2"/>'+[[-.55,-.2],[-.15,.4],[.3,-.35],[.6,.25]].map(([a,b])=>'<ellipse cx="'+(x+rx*a).toFixed(1)+'" cy="'+(y+ry*b).toFixed(1)+'" rx="4" ry="2.6" fill="#3b8a45"/>').join('');
+  const skin=(x,w)=>'<rect x="'+x+'" y="152" width="'+w+'" height="26" rx="6" fill="#dcefd9" stroke="'+wall+'" stroke-width="2"/>';
+  const guard=s=>{const x=v=>112+s*v;return '<path d="M'+x(14)+' 148Q'+x(34)+' 146 '+x(34)+' 165Q'+x(34)+' 184 '+x(14)+' 182Q'+x(7)+' 165 '+x(14)+' 148Z" fill="'+green+'" stroke="'+wall+'" stroke-width="2"/>';};
   return fig('Water vapour leaves a leaf',
-    'Water evaporates from moist leaf cells into an internal air space, then water vapour diffuses out through the stoma, the pore between guard cells. The leaf section is simplified.',
-    '<ellipse cx="160" cy="55" rx="56" ry="31" fill="#d9eedc" stroke="'+teal+'" stroke-width="2"/>'+text(160,61,'Leaf cell',ink,15)+text(65,135,'Air space',ink,15)+
-    '<path d="M25 185 H142 M178 185 H295" fill="none" stroke="'+ink+'" stroke-width="3"/><path d="M142 173 Q128 185 142 197 Q150 185 142 173 Z M178 173 Q192 185 178 197 Q170 185 178 173 Z" fill="#b5dec9" stroke="'+teal+'" stroke-width="2"/>'+
-    arrow(160,92,160,216,blue,3)+text(80,235,'Water vapour',blue,14)+text(247,235,'Stoma',ink,15)+line(222,222,168,185,ink,1.5),
-    'Follow the vapour arrow from the leaf air space through the pore. The stoma is the opening between the two guard cells.',255);
+    'Water evaporates from moist leaf cells and leaves the leaf as water vapour. The figure shows the lower part of a leaf cut across. Rounded green cells surround an air space. Below them is a layer of flat cells with a stoma, a gap between two guard cells. A blue wavy arrow shows water vapour moving from the surface of a cell, through the air space and out through the stoma into the air below the leaf.',
+    cell(46,36,36,21)+cell(122,34,36,21)+cell(182,40,28,21)+cell(36,84,28,19)+cell(181,92,28,19)+cell(40,128,30,17)+cell(181,132,28,15)+
+    skin(6,34)+skin(42,34)+skin(148,34)+skin(184,28)+guard(-1)+guard(1)+
+    photon(108,58,108,222,'#1f6fc4',3.6,17,2.6)+
+    text(108,244,'Water vapour',k,18)+
+    text(221,46,'Leaf cell',k,18,'start')+line(217,40,198,40,k,1.3)+
+    text(221,118,'Air space',k,18,'start')+line(217,112,140,112,k,1.3)+
+    labelUnit(221,164,['Guard','cell']).replace('font-weight="400"','font-weight="650"').replace(ink,k)+line(217,158,139,162,k,1.3)+
+    text(186,216,'Stoma',k,18,'start')+line(182,208,117,166,k,1.3),
+    'Water evaporates from the surfaces of the cells into the air space. The water vapour then diffuses out through the stoma, the gap between the two guard cells.',256);
 }
 function hollowXylem() {
   return fig('A hollow xylem vessel',
@@ -1536,13 +1530,14 @@ export const gcseWorkedLineVisuals = {
 };
 
 function inverseSquare() {
+  const k='#000', edge='#8c6410', cell=(x,y,w,h)=>'<path d="M'+x+' '+y+' l'+w+' '+(-w*.45)+' v'+h+' l'+(-w)+' '+(w*.45)+' Z" fill="#ffe9a8" stroke="'+edge+'" stroke-width="1.6"/>';
+  const rays=[[250,33.4],[250,121.4],[206,53.2],[206,141.2]].map(([x,y])=>line(30,100,x,y,'#d29a1c',1.3)).join('');
   return fig('Doubling distance from a point source',
-    'At 10 centimetres an illustrative light intensity is one unit. At 20 centimetres, twice the distance from the same point source, the intensity is one quarter of that at 10 centimetres.',
-    circle(44,58,32,'#ffe1a2',rust)+text(44,64,'Lamp',rust,13)+arrow(80,58,129,58,rust,2)+text(104,44,'10 cm',ink,14)+
-    '<rect x="134" y="33" width="70" height="50" fill="#ecd197" stroke="'+rust+'"/>'+text(257,63,'1',ink,16)+
-    circle(44,137,32,'#ffe1a2',rust)+text(44,143,'Lamp',rust,13)+arrow(80,137,164,137,rust,2)+text(121,123,'20 cm',ink,14)+
-    '<rect x="169" y="112" width="20" height="50" fill="#ecd197" stroke="'+rust+'"/>'+text(257,142,'¼',ink,16),
-    'Compare intensities at twice the distance from the same point source. The bars use an illustrative starting intensity.',180);
+    'Light spreads out from a lamp. At 10 centimetres the light falls on one square. At 20 centimetres, twice the distance, the same light is spread over four squares of the same size, so the light intensity is one quarter.',
+    rays+cell(118,76.6,22,44)+cell(206,53.2,22,44)+cell(228,43.3,22,44)+cell(206,97.2,22,44)+cell(228,87.3,22,44)+
+    '<circle cx="30" cy="100" r="13" fill="#ffd45c" stroke="'+edge+'" stroke-width="2"/>'+text(34,138,'Lamp',k,18)+
+    '<path d="M30 160H128M30 154V166M128 154V166M30 192H228M30 186V198M228 186V198" stroke="#000" stroke-width="1.4"/>'+text(170,166,'10 cm',k,18)+text(270,198,'20 cm',k,18),
+    'At twice the distance, the same light is spread over four squares instead of one. So the light intensity is one quarter (¼).',212);
 }
 function glucagonResponse() {
   return fig('Response to low blood glucose',
@@ -1759,12 +1754,14 @@ function antibioticsAndSelection(){return grouped(painRelief,antibioticTargets,r
 
 
 function carbonDioxideComparison() {
-  const beaker=(x,bubbles)=>'<path d="M'+x+' 40 V142 H'+(x+100)+' V40" fill="none" stroke="'+ink+'" stroke-width="2"/><path d="M'+(x+2)+' 65 H'+(x+98)+' V140 H'+(x+2)+' Z" fill="#dceef5"/>'+
-    '<path d="M'+(x+50)+' 130 q-12 -18 0 -45 q12 12 0 45" fill="#d6edda" stroke="'+teal+'" stroke-width="2"/>'+Array.from({length:bubbles},(_,i)=>circle(x+55+(i%2)*8,74-i*11,3,'white',blue)).join('');
+  const leaf=(x,y,s,t)=>'<path transform="translate('+x+' '+y+') rotate('+t+')" d="M0 0Q'+(s*9)+' -7 '+(s*22)+' -3Q'+(s*11)+' 5 0 0Z" fill="#8cc98a" stroke="#2f6f4f" stroke-width="1.3"/>';
+  const beaker=(x,bubbles)=>'<path d="M'+(x+2)+' 62H'+(x+98)+'V166H'+(x+2)+'Z" fill="#dceef5"/><path d="M'+x+' 40V168H'+(x+100)+'V40" fill="none" stroke="'+ink+'" stroke-width="2"/>'+
+    '<path d="M'+(x+50)+' 160V96" stroke="#2f6f4f" stroke-width="4"/>'+[152,138,124,110].map(y=>leaf(x+50,y,1,-14)+leaf(x+50,y,-1,14)).join('')+
+    bubbles.map(([a,b])=>circle(x+50+a,b,3.6,'#fff',blue)).join('');
   return fig('Compare two carbon dioxide supplies',
-    'Two otherwise similar pondweed samples are compared at the same high light and temperature. The higher-carbon-dioxide setup shows more bubbles in the same time in this illustrative example. Bubble size can vary, so measuring the volume of gas collected gives a more accurate rate.',
-    beaker(20,1)+beaker(200,3)+text(70,24,'Less CO₂',blue,15)+text(250,24,'More CO₂',blue,15)+text(160,171,'Same light, heat and time',ink,15),
-    'More bubbles can suggest a faster rate, but bubble size varies. Measuring the volume of gas collected per minute gives a more accurate rate. These bubbles are illustrative.',190);
+    'Two otherwise similar pondweed samples, each in a beaker of water, are compared at the same high light and temperature. Bubbles rise from the cut end of each stem. The higher-carbon-dioxide setup shows more bubbles in the same time in this illustrative example.',
+    beaker(24,[[0,88],[4,72]])+beaker(196,[[0,90],[5,82],[-3,75],[3,67],[-5,86],[7,71]])+text(74,24,'Less CO₂','#000',18)+text(246,24,'More CO₂','#000',18),
+    'The light, the temperature and the time are the same. More bubbles suggest a faster rate, but bubbles vary in size. Collecting the gas and measuring its volume is more accurate.',182);
 }
 function testCarbonDioxide(){return grouped(highLightExperiment,carbonDioxideComparison);}
 function ovulationAndLining() {
@@ -1809,15 +1806,6 @@ function bondEnergyBalance() {
     'For this separate hypothetical reaction, subtract energy out from energy in. A negative result indicates an exothermic change.',255);
 }
 function bondsAndBalance(){return grouped(reactionBonds,bondEnergyBalance);}
-function lightLimitation() {
-  return fig('When another factor limits the rate',
-    'Under the same high light and temperature, the photosynthesis rate can be limited by the carbon dioxide supply. If carbon dioxide is increased while other factors are controlled, the rate may rise.',
-    text(83,26,'Same high light',ink,14)+text(244,26,'Same temp.',ink,14)+
-    '<path d="M29 42 H127 V135 H29 Z M192 42 H290 V135 H192 Z" fill="#e8f4f1" stroke="'+teal+'" stroke-width="2"/>'+
-    circle(57,75,5,blue,blue)+circle(91,104,5,blue,blue)+circle(213,65,5,blue,blue)+circle(234,89,5,blue,blue)+circle(255,65,5,blue,blue)+circle(276,104,5,blue,blue)+
-    text(78,160,'Less CO₂',blue,15)+text(241,160,'More CO₂',blue,15),
-    'Compare carbon dioxide supply when light and temperature are held the same. A higher supply may allow a higher rate; the dots are a model.',180);
-}
 function lightRatePlateau() {
   return fig('Light intensity and photosynthesis rate',
     'An illustrative graph shows photosynthesis rate rising with light intensity and then levelling off when another factor limits it. At the marked intensities I and one quarter I, both points lie on the same plateau, so this example has the same rate at both intensities.',
@@ -1827,7 +1815,7 @@ function lightRatePlateau() {
     text(105,173,'I ÷ 4',blue,15)+text(285,173,'I',blue,15)+text(165,205,'Light intensity',ink,15),
     'Compare the two marked intensities on the same illustrative plateau. Another factor limits the rate, so here the rate does not fall fourfold.',225);
 }
-function inverseSquareAndLimit(){return grouped(inverseSquare,lightLimitation,lightRatePlateau);}
+function inverseSquareAndLimit(){return grouped(inverseSquare,()=>limitingTwoLines(true),lightRatePlateau);}
 function distanceTangent() {
   return fig('Speed at an instant',
     'A curved distance–time graph has a straight tangent touching it at one point. The gradient of that tangent is the speed at that instant. The graph is qualitative and no numerical readings are implied.',
@@ -2032,7 +2020,7 @@ export const moreGcseStepVisuals = {
   'food-web-change': {2:quadrat},
   'wave-motion': {1:waveMeasures,2:waveCompare},
   'forces-motion': {1:forcesWithAcceleration,2:stopping},
-  'decay-half-life': {2:irradiation},
+  'decay-half-life': {2:irradiationContamination},
   'density-and-gas-pressure': {0:density,1:pressureAndImpacts},
   'photosynthesis-limits': {0:photosynthesisAndGlucose,2:testCarbonDioxide},
   'glucose-control': {0:homeostasis,1:glucoseResponseDetailed,2:diabetes},
@@ -2063,7 +2051,7 @@ export const moreGcseStepVisuals = {
       () => photo('painkiller-suspension-box', 'A painkiller for children', 'This medicine contains paracetamol, a painkiller. It relieves symptoms such as pain, but it does not kill pathogens.')),2:testingAndTrials},
   'radiation-types': {0:emissions,1:() => grouped(shieldingAndIonisation,
     () => photo('alpha-cloud-chamber', 'Alpha tracks in a cloud chamber', 'Each bright streak marks the path of an alpha particle. The tracks are short and thick because alpha is strongly ionising and is stopped quickly.'),
-    () => photo('beta-cloud-chamber', 'Beta tracks in a cloud chamber', 'Beta tracks are thinner and longer. Beta is less strongly ionising and travels further before it stops.')),2:alphaDecay},
+    () => photo('beta-cloud-chamber', 'Beta tracks in a cloud chamber', 'Beta tracks are thinner and longer. Beta is less strongly ionising and travels further before it stops.')),2:uraniumAlpha},
   'circuit-resistance': {0:circuitMeters,2:electricalPower},
   'reproductive-hormones': {0:menstrualHormones,1:hormonesAndEffects,2:contraception},
   'carbon-cycling': {1:carbonReturnPaths,2:habitatAndProtection}

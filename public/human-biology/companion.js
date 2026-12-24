@@ -357,7 +357,7 @@ const focusedLessons={
  "f170/2.2.3.tools":{area:"a2",section:"2.2.3",title:"How do a radial pulse reading and a colonoscopy help diagnosis?",practice:"2.2.3",lines:["Say what each tool shows, and give a benefit and a limit of each."]},
  "f170/3.2.2.planes":{area:"a3",section:"3.2.2",title:"How do a vertical and a transverse section show the brain and spinal cord?",practice:"3.2.2",lines:["Decide which kind of section an image shows and what it can and cannot show."]},
  "f170/1.1.5.inheritance":{area:"a1",section:"1.1.5",title:"How are characteristics inherited?",practice:"1.1.5",lines:["Predict offspring with a Punnett square and explain mitochondrial inheritance."]},
- "f170/1.2.2.nervousblood":{area:"a1",section:"1.2.2",title:"How are nervous tissue and blood organised?",practice:"1.2.2",lines:["Explain why neurones differ and why blood is a tissue."]},
+ "f170/1.2.2.nervousblood":{area:"a1",section:"1.2.2",title:"How are bone, nervous tissue and blood organised?",practice:"1.2.2",lines:["Explain why neurones differ and why blood is a tissue."]},
  "f170/2.1.2.vessels":{area:"a2",section:"2.1.2",title:"How does the structure of a blood vessel suit its function?",practice:"2.1.2",lines:["Compare arteries, veins and capillaries."]},
  "f170/2.1.2.liver":{area:"a2",section:"2.1.2",title:"How is the liver built to process blood?",practice:"2.1.2",lines:["Describe the two blood supplies, sinusoids and canaliculi."]},
  "f170/2.1.2.gut":{area:"a2",section:"2.1.2",title:"What happens in each part of the gut?",practice:"2.1.2",lines:["Link the stomach and intestines to their functions."]},
@@ -379,7 +379,7 @@ const focusedLessons={
  "f171/2.2.autoimmune":{area:"a2",title:"How are multiple sclerosis and rheumatoid arthritis managed?",practice:"a2",lines:["Explain why these diseases are managed, and what each kind of management does."]},
  "f170/3.3.1.variation":{area:"a3",section:"3.3.1",title:"Why can a reproductive system differ from the typical male or female pattern?",practice:"3.3.1",lines:["Explain how differences in hormone levels during development can lead to variations in sex traits."]},
  "f170/3.3.2.pregnancy":{area:"a3",section:"3.3.2",title:"What do hormones do in pregnancy and at birth?",practice:"3.3.2",lines:["Describe how oestrogen and progesterone support a pregnancy and how hormone changes help to start birth."]},
- "f170/1.1.2.units":{area:"a1",section:"1.1.2",title:"How do we compare sizes in micrometres and nanometres?",practice:"1.1.2",lines:["Convert micrometres to nanometres and calculate how many times larger."]},
+ "f170/1.1.2.units":{area:"a1",section:"1.1.2",title:"How do we compare sizes and find the volume of a cell?",practice:"1.1.2",lines:["Convert micrometres to nanometres and calculate how many times larger."]},
  "f170/3.2.2.cord":{area:"a3",section:"3.2.2",title:"What can you see in a slice across the spinal cord?",practice:"3.2.2",lines:["Identify grey matter, white matter, the central canal and the meninges."]},
  "f170/3.3.1.male":{area:"a3",section:"3.3.1",title:"What does the male reproductive system look like from the side?",practice:"3.3.1",lines:["Name the parts in a side view and trace the route of sperm."]},
  "f170/4.1.1.capsule":{area:"a4",section:"4.1.1",title:"What is the outermost layer of some bacteria?",practice:"4.1.1",lines:["Name the layers around a bacterial cell in order and describe the capsule."]},
@@ -527,7 +527,7 @@ function skillLinks(unit,id,lesson){
 function practiceLabel(unit,id,topic){
  var labels={"2.1":"Practise treatment decisions","2.3":"Practise prevention and early detection","3.2.1":"Practise immune dysfunction","3.2.2":"Practise vaccine types","4.2.1":"Practise interpreting screening results","4.2.2":"Practise monitoring and repeat measurements"};
  if(unit==="f170"&&id==="1.1.5.meiosis")return "Practise crossing over";
- return (unit==="f171"&&labels[id])||"Practise "+topic.toLowerCase();
+ return (unit==="f171"&&labels[id])||"Practise "+topic.replace(/\S+/g,function(w){return /[A-Z].*[A-Z]/.test(w)?w:w.toLowerCase();});
 }
 // Lessons that open the bacteria-and-antibiotics simulation: F170 4.1.3 and 4.1.4 (sampling, aseptic technique, bacterial growth) and F171 2.1 (treating disease).
 var simulationLessons={"f170/4.1.3":1,"f170/4.1.4":1,"f171/a2":1};

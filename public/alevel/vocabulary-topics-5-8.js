@@ -51,7 +51,7 @@
     {id: "photolysis", term: "Photolysis", support: "selective",
       meaning: "In photosynthesis, the splitting of water using light energy.", here: "This produces electrons, hydrogen ions and oxygen. More generally, photolysis means splitting a molecule using light energy."},
     {id: "proton", term: "Proton", variants: ["protons", "hydrogen ion", "hydrogen ions"], status: "prerequisite", topics: [5, 6],
-      meaning: "A positively charged particle in an atom’s nucleus.", here: "A hydrogen ion, H⁺, is a hydrogen atom that has lost its electron. It is often called a proton."},
+      meaning: "A positively charged particle found in an atomic nucleus.", here: "A hydrogen ion, H⁺, is a hydrogen atom that has lost its electron. It is often called a proton."},
     {id: "reduced-nadp", term: "Reduced NADP", synonyms: ["NADPH"],
       meaning: "The electron-carrying form of NADP that has gained electrons and hydrogen.", here: "It supplies electrons for the Calvin cycle."}
   ]);
@@ -66,16 +66,16 @@
     {id: "electron-acceptor", term: "Electron acceptor", variants: ["electron acceptors", "final electron acceptor"],
       meaning: "A substance that takes up electrons.", here: "An electron acceptor is reduced when it gains the electrons."},
     {id: "reduction-redox", term: "Reduction (electron transfer)", variants: ["reduction", "reduction reaction"], status: "prerequisite",
-      meaning: "The gain of electrons by a substance.", example: "NADP is reduced when it takes up electrons.",
+      meaning: "A chemical change in which a species gains electrons.", example: "NADP is reduced when it takes up electrons.",
       match: {cue: "\\b(?:NADP?|FAD|DCPIP|electron|pyruvate|phosphorylation|redox|GP)\\b"}},
     {id: "oxidation-redox", term: "Oxidation (electron transfer)", variants: ["oxidation", "oxidation reaction"], status: "prerequisite",
-      meaning: "The loss of electrons from a substance.", example: "An electron carrier is oxidised when it passes on its electrons.",
+      meaning: "A chemical change in which a species loses electrons.", example: "An electron carrier is oxidised when it passes on its electrons.",
       match: {cue: "\\b(?:NADP?|FAD|DCPIP|electron|pyruvate|phosphorylation|redox)\\b"}}
   ]);
 
   add(5, "calvin", ["a5-lightdep"], [biology + "8-3-using-light-energy-to-make-organic-molecules"], [
     {id: "calvin-cycle", term: "Calvin cycle", variants: ["light-independent reaction", "light-independent reactions", "light independent reaction"],
-      meaning: "A set of reactions that uses carbon dioxide, ATP and reduced NADP to make small sugar molecules in a chloroplast."},
+      meaning: "Photosynthetic reactions that fix carbon dioxide and use ATP and reduced NADP to make sugars.", here: "These reactions take place in a chloroplast."},
     {id: "carbon-fixation", term: "Carbon fixation", variants: ["fixed carbon", "fixes carbon dioxide", "carbon dioxide is fixed"],
       meaning: "Taking carbon from carbon dioxide and making it part of an organic molecule.", here: "In the Calvin cycle, rubisco helps attach carbon dioxide to RuBP."},
     {id: "rubisco", term: "Rubisco",
@@ -97,17 +97,17 @@
 
   add(5, "chromat", ["a5-lightdep"], [practical, practicalHandbook], [
     {id: "chromatography", term: "Chromatography", variants: ["paper chromatography"],
-      meaning: "A way to separate a mixture by letting it travel with a liquid or gas over a material that stays still."},
+      meaning: "A way to separate a mixture by letting it travel with a liquid or gas over a material that stays still.", here: "Different substances move at different rates."},
     {id: "solvent-front", term: "Solvent front", variants: ["solvent fronts"], support: "selective",
-      meaning: "The furthest point reached by the solvent as it moves through the paper."},
+      meaning: "The furthest position reached by the solvent during paper chromatography."},
     {id: "origin-line", term: "Origin line", variants: ["pencil line", "baseline"], synonyms: ["start line"],
       meaning: "The line where samples are first placed for chromatography.", here: "Measure how far each spot moved from this line.",
       match: {cue: "\\b(?:chromatography|chromatogram|Rf|solvent|pigments?|spot)\\b"}},
     {id: "rf-value", term: "Rf value", variants: ["Rf", "Rf values", "retention factor"],
-      meaning: "The fraction of the solvent’s travel distance that a spot travelled.", here: "Measure both distances from the origin line. The ratio has no units."},
+      meaning: "The distance a substance moves divided by the distance the solvent front moves, measured from the same starting line.", here: "The ratio has no units."},
     {id: "chromatogram", term: "Chromatogram", variants: ["chromatograms"], support: "selective",
       meaning: "The pattern of spots or bands produced when chromatography separates a mixture."},
-    {id: "mobile-phase", term: "Mobile phase", meaning: "The liquid or gas that moves during chromatography and carries the sample with it."},
+    {id: "mobile-phase", term: "Mobile phase", meaning: "The liquid or gas that moves and carries sample components in chromatography."},
     {id: "stationary-phase", term: "Stationary phase", meaning: "The material that stays in place during chromatography. It interacts differently with each substance in the sample."}
   ]);
 
@@ -148,7 +148,7 @@
     {id: "mitochondrial-matrix", term: "Mitochondrial matrix", variants: ["matrix of the mitochondrion"], meaning: "The enclosed space inside the inner membrane of a mitochondrion.", here: "The link reaction and Krebs cycle happen here."},
     {id: "decarboxylation", term: "Decarboxylation", variants: ["decarboxylated", "decarboxylate"], support: "selective",
       meaning: "Removal of part of a molecule as carbon dioxide."},
-    {id: "krebs-cycle", term: "Krebs cycle", synonyms: ["citric acid cycle"], meaning: "A series of reactions that transfers electrons from fuel molecules to carriers, releases carbon dioxide and produces a little ATP."},
+    {id: "krebs-cycle", term: "Krebs cycle", synonyms: ["citric acid cycle"], meaning: "A cycle of enzyme-controlled reactions releasing carbon dioxide and transferring hydrogen to coenzymes.", here: "Electrons from fuel molecules are transferred to carriers, and a small amount of ATP is produced."},
     {id: "coenzyme", term: "Coenzyme", variants: ["coenzymes"], support: "selective", meaning: "A small organic molecule that helps an enzyme carry out a reaction.", example: "NAD acts as a coenzyme in some respiration reactions."},
     {id: "fad", term: "FAD", variants: ["reduced FAD"], meaning: "A molecule that can collect and carry electrons and hydrogen during respiration."}
   ]);
@@ -186,7 +186,7 @@
     {id: "photoautotroph", term: "Photoautotroph", variants: ["photoautotrophs", "photoautotrophic"], support: "selective",
       meaning: "An organism that uses light energy to make organic molecules from carbon dioxide.", example: "Green plants and many algae are photoautotrophs."},
     {id: "trophic-level", term: "Trophic level", variants: ["trophic levels"],
-      meaning: "A feeding position in a food chain, counted from the producers.", example: "A plant is at the first trophic level and a herbivore that eats it is at the second."}
+      meaning: "An organism's feeding position in a food chain or food web.", example: "A plant is at the first trophic level and a herbivore that eats it is at the second.", here: "Trophic levels are counted from the producers."}
   ]);
 
   add(5, "productivity", ["a5-biomass"], [biology + "46-2-energy-flow-through-ecosystems"], [
@@ -211,7 +211,7 @@
     {id: "nitrification", term: "Nitrification", variants: ["nitrifying bacteria"], support: "selective",
       meaning: "Microbial oxidation of ammonium to nitrite and then nitrate.", here: "The conversions usually take place where oxygen is available."},
     {id: "nitrogen-fixation", term: "Nitrogen fixation", variants: ["nitrogen fixing", "nitrogen-fixing bacteria"], support: "selective",
-      meaning: "The conversion of nitrogen gas into ammonia.", here: "Some microorganisms, including bacteria in legume root nodules, carry out this process."},
+      meaning: "The conversion of nitrogen gas into ammonia.", here: "Some microorganisms, including bacteria in legume root nodules, convert nitrogen gas to ammonia."},
     {id: "denitrification", term: "Denitrification", variants: ["denitrifying bacteria"], support: "selective",
       meaning: "Microbial reduction of nitrates to nitrogen-containing gases, often nitrogen gas.", here: "It usually takes place where very little oxygen is available."},
     {id: "nitrate", term: "Nitrate", variants: ["nitrates", "nitrate ions"],
@@ -232,7 +232,7 @@
     {id: "leaching", term: "Leaching", variants: ["leach", "leached"], support: "selective",
       meaning: "Water moving through a material carries dissolved substances out of it.", here: "Rain can move nitrate from soil into groundwater, streams or lakes."},
     {id: "eutrophication", term: "Eutrophication", support: "selective",
-      meaning: "An increase in nutrient levels in water, often leading to rapid growth of algae.", here: "When the algae and other organisms die, their decomposition can use up oxygen in the water."},
+      meaning: "Excess nutrients in water causing algal growth and often oxygen depletion.", here: "When the algae and other organisms die, their decomposition can use up oxygen in the water."},
     {id: "algal-bloom", term: "Algal bloom", variants: ["algal blooms"], status: "additional", support: "selective",
       meaning: "A rapid increase in algae in a body of water."}
   ]);
@@ -258,7 +258,7 @@
   // 3.6 Responses to internal and external changes
   add(6, "tropisms", [], [biology + "30-6-plant-sensory-systems-and-responses"], [
     {id: "stimulus", term: "Stimulus", variants: ["stimuli"], status: "prerequisite",
-      meaning: "A change an organism can detect, inside or outside its body.", example: "Light reaching a shoot from one direction is a stimulus for growth."},
+      meaning: "A change in the internal or external environment that can be detected.", example: "Light reaching a shoot from one direction is a stimulus for growth."},
     {id: "tropism", term: "Tropism", variants: ["tropisms"],
       meaning: "Growth towards or away from the direction of a stimulus.", here: "Shoots often grow towards light."},
     {id: "phototropism", term: "Phototropism", meaning: "Growth in response to the direction light comes from."},
@@ -284,13 +284,13 @@
   add(6, "reflex", ["a6-tropisms"], [biology + "35-2-how-neurons-communicate"], [
     {id: "reflex-arc", term: "Reflex arc", variants: ["reflex arcs"], meaning: "The pathway taken by nerve impulses from a receptor to an effector in a reflex response."},
     {id: "effector", term: "Effector", variants: ["effectors"], support: "selective",
-      meaning: "A part of the body that carries out a response.", example: "A muscle can contract, or a gland can release a substance."},
+      meaning: "A muscle or gland that brings about a response.", example: "A muscle can contract, or a gland can release a substance."},
     {id: "sensory-neurone", term: "Sensory neurone", variants: ["sensory neurones", "sensory neuron", "sensory neurons"],
-      meaning: "A nerve cell that carries impulses from a receptor towards the brain or spinal cord."},
+      meaning: "A nerve cell carrying impulses from receptors towards the central nervous system."},
     {id: "relay-neurone", term: "Relay neurone", variants: ["relay neurones", "intermediate neurone", "intermediate neurones", "interneurone"],
       meaning: "A nerve cell that carries impulses between other nerve cells within the brain or spinal cord."},
     {id: "motor-neurone", term: "Motor neurone", variants: ["motor neurones", "motor neuron", "motor neurons"],
-      meaning: "A nerve cell that carries impulses from the brain or spinal cord to a muscle or another effector."}
+      meaning: "A nerve cell carrying impulses from the central nervous system to effectors."}
   ]);
 
   add(6, "pacinian", ["a6-reflex"], [biology + "36-1-sensory-processes"], [
@@ -356,7 +356,7 @@
 
   add(6, "actionpot", ["a6-resting"], [biology + "35-2-how-neurons-communicate"], [
     {id: "action-potential", term: "Action potential", variants: ["action potentials"],
-      meaning: "A brief change in the voltage across a cell membrane that then returns towards its starting level.", here: "An action potential can travel along an axon as a nerve impulse."},
+      meaning: "A brief, rapid change in membrane potential that travels along an excitable cell membrane.", here: "The membrane potential then returns towards its starting level. An action potential can travel along an axon as a nerve impulse."},
     {id: "depolarisation", term: "Depolarisation", variants: ["depolarization", "depolarise", "depolarised", "depolarises", "depolarising"], support: "selective",
       meaning: "A change in membrane potential that makes the inside of a cell less negative than before.", here: "During an action potential, sodium ions entering a neurone produce depolarisation."},
     {id: "repolarisation", term: "Repolarisation", variants: ["repolarization", "repolarise", "repolarised", "repolarises"], support: "selective",
@@ -390,7 +390,7 @@
     {id: "postsynaptic", term: "Postsynaptic", variants: ["post-synaptic"], support: "selective",
       meaning: "On the receiving side of a synapse.", example: "The postsynaptic cell has receptors for the chemical messenger."},
     {id: "neurotransmitter", term: "Neurotransmitter", variants: ["neurotransmitters"],
-      meaning: "A chemical messenger released by a neurone to pass a signal to another cell."},
+      meaning: "A chemical messenger released by a neurone to affect a nearby target cell."},
     {id: "acetylcholine", term: "Acetylcholine", variants: ["ACh"], meaning: "A chemical messenger released by some neurones, including those that activate skeletal muscle."},
     {id: "acetylcholinesterase", term: "Acetylcholinesterase", meaning: "An enzyme that breaks down acetylcholine after it has carried a signal across a synapse."}
   ]);
@@ -405,12 +405,12 @@
     {id: "inhibitory-synapse", term: "Inhibitory synapse", variants: ["inhibitory synapses"],
       meaning: "A synapse that makes the receiving neurone less likely to fire an action potential."},
     {id: "neuromuscular-junction", term: "Neuromuscular junction", variants: ["neuromuscular junctions", "NMJ"],
-      meaning: "The synapse where a motor neurone signals a muscle fibre."}
+      meaning: "The synapse between a motor neurone and a muscle fibre."}
   ]);
 
   add(6, "muscle", ["a6-synapse"], [biology + "38-4-muscle-contraction-and-locomotion"], [
     {id: "antagonistic-pair", term: "Antagonistic pair", variants: ["antagonistic pairs", "antagonistic muscles"], support: "selective",
-      meaning: "Two muscles that pull in opposite directions to move a body part back and forth."},
+      meaning: "Describes muscles working in pairs: one contracts while the other relaxes to move a joint.", here: "The two muscles pull in opposite directions."},
     {id: "myofibril", term: "Myofibril", variants: ["myofibrils"], support: "selective",
       meaning: "A long bundle of protein filaments inside a muscle cell.", here: "A myofibril is made of repeating units called sarcomeres."},
     {id: "sarcomere", term: "Sarcomere", variants: ["sarcomeres"], support: "selective",
@@ -447,7 +447,7 @@
   ]);
 
   add(6, "homeo", [], [biology + "33-3-homeostasis"], [
-    {id: "homeostasis", term: "Homeostasis", meaning: "Keeping conditions inside the body within suitable limits as things change."},
+    {id: "homeostasis", term: "Homeostasis", meaning: "Keeping the internal environment within restricted limits, using physiological control systems."},
     {id: "negative-feedback", term: "Negative feedback", meaning: "A control process in which a change triggers responses that reduce that change.", here: "This brings the measured condition back towards its usual range."},
     {id: "positive-feedback", term: "Positive feedback", meaning: "A process where a change causes responses that amplify the original change.", example: "During birth, contractions trigger a hormone release that increases contractions."},
     {id: "set-point", term: "Set point", variants: ["set-point", "set points"], meaning: "A value a control system tends to return a measurement towards."}
@@ -460,7 +460,7 @@
       meaning: "Breaking down stored glycogen.", here: "The liver can release glucose into the blood as a result.", example: "The ending ‘lysis’ means splitting."},
     {id: "gluconeogenesis", term: "Gluconeogenesis", support: "selective",
       meaning: "Making new glucose from molecules that are not carbohydrates.", example: "The liver can make glucose from lactate, glycerol and some amino acids."},
-    {id: "insulin", term: "Insulin", meaning: "A hormone made by pancreatic beta cells that lowers blood glucose concentration.", here: "It helps some cells take up glucose and promotes storage as glycogen."},
+    {id: "insulin", term: "Insulin", meaning: "A hormone made by pancreatic beta cells that lowers blood glucose concentration.", here: "It promotes glucose uptake and storage as glycogen."},
     {id: "glucagon", term: "Glucagon", meaning: "The hormone from the pancreas that raises blood glucose concentration.", here: "It is released by pancreatic alpha cells and signals the liver to release glucose."},
     {id: "target-cell", term: "Target cell", variants: ["target cells"], topics: [2, 6, 8], status: "prerequisite",
       meaning: "A cell that carries the right receptor to respond to a particular messenger."},
@@ -531,17 +531,17 @@
   // 3.7 Inheritance, populations and ecosystems
   add(7, "genterms", ["a4-dnachrom", "a4-meiosis"], [genomics], [
     {id: "genotype", term: "Genotype", variants: ["genotypes", "genetic constitution"],
-      meaning: "The version or combination of versions of a gene an organism carries.", here: "It can also refer to an organism’s genetic make-up more generally."},
+      meaning: "The genetic constitution of an organism."},
     {id: "phenotype", term: "Phenotype", variants: ["phenotypes", "phenotypic"],
-      meaning: "The characteristics of an organism that can be observed or measured.", here: "They depend on the organism’s genes and its environment."},
+      meaning: "The expression of an organism's genetic constitution and its interaction with the environment."},
     {id: "dominant", term: "Dominant allele", variants: ["dominant alleles", "dominant"], meaning: "An allele that affects the trait even when just one copy is present.",
       match: {cue: "\\b(?:alleles?|genes?|genotypes?|phenotypes?|recessive|inherit\\w*|heterozyg\\w*)\\b"}},
     {id: "recessive", term: "Recessive allele", variants: ["recessive alleles", "recessive"], meaning: "An allele whose effect on the trait is hidden when a dominant allele is also present.",
       here: "In an ordinary two-copy example, two recessive copies are needed to show the recessive trait."},
     {id: "heterozygous", term: "Heterozygous", variants: ["heterozygote", "heterozygotes"],
-      meaning: "Having two different versions of a gene at the same position, one on each matching chromosome.", example: "Aa represents a heterozygous genotype."},
+      meaning: "Having two different alleles for a particular gene.", example: "Aa represents a heterozygous genotype.", here: "The alleles are at the same position on homologous chromosomes."},
     {id: "homozygous", term: "Homozygous", variants: ["homozygote", "homozygotes"],
-      meaning: "Having the same version of a gene on each of a pair of matching chromosomes.", example: "AA and aa are both homozygous genotypes."},
+      meaning: "Having two identical alleles for a particular gene.", example: "AA and aa are both homozygous genotypes.", here: "The alleles are at the same position on homologous chromosomes."},
     {id: "monohybrid-cross", term: "Monohybrid cross", variants: ["monohybrid crosses"], support: "selective",
       meaning: "A study or prediction of how one gene is passed from parents to offspring."}
   ]);
@@ -585,13 +585,13 @@
 
   add(7, "hardy", ["a7-genterms"], [biology + "19-1-population-evolution", biology + "19-2-population-genetics"], [
     {id: "population", term: "Population", variants: ["populations"], topics: [4, 7], status: "prerequisite",
-      meaning: "The individuals of one species living in an area at the same time."},
+      meaning: "A group of organisms of the same species in a particular area at a particular time that can potentially interbreed."},
     {id: "gene-pool", term: "Gene pool", variants: ["gene pools"], support: "selective",
       meaning: "All the alleles present in a population."},
-    {id: "allele-frequency", term: "Allele frequency", variants: ["allele frequencies"], meaning: "The proportion of all copies of a gene in a population represented by a particular allele.",
+    {id: "allele-frequency", term: "Allele frequency", variants: ["allele frequencies"], meaning: "The fraction of a gene’s copies in a population that are a particular version.",
       example: "If 30 of 100 copies are allele A, the frequency of A is 0.30."},
     {id: "hardy-weinberg", term: "Hardy–Weinberg principle", variants: ["Hardy-Weinberg principle", "Hardy–Weinberg", "Hardy-Weinberg", "Hardy–Weinberg equation", "Hardy-Weinberg equation"], support: "selective",
-      meaning: "A model for predicting how common gene versions and their combinations will be in a population.", here: "Under the model’s conditions, allele frequencies stay the same across generations."}
+      meaning: "A model predicting stable allele frequencies between generations under specified ideal conditions.", here: "The model can be used to predict genotype frequencies from allele frequencies."}
   ]);
 
   add(7, "varsel", ["a7-hardy", "a4-natsel"], [biology + "19-3-adaptive-evolution"], [
@@ -605,7 +605,7 @@
 
   add(7, "speciation", ["a7-varsel"], [genomics, biology + "18-2-formation-of-new-species", biology + "19-2-population-genetics"], [
     {id: "speciation", term: "Speciation",
-      meaning: "The formation of new species from an existing species."},
+      meaning: "The formation of new species, often when populations become reproductively isolated."},
     {id: "reproductive-isolation", term: "Reproductive isolation", variants: ["reproductive separation", "reproductively isolated"],
       meaning: "Barriers prevent two populations from breeding successfully with one another.", here: "Those barriers can stop individuals mating or stop them producing fertile offspring."},
     {id: "allopatric-speciation", term: "Allopatric speciation", support: "selective",
@@ -618,18 +618,18 @@
   ]);
 
   add(7, "ecosys", [], [biology + "44-1-the-scope-of-ecology", biology + "45-6-community-ecology"], [
-    {id: "habitat", term: "Habitat", variants: ["habitats"], status: "prerequisite", topics: [5, 7], meaning: "The place or type of environment where an organism lives."},
+    {id: "habitat", term: "Habitat", variants: ["habitats"], status: "prerequisite", topics: [5, 7], meaning: "The place where an organism lives."},
     {id: "ecosystem", term: "Ecosystem", variants: ["ecosystems"], status: "prerequisite", topics: [5, 7],
       meaning: "A community of organisms interacting with each other and their non-living environment."},
     {id: "community-ecology", term: "Community (ecology)", variants: ["community", "communities"], topics: [5, 7],
-      meaning: "The populations of different species living in the same area.",
+      meaning: "All the populations of different species living together in an area.",
       match: {cue: "\\b(?:ecosystem\\w*|populations?|habitats?|species|succession|pioneer)\\b"}},
     {id: "ecological-niche", term: "Ecological niche", variants: ["niche", "niches"], support: "selective",
       meaning: "How a species lives in its ecosystem, including the resources it uses and the conditions it needs."},
     {id: "abiotic-factor", term: "Abiotic factor", variants: ["abiotic factors", "abiotic condition", "abiotic conditions", "abiotic"], topics: [5, 7],
-      meaning: "A non-living part of the environment that affects organisms.", example: "Light intensity, temperature and soil pH are abiotic factors."},
+      meaning: "A non-living factor that affects organisms, such as light, temperature, or water.", example: "Light intensity, temperature and soil pH are abiotic factors."},
     {id: "biotic-factor", term: "Biotic factor", variants: ["biotic factors", "biotic condition", "biotic conditions", "biotic"], topics: [5, 7],
-      meaning: "An effect of living organisms on another organism in its environment.", example: "The presence of predators is a biotic factor for a prey species."},
+      meaning: "A living factor that can affect the population of an organism, such as food, predators, competitors, and disease.", example: "The presence of predators is a biotic factor for a prey species."},
     {id: "carrying-capacity", term: "Carrying capacity", support: "selective",
       meaning: "The maximum population size that an environment can support sustainably under given conditions."}
   ]);
@@ -646,9 +646,9 @@
 
   add(7, "fieldwork", ["a7-ecosys"], [practical, practicalHandbook], [
     {id: "quadrat", term: "Quadrat", variants: ["quadrats", "frame quadrat", "frame quadrats", "point quadrat", "point quadrats"],
-      meaning: "A tool for sampling organisms in a small, known area.", here: "A frame outlines the area. A point quadrat records which organisms are touched at fixed points."},
+      meaning: "A frame used to sample organisms and estimate their abundance or distribution.", here: "A frame outlines the area. A point quadrat records which organisms are touched at fixed points."},
     {id: "transect", term: "Transect", variants: ["transects", "line transect", "line transects", "belt transect", "belt transects"], support: "selective",
-      meaning: "A line used to sample changes across a habitat.", here: "A belt transect samples a strip along the line, often using a series of quadrats."},
+      meaning: "A line across a habitat along which samples are taken to study changes in distribution.", here: "A belt transect samples a strip along the line, often using a series of quadrats."},
     {id: "abundance", term: "Abundance", status: "prerequisite",
       meaning: "How much or how many of a particular species are present.", here: "A count, percentage cover or frequency can be used, depending on the fieldwork question."},
     {id: "percentage-cover", term: "Percentage cover", variants: ["percent cover", "% cover"], meaning: "The percentage of a sample area covered by a particular species."},
@@ -659,14 +659,14 @@
 
   add(7, "mrrc", ["a7-fieldwork"], [practical, practicalHandbook], [
     {id: "mark-recapture", term: "Mark–release–recapture", variants: ["mark-release-recapture", "mark release recapture", "mark–release–recapture method", "mark-recapture"], support: "selective",
-      meaning: "A way to estimate the size of a moving population by marking a first sample and checking how many previously marked individuals are in a later sample."},
+      meaning: "A sampling method that estimates population size using the proportion of marked organisms recaptured.", here: "A first sample is marked and released; a later sample is checked for marked individuals."},
     {id: "motile", term: "Motile", variants: ["motility"], status: "prerequisite", topics: [2, 7], support: "selective",
       meaning: "Able to move by itself.", here: "Mobile animals can move between sampling sites."}
   ]);
 
   add(7, "succession", ["a7-ecosys"], [biology + "45-6-community-ecology"], [
     {id: "succession", term: "Ecological succession", variants: ["succession"], support: "selective",
-      meaning: "Change in the species living in an area over time as organisms arrive, die and alter the environment."},
+      meaning: "The change in the species in a community over time, as some species change the environment so that it suits others better."},
     {id: "primary-succession", term: "Primary succession", support: "selective",
       meaning: "Ecological succession beginning on a surface where soil has yet to form, such as new bare rock."},
     {id: "secondary-succession", term: "Secondary succession", meaning: "Ecological succession beginning after a disturbance in a place where soil remains."},
@@ -707,7 +707,7 @@
     {id: "stem-cell", term: "Stem cell", variants: ["stem cells"], topics: [2, 8],
       meaning: "A cell that can make more cells like itself and produce cells that develop into specialised types."},
     {id: "differentiation", term: "Cell differentiation", variants: ["differentiate", "differentiates", "differentiation", "cell specialisation", "cell specialization"], topics: [2, 8],
-      meaning: "A cell changes to take on a specialised role.", here: "Cells with the same DNA can develop differently because they use different genes.",
+      meaning: "The process by which an unspecialised cell develops specialised structures and functions.", here: "Cells with the same DNA can develop differently because they use different genes.",
       match: {cue: "\\b(?:cells?|stem|develop\\w*|embryos?|tissues?|pluripotent|multipotent|totipotent)\\b"}},
     {id: "totipotent", term: "Totipotent", variants: ["totipotency"], support: "selective",
       meaning: "Able to give rise to all cell types needed for a whole organism, including supporting tissues such as the placenta in mammals."},
@@ -747,7 +747,7 @@
   add(8, "rnai", ["a8-transfac", "a4-translation"], [genomics, biology + "16-6-eukaryotic-translational-and-post-translational-gene-regulation"], [
     {id: "rna-interference", term: "RNA interference", variants: ["RNAi"],
       meaning: "Small RNA molecules reduce the amount of protein made using a particular messenger RNA.",
-      here: "They can guide proteins to break down the messenger RNA or prevent it from being read."},
+      here: "They can guide proteins to break down the messenger RNA or prevent it from being read, reducing the amount of protein made."},
     {id: "sirna", term: "Small interfering RNA", variants: ["siRNA", "siRNAs"],
       meaning: "A short RNA that helps a cell find and silence messenger RNA with a matching sequence."}
   ]);
@@ -756,7 +756,7 @@
     {id: "benign", term: "Benign tumour", variants: ["benign tumours", "benign tumor", "benign tumors", "benign"], support: "selective",
       meaning: "A non-cancerous growth that does not invade nearby tissues or spread to other parts of the body."},
     {id: "malignant", term: "Malignant tumour", variants: ["malignant tumours", "malignant tumor", "malignant tumors", "malignant"], support: "selective",
-      meaning: "A cancerous growth whose cells can invade nearby tissues and may spread to elsewhere in the body."},
+      meaning: "A cancerous mass formed by uncontrolled cell division. It can invade nearby tissues, and its cells can spread to other parts of the body in the blood or lymph."},
     {id: "metastasis", term: "Metastasis", variants: ["metastasise", "metastasize", "metastatic"], support: "selective",
       meaning: "Cancer cells spread from the original tumour and can form tumours elsewhere in the body."},
     {id: "tumour-suppressor", term: "Tumour suppressor gene", variants: ["tumour suppressor genes", "tumour-suppressor gene", "tumour-suppressor genes", "tumor suppressor gene", "tumor suppressor genes"], support: "selective",
@@ -789,7 +789,7 @@
     {id: "cdna", term: "Complementary DNA", variants: ["cDNA"], support: "selective",
       meaning: "DNA made by copying an RNA molecule.", here: "A copy made from mature messenger RNA normally lacks the regions that were removed when the RNA was processed."},
     {id: "restriction-endonuclease", term: "Restriction endonuclease", variants: ["restriction endonucleases", "restriction enzyme", "restriction enzymes"],
-      meaning: "An enzyme that cuts DNA at or near a particular base sequence."},
+      meaning: "An enzyme that cuts DNA at or near a particular base sequence.", here: "The DNA sequence recognised by the enzyme is called a recognition sequence."},
     {id: "recognition-sequence", term: "Recognition sequence", variants: ["recognition sequences", "recognition site", "recognition sites"], meaning: "A particular order of DNA bases that a protein recognises and binds to.", here: "Restriction enzymes recognise particular sequences in DNA."},
     {id: "palindromic-sequence", term: "Palindromic DNA sequence", variants: ["palindromic recognition sequence", "palindromic recognition sequences", "palindromic", "palindrome"], support: "selective",
       meaning: "A DNA sequence that reads the same on both strands when each is read in its usual direction.",
