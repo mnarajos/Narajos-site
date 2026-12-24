@@ -394,7 +394,7 @@ function TaskPanel(px,TASKS,root,onShow){
       if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${optOrder(px+t.id,t.opts.length).map(j=>`<label><input type="radio" name="${px}-o" value="${j}"${T.pick[t.id]===j?" checked":""}${T.done[t.id]?" disabled":""}><span>${esc(t.opts[j].t)}</span></label>`).join("")}</fieldset>`;
       else h+=`<p><b>${esc(t.q)}</b></p><p class="gt-note">Do it in the model, then press Check.</p>`;
       if(T.done[t.id]) h+=`<p class="gt-fb ok" id="${px}-fb" tabindex="-1"><b>Correct.</b> ${esc(t.ok)}</p>`;
-      else if(T.wrong[t.id]) h+=`<p class="gt-fb no" id="${px}-fb" tabindex="-1"><b>Not yet.</b> ${esc(T.wrong[t.id])}</p>`;
+      else if(T.wrong[t.id]) h+=`<p class="gt-fb no" id="${px}-fb" tabindex="-1"><b>Not quite.</b> ${esc(T.wrong[t.id])}</p>`;
       h+=`<div class="rt-row">${T.done[t.id]?"":`<button type="button" class="act go" id="${px}-check">Check</button><button type="button" class="act" id="${px}-hintb" aria-expanded="${!!T.hint[t.id]}" aria-controls="${px}-hint">Hint</button>`}${rtButton(px,T.teach[t.id])}</div>`;
       if(!T.done[t.id]) h+=`<p class="gt-fb" id="${px}-hint" tabindex="-1"${T.hint[t.id]?"":" hidden"}><b>Hint:</b> ${esc(t.hint)}</p>`;
     }

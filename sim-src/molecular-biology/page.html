@@ -2466,7 +2466,7 @@ const MU=(function(){
       else h+=`<p><b>${esc(t.q)}</b></p><p class="mu-note">Make the change in the model, then press Check.</p>`;
       if(t.mystery&&!M.done[t.id]) h+=`<div class="mu-row"><button type="button" class="act" id="mu-myst">Show the mutated gene</button></div>`;
       if(M.done[t.id]) h+=`<p class="mu-fb ok" id="mu-fb" tabindex="-1"><b>Correct.</b> ${esc(t.ok)}</p>`;
-      else if(M.wrong[t.id]) h+=`<p class="mu-fb no" id="mu-fb" tabindex="-1"><b>Not yet.</b> ${esc(M.wrong[t.id])}</p>`;
+      else if(M.wrong[t.id]) h+=`<p class="mu-fb no" id="mu-fb" tabindex="-1"><b>Not quite.</b> ${esc(M.wrong[t.id])}</p>`;
       h+=`<div class="rt-row">${M.done[t.id]?"":`<button type="button" class="act go" id="mu-check">Check</button><button type="button" class="act" id="mu-hintb" aria-expanded="${!!M.hint[t.id]}" aria-controls="mu-hint">Hint</button>`}${rtButton("mu",M.teach[t.id])}</div>`;
       if(!M.done[t.id]) h+=`<p class="mu-fb" id="mu-hint" tabindex="-1"${M.hint[t.id]?"":" hidden"}><b>Hint:</b> ${esc(t.hint)}</p>`;
     }
@@ -2939,7 +2939,7 @@ const CA=(function(){
       if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${optOrder("ca-o"+t.id,t.opts.length).map(j=>`<label><input type="radio" name="ca-o" value="${j}"${C.pick[t.id]===j?" checked":""}${C.done[t.id]?" disabled":""}><span>${esc(t.opts[j].t)}</span></label>`).join("")}</fieldset>`;
       else h+=`<p><b>${esc(t.q)}</b></p><p class="mu-note">Do it in the model, then press Check.</p>`;
       if(C.done[t.id]) h+=`<p class="mu-fb ok" id="ca-fb" tabindex="-1"><b>Correct.</b> ${esc(t.ok)}</p>`;
-      else if(C.wrong[t.id]) h+=`<p class="mu-fb no" id="ca-fb" tabindex="-1"><b>Not yet.</b> ${esc(C.wrong[t.id])}</p>`;
+      else if(C.wrong[t.id]) h+=`<p class="mu-fb no" id="ca-fb" tabindex="-1"><b>Not quite.</b> ${esc(C.wrong[t.id])}</p>`;
       h+=`<div class="rt-row">${C.done[t.id]?"":`<button type="button" class="act go" id="ca-check">Check</button><button type="button" class="act" id="ca-hintb" aria-expanded="${!!C.hint[t.id]}" aria-controls="ca-hint">Hint</button>`}${rtButton("ca",C.teach[t.id])}</div>`;
       if(!C.done[t.id]) h+=`<p class="mu-fb" id="ca-hint" tabindex="-1"${C.hint[t.id]?"":" hidden"}><b>Hint:</b> ${esc(t.hint)}</p>`;
     }

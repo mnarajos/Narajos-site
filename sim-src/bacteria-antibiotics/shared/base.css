@@ -213,3 +213,15 @@ textarea:disabled{opacity:.85}
 .opt-note{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem;margin:.3rem 0}
 .tsel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .6rem;align-items:center}.tsel label{font-weight:700}
 select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
+/* Reteach: the main action at full width, then Hint and Reteach side by side */
+.task .ask .btn{flex:1 1 100%}
+.rt-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.rt-row .btn:only-child{grid-column:1/-1}
+.rt-box{border:2px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.6rem 0;background:var(--bg)}
+.rt-box:focus{outline:3px solid var(--acc);outline-offset:2px}
+.rt-box h4{margin:0 0 .5rem;font-size:1.05rem}
+.rt-box ol{margin:0 0 .7rem;padding:0;list-style:none}
+.rt-box li{position:relative;padding-left:1.6rem;margin:.5rem 0}
+.rt-box li::before{content:"↓";content:"↓"/"";position:absolute;left:.2rem;color:var(--acc);font-weight:700}
+.rt-box li:first-child::before,.rt-box .plain li::before{content:"•";content:"•"/"";left:.35rem}
+.rt-box p{margin:.6rem 0}
