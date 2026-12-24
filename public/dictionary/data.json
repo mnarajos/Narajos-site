@@ -899,8 +899,7 @@
       "definition": "A protein produced by B cells that binds specifically to an antigen.",
       "subject": "Biology",
       "courses": [
-        "gcse",
-        "alevel-biology"
+        "gcse"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -1612,13 +1611,13 @@
       "id": "SCI-1026",
       "term": "Bohr effect",
       "sense": "General",
-      "definition": "The decrease in haemoglobin's affinity for oxygen when carbon dioxide concentration increases.",
+      "definition": "Haemoglobin binds oxygen less readily when carbon dioxide rises and pH falls.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
       "aliases": [],
       "links": []
     },
@@ -4430,8 +4429,7 @@
       "definition": "The molecule that carries genetic information in living organisms.",
       "subject": "Biology",
       "courses": [
-        "ks3",
-        "alevel-biology"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -9067,8 +9065,7 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
-        "alevel-biology"
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -11031,12 +11028,12 @@
       "id": "SCI-1006",
       "term": "phospholipid",
       "sense": "General",
-      "definition": "A lipid containing a phosphate-containing head and fatty acid tails, important in cell membranes.",
+      "definition": "A lipid with a phosphate-containing head that interacts with water and tails that mix poorly with water.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
+      "note": "The tails are fatty acid chains; phospholipids are important components of cell membranes.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
       "aliases": [],
       "links": []
@@ -12742,7 +12739,7 @@
       "id": "SCI-0768",
       "term": "reflex arc",
       "sense": "General",
-      "definition": "The pathway taken by nerve impulses during a reflex.",
+      "definition": "The pathway taken by nerve impulses from a receptor to an effector in a reflex response.",
       "subject": "Biology",
       "courses": [
         "gcse",
@@ -13306,8 +13303,7 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
-        "alevel-biology"
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -17290,6 +17286,62 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1182",
+      "term": "mitochondrion",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A cell structure that carries out the later stages of aerobic respiration and supplies most of the cell’s ATP under aerobic conditions.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1183",
+      "term": "ribosome",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A small structure that uses the instructions in messenger RNA to join amino acids into a protein chain.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1184",
+      "term": "DNA",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The molecule that stores genetic information in the order of its bases.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1185",
+      "term": "antibody",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A protein made by plasma cells that binds to a particular antigen.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2025/june/AQA-74012-W-MS-JUN25.PDF",
       "aliases": [],
       "links": []
     }

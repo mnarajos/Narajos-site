@@ -50,6 +50,8 @@ const moves=[
  ['SCI-0670','gcse','SCI-1178'],['SCI-0670','ks3','SCI-1178'],
  ['SCI-0057','aaq','SCI-1179'],['SCI-0015','alevel-chemistry','SCI-1180'],
  ['SCI-0214','gcse','SCI-1181'],
+ ['SCI-0548','alevel-biology','SCI-1182'],['SCI-0802','alevel-biology','SCI-1183'],
+ ['SCI-0269','alevel-biology','SCI-1184'],['SCI-0057','alevel-biology','SCI-1185'],
 ];
 for(const [from,course,to] of moves){assert(!row(from).courses.includes(course),from+' no longer supplies '+course);assert(row(to).courses.includes(course),to+' supplies '+course);assert(app.includes(`'${from}|${course}': '${to}'`),from+' saved-card move');assert.equal(row(from).term,row(to).term,from+' same term');}
 for(const [from,course,to] of moves.filter(([id,course])=>[['SCI-0686','alevel-biology'],['SCI-0092','gcse'],['SCI-0394','alevel-biology'],['SCI-0666','alevel-biology'],['SCI-0688','alevel-biology'],['SCI-0561','alevel-biology']].some(([a,b])=>a===id&&b===course))){assert(!pictures.includes(`${from}@${course}`));assert(pictures.includes(`${to}@${course}`));}
@@ -60,7 +62,7 @@ assert.equal(row('SCI-1174').definition,'Readings differ from the true value by 
 assert(row('SCI-0897').courses.includes('alevel-physics')&&row('SCI-0897').courses.includes('aaq')&&row('SCI-0897').courses.includes('ks3'));
 assert.match(row('SCI-0976').note,/mass.*gravitational field strength/i);
 assert.match(row('SCI-0376').note,/hertz/i);
-for(const [from,course,to] of moves.filter(([id])=>id==='SCI-0622'||id==='SCI-0670'||id==='SCI-0057')){assert(!pictures.includes(`${from}@${course}`));assert(pictures.includes(`${to}@${course}`));}
+for(const [from,course,to] of moves.filter(([id])=>id==='SCI-0622'||id==='SCI-0670'||id==='SCI-0057'||id==='SCI-0802'||id==='SCI-0269')){assert(!pictures.includes(`${from}@${course}`));assert(pictures.includes(`${to}@${course}`));}
 assert(engine.includes('"gcse-osmosis": ["SCI-1177", "gcse"]'));
 assert(engine.includes('"aaq-antibody": ["SCI-1179", "aaq"]'));
 assert(engine.includes('"gcse-control-variable": ["SCI-1181", "gcse"]'));
@@ -332,6 +334,7 @@ Object.assign(pairs, {
   "effector": "SCI-0280",
   "facilitated-diffusion": "SCI-0992"
 });
+Object.assign(pairs, {"mitochondrion":"SCI-1182","ribosome":"SCI-1183","dna":"SCI-1184","antibody":"SCI-1185","phospholipid":"SCI-1006","bohr-effect":"SCI-1026","reflex-arc":"SCI-0768","activation-energy":"SCI-1106"});
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
@@ -347,4 +350,6 @@ assert.match(words.find(w=>w.id==='mark-recapture').here,/marked and released/);
 assert.match(words.find(w=>w.id==='solvent').here,/main solvent in cells/);
 assert.match(words.find(w=>w.id==='fluid-mosaic-model').here,/move sideways/);
 assert.match(row('SCI-0992').note,/does not require energy from ATP/);
-console.log('Course-specific wording: course splits, seventeen saved-card moves, picture links and reviewed glossary definitions checked.');
+assert.match(row('SCI-1006').note,/fatty acid chains/);
+assert(pictures.includes('SCI-1182@alevel-biology'));
+console.log('Course-specific wording: course splits, twenty-one saved-card moves, picture links and reviewed glossary definitions checked.');

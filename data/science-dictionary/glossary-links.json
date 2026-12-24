@@ -120,7 +120,7 @@
     "entry": "SCI-0051"
   },
   "antibody": {
-    "entry": "SCI-0057"
+    "entry": "SCI-1185"
   },
   "anticodon": {
     "entry": "SCI-1035"
@@ -241,7 +241,7 @@
     "entry": "SCI-1105"
   },
   "dna": {
-    "entry": "SCI-0269"
+    "entry": "SCI-1184"
   },
   "dna-ligase": {
     "entry": "SCI-1068"
@@ -1588,7 +1588,7 @@
     "entry": "SCI-1074"
   },
   "ribosome": {
-    "entry": "SCI-0802"
+    "entry": "SCI-1183"
   },
   "rna": {
     "entry": "SCI-1088"
@@ -3509,7 +3509,7 @@
     "entry": "SCI-0619"
   },
   "mitochondrion": {
-    "entry": "SCI-0548"
+    "entry": "SCI-1182"
   },
   "prokaryotic-cell": {
     "entry": "SCI-0716"

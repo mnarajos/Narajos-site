@@ -85,7 +85,7 @@
     word("ester-bond", "Ester bond", "A bond formed between an acid group and an alcohol group, releasing water.", { variants: ["ester bonds", "ester linkage", "ester linkages"], here: "An ester bond joins each of the three fatty acids to glycerol in a triglyceride." }),
     word("saturated-fatty-acid", "Saturated fatty acid", "A fatty acid with no carbon–carbon double bonds in its chain.", { variants: ["saturated fatty acids", "saturated"], match: { cue: "fatty acid|glycerol|lipid|triglyceride|carbon[–-]carbon|double bond|C=C" } }),
     word("unsaturated-fatty-acid", "Unsaturated fatty acid", "A fatty acid with at least one carbon–carbon double bond in its chain.", { variants: ["unsaturated fatty acids", "unsaturated"], match: { cue: "fatty acid|glycerol|lipid|triglyceride|carbon[–-]carbon|double bond|C=C" } }),
-    word("phospholipid", "Phospholipid", "A lipid with a phosphate-containing head that interacts with water and tails that mix poorly with water.", { variants: ["phospholipids"], topics: [1, 2], here: "In a membrane, the heads face water on each side and the tails point inwards." }),
+    word("phospholipid", "Phospholipid", "A lipid with a phosphate-containing head that interacts with water and tails that mix poorly with water.", { variants: ["phospholipids"], topics: [1, 2], here: "In a membrane, the heads face water on each side and the fatty acid tails point inwards." }),
     word("hydrophilic", "Hydrophilic", "Able to interact readily with water.", { topics: [1, 2], here: "The membrane’s phospholipid heads face the watery surroundings." }),
     word("hydrophobic", "Hydrophobic", "Having little tendency to interact with or mix with water.", { topics: [1, 2, 3], here: "The fatty acid tails of membrane phospholipids point away from the water." }),
   ]);
@@ -108,7 +108,7 @@
     word("catalyst", "Catalyst", "A substance that increases the rate of a reaction without being used up.", { status: "prerequisite", variants: ["catalyse", "catalyses", "catalysed", "catalytic", "catalysts"] }),
     word("active-site", "Active site", "The region of an enzyme that binds its substrate during a reaction.", { variants: ["active sites"], topics: [1, 5, 6] }),
     word("enzyme-substrate", "Substrate (enzyme)", "The substance an enzyme binds and acts on in a reaction.", { support: "selective", variants: ["substrate", "substrates"], match: { cue: "enzyme|cataly|active site|inhibit|product|reaction|bind|amylase|lipase|lactase|reactant|hydroly" }, topics: [1, 3, 5, 6] }),
-    word("activation-energy", "Activation energy", "The energy needed for reacting particles to reach a state from which the reaction can proceed.", { here: "An enzyme lowers the activation energy for its reaction." }),
+    word("activation-energy", "Activation energy", "The energy needed to start a reaction; enzymes lower the activation energy of the reactions they catalyse."),
     word("induced-fit", "Induced fit", "A model of enzyme action in which the active site changes shape slightly as the substrate binds, so that it fits the substrate more closely.", { variants: ["induced-fit model", "induced fit model"], here: "The change helps the enzyme speed up the reaction." }),
     word("enzyme-substrate-complex", "Enzyme–substrate complex", "The structure formed when a substrate binds to the active site of an enzyme.", { variants: ["enzyme–substrate complexes", "enzyme-substrate complex", "enzyme-substrate complexes"] }),
   ]);

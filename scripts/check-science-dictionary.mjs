@@ -244,15 +244,22 @@ try {
       {id:'SCI-0015',course:'alevel-chemistry',review:{seen:10,stage:3,due:1}},
       {id:'SCI-0015',course:'gcse',review:{seen:11,stage:3,due:1}},
       {id:'SCI-0214',course:'gcse',review:{seen:12,stage:3,due:1}},
-      {id:'SCI-0214',course:'alevel-biology',review:{seen:13,stage:3,due:1}}
+      {id:'SCI-0214',course:'alevel-biology',review:{seen:13,stage:3,due:1}},
+      {id:'SCI-0548',course:'alevel-biology',review:{seen:14,stage:3,due:1}},
+      {id:'SCI-0802',course:'alevel-biology',review:{seen:15,stage:3,due:1}},
+      {id:'SCI-0269',course:'alevel-biology',review:{seen:16,stage:3,due:1}},
+      {id:'SCI-0057',course:'alevel-biology',review:{seen:17,stage:3,due:1}},
+      {id:'SCI-0548',course:'ks3',review:{seen:18,stage:3,due:1}},
+      {id:'SCI-0802',course:'gcse',review:{seen:19,stage:3,due:1}},
+      {id:'SCI-0269',course:'ks3',review:{seen:20,stage:3,due:1}}
     ]})));
     await page.goto(base+'/dictionary/?course=gcse#saved');
     await page.getByRole('heading',{name:'Saved cards'}).waitFor();
     const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('narajos-dictionary-cards-v1')).cards);
-    for(const [id,course,seen] of [['SCI-1177','gcse',5],['SCI-1177','ks3',2],['SCI-1178','gcse',3],['SCI-1178','ks3',4],['SCI-0622','alevel-biology',6],['SCI-0670','aaq',7],['SCI-1179','aaq',8],['SCI-0057','gcse',9],['SCI-1180','alevel-chemistry',10],['SCI-0015','gcse',11],['SCI-1181','gcse',12],['SCI-0214','alevel-biology',13]]) {
+    for(const [id,course,seen] of [['SCI-1177','gcse',5],['SCI-1177','ks3',2],['SCI-1178','gcse',3],['SCI-1178','ks3',4],['SCI-0622','alevel-biology',6],['SCI-0670','aaq',7],['SCI-1179','aaq',8],['SCI-0057','gcse',9],['SCI-1180','alevel-chemistry',10],['SCI-0015','gcse',11],['SCI-1181','gcse',12],['SCI-0214','alevel-biology',13],['SCI-1182','alevel-biology',14],['SCI-1183','alevel-biology',15],['SCI-1184','alevel-biology',16],['SCI-1185','alevel-biology',17],['SCI-0548','ks3',18],['SCI-0802','gcse',19],['SCI-0269','ks3',20]]) {
       const found=after.filter(c=>c.id===id&&c.course===course);assert.equal(found.length,1,id+' '+course);assert.equal(found[0].review.seen,seen,id+' history');
     }
-    assert.equal(after.length,12,'only the collision is deduplicated');
+    assert.equal(after.length,19,'only the collision is deduplicated');
     await context.close();
   }
   console.log('Science dictionary checks passed: search, senses, persistence, shared review, retry, layouts, accessibility, storage failure and saved cards following a term to its new entry.');
