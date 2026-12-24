@@ -519,7 +519,9 @@
       if (c.kind === "choice") {
         const field = node("fieldset");
         field.append(node("legend", "Choose one answer"));
-        c.options.forEach(([text], j) => {
+        // Shown in a fixed, mixed order; the value stays the option's place in the data.
+        NarajosOptionOrder.stable(c.options.map(option => option[0]), c.prompt).forEach(j => {
+          const text = c.options[j][0];
           const label = node("label", null, "al-choice");
           const input = node("input");
           input.type = "radio";

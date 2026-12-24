@@ -1,3 +1,4 @@
+import "./option-order.js";
 import { curriculum, motionLessons, extraChecks, rampAngleQuestion, bigPictureAnswers, bigPictureSteps, bigPicturePoints, tryItPoints } from "./ks3-lessons.js";
 import { bigQuestionReview, modelAnswerBox, modelPointTicks } from "./ks3-big-question-review.js";
 import { homeActivity } from "./ks3-home-activities.js";
@@ -414,20 +415,21 @@ function bigPictureStep(step, renderVisual) {
   section.append(element("h3", step.heading));
   if (step.figure === "sitting-still") section.append(sittingStill());
   if (step.table) section.append(renderVisual(step.table));
-  section.append(scienceParagraph(step.text), renderQuestion(step.check, "big", 1));
+  section.append(scienceParagraph(step.text), renderQuestion(step.check, "big"));
   const parts = [section];
   if (step.bridge) parts.push(element("h3", step.bridge, "ks3-big-bridge"));
   return parts;
 }
 
-function renderQuestion(question, number, offset) {
+function renderQuestion(question, number) {
   const article = element("article", "", "practice-card");
   article.dataset.catchupCheck = "";
   const heading = element("h3", question.prompt);
   heading.id = "catchup-q" + number;
   article.setAttribute("aria-labelledby", heading.id);
-  const options = [...question.distractors];
-  options.splice(offset % 3, 0, [question.answer, question.correctFeedback, true]);
+  // The correct option must not sit in a predictable place: a fixed, mixed order for each question.
+  const written = [[question.answer, question.correctFeedback, true], ...question.distractors];
+  const options = globalThis.NarajosOptionOrder.stable(written.map(([label]) => label), question.prompt).map(i => written[i]);
   const choices = element("ul", "", "ks3-choices");
   for (const [answer, feedback, correct] of options) {
     const item = element("li");
@@ -577,7 +579,7 @@ function renderLesson(lesson, year, index) {
     }
     lesson.questions.forEach((question, questionIndex) => {
       if (inlineChecks[questionIndex] === index) {
-        explanation.append(renderQuestion(question, questionIndex + 1, questionIndex));
+        explanation.append(renderQuestion(question, questionIndex + 1));
       }
     });
   });
