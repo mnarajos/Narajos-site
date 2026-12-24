@@ -147,3 +147,35 @@ Facts that are not in the specification are given in the question (for example, 
 - `f171/1.2.2.causes`: how each named factor leads to its disorder. Version 8 asks how the factors "may influence the development" of the specified disorders; the lesson only named the pairs.
 
 Sources for facts: [NHS, AAA screening](https://www.nhs.uk/tests-and-treatments/abdominal-aortic-aneurysm-screening/) (widths and next steps); [NHS, sickle cell treatment](https://www.nhs.uk/conditions/sickle-cell-disease/treatment/); [NHS, MRSA](https://www.nhs.uk/conditions/mrsa/). The HPV chart is example data. Its pattern follows [Falcaro et al., Lancet 2021](https://pubmed.ncbi.nlm.nih.gov/34741816/), which found the largest fall in women offered the vaccine at 12 to 13; the values are invented.
+
+## Revise and Challenge questions for the points added to Learn (24 December 2026)
+
+Every point added to a lesson in pull requests 1433, 1450 and 1457 was checked against the question bank. Many had no question at all: sympathetic and parasympathetic neurones, somatic motor neurones, egestion, ammonia and urea, absorption of fats into the lymph, the artificial pancreas, and heart rate from an ECG. Others had a question only in the set for the whole section, so a student who revised the lesson did not meet it.
+
+`public/human-biology/lesson-points-revise.js` adds 44 questions for 21 lessons: 40 for Revise and 4 for Challenge. Contexts, data and drawings are our own; no run of seven words is shared with the 18 OCR documents checked.
+
+| Lesson | Revise | Challenge |
+| --- | --- | --- |
+| `f170/1.1.5.inheritance` | `lp-f170-dihybrid-count` | `lp-f170-dihybrid-one-carrier` |
+| `f170/1.2.2.nervousblood` | `lp-f170-neurone-names`, `lp-f170-neurone-features` | — |
+| `f170/2.1.2.vessels` | `lp-f170-organ-blood-table`, `lp-f170-exercise-flow` | — |
+| `f170/2.1.2.liver` | `lp-f170-liver-ammonia`, `lp-f170-hepatic-artery-blocked` | — |
+| `f170/2.1.2.gut` | `lp-f170-excretion-egestion`, `lp-f170-peristalsis-lost` | — |
+| `f170/2.1.2.kidney` | `lp-f170-adh-after-drinking`, `lp-f170-kidney-tired` | — |
+| `f170/2.1.2.airways` | `lp-f170-alveolus-difference`, `lp-f170-exercise-breathing` | — |
+| `f170/2.1.2.bonemuscle` | `lp-f170-bone-repair-order`, `lp-f170-fibrocytes-lost` | — |
+| `f170/2.1.4.artificial` | `lp-f170-artificial-pancreas-order`, `lp-f170-device-effects` | — |
+| `f170/2.2.2.transport` | `lp-f170-lymph-fatty-meal`, `lp-f170-lymph-three-functions` | — |
+| `f170/2.2.3.heartchecks` | `lp-f170-ecg-ten-seconds`, `lp-f170-ecg-exercise-trace` | `lp-f170-ecg-two-rhythms` |
+| `f170/2.2.3.othertests` | `lp-f170-test-benefits` | — |
+| `f170/3.2.1.divisions` | `lp-f170-somatic-autonomic`, `lp-f170-asleep-heart` | `lp-f170-beta-blocker-run` |
+| `f170/3.3.2.timing` | `lp-f170-cycle-order`, `lp-f170-gamete-patterns-evolved` | — |
+| `f170/4.1.4.cultures` | `lp-f170-aseptic-reasons`, `lp-f170-streak-plate-order` | — |
+| `f171/1.2.2.causes` | `lp-f171-factor-mechanism`, `lp-f171-road-asthma` | — |
+| `f171/2.1.transplants` | `lp-f171-rejection-recognises`, `lp-f171-transplant-who` | — |
+| `f171/2.2.autoimmune` | `lp-f171-das28-trend`, `lp-f171-immunosuppressant-infection` | — |
+| `f171/2.3.promotion` | `lp-f171-strategy-habits`, `lp-f171-milk-intolerance` | — |
+| `f171/3.2.2.classes` | `lp-f171-live-vaccine-order`, `lp-f171-herd-table` | `lp-f171-herd-school` |
+| `f171/4.1.practitioners` | `lp-f171-diagnosis-reasons`, `lp-f171-visible-screen` | — |
+
+Points left alone because the lesson already had a question on them: FSH and LH in males, remission and cure, polypharmacy, urinalysis, and the septal defects.
