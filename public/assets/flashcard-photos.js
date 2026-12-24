@@ -2,8 +2,10 @@
    This file is data only. Rules: docs/flashcard-standard.md, "Photo cards". Check: scripts/check-flashcard-photos.mjs.
 
    One entry per card: {key, deck, clue, answer, also, photos}
+   - deck: the topic. Human Biology uses the section, with "f171-" in front for F171.
    - key: short, letters and digits only. A student's saved progress uses it, so never change, reuse or delete one.
-   - clue: the last sentence is the question; anything before it is the setting. It must need the photo.
+   - clue: the last sentence is the question. The sentence before it says what the thing does or how it is used, so that
+     the photo and the text lead to the answer together. Never rely on the photo alone.
    - also: extra accepted answers.
    - photos: one or more keys from PHOTOS. With several, the card shows a different one at each review.
    PHOTOS: key -> [file, width, height, description, credit]
@@ -34,35 +36,110 @@ var PHOTOS={
  swellings:["/assets/catchup-photos/root-nodules-medicago.webp",730,487,"A pale root with seven short, rounded, pink swellings.",["Medicago italica root nodules 2",COMMONS+"Medicago_italica_root_nodules_2.JPG","Ninjatacoshell","CC BY-SA 3.0",SA3,"cropped, WebP"]],
  feltedroots:["/assets/catchup-photos/mycorrhizal-root-tips.webp",600,446,"Short, swollen root tips covered in a pale layer of fungus.",["Mycorrhizal root tips (amanita)",COMMONS+"Mycorrhizal_root_tips_(amanita).jpg","Ellen Larsson","CC BY 2.5","https://creativecommons.org/licenses/by/2.5/","WebP"]],
  windowsill:["/assets/own-photos/succulent-bent-toward-window.webp",960,1280,"A plant in a pot on a windowsill. Its stem curves towards the window.","own"],
- bands:["/assets/micrographs/hb-gel-electrophoresis.webp",720,540,"Six vertical lanes of glowing pink bands on a purple background.",["Gel electrophoresis 2",COMMONS+"Gel_electrophoresis_2.jpg","Mnolf","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0/","resized, WebP"]]
-};
-var CARDS={
+ bands:["/assets/micrographs/hb-gel-electrophoresis.webp",720,540,"Six vertical lanes of glowing pink bands on a purple background.",["Gel electrophoresis 2",COMMONS+"Gel_electrophoresis_2.jpg","Mnolf","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0/","resized, WebP"]],
+ clearcrystal:["/assets/keyword-pictures/diamond.webp",288,269,"A clear, colourless crystal with flat faces.",["Graphite-and-diamond-with-scale",COMMONS+"Graphite-and-diamond-with-scale.jpg","Robert M. Lavinsky","CC BY-SA 3.0",SA3,"cropped, WebP"]],
+ blacklump:["/assets/keyword-pictures/graphite.webp",403,421,"A shiny, dark grey solid with thin layers at its surface.",["Graphite-and-diamond-with-scale",COMMONS+"Graphite-and-diamond-with-scale.jpg","Robert M. Lavinsky","CC BY-SA 3.0",SA3,"cropped, WebP"]],
+ lilacflame:["/assets/catchup-photos/potassium-water.webp",500,622,"A pink and purple flame on the surface of water in a beaker.",["Potassium & water 39",COMMONS+"Potassium_%26_water_39.jpg","Ozone aurora / Philip Evans","CC BY-SA 3.0",SA3,"resized, WebP"]],
+ inkonpaper:["/assets/catchup-photos/black-ink-chromatography.webp",640,480,"Wet paper with an ink spot near the bottom. Red, green and black colours have spread up the paper.",["BlackInkChromatography",COMMONS+"BlackInkChromatography.jpg","Oscar","CC BY-SA 3.0",SA3,"cropped, WebP"]],
+ funnel:["/assets/contributed-photos/filtering-a-blue-liquid.webp",414,474,"A blue mixture is poured into folded paper in a funnel. Clear drops collect in the flask below.","meade"],
+ rateset:["/assets/contributed-photos/gas-syringe-rate-apparatus.webp",960,720,"A flask joined by a tube to a horizontal glass tube with a scale. A stop-clock stands in front.","meade"],
+ metera:["/assets/contributed-photos/ammeter-with-leads.webp",329,270,"A meter with a letter A on the front and two leads plugged in.","meade"],
+ meterv:["/assets/contributed-photos/voltmeter-with-leads.webp",310,270,"A meter with a letter V on the front and two leads plugged in.","meade"],
+ filings:["/assets/catchup-photos/iron-filings-magnet.webp",640,352,"Iron filings form curved lines around a bar magnet.",["Bar-magnet-iron-filings max",COMMONS+"Bar-magnet-iron-filings_max.jpg","MikeRun and Vera Wurmsdobler","CC BY-SA 4.0",SA4,"cropped, WebP"]],
+ nail:["/assets/catchup-photos/nail-electromagnet.webp",500,310,"Copper wire is wound around an iron nail and joined to a battery.",["Homemade Electromagnet",COMMONS+"Homemade_Electromagnet.jpg","Gina Clifford","CC BY-SA 3.0",SA3,"WebP"]],
+ warmhand:["/assets/catchup-photos/thermal-image-of-hand.webp",960,614,"A hand in false colours. The palm is red and yellow, and the sleeve is blue and green.",["Thermogram of normal hand, Wellcome Collection","https://wellcomecollection.org/works/ax2zp2qz","Thermal Vision Research","CC BY 4.0",BY4,"cropped, resized, WebP"]],
+ roseleaves:["/assets/catchup-photos/rose-black-spot-leaves.webp",960,732,"Rose leaves with dark patches. One leaf is turning yellow.",["Diplocarpon rosae","https://www.inaturalist.org/observations/330246032","Nicolas Schwab","CC BY-NC 4.0","https://creativecommons.org/licenses/by-nc/4.0/","cropped, brightened, resized, WebP"]],
+ rods:["/assets/catchup-photos/e-coli-sem.webp",720,605,"Electron micrograph of many smooth, rod-shaped cells.",["E. coli Bacteria",COMMONS+"E._coli_Bacteria_(7316101966).jpg","NIAID","Public domain",COMMONS+"E._coli_Bacteria_(7316101966).jpg","resized, WebP"]],
+ fingers:["/assets/catchup-photos/villi-human-small-intestine.webp",640,663,"Fluorescence micrograph. Tall, finger-like projections with a blue edge stand up from a lining.",["Villi from the small intestine, Wellcome Collection","https://wellcomecollection.org/works/s8aw7rxq","S. Schuller","CC BY 4.0",BY4,"resized, WebP"]],
+ testedleaf:["/assets/own-photos/leaf-starch-iodine.webp",720,672,"A leaf that is yellow-brown in some parts and blue-black in others.","own"],
+ bench:["/assets/contributed-photos/light-microscope-on-bench.webp",675,900,"An instrument with an eyepiece, objective lenses, a stage and focusing knobs.","meade"],
+ fishorgan:["/assets/catchup-photos/tuna-gills.webp",765,629,"Two dark red organs, each with many thin, parallel filaments.",["Tuna Gills in Situ cut",COMMONS+"Tuna_Gills_in_Situ_cut.jpg","Chris 73 / Wikimedia Commons","CC BY-SA 3.0",SA3,"cropped, WebP"]],
+ fishorgan2:["/assets/micrographs/wellcome-sturgeon-gill.webp",480,640,"A curved organ with a row of thin, parallel filaments.",["Sturgeon gill, Wellcome Collection","https://wellcomecollection.org/works/j987ugjq","Michael Frank, Royal College of Surgeons","CC BY 4.0",BY4,"resized, WebP"]],
+ shoot:["/assets/own-photos/potometer-set-up-with-ruler.webp",960,1280,"A leafy shoot joined to a glass tube of water, with a ruler beside the horizontal part.","own"],
+ openheart:["/assets/contributed-photos/lamb-heart-opened-valve.webp",750,1000,"An opened heart. White cords join thin flaps to the muscular wall.","meade"],
+ plate:["/assets/micrographs/hb-antibiotic-disc-plate.webp",720,713,"A plate covered in bacteria. Clear circles of different sizes surround most of the small white discs.",["Antibiotic sensitivity test",COMMONS+"Antibiotic_sensitivity_test.jpg","Dr Graham Beards","CC BY-SA 4.0",SA4,"resized, WebP"]],
+ spots:["/assets/required-practicals/rp7-leaf-chromatogram.webp",423,865,"A pale plate with green and yellow spots at different heights.",["Thin-layer chromatogram of leaf pigments","https://doi.org/10.32388/I14RGE.2","","CC BY 4.0",BY4,"cropped, WebP"]],
+ cellfolds:["/assets/micrographs/hb-ptec-microvilli-tem.webp",632,586,"Electron micrograph of the top of a cell. Many narrow, finger-like folds point upwards.",["Homan and colleagues, Scientific Reports 2016","https://www.nature.com/articles/srep34845","","CC BY 4.0",BY4,"one panel, cropped, WebP"]],
+ twogroups:["/assets/required-practicals/rp2-onion-telophase.webp",900,525,"Stained plant cells. One cell has two dark groups of chromosomes, one at each end.",["Mitosis in Onion Root",COMMONS+"Mitosis_in_Onion_Root_-_various_stages_(Metaphase_and_Telophase_with_cell_plate).jpg","Natalierussell77","CC BY-SA 4.0",SA4,"cropped, WebP"]],
+ tails:["/assets/micrographs/hb-sperm-stained.webp",720,540,"Four stained cells. Each has a small oval head and a long, thin tail.",["Sperm stained",COMMONS+"Sperm_stained.JPG","Bobjgalindo","CC BY-SA 3.0",SA3,"resized, WebP"]],
+ particles:["/assets/flashcard-photos/particles-with-tails.webp",513,540,"Electron micrograph of small particles. Each has a six-sided head and a thin tail.",["Viruses-07-02932-g002B-T4",COMMONS+"Viruses-07-02932-g002B-T4.png","Šimoliūnas and colleagues","CC BY 4.0",BY4,"cropped, WebP"]],
+ blowing:["/assets/clinical-photos/peak-flow-meter.webp",640,640,"A person blows into a white hand-held tube with a scale along it.","generated"],
+ cuff:["/assets/clinical-photos/blood-pressure-check.webp",640,640,"A person sits with a cuff around the upper arm. The cuff is joined to a small monitor.","generated"],
+ clip:["/assets/flashcard-photos/clip-on-finger.webp",340,260,"A small clip with a dark screen on the end of a finger.","generated"],
+ curvedcell:["/assets/micrographs/hb-sickle-cell-blood-film.webp",600,600,"A blood film. Most cells are round, and one is long, narrow and curved.",["Red Blood Cells in Sickle Cell Disease",COMMONS+"Red_Blood_Cells_in_Sickle_Cell_Disease.jpg","Gregory Kato","CC BY-SA 4.0",SA4,"resized, WebP"]],
+ filtering:["/assets/clinical-photos/haemodialysis.webp",640,640,"A person sits in a hospital chair. Tubes join one arm to a machine.","generated"]
+};var CARDS={
  gcse:[
-  {key:"chloroplast",deck:"b1",clue:"What are the small green structures inside these plant cells called?",answer:"Chloroplasts",also:["chloroplast"],photos:["pondweed"]},
-  {key:"nervecell",deck:"b1",clue:"What type of specialised cell is this?",answer:"Nerve cell",also:["nerve cells","neurone","neurones","neuron","neurons"],photos:["branches"]},
-  {key:"roothair",deck:"b1",clue:"This young root looks fuzzy at one end. Which specialised cells cause this?",answer:"Root hair cells",also:["root hair cell","root hairs","root hair"],photos:["seedling"]},
-  {key:"chromosome",deck:"b1",clue:"These came from the nucleus of one human cell. What are they called?",answer:"Chromosomes",also:["chromosome"],photos:["pairs"]},
-  {key:"stomata",deck:"b2",clue:"This is the surface of a leaf, seen with a microscope. What are openings like this called?",answer:"Stomata",also:["stoma","stomas"],photos:["lettuce","leafsurface"]},
-  {key:"redblood",deck:"b2",clue:"What type of blood cell is this?",answer:"Red blood cell",also:["red blood cells","red cell","red cells"],photos:["discs"]},
-  {key:"whiteblood",deck:"b2",clue:"Look at the cell with the purple nucleus. What type of blood cell is it?",answer:"White blood cell",also:["white blood cells","white cell","white cells"],photos:["lobed","roundnucleus2","horseshoe"]},
-  {key:"alveoli",deck:"b2",clue:"This is lung tissue, seen with an electron microscope. What are the hollows called?",answer:"Alveoli",also:["alveolus","air sacs","air sac"],photos:["hollows"]},
-  {key:"xylem",deck:"b2",clue:"Which plant tissue is made of the large, empty cells with red walls?",answer:"Xylem",also:["xylem tissue","xylem vessels","xylem vessel"],photos:["redwalls"]},
-  {key:"quadrat",deck:"b7",clue:"What is this piece of equipment called?",answer:"Quadrat",also:["quadrats","a quadrat"],photos:["frame"]},
-  {key:"refraction",deck:"p6",clue:"This pencil is straight. Which wave effect makes it look broken?",answer:"Refraction",also:["refraction of light"],photos:["pencil"]}
+  {key:"chloroplast",deck:"b1",clue:"Photosynthesis takes place in the small green structures inside these plant cells. What are they called?",answer:"Chloroplasts",also:["chloroplast"],photos:["pondweed"]},
+  {key:"nervecell",deck:"b1",clue:"This specialised cell carries electrical impulses around the body. What type of cell is it?",answer:"Nerve cell",also:["nerve cells","neurone","neurones","neuron","neurons"],photos:["branches"]},
+  {key:"roothair",deck:"b1",clue:"The fine white threads on this young root give it a large surface area for absorbing water. Which specialised cells form them?",answer:"Root hair cells",also:["root hair cell","root hairs","root hair"],photos:["seedling"]},
+  {key:"chromosome",deck:"b1",clue:"These came from the nucleus of one human cell. They are made of DNA and carry genes. What are they called?",answer:"Chromosomes",also:["chromosome"],photos:["pairs"]},
+  {key:"bacteria",deck:"b1",clue:"These cells have no nucleus. Their DNA is a single loop in the cytoplasm. What type of microorganism are they?",answer:"Bacteria",also:["bacterium","bacterial cells","bacterial cell"],photos:["rods"]},
+  {key:"microscope",deck:"b1",clue:"This instrument uses lenses to magnify cells, but it has a lower resolution than an electron microscope. What is it called?",answer:"Light microscope",also:["optical microscope"],photos:["bench"]},
+  {key:"villi",deck:"b1",clue:"These finger-like projections in the small intestine give a large surface area for absorbing food molecules. What are they called?",answer:"Villi",also:["villus"],photos:["fingers"]},
+  {key:"stomata",deck:"b2",clue:"Openings like this in the surface of a leaf let carbon dioxide diffuse in and water vapour diffuse out. What are they called?",answer:"Stomata",also:["stoma","stomas"],photos:["lettuce","leafsurface"]},
+  {key:"redblood",deck:"b2",clue:"These cells have no nucleus and carry oxygen around the body. What type of blood cell are they?",answer:"Red blood cells",also:["red blood cell","red cell","red cells"],photos:["discs"]},
+  {key:"whiteblood",deck:"b2",clue:"The cell with the purple nucleus helps to defend the body against pathogens. What type of blood cell is it?",answer:"White blood cell",also:["white blood cells","white cell","white cells"],photos:["lobed","roundnucleus2","horseshoe"]},
+  {key:"alveoli",deck:"b2",clue:"This is lung tissue, seen with an electron microscope. Oxygen diffuses from these air sacs into the blood. What are they called?",answer:"Alveoli",also:["alveolus"],photos:["hollows"]},
+  {key:"xylem",deck:"b2",clue:"The large cells with red walls are dead and hollow. They form tubes that carry water and mineral ions to the leaves. What is this tissue called?",answer:"Xylem",also:["xylem tissue","xylem vessels","xylem vessel"],photos:["redwalls"]},
+  {key:"blackspot",deck:"b3",clue:"This fungal disease causes purple or dark patches on the leaves of roses. The leaves often turn yellow and drop early. Which disease is it?",answer:"Rose black spot",also:["black spot"],photos:["roseleaves"]},
+  {key:"starch",deck:"b4",clue:"Iodine solution was added to this leaf. Some parts turned blue-black. Which substance is in those parts?",answer:"Starch",also:[],photos:["testedleaf"]},
+  {key:"quadrat",deck:"b7",clue:"This square frame is used to count the organisms in a small, known area. What is it called?",answer:"Quadrat",also:["quadrats","a quadrat"],photos:["frame"]},
+  {key:"potassium",deck:"c1",clue:"This Group 1 metal reacts with water, and the gas burns with a lilac flame. Which metal is it?",answer:"Potassium",also:[],photos:["lilacflame"]},
+  {key:"filtration",deck:"c1",clue:"This method separates an insoluble solid from a liquid. What is it called?",answer:"Filtration",also:["filtering"],photos:["funnel"]},
+  {key:"diamond",deck:"c2",clue:"This form of carbon is very hard, because each carbon atom has four strong covalent bonds. What is it called?",answer:"Diamond",also:[],photos:["clearcrystal"]},
+  {key:"graphite",deck:"c2",clue:"This form of carbon is soft, because its layers can slide over each other. It also conducts electricity. What is it called?",answer:"Graphite",also:[],photos:["blacklump"]},
+  {key:"gassyringe",deck:"c6",clue:"The long glass part on the right collects the gas from a reaction and measures its volume. What is it called?",answer:"Gas syringe",also:["a gas syringe"],photos:["rateset"]},
+  {key:"chromatog",deck:"c8",clue:"The colours in this ink have moved different distances up the paper. What is this method of separation called?",answer:"Chromatography",also:["paper chromatography"],photos:["inkonpaper"]},
+  {key:"ammeter",deck:"p2",clue:"This meter is connected in series to measure current. What is it called?",answer:"Ammeter",also:["an ammeter"],photos:["metera"]},
+  {key:"voltmeter",deck:"p2",clue:"This meter is connected in parallel to measure potential difference. What is it called?",answer:"Voltmeter",also:["a voltmeter"],photos:["meterv"]},
+  {key:"refraction",deck:"p6",clue:"Light changes direction as it passes from the water into the air, so this straight pencil looks broken. What is this effect called?",answer:"Refraction",also:["refraction of light"],photos:["pencil"]},
+  {key:"infrared",deck:"p6",clue:"This image was made by detecting the radiation that a warm hand emits. Which type of electromagnetic wave was detected?",answer:"Infrared",also:["infrared radiation","infrared waves","infra-red","IR"],photos:["warmhand"]},
+  {key:"magfield",deck:"p7",clue:"The iron filings show the region around a magnet where another magnet or magnetic material feels a force. What is this region called?",answer:"Magnetic field",also:["the magnetic field"],photos:["filings"]},
+  {key:"electromag",deck:"p7",clue:"This coil of wire around an iron nail acts as a magnet only when there is a current in the wire. What is it called?",answer:"Electromagnet",also:["an electromagnet"],photos:["nail"]}
  ],
  alevel:[
-  {key:"mitochond",deck:"a2",clue:"Which organelle runs across the centre of this electron micrograph?",answer:"mitochondrion",also:["mitochondria"],photos:["folds"]},
-  {key:"rougher",deck:"a2",clue:"Which organelle forms the parallel membranes around this nucleus?",answer:"rough endoplasmic reticulum",also:["RER","rough ER"],photos:["layers"]},
-  {key:"anaphase",deck:"a2",clue:"The chromosomes are blue and the spindle is red. Which stage of mitosis is shown?",answer:"anaphase",also:[],photos:["dividing"]},
-  {key:"lymphocyte",deck:"a2",clue:"Look at the cell with the purple nucleus. What type of white blood cell is it?",answer:"lymphocyte",also:["lymphocytes"],photos:["roundnucleus","roundnucleus2"]},
-  {key:"phagocyte",deck:"a2",clue:"Look at the cell with the purple nucleus. Is it a phagocyte or a lymphocyte?",answer:"phagocyte",also:["phagocytes","neutrophil","monocyte"],photos:["lobed","horseshoe"]},
-  {key:"guardcells",deck:"a3",clue:"This is the surface of a leaf. What are the two curved cells around the opening called?",answer:"guard cells",also:["guard cell"],photos:["lettuce","leafsurface"]},
-  {key:"homologous",deck:"a4",clue:"What name is given to the two chromosomes in each numbered pair?",answer:"homologous chromosomes",also:["homologous pair","homologous","homologous pairs"],photos:["pairs"]},
-  {key:"rootnodule",deck:"a5",clue:"What are the pink swellings on this root called?",answer:"root nodules",also:["root nodule","nodules","nodule"],photos:["swellings"]},
-  {key:"mycorrhiza",deck:"a5",clue:"A fungus is growing on these root tips. What is this association called?",answer:"mycorrhizae",also:["mycorrhiza","mycorrhizas"],photos:["feltedroots"]},
-  {key:"phototrop",deck:"a6",clue:"What is the name of the growth response shown by this plant?",answer:"phototropism",also:["positive phototropism"],photos:["windowsill"]},
-  {key:"quadrat",deck:"a7",clue:"What is this piece of equipment called?",answer:"quadrat",also:["quadrats","a quadrat"],photos:["frame"]},
-  {key:"gel",deck:"a8",clue:"Which technique separated the DNA fragments shown here?",answer:"gel electrophoresis",also:["electrophoresis"],photos:["bands"]}
+  {key:"mitochond",deck:"a2",clue:"The long organelle across the centre has a folded inner membrane and is the site of aerobic respiration. What is it called?",answer:"mitochondrion",also:["mitochondria"],photos:["folds"]},
+  {key:"rougher",deck:"a2",clue:"The parallel membranes around this nucleus have ribosomes on their surface. What is this organelle called?",answer:"rough endoplasmic reticulum",also:["RER","rough ER"],photos:["layers"]},
+  {key:"anaphase",deck:"a2",clue:"The spindle fibres (red) are pulling the chromatids (blue) to opposite poles of this cell. Which stage of mitosis is this?",answer:"anaphase",also:[],photos:["dividing"]},
+  {key:"telophase",deck:"a2",clue:"One of these cells has two dark groups of chromosomes that have reached opposite poles. Which stage of mitosis is it in?",answer:"telophase",also:[],photos:["twogroups"]},
+  {key:"lymphocyte",deck:"a2",clue:"The cell with the purple nucleus is a type of white blood cell that includes B cells and T cells. What is this type called?",answer:"lymphocyte",also:["lymphocytes"],photos:["roundnucleus","roundnucleus2"]},
+  {key:"phagocyte",deck:"a2",clue:"The cell with the purple nucleus is a type of white blood cell that engulfs and destroys pathogens. What is this type called?",answer:"phagocyte",also:["phagocytes","neutrophil","monocyte"],photos:["lobed","horseshoe"]},
+  {key:"zone",deck:"a2",clue:"Bacteria have not grown in the clear area around some of these antibiotic discs. What is this clear area called?",answer:"zone of inhibition",also:["inhibition zone"],photos:["plate"]},
+  {key:"microvilli",deck:"a3",clue:"These folds of the cell-surface membrane give the cell a larger surface area for absorption. What are they called?",answer:"microvilli",also:["microvillus"],photos:["cellfolds"]},
+  {key:"guardcells",deck:"a3",clue:"The two curved cells around an opening in this leaf surface open and close it. What are they called?",answer:"guard cells",also:["guard cell"],photos:["lettuce","leafsurface"]},
+  {key:"alveoli",deck:"a3",clue:"This is lung tissue. Gases are exchanged between the blood and the air in these hollows. What are they called?",answer:"alveoli",also:["alveolus"],photos:["hollows"]},
+  {key:"gills",deck:"a3",clue:"This is the gas exchange organ of a fish. It has many filaments, which are covered in lamellae. What is it called?",answer:"gills",also:["gill"],photos:["fishorgan","fishorgan2"]},
+  {key:"avvalve",deck:"a3",clue:"The white cords in this opened heart hold a valve that stops blood flowing back into the atrium. What type of valve is it?",answer:"atrioventricular valve",also:["atrioventricular","AV valve","AV","bicuspid valve","tricuspid valve","mitral valve"],photos:["openheart"]},
+  {key:"xylem",deck:"a3",clue:"The large, hollow cells with red walls are dead and strengthened with lignin. They carry water up the stem. What is this tissue called?",answer:"xylem",also:["xylem tissue","xylem vessels","xylem vessel"],photos:["redwalls"]},
+  {key:"potometer",deck:"a3",clue:"This apparatus measures the uptake of water by a leafy shoot, to estimate the rate of transpiration. What is it called?",answer:"potometer",also:["a potometer"],photos:["shoot"]},
+  {key:"homologous",deck:"a4",clue:"The two chromosomes in each numbered pair have the same genes at the same loci. What are they called?",answer:"homologous chromosomes",also:["homologous pair","homologous","homologous pairs"],photos:["pairs"]},
+  {key:"chloroplast",deck:"a5",clue:"The small green organelles in these cells contain thylakoid membranes and are the site of photosynthesis. What are they called?",answer:"chloroplasts",also:["chloroplast"],photos:["pondweed"]},
+  {key:"chromatog",deck:"a5",clue:"The pigments from a leaf have moved different distances up this plate. Which technique was used to separate them?",answer:"chromatography",also:["thin layer chromatography","thin-layer chromatography","TLC"],photos:["spots"]},
+  {key:"rootnodule",deck:"a5",clue:"These swellings on the root of a legume contain nitrogen-fixing bacteria. What are they called?",answer:"root nodules",also:["root nodule","nodules","nodule"],photos:["swellings"]},
+  {key:"mycorrhiza",deck:"a5",clue:"A fungus lives on these roots. It increases the surface area for absorbing water and mineral ions. What is this association called?",answer:"mycorrhizae",also:["mycorrhiza","mycorrhizas"],photos:["feltedroots"]},
+  {key:"phototrop",deck:"a6",clue:"This shoot has grown towards the light from the window. What is this growth response called?",answer:"positive phototropism",also:["phototropism"],photos:["windowsill"]},
+  {key:"quadrat",deck:"a7",clue:"This frame is placed at random coordinates to estimate the size of a plant population. What is it called?",answer:"quadrat",also:["quadrats","a quadrat"],photos:["frame"]},
+  {key:"gel",deck:"a8",clue:"DNA fragments have been separated by size, using an electric current. What is this technique called?",answer:"gel electrophoresis",also:["electrophoresis"],photos:["bands"]}
+ ],
+ human:[
+  {key:"redblood",deck:"1.1.1",clue:"These cells have no nucleus and carry oxygen around the body. What type of blood cell are they?",answer:"Red blood cells",also:["red blood cell","red cell","red cells","erythrocyte","erythrocytes"],photos:["discs"]},
+  {key:"microscope",deck:"1.1.2",clue:"This instrument uses lenses to magnify cells, but it has a lower resolution than an electron microscope. What is it called?",answer:"Light microscope",also:["optical microscope"],photos:["bench"]},
+  {key:"mitochond",deck:"1.1.3",clue:"The long organelle across the centre has a folded inner membrane and is the site of aerobic respiration. What is it called?",answer:"Mitochondrion",also:["mitochondria"],photos:["folds"]},
+  {key:"rougher",deck:"1.1.3",clue:"The parallel membranes around this nucleus have ribosomes on their surface. What is this organelle called?",answer:"Rough endoplasmic reticulum",also:["RER","rough ER"],photos:["layers"]},
+  {key:"chromosome",deck:"1.1.5",clue:"These came from the nucleus of one human cell. They are made of DNA and carry genes. What are they called?",answer:"Chromosomes",also:["chromosome"],photos:["pairs"]},
+  {key:"anaphase",deck:"1.1.5",clue:"The spindle fibres (red) are pulling the chromatids (blue) to opposite ends of this cell. Which stage of mitosis is this?",answer:"Anaphase",also:[],photos:["dividing"]},
+  {key:"alveoli",deck:"2.1.2",clue:"This is lung tissue. Oxygen diffuses from the air in these hollows into the blood. What are they called?",answer:"Alveoli",also:["alveolus"],photos:["hollows"]},
+  {key:"dialysis",deck:"2.1.3",clue:"This patient's kidneys have failed. The machine filters waste from the blood. What is this treatment called?",answer:"Dialysis",also:["haemodialysis","kidney dialysis"],photos:["filtering"]},
+  {key:"bpmonitor",deck:"2.2.3",clue:"The cuff on this person's arm inflates to measure blood pressure. What is the device called?",answer:"Sphygmomanometer",also:["blood pressure monitor"],photos:["cuff"]},
+  {key:"peakflow",deck:"2.2.3",clue:"This person is breathing out as hard and as fast as possible. The device shows the fastest speed that air leaves the lungs. What is it called?",answer:"Peak flow meter",also:["a peak flow meter","peak flow monitor"],photos:["blowing"]},
+  {key:"neurone",deck:"3.2.1",clue:"This specialised cell carries electrical impulses. What is it called?",answer:"Neurone",also:["neurones","neuron","neurons","nerve cell","nerve cells"],photos:["branches"]},
+  {key:"sperm",deck:"3.3.2",clue:"These male gametes each have a head and a long tail. They swim to the ovum. What are they called?",answer:"Sperm",also:["sperm cells","sperm cell","spermatozoa"],photos:["tails"]},
+  {key:"bacteria",deck:"4.1.1",clue:"These cells have no nucleus. They have 70S ribosomes, and many have a peptidoglycan cell wall. What type of microorganism are they?",answer:"Bacteria",also:["bacterium","bacterial cells","bacterial cell"],photos:["rods"]},
+  {key:"phage",deck:"4.1.5",clue:"These viruses have a head and a tail, and they infect bacteria. What are they called?",answer:"Bacteriophages",also:["bacteriophage","phage","phages"],photos:["particles"]},
+  {key:"sickle",deck:"f171-1.2.2",clue:"One of these red blood cells is curved, because of an inherited change in haemoglobin. Which disease causes this?",answer:"Sickle cell disease",also:["sickle cell","sickle cell anaemia","sickle cell anemia","sickle cell disorder"],photos:["curvedcell"]},
+  {key:"zone",deck:"f171-2.1",clue:"Bacteria have not grown in the clear area around some of these antibiotic discs. What is this clear area called?",answer:"Zone of inhibition",also:["inhibition zone"],photos:["plate"]},
+  {key:"oximeter",deck:"f171-4.2.2",clue:"This clip on the finger measures the percentage of haemoglobin that is carrying oxygen. What is the device called?",answer:"Pulse oximeter",also:["oximeter","a pulse oximeter"],photos:["clip"]}
  ]
 };
 function cards(course){

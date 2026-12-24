@@ -30,6 +30,14 @@ const f171Cards=f171Decks.flatMap(([sectionId,sectionTitle,items])=>items.map(([
  return card;
 }));
 /* Both exam units share one review: what is due, new cards from ticked topics, the Secure pile and the reminder. */
+/* Photo cards have their own IDs, so adding one never moves another card. */
+(window.KeystoneFlashPhotos?window.KeystoneFlashPhotos.cards("human"):[]).forEach(function(p){
+ const f171=p.deck.startsWith("f171-"),sectionId=p.deck.replace(/^f171-/,""),known=f171?f171Decks.find(d=>d[0]===sectionId):bySection[sectionId];
+ if(!known)return;
+ const card={id:(f171?"f171-":"f170-")+sectionId+"-photo"+p.key,sectionId,q:p.front,a:p.back,aliases:p.aliases,photos:p.photos};
+ if(f171)card.sectionTitle=known[1];else card.areaId=known.areaId;
+ byCard[card.id]=card;(f171?f171Cards:cards).push(card);
+});
 const allFlashCards=cards.concat(f171Cards);
 function flashTopicOf(c){return c.areaId||"f171-a"+String(c.sectionId).split(".")[0];}
 var review=scheduler.open("ocr-human-biology-f170");
@@ -44,7 +52,7 @@ var flashRules=window.KeystoneHumanBiologyFlashRules||{},FM=window.KeystoneFlash
 var runner=window.KeystoneFlashRunner?window.KeystoneFlashRunner.create({
  engineId:"ocr-human-biology-f170",storageKey:sessionKey,modeKey:"narajos-human-biology-review-mode-v1",
  render:render,esc:esc,fmt:esc,
- lookup:function(id){var c=byCard[id];return c?{id:c.id,deck:"hbio",front:c.q,back:c.a,aliases:c.aliases||[],note:c.explain||""}:null;},
+ lookup:function(id){var c=byCard[id];return c?{id:c.id,deck:"hbio",front:c.q,back:c.a,aliases:c.aliases||[],note:c.explain||"",photos:c.photos}:null;},
  /* Long answers cannot be typed word for word, so those cards use Flip it even in Type it mode. */
  typeable:function(base){return String(base.back).trim().split(/\s+/).length<=5;},
  /* F170: the card's own lesson. F171: the topic area's lessons, because some F171 sections have no lesson of their own. */
@@ -97,7 +105,7 @@ function scopeName(scope){
  return "F170";
 }
 function areaHtml(a){
- var count=a.sections.reduce(function(n,s){return n+s.cards.length;},0);
+ var count=a.sections.reduce(function(n,s){return n+cards.filter(function(c){return c.sectionId===s.id;}).length;},0);
  return '<article class="paper area-card"><span class="number">TOPIC AREA '+a.number+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.intro)+'</p><p class="summary">'+a.sections.length+' learning sections · '+count+' flashcards</p><div class="area-actions">'+link("area/"+a.id,"Explore topics","primary")+link("cards/"+a.id,"Flashcards")+link("practice/"+a.id,"Practice")+'</div></article>';
 }
 function kIcon(name){var E=window.KeystoneHumanChallenge;return E&&E.icon?E.icon(name):"▤";}
@@ -210,7 +218,7 @@ function cardsFor(scope){
  if(scope.startsWith("f171-"))return f171Cards.filter(c=>c.sectionId===scope.slice(5));
  if(scope==="all")return cards.slice();
  if(areaById[scope])return cards.filter(function(c){return c.areaId===scope;});
- if(bySection[scope])return bySection[scope].cards.slice();
+ if(bySection[scope])return cards.filter(function(c){return c.sectionId===scope;});
  return [];
 }
 function sectionsFor(scope){

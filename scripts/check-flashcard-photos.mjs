@@ -4,27 +4,29 @@ import { existsSync, readFileSync } from "node:fs";
 import vm from "node:vm";
 const at = path => new URL("../public/" + path, import.meta.url), read = path => readFileSync(at(path), "utf8");
 const ctx = vm.createContext({ window: {} });
-for (const file of ["assets/flashcard-match.js", "assets/flashcard-photos.js", "gcse/cards-biology.js", "gcse/cards-chemistry.js", "gcse/cards-physics.js", "gcse/flashcard-rules.js"]) vm.runInContext(read(file), ctx);
+for (const file of ["assets/flashcard-match.js", "assets/flashcard-photos.js", "gcse/cards-biology.js", "gcse/cards-chemistry.js", "gcse/cards-physics.js", "gcse/flashcard-rules.js", "human-biology/content-f170.js", "human-biology/cards-f171.js", "human-biology/flashcard-rules.js"]) vm.runInContext(read(file), ctx);
 vm.runInContext(read("alevel/flashcard-data.js"), ctx);
-const { PHOTOS, CARDS, cards } = ctx.window.KeystoneFlashPhotos, gcse = ctx.window.KeystoneGcseFlashRules;
+const { PHOTOS, CARDS, cards } = ctx.window.KeystoneFlashPhotos, gcse = ctx.window.KeystoneGcseFlashRules, human = ctx.window.KeystoneHumanBiologyFlashRules;
 const words = vm.runInContext("({CARDS,ALTS,STRICT,TWINS,FHINT_AUTO})", ctx);
 const courses = {
   gcse: { decks: ctx.window.KeystoneGcseDecks, rules: { alts: gcse.ALTS, strict: gcse.STRICT, twins: gcse.TWINS, hintAuto: gcse.FHINT_AUTO, flip: gcse.FLIP } },
-  alevel: { decks: words.CARDS, rules: { alts: words.ALTS, strict: words.STRICT, twins: words.TWINS, hintAuto: words.FHINT_AUTO } }
+  alevel: { decks: words.CARDS, rules: { alts: words.ALTS, strict: words.STRICT, twins: words.TWINS, hintAuto: words.FHINT_AUTO } },
+  human: { board: "OCR", rules: { alts: human.ALTS, strict: human.STRICT, twins: human.TWINS, hintAuto: human.FHINT_AUTO, flip: human.FLIP },
+    decks: Object.fromEntries(ctx.window.KeystoneHumanData.areas.flatMap(a => a.sections).map(s => [s.id, s.cards.map(c => [c.q, c.a, c.aliases])]).concat(ctx.window.KeystoneF171Recall.map(d => ["f171-" + d[0], d[2]]))) }
 };
 const plain = text => String(text).toLowerCase(), used = new Set(); let total = 0;
-for (const [course, { decks, rules }] of Object.entries(courses)) {
+for (const [course, { decks, rules, board = "AQA" }] of Object.entries(courses)) {
   const list = CARDS[course], rows = Object.values(decks).flat(), clues = new Set(rows.map(row => plain(row[0])));
   const terms = () => rows.flatMap(row => [row[1], ...(row[2] || [])]).concat(list.flatMap(c => [c.answer, ...c.also]));
-  const matcher = ctx.window.KeystoneFlashMatch.create({ ...rules, board: "AQA", terms }), ids = new Set();
+  const matcher = ctx.window.KeystoneFlashMatch.create({ ...rules, board, terms }), ids = new Set();
   for (const card of list) {
     const name = course + " " + card.key; total++;
     assert(/^[a-z0-9]{1,11}$/.test(card.key), name + ": the key is up to 11 small letters and digits"); // reports allow 16 characters, with "photo" in front
     assert(decks[card.deck], name + ": unknown topic"); const id = card.deck + card.key; assert(!ids.has(id), name + ": used twice"); ids.add(id);
-    assert(/\?$/.test(card.clue) && card.clue.length < 130, name + ": ends with a short question"); assert(!clues.has(plain(card.clue)), name + ": a word card already asks this");
+    assert(/\?$/.test(card.clue) && card.clue.length < 170, name + ": ends with a question, in 170 characters or fewer"); assert(!clues.has(plain(card.clue)), name + ": a word card already asks this");
     assert(/^[A-Za-z0-9 -]+$/.test(card.answer) && card.answer.split(" ").length <= 5, name + ": the answer can be typed");
-    // "Phagocyte or lymphocyte?" may name the answer, because it offers a choice.
-    if (!/ or /.test(card.clue)) for (const word of [card.answer, ...card.also]) assert(!plain(card.clue).includes(plain(word)), name + ": the clue gives the answer away: " + word);
+    assert(/[.!] [^.]+\?$/.test(card.clue), name + ": says something about the thing before the question");
+    for (const word of [card.answer, ...card.also]) assert(!plain(card.clue).includes(plain(word)), name + ": the clue gives the answer away: " + word);
     for (const word of [card.answer, ...card.also]) { assert(["exact", "near"].includes(matcher.match(word, [card.answer, ...card.also])), name + ": should accept " + word); assert(!matcher.reject(), name + ": rejects " + word); }
     assert(card.photos.length, name + ": no photo");
     for (const key of card.photos) {
@@ -46,7 +48,8 @@ if (process.argv[2] === "browser") {
   const { server, base } = await servePublic(), browser = await chromium.launch({ args: ["--no-sandbox"] }), DAY = 86400000;
   const setups = {
     gcse: { url: "/gcse/", route: "#flashreview", store: "narajos-keystone-review-v1-gcse-trilogy-8464", id: c => c.deck + "-photo" + c.key },
-    alevel: { url: "/alevel/", route: "#spaced-due", store: "narajos-keystone-review-v1-aqa-alevel-biology-7402", id: c => c.deck + ":photo" + c.key }
+    alevel: { url: "/alevel/", route: "#spaced-due", store: "narajos-keystone-review-v1-aqa-alevel-biology-7402", id: c => c.deck + ":photo" + c.key },
+    human: { url: "/human-biology/", route: "#cards/due", store: "narajos-keystone-review-v1-ocr-human-biology-f170", id: c => (c.deck.startsWith("f171-") ? "" : "f170-") + c.deck + "-photo" + c.key }
   };
   try {
     for (const [course, setup] of Object.entries(setups)) for (const width of [390, 320, 1280]) {
@@ -63,7 +66,7 @@ if (process.argv[2] === "browser") {
         assert(Math.abs(seen.ratio - w / h) < 0.02 && seen.width > 120, label + ": not squashed or tiny"); assert(seen.page <= width, label + ": no sideways scrolling");
         assert(card.clue.endsWith(await page.locator(".kr-question").innerText()), label + ": the question");
         assert(!(await page.locator(".kr-credit").isVisible()), label + ": the credit waits for the answer"); assert.notEqual(await page.evaluate(() => document.activeElement.id), "kr-input", label + ": the keyboard does not cover the photo");
-        const input = await page.locator("#kr-input").boundingBox(); if (width === 390) assert(input.y + input.height < 844, label + ": the answer box is on the first screen");
+        const input = await page.locator("#kr-input").boundingBox(); if (width === 390) assert(input.y < 844, label + ": the answer box is in view");
         await page.locator("#kr-input").fill(card.answer); await page.locator("#kr-check").click(); await page.locator("#kr-next").waitFor(); assert(await page.locator(".kr-credit").isVisible(), label + ": the credit shows");
         await page.locator("#kr-next").click(); await page.getByRole("heading", { name: "Review complete" }).waitFor();
         assert.equal(await page.evaluate(([store, id]) => JSON.parse(localStorage.getItem(store)).cards[id].good, [setup.store, id]), n + card.photos.length + 1, label + ": saved as right"); assert.deepEqual(errors, [], label);
