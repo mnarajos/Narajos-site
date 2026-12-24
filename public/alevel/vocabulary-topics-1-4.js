@@ -51,7 +51,7 @@
     word("monosaccharide", "Monosaccharide", "A single sugar unit, such as glucose.", { variants: ["monosaccharides"] }),
     word("disaccharide", "Disaccharide", "A sugar formed by the condensation of two monosaccharides.", { variants: ["disaccharides"], example: "Di- means two. Maltose contains two glucose units." }),
     word("glycosidic-bond", "Glycosidic bond", "The bond formed by a condensation reaction between two monosaccharides.", { variants: ["glycosidic bonds", "glycosidic link", "glycosidic links"] }),
-    word("isomer", "Isomer", "One of two or more compounds with the same molecular formula and different arrangements of atoms.", { status: "additional", support: "selective", variants: ["isomers"], sources: ["https://goldbook.iupac.org/terms/view/I03289"] }),
+    word("isomer", "Isomer", "Molecules with the same molecular formula but different structures, such as α-glucose and β-glucose.", { status: "additional", support: "selective", variants: ["isomers"], sources: ["https://goldbook.iupac.org/terms/view/I03289"] }),
     word("pentose", "Pentose", "A sugar with five carbon atoms.", { variants: ["pentoses", "pentose sugar", "pentose sugars"], example: "Ribose is a pentose." }),
     word("hexose", "Hexose", "A sugar with six carbon atoms.", { status: "additional", variants: ["hexoses"], example: "Glucose is a hexose." }),
     word("maltose", "Maltose", "A disaccharide made of two α-glucose molecules."),
@@ -147,12 +147,12 @@
   group(1, "water", ["monopoly"], [biology + "2-2-water", biology + "6-1-energy-and-metabolism"], [
     word("metabolite", "Metabolite", "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis.", { support: "selective", variants: ["metabolites"] }),
     word("metabolism", "Metabolism", "The sum of all the chemical reactions occurring in an organism or cell.", { status: "prerequisite", variants: ["metabolic reactions", "metabolic reaction"], topics: [1, 5, 6] }),
-    word("solute", "Solute", "A substance dissolved in a liquid.", { status: "prerequisite", support: "selective", variants: ["solutes"], topics: [1, 2, 3, 6] }),
-    word("solvent", "Solvent", "A substance that dissolves another substance. Water is the main solvent in cells.", { status: "prerequisite", variants: ["solvents"], topics: [1, 2, 5] }),
+    word("solute", "Solute", "The substance that dissolves in a solvent.", { status: "prerequisite", support: "selective", variants: ["solutes"], topics: [1, 2, 3, 6] }),
+    word("solvent", "Solvent", "The liquid that dissolves a solute.", { here: "Water is the main solvent in cells.", status: "prerequisite", variants: ["solvents"], topics: [1, 2, 5] }),
     word("ion", "Ion", "A charged particle formed when an atom or group of atoms gains or loses electrons.", { status: "prerequisite", variants: ["ions"], topics: [1, 2, 3, 5, 6], sources: [biology + "2-1-atoms-isotopes-ions-and-molecules-the-building-blocks"] }),
     word("cohesion", "Cohesion", "Attraction between particles of the same substance.", { here: "Hydrogen bonds make water molecules stick to one another.", topics: [1, 3] }),
     word("specific-heat-capacity", "Specific heat capacity", "The energy needed to raise the temperature of 1 kg of a substance by 1 °C."),
-    word("latent-heat-of-vaporisation", "Latent heat of vaporisation", "The energy needed for a liquid to turn into vapour at the same temperature.", { variants: ["latent heat of evaporation", "latent heat of vaporization"], support: "selective", here: "Water needs a relatively large amount of energy to evaporate, so evaporation can cool a surface." }),
+    word("latent-heat-of-vaporisation", "Latent heat of vaporisation", "The energy needed to change a liquid into a gas without changing its temperature; water's is large, so evaporation cools a surface.", { variants: ["latent heat of evaporation", "latent heat of vaporization"], support: "selective" }),
   ]);
 
   group(1, "pass1", ["enzymes", "sugars"], [biology + "34-3-digestive-system-processes"], [
@@ -228,7 +228,7 @@
 
   group(2, "membrane", ["lipids"], [biology + "5-1-components-and-structure", practical], [
     word("phospholipid-bilayer", "Phospholipid bilayer", "Two layers of phospholipids with water-facing heads and inward-facing tails.", { variants: ["phospholipid bilayers", "bilayer", "bilayers"], topics: [2, 3, 5] }),
-    word("fluid-mosaic-model", "Fluid-mosaic model", "A model of membranes in which lipids can move sideways and different proteins are scattered through the membrane.", { variants: ["fluid mosaic model", "fluid-mosaic", "fluid mosaic"] }),
+    word("fluid-mosaic-model", "Fluid-mosaic model", "A model of cell membranes as a mobile phospholipid bilayer containing proteins and other components.", { here: "Lipids can move sideways and different proteins are scattered through the membrane.", variants: ["fluid mosaic model", "fluid-mosaic", "fluid mosaic"] }),
     word("permeability", "Permeability", "How easily a substance can pass through a barrier.", { variants: ["permeable"], topics: [2, 6], here: "A membrane may allow some substances through more readily than others." }),
     word("partially-permeable", "Partially permeable", "Allows some substances through while blocking others.", { variants: ["selectively permeable", "semi-permeable", "semipermeable"], topics: [2, 3, 6], example: "A cell membrane lets water pass through much more readily than charged ions." }),
     word("tonoplast", "Tonoplast", "The membrane that surrounds a plant cell’s vacuole.", { status: "additional", variants: ["tonoplasts"], support: "selective", sources: [practical, biology + "4-3-eukaryotic-cells"] }),
@@ -381,7 +381,7 @@
   ]);
 
   group(3, "phloem", ["xylem", "active"], [biology + "30-5-transport-of-water-and-solutes-in-plants"], [
-    word("phloem", "Phloem", "Plant tissue that transports dissolved substances such as sucrose between different parts of a plant."),
+    word("phloem", "Phloem", "Plant tissue that transports dissolved sugars and other organic substances.", { here: "Sucrose is an example of a transported sugar." }),
     word("translocation", "Translocation (plants)", "Movement of dissolved sugars and other organic substances through phloem.", { variants: ["translocation", "translocated"], match: { cue: "phloem|sucrose|plant|sieve|source|sink|aphid" }, support: "selective" }),
     word("sieve-tube-element", "Sieve tube element", "A living cell that joins others end to end to form a tube carrying dissolved substances through the phloem.", { variants: ["sieve tube elements", "sieve tube", "sieve tubes"] }),
     word("companion-cell", "Companion cell", "A cell alongside a sieve tube that helps it function and can help move sugars into or out of the phloem.", { variants: ["companion cells"] }),
@@ -409,8 +409,8 @@
   group(4, "rnas", ["dnachrom"], [biology + "15-1-the-genetic-code", biology + "17-3-whole-genome-sequencing", biology + "17-5-genomics-and-proteomics"], [
     word("genome", "Genome", "All of the genetic material (DNA) that an organism has in its cells, including all its genes.", { variants: ["genomes"], here: "The genome includes DNA that does not code for proteins.", topics: [4, 8] }),
     word("proteome", "Proteome", "The full range of proteins that a cell or organism can produce.", { variants: ["proteomes"], support: "selective", topics: [4, 8], here: "Which of them are present at a given time depends on the cell type and conditions. Different cells can contain different proteins even though they have the same genome." }),
-    word("messenger-rna", "Messenger RNA", "An RNA copy of genetic instructions that a ribosome can read to make a protein chain.", { variants: ["mRNA"], topics: [4, 8] }),
-    word("transfer-rna", "Transfer RNA", "An RNA molecule that brings an amino acid to the ribosome and matches it to the messenger RNA instruction.", { variants: ["tRNA"], topics: [4, 8] }),
+    word("messenger-rna", "Messenger RNA", "Messenger RNA: a copy of genetic information transcribed from DNA that carries codons to a ribosome.", { here: "A ribosome reads it to assemble a protein chain.", variants: ["mRNA"], topics: [4, 8] }),
+    word("transfer-rna", "Transfer RNA", "Transfer RNA: a molecule with an anticodon that carries a specific amino acid to a ribosome during translation.", { here: "Its anticodon pairs with a complementary codon on messenger RNA.", variants: ["tRNA"], topics: [4, 8] }),
   ]);
 
   group(4, "transcription", ["rnas", "replication"], [biology + "15-3-eukaryotic-transcription", biology + "15-4-rna-processing-in-eukaryotes"], [
@@ -422,7 +422,7 @@
   ]);
 
   group(4, "translation", ["transcription", "code", "rnas"], [biology + "15-5-ribosomes-and-protein-synthesis"], [
-    word("translation", "Translation (protein synthesis)", "Using the sequence in messenger RNA to join amino acids in the right order and make a protein chain.", { variants: ["translation", "translated", "translating"], match: { cue: "RNA|ribosome|codon|polypeptide|protein|transcription|amino acid|gene" }, topics: [4, 8] }),
+    word("translation", "Translation (protein synthesis)", "Using an mRNA sequence at ribosomes to assemble a polypeptide.", { here: "Amino acids are joined in the order specified by the messenger RNA.", variants: ["translation", "translated", "translating"], match: { cue: "RNA|ribosome|codon|polypeptide|protein|transcription|amino acid|gene" }, topics: [4, 8] }),
     word("anticodon", "Anticodon", "Three bases on tRNA that pair with a complementary mRNA codon.", { variants: ["anticodons"], support: "selective" }),
   ]);
 
@@ -465,7 +465,7 @@
   ]);
 
   group(4, "aseptic", ["prok", "natsel"], [practical], [
-    word("aseptic-technique", "Aseptic technique", "Working in ways that reduce the chance that unwanted microorganisms enter a sample or spread from it.", { variants: ["aseptic techniques", "aseptic"], support: "selective" }),
+    word("aseptic-technique", "Aseptic technique", "Methods used to prevent unwanted microorganisms contaminating materials or samples.", { here: "It also reduces the spread of microorganisms from a sample.", variants: ["aseptic techniques", "aseptic"], support: "selective" }),
     word("antimicrobial", "Antimicrobial", "An agent that kills microorganisms or slows their growth.", { variants: ["antimicrobials", "antimicrobial agent", "antimicrobial agents"], support: "selective" }),
     word("zone-of-inhibition", "Zone of inhibition", "An area around an antimicrobial source where microbial growth has been prevented on agar.", { variants: ["zones of inhibition", "inhibition zone"], support: "selective" }),
   ]);

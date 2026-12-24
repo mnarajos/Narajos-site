@@ -299,6 +299,39 @@ Object.assign(pairs, {
   "gcse-light": "SCI-0499",
   "gcse-unbalanced-forces": "SCI-0939"
 } );
+Object.assign(pairs, {
+  "messenger-rna": "SCI-1089",
+  "transfer-rna": "SCI-1090",
+  "translation": "SCI-1045",
+  "phloem": "SCI-0667",
+  "aseptic-technique": "SCI-0065",
+  "calvin-cycle": "SCI-1056",
+  "rubisco": "SCI-1067",
+  "chromatography": "SCI-0158",
+  "stationary-phase": "SCI-0865",
+  "nitrogen-fixation": "SCI-1063",
+  "action-potential": "SCI-0013",
+  "antagonistic-pair": "SCI-0053",
+  "insulin": "SCI-0466",
+  "mark-recapture": "SCI-1084",
+  "conservation": "SCI-0201",
+  "transcription-factor": "SCI-1076",
+  "rna-interference": "SCI-1075",
+  "absorbance": "SCI-0004",
+  "significant-figures": "SCI-0833",
+  "confidence-interval": "SCI-0196",
+  "null-hypothesis": "SCI-0603",
+  "correlation": "SCI-0219"
+});
+Object.assign(pairs, {
+  "isomer": "SCI-1100",
+  "solute": "SCI-0840",
+  "solvent": "SCI-0842",
+  "latent-heat-of-vaporisation": "SCI-1121",
+  "fluid-mosaic-model": "SCI-1020",
+  "effector": "SCI-0280",
+  "facilitated-diffusion": "SCI-0992"
+});
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
@@ -308,4 +341,10 @@ assert.match(words.find(w=>w.id==='ks3-change-of-state').here,/substance stays t
 assert.match(words.find(w=>w.id==='ks3-enzyme').here,/Most enzymes are proteins/);
 assert.match(words.find(w=>w.id==='gcse-vector-physics').here,/magnitude means size/);
 assert.match(words.find(w=>w.id==='gcse-period-wave').here,/pass a point/);
+assert.match(words.find(w=>w.id==='nitrogen-fixation').here,/ammonia/);
+assert.match(words.find(w=>w.id==='insulin').here,/pancreatic beta cells/);
+assert.match(words.find(w=>w.id==='mark-recapture').here,/marked and released/);
+assert.match(words.find(w=>w.id==='solvent').here,/main solvent in cells/);
+assert.match(words.find(w=>w.id==='fluid-mosaic-model').here,/move sideways/);
+assert.match(row('SCI-0992').note,/does not require energy from ATP/);
 console.log('Course-specific wording: course splits, seventeen saved-card moves, picture links and reviewed glossary definitions checked.');

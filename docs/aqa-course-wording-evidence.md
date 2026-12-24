@@ -52,3 +52,9 @@ The remaining Human Biology meanings are reviewed: microscope resolution and scr
 A further five KS3 lessons use existing dictionary wording, retaining the unchanged-substance and most-enzymes-are-proteins explanations as help. Ten other KS3 links record deliberate introductory, practical or language-context differences. Cytoplasm, the particle model and protein remain under separate science review.
 
 A further 36 GCSE definitions use the existing course-tagged dictionary wording, including wave, genetics and materials meanings. The vector examples and the wave-period passing-a-point explanation remain as lesson help. Metallic bonding and other entries where the lesson holds a more specific assessment point remain for source review.
+
+A further 22 A-level definitions use existing course-tagged dictionary wording, with lesson-specific details retained as help. These include ATP and carbon fixation context, the role of pancreatic beta cells, nitrogen fixation to ammonia, marking and release in sampling, and the reference reading for absorbance.
+
+Facilitated diffusion retains the existing A-level lesson wording naming net movement down a concentration gradient through membrane proteins, supported by AQA 7402 §3.2.3, with its passive/no-ATP detail retained in the dictionary note and lesson help. Six other A-level meanings align to existing dictionary wording; the mobile-membrane and water-as-solvent contexts remain as help.
+
+Saturated and unsaturated fatty acids deliberately retain noun-form lesson definitions, while the dictionary headings define the corresponding adjectives in the fatty-acid context.

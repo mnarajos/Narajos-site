@@ -75,11 +75,11 @@
 
   add(5, "calvin", ["a5-lightdep"], [biology + "8-3-using-light-energy-to-make-organic-molecules"], [
     {id: "calvin-cycle", term: "Calvin cycle", variants: ["light-independent reaction", "light-independent reactions", "light independent reaction"],
-      meaning: "A set of reactions that uses carbon dioxide, ATP and reduced NADP to make small sugar molecules in a chloroplast."},
+      meaning: "Photosynthetic reactions that fix carbon dioxide and use ATP and reduced NADP to make sugars.", here: "These reactions take place in a chloroplast."},
     {id: "carbon-fixation", term: "Carbon fixation", variants: ["fixed carbon", "fixes carbon dioxide", "carbon dioxide is fixed"],
       meaning: "Taking carbon from carbon dioxide and making it part of an organic molecule.", here: "In the Calvin cycle, rubisco helps attach carbon dioxide to RuBP."},
     {id: "rubisco", term: "Rubisco",
-      meaning: "The enzyme that helps carbon dioxide react with RuBP at the start of the Calvin cycle."},
+      meaning: "An enzyme that catalyses carbon fixation in the Calvin cycle.", here: "Rubisco helps carbon dioxide react with RuBP."},
     {id: "rubp", term: "Ribulose bisphosphate", variants: ["RuBP", "ribulose-1,5-bisphosphate"],
       meaning: "The five-carbon molecule that combines with carbon dioxide in the Calvin cycle.", here: "The cycle makes new RuBP so it can continue."},
     {id: "glycerate-phosphate", term: "Glycerate 3-phosphate", variants: ["glycerate-3-phosphate", "glycerate phosphate", "GP"],
@@ -97,7 +97,7 @@
 
   add(5, "chromat", ["a5-lightdep"], [practical, practicalHandbook], [
     {id: "chromatography", term: "Chromatography", variants: ["paper chromatography"],
-      meaning: "A way to separate a mixture by letting it travel with a liquid or gas over a material that stays still."},
+      meaning: "Separating a mixture because different substances move at different rates through a stationary medium.", here: "The mobile phase can be a liquid or a gas."},
     {id: "solvent-front", term: "Solvent front", variants: ["solvent fronts"], support: "selective",
       meaning: "The furthest position reached by the solvent during paper chromatography."},
     {id: "origin-line", term: "Origin line", variants: ["pencil line", "baseline"], synonyms: ["start line"],
@@ -108,7 +108,7 @@
     {id: "chromatogram", term: "Chromatogram", variants: ["chromatograms"], support: "selective",
       meaning: "The pattern of spots or bands produced when chromatography separates a mixture."},
     {id: "mobile-phase", term: "Mobile phase", meaning: "The liquid or gas that moves and carries sample components in chromatography."},
-    {id: "stationary-phase", term: "Stationary phase", meaning: "The material that stays in place during chromatography. It interacts differently with each substance in the sample."}
+    {id: "stationary-phase", term: "Stationary phase", meaning: "The part of chromatography that stays in place as substances move through it.", here: "It interacts differently with each substance in the sample."}
   ]);
 
   add(5, "dcpip", ["a5-lightdep", "a2-osmosis"], [practical, practicalHandbook, biology + "8-2-the-light-dependent-reactions-of-photosynthesis"], [
@@ -211,7 +211,7 @@
     {id: "nitrification", term: "Nitrification", variants: ["nitrifying bacteria"], support: "selective",
       meaning: "Microbial oxidation of ammonium to nitrite and then nitrate.", here: "The conversions usually take place where oxygen is available."},
     {id: "nitrogen-fixation", term: "Nitrogen fixation", variants: ["nitrogen fixing", "nitrogen-fixing bacteria"], support: "selective",
-      meaning: "The conversion of nitrogen gas into ammonia.", here: "Some microorganisms, including bacteria in legume root nodules, carry out this process."},
+      meaning: "Conversion of nitrogen gas into nitrogen-containing compounds organisms can use.", here: "Some microorganisms, including bacteria in legume root nodules, convert nitrogen gas to ammonia."},
     {id: "denitrification", term: "Denitrification", variants: ["denitrifying bacteria"], support: "selective",
       meaning: "Microbial reduction of nitrates to nitrogen-containing gases, often nitrogen gas.", here: "It usually takes place where very little oxygen is available."},
     {id: "nitrate", term: "Nitrate", variants: ["nitrates", "nitrate ions"],
@@ -284,7 +284,7 @@
   add(6, "reflex", ["a6-tropisms"], [biology + "35-2-how-neurons-communicate"], [
     {id: "reflex-arc", term: "Reflex arc", variants: ["reflex arcs"], meaning: "The pathway taken by nerve impulses from a receptor to an effector in a reflex response."},
     {id: "effector", term: "Effector", variants: ["effectors"], support: "selective",
-      meaning: "A part of the body that carries out a response.", example: "A muscle can contract, or a gland can release a substance."},
+      meaning: "A muscle or gland that brings about a response.", example: "A muscle can contract, or a gland can release a substance."},
     {id: "sensory-neurone", term: "Sensory neurone", variants: ["sensory neurones", "sensory neuron", "sensory neurons"],
       meaning: "A nerve cell carrying impulses from receptors towards the central nervous system."},
     {id: "relay-neurone", term: "Relay neurone", variants: ["relay neurones", "intermediate neurone", "intermediate neurones", "interneurone"],
@@ -356,7 +356,7 @@
 
   add(6, "actionpot", ["a6-resting"], [biology + "35-2-how-neurons-communicate"], [
     {id: "action-potential", term: "Action potential", variants: ["action potentials"],
-      meaning: "A brief change in the voltage across a cell membrane that then returns towards its starting level.", here: "An action potential can travel along an axon as a nerve impulse."},
+      meaning: "A brief, rapid change in membrane potential that travels along an excitable cell membrane.", here: "The membrane potential then returns towards its starting level. An action potential can travel along an axon as a nerve impulse."},
     {id: "depolarisation", term: "Depolarisation", variants: ["depolarization", "depolarise", "depolarised", "depolarises", "depolarising"], support: "selective",
       meaning: "A change in membrane potential that makes the inside of a cell less negative than before.", here: "During an action potential, sodium ions entering a neurone produce depolarisation."},
     {id: "repolarisation", term: "Repolarisation", variants: ["repolarization", "repolarise", "repolarised", "repolarises"], support: "selective",
@@ -410,7 +410,7 @@
 
   add(6, "muscle", ["a6-synapse"], [biology + "38-4-muscle-contraction-and-locomotion"], [
     {id: "antagonistic-pair", term: "Antagonistic pair", variants: ["antagonistic pairs", "antagonistic muscles"], support: "selective",
-      meaning: "Two muscles that pull in opposite directions to move a body part back and forth."},
+      meaning: "Describes muscles working in pairs: one contracts while the other relaxes to move a joint.", here: "The two muscles pull in opposite directions."},
     {id: "myofibril", term: "Myofibril", variants: ["myofibrils"], support: "selective",
       meaning: "A long bundle of protein filaments inside a muscle cell.", here: "A myofibril is made of repeating units called sarcomeres."},
     {id: "sarcomere", term: "Sarcomere", variants: ["sarcomeres"], support: "selective",
@@ -460,7 +460,7 @@
       meaning: "Breaking down stored glycogen.", here: "The liver can release glucose into the blood as a result.", example: "The ending ‘lysis’ means splitting."},
     {id: "gluconeogenesis", term: "Gluconeogenesis", support: "selective",
       meaning: "Making new glucose from molecules that are not carbohydrates.", example: "The liver can make glucose from lactate, glycerol and some amino acids."},
-    {id: "insulin", term: "Insulin", meaning: "A hormone made by pancreatic beta cells that lowers blood glucose concentration.", here: "It helps some cells take up glucose and promotes storage as glycogen."},
+    {id: "insulin", term: "Insulin", meaning: "A hormone that lowers blood glucose concentration by promoting uptake and storage of glucose.", here: "It is released by pancreatic beta cells and promotes storage of glucose as glycogen."},
     {id: "glucagon", term: "Glucagon", meaning: "The hormone from the pancreas that raises blood glucose concentration.", here: "It is released by pancreatic alpha cells and signals the liver to release glucose."},
     {id: "target-cell", term: "Target cell", variants: ["target cells"], topics: [2, 6, 8], status: "prerequisite",
       meaning: "A cell that carries the right receptor to respond to a particular messenger."},
@@ -659,7 +659,7 @@
 
   add(7, "mrrc", ["a7-fieldwork"], [practical, practicalHandbook], [
     {id: "mark-recapture", term: "Mark–release–recapture", variants: ["mark-release-recapture", "mark release recapture", "mark–release–recapture method", "mark-recapture"], support: "selective",
-      meaning: "A way to estimate the size of a moving population by marking a first sample and checking how many previously marked individuals are in a later sample."},
+      meaning: "A sampling method that estimates population size using the proportion of marked organisms recaptured.", here: "A first sample is marked and released; a later sample is checked for marked individuals."},
     {id: "motile", term: "Motile", variants: ["motility"], status: "prerequisite", topics: [2, 7], support: "selective",
       meaning: "Able to move by itself.", here: "Mobile animals can move between sampling sites."}
   ]);
@@ -680,7 +680,7 @@
   ]);
 
   add(7, "conserve", ["a7-succession"], [biology + "47-4-preserving-biodiversity"], [
-    {id: "conservation", term: "Conservation", meaning: "Protecting or managing species, habitats and biodiversity."},
+    {id: "conservation", term: "Conservation", meaning: "Protecting living things, their habitats and natural resources.", here: "Conservation helps protect biodiversity."},
     {id: "deflected-succession", term: "Deflected succession", variants: ["plagioclimax"], status: "additional", support: "selective",
       meaning: "Succession changes course because of repeated disturbance or management, such as grazing or cutting."}
   ]);
@@ -727,7 +727,7 @@
       here: "A cell can change which genes it uses and how much product it makes.",
       match: {cue: "\\b(?:genes?|transcription|translation|DNA|mRNA|protein|promoter|epigen\\w*|alleles?)\\b"}},
     {id: "transcription-factor", term: "Transcription factor", variants: ["transcription factors", "transcriptional factor", "transcriptional factors"], support: "selective",
-      meaning: "A protein that binds to particular DNA sequences and helps increase or decrease transcription."},
+      meaning: "A protein that influences transcription by binding DNA or interacting with transcription machinery.", here: "Transcription factors can increase or decrease transcription."},
     {id: "promoter", term: "Promoter", variants: ["promoters", "promoter region", "promoter regions"],
       meaning: "A region of DNA near the start of a gene where the machinery that copies DNA into RNA can assemble."},
     {id: "oestrogen", term: "Oestrogen", variants: ["estrogen"], meaning: "A group of steroid hormones involved in reproduction and other body functions.", here: "Some oestrogens change gene activity in cells that contain the appropriate receptor."}
@@ -746,8 +746,8 @@
 
   add(8, "rnai", ["a8-transfac", "a4-translation"], [genomics, biology + "16-6-eukaryotic-translational-and-post-translational-gene-regulation"], [
     {id: "rna-interference", term: "RNA interference", variants: ["RNAi"],
-      meaning: "Small RNA molecules reduce the amount of protein made using a particular messenger RNA.",
-      here: "They can guide proteins to break down the messenger RNA or prevent it from being read."},
+      meaning: "A process where small RNAs reduce expression of matching genes.",
+      here: "They can guide proteins to break down the messenger RNA or prevent it from being read, reducing the amount of protein made."},
     {id: "sirna", term: "Small interfering RNA", variants: ["siRNA", "siRNAs"],
       meaning: "A short RNA that helps a cell find and silence messenger RNA with a matching sequence."}
   ]);

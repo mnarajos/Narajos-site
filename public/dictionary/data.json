@@ -5762,13 +5762,13 @@
       "id": "SCI-0992",
       "term": "facilitated diffusion",
       "sense": "General",
-      "definition": "Passive movement of substances down a gradient through membrane proteins.",
+      "definition": "Net movement of a substance down its concentration gradient through a membrane protein.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "note": "It is passive and does not require energy from ATP.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
       "aliases": [],
       "links": []
     },

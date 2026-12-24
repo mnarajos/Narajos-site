@@ -1603,7 +1603,8 @@
     "entry": "SCI-1054"
   },
   "saturated-fatty-acid": {
-    "entry": "SCI-1102"
+    "entry": "SCI-1102",
+    "differs": "The lesson defines a saturated fatty acid; the dictionary heading is the adjective in its fatty-acid context."
   },
   "second-messenger": {
     "entry": "SCI-1055"
@@ -1690,7 +1691,8 @@
     "entry": "SCI-1013"
   },
   "unsaturated-fatty-acid": {
-    "entry": "SCI-1103"
+    "entry": "SCI-1103",
+    "differs": "The lesson defines an unsaturated fatty acid; the dictionary heading is the adjective in its fatty-acid context."
   },
   "validity": {
     "entry": "SCI-0951"

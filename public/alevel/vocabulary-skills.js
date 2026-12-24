@@ -261,8 +261,8 @@
     {
       id: "absorbance", term: "Absorbance", variants: ["absorbance reading", "absorbance readings"],
       topics: [1, 2, 5, 6], prerequisites: ["tests"], status: "core", support: "selective",
-      meaning: "A number that rises as less light passes through a sample, compared with a reference reading.",
-      here: "In a clear coloured solution, more absorbing substance usually gives higher absorbance at the same wavelength.",
+      meaning: "A logarithmic measure of how much light a sample prevents from passing through.",
+      here: "A higher absorbance means less light passes through compared with a reference reading. In a clear coloured solution, more absorbing substance usually gives higher absorbance at the same wavelength.",
       sources: [practicals, colorimetry, assay], catchup: glucoseLesson,
     },
     {
@@ -386,7 +386,7 @@
     {
       id: "significant-figures", term: "Significant figures", variants: ["significant figure"],
       topics: allTopics, status: "prerequisite", support: "increased",
-      meaning: "The digits that show how far a number is given or rounded. Count from the first non-zero digit.",
+      meaning: "Digits used to express a measured or calculated value at a justified level of detail.", here: "Count from the first non-zero digit.",
       example: "0.036 has two significant figures, 3 and 6.",
       sources: [maths, "https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures"],
     },
@@ -421,8 +421,8 @@
     {
       id: "confidence-interval", term: "Confidence interval", variants: ["confidence intervals", "95% confidence interval", "95% confidence intervals"],
       topics: [4, 7], prerequisites: ["sampling", "stats"], status: "additional", support: "selective",
-      meaning: "A range calculated from sample data to estimate a population value, such as a mean.",
-      here: "A 95% method would give intervals containing the true value in about 95% of repeated samples, under its assumptions.",
+      meaning: "A range calculated by a method that captures the true population value at a stated long-run rate.",
+      here: "It is calculated from sample data to estimate a population value, such as a mean. A 95% method would give intervals containing the true value in about 95% of repeated samples, under its assumptions.",
       sources: [statistics + "8-introduction", "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm"], catchup: statsEvidenceLesson,
     },
     {
@@ -435,7 +435,7 @@
     {
       id: "null-hypothesis", term: "Null hypothesis", variants: ["null hypotheses"],
       topics: [4, 7], prerequisites: ["graphs"], status: "core", support: "selective",
-      meaning: "The starting claim tested against the data. It often says there is no difference or association in the wider population.",
+      meaning: "A starting claim that there is no difference, association or effect of the specified kind.", here: "In statistical tests this often concerns a wider population.",
       sources: [maths, nist], catchup: statsLesson,
     },
     {
@@ -494,8 +494,8 @@
     {
       id: "correlation", term: "Correlation", variants: ["correlated", "positive correlation", "negative correlation", "correlations"],
       topics: allTopics, prerequisites: ["graphs"], status: "core", support: "selective",
-      meaning: "A pattern where higher values of one variable tend to go with higher or lower values of another.",
-      here: "Correlation describes how variables change together. Other evidence is needed to show that one causes the other.",
+      meaning: "A relationship where two measured variables change together; it does not by itself prove cause.",
+      here: "As one variable increases, the other can tend to increase or decrease.",
       sources: [maths, statistics + "12-2-scatter-plots"], catchup: statsLesson,
     },
     {
