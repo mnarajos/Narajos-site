@@ -65,7 +65,7 @@
     {
       id: "percentage-uncertainty", term: "Percentage uncertainty", variants: ["percent uncertainty"],
       topics: allTopics, prerequisites: ["uncert"], status: "core", support: "selective",
-      meaning: "The size of the uncertainty expressed as a percentage of the measured value.",
+      meaning: "Absolute uncertainty divided by the measured value, multiplied by 100%.",
       sources: [measurement, maths], catchup: "#catchup-p3s-uncert",
     },
     {
@@ -85,7 +85,7 @@
     {
       id: "anomaly", term: "Anomaly", variants: ["anomalies", "anomalous result", "anomalous results"],
       synonyms: ["outlier"], topics: allTopics, status: "core", support: "selective",
-      meaning: "A result that stands out from the other results or from the pattern they show.",
+      meaning: "A value that appears inconsistent with the rest of a data set and should be investigated.",
       here: "Check whether there is a credible reason for it before deciding whether to exclude it.",
       sources: [measurement], catchup: measurementLesson,
     },
@@ -357,7 +357,7 @@
     {
       id: "proportional", term: "Directly proportional", variants: ["directly proportional to", "direct proportion", "proportional"],
       topics: allTopics, status: "prerequisite", support: "selective",
-      meaning: "Two quantities change by the same factor, so their ratio stays constant.",
+      meaning: "Describes quantities that change in a fixed ratio.",
       example: "If one quantity doubles, the other doubles too.",
       sources: [maths, dictionary + "proportional"], catchup: graphsLesson,
     },
@@ -371,7 +371,8 @@
     {
       id: "proportion", term: "Proportion", variants: ["proportions"],
       topics: allTopics, status: "prerequisite", support: "increased",
-      meaning: "The share of a whole made up by one part. Divide the part by the total.",
+      meaning: "The amount of something considered relative to the whole.",
+      here: "Divide the part by the total.",
       example: "If 3 out of 12 cells are dividing, the proportion is ⟦3|12⟧ = 0.25, or 25%.",
       sources: [maths, dictionary + "proportion"], catchup: "#catchup-a2-mitindex",
     },
@@ -427,7 +428,7 @@
     {
       id: "error-bars", term: "Error bars", variants: ["error bar", "SD bars", "SD bar"],
       topics: [4, 7], prerequisites: ["graphs", "sampling"], status: "core", support: "selective",
-      meaning: "Lines extending from plotted values to show spread or uncertainty.",
+      meaning: "A mark on a graph indicating the uncertainty or variability associated with a plotted value.",
       here: "Check the figure legend to see whether the lines show standard deviation, standard error or another quantity.",
       sources: [maths, "https://pmc.ncbi.nlm.nih.gov/articles/PMC2064100/"], catchup: statsEvidenceLesson,
     },
@@ -606,8 +607,7 @@
     {
       id: "evaluate", term: "Evaluate", variants: ["evaluate the claim", "evaluate the conclusion"],
       topics: allTopics, status: "prerequisite", support: "lookup",
-      meaning: "Make a judgement based on evidence.",
-      here: "Consider what the evidence supports, what limits it and how strong a conclusion you can draw.",
+      meaning: "Judge how strong something is by considering evidence, strengths and limitations.",
       sources: [commands, aqa + "/scheme-of-assessment"],
     },
     {

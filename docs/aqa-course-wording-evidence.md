@@ -38,3 +38,5 @@ Claude's review of the preceding batches also restores nerve impulses in the rel
 For A-level Chemistry activation energy, SCI-1180 preserves the existing more specific course definition about sufficient energy for a successful collision. GCSE retains the specification wording in SCI-0015, with collision detail in its note. The A-level Chemistry saved card follows the split; the GCSE card stays on its original ID.
 
 A further 26 GCSE Chemistry, Physics and practical-skills lesson definitions use their existing course-tagged dictionary wording. The reaction-profile equilibrium help that repeated the definition is removed; the gamma-ray help keeps the original unstable-nucleus context. Electrolysis, fractional distillation and other fuller lesson meanings are held for separate evidence review.
+
+Another 21 A-level Biology and practical-skills meanings use their existing course-tagged dictionary definitions. The proportion help retains the part-divided-by-total calculation. Context-rich scientific meanings such as amylase, the Calvin cycle and serial dilution remain under review.

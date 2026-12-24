@@ -191,8 +191,32 @@ Object.assign(pairs, {
   "gcse-gamma-ray": "SCI-0385",
   "gcse-acid-rain": "SCI-0012"
 });
+Object.assign(pairs, {
+  "covalent-bond": "SCI-0223",
+  "metabolism": "SCI-0540",
+  "organelle": "SCI-0619",
+  "magnification": "SCI-0519",
+  "tidal-volume": "SCI-0915",
+  "capillary": "SCI-0114",
+  "xylem": "SCI-0984",
+  "translocation": "SCI-0926",
+  "selection-pressure": "SCI-1085",
+  "adaptation": "SCI-0021",
+  "zone-of-inhibition": "SCI-0988",
+  "selective-reabsorption": "SCI-0823",
+  "dominant": "SCI-0271",
+  "recessive": "SCI-0756",
+  "speciation": "SCI-0847",
+  "percentage-uncertainty": "SCI-0649",
+  "anomaly": "SCI-0051",
+  "proportional": "SCI-0718",
+  "proportion": "SCI-0717",
+  "error-bars": "SCI-0329",
+  "evaluate": "SCI-0336"
+});
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
 assert.match(words.find(w=>w.id==='gcse-gamma-ray').here,/unstable atom/);
+assert.match(words.find(w=>w.id==='proportion').here,/Divide the part by the total/);
 console.log('Course-specific wording: course splits, sixteen saved-card moves, picture links and reviewed glossary definitions checked.');

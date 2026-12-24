@@ -44,7 +44,7 @@
     word("polymer", "Polymer", "A molecule made from a large number of monomers joined together.", { variants: ["polymers"], example: "Starch is a polymer of glucose.", topics: [1, 2] }),
     word("condensation-reaction", "Condensation reaction", "A reaction that joins molecules by forming a bond and releases a small molecule. In this course that small molecule is water.", { variants: ["condensation", "condensation reactions"], match: { cue: "reaction|join|bond|molecule|nucleotide|glycerol|glucose|peptide|synthesis|water" } }),
     word("hydrolysis", "Hydrolysis", "A reaction in which a molecule of water is used to break a chemical bond.", { support: "selective", variants: ["hydrolyse", "hydrolyses", "hydrolysed", "hydrolysing", "hydrolytic"], topics: [1, 3, 5, 6], example: "Splitting maltose into two glucose molecules uses one water molecule." }),
-    word("covalent-bond", "Covalent bond", "A bond formed when atoms share a pair of electrons.", { status: "prerequisite", variants: ["covalent bonds"], sources: [biology + "2-1-atoms-isotopes-ions-and-molecules-the-building-blocks"] }),
+    word("covalent-bond", "Covalent bond", "A strong bond formed when atoms share a pair of electrons.", { status: "prerequisite", variants: ["covalent bonds"], sources: [biology + "2-1-atoms-isotopes-ions-and-molecules-the-building-blocks"] }),
   ]);
 
   group(1, "sugars", ["monopoly"], [biology + "3-2-carbohydrates"], [
@@ -146,7 +146,7 @@
 
   group(1, "water", ["monopoly"], [biology + "2-2-water", biology + "6-1-energy-and-metabolism"], [
     word("metabolite", "Metabolite", "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis.", { support: "selective", variants: ["metabolites"] }),
-    word("metabolism", "Metabolism", "All the chemical reactions occurring in a cell or organism.", { status: "prerequisite", variants: ["metabolic reactions", "metabolic reaction"], topics: [1, 5, 6] }),
+    word("metabolism", "Metabolism", "The sum of all the chemical reactions occurring in an organism or cell.", { status: "prerequisite", variants: ["metabolic reactions", "metabolic reaction"], topics: [1, 5, 6] }),
     word("solute", "Solute", "A substance dissolved in a liquid.", { status: "prerequisite", support: "selective", variants: ["solutes"], topics: [1, 2, 3, 6] }),
     word("solvent", "Solvent", "A substance that dissolves another substance. Water is the main solvent in cells.", { status: "prerequisite", variants: ["solvents"], topics: [1, 2, 5] }),
     word("ion", "Ion", "A charged particle formed when an atom or group of atoms gains or loses electrons.", { status: "prerequisite", variants: ["ions"], topics: [1, 2, 3, 5, 6], sources: [biology + "2-1-atoms-isotopes-ions-and-molecules-the-building-blocks"] }),
@@ -166,7 +166,7 @@
   ]);
 
   group(2, "euk", [], [biology + "4-3-eukaryotic-cells"], [
-    word("organelle", "Organelle", "A specialised structure inside a cell that performs a particular job.", { variants: ["organelles"], example: "A mitochondrion is an organelle.", topics: [2, 5] }),
+    word("organelle", "Organelle", "A structure within a cell that performs a particular job, such as a nucleus or chloroplast.", { variants: ["organelles"], example: "A mitochondrion is an organelle.", topics: [2, 5] }),
     word("eukaryotic-cell", "Eukaryotic cell", "A cell with its main store of DNA enclosed inside a nucleus.", { variants: ["eukaryotic cells", "eukaryote", "eukaryotes", "eukaryotic"], topics: [2, 4, 8] }),
     word("nucleolus", "Nucleolus", "A region inside the nucleus where ribosomal RNA is made and ribosome parts start to come together.", { variants: ["nucleoli"], support: "selective" }),
     word("mitochondrion", "Mitochondrion", "A cell structure that carries out the later stages of aerobic respiration and supplies most of the cell’s ATP under aerobic conditions.", { variants: ["mitochondria"], topics: [2, 5, 6] }),
@@ -193,7 +193,7 @@
   ]);
 
   group(2, "micro", ["euk"], [practical, biology + "4-1-studying-cells"], [
-    word("magnification", "Magnification", "How many times larger an image is than the object it shows.", { variants: ["magnified"], topics: [2, 3] }),
+    word("magnification", "Magnification", "How many times larger an image is than the object itself.", { variants: ["magnified"], topics: [2, 3] }),
     word("micrograph", "Micrograph", "A picture made using a microscope.", { variants: ["micrographs"] }),
     word("scale-bar", "Scale bar", "A line on an image that shows how long that distance is in the real object.", { variants: ["scale bars"], topics: [2, 3] }),
     word("microscopy-resolution", "Resolution (microscopy)", "How close two points can be while still appearing as separate points in an image.", { variants: ["resolution", "microscope resolution", "resolving power"], match: { cue: "microscop|image|specimen|magnification|points|wavelength|electrons|separate" }, support: "selective", here: "Better resolution makes two points appear separate at a smaller distance." }),
@@ -320,7 +320,7 @@
   group(3, "ventilation", ["lungs"], [biology + "39-3-breathing"], [
     word("ventilation", "Ventilation", "Movement of air into and out of the lungs, or of air or water past another gas exchange surface.", { variants: ["ventilate", "ventilated"], here: "Breathing moves air, while gas exchange moves particular gases between air and blood." }),
     word("intercostal-muscle", "Intercostal muscle", "A muscle between two ribs. These muscles move the ribcage during breathing.", { variants: ["intercostal muscles", "external intercostal muscles", "internal intercostal muscles"], support: "selective" }),
-    word("tidal-volume", "Tidal volume", "The volume of air moved in or out in one breath.", { variants: ["tidal volumes"], catchup: "#catchup-a3-lungdata" }),
+    word("tidal-volume", "Tidal volume", "The volume of air moved in or out during one normal breath.", { variants: ["tidal volumes"], catchup: "#catchup-a3-lungdata" }),
   ]);
 
   group(3, "digestion", ["monopoly", "enzymes", "lipids"], [biology + "34-3-digestive-system-processes"], [
@@ -365,7 +365,7 @@
     word("lumen", "Lumen", "The space inside a tube or hollow structure.", { variants: ["lumens"], support: "selective", topics: [3, 5, 6], example: "Blood flows through the lumen of a blood vessel." }),
     word("endothelium", "Endothelium", "A single layer of cells lining the inside of blood vessels.", { variants: ["endothelial"], support: "selective" }),
     word("arteriole", "Arteriole", "A small branch of an artery that leads towards capillaries.", { variants: ["arterioles"], topics: [3, 6] }),
-    word("capillary", "Capillary (blood vessel)", "A very small blood vessel with a thin wall through which substances can pass between blood and tissues.", { variants: ["capillary", "capillaries"], match: { cue: "blood|vessel|arter|vein|tissue|exchange|flow|endothelium|pressure|alveol|lamell" }, topics: [2, 3, 6], sources: [aqa + specification[2], biology + "40-3-mammalian-heart-and-blood-vessels"] }),
+    word("capillary", "Capillary (blood vessel)", "A tiny blood vessel with thin walls allowing substances to exchange with tissues.", { variants: ["capillary", "capillaries"], match: { cue: "blood|vessel|arter|vein|tissue|exchange|flow|endothelium|pressure|alveol|lamell" }, topics: [2, 3, 6], sources: [aqa + specification[2], biology + "40-3-mammalian-heart-and-blood-vessels"] }),
     word("hydrostatic-pressure", "Hydrostatic pressure", "The pressure a fluid exerts against its surroundings.", { support: "selective", topics: [3, 6], here: "Blood pressure can push water and small solutes out through a capillary wall." }),
     word("interstitial-fluid", "Interstitial fluid", "The liquid in the spaces around tissue cells.", { variants: ["tissue fluid"], synonyms: ["intercellular fluid"], support: "selective", here: "It supplies cells with substances from the blood and receives wastes from cells. You may know it as tissue fluid." }),
     word("interstitial", "Interstitial", "Between the cells of a tissue.", { status: "additional", support: "selective", here: "Interstitial fluid is the liquid in the spaces around tissue cells." }),
@@ -374,7 +374,7 @@
   ]);
 
   group(3, "xylem", ["leafgas", "osmosis", "water"], [biology + "30-5-transport-of-water-and-solutes-in-plants"], [
-    word("xylem", "Xylem", "Plant tissue that transports water and mineral ions, mostly from the roots towards the leaves.", { topics: [3, 5] }),
+    word("xylem", "Xylem", "Plant tissue that transports water and mineral ions, mainly from roots to leaves.", { topics: [3, 5] }),
     word("transpiration", "Transpiration", "The loss of water vapour from a plant, mainly through stomata in its leaves.", { topics: [3, 5] }),
     word("transpiration-stream", "Transpiration stream", "The movement of water through the xylem from roots towards leaves.", { here: "Water is lost to the air from the leaves." }),
     word("cohesion-tension-theory", "Cohesion–tension theory", "The idea that loss of water from leaves pulls a continuous column of water up the xylem.", { variants: ["cohesion-tension theory", "cohesion tension theory", "cohesion-tension mechanism"], support: "selective", here: "Water molecules attract one another, so pulling at the top can move the column below." }),
@@ -382,7 +382,7 @@
 
   group(3, "phloem", ["xylem", "active"], [biology + "30-5-transport-of-water-and-solutes-in-plants"], [
     word("phloem", "Phloem", "Plant tissue that transports dissolved substances such as sucrose between different parts of a plant."),
-    word("translocation", "Translocation (plants)", "Movement of dissolved sugars and other substances through the phloem.", { variants: ["translocation", "translocated"], match: { cue: "phloem|sucrose|plant|sieve|source|sink|aphid" }, support: "selective" }),
+    word("translocation", "Translocation (plants)", "Movement of dissolved sugars and other organic substances through phloem.", { variants: ["translocation", "translocated"], match: { cue: "phloem|sucrose|plant|sieve|source|sink|aphid" }, support: "selective" }),
     word("sieve-tube-element", "Sieve tube element", "A living cell that joins others end to end to form a tube carrying dissolved substances through the phloem.", { variants: ["sieve tube elements", "sieve tube", "sieve tubes"] }),
     word("companion-cell", "Companion cell", "A cell alongside a sieve tube that helps it function and can help move sugars into or out of the phloem.", { variants: ["companion cells"] }),
     word("phloem-source", "Source (phloem)", "A part of a plant where assimilates are produced or released into phloem.", { variants: ["source", "sources"], match: { cue: "phloem|sieve|translocat|sucrose|sink" }, here: "Assimilates include sugars and amino acids.", example: "A mature leaf can supply sugar made in photosynthesis." }),
@@ -455,8 +455,8 @@
   group(4, "natsel", ["dnachrom", "mutation", "meiosisvar"], [biology + "18-1-understanding-evolution", biology + "19-1-population-evolution"], [
     word("genetic-diversity", "Genetic diversity", "The number of different alleles of each gene in a population.", { topics: [4, 7] }),
     word("natural-selection", "Natural selection", "Individuals with certain inherited features tend to leave more offspring in a particular environment. Over generations those features can become more common.", { topics: [4, 7] }),
-    word("selection-pressure", "Selection pressure", "An aspect of the environment that affects which inherited features make leaving offspring more likely.", { variants: ["selection pressures", "selective pressure"], support: "selective", topics: [4, 7] }),
-    word("adaptation", "Adaptation (evolution)", "An inherited feature that increases an organism’s chance of surviving and reproducing in a particular environment.", { variants: ["adaptation", "adaptations", "adapted"], match: { cue: "organism|surviv|reproduc|species|plant|animal|selection|environment|feature" }, topics: [3, 4, 7] }),
+    word("selection-pressure", "Selection pressure", "An environmental factor affecting which inherited traits improve survival or reproduction.", { variants: ["selection pressures", "selective pressure"], support: "selective", topics: [4, 7] }),
+    word("adaptation", "Adaptation (evolution)", "An inherited feature that improves survival or reproduction in a particular environment.", { variants: ["adaptation", "adaptations", "adapted"], match: { cue: "organism|surviv|reproduc|species|plant|animal|selection|environment|feature" }, topics: [3, 4, 7] }),
   ]);
 
   group(4, "selection", ["natsel"], [biology + "19-3-adaptive-evolution"], [
@@ -467,7 +467,7 @@
   group(4, "aseptic", ["prok", "natsel"], [practical], [
     word("aseptic-technique", "Aseptic technique", "Working in ways that reduce the chance that unwanted microorganisms enter a sample or spread from it.", { variants: ["aseptic techniques", "aseptic"], support: "selective" }),
     word("antimicrobial", "Antimicrobial", "An agent that kills microorganisms or slows their growth.", { variants: ["antimicrobials", "antimicrobial agent", "antimicrobial agents"], support: "selective" }),
-    word("zone-of-inhibition", "Zone of inhibition", "An area where a microorganism has failed to grow because of an agent being tested.", { variants: ["zones of inhibition", "inhibition zone"], support: "selective" }),
+    word("zone-of-inhibition", "Zone of inhibition", "An area around an antimicrobial source where microbial growth has been prevented on agar.", { variants: ["zones of inhibition", "inhibition zone"], support: "selective" }),
   ]);
 
   group(4, "species", [], [biology + "18-2-formation-of-new-species"], [
