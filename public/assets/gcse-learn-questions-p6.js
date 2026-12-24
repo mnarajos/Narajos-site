@@ -359,7 +359,7 @@ export const gcseLearnQuestionsP6 = {
     ["1.5 N", "You left out the length."],
     ["30 N", "Check the length. It is 0.2 m, not 20 m."]]
   ],
-  apply: ["A wire of length 25 cm carries a current of 2 A at right angles to a magnetic field. The force on the wire is 0.1 N. What is the magnetic flux density?", "0.2 T", "Change 25 cm to 0.25 m. Then B = F ÷ (I × l) = 0.1 ÷ (2 × 0.25) = 0.2 T.",
+  apply: ["A wire of length 25 cm carries a current of 2 A at right angles to a magnetic field. The force on the wire is 0.1 N. What is the magnetic flux density?", "0.2 T", "F = B I l, so B = ⟦F|I × l⟧. Change 25 cm to 0.25 m. B = ⟦0.1|2 × 0.25⟧ = 0.2 T.",
    ["0.002 T", "You did not change 25 cm to metres."],
    ["0.05 T", "You multiplied the numbers. Divide the force by I × l."],
    ["5 T", "You divided I × l by the force."]]

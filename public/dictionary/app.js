@@ -267,6 +267,7 @@
     'SCI-0940|alevel-biology': 'SCI-1195', // uncertainty
     'SCI-0940|gcse': 'SCI-1263', // GCSE uncertainty
     'SCI-0769|gcse': 'SCI-1262', // GCSE refraction
+    'SCI-0453|gcse': 'SCI-1264', // GCSE independent variable
     'SCI-0846|gcse': 'SCI-1194', // specialised cell
     'SCI-0720|alevel-biology': 'SCI-1193', // protein
     'SCI-0716|alevel-biology': 'SCI-1192', // prokaryotic cell

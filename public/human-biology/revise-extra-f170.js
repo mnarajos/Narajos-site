@@ -693,7 +693,7 @@
     "Both factors multiply together, so raising both increases the volume of blood pumped per minute.", "Multiply the two factors.");
   Q("ex-calc", "2.2.2", "apply", "Stroke volume is 70 cm³ and heart rate is 80 beats per minute. What is cardiac output?",
     ["5600 cm³ per minute", "150 cm³ per minute", "1.1 cm³ per minute", "560 cm³ per minute"], 0,
-    "Cardiac output = 70 × 80 = 5600 cm³ per minute.", "Multiply stroke volume by heart rate.");
+    "Cardiac output = stroke volume × heart rate = 70 × 80 = 5600 cm³ per minute.", "Multiply stroke volume by heart rate.");
   Q("ex-redistribute", "2.2.2", "apply", "During exercise, more blood flows to the muscles and less to the gut. Why?",
     ["Muscles need more oxygen and glucose for respiration","The gut needs more oxygen during exercise","Blood cannot flow to the gut during exercise","Muscles produce their own oxygen during exercise"], 0,
     "Blood is redirected to the tissues with the greatest demand, the working muscles.", "Which tissues have the highest demand?");

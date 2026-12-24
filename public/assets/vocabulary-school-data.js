@@ -1688,7 +1688,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-mitosis", term:"Mitosis", support:"selective",
       meaning:"A type of cell division that produces two genetically identical cells with the same number of chromosomes as the original cell."},
     {id:"gcse-stem-cell", term:"Stem cell", variants:["stem cells"],
-      meaning:"An unspecialised cell able to divide and produce specialised cells.", here:"An unspecialised cell is also called undifferentiated."}
+      meaning:"An undifferentiated cell able to divide and produce specialised cells.", here:"Undifferentiated means it has not yet become a particular type of body cell."}
   ]);
 
   group("biology", ["b2","b4"], "/science-catch-up/lesson/?topic=enzymes", [
@@ -1702,7 +1702,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-active-site", term:"Active site", variants:["active sites"], support:"selective",
       meaning:"The region of an enzyme that binds its substrate during a reaction."},
     {id:"gcse-denatured", term:"Denatured", variants:["denature","denatures","denaturation"], support:"selective",
-      meaning:"Changed in shape so that a protein no longer works properly.", here:"If an enzyme's active site changes shape, its substrate may no longer fit."},
+      meaning:"Changed in shape, so that a protein no longer works. In a denatured enzyme, the substrate no longer fits the active site."},
     {id:"gcse-digestion", term:"Digestion", variants:["digest","digested"],
       meaning:"Digestive enzymes break down large, insoluble molecules into small, soluble molecules, which can be absorbed into the blood."},
     {id:"gcse-bile", term:"Bile",
@@ -1738,18 +1738,18 @@ window.SiteVocabularyData.push({
     {id:"gcse-photosynthesis", term:"Photosynthesis", status:"prerequisite",
       meaning:"A process in which plants and algae use light energy to make glucose from carbon dioxide and water, releasing oxygen."},
     {id:"gcse-aerobic-respiration", term:"Aerobic respiration", support:"selective",
-      meaning:"Reactions in cells that use oxygen to transfer energy from substances such as glucose."},
+      meaning:"Reactions in cells that use oxygen to release energy from substances such as glucose."},
     {id:"gcse-anaerobic-respiration", term:"Anaerobic respiration", support:"selective",
-      meaning:"Reactions in cells that transfer energy from glucose without using oxygen.", here:"In human muscles, this produces lactic acid."},
+      meaning:"Reactions in cells that release energy from glucose without using oxygen.", here:"In human muscles, this produces lactic acid."},
     {id:"gcse-respiration", term:"Respiration", support:"selective",
-      meaning:"Chemical reactions in cells that transfer energy from substances such as glucose.", here:"Glucose can be used as a respiratory fuel. Aerobic respiration uses oxygen. Breathing moves air into and out of the lungs."},
+      meaning:"Chemical reactions in cells that release energy from substances such as glucose.", here:"Glucose can be used as a respiratory fuel. Aerobic respiration uses oxygen. Breathing moves air into and out of the lungs."},
     {id:"gcse-limiting-factor", term:"Limiting factor", variants:["limiting factors"], support:"selective",
       meaning:"A condition that restricts the rate of a process.", example:"Low light can limit photosynthesis."}
   ]);
 
   group("biology", ["b5"], "/science-catch-up/lesson/?topic=glucose-control", [
     {id:"gcse-homeostasis", term:"Homeostasis", support:"selective",
-      meaning:"Keeping the body's internal conditions within a narrow range, so that cells work at their best.", here:"The regulation of the internal conditions of a cell or organism to maintain optimum conditions for function in response to internal and external changes."},
+      meaning:"Keeping the body's internal conditions within a narrow range, so that cells and enzymes work at their best.", here:"The regulation of the internal conditions of a cell or organism to maintain optimum conditions for function in response to internal and external changes."},
     {id:"gcse-hormone", term:"Hormone", variants:["hormones"],
       meaning:"A chemical messenger carried in the blood from a gland to target organs."},
     {id:"gcse-insulin", term:"Insulin",
@@ -1768,7 +1768,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-chromosome", term:"Chromosome", variants:["chromosomes"],
       meaning:"A long, coiled DNA molecule carrying many genes.", here:"The DNA is associated with proteins."},
     {id:"gcse-gene", term:"Gene", variants:["genes"],
-      meaning:"A gene is a small section of DNA on a chromosome. Each gene codes for a particular sequence of amino acids, to make a specific protein."},
+      meaning:"A small section of DNA that codes for a specific protein.", here:"Each gene codes for a particular sequence of amino acids. Genes are found on chromosomes."},
     {id:"gcse-allele", term:"Allele", variants:["alleles"], support:"selective",
       meaning:"One of the different versions of a gene."},
     {id:"gcse-genotype", term:"Genotype", variants:["genotypes"], support:"selective",
@@ -1780,7 +1780,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-recessive", term:"Recessive allele", variants:["recessive alleles","recessive"], match:{cue:"allele|gene|inherit|dominant|genotype"},
       meaning:"A recessive allele is only expressed if two copies are present (therefore no dominant allele present)."},
     {id:"gcse-natural-selection", term:"Natural selection",
-      meaning:"The process in which organisms with advantageous inherited features are more likely to survive and reproduce, so those features can become more common."}
+      meaning:"Organisms with helpful inherited features are more likely to survive, reproduce and pass them on.", here:"Over many generations, those features can become more common."}
   ]);
 
   group("biology", ["b7"], "/science-catch-up/lesson/?topic=food-web-change", [
@@ -1998,9 +1998,9 @@ window.SiteVocabularyData.push({
     {id:"gcse-infrared-radiation", term:"Infrared radiation", variants:["infrared"], support:"selective",
       meaning:"Electromagnetic radiation longer in wavelength than visible red light, commonly emitted by warm objects.", here:"Infrared radiation can transfer energy by heating."},
     {id:"gcse-refraction-foundation", term:"Refraction", tiers:["F"], support:"selective",
-      meaning:"A change of direction caused by a change of speed."},
+      meaning:"A change in the direction of a wave, caused by a change in its speed."},
     {id:"gcse-refraction", term:"Refraction", tiers:["FH"], support:"selective",
-      meaning:"A change of direction caused by a change of speed.", here:"A wave travelling straight across the boundary may change speed without changing direction."}
+      meaning:"A change in the direction of a wave, caused by a change in its speed.", here:"A wave travelling straight across the boundary may change speed without changing direction."}
   ]);
 
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
@@ -2034,7 +2034,7 @@ window.SiteVocabularyData.push({
       meaning:"The smallest change in a measured quantity that an instrument can distinguish.",
       sources:[refs.science,"https://filestore.aqa.org.uk/resources/science/AQA-SCIENCE-GCSE-SUBJECT-VOCAB.PDF"]},
     {id:"gcse-independent-variable", term:"Independent variable", variants:["independent variables"],
-      meaning:"The factor whose values an investigator deliberately changes or selects."},
+      meaning:"The variable you choose to change.", here:"In some investigations you select the values instead, such as comparing two age groups."},
     {id:"gcse-dependent-variable", term:"Dependent variable", variants:["dependent variables"],
       meaning:"The outcome that is measured or recorded to see whether it changes with the independent variable."},
     {id:"gcse-control-variable", term:"Control variable", variants:["control variables"],
@@ -2102,7 +2102,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-physiology", term:"Physiology", support:"selective",
       meaning:"The study of how living organisms and their parts function.", example:"Heart physiology includes how the heart pumps blood."},
     {id:"aaq-homeostasis", term:"Homeostasis", support:"selective",
-      meaning:"The maintenance of a constant internal body environment.", here:"Internal conditions are regulated within suitable limits."},
+      meaning:"The maintenance of a constant internal body environment.", here:"Keeping the body's internal conditions within a narrow range, so that cells and enzymes work at their best."},
     {id:"aaq-infer", term:"Infer", variants:["inference","inferred"], support:"selective",
       meaning:"Use evidence and reasoning to reach a conclusion that is not stated directly."},
     {id:"aaq-inhibit", term:"Inhibit", variants:["inhibits","inhibited","inhibition"], support:"selective",
@@ -2249,7 +2249,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-cerebrospinal-fluid", term:"Cerebrospinal fluid", support:"selective",
       meaning:"Fluid surrounding and cushioning the brain and spinal cord."},
     {id:"aaq-neurone", term:"Neurone", variants:["neurones","neuron","neurons"], support:"selective",
-      meaning:"A nerve cell that carries electrical signals."},
+      meaning:"A nerve cell that carries electrical impulses."},
     {id:"aaq-synapse", term:"Synapse", variants:["synapses"], support:"selective",
       meaning:"A junction where a signal passes from one neurone to another cell."},
     {id:"aaq-neurotransmitter", term:"Neurotransmitter", variants:["neurotransmitters"], support:"selective",
@@ -2326,7 +2326,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-ionic-lattice","term":"Ionic lattice","variants":["ionic lattices"],"subjects":["chemistry"],"topics":["c2"],"meaning":"A regular, repeating arrangement of positive and negative ions."},
     {"id":"gcse-clone","term":"Clone","variants":["clones"],"subjects":["biology"],"topics":["b1","b6"],"meaning":"A cell or organism with the same genetic information as another."},
     {"id":"gcse-crude-oil","term":"Crude oil","subjects":["chemistry"],"topics":["c10","c7","c9"],"meaning":"A mixture of hydrocarbons formed from ancient organic material over geological time.", here:"Crude oil is separated into useful fuels."},
-    {"id":"gcse-surface-area-to-volume-ratio","term":"Surface area to volume ratio","subjects":["biology"],"topics":["b1"],"meaning":"The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units."},
+    {"id":"gcse-surface-area-to-volume-ratio","term":"Surface area to volume ratio","subjects":["biology"],"topics":["b1"],"meaning":"The surface area of an object divided by its volume.","here":"The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units."},
     {"id":"gcse-random-sampling","term":"Random sampling","subjects":["biology"],"topics":["b7"],"meaning":"Choosing where to take samples by chance, so that every possible choice has an equal chance of being picked."},
     {"id":"gcse-combustion","term":"Combustion","subjects":["chemistry"],"topics":["c5","c7","c9"],"meaning":"Burning. A substance reacts with oxygen and transfers energy to the surroundings.", here:"Combustion is burning."},
     {"id":"gcse-meiosis","term":"Meiosis","variants":["meiosises"],"subjects":["biology"],"topics":["b6"],"meaning":"A form of cell division that makes gametes (sex cells like egg and sperm) with half the usual number of chromosomes that are found in the body's cells."},
@@ -2530,7 +2530,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-fuel", term:"Fuel", variants:["fuels"], subjects:["chemistry"], topics:["c7","c9"], meaning:"A substance that releases useful energy when it reacts, often by burning."},
     {id:"gcse-distillation", term:"Distillation", variants:["distil","distilling"], subjects:["chemistry"], topics:["c10"], meaning:"Separating a liquid from a mixture by evaporating it and then condensing the vapour."},
     {id:"gcse-joule", term:"Joule", variants:["joules"], subjects:["physics"], topics:["p1"], meaning:"The unit of energy. Its symbol is J."},
-    {id:"gcse-thermal-energy", term:"Thermal energy", subjects:["physics"], topics:["p1"], meaning:"The total kinetic and potential energy of the particles in a system.", here:"Heating a substance either raises its temperature or changes its state."},
+    {id:"gcse-thermal-energy", term:"Thermal energy", subjects:["physics"], topics:["p1"], meaning:"The energy stored in an object because of its temperature.", here:"At a higher temperature, the particles have more kinetic energy."},
     {id:"gcse-air-resistance", term:"Air resistance", subjects:["physics"], topics:["p1","p5"], meaning:"A resistive force on an object moving through air."},
     {id:"gcse-newton", term:"Newton", variants:["newtons"], subjects:["physics"], topics:["p5"], meaning:"The unit of force. Its symbol is N."},
     {id:"gcse-gravity", term:"Gravity", subjects:["physics"], topics:["p5"], meaning:"The force of attraction between objects that have mass."},
