@@ -338,7 +338,7 @@ Object.assign(pairs, {
 Object.assign(pairs, {"mitochondrion":"SCI-1182","ribosome":"SCI-1183","dna":"SCI-1184","antibody":"SCI-1185","phospholipid":"SCI-1006","bohr-effect":"SCI-1026","reflex-arc":"SCI-0768","activation-energy":"SCI-1106"});
 Object.assign(pairs, {"microscopy-resolution":"SCI-1186", "compare":"SCI-1187", "explain":"SCI-0344", "gcse-gene":"SCI-1188", "gcse-surface-area":"SCI-1189", "plasmid":"SCI-1190", "chloroplast":"SCI-1191", "prokaryotic-cell":"SCI-1192", "gcse-specialised-cell":"SCI-1194", "measurement-uncertainty":"SCI-1195", "lymphocyte":"SCI-1196", "serial-dilution":"SCI-1197", "lipase":"SCI-1198", "gcse-metallic-bonding":"SCI-1199"});
 Object.assign(pairs, {
-  "surface-area-to-volume-ratio": "SCI-1266",
+  "surface-area-to-volume-ratio": "SCI-0891",
   "allele": "SCI-0035",
   "triplet": "SCI-1046",
   "hardy-weinberg": "SCI-1083",

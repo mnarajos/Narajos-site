@@ -14769,13 +14769,14 @@
       "id": "SCI-0891",
       "term": "surface area to volume ratio",
       "sense": "General",
-      "definition": "The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units.",
+      "definition": "The surface area of an object divided by its volume.",
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
-      "note": "A larger surface area to volume ratio usually makes exchange easier.",
+      "note": "The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units. A larger surface area to volume ratio usually makes exchange easier.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -18733,20 +18734,6 @@
       ],
       "note": "At a higher temperature, the particles have more kinetic energy.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
-      "aliases": [],
-      "links": []
-    },
-    {
-      "id": "SCI-1266",
-      "term": "surface area to volume ratio",
-      "sense": "AQA A-level Biology",
-      "definition": "The surface area of an object divided by its volume.",
-      "subject": "Biology",
-      "courses": [
-        "alevel-biology"
-      ],
-      "note": "The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units. A larger surface area to volume ratio usually makes exchange easier.",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification",
       "aliases": [],
       "links": []
     }
