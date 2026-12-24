@@ -141,7 +141,7 @@
       };
     },
     dil: function () {
-      var c1 = pick([2, 4, 5]), c2 = pick([0.1, 0.2, 0.4, 0.5]), v2 = pick([20, 50, 100]), v1 = r(c2 * v2 / c1), water = r(v2 - v1), unit = " mol dm⁻³";
+      var c1 = pick([2, 4, 5]), c2 = pick([0.1, 0.2, 0.4, 0.5]), v2 = pick([20, 50, 100]), v1 = r(c2 * v2 / c1), water = r(v2 - v1), unit = " mmol dm⁻³";
       return {
         q: "A student has a " + c1 + unit + " glucose solution. She needs " + v2 + " cm³ of a " + c2 + unit + " solution. Calculate the volumes of glucose solution and distilled water that she should use.",
         steps: [
