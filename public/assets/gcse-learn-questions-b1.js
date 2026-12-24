@@ -334,7 +334,7 @@ export const gcseLearnQuestionsB1 = {
    ["The movement of water only, through the cell wall of a plant", "Diffusion is for any particles in a gas or a solution."],
    ["The breaking down of large molecules into smaller ones in the gut", "This is digestion."]],
   parts: [
-   ["Which substance moves by osmosis?", "Water", "Osmosis is the diffusion of water.",
+   ["Which substance moves by osmosis?", "Water", "Osmosis is the movement of water through a partially permeable membrane.",
     ["Sugar", "Sugar molecules are too large to pass through the membrane."],
     ["Salt", "Osmosis is the movement of water only."],
     ["Oxygen", "Oxygen moves by diffusion. Osmosis is for water."]],
@@ -384,7 +384,7 @@ export const gcseLearnQuestionsB1 = {
     ["To move the food along the gut to the large intestine", "Muscles in the wall of the gut do this."]],
    ["Which process needs energy from respiration?", "Active transport", "Diffusion and osmosis do not need energy from the cell.",
     ["Diffusion", "This goes down a concentration gradient."],
-    ["Osmosis", "This is the diffusion of water."],
+    ["Osmosis", "This is the movement of water, and it does not need energy from respiration."],
     ["Both diffusion and osmosis", "Neither of them needs energy from the cell."]]
   ],
   apply: ["A poison stops respiration in the root hair cells of a plant. What happens to the uptake of mineral ions?", "It slows down or stops, because no energy is released", "Active transport needs energy from respiration.",

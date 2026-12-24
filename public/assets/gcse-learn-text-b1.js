@@ -180,17 +180,17 @@ export const gcseLearnTextB1 = {
   ]
  },
  "b1-osmosis": {
-  idea: "Osmosis is the diffusion of water through a partially permeable membrane.",
+  idea: "Osmosis is the movement of water from a higher water concentration to a lower water concentration, through a partially permeable membrane.",
   parts: [
-   ["What osmosis is", "Water can move into or out of a cell by osmosis. Osmosis is the diffusion of water from a dilute solution to a concentrated solution through a partially permeable membrane. A partially permeable membrane lets water molecules through, but not larger molecules such as sugar."],
+   ["What osmosis is", "Water can move into or out of a cell by osmosis. Water moves from a higher water concentration (a dilute solution) to a lower water concentration (a concentrated solution), through a partially permeable membrane. A partially permeable membrane lets water molecules through, but not larger molecules such as sugar."],
    ["Dilute and concentrated", "A dilute solution has a lot of water and only a little solute. So it has a high concentration of water. A concentrated solution has less water. Water moves from where its concentration is higher to where it is lower. The diagram below shows this."],
    ["Plant tissue in solutions", "Put a piece of potato into a concentrated sugar solution. Water moves out of the potato cells by osmosis, so the mass of the potato decreases. In water or a very dilute solution, water moves into the cells, so the mass increases."],
    ["The practical", "Cut potato cylinders to the same size. Blot each one dry and measure its mass. Put each cylinder into a different concentration of sugar solution. After a fixed time, take the cylinders out. Blot them dry again and measure the mass again. The photo below shows a piece of potato on a balance."],
-   ["Percentage change in mass", "The cylinders do not all start with the same mass. So calculate the percentage change in mass for each one. percentage change = change in mass ÷ initial mass × 100%. For example, a cylinder starts at 2.50 g and ends at 2.30 g. The change is −0.20 g. The percentage change is −0.20 ÷ 2.50 × 100% = −8%."]
+   ["Percentage change in mass", "The cylinders do not all start with the same mass. So calculate the percentage change in mass for each one.\nPercentage change = ⟦change in mass|initial mass⟧ × 100%\nFor example, a cylinder starts at 2.50 g and ends at 2.30 g.\nChange = 2.30 − 2.50 = −0.20 g\nPercentage change = ⟦−0.20|2.50⟧ × 100% = −8%"]
   ],
   watch: "Write that water moves by osmosis. Do not write that sugar or salt moves. And divide by the mass at the start, not the mass at the end.",
   take: [
-   "Osmosis is the diffusion of water from a dilute solution to a concentrated solution through a partially permeable membrane.",
+   "Osmosis is the movement of water from a higher water concentration to a lower water concentration, through a partially permeable membrane.",
    "Plant tissue loses mass in a concentrated solution and gains mass in a dilute solution.",
    "percentage change in mass = change in mass ÷ initial mass × 100%"
   ]
