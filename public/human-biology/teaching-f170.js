@@ -743,7 +743,7 @@ window.KeystoneHumanLessons = {
         ["Particles can still be taken inside.", "Less digestive enzyme reaches the enclosed material.", "Engulfed material may remain visible for longer or be broken down more slowly."],
         "Entry could look normal. Once inside, particles would receive fewer digestive enzymes, so their breakdown could be slower. Counting only how many particles enter could miss the defect.",
         ["Separate the evidence for entry from the evidence for breakdown."]),
-      practice: "f170-blood-cell-evidence",
+      practice: "1.1.1",
       further: [
         ["challenge/f170/p-cell-stem-benefits", "Explore stem cells and differentiation"],
         ["catchup/f170/1.1.1.surfaces", "Compare transporting and protective surfaces"],

@@ -8900,3 +8900,8 @@ In `public/assets/gcse-learn-figures.js`. They replace `sodiumChlorideTransfer`,
 
 - **`f171-antibiotic-discs.svg`** (`f171/2.1.plates`). One job: compare the clear zones around three antibiotic discs with a control disc. Bacteria grow up to the edge of disc P (resistant) and of the control disc.
 - **`f171-lyme-cases-bars.svg`** (`sa-f171-lyme-chart`). One job: read four values and find the period with most cases. The axis starts at zero. Example data.
+
+## 24 December 2026: figures for F170 lesson questions
+
+- **`f170-impulse-points.svg`** (`lp-f170-trace-match`, `lp-f170-trace-change`, `lp-f170-hyperpolar-harder`). One job: name the stage at four points and read values. B and C are at the same value, −20 mV, so the direction of the line has to be used.
+- **`f170-three-arteries.svg`** (`lp-f170-artery-three`). One job: tell a plaque from a bulge. The plaque lies inside the wall, under the lining. Numbers only, so the drawing does not give the answer.

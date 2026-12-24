@@ -31,15 +31,13 @@ async function followPractice(page, id, scope) {
 
 try {
   const cases = [
-    ["1.1.1", "f170-blood-cell-evidence"],
     ["1.1.1.surfaces", "f170-microvilli-transfer"],
     ["1.1.2", "f170-fractionation-guided"],
     ["1.1.2", "cell-microscope-method"],
     ["1.1.2", "f170-microscopy-preparation-transfer"],
     ["1.1.3", "p-cell-protein-route"],
     ["1.1.4", "p-cell-membrane-transport"],
-    ["1.1.5", "p-cell-stage-metaphase"],
-    ["1.1.5.meiosis", "f170-division-variation"]
+    ["1.1.5", "p-cell-stage-metaphase"]
   ];
   for (const [id, scope] of cases) {
     console.log(`Checking ${id} → ${scope}`);

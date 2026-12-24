@@ -508,7 +508,7 @@ function topicPracticeScope(unit,id){
   return own?"lesson-"+id+"-revise":null;
  }
  // An applied lesson (such as 4.1.ranges) with at least four Revise questions of its own opens those, not the set for the whole topic or section.
- if(focusedLessons[unit+"/"+id]&&/^\d+(?:\.\d+)*\.[a-z]/.test(id)&&(window.KeystoneHumanChallenges?.questions||[]).filter(q=>q.unit===unit&&q.catchup===id&&q.level!=="stretch").length>=4)return "lesson-"+id+"-revise";
+ if(/^\d+(?:\.\d+)*\.[a-z]/.test(id)&&(window.KeystoneHumanChallenges?.questions||[]).filter(q=>q.unit===unit&&q.catchup===id&&q.level!=="stretch").length>=4)return "lesson-"+id+"-revise";
  return focusedLessons[unit+"/"+id]?.practice||lessonFor(unit,id)?.practice||({"f173/a3":"3.4","f177/a3":"2.6","f174/3.1.2":"a3","f174/4.3.3":"a4"})[unit+"/"+id]||id;
 }
 function buildLink(unit,id,origin){
