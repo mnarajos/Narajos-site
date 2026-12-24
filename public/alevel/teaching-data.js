@@ -2602,8 +2602,8 @@ Object.assign(window.ALevelTeachingFamilies, {
     papers: ["p1", "p3"],
     principle:
       "Each organelle in a eukaryotic cell has a job. Link the structure to its function, and follow proteins from ribosome to rough ER to Golgi to secretion.",
-    keyFigure: "ALevelCatchupFigures:euk/0",
-    stepFigures: [null, "ALevelCatchupFigures:euk/0", "ALevelCatchupFigures:euk/0", "ALevelCatchupFigures:euk/1", "ALevelCatchupFigures:euk/1", "ALevelPlantFungus:euk/2", "ALevelCellOrganisation:euk/2"],
+    keyFigure: "ALevelCompactCells:euk/0",
+    stepFigures: [null, "ALevelCompactCells:euk/0", "ALevelCompactCells:euk/0", "ALevelCatchupFigures:euk/1", "ALevelCatchupFigures:euk/1", "ALevelPlantFungus:euk/2", "ALevelCellOrganisation:euk/2"],
     stepHeadings: [
       "",
       "The nucleus",
@@ -2654,8 +2654,8 @@ Object.assign(window.ALevelTeachingFamilies, {
     papers: ["p1", "p3"],
     principle:
       "Prokaryotic cells are smaller, have no nucleus or membrane-bound organelles, and have a murein cell wall and circular DNA. Viruses are not cells.",
-    keyFigure: "ALevelCatchupFigures:prok/0",
-    stepFigures: [null, "ALevelCatchupFigures:prok/0", "ALevelCatchupFigures:prok/0", "ALevelCatchupFigures:prok/0", null],
+    keyFigure: "ALevelCompactCells:prok/0",
+    stepFigures: [null, "ALevelCompactCells:prok/0", "ALevelCompactCells:prok/0", "ALevelCompactCells:prok/0", null],
     stepHeadings: [
       "",
       "No nucleus, no membrane-bound organelles",
@@ -2787,8 +2787,8 @@ Object.assign(window.ALevelTeachingFamilies, {
     papers: ["p1", "p3"],
     principle:
       "Diffusion is the net movement of molecules down a concentration gradient. Small non-polar molecules cross the bilayer directly; ions and polar molecules need channel or carrier proteins. Neither uses ATP.",
-    keyFigure: "ALevelCatchupFigures:diffusion/0",
-    stepFigures: [null, "ALevelCatchupFigures:diffusion/0", "ALevelCatchupFigures:diffusion/0", "ALevelCatchupFigures:diffusion/0", null, "ALevelCellReuseFigures:diffusion/1"],
+    keyFigure: "ALevelCompactCells:diffusion/0",
+    stepFigures: [null, "ALevelCompactCells:diffusion/0", "ALevelCompactCells:diffusion/0", "ALevelCompactCells:diffusion/10", null, "ALevelCellReuseFigures:diffusion/1"],
     stepHeadings: [
       "",
       "Simple diffusion",
