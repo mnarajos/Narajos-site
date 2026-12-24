@@ -182,7 +182,7 @@ export const gcseLearnTextP6 = {
  "p7-motor": {
   idea: "This is Higher tier content. A wire that carries a current in a magnetic field experiences a force.",
   parts: [
-   ["The motor effect", "A wire that carries a current has its own magnetic field. Put the wire between the poles of a magnet. The two magnetic fields interact. The magnet and the wire exert a force on each other. This is called the motor effect."],
+   ["The motor effect", "A wire that carries a current has its own magnetic field. Put the wire between the poles of a magnet. The two magnetic fields interact. The magnet and the wire exert a force on each other. This is called the motor effect. The photo below shows a simple motor that uses it."],
    ["Fleming’s left-hand rule", "Fleming’s left-hand rule gives the direction of the force. Hold the thumb and the first two fingers of your left hand at right angles to each other. The first finger points along the field, from north to south. The second finger points along the current, from positive to negative. The thumb then shows the force. The diagram below shows this."],
    ["Reversing the force", "If you reverse the current, the force is reversed. If you reverse the magnetic field, the force is also reversed. If you reverse both, the direction of the force stays the same."],
    ["The size of the force", "The force is larger if the current is larger. It is larger if the magnetic field is stronger. It is also larger if a greater length of wire is in the field. The strength of a magnetic field is called the magnetic flux density. Its unit is the tesla (T)."],

@@ -426,7 +426,7 @@ export const gcseLearnTextB3 = {
  "b3-vaccination": {
   idea: "A vaccine makes memory cells, so the body responds quickly if the real pathogen enters later.",
   parts: [
-   ["What a vaccine contains", "Vaccination introduces small quantities of dead or inactive forms of a pathogen into the body. A pathogen is a microorganism that causes disease. The dead or inactive pathogen does not make the person ill."],
+   ["What a vaccine contains", "Vaccination introduces small quantities of dead or inactive forms of a pathogen into the body. A pathogen is a microorganism that causes disease. The dead or inactive pathogen does not make the person ill. The image below shows a vaccination."],
    ["Making antibodies", "The vaccine stimulates white blood cells to produce antibodies. The antibodies are specific. This means they act against only this pathogen."],
    ["Memory cells", "Some of the white blood cells become memory cells. Memory cells stay in the body for a long time."],
    ["If the pathogen enters later", "If the same pathogen enters the body again, the memory cells recognise it. The white blood cells respond quickly and produce the correct antibodies. They also produce more of them. So the pathogen is destroyed before the person becomes ill. The graph below shows the two responses."],
@@ -442,7 +442,7 @@ export const gcseLearnTextB3 = {
  "b4-exercise": {
   idea: "During exercise, the body supplies the muscles with more oxygen. If the supply is too low, the muscles respire anaerobically.",
   parts: [
-   ["More energy is needed", "During exercise, the muscles contract more often and with more force. So they need more energy. The energy is transferred by respiration. So the muscle cells need more oxygen and more glucose."],
+   ["More energy is needed", "During exercise, the muscles contract more often and with more force. So they need more energy. The energy is transferred by respiration. So the muscle cells need more oxygen and more glucose. The photo below shows a test that measures how much oxygen the body uses."],
    ["How the body responds", "During exercise, the heart rate, the breathing rate and the breath volume increase. So more oxygenated blood reaches the muscles. The graph below shows the heart rate of one person before, during and after exercise."],
    ["Anaerobic respiration", "If the muscles do not get enough oxygen, they also respire anaerobically. In muscles: glucose → lactic acid. The glucose is not completely oxidised. So much less energy is transferred than in aerobic respiration."],
    ["Lactic acid and fatigue", "Lactic acid builds up in the muscles. This creates an oxygen debt. During long periods of vigorous activity, the muscles become fatigued. They stop contracting efficiently."],
@@ -458,7 +458,7 @@ export const gcseLearnTextB3 = {
  "b5-nervous": {
   idea: "A reflex action is rapid and automatic because the impulse does not pass through the conscious part of the brain.",
   parts: [
-   ["What the nervous system does", "The nervous system lets humans react to their surroundings and coordinate their behaviour. Receptors detect a stimulus, which is a change in the surroundings. Information passes along neurones as electrical impulses to the central nervous system (CNS). The CNS is the brain and the spinal cord."],
+   ["What the nervous system does", "The nervous system lets humans react to their surroundings and coordinate their behaviour. Receptors detect a stimulus, which is a change in the surroundings. Information passes along neurones as electrical impulses to the central nervous system (CNS). The CNS is the brain and the spinal cord. The scan below shows part of the CNS."],
    ["From stimulus to response", "The CNS coordinates the response. It sends impulses to an effector. An effector is a muscle, which contracts, or a gland, which secretes a hormone. The order is: stimulus → receptor → coordinator → effector → response."],
    ["Reflex actions", "A reflex action is automatic and rapid. It does not involve the conscious part of the brain. So it protects the body from harm. The pathway is called a reflex arc: receptor → sensory neurone → relay neurone → motor neurone → effector. The flow chart below shows it."],
    ["Synapses", "A synapse is the gap between two neurones. An electrical impulse cannot cross the gap. Instead, a chemical is released from the first neurone. It diffuses across the gap. Then it starts a new electrical impulse in the next neurone. The diagram below shows a synapse."],
@@ -474,7 +474,7 @@ export const gcseLearnTextB3 = {
  "b5-glucose": {
   idea: "The pancreas monitors the blood glucose concentration and controls it with hormones.",
   parts: [
-   ["The pancreas", "The blood glucose concentration is monitored and controlled by the pancreas. After a meal, glucose is absorbed into the blood. So the blood glucose concentration rises."],
+   ["The pancreas", "The blood glucose concentration is monitored and controlled by the pancreas. After a meal, glucose is absorbed into the blood. So the blood glucose concentration rises. The photo below shows one way to measure it."],
    ["Insulin", "If the blood glucose concentration is too high, the pancreas produces the hormone insulin. Insulin causes glucose to move from the blood into cells. In liver and muscle cells, excess glucose is converted to glycogen for storage. So the blood glucose concentration falls."],
    ["Type 1 diabetes", "In Type 1 diabetes, the pancreas fails to produce sufficient insulin. So the blood glucose concentration can become very high. Type 1 diabetes is normally treated with insulin injections. The graph below compares a person who has diabetes with a person who does not."],
    ["Type 2 diabetes", "In Type 2 diabetes, the body cells no longer respond to the insulin that the pancreas produces. Obesity is a risk factor. Type 2 diabetes is commonly treated with a carbohydrate-controlled diet and regular exercise."],
@@ -491,7 +491,7 @@ export const gcseLearnTextB3 = {
   idea: "Four hormones control the menstrual cycle: FSH, LH, oestrogen and progesterone.",
   parts: [
    ["Puberty", "During puberty, reproductive hormones cause secondary sex characteristics to develop. Oestrogen is the main female reproductive hormone. It is produced in the ovaries. Testosterone is the main male reproductive hormone. It is produced by the testes, and it stimulates sperm production."],
-   ["Ovulation", "At puberty, eggs begin to mature in the ovaries. One egg is released about every 28 days. The release of an egg is called ovulation."],
+   ["Ovulation", "At puberty, eggs begin to mature in the ovaries. One egg is released about every 28 days. The release of an egg is called ovulation. The photo below shows part of an ovary."],
    ["The four hormones", "Several hormones control the menstrual cycle. FSH (follicle stimulating hormone) causes an egg to mature in the ovary. LH (luteinising hormone) stimulates the release of the egg. Oestrogen and progesterone maintain the uterus lining. The table below shows these roles."],
    ["The end of the cycle", "If the egg is not fertilised, the levels of oestrogen and progesterone fall. The uterus lining is no longer maintained. It breaks down and leaves the body. This is menstruation, and a new cycle begins."],
    ["Higher tier: how the hormones interact", "FSH is released by the pituitary gland. It stimulates the ovaries to produce oestrogen. Oestrogen inhibits the release of FSH and stimulates the release of LH. LH causes ovulation. After ovulation, progesterone inhibits the release of both FSH and LH."]
@@ -508,7 +508,7 @@ export const gcseLearnTextB3 = {
   parts: [
    ["Genes and alleles", "A gene is a small section of DNA on a chromosome. Different forms of a gene are called alleles. For each gene, you inherit two alleles, one from each parent."],
    ["Dominant and recessive", "A dominant allele is always expressed, even if only one copy is present. A recessive allele is expressed only if two copies are present. A capital letter shows a dominant allele, such as B. A small letter shows a recessive allele, such as b."],
-   ["Words for the alleles", "The genotype is the alleles that are present, such as Bb. The phenotype is the characteristic that is shown, such as black fur. Homozygous means that the two alleles are the same (BB or bb). Heterozygous means that the two alleles are different (Bb)."],
+   ["Words for the alleles", "The genotype is the alleles that are present, such as Bb. The phenotype is the characteristic that is shown, such as black fur. Homozygous means that the two alleles are the same (BB or bb). Heterozygous means that the two alleles are different (Bb). The photos below show two phenotypes."],
    ["Using a Punnett square", "In mice, B is the allele for black fur and b is the allele for white fur. Two heterozygous mice are crossed: Bb × Bb. Write the alleles from one parent along the top and from the other parent down the side. Fill in each box. The Punnett square below shows the result."],
    ["Ratios and probability", "In the cross Bb × Bb, the expected ratio is 3 black : 1 white. The probability of white fur is 1 in 4, or 25%. In the cross Bb × bb, half the boxes are Bb and half are bb. So the ratio is 1 black : 1 white. These are probabilities. The real numbers in a small family may be different, because fertilisation is random."]
   ],

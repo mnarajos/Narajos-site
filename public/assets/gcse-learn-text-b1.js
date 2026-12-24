@@ -200,7 +200,7 @@ export const gcseLearnTextB1 = {
   parts: [
    ["Against the gradient", "Diffusion moves particles from a higher concentration to a lower concentration. Active transport is the opposite. It moves substances from a more dilute solution to a more concentrated solution. This is against the concentration gradient."],
    ["It needs energy", "Active transport needs energy. The energy comes from respiration. Cells that carry out a lot of active transport have many mitochondria, because mitochondria are where aerobic respiration takes place."],
-   ["Root hair cells", "The soil contains mineral ions in a very dilute solution. The concentration of the ions is higher inside a root hair cell. So the cell absorbs the ions by active transport. Plants need mineral ions for healthy growth. The chart below compares the concentrations."],
+   ["Root hair cells", "The soil contains mineral ions in a very dilute solution. The concentration of the ions is higher inside a root hair cell. So the cell absorbs the ions by active transport. Plants need mineral ions for healthy growth. The chart below compares the concentrations. The photo shows the roots of a plant that was grown without soil."],
    ["In the small intestine", "Sometimes the concentration of sugar in the gut is lower than the concentration in the blood. Active transport lets the sugar be absorbed into the blood against the gradient. The cells use the sugar for respiration."],
    ["Three ways to cross a membrane", "Diffusion and osmosis need no energy from the cell. Both go down a concentration gradient. Osmosis is for water only. Active transport goes against the gradient, and it needs energy from respiration."]
   ],
