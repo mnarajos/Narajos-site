@@ -459,8 +459,7 @@
     "entry": "SCI-0168"
   },
   "gcse-collision-theory": {
-    "entry": "SCI-0171",
-    "differs": "The GCSE lesson retains the AQA course emphasis on collisions with enough energy; the dictionary also mentions particle orientation."
+    "entry": "SCI-0171"
   },
   "gcse-combustion": {
     "entry": "SCI-1233"
@@ -3269,11 +3268,11 @@
   },
   "synapse": {
     "entry": null,
-    "reason": "The available entry says signals pass to another neurone; the glossary also covers junctions with other target cells."
+    "reason": "The available GCSE entry describes a junction between neurones; this lesson also covers junctions with other target cells."
   },
   "aaq-synapse": {
     "entry": null,
-    "reason": "The available entry says signals pass to another neurone; the glossary also covers junctions with other target cells."
+    "reason": "The available GCSE entry describes a junction between neurones; this lesson also covers junctions with other target cells."
   },
   "chlorophyll": {
     "entry": null,
