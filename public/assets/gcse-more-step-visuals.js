@@ -1899,13 +1899,17 @@ function ionisingRadiation() {
 }
 function emApplications(){return grouped(infraredCamera,xray,ionisingRadiation);}
 function clinicalTrials() {
-  const person=(x,y)=>circle(x,y,5,'#d7e9ef',blue)+'<path d="M'+x+' '+(y+5)+' v13 m-6 -6 h12 m-6 6 -5 7 m5 -7 5 7" stroke="'+blue+'" stroke-width="2" fill="none"/>';
+  const person=(x,y,fill,edge)=>'<path d="M'+(x-10)+' '+(y+27)+'V'+(y+18)+'Q'+(x-10)+' '+(y+9)+' '+x+' '+(y+9)+'T'+(x+10)+' '+(y+18)+'V'+(y+27)+'Z" fill="'+fill+'" stroke="'+edge+'" stroke-width="1.8"/>'+
+    '<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+fill+'" stroke="'+edge+'" stroke-width="1.8"/>';
+  const row=(n,x,y,fill,edge)=>Array.from({length:n},(_,i)=>person(x+i*26,y,fill,edge)).join('');
   return fig('Clinical trials progress in stages',
-    'Early clinical testing examines safety and dose in small groups. Larger controlled trials compare effectiveness and monitor side effects, using treatment and control groups.',
-    text(76,25,'Early stage',ink,15)+person(58,57)+person(93,57)+text(88,120,'Safety and dose',blue,14)+
-    arrow(118,75,160,75,rust,2)+text(240,25,'Larger trial',ink,15)+person(204,57)+person(226,57)+person(254,57)+person(276,57)+
-    line(240,52,240,97,ink,1,'4 3')+text(214,153,'Treatment',teal,13)+text(267,186,'Control',rust,13),
-    'Follow from small early groups to larger controlled comparisons. Trials continue to monitor safety.',210);
+    'Early clinical testing examines safety and dose in small groups: three healthy volunteers. Larger controlled trials compare effectiveness and monitor side effects, using a treatment group and a control group with the same number of patients.',
+    text(8,24,'Healthy volunteers: small group',ink,18,'start')+row(3,20,46,'#f1ece2','#59636f')+
+    line(50,86,50,104,ink,2)+'<path d="M50 114L44 102H56Z" fill="'+ink+'"/>'+
+    text(8,140,'Patients: larger groups',ink,18,'start')+
+    row(7,20,162,'#d3e8e4',teal)+text(206,182,'Treatment',ink,18,'start')+
+    row(7,20,212,'#f6dccb',rust)+text(206,232,'Control',ink,18,'start'),
+    'The first trials use very low doses in a few healthy volunteers to test for safety. Later trials use more patients. The treatment group gets the drug and the control group gets a placebo.',250);
 }
 function testingAndTrials(){return grouped(treatmentTesting,clinicalTrials);}
 function parallelAndSeries() {
@@ -1945,9 +1949,9 @@ export function activationBarrier() {
   // Reactant and product energy levels are colour-coded, and each label matches its level's colour and sits under it.
   const reactCol = blue, prodCol = '#2f7d4f';
   return fig('Read activation energy',
-    'An energy profile for a reaction plotted as energy against time. A blue horizontal line shows the energy of the reactants. The curve rises to a peak, then falls to a lower green horizontal line showing the energy of the products, so the products have less energy than the reactants. Activation energy is the vertical energy difference between the reactants and the peak.',
+    'An energy profile for a reaction plotted as energy against progress of reaction. A blue horizontal line shows the energy of the reactants. The curve rises to a peak, then falls to a lower green horizontal line showing the energy of the products, so the products have less energy than the reactants. Activation energy is the vertical energy difference between the reactants and the peak.',
     line(80,170,312,170,ink,2)+line(80,170,80,22,ink,2)+
-    text(74,72,'Energy',ink,15,'end')+text(196,196,'Time',ink,15)+
+    text(74,72,'Energy',ink,15,'end')+text(196,196,'Progress of reaction',ink,15)+
     '<path d="M152 88C175 88 175 38 197 38S220 128 246 128" fill="none" stroke="'+ink+'" stroke-width="3"/>'+
     line(94,88,152,88,reactCol,4)+line(246,128,308,128,prodCol,4)+
     text(123,110,'Reactants',reactCol,14)+text(274,150,'Products',prodCol,14)+

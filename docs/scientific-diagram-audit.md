@@ -8693,6 +8693,19 @@ These four topics had low Year 11 averages (27%, 29%, 30% and 32%). The Learn pa
 - **Oxides** (`c4-oxides`, `c4-extraction`): added the transfer of oxygen from copper oxide to carbon, and the reactivity series sorted by how each metal is extracted.
 - **Limits**: vessels and capillaries are not to scale. One vena cava is drawn. The valves at the bases of the aorta and pulmonary artery are not drawn. Copper oxide is drawn as pairs of circles, not as a lattice.
 
+## 24 December 2026: GCSE figures for energy changes, defence against disease and energy resources
+
+The last three topics in the Year 11 results (35%, 39% and 40%). The Learn pages and the Year 9 to 11 lessons were reviewed by eye at phone width.
+
+- **Reaction profiles** (`c5-profiles`): the page described the endothermic profile but drew only the exothermic one. Added the endothermic profile in the same style.
+- **Bond energies** (`c5-bonds`, Higher): the page had no figure. Added energy levels, to scale, for its worked example (679, 864 and 185 kJ/mol).
+- **Defence** (`b3-defence`): the page had one micrograph. Added phagocytosis in three stages, and one antibody that fits pathogen A and not pathogen B.
+- **Energy resources** (`p1-resources`): the page had two photographs. Added electricity generated over two days for solar, wind and tidal, for the difference between unreliable and predictable. The values are made up.
+- **Vaccination graph** (`b3-vaccination`): the vaccine now has an arrow, as the infection does.
+- **Neutralisation graph** (`c5-exoendo2`): the made-up points now scatter a little around the lines of best fit.
+- **Year 9 to 11 lessons**: the antibody's two binding sites now both fit an antigen; two graphs drawn with straight lines and corners are now smooth curves; the axis of one reaction profile said "Time" and now says "Progress of reaction"; the clinical trials figure no longer uses stick figures.
+- **Limits**: cells, antibodies and pathogens are not to scale.
+
 ## 23 December 2026: GCSE figures for the weakest Year 11 topics
 
 The owner chose to redraw all six figures on the shortlist and add the missing osmosis graph. The figures on 28 GCSE Learn pages and 5 by-year lessons (ions and formulae, moles, acids, electrolysis, osmosis practical) were looked at by eye first; most were sound.

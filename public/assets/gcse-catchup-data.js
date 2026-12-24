@@ -20,7 +20,7 @@ export const year10Catchup = {
     "Vaccination prepares a specific immune response. After later exposure to the same pathogen, antibodies can be made more quickly.",
     ["curve","Antibody level after exposure","Time (arbitrary units)","Antibody level",[
       ["First response",[[0,0],[1,0],[2,1],[3,3],[4,2],[5,1]]],
-      ["Response after vaccination",[[0,0],[1,3],[2,5],[3,4],[4,3],[5,2]]]],"Illustrative responses for the same antigen."],
+      ["Response after vaccination",[[0,0],[1,3],[2,5],[3,4],[4,3],[5,2]]]],"Illustrative responses for the same antigen.",true],
     [
       ["Specific defences","Skin and mucus help keep pathogens out. White blood cells can produce antibodies that bind to particular antigens.",
         "What do antibodies recognise?","Specific antigens","Antibodies bind particular antigens.",["Any body cell","Recognition depends on the antigen, not whether the object is a cell."],["The same feature on every pathogen","Different pathogens can carry different antigens."]],
@@ -139,8 +139,8 @@ export const year10Catchup = {
     "Compare the start, peak, and finish. The starting level is the same on both profiles.",
     "The activation energy is the initial barrier. The difference between the reactant and product energy levels shows the overall transfer.",
     ["curve","Energy profiles for two reactions","Progress of reaction","Energy (arbitrary units)",[
-      ["Exothermic",[[0,2],[1,2],[2,3],[3,5],[4,3],[5,1],[6,1]]],
-      ["Endothermic",[[0,2],[1,2],[2,3],[3,6],[4,5],[5,4],[6,4]]]],"Both profiles require activation energy. Compare the finishing levels."],
+      ["Exothermic",[[0,2],[1,2],[2,3.4],[3,5],[4,2.6],[5,1],[6,1]]],
+      ["Endothermic",[[0,2],[1,2],[2,4],[3,6],[4,4.8],[5,4],[6,4]]]],"Both profiles require activation energy. Compare the finishing levels.",true],
     [
       ["Find the barrier","Activation energy is the minimum energy particles need for a successful collision. Read it from the reactant energy level to the peak.",
         "Which two levels give the activation energy?","Reactants and peak","The barrier is measured from the initial level.","Products and reactants","Products and zero"],

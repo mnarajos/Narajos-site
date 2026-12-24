@@ -37,7 +37,7 @@ export const gcseLearnTextC5 = {
   parts: [
    ["Two steps", "During a reaction, the bonds in the reactants are broken. This is endothermic, because energy must be supplied. New bonds then form in the products. This is exothermic, because energy is released."],
    ["The calculation", "Overall energy change = energy needed to break the bonds in the reactants − energy released making the bonds in the products. If more energy is released than is taken in, the reaction is exothermic and the overall energy change is negative. If more is taken in, it is endothermic and the overall energy change is positive."],
-   ["Worked example", "H₂ + Cl₂ → 2HCl. The bond energies are H–H 436, Cl–Cl 243 and H–Cl 432 kJ/mol. Energy to break bonds = 436 + 243 = 679 kJ/mol. Energy released making bonds = 2 × 432 = 864 kJ/mol. Overall change = 679 − 864 = −185 kJ/mol. The reaction is exothermic."]
+   ["Worked example", "H₂ + Cl₂ → 2HCl. The bond energies are H–H 436, Cl–Cl 243 and H–Cl 432 kJ/mol.\nOverall energy change = energy to break bonds − energy released making bonds\nEnergy to break bonds = 436 + 243 = 679 kJ/mol\nEnergy released making bonds = 2 × 432 = 864 kJ/mol\nOverall energy change = 679 − 864\nOverall energy change = −185 kJ/mol\nThe answer is negative, so the reaction is exothermic. The diagram below shows this."]
   ],
   watch: "Count every bond. Two HCl molecules have two H–Cl bonds.",
   take: [
