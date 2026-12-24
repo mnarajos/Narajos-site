@@ -153,7 +153,7 @@ try {
   await task.getByRole('button', { name: 'Hint', exact: true }).press('Enter');
   assert.match(await task.locator('#mu-hint').innerText(), /^Hint: Open the genetic code/);
   assert.equal(await page.evaluate(() => document.activeElement.id), 'mu-hint');
-  assert.equal(await task.getByRole('button', { name: 'Hint', exact: true }).count(), 0);
+  assert.equal(await task.locator('#mu-hintb').getAttribute('aria-expanded'), 'true');
   const make = [null, () => tap(page, 3, 3), async () => { await tap(page, 7, 2); }, null,
     async () => { await type(page, 'Deletion'); await tap(page, 7, 1); }, null,
     async () => { await page.locator('#mu-n').selectOption('3'); await tap(page, 7, 1); }, null,
@@ -253,7 +253,7 @@ try {
   assert.equal(await page.locator('#mu-pp').evaluate(e => e.scrollWidth > e.clientWidth), false, 'the polypeptide bar fits at 320 px');
   assert.equal(await page.locator('#mu-pp-orig .mu-pb').count(), 24);
   assert.equal(await page.locator('#mu-orig').evaluate(e => e.scrollWidth > e.clientWidth), false, 'the line is not cut off');
-  const small = await page.locator('#mut button.act').evaluateAll(bs => bs.filter(b => b.getBoundingClientRect().height < 44).map(b => b.textContent));
+  const small = await page.locator('#mut button.act').evaluateAll(bs => bs.filter(b => b.offsetParent && b.getBoundingClientRect().height < 44).map(b => b.textContent));
   assert.deepEqual(small, [], 'buttons are at least 44 px tall');
   await page.close();
 
