@@ -112,34 +112,6 @@ try {
     if (n < 9) await page.locator('#ca-next').click();
   }
   assert.ok(places.size >= 3, 'the correct option is shown in different places from task to task');
-  // ---- Reteach: there from the start, opens in place, keeps the response, and closes back to the question ----
-  for (const width of [320, 390]) {
-    const t = await browser.newPage({ viewport: { width, height: 844 } });
-    await t.goto(`${site.base}/teaching/simulations/gene-expression-mutation/?tab=cancer`);
-    for (const area of ['core', 'more', 'apply']) {
-      await t.locator(`#ca-areas [data-area="${area}"]`).click();
-      const total = Number((await t.locator('#ca-task .stepnum').textContent()).match(/of (\d+)/)[1]);
-      for (let n = 1; n <= total; n++) {
-        const where = `${area} task ${n} at ${width}px`;
-        const pick = t.locator('#ca-task input[type=radio]').nth(1), text = t.locator('#ca-w');
-        if (await pick.count()) await pick.check();
-        if (await text.count()) await text.fill('My draft answer');
-        assert.equal(await t.locator('#ca-teach').isHidden(), true, `${where}: Reteach starts closed`);
-        await t.locator('#ca-teachb').click();
-        assert.equal(await t.locator('#ca-teach').isVisible(), true, `${where}: Reteach opens before any attempt`);
-        assert.ok(await t.locator('#ca-teach li').count() >= 1, `${where}: Reteach has teaching`);
-        assert.equal(await t.locator('#ca-teachb').getAttribute('aria-expanded'), 'true', `${where}: the button says it is open`);
-        if (await pick.count()) assert.equal(await pick.isChecked(), true, `${where}: the chosen option is kept`);
-        if (await text.count()) assert.equal(await text.inputValue(), 'My draft answer', `${where}: the written answer is kept`);
-        assert.ok(await t.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${where}: fits`);
-        await t.locator('#ca-teachx').click();
-        assert.equal(await t.locator('#ca-teach').isHidden(), true, `${where}: closes`);
-        assert.equal(await t.evaluate(() => document.activeElement.id), 'ca-teachb', `${where}: focus returns to Reteach`);
-        if (n < total) await t.locator('#ca-next').click();
-      }
-    }
-    await t.close();
-  }
   // ---- Investigate further ----
   await page.locator('#ca-areas').getByRole('button', { name: 'Investigate further' }).click();
   await until(page, '#ca-task', /Task 1 of 6/i);

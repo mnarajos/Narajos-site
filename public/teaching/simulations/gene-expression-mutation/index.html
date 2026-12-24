@@ -139,7 +139,7 @@ button.mu-b:focus-visible{outline:3px solid #fff;outline-offset:1px}
 .rt-box ol{margin:0 0 .8rem;padding:0;list-style:none}
 .rt-box li{position:relative;padding:.1rem 0 .1rem 1.6rem;margin:.55rem 0}
 .rt-box li+li::before{content:"↓";content:"↓"/"";position:absolute;left:.2rem;top:.1rem;color:var(--accent);font-weight:700}
-.rt-box li:first-child::before{content:"•";content:"•"/"";position:absolute;left:.35rem;color:var(--accent);font-weight:700}
+.rt-box .plain li::before,.rt-box li:first-child::before{content:"•";content:"•"/"";position:absolute;left:.35rem;color:var(--accent);font-weight:700}
 .rt-box p{margin:.6rem 0}
 .mu-code{columns:2 13rem;font-size:14px;line-height:1.7;margin:.4rem 0 0;padding:0;list-style:none}
 .mu-code b{display:inline-block;min-width:2.7em}
@@ -2149,6 +2149,11 @@ function drawGX(){
    The gene is the first 24 triplets of the human beta-globin gene (HBB). The DNA row is the template strand,
    so the mRNA row is complementary to it. Task mutations are ones recorded in people (see sim-src README).
    ======================================================================= */
+/* Reteach, shared by the task panels: a button beside Hint, and a box that opens under the question.
+   An explanation is [heading, steps, closing line]. The steps are linked by arrows; a fourth item, true, makes them a plain list. */
+const rtButton=(px,open)=>`<button type="button" class="act" id="${px}-teachb" aria-expanded="${!!open}" aria-controls="${px}-teach">Reteach</button>`;
+const rtBox=(px,T,open)=>T?`<section class="rt-box" id="${px}-teach" tabindex="-1" aria-labelledby="${px}-teachh"${open?"":" hidden"}><h4 id="${px}-teachh">${T[0]}</h4><ol${T[3]?' class="plain"':""}>${T[1].map(x=>"<li>"+x+"</li>").join("")}</ol><p>${T[2]}</p><button type="button" class="act" id="${px}-teachx">Back to the question</button></section>`:"";
+function rtToggle(store,id,btn,box){ const $=k=>document.getElementById(k), open=store[id]=!store[id]; $(btn).setAttribute("aria-expanded",open); $(box).hidden=!open; $(open?box:btn).focus(); }
 const MU=(function(){
   const CODING="ATGGTGCACCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAACGTGGATGAAGTT";
   const COMP={A:"T",T:"A",C:"G",G:"C"}, RNA={A:"U",T:"A",C:"G",G:"C"};
@@ -2163,7 +2168,7 @@ const MU=(function(){
     {k:"inv",name:"Inversion",year:13,pick:"Choose the first base of the section to reverse.",n:true,def:4,min:2},
     {k:"tra",name:"Translocation",year:13,pick:"Choose the first base of the section that moves to a different chromosome.",n:true,def:4}
   ];
-  const M={win:0,per:6,year:13,type:"sub",n:1,base:"A",mut:null,area:"core",ti:{core:0,more:0,apply:0},done:{},hint:{},pick:{},wrong:{},mystery:false,focus:3};
+  const M={win:0,per:6,year:13,type:"sub",n:1,base:"A",mut:null,area:"core",ti:{core:0,more:0,apply:0},done:{},hint:{},teach:{},pick:{},wrong:{},mystery:false,focus:3};
   const $=id=>document.getElementById(id);
   const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const tripletOf=pos=>Math.floor(pos/3)+1;
@@ -2398,6 +2403,18 @@ const MU=(function(){
      points:["Names a mutation: addition, deletion or duplication of bases (not a multiple of three), or a substitution.","Explains it: a frame shift changes the triplets after the mutation, so a stop codon is produced early; or the substitution changes a triplet to a stop codon, so translation stops early. “A frame shift occurs” alone is not enough."],
      model:"A deletion of one base. It causes a frame shift, so all the triplets after the deletion are changed. One of the new triplets is a stop codon, so translation stops early and the polypeptide is shorter."}
   ]};
+  /* Reteach: one short explanation for each idea, shared by the tasks that use it. */
+  const TEACH={
+    silent:["A substitution with no effect on the polypeptide",["A substitution changes one base, so one triplet is changed.","Most amino acids are coded for by more than one triplet.","The new triplet may code for the same amino acid.","The sequence of amino acids is then unchanged."],"This is because the genetic code is degenerate. Often only the third base of the triplet differs."],
+    sub:["From one base to the shape of a protein",["A substitution changes one triplet.","The triplet codes for a different amino acid, so the sequence of amino acids is changed.","Hydrogen, ionic, and disulfide bonds form in different places.","The tertiary structure of the protein is changed."],"Name the bonds in an answer. They link the sequence of amino acids to the shape."],
+    frame:["What a frame shift is",["Bases are read in groups of three, from a fixed start.","Adding or deleting one base moves every later base along by one place.","All the triplets after the mutation are grouped differently.","The sequence of amino acids after the mutation is changed, and a stop codon may come early."],"A substitution swaps one base for another. No base moves along, so there is no frame shift."],
+    three:["Adding or removing three bases",["Bases are read in groups of three.","Three bases make up the length of one whole triplet.","The later bases move along by exactly three places, so they are still grouped in the same way.","There is no frame shift."],"The polypeptide has one amino acid more or fewer, and one next to the change may also differ. The same is true for any multiple of three."],
+    stop:["Why a polypeptide can be shorter",["A mutation can change a triplet so that the mRNA has a stop codon there.","The ribosome detaches when it reaches a stop codon.","Translation ends early.","The polypeptide is shorter than normal."],"One changed base can do this directly. A frame shift can also do it, because the new triplets may include a stop codon."],
+    types:["Types of gene mutation",["<b>Substitution:</b> one base is swapped for another.","<b>Inversion:</b> a section of bases is turned round.","<b>Addition:</b> an extra base is added.","<b>Deletion:</b> a base is lost.","<b>Duplication:</b> one or more bases are repeated.","<b>Translocation:</b> a section of bases moves to a different place, often on another chromosome."],"To compare two genes, count the bases first. Then find the first place where they differ.",true],
+    agent:["Mutations and mutagenic agents",["Gene mutations happen spontaneously when DNA is replicated.","They are rare.","A mutagenic agent makes them happen more often."],"Ionising radiation, ultraviolet light, and some chemicals are mutagenic agents. Mutations still happen without them."],
+    intron:["What happens to an intron",["The whole gene is transcribed, so pre-mRNA contains the introns.","Splicing removes the introns.","The mRNA contains only exons.","Only the exons are translated."],"Ask whether the changed base is still there when the ribosome reads the mRNA."]
+  };
+  const IDEA={c1:"silent",c2:"sub",c3:"frame",c4:"frame",c5:"frame",c6:"three",c7:"three",c8:"stop",c9:"sub",c10:"types",m1:"frame",m2:"three",m3:"types",m4:"types",m5:"types",m6:"agent",m7:"intron",a1:"sub",a2:"stop"};
   const AREAS=[["core","Core"],["more","Investigate further"],["apply","Apply"]];
   const list=()=>TASKS[M.area].filter(t=>(t.year||12)<=M.year);
   function aim(){ const L=list(), t=L[Math.min(M.ti[M.area],L.length-1)]; if(t&&t.at){ showTriplet(t.at); draw(); } }
@@ -2412,11 +2429,13 @@ const MU=(function(){
       if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${optOrder("mu-o"+t.id,t.opts.length).map(j=>`<label><input type="radio" name="mu-o" value="${j}"${M.pick[t.id]===j?" checked":""}${M.done[t.id]?" disabled":""}><span>${esc(t.opts[j].t)}</span></label>`).join("")}</fieldset>`;
       else h+=`<p><b>${esc(t.q)}</b></p><p class="mu-note">Make the change in the model, then press Check.</p>`;
       if(t.mystery&&!M.done[t.id]) h+=`<div class="mu-row"><button type="button" class="act" id="mu-myst">Show the mutated gene</button></div>`;
-      if(M.hint[t.id]&&!M.done[t.id]) h+=`<p class="mu-fb" id="mu-hint" tabindex="-1"><b>Hint:</b> ${esc(t.hint)}</p>`;
       if(M.done[t.id]) h+=`<p class="mu-fb ok" id="mu-fb" tabindex="-1"><b>Correct.</b> ${esc(t.ok)}</p>`;
       else if(M.wrong[t.id]) h+=`<p class="mu-fb no" id="mu-fb" tabindex="-1"><b>Not yet.</b> ${esc(M.wrong[t.id])}</p>`;
-      if(!M.done[t.id]) h+=`<div class="mu-row"><button type="button" class="act go" id="mu-check">Check</button>${M.hint[t.id]?"":'<button type="button" class="act" id="mu-hintb">Hint</button>'}</div>`;
+      h+=`<div class="rt-row">${M.done[t.id]?"":`<button type="button" class="act go" id="mu-check">Check</button><button type="button" class="act" id="mu-hintb" aria-expanded="${!!M.hint[t.id]}" aria-controls="mu-hint">Hint</button>`}${rtButton("mu",M.teach[t.id])}</div>`;
+      if(!M.done[t.id]) h+=`<p class="mu-fb" id="mu-hint" tabindex="-1"${M.hint[t.id]?"":" hidden"}><b>Hint:</b> ${esc(t.hint)}</p>`;
     }
+    if(t.type==="write") h+=`<div class="rt-row">${rtButton("mu",M.teach[t.id])}</div>`;
+    h+=rtBox("mu",TEACH[IDEA[t.id]],M.teach[t.id]);
     h+=`<div class="mu-row">${i>0?'<button type="button" class="act" id="mu-prev">← Previous task</button>':""}${i<L.length-1?`<button type="button" class="act${M.done[t.id]?" go":""}" id="mu-next">Next task →</button>`:""}</div>`;
     $("mu-task").innerHTML=h;
     const now=$("mu-now"), show=t.type==="make"&&!M.done[t.id]; now.hidden=!show; now.textContent=show?"Task: "+t.q:"";
@@ -2444,7 +2463,8 @@ const MU=(function(){
       if(b.id==="mu-y12"||b.id==="mu-y13") return setYear(b.id==="mu-y12"?12:13,true);
       if(b.id==="mu-reset"){ M.mut=null; M.mystery=false; draw(); return; }
       if(b.id==="mu-check") return check();
-      if(b.id==="mu-hintb"){ M.hint[list()[M.ti[M.area]].id]=true; return drawTasks("mu-hint"); }
+      if(b.id==="mu-hintb") return rtToggle(M.hint,list()[M.ti[M.area]].id,"mu-hintb","mu-hint");
+      if(b.id==="mu-teachb"||b.id==="mu-teachx") return rtToggle(M.teach,list()[M.ti[M.area]].id,"mu-teachb","mu-teach");
       if(b.id==="mu-myst"){ const t=list()[M.ti[M.area]]; M.mut={...t.mystery}; M.mystery=true; showTriplet(t.at); draw(); $("mu-view").scrollIntoView({block:"nearest"}); return; }
       if(b.id==="mu-back"||b.id==="mu-fwd"){ M.win+=(b.id==="mu-fwd"?1:-1)*Math.max(1,M.per-1); draw(); const again=$(b.id); (again.disabled?$(b.id==="mu-fwd"?"mu-back":"mu-fwd"):again).focus(); return; }
       if(b.id==="mu-next"||b.id==="mu-prev"){ M.ti[M.area]+=b.id==="mu-next"?1:-1; aim(); drawTasks(); const h=$("mu-task"); h.setAttribute("tabindex","-1"); h.focus(); return; }
@@ -2699,10 +2719,6 @@ const GX_VIEW_KEYS=["over","epi","tf","oest","si"];
    schemes write "oncogene" and ignore "proto-oncogene" (Paper 2, June 2022, question 10.5). The breast cell responds to
    oestrogen that reaches it in the blood; a drug can block its oestrogen receptor (same paper, question 10.3).
    The model treats a change as affecting both copies of a gene. */
-/* Reteach, shared by the task panels: a button beside Hint, and a box that opens under the question. */
-const rtButton=(px,open)=>`<button type="button" class="act" id="${px}-teachb" aria-expanded="${!!open}" aria-controls="${px}-teach">Reteach</button>`;
-const rtBox=(px,T,open)=>T?`<section class="rt-box" id="${px}-teach" tabindex="-1" aria-labelledby="${px}-teachh"${open?"":" hidden"}><h4 id="${px}-teachh">${T[0]}</h4><ol>${T[1].map(x=>"<li>"+x+"</li>").join("")}</ol><p>${T[2]}</p><button type="button" class="act" id="${px}-teachx">Back to the question</button></section>`:"";
-function rtToggle(store,id,btn,box){ const $=k=>document.getElementById(k), open=store[id]=!store[id]; $(btn).setAttribute("aria-expanded",open); $(box).hidden=!open; $(open?box:btn).focus(); }
 const CA=(function(){
   const C={tsg:{me:"normal",mut:false},onc:{me:"normal",mut:false},oest:false,drug:false,area:"core",ti:{core:0,more:0,apply:0},done:{},hint:{},teach:{},pick:{},wrong:{},seen:{}};
   const $=id=>document.getElementById(id);

@@ -348,6 +348,8 @@ jobs:
         run: node scripts/check-gene-mutations.mjs
       - name: Test the cancer simulation tab
         run: node scripts/check-cancer-tab.mjs
+      - name: Check Reteach on the Topic 8 simulations
+        run: node scripts/check-simulation-reteach.mjs
       - name: Test the polymerase chain reaction simulation
         run: node scripts/check-gene-technologies.mjs
       - name: Check A-level Topic 8 gene-technology precision
