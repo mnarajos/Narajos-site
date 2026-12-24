@@ -686,15 +686,19 @@ function areaLessonItems(unit,a){
   const num=unit==="f170"?(/<span class="num">([\s\S]*?)<\/span>/.exec(m[4])||[])[1]:"";
   items.push({unit,id:m[3],area:a.code,title:stripTags(strong?strong[1]:m[4]),num:num||"",sub:/hb-lesson-sub/.test(m[1])});
  }
- return unit==="f170"?items:inSpecOrder(items);
+ return placeAfter(unit==="f170"?items:inSpecOrder(items));
 }
 /* Outside F170 the list is built in several parts, so lessons are put in the order of the specification numbers. Without this, a topic page repeats
    its headings (2.1, 2.3, 2.2, 2.1 …). The topic overview stays first, and lessons with the same number keep the order in which they are registered. */
-const lessonAfter={"1.3.1.hospital":"1.3.1.bacteria"};
+const lessonAfter={"1.3.1.hospital":"1.3.1.bacteria","1.1.4.linegraph":"1.1.4.surface"};
 function inSpecOrder(items){
  const parts=id=>(/^\d+(?:\.\d+)*/.exec(id)||["0"])[0].split(".").map(Number);
  const compare=(x,y)=>{const a=parts(x.id),b=parts(y.id);for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]??-1)-(b[i]??-1);if(d)return d;}return (/[a-z]/.test(x.id)&&/^\d/.test(x.id)?1:0)-(/[a-z]/.test(y.id)&&/^\d/.test(y.id)?1:0);};
- const sorted=items.map((item,i)=>({item,i})).sort((x,y)=>compare(x.item,y.item)||x.i-y.i).map(x=>x.item);
+ return items.map((item,i)=>({item,i})).sort((x,y)=>compare(x.item,y.item)||x.i-y.i).map(x=>x.item);
+}
+/* A few lessons come straight after a named lesson of the same section. */
+function placeAfter(items){
+ const sorted=[...items];
  for(const [id,after] of Object.entries(lessonAfter)){
   const from=sorted.findIndex(x=>x.id===id),to=sorted.findIndex(x=>x.id===after);
   if(from>=0&&to>=0&&from<to){const [moved]=sorted.splice(from,1);sorted.splice(to,0,moved);}
