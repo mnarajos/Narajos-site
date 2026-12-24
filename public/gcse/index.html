@@ -487,6 +487,8 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <link rel="stylesheet" href="/assets/course-skins.css">
 <link rel="stylesheet" href="/assets/exam-countdown.css">
 <script defer src="/assets/exam-countdown.js"></script>
+<link rel="stylesheet" href="/assets/course-front.css">
+<script src="/assets/course-front.js"></script>
 <link rel="stylesheet" href="/gcse/gcse-skin.css">
 <link rel="stylesheet" href="/gcse/lesson-hub.css">
 <link rel="stylesheet" href="/gcse/dotx.css">
@@ -6684,13 +6686,18 @@ function toolSubjects(tool){
 function fcRemind(){return window.KeystoneFlashReminder&&typeof KGFC!=="undefined"&&KGFC.dueCount?KeystoneFlashReminder.markup({count:KGFC.dueCount(),href:"#flashreview",key:"narajos-gcse-flashcard-reminder-hidden-v1",esc:esc}):"";}
 function showHome(focus){
  L=null;
- var h=fcRemind()+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>Choose a subject</h1><exam-countdown data-course="gcse" hidden></exam-countdown>'+subjectShortcuts(null,"topics")+
+ var front=window.NarajosCourseFront;
+ var h=fcRemind()+'<div class="cf-front">'+front.heading("What are we revising today?")+
   '<nav class="subject-choices" aria-label="GCSE Science subjects">';
  SCI.forEach(function(sci){
-  var name=esc(sci.name);
-  h+='<a class="hsci '+sci.topics[0][0].charAt(0)+'" href="#subject-'+sci.name.toLowerCase()+'"><strong>'+name+'</strong><span>'+sci.topics.length+' topics</span><span class="subject-arrow" aria-hidden="true">→</span></a>';
+  var name=esc(sci.name),code=sci.topics[0][0].charAt(0);
+  h+='<a class="hsci '+code+'" href="#subject-'+sci.name.toLowerCase()+'">'+front.drawing(code)+'<span class="cf-choice-text"><strong>'+name+'</strong><span>'+sci.topics.length+' topics</span></span><span class="subject-arrow" aria-hidden="true">→</span></a>';
  });
- h+='</nav>';
+ // Flashcards has its own card, set apart from the three subjects; the other shortcuts share one row.
+ h+='</nav>'+front.label("Quick practice",true)+front.flashcards("#flashcards")+
+  front.label("Or go straight to")+'<nav class="cf-row" style="--cf-columns:2" aria-label="Study resources"><a href="#practicals">Practicals</a><a href="#papers">By paper</a></nav>'+
+  '<exam-countdown data-course="gcse" data-layout="panel" hidden></exam-countdown>'+
+  (window.NarajosTopicFinder?front.label("Looking for something?")+window.NarajosTopicFinder.markup:"")+'</div>';
  render(h,focus);
  mountStudyFinder();
 }

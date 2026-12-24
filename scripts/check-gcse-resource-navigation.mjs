@@ -37,7 +37,7 @@ try {
     const gear = page.locator("#gear > summary");
 
     await page.goto(course);
-    await h1("Choose a subject").waitFor();
+    await h1("What are we revising today?").waitFor();
     assert.equal(await activeTier.innerText(), "Higher");
     assert.equal(await page.getByLabel("Exam tier", {exact: true}).filter({visible: true}).count(), 0);
     await capture("subjects");
@@ -157,7 +157,7 @@ try {
         await page.getByRole("radio", {name: label === "Higher" ? "Higher" : "Foundation only", exact: true}).check();
       };
       await page.goto(course);
-      await h1("Choose a subject").waitFor();
+      await h1("What are we revising today?").waitFor();
       await chooseTier(opposite);
       await page.goto(course + "?tier=" + tier.toLowerCase() + "#topic-b1");
       await activate(main.locator('[data-lesson="b1-osmosis"] a.hub-row-title'));
