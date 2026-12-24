@@ -5747,8 +5747,8 @@ GEN.conc=function(h){
 var MOL=[["water","H_2O",18],["carbon dioxide","CO_2",44],["magnesium oxide","MgO",40],["sodium hydroxide","NaOH",40],["calcium carbonate","CaCO_3",100],["methane","CH_4",16],["sodium chloride","NaCl",58.5],["oxygen","O_2",32],["ammonia","NH_3",17]];
 GEN.moles=function(){
  var s=pick(MOL),n=pick([0.1,0.2,0.25,0.5,1.5,2,3,4]),m=r6(n*s[2]);
- if(Math.random()<0.5)return numQ("How many moles are in "+m+" g of "+s[0]+", "+s[1]+"? (M_r = "+s[2]+")",n,"mol","Moles = ⟦mass|M_r⟧ = "+"⟦"+m+"|"+s[2]+"⟧"+" = "+n+" mol.");
- return numQ("What is the mass of "+n+" mol of "+s[0]+", "+s[1]+"? (M_r = "+s[2]+")",m,"g","Moles = ⟦mass|M_r⟧, so mass = moles × M_r = "+n+" × "+s[2]+" = "+m+" g.");
+ if(Math.random()<0.5)return numQ("How many moles are in "+m+" g of "+s[0]+", "+s[1]+"? (M_r = "+s[2]+")",n,"mol","Moles = ⟦mass|relative formula mass⟧ = "+"⟦"+m+"|"+s[2]+"⟧"+" = "+n+" mol.");
+ return numQ("What is the mass of "+n+" mol of "+s[0]+", "+s[1]+"? (M_r = "+s[2]+")",m,"g","Moles = ⟦mass|relative formula mass⟧, so mass = moles × relative formula mass = "+n+" × "+s[2]+" = "+m+" g.");
 };
 
 /* Biology calculations */
@@ -5769,12 +5769,12 @@ GEN.pct=function(){
 GEN.ke=function(h){
  var m=pick([2,4,6,10,50,60,1000]),v=ri(2,12),E=0.5*m*v*v;
  if(!h)return numQ("A "+nf(m)+" kg object moves at "+v+" m/s. Calculate its kinetic energy.",E,"J","E_k = 0.5 × m × v^2 = 0.5 × "+nf(m)+" × "+v+"^2 = "+nf(E)+" J.");
- return numQ("A "+nf(m)+" kg object has "+nf(E)+" J of kinetic energy. Calculate its speed.",v,"m/s","E_k = 0.5 × m × v^2, so v^2 = ⟦2 × E_k|m⟧ = ⟦2 × "+nf(E)+"|"+nf(m)+"⟧"+" = "+(v*v)+", so v = "+v+" m/s.");
+ return numQ("A "+nf(m)+" kg object has "+nf(E)+" J of kinetic energy. Calculate its speed.",v,"m/s","Kinetic energy = 0.5 × mass × speed^2, so speed^2 = ⟦2 × kinetic energy|mass⟧ = ⟦2 × "+nf(E)+"|"+nf(m)+"⟧"+" = "+(v*v)+". Speed = "+v+" m/s.");
 };
 GEN.gpe=function(h){
  var m=pick([0.5,2,5,10,20,50,60]),ht=ri(2,20),E=r6(m*9.8*ht);
  if(!h)return numQ("A "+m+" kg object is lifted "+ht+" m. Gravitational field strength = 9.8 N/kg. Calculate the gravitational potential energy it gains.",E,"J","E_p = m × g × h = "+m+" × 9.8 × "+ht+" = "+nf(E)+" J.");
- return numQ("A "+m+" kg object gains "+nf(E)+" J of gravitational potential energy. Gravitational field strength = 9.8 N/kg. Calculate the height it was lifted.",ht,"m","E_p = m × g × h, so h = ⟦E_p|m × g⟧ = ⟦"+nf(E)+"|"+m+" × 9.8⟧ = "+ht+" m.");
+ return numQ("A "+m+" kg object gains "+nf(E)+" J of gravitational potential energy. Gravitational field strength = 9.8 N/kg. Calculate the height it was lifted.",ht,"m","Energy = mass × gravitational field strength × height, so height = ⟦energy|mass × gravitational field strength⟧ = ⟦"+nf(E)+"|"+m+" × 9.8⟧ = "+ht+" m.");
 };
 GEN.power=function(h){
  var P=pick([20,40,60,100,500,1500,2000]),t=pick([5,10,20,30,60,120]),E=P*t;
