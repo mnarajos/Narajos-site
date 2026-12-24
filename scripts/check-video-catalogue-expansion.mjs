@@ -4,7 +4,7 @@ import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 const audit=JSON.parse(readFileSync('docs/resource-data/catchup-video-catalogue-audit.json','utf8'));
 assert.equal(audit.gcse.length,269);assert.equal(new Set(audit.gcse.map(x=>x.id)).size,269);
-assert.equal(audit.alevel.length,200);assert.equal(Object.keys(audit.gcseAddedMappings).length,112);
+assert.equal(audit.alevel.length,200);assert.equal(Object.keys(audit.gcseAddedMappings).length,115);
 assert.equal(Object.keys(audit.alevelAddedMappings).length,16);
 const evidence=JSON.parse(readFileSync('docs/resource-data/gcse-catchup-videos.json','utf8'));
 for(const list of Object.values(audit.gcseAddedMappings))for(const x of list){assert(evidence[x.id].linkCheck.metadata_available);assert.equal(evidence[x.id].linkCheck.http,200);}

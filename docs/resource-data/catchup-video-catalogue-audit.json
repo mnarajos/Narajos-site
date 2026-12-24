@@ -3091,20 +3091,7 @@
       "reason": "Broad whole-topic/paper revision, exam technique, predictions, study advice or other content; no forced per-lesson link."
     }
   ],
-  "unfilledGcseObjectives": [
-    {
-      "lesson": "c2-polymers",
-      "reason": "Available addition-polymerisation video focuses on separate-science reactions rather than this Combined Science bonding/properties objective."
-    },
-    {
-      "lesson": "b4-metab",
-      "reason": "Photosynthesis and respiration links do not cover the complete metabolism objective."
-    },
-    {
-      "lesson": "p6-uses",
-      "reason": "Relevant applications are split across several spectrum videos; no single concise match selected for this overview."
-    }
-  ],
+  "unfilledGcseObjectives": [],
   "gcseAddedMappings": {
     "b1-pro": [
       {
@@ -3874,6 +3861,27 @@
       {
         "id": "ybi6kQHKVws",
         "name": "Ionic compounds"
+      }
+    ],
+    "c2-polymers": [
+      {
+        "id": "Y0eDQ0dOpTM",
+        "name": "Bonding in polymers",
+        "creator": "Freesciencelessons"
+      }
+    ],
+    "b4-metab": [
+      {
+        "id": "8DUP4bXqwb0",
+        "name": "Metabolism in plants & animals",
+        "creator": "The Science Break"
+      }
+    ],
+    "p6-uses": [
+      {
+        "id": "L0iivb-acqU",
+        "name": "Uses of electromagnetic waves",
+        "creator": "Freesciencelessons"
       }
     ]
   },

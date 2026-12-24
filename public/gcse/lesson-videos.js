@@ -620,6 +620,27 @@
       "name": "Balancing equations"
     }
   ],
+  "c2-polymers": [
+    {
+      "id": "Y0eDQ0dOpTM",
+      "name": "Bonding in polymers",
+      "creator": "Freesciencelessons"
+    }
+  ],
+  "b4-metab": [
+    {
+      "id": "8DUP4bXqwb0",
+      "name": "Metabolism in plants & animals",
+      "creator": "The Science Break"
+    }
+  ],
+  "p6-uses": [
+    {
+      "id": "L0iivb-acqU",
+      "name": "Uses of electromagnetic waves",
+      "creator": "Freesciencelessons"
+    }
+  ],
   "p5-work": [
     {
       "id": "PY80j_iNT9Y",
