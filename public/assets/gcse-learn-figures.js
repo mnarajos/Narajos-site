@@ -1327,16 +1327,16 @@ export function sodiumChlorideDotCross() {
   const places = (x, y, r) => [-90, 0, 90, 180].flatMap(t => [-11, 11].map(d => { const a = (t + d * 38 / r) * Math.PI / 180; return [x + r * Math.cos(a), y + r * Math.sin(a)]; }));
   const shell = (x, y, r, name) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#000" stroke-width="1.8"/>${large(x, y + 7, name)}`;
   const bracket = (x, y, r, charge) => { const a = r + 13; return `<path d="M${x - a + 8} ${y - a}H${x - a}V${y + a}H${x - a + 8}M${x + a - 8} ${y - a}H${x + a}V${y + a}H${x + a - 8}" fill="none" stroke="#000" stroke-width="2"/>${large(x + a + 5, y - a + 12, charge, "start")}`; };
-  const cl = places(232, 74, 40), ion = places(228, 220, 40), na = places(74, 220, 32);
+  const cl = places(232, 74, 40), ion = places(228, 220, 40);
   return picture("Sodium chloride, NaCl",
-    diagram("Dot and cross diagrams showing outer shells only. Top: a sodium atom with one dot in its outer shell and a chlorine atom with seven crosses. An arrow shows the dot moving from sodium to chlorine. Bottom: a sodium ion in square brackets with a plus charge, with eight dots in its outer shell, and a chloride ion in square brackets with a minus charge, with seven crosses and one dot.", `
+    diagram("Dot and cross diagrams showing outer shells only. Top: a sodium atom with one dot in its outer shell and a chlorine atom with seven crosses. An arrow shows the dot moving from sodium to chlorine. Bottom: a sodium ion in square brackets with a plus charge, with no electrons in its outer shell, and a chloride ion in square brackets with a minus charge, with seven crosses and one dot.", `
       ${shell(74, 74, 40, "Na")}${dot(114, 74)}${shell(232, 74, 40, "Cl")}${cl.slice(0, 7).map(p => cross(...p)).join("")}
       <path d="M121 70Q150 52 181 63" fill="none" stroke="#000" stroke-width="1.8"/><path d="M190 67L178 67L183 57Z" fill="#000"/>
       <path d="M150 128V146" stroke="#000" stroke-width="2.4"/><path d="M150 157L143 144H157Z" fill="#000"/>
-      ${shell(74, 220, 32, "Na")}${na.map(p => dot(...p)).join("")}${bracket(74, 220, 32, "+")}
+      ${shell(74, 220, 40, "Na")}${bracket(74, 220, 40, "+")}
       ${shell(228, 220, 40, "Cl")}${ion.slice(0, 7).map(p => cross(...p)).join("")}${dot(...ion[7])}${bracket(228, 220, 40, "−")}
       `, 320, 282),
-    "Only the outer shells are shown. Dots are electrons from sodium and crosses are electrons from chlorine. The sodium ion has lost its old outer shell, so its outer shell is now the full one underneath.");
+    "Only the outer shells are shown. Dots are electrons from sodium and crosses are electrons from chlorine. The sodium ion has lost its only outer electron, so this shell is now empty. The shell underneath, which is not drawn, is full.");
 }
 
 export function groupOneShells() {

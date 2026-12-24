@@ -8666,7 +8666,7 @@ New figures on Learn pages that had only photographs or words:
 
 - **`diamondStructure`, `graphiteLayers` (`c2-giantcov`).** The atom places in diamond are computed from the real lattice, at a viewing angle where no two atoms overlap and all four bonds of the marked atom can be seen.
 - **`metalStructure`, `alloyLayers` (`c2-metallic`).** Positive ions with delocalised electrons, then a pure metal beside an alloy.
-- **`sodiumChlorideDotCross` (`c2-ionic2`).** Outer shells only, with brackets and charges. The sodium ion shows its full second shell, and the caption says why.
+- **`sodiumChlorideDotCross` (`c2-ionic2`).** Outer shells only, with brackets and charges. The sodium ion is drawn with an empty outer shell, as the owner teaches it (24 December) and as the hint in the dot and cross practice says. The practice still accepts the full shell of eight underneath.
 - **`groupOneShells` (`c1-g1`).** Lithium, sodium and potassium with the outer electron marked.
 - **`measureCellImage` (`b1-micro2`).** Uses the numbers in the page's worked example (30 mm, × 600, 50 µm).
 - **`plantCellLabelled` (`b1-cells`).** The page had a labelled animal cell but only a photograph of plant cells.
