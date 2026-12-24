@@ -141,7 +141,7 @@ const pairs={
   "gcse-antigen": "SCI-0058",
   "aaq-antigen": "SCI-0058",
   "gcse-ionising-radiation": "SCI-0479",
-  "sensory-receptor": "SCI-0754",
+  "sensory-receptor": "SCI-1318",
   "condensation-reaction": "SCI-0998",
   "allosteric-regulation": "SCI-1047",
   "directional-selection": "SCI-1080",
@@ -198,26 +198,26 @@ Object.assign(pairs, {
 });
 Object.assign(pairs, {
   "covalent-bond": "SCI-0223",
-  "metabolism": "SCI-0540",
+  "metabolism": "SCI-1308",
   "organelle": "SCI-0619",
   "magnification": "SCI-0519",
   "tidal-volume": "SCI-0915",
-  "capillary": "SCI-0114",
+  "capillary": "SCI-1312",
   "xylem": "SCI-0984",
   "translocation": "SCI-0926",
   "selection-pressure": "SCI-1085",
   "adaptation": "SCI-0021",
   "zone-of-inhibition": "SCI-0988",
-  "selective-reabsorption": "SCI-0823",
+  "selective-reabsorption": "SCI-1320",
   "dominant": "SCI-0271",
   "recessive": "SCI-0756",
   "speciation": "SCI-0847",
   "percentage-uncertainty": "SCI-0649",
   "anomaly": "SCI-0051",
-  "proportional": "SCI-0718",
-  "proportion": "SCI-0717",
-  "error-bars": "SCI-0329",
-  "evaluate": "SCI-0336"
+  "proportional": "SCI-1326",
+  "proportion": "SCI-1327",
+  "error-bars": "SCI-1329",
+  "evaluate": "SCI-1331"
 });
 Object.assign(pairs, {
   "ks3-cell-membrane": "SCI-0137",
@@ -230,18 +230,18 @@ Object.assign(pairs, {
   "ks3-chlorophyll": "SCI-0156",
   "ks3-displacement": "SCI-0261",
   "aaq-homeostasis": "SCI-0430",
-  "aaq-concentration": "SCI-0187",
-  "aaq-pathogen": "SCI-0638",
-  "aaq-allele": "SCI-0035",
+  "aaq-concentration": "SCI-1301",
+  "aaq-pathogen": "SCI-1303",
+  "aaq-allele": "SCI-1304",
   "aaq-genotype": "SCI-0394",
   "aaq-phenotype": "SCI-0666",
   "aaq-homologous": "SCI-1141",
   "aaq-heterozygous": "SCI-0428",
   "aaq-microscope": "SCI-0546",
   "aaq-magnification": "SCI-0519",
-  "aaq-chromatography": "SCI-0158",
+  "aaq-chromatography": "SCI-1306",
   "aaq-amino-acid": "SCI-0995",
-  "aaq-metabolism": "SCI-0540",
+  "aaq-metabolism": "SCI-1307",
   "aaq-catabolism": "SCI-0126",
   "aaq-zygote": "SCI-0989",
   "aaq-gamete": "SCI-0383",
@@ -252,7 +252,7 @@ Object.assign(pairs, {
   "aaq-dose-response": "SCI-0272"
 });
 Object.assign(pairs, {
-  "aaq-microscopy-resolution": "SCI-1159",
+  "aaq-microscopy-resolution": "SCI-1302",
   "aaq-screening": "SCI-0816",
   "aaq-immunosuppression": "SCI-0446",
   "aaq-ovulation": "SCI-0625"
@@ -306,30 +306,30 @@ Object.assign(pairs, {
   "messenger-rna": "SCI-1089",
   "transfer-rna": "SCI-1090",
   "translation": "SCI-1045",
-  "phloem": "SCI-0667",
-  "aseptic-technique": "SCI-0065",
+  "phloem": "SCI-1313",
+  "aseptic-technique": "SCI-1315",
   "calvin-cycle": "SCI-1056",
   "rubisco": "SCI-1067",
-  "chromatography": "SCI-0158",
-  "stationary-phase": "SCI-0865",
+  "chromatography": "SCI-1316",
+  "stationary-phase": "SCI-1317",
   "nitrogen-fixation": "SCI-1063",
   "action-potential": "SCI-0013",
   "antagonistic-pair": "SCI-0053",
   "insulin": "SCI-0466",
   "mark-recapture": "SCI-1084",
-  "conservation": "SCI-0201",
+  "conservation": "SCI-1323",
   "transcription-factor": "SCI-1076",
   "rna-interference": "SCI-1075",
-  "absorbance": "SCI-0004",
-  "significant-figures": "SCI-0833",
+  "absorbance": "SCI-1325",
+  "significant-figures": "SCI-1328",
   "confidence-interval": "SCI-0196",
   "null-hypothesis": "SCI-0603",
-  "correlation": "SCI-0219"
+  "correlation": "SCI-1330"
 });
 Object.assign(pairs, {
   "isomer": "SCI-1100",
-  "solute": "SCI-0840",
-  "solvent": "SCI-0842",
+  "solute": "SCI-1309",
+  "solvent": "SCI-1310",
   "latent-heat-of-vaporisation": "SCI-1121",
   "fluid-mosaic-model": "SCI-1020",
   "effector": "SCI-0280",
@@ -342,14 +342,14 @@ Object.assign(pairs, {
   "allele": "SCI-0035",
   "triplet": "SCI-1046",
   "hardy-weinberg": "SCI-1083",
-  "genetic-counselling": "SCI-0390",
+  "genetic-counselling": "SCI-1324",
   "confounding-variable": "SCI-0198",
   "cohesion-tension-theory": "SCI-1027",
   "standard-error": "SCI-0860"
 });
 Object.assign(pairs, {
-  "mitosis": "SCI-0549",
-  "natural-selection": "SCI-0570",
+  "mitosis": "SCI-1311",
+  "natural-selection": "SCI-1314",
   "krebs-cycle": "SCI-1059",
   "restriction-endonuclease": "SCI-1074"
 });
@@ -411,21 +411,21 @@ for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id==
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
 assert.match(words.find(w=>w.id==='gcse-gamma-ray').here,/unstable atom/);
-assert.match(words.find(w=>w.id==='proportion').here,/Divide the part by the total/);
+assert.match(words.find(w=>w.id==='proportion').meaning,/Divide the part by the total/);
 assert.match(words.find(w=>w.id==='ks3-change-of-state').meaning,/substance stays the same/);
 assert.match(words.find(w=>w.id==='ks3-enzyme').here,/Most enzymes are proteins/);
 assert.match(words.find(w=>w.id==='gcse-vector-physics').meaning,/size and direction/);
 assert.match(words.find(w=>w.id==='gcse-period-wave').meaning,/pass a point/);
 assert.match(words.find(w=>w.id==='nitrogen-fixation').here,/ammonia/);
-assert.match(words.find(w=>w.id==='insulin').here,/pancreatic beta cells/);
+assert.match(words.find(w=>w.id==='insulin').meaning,/pancreatic beta cells/);
 assert.match(words.find(w=>w.id==='mark-recapture').here,/marked and released/);
-assert.match(words.find(w=>w.id==='solvent').here,/main solvent in cells/);
+assert.match(words.find(w=>w.id==='solvent').meaning,/main solvent in cells/);
 assert.match(words.find(w=>w.id==='fluid-mosaic-model').here,/move sideways/);
 assert.match(row('SCI-0992').note,/does not require energy from ATP/);
 assert.match(row('SCI-1006').note,/fatty acid chains/);
 assert.match(words.find(w=>w.id==='hardy-weinberg').here,/genotype frequencies/);
 assert.match(row('SCI-0860').note,/standard deviation/);
-assert.match(words.find(w=>w.id==='mitosis').here,/two nuclei/);
+assert.match(words.find(w=>w.id==='mitosis').meaning,/two nuclei/);
 assert.match(words.find(w=>w.id==='active-transport').here,/ATP/);
 assert.match(words.find(w=>w.id==='krebs-cycle').here,/ATP/);
 assert.match(words.find(w=>w.id==='gcse-bile').meaning,/gall bladder/);

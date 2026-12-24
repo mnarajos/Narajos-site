@@ -2102,7 +2102,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-physiology", term:"Physiology", support:"selective",
       meaning:"The study of how living organisms and their parts function.", example:"Heart physiology includes how the heart pumps blood."},
     {id:"aaq-homeostasis", term:"Homeostasis", support:"selective",
-      meaning:"The regulation of internal conditions to keep them within limits needed for healthy functioning."},
+      meaning:"The maintenance of a constant internal body environment.", here:"Internal conditions are regulated within suitable limits."},
     {id:"aaq-infer", term:"Infer", variants:["inference","inferred"], support:"selective",
       meaning:"Use evidence and reasoning to reach a conclusion that is not stated directly."},
     {id:"aaq-inhibit", term:"Inhibit", variants:["inhibits","inhibited","inhibition"], support:"selective",
@@ -2113,7 +2113,7 @@ window.SiteVocabularyData.push({
 
   group(["f170","f171","f173"], [
     {id:"aaq-concentration", term:"Concentration", variants:["concentrations"], topics:["f170"], match:{contexts:["catchup/f170/1.1.4"]}, support:"selective",
-      meaning:"The amount of a substance per unit volume; in cells, concentration differences help drive passive movement."},
+      meaning:"The amount of a named substance per unit volume of a solution or mixture."},
     {id:"aaq-erythrocyte", term:"Erythrocyte", variants:["erythrocytes"], synonyms:["red blood cell"], support:"selective",
       meaning:"A red blood cell.", here:"Its haemoglobin carries oxygen in the blood."},
     {id:"aaq-epithelium", term:"Epithelium", variants:["epithelial"], support:"selective",
@@ -2137,7 +2137,7 @@ window.SiteVocabularyData.push({
       meaning:"The liquid in the spaces around tissue cells.", here:"It allows substances to pass between the blood and cells."},
     {id:"aaq-microscopy-resolution", term:"Resolution (microscopy)", variants:["resolution"],
       match:{cue:"microscop|image|magnif|micrograph|detail"},
-      meaning:"How well a microscope can show two nearby objects as separate objects."},
+      meaning:"The ability to distinguish two close points as separate in an image."},
     {id:"aaq-erythrocyte-sedimentation", term:"Sedimentation", variants:["sedimented"], support:"selective",
       meaning:"The settling of particles in a fluid.", here:"During centrifugation, particles settle at different rates under a force."},
     {id:"aaq-quiescent", term:"Quiescent", support:"selective",
@@ -2152,7 +2152,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-antibody", term:"Antibody", variants:["antibodies"],
       meaning:"A protein secreted by plasma cells, which develop from B cells. It binds specifically to an antigen."},
     {id:"aaq-pathogen", term:"Pathogen", variants:["pathogens"],
-      meaning:"A microorganism or other infectious agent that causes disease."},
+      meaning:"A microorganism or other infectious agent that can cause disease."},
     {id:"aaq-immunosuppression", term:"Immunosuppression", variants:["immunosuppressed"], support:"selective",
       meaning:"A reduction in immune activity.", example:"Medicines used after a transplant can reduce rejection risk but increase vulnerability to infection.",
       sources:[spec,"https://openstax.org/books/pharmacology/pages/6-3-immunosuppressants-biologics-monoclonal-antibodies-and-biosimilar-drugs"]},
@@ -2171,8 +2171,8 @@ window.SiteVocabularyData.push({
   ]);
 
   group(["f170","f172"], [
-    {id:"aaq-allele", term:"Allele", variants:["alleles"], meaning:"One of the different versions of a gene."},
-    {id:"aaq-genotype", term:"Genotype", variants:["genotypes"], meaning:"The alleles or genetic makeup of an organism, often for a particular gene."},
+    {id:"aaq-allele", term:"Allele", variants:["alleles"], meaning:"A version of a gene."},
+    {id:"aaq-genotype", term:"Genotype", variants:["genotypes"], meaning:"The alleles an individual has for a gene or genes."},
     {id:"aaq-phenotype", term:"Phenotype", variants:["phenotypes"], meaning:"The observable characteristics produced by genes and the environment."},
     {id:"aaq-homologous", term:"Homologous chromosomes", variants:["homologous chromosome","homologue","homologues"], support:"selective",
       meaning:"A pair of chromosomes carrying the same genes at the same positions. They can carry different alleles of those genes."},
@@ -2194,7 +2194,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-supernatant", term:"Supernatant", support:"selective",
       meaning:"The liquid above material that has settled out of a sample."},
     {id:"aaq-chromatography", term:"Chromatography", support:"selective",
-      meaning:"Separating a mixture because different substances move at different rates through a stationary medium."},
+      meaning:"A method that separates substances as they move at different rates through or over another material.", here:"A stationary phase stays in place while a mobile phase moves."},
     {id:"aaq-pipette", term:"Pipette", variants:["pipettes"],
       meaning:"A laboratory device used to transfer a measured volume of liquid."},
     {id:"aaq-serial-dilution", term:"Serial dilution", variants:["serial dilutions"], support:"selective",
@@ -2210,7 +2210,7 @@ window.SiteVocabularyData.push({
       match:{cue:"respiration|respiratory"}, support:"selective",
       meaning:"A substance broken down in respiration to transfer energy.", example:"Glucose is a respiratory substrate."},
     {id:"aaq-metabolism", term:"Metabolism", support:"selective",
-      meaning:"The sum of all the chemical reactions occurring in an organism or cell."},
+      meaning:"All the chemical reactions taking place in an organism or cell."},
     {id:"aaq-catabolism", term:"Catabolism", support:"selective",
       meaning:"Metabolic reactions that break down molecules, often releasing usable energy."},
     {id:"aaq-anabolism", term:"Anabolism", support:"selective",
@@ -2225,7 +2225,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-oviduct", term:"Oviduct", variants:["oviducts","Fallopian tube","Fallopian tubes","uterine tube","uterine tubes"], synonyms:["Fallopian tube","uterine tube"], support:"selective",
       meaning:"A tube connecting an ovary region to the uterus.", here:"Fertilisation usually occurs in an oviduct."},
     {id:"aaq-zygote", term:"Zygote", variants:["zygotes"], support:"selective",
-      meaning:"The single cell formed when the nuclei of sperm and egg combine."},
+      meaning:"The cell formed when the nuclei of sperm and egg fuse."},
     {id:"aaq-cleavage", term:"Cleavage (embryo)", variants:["cleavage"],
       match:{cue:"zygote|embryo|blastocyst|fertilis"}, support:"selective",
       meaning:"Early cell divisions of the embryo without an overall increase in its size."},
@@ -2240,7 +2240,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-follicle", term:"Ovarian follicle", variants:["follicle","follicles"], match:{cue:"ovar|egg|oocyte|FSH|ovulat"},
       meaning:"A structure in the ovary containing a developing egg cell and surrounding support cells."},
     {id:"aaq-placenta", term:"Placenta",
-      meaning:"An organ linking maternal and foetal circulations for exchange without normally mixing their blood."}
+      meaning:"An organ that enables exchange between maternal and foetal blood supplies during pregnancy.", here:"Maternal and foetal blood do not normally mix."}
   ]);
 
   group(["f176"], [
@@ -2272,7 +2272,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-placebo", term:"Placebo", variants:["placebos"],
       meaning:"A treatment without the active substance being tested, used for comparison."},
     {id:"aaq-adverse-effect", term:"Adverse effect", variants:["adverse effects"],
-      meaning:"A harmful or unwanted effect resulting from treatment."},
+      meaning:"An unwanted harmful effect associated with a treatment."},
     {id:"aaq-dose-response", term:"Dose–response relationship", variants:["dose-response relationship"],
       meaning:"The relationship between the amount of drug given and the effect produced."},
     {id:"aaq-randomised", term:"Random allocation", variants:["randomised","randomized"],

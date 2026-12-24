@@ -171,6 +171,33 @@
   // could move a card to a different meaning (an electrical cell to a living cell). One line per split:
   // 'old ID|course': 'new ID'. A line does nothing until the data has made the change.
   const MOVED = {
+    'SCI-0187|aaq': 'SCI-1301', // aaq-concentration
+    'SCI-1159|aaq': 'SCI-1302', // aaq-microscopy-resolution
+    'SCI-0638|aaq': 'SCI-1303', // aaq-pathogen
+    'SCI-0035|aaq': 'SCI-1304', // aaq-allele
+    'SCI-0158|aaq': 'SCI-1306', // aaq-chromatography
+    'SCI-0540|aaq': 'SCI-1307', // aaq-metabolism
+    'SCI-0540|alevel-biology': 'SCI-1308', // metabolism
+    'SCI-0840|alevel-biology': 'SCI-1309', // solute
+    'SCI-0842|alevel-biology': 'SCI-1310', // solvent
+    'SCI-0549|alevel-biology': 'SCI-1311', // mitosis
+    'SCI-0114|alevel-biology': 'SCI-1312', // capillary
+    'SCI-0667|alevel-biology': 'SCI-1313', // phloem
+    'SCI-0570|alevel-biology': 'SCI-1314', // natural-selection
+    'SCI-0065|alevel-biology': 'SCI-1315', // aseptic-technique
+    'SCI-0158|alevel-biology': 'SCI-1316', // chromatography
+    'SCI-0865|alevel-biology': 'SCI-1317', // stationary-phase
+    'SCI-0754|alevel-biology': 'SCI-1318', // sensory-receptor
+    'SCI-0823|alevel-biology': 'SCI-1320', // selective-reabsorption
+    'SCI-0201|alevel-biology': 'SCI-1323', // conservation
+    'SCI-0390|alevel-biology': 'SCI-1324', // genetic-counselling
+    'SCI-0004|alevel-biology': 'SCI-1325', // absorbance
+    'SCI-0718|alevel-biology': 'SCI-1326', // proportional
+    'SCI-0717|alevel-biology': 'SCI-1327', // proportion
+    'SCI-0833|alevel-biology': 'SCI-1328', // significant-figures
+    'SCI-0329|alevel-biology': 'SCI-1329', // error-bars
+    'SCI-0219|alevel-biology': 'SCI-1330', // correlation
+    'SCI-0336|alevel-biology': 'SCI-1331', // evaluate
     'SCI-0869|gcse': 'SCI-1259', // gcse-stem-cell
     'SCI-0869|ks3': 'SCI-1260', // dictionary-ks3-stem-cell
     'SCI-0092|ks3': 'SCI-1261', // dictionary-ks3-biodiversity

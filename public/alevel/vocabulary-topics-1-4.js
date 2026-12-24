@@ -94,7 +94,7 @@
     word("amino-acid", "Amino acid", "A small molecule with an amino group and carboxyl group; amino acids build proteins.", { variants: ["amino acids"], topics: [1, 3, 4, 8] }),
     word("peptide-bond", "Peptide bond", "A bond that forms between two amino acids in a condensation reaction.", { here: "Peptide bonds are covalent.", variants: ["peptide bonds", "peptide link", "peptide links"], topics: [1, 3, 4] }),
     word("dipeptide", "Dipeptide", "Two amino acids joined by a peptide bond, which forms in a condensation reaction.", { variants: ["dipeptides"], topics: [1, 3] }),
-    word("polypeptide", "Polypeptide", "A chain of many amino acids joined by peptide bonds.", { support: "selective", here: "One or more of these chains make up a protein.", variants: ["polypeptides", "polypeptide chain", "polypeptide chains"], topics: [1, 3, 4, 8] }),
+    word("polypeptide", "Polypeptide", "A chain of many amino acids joined by peptide bonds. One or more of these chains make up a protein.", { support: "selective", variants: ["polypeptides", "polypeptide chain", "polypeptide chains"], topics: [1, 3, 4, 8] }),
     word("r-group", "R group (amino acid)", "The part of an amino acid that varies between different amino acids.", { variants: ["R group", "R groups", "R-group", "R-groups"], match: { cue: "amino acid|protein|peptide|fold" }, synonyms: ["side chain"] }),
     word("primary-structure", "Primary structure", "The sequence of amino acids in a polypeptide joined together by peptide bonds.", { variants: ["primary protein structure"] }),
     word("secondary-structure", "Secondary structure", "Local folding of a polypeptide, such as alpha helices and beta sheets, stabilised by hydrogen bonds."),
@@ -146,9 +146,9 @@
 
   group(1, "water", ["monopoly"], [biology + "2-2-water", biology + "6-1-energy-and-metabolism"], [
     word("metabolite", "Metabolite", "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis.", { support: "selective", variants: ["metabolites"] }),
-    word("metabolism", "Metabolism", "The sum of all the chemical reactions occurring in an organism or cell.", { status: "prerequisite", variants: ["metabolic reactions", "metabolic reaction"], topics: [1, 5, 6] }),
-    word("solute", "Solute", "The substance that dissolves in a solvent.", { status: "prerequisite", support: "selective", variants: ["solutes"], topics: [1, 2, 3, 6] }),
-    word("solvent", "Solvent", "The liquid that dissolves a solute.", { here: "Water is the main solvent in cells.", status: "prerequisite", variants: ["solvents"], topics: [1, 2, 5] }),
+    word("metabolism", "Metabolism", "All the chemical reactions occurring in a cell or organism.", { status: "prerequisite", variants: ["metabolic reactions", "metabolic reaction"], topics: [1, 5, 6] }),
+    word("solute", "Solute", "A substance dissolved in a liquid.", { status: "prerequisite", support: "selective", variants: ["solutes"], topics: [1, 2, 3, 6] }),
+    word("solvent", "Solvent", "A substance that dissolves another substance. Water is the main solvent in cells.", { status: "prerequisite", variants: ["solvents"], topics: [1, 2, 5] }),
     word("ion", "Ion", "A charged particle formed when an atom or group of atoms gains or loses electrons.", { status: "prerequisite", variants: ["ions"], topics: [1, 2, 3, 5, 6], sources: [biology + "2-1-atoms-isotopes-ions-and-molecules-the-building-blocks"] }),
     word("cohesion", "Cohesion", "Attraction between particles of the same substance.", { here: "Hydrogen bonds make water molecules stick to one another.", topics: [1, 3] }),
     word("specific-heat-capacity", "Specific heat capacity", "The energy needed to raise the temperature of 1 kg of a substance by 1 °C."),
@@ -214,7 +214,7 @@
   group(2, "mitosis", ["euk", "replication"], [biology + "10-2-the-cell-cycle"], [
     word("cell-cycle", "Cell cycle", "The sequence in which a cell grows, copies its DNA and divides.", { variants: ["cell cycles"] }),
     word("interphase", "Interphase", "The part of the cell cycle before mitosis. The cell grows and copies its DNA during this time."),
-    word("mitosis", "Mitosis", "Division of a eukaryotic cell's nucleus in which duplicated chromosomes are separated into two genetically identical sets.", { here: "The nucleus divides into two nuclei with the same set of chromosomes as the original.", variants: ["mitotic"], topics: [2, 4, 8] }),
+    word("mitosis", "Mitosis", "Division of a nucleus into two nuclei, each with the same set of chromosomes as the original nucleus.", { here: "Duplicated chromosomes separate into two genetically identical sets.", variants: ["mitotic"], topics: [2, 4, 8] }),
     word("sister-chromatid", "Sister chromatid", "One of the two copies of a chromosome after it is copied. The copies are joined at a centromere until they separate.", { variants: ["sister chromatids", "chromatid", "chromatids"], topics: [2, 4] }),
     word("centromere", "Centromere", "The region of a chromosome where sister chromatids stay joined before they separate.", { variants: ["centromeres"], topics: [2, 4] }),
     word("spindle-fibre", "Spindle fibre", "Part of the temporary network of protein tubes that helps move chromosomes during cell division.", { variants: ["spindle fibres", "spindle microtubules"], topics: [2, 4] }),
@@ -365,7 +365,7 @@
     word("lumen", "Lumen", "The space inside a tube or hollow structure.", { variants: ["lumens"], support: "selective", topics: [3, 5, 6], example: "Blood flows through the lumen of a blood vessel." }),
     word("endothelium", "Endothelium", "A single layer of cells lining the inside of blood vessels.", { variants: ["endothelial"], support: "selective" }),
     word("arteriole", "Arteriole", "A small branch of an artery that leads towards capillaries.", { variants: ["arterioles"], topics: [3, 6] }),
-    word("capillary", "Capillary (blood vessel)", "A tiny blood vessel with thin walls allowing substances to exchange with tissues.", { variants: ["capillary", "capillaries"], match: { cue: "blood|vessel|arter|vein|tissue|exchange|flow|endothelium|pressure|alveol|lamell" }, topics: [2, 3, 6], sources: [aqa + specification[2], biology + "40-3-mammalian-heart-and-blood-vessels"] }),
+    word("capillary", "Capillary (blood vessel)", "A very small blood vessel with a thin wall through which substances can pass between blood and tissues.", { variants: ["capillary", "capillaries"], match: { cue: "blood|vessel|arter|vein|tissue|exchange|flow|endothelium|pressure|alveol|lamell" }, topics: [2, 3, 6], sources: [aqa + specification[2], biology + "40-3-mammalian-heart-and-blood-vessels"] }),
     word("hydrostatic-pressure", "Hydrostatic pressure", "The pressure a fluid exerts against its surroundings.", { support: "selective", topics: [3, 6], here: "Blood pressure can push water and small solutes out through a capillary wall." }),
     word("interstitial-fluid", "Interstitial fluid", "The liquid in the spaces around tissue cells.", { variants: ["tissue fluid"], synonyms: ["intercellular fluid"], support: "selective", here: "It supplies cells with substances from the blood and receives wastes from cells. You may know it as tissue fluid." }),
     word("interstitial", "Interstitial", "Between the cells of a tissue.", { status: "additional", support: "selective", here: "Interstitial fluid is the liquid in the spaces around tissue cells." }),
@@ -381,12 +381,12 @@
   ]);
 
   group(3, "phloem", ["xylem", "active"], [biology + "30-5-transport-of-water-and-solutes-in-plants"], [
-    word("phloem", "Phloem", "Plant tissue that transports dissolved sugars and other organic substances.", { here: "Sucrose is an example of a transported sugar." }),
+    word("phloem", "Phloem", "Plant tissue that transports dissolved substances such as sucrose between different parts of a plant.", { here: "Phloem also transports amino acids." }),
     word("translocation", "Translocation (plants)", "Movement of dissolved sugars and other organic substances through phloem.", { variants: ["translocation", "translocated"], match: { cue: "phloem|sucrose|plant|sieve|source|sink|aphid" }, support: "selective" }),
     word("sieve-tube-element", "Sieve tube element", "A living cell that joins others end to end to form a tube carrying dissolved substances through the phloem.", { variants: ["sieve tube elements", "sieve tube", "sieve tubes"] }),
     word("companion-cell", "Companion cell", "A cell alongside a sieve tube that helps it function and can help move sugars into or out of the phloem.", { variants: ["companion cells"] }),
-    word("phloem-source", "Source (phloem)", "A part of a plant where assimilates are produced or released into phloem.", { variants: ["source", "sources"], match: { cue: "phloem|sieve|translocat|sucrose|sink" }, here: "Assimilates include sugars and amino acids.", example: "A mature leaf can supply sugar made in photosynthesis." }),
-    word("phloem-sink", "Sink (phloem)", "A part of a plant where assimilates are used or stored after transport in phloem.", { variants: ["sink", "sinks"], match: { cue: "phloem|sieve|translocat|sucrose|source" }, support: "selective", here: "Assimilates include sugars and amino acids.", example: "A growing bud uses sugar to build new tissue." }),
+    word("phloem-source", "Source (phloem)", "A part of a plant that supplies sugars to the phloem. Assimilates include sugars and amino acids.", { variants: ["source", "sources"], match: { cue: "phloem|sieve|translocat|sucrose|sink" }, example: "A mature leaf can supply sugar made in photosynthesis." }),
+    word("phloem-sink", "Sink (phloem)", "A part of a plant that takes up sugar from the phloem to use or store. Assimilates include sugars and amino acids.", { variants: ["sink", "sinks"], match: { cue: "phloem|sieve|translocat|sucrose|source" }, support: "selective", example: "A growing bud uses sugar to build new tissue." }),
     word("mass-flow-hypothesis", "Mass flow hypothesis", "The idea that a pressure difference pushes dissolved substances through the phloem from sources to sinks.", { variants: ["mass-flow hypothesis", "pressure-flow hypothesis"], support: "selective" }),
     word("aphid-stylet", "Stylet (aphid)", "A slender feeding structure that an aphid pushes into a plant.", { status: "additional", variants: ["stylet", "stylets"], support: "selective", match: { cue: "aphid|sap|phloem|sieve|mouthpart" }, sources: ["https://pmc.ncbi.nlm.nih.gov/articles/PMC4552766/"], catchup: "#catchup-a3-pass3b" }),
   ]);
@@ -409,8 +409,8 @@
   group(4, "rnas", ["dnachrom"], [biology + "15-1-the-genetic-code", biology + "17-3-whole-genome-sequencing", biology + "17-5-genomics-and-proteomics"], [
     word("genome", "Genome", "All of the genetic material (DNA) that an organism has in its cells, including all its genes.", { variants: ["genomes"], here: "The genome includes DNA that does not code for proteins.", topics: [4, 8] }),
     word("proteome", "Proteome", "The full range of proteins that a cell or organism can produce.", { variants: ["proteomes"], support: "selective", topics: [4, 8], here: "Which of them are present at a given time depends on the cell type and conditions. Different cells can contain different proteins even though they have the same genome." }),
-    word("messenger-rna", "Messenger RNA", "Messenger RNA: a copy of genetic information transcribed from DNA that carries codons to a ribosome.", { here: "A ribosome reads it to assemble a protein chain.", variants: ["mRNA"], topics: [4, 8] }),
-    word("transfer-rna", "Transfer RNA", "Transfer RNA: a molecule with an anticodon that carries a specific amino acid to a ribosome during translation.", { here: "Its anticodon pairs with a complementary codon on messenger RNA.", variants: ["tRNA"], topics: [4, 8] }),
+    word("messenger-rna", "Messenger RNA", "A copy of genetic information transcribed from DNA that carries codons to a ribosome.", { here: "A ribosome reads it to assemble a protein chain.", variants: ["mRNA"], topics: [4, 8] }),
+    word("transfer-rna", "Transfer RNA", "A molecule with an anticodon that carries a specific amino acid to a ribosome during translation.", { here: "Its anticodon pairs with a complementary codon on messenger RNA.", variants: ["tRNA"], topics: [4, 8] }),
   ]);
 
   group(4, "transcription", ["rnas", "replication"], [biology + "15-3-eukaryotic-transcription", biology + "15-4-rna-processing-in-eukaryotes"], [
@@ -454,7 +454,7 @@
 
   group(4, "natsel", ["dnachrom", "mutation", "meiosisvar"], [biology + "18-1-understanding-evolution", biology + "19-1-population-evolution"], [
     word("genetic-diversity", "Genetic diversity", "The number of different alleles of each gene in a population.", { topics: [4, 7] }),
-    word("natural-selection", "Natural selection", "The process where inherited traits that help survival or reproduction become more common over generations.", { here: "Individuals with advantageous inherited features tend to leave more offspring in a particular environment.", topics: [4, 7] }),
+    word("natural-selection", "Natural selection", "Individuals with certain inherited features tend to leave more offspring in a particular environment. Over generations those features can become more common.", { topics: [4, 7] }),
     word("selection-pressure", "Selection pressure", "An environmental factor affecting which inherited traits improve survival or reproduction.", { variants: ["selection pressures", "selective pressure"], support: "selective", topics: [4, 7] }),
     word("adaptation", "Adaptation (evolution)", "An inherited feature that improves survival or reproduction in a particular environment.", { variants: ["adaptation", "adaptations", "adapted"], match: { cue: "organism|surviv|reproduc|species|plant|animal|selection|environment|feature" }, topics: [3, 4, 7] }),
   ]);
@@ -465,7 +465,7 @@
   ]);
 
   group(4, "aseptic", ["prok", "natsel"], [practical], [
-    word("aseptic-technique", "Aseptic technique", "Methods used to prevent unwanted microorganisms contaminating materials or samples.", { here: "It also reduces the spread of microorganisms from a sample.", variants: ["aseptic techniques", "aseptic"], support: "selective" }),
+    word("aseptic-technique", "Aseptic technique", "Working in ways that reduce the chance that unwanted microorganisms enter a sample or spread from it.", { variants: ["aseptic techniques", "aseptic"], support: "selective" }),
     word("antimicrobial", "Antimicrobial", "An agent that kills microorganisms or slows their growth.", { variants: ["antimicrobials", "antimicrobial agent", "antimicrobial agents"], support: "selective" }),
     word("zone-of-inhibition", "Zone of inhibition", "An area around an antimicrobial source where microbial growth has been prevented on agar.", { variants: ["zones of inhibition", "inhibition zone"], support: "selective" }),
   ]);
