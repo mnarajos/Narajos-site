@@ -214,7 +214,7 @@
   group(2, "mitosis", ["euk", "replication"], [biology + "10-2-the-cell-cycle"], [
     word("cell-cycle", "Cell cycle", "The sequence in which a cell grows, copies its DNA and divides.", { variants: ["cell cycles"] }),
     word("interphase", "Interphase", "The part of the cell cycle before mitosis. The cell grows and copies its DNA during this time."),
-    word("mitosis", "Mitosis", "Division of a nucleus into two nuclei, each with the same set of chromosomes as the original nucleus.", { variants: ["mitotic"], topics: [2, 4, 8] }),
+    word("mitosis", "Mitosis", "Division of a eukaryotic cell's nucleus in which duplicated chromosomes are separated into two genetically identical sets.", { here: "The nucleus divides into two nuclei with the same set of chromosomes as the original.", variants: ["mitotic"], topics: [2, 4, 8] }),
     word("sister-chromatid", "Sister chromatid", "One of the two copies of a chromosome after it is copied. The copies are joined at a centromere until they separate.", { variants: ["sister chromatids", "chromatid", "chromatids"], topics: [2, 4] }),
     word("centromere", "Centromere", "The region of a chromosome where sister chromatids stay joined before they separate.", { variants: ["centromeres"], topics: [2, 4] }),
     word("spindle-fibre", "Spindle fibre", "Part of the temporary network of protein tubes that helps move chromosomes during cell division.", { variants: ["spindle fibres", "spindle microtubules"], topics: [2, 4] }),
@@ -251,7 +251,7 @@
   ]);
 
   group(2, "active", ["diffusion", "atp"], [biology + "5-3-active-transport"], [
-    word("active-transport", "Active transport", "Movement of a substance across a membrane against its concentration or charge gradient, using energy.", { synonyms: ["active uptake"], topics: [2, 3, 5, 6] }),
+    word("active-transport", "Active transport", "Movement of a substance across a membrane against its concentration or charge gradient, using energy.", { here: "Energy from ATP is used.", synonyms: ["active uptake"], topics: [2, 3, 5, 6] }),
     word("co-transport", "Co-transport", "Transport in which movement of one substance down its gradient drives movement of a second substance across the same membrane.", { variants: ["cotransport"], topics: [1, 2, 3, 5, 6] }),
     word("co-transporter", "Co-transporter", "A membrane protein that links the movement of two substances across the membrane.", { variants: ["co-transporters", "cotransporter", "co-transporter protein", "co-transporter proteins"], topics: [2, 3, 5, 6] }),
   ]);
@@ -285,7 +285,7 @@
   ]);
 
   group(3, "sav", ["diffusion"], [biology + "33-3-homeostasis", biology + "39-2-gas-exchange-across-respiratory-surfaces"], [
-    word("surface-area-to-volume-ratio", "Surface area to volume ratio", "The amount of surface area for each unit of volume.", { variants: ["surface area to volume ratios", "surface area : volume ratio", "surface-area-to-volume ratio"], synonyms: ["SA:V", "SA : V"], here: "A small cube has more surface area per unit of volume than a large cube." }),
+    word("surface-area-to-volume-ratio", "Surface area to volume ratio", "The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units.", { variants: ["surface area to volume ratios", "surface area : volume ratio", "surface-area-to-volume ratio"], synonyms: ["SA:V", "SA : V"], here: "A small cube has more surface area per unit of volume than a large cube." }),
     word("exchange-surface", "Exchange surface", "A boundary across which substances move between an organism and its surroundings, or between different parts of the organism.", { variants: ["exchange surfaces"] }),
   ]);
 
@@ -396,11 +396,11 @@
     word("chromosome", "Chromosome", "A long DNA molecule associated with proteins and carrying genes.", { variants: ["chromosomes"], topics: [2, 4, 7, 8], here: "In the nucleus of a eukaryotic cell, proteins help package the DNA into chromosomes." }),
     word("histone", "Histone", "A protein that DNA wraps around to help package it in the nucleus.", { variants: ["histones"], topics: [4, 8], here: "Changes to histones can affect how easily a cell can use its genes." }),
     word("locus", "Locus", "The fixed position of a gene on a chromosome.", { variants: ["loci"], support: "selective", topics: [4, 7, 8] }),
-    word("allele", "Allele", "One version of a DNA sequence at a particular position. In inheritance questions it usually means one version of a gene.", { variants: ["alleles"], topics: [4, 7, 8] }),
+    word("allele", "Allele", "One of the different versions of a gene.", { here: "In a homologous pair, alleles of a gene occur at the same locus.", variants: ["alleles"], topics: [4, 7, 8] }),
   ]);
 
   group(4, "code", ["dnachrom", "proteins"], [biology + "15-1-the-genetic-code"], [
-    word("triplet", "Triplet (DNA)", "A group of three bases that corresponds to a genetic instruction.", { variants: ["triplet", "triplets", "base triplet", "base triplets", "DNA triplet"], match: { cue: "DNA|base|code|codon|amino acid" }, here: "A triplet can correspond to an amino acid or a stop instruction." }),
+    word("triplet", "Triplet (DNA)", "Three DNA bases that specify an amino acid or a signal via the genetic code.", { variants: ["triplet", "triplets", "base triplet", "base triplets", "DNA triplet"], match: { cue: "DNA|base|code|codon|amino acid" }, here: "A triplet can correspond to a stop instruction." }),
     word("codon", "Codon", "A sequence of three bases on mRNA that specifies an amino acid or stop signal.", { variants: ["codons"], topics: [4, 8] }),
     word("degenerate-genetic-code", "Degenerate genetic code", "More than one codon can specify the same amino acid.", { variants: ["degenerate", "degeneracy"], match: { cue: "code|triplet|codon|amino acid|silent|substitution" }, support: "selective", example: "The messenger RNA codons GGU and GGC both specify glycine." }),
     word("non-overlapping-genetic-code", "Non-overlapping genetic code", "Each base belongs to just one codon when a sequence is read in a given reading frame.", { variants: ["non-overlapping"], match: { cue: "genetic code|codon|triplet|bases" }, support: "selective" }),
@@ -454,7 +454,7 @@
 
   group(4, "natsel", ["dnachrom", "mutation", "meiosisvar"], [biology + "18-1-understanding-evolution", biology + "19-1-population-evolution"], [
     word("genetic-diversity", "Genetic diversity", "The number of different alleles of each gene in a population.", { topics: [4, 7] }),
-    word("natural-selection", "Natural selection", "Individuals with certain inherited features tend to leave more offspring in a particular environment. Over generations those features can become more common.", { topics: [4, 7] }),
+    word("natural-selection", "Natural selection", "The process where inherited traits that help survival or reproduction become more common over generations.", { here: "Individuals with advantageous inherited features tend to leave more offspring in a particular environment.", topics: [4, 7] }),
     word("selection-pressure", "Selection pressure", "An environmental factor affecting which inherited traits improve survival or reproduction.", { variants: ["selection pressures", "selective pressure"], support: "selective", topics: [4, 7] }),
     word("adaptation", "Adaptation (evolution)", "An inherited feature that improves survival or reproduction in a particular environment.", { variants: ["adaptation", "adaptations", "adapted"], match: { cue: "organism|surviv|reproduc|species|plant|animal|selection|environment|feature" }, topics: [3, 4, 7] }),
   ]);

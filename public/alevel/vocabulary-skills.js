@@ -139,7 +139,7 @@
       id: "confounding-variable", term: "Confounding variable",
       variants: ["confounding variables", "confounding factor", "confounding factors", "confounded", "confounding"],
       topics: allTopics, prerequisites: ["controls"], status: "additional", support: "selective",
-      meaning: "A factor linked to both the groups being compared and the outcome, which can make their effects hard to separate.",
+      meaning: "A factor linked to both the exposure and outcome that can distort an observed association.", here: "It can make the effects of groups being compared hard to separate.",
       example: "If only the fertilised plants are in a sunnier spot, any extra growth could be due to the fertiliser, the light, or both.",
       sources: ["https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html", measurement],
       catchup: investigationLesson,

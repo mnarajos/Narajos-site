@@ -52,6 +52,7 @@ const moves=[
  ['SCI-0214','gcse','SCI-1181'],
  ['SCI-0548','alevel-biology','SCI-1182'],['SCI-0802','alevel-biology','SCI-1183'],
  ['SCI-0269','alevel-biology','SCI-1184'],['SCI-0057','alevel-biology','SCI-1185'],
+ ['SCI-1159','alevel-biology','SCI-1186'],
 ];
 for(const [from,course,to] of moves){assert(!row(from).courses.includes(course),from+' no longer supplies '+course);assert(row(to).courses.includes(course),to+' supplies '+course);assert(app.includes(`'${from}|${course}': '${to}'`),from+' saved-card move');assert.equal(row(from).term,row(to).term,from+' same term');}
 for(const [from,course,to] of moves.filter(([id,course])=>[['SCI-0686','alevel-biology'],['SCI-0092','gcse'],['SCI-0394','alevel-biology'],['SCI-0666','alevel-biology'],['SCI-0688','alevel-biology'],['SCI-0561','alevel-biology']].some(([a,b])=>a===id&&b===course))){assert(!pictures.includes(`${from}@${course}`));assert(pictures.includes(`${to}@${course}`));}
@@ -335,6 +336,41 @@ Object.assign(pairs, {
   "facilitated-diffusion": "SCI-0992"
 });
 Object.assign(pairs, {"mitochondrion":"SCI-1182","ribosome":"SCI-1183","dna":"SCI-1184","antibody":"SCI-1185","phospholipid":"SCI-1006","bohr-effect":"SCI-1026","reflex-arc":"SCI-0768","activation-energy":"SCI-1106"});
+Object.assign(pairs, {"microscopy-resolution":"SCI-1186"});
+Object.assign(pairs, {
+  "surface-area-to-volume-ratio": "SCI-0891",
+  "allele": "SCI-0035",
+  "triplet": "SCI-1046",
+  "hardy-weinberg": "SCI-1083",
+  "genetic-counselling": "SCI-0390",
+  "confounding-variable": "SCI-0198",
+  "cohesion-tension-theory": "SCI-1027",
+  "standard-error": "SCI-0860"
+});
+Object.assign(pairs, {
+  "mitosis": "SCI-0549",
+  "natural-selection": "SCI-0570",
+  "krebs-cycle": "SCI-1059",
+  "restriction-endonuclease": "SCI-1074"
+});
+Object.assign(pairs, {
+  "gcse-nucleus-cell": "SCI-0602",
+  "gcse-microscope-resolution": "SCI-1159",
+  "gcse-bile": "SCI-0089",
+  "gcse-capillary": "SCI-0114",
+  "gcse-pathogen": "SCI-0638",
+  "gcse-aerobic-respiration": "SCI-0026",
+  "gcse-anaerobic-respiration": "SCI-0047",
+  "gcse-respiration": "SCI-0795",
+  "gcse-homeostasis": "SCI-0430",
+  "gcse-insulin": "SCI-0466",
+  "gcse-stimulus": "SCI-0874",
+  "gcse-chromosome": "SCI-0160",
+  "gcse-antibody": "SCI-0057",
+  "gcse-antibiotic": "SCI-0055",
+  "gcse-hormone": "SCI-0435",
+  "gcse-limiting-factor": "SCI-0503"
+});
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
@@ -351,5 +387,13 @@ assert.match(words.find(w=>w.id==='solvent').here,/main solvent in cells/);
 assert.match(words.find(w=>w.id==='fluid-mosaic-model').here,/move sideways/);
 assert.match(row('SCI-0992').note,/does not require energy from ATP/);
 assert.match(row('SCI-1006').note,/fatty acid chains/);
+assert.match(words.find(w=>w.id==='hardy-weinberg').here,/genotype frequencies/);
+assert.match(row('SCI-0860').note,/standard deviation/);
+assert.match(words.find(w=>w.id==='mitosis').here,/two nuclei/);
+assert.match(words.find(w=>w.id==='active-transport').here,/ATP/);
+assert.match(words.find(w=>w.id==='krebs-cycle').here,/ATP/);
+assert.match(words.find(w=>w.id==='gcse-bile').here,/gall bladder/);
+assert.match(words.find(w=>w.id==='gcse-nucleus-cell').here,/controls cell activities/);
+assert.match(row('SCI-0055').note,/viral infections/);
 assert(pictures.includes('SCI-1182@alevel-biology'));
-console.log('Course-specific wording: course splits, twenty-one saved-card moves, picture links and reviewed glossary definitions checked.');
+console.log('Course-specific wording: course splits, twenty-two saved-card moves, picture links and reviewed glossary definitions checked.');

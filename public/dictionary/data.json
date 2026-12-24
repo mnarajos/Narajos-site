@@ -868,12 +868,12 @@
       "id": "SCI-0055",
       "term": "antibiotic",
       "sense": "General",
-      "definition": "A medicine used to treat bacterial infections; antibiotics do not treat viruses.",
+      "definition": "A medicine that kills bacteria or stops their growth.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Antibiotics do not treat viral infections.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -896,7 +896,7 @@
       "id": "SCI-0057",
       "term": "antibody",
       "sense": "General",
-      "definition": "A protein produced by B cells that binds specifically to an antigen.",
+      "definition": "A protein made by white blood cells that binds to a specific antigen.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -2783,13 +2783,13 @@
       "id": "SCI-1027",
       "term": "cohesion-tension theory",
       "sense": "General",
-      "definition": "An explanation of xylem water transport involving evaporation, cohesion and tension.",
+      "definition": "The idea that loss of water from leaves pulls a continuous column of water up the xylem.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "note": "Water molecules attract one another, helping the column remain continuous.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
       "aliases": [],
       "links": []
     },
@@ -7186,12 +7186,12 @@
       "id": "SCI-0435",
       "term": "hormone",
       "sense": "General",
-      "definition": "A chemical messenger released into the blood to affect target cells.",
+      "definition": "A chemical messenger carried in the blood from a gland to target organs.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Hormones affect target cells with the appropriate receptors.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -8318,12 +8318,12 @@
       "id": "SCI-0503",
       "term": "limiting factor",
       "sense": "General",
-      "definition": "A factor in shortest supply that restricts the rate of a process.",
+      "definition": "A condition that restricts the rate of a process.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Light intensity, temperature and carbon dioxide concentration can limit photosynthesis.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -13212,13 +13212,13 @@
       "id": "SCI-1074",
       "term": "restriction endonuclease",
       "sense": "General",
-      "definition": "An enzyme that cuts DNA at particular recognition sequences.",
+      "definition": "An enzyme that cuts DNA at or near a particular base sequence.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "note": "The enzyme recognises a specific DNA base sequence.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
       "aliases": [],
       "links": []
     },
@@ -14377,13 +14377,13 @@
       "id": "SCI-0860",
       "term": "standard error",
       "sense": "General",
-      "definition": "An estimate of how much a sample mean would vary between repeated samples.",
+      "definition": "An estimate of how much a result such as a sample mean would vary if new samples were taken in the same way.",
       "subject": "Cross-Science",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
-      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+      "note": "Standard error of the mean describes uncertainty in the sample mean; standard deviation describes the spread of individual values.",
+      "source": "https://openstax.org/books/introductory-statistics-2e/pages/7-1-the-central-limit-theorem-for-sample-means-averages",
       "aliases": [],
       "links": []
     },
@@ -16947,7 +16947,6 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -17342,6 +17341,20 @@
       ],
       "note": "",
       "source": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2025/june/AQA-74012-W-MS-JUN25.PDF",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1186",
+      "term": "resolving power",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "How close two points can be while still appearing as separate points in an image.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
       "aliases": [],
       "links": []
     }

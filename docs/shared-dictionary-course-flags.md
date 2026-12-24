@@ -14,3 +14,4 @@ For AQA Biology, the review covers biological molecules and enzymes (3.1), cells
 The course flag review establishes that an existing sense is suitable for the course; it does not claim every definition was separately stated in a mark scheme. Wording differences between a lesson and a linked dictionary sense are reviewed separately, with any exam evidence recorded in that later review.
 
 Later course-specific wording moved the A-level Biology mitochondrion sense from SCI-0548 to SCI-1182; this table records the original course-flag review. Saved A-level cards follow the new entry, while SCI-0548 remains for KS3 and GCSE.
+The A-level Biology resolving-power sense later moved from SCI-1159 to SCI-1186; SCI-1159 retains the owner-selected GCSE and Human Biology wording.

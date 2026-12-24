@@ -102,7 +102,8 @@
     "entry": "SCI-0016"
   },
   "active-transport": {
-    "entry": "SCI-0017"
+    "entry": "SCI-0017",
+    "differs": "The A-level lesson also covers movement against a charge gradient; the shared dictionary describes a concentration gradient."
   },
   "allele": {
     "entry": "SCI-0035"
@@ -863,7 +864,8 @@
     "entry": "SCI-0633"
   },
   "gcse-partially-permeable": {
-    "entry": "SCI-0634"
+    "entry": "SCI-0634",
+    "differs": "The lesson describes a partially permeable boundary generally; the dictionary uses the membrane context."
   },
   "gcse-particulate": {
     "entry": "SCI-0637"
@@ -1435,7 +1437,8 @@
     "entry": "SCI-0549"
   },
   "monoclonal-antibody": {
-    "entry": "SCI-1022"
+    "entry": "SCI-1022",
+    "differs": "The A-level lesson includes antibodies made using copies of antibody-producing DNA; the dictionary describes the cloned-cell context."
   },
   "monomer": {
     "entry": "SCI-1175"
@@ -1625,7 +1628,8 @@
     "entry": "SCI-0842"
   },
   "species": {
-    "entry": "SCI-1094"
+    "entry": "SCI-1094",
+    "differs": "The A-level lesson uses the biological-species interbreeding criterion; the dictionary also covers organisms for which that criterion is not appropriate."
   },
   "species-richness": {
     "entry": "SCI-1042"
@@ -3319,7 +3323,8 @@
     "entry": "SCI-0417"
   },
   "gcse-mitochondria": {
-    "entry": "SCI-0548"
+    "entry": "SCI-0548",
+    "differs": "The lesson uses the plural “mitochondria”; the dictionary defines the singular mitochondrion."
   },
   "gcse-anaerobic": {
     "entry": "SCI-0046"
@@ -3716,10 +3721,11 @@
     "differs": "The lesson defines the verb neutralise, while the dictionary defines the related process neutralisation."
   },
   "microscopy-resolution": {
-    "entry": "SCI-1159"
+    "entry": "SCI-1186"
   },
   "stoma": {
-    "entry": "SCI-0875"
+    "entry": "SCI-0875",
+    "differs": "The singular A-level lesson names gas exchange; the plural dictionary entry emphasises guard-cell control."
   },
   "antagonistic-pair": {
     "entry": "SCI-0053"

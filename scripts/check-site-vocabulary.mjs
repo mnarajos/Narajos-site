@@ -149,7 +149,7 @@ async function checkCourseContexts(page) {
   await close(page).click();
   await page.goto(base + "/science-catch-up/lesson/?topic=cell-structures");
   const cellNucleus = await lookup(page, "nucleus", "Nucleus (cell)");
-  assert.match(cellNucleus, /cell.*genetic material/i);
+  assert.match(cellNucleus, /cell.*DNA/i);
   assert.notEqual(atomicNucleus, cellNucleus);
   await close(page).click();
 
@@ -223,7 +223,7 @@ async function checkCourseContexts(page) {
   await page.goto(base + "/science-catch-up/lesson/?topic=respiration-exercise&year=10&route=learn");
   assert.match(await lookup(page, "aerobic respiration", "Aerobic respiration"), /use oxygen/i);
   await close(page).click();
-  assert.match(await lookup(page, "anaerobic respiration", "Anaerobic respiration"), /without using oxygen/i);
+  assert.match(await lookup(page, "anaerobic respiration", "Anaerobic respiration"), /without oxygen/i);
   await close(page).click();
 
   await page.goto(base + "/science-catch-up/lesson/?topic=wave-motion&year=11");
@@ -397,7 +397,7 @@ async function checkAssessment(page) {
     await respirationCheck.getByRole("button", {name:"Hint",exact:true}).click();
     await contextualTerm.press("Enter");
     const definition = await panel(page).locator(".vocabulary-meaning").innerText();
-    assert.match(definition, /without using oxygen/i);
+    assert.match(definition, /without oxygen/i);
     assert.doesNotMatch(definition, task === 3 ? /carbon dioxide/i : /partly|incomplete/i,
       "The definition must not disclose this task's answer");
     await close(page).click();

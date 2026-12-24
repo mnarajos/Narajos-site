@@ -148,7 +148,7 @@
     {id: "mitochondrial-matrix", term: "Mitochondrial matrix", variants: ["matrix of the mitochondrion"], meaning: "The enclosed space inside the inner membrane of a mitochondrion.", here: "The link reaction and Krebs cycle happen here."},
     {id: "decarboxylation", term: "Decarboxylation", variants: ["decarboxylated", "decarboxylate"], support: "selective",
       meaning: "Removal of part of a molecule as carbon dioxide."},
-    {id: "krebs-cycle", term: "Krebs cycle", synonyms: ["citric acid cycle"], meaning: "A series of reactions that transfers electrons from fuel molecules to carriers, releases carbon dioxide and produces a little ATP."},
+    {id: "krebs-cycle", term: "Krebs cycle", synonyms: ["citric acid cycle"], meaning: "A cycle of enzyme-controlled reactions releasing carbon dioxide and transferring hydrogen to coenzymes.", here: "Electrons from fuel molecules are transferred to carriers, and a small amount of ATP is produced."},
     {id: "coenzyme", term: "Coenzyme", variants: ["coenzymes"], support: "selective", meaning: "A small organic molecule that helps an enzyme carry out a reaction.", example: "NAD acts as a coenzyme in some respiration reactions."},
     {id: "fad", term: "FAD", variants: ["reduced FAD"], meaning: "A molecule that can collect and carry electrons and hydrogen during respiration."}
   ]);
@@ -591,7 +591,7 @@
     {id: "allele-frequency", term: "Allele frequency", variants: ["allele frequencies"], meaning: "The proportion of all copies of a gene in a population represented by a particular allele.",
       example: "If 30 of 100 copies are allele A, the frequency of A is 0.30."},
     {id: "hardy-weinberg", term: "Hardy–Weinberg principle", variants: ["Hardy-Weinberg principle", "Hardy–Weinberg", "Hardy-Weinberg", "Hardy–Weinberg equation", "Hardy-Weinberg equation"], support: "selective",
-      meaning: "A model for predicting how common gene versions and their combinations will be in a population.", here: "Under the model’s conditions, allele frequencies stay the same across generations."}
+      meaning: "A model predicting stable allele frequencies between generations under specified ideal conditions.", here: "The model can be used to predict genotype frequencies from allele frequencies."}
   ]);
 
   add(7, "varsel", ["a7-hardy", "a4-natsel"], [biology + "19-3-adaptive-evolution"], [
@@ -789,7 +789,7 @@
     {id: "cdna", term: "Complementary DNA", variants: ["cDNA"], support: "selective",
       meaning: "DNA made by copying an RNA molecule.", here: "A copy made from mature messenger RNA normally lacks the regions that were removed when the RNA was processed."},
     {id: "restriction-endonuclease", term: "Restriction endonuclease", variants: ["restriction endonucleases", "restriction enzyme", "restriction enzymes"],
-      meaning: "An enzyme that cuts DNA at or near a particular base sequence."},
+      meaning: "An enzyme that cuts DNA at or near a particular base sequence.", here: "The DNA sequence recognised by the enzyme is called a recognition sequence."},
     {id: "recognition-sequence", term: "Recognition sequence", variants: ["recognition sequences", "recognition site", "recognition sites"], meaning: "A particular order of DNA bases that a protein recognises and binds to.", here: "Restriction enzymes recognise particular sequences in DNA."},
     {id: "palindromic-sequence", term: "Palindromic DNA sequence", variants: ["palindromic recognition sequence", "palindromic recognition sequences", "palindromic", "palindrome"], support: "selective",
       meaning: "A DNA sequence that reads the same on both strands when each is read in its usual direction.",
@@ -832,7 +832,7 @@
       meaning: "Two strands of DNA, or a strand of DNA and one of RNA, pair where their base sequences match.",
       match: {cue: "\\b(?:DNA|RNA|base\\w*|strands?|alleles?|probes?|sequence)\\b"}},
     {id: "genetic-screening", term: "Genetic screening", meaning: "Testing for particular DNA variants in people who may have a related condition or risk."},
-    {id: "genetic-counselling", term: "Genetic counselling", variants: ["genetic counseling"], meaning: "Support that helps people understand inherited risks, genetic test results and possible next choices."},
+    {id: "genetic-counselling", term: "Genetic counselling", variants: ["genetic counseling"], meaning: "Helping people understand inherited conditions, testing options and possible outcomes.", here: "It can help people consider inherited risks and possible next steps."},
     {id: "personalised-medicine", term: "Personalised medicine", variants: ["personalized medicine"], meaning: "Using information about a person, such as their genetic variants, to guide their treatment."}
   ]);
 

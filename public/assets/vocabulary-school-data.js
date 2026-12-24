@@ -1647,7 +1647,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-cell-membrane", term:"Cell membrane", variants:["cell membranes"], status:"prerequisite",
       meaning:"A thin boundary that controls what enters and leaves a cell."},
     {id:"gcse-nucleus-cell", term:"Nucleus (cell)", variants:["nucleus","nuclei"], status:"prerequisite",
-      meaning:"The part of a plant or animal cell that contains its genetic material."},
+      meaning:"The membrane-bound structure in most eukaryotic cells that contains most of the cell's DNA.", here:"It controls cell activities."},
     {id:"gcse-cytoplasm", term:"Cytoplasm", status:"prerequisite",
       meaning:"The material inside a cell where many chemical reactions take place."},
     {id:"gcse-mitochondria", term:"Mitochondria", variants:["mitochondrion"], support:"selective",
@@ -1685,7 +1685,7 @@ window.SiteVocabularyData.push({
       meaning:"How many times larger an image is than the object itself.", here:"Divide image size by actual size using the same units."},
     {id:"gcse-microscope-resolution", term:"Resolution (microscope)", variants:["resolution"],
       match:{cue:"microscop|micrograph|image|detail|magnif"},
-      meaning:"The ability to distinguish two nearby points as separate.", here:"A clearer, larger image does not automatically show more detail."},
+      meaning:"How well a microscope can show two nearby objects as separate objects.", here:"A clearer, larger image does not automatically show more detail."},
     {id:"gcse-mitosis", term:"Mitosis", support:"selective",
       meaning:"A type of cell division that produces two genetically identical cells with the same number of chromosomes as the original cell."},
     {id:"gcse-stem-cell", term:"Stem cell", variants:["stem cells"],
@@ -1707,7 +1707,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-digestion", term:"Digestion", variants:["digest","digested"],
       meaning:"The breakdown of large food molecules into smaller soluble molecules that can be absorbed."},
     {id:"gcse-bile", term:"Bile",
-      meaning:"An alkaline fluid made by the liver and stored in the gall bladder.", here:"It neutralises stomach acid and breaks fat into small droplets."}
+      meaning:"An alkaline fluid made by the liver that neutralises stomach acid and emulsifies fats.", here:"It is stored in the gall bladder. Emulsification breaks fat into small droplets."}
   ]);
 
   group("biology", ["b2"], "/science-catch-up/lesson/?topic=gas-exchange", [
@@ -1717,12 +1717,12 @@ window.SiteVocabularyData.push({
     {id:"gcse-alveolus", term:"Alveolus", variants:["alveoli","air sac","air sacs"],
       meaning:"A tiny air sac in the lung where gases can pass between air and blood."},
     {id:"gcse-capillary", term:"Capillary", variants:["capillaries"],
-      meaning:"A tiny blood vessel with a thin wall through which substances can be exchanged with nearby tissues or air sacs in the lungs."}
+      meaning:"A tiny blood vessel with thin walls allowing substances to exchange with tissues.", here:"Substances can also be exchanged with air sacs in the lungs."}
   ]);
 
   group("biology", ["b3"], "/science-catch-up/lesson/?topic=vaccine-memory", [
     {id:"gcse-pathogen", term:"Pathogen", variants:["pathogens"], support:"selective",
-      meaning:"A microorganism that causes disease.", example:"Some bacteria and viruses are pathogens."},
+      meaning:"A microorganism or other infectious agent that causes disease.", example:"Some bacteria and viruses are pathogens."},
     {id:"gcse-antigen", term:"Antigen", variants:["antigens"], support:"selective",
       meaning:"A molecule recognised by the immune system that can trigger a specific immune response."},
     {id:"gcse-antibody", term:"Antibody", variants:["antibodies"],
@@ -1739,22 +1739,22 @@ window.SiteVocabularyData.push({
     {id:"gcse-photosynthesis", term:"Photosynthesis", status:"prerequisite",
       meaning:"A process in which plants and algae use light energy to make glucose from carbon dioxide and water, releasing oxygen."},
     {id:"gcse-aerobic-respiration", term:"Aerobic respiration", support:"selective",
-      meaning:"Reactions in cells that use oxygen to transfer energy from substances such as glucose."},
+      meaning:"Reactions in cells that use oxygen to release energy from glucose, producing carbon dioxide and water."},
     {id:"gcse-anaerobic-respiration", term:"Anaerobic respiration", support:"selective",
-      meaning:"Reactions in cells that transfer energy from glucose without using oxygen.", here:"In human muscles, this produces lactic acid."},
+      meaning:"Reactions that release energy from glucose without oxygen; products differ between organisms.", here:"In human muscles, this produces lactic acid."},
     {id:"gcse-respiration", term:"Respiration", support:"selective",
-      meaning:"Chemical reactions in cells that transfer energy from substances such as glucose.", here:"Aerobic respiration uses oxygen. Breathing moves air into and out of the lungs."},
+      meaning:"Chemical reactions in cells that release energy for life processes.", here:"Glucose can be used as a respiratory fuel. Aerobic respiration uses oxygen. Breathing moves air into and out of the lungs."},
     {id:"gcse-limiting-factor", term:"Limiting factor", variants:["limiting factors"], support:"selective",
       meaning:"A condition that restricts the rate of a process.", example:"Low light can limit photosynthesis."}
   ]);
 
   group("biology", ["b5"], "/science-catch-up/lesson/?topic=glucose-control", [
     {id:"gcse-homeostasis", term:"Homeostasis", support:"selective",
-      meaning:"The regulation of internal conditions to maintain suitable conditions for cells and enzymes."},
+      meaning:"The regulation of internal conditions to keep them within limits needed for healthy functioning.", here:"It maintains suitable conditions for cells and enzymes."},
     {id:"gcse-hormone", term:"Hormone", variants:["hormones"],
       meaning:"A chemical messenger carried in the blood from a gland to target organs."},
     {id:"gcse-insulin", term:"Insulin",
-      meaning:"A hormone released by the pancreas that helps reduce blood glucose concentration."},
+      meaning:"A hormone that lowers blood glucose concentration by promoting uptake and storage of glucose.", here:"It is released by the pancreas."},
     {id:"gcse-reaction-time", term:"Reaction time",
       meaning:"The time between a stimulus and the start of the response to it."},
     {id:"gcse-reflex", term:"Reflex action", variants:["reflex actions","reflex"],
@@ -1762,12 +1762,12 @@ window.SiteVocabularyData.push({
     {id:"gcse-receptor", term:"Receptor", variants:["receptors"],
       meaning:"A cell or structure that detects a change in the environment."},
     {id:"gcse-stimulus", term:"Stimulus", variants:["stimuli"],
-      meaning:"A change in the environment that can be detected by a receptor."}
+      meaning:"A change in the internal or external environment that can be detected.", here:"Receptors detect stimuli."}
   ]);
 
   group("biology", ["b6"], "/science-catch-up/lesson/?topic=inheritance-cross", [
     {id:"gcse-chromosome", term:"Chromosome", variants:["chromosomes"],
-      meaning:"A long, coiled DNA molecule carrying many genes."},
+      meaning:"A long DNA molecule associated with proteins and carrying genes.", here:"The DNA is coiled."},
     {id:"gcse-gene", term:"Gene", variants:["genes"],
       meaning:"A section of DNA that codes for a particular protein."},
     {id:"gcse-allele", term:"Allele", variants:["alleles"], support:"selective",
