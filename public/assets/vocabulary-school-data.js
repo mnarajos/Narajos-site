@@ -1749,7 +1749,7 @@ window.SiteVocabularyData.push({
 
   group("biology", ["b5"], "/science-catch-up/lesson/?topic=glucose-control", [
     {id:"gcse-homeostasis", term:"Homeostasis", support:"selective",
-      meaning:"Keeping the body's internal conditions within a narrow range, so that cells work at their best.", here:"The regulation of the internal conditions of a cell or organism to maintain optimum conditions for function in response to internal and external changes."},
+      meaning:"Keeping the body's internal conditions within a narrow range, so that cells and enzymes work at their best.", here:"The regulation of the internal conditions of a cell or organism to maintain optimum conditions for function in response to internal and external changes."},
     {id:"gcse-hormone", term:"Hormone", variants:["hormones"],
       meaning:"A chemical messenger carried in the blood from a gland to target organs."},
     {id:"gcse-insulin", term:"Insulin",
@@ -1998,9 +1998,9 @@ window.SiteVocabularyData.push({
     {id:"gcse-infrared-radiation", term:"Infrared radiation", variants:["infrared"], support:"selective",
       meaning:"Electromagnetic radiation longer in wavelength than visible red light, commonly emitted by warm objects.", here:"Infrared radiation can transfer energy by heating."},
     {id:"gcse-refraction-foundation", term:"Refraction", tiers:["F"], support:"selective",
-      meaning:"A change of direction caused by a change of speed."},
+      meaning:"A change in the direction of a wave, caused by a change in its speed."},
     {id:"gcse-refraction", term:"Refraction", tiers:["FH"], support:"selective",
-      meaning:"A change of direction caused by a change of speed.", here:"A wave travelling straight across the boundary may change speed without changing direction."}
+      meaning:"A change in the direction of a wave, caused by a change in its speed.", here:"A wave travelling straight across the boundary may change speed without changing direction."}
   ]);
 
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [

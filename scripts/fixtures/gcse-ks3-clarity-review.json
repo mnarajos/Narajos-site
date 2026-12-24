@@ -157,7 +157,7 @@
     "id": "gcse-homeostasis",
     "course": "gcse",
     "entry": "SCI-0430",
-    "definition": "Keeping the body's internal conditions within a narrow range, so that cells work at their best.",
+    "definition": "Keeping the body's internal conditions within a narrow range, so that cells and enzymes work at their best.",
     "oldDefinition": "The regulation of internal conditions to keep them within limits needed for healthy functioning.",
     "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
     "choice": "board",
@@ -835,7 +835,7 @@
     "course": "gcse",
     "entry": "SCI-0769",
     "newEntry": "SCI-1262",
-    "definition": "A change of direction caused by a change of speed.",
+    "definition": "A change in the direction of a wave, caused by a change in its speed.",
     "split": true
   },
   {
@@ -843,7 +843,7 @@
     "course": "gcse",
     "entry": "SCI-0769",
     "newEntry": "SCI-1262",
-    "definition": "A change of direction caused by a change of speed.",
+    "definition": "A change in the direction of a wave, caused by a change in its speed.",
     "split": false
   },
   {

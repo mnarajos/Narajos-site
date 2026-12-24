@@ -462,7 +462,7 @@ assert.match(row('SCI-1196').note,/specific immune responses/);
 assert.match(row('SCI-1199').note,/strong/);
 assert.match(words.find(w=>w.id==='gcse-metallic-bonding').meaning,/electrostatic.*delocalised/i);
 // Owner-approved GCSE/KS3 follow-ups: keep help and the flashcard aligned.
-const homeostasis = "Keeping the body's internal conditions within a narrow range, so that cells work at their best.";
+const homeostasis = "Keeping the body's internal conditions within a narrow range, so that cells and enzymes work at their best.";
 assert.equal(row('SCI-1211').definition, homeostasis);
 assert.match(words.find(w=>w.id==='gcse-homeostasis').here, /internal and external changes/);
 const cardContext = {window:{}}; vm.createContext(cardContext);
