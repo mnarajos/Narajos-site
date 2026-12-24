@@ -98,7 +98,8 @@ try {
           await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).click();
           await page.getByRole('heading',{name:'Population evidence',exact:true}).waitFor();
           await pilot.getByRole('heading',{name:first}).waitFor();
-          await pilot.getByRole('radio').first().check();
+          const right=await page.evaluate(([c,k])=>window.ALevelPopulationEvidence.sets[c][k].answer,[concept,ids[0]]);
+          await pilot.locator(`input[type=radio][value="${right}"]`).check();
           await pilot.getByRole('link',{name:new RegExp('Continue: '+second)}).press('Enter').catch(()=>{});
           await page.getByRole('link',{name:'Return to your question',exact:true}).click();
           await page.waitForURL('**/#lesson-a7-' + concept);
