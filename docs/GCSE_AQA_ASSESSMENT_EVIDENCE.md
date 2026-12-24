@@ -138,6 +138,10 @@ Owner's decision, 23 December 2026: a Learn page must not be shared between GCSE
 
 `b5-nervous`, `b5-glucose`, `b5-repro`, `b6-alleles` and `b6-evolution` now have their own Learn pages. With these, every GCSE Revise lesson that teaches one part of the specification has a Learn page written around its own questions. Only the mixed exam-trap sets still open pages from the Year 9 to 11 lessons. The statements come from the specification (4.5.2, 4.5.3.2, 4.5.3.3, 4.6.1.6, 4.6.2.1 and 4.6.2.2, and required practical 7). No further paper was read. Every page shows exam traps that are kept in another lesson. The pages use the wording that the recorded reports credit: an impulse (not a message) travels along a neurone; a chemical diffuses across a synapse; glucose, glycogen and glucagon are kept apart; individuals do not change or choose to adapt. The genetics page uses mouse fur colour, as the Revise questions do, and not eye colour.
 
+## AQA's definition of oxygen debt (24 December 2026)
+
+The owner asked for AQA's own definition beside the site wording. The Response to exercise Learn page, the Revise key ideas and the mark points for "Explain what is meant by an oxygen debt." now give the sentence from specification 4.4.2.2: oxygen debt is the amount of extra oxygen the body needs after exercise to react with the accumulated lactic acid and remove it from the cells. The site wording (extra oxygen to support recovery) stays first. The sentence was checked against the specification page on AQA's site. In that section it follows the text marked HT only, so it stays in the Higher tier part.
+
 ## Number of Revise questions for each Learn page (23 December 2026)
 
 Dr Narajos' rule when a shared page is split: every Learn page has a Revise lesson with 10 to 20 questions. It now holds for all 241 GCSE Revise lessons, and `scripts/check-gcse-learn-questions.mjs` tests it. On 23 December, 143 questions were added to the 72 lessons that had fewer than 10: 53 in Biology, 62 in Chemistry and 28 in Physics.
