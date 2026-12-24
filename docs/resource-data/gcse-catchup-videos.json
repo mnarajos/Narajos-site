@@ -5520,5 +5520,107 @@
       "metadata_available": true
     },
     "reception": "Views/likes unavailable; selected by owner-preferred creator and AQA metadata."
+  },
+  "PY80j_iNT9Y": {
+    "creator": "Freesciencelessons",
+    "source": "https://www.youtube.com/watch?v=PY80j_iNT9Y",
+    "title": "GCSE Physics Revision \"Work done and Energy Transfer\"",
+    "uploadDate": "2018-02-10",
+    "duration": "PT4M29S",
+    "description": "Teaches W = Fs, the line of action of the force, and energy transferred by friction and against gravity. The transcript was read in full on 24 December 2026. The owner chose this video.",
+    "linkCheck": {
+      "id": "PY80j_iNT9Y",
+      "embed": "https://www.youtube-nocookie.com/embed/PY80j_iNT9Y",
+      "checked_at": "2026-12-24",
+      "http": 200,
+      "title": "GCSE Physics Revision \"Work done and Energy Transfer\"",
+      "errors": [],
+      "metadata_available": true
+    }
+  },
+  "_Mts354VC7A": {
+    "creator": "Freesciencelessons",
+    "source": "https://www.youtube.com/watch?v=_Mts354VC7A",
+    "title": "GCSE Biology Revision \"Negative Feedback\"",
+    "uploadDate": "2018-04-20",
+    "duration": "PT3M19S",
+    "description": "Teaches the roles of adrenaline and thyroxine, and negative feedback. Higher tier. The transcript was read in full on 24 December 2026. The owner chose this video.",
+    "linkCheck": {
+      "id": "_Mts354VC7A",
+      "embed": "https://www.youtube-nocookie.com/embed/_Mts354VC7A",
+      "checked_at": "2026-12-24",
+      "http": 200,
+      "title": "GCSE Biology Revision \"Negative Feedback\"",
+      "errors": [],
+      "metadata_available": true
+    }
+  },
+  "b5RVPauf4oM": {
+    "creator": "Freesciencelessons",
+    "source": "https://www.youtube.com/watch?v=b5RVPauf4oM",
+    "title": "GCSE Chemistry Revision \"Alternative Methods of Extracting Metals\"",
+    "uploadDate": "2017-12-24",
+    "duration": "PT3M7S",
+    "description": "Teaches phytomining, bioleaching, and getting copper by displacement or electrolysis. Higher tier. The transcript was read in full on 24 December 2026. The owner chose this video.",
+    "linkCheck": {
+      "id": "b5RVPauf4oM",
+      "embed": "https://www.youtube-nocookie.com/embed/b5RVPauf4oM",
+      "checked_at": "2026-12-24",
+      "http": 200,
+      "title": "GCSE Chemistry Revision \"Alternative Methods of Extracting Metals\"",
+      "errors": [],
+      "metadata_available": true
+    }
+  },
+  "lbp01HgTBNc": {
+    "creator": "Freesciencelessons",
+    "source": "https://www.youtube.com/watch?v=lbp01HgTBNc",
+    "title": "GCSE Physics Revision \"Energy Transfers: Pendulum\"",
+    "uploadDate": "2017-05-28",
+    "duration": "PT3M58S",
+    "description": "Teaches transfers between the gravitational potential and kinetic stores, conservation of energy, and dissipation. Has no calculation. The transcript was read in full on 24 December 2026. The owner chose this video.",
+    "linkCheck": {
+      "id": "lbp01HgTBNc",
+      "embed": "https://www.youtube-nocookie.com/embed/lbp01HgTBNc",
+      "checked_at": "2026-12-24",
+      "http": 200,
+      "title": "GCSE Physics Revision \"Energy Transfers: Pendulum\"",
+      "errors": [],
+      "metadata_available": true
+    }
+  },
+  "uvtGJ4sSbdU": {
+    "creator": "Flash Revision Lab",
+    "source": "https://www.youtube.com/watch?v=uvtGJ4sSbdU",
+    "title": "GCSE Chemistry: Exam Revision | Chemical Measurements",
+    "uploadDate": "2025-05-03",
+    "duration": "PT4M46S",
+    "description": "Teaches random and systematic errors, and uncertainty as half the range. Does not teach accuracy or precision, which the Learn page covers. The transcript was read in full on 24 December 2026. The owner chose this video.",
+    "linkCheck": {
+      "id": "uvtGJ4sSbdU",
+      "embed": "https://www.youtube-nocookie.com/embed/uvtGJ4sSbdU",
+      "checked_at": "2026-12-24",
+      "http": 200,
+      "title": "GCSE Chemistry: Exam Revision | Chemical Measurements",
+      "errors": [],
+      "metadata_available": true
+    }
+  },
+  "fHvg1pMosKM": {
+    "creator": "The Science Break",
+    "source": "https://www.youtube.com/watch?v=fHvg1pMosKM",
+    "title": "AQA GCSE Chemistry: Ionic bonding | Transfer of electrons and ionic compounds",
+    "uploadDate": "2018-04-23",
+    "duration": "PT8M28S",
+    "description": "Compares protons with electrons to give each charge, and gives the ionic bond as the attraction between oppositely charged ions, in all directions. Chosen in place of Cognito’s Formation of Ions. The transcript was read in full on 24 December 2026.",
+    "linkCheck": {
+      "id": "fHvg1pMosKM",
+      "embed": "https://www.youtube-nocookie.com/embed/fHvg1pMosKM",
+      "checked_at": "2026-12-24",
+      "http": 200,
+      "title": "AQA GCSE Chemistry: Ionic bonding | Transfer of electrons and ionic compounds",
+      "errors": [],
+      "metadata_available": true
+    }
   }
 }
