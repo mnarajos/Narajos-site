@@ -229,14 +229,21 @@ export async function checkAssessmentJourneys(browser,base) {
     }
     await gcse.close();
 
-    await open("/gcse/#lesson-b1-micro2");
-    const number=page.locator("#numin"), check=page.locator("#act");
+    // The lesson opens with a photo question, so its first calculation is moved to the front.
+    const micro=await page.context().newPage();
+    await micro.addInitScript(()=>{window.name="kstest";});
+    await micro.goto(base+"/gcse/#lesson-b1-micro2",{waitUntil:"domcontentloaded"});
+    await micro.locator("#qf").waitFor();
+    await micro.evaluate(()=>{const queue=window.__k.L().queue;queue.unshift(queue.splice(queue.findIndex(q=>q.t==="num"),1)[0]);window.__k.jump(0);});
+    const number=micro.locator("#numin");
     await number.fill("0.1 kg");
-    await check.click();
-    assert.match(await page.locator("#msg").innerText(),/Check the unit/);
+    await micro.locator("#act").click();
+    assert.match(await micro.locator("#msg").innerText(),/Check the unit/);
     await number.fill("100 µm");
-    await check.click();
-    assert.match(await page.locator("#fb").innerText(),/Correct!/);
+    await micro.locator("#act").click();
+    assert.match(await micro.locator("#fb").innerText(),/Correct!/);
+    await micro.close();
+    const check=page.locator("#act");
 
     await open("/alevel/#lesson-p3w-epara");
     await page.locator("#qf").waitFor();

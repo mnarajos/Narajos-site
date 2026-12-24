@@ -406,6 +406,45 @@ Reused with KS3 captions: `sulfur-crystals` (`atoms-and-compounds`), `space-shut
 
 Considered and not used: `tug-of-war-team-pulling` for `work-done`, because the photo does not show that the rope moves; `villi-human-small-intestine` for `health-and-lifestyle`, because its false colours need explaining.
 
+### GCSE Learn and KS3 photographs added 24 December 2026
+
+For the GCSE Learn and KS3 lessons that had a drawing and no photograph. Licences, authors and descriptions were read from the Commons file records on 24 December 2026.
+
+| File | Source | Creator | Licence | Changes | Used in |
+|---|---|---|---|---|---|
+| `lettuce-roots-hydroponics.webp` (760 x 977) | [2009-03-30 Lettuce roots](https://commons.wikimedia.org/wiki/File:2009-03-30_Lettuce_roots.jpg) | Ildar Sagdejev (Specious) | CC BY-SA 4.0 | Resized and converted to WebP | GCSE Learn `b1-active`, after part 3 |
+| `fried-egg-white-set.webp` (960 x 720) | [Fried egg cooking in a pan](https://commons.wikimedia.org/wiki/File:Fried_egg_cooking_in_a_pan.jpg) | Horacio Cambeiro | CC BY-SA 3.0 | Resized and converted to WebP | GCSE Learn `b2-enzymes`, after part 4 |
+| `oxygen-use-test-on-treadmill.webp` (960 x 712) | [VO2 Max competition, Fort Carson (130306-A-UK001-036)](https://commons.wikimedia.org/wiki/File:U.S._Army_Spc._Alejandra_Herrera,_left,_a_mechanic_with_the_7th_Squadron,_10th_Cavalry_Regiment,_1st_Brigade_Combat_Team,_4th_Infantry_Division,_runs_on_a_treadmill_during_the_VO2_Max_competition,_which_130306-A-UK001-036.jpg) | Cpl. William Smith, U.S. Army | Public domain | Resized and converted to WebP | GCSE Learn `b4-exercise`, after part 1 |
+| `brain-mri-side-view.webp` (760 x 762) | [Normal brain, sagittal MRI scan](https://wellcomecollection.org/works/cxzcadnc) | Wellcome Collection | CC BY 4.0 | Resized and converted to WebP | GCSE Learn `b5-nervous`, after part 1 |
+| `blood-glucose-meter-reading.webp` (750 x 1160) | [(20250417) Blood glucose meter 09](https://commons.wikimedia.org/wiki/File:(20250417)_Blood_glucose_meter_09.jpg) | Roy Zuo | CC BY-SA 4.0 | Turned on its side, cropped, resized and converted to WebP | GCSE Learn `b5-glucose`, after part 1 |
+| `ovary-follicles-rhesus-monkey.webp` (960 x 720) | [Ovarian cortex in a rhesus monkey](https://commons.wikimedia.org/wiki/File:Ovarian_cortex_in_a_rhesus_monkey.jpg) | Tulemo | CC BY-SA 4.0 | Resized and converted to WebP | GCSE Learn `b5-repro`, after part 2 |
+| `black-mouse-and-white-mouse.webp` (960 x 476) | [Black 6 mouse drinking (public domain)](https://commons.wikimedia.org/wiki/File:Black_6_mouse_drinking.jpg) and [Close-up of a white mouse in an enclosure](https://commons.wikimedia.org/wiki/File:Close-up_of_a_white_mouse_in_an_enclosure.jpg) | Wualex (A) and Elizabeth Weeks (B) | CC BY-SA 4.0 (A: public domain) | Cropped, joined, labelled A and B, resized and converted to WebP | GCSE Learn `b6-alleles`, after part 3 |
+| `lead-and-bromine.webp` (960 x 476) | [Lead](https://images-of-elements.com/lead.php) and [Pure liquid bromine](https://commons.wikimedia.org/wiki/File:Pure_liquid_bromine.jpg) | Jumk.de Webprojects, Hi-Res Images of Chemical Elements | CC BY 3.0 | Cropped, joined, labelled A and B, resized and converted to WebP | GCSE Learn `c4-electro`, after part 4 |
+| `match-catching-light.webp` (960 x 673) | [Match Ignition 02](https://commons.wikimedia.org/wiki/File:Match_Ignition_02.jpg) | Medvedev | CC BY-SA 3.0 | Cropped, resized and converted to WebP | GCSE Learn `c5-profiles`, after part 1 |
+| `filament-lamp-60-watt.webp` (960 x 737) | [Tungsram izzo 230v 60w](https://commons.wikimedia.org/wiki/File:Tungsram_izzo_230v_60w_725lumen_e27_budapest_kozvilagitas_light_bulb_hungarian_street-lighting.jpg) | bolond | CC0 | Cropped, resized and converted to WebP | GCSE Learn `p1-power`, after part 2 |
+| `uk-plug-wiring-inside.webp` (800 x 889) | [Plug-original-large](https://commons.wikimedia.org/wiki/File:Plug-original-large.jpg) | Alby Reid | Public domain | Cropped, resized and converted to WebP | GCSE Learn `p2-mains`, after part 3 |
+| `pylon-leicestershire.webp` (330 x 410) | [Electricity Pylons, geograph 752722](https://commons.wikimedia.org/wiki/File:Electricity_Pylons_-_geograph.org.uk_-_752722.jpg) | Mat Fascione | CC BY-SA 2.0 | Cropped, resized and converted to WebP | GCSE Learn `p2-grid`, after part 4 |
+| `substation-transformer.webp` (960 x 640) | [Substation transformer, geograph 5573682](https://commons.wikimedia.org/wiki/File:Substation_transformer_-_geograph.org.uk_-_5573682.jpg) | Bob Harvey | CC BY-SA 2.0 | Resized and converted to WebP | GCSE Learn `p2-grid`, after part 5 |
+| `glass-kettle-boiling.webp` (760 x 860) | [Boilingkettle](https://commons.wikimedia.org/wiki/File:Boilingkettle.jpg) | Plorpy2 | CC BY-SA 4.0 | Cropped, resized and converted to WebP | GCSE Learn `p3-latent`, after part 2 |
+| `pet-scanner.webp` (960 x 725) | [PET scan](https://commons.wikimedia.org/wiki/File:PET_scan.jpg) | liz west | CC BY 2.0 | Resized and converted to WebP | GCSE Learn `p4-halflife`, after part 2 |
+| `car-speedometer-53-mph.webp` (960 x 573) | [“real time display” of mileage (“mpg”) on Honda Insight](https://commons.wikimedia.org/wiki/File:%22real_time_display%22_of_mileage_(%22mpg%22)_on_Honda_Insight.png) | Wiki-ny-2007 | CC BY-SA 4.0 | Cropped, resized and converted to WebP | GCSE Learn `p5-vtgraph`, after part 2 |
+| `simple-homopolar-motor.webp` (960 x 720) | [Homopolar Motor Large](https://commons.wikimedia.org/wiki/File:Homopolar_Motor_Large.jpg) | Windell H. Oskay, www.evilmadscientist.com | CC BY 2.5 | Resized and converted to WebP | GCSE Learn `p7-motor`, after part 1 |
+| `average-speed-cameras-a9.webp` (500 x 375) | [Average Speed Cameras on the A9 near Raliabeag](https://commons.wikimedia.org/wiki/File:Average_Speed_Cameras_on_the_A9_near_Raliabeag_-_geograph.org.uk_-_5902993.jpg) | David Dixon | CC BY-SA 2.0 | Resized and converted to WebP | KS3 `journey-speed` |
+| `tower-crane-counterweight.webp` (960 x 706) | [Grue chantier](https://commons.wikimedia.org/wiki/File:Grue_chantier.JPG) | KoS | Public domain | Cropped, resized and converted to WebP | KS3 `balanced-moments` |
+| `granite-and-gneiss.webp` (720 x 1008) | [Granite 26](https://commons.wikimedia.org/wiki/File:Granite_26_(49199871943).jpg) and [Gneiss 2](https://commons.wikimedia.org/wiki/File:Gneiss_2_(33239757534).jpg) | James St. John | CC BY 2.0 | Cropped, joined, labelled A and B, resized and converted to WebP | KS3 `earth-structure` |
+
+From the photograph banks and pictures already on the site:
+
+- `own-photos/motorbike-chain-and-sprocket.webp` (from `own-005`): GCSE Learn `p1-conserve`, after part 4.
+- `own-photos/spray-can-pressurised-label.webp` (from `own-278`, cropped to the warning text): GCSE Learn `p3-gas`, after part 4.
+- `contributed-photos/iodine-spotting-tiles-and-stop-clock.webp` (from `meade-b3-092`, lower panel): GCSE Learn `b2-enzymes2`, after part 2.
+- `clinical-photos/vaccination-injection.webp` (image generated by author): GCSE Learn `b3-vaccination`, after part 1.
+- `copper-on-iron-wire.webp`: KS3 `metals`.
+
+Limits: the kettle photo is taken from the back, so the printing on the glass is reversed. The ovary is from a rhesus monkey, and the caption says so. The two mice are of different breeds, and the caption does not give a genotype for either mouse. The transformer record does not say if it is step-up or step-down, so the caption does not either.
+
+GCSE Revise photo questions (`public/gcse/photo-questions.js`, 24 December 2026) reuse photographs that are recorded in this file. One question was added to each of 56 lessons. `scripts/check-gcse-photo-questions.mjs` compares each photograph with its entry in `public/assets/catchup-photos.js`.
+
 ## Dr Narajos' own photographs, batch 1 (18 December 2026)
 
 Source: photographs taken by the site owner, Dr Narajos, on his own phone. Licence: own work (photographs the owner took); covered by the site's [Terms of Use](../public/terms/index.html) (personal study and classroom teaching; commercial reuse needs permission). Credit shown with each figure: "Author's own photograph", linked to `/terms/` with a faint dotted underline that is always visible (his decision, 18 December 2026; a hover-only link was rejected because it fails on touch screens, keyboards and screen readers). Registered in `public/assets/catchup-photos.js` with licence `author`; files in `public/assets/own-photos/`. All files were resized and converted to WebP, which removes location and date metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text.

@@ -312,7 +312,7 @@ export const gcseLearnTextC3 = {
    ["Electrolytes", "In a solid ionic compound, the ions cannot move. When the compound is melted or dissolved in water, the ions are free to move. The liquid or solution can then conduct electricity. It is called an electrolyte. A full answer about a solid is: ‘The ions are held in fixed positions, so they cannot move and carry the charge.’"],
    ["Electrodes", "Two electrodes are put into the electrolyte and connected to a power supply. The negative electrode is called the cathode. The positive electrode is called the anode."],
    ["Which way the ions move", "Opposite charges attract. Positive ions move to the negative electrode, the cathode. Negative ions move to the positive electrode, the anode. In an answer, give both charges. For example: ‘Zinc ions are positive, so they are attracted to the negative electrode.’ At the electrodes, the ions are discharged, which means that they lose their charge. They become elements. This process is called electrolysis."],
-   ["Molten lead bromide", "Molten lead bromide contains lead ions, Pb²⁺, and bromide ions, Br⁻. The lead ions move to the cathode, where lead is produced. The bromide ions move to the anode, where bromine is produced. The diagram below shows this."],
+   ["Molten lead bromide", "Molten lead bromide contains lead ions, Pb²⁺, and bromide ions, Br⁻. The lead ions move to the cathode, where lead is produced. The bromide ions move to the anode, where bromine is produced. The diagram below shows this. The photos show the two elements."],
    ["Predicting the products", "For a molten compound of two elements, the metal is produced at the cathode. The non-metal is produced at the anode. For example, molten zinc chloride produces zinc at the cathode and chlorine at the anode."]
   ],
   watch: "Write that the ions move. Do not write that electrons move through the electrolyte. And name the element that is produced: ‘bromine’, not ‘bromide’.",
@@ -325,7 +325,7 @@ export const gcseLearnTextC3 = {
  "c5-profiles": {
   idea: "A reaction profile shows the energy of the reactants and the products, and the activation energy.",
   parts: [
-   ["Activation energy", "Particles can react only when they collide with enough energy. The minimum amount of energy that particles must have to react is called the activation energy."],
+   ["Activation energy", "Particles can react only when they collide with enough energy. The minimum amount of energy that particles must have to react is called the activation energy. The photo below shows a match as it starts to react."],
    ["What a reaction profile shows", "A reaction profile is a diagram. It shows the energy of the reactants and the energy of the products. A curved line joins them. The curve rises to a peak, and then it falls to the products."],
    ["Exothermic reactions", "In an exothermic reaction, energy is transferred to the surroundings. So the products have less energy than the reactants. On the profile, the products are lower than the reactants. The diagram below shows this."],
    ["Endothermic reactions", "In an endothermic reaction, energy is taken in from the surroundings. So the products have more energy than the reactants. On the profile, the products are higher than the reactants. The diagram below shows this."],

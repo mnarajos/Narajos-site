@@ -308,7 +308,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b3-089.webp` | 750 x 1000 | blue liquid poured into a beaker beside two bottles |
 | `meade-b3-090.webp` | 750 x 1000 | hand using a syringe over tubes; colorimeter beside |
 | `meade-b3-091.webp` | 611 x 837 | two panels: syringe with a tube; bottle with pink liquid |
-| `meade-b3-092.webp` | 555 x 821 | two panels: spotting tile and tubes |
+| `meade-b3-092.webp` | 555 x 821 | two panels: spotting tile and tubes. PLACED: GCSE Learn b2-enzymes2, 24 December 2026 (`iodine-spotting-tiles-and-stop-clock`). |
 | `meade-b3-093.webp` | 1000 x 750 | close view of an antibiotic disc dispenser pack |
 | `meade-b3-094.webp` | 1000 x 750 | bottles, syringe, indicator and tubes in a rack |
 | `meade-b3-095.webp` | 1000 x 750 | lamp beside a tube of yellow liquid, stop-clock and ruler. PLACED: GCSE Learn b4-rate, 23 December 2026 (`pondweed-lamp-near-and-far`). |

@@ -41,7 +41,15 @@ const ks3Photos = {
   "work-done": {0: ["man-pushing-loaded-wheelbarrow", "Work done on a heavy load",
     "This man is pushing a loaded wheelbarrow along a road. His push moves the load forwards."]},
   electricity: {1: ["lifting-magnet-railway-rails", "A magnet at work",
-    "A round magnet on the arm of this machine is lifting old steel railway rails. Electromagnets are used for this job."]}
+    "A round magnet on the arm of this machine is lifting old steel railway rails. Electromagnets are used for this job."]},
+  metals: {1: ["copper-on-iron-wire", "Copper on an iron wire",
+    "An iron wire was put into a solution of a copper compound. Copper has formed all over the wire."]},
+  "journey-speed": {0: ["average-speed-cameras-a9", "Average speed cameras",
+    "These cameras record the time when each car passes. More cameras do the same further along the road. The distance between the cameras is known, so the average speed can be calculated."]},
+  "balanced-moments": {1: ["tower-crane-counterweight", "Balancing a crane",
+    "The heavy block hangs under the short arm of the crane. It helps to balance the long arm and the load that the crane lifts."]},
+  "earth-structure": {1: ["granite-and-gneiss", "Two rocks",
+    "A: granite is an igneous rock. B: gneiss is a metamorphic rock. It has stripes that look like layers, but it is not a sedimentary rock."]}
 };
 
 export function ks3Photo(lessonId, index) {
