@@ -1654,7 +1654,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-ribosome", term:"Ribosome", variants:["ribosomes"], status:"prerequisite",
       meaning:"A tiny cell structure where proteins are made."},
     {id:"gcse-chloroplast", term:"Chloroplast", variants:["chloroplasts"], status:"prerequisite",
-      meaning:"A structure in plant and algal cells that absorbs light for photosynthesis."},
+      meaning:"A structure in plants and algae where photosynthesis takes place.", here:"Chlorophyll absorbs light for photosynthesis."},
     {id:"gcse-eukaryotic", term:"Eukaryotic", support:"selective",
       meaning:"Having cells whose genetic material is enclosed in a nucleus.", example:"Animal and plant cells are eukaryotic."},
     {id:"gcse-tissue", term:"Tissue", variants:["tissues"],
@@ -1714,7 +1714,7 @@ window.SiteVocabularyData.push({
       meaning:"The movement of gases, such as oxygen and carbon dioxide, between an organism and its surroundings.",
       here:"In the lungs, these gases diffuse between air in the air sacs and the blood."},
     {id:"gcse-alveolus", term:"Alveolus", variants:["alveoli","air sac","air sacs"],
-      meaning:"A tiny air sac in the lung where gases can pass between air and blood."},
+      meaning:"A tiny air sac in a lung. Oxygen and carbon dioxide move between its air and the nearby blood."},
     {id:"gcse-capillary", term:"Capillary", variants:["capillaries"],
       meaning:"A tiny blood vessel with a thin wall through which substances can be exchanged with nearby tissues or air sacs in the lungs."}
   ]);
@@ -2249,7 +2249,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-cerebrospinal-fluid", term:"Cerebrospinal fluid", support:"selective",
       meaning:"Fluid surrounding and cushioning the brain and spinal cord."},
     {id:"aaq-neurone", term:"Neurone", variants:["neurones","neuron","neurons"], support:"selective",
-      meaning:"A nerve cell that carries electrical impulses."},
+      meaning:"A specialised cell that carries electrical impulses."},
     {id:"aaq-synapse", term:"Synapse", variants:["synapses"], support:"selective",
       meaning:"A junction where a signal passes from one neurone to another cell."},
     {id:"aaq-neurotransmitter", term:"Neurotransmitter", variants:["neurotransmitters"], support:"selective",

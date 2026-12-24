@@ -1781,7 +1781,7 @@
     "entry": null
   },
   "sarcomere": {
-    "entry": null
+    "entry": "SCI-1556"
   },
   "troponin": {
     "entry": null
@@ -1988,7 +1988,7 @@
     "entry": "SCI-1342"
   },
   "tracheole": {
-    "entry": null
+    "entry": "SCI-1553"
   },
   "gill-filament": {
     "entry": null
@@ -1997,7 +1997,7 @@
     "entry": "SCI-1417"
   },
   "guard-cell": {
-    "entry": null
+    "entry": "SCI-1550"
   },
   "spongy-mesophyll": {
     "entry": null
@@ -2514,7 +2514,7 @@
     "entry": null
   },
   "phagocyte": {
-    "entry": null
+    "entry": "SCI-1548"
   },
   "cell-mediated-response": {
     "entry": null
@@ -2538,7 +2538,7 @@
     "entry": null
   },
   "microvillus": {
-    "entry": null
+    "entry": "SCI-1549"
   },
   "atrium": {
     "entry": null
@@ -2568,7 +2568,7 @@
     "entry": "SCI-1355"
   },
   "courtship": {
-    "entry": null
+    "entry": "SCI-1555"
   },
   "phylogenetic-tree": {
     "entry": null
@@ -3156,7 +3156,7 @@
     "entry": null
   },
   "aaq-neurone": {
-    "entry": null
+    "entry": "SCI-1558"
   },
   "gcse-substrate-enzyme": {
     "entry": "SCI-0886"
@@ -3170,13 +3170,13 @@
     "differs": "The glossary defines an adjective, while the dictionary defines a eukaryotic cell."
   },
   "gcse-alveolus": {
-    "entry": null
+    "entry": "SCI-1345"
   },
   "gcse-vaccine": {
     "entry": null
   },
   "gcse-extension-spring": {
-    "entry": null
+    "entry": "SCI-1572"
   },
   "gcse-inhibit": {
     "entry": null
@@ -3205,8 +3205,7 @@
     "reason": "The existing dictionary entry introduces beta-glucose, which is not required for this GCSE course."
   },
   "gcse-starch": {
-    "entry": null,
-    "reason": "The existing dictionary entry introduces alpha-glucose, which is not required for this GCSE course."
+    "entry": "SCI-1565"
   },
   "gcse-amino-acid": {
     "entry": null,
@@ -3703,8 +3702,7 @@
     "reason": "The available entry describes kidney filtration; the lesson uses the broader filtration meaning."
   },
   "gcse-chloroplast": {
-    "entry": null,
-    "reason": "The available entry describes plant cells, while this lesson also covers algal cells."
+    "entry": "SCI-1191"
   },
   "gcse-respiration": {
     "entry": "SCI-1210"

@@ -9,6 +9,7 @@ on:
       - 'public/human-biology/content-f170.js'
       - 'public/human-biology/cards-f171.js'
       - 'public/alevel/flashcard-data.js'
+      - 'public/assets/flashcard-photos.js'
       - 'public/dictionary/data.json'
       - 'scripts/import-science-dictionary.py'
       - 'scripts/check-science-dictionary-source.py'
@@ -16,6 +17,7 @@ on:
       - 'scripts/check-alevel-flashcard-terms-answer-wording.mjs'
       - 'scripts/check-human-flashcard-terms-answer-wording.mjs'
       - 'scripts/check-gcse-flashcard-terms-answer-wording.mjs'
+      - 'scripts/check-photo-flashcard-dictionary-review.mjs'
       - '.github/workflows/science-dictionary-source.yml'
   pull_request:
     paths:
@@ -24,6 +26,7 @@ on:
       - 'public/human-biology/content-f170.js'
       - 'public/human-biology/cards-f171.js'
       - 'public/alevel/flashcard-data.js'
+      - 'public/assets/flashcard-photos.js'
       - 'public/dictionary/data.json'
       - 'scripts/import-science-dictionary.py'
       - 'scripts/check-science-dictionary-source.py'
@@ -31,6 +34,7 @@ on:
       - 'scripts/check-alevel-flashcard-terms-answer-wording.mjs'
       - 'scripts/check-human-flashcard-terms-answer-wording.mjs'
       - 'scripts/check-gcse-flashcard-terms-answer-wording.mjs'
+      - 'scripts/check-photo-flashcard-dictionary-review.mjs'
       - '.github/workflows/science-dictionary-source.yml'
   workflow_dispatch:
 
@@ -64,3 +68,4 @@ jobs:
           node scripts/check-alevel-flashcard-terms-answer-wording.mjs
           node scripts/check-human-flashcard-terms-answer-wording.mjs
           node scripts/check-gcse-flashcard-terms-answer-wording.mjs
+          node scripts/check-photo-flashcard-dictionary-review.mjs

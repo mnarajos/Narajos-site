@@ -1261,11 +1261,14 @@
       "definition": "A single-celled (unicellular) living thing with no nucleus (prokaryotic). It belongs to a kingdom of life. Some bacteria cause disease (pathogenic).",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "aaq"
       ],
-      "note": "In the three-domain system taught by AQA, Bacteria is a domain.",
+      "note": "In the three-domain system, Bacteria is a domain.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Bacteria"
+      ],
       "links": []
     },
     {
@@ -2608,7 +2611,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Chromosomes"
+      ],
       "links": []
     },
     {
@@ -5884,6 +5889,7 @@
       "subject": "Biology / Chemistry",
       "courses": [
         "ks3",
+        "gcse",
         "aaq"
       ],
       "note": "In both laboratory separation and biological filtration, the retained components depend on the barrier and conditions.",
@@ -6046,7 +6052,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Fossils"
+      ],
       "links": []
     },
     {
@@ -7002,7 +7010,8 @@
       "definition": "A muscular organ that pumps blood around the body.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -8247,7 +8256,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -11610,7 +11620,8 @@
       "definition": "An animal that hunts and eats other animals.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -11809,11 +11820,14 @@
       "definition": "An organism that makes organic food substances, usually by photosynthesis.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
-      "aliases": [],
+      "aliases": [
+        "Producers"
+      ],
       "links": []
     },
     {
@@ -12532,7 +12546,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Red blood cells"
+      ],
       "links": []
     },
     {
@@ -13323,11 +13339,14 @@
       "definition": "A specialised plant cell with a long extension that increases absorption of water and mineral ions.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
-      "aliases": [],
+      "aliases": [
+        "Root hair cells"
+      ],
       "links": []
     },
     {
@@ -14206,7 +14225,8 @@
       "definition": "A male reproductive cell that can fuse with an egg cell during fertilisation.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "aaq"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -15804,7 +15824,8 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -16388,6 +16409,7 @@
       "subject": "Biology",
       "courses": [
         "ks3",
+        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -16923,7 +16945,9 @@
       ],
       "note": "Decomposers can also break down waste; some fungi grow as large multicellular networks.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Decomposers"
+      ],
       "links": []
     },
     {
@@ -17351,15 +17375,18 @@
     {
       "id": "SCI-1191",
       "term": "chloroplast",
-      "sense": "AQA AS and A-level Biology",
+      "sense": "General",
       "definition": "A structure in plants and algae where photosynthesis takes place.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "alevel-biology"
       ],
       "note": "Chlorophyll absorbs light for photosynthesis.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
-      "aliases": [],
+      "aliases": [
+        "Chloroplasts"
+      ],
       "links": []
     },
     {
@@ -17681,7 +17708,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Chromosomes"
+      ],
       "links": []
     },
     {
@@ -18017,7 +18046,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Noble gases"
+      ],
       "links": []
     },
     {
@@ -18975,6 +19006,7 @@
       "definition": "A tiny air sac in a lung. Oxygen and carbon dioxide move between its air and the nearby blood.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "alevel-biology",
         "aaq"
       ],
@@ -21874,7 +21906,8 @@
       "note": "",
       "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
       "aliases": [
-        "Phage"
+        "Phage",
+        "Bacteriophages"
       ],
       "links": []
     },
@@ -22019,6 +22052,411 @@
         "SO2",
         "SO₂"
       ],
+      "links": []
+    },
+    {
+      "id": "SCI-1547",
+      "term": "telophase",
+      "sense": "AQA AS and A-level Biology: mitosis",
+      "definition": "The stage of mitosis when chromosomes uncoil and nuclear envelopes reform.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "The chromosomes have reached opposite poles.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [
+        "telophase of mitosis"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1548",
+      "term": "phagocyte",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A cell that takes in particles such as bacteria and can break them down.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1549",
+      "term": "microvillus",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "One of the tiny projections on the surface of an individual cell.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Microvilli on cells lining the intestine give each cell a larger area for absorption.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "microvilli"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1550",
+      "term": "guard cell",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "One of the two cells that change shape to open or close a leaf pore.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "guard cells"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1551",
+      "term": "gill",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "An organ that exchanges gases between an aquatic animal and water.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "gills"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1552",
+      "term": "positive phototropism",
+      "sense": "AQA A-level Biology",
+      "definition": "Growth towards light.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "positive phototropic response"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1553",
+      "term": "tracheole",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A fine branch of an insect’s air tubes. Gases can diffuse between it and nearby cells.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "tracheoles"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1554",
+      "term": "lignin",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A waterproof substance that strengthens xylem vessel walls.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1555",
+      "term": "courtship",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Behaviour that helps members of a species recognise and attract a potential mate.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1556",
+      "term": "sarcomere",
+      "sense": "AQA A-level Biology",
+      "definition": "One repeating contractile unit along a muscle fibre, measured from one Z line to the next.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1557",
+      "term": "peak flow meter",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A device that measures the fastest rate at which a person can blow air out.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1558",
+      "term": "neurone",
+      "sense": "General",
+      "definition": "A specialised cell that carries electrical impulses.",
+      "subject": "Biology",
+      "courses": [
+        "gcse",
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "nerve cell",
+        "neuron"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1559",
+      "term": "sickle cell disease",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "An inherited disease in which red blood cells become sickle-shaped.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "sickle cell anaemia",
+        "sickle cell anemia"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1560",
+      "term": "pulse oximeter",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A device that estimates oxygen saturation in blood.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1561",
+      "term": "inhaler",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A device that delivers medicine into the airways.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1562",
+      "term": "mammogram",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "An X-ray image of breast tissue.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "mammograms"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1563",
+      "term": "villus",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A finger-like projection in the small intestine that increases the surface area for absorption.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "villi"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1564",
+      "term": "rose black spot",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A fungal disease that causes purple or dark spots on rose leaves.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1565",
+      "term": "starch",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A carbohydrate made of many glucose molecules. Plants use it to store energy.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1566",
+      "term": "potassium",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A reactive Group 1 metal with the symbol K.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "It gives a lilac flame.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1567",
+      "term": "gas syringe",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "Apparatus used to collect and measure the volume of a gas.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1568",
+      "term": "epidermis",
+      "sense": "AQA GCSE Combined Science: Trilogy: plant tissue",
+      "definition": "A layer of cells covering and protecting a plant.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1569",
+      "term": "contraceptive pill",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A tablet containing hormones that can prevent pregnancy, for example by inhibiting egg maturation.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "oral contraceptive pill"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1570",
+      "term": "halogen",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A reactive non-metal in Group 7 of the periodic table.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "halogens"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1571",
+      "term": "universal indicator",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A mixture of indicators that shows different colours across the pH scale.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1572",
+      "term": "extension",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The increase in length from the original length.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1573",
+      "term": "electric motor",
+      "sense": "AQA GCSE Combined Science: Trilogy: coil motor",
+      "definition": "A device in which a current-carrying coil turns in a magnetic field.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
       "links": []
     }
   ]
