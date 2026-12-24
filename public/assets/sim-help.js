@@ -5,9 +5,10 @@
    - Show answer appears 10 seconds after Hint is opened, with no countdown (U3). A question with no hint offers it after a
      wrong answer. Predictions are settled by running the method, and written answers have a checklist, so neither has it.
    A page calls simHelp once and passes: st (returns the saved state), save, say, run (the run a question uses), teach
-   (explanations by question id: [heading, [steps], closing line, true for a plain list]). */
-window.simHelp=function({st,save,say,run,teach}){
- const SHOW_AFTER=10000,hintAt={},root=()=>document.getElementById("tasks"),bag=k=>st()[k]||(st()[k]={});
+   (explanations by question id: [heading, [steps], closing line, true for a plain list]). host is the id of the element that
+   holds the questions, if it is not "tasks". */
+window.simHelp=function({st,save,say,run,teach,host="tasks"}){
+ const SHOW_AFTER=10000,hintAt={},root=()=>document.getElementById(host),bag=k=>st()[k]||(st()[k]={});
  const V=t=>t.v?t.v[st().vr[t.id]||0]:t,hintOf=t=>V(t).hint||t.hint,teachOf=t=>teach[t.id]||null;
  const kind=t=>(["mcq","multi","num","control"].includes(t.type)||!!t.answer)&&!st().res[t.id];
  const wrong=t=>{const S=st(),w=S.wr[t.id+":"+(S.vr[t.id]||0)]||S.wr[t.id];return!!(w&&w.length)||!!(S.tried&&S.tried[t.id]);};
