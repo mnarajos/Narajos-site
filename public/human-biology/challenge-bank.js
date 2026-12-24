@@ -1386,7 +1386,6 @@ window.KeystoneHumanChallenges={
       "misconception": "'Digital is always better' is not an evaluation.",
       "samAligned": true,
       "marks": 9,
-      "levelsNote": "For OCR-style 9-mark DISCUSS practice, consider both sides in context, evaluate their relative importance and conclude with a reasoned judgement. This is not OCR's official mark scheme.",
       "hintCue": "Use the specific clinic context: access to results, training, security, continuity, and outages."
     },
     {
@@ -1410,7 +1409,6 @@ window.KeystoneHumanChallenges={
       "misconception": "Do not equate supportive therapy with a lack of biological effect.",
       "samAligned": true,
       "marks": 6,
-      "levelsNote": "For OCR-style 6-mark ANALYSE practice, develop causal links between treatments, effects, benefits, and limitations in the given context. This is not OCR's official mark scheme.",
       "hintCue": "Compare how a medicine and a supportive intervention affect both motor signs and daily independence."
     },
     {

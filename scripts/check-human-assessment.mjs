@@ -86,10 +86,13 @@ export async function checkHumanAssessment(browser, base) {
     await page.getByText("Check your comparison", { exact: true }).press("Enter");
     await page.getByText("Conditional judgement", { exact: true }).waitFor();
     await page.locator("[data-review-criterion]").first().selectOption("work");
+    await page.getByRole("radio", { name: /Level 2/ }).check();
+    assert.match(await page.locator("[data-level-tip]").innerText(), /To reach the next level/, "Choosing a level gives one next step");
     const revised = page.getByLabel("Improve your answer", { exact: true });
     await revised.fill("Urgency of pressure symptoms can change which option takes priority.");
     await page.reload();
     assert.match(await revised.inputValue(), /urgency/i);
+    assert(await page.getByRole("radio", { name: /Level 2/ }).isChecked(), "The chosen level is kept after a reload");
     await action("finish-review").press("Enter");
     await page.getByText(/Self-reviewed/).waitFor();
     assert.equal((await read(progress))["case-treatment-spread"].checked, 0);
@@ -104,6 +107,8 @@ export async function checkHumanAssessment(browser, base) {
     assert.deepEqual(findings, []);
 
     await page.goto(root + "?stretch#challenge/f171/clinical");
+    await page.getByRole("heading", { name: "6- and 9-mark questions", level: 1 }).waitFor();
+    assert(await fits(), "The list of long questions overflows");
     await page.getByRole("link", { name: /Comparing fracture support outcomes.*optional Stretch/ }).press("Enter");
     await page.locator("#k-written").fill("The groups differ in fracture stability. That can affect alignment without a difference between treatments.");
     await action("reveal").press("Enter");
