@@ -256,7 +256,6 @@ Smaller additions to lessons already on the site: normal values for adults (`f17
 
 **Still open.**
 
-- 22 applied F170 lessons still have fewer than four Revise questions of their own, so they open a section set or one question.
 - Named maths skills with no teaching or practice yet: order of magnitude, the slope and intercept of a line, and mode.
 
 ### Revise questions for 15 F171 lessons (24 December 2026)
@@ -273,3 +272,17 @@ Fifteen applied F171 lessons had between none and three Revise questions of thei
 | 4.2.1 growth, 5.2 method | 4 | A percentile as a number of children, types of evidence and research, whether a study is feasible |
 
 Each question can be answered from its lesson. No run of seven words is shared with the 18 OCR documents checked.
+
+### Revise questions for 24 F170 lessons (24 December 2026)
+
+Twenty-four applied F170 lessons had between none and three Revise questions of their own, so Revise opened a whole section or one question. `public/human-biology/f170-lesson-revise.js` adds 73 questions, and `public/human-biology/f170-lesson-links.js` joins 33 older ones to the lesson that teaches them. Every applied F170 and F171 lesson now has at least four and opens its own set; `check-human-challenges.mjs` tests this. The first F170 lesson (`1.1.1`) opened a single question and now opens its section. The Revise set of a main lesson took questions from its whole section, Challenge questions included. It now leaves them out; they open from the Challenge tab.
+
+| Lessons | New questions | What they practise |
+| --- | ---: | --- |
+| 1.1.1 endosymbiosis, signals; 1.1.2 counting; 1.1.4 surface; 1.1.5 dna, meiosis | 18 | Evidence for the endosymbiotic theory, rods and cones, cell counts, membrane parts, base pairing, the order of meiosis |
+| 2.1.3 arteries, defects, sections, stomach, bowel, cirrhosis | 24 | From a tissue change to its effect, two diseases compared, observation or conclusion |
+| 2.2.3 tools; 3.1.1 sources; 3.1.2 monitoring, temperature, effects, water | 15 | What each test can show, glands and hormones, low and high glucose, water balance |
+| 3.2.1 trace; 3.2.2 planes | 8 | Reading an impulse graph, vertical and transverse sections |
+| 3.3.1 variation; 3.3.2 and 3.3.3 pregnancy; 4.1.1 capsule | 8 | Variations in sex traits, hormones in pregnancy, later pregnancy, layers of a bacterium |
+
+One older question was corrected. `xp-f170-cell-differences-multi` said that a human cell has no smaller (70S-type) ribosomes, which contradicts the endosymbiosis lesson. It now asks about plasmids and the peptidoglycan cell wall, and its explanation says where each kind of ribosome is found.

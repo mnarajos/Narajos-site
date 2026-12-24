@@ -22,9 +22,9 @@ function n(id,catchup,level,stem,correct,unitText,explain,feedback,misconception
   // None of these messages gives the answer, so a student sees the one for their own slip straight away.
   explain:explain,numberFeedback:feedback,safeNumberFeedback:feedback.map(function(_,i){return i;}),misconception:misconception,hintCue:hintCue},more));
 }
-function match(id,catchup,level,stem,pairs,explain,misconception,hintCue){
- return base(id,catchup,"match",level,stem,{pairs:pairs,model:pairs.map(function(p){return p[0]+" → "+p[1].charAt(0).toLowerCase()+p[1].slice(1);}).join("; ")+".",
-  explain:explain,misconception:misconception,hintCue:hintCue});
+function match(id,catchup,level,stem,pairs,explain,misconception,hintCue,more){
+ return base(id,catchup,"match",level,stem,Object.assign({pairs:pairs,model:pairs.map(function(p){return p[0]+" → "+p[1].charAt(0).toLowerCase()+p[1].slice(1);}).join("; ")+".",
+  explain:explain,misconception:misconception,hintCue:hintCue},more));
 }
 function order(id,catchup,level,stem,items,explain,misconception,hintCue){
  return base(id,catchup,"order",level,stem,{items:items,model:items.join(" → ")+".",explain:explain,misconception:misconception,hintCue:hintCue});
@@ -260,6 +260,6 @@ match("f171-normal-values","4.1.ranges","core","Match each result to what it sho
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 function add(list){list.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});}
 add(additions);
-// The same builders are used by f171-lesson-revise.js.
+// The same builders are used by f170-lesson-revise.js and f171-lesson-revise.js.
 window.KeystoneRevisePointKit={s:s,n:n,match:match,order:order,sort:sort,w:w,add:add};
 })();

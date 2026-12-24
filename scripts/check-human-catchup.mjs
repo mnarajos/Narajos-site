@@ -226,7 +226,7 @@ export async function checkHumanCatchup(browser, base) {
     assert.equal(await micro.getAttribute("width"), "640");
     assert.equal(await micro.getAttribute("src"), "/assets/micrographs/hb-pancreas-tem.webp");
 
-    // Every applied F171 lesson has its own Revise set. Check that Practise opens this set and that it holds the named question,
+    // Every applied F170 and F171 lesson has its own Revise set. Check that Practise opens this set and that it holds the named question,
     // then open that question alone, with the lesson as its origin, for the checks below.
     const openFromOwnSet = async (route, questionId) => {
       const [unit, id] = route.split("/");
@@ -273,8 +273,7 @@ export async function checkHumanCatchup(browser, base) {
         })).violations.map(rule => rule.id));
         assert.deepEqual(issues, []);
       }
-      if (route.startsWith("f171/")) await openFromOwnSet(route, questionId);
-      else await page.locator("[data-hb-practice]").press("Enter");
+      await openFromOwnSet(route, questionId);
       await page.locator(".k-question-view").waitFor();
       const itemKey = practiceKey + "-topic-" + route.split("/")[0] + "/" + questionId;
       assert.deepEqual((await saved(itemKey)).queue, [questionId]);

@@ -608,3 +608,12 @@ New original figures, drawn by script:
 
 - `public/human-biology/f171-antibiotic-discs.svg`: a plate with three antibiotic discs (P, Q and R) and a control disc (C). The sizes of the clear zones are example data.
 - `public/human-biology/f171-lyme-cases-bars.svg`: example data (12, 96, 141 and 33 cases in four periods of three months). It is not a copy of a published chart, and the values are not real counts.
+
+### Human Biology F170 lesson questions: figures added 24 December 2026
+
+New original figures, drawn by script:
+
+- `public/human-biology/f170-impulse-points.svg`: the curve of `f170-membrane-potential.svg` with four lettered points and more values on the axis. Illustrative values.
+- `public/human-biology/f170-three-arteries.svg`: a normal artery, an artery with a plaque inside its wall and an artery with a bulge, cut lengthways. Not to scale.
+
+Four photographs already in lessons are also used in questions, with the same credits: `hb-cardiac-interstitial-fibrosis.webp`, `hb-lung-emphysema-comparison.webp`, `wellcome-normal-brain-sagittal-mri.webp` and `radiopaedia-normal-cervical-axial-mri.webp`.
