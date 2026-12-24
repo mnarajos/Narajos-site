@@ -1,19 +1,11 @@
-/* Maths skills, first level: "One step at a time". One calculation with new values each time, split into steps.
-   Finished steps stay on the page as the working. Feedback names the slip behind a typical wrong answer; the slips
-   come from AQA reports (docs/GCSE_AQA_ASSESSMENT_EVIDENCE.md). Used by the practice engine in gcse/index.html.
-   The finished working is the explanation, so a question needs "why" only for something more.
-   A step is {ask, a, unit, line, slips:[[value, feedback]], hint} for a number,
-   or {ask, opts, line, hint} for a choice: the correct answer, then three pairs of a wrong answer and its feedback. */
+/* The GCSE questions for "One step at a time", the first level of a maths skill (engine: assets/skill-steps.js).
+   Skills with several stages or a change of unit have it; one-step skills such as weight do not need it.
+   The slips come from AQA reports: docs/GCSE_AQA_ASSESSMENT_EVIDENCE.md. */
 (function () {
   "use strict";
+  var T = window.SkillSteps.tools, pick = T.pick, r = T.r, f = T.f, frac = T.frac, num = T.num, choose = T.choose, capital = T.capital;
   var AR = { H: 1, C: 12, N: 14, O: 16, Na: 23, Mg: 24, Al: 27, S: 32, Ca: 40, Fe: 56 };
   var NAME = { H: "hydrogen", C: "carbon", N: "nitrogen", O: "oxygen", Na: "sodium", Mg: "magnesium", Al: "aluminium", S: "sulfur", Ca: "calcium", Fe: "iron" };
-  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
-  function r(x) { return +(+x).toPrecision(6); }
-  function f(x) { x = r(x); return x >= 10000 ? String(x).replace(/\B(?=(\d{3})+(?!\d))/g, " ") : String(x); }
-  function frac(a, b) { return "⟦" + a + "|" + b + "⟧"; }
-  function num(ask, a, unit, line, slips, hint) { return { ask: ask, a: r(a), unit: unit, line: line, slips: slips.map(function (s) { return [r(s[0]), s[1]]; }), hint: hint }; }
-  function choose(ask, opts, line, hint) { return { ask: ask, opts: opts, line: line, hint: hint }; }
   /* Atoms in a formula: element, number inside its bracket, number after its bracket. */
   function atoms(formula) {
     var out = [];
@@ -28,6 +20,13 @@
   function sum(list) { return list.map(function (x) { var n = x.inner * x.outer; return n === 1 ? String(AR[x.el]) : "(" + n + " × " + AR[x.el] + ")"; }).join(" + "); }
   function once(list) { return list.reduce(function (t, x) { return t + AR[x.el]; }, 0); }
   function noBracket(list) { return list.reduce(function (t, x) { return t + AR[x.el] * x.inner; }, 0); }
+
+  /* Skills that use an equation follow the order taught in class: equation, rearrange, units, numbers in, answer.
+     The first step: which equation? The finished line also gives it in symbols. */
+  function equation(words, symbols, wrong, hint) {
+    return choose("Start with the equation. Which one do you need?", [words].concat(wrong), capital(words) + (symbols ? " (" + symbols.replace(/ /g, "\u00a0") + ")" : ""), hint);
+  }
+  function put(opts, line, hint) { return choose("Put the numbers into the equation.", opts, line, hint); }
 
   var GEN = {
     mr: function () {
@@ -50,9 +49,10 @@
       return {
         q: "A student dissolves " + m + " g of salt to make " + v + " cm³ of solution. Calculate the concentration in g/dm³.",
         steps: [
-          choose("What must you do first?", ["Change " + v + " cm³ into dm³", ["Change " + m + " g into kg", "The unit of the answer is g/dm³, so the mass stays in grams."], ["Multiply " + m + " by " + v, "Concentration is mass divided by volume."], ["Divide " + v + " by " + m, "This is the wrong way round, and the volume is not in dm³ yet."]], "The volume must be in dm³", "Look at the unit in the question: g/dm³. Which unit does not match?"),
-          num("Change " + v + " cm³ into dm³.", d, "dm³", "Volume = " + frac(v, 1000) + " = " + d + " dm³", [[v / 100, "Divide by 1000, not by 100."], [v / 10, "Divide by 1000, not by 10."], [v * 1000, "Divide by 1000. One dm³ is larger than one cm³."]], "1 dm³ = 1000 cm³, so divide by 1000."),
-          num("Concentration = " + frac("mass", "volume") + ". What is the concentration?", c, "g/dm³", "Concentration = " + frac(m, d) + " = " + c + " g/dm³", [[m * d, "This multiplies. Divide the mass by the volume."], [d / m, "This is the volume divided by the mass. Turn it round."], [m / v, "This uses the volume in cm³. Use " + d + " dm³."]], "Divide " + m + " by " + d + ".")]
+          equation("concentration = " + frac("mass", "volume"), "", [["concentration = " + frac("volume", "mass"), "This is upside down. The unit g/dm³ tells you: grams divided by dm³."], ["concentration = mass × volume", "Do not multiply. The unit g/dm³ tells you: grams divided by dm³."], ["concentration = " + frac("mass", "relative formula mass"), "This gives the number of moles."]], "The unit is g/dm³: grams divided by dm³."),
+          num("Check the units. Change " + v + " cm³ into dm³.", d, "dm³", "Volume = " + frac(v, 1000) + " = " + d + " dm³", [[v / 100, "Divide by 1000, not by 100."], [v / 10, "Divide by 1000, not by 10."], [v * 1000, "Divide by 1000. One dm³ is larger than one cm³."]], "1 dm³ = 1000 cm³, so divide by 1000."),
+          put([frac(m, d), [frac(d, m), "This is upside down. The mass goes on the top."], [frac(m, v), "This uses the volume in cm³. Use dm³."], [m + " × " + d, "Do not multiply. The equation divides."]], "Concentration = " + frac(m, d), "Mass goes on the top. Use the volume in dm³."),
+          num("What is the concentration?", c, "g/dm³", "Concentration = " + c + " g/dm³", [[m * d, "Do not multiply. Divide " + m + " by " + d + "."], [d / m, "This is upside down. Divide " + m + " by " + d + "."], [m / v, "This uses the volume in cm³. Use " + d + " dm³."]], "Divide " + m + " by " + d + ".")]
       };
     },
     moles: function () {
@@ -61,9 +61,10 @@
       return {
         q: "Calculate the number of moles in " + m + " g of " + s[0] + ", " + s[1] + ". (A_r: " + values(list) + ")",
         steps: [
-          num("First, work out the M_r of " + s[1] + ".", M, "", "M_r = " + sum(list) + " = " + M, slips, "Add the A_r of every atom in the formula."),
-          choose("Which calculation gives the number of moles?", [frac(m, M), [frac(M, m), "This is the wrong way round. Divide the mass by the M_r."], [m + " × " + M, "Do not multiply. Divide the mass by the M_r."], [Math.max(m, M) + " − " + Math.min(m, M), "Do not subtract. Divide the mass by the M_r."]], "Moles = " + frac("mass", "M_r"), M + " g is one mole. Do you have more or less than one mole?"),
-          num("How many moles is this?", n, "mol", "Moles = " + frac(m, M) + " = " + n + " mol", [[M / m, "This is " + M + " divided by " + m + ". Turn it round."], [m * M, "Do not multiply. Divide " + m + " by " + M + "."]], "Divide " + m + " by " + M + ".")]
+          equation("number of moles = " + frac("mass", "relative formula mass"), "", [["number of moles = " + frac("relative formula mass", "mass"), "This is upside down. Divide the mass by the M_r."], ["number of moles = mass × relative formula mass", "Do not multiply. Divide the mass by the M_r."], ["number of moles = " + frac("mass", "volume"), "This gives the concentration."]], "The mass of one mole is the M_r in grams."),
+          num("Work out the M_r of " + s[1] + ".", M, "", "M_r = " + sum(list) + " = " + M, slips, "Add the A_r of every atom in the formula."),
+          put([frac(m, M), [frac(M, m), "This is upside down. The mass goes on the top."], [m + " × " + M, "Do not multiply. The equation divides."], [Math.max(m, M) + " − " + Math.min(m, M), "Do not subtract. The equation divides."]], "Number of moles = " + frac(m, M), "The mass from the question goes on the top."),
+          num("How many moles is this?", n, "mol", "Number of moles = " + n + " mol", [[M / m, "This is upside down. Divide " + m + " by " + M + "."], [m * M, "Do not multiply. Divide " + m + " by " + M + "."]], "Divide " + m + " by " + M + ".")]
       };
     },
     rmass: function () {
@@ -97,22 +98,114 @@
       return {
         q: x[0] + " has a mass of " + kg + " kg and a volume of " + v + " cm³. Calculate its density in g/cm³.",
         steps: [
-          num("The answer must be in g/cm³. Change " + kg + " kg into grams.", g, "g", "Mass = " + kg + " × 1000 = " + f(g) + " g", [[g / 10, "There are 1000 g in 1 kg, not 100 g."], [kg / 1000, "Multiply by 1000. A gram is smaller than a kilogram."]], "1 kg = 1000 g."),
-          choose("Which calculation gives the density?", [frac(f(g), v), [frac(v, f(g)), "This is the wrong way round. Density is mass divided by volume."], [f(g) + " × " + v, "Do not multiply. Density is mass divided by volume."], [f(Math.max(g, v)) + " − " + f(Math.min(g, v)), "Do not subtract. Density is mass divided by volume."]], "Density = " + frac("mass", "volume"), "The unit g/cm³ tells you: grams divided by cm³."),
-          num("What is the density?", rho, "g/cm³", "Density = " + frac(f(g), v) + " = " + rho + " g/cm³", [[v / g, "This is the volume divided by the mass. Turn it round."], [Math.round(v / g * 100) / 100, "This is the volume divided by the mass. Turn it round."], [kg / v, "This uses the mass in kilograms. Use " + f(g) + " g."]], "Divide " + f(g) + " by " + v + ".")]
+          equation("density = " + frac("mass", "volume"), "", [["density = " + frac("volume", "mass"), "This is upside down. The unit g/cm³ tells you: grams divided by cm³."], ["density = mass × volume", "Do not multiply. The unit g/cm³ tells you: grams divided by cm³."], ["density = " + frac("force", "area"), "This is the equation for pressure."]], "The unit is g/cm³: grams divided by cm³."),
+          num("Check the units. The answer must be in g/cm³. Change " + kg + " kg into grams.", g, "g", "Mass = " + kg + " × 1000 = " + f(g) + " g", [[g / 10, "There are 1000 g in 1 kg, not 100 g."], [kg / 1000, "Multiply by 1000. A gram is smaller than a kilogram."]], "1 kg = 1000 g."),
+          put([frac(f(g), v), [frac(v, f(g)), "This is upside down. The mass goes on the top."], [frac(kg, v), "This uses the mass in kilograms. Use grams."], [f(g) + " × " + v, "Do not multiply. The equation divides."]], "Density = " + frac(f(g), v), "Mass goes on the top. Use grams."),
+          num("What is the density?", rho, "g/cm³", "Density = " + rho + " g/cm³", [[v / g, "This is upside down. Divide " + f(g) + " by " + v + "."], [kg / v, "This uses the mass in kilograms. Use " + f(g) + " g."]], "Divide " + f(g) + " by " + v + ".")]
       };
     },
     eff: function () {
-      var T = pick([200, 400, 500, 800, 2000]), p = pick([15, 20, 30, 35, 40, 60, 70, 75, 80]), u = r(T * p / 100), kJ = r(T / 1000);
+      var T = pick([200, 400, 500, 800, 2000]), p = pick([15, 20, 30, 35, 40, 60, 70, 75, 80]), u = r(T * p / 100), kJ = r(T / 1000), top = "useful output energy transfer", low = "total input energy transfer";
       return {
         q: pick(["A motor", "A lamp", "A heater", "A pump"]) + " is supplied with " + kJ + " kJ of energy. It usefully transfers " + f(u) + " J. Calculate its efficiency as a percentage.",
         steps: [
-          num("The units must match. Change " + kJ + " kJ into joules.", T, "J", "Total input = " + kJ + " × 1000 = " + f(T) + " J", [[T / 10, "There are 1000 J in 1 kJ, not 100 J."], [kJ / 1000, "Multiply by 1000. A joule is smaller than a kilojoule."]], "1 kJ = 1000 J."),
-          choose("Which calculation gives the efficiency?", [frac(f(u), f(T)), [frac(f(T), f(u)), "This is the wrong way round. An efficiency is never more than 1."], [f(T) + " − " + f(u), "This is the wasted energy."], [f(u) + " × " + f(T), "Do not multiply. Divide the useful energy by the total energy."]], "Efficiency = " + frac("useful output energy transfer", "total input energy transfer"), "Useful goes on the top. Total goes on the bottom."),
-          num("What is the efficiency as a percentage?", p, "%", "Efficiency = " + frac(f(u), f(T)) + " × 100% = " + p + "%", [[p / 100, "This is correct as a decimal. Multiply by 100 to give a percentage."], [100 - p, "This is the percentage that is wasted."]], "Divide " + f(u) + " by " + f(T) + ". Then multiply by 100.")]
+          equation("efficiency = " + frac(top, low), "", [["efficiency = " + frac(low, top), "This is upside down. An efficiency is never more than 1."], ["efficiency = " + low + " − " + top, "This gives the wasted energy."], ["efficiency = " + top + " × " + low, "Do not multiply. Divide the useful energy by the total energy."]], "Useful goes on the top. Total goes on the bottom."),
+          num("Check the units. Change " + kJ + " kJ into joules.", T, "J", "Total input = " + kJ + " × 1000 = " + f(T) + " J", [[T / 10, "There are 1000 J in 1 kJ, not 100 J."], [kJ / 1000, "Multiply by 1000. A joule is smaller than a kilojoule."]], "1 kJ = 1000 J."),
+          put([frac(f(u), f(T)), [frac(f(T), f(u)), "This is upside down. The useful energy goes on the top."], [frac(f(u), kJ), "The units do not match. Use joules for both."], [f(T) + " − " + f(u), "This gives the wasted energy."]], "Efficiency = " + frac(f(u), f(T)) + " = " + p / 100, "Useful goes on the top. Use joules for both."),
+          num("What is the efficiency as a percentage?", p, "%", "Percentage efficiency = " + p / 100 + " × 100% = " + p + "%", [[p / 100, "This is correct as a decimal. Multiply by 100 to give a percentage."], [100 - p, "This is the percentage that is wasted."]], "Divide " + f(u) + " by " + f(T) + ". Then multiply by 100.")]
       };
     },
-    /* These five follow the order taught in class: equation, rearrange, units, numbers in, answer. */
+    sav: function () {
+      var n = pick([2, 3, 4, 5]), a = n * n, S = 6 * a, V = a * n;
+      return {
+        q: "A cube has sides of " + n + " cm. Calculate its surface area to volume ratio in the form ? : 1.",
+        steps: [
+          num("What is the area of one face?", a, "cm²", "Area of one face = " + n + " × " + n + " = " + a + " cm²", [[4 * n, "This adds the four sides. Area is side × side."], [2 * n, "Area is side × side, not side + side."]], "Each face is a square. Area = side × side."),
+          num("What is the total surface area of the cube?", S, "cm²", "Surface area = 6 × " + a + " = " + S + " cm²", [[4 * a, "A cube has 6 faces, not 4. Count the top and the bottom."], [a, "This is only one face. A cube has 6 faces."]], "A cube has 6 faces."),
+          num("What is the volume of the cube?", V, "cm³", "Volume = " + n + " × " + n + " × " + n + " = " + V + " cm³", [[3 * n, "Multiply the three sides. Do not add them."], [a, "This is the area of one face. Multiply by the side again."]], "Volume = side × side × side."),
+          num("Divide the surface area by the volume. What is the ratio, ? : 1?", S / V, ": 1", "Surface area to volume ratio = " + frac(S, V) + " : 1 = " + r(S / V) + " : 1", [[V / S, "This is the volume divided by the surface area. Turn it round."], [Math.round(V / S * 100) / 100, "This is the volume divided by the surface area. Turn it round."]], "Divide " + S + " by " + V + ".")]
+      };
+    },
+    ram: function () {
+      var m = pick([10, 20, 24, 35, 63, 69, 79]), p = pick([20, 25, 30, 40, 60, 70, 75, 80, 90]), o = 100 - p, A = m * p, B = (m + 2) * o, a = r((A + B) / 100);
+      return {
+        q: "Element X has two isotopes. " + p + "% of its atoms have mass number " + m + " and " + o + "% have mass number " + (m + 2) + ". Calculate the relative atomic mass of X to 1 decimal place.",
+        steps: [
+          num("First isotope: multiply its mass number by its percentage.", A, "", m + " × " + p + " = " + f(A), [[m + p, "Multiply. Do not add."], [m * p / 100, "Do not divide by 100 yet. That is the last step."]], "Mass number " + m + ", percentage " + p + "."),
+          num("Second isotope: multiply its mass number by its percentage.", B, "", (m + 2) + " × " + o + " = " + f(B), [[(m + 2) * p, "This uses the percentage of the first isotope. Use " + o + "."], [m * o, "This uses the mass number of the first isotope. Use " + (m + 2) + "."], [(m + 2) * o / 100, "Do not divide by 100 yet. That is the last step."]], "Mass number " + (m + 2) + ", percentage " + o + "."),
+          num("Add the two answers, then divide by 100. What is the relative atomic mass?", a, "", "Relative atomic mass = " + frac(f(A) + " + " + f(B), 100) + " = " + a.toFixed(1), [[(A + B) / 2, "Divide by 100, because the percentages add up to 100."], [A + B, "Now divide by 100."], [m + 1, "This is the mean of the two mass numbers. There is not the same amount of each isotope."]], "Add " + f(A) + " and " + f(B) + " first. Then divide by 100.", 0.051)]
+      };
+    },
+    rate: function () {
+      var t = pick([1, 2, 3, 5]), s = t * 60, rate = pick([0.005, 0.01, 0.02, 0.03]), loss = r(rate * s), a = pick([120, 150, 200]), b = r(a - loss);
+      return {
+        q: "A flask of reacting chemicals has a mass of " + a.toFixed(2) + " g at the start. After " + t + (t === 1 ? " minute" : " minutes") + ", its mass is " + b.toFixed(2) + " g. Calculate the mean rate of reaction in g/s.",
+        steps: [
+          equation("mean rate = " + frac("mass of reactant used or product formed", "time taken"), "", [["mean rate = " + frac("time taken", "mass of reactant used or product formed"), "This is upside down. The unit g/s tells you: grams divided by seconds."], ["mean rate = mass of product formed × time taken", "Do not multiply. The unit g/s tells you: grams divided by seconds."], ["mean rate = mass of product formed − time taken", "Do not subtract. The unit g/s tells you: grams divided by seconds."]], "The unit is g/s: grams divided by seconds."),
+          num("The mass falls because a gas escapes. What mass of gas was formed?", loss, "g", "Mass of gas = " + a.toFixed(2) + " − " + b.toFixed(2) + " = " + loss.toFixed(2) + " g", [[a + b, "Do not add. Find the difference between the two masses."]], "Subtract the final mass from the initial mass."),
+          num("Check the units. The rate must be in g/s. Change " + t + (t === 1 ? " minute" : " minutes") + " into seconds.", s, "s", "Time = " + t + " × 60 = " + s + " s", [[t * 100, "There are 60 seconds in a minute, not 100."], [t / 60, "Multiply by 60. There are 60 seconds in each minute."]], "1 minute = 60 s."),
+          put([frac(loss.toFixed(2), s), [frac(s, loss.toFixed(2)), "This is upside down. The mass goes on the top."], [frac(loss.toFixed(2), t), "This uses the time in minutes. Use seconds."], [frac(b.toFixed(2), s), "Use the mass of gas formed, not the mass at the end."]], "Mean rate = " + frac(loss.toFixed(2), s), "The mass of gas goes on the top. Use the time in seconds."),
+          num("What is the mean rate?", rate, "g/s", "Mean rate = " + rate + " g/s", [[s / loss, "This is upside down. Divide " + loss.toFixed(2) + " by " + s + "."], [loss / t, "This uses the time in minutes. Use " + s + " s."]], "Divide " + loss.toFixed(2) + " by " + s + ".")]
+      };
+    },
+    ke: function () {
+      var g = pick([200, 400, 500, 800]), m = g / 1000, v = pick([3, 4, 5, 6, 8, 10]), v2 = v * v, E = r(0.5 * m * v2);
+      return {
+        q: "A ball has a mass of " + g + " g and moves at " + v + " m/s. Calculate its kinetic energy.",
+        steps: [
+          equation("kinetic energy = 0.5 × mass × speed^2", "E_k = ½ m v^2", [["kinetic energy = 0.5 × mass × speed", "The speed must be squared."], ["kinetic energy = mass × speed^2", "Multiply by 0.5 as well."], ["kinetic energy = mass × speed", "Mass × velocity gives the momentum."]], "Look for the equation with 0.5 and a square in it."),
+          num("Check the units. Change " + g + " g into kg.", m, "kg", "Mass = " + frac(g, 1000) + " = " + m + " kg", [[g / 100, "Divide by 1000, not by 100."], [g * 1000, "Divide by 1000. A kilogram is larger than a gram."]], "1 kg = 1000 g."),
+          put(["0.5 × " + m + " × " + v + "^2", ["0.5 × " + g + " × " + v + "^2", "This uses the mass in grams. Use kilograms."], ["0.5 × " + m + " × " + v, "The speed must be squared."], ["(0.5 × " + m + " × " + v + ")^2", "Square only the speed."]], "Kinetic energy = 0.5 × " + m + " × " + v + "^2", "Use the mass in kilograms. Square only the speed."),
+          num("Square the speed first. What is " + v + "^2?", v2, "", "Speed^2 = " + v + " × " + v + " = " + v2, [[2 * v, "Squaring is not doubling. Multiply " + v + " by " + v + "."]], "Multiply " + v + " by " + v + "."),
+          num("Now multiply the three numbers. What is the kinetic energy?", E, "J", "Kinetic energy = 0.5 × " + m + " × " + v2 + " = " + E + " J", [[m * v2, "Multiply by 0.5 as well."], [0.5 * m * v, "Use the speed squared, " + v2 + "."], [0.5 * g * v2, "This uses the mass in grams. Use " + m + " kg."], [Math.pow(0.5 * m * v, 2), "Only the speed is squared. Use 0.5 × " + m + " × " + v2 + "."]], "0.5 × " + m + " × " + v2 + ".")]
+      };
+    },
+    epe: function () {
+      var k = pick([20, 50, 100, 200, 400]), cm = pick([10, 20, 30, 40, 50]), e = cm / 100, e2 = r(e * e), E = r(0.5 * k * e2);
+      return {
+        q: "A spring has a spring constant of " + k + " N/m. It is stretched by " + cm + " cm. Calculate the elastic potential energy stored.",
+        steps: [
+          equation("elastic potential energy = 0.5 × spring constant × extension^2", "E_e = ½ k e^2", [["elastic potential energy = 0.5 × spring constant × extension", "The extension must be squared."], ["elastic potential energy = spring constant × extension^2", "Multiply by 0.5 as well."], ["elastic potential energy = spring constant × extension", "Spring constant × extension gives the force."]], "Look for the equation with 0.5 and a square in it."),
+          num("Check the units. The extension must be in metres. Change " + cm + " cm into m.", e, "m", "Extension = " + frac(cm, 100) + " = " + e + " m", [[cm / 1000, "Divide by 100, not by 1000."], [cm * 100, "Divide by 100. A metre is larger than a centimetre."]], "1 m = 100 cm."),
+          put(["0.5 × " + k + " × " + e + "^2", ["0.5 × " + k + " × " + cm + "^2", "This uses the extension in centimetres. Use metres."], ["0.5 × " + k + " × " + e, "The extension must be squared."], ["(0.5 × " + k + " × " + e + ")^2", "Square only the extension."]], "Energy = 0.5 × " + k + " × " + e + "^2", "Use the extension in metres. Square only the extension."),
+          num("Square the extension first. What is " + e + "^2?", e2, "", "Extension^2 = " + e + " × " + e + " = " + e2, [[2 * e, "Squaring is not doubling. Multiply " + e + " by " + e + "."], [e2 * 10, "Check the decimal point. Use your calculator for " + e + " × " + e + "."]], "Multiply " + e + " by " + e + "."),
+          num("Now multiply the three numbers. What is the energy stored?", E, "J", "Energy = 0.5 × " + k + " × " + e2 + " = " + E + " J", [[k * e2, "Multiply by 0.5 as well."], [0.5 * k * e, "Use the extension squared, " + e2 + "."], [0.5 * k * cm * cm, "This uses the extension in centimetres. Use metres."]], "0.5 × " + k + " × " + e2 + ".")]
+      };
+    },
+    power: function () {
+      var P = pick([500, 1000, 1500, 2000]), t = pick([2, 3, 5, 10]), s = t * 60, E = P * s, k = E / 1000;
+      return {
+        q: pick(["A kettle", "A heater", "A motor"]) + " transfers " + k + " kJ of energy in " + t + " minutes. Calculate its power in watts.",
+        steps: [
+          equation("power = " + frac("energy transferred", "time"), "", [["power = " + frac("time", "energy transferred"), "This is upside down. Power is the energy transferred each second."], ["power = energy transferred × time", "Do not multiply. Power is the energy transferred each second."], ["power = potential difference × current", "The question does not give a potential difference or a current."]], "Power is the energy transferred each second."),
+          num("Check the units. Change " + k + " kJ into joules.", E, "J", "Energy = " + k + " × 1000 = " + f(E) + " J", [[k * 100, "There are 1000 J in 1 kJ, not 100 J."], [k / 1000, "Multiply by 1000. A joule is smaller than a kilojoule."]], "1 kJ = 1000 J."),
+          num("Check the units. Change " + t + " minutes into seconds.", s, "s", "Time = " + t + " × 60 = " + s + " s", [[t * 100, "There are 60 seconds in a minute, not 100."], [t / 60, "Multiply by 60. There are 60 seconds in each minute."]], "1 minute = 60 s."),
+          put([frac(f(E), s), [frac(s, f(E)), "This is upside down. The energy goes on the top."], [frac(k, s), "This uses the energy in kilojoules. Use joules."], [frac(f(E), t), "This uses the time in minutes. Use seconds."]], "Power = " + frac(f(E), s), "Energy goes on the top. Use joules and seconds."),
+          num("What is the power?", P, "W", "Power = " + f(P) + " W", [[E * s, "Do not multiply. Divide the energy by the time."], [E / t, "This uses the time in minutes. Use " + s + " s."], [k / s, "This uses the energy in kJ. Use " + f(E) + " J."]], "Divide " + f(E) + " by " + s + ".")]
+      };
+    },
+    halflife: function () {
+      var A = pick([80, 160, 400, 800, 1600]), n = pick([2, 3, 4]), T = pick([2, 3, 5, 6, 8]), u = pick(["days", "hours", "years"]), end = A / Math.pow(2, n), list = [A];
+      while (list.length <= n) list.push(list[list.length - 1] / 2);
+      return {
+        q: "The count rate of a radioactive sample falls from " + A + " to " + end + " counts per second in " + n * T + " " + u + ". Calculate its half-life.",
+        steps: [
+          num("What is the count rate after one half-life?", A / 2, "", "After 1 half-life: " + A + " ÷ 2 = " + A / 2, [[A / 4, "Halve it only once."], [end, "This is the final count rate. Halve " + A + " once."]], "In one half-life, the count rate halves."),
+          num("Keep halving. How many half-lives does it take to fall from " + A + " to " + end + "?", n, "", list.join(" → ") + ", which is " + n + " half-lives", [[A / end, "This is " + A + " divided by " + end + ". Count how many times you halve."], [n + 1, "Count the arrows between the numbers, not the numbers."]], "Halve " + A / 2 + ", then halve again. Stop at " + end + ". Count how many times you halved."),
+          num(n + " half-lives take " + n * T + " " + u + ". How long is one half-life?", T, u, "Half-life = " + frac(n * T, n) + " = " + T + " " + u, [[n * T / 2, "Divide by the number of half-lives, " + n + "."], [n * n * T, "Do not multiply. Divide the time by the number of half-lives."]], "Divide " + n * T + " by " + n + ".")]
+      };
+    },
+    accel: function () {
+      var u = pick([2, 4, 5, 8, 10]), t = pick([4, 5, 8, 10]), a = pick([0.5, 1.5, 2, 3]), d = a * t, v = u + d;
+      return {
+        q: pick(["A car", "A cyclist", "A train"]) + " speeds up from " + u + " m/s to " + v + " m/s in " + t + " s. Calculate the acceleration.",
+        steps: [
+          equation("acceleration = " + frac("change in velocity", "time taken"), "", [["acceleration = " + frac("time taken", "change in velocity"), "This is upside down. Acceleration is how much the velocity changes each second."], ["acceleration = change in velocity × time taken", "Do not multiply. Acceleration is how much the velocity changes each second."], ["acceleration = " + frac("distance travelled", "time"), "This gives the speed."]], "Acceleration is how much the velocity changes each second."),
+          num("What is the change in velocity?", d, "m/s", "Change in velocity = " + v + " − " + u + " = " + d + " m/s", [[u + v, "Do not add. Find the difference between the two velocities."], [v, "This is the final velocity. Find how much it changed."]], "Subtract the initial velocity from the final velocity."),
+          put([frac(d, t), [frac(t, d), "This is upside down. The change in velocity goes on the top."], [frac(v, t), "This uses the final velocity. Use the change in velocity."], [d + " × " + t, "Do not multiply. The equation divides."]], "Acceleration = " + frac(d, t), "The change in velocity goes on the top."),
+          num("What is the acceleration?", a, "m/s²", "Acceleration = " + a + " m/s²", [[t / d, "This is the wrong way round. Divide " + d + " by " + t + "."], [v / t, "Use the change in velocity, " + d + " m/s."]], "Divide " + d + " by " + t + ".")]
+      };
+    },
     shc: function (h) {
       var s = pick([["water", 4200], ["aluminium", 900], ["iron", 450], ["copper", 385], ["oil", 2000]]), c = s[1], m = pick([0.2, 0.5, 0.8, 2]), t1 = pick([15, 18, 20, 22]), d = pick([5, 10, 15, 20, 40]), t2 = t1 + d, E = r(m * c * d), given = " The specific heat capacity of " + s[0] + " is " + f(c) + " J/kg °C. ";
       var eq = equation("energy = mass × specific heat capacity × temperature change", "ΔE = m c Δθ", [["energy = mass × specific latent heat", "This is for a change of state. Here, the temperature changes."], ["energy = power × time", "The question does not give a power or a time."], ["energy = " + frac("mass", "specific heat capacity") + " × temperature change", "Do not divide. The equation multiplies all three."]], "Look for the equation that has a temperature change in it.");
@@ -220,58 +313,5 @@
       };
     }
   };
-  /* The first step: which equation? The finished line also gives it in symbols. */
-  function equation(words, symbols, wrong, hint) {
-    return choose("Start with the equation. Which one do you need?", [words].concat(wrong), capital(words) + (symbols ? " (" + symbols.replace(/ /g, "\u00a0") + ")" : ""), hint);
-  }
-  function capital(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-  function same(a, b) { return Math.abs(a - b) <= Math.max(1e-9, Math.abs(b) * 1e-6); }
-  /* higher: the pupil is on the Higher tier, so some questions rearrange the equation. */
-  function make(id, higher) {
-    var q = GEN[id](higher); q.t = "steps"; q.a = q.steps[q.steps.length - 1].a;
-    /* A slip that happens to equal the right answer is never listed as a slip. */
-    q.steps.forEach(function (s) { if (s.slips) s.slips = s.slips.filter(function (x) { return !same(x[0], s.a); }); });
-    return q;
-  }
-  function has(id) { return Object.prototype.hasOwnProperty.call(GEN, id); }
-  function working(q, n, fmt) { return n ? '<ol class="stepwork">' + q.steps.slice(0, n).map(function (s) { return "<li>" + fmt(s.line) + "</li>"; }).join("") + "</ol>" : ""; }
-  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
-  /* api: {fmt, options, say} from the page. cur is the state of the question on screen. */
-  function draw(box, q, cur, api, focus) {
-    var n = cur.step || 0, s = q.steps[n], h = working(q, n, api.fmt);
-    if (s) {
-      h += '<p class="stepcount">Step ' + (n + 1) + " of " + q.steps.length + "</p>";
-      if (s.opts) h += '<fieldset class="q stepq"><legend>' + api.fmt(s.ask) + "</legend>" + api.options("step", s.opts.map(function (o, i) { return i ? o[0] : o; })) + "</fieldset>";
-      else h += '<label class="numlab" for="stepin">' + api.fmt(s.ask) + '</label><div class="numrow"><input id="stepin" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"' + (s.unit ? ' aria-describedby="stepunit"' : "") + ">" + (s.unit ? '<span class="unit" id="stepunit">' + esc(s.unit) + "</span>" : "") + "</div>";
-    }
-    box.innerHTML = h;
-    if (focus) { var t = box.querySelector("#stepin, .opt input"); if (t) t.focus(); }
-  }
-  /* Returns null while there are steps left, then {ok:true}. */
-  function check(box, q, cur, api) {
-    var n = cur.step || 0, s = q.steps[n], ok, note = "";
-    if (!s) { return { ok: true }; }
-    if (s.opts) {
-      var c = box.querySelector("input[name=step]:checked"); if (!c) { api.message("Choose an answer first."); return null; }
-      ok = +c.value === 0; if (!ok) note = s.opts[+c.value][1];
-    } else {
-      var raw = box.querySelector("#stepin").value.trim(); if (!raw) { api.message("Type an answer first."); return null; }
-      var read = api.parse(raw, s.unit, s.ask); if (!isFinite(read.value)) { api.message(read.message || "Type a number."); return null; }
-      ok = Math.abs(read.value - s.a) <= Math.max(1e-9, Math.abs(s.a) * 0.001);
-      if (!ok) { s.slips.some(function (x) { if (same(read.value, x[0])) { note = x[1]; return true; } }); if (!note) note = s.hint; }
-    }
-    if (ok) {
-      cur.step = n + 1; cur.stepWrong = 0; api.message("");
-      if (cur.step === q.steps.length) { draw(box, q, cur, api); return { ok: true }; }
-      draw(box, q, cur, api, true); api.say("Correct. Step " + (n + 2) + " of " + q.steps.length + "."); return null;
-    }
-    cur.stepWrong = (cur.stepWrong || 0) + 1;
-    /* After two wrong tries nobody is stuck: the step can be shown. The question then counts as answered with help. */
-    if (cur.stepWrong === 2) {
-      box.insertAdjacentHTML("beforeend", '<p><button type="button" class="btn" id="stepshow">Show this step</button></p>');
-      box.querySelector("#stepshow").onclick = function () { cur.hinted = true; cur.step = n + 1; cur.stepWrong = 0; api.message(""); if (cur.step < q.steps.length) draw(box, q, cur, api, true); else { draw(box, q, cur, api); api.finish(); } };
-    }
-    api.message("Not quite. " + note + " Try again."); return null;
-  }
-  window.GcseSkillSteps = { has: has, make: make, draw: draw, check: check, working: working, ids: Object.keys(GEN) };
+  window.SkillSteps.add(GEN);
 })();

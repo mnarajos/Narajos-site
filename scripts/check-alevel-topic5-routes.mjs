@@ -215,15 +215,25 @@ try{
   assert.match(await p.locator('main').innerText(),/Volume = πr²l/,'matching capillary-volume worked example');
   await p.getByRole('button',{name:'Now try one'}).press('Enter');
   const practiceQuestion=await p.locator('#qf legend').innerText();
-  const firstOption=p.locator('#qf input[type="radio"]').first();
-  await firstOption.focus();await p.keyboard.press('Space');
-  await p.locator('#act').press('Enter');await p.locator('#fb').waitFor({state:'visible'});
+  // The first level is one calculation in steps. Finished steps must survive leaving and coming back.
+  const working=p.locator('#steps .stepwork li'),number=text=>Number(/([\d.]+)/.exec(text)[1]);
+  const moved=number(/moved ([\d.]+)/.exec(practiceQuestion)[0]),minutes=number(/in ([\d.]+) minutes/.exec(practiceQuestion)[0]),radius=number(/diameter of ([\d.]+)/.exec(practiceQuestion)[0])/2;
+  const volume=3.14*radius*radius*moved;
+  await p.locator('#stepin').fill(String(radius));await p.locator('#stepin').press('Enter');
+  assert.equal(await working.count(),1,'first step is kept as working');
+  await p.getByRole('link',{name:'Return to your topic question',exact:true}).press('Enter');
+  await p.locator('#numin').waitFor();
+  await p.locator('#qf a:not([data-fallback])[href="#practice-respvol"]').press('Enter');
+  await p.getByRole('link',{name:'Return to your topic question',exact:true}).waitFor();
+  assert.equal(await working.count(),1,'a half-finished calculation comes back at the same step');
+  for(const value of [volume,volume/minutes]){await p.locator('#stepin').fill(value.toFixed(3));await p.locator('#stepin').press('Enter');}
+  await p.locator('#fb').waitFor({state:'visible'});
   const practiceFeedback=await p.locator('#fb').innerText();
   await p.locator('#act').press('Enter');
   assert.notEqual(await p.locator('#qf legend').innerText(),practiceQuestion,'another practice question opens');
   await p.locator('#qback').press('Enter');
   assert.equal(await p.locator('#qf legend').innerText(),practiceQuestion,'practice Back returns to first question');
-  assert(await firstOption.isChecked(),'practice Back restores response');
+  assert.equal(await working.count(),3,'practice Back restores response');
   assert.equal(await p.locator('#fb').innerText(),practiceFeedback,'practice Back restores feedback');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).press('Enter');
   await p.locator('#numin').waitFor();
@@ -232,7 +242,7 @@ try{
   await p.locator('#qf a:not([data-fallback])[href="#practice-respvol"]').press('Enter');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).waitFor();
   assert.equal(await p.locator('#qf legend').innerText(),practiceQuestion,'reopening practice restores its question');
-  assert(await firstOption.isChecked(),'reopening practice restores its response');
+  assert.equal(await working.count(),3,'reopening practice restores its response');
   assert.equal(await p.locator('#fb').innerText(),practiceFeedback,'reopening practice restores feedback');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).press('Enter');
   await p.locator('#numin').waitFor();
@@ -245,7 +255,7 @@ try{
   await p.locator('#qf a:not([data-fallback])[href="#practice-respvol"]').press('Enter');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).waitFor();
   assert.equal(await p.locator('#qf legend').innerText(),practiceQuestion,'practice survives another teaching visit');
-  assert(await firstOption.isChecked(),'practice response survives another teaching visit');
+  assert.equal(await working.count(),3,'practice response survives another teaching visit');
   assert.equal(await p.locator('#fb').innerText(),practiceFeedback,'practice feedback survives another teaching visit');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).press('Enter');
   await p.locator('#numin').waitFor();
