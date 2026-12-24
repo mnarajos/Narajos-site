@@ -210,3 +210,13 @@ GCSE topic pages link to two kinds of Learn page: 39 shared lessons (`?topic=mit
 - **The last gaps (23 December 2026, evening).** Eleven questions in eight lessons. More reports were read, through fetch summaries: Biology Paper 1 Foundation [June 2022](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8464B1F-WRE-JUN22.PDF) (01.4, 01.5: bile) and [June 2025](https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoL6Y1l/b1ca7cc2f50a2196f8cdc2e754e3146850afc504.pdf) (01.2, 01.3: nucleus, cell membrane); Biology Paper 1 Higher [November 2021](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-8464B1H-WRE-NOV21.PDF) (01.7: cause and effect reversed); Biology Paper 2 Foundation [June 2022](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8464B2F-WRE-JUN22.PDF) (02.1: throwing a quadrat); Chemistry Paper 1 Foundation [June 2023](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464C1F-WRE-JUN23.PDF) (02.5, 05.5, 05.6); Physics Paper 2 Foundation [June 2022](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8464P2F-WRE-JUN22.PDF) (01.4: use of microwaves, from the search extract only); Physics Paper 2 Higher June 2023 (04.1: inertia).
 - **Coverage.** Every written lesson has a panel. No report comment was found on food chains themselves or on interacting limiting factors, so `b7-chains` has a sampling question and `b4-limitht` has a question on the light intensity conclusion.
 - **Wording.** The two National Grid answers now say that less energy is "wasted" or "transferred to the surroundings", not "lost", to match the table of credited terms.
+
+## One step at a time: five more skills (24 December 2026)
+
+The first level of specific heat capacity, potential difference and resistance, charge, electrical power, and magnification (`public/gcse/skill-steps.js`). The feedback uses the June 2023 Physics Paper 1H [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8464P1H-WRE-JUN23.PDF), read again through a fetch summary:
+
+- Question 02.4: milliamps were converted with a factor of 100 instead of 1000.
+- Question 03.5: many did not convert milliamps to amps, and some forgot to square the current.
+- Question 06.5: the majority did not convert 15 kJ to joules, and many rearranged the specific heat capacity equation incorrectly.
+
+Using the final temperature instead of the change, kilowatts to watts, and "no unit on a magnification" come from points already in this file. The report has no comment on charge flow or on minutes to seconds. Those slips, and the millimetre to micrometre slip, are teaching judgement.

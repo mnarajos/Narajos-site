@@ -7,7 +7,7 @@ import { servePublic } from './browser-test-site.mjs';
 const window = {};
 new Function('window', readFileSync(new URL('../public/gcse/skill-steps.js', import.meta.url), 'utf8'))(window);
 const steps = window.GcseSkillSteps;
-assert.deepEqual(steps.ids.sort(), ['conc', 'density', 'eff', 'mr', 'moles', 'pct', 'rmass'].sort());
+assert.deepEqual(steps.ids.sort(), ['conc', 'density', 'eff', 'mr', 'moles', 'pct', 'rmass', 'shc', 'ohm', 'charge', 'epower', 'mag'].sort());
 // Every line of working that is plain arithmetic must be true, for many random sets of values.
 const sums = (line, key) => {
   const plain = line.replace(/(\d) (?=\d{3})/g, '$1').replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '(($1)/($2))');
@@ -17,8 +17,13 @@ const sums = (line, key) => {
 };
 let checked = 0;
 for (const id of steps.ids) for (let i = 0; i < 400; i++) {
-  const q = steps.make(id);
+  const q = steps.make(id, i % 2 === 1);
   assert(q.q && q.steps.length >= 2, id); assert.doesNotMatch(JSON.stringify(q), /NaN|undefined|Infinity|e-\d/, id);
+  // "Resistance = 12/0.4" and then "Resistance = 30 Ω": the answer line must follow from the line above it.
+  for (const [n, s] of q.steps.entries()) {
+    const name = s.line.split(' = ')[0], next = q.steps[n + 1]?.line; if (next?.startsWith(name + ' = ') && /^[\d⟦(]/.test(s.line.slice(name.length + 3)) && !s.line.slice(name.length + 3).includes(' = ')) { const done = sums(`${s.line} = ${next.slice(name.length + 3)}`, id); assert(done, `${id}: ${s.line} was not checked`); checked += done; }
+  }
+  if (['shc', 'ohm', 'charge', 'epower', 'mag'].includes(id)) { assert.match(q.steps[0].ask, /^Start with the equation/); const order = [/^Rearrange/, /^Check the units/, /^Put the numbers/].map(p => q.steps.findIndex(s => p.test(s.ask))).filter(n => n >= 0); assert.deepEqual(order, [...order].sort((a, b) => a - b), id); assert(order.length >= 2, id); }
   for (const s of q.steps) {
     assert(s.hint.length > 10 && s.line, id); checked += sums(s.line, id);
     if (s.opts) { const shown = s.opts.map((o, n) => n ? o[0] : o); assert.equal(new Set(shown).size, 4, `${id}: ${shown}`); assert(s.opts.slice(1).every(o => o[1].length > 15), id); }
@@ -34,7 +39,7 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [];
     page.on('pageerror', e => errors.push(e.message));
     // Keep each question as it is made, so the check knows its answers.
-    await page.addInitScript(() => { let api; Object.defineProperty(window, 'GcseSkillSteps', { get: () => api, set: v => { const make = v.make; v.make = x => (window.__q = make(x)); api = v; } }); });
+    await page.addInitScript(() => { let api; Object.defineProperty(window, 'GcseSkillSteps', { get: () => api, set: v => { const make = v.make; v.make = (x, higher) => (window.__q = make(x, higher)); api = v; } }); });
     await page.goto(`${base}/gcse/#practice-${id}`);
     const box = page.locator('#steps'), act = page.locator('#act'), msg = page.locator('#msg');
     await box.waitFor();
@@ -69,7 +74,7 @@ try {
   }
   // Learn sends pupils to the matching skill at the end of the lesson.
   const page = await browser.newPage();
-  for (const [topic, name, skill] of [['c3-moles', 'Moles', 'moles'], ['b1-osmosis', 'Percentage change in mass', 'pct'], ['c4-neutral', 'Naming salts', 'salts']]) {
+  for (const [topic, name, skill] of [['c3-moles', 'Moles', 'moles'], ['b1-osmosis', 'Percentage change in mass', 'pct'], ['c4-neutral', 'Naming salts', 'salts'], ['p1-shc', 'Specific heat capacity', 'shc'], ['p2-power', 'Electrical power', 'epower'], ['b1-micro', 'Magnification', 'mag']]) {
     await page.goto(`${base}/science-catch-up/lesson/?generic=1&topic=${topic}&title=T&code=4.1&year=10&from=gcse`);
     const link = page.locator('.school-completion').getByRole('link', { name: `Practise: ${name}`, exact: true });
     await link.waitFor(); assert.match(await link.getAttribute('href'), new RegExp(`#practice-${skill}$`));
