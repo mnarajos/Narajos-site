@@ -97,3 +97,18 @@ Fifty F170 and F171 Learn lessons end with an "Exam traps" panel (60 questions; 
   - `f171/2.2.autoimmune`: immunosuppressants reduce immune activity and inflammation and increase the chance of remission (June 9); what DAS28 combines (v8 4.2.2; the context of June 15).
   - `f171/1.2.2.causes`: "five or more" medicines, and "increased risk" of side effects or interactions (June 1).
 - **Errors in the specification.** Version 8 (October 2026) section 2.1.3 says "Ventral septal defect (VSD)", and one sample question uses both "ventricular" and "ventral". The correct term is ventricular septal defect; `f170/2.1.3.defects` warns students (owner decision, 23 December 2026). Version 2 (June 2024) section 2.1.2 said that muscle is connected to bones by ligaments and used "tracheoles" for the small airways. Versions 4 (May 2025) and 8 say tendons and bronchioles, so students need no warning about these.
+
+- **The other eleven coverage lessons tested against the evidence** (24 December 2026; same method and sources). Changes made:
+  - `f170/1.2.2.nervousblood`: why the three neurones differ in structure (v8 1.2.2), with a labelled drawing (sample paper 6a credits cell body, nucleus and axon); named substances in plasma (January 4a does not accept "nutrients").
+  - `f170/2.1.2.vessels`: why each organ has its own artery and vein (v8 2.1.2; June 5b on the vein that carries a hormone away).
+  - `f170/2.1.2.airways`: the function of the system (June 4a), gas exchange at the alveoli (v8 2.1.2), and why breathing rate rises in exercise (June 4d).
+  - `f170/2.1.2.bonemuscle`: migration of fibrocytes and osteocytes, calcium ions, glucose (v8 2.1.2; sample paper 3a).
+  - `f170/2.1.4.artificial`: each disadvantage with its effect on the patient (January 3c); why an organ is rejected (January 3b); the artificial pancreas (sample paper 5c). January 3c also credits "potential for rejection" of an artificial organ. The lesson does not teach this as a main disadvantage, because a device has no donor antigens.
+  - `f170/2.2.2.transport`: three functions of the lymphatic system (January 4b); table comparing components and functions (advice in the January report).
+  - `f170/2.2.3.heartchecks`: heart rate calculated from an ECG (June 3c(i)), which Learn did not teach; where the impulse starts and spreads (June 3c(ii)); rest and repeated readings (F171 sample paper 5a).
+  - `f170/3.2.1.divisions`: somatic, sympathetic and parasympathetic neurones (practice 6a; June 3c(ii)). Corrected: the lesson said that the autonomic nervous system controls breathing rate. The breathing muscles are skeletal, and the medulla controls them through somatic motor neurones.
+  - `f171/2.1.transplants`: why donor cells are rejected, now taught before it is asked; the patient's health as a factor (v8 2.1); a question on suitability for a described person (June 13a style of demand: choose and justify).
+  - `f171/2.3.promotion`: a reason for each strategy in a table; allergy and intolerance separated (v8 2.3).
+  - `f171/4.1.practitioners`: action and reason at each stage of diagnosis (sample paper 13; practice 11); eye contact and a visible screen (sample paper 11).
+- **Error in a mark scheme.** The 2025 F170 practice paper, question 6(a), credits the statement that autonomic motor neurones "stimulate only glands". They also act on cardiac and smooth muscle. The site teaches the correct version.
+
