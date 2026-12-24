@@ -39,7 +39,7 @@ for (const [course, { decks, rules, board = "AQA" }] of Object.entries(courses))
 for (const [key, [file, width, height, alt, credit]] of Object.entries(PHOTOS)) {
   assert(used.has(key), key + ": not used"); assert(existsSync(at(file.slice(1))), key + ": missing file " + file);
   assert(width > 0 && height > 0 && alt.length > 20, key + ": needs a size and a description");
-  assert(["own", "meade", "gray", "generated"].includes(credit) || credit.length === 6 && credit[0] && /^https:/.test(credit[1]) && credit[3] && /^https:/.test(credit[4]), key + ": needs a credit");
+  assert(["own", "meade", "gray", "generated"].includes(credit) || credit.length === 6 && credit[0] && credit[2] && /^https:/.test(credit[1]) && credit[3] && /^https:/.test(credit[4]), key + ": needs a full credit: title, link, creator, licence and licence link");
 }
 console.log("Photo flashcard data passed: " + total + " cards, " + used.size + " photos.");
 
