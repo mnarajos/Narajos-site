@@ -120,7 +120,7 @@ export const gcseLearnTextC1 = {
    ["Ionic bonding", "Ionic bonding happens between a metal and a non-metal. The metal atoms lose electrons to form positive ions. The non-metal atoms gain electrons to form negative ions. The oppositely charged ions attract each other strongly."],
    ["Covalent bonding", "Covalent bonding happens between non-metal atoms. The atoms share pairs of electrons. Each shared pair is a covalent bond."],
    ["Metallic bonding", "Metallic bonding happens in metals and alloys. The outer electrons of the metal atoms are delocalised, which means they are free to move. The metal ions are held together by the attraction to these electrons."],
-   ["Telling them apart", "Ask what the particles are. A metal and a non-metal gives ionic bonding. Two non-metals give covalent bonding. Only metal atoms give metallic bonding."]
+   ["Telling them apart", "Ask what the particles are. A metal and a non-metal gives ionic bonding. Two non-metals give covalent bonding. Only metal atoms give metallic bonding. Ionic compounds are made of ions. Substances such as water and carbon dioxide are made of small molecules. Diamond and graphite are giant structures of atoms."]
   ],
   watch: "In ionic bonding, electrons are transferred. In covalent bonding, they are shared.",
   take: [

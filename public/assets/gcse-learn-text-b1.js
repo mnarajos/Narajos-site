@@ -108,7 +108,7 @@ export const gcseLearnTextB1 = {
   idea: "Diffusion is the spreading out of particles from a region of higher concentration to a region of lower concentration.",
   parts: [
    ["What diffusion is", "Particles in a gas or in a solution move randomly. They spread out until they are evenly mixed. The net movement is from where there are more particles to where there are fewer, which is down the concentration gradient. Diffusion needs no energy from the cell."],
-   ["Diffusion in living things", "Dissolved substances such as oxygen and carbon dioxide move into and out of cells by diffusion. Urea, a waste substance, diffuses from cells into the blood plasma, and the kidneys remove it from the blood in urine."],
+   ["Diffusion in living things", "Dissolved substances such as oxygen and carbon dioxide move into and out of cells by diffusion. Urea, a waste substance, diffuses from cells into the blood plasma, and the kidneys remove it from the blood in urine. Size matters too. Partially permeable tubing has very small holes. Small molecules such as glucose can diffuse through it, but large molecules such as starch cannot."],
    ["What changes the rate", "The rate of diffusion is faster when the concentration gradient is steeper. It is faster when the temperature is higher, because the particles have more kinetic energy. It is faster when the surface area of the membrane is larger."]
   ],
   watch: "Particles move in both directions. Diffusion is the net movement from high to low concentration.",
