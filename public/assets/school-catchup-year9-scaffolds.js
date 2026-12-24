@@ -1,5 +1,7 @@
 import { question as q } from "./school-catchup-journey.js";
 import { airSac, arrow, circle, compare, diagram, line, node, picture, blue, ink, rust, teal, text } from "./catchup-models.js";
+import { cellDnaRibosomes, muscleCell } from "./gcse-learn-figures.js";
+import { rootHairArt } from "./root-hair-art.js";
 import { osmosisQuestionDiagram, year9Visual } from "./school-catchup-visuals.js";
 
 const worked = (title, ...lines) => ({title, lines});
@@ -41,30 +43,6 @@ export function waterLeavingCell() {
     "Follow the thicker arrow: more water crosses out than back in. The boundary represents the partially permeable cell membrane.");
 }
 
-function muscleCell() {
-  const mitochondria = [70, 110, 150, 190, 230].map(x =>
-    `<ellipse cx="${x}" cy="80" rx="15" ry="9" fill="#f1c7ab" stroke="${rust}" stroke-width="2"/>
-    <path d="M${x-8} 80q4-6 8 0t8 0" fill="none" stroke="${rust}"/>`).join("");
-  return picture("A working muscle cell", diagram(
-    "A simplified elongated muscle cell contains many mitochondria, the sites of aerobic respiration.", `
-    <path d="M23 80Q40 45 160 48T297 80Q280 115 160 112T23 80Z" fill="#e2f3f0" stroke="${teal}" stroke-width="3"/>
-    ${mitochondria}${line(190,68,220,39,rust,2)}${text(238,31,"Mitochondria",rust,15)}
-    ${text(160,145,"Muscle cell · simplified",ink,15)}`),
-    "Locate the mitochondria: aerobic respiration here transfers energy for contraction. The cell and structures are not to scale.");
-}
-
-function nucleusAndRibosomes() {
-  return picture("Inside an animal cell", diagram(
-    "A simplified animal cell has a nucleus containing DNA and ribosomes shown as small dots in the cytoplasm. Ribosomes build proteins.", `
-    <ellipse cx="115" cy="87" rx="90" ry="65" fill="#e2f3f0" stroke="${teal}" stroke-width="3"/>
-    <circle cx="105" cy="88" r="30" fill="#d8c7e4" stroke="${ink}" stroke-width="2"/>
-    <path d="M92 87q7-16 13 0t13 0" fill="none" stroke="${rust}" stroke-width="3"/>
-    ${[[65,51],[152,54],[168,83],[65,111],[150,118]].map(([x,y]) => circle(x,y,3,ink,ink)).join("")}
-    ${line(117,66,200,36,ink,1.5)}${text(254,32,"Nucleus: DNA",ink,16)}
-    ${line(168,83,205,83,ink,1.5)}${text(265,78,"Ribosomes",ink,16)}${text(265,98,"build proteins",ink,16)}
-    ${text(115,181,"Cell shown in section",ink,16)}`,320,195),
-    "Locate DNA in the nucleus and the ribosomes shown as dots. The sizes are exaggerated so the structures can be seen.");
-}
 
 function plantCellJobs() {
   const leaf = node("figure", "", "catchup-picture");
@@ -76,11 +54,13 @@ function plantCellJobs() {
   image.height = 280;
   leaf.append(image, node("figcaption", "Palisade cell: chloroplasts absorb light for photosynthesis."));
   const root = picture("Root hair cell", diagram(
-    "A root hair cell has a long, thin extension that contacts the soil. The extension increases surface area for absorption.", `
-    <path d="M40 42H170Q195 42 202 71L277 74Q289 75 289 85Q289 95 277 96L202 99Q195 128 170 128H40Z" fill="#e2f3f0" stroke="${teal}" stroke-width="4"/>
-    ${circle(87,84,16,"#d8c7e4",ink,2)}${line(235,74,235,44,teal,2)}${text(235,35,"Root hair",teal,15)}
-    ${text(115,151,"Cell body",ink,15)}`,320,170),
-    "The long extension increases the area in contact with soil, helping water and mineral ions enter.");
+    "A root hair cell has a long, thin extension that contacts the soil. The extension increases surface area for absorption. The cell has a wall, a vacuole and a nucleus, and it has no chloroplasts.", `
+    ${rootHairArt}
+    ${text(248,66,"Root hair","#000",18)}${line(248,74,248,112,"#000",1.3)}
+    ${text(118,56,"Nucleus","#000",18,"end")}${line(123,52,151,60,"#000",1.3)}
+    ${text(118,124,"Vacuole","#000",18,"end")}${line(123,118,150,118,"#000",1.3)}
+    ${text(118,186,"Cell wall","#000",18,"end")}${line(123,180,133,180,"#000",1.3)}`,320,222),
+    "The long extension increases the area in contact with soil, helping water and mineral ions enter. There are no chloroplasts, because there is no light underground.");
   return compare(leaf, root);
 }
 
@@ -125,12 +105,18 @@ export function efficiencyExample() {
 export function groupOneExamples() {
   const host = node("div");
   host.append(year9Visual("periodic-table"));
-  host.append(picture("Potassium electron arrangement", diagram(
-    "A potassium atom has four electron shells. Its electron arrangement is 2, 8, 8, 1. One electron is shown in the outer shell; inner-shell electrons are omitted.", `
-    ${circle(140,90,13,"#d8e8e5",teal,2)}${circle(140,90,29,"none",ink,1)}${circle(140,90,45,"none",ink,1)}
-    ${circle(140,90,61,"none",ink,1)}${circle(140,90,76,"none",ink,1)}${circle(140,14,5,rust,rust)}
-    ${text(140,195,"Potassium",ink,20)}${text(140,221,"2, 8, 8, 1",blue,20)}${text(140,248,"One outer electron",rust,20)}`,280,270),
-    "The last number counts the outer-shell electron. Inner-shell electrons are omitted from this schematic."));
+  // Same style as the lithium and sodium atoms, with the shells closer together so that four fit.
+  const shells = [2, 8, 8, 1].map((count, shell) => {
+    const radius = 44 + shell * 23;
+    return circle(160, 122, radius, "none", "#95acb2") + Array.from({length: count}, (_, index) => {
+      const angle = -Math.PI / 2 + index * 2 * Math.PI / count, outer = shell === 3;
+      return circle(+(160 + radius * Math.cos(angle)).toFixed(1), +(122 + radius * Math.sin(angle)).toFixed(1), outer ? 6 : 4.5, outer ? "#edab65" : blue, outer ? rust : blue);
+    }).join("");
+  }).join("");
+  host.append(picture("Potassium · 2, 8, 8, 1", diagram(
+    "A potassium atom has four electron shells. Its electron arrangement is 2, 8, 8, 1. One electron is shown in the outer shell. The nucleus has 19 protons and 20 neutrons.",
+    shells + circle(160, 122, 33, "#e5eeef", teal, 2) + text(160, 117, "19 p⁺", teal, 19) + text(160, 139, "20 n", ink, 19), 320, 246),
+    "One electron in the outer shell, like lithium and sodium. It is furthest from the nucleus in potassium."));
   return host;
 }
 
@@ -172,7 +158,7 @@ const scaffolds = {
 export function applyYear9Scaffolds(lessons) {
   // The membrane model explains the first two stages; the cell view applies it
   // to a different situation rather than assuming the opening view does so.
-  lessons["cell-structures"].steps[0].after = nucleusAndRibosomes;
+  lessons["cell-structures"].steps[0].after = cellDnaRibosomes;
   lessons["cell-structures"].steps[1].after = muscleCell;
   lessons["cell-structures"].steps[2].after = plantCellJobs;
   lessons["active-transport"].steps[0].after = transportComparison;

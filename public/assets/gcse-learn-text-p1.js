@@ -173,7 +173,7 @@ export const gcseLearnTextP1 = {
   idea: "An atom has a tiny nucleus of protons and neutrons, with electrons around it in energy levels. Atoms of the same element can have different numbers of neutrons. These are isotopes.",
   parts: [
    ["Size and structure", "Atoms are very small, with a radius of about 0.1 nanometres (1 × 10⁻¹⁰ m). The nucleus is much smaller, with a radius less than 1/10 000 of the atom. Almost all of the mass of an atom is in the nucleus. The image below shows real atoms."],
-   ["Particles", "Protons have a relative charge of +1 and a relative mass of 1. Neutrons have a charge of 0 and a relative mass of 1. Electrons have a charge of −1 and a very small mass. In an atom, the number of protons equals the number of electrons, so the atom has no overall charge."],
+   ["Particles", "Protons have a relative charge of +1 and a relative mass of 1. Neutrons have a charge of 0 and a relative mass of 1. Electrons have a charge of −1 and a very small mass. In an atom, the number of protons equals the number of electrons, so the atom has no overall charge. The diagram below shows a lithium atom."],
    ["Atomic number and mass number", "The atomic number is the number of protons. The mass number is the number of protons plus neutrons. Number of neutrons = mass number − atomic number."],
    ["Isotopes and ions", "Isotopes are atoms of the same element with the same number of protons but different numbers of neutrons. Electrons can be lost from the outer shell when an atom absorbs electromagnetic radiation. The atom then becomes a positive ion."]
   ],

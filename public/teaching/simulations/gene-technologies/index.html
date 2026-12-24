@@ -70,6 +70,19 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 .gt-fb{border-left:4px solid var(--accent);padding:.35rem .7rem;margin:.5rem 0;background:var(--panel2);border-radius:0 9px 9px 0}
 .gt-fb.ok{border-left-color:#7ef2b0}.gt-fb.no{border-left-color:#ff9d95}
 .gt-fb:focus{outline:2px solid var(--accent);outline-offset:2px}
+/* Reteach: Check across the full width, then Hint and Reteach side by side */
+.rt-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.8rem 0}
+.rt-row .go{grid-column:1/-1}
+.rt-row .act{min-height:48px}
+.rt-row .act:only-child{grid-column:1/-1}
+.rt-box{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin:.8rem 0;background:var(--panel2)}
+.rt-box:focus{outline:2px solid var(--accent);outline-offset:2px}
+.rt-box h4{margin:0 0 .6rem;font-size:1rem}
+.rt-box ol{margin:0 0 .8rem;padding:0;list-style:none}
+.rt-box li{position:relative;padding:.1rem 0 .1rem 1.6rem;margin:.55rem 0}
+.rt-box li+li::before{content:"↓";content:"↓"/"";position:absolute;left:.2rem;top:.1rem;color:var(--accent);font-weight:700}
+.rt-box .plain li::before,.rt-box li:first-child::before{content:"•";content:"•"/"";position:absolute;left:.35rem;color:var(--accent);font-weight:700}
+.rt-box p{margin:.6rem 0}
 .gt-sec details>summary{cursor:pointer;font-weight:700;padding:.5em 0}
 /* the tube */
 .pc-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.45rem;margin:.4rem 0}
@@ -323,8 +336,50 @@ button.pq-seq{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.
 /* One task panel per model: Core, Investigate further, and Apply. px is the id prefix of that model's elements. */
 /* Options are written with the correct one first; they are shown in a fixed, mixed order that differs from task to task. */
 function optOrder(id,n){let h=7;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=(Math.imul(h,1103515245)+12345)>>>0;const j=(h>>>16)%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* Reteach, shared by the task panels: a button beside Hint, and a box that opens under the question.
+   An explanation is [heading, steps, closing line]. The steps are linked by arrows; a fourth item, true, makes them a plain list. */
+const rtButton=(px,open)=>`<button type="button" class="act" id="${px}-teachb" aria-expanded="${!!open}" aria-controls="${px}-teach">Reteach</button>`;
+const rtBox=(px,T,open)=>T?`<section class="rt-box" id="${px}-teach" tabindex="-1" aria-labelledby="${px}-teachh"${open?"":" hidden"}><h4 id="${px}-teachh">${T[0]}</h4><ol${T[3]?' class="plain"':""}>${T[1].map(x=>"<li>"+x+"</li>").join("")}</ol><p>${T[2]}</p><button type="button" class="act" id="${px}-teachx">Back to the question</button></section>`:"";
+function rtToggle(store,id,btn,box){ const $=k=>document.getElementById(k), open=store[id]=!store[id]; $(btn).setAttribute("aria-expanded",open); $(box).hidden=!open; $(open?box:btn).focus(); }
+/* One short explanation for each idea, shared by the tasks that use it. IDEAS[panel][task] names the explanation. */
+const TEACHING={
+  tube:["What PCR needs",["<b>DNA fragment:</b> the DNA to be copied.","<b>Primers:</b> short single strands of DNA that mark where copying starts.","<b>DNA nucleotides:</b> joined together to make the new strands.","<b>DNA polymerase:</b> the enzyme that joins the nucleotides."],"The new strands are DNA. That is why the enzyme is DNA polymerase, not RNA polymerase. If one of the four is missing, no new strands are completed.",true],
+  heat:["Separating the strands",["Hydrogen bonds hold the two strands of DNA together.","Heating to 95 °C breaks the hydrogen bonds.","The strands separate.","The bases on each strand are exposed, so each strand can be copied."],"The bonds along each strand, between its nucleotides, are stronger. They do not break."],
+  primer:["How primers bind",["Hydrogen bonds cannot hold primers in place at 95 °C.","The temperature is reduced to about 55 °C.","Hydrogen bonds form between complementary bases.","Each primer binds where the base sequence of the strand is complementary to its own."],"The two strands have different base sequences where copying starts, so they need two different primers."],
+  extend:["Making the new strands",["The temperature is increased to 72 °C, at which DNA polymerase works well.","Nucleotides line up beside each strand by complementary base pairing.","DNA polymerase joins the nucleotides together, starting from the primer.","Each new strand is complementary to the strand it was made on."],"One molecule of DNA has become two. This completes one cycle."],
+  double:["How the number of molecules rises",["Every molecule is copied in each cycle, so the number doubles.","One molecule becomes 2, then 4, then 8.","There are more molecules to copy each time, so the rise gets steeper.","In the end the primers or nucleotides are used up, and the number stops rising."],"Starting from one molecule, multiply by 2 once for each cycle."],
+  cycle:["One cycle of PCR",["Heat to 95 °C. Hydrogen bonds break and the strands separate.","Reduce the temperature to about 55 °C. Primers bind.","Increase the temperature to 72 °C. DNA polymerase joins nucleotides.","Repeat the cycle many times."],"For each step, give the temperature change and what it does to the DNA."],
+  charge:["Why DNA moves through a gel",["DNA is negatively charged.","The samples are put in wells in the gel.","An electric current is passed through the gel.","The DNA moves towards the positive electrode."],"Think about where the wells must be, so that the DNA travels through the whole gel."],
+  length:["Length and distance moved",["DNA fragments move through tiny gaps in the gel.","Shorter fragments move through more easily.","In the same time, shorter fragments move further.","Fragments of different lengths form separate bands."],"A ladder has fragments of known lengths. Compare the position of a band with the ladder to find its length."],
+  vntr:["VNTRs and bands",["A VNTR is a short base sequence repeated many times.","The number of repeats differs between people.","More repeats make a longer fragment.","Fragments of different lengths form bands in different places."],"Each person has two copies of a VNTR, one from each parent. If both copies are the same length, they form one band."],
+  many:["Why a genetic fingerprint is so distinctive",["A genome contains many VNTRs.","The number of repeats in each one differs between people.","Two people may share the length of one VNTR by chance.","The probability that they share the lengths of all of them is very low."],"Identical twins are the exception, because they have the same DNA."],
+  family:["Comparing a child with its parents",["A child inherits one copy of each VNTR from each parent.","Find the child's band that is also in the mother's lane.","The child's other band must have come from the father.","A man without that band cannot be the father."],"A man with the band could be the father. One shared band does not prove it, because other men may have it too."],
+  crime:["Comparing samples from a crime scene",["Look at every band in the crime scene lane.","Check whether the suspect has a band in the same position for each one.","If any band does not line up, the DNA came from a different person."],"Unrelated people can share some bands by chance, so one or two shared bands show very little."],
+  sample:["Why the DNA is copied first",["A sample from a crime scene may contain very little DNA.","Bands can only be seen if there is enough DNA in them.","PCR makes many copies of the fragments.","There is then enough DNA to run on the gel."],"PCR increases the amount of DNA. It does not change the lengths of the fragments."],
+  variety:["Bands and genetic variability",["Different band positions mean different lengths of VNTR.","Different lengths mean differences in the DNA.","The more the lanes in a population differ, the greater its genetic variability."],"Compare the lanes within one population first. Then compare the two populations."],
+  cdna:["Making a gene without introns",["In a human cell, splicing removes the introns, so mRNA has no introns.","Reverse transcriptase uses the mRNA to make DNA, called cDNA.","The cDNA has no introns.","Bacteria can use it to make the correct polypeptide."],"Bacteria cannot remove introns. A gene cut straight from human DNA still contains them."],
+  sticky:["Cutting DNA and sticky ends",["A restriction endonuclease cuts DNA at a specific base sequence, its recognition site.","The cut can leave short single strands, called sticky ends.","The same enzyme leaves complementary sticky ends on the plasmid and the fragment.","Complementary sticky ends can pair with each other."],"A different enzyme cuts at a different recognition site. Its sticky ends may not be complementary, so they do not pair."],
+  ligase:["Joining the fragment to the plasmid",["Complementary sticky ends pair, held by hydrogen bonds.","Ligase forms phosphodiester bonds between the fragment and the plasmid.","The two are now joined as one piece of recombinant DNA."],"A restriction endonuclease cuts DNA. Ligase joins it."],
+  marker:["Finding the transformed cells",["Only a few bacteria take up a plasmid.","The plasmid also carries a marker gene.","Cells with the marker gene can be told apart from the others.","These cells have taken up the plasmid."],"In this model the marker gene lets cells survive an antibiotic, so cells without a plasmid die."],
+  universal:["The same code in every organism",["A gene is a sequence of triplets.","The genetic code is universal: each triplet codes for the same amino acid in almost all organisms.","Transcription and translation also work in a similar way.","The bacterium makes the same sequence of amino acids as a human cell."],"This only works if the gene has no introns."],
+  promoter:["What a promoter does",["A promoter is a base sequence at the start of a gene.","RNA polymerase binds to it.","The gene is transcribed, so mRNA is made.","The mRNA is translated to make the protein."],"Take away the first step and follow what happens to the others."],
+  invivo:["Two ways to copy a gene",["<b>In vitro:</b> outside living cells. PCR copies the DNA in a tube.","<b>In vivo:</b> inside living cells. Bacteria copy the plasmid as they grow and divide."],"Both amplify the DNA, which means they make many copies of it.",true],
+  recomb:["From fragment to transformed cell",["The same restriction endonuclease cuts the plasmid and the fragment, leaving complementary sticky ends.","Ligase joins the fragment to the plasmid.","The plasmid is put into bacteria, and some take it up.","A marker gene shows which cells have taken it up."],"Name each enzyme and say what it does."],
+  probe:["What a DNA probe is",["A probe is a short single strand of DNA.","Its bases are complementary to part of the allele being looked for.","It binds to that allele by complementary base pairing.","Its label shows where it has bound."],"The label may be radioactive or fluorescent. A primer also binds to DNA, but its job is to start copying."],
+  single:["Why the DNA is heated first",["In double-stranded DNA, the bases are already paired.","Heating breaks the hydrogen bonds, so the strands separate.","The bases are exposed.","The probe can pair with the complementary bases."],"If the DNA is still double-stranded, there are no free bases for the probe to pair with."],
+  screen:["Reading the results of screening",["The labelled probe is added to single-stranded DNA.","It binds only to the allele it is complementary to.","Any probe that has not bound is washed away.","If the label can be seen, the person has that allele."],"Each person has two alleles of the gene, so the probe may bind to both, to one, or to neither. It shows nothing directly about a different allele."],
+  long:["How long a probe should be",["A very short base sequence occurs in many places in the DNA.","A very short probe binds in all of those places.","A longer sequence is much less likely to occur anywhere else.","A longer probe binds only to the allele being looked for."],"A useful probe is specific to one allele."],
+  uses:["Using the results of screening",["<b>Genetic counselling:</b> a genetic counsellor explains the results and the probability of a child inheriting a condition.","<b>Personalised medicine:</b> a doctor chooses a treatment that suits the patient's alleles."],"Screening shows which alleles a person has. These are two ways of using that information.",true]
+};
+const IDEAS={
+  gt:{c1:"tube",c2:"tube",c3:"heat",c4:"heat",c5:"primer",c6:"primer",c7:"extend",c8:"extend",c9:"double",c10:"double",m1:"primer",m2:"extend",m3:"primer",m4:"primer",m5:"double",a1:"cycle",a2:"double"},
+  ge:{g1:"charge",g2:"charge",g3:"length",g4:"length",g5:"vntr",g6:"vntr",g7:"family",g8:"family",g9:"crime",g10:"sample",h1:"charge",h2:"many",h3:"crime",h4:"variety",w1:"length",w2:"family"},
+  rc:{r1:"cdna",r1b:"cdna",r2:"cdna",r3:"sticky",r4:"sticky",r5:"sticky",r6:"ligase",r7:"ligase",r8:"marker",r9:"marker",r10:"universal",s1:"sticky",s2:"cdna",s3:"promoter",s4:"invivo",x1:"recomb",x2:"cdna"},
+  pq:{p1:"probe",p2:"probe",p3:"single",p4:"single",p5:"screen",p6:"screen",p7:"probe",p8:"long",p9:"uses",q1:"single",q2:"screen",q3:"screen",q4:"uses",y1:"probe",y2:"screen"}
+};
 function TaskPanel(px,TASKS,root,onShow){
-  const T={area:"core",ti:{core:0,more:0,apply:0},done:{},hint:{},pick:{},wrong:{}};
+  const TEACH=TEACHING, IDEA=IDEAS[px];
+  const T={area:"core",ti:{core:0,more:0,apply:0},done:{},hint:{},teach:{},pick:{},wrong:{}};
   const $=id=>document.getElementById(id), esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const AREAS=[["core","Core"],["more","Investigate further"],["apply","Apply"]];
   const list=()=>TASKS[T.area], current=()=>list()[Math.min(T.ti[T.area],list().length-1)];
@@ -338,11 +393,13 @@ function TaskPanel(px,TASKS,root,onShow){
     } else {
       if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${optOrder(px+t.id,t.opts.length).map(j=>`<label><input type="radio" name="${px}-o" value="${j}"${T.pick[t.id]===j?" checked":""}${T.done[t.id]?" disabled":""}><span>${esc(t.opts[j].t)}</span></label>`).join("")}</fieldset>`;
       else h+=`<p><b>${esc(t.q)}</b></p><p class="gt-note">Do it in the model, then press Check.</p>`;
-      if(T.hint[t.id]&&!T.done[t.id]) h+=`<p class="gt-fb" id="${px}-hint" tabindex="-1"><b>Hint:</b> ${esc(t.hint)}</p>`;
       if(T.done[t.id]) h+=`<p class="gt-fb ok" id="${px}-fb" tabindex="-1"><b>Correct.</b> ${esc(t.ok)}</p>`;
       else if(T.wrong[t.id]) h+=`<p class="gt-fb no" id="${px}-fb" tabindex="-1"><b>Not yet.</b> ${esc(T.wrong[t.id])}</p>`;
-      if(!T.done[t.id]) h+=`<div class="gt-row"><button type="button" class="act go" id="${px}-check">Check</button>${T.hint[t.id]?"":`<button type="button" class="act" id="${px}-hintb">Hint</button>`}</div>`;
+      h+=`<div class="rt-row">${T.done[t.id]?"":`<button type="button" class="act go" id="${px}-check">Check</button><button type="button" class="act" id="${px}-hintb" aria-expanded="${!!T.hint[t.id]}" aria-controls="${px}-hint">Hint</button>`}${rtButton(px,T.teach[t.id])}</div>`;
+      if(!T.done[t.id]) h+=`<p class="gt-fb" id="${px}-hint" tabindex="-1"${T.hint[t.id]?"":" hidden"}><b>Hint:</b> ${esc(t.hint)}</p>`;
     }
+    if(t.type==="write") h+=`<div class="rt-row">${rtButton(px,T.teach[t.id])}</div>`;
+    h+=rtBox(px,TEACH[IDEA[t.id]],T.teach[t.id]);
     h+=`<div class="gt-row">${i>0?`<button type="button" class="act" id="${px}-prev">← Previous task</button>`:""}${i<L.length-1?`<button type="button" class="act${T.done[t.id]?" go":""}" id="${px}-next">Next task →</button>`:""}</div>`;
     $(px+"-task").innerHTML=h;
     const now=$(px+"-now"), show=t.type==="make"&&!T.done[t.id]; now.hidden=!show; now.textContent=show?"Task: "+t.q:"";
@@ -360,7 +417,8 @@ function TaskPanel(px,TASKS,root,onShow){
     const b=e.target.closest("button"); if(!b||b.disabled) return;
     if(b.dataset.area){ T.area=b.dataset.area; if(onShow) onShow(current()); draw(); root.querySelector(`[data-area="${T.area}"]`).focus(); return; }
     if(b.id===px+"-check") return check();
-    if(b.id===px+"-hintb"){ T.hint[current().id]=true; return draw(px+"-hint"); }
+    if(b.id===px+"-hintb") return rtToggle(T.hint,current().id,px+"-hintb",px+"-hint");
+    if(b.id===px+"-teachb"||b.id===px+"-teachx") return rtToggle(T.teach,current().id,px+"-teachb",px+"-teach");
     if(b.id===px+"-next"||b.id===px+"-prev"){ T.ti[T.area]+=b.id===px+"-next"?1:-1; if(onShow) onShow(current()); draw(); const h=$(px+"-task"); h.setAttribute("tabindex","-1"); h.focus(); return; }
   });
   return {draw,current};

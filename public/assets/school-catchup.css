@@ -458,3 +458,5 @@ label.self-review-point{display:flex;gap:.7rem;align-items:flex-start;min-height
 .ks3-lesson .school-guided-prompt { margin-block: 1rem .75rem; }
 .ks3-lesson .school-take-home { margin-block: 2.25rem 1.5rem; }
 .ks3-lesson .school-completion { margin-block-start: 2.25rem; }
+/* Worked examples keep each line of working on its own line. */
+.school-step-notes p { white-space: pre-line; }

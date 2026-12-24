@@ -321,7 +321,7 @@ export function irradiationContamination() {
   const hand = x => `<path transform="translate(${x} 0)" d="M8 196V150Q0 138 -8 124Q-12 114 -4 112Q4 112 14 128L12 84Q12 76 19 76Q26 76 27 84L29 116L31 74Q32 66 39 66Q46 66 46 74L46 116L52 80Q54 72 60 73Q67 75 66 83L62 120L72 98Q76 91 82 94Q88 98 85 105L70 150Q66 160 66 170V196Z" fill="#f6ddcf" stroke="#a5705a" stroke-width="2"/>`;
   return picture("Irradiation and contamination",
     diagram("Two panels, each with a hand. Left, irradiation: a source in a box above the hand contains orange radioactive atoms, and purple waves of radiation travel from it to the hand. No atoms are on the hand. Right, contamination: orange radioactive atoms are on the hand itself, and radiation comes from them.", `
-      ${word(78, 22, "Irradiation")}${word(242, 22, "Contamination")}
+      ${word(78, 22, "Irradiation")}${word(236, 22, "Contamination")}
       ${hand(40)}${hand(204)}
       <rect x="54" y="32" width="50" height="24" rx="4" fill="#e6e9ee" stroke="#59636f" stroke-width="2"/>${atom(67, 44)}${atom(79, 44)}${atom(91, 44)}
       ${wave(64, 60, 40, 100)}${wave(80, 60, 32, 90)}${wave(98, 60, 40, 72)}
@@ -511,15 +511,18 @@ export function photosynthesisInOut() {
 }
 
 // Rate against light intensity at two concentrations of carbon dioxide.
-export function limitingTwoLines() {
+// The by-year lessons write the name of the vertical axis along the top, like the other graphs there.
+export function limitingTwoLines(nameOnTop = false) {
+  const down = nameOnTop ? 32 : 0, y = value => value + down;
   return picture("Two concentrations of carbon dioxide",
     diagram("A graph of rate of photosynthesis against light intensity with two lines. Both lines start together at the origin and rise together. The lower line, 0.04% carbon dioxide, becomes level first. The upper line, 0.1% carbon dioxide, goes on rising and becomes level at a higher rate.", `
-      <path d="M40 14V212H312" fill="none" stroke="#000" stroke-width="2.2"/>
-      <path d="M40 212L112 128Q130 106 164 106H308" fill="none" stroke="#2f5f96" stroke-width="4"/>
-      <path d="M40 212L160 72Q182 46 222 46H308" fill="none" stroke="#b4540a" stroke-width="4" stroke-dasharray="11 6"/>
-      ${large(308, 34, "0.1% CO₂", "end")}${large(308, 132, "0.04% CO₂", "end")}
-      ${large(176, 238, "Light intensity")}<text transform="translate(26 113) rotate(-90)" font-size="19" font-weight="600" text-anchor="middle" fill="#000">Rate of photosynthesis</text>
-      `, 320, 248),
+      ${nameOnTop ? large(8, 20, "Rate of photosynthesis", "start") : ""}
+      <path d="M40 ${y(14)}V${y(212)}H312" fill="none" stroke="#000" stroke-width="2.2"/>
+      <path d="M40 ${y(212)}L112 ${y(128)}Q130 ${y(106)} 164 ${y(106)}H308" fill="none" stroke="#2f5f96" stroke-width="4"/>
+      <path d="M40 ${y(212)}L160 ${y(72)}Q182 ${y(46)} 222 ${y(46)}H308" fill="none" stroke="#b4540a" stroke-width="4" stroke-dasharray="11 6"/>
+      ${large(308, y(34), "0.1% CO₂", "end")}${large(308, y(132), "0.04% CO₂", "end")}
+      ${large(176, y(238), "Light intensity")}${nameOnTop ? "" : `<text transform="translate(26 113) rotate(-90)" font-size="19" font-weight="600" text-anchor="middle" fill="#000">Rate of photosynthesis</text>`}
+      `, 320, 248 + down),
     "The dashed line is the plant with more carbon dioxide. The other conditions are the same for both.");
 }
 
@@ -802,15 +805,18 @@ export function penetrationThree() {
 }
 
 // Alpha decay of radon-219 as a balanced nuclear equation.
-export function alphaEquation() {
+function alphaDecay({parent, daughter, title, words}) {
+  const [a, z, sym] = parent, [b, y, left] = daughter;
   const nuc = (x, top, low, sym) => `<text x="${x - 4}" y="62" font-size="19" font-weight="600" text-anchor="end" fill="#000">${top}</text><text x="${x - 4}" y="92" font-size="19" font-weight="600" text-anchor="end" fill="#000">${low}</text><text x="${x}" y="84" font-size="34" font-weight="600" fill="#000">${sym}</text>`;
-  return picture("Alpha decay of radon-219",
-    diagram("A nuclear equation. Radon, mass number 219 and atomic number 86, changes into polonium, mass number 215 and atomic number 84, plus a helium nucleus, mass number 4 and atomic number 2. Below, the mass numbers are checked: 219 equals 215 plus 4. The atomic numbers are checked: 86 equals 84 plus 2.", `
-      ${nuc(50, 219, 86, "Rn")}${flow(108, 148, 74)}${nuc(190, 215, 84, "Po")}${large(240, 82, "+")}${nuc(270, 4, 2, "He")}
-      ${large(160, 138, "Mass numbers: 219 = 215 + 4")}${large(160, 168, "Atomic numbers: 86 = 84 + 2")}
-      `, 320, 182),
+  return picture(title,
+    diagram(`A nuclear equation. ${words[0]}, mass number ${a} and atomic number ${z}, changes into ${words[1]}, mass number ${b} and atomic number ${y}, plus a helium nucleus, mass number 4 and atomic number 2. Below, the mass numbers are checked: ${a} equals ${b} plus 4. The atomic numbers are checked: ${z} equals ${y} plus 2.`, `
+      ${nuc(50, a, z, sym)}${flow(108, 138, 74)}${nuc(184, b, y, left)}${large(242, 82, "+")}${nuc(274, 4, 2, "He")}
+      ${large(160, 138, `Mass numbers: ${a} = ${b} + 4`)}${large(160, 168, `Atomic numbers: ${z} = ${y} + 2`)}
+      `, 334, 182),
     "The top numbers balance, and the bottom numbers balance. The helium nucleus is the alpha particle.");
 }
+export const alphaEquation = () => alphaDecay({parent: [219, 86, "Rn"], daughter: [215, 84, "Po"], title: "Alpha decay of radon-219", words: ["Radon", "polonium"]});
+export const uraniumAlpha = () => alphaDecay({parent: [238, 92, "U"], daughter: [234, 90, "Th"], title: "An example of alpha decay", words: ["Uranium", "thorium"]});
 
 // A distance-time graph in three parts: steady, stationary, faster.
 export function distanceTimeThree() {
@@ -1258,6 +1264,153 @@ export function selectionSteps() {
 }
 
 // Lessons whose only picture is a drawn figure. A figure that sits beside a photograph is listed in gcse-learn-photos.js.
+// ---- Structures for the bonding lessons. Each carbon atom in the middle of a drawing has its full number of bonds.
+const carbon = ([x, y], fill = "#6b747c", r = 7) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#2b3238" stroke-width="1.3"/>`;
+const bond = ([a, b], [c, d], width = 2.6) => `<path d="M${a.toFixed(1)} ${b.toFixed(1)}L${c.toFixed(1)} ${d.toFixed(1)}" stroke="#2b3238" stroke-width="${width}"/>`;
+
+export function diamondStructure() {
+  // Atom places come from the real diamond lattice, seen from an angle at which no two atoms overlap. Each bond gives the places of two atoms in the list.
+  const atoms = [[125.0, 172.7], [140.0, 193.3], [59.0, 186.2], [157.0, 164.9], [157.0, 113.7], [76.0, 157.8], [76.0, 106.6], [142.0, 144.4], [142.0, 93.2], [174.0, 85.3], [174.0, 34.1], [93.0, 78.2], [93.0, 27.0], [91.0, 178.3], [91.0, 127.1], [172.0, 185.4], [172.0, 134.2], [189.0, 105.8], [189.0, 54.6], [123.0, 119.2], [123.0, 68.0], [10.0, 171.2], [10.0, 120.0], [27.0, 91.6], [27.0, 40.4], [42.0, 112.1], [42.0, 60.9], [108.0, 98.7], [108.0, 47.5], [125.0, 19.1], [140.0, 39.7], [59.0, 32.5], [206.0, 26.2], [44.0, 12.0], [74.0, 53.1]], middle = 27;
+  const bonds = [[3, 0], [3, 1], [4, 3], [5, 0], [5, 2], [6, 5], [7, 0], [8, 7], [9, 4], [9, 8], [10, 9], [11, 6], [11, 8], [12, 11], [13, 1], [13, 2], [14, 13], [15, 1], [16, 15], [17, 4], [17, 16], [18, 17], [19, 14], [19, 16], [20, 19], [21, 2], [22, 21], [23, 6], [23, 22], [24, 23], [25, 14], [25, 22], [26, 25], [27, 4], [27, 6], [27, 14], [28, 27], [29, 10], [29, 12], [29, 28], [30, 18], [30, 20], [30, 28], [31, 24], [31, 26], [31, 28], [32, 10], [32, 18], [33, 12], [33, 24], [34, 20], [34, 26]];
+  const own = pair => pair.includes(middle);
+  return picture("The structure of diamond",
+    diagram("Part of the structure of diamond. Carbon atoms, drawn as balls, are joined by lines that are covalent bonds, in a network that goes in all directions. One carbon atom is orange, and its four covalent bonds are orange.", `
+      ${bonds.filter(pair => !own(pair)).map(([m, n]) => bond(atoms[m], atoms[n], 1.5)).join("")}
+      ${bonds.filter(own).map(([m, n]) => bond(atoms[m], atoms[n], 5).replace("#2b3238", "#b4540a")).join("")}
+      ${atoms.map((atom, i) => i === middle ? "" : carbon(atom, "#6b747c", 5)).join("")}${carbon(atoms[middle], "#f0a35c", 7.5)}
+      ${lead(218, 41, 198.5, 40)}${lab(222, 40, "Covalent", "start")}${lab(222, 59, "bond", "start")}
+      ${lead(218, 106, 192, 106)}${lab(222, 105, "Carbon", "start")}${lab(222, 124, "atom", "start")}
+      `, 326, 214),
+    "The orange carbon atom has four covalent bonds. So does every other carbon atom inside a diamond. This is a small part of the structure, which goes on in all directions.");
+}
+
+export function graphiteLayers() {
+  // Three flat layers of hexagons, seen at an angle.
+  const side = 21, layer = top => {
+    const spots = new Map(), bonds = new Set();
+    for (let column = 0; column < 4; column++) for (let row = 0; row < 2; row++) {
+      const cx = column * side * 1.732 + (row % 2) * side * .866, cy = row * side * 1.5;
+      const ring = [0, 1, 2, 3, 4, 5].map(i => { const t = Math.PI / 6 + i * Math.PI / 3, x = cx + side * Math.cos(t), y = cy + side * Math.sin(t); const key = Math.round(x) + "," + Math.round(y); spots.set(key, [36 + x + (side * 1.5 - y) * .55, top + y * .5]); return key; });
+      ring.forEach((key, i) => bonds.add([key, ring[(i + 1) % 6]].sort().join("|")));
+    }
+    return [...bonds].map(pair => { const [m, n] = pair.split("|"); return bond(spots.get(m), spots.get(n), 2); }).join("") + [...spots.values()].map(point => carbon(point, "#6b747c", 5)).join("");
+  };
+  // Drawn first, so each line joins matching atoms and passes behind the layer below.
+  const forces = [42.6, 79, 115.4, 151.8].flatMap(x => [50, 124].map(y => `<path d="M${x} ${y}V${y + 74}" stroke="#7a2f8f" stroke-width="1.8" stroke-dasharray="4 4"/>`)).join("");
+  return picture("The structure of graphite",
+    diagram("Part of the structure of graphite. Three flat layers lie one above another. In each layer, carbon atoms are joined by covalent bonds into hexagons. Dashed lines between the layers show weak forces.", `
+      ${forces}${layer(24)}${layer(98)}${layer(172)}
+      ${lead(214, 34, 191, 34)}${lab(218, 40, "Layer", "start")}
+      ${lead(214, 74, 153, 74)}${lab(218, 76, "Weak", "start")}${lab(218, 95, "forces", "start")}
+      ${lead(214, 126, 183, 114)}${lab(218, 134, "Covalent", "start")}${lab(218, 153, "bond", "start")}
+      `, 326, 216),
+    "Each carbon atom inside a layer has three covalent bonds. The forces between the layers are weak, so the layers can slide. The delocalised electrons are not shown.");
+}
+
+const metalIon = (x, y, r = 17, fill = "#dce3ea", edge = "#59636f") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${edge}" stroke-width="1.8"/>`;
+export function metalStructure() {
+  const electrons = [[58, 19], [108, 61], [156, 23], [61, 57], [198, 57], [14, 59], [105, 102], [56, 105], [154, 60], [159, 104], [13, 102], [199, 19], [84, 149], [58, 143], [131, 148], [199, 142]];
+  return picture("The structure of a metal",
+    diagram("Three layers of positive ions in a regular pattern. Small negative electrons are spread through the spaces between all of the ions.", `
+      <rect x="4" y="6" width="204" height="150" rx="6" fill="#f6f8fa" stroke="#b9c2ca" stroke-width="1.4"/>
+      ${[0, 1, 2].flatMap(r => [0, 1, 2, 3].map(c => { const x = 34 + c * 48, y = 36 + r * 45; return metalIon(x, y, 15) + large(x, y + 6, "+"); })).join("")}
+      ${electrons.map(([x, y]) => `<g transform="translate(${x} ${y})"><circle r="5.5" fill="#bcd4f0" stroke="#2f5f96" stroke-width="1.3"/><path d="M-2.8 0H2.8" stroke="#000" stroke-width="1.4"/></g>`).join("")}
+      ${lead(220, 36, 189, 36)}${lab(224, 34, "Positive", "start")}${lab(224, 53, "ion", "start")}
+      ${lead(220, 104, 159, 104)}${lab(224, 104, "Delocalised", "start")}${lab(224, 123, "electron", "start")}
+      `, 336, 164),
+    "The electrons move freely through the whole structure. The positive ions are attracted to them. This attraction is the metallic bond.");
+}
+
+export function alloyLayers() {
+  const pure = [0, 1, 2].flatMap(r => [0, 1, 2, 3].map(c => metalIon(26 + c * 32 + (r % 2) * 16 - 4, 58 + r * 28, 15.5))).join("");
+  const mixed = [[188, 58, 15], [220, 55, 15], [255, 60, 21, 1], [292, 56, 15], [200, 87, 15], [230, 88, 15], [272, 94, 15], [303, 88, 15], [186, 118, 15], [219, 121, 19, 1], [254, 117, 15], [286, 122, 15]].map(([x, y, r, other]) => other ? metalIon(x, y, r, "#f3c48e", "#8c5a1e") : metalIon(x, y, r)).join("");
+  return picture("A pure metal and an alloy",
+    diagram("Two panels. Pure metal: atoms all the same size in straight, regular layers. Alloy: larger orange atoms of another element are mixed in, and the layers are uneven.", `
+      ${large(80, 24, "Pure metal")}${large(244, 24, "Alloy")}${pure}${mixed}
+      `, 326, 146),
+    "In the pure metal, the layers can slide over each other. In the alloy, atoms of a different size disturb the layers, so they cannot slide as easily. This makes the alloy harder.");
+}
+
+export function sodiumChlorideDotCross() {
+  const DOT = "#b4540a", CROSS = "#2f5f96";
+  const dot = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${DOT}"/>`;
+  const cross = (x, y) => `<path d="M${(x - 5).toFixed(1)} ${(y - 5).toFixed(1)}l10 10m0 -10l-10 10" stroke="${CROSS}" stroke-width="2.6"/>`;
+  // Four pairs of places round an outer shell: top, right, bottom, left.
+  const places = (x, y, r) => [-90, 0, 90, 180].flatMap(t => [-11, 11].map(d => { const a = (t + d * 38 / r) * Math.PI / 180; return [x + r * Math.cos(a), y + r * Math.sin(a)]; }));
+  const shell = (x, y, r, name) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#000" stroke-width="1.8"/>${large(x, y + 7, name)}`;
+  const bracket = (x, y, r, charge) => { const a = r + 13; return `<path d="M${x - a + 8} ${y - a}H${x - a}V${y + a}H${x - a + 8}M${x + a - 8} ${y - a}H${x + a}V${y + a}H${x + a - 8}" fill="none" stroke="#000" stroke-width="2"/>${large(x + a + 5, y - a + 12, charge, "start")}`; };
+  const cl = places(232, 74, 40), ion = places(228, 220, 40);
+  return picture("Sodium chloride, NaCl",
+    diagram("Dot and cross diagrams showing outer shells only. Top: a sodium atom with one dot in its outer shell and a chlorine atom with seven crosses. An arrow shows the dot moving from sodium to chlorine. Bottom: a sodium ion in square brackets with a plus charge, with no electrons in its outer shell, and a chloride ion in square brackets with a minus charge, with seven crosses and one dot.", `
+      ${shell(74, 74, 40, "Na")}${dot(114, 74)}${shell(232, 74, 40, "Cl")}${cl.slice(0, 7).map(p => cross(...p)).join("")}
+      <path d="M121 70Q150 52 181 63" fill="none" stroke="#000" stroke-width="1.8"/><path d="M190 67L178 67L183 57Z" fill="#000"/>
+      <path d="M150 128V146" stroke="#000" stroke-width="2.4"/><path d="M150 157L143 144H157Z" fill="#000"/>
+      ${shell(74, 220, 40, "Na")}${bracket(74, 220, 40, "+")}
+      ${shell(228, 220, 40, "Cl")}${ion.slice(0, 7).map(p => cross(...p)).join("")}${dot(...ion[7])}${bracket(228, 220, 40, "−")}
+      `, 320, 282),
+    "Only the outer shells are shown. Dots are electrons from sodium and crosses are electrons from chlorine. The sodium ion has lost its only outer electron, so this shell is now empty. The shell underneath, which is not drawn, is full.");
+}
+
+export function groupOneShells() {
+  const element = (x, name, shells) => shells.map((count, i) => {
+    const r = 17 + i * 13, last = i === shells.length - 1;
+    return `<circle cx="${x}" cy="72" r="${r}" fill="none" stroke="#8a949e" stroke-width="1.2"/>` + Array.from({length: count}, (_, n) => {
+      const t = -Math.PI / 2 + n * 2 * Math.PI / count;
+      return `<circle cx="${(x + r * Math.cos(t)).toFixed(1)}" cy="${(72 + r * Math.sin(t)).toFixed(1)}" r="${last ? 5 : 2.8}" fill="${last ? "#f0a35c" : "#2f5f96"}" stroke="${last ? "#8c4a10" : "#2f5f96"}" stroke-width="1.2"/>`;
+    }).join("");
+  }).join("") + `<circle cx="${x}" cy="72" r="7" fill="#9a86b8" stroke="${violet}" stroke-width="1.4"/>` + lab(x, 154, name) + lab(x, 176, shells.join(","));
+  return picture("The outer electron in Group 1",
+    diagram("Three atoms side by side, each larger than the last. Lithium, 2,1, has two shells. Sodium, 2,8,1, has three shells. Potassium, 2,8,8,1, has four shells. Each has one orange electron in its outer shell, and it is further from the nucleus in each larger atom.", `
+      ${element(41, "Lithium", [2, 1])}${element(136, "Sodium", [2, 8, 1])}${element(258, "Potassium", [2, 8, 8, 1])}
+      `, 326, 186),
+    "The orange electron is the outer electron. From lithium to potassium, it is further from the nucleus, so it is lost more easily.");
+}
+
+export function measureCellImage() {
+  // The drawing uses 7 units for each millimetre on the ruler, to match the worked example: 30 mm at x 600.
+  const X = mm => 24 + mm * 7;
+  const ticks = Array.from({length: 41}, (_, i) => `<path d="M${X(i)} 136V${136 + (i % 10 === 0 ? 16 : i % 5 === 0 ? 11 : 7)}" stroke="#000" stroke-width="${i % 10 ? .8 : 1.4}"/>`).join("");
+  return picture("Measuring the image of a cell",
+    diagram("An image of a cell above a ruler marked in millimetres. The left edge of the cell is at 0 and the right edge is at 30, so the image is 30 millimetres long. The magnification is times 600.", `
+      ${lab(160, 20, "Magnification × 600")}
+      <path d="M${X(0)} 76C${X(1)} 44 ${X(9)} 38 ${X(16)} 42S${X(29.5)} 48 ${X(30)} 78S${X(22)} 116 ${X(14)} 114S${X(0)} 106 ${X(0)} 76Z" fill="#fdf1ea" stroke="${WALL}" stroke-width="2.6"/><circle cx="${X(14)}" cy="78" r="15" fill="#c9b6de" stroke="${violet}" stroke-width="2"/>
+      <path d="M${X(0)} 78V136M${X(30)} 80V136" stroke="#000" stroke-width="1.3" stroke-dasharray="4 4"/>
+      <rect x="12" y="136" width="306" height="46" rx="3" fill="#f7e7b4" stroke="#8c6410" stroke-width="1.6"/>${ticks}
+      ${[0, 10, 20, 30].map(mm => lab(X(mm), 171, mm)).join("")}${lab(X(39), 171, "mm")}
+      `, 330, 190),
+    "The image is 30 mm long, which is 30 000 µm. Divide by the magnification, 600, to find the real length: 50 µm. The ruler here is a drawing, so its marks are not real millimetres on your screen.");
+}
+
+export function plantCellLabelled() {
+  const chloroplast = (x, y, t) => `<g transform="translate(${x} ${y}) rotate(${t})"><ellipse rx="11" ry="6" fill="#7dbb74" stroke="#2f6f3a" stroke-width="1.4"/><path d="M-6 -1.5H6M-6 1.5H6" stroke="#2f6f3a" stroke-width="1"/></g>`;
+  const rows = [["Cell wall", 146, 24, 22], ["Cell membrane", 138, 50, 52], ["Chloroplast", 124, 84, 82], ["Cytoplasm", 130, 112, 112], ["Permanent vacuole", 92, 140, 142], ["Nucleus", 122, 176, 172], ["Mitochondrion", 120, 210, 202], ["Ribosomes", 101, 232, 232]];
+  return picture("A plant cell",
+    diagram("A tall plant cell with eight labels. The cell wall is a thick outer band and the cell membrane is a thin line just inside it. A large permanent vacuole fills the middle. The nucleus, chloroplasts, a mitochondrion and ribosomes are in the cytoplasm around the vacuole.", `
+      <rect x="8" y="8" width="142" height="240" rx="10" fill="#efe6c8" stroke="#8a7a4a" stroke-width="1.6"/>
+      <rect x="17" y="17" width="124" height="222" rx="7" fill="#e3f0dc" stroke="#5f8f55" stroke-width="1.8"/>
+      <path d="M50 44Q80 36 104 50Q112 74 106 104Q110 134 96 152Q88 176 92 200Q74 216 54 206Q42 170 46 128Q40 76 50 44Z" fill="#fff" stroke="#8ab0cc" stroke-width="1.6"/>
+      <circle cx="116" cy="176" r="17" fill="#c9b6de" stroke="${violet}" stroke-width="2"/>
+      ${[[34, 40, 60], [78, 28, 0], [122, 84, 90], [30, 92, 90], [32, 150, 90], [122, 130, 90], [36, 206, 60], [122, 40, 40]].map(p => chloroplast(...p)).join("")}
+      ${mito(112, 212, -20)}${mito(62, 226, 0)}
+      ${dots([[100, 230], [106, 234], [96, 226], [30, 70], [34, 120], [30, 178], [130, 62], [56, 30], [100, 28], [84, 230]])}
+      ${rows.map(([name, x, y, ty]) => lead(x, y, 164, ty) + lab(168, ty + 6, name, "start")).join("")}
+      `, 344, 256),
+    "The cell wall, the permanent vacuole and the chloroplasts are not found in animal cells. The mitochondria and ribosomes are drawn larger than they really are.");
+}
+
+// An animal cell with DNA drawn in the nucleus, for the lesson step on genes and proteins.
+export function cellDnaRibosomes() {
+  return picture("Inside an animal cell",
+    diagram("A simplified animal cell has a nucleus containing DNA and ribosomes shown as small dots in the cytoplasm. Ribosomes build proteins.", `
+      <ellipse cx="98" cy="92" rx="88" ry="78" fill="#fdf1ea" stroke="${WALL}" stroke-width="3"/>
+      <circle cx="86" cy="88" r="36" fill="#dccfea" stroke="${violet}" stroke-width="2"/>
+      <path d="M64 84q7 -16 14 0t14 0t14 0M68 102q6 -12 12 0t12 0t12 0" fill="none" stroke="#5b3a86" stroke-width="2.6" stroke-linecap="round"/>
+      ${dots([[138, 42], [40, 40], [32, 110], [58, 148], [120, 34], [84, 32], [30, 74], [154, 104], [148, 136], [141, 140], [152, 141], [102, 150]]).replaceAll('r="1.7"', 'r="2.6"')}
+      ${lead(206, 40, 118, 72)}${lab(210, 46, "Nucleus", "start")}${lead(206, 90, 106, 86)}${lab(210, 96, "DNA", "start")}${lead(206, 142, 155, 141)}${lab(210, 148, "Ribosomes", "start")}
+      `, 326, 178),
+    "DNA is in the nucleus. Ribosomes, shown as dots, are in the cytoplasm, and they make proteins. They are drawn larger than they really are.");
+}
+
 export const gcseLearnFigures = {
   "b5-nervous": [{after: 2, build: reflexArcFlow}, {after: 3, build: synapseGap}],
   "b5-glucose": {after: 2, build: glucoseAfterMeal},

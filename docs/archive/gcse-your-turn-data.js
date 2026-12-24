@@ -1,4 +1,4 @@
-/* "Your turn" for the GCSE topics where pupils most often leave questions blank: one question done a step at a time,
+/* Not used on the site since 24 December 2026: the calculations moved to public/gcse/skill-steps.js, and Revise has the written questions. "Your turn" for the GCSE topics where pupils most often leave questions blank: one question done a step at a time,
    then one on your own. Keyed by the lesson's ?topic=. Shown by your-turn.js.
    n = a number to type, p = a choice (first option is correct; the panel shuffles them).
    ["n", prompt, answer, unit, line for the working, { wrong value: feedback }, hint]

@@ -435,9 +435,8 @@
           heading = "Answer checked after seeing the explanation.";
         } else if (["guided", "independent", "corrected", "followup"].includes(state.outcome)) {
           const kind = state.outcome === "corrected" ? "corrected" : "correct";
-          const label = state.outcome === "guided" ? "Correct with support." : undefined;
           const feedbackKey = key + "/" + section.dataset.hbStage;
-          heading = window.KeystoneFeedback.markup(kind, { key: feedbackKey, animate, label });
+          heading = window.KeystoneFeedback.markup(kind, { key: feedbackKey, animate });
         }
         html = '<p><strong>' + heading + '</strong></p>' + html;
         if (question.points) html += list(question.points);

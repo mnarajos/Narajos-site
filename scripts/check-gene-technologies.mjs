@@ -143,15 +143,15 @@ try {
   assert.equal(await page.locator('#gt-check').count(), 0);
   assert.match(await page.locator('#gt-task').innerText(), /\(4 marks\).*not saved or marked/s);
   await page.locator('#gt-task summary').click();
-  const marks = await page.locator('#gt-task ol').innerText();
+  const marks = await page.locator('#gt-task details ol').innerText();
   assert.match(marks, /DNA polymerase, DNA nucleotides and primers/);
   assert.match(marks, /Heat to 95 °C to break the hydrogen bonds/);
   assert.match(marks, /Reduce the temperature so that primers bind/);
   assert.match(marks, /Increase the temperature so that DNA polymerase joins nucleotides/);
-  assert.equal(await page.locator('#gt-task ol li').count(), 4);
+  assert.equal(await page.locator('#gt-task details ol li').count(), 4);
   await next(page);
   await page.locator('#gt-task summary').click();
-  assert.match(await page.locator('#gt-task ol').innerText(), /doubles each cycle.*no more nucleotides or primers/s);
+  assert.match(await page.locator('#gt-task details ol').innerText(), /doubles each cycle.*no more nucleotides or primers/s);
   // nothing is stored on the device
   assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0, 'nothing saved on the device');
   await page.close();
@@ -307,7 +307,7 @@ try {
   await until(page, '#ge-task', /\(3 marks\).*not saved or marked/);
   assert.equal(await page.locator('#ge-check').count(), 0);
   await page.locator('#ge-task summary').click();
-  await until(page, '#ge-task ol', /negatively charged.*positive electrode.*Shorter fragments move further.*fragments of known lengths/);
+  await until(page, '#ge-task details ol', /negatively charged.*positive electrode.*Shorter fragments move further.*fragments of known lengths/);
   await page.locator('#ge-next').click();
   await until(page, '#ge-task', /\(2 marks\)/);
   assert.equal(await page.locator('#ge-gels [data-gel="family"]').getAttribute('aria-pressed'), 'true');
@@ -474,7 +474,7 @@ try {
   await until(page, '#rc-task', /\(4 marks\).*not saved or marked/);
   assert.equal(await page.locator('#rc-check').count(), 0);
   await page.locator('#rc-task summary').click();
-  await until(page, '#rc-task ol', /restriction endonuclease cuts the plasmid.*Ligase joins the fragment and the plasmid.*marker gene.*only cells that have taken up the plasmid survive/);
+  await until(page, '#rc-task details ol', /restriction endonuclease cuts the plasmid.*Ligase joins the fragment and the plasmid.*marker gene.*only cells that have taken up the plasmid survive/);
   assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0, 'nothing saved on the device');
   const [rm, rs] = await Promise.all(['#rc-model', '#rc .gt-side'].map(q => page.locator(q).boundingBox()));
   assert.ok(rs.x > rm.x + rm.width - 2, 'recombinant tasks sit beside the model at 1280 px');
@@ -606,7 +606,7 @@ try {
   await until(page, '#pq-task', /What is a DNA probe\?.*\(2 marks\).*not saved or marked/);
   assert.equal(await page.locator('#pq-check').count(), 0);
   await page.locator('#pq-task summary').click();
-  await until(page, '#pq-task ol', /single strand of DNA.*bases complementary/);
+  await until(page, '#pq-task details ol', /single strand of DNA.*bases complementary/);
   assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0, 'nothing saved on the device');
   const [qm, qs] = await Promise.all(['#pq-model', '#pq .gt-side'].map(q => page.locator(q).boundingBox()));
   assert.ok(qs.x > qm.x + qm.width - 2, 'probe tasks sit beside the model at 1280 px');

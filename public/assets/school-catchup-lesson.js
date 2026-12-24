@@ -98,6 +98,27 @@ function gcseHubMore(routes) {
   if (params.get("route") && params.get("route") !== "learn") return;
   const html = hub.moreLine(lesson, hash => window.GcseTierJourney.courseHref(hash), id);
   if (html) routes.insertAdjacentHTML("afterend", html);
+  practiseNext(hub, lesson);
+}
+
+/* "What next?" at the end of the lesson also offers the lesson's maths skills, beside Revise. */
+function practiseNext(hub, lesson) {
+  const skills = Object.hasOwn(hub.skills, lesson) ? hub.skills[lesson] : [];
+  if (!skills.length || params.get("returnToQuestion") === "1") return;
+  const add = () => {
+    const actions = document.querySelector(".school-completion .school-journey-actions");
+    if (!actions) return false;
+    if (!actions.querySelector("[data-practise]")) for (const [skill, name] of skills) {
+      const link = textElement("a", "Practise: " + name);
+      link.className = "school-secondary"; link.dataset.practise = skill;
+      link.href = window.GcseTierJourney.courseHref("#practice-" + skill);
+      actions.append(link);
+    }
+    return true;
+  };
+  if (add()) return;
+  const waiting = new MutationObserver(() => { if (add()) waiting.disconnect(); });
+  waiting.observe(document.documentElement, {childList: true, subtree: true});
 }
 
 function enzymeTemperatureChallenge(panel) {

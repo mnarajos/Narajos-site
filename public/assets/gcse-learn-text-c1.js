@@ -90,7 +90,7 @@ export const gcseLearnTextC1 = {
   parts: [
    ["Properties", "Lithium, sodium and potassium are soft metals, and they have low melting points and low densities. Each atom has 1 electron in its outer shell. They react with non-metals to form ionic compounds, in which the metal ion has a charge of +1. The photo below shows potassium, which is stored in oil."],
    ["Reaction with water", "Alkali metals react with water to form a metal hydroxide and hydrogen. The hydroxide dissolves, and the solution is alkaline. For example, sodium + water → sodium hydroxide + hydrogen, or 2Na + 2H₂O → 2NaOH + H₂. Lithium fizzes and floats, sodium melts into a ball, and potassium burns with a lilac flame."],
-   ["The trend", "Reactivity increases down the group. As the atoms get larger, the outer electron is further from the nucleus and is held less strongly, so it is lost more easily. The melting points and boiling points decrease down the group."]
+   ["The trend", "Reactivity increases down the group. As the atoms get larger, the outer electron is further from the nucleus and is held less strongly, so it is lost more easily. The melting points and boiling points decrease down the group. The diagram below shows the outer electron in each atom."]
   ],
   watch: "Explain the trend in terms of the outer electron: it is further from the nucleus, so there is less attraction and it is lost more easily.",
   take: [
@@ -194,9 +194,9 @@ export const gcseLearnTextC1 = {
  "c2-metallic": {
   idea: "The structure of a metal explains its properties, and mixing metals into alloys can make them harder.",
   parts: [
-   ["The structure", "A metal has layers of positive ions in a regular pattern. The outer electrons are delocalised, so they move freely through the structure, like a sea of electrons. There are strong electrostatic forces between the positive ions and the electrons."],
+   ["The structure", "A metal has layers of positive ions in a regular pattern. The outer electrons are delocalised, so they move freely through the structure, like a sea of electrons. There are strong electrostatic forces between the positive ions and the electrons. The diagram below shows the structure."],
    ["Explaining the properties", "Metals have high melting and boiling points because the metallic bonds are strong. They conduct electricity and heat because the delocalised electrons carry the charge and the energy through the metal. They are malleable because the layers of ions can slide over each other."],
-   ["Alloys", "An alloy is a mixture of a metal with other elements. The atoms of the other elements have different sizes, so the layers of ions are disturbed and cannot slide as easily. This makes alloys harder than pure metals. Examples are bronze, brass and steel. Steel is an alloy of iron. The first photo below shows a statue made of bronze. The second photo shows two pans: one made of stainless steel (A) and one made of cast iron (B)."]
+   ["Alloys", "An alloy is a mixture of a metal with other elements. The atoms of the other elements have different sizes, so the layers of ions are disturbed and cannot slide as easily. This makes alloys harder than pure metals. Examples are bronze, brass and steel. Steel is an alloy of iron. The diagram below compares a pure metal with an alloy. The first photo below shows a statue made of bronze. The second photo shows two pans: one made of stainless steel (A) and one made of cast iron (B)."]
   ],
   watch: "Pure metals are soft because the layers slide easily. In an alloy, the different sized atoms stop the layers sliding.",
   take: [
@@ -208,8 +208,8 @@ export const gcseLearnTextC1 = {
  "c2-giantcov": {
   idea: "In giant covalent structures, atoms are joined by strong covalent bonds in a huge network, and carbon forms several of them.",
   parts: [
-   ["Diamond", "In diamond, each carbon atom forms four covalent bonds in a rigid network. Diamond is very hard. It has a very high melting point, because a lot of energy is needed to break the many strong covalent bonds. It does not conduct electricity, because there are no free electrons."],
-   ["Graphite", "In graphite, each carbon atom forms three covalent bonds, in layers of hexagons. One electron from each atom is delocalised, so graphite conducts electricity. The layers are held by weak forces, so they can slide, and graphite is soft and slippery. The photo below shows graphite next to a diamond."],
+   ["Diamond", "In diamond, each carbon atom forms four covalent bonds in a rigid network. Diamond is very hard. It has a very high melting point, because a lot of energy is needed to break the many strong covalent bonds. It does not conduct electricity, because there are no free electrons. The diagram below shows part of the structure."],
+   ["Graphite", "In graphite, each carbon atom forms three covalent bonds, in layers of hexagons. One electron from each atom is delocalised, so graphite conducts electricity. The layers are held by weak forces, so they can slide, and graphite is soft and slippery. The diagram below shows the layers. The photo below shows graphite next to a diamond."],
    ["Silicon dioxide", "Silicon dioxide (silica, the main part of sand) is also a giant covalent structure. It has a high melting point and is hard."],
    ["Graphene and fullerenes", "Graphene is a single layer of graphite. It is very strong and conducts electricity. Fullerenes are molecules of carbon that form hollow shapes. The first fullerene was buckminsterfullerene (C₆₀), a ball of 60 carbon atoms. Carbon nanotubes are cylinders of carbon. They are very strong, and they conduct electricity."]
   ],
@@ -289,7 +289,7 @@ export const gcseLearnTextC1 = {
    ["Non-metal atoms gain electrons", "Oxygen is in Group 6, so an oxygen atom (2,6) has six electrons in its outer shell. A full outer shell here has eight electrons, and 8 − 6 = 2. So the atom gains two electrons when it reacts with a metal. The ion is 2,8. It still has 8 protons, but it now has 10 electrons. That is two more negative charges than positive charges, so the ion is O²⁻. The diagram below compares magnesium and oxygen."],
    ["Working out the charge", "For a metal in Group 1 or 2, the number of electrons lost is the same as the group number. For a non-metal in Group 6 or 7, the group number is not the charge. Work out how many electrons the atom gains to reach eight. Chlorine is in Group 7, and 8 − 7 = 1. So a chlorine atom gains one electron, and the ion is Cl⁻."],
    ["What the ionic bond is", "Positive ions and negative ions attract each other. This strong electrostatic force of attraction is the ionic bond. The transfer of electrons makes the ions, but the transfer is not the bond. Each ion attracts all of the oppositely charged ions around it, as the diagram below shows. It does not matter which atom an electron came from."],
-   ["Counting the electrons", "The number of electrons lost must equal the number of electrons gained. A magnesium atom loses two electrons, but a chlorine atom gains only one. So there are two chloride ions for every magnesium ion. An arrow or a dot and cross diagram helps you to count the electrons. It does not show that one pair of atoms is joined together."]
+   ["Counting the electrons", "The number of electrons lost must equal the number of electrons gained. A magnesium atom loses two electrons, but a chlorine atom gains only one. So there are two chloride ions for every magnesium ion. An arrow or a dot and cross diagram helps you to count the electrons, as the diagram below shows for sodium chloride. It does not show that one pair of atoms is joined together."]
   ],
   watch: "Do not write that the ionic bond is the transfer of electrons. The ionic bond is the strong electrostatic force of attraction between oppositely charged ions.",
   take: [
