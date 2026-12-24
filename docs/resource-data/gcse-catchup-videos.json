@@ -5110,5 +5110,69 @@
     "views": null,
     "likes": null,
     "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed."
+  },
+  "zvDwNd_aKsk": {
+    "creator": "Cognito",
+    "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/d3J5dG5rcW4/5.1-homeostasis",
+    "title": "GCSE Biology - Homeostasis | Receptors, Coordination Centres, Effectors | Negative Feedback",
+    "linkCheck": {
+      "id": "zvDwNd_aKsk",
+      "embed": "https://www.youtube-nocookie.com/embed/zvDwNd_aKsk",
+      "checked_at": "2026-12-24",
+      "method": "The embed address returned status 200. YouTube’s oEmbed address returned this title and the creator Cognito.",
+      "title": "GCSE Biology - Homeostasis | Receptors, Coordination Centres, Effectors | Negative Feedback",
+      "errors": [],
+      "metadata_available": true,
+      "http": 200
+    },
+    "reception": "Views/likes unavailable; selected by owner-preferred creator and AQA metadata."
+  },
+  "2fctpbrN0s8": {
+    "creator": "Cognito",
+    "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/eHBIeGNTQmQ/5.7-the-endocrine-system",
+    "title": "GCSE Biology - The Endocrine System (2027/28 exams)",
+    "linkCheck": {
+      "id": "2fctpbrN0s8",
+      "embed": "https://www.youtube-nocookie.com/embed/2fctpbrN0s8",
+      "checked_at": "2026-12-24",
+      "method": "The embed address returned status 200. YouTube’s oEmbed address returned this title and the creator Cognito.",
+      "title": "GCSE Biology - The Endocrine System (2027/28 exams)",
+      "errors": [],
+      "metadata_available": true,
+      "http": 200
+    },
+    "reception": "Views/likes unavailable; selected by owner-preferred creator and AQA metadata."
+  },
+  "In6Rl3Q2THQ": {
+    "creator": "Cognito",
+    "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/SmdmeVFJQlc/6.21-selective-breeding",
+    "title": "GCSE Biology - Selective Breeding (2027/28 exams)",
+    "linkCheck": {
+      "id": "In6Rl3Q2THQ",
+      "embed": "https://www.youtube-nocookie.com/embed/In6Rl3Q2THQ",
+      "checked_at": "2026-12-24",
+      "method": "The embed address returned status 200. YouTube’s oEmbed address returned this title and the creator Cognito.",
+      "title": "GCSE Biology - Selective Breeding (2027/28 exams)",
+      "errors": [],
+      "metadata_available": true,
+      "http": 200
+    },
+    "reception": "Views/likes unavailable; selected by owner-preferred creator and AQA metadata."
+  },
+  "_5xzIfB_cbM": {
+    "creator": "Cognito",
+    "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/SWdyQVpXV1g/4.6-why-radiation-is-harmful",
+    "title": "GCSE Physics - Why Radiation is Harmful - Irradiation | Contamination (2027/28 exams)",
+    "linkCheck": {
+      "id": "_5xzIfB_cbM",
+      "embed": "https://www.youtube-nocookie.com/embed/_5xzIfB_cbM",
+      "checked_at": "2026-12-24",
+      "method": "The embed address returned status 200. YouTube’s oEmbed address returned this title and the creator Cognito.",
+      "title": "GCSE Physics - Why Radiation is Harmful - Irradiation | Contamination (2027/28 exams)",
+      "errors": [],
+      "metadata_available": true,
+      "http": 200
+    },
+    "reception": "Views/likes unavailable; selected by owner-preferred creator and AQA metadata."
   }
 }

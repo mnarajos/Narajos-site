@@ -547,6 +547,36 @@
   ]
 };
  var CONCEPTS={
+  "b5-homeo": [
+    {
+      "id": "zvDwNd_aKsk",
+      "name": "Homeostasis"
+    }
+  ],
+  "b5-endocrine": [
+    {
+      "id": "2fctpbrN0s8",
+      "name": "The endocrine system"
+    }
+  ],
+  "b6-breeding": [
+    {
+      "id": "In6Rl3Q2THQ",
+      "name": "Selective breeding"
+    }
+  ],
+  "p4-contam": [
+    {
+      "id": "_5xzIfB_cbM",
+      "name": "Irradiation & contamination"
+    }
+  ],
+  "p3-internal": [
+    {
+      "id": "LUHGFLR2p8k",
+      "name": "Internal energy & specific heat capacity"
+    }
+  ],
   "b7-chains": [
     {
       "id": "e8vzQWjzjm0",

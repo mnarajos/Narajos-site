@@ -324,8 +324,8 @@
       "id": "zvDwNd_aKsk",
       "title": "GCSE Biology - Homeostasis | Receptors, Coordination Centres, Effectors | Negative Feedback",
       "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/d3J5dG5rcW4/5.1-homeostasis",
-      "decision": "not-added",
-      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+      "decision": "added",
+      "reason": "Direct match to the GCSE lesson’s own Learn page. Added 24 December 2026 at the owner’s request."
     },
     {
       "id": "BnsZo4j1YvU",
@@ -366,8 +366,8 @@
       "id": "2fctpbrN0s8",
       "title": "GCSE Biology - The Endocrine System (2027/28 exams)",
       "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/eHBIeGNTQmQ/5.7-the-endocrine-system",
-      "decision": "not-added",
-      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+      "decision": "added",
+      "reason": "Direct match to the GCSE lesson’s own Learn page. Added 24 December 2026 at the owner’s request."
     },
     {
       "id": "r8zVXKbtbFs",
@@ -541,8 +541,8 @@
       "id": "In6Rl3Q2THQ",
       "title": "GCSE Biology - Selective Breeding (2027/28 exams)",
       "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/SmdmeVFJQlc/6.21-selective-breeding",
-      "decision": "not-added",
-      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+      "decision": "added",
+      "reason": "Direct match to the GCSE lesson’s own Learn page. Added 24 December 2026 at the owner’s request."
     },
     {
       "id": "4Wu86ACPTKY",
@@ -1500,8 +1500,8 @@
       "id": "_5xzIfB_cbM",
       "title": "GCSE Physics - Why Radiation is Harmful - Irradiation | Contamination (2027/28 exams)",
       "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/SWdyQVpXV1g/4.6-why-radiation-is-harmful",
-      "decision": "not-added",
-      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+      "decision": "added",
+      "reason": "Direct match to the GCSE lesson’s own Learn page. Added 24 December 2026 at the owner’s request."
     },
     {
       "id": "qlvKhMJibPY",
@@ -3123,6 +3123,10 @@
     {
       "lesson": "p6-uses",
       "reason": "Relevant applications are split across several spectrum videos; no single concise match selected for this overview."
+    },
+    {
+      "lesson": "p2-power",
+      "reason": "Cognito’s Energy & Power Formulas page (2.9) has notes but no video. The Power & Work Done video does not teach P = VI, P = I²R or E = QV."
     }
   ],
   "gcseAddedMappings": {
@@ -3736,6 +3740,36 @@
       {
         "id": "LTfP8yPAVFw",
         "name": "Electromagnetism"
+      }
+    ],
+    "b5-homeo": [
+      {
+        "id": "zvDwNd_aKsk",
+        "name": "Homeostasis"
+      }
+    ],
+    "b5-endocrine": [
+      {
+        "id": "2fctpbrN0s8",
+        "name": "The endocrine system"
+      }
+    ],
+    "b6-breeding": [
+      {
+        "id": "In6Rl3Q2THQ",
+        "name": "Selective breeding"
+      }
+    ],
+    "p4-contam": [
+      {
+        "id": "_5xzIfB_cbM",
+        "name": "Irradiation & contamination"
+      }
+    ],
+    "p3-internal": [
+      {
+        "id": "LUHGFLR2p8k",
+        "name": "Internal energy & specific heat capacity"
       }
     ]
   },
