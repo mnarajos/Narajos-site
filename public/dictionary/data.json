@@ -2780,7 +2780,7 @@
       "id": "SCI-0171",
       "term": "collision theory",
       "sense": "General",
-      "definition": "The idea that particles must collide with enough energy and suitable orientation for reaction.",
+      "definition": "Particles can only react if they collide with enough energy.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
@@ -14827,7 +14827,7 @@
       "id": "SCI-0894",
       "term": "synapse",
       "sense": "General",
-      "definition": "A junction where signals pass from one neurone to another, usually using chemicals.",
+      "definition": "The gap between two neurones. A chemical diffuses across the gap and starts a new electrical impulse in the next neurone.",
       "subject": "Biology",
       "courses": [
         "gcse"

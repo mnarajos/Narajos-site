@@ -310,6 +310,8 @@
       if (p.any) head += ' · ' + p.any;
       if (q.fromPage) head = (p.title || 'Q' + q.n) + ' · ' + p.marks + ' ' + p.unit + (p.marks === 1 ? '' : 's');
       group.appendChild(el('p', { cls: 'model-points-group', text: head }));
+      // For longer parts: what the question wants, so the points read as an argument and not a list to copy.
+      if (p.ask) group.appendChild(el('p', { cls: 'ip-ask' }, [el('strong', { text: 'How to read the question: ' }), p.ask]));
       p.points.forEach(function (raw, i) {
         var pt = pointOf(raw), box = el('input', { type: 'checkbox' });
         box.checked = !!mine[i];

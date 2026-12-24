@@ -184,15 +184,15 @@ export const priorityCatchup = {
       earlier: ["Conservation of mass and formula mass","mass-conservation"],
       model: ["Compare equal volumes by calculating g/dm³",[
         "One dm³ is 1,000 cm³. Divide each volume in cm³ by 1,000: 250 cm³ is 0.250 dm³ and 500 cm³ is 0.500 dm³.",
-        "Sample A: ⟦6|0.250⟧ = 24 g/dm³. Sample B: ⟦10|0.500⟧ = 20 g/dm³.",
+        "Concentration = ⟦mass|volume⟧. Sample A: ⟦6|0.250⟧ = 24 g/dm³. Sample B: ⟦10|0.500⟧ = 20 g/dm³.",
         "A has the greater mass of solute in each dm³ of solution, even though the sample contains less solute in total."
       ], ["Which volume is 150 cm³?","0.150 dm³","Divide cm³ by 1,000.",
         ["150 dm³","The numerical value decreases when you use a larger volume unit."],["1.50 dm³","This would represent 1,500 cm³."]]],
       guide: ["Convert to dm³ first. Then divide the mass of solute by the new volume.",
-        ["A solution contains 8 g of solute in 200 cm³. What is its mass concentration?","40 g/dm³","⟦8|0.200⟧ = 40.",
+        ["A solution contains 8 g of solute in 200 cm³. What is its mass concentration?","40 g/dm³","Concentration = ⟦mass|volume⟧. 200 cm³ = 0.200 dm³. Concentration = ⟦8|0.200⟧ = 40 g/dm³.",
           ["0.04 g/dm³","⟦8|200⟧ gives g/cm³."],["1.6 g/dm³","Divide by the solution volume."]]],
       independent: [["A laboratory needs a solution of at least 18 g/dm³. Which sample from the table meets that requirement?",
-        "Only sample X.","X contains ⟦4.0|0.200⟧ = 20 g/dm³. Y contains ⟦7.5|0.500⟧ = 15 g/dm³.",
+        "Only sample X.","Concentration = ⟦mass|volume⟧. X contains ⟦4.0|0.200⟧ = 20 g/dm³. Y contains ⟦7.5|0.500⟧ = 15 g/dm³.",
         ["Only sample Y.","Y has more solute overall but less per dm³."],
         ["Both samples.","Compare both calculated concentrations with 18 g/dm³."]],
         () => table("Samples from two tanks",["Sample","Solute mass (g)","Solution volume (cm³)"],
@@ -200,7 +200,7 @@ export const priorityCatchup = {
       retry: ["Two 0.5 dm³ samples contain 5 g and 10 g of solute. Which is more concentrated?","The sample with 10 g.",
         "At the same volume, more solute means a greater mass concentration.",["The sample with 5 g.","At equal volumes, compare solute masses directly."]],
       higher: ["Higher Tier","A student dilutes 100 cm³ of a 30 g/dm³ solution to 250 cm³ without losing solute. Find the new concentration.",
-        "12 g/dm³. The solute mass is 30 × 0.100 = 3 g. The new concentration is ⟦3|0.250⟧ = 12 g/dm³."]
+        "12 g/dm³. Concentration = ⟦mass|volume⟧, so mass = concentration × volume = 30 × 0.100 = 3 g. The new concentration is ⟦3|0.250⟧ = 12 g/dm³."]
     }),
 
   "current-potential-difference": sequence(10,"P2","The current–potential difference practical",
@@ -259,7 +259,7 @@ export const priorityCatchup = {
       visual: pairedMotion,
       earlier: ["Resultant forces and motion","forces-motion"],
       model: ["Read the axis, choose the change, divide by time",[
-        "Distance–time: on the first graph the distance rises from 0 to 4 m in 2 s. Speed = ⟦4|2⟧ = 2 m/s. On the horizontal section, distance stays fixed.",
+        "Distance–time: on the first graph the distance rises from 0 to 4 m in 2 s. Speed = ⟦distance|time⟧ = ⟦4|2⟧ = 2 m/s. On the horizontal section, distance stays fixed.",
         "Velocity–time: on the second graph velocity stays at 2 m/s for the first 2 s. A zero gradient means zero acceleration, while the object is moving.",
         "On the final section, acceleration = ⟦change in velocity|time⟧ = ⟦0 − 2|2⟧ = −1 m/s²."
       ], ["What does the first graph’s horizontal section show?","The object is stationary.","The distance reading does not change.",
@@ -292,7 +292,7 @@ export const priorityCatchup = {
         ["The current","The second finger points along the conventional current."],["The force","The thumb gives the force direction."]]],
       guide: ["Use F = BIl for a wire at right angles to the field. Convert the length from centimetres to metres first.",
         ["A 20 cm wire carries 3 A at right angles to a 0.40 T field. Find the force.","0.24 N",
-          "F = 0.40 × 3 × 0.20 = 0.24 N.",["24 N","Use 0.20 m, not 20 cm, in the equation."],["0.12 N","Multiply by the full 0.20 m in the field."]]],
+          "F = B I l = 0.40 × 3 × 0.20 = 0.24 N.",["24 N","Use 0.20 m, not 20 cm, in the equation."],["0.12 N","Multiply by the full 0.20 m in the field."]]],
       independent: [["A pupil swaps the supply terminals on a simple dc motor. The magnets stay in the same positions. What happens to the initial turning effect?",
         "It reverses, because the forces on both sides reverse.","The current reverses and the field stays the same. Fleming’s left-hand rule gives the opposite force on each side.",
         ["It stays the same because the magnetic field has not changed.","The force direction depends on current direction as well as the field."],

@@ -87,7 +87,7 @@ try {
   assert.equal((await stored()).state.res.l6, "sup");
   await page.locator('[data-act="adv"]').click();
   assert.match(await page.locator("#results tbody tr").first().innerText(), /Rf 0\./);
-  assert.match(await page.locator("#tasks").innerText(), /recorded as supported/);
+  assert.doesNotMatch(await page.locator("#tasks").innerText(), /recorded as supported/);
   const bDist = runA.spots.find(x => x.p === "chb").d;
   await page.locator("#in-l7").fill(String(Math.round(bDist / runA.front * 100) / 100));
   await page.locator('[data-act="num"]').click();
@@ -240,7 +240,7 @@ try {
   assert.match(await page.locator("#tasks .fb.good").innerText(), /55\s*(?:÷\s*)?84\s*=\s*0\.65/);
   data = await stored(); data.state.adv = { a1: true, a2: true }; data.state.res = {}; data.state.vr = {}; data.state.wr = {};
   await seed(data); assert.match(await page.locator("#p-task svg").getAttribute("aria-label"), /solvent above/);
-  assert.equal(await page.getByText("The solvent is above the starting line", { exact: true }).count(), 1);
+  assert.equal(await page.locator(".otext").getByText("The solvent is above the starting line", { exact: true }).count(), 1);
   data = await stored(); data.state.sec = 3; data.state.adv = { a1: true, a2: true, a3: true, a4: true }; data.state.res = {}; data.state.vr = {}; data.state.wr = {}; data.state.pick = {};
   await seed(data); await page.locator('input[name="a5:0"][value="0"]').check(); await page.locator('[data-act="check"]').click();
   assert.match(await page.locator("#tasks .fb.good").innerText(), /Poor solubility.*strong retention/i);
