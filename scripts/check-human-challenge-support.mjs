@@ -165,7 +165,7 @@ try {
    await term.focus();await vocabPage.keyboard.press('Enter');
    const panel=vocabPage.locator('.vocabulary-panel');
    assert(await panel.isVisible(),'vocabulary definition is keyboard accessible');
-   assert.match(await panel.innerText(),/nerve cell that carries electrical signals/i);
+   assert.match(await panel.innerText(),/nerve cell that carries electrical impulses/i);
    assert(!/motor neurone|sensory neurone/i.test(await panel.innerText()),'definition does not disclose the answer');
   } finally {await vocabPage.close();}
  }

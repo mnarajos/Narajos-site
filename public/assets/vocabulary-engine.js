@@ -357,7 +357,7 @@
     // Reviewed mappings only: never infer a meaning from the word alone.
     const mappings = {
       "ks3-independent-variable": ["SCI-0453", "ks3"], "ks3-diffusion": ["SCI-0253", "ks3"],
-      "ks3-enzyme": ["SCI-1258", "ks3"], "gcse-independent-variable": ["SCI-0453", "gcse"],
+      "ks3-enzyme": ["SCI-1258", "ks3"], "gcse-independent-variable": ["SCI-1264", "gcse"],
       "gcse-diffusion": ["SCI-0253", "gcse"], "gcse-osmosis": ["SCI-1177", "gcse"],
       "gcse-active-transport": ["SCI-0017", "gcse"], "gcse-concentration-gradient": ["SCI-0188", "gcse"],
       "gcse-enzyme": ["SCI-0323", "gcse"], "gcse-quadrat": ["SCI-0727", "gcse"],
