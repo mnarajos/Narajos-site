@@ -3,7 +3,7 @@
    come from AQA reports (docs/GCSE_AQA_ASSESSMENT_EVIDENCE.md). Used by the practice engine in gcse/index.html.
    The finished working is the explanation, so a question needs "why" only for something more.
    A step is {ask, a, unit, line, slips:[[value, feedback]], hint} for a number,
-   or {ask, opts:[correct, [wrong, feedback] x3], line, hint} for a choice. */
+   or {ask, opts, line, hint} for a choice: the correct answer, then three pairs of a wrong answer and its feedback. */
 (function () {
   "use strict";
   var AR = { H: 1, C: 12, N: 14, O: 16, Na: 23, Mg: 24, Al: 27, S: 32, Ca: 40, Fe: 56 };
