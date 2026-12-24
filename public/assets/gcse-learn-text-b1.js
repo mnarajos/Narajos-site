@@ -37,7 +37,7 @@ export const gcseLearnTextB1 = {
   parts: [
    ["The equation", "magnification = ⟦size of image|size of real object⟧. Written as a triangle, the image size is on top, and the magnification and the real size are on the bottom. Cover the quantity you want, and the triangle shows what to do."],
    ["Make the units match", "Measure the image with a ruler, usually in millimetres. Convert the image size to micrometres by multiplying by 1000. Then both sizes are in the same unit, and you can divide."],
-   ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. First change 30 mm into micrometres: 30 × 1000 = 30 000 µm. Real size = ⟦image size|magnification⟧ = ⟦30 000|600⟧ = 50 µm. The photo below shows why you need to know the magnification."],
+   ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. First change 30 mm into micrometres: 30 × 1000 = 30 000 µm. Real size = ⟦image size|magnification⟧ = ⟦30 000|600⟧ = 50 µm. The diagram below shows the measurement. The photo below shows why you need to know the magnification."],
    ["Order of magnitude", "To compare sizes, find how many times larger one is than the other. Writing each size in standard form shows the difference in powers of ten. So you can say that one is about ten, one hundred or one thousand times bigger."]
   ],
   watch: "Do not divide until both lengths are in the same unit. Millimetres and micrometres are the most common mix-up.",
@@ -168,7 +168,7 @@ export const gcseLearnTextB1 = {
   parts: [
    ["Nucleus, cytoplasm and cell membrane", "Most animal and plant cells have these three structures. The nucleus contains the genetic material, which controls the activities of the cell. The cytoplasm is where most of the chemical reactions take place. The cell membrane controls what enters and leaves the cell."],
    ["Mitochondria and ribosomes", "Both types of cell also have these two structures. Mitochondria are where aerobic respiration takes place, which releases energy for the cell. Ribosomes are where proteins are made. Both are too small to see clearly with a school microscope. The diagram below shows all five structures in an animal cell."],
-   ["Extra structures in plant cells", "A plant cell also has a cell wall. It is made of cellulose and it strengthens the cell. Many plant cells have chloroplasts, which absorb light for photosynthesis. Many also have a permanent vacuole, which is filled with cell sap. The photo below shows real plant cells."],
+   ["Extra structures in plant cells", "A plant cell also has a cell wall. It is made of cellulose and it strengthens the cell. Many plant cells have chloroplasts, which absorb light for photosynthesis. Many also have a permanent vacuole, which is filled with cell sap. The diagram below shows a plant cell. The photo below shows real plant cells."],
    ["Not every plant cell is green", "Chloroplasts are useful only where there is light. Root hair cells are underground, so they have no chloroplasts. They still have a cell wall and a permanent vacuole. So a plant cell without chloroplasts is still a plant cell."],
    ["Is it an animal cell or a plant cell?", "Animal and plant cells are eukaryotic cells, because their genetic material is inside a nucleus. To tell them apart, look for a cell wall, a permanent vacuole or chloroplasts. Mitochondria and ribosomes do not help you to decide, because both types of cell have them."]
   ],
