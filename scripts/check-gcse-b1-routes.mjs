@@ -47,7 +47,7 @@ try {
     await page.reload();
     await page.getByRole('heading',{name:subject+' topics',level:1}).waitFor();
     await page.getByRole('link',{name:'← GCSE Science',exact:true}).press('Enter');
-    await page.getByRole('heading',{name:'Choose a subject',exact:true,level:1}).waitFor();
+    await page.getByRole('heading',{name:'What are we revising today?',exact:true,level:1}).waitFor();
   }
   await page.getByRole('link',{name:'By paper',exact:true}).press('Enter');
   await page.getByRole('heading',{name:'Browse by paper',level:1}).waitFor();
