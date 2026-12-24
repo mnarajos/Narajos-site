@@ -92,7 +92,7 @@
 
   add(5, "limiting", ["a5-calvin"], [biology + "8-3-using-light-energy-to-make-organic-molecules"], [
     {id: "limiting-factor", term: "Limiting factor", variants: ["limiting factors"],
-      meaning: "The condition currently holding a process back.", here: "If light is limiting photosynthesis, increasing light can raise the rate until another condition limits it."}
+      meaning: "A condition that restricts the rate of a process.", here: "If light is limiting photosynthesis, increasing light can raise the rate until another condition limits it."}
   ]);
 
   add(5, "chromat", ["a5-lightdep"], [practical, practicalHandbook], [
@@ -191,9 +191,9 @@
 
   add(5, "productivity", ["a5-biomass"], [biology + "46-2-energy-flow-through-ecosystems"], [
     {id: "gross-primary-production", term: "Gross primary production", variants: ["GPP"],
-      meaning: "The total chemical energy stored by producers through photosynthesis over the period being considered, before allowing for respiration."},
+      meaning: "The chemical energy store in plant biomass, in a given area or volume.", here: "The total chemical energy stored by producers through photosynthesis over the period being considered, before allowing for respiration."},
     {id: "net-primary-production", term: "Net primary production", variants: ["NPP"],
-      meaning: "The chemical energy remaining in producers’ new biomass after their respiratory losses over a given period.",
+      meaning: "The chemical energy store in plant biomass after respiratory losses to the environment have been taken into account.",
       here: "It is available for growth and can be passed to organisms that feed on the producers."},
     {id: "net-production-consumer", term: "Net production of consumers", variants: ["net production", "secondary production"],
       meaning: "The chemical energy that a consumer can store as new biomass after losses in waste and respiration.",
@@ -272,7 +272,7 @@
 
   add(6, "taxes", ["a6-tropisms"], [practical, practicalHandbook, biology + "45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"], [
     {id: "taxis", term: "Taxis", variants: ["taxes", "phototaxis", "chemotaxis"], support: "selective",
-      meaning: "Movement towards or away from a stimulus.", here: "Phototaxis is directed by light. Chemotaxis is directed by a chemical.",
+      meaning: "Directional movement of a whole organism towards or away from a stimulus.", here: "Phototaxis is directed by light. Chemotaxis is directed by a chemical.",
       match: {cue: "\\b(?:stimulus|stimuli|movement|kines[ie]s|organisms?|phototaxis|chemotaxis|taxi[sc])\\b"}},
     {id: "kinesis", term: "Kinesis", variants: ["kineses"], support: "selective",
       meaning: "A change in speed or how often an organism turns in response to a stimulus.", here: "The movement itself has no fixed direction towards or away from the stimulus."},
@@ -392,7 +392,7 @@
     {id: "neurotransmitter", term: "Neurotransmitter", variants: ["neurotransmitters"],
       meaning: "A chemical messenger released by a neurone to affect a nearby target cell."},
     {id: "acetylcholine", term: "Acetylcholine", variants: ["ACh"], meaning: "A chemical messenger released by some neurones, including those that activate skeletal muscle."},
-    {id: "acetylcholinesterase", term: "Acetylcholinesterase", meaning: "An enzyme that breaks down acetylcholine after it has carried a signal across a synapse."}
+    {id: "acetylcholinesterase", term: "Acetylcholinesterase", meaning: "The enzyme that hydrolyses acetylcholine in the synaptic cleft."}
   ]);
 
   add(6, "summation", ["a6-synapse"], [biology + "35-2-how-neurons-communicate"], [
@@ -428,7 +428,7 @@
     {id: "sarcoplasmic-reticulum", term: "Sarcoplasmic reticulum",
       meaning: "A network inside muscle fibres that stores calcium ions.", here: "It releases calcium when the fibre is activated."},
     {id: "tropomyosin", term: "Tropomyosin", support: "selective",
-      meaning: "A protein lying along the thin filament.", here: "In relaxed skeletal muscle it blocks the sites where myosin can bind to actin."},
+      meaning: "The protein that blocks the myosin-binding sites on actin when a muscle is relaxed.", here: "It lies along the thin filament."},
     {id: "troponin", term: "Troponin", status: "additional", support: "selective",
       meaning: "A group of proteins that responds to calcium ions in skeletal and heart muscle.", here: "When calcium binds, troponin moves tropomyosin aside so myosin can attach to actin."},
     {id: "cross-bridge", term: "Cross-bridge", variants: ["cross-bridges", "cross bridge", "cross bridges"],
@@ -521,7 +521,7 @@
     {id: "posterior-pituitary", term: "Posterior pituitary", variants: ["posterior pituitary gland"], support: "selective",
       meaning: "The rear part of a small gland under the brain.", here: "It stores and releases ADH made in the hypothalamus."},
     {id: "adh", term: "Antidiuretic hormone", variants: ["ADH", "anti-diuretic hormone"], synonyms: ["vasopressin"], support: "selective",
-      meaning: "A hormone that reduces how much water is lost as urine.", here: "It makes part of the kidney tubule and the collecting duct more permeable to water."},
+      meaning: "The hormone that makes the collecting duct more permeable to water.", here: "It reduces how much water is lost as urine."},
     {id: "osmoreceptor", term: "Osmoreceptor", variants: ["osmoreceptors"], status: "additional", support: "selective",
       meaning: "A cell that detects changes in the concentration of dissolved substances in body fluids."},
     {id: "aquaporin", term: "Aquaporin", variants: ["aquaporins"], status: "additional", support: "selective", topics: [2, 6],
@@ -548,7 +548,7 @@
 
   add(7, "codom", ["a7-genterms"], [genomics, biology + "12-3-laws-of-inheritance"], [
     {id: "codominance", term: "Codominance", variants: ["codominant", "co-dominance", "co-dominant"], support: "selective",
-      meaning: "When two versions of a gene both contribute recognisable effects to a trait in an individual carrying both.",
+      meaning: "Describes two alleles that are both expressed in the phenotype of a heterozygote.",
       example: "Someone with one A and one B blood-group allele has both A and B markers on their red blood cells."},
     {id: "multiple-alleles", term: "Multiple alleles", meaning: "More than two versions of one gene exist in the population.", here: "An individual with two matching chromosomes normally carries at most two of these versions."}
   ]);
@@ -737,7 +737,7 @@
     {id: "epigenetics", term: "Epigenetics", variants: ["epigenetic", "epigenetic change", "epigenetic changes"], support: "selective",
       meaning: "Heritable changes in gene function without changes to the base sequence of DNA.", here: "Heritable changes can be passed on when cells divide; epigenetic mechanisms include DNA methylation and histone acetylation."},
     {id: "dna-methylation", term: "DNA methylation", variants: ["methylation", "methylated", "promoter methylation", "methyl group", "methyl groups"],
-      meaning: "The addition of small chemical groups called methyl groups to DNA.", here: "Increased methylation in a promoter often decreases transcription of the gene."},
+      meaning: "Adding methyl groups to DNA, which can stop a gene being transcribed.", here: "Increased methylation in a promoter often decreases transcription of the gene."},
     {id: "histone-acetylation", term: "Histone acetylation", variants: ["acetylation", "acetylated", "acetyl group", "acetyl groups"],
       meaning: "The addition of small chemical groups called acetyl groups to histones.", here: "This often makes nearby DNA easier to reach and can increase transcription."},
     {id: "chromatin", term: "Chromatin", status: "additional", support: "selective",
@@ -762,7 +762,7 @@
     {id: "tumour-suppressor", term: "Tumour suppressor gene", variants: ["tumour suppressor genes", "tumour-suppressor gene", "tumour-suppressor genes", "tumor suppressor gene", "tumor suppressor genes"], support: "selective",
       meaning: "A gene whose normal product helps prevent uncontrolled growth.", here: "It may slow cell division, help repair DNA or help remove badly damaged cells."},
     {id: "proto-oncogene", term: "Proto-oncogene", variants: ["proto-oncogenes"], support: "selective",
-      meaning: "A normal gene involved in regulating cell growth or division.", here: "If changed or too active it can become an oncogene."},
+      meaning: "A normal gene that stimulates cell division and can mutate into an oncogene.", here: "If changed or too active it can become an oncogene."},
     {id: "oncogene", term: "Oncogene", variants: ["oncogenes"], support: "selective",
       meaning: "A gene that can contribute to cancer when its activity makes cells grow or divide too much."}
   ]);
