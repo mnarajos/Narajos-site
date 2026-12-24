@@ -93,6 +93,29 @@
       + examDate.format(new Date(iso)) + '</time></span></span></div>';
   }
 
+  const shortDate = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "UTC", weekday: "short", day: "numeric", month: "short",
+  });
+
+  // Course front pages: every paper in one panel, with its date in view and the nearest marked.
+  function panelMarkup([paper, name, iso], today, { course }, isNext) {
+    const remaining = (Date.parse(iso) - Date.parse(today)) / 86400000;
+    const weeks = Math.floor(remaining / 7);
+    const days = remaining % 7;
+    const science = course === "gcse" ? ' data-science="' + paper[0] + '"' : "";
+    const label = course === "gcse" ? gcseSubjects[paper[0]] + " P" + paper[1] : name;
+    const left = remaining === 0 ? "today" : weeks + " " + (weeks === 1 ? "week" : "weeks")
+      + " and " + days + " " + (days === 1 ? "day" : "days") + " left";
+    return '<li class="exam-panel-item' + (isNext ? " is-next" : "") + '"' + science + '>'
+      + '<span class="exam-panel-name"><span aria-hidden="true">' + label + '</span>'
+      + '<span class="exam-panel-sr">' + name + (isNext ? ", your next exam" : "") + '</span></span>'
+      + '<time class="exam-panel-date" datetime="' + iso + '">' + shortDate.format(new Date(iso)).replace(",", "") + '</time>'
+      + '<span class="exam-panel-left"><span aria-hidden="true">'
+      + (remaining === 0 ? "Today" : weeks + " wk " + days + " d") + '</span>'
+      + '<span class="exam-panel-sr">' + left + '</span></span>'
+      + (isNext ? '<span class="exam-panel-next" aria-hidden="true">next</span>' : "") + '</li>';
+  }
+
   class ExamCountdown extends HTMLElement {
     connectedCallback() {
       mounted.add(this);
@@ -119,6 +142,15 @@
         : humanSeries.find(series => series.some(([, , date]) => date >= today)) ?? [];
       const next = exams.filter(([id, , date]) => date >= today
         && (!paper || paper === id) && (!subject || id.startsWith(subject)));
+
+      if (this.dataset.layout === "panel") {
+        const soonest = next.reduce((first, exam) => !first || exam[2] < first[2] ? exam : first, undefined);
+        this.style.setProperty("--exam-panel-columns", Math.min(3, Math.max(next.length, 1)));
+        this.innerHTML = '<h2 class="exam-panel-heading">Your exams</h2><ul class="exam-panel-list">'
+          + next.map(exam => panelMarkup(exam, today, this.dataset, exam === soonest)).join("") + '</ul>';
+        this.hidden = next.length === 0;
+        return;
+      }
 
       this.innerHTML = '<div class="exam-countdown-items">'
         + next.map(exam => paperMarkup(exam, today, this.dataset)).join("")

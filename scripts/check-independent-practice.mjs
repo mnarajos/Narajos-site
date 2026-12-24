@@ -18,13 +18,14 @@ import { servePublic } from './browser-test-site.mjs';
 const PAGES = ['antimicrobial-evidence', 'co-transport', 'lung-function', 'recombinant-dna', 'gene-control', 'plant-transport-evidence',
   'haemoglobin-evidence', 'lipid-evidence', 'probe-screening',
   'stem-cell-evidence', 'fingerprint-evidence', 'heart-dissection-evidence',
-  'adh-evidence', 'glucose-evidence', 'auxin-evidence'].map(name => ({
+  'adh-evidence', 'glucose-evidence', 'auxin-evidence',
+  'muscle-fibre-evidence', 'neural-evidence', 'receptor-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
 const HELD_IN_PAGE = ['diversity-evidence', 'enzyme-rate-evidence', 'fractionation-evidence',
   'gene-expression-evidence', 'hiv-evidence', 'immunity-evidence',
-  'muscle-fibre-evidence', 'neural-evidence', 'nutrient-cycles', 'polymer-evidence', 'population-evidence',
-  'productivity-evidence', 'receptor-evidence', 'replication-evidence', 'transect-evidence'].map(name => ({
+  'nutrient-cycles', 'polymer-evidence', 'population-evidence',
+  'productivity-evidence', 'replication-evidence', 'transect-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
 async function loadConfig(page) {
@@ -225,6 +226,25 @@ for (const page of PAGES) {
       const sh = all('shoot'); assert.ok(sh[1] > sh[0] && sh[2] > sh[1] && sh[3] < sh[2] && sh[4] < sh[0], `${set}: shoots peak at 0.04`);
       assert.ok(Math.abs((n('root0') - n('root2')) / n('root0') * 100 - n('pct')) < 1e-9, `${set}: whole-number percentage`);
       assert.equal(n('pct') + n('wrongPct'), 100); assert.notEqual(values.pct, values.wrongPct);
+    }
+    if (cfg.id === 'alevel/muscle-fibre-evidence') {
+      const n = k => Number(values[k]);
+      for (const f of ['p', 'q']) assert.ok(Math.abs((n(f + '0') - n(f + '60')) / n(f + '0') * 100 - n(f + 'Pct')) < 1e-9, `${set}: a whole-number percentage decrease`);
+      assert.ok(n('pPct') < n('qPct') && n('pMito') > n('qMito') && n('p0') < n('q0'), `${set}: P fits a slow fibre and Q a fast fibre`);
+      assert.equal(n('pcr') + n('pcrDrop'), 100); assert.equal(n('atp') + n('atpDrop'), 100); assert.notEqual(values.pcr, values.pcrDrop);
+      assert.ok(n('atpDrop') < 6 && n('pcrDrop') > 50, `${set}: ATP stays almost constant while phosphocreatine falls`);
+    }
+    if (cfg.id === 'alevel/neural-evidence') {
+      const n = k => Number(values[k].replace('−', '-'));
+      assert.equal(n('one') + 70, n('change')); assert.equal(n('two') + 70, 2 * n('change'));
+      assert.ok(n('two') < -55 && -70 + 3 * n('change') >= -55, `${set}: two stimuli stay below threshold and three reach it`);
+    }
+    if (cfg.id === 'alevel/receptor-evidence') {
+      const n = k => Number(values[k]);
+      assert.ok(n('genLow') < n('thr') && n('genMed') > n('thr') && n('genHigh') > n('genMed'), `${set}: only low pressure stays below threshold`);
+      assert.ok(n('apLow') === 0 && n('apMed') > 0 && n('apHigh') > n('apMed'), `${set}: higher pressure gives more frequent action potentials`);
+      assert.equal(n('rise'), n('hr1') - n('hr0')); assert.ok(Math.abs(n('rise') / n('hr0') * 100 - n('pct')) < 1e-9, `${set}: a whole-number percentage increase`);
+      assert.notEqual(values.pct, values.wrongPct);
     }
     if (cfg.id === 'alevel/recombinant-dna') {
       const n = k => Number(values[k]), total = n('start') * 2 ** n('cycles');

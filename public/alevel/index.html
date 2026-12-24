@@ -652,6 +652,8 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script defer src="/assets/question-return.js"></script>
 <link rel="stylesheet" href="/assets/exam-countdown.css">
 <script defer src="/assets/exam-countdown.js"></script>
+<link rel="stylesheet" href="/assets/course-front.css">
+<script src="/assets/course-front.js"></script>
 <link rel="stylesheet" href="/alevel/alevel-skin.css">
 <link rel="stylesheet" href="/alevel/lesson-hub.css">
 <link rel="stylesheet" href="/assets/site-footer.css">
@@ -7146,7 +7148,13 @@ function fcRemind(){return window.KeystoneFlashReminder?KeystoneFlashReminder.ma
 function showHome(focus){
  L=null;
  var topics=PAPERS.find(function(p){return p.id==="p3";}).topics;
- var h=fcRemind()+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+courseOverview("topics")+'<h2>Topics</h2><ul class="topics">'+topics.map(topicCard).join("")+'</ul>';
+ var front=window.NarajosCourseFront;
+ // Flashcards has its own card; the other course sections share one row. Every exam date sits under the topics.
+ var h=fcRemind()+'<div class="cf-front">'+front.heading("What are we revising today?","A-level Biology")+front.flashcards("#flashcards")+
+  front.label("Or go straight to")+'<nav class="cf-row" aria-label="Course content"><a href="#practicals">Practicals</a><a href="#exam">Exam Skills</a><a href="#papers">By paper</a></nav>'+
+  '<h2 class="cf-section">Topics</h2><ul class="topics">'+topics.map(topicCard).join("")+'</ul>'+
+  '<exam-countdown data-course="alevel" data-layout="panel" hidden></exam-countdown>'+
+  (window.NarajosTopicFinder?front.label("Looking for something?")+window.NarajosTopicFinder.markup:"")+'</div>';
  render(h,focus);
  mountStudyFinder();
 }
@@ -7339,7 +7347,7 @@ function hubIndependentPractice(t,c){
  var list=[[isGeneExpressionConcept,base+'gene-expression-evidence/','DNA and protein evidence'],[isEnergyConcept,'#energy-practice','energy transfers'],[isNutrientConcept,base+'nutrient-cycles/','nutrient cycles'],
   [isTransectEvidenceConcept,base+'transect-evidence/','transect evidence'],[isAuxinEvidenceConcept,base+'auxin-evidence/','IAA evidence'],[isEnzymeEvidenceConcept,base+'enzyme-rate-evidence/','enzyme-rate evidence'],
   [isHIVEvidenceConcept,base+'hiv-evidence/','HIV evidence'],[isDiversityEvidenceConcept,base+'diversity-evidence/','community-diversity evidence'],[isGlucoseEvidenceConcept,base+'glucose-evidence/','blood-glucose evidence'],
-  [isNeuralEvidenceConcept,base+'neural-evidence/','neural signalling'],[isReplicationEvidenceConcept,base+'replication-evidence/','replication evidence'],[isPopulationEvidenceConcept,base+'population-evidence/','population evidence'],
+  [isNeuralEvidenceConcept,base+'neural-evidence/','nerve impulses and synapses'],[isReplicationEvidenceConcept,base+'replication-evidence/','replication evidence'],[isPopulationEvidenceConcept,base+'population-evidence/','population evidence'],
   [isProductivityConcept,base+'productivity-evidence/','productivity and farming evidence'],[isProbeConcept,base+'probe-screening/','DNA probes and screening'],[isFingerprintConcept,base+'fingerprint-evidence/','genetic fingerprint evidence'],
   [function(t,c){return t==='a3'&&c&&c.id==='absorption';},base+'lipid-evidence/','lipid digestion and absorption'],[isImmunityConcept,base+'immunity-evidence/','specific immunity and evidence'],[isHaemoglobinConcept,base+'haemoglobin-evidence/','oxygen supply and exchange'],[isFractionationConcept,base+'fractionation-evidence/','cell fractionation evidence'],
   [isADHEvidenceConcept,base+'adh-evidence/','ADH and water balance evidence'],[isPolymerConcept,base+'polymer-evidence/','carbohydrate structure and enzyme evidence']];
@@ -7685,7 +7693,7 @@ function showTopic(t,focus,paper){
    if(isHIVEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/hiv-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: HIV evidence, opens in a new tab</span></a>';
    if(isDiversityEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/diversity-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: community-diversity evidence, opens in a new tab</span></a>';
    if(isGlucoseEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/glucose-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: blood-glucose evidence, opens in a new tab</span></a>';
-   if(isNeuralEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/neural-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: neural signalling, opens in a new tab</span></a>';
+   if(isNeuralEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/neural-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: nerve impulses and synapses, opens in a new tab</span></a>';
    if(isReplicationEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/replication-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: replication evidence, opens in a new tab</span></a>';
    if(isPopulationEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/population-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: population evidence, opens in a new tab</span></a>';
    if(isProductivityConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/productivity-evidence/">Independent Practice<span class="sr-only">: productivity and farming evidence</span></a>';
@@ -8005,8 +8013,8 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  if(isHIVEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/hiv-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: HIV evidence (opens in a new tab)</a></p>';
  if(isDiversityEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/diversity-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: community-diversity evidence (opens in a new tab)</a></p>';
  if(isGlucoseEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/glucose-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: blood-glucose evidence (opens in a new tab)</a></p>';
- if(t==='a6'&&(c.id==='pacinian'||c.id==='hrcontrol'))practicalAction+='<p><a href="/alevel/independent-practice/receptor-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: receptor and heart-rate evidence (opens in a new tab)</a></p>';
- if(isNeuralEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/neural-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: neural signalling (opens in a new tab)</a></p>';
+ if(t==='a6'&&(c.id==='pacinian'||c.id==='eye'||c.id==='hrcontrol'))practicalAction+='<p><a href="/alevel/independent-practice/receptor-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: receptors and control of heart rate (opens in a new tab)</a></p>';
+ if(isNeuralEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/neural-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: nerve impulses and synapses (opens in a new tab)</a></p>';
  if(isReplicationEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/replication-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: replication evidence (opens in a new tab)</a></p>';
  if(isPopulationEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/population-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: population evidence (opens in a new tab)</a></p>';
  // Trusted AQA videos (Miss Estruch) linked at the top of Learn for lessons that are hard to catch up on.

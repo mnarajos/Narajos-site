@@ -48,6 +48,20 @@ Skin values live in `public/assets/course-skins.css`, keyed by the course class 
 - Every diagram sits on a white panel with dark labels, in light and dark mode.
 - The Dictionary page and flashcards keep one shared look and take no course skin, because a student may use more than one course.
 
+## Course front pages
+
+Owner decisions, 24 December 2026, from mock-ups the owner approved. They apply to the front page of each course (GCSE, A-level, Human Biology, Key Stage 3), not to topic, lesson or question pages. The brief: the site should look professional but home-grown and warm, not like a generated website, and the front should ask little of a student before they start.
+
+- **Greeting and heading.** A greeting by the clock on the device ("Good morning" from 5 am, "Good afternoon" from midday, "Good evening" from 6 pm), then one heading that asks what the student is doing today: "What are we revising today?" (GCSE, A-level, Human Biology) or "What are we learning today?" (Key Stage 3). A hand-drawn orange underline sits under the heading; it is decoration and is hidden from screen readers. A-level, Human Biology and Key Stage 3 name the course in one line under the heading; GCSE names it in the top bar.
+- **Main choices first.** The subjects (GCSE), examined units (Human Biology) or years (Key Stage 3) come straight after the heading. A-level puts Flashcards and its shortcut row above its eight topics, because the topic list is long.
+- **Flashcards has its own card**, in the Narajos orange rather than a course colour, with a drawing of cards and the line "Practise little and often." The owner does not use the word "flip" for flashcards. The card is named "Flashcards" for screen readers, with the line as its description. On GCSE a gap, a dashed line and the label "Quick practice" separate it from the three subjects, so it does not read as a fourth subject. Key Stage 3 has no flashcards and no card.
+- **Other shortcuts share one row**, under "Or go straight to" (GCSE: Practicals, By paper; A-level: Practicals, Exam Skills, By paper).
+- **"Your exams" shows every paper**, each with its date in view (for example "Tue 11 May") and the time left, so no tap is needed to check a date. The nearest paper is marked "next". Papers that have been sat drop out, and the panel is not shown once none is left. Topic and paper pages keep the earlier countdown tiles.
+- **Search comes last** on a course front, under "Looking for something?". See the course search rule in the [learning and UI standard](learning-and-ui-standards.md).
+- **The same parts in every course.** The greeting, heading, Flashcards card, labels and exams panel come from `public/assets/course-front.js`, `course-front.css` and the `data-layout="panel"` form of `exam-countdown`; a course does not restyle them. They use a 16 px corner in every course, as in the approved mock-ups, rather than each course's own corner.
+- **Key Stage 3 top bar.** Key Stage 3 pages carry a slim course bar like the other courses: the Narajos home link, "KS3 Science" and the dictionary. The **Learning Tools** and **Teaching Tools** menus stay on the site's own pages (the homepage, teaching pages, About, the year catalogue and the Years 9 to 11 lesson pages).
+- Dark mode is checked on every front before a change is shown to the owner. `scripts/check-course-fronts.mjs` checks the order, the dates, the wording and contrast in light and dark.
+
 ## Light skins
 
 | | KS3 Science | GCSE Combined Science | A-level Biology | Human Biology |

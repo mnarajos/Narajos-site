@@ -211,12 +211,12 @@ try {
       await p.getByRole('heading',{name:next,exact:true}).waitFor();
     }
     await p.goto(base+'/alevel/independent-practice/receptor-evidence/');
-    await p.getByRole('table',{name:'Response to brief pressure'}).waitFor();
-    for(const n of [1,2,3,4]){
-      await p.locator('#q'+n).getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
-      if(n<4)await p.getByRole('button',{name:'Continue to Q'+(n+1),exact:true}).press('Enter');
+    await p.getByRole('table',{name:'Table 1'}).waitFor();
+    for(const n of [1,2,3]){
+      await p.locator('#q'+n).getByRole('button',{name:"I've written my answers",exact:true}).press('Enter');
+      if(n<3)await p.getByRole('button',{name:'Continue to Q'+(n+1),exact:true}).press('Enter');
     }
-    await p.locator('.model-answer').filter({hasText:/Percentage rise[\s\S]*25%/}).first().waitFor();
+    await p.locator('.model-answer').filter({hasText:/25%[\s\S]*sympathetic neurones/}).first().waitFor();
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
     await p.close();
   }

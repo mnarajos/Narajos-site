@@ -1,5 +1,5 @@
 // The main investigation uses the same standards, fitted curve and run store as the method activities.
-function mountGlucoseInvestigation({state, runs, save, measure, readOff, calSVG, resumePractice}) {
+function mountGlucoseInvestigation({state, runs, save, measure, readOff, calSVG, resumePractice, teach}) {
   const el = id => document.getElementById(id);
   const predictions = {rise:'rise', fall:'fall', same:'stay about the same'};
   const qualitative = method => method === 'qual';
@@ -60,8 +60,11 @@ function mountGlucoseInvestigation({state, runs, save, measure, readOff, calSVG,
     const finished = ['correct','explained'].includes(entry.status);
     el('estimate').readOnly = finished;
     el('estimate-check').hidden = finished || expected == null;
-    el('support-hint').hidden = finished || !!entry.hintAt || expected == null;
-    el('estimate-support').hidden = finished || !entry.hintAt || expected == null;
+    const open = !finished && expected != null;
+    el('support-row').hidden = !open;
+    el('estimate-support').hidden = !open || !entry.hintAt || !!entry.hintClosed;
+    el('support-hint').setAttribute('aria-expanded', String(!el('estimate-support').hidden));
+    if (!open) setReteach(false);
     el('support-help').hidden = true;
     if (!finished && entry.hintAt && expected != null) {
       const delay = Math.max(0, entry.hintAt + 10000 - Date.now());
@@ -86,7 +89,15 @@ function mountGlucoseInvestigation({state, runs, save, measure, readOff, calSVG,
       feedback.textContent = 'Check where the sample’s absorbance meets the fitted curve. Read the concentration on the horizontal axis.';
     }
   }
+  // Reteach is there from the start, and opens under the student's own answer.
+  function setReteach(open, focus) {
+    const box = el('estimate-reteach'), button = el('support-reteach');
+    box.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    if (focus) (open ? box : button).focus({preventScroll:open});
+  }
   function showRun(run) {
+    setReteach(false);
     state.runId = run.id;
     state.method = run.s.ben;
     // Update the method-specific links even when restoring directly to results.
@@ -170,12 +181,19 @@ function mountGlucoseInvestigation({state, runs, save, measure, readOff, calSVG,
   };
   el('support-hint').onclick = () => {
     const run = currentRun();
-    run.investigation.hintAt = Date.now();
+    const entry = run.investigation;
+    if (entry.hintAt) entry.hintClosed = !entry.hintClosed;
+    else entry.hintAt = Date.now();
     save();
     renderReview(run);
     el('estimate-support').tabIndex = -1;
-    el('estimate-support').focus();
+    if (!entry.hintClosed) el('estimate-support').focus();
   };
+  el('estimate-reteach').innerHTML = '<h4 id="estimate-reteach-title">'+teach[0]+'</h4><ol>'+
+    teach[1].map(step => '<li>'+step+'</li>').join('')+'</ol><p>'+teach[2]+
+    '</p><button type="button" class="btn" id="estimate-reteach-back">Back to the question</button>';
+  el('support-reteach').onclick = () => setReteach(el('estimate-reteach').hidden, true);
+  el('estimate-reteach-back').onclick = () => setReteach(false, true);
   el('support-help').onclick = () => {
     const run = currentRun();
     run.investigation.usedHelp = true;

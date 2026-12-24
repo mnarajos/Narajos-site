@@ -18,10 +18,10 @@ export const gcseLearnTextC3 = {
  "c3-moles": {
   idea: "A mole is a fixed number of particles, and you can convert between mass and moles using the relative formula mass. This is Higher tier content.",
   parts: [
-   ["What a mole is", "Chemical amounts are measured in moles. One mole of a substance contains 6.02 × 10²³ particles. This number is the Avogadro constant. The particles may be atoms, molecules, ions or electrons."],
-   ["Link to mass", "The relative atomic mass or relative formula mass (Mᵣ) of a substance, in grams, contains one mole. For carbon, the relative atomic mass is 12, so 12 g of carbon is one mole of carbon atoms. For carbon dioxide, Mᵣ is 12 + 16 + 16 = 44, so 44 g is one mole of CO₂. The photo below shows one mole of four different substances."],
+   ["What a mole is", "Particles are far too small to count one by one, so chemists count them in moles. A dozen always means 12. In the same way, one mole always means 6.02 × 10²³ particles. This number is the Avogadro constant. The particles may be atoms, molecules, ions or electrons. The symbol for the unit is mol."],
+   ["Link to mass", "The mass of one mole, in grams, is the same number as the relative atomic mass (Aᵣ) or the relative formula mass (Mᵣ). The Aᵣ of carbon is 12, so one mole of carbon atoms has a mass of 12 g. Two moles have a mass of 24 g. The Mᵣ of carbon dioxide is 12 + 16 + 16 = 44, so one mole of CO₂ has a mass of 44 g. The photo below shows one mole of four different substances."],
    ["The equation", "number of moles = ⟦mass (g)|relative formula mass (Mᵣ)⟧\nRearranged: mass = number of moles × Mᵣ."],
-   ["Worked example", "How many moles are there in 4.4 g of carbon dioxide?\nMoles = ⟦mass|Mᵣ⟧\nMr of CO₂ = 12 + 16 + 16 = 44\nMoles = ⟦4.4|44⟧\nMoles = 0.1 mol\nTo find the number of molecules, multiply by the Avogadro constant: 0.1 × 6.02 × 10²³ = 6.02 × 10²² molecules."]
+   ["Worked example", "How many moles are there in 4.4 g of carbon dioxide?\nMoles = ⟦mass|Mᵣ⟧\nMᵣ of CO₂ = 12 + 16 + 16 = 44\nMoles = ⟦4.4|44⟧\nMoles = 0.1 mol\nTo find the number of molecules, multiply by the Avogadro constant: 0.1 × 6.02 × 10²³ = 6.02 × 10²² molecules."]
   ],
   watch: "Work out the relative formula mass of the whole formula first. Add up the relative atomic masses of every atom in it.",
   take: [
@@ -64,13 +64,13 @@ export const gcseLearnTextC3 = {
   idea: "Concentration tells you how much solute is dissolved in a given volume of solution.",
   parts: [
    ["Meaning", "In a more concentrated solution, there is more solute in the same volume. The solute is the substance that dissolves, and the solvent is the liquid that it dissolves in. The photo below shows one solute at different concentrations."],
-   ["The equation", "concentration (g/dm³) = mass of solute (g) ÷ volume of solution (dm³). Volumes are often in cm³, so convert first: 1 dm³ = 1000 cm³, so divide cm³ by 1000 to get dm³."],
+   ["The equation", "concentration (g/dm³) = ⟦mass of solute (g)|volume of solution (dm³)⟧\nThe volume in a question is often in cm³. Change it to dm³ first. 1 dm³ = 1000 cm³, so divide by 1000."],
    ["Worked example", "25 g of sugar is dissolved to make 500 cm³ of solution. What is the concentration?\nconcentration = ⟦mass|volume⟧\nVolume = ⟦500|1000⟧ = 0.5 dm³\nConcentration = ⟦25|0.5⟧\nConcentration = 50 g/dm³"],
    ["Rearranging", "mass = concentration × volume, and volume = ⟦mass|concentration⟧. A solution with a concentration of 50 g/dm³ has 50 g of solute in each dm³."]
   ],
   watch: "A volume in cm³ has to be changed to dm³ before you use the equation.",
   take: [
-   "concentration (g/dm³) = mass of solute (g) ÷ volume (dm³).",
+   "concentration (g/dm³) = ⟦mass of solute (g)|volume (dm³)⟧",
    "1 dm³ = 1000 cm³, so divide a volume in cm³ by 1000 to get dm³.",
    "A more concentrated solution has more solute in the same volume."
   ]
@@ -213,12 +213,12 @@ export const gcseLearnTextC3 = {
   idea: "In a solution, the water also supplies ions. So the products of electrolysis may not be the two elements in the compound.",
   parts: [
    ["Four types of ion", "An aqueous solution is a solution in water. Some water molecules break down to make hydrogen ions (H⁺) and hydroxide ions (OH⁻). So sodium chloride solution contains four types of ion: Na⁺, Cl⁻, H⁺ and OH⁻."],
-   ["At the cathode", "The cathode is the negative electrode, so it attracts positive ions. If the metal is more reactive than hydrogen, hydrogen is produced. If the metal is less reactive than hydrogen, the metal is produced. For example, sodium chloride solution makes hydrogen, but copper sulfate solution makes copper."],
+   ["At the cathode", "The cathode is the negative electrode, so it attracts positive ions. If the metal is more reactive than hydrogen, hydrogen is produced. If the metal is less reactive than hydrogen, the metal is produced. For example, sodium chloride solution makes hydrogen, but copper sulfate solution makes copper. Here is a full answer for calcium chloride solution: ‘Water breaks down to make hydrogen ions. Calcium is more reactive than hydrogen, so hydrogen is produced at the cathode.’"],
    ["At the anode", "The anode is the positive electrode, so it attracts negative ions. If the solution contains halide ions, the halogen is produced. Halide ions are chloride, bromide and iodide. If there are no halide ions, oxygen is produced from the hydroxide ions. The diagram below shows both rules."],
    ["Using the rules", "Example: copper chloride solution. At the cathode, copper is less reactive than hydrogen, so copper is produced. At the anode, chloride is a halide ion, so chlorine is produced. The photos below show the electrolysis of two solutions."],
    ["The practical", "Use inert electrodes, such as graphite. Inert means that they do not react. Test the gases. Hydrogen burns with a squeaky pop when you use a burning splint. Oxygen relights a glowing splint. Chlorine bleaches damp litmus paper. Copper is a brown solid that forms on the cathode."]
   ],
-  watch: "Hydrogen comes from the water, not from the salt. Read the question to see if the compound is molten or in solution. Molten sodium chloride makes sodium, but sodium chloride solution makes hydrogen.",
+  watch: "Hydrogen comes from the water, not from the salt. It is produced because the metal is more reactive than hydrogen. Read the question to see if the compound is molten or in solution. Molten sodium chloride makes sodium, but sodium chloride solution makes hydrogen.",
   take: [
    "A solution also contains hydrogen ions and hydroxide ions from the water.",
    "Cathode: hydrogen is produced if the metal is more reactive than hydrogen. If it is not, the metal is produced.",
@@ -229,7 +229,7 @@ export const gcseLearnTextC3 = {
   idea: "An acid reacts with an alkali, a base or a metal carbonate to make a salt and water.",
   parts: [
    ["Bases and alkalis", "A base is a substance that neutralises an acid. Metal oxides and metal hydroxides are bases. An alkali is a base that dissolves in water. For example, copper oxide is a base, but it does not dissolve. Sodium hydroxide does dissolve, so it is an alkali."],
-   ["Acids with bases and alkalis", "The general equation is: acid + base → salt + water. An alkali reacts in the same way. For example: hydrochloric acid + sodium hydroxide → sodium chloride + water. The salt is sodium chloride, which is the salt that people put on food. There are many other salts. The photos below show how one of them, copper sulfate, is made from an acid and a base."],
+   ["Acids with bases and alkalis", "The general equation is: acid + base → salt + water. An alkali reacts in the same way. This type of reaction is called neutralisation. For example: hydrochloric acid + sodium hydroxide → sodium chloride + water. The salt is sodium chloride, which is the salt that people put on food. There are many other salts. The photos below show how one of them, copper sulfate, is made from an acid and a base."],
    ["Acids with metal carbonates", "The general equation is: acid + metal carbonate → salt + water + carbon dioxide. For example: sulfuric acid + copper carbonate → copper sulfate + water + carbon dioxide. You can see bubbles, because carbon dioxide is a gas."],
    ["Naming the salt", "A salt has two parts to its name. The first part is the metal from the base, alkali or carbonate. The second part comes from the acid. The diagram below shows the three acids that you need to know."],
    ["The formula of a salt", "The charges in a salt must balance. Sodium ions are Na⁺ and sulfate ions are SO₄²⁻. Two sodium ions balance one sulfate ion, so the formula is Na₂SO₄. Magnesium ions are Mg²⁺ and chloride ions are Cl⁻. Two chloride ions balance one magnesium ion, so the formula is MgCl₂."]
@@ -261,9 +261,10 @@ export const gcseLearnTextC3 = {
   idea: "The relative formula mass of a compound is the sum of the relative atomic masses of the atoms in its formula.",
   parts: [
    ["What relative formula mass is", "Each element has a relative atomic mass (Aᵣ). You can find it in the periodic table. The relative formula mass (Mᵣ) of a compound is the sum of the relative atomic masses of all the atoms in its formula. It has no unit."],
-   ["A simple example", "The formula of water is H₂O. It has two hydrogen atoms and one oxygen atom. The Aᵣ of hydrogen is 1 and the Aᵣ of oxygen is 16. So the Mᵣ of water is (2 × 1) + 16 = 18."],
+   ["A simple example", "The formula of water is H₂O. It has two hydrogen atoms and one oxygen atom. The Aᵣ of hydrogen is 1 and the Aᵣ of oxygen is 16. Work out each element, then add.\nHydrogen: 2 × 1 = 2\nOxygen: 1 × 16 = 16\nMᵣ of water = 2 + 16 = 18"],
    ["Small numbers", "A small number in a formula multiplies only the atom just before it. Carbon dioxide is CO₂. It has one carbon atom and two oxygen atoms. Its Mᵣ is 12 + (2 × 16) = 44. The diagram below shows this. The photo shows a cylinder of carbon dioxide."],
-   ["Brackets", "A small number after a bracket multiplies everything inside the bracket. Calcium hydroxide is Ca(OH)₂. It has one calcium atom, two oxygen atoms and two hydrogen atoms. Its Mᵣ is 40 + (2 × 16) + (2 × 1) = 74."],
+   ["Brackets", "A small number after a bracket multiplies everything inside the bracket. Calcium hydroxide is Ca(OH)₂. It has one calcium atom, two oxygen atoms and two hydrogen atoms.\nCalcium: 1 × 40 = 40\nOxygen: 2 × 16 = 32\nHydrogen: 2 × 1 = 2\nMᵣ of Ca(OH)₂ = 40 + 32 + 2 = 74"],
+   ["Percentage by mass", "The percentage by mass tells you how much of the mass of a compound comes from one element. What is the percentage by mass of oxygen in calcium carbonate, CaCO₃?\nPercentage by mass = ⟦Aᵣ × number of atoms|Mᵣ of the compound⟧ × 100%\nMᵣ of CaCO₃ = 40 + 12 + (3 × 16) = 100\nPercentage by mass = ⟦16 × 3|100⟧ × 100%\nPercentage by mass = 48%"],
    ["In an equation", "In a balanced equation, the sum of the relative formula masses of the reactants equals the sum of the relative formula masses of the products. Remember to use the large numbers. In 2Mg + O₂ → 2MgO, the reactants are (2 × 24) + 32 = 80. The products are 2 × 40 = 80."]
   ],
   watch: "Use the relative atomic mass, which is the larger number for each element in the periodic table. Do not use the atomic number.",
@@ -308,9 +309,9 @@ export const gcseLearnTextC3 = {
  "c4-electro": {
   idea: "Electrolysis uses an electric current to break down a molten ionic compound into its elements.",
   parts: [
-   ["Electrolytes", "In a solid ionic compound, the ions cannot move. When the compound is melted or dissolved in water, the ions are free to move. The liquid or solution can then conduct electricity. It is called an electrolyte."],
+   ["Electrolytes", "In a solid ionic compound, the ions cannot move. When the compound is melted or dissolved in water, the ions are free to move. The liquid or solution can then conduct electricity. It is called an electrolyte. A full answer about a solid is: ‘The ions are held in fixed positions, so they cannot move and carry the charge.’"],
    ["Electrodes", "Two electrodes are put into the electrolyte and connected to a power supply. The negative electrode is called the cathode. The positive electrode is called the anode."],
-   ["Which way the ions move", "Opposite charges attract. Positive ions move to the negative electrode, the cathode. Negative ions move to the positive electrode, the anode. At the electrodes, the ions are discharged, which means that they lose their charge. They become elements. This process is called electrolysis."],
+   ["Which way the ions move", "Opposite charges attract. Positive ions move to the negative electrode, the cathode. Negative ions move to the positive electrode, the anode. In an answer, give both charges. For example: ‘Zinc ions are positive, so they are attracted to the negative electrode.’ At the electrodes, the ions are discharged, which means that they lose their charge. They become elements. This process is called electrolysis."],
    ["Molten lead bromide", "Molten lead bromide contains lead ions, Pb²⁺, and bromide ions, Br⁻. The lead ions move to the cathode, where lead is produced. The bromide ions move to the anode, where bromine is produced. The diagram below shows this."],
    ["Predicting the products", "For a molten compound of two elements, the metal is produced at the cathode. The non-metal is produced at the anode. For example, molten zinc chloride produces zinc at the cathode and chlorine at the anode."]
   ],

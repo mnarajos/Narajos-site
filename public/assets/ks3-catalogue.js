@@ -77,7 +77,9 @@ if (finderHost && window.NarajosTopicFinder) {
       context: "Year " + year + (topic.title ? " · " + topic.title : ""), keywords: String(topic.id || "").replaceAll("-", " "),
       actions: [["Learn", url.pathname + url.search]]};
   }));
-  finderHost.insertAdjacentHTML("afterbegin", window.NarajosTopicFinder.markup);
+  // On the course front the years come first; search sits last, under its own label.
+  finderHost.insertAdjacentHTML("beforeend", '<div class="cf-front"><p class="cf-label">Looking for something?</p>' +
+    window.NarajosTopicFinder.markup + '</div>');
   window.NarajosTopicFinder.mount(finderHost, {groups: [{id: "7", label: "Year 7"}, {id: "8", label: "Year 8"}], entries});
 }
 

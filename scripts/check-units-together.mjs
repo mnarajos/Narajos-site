@@ -30,6 +30,7 @@ try{
   ['It was 24 centimetres, 3 grams, 5 newtons, 0 degrees Celsius, 75 beats per minute and 50 percentage points.',['24 centimetres','3 grams','5 newtons','0 degrees Celsius','75 beats per minute','50 percentage points']],
   ['The band was 70 bp (2.5 × 10⁶ bp), the reading 5.2 ± 0.3 mm, 48 Bq, 1 mm per hour and 20 arbitrary units.',['70 bp','2.5 × 10⁶ bp','5.2 ± 0.3 mm','48 Bq','1 mm per hour','20 arbitrary units']],
   ['A 30 Ω resistor, 500 lux, 18 breaths/min, 20 pixels and an angle of 45 degrees.',['30 Ω','500 lux','18 breaths/min','20 pixels','45 degrees']],
+  ['Relative atomic masses: N = 14, H = 1, Cl = 35.5, O = 16 and v = 5 m/s.',['N = 14','H = 1','Cl = 35.5','O = 16','v = 5 m/s']],
   ['Left alone: 10 men, 3 samples, 2 groups, version 2 of the form, room 12, 5 mgs, 3 Unit tests, Level 3 and H2O.',[]]
  ];
  const joined=await page.evaluate(async cases=>{
@@ -66,6 +67,7 @@ try{
  const sups=[
   ['<p>A 10 mmol dm<sup>−3</sup> glucose solution and 4 mol dm<sup>-3</sup> s<sup>-1</sup> too.</p>',['10 mmol dm−3','4 mol dm-3 s-1']],
   ['<p>Radius 1 × 10<sup>−10</sup> m, and 1 nm = 10<sup>−9</sup> m, rate 5 m<sup>2</sup>.</p>',['1 × 10−10 m','1 nm','10−9 m','5 m2']],
+  ['<p>Aluminium has A<sub>r</sub> = 27 and M<sub>r</sub> of 102.</p>',[' = 27']],
   ['<p>Left alone: Mg<sup>2+</sup>, vitamin B<sup>12</sup>, 3 groups<sup>2</sup> and 10<sup>3</sup> cells.</p>',[]],
   ['<label style="display:flex">Mass 10 mmol dm<sup>−3</sup> end</label>',['10 mmol']]
  ];
