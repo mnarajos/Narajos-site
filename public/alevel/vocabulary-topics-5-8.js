@@ -215,7 +215,7 @@
     {id: "denitrification", term: "Denitrification", variants: ["denitrifying bacteria"], support: "selective",
       meaning: "Microbial reduction of nitrates to nitrogen-containing gases, often nitrogen gas.", here: "It usually takes place where very little oxygen is available."},
     {id: "nitrate", term: "Nitrate", variants: ["nitrates", "nitrate ions"],
-      meaning: "A negatively charged ion containing nitrogen and oxygen.", here: "Plants take up nitrate from soil and can use its nitrogen to make amino acids."},
+      meaning: "A negatively charged ion, NO₃⁻, taken up by plant roots and used to make amino acids and proteins.", here: "Plants take up nitrate from soil and can use its nitrogen to make amino acids."},
     {id: "root-nodule", term: "Root nodule", variants: ["root nodules"], meaning: "A small swelling on some plant roots that houses microbes.", here: "In legumes, the microbes fix nitrogen."}
   ]);
 
@@ -399,9 +399,9 @@
     {id: "summation", term: "Summation", variants: ["summate", "summates"], support: "selective",
       meaning: "Several small changes in membrane voltage add together.", here: "Together they may bring the neurone to threshold and trigger an action potential."},
     {id: "spatial-summation", term: "Spatial summation", support: "selective",
-      meaning: "Changes in membrane voltage from signals arriving at different synapses add together."},
+      meaning: "The addition of changes in potential caused by activity at several synapses on one postsynaptic neurone."},
     {id: "temporal-summation", term: "Temporal summation", support: "selective",
-      meaning: "Changes in membrane voltage from repeated signals arriving in quick succession at one synapse add together."},
+      meaning: "The addition of changes in potential caused by repeated activity at one synapse in quick succession."},
     {id: "inhibitory-synapse", term: "Inhibitory synapse", variants: ["inhibitory synapses"],
       meaning: "A synapse that makes the receiving neurone less likely to fire an action potential."},
     {id: "neuromuscular-junction", term: "Neuromuscular junction", variants: ["neuromuscular junctions", "NMJ"],

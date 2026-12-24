@@ -6441,10 +6441,11 @@
       "id": "a6-16",
       "q": "Several presynaptic neurones releasing neurotransmitter onto one postsynaptic neurone together",
       "a": "spatial summation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1479",
+      "definition": "The addition of changes in potential caused by activity at several synapses on one postsynaptic neurone.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6629,7 +6630,7 @@
       "entry": "SCI-1383",
       "definition": "When one gene affects how another gene shows up in a trait.",
       "result": "agrees",
-      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context. AQA 7402/2 June 2023 Q04.1 uses an allele that masks a second gene as an epistasis example.",
       "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
@@ -7599,10 +7600,11 @@
       "id": "hormones-3",
       "q": "Raises blood glucose in the fight-or-flight response",
       "a": "adrenaline",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1477",
+      "definition": "A hormone released by the adrenal glands that raises blood glucose in the fight-or-flight response.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7972,40 +7974,44 @@
       "id": "where-31",
       "q": "Where in the eye are rods and cones found?",
       "a": "retina",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1478",
+      "definition": "The light-sensitive layer of the eye containing rod and cone photoreceptors.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "ions-1",
       "q": "The ions that lower the pH of a solution when their concentration rises",
       "a": "hydrogen ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1469",
+      "definition": "Positively charged hydrogen atoms (H⁺); a rise in their concentration lowers pH.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "ions-2",
       "q": "The ions in haemoglobin that oxygen binds to",
       "a": "iron ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1470",
+      "definition": "Positively charged iron atoms; iron(II) ions (Fe²⁺) in haemoglobin bind oxygen.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "ions-3",
       "q": "The ions co-transported with glucose or amino acids into epithelial cells of the ileum",
       "a": "sodium ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1471",
+      "definition": "Positively charged sodium atoms (Na⁺).",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8021,10 +8027,11 @@
       "id": "ions-5",
       "q": "The ions actively transported out of the axon, three for every two potassium ions in",
       "a": "sodium ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1471",
+      "definition": "Positively charged sodium atoms (Na⁺).",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8049,40 +8056,44 @@
       "id": "ions-8",
       "q": "The ions that form part of DNA, RNA, and ATP",
       "a": "phosphate ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "AQA A-level Biology 7402 §3.1.8 explicitly describes phosphate ions as components of DNA and ATP; the RNA extension is consistent with nucleotide structure. No same-sense A-level dictionary entry was found."
+      "entry": "SCI-1472",
+      "definition": "Negatively charged ions containing phosphorus and oxygen, PO₄³⁻.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "ions-9",
       "q": "The ions that mycorrhizae help plant roots absorb, used to make ATP, nucleic acids, and phospholipids",
       "a": "phosphate ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1472",
+      "definition": "Negatively charged ions containing phosphorus and oxygen, PO₄³⁻.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "ions-10",
       "q": "The ions that diffuse into the presynaptic neurone when an action potential arrives, causing vesicles to fuse with the membrane",
       "a": "calcium ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1473",
+      "definition": "Positively charged calcium atoms (Ca²⁺).",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "ions-11",
       "q": "The ions released from the sarcoplasmic reticulum that cause tropomyosin to move",
       "a": "calcium ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1473",
+      "definition": "Positively charged calcium atoms (Ca²⁺).",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8098,10 +8109,11 @@
       "id": "ions-13",
       "q": "The ions that combine with electrons and oxygen to form water at the end of the electron transfer chain",
       "a": "hydrogen ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1469",
+      "definition": "Positively charged hydrogen atoms (H⁺); a rise in their concentration lowers pH.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8117,20 +8129,22 @@
       "id": "ions-15",
       "q": "The ions taken up by plant roots and used to make amino acids and proteins",
       "a": "nitrate ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1475",
+      "definition": "A negatively charged ion, NO₃⁻, taken up by plant roots and used to make amino acids and proteins.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "ions-16",
       "q": "The ions produced by saprobionts from nitrogen compounds in dead organisms",
       "a": "ammonium ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry for ammonification was found; denitrification is a different nitrogen-cycle process."
+      "entry": "SCI-1474",
+      "definition": "Positively charged ions, NH₄⁺; they can be produced when decomposers break down nitrogen-containing material.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8381,10 +8395,11 @@
       "id": "confused-24",
       "q": "NAD or NADP? The coenzyme reduced in the light-dependent reaction",
       "a": "NADP",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1476",
+      "definition": "A coenzyme that accepts protons and electrons in the light-dependent reaction of photosynthesis.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8538,20 +8553,22 @@
       "id": "confused-39",
       "q": "Spatial or temporal summation? Several presynaptic neurones release neurotransmitter together",
       "a": "spatial summation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1479",
+      "definition": "The addition of changes in potential caused by activity at several synapses on one postsynaptic neurone.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-40",
       "q": "Spatial or temporal summation? One presynaptic neurone releases neurotransmitter many times in quick succession",
       "a": "temporal summation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1480",
+      "definition": "The addition of changes in potential caused by repeated activity at one synapse in quick succession.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",

@@ -6759,7 +6759,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
-      "aliases": [],
+      "aliases": [
+        "GPP"
+      ],
       "links": []
     },
     {
@@ -9482,7 +9484,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
-      "aliases": [],
+      "aliases": [
+        "NPP"
+      ],
       "links": []
     },
     {
@@ -19502,7 +19506,7 @@
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
+      "note": "A gene that prevents pigment production can hide the effect of a second gene that controls pigment colour.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
       "aliases": [],
       "links": []
@@ -20389,7 +20393,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
-      "aliases": [],
+      "aliases": [
+        "NPP"
+      ],
       "links": []
     },
     {
@@ -20403,7 +20409,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
-      "aliases": [],
+      "aliases": [
+        "GPP"
+      ],
       "links": []
     },
     {
@@ -20776,6 +20784,205 @@
       "aliases": [
         "windpipe"
       ],
+      "links": []
+    },
+    {
+      "id": "SCI-1469",
+      "term": "hydrogen ions",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Positively charged hydrogen atoms (H⁺); a rise in their concentration lowers pH.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [
+        "hydrogen ion",
+        "H+",
+        "H⁺"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1470",
+      "term": "iron ions",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Positively charged iron atoms; iron(II) ions (Fe²⁺) in haemoglobin bind oxygen.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "iron ion",
+        "Fe2+",
+        "Fe²⁺"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1471",
+      "term": "sodium ions",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Positively charged sodium atoms (Na⁺).",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Sodium ions are co-transported with glucose and amino acids in the ileum. In neurones they are actively transported out by the sodium-potassium pump.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "sodium ion",
+        "Na+",
+        "Na⁺"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1472",
+      "term": "phosphate ions",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Negatively charged ions containing phosphorus and oxygen, PO₄³⁻.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Phosphate groups occur in DNA, RNA and ATP.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [
+        "phosphate ion",
+        "phosphate",
+        "PO4",
+        "PO₄³⁻"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1473",
+      "term": "calcium ions",
+      "sense": "AQA A-level Biology",
+      "definition": "Positively charged calcium atoms (Ca²⁺).",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Calcium ions entering a presynaptic neurone trigger neurotransmitter release. In muscle they cause tropomyosin to move, exposing binding sites on actin.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "calcium ion",
+        "Ca2+",
+        "Ca²⁺"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1474",
+      "term": "ammonium ions",
+      "sense": "AQA A-level Biology",
+      "definition": "Positively charged ions, NH₄⁺; they can be produced when decomposers break down nitrogen-containing material.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [
+        "ammonium ion",
+        "ammonium",
+        "NH4+",
+        "NH₄⁺"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1475",
+      "term": "nitrate ions",
+      "sense": "AQA A-level Biology",
+      "definition": "A negatively charged ion, NO₃⁻, taken up by plant roots and used to make amino acids and proteins.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [
+        "nitrate ion",
+        "nitrate",
+        "NO3-",
+        "NO₃⁻"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1476",
+      "term": "nadp",
+      "sense": "AQA A-level Biology",
+      "definition": "A coenzyme that accepts protons and electrons in the light-dependent reaction of photosynthesis.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1477",
+      "term": "adrenaline",
+      "sense": "AQA A-level Biology",
+      "definition": "A hormone released by the adrenal glands that raises blood glucose in the fight-or-flight response.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1478",
+      "term": "retina",
+      "sense": "AQA A-level Biology",
+      "definition": "The light-sensitive layer of the eye containing rod and cone photoreceptors.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1479",
+      "term": "spatial summation",
+      "sense": "AQA A-level Biology",
+      "definition": "The addition of changes in potential caused by activity at several synapses on one postsynaptic neurone.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Several presynaptic neurones can release neurotransmitter onto one postsynaptic neurone together.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1480",
+      "term": "temporal summation",
+      "sense": "AQA A-level Biology",
+      "definition": "The addition of changes in potential caused by repeated activity at one synapse in quick succession.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "One presynaptic neurone can release neurotransmitter many times in quick succession.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
       "links": []
     }
   ]

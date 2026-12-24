@@ -2602,7 +2602,7 @@
     "entry": null
   },
   "nitrate": {
-    "entry": null
+    "entry": "SCI-1475"
   },
   "weathering": {
     "entry": null
@@ -2659,10 +2659,10 @@
     "entry": null
   },
   "spatial-summation": {
-    "entry": null
+    "entry": "SCI-1479"
   },
   "temporal-summation": {
-    "entry": null
+    "entry": "SCI-1480"
   },
   "a-band": {
     "entry": null
