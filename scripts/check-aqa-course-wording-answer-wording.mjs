@@ -163,7 +163,36 @@ const pairs={
   "gcse-thermal-energy": "SCI-0469",
   "gcse-photosynthesis": "SCI-1178"
 };
+Object.assign(pairs, {
+  "gcse-covalent-bond": "SCI-0223",
+  "gcse-polymer": "SCI-0686",
+  "gcse-intermolecular-forces": "SCI-0468",
+  "gcse-oxidation-foundation": "SCI-0627",
+  "gcse-reduction-foundation": "SCI-0763",
+  "gcse-reactivity-series": "SCI-0753",
+  "gcse-dynamic-equilibrium": "SCI-0275",
+  "gcse-cracking": "SCI-0224",
+  "gcse-chromatography": "SCI-0158",
+  "gcse-solvent": "SCI-0842",
+  "gcse-conservation-energy": "SCI-0202",
+  "gcse-efficiency": "SCI-0282",
+  "gcse-pressure": "SCI-0702",
+  "gcse-wavelength": "SCI-0973",
+  "gcse-refraction-foundation": "SCI-0769",
+  "gcse-refraction": "SCI-0769",
+  "gcse-magnetic-field": "SCI-0514",
+  "gcse-proportional": "SCI-0718",
+  "gcse-resolution-measurement": "SCI-0791",
+  "gcse-independent-variable": "SCI-0453",
+  "gcse-dependent-variable": "SCI-0241",
+  "gcse-control-variable": "SCI-0214",
+  "gcse-repeatable": "SCI-0781",
+  "gcse-anomaly": "SCI-0051",
+  "gcse-gamma-ray": "SCI-0385",
+  "gcse-acid-rain": "SCI-0012"
+});
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
 assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
+assert.match(words.find(w=>w.id==='gcse-gamma-ray').here,/unstable atom/);
 console.log('Course-specific wording: course splits, sixteen saved-card moves, picture links and reviewed glossary definitions checked.');

@@ -1818,11 +1818,11 @@ window.SiteVocabularyData.push({
     {id:"gcse-ionic-bond", term:"Ionic bond", variants:["ionic bonds","ionic bonding"], support:"selective",
       meaning:"The strong electrostatic attraction between oppositely charged ions."},
     {id:"gcse-covalent-bond", term:"Covalent bond", variants:["covalent bonds","covalent bonding"],
-      meaning:"A shared pair of electrons that holds atoms together."},
+      meaning:"A strong bond formed when atoms share a pair of electrons."},
     {id:"gcse-polymer", term:"Polymer", variants:["polymers"],
-      meaning:"A large molecule made from many repeating smaller units."},
+      meaning:"A large molecule made by joining many smaller repeating units."},
     {id:"gcse-intermolecular-forces", term:"Intermolecular forces", variants:["intermolecular force"], support:"selective",
-      meaning:"Forces of attraction between molecules.", here:"These are separate from the covalent bonds within each molecule."}
+      meaning:"An attraction between molecules, generally weaker than bonds within molecules.", here:"These are separate from the covalent bonds within each molecule."}
   ]);
 
   group("chemistry", ["c3"], "/science-catch-up/lesson/?topic=reacting-masses", [
@@ -1841,18 +1841,18 @@ window.SiteVocabularyData.push({
       meaning:"A molten or dissolved substance containing mobile ions that carry electric current."},
     {id:"gcse-oxidation-foundation", term:"Oxidation", variants:["oxidised","oxidized"], tiers:["F"], support:"selective",
       match:{cue:"oxygen|oxide"},
-      meaning:"In reactions involving oxygen, oxidation means gaining oxygen."},
+      meaning:"A chemical change in which a substance gains oxygen."},
     {id:"gcse-oxidation", term:"Oxidation", variants:["oxidised","oxidized"], tiers:["FH"], support:"selective",
       meaning:"Gain of oxygen or loss of electrons.", here:"At the positive electrode during electrolysis, negative ions can lose electrons."},
     {id:"gcse-reduction-foundation", term:"Reduction (chemistry)", variants:["reduction","reduced"], tiers:["F"],
       match:{cue:"oxygen|oxide"},
-      meaning:"In reactions involving metal oxides, reduction means losing oxygen."},
+      meaning:"A chemical change in which a substance loses oxygen."},
     {id:"gcse-reduction", term:"Reduction (chemistry)", variants:["reduction","reduced"], tiers:["FH"], match:{cue:"electron|oxygen|oxide|redox|electrolysis|metal"},
       meaning:"Loss of oxygen or gain of electrons."},
     {id:"gcse-neutralisation", term:"Neutralisation", variants:["neutralization","neutralise","neutralised"],
       meaning:"A reaction between an acid and a base that produces a salt and water."},
     {id:"gcse-reactivity-series", term:"Reactivity series",
-      meaning:"A list of metals ordered by how readily they react."}
+      meaning:"A ranking of metals by how readily they lose electrons and react."}
   ]);
 
   group("chemistry", ["c5"], "/science-catch-up/lesson/?topic=reaction-profiles", [
@@ -1879,7 +1879,7 @@ window.SiteVocabularyData.push({
       meaning:"A substance that increases the rate of a reaction without being used up."},
     {id:"gcse-dynamic-equilibrium", term:"Dynamic equilibrium", variants:["equilibrium"],
       match:{cue:"reaction|reactant|product|closed|forward|reverse"}, support:"selective",
-      meaning:"In a closed system, the forward and reverse reactions continue at the same rate.", here:"The amounts of reactants and products stay constant."},
+      meaning:"The state in a closed system in which the forward and reverse reactions continue at equal rates, so concentrations remain constant."},
     {id:"gcse-reversible-reaction", term:"Reversible reaction", variants:["reversible reactions"],
       meaning:"A reaction in which products can react to form the original reactants."}
   ]);
@@ -1890,16 +1890,16 @@ window.SiteVocabularyData.push({
     {id:"gcse-fractional-distillation", term:"Fractional distillation", support:"selective",
       meaning:"Separating a mixture into fractions using differences in boiling points."},
     {id:"gcse-cracking", term:"Cracking", match:{cue:"hydrocarbon|alkane|alkene|oil|molecule"},
-      meaning:"Breaking long hydrocarbon molecules into smaller, more useful molecules."},
+      meaning:"Breaking long-chain hydrocarbons into smaller, more useful molecules using heat and often a catalyst."},
     {id:"gcse-alkene", term:"Alkene", variants:["alkenes"],
       meaning:"An unsaturated hydrocarbon containing at least one carbon–carbon double bond."}
   ]);
 
   group("chemistry", ["c8"], "/science-catch-up/lesson/?topic=chromatography", [
     {id:"gcse-chromatography", term:"Chromatography", support:"selective",
-      meaning:"A method for separating substances in a mixture as they move through or over another material."},
+      meaning:"Separating a mixture because different substances move at different rates through a stationary medium."},
     {id:"gcse-solvent", term:"Solvent", variants:["solvents"],
-      meaning:"A liquid that dissolves another substance.", example:"Water is the solvent in salt water."},
+      meaning:"The liquid that dissolves a solute.", example:"Water is the solvent in salt water."},
     {id:"gcse-solute", term:"Solute", variants:["solutes"],
       meaning:"The substance that dissolves in a solvent."},
     {id:"gcse-formulation", term:"Formulation", variants:["formulations"], support:"selective",
@@ -1924,13 +1924,13 @@ window.SiteVocabularyData.push({
     {id:"gcse-energy-store", term:"Energy store", variants:["energy stores"],
       meaning:"A way of describing how energy is held in a system, such as kinetic or gravitational potential stores."},
     {id:"gcse-conservation-energy", term:"Conservation of energy", variants:["energy is conserved","energy conserved"],
-      meaning:"Energy cannot be created or destroyed, but it can be transferred between stores."},
+      meaning:"Energy cannot be created or destroyed; it is transferred between stores."},
     {id:"gcse-work-done", term:"Work done", support:"selective",
       meaning:"Energy transferred when a force moves an object through a distance.", here:"When the force acts in the direction of movement, work done = force × distance."},
     {id:"gcse-power", term:"Power", match:{cue:"energy|transfer|watt|time|electri|device"},
       meaning:"The rate at which energy is transferred or work is done."},
     {id:"gcse-efficiency", term:"Efficiency",
-      meaning:"The useful energy output divided by the total energy input, often expressed as a percentage."}
+      meaning:"The useful energy output divided by total energy input, often given as a percentage."}
   ]);
 
   group("physics", ["p2","p7"], "/science-catch-up/lesson/?topic=current-potential-difference", [
@@ -1957,7 +1957,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-internal-energy", term:"Internal energy",
       meaning:"The total kinetic and potential energy of the particles in a system.", here:"Heating a substance either raises its temperature or changes its state."},
     {id:"gcse-pressure", term:"Pressure", match:{cue:"gas|force|area|particle|liquid|surface"},
-      meaning:"Force per unit area.", here:"In a gas, collisions with a surface exert pressure."}
+      meaning:"The perpendicular force acting on a surface divided by the area over which it acts.", here:"In a gas, collisions with a surface exert pressure."}
   ]);
 
   group("physics", ["p4"], "/science-catch-up/lesson/?topic=decay-half-life", [
@@ -1989,7 +1989,7 @@ window.SiteVocabularyData.push({
 
   group("physics", ["p6"], "/science-catch-up/lesson/?topic=wave-motion", [
     {id:"gcse-wavelength", term:"Wavelength", variants:["wavelengths"],
-      meaning:"The distance between corresponding points on neighbouring waves."},
+      meaning:"Distance between adjacent points in the same phase, such as crest to crest."},
     {id:"gcse-frequency", term:"Frequency",
       meaning:"The number of waves passing a point each second.", example:"It is measured in hertz."},
     {id:"gcse-amplitude", term:"Amplitude",
@@ -1997,14 +1997,14 @@ window.SiteVocabularyData.push({
     {id:"gcse-infrared-radiation", term:"Infrared radiation", variants:["infrared"], support:"selective",
       meaning:"A type of electromagnetic radiation that can transfer energy by heating."},
     {id:"gcse-refraction-foundation", term:"Refraction", tiers:["F"], support:"selective",
-      meaning:"A change in direction that can happen when a wave passes from one material into another."},
+      meaning:"A wave changing speed, and often direction, when entering a new medium."},
     {id:"gcse-refraction", term:"Refraction", tiers:["FH"], support:"selective",
-      meaning:"A change in the direction of a wave as its speed changes at a boundary.", here:"A wave travelling straight across the boundary may change speed without changing direction."}
+      meaning:"A wave changing speed, and often direction, when entering a new medium.", here:"A wave travelling straight across the boundary may change speed without changing direction."}
   ]);
 
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
     {id:"gcse-magnetic-field", term:"Magnetic field", variants:["magnetic fields"],
-      meaning:"The region where a magnetic material or moving charge can experience a magnetic force."},
+      meaning:"A region where magnetic forces can act on magnets, magnetic materials or moving charges."},
     {id:"gcse-electromagnet", term:"Electromagnet", variants:["electromagnets"],
       meaning:"A magnet produced by an electric current, often in a coil around an iron core."},
     {id:"gcse-motor-effect", term:"Motor effect", tiers:["FH"], support:"selective",
@@ -2027,21 +2027,21 @@ window.SiteVocabularyData.push({
       match:{cue:"graph|axis|line|slope|velocity|distance|time"}, support:"selective",
       meaning:"The change vertically on a graph divided by the corresponding change horizontally.", here:"The gradient describes the steepness of the graph."},
     {id:"gcse-proportional", term:"Directly proportional", variants:["directly proportional","direct proportion"], support:"selective",
-      meaning:"Two quantities change by the same multiplying factor.", example:"If one doubles, the other doubles."},
+      meaning:"Describes quantities that change in a fixed ratio.", example:"If one doubles, the other doubles."},
     {id:"gcse-resolution-measurement", term:"Resolution (instrument)", variants:["resolution"],
       match:{cue:"instrument|scale|reading|measure|ruler|balance|division|display"},
-      meaning:"The smallest change in a quantity that produces a detectable change in an instrument's reading.",
+      meaning:"The smallest change in a measured quantity that an instrument can distinguish.",
       sources:[refs.science,"https://filestore.aqa.org.uk/resources/science/AQA-SCIENCE-GCSE-SUBJECT-VOCAB.PDF"]},
     {id:"gcse-independent-variable", term:"Independent variable", variants:["independent variables"],
-      meaning:"The factor deliberately changed in an investigation."},
+      meaning:"The factor whose values an investigator deliberately changes or selects."},
     {id:"gcse-dependent-variable", term:"Dependent variable", variants:["dependent variables"],
-      meaning:"The factor measured in an investigation."},
+      meaning:"The outcome that is measured or recorded to see whether it changes with the independent variable."},
     {id:"gcse-control-variable", term:"Control variable", variants:["control variables"],
-      meaning:"A factor kept the same so its effect does not confuse the comparison."},
+      meaning:"A factor other than the independent variable that could affect the outcome and is kept constant or monitored."},
     {id:"gcse-repeatable", term:"Repeatable", variants:["repeatability"],
-      meaning:"Giving similar results when the same person repeats a measurement with the same method and equipment."},
+      meaning:"Describes results that agree closely when the same person repeats the same procedure with the same apparatus."},
     {id:"gcse-anomaly", term:"Anomalous result", variants:["anomalous results","anomaly","anomalies"],
-      meaning:"A result that does not fit the pattern of the other results."}
+      meaning:"A value that appears inconsistent with the rest of a data set and should be investigated."}
   ]);
 
   // Group defaults are useful only when the linked lesson teaches the
@@ -2306,10 +2306,10 @@ window.SiteVocabularyData.push({
   const refs = { biology: spec + "biology-subject-content", chemistry: spec + "chemistry-subject-content", physics: spec + "physics-subject-content" };
   const added = [
     {"id":"gcse-genetic-engineering","term":"Genetic engineering","subjects":["biology"],"topics":["b6"],"meaning":"Changing the genome of an organism by transferring a gene from one organism into another of a different species."},
-    {"id":"gcse-gamma-ray","term":"Gamma ray","variants":["gamma rays"],"subjects":["physics"],"topics":["p6"],"meaning":"A very high-energy wave that comes from the nucleus of an unstable atom."},
+    {"id":"gcse-gamma-ray","term":"Gamma ray","variants":["gamma rays"],"subjects":["physics"],"topics":["p6"],"meaning":"High-energy electromagnetic radiation emitted by some atomic nuclei.","here":"Gamma rays can be emitted by the nucleus of an unstable atom."},
     {"id":"gcse-biotic-factor","term":"Biotic factor","variants":["biotic factors"],"subjects":["biology"],"topics":["b7"],"meaning":"A living factor that can affect the population of an organism, such as food, predators, competitors, and disease."},
     {"id":"gcse-alkane","term":"Alkane","variants":["alkanes"],"subjects":["chemistry"],"topics":["c7"],"meaning":"A saturated hydrocarbon containing only single carbon–carbon bonds."},
-    {"id":"gcse-acid-rain","term":"Acid rain","subjects":["chemistry"],"topics":["c9"],"meaning":"Rain that is more acidic than normal because of gases such as sulfur dioxide in the air."},
+    {"id":"gcse-acid-rain","term":"Acid rain","subjects":["chemistry"],"topics":["c9"],"meaning":"Precipitation made unusually acidic, largely by sulfur dioxide and nitrogen oxides reacting in the atmosphere."},
     {"id":"gcse-ultraviolet","term":"Ultraviolet","subjects":["physics"],"topics":["p6"],"meaning":"Electromagnetic radiation shorter in wavelength than visible violet light."},
     {"id":"gcse-classification","term":"Classification","subjects":["biology"],"topics":["b6"],"meaning":"Grouping living things based on other organisms they are related to and features they have in common."},
     {"id":"gcse-species","term":"Species","subjects":["biology"],"topics":["b6","b7"],"meaning":"A group of living things that can breed together to produce fertile offspring."},
