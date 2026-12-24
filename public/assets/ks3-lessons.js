@@ -649,7 +649,7 @@ export const curriculum = {
       { caption: "What a pupil sees in two rock samples", headers: ["Sample", "Visible clues"], rows: [["A", "Layers with grains stuck together"], ["B", "Interlocking mineral crystals"]] },
       "Look at both rock photos. Find grains in layers and crystals that fit together.",
       ["[Sediment] can settle in layers. Its grains can be pressed and cemented together to form [sedimentary rock]. When molten rock cools and solidifies, crystals can grow to form [igneous rock].",
-       "Existing rock can change under heat or pressure while staying solid. This can make [metamorphic rock]. Layers alone may be ambiguous. Use clues such as the grains or crystals and how they fit together."],
+       "Existing rock can change under heat or pressure while staying solid. This can make [metamorphic rock]. Layers alone may be ambiguous. Use clues such as the grains or crystals and how they fit together. The photos below show two rocks."],
       [
         check("Which process could make the layered, cemented grains in the sandstone?", "Sediment settles and becomes compacted and cemented.", "Sediment layers can build up. Pressure and cementing turn them into rock.", [
           ["Molten rock cools into crystals.", "That is how igneous rock forms. Sample A shows cemented grains in layers."],
@@ -704,7 +704,7 @@ export const curriculum = {
       { type: "flow", caption: "An iron strip is placed in copper sulfate solution", panels: ["Grey iron in blue solution", "A reddish copper coating appears", "Iron enters the solution"] },
       "Find the new solid coating on the metal strip.",
       ["[Reactivity] describes how readily a substance reacts. In [displacement], a more reactive metal can take the place of a less reactive metal in a compound in solution.",
-       "An iron strip forms a copper coating in copper sulfate solution. Iron displaces copper from its compound, so this is evidence that iron is more reactive than copper."],
+       "An iron strip forms a copper coating in copper sulfate solution. Iron displaces copper from its compound, so this is evidence that iron is more reactive than copper. The photo below shows copper on an iron wire."],
       [
         check("An iron strip gets a copper coating in copper sulfate solution. Which metal is more reactive?", "Iron", "Iron displaces copper from its compound, so iron is more reactive.", [
           ["Copper", "Copper is the metal that was displaced. The metal that displaces it is more reactive."],
@@ -724,7 +724,7 @@ export const motionLessons = [
   lesson("journey-speed", "Motion and Pressure · Speed", "Can a shorter journey still be the faster one?",
     { type: "bars", caption: "Distance covered in the same 5 seconds", max: 20, bars: [["Runner",10,"m"],["Cyclist",20,"m"]] },
     "Compare how far the runner and the cyclist travel in the same time.",
-    ["[Average speed] is the total distance divided by the total time. If we measure in metres and seconds, the answer tells us *metres per second*.",
+    ["[Average speed] is the total distance divided by the total time. If we measure in metres and seconds, the answer tells us *metres per second*. The cameras in the photo below help to find the average speed of a car.",
      "The runner covers 10 m in 5 s, an average of 2 m/s. The cyclist covers 20 m in 5 s, an average of 4 m/s. With equal times, the greater distance gives the higher average speed. A shorter journey can still be faster: 10 m in 2 s is 5 m/s, while 20 m in 10 s is 2 m/s."],
     [
       check("An athlete covers 15 m in 5 s. What is their average speed?", "3 m/s", "15 m divided by 5 s gives 3 m/s.", [
@@ -742,7 +742,7 @@ export const motionLessons = [
     { type: "moments", caption: "A simple seesaw with equal weights and a movable load" },
     "Both weights are 10 N. Read the moment on each side.",
     ["A force can turn an object about a [pivot]. The *turning effect*, called a [moment], depends on the force and its perpendicular distance from the pivot.",
-     "Both forces in the model act downwards. Moving one outwards increases its moment. The seesaw balances when the moments acting in opposite directions are equal."],
+     "Both forces in the model act downwards. Moving one outwards increases its moment. The seesaw balances when the moments acting in opposite directions are equal. The photo below shows a crane that uses the same idea."],
     [
       check("Where should the right weight go to balance the left weight?", "The same distance from the pivot", "With equal forces, equal distances give equal moments.", [
         ["Closer to the pivot than the left weight", "The same weight closer to the pivot produces a smaller moment."],

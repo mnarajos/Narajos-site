@@ -48,10 +48,10 @@ try {
         if (await id('w').count()) assert.equal(await id('ansb').count(), 0, `${where}: a written task has marking points instead`);
         else {
           assert.equal(await id('ansb').isHidden(), true, `${where}: Show answer is not there at first`);
-          await run(15000); assert.equal(await id('ansb').isHidden(), true, `${where}: waiting without a hint does not bring it`);
-          await id('hintb').click(); await run(9000);
+          await page.clock.fastForward(15000); assert.equal(await id('ansb').isHidden(), true, `${where}: waiting without a hint does not bring it`);
+          await id('hintb').click(); await page.clock.fastForward(9000);
           assert.equal(await id('ansb').isHidden(), true, `${where}: not there after 9 seconds`);
-          await run(1200); assert.equal(await id('ansb').isVisible(), true, `${where}: there after 10 seconds`);
+          await page.clock.fastForward(1200); assert.equal(await id('ansb').isVisible(), true, `${where}: there after 10 seconds`);
           const [h, a] = [await id('hintb').boundingBox(), await id('ansb').boundingBox()];
           assert.ok(a.y > h.y && a.width > h.width * 1.8, `${where}: on its own line, at full width`);
           const pick = id('task').locator('input[type=radio]').nth(1), has = await pick.count(); if (has) await pick.check();
@@ -80,25 +80,36 @@ try {
     await page.addInitScript(([k, ids]) => localStorage.setItem(k, JSON.stringify({ st: { area: 'core', adv: Object.fromEntries(ids.map(i => [i, true])), res: Object.fromEntries(ids.map(i => [i, 'ind'])) }, runs: [], cid: 0 })), [key, ids]);
     await page.clock.install(); await page.goto(site.base + path); await page.clock.runFor(500);
     const b = page.locator(`#tasks .rt-ans[data-id="${qid}"]`);
-    await page.locator(`#tasks .rt-row [data-act="hint"][data-id="${qid}"]`).click(); await page.clock.runFor(9000);
+    await page.locator(`#tasks .rt-row [data-act="hint"][data-id="${qid}"]`).click(); await page.clock.fastForward(9000);
     assert.equal(await b.isHidden(), true, `${path}: not there after 9 seconds`);
-    await page.clock.runFor(1200); assert.equal(await b.isVisible(), true, `${path}: there after 10 seconds`);
+    await page.clock.fastForward(1200); assert.equal(await b.isVisible(), true, `${path}: there after 10 seconds`);
     await b.click(); const right = (await page.locator(`#ans-${qid} p b`).first().innerText()).trim(); shown++;
     await page.locator('#tasks label.opt').filter({ hasText: right }).locator('input').check();
     await page.locator('#tasks [data-act="check"]').click(); await page.clock.runFor(200);
     assert.match(await page.locator('#tasks .fb.good').first().innerText(), /Correct\./, `${path}: the shown answer is correct`);
     await page.close();
   }
-  { // A question with no hint (Human Biology, Apply) offers Show answer after a wrong answer, and not before.
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } }); page.on('pageerror', e => errors.push(`no hint: ${e.message}`));
-    await page.addInitScript(() => localStorage.setItem('nj-hb-micro-v1', JSON.stringify({ st: { area: 'apply', adv: { a1: true }, res: { a1: 'self:3/5' } }, runs: [], cid: 0 })));
-    await page.goto(site.base + '/human-biology/bacteria-antibiotics/');
-    await page.locator('#tasks .rt-row').first().waitFor();
-    const b = page.locator('#tasks .rt-ans'); assert.equal(await page.locator('#tasks .rt-row [data-act="hint"]').count(), 0, 'this question has no hint');
-    assert.equal(await b.isHidden(), true, 'no hint: Show answer is not there before an attempt');
-    const wrong = page.locator('#tasks input[type=radio]:not([value="0"])').first(); await wrong.check(); await page.locator('#tasks [data-act="check"]').click();
-    await b.waitFor({ state: 'visible' }); await b.click(); shown++;
-    assert.match(await page.locator('#tasks .rt-box:visible').last().innerText(), /^Answer/, 'no hint: the answer opens after a wrong answer');
+  // Every question in both antibiotic simulations has a hint, and the shown answer is right when it is given. Questions that
+  // use the student's own runs are checked for the hint only.
+  for (const [path, key] of [['/alevel/antimicrobial-agar/', 'nj-rp6-v1'], ['/human-biology/bacteria-antibiotics/', 'nj-hb-micro-v1']]) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } }); page.setDefaultTimeout(8000); page.on('pageerror', e => errors.push(`${path}: ${e.message}`));
+    await page.addInitScript(k => { if (window.name.startsWith('seed:')) { localStorage.setItem(k, window.name.slice(5)); window.name = ''; } }, key);
+    await page.clock.install(); await page.goto(site.base + path); await page.clock.runFor(300);
+    const list = await page.evaluate(() => window.__rp6.SECTIONS.flatMap((s, sec) => s.tasks.map((t, n) => ({ id: t.id, type: t.type, sec, area: s.area, own: !!t.m, before: s.tasks.slice(0, n).map(x => x.id), hint: t.hint || (t.v && t.v[0].hint) || '' }))).filter(t => !['info', 'run'].includes(t.type)));
+    for (const q of list) {
+      const where = `${path} ${q.id}`; assert.ok(q.hint.length > 20, `${where}: there is a hint`);
+      if (q.area === 'core' || q.own || !['mcq', 'multi', 'num'].includes(q.type)) continue;
+      const st = { area: q.area, sec: q.sec, adv: Object.fromEntries(q.before.map(i => [i, true])), res: Object.fromEntries(q.before.map(i => [i, 'ind'])) };
+      await page.evaluate(v => { window.name = 'seed:' + v; }, JSON.stringify({ st, runs: [], cid: 0 })); await page.goto(site.base + path); await page.clock.runFor(300);
+      const task = page.locator(`#task-${q.id}`), act = a => task.locator(`.rt-row [data-act="${a}"]`);
+      assert.equal(await act('ans').isHidden(), true, `${where}: Show answer is not there at first`);
+      await act('hint').click(); await page.clock.fastForward(10500); await act('ans').click(); shown++;
+      const right = await page.evaluate(id => { const t = window.__rp6.find(id); return t.type === 'num' ? String((t.v ? t.v[0] : t).ans(null)) : (t.v ? t.v[0].opts : t.opts).flatMap((o, i) => o.ok ? [i] : []); }, q.id);
+      if (q.type === 'num') { const text = (await page.locator(`#ans-${q.id}`).innerText()).replace(/(\d)[\s,](?=\d{3}\b)/g, '$1'), [m, e] = Number(right).toExponential().split('e+'); assert.ok(text.includes(right) || text.includes(`${m} × 10${'⁰¹²³⁴⁵⁶⁷⁸⁹'[e]}`), `${where}: the answer gives ${right}`); await task.locator(`#in-${q.id}`).fill(right); }
+      else for (const i of right) await task.locator(`input[value="${i}"]`).first().check();
+      await task.locator(`[data-act="${q.type === 'mcq' ? 'check' : q.type}"]`).click(); await page.clock.runFor(200);
+      assert.equal(await task.locator('.fb.good').count(), 1, `${where}: the shown answer is correct`); followed++;
+    }
     await page.close();
   }
   assert.deepEqual(errors, [], 'no page errors');

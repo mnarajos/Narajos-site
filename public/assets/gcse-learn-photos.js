@@ -4,9 +4,116 @@ import { antibodySpecific, outputOverTwoDays, phagocytosisStages } from "./gcse-
 import { bloodVesselSections, coronaryNarrowed, doubleCirculation, extractionByReactivity, heartSection, heatingWaterAluminium, oxygenToCarbon, resistorsTwoWays, specificHeatApparatus, thermistorLdrGraphs, wireLengthGraph } from "./gcse-learn-figures.js";
 import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureCellImage, metalStructure, plantCellLabelled, sodiumChlorideDotCross } from "./gcse-learn-figures.js";
 import { agarCubes, alphaEquation, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel, xylemPhloemArrows } from "./gcse-learn-figures.js";
+import { antibodyTwoResponses, directAlternating, energyUsefulWasted, enzymeTemperatureCurve, flemingDirections, gasCollisions, glucoseAfterMeal, halfLifeGraph, heartRateExercise, heatingTwoFlats, iodineSpottingTile, ionGradientBars, leadBromideCell, lockKeyDenatured, menstrualHormoneRoles, nationalGridFlow, powerTwoMotors, profileEndothermic, profileExothermic, punnettHeterozygous, reflexArcFlow, synapseGap, threeCoreCable, velocityTimeThree } from "./gcse-learn-figures.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
+  "b1-active": [
+    {after: 2, build: ionGradientBars},
+    {after: 2, id: "lettuce-roots-hydroponics", title: "Lettuce roots",
+      note: "This lettuce was grown in a plastic tube, not in soil. Water that contains mineral ions flows past its roots. The root hair cells absorb the ions."}
+  ],
+  "b2-enzymes": [
+    {after: 1, build: lockKeyDenatured},
+    {after: 2, build: enzymeTemperatureCurve},
+    {after: 3, id: "fried-egg-white-set", title: "Egg white after heating",
+      note: "Egg white contains a lot of protein. Raw egg white is clear. The high temperature has changed the shape of the protein molecules, so the egg white is now white and solid. It does not change back when it cools."}
+  ],
+  "b2-enzymes2": [
+    {after: 1, id: "iodine-spotting-tiles-and-stop-clock", title: "Equipment for this practical",
+      note: "Each hollow in the two spotting tiles holds a drop of iodine solution. One drop has turned blue-black. The test tubes are in a rack. The stop-clock measures the time."},
+    {after: 2, build: iodineSpottingTile}
+  ],
+  "b3-vaccination": [
+    {after: 0, id: "vaccination-injection", title: "A vaccination",
+      note: "A healthcare worker injects a vaccine into a person’s upper arm."},
+    {after: 3, build: antibodyTwoResponses}
+  ],
+  "b4-exercise": [
+    {after: 0, id: "oxygen-use-test-on-treadmill", title: "A fitness test",
+      note: "This soldier is running on a treadmill. The mask is connected to equipment that measures how much oxygen her body uses as she runs."},
+    {after: 1, build: heartRateExercise}
+  ],
+  "b5-nervous": [
+    {after: 0, id: "brain-mri-side-view", title: "Part of the central nervous system",
+      note: "This scan shows the inside of a head from the side. The face is on the left. The brain fills the skull. The top of the spinal cord goes down into the neck."},
+    {after: 2, build: reflexArcFlow},
+    {after: 3, build: synapseGap}
+  ],
+  "b5-glucose": [
+    {after: 0, id: "blood-glucose-meter-reading", title: "Measuring the blood glucose concentration",
+      note: "A drop of blood is put on a test strip. The meter measures the glucose concentration of the blood. This reading is 5.3 mmol/l."},
+    {after: 2, build: glucoseAfterMeal}
+  ],
+  "b5-repro": [
+    {after: 1, id: "ovary-follicles-rhesus-monkey", title: "Follicles in an ovary",
+      note: "This is part of the ovary of a monkey, seen with a light microscope. The round shapes are follicles. A follicle is a small sac that holds one egg cell. The follicles are different sizes."},
+    {after: 2, build: menstrualHormoneRoles}
+  ],
+  "b6-alleles": [
+    {after: 2, id: "black-mouse-and-white-mouse", title: "Two phenotypes",
+      note: "A: a mouse with black fur. B: a mouse with white fur. Fur colour is a phenotype, so you can see it. You cannot see the genotype."},
+    {after: 3, build: punnettHeterozygous}
+  ],
+  "c4-electro": [
+    {after: 3, build: leadBromideCell},
+    {after: 3, id: "lead-and-bromine", title: "The two elements in lead bromide",
+      note: "A: lead is a grey metal. B: bromine is a dark red-brown liquid, with orange-brown gas above it. The bromine is in a sealed tube because it is toxic."}
+  ],
+  "c5-profiles": [
+    {after: 0, id: "match-catching-light", title: "A match as it lights",
+      note: "A match does not light by itself at room temperature. When you rub it on the box, friction heats the head. Then the particles have enough energy to react."},
+    {after: 2, build: profileExothermic},
+    {after: 3, build: profileEndothermic}
+  ],
+  "p1-conserve": [
+    {after: 2, build: energyUsefulWasted},
+    {after: 3, id: "motorbike-chain-and-sprocket", title: "Moving parts on a motorbike",
+      note: "The chain turns the back wheel. The links of the chain rub against each other and against the teeth of the wheel."}
+  ],
+  "p1-power": [
+    {after: 1, id: "filament-lamp-60-watt", title: "The power of a lamp",
+      note: "The marking on the glass includes 230 V and 60 W. So the power of this lamp is 60 W."},
+    {after: 3, build: powerTwoMotors}
+  ],
+  "p2-mains": [
+    {after: 0, build: directAlternating},
+    {after: 2, build: threeCoreCable},
+    {after: 2, id: "uk-plug-wiring-inside", title: "Inside a plug",
+      note: "The three wires of the cable go to different places in the plug. One of them is connected to the fuse, which is the small tube on the right."}
+  ],
+  "p2-grid": [
+    {after: 0, build: nationalGridFlow},
+    {after: 3, id: "pylon-leicestershire", title: "Transmission cables on a pylon",
+      note: "This pylon is in Leicestershire. It holds the transmission cables high above the ground, because their potential difference is dangerous."},
+    {after: 4, id: "substation-transformer", title: "A transformer",
+      note: "This transformer is at a substation. The fence keeps people away from it."}
+  ],
+  "p3-latent": [
+    {after: 0, build: heatingTwoFlats},
+    {after: 1, id: "glass-kettle-boiling", title: "Water boiling in a kettle",
+      note: "The bubbles are water vapour. The kettle is still supplying energy, but the temperature of the boiling water stays at about 100 °C."}
+  ],
+  "p3-gas": [
+    {after: 3, build: gasCollisions},
+    {after: 3, id: "spray-can-pressurised-label", title: "The label on a spray can",
+      note: "The gas in a spray can is at a high pressure. Part of the label says ‘Do not expose to temperatures…’. The rest of the line is hidden, because the can is curved."}
+  ],
+  "p4-halflife": [
+    {after: 1, id: "pet-scanner", title: "A PET scanner",
+      note: "Before a PET scan, a small amount of a radioactive isotope is put into the patient’s blood. The isotope has a short half-life, so its activity falls quickly after the scan."},
+    {after: 2, build: halfLifeGraph}
+  ],
+  "p5-vtgraph": [
+    {after: 0, build: velocityTimeThree},
+    {after: 1, id: "car-speedometer-53-mph", title: "A speedometer",
+      note: "This speedometer shows the speed at one moment: 53 mph. A velocity–time graph shows how the velocity changes during the whole journey."}
+  ],
+  "p7-motor": [
+    {after: 0, id: "simple-homopolar-motor", title: "A very simple motor",
+      note: "A screw with a disc magnet on its head hangs from a battery. The wire completes the circuit. A current flows through the magnet and the screw. They are in a magnetic field, so there is a force on them and they spin."},
+    {after: 1, build: flemingDirections}
+  ],
   "b6-evolution": [
     {after: 1, build: selectionSteps},
     {after: 2, id: "peppered-moths-dark-and-pale", title: "Two forms of the peppered moth",

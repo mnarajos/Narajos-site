@@ -72,14 +72,10 @@ try{
  assert.equal(await yearNavigation.getByRole("link").count(),5);
  await yearNavigation.getByRole("link",{name:/^Year 7/}).click();
  await pilotPage.getByRole("heading",{name:"Year 7 Science",exact:true}).waitFor();
- const siteNavigation=pilotPage.getByRole("navigation",{name:"Main navigation"});
- const siteMenus=siteNavigation.locator("summary");
- assert.equal(await siteMenus.count(),2);
- await siteMenus.nth(1).press("Enter");
- const teacherLinks=siteNavigation.locator(".teacher-menu a");
- assert.deepEqual(await teacherLinks.allTextContents(),["Retrieval questions","Science writing practice"]);
- await pilotPage.keyboard.press("Escape");
- assert(!(await teacherLinks.first().isVisible()));
+ // Science by year carries the course bar, not the site menus (owner decision, 24 December 2026).
+ assert.equal(await pilotPage.getByRole("navigation",{name:"Main navigation"}).count(),0);
+ assert.equal(await pilotPage.locator("header a.course-brand [data-course-name]").textContent(),"KS3 Science");
+ assert.equal(await pilotPage.locator("header a.course-brand").getAttribute("href"),"/ks3/");
  for(const width of [320,390]){
   await pilotPage.setViewportSize({width,height:844});
   const rows=await yearNavigation.getByRole("link").evaluateAll(links=>links.map(a=>Math.round(a.getBoundingClientRect().top)));
@@ -211,7 +207,7 @@ try{
  assert.equal(await osmosisBreadcrumb.getByRole("link",{name:"Science by year",exact:true}).getAttribute("href"),"/science-catch-up/");
  assert.equal(await osmosisBreadcrumb.getByRole("link",{name:"← Year 9 topics",exact:true}).getAttribute("href"),"/science-catch-up/?year=9");
  assert.equal(await osmosisBreadcrumb.locator('[aria-current="page"]').textContent(),"Osmosis");
- assert.equal(await pilotPage.locator('.site-nav [aria-current=location]').textContent(),"GCSE Science");
+ assert.equal(await pilotPage.locator('header a.course-brand [data-course-name]').textContent(),"GCSE Science");
  assert.match(await pilotPage.locator('link[rel="canonical"]').getAttribute("href"),/\?topic=osmosis$/);
 
  const osmosisCards=pilotPage.locator("[data-catchup-check]:not(details *)");
@@ -250,7 +246,7 @@ try{
   assert.equal(await yearCurrent.textContent(),"Year "+year);
   // Years 7 and 8 use the KS3 accent; Years 9 to 11 use the GCSE accent.
   assert.equal(await yearCurrent.evaluate(el=>getComputedStyle(el).backgroundColor),year<=8?"rgb(11, 122, 117)":"rgb(30, 125, 54)");
-  assert.equal(await catalogueWithoutGroupBy.locator(".site-nav [aria-current=page]").textContent(),"Year "+year);
+  assert.equal(await catalogueWithoutGroupBy.locator("header a.course-brand [data-course-name]").textContent(),year<=8?"KS3 Science":"GCSE Science");
   const topic=catalogueWithoutGroupBy.locator(".school-topic-list").getByRole("link").first();
   await topic.click();
   if(year <= 11) await catalogueWithoutGroupBy.locator(".ks3-lesson [data-catchup-check]").first().getByRole("button",{name:"Check",exact:true}).waitFor();
@@ -413,7 +409,7 @@ try{
   "/ks3/", "/gcse/", "/alevel/", "/human-biology/", "/teaching/simulations/", "/dictionary/",
   ...[7,8,9,10,11].map(year=>"/science-catch-up/?year="+year)
  ]);
- for(const path of ["/teaching/","/privacy/","/about/","/teaching/simulations/","/science-catch-up/?year=8","/teaching/focused-writing/"]){
+ for(const path of ["/teaching/","/privacy/","/about/","/teaching/simulations/","/teaching/focused-writing/"]){
   await desktop.goto(base+path);
   assert.deepEqual(await desktop.locator(".site-nav a").evaluateAll(links=>links.map(a=>[a.getAttribute("href"),a.textContent])),navTargets);
  }

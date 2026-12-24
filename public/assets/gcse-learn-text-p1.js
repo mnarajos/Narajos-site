@@ -594,7 +594,7 @@ export const gcseLearnTextP1 = {
   idea: "A velocity–time graph shows how the velocity of an object changes with time. Its gradient is the acceleration.",
   parts: [
    ["Reading the graph", "On a velocity–time graph, time is on the horizontal axis and velocity is on the vertical axis. The line shows the velocity of the object at each time. The graph below shows a journey in three parts."],
-   ["What the line shows", "A line that slopes up shows that the object is accelerating. A line that slopes down shows that it is decelerating. A horizontal line shows a constant velocity. The object is still moving."],
+   ["What the line shows", "A line that slopes up shows that the object is accelerating. A line that slopes down shows that it is decelerating. A horizontal line shows a constant velocity. The object is still moving. The photo below shows the speed of a car at one moment."],
    ["Calculating acceleration", "The acceleration is the gradient of the line. For example, the velocity increases from 0 m/s to 8 m/s in 4 s.\nacceleration = ⟦change in velocity|time taken⟧\nacceleration = ⟦8 − 0|4⟧\nacceleration = 2 m/s²"],
    ["Deceleration", "If the velocity decreases, the change in velocity is negative. For example, the velocity falls from 8 m/s to 0 m/s in 2 s.\nacceleration = ⟦change in velocity|time taken⟧\nacceleration = ⟦0 − 8|2⟧\nacceleration = −4 m/s²\nSo the deceleration is 4 m/s²."],
    ["Higher tier: distance travelled", "The area under a velocity–time graph is the distance travelled. Split the area into rectangles and triangles. A rectangle is base × height. A triangle is ½ × base × height. For example, a triangle with a base of 4 s and a height of 8 m/s.\ndistance = ½ × base × height\ndistance = 0.5 × 4 × 8\ndistance = 16 m"]
@@ -610,7 +610,7 @@ export const gcseLearnTextP1 = {
   idea: "The half-life of a radioactive isotope is the time taken for half of its nuclei to decay.",
   parts: [
    ["Random but predictable", "Radioactive decay is random. You cannot say when one nucleus will decay. But a sample contains a very large number of nuclei. So the pattern for the whole sample can be predicted."],
-   ["What half-life means", "The half-life of a radioactive isotope is the time it takes for the number of nuclei of the isotope in a sample to halve. It is also the time it takes for the count rate, or the activity, to fall to half of its starting value."],
+   ["What half-life means", "The half-life of a radioactive isotope is the time it takes for the number of nuclei of the isotope in a sample to halve. It is also the time it takes for the count rate, or the activity, to fall to half of its starting value. The photo below shows one place where half-life matters."],
    ["Half-life from a graph", "Read the count rate at the start. Halve it. Find this value on the vertical axis. Go across to the curve, and then down to the time axis. This time is the half-life. The graph below shows an example."],
    ["Counting half-lives", "After one half-life, half of the nuclei are left. After two half-lives, a quarter are left. For example, a source has an activity of 800 Bq and a half-life of 2 days. After 2 days, the activity is 400 Bq. After 4 days, it is 200 Bq. After 6 days, it is 100 Bq."],
    ["Higher tier: the decline as a ratio", "After three half-lives, the activity is ½ × ½ × ½ = ⅛ of its starting value. You can write this net decline as a ratio. The activity at the end and the activity at the start are in the ratio 1 : 8."]
@@ -628,7 +628,7 @@ export const gcseLearnTextP1 = {
    ["Energy is conserved", "Energy can be transferred usefully, stored or dissipated. It cannot be created or destroyed. So in a closed system, the total energy does not change. A closed system is one that no energy enters or leaves."],
    ["Dissipated energy", "Whenever a system changes, some energy is dissipated. Dissipated means spread out into energy stores where it is less useful. Usually it heats the surroundings. This is often called wasted energy. The energy still exists, but it is hard to use."],
    ["Useful and wasted energy", "The energy supplied equals the useful energy plus the wasted energy. For example, a motor is supplied with 100 J. It transfers 70 J usefully. So the wasted energy is 100 − 70 = 30 J. The diagram below shows this."],
-   ["Reducing unwanted transfers", "Friction between moving parts heats them, and this wastes energy. Lubrication, such as oil, reduces the friction. So less energy is transferred to the thermal store of the surroundings. Thermal insulation reduces the rate at which energy is transferred by heating."],
+   ["Reducing unwanted transfers", "Friction between moving parts heats them, and this wastes energy. Lubrication, such as oil, reduces the friction. So less energy is transferred to the thermal store of the surroundings. Thermal insulation reduces the rate at which energy is transferred by heating. The photo below shows moving parts that need oil."],
    ["Thermal conductivity", "A material with a higher thermal conductivity transfers energy by conduction at a higher rate. So a building cools down more slowly if its walls are thick and have a low thermal conductivity."]
   ],
   watch: "Do not write that energy is lost or used up. Write that it is dissipated to the surroundings, or transferred to the thermal store of the surroundings.",
@@ -642,7 +642,7 @@ export const gcseLearnTextP1 = {
   idea: "Power is the rate at which energy is transferred.",
   parts: [
    ["What power is", "Power is the rate at which energy is transferred. It is also the rate at which work is done. A more powerful device transfers the same energy in less time."],
-   ["The unit of power", "Power is measured in watts (W). A power of 1 watt is an energy transfer of 1 joule per second. So a 40 W lamp transfers 40 J every second. 1 kW is 1000 W."],
+   ["The unit of power", "Power is measured in watts (W). A power of 1 watt is an energy transfer of 1 joule per second. So a 40 W lamp transfers 40 J every second. 1 kW is 1000 W. The photo below shows the marking on another lamp."],
    ["Calculating power", "power = energy transferred ÷ time, or P = E ÷ t. Also power = work done ÷ time, or P = W ÷ t. Both equations are on the equation sheet. For example, a motor transfers 1200 J in 60 s.\nP = ⟦E|t⟧\nP = ⟦1200|60⟧\nP = 20 W"],
    ["Comparing two motors", "Two motors lift the same load to the same height. So they do the same work. The motor that takes less time has the greater power. The bar chart below shows two motors that each do 1000 J of work."],
    ["Calculating the energy", "You can also find the energy transferred. For example, a 2000 W kettle is switched on for 90 s. The time must be in seconds.\nP = ⟦E|t⟧\nRearrange: E = P × t\nE = 2000 × 90\nE = 180 000 J"]
@@ -659,7 +659,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Direct and alternating", "A cell gives a direct potential difference (dc). It stays in one direction. Mains electricity gives an alternating potential difference (ac). It keeps changing direction. The graphs below show both."],
    ["The UK mains supply", "Mains electricity in the UK is an ac supply. It has a frequency of 50 Hz and a potential difference of about 230 V. A frequency of 50 Hz means 50 cycles every second."],
-   ["Three-core cable", "Most appliances are connected to the mains by three-core cable. It has three wires. The live wire is brown. The neutral wire is blue. The earth wire has green and yellow stripes. The diagram below shows them."],
+   ["Three-core cable", "Most appliances are connected to the mains by three-core cable. It has three wires. The live wire is brown. The neutral wire is blue. The earth wire has green and yellow stripes. The diagram below shows them. The photo shows them inside a plug."],
    ["The job of each wire", "The live wire carries the alternating potential difference from the supply. The neutral wire completes the circuit. The earth wire is a safety wire. It stops the appliance becoming live. It carries a current only if there is a fault."],
    ["Why the live wire is dangerous", "The live wire is at about 230 V. The neutral wire and the earth wire are at, or close to, 0 V. If you touch the live wire, there is a large potential difference between the wire and the earth. So a current passes through your body to the earth. The live wire is dangerous even when a switch in the circuit is open."]
   ],
@@ -676,8 +676,8 @@ export const gcseLearnTextP1 = {
    ["What the National Grid is", "The National Grid is a system of cables and transformers. It links power stations to consumers, such as homes and factories. The flow chart below shows the parts in order."],
    ["Step-up transformers", "A step-up transformer increases the potential difference. Step-up transformers are used between the power station and the transmission cables. So the potential difference in the cables is very high."],
    ["Why the current is low", "power = potential difference × current. For the same power, a higher potential difference means a lower current. So the current in the transmission cables is low."],
-   ["Less energy is wasted", "A current heats the cable it flows through. A lower current heats the cables less. So less energy is dissipated to the surroundings. This makes the National Grid an efficient way to transfer energy."],
-   ["Step-down transformers", "A very high potential difference is dangerous in a home. A step-down transformer decreases the potential difference. Step-down transformers are used between the transmission cables and the consumers. They decrease the potential difference to a much lower and safer value."]
+   ["Less energy is wasted", "A current heats the cable it flows through. A lower current heats the cables less. So less energy is dissipated to the surroundings. This makes the National Grid an efficient way to transfer energy. The photo below shows some of the cables."],
+   ["Step-down transformers", "A very high potential difference is dangerous in a home. A step-down transformer decreases the potential difference. Step-down transformers are used between the transmission cables and the consumers. They decrease the potential difference to a much lower and safer value. The photo below shows a transformer."]
   ],
   watch: "Do not write that a high potential difference makes the electricity travel faster. Write that the current is lower, so less energy is wasted in heating the cables.",
   take: [
@@ -690,7 +690,7 @@ export const gcseLearnTextP1 = {
   idea: "During a change of state, the energy supplied changes the state and the temperature stays the same.",
   parts: [
    ["Flat parts of a heating graph", "Heat a solid at a steady rate and plot its temperature against time. The graph below shows the result. The line rises, then goes flat, then rises again. On each flat part, the substance is changing state. The temperature does not change."],
-   ["Where the energy goes", "During a change of state, energy is still supplied. The energy changes the internal energy of the substance, but not its temperature. It increases the potential energy of the particles as they move apart. Their kinetic energy does not change."],
+   ["Where the energy goes", "During a change of state, energy is still supplied. The energy changes the internal energy of the substance, but not its temperature. It increases the potential energy of the particles as they move apart. Their kinetic energy does not change. The photo below shows water as it changes state."],
    ["What specific latent heat means", "The specific latent heat of a substance is the energy needed to change the state of 1 kg of the substance with no change in temperature. Its unit is J/kg."],
    ["Fusion and vaporisation", "The specific latent heat of fusion is for the change between solid and liquid. The specific latent heat of vaporisation is for the change between liquid and vapour."],
    ["Calculating the energy", "energy for a change of state = mass × specific latent heat, or E = m L. This equation is on the equation sheet. For example, the specific latent heat of fusion of ice is 334 000 J/kg. How much energy melts 2 kg of ice? The mass must be in kilograms.\nE = m L\nE = 2 × 334 000\nE = 668 000 J"]
@@ -708,7 +708,7 @@ export const gcseLearnTextP1 = {
    ["How gas molecules move", "The molecules of a gas are in constant random motion. They move in all directions and at a range of speeds. They collide with each other and with the walls of the container."],
    ["Temperature and kinetic energy", "The temperature of a gas is related to the average kinetic energy of its molecules. At a higher temperature, the average kinetic energy is greater. So the molecules move faster."],
    ["What causes the pressure", "Each time a molecule collides with a wall, it exerts a force on the wall. The force from all of the collisions, on each square metre of wall, is the pressure of the gas."],
-   ["Heating a gas at constant volume", "Heat a gas in a sealed container that cannot change its volume. The molecules move faster. So they collide with the walls more often, and with more force. So the pressure increases. The diagram below shows the molecules of a cooler gas and a hotter gas."],
+   ["Heating a gas at constant volume", "Heat a gas in a sealed container that cannot change its volume. The molecules move faster. So they collide with the walls more often, and with more force. So the pressure increases. The diagram below shows the molecules of a cooler gas and a hotter gas. The photo shows a warning on a spray can."],
    ["Cooling a gas at constant volume", "Cool the gas, and the opposite happens. The molecules move more slowly. They collide with the walls less often, and with less force. So the pressure decreases."]
   ],
   watch: "Write that the molecules collide with the walls of the container. Collisions between the molecules do not cause the pressure on the walls. And the molecules do not get bigger when a gas is heated.",

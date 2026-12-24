@@ -1702,27 +1702,7 @@ export function outputOverTwoDays() {
 }
 
 export const gcseLearnFigures = {
-  "b5-nervous": [{after: 2, build: reflexArcFlow}, {after: 3, build: synapseGap}],
-  "b5-glucose": {after: 2, build: glucoseAfterMeal},
-  "b5-repro": {after: 2, build: menstrualHormoneRoles},
-  "b6-alleles": {after: 3, build: punnettHeterozygous},
-  "b2-enzymes": [{after: 1, build: lockKeyDenatured}, {after: 2, build: enzymeTemperatureCurve}],
-  "b2-enzymes2": {after: 2, build: iodineSpottingTile},
-  "b3-vaccination": {after: 3, build: antibodyTwoResponses},
-  "b4-exercise": {after: 1, build: heartRateExercise},
-  "p1-conserve": {after: 2, build: energyUsefulWasted},
-  "p1-power": {after: 3, build: powerTwoMotors},
-  "p2-mains": [{after: 0, build: directAlternating}, {after: 2, build: threeCoreCable}],
-  "p2-grid": {after: 1, build: nationalGridFlow},
-  "p3-latent": {after: 1, build: heatingTwoFlats},
-  "p3-gas": {after: 3, build: gasCollisions},
-  "b1-active": {after: 2, build: ionGradientBars},
-  "c4-electro": {after: 3, build: leadBromideCell},
-  "c5-profiles": [{after: 2, build: profileExothermic}, {after: 3, build: profileEndothermic}],
   "c5-bonds": {after: 2, build: bondEnergyLevels},
-  "p4-halflife": {after: 2, build: halfLifeGraph},
-  "p5-vtgraph": {after: 0, build: velocityTimeThree},
-  "p7-motor": {after: 1, build: flemingDirections},
   "b2-digestion": [
     {after: 2, build: digestionOrgans},
     {after: 3, build: bileDroplets}
