@@ -38,6 +38,8 @@ try {
    await correct.check();
    await hint.focus();await page.keyboard.press('Enter');
    assert(await page.locator('[data-hint-content]').isVisible());
+   // The hint opens under the help row, beside the button that was pressed (owner decision, 24 December 2026).
+   assert(await page.evaluate(()=>document.querySelector('[data-hint-content]').getBoundingClientRect().top>=document.querySelector('.k-foot-actions').getBoundingClientRect().bottom-1),'hint opens under the help row');
    assert(await correct.isChecked(),'selection survives opening Hint');
    const help=page.locator('[data-k-action="help"]');
    assert(await help.isHidden());
