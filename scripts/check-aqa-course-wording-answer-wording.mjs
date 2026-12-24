@@ -409,7 +409,7 @@ Object.assign(pairs, {
 Object.assign(pairs,{"ks3-protein":"SCI-0720"});
 for(const [id,entry] of Object.entries(pairs)){const hits=words.filter(w=>w.id===id);assert.equal(hits.length,1,id);assert.equal(links[id].entry,entry,id+' link');assert.equal(hits[0].meaning,row(entry).definition,id+' aligned wording');}
 assert.match(words.find(w=>w.id==='disulfide-bridge').here,/join polypeptide chains/);
-assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/changes its state/);
+assert.match(words.find(w=>w.id==='gcse-thermal-energy').here,/particles have more kinetic energy/);
 assert.match(words.find(w=>w.id==='gcse-gamma-ray').here,/unstable atom/);
 assert.match(words.find(w=>w.id==='proportion').meaning,/Divide the part by the total/);
 assert.match(words.find(w=>w.id==='ks3-change-of-state').meaning,/substance stays the same/);
