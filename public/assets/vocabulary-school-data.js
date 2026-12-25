@@ -2039,6 +2039,50 @@ window.SiteVocabularyData.push({
     {id:"gcse-gibberellin", term:"Gibberellin", variants:["gibberellins"], meaning:"A type of plant hormone."},
     {id:"gcse-ethene", term:"Ethene", variants:[], meaning:"A gas that acts as a plant hormone."}
   ]),
+  group("biology", ["b1"], "/science-catch-up/lesson/?generic=1&topic=b1-culture&title=Culturing%20microorganisms&code=B1&from=gcse", [
+    {id:"gcse-zone-of-inhibition", term:"Zone of inhibition", variants:["clear zone"], meaning:"The clear area around a disc where bacteria have not grown."}
+  ]),
+  group("biology", ["b3"], "/science-catch-up/lesson/?generic=1&topic=b3-monoclonal&title=Making%20monoclonal%20antibodies&code=B3&from=gcse", [
+    {id:"gcse-hybridoma", term:"Hybridoma", variants:["hybridomas"], meaning:"A cell made by joining two different cells together."}
+  ]),
+  group("biology", ["b3"], "/science-catch-up/lesson/?generic=1&topic=b3-mabuses&title=Uses%20of%20monoclonal%20antibodies&code=B3&from=gcse", [
+    {id:"gcse-monoclonal-antibody", term:"Monoclonal antibody", variants:["monoclonal antibodies"], meaning:"An antibody made by clones of one cell."}
+  ]),
+  group("biology", ["b3"], "/science-catch-up/lesson/?generic=1&topic=b3-plantdetect&title=Detecting%20plant%20diseases&code=B3&from=gcse", [
+    {id:"gcse-aphid", term:"Aphid", variants:["aphids"], meaning:"A small insect that feeds on plants."}
+  ]),
+  group("biology", ["b3"], "/science-catch-up/lesson/?generic=1&topic=b3-plantdefence&title=Plant%20defences&code=B3&from=gcse", [
+    {id:"gcse-chlorosis", term:"Chlorosis", variants:[], meaning:"Yellowing of leaves."}
+  ]),
+  group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-dnastructure&title=DNA%20structure&code=B6&from=gcse", [
+    {id:"gcse-nucleotide", term:"Nucleotide", variants:["nucleotides"], meaning:"One of the small units that join to make DNA."}
+  ]),
+  group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-cloning&title=Cloning&code=B6&from=gcse", [
+    {id:"gcse-tissue-culture", term:"Tissue culture", variants:[], meaning:"Growing new plants from small groups of cells."},
+    {id:"gcse-adult-cell-cloning", term:"Adult cell cloning", variants:[], meaning:"Making a clone using the nucleus from a body cell of an adult."}
+  ]),
+  group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-sexasex&title=Comparing%20reproduction&code=B6&from=gcse", [
+    {id:"gcse-asexual-reproduction", term:"Asexual reproduction", variants:[], meaning:"Reproduction with only one parent."}
+  ]),
+  group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-speciation&title=Speciation&code=B6&from=gcse", [
+    {id:"gcse-speciation", term:"Speciation", variants:[], meaning:"The formation of a new species."}
+  ]),
+  group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-mendel&title=Mendel&code=B6&from=gcse", [
+    {id:"gcse-mendel", term:"Mendel", variants:[], meaning:"A scientist who studied inheritance by breeding plants."}
+  ]),
+  group("biology", ["b7"], "/science-catch-up/lesson/?generic=1&topic=b7-decay&title=Decomposition&code=B7&from=gcse", [
+    {id:"gcse-biogas", term:"Biogas", variants:[], meaning:"A fuel gas made by microorganisms."}
+  ]),
+  group("biology", ["b7"], "/science-catch-up/lesson/?generic=1&topic=b7-trophic&title=Trophic%20levels&code=B7&from=gcse", [
+    {id:"gcse-trophic-level", term:"Trophic level", variants:["trophic levels"], meaning:"A step in a food chain."},
+    {id:"gcse-apex-predator", term:"Apex predator", variants:["apex predators"], meaning:"A predator at the top of a food chain."}
+  ]),
+  group("biology", ["b7"], "/science-catch-up/lesson/?generic=1&topic=b7-foodsecurity&title=Food%20security&code=B7&from=gcse", [
+    {id:"gcse-food-security", term:"Food security", variants:[], meaning:"Having enough food to feed a population."}
+  ]),
+  group("biology", ["b7"], "/science-catch-up/lesson/?generic=1&topic=b7-sustainfood&title=Sustainable%20fisheries&code=B7&from=gcse", [
+    {id:"gcse-mycoprotein", term:"Mycoprotein", variants:[], meaning:"A protein-rich food made from a fungus."}
+  ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
     {id:"gcse-magnetic-field", term:"Magnetic field", variants:["magnetic fields"],
       meaning:"A region where magnetic forces can act on magnets, magnetic materials or moving charges."},
