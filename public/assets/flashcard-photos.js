@@ -183,7 +183,8 @@ var PHOTOS={
  fivehens:["/assets/flashcard-photos/five-different-hens.webp",900,521,"Five hens on grass. One is speckled brown and white, one is white and three are orange-brown.","own"],
  yellowpatch:["/assets/flashcard-photos/yellow-patches-on-rock.webp",900,727,"Bright yellow-green and pale grey crusts cover parts of a bare, dark rock.","own"],
  combsection:["/assets/flashcard-photos/pink-comb-section.webp",667,900,"Light micrograph, stained pink. A row of filaments, each with many fine side plates, stands out from a thick support.","own"],
- yellowcells:["/assets/flashcard-photos/layers-with-large-yellow-cells.webp",759,900,"Light micrograph. A few large yellow cells lie between a layer packed with small orange dots and a pale layer.","own"]
+ yellowcells:["/assets/flashcard-photos/layers-with-large-yellow-cells.webp",759,900,"Light micrograph. A few large yellow cells lie between a layer packed with small orange dots and a pale layer.","own"],
+ paleband:["/assets/flashcard-photos/tube-with-pale-band.webp",833,900,"Light micrograph of part of a wide, open tube cut across. A thick, curved, blue-grey band lies outside a thin pink-purple lining.","own"]
 };
 var CARDS={
  gcse:[
@@ -284,7 +285,8 @@ var CARDS={
   {key:"asexual",deck:"b6",clue:"Tiny new plants are growing on the edges of these leaves. They have only one parent, and no gametes are involved. What type of reproduction is this?",answer:"Asexual",also:["asexual reproduction"],photos:["leafedge", "leafrows"]},
   {key:"osmosis",deck:"b1",clue:"These leaves droop because their cells have lost water. Water can move back into the cells across partially permeable membranes. What is this movement of water called?",answer:"Osmosis",also:[],photos:["drooping"]},
   {key:"selective",deck:"b6",clue:"These hens look different because humans chose which birds to breed together, over many generations, for useful characteristics. What is this process called?",answer:"Selective breeding",also:["artificial selection"],photos:["fivehens"]},
-  {key:"competition",deck:"b7",clue:"Nettles, brambles and other plants are growing close together here. They all need light, space, water and mineral ions from the soil. What is this interaction called?",answer:"Competition",also:["interspecific competition", "competing"],photos:["mixedplants"]}
+  {key:"competition",deck:"b7",clue:"Nettles, brambles and other plants are growing close together here. They all need light, space, water and mineral ions from the soil. What is this interaction called?",answer:"Competition",also:["interspecific competition", "competing"],photos:["mixedplants"]},
+  {key:"trachea",deck:"b2",clue:"Air passes through this wide tube on its way to the bronchi. The curved, blue-grey band is a ring of cartilage, which keeps the tube open. What is the tube called?",answer:"Trachea",also:["the trachea", "windpipe"],photos:["paleband"]}
  ],
  alevel:[
   {key:"mitochond",deck:"a2",clue:"The long organelle across the centre has a folded inner membrane and is the site of aerobic respiration. What is it called?",answer:"mitochondrion",also:["mitochondria"],photos:["folds"]},
@@ -376,7 +378,8 @@ var CARDS={
   {key:"myelin",deck:"3.2.1",clue:"The thick black layer around each of these axons is an insulator. It helps nerve impulses to travel faster. What is this layer called?",answer:"Myelin sheath",also:["myelin"],photos:["darkrings"]},
   {key:"ultrasound",deck:"f171-4.2.1",clue:"High-frequency sound waves were used to make this image of a foetus. No ionising radiation is needed. What is this type of scan called?",answer:"Ultrasound",also:["ultrasound scan", "an ultrasound", "ultrasound imaging"],photos:["scan12"]},
   {key:"mri",deck:"f171-4.2.1",clue:"A strong magnetic field and radio waves were used to make this image. No ionising radiation is needed. What is this type of scan called?",answer:"MRI",also:["MRI scan", "magnetic resonance imaging"],photos:["headscan"]},
-  {key:"cerebellum",deck:"3.2.2",clue:"This tissue is from the part of the brain that controls balance and coordinates movement. The large yellow cells are neurones. What is this part called?",answer:"Cerebellum",also:["the cerebellum"],photos:["yellowcells"]}
+  {key:"cerebellum",deck:"3.2.2",clue:"This tissue is from the part of the brain that controls balance and coordinates movement. The large yellow cells are neurones. What is this part called?",answer:"Cerebellum",also:["the cerebellum"],photos:["yellowcells"]},
+  {key:"trachea",deck:"2.1.2",clue:"Air passes through this wide tube on its way to the bronchi. The curved, blue-grey band is a ring of cartilage, which keeps the tube open. What is the tube called?",answer:"Trachea",also:["the trachea", "windpipe"],photos:["paleband"]}
  ]
 };
 function cards(course){
