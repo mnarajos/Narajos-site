@@ -50,22 +50,22 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-029.webp` | 900 x 777 | two panels: person with a quadrat frame, orange strip marking a transect (head cropped) |
 | `meade-b1-030.webp` | 980 x 715 | hand pointing into a quadrat frame on grass, with a video caption (Step 3: count individuals) |
 | `meade-b1-031.webp` | 950 x 385 | two panels: white solid weighed on a balance; measuring cylinder in a rack beside a bottle |
-| `meade-b1-032.webp` | 1000 x 716 | four panels: bottles, dropper and tubes in a rack, a white precipitate |
+| `meade-b1-032.webp` | 1000 x 716 | four panels: bottles, dropper and tubes in a rack, a white precipitate PLACED: GCSE Learn `c8-anions` (`white-precipitate-in-a-test-tube`), 25 December 2026. |
 | `meade-b1-033.webp` | 750 x 1000 | gas collected over water in a measuring cylinder, stop-clock beside it |
 | `meade-b1-034.webp` | 750 x 1000 | chromatogram of inks on a strip clipped to a rod |
 | `meade-b1-035.webp` | 463 x 694 | A-LEVEL CHEMISTRY, not Biology or GCSE: three tubes Q, R, S with orange, blue and green solutions |
 | `meade-b1-036.webp` | 750 x 1000 | six numbered tubes 0 to 10 with blue-to-green solutions on polystyrene |
-| `meade-b1-037.webp` | 750 x 1000 | hand swirling a pink solution in a flask under a burette tip |
+| `meade-b1-037.webp` | 750 x 1000 | hand swirling a pink solution in a flask under a burette tip PLACED: GCSE Learn `c4-titration` (`titration-flask-swirled-under-burette`), 25 December 2026. |
 | `meade-b1-038.webp` | 901 x 678 | four panels: apparatus and a white solid weighed on a balance |
 | `meade-b1-039.webp` | 1000 x 720 | four panels: bottles, a beaker and hands mixing solutions |
-| `meade-b1-040.webp` | 1000 x 735 | four panels: kettle, flask of cloudy mixture, ice tray, filtering |
+| `meade-b1-040.webp` | 1000 x 735 | four panels: kettle, flask of cloudy mixture, ice tray, filtering PLACED: GCSE Learn `c3-yield` (`filtering-under-reduced-pressure`), 25 December 2026. |
 | `meade-b1-041.webp` | 306 x 259 | burning ribbon held in tongs beside a clamped tube |
 | `meade-b1-042.webp` | 750 x 1000 | two electrodes in a colourless solution, bottle labelled NaCl |
 | `meade-b1-043.webp` | 1000 x 762 | tape measures laid on grass, with a video caption (Step 1: lay 2 tape measures at right angles) |
 | `meade-b1-044.webp` | 904 x 662 | four panels: gas apparatus and crystals on a balance |
 | `meade-b1-045.webp` | 750 x 1000 | empty conical flask on a tile held by a hand |
 | `meade-b1-046.webp` | 1000 x 766 | dropper over a cloudy white mixture in a flask, bottle with hazard label |
-| `meade-b1-047.webp` | 750 x 1000 | gas syringe on a stand, stop-clock beside it |
+| `meade-b1-047.webp` | 750 x 1000 | gas syringe on a stand, stop-clock beside it PLACED: GCSE Learn `c3-gasvol` (`gas-syringe-and-stop-clock`), 25 December 2026. |
 | `meade-b1-048.webp` | 750 x 1000 | black solid filtered through a funnel into a blue filtrate. PLACED: Year 10 salts-and-reactivity, 23 December 2026 (`making-copper-sulfate-steps`). |
 | `meade-b1-049.webp` | 1000 x 572 | balance, weighing boat, mortar and boxes of tablets |
 | `meade-b1-050.webp` | 750 x 1000 | three tubes labelled pH 2, 7 and 10 with indicator colours and a pH colour chart PLACED: keyword picture, 23 December 2026, colour chart cropped as `universal-indicator-colour-chart.webp` (pH, indicator). |
@@ -125,7 +125,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-104.webp` | 750 x 1000 | evaporating basin on a balance |
 | `meade-b1-105.webp` | 1000 x 750 | chromatogram with lanes labelled lime, grey, brown, black |
 | `meade-b1-106.webp` | 726 x 750 | stop-clock above a dish marked with a cross |
-| `meade-b1-107.webp` | 750 x 1000 | acid bottle, burette and flask |
+| `meade-b1-107.webp` | 750 x 1000 | acid bottle, burette and flask PLACED: GCSE Learn `c4-titrcalc` (`pipette-filling-conical-flask`), 25 December 2026. |
 | `meade-b1-108.webp` | 750 x 1000 | bottle of sulfuric acid beside a measuring cylinder. PLACED: GCSE Learn c4-neutral, 23 December 2026 (`acid-base-and-copper-sulfate`). |
 | `meade-b1-109.webp` | 1000 x 750 | bottles, flask and stop-clock with a tile marked with a cross |
 | `meade-b1-110.webp` | 750 x 1000 | water bath at 90 C with a tube rack |
