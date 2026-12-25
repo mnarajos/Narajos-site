@@ -2039,6 +2039,21 @@ window.SiteVocabularyData.push({
     {id:"gcse-gibberellin", term:"Gibberellin", variants:["gibberellins"], meaning:"A type of plant hormone."},
     {id:"gcse-ethene", term:"Ethene", variants:[], meaning:"A gas that acts as a plant hormone."}
   ]),
+  group("biology", ["b1"], "/science-catch-up/lesson/?generic=1&topic=b1-culture&title=Culturing%20microorganisms&code=B1&from=gcse", [
+    {id:"gcse-zone-of-inhibition", term:"Zone of inhibition", variants:["clear zone"], meaning:"The clear area around a disc where bacteria have not grown."}
+  ]),
+  group("biology", ["b3"], "/science-catch-up/lesson/?generic=1&topic=b3-monoclonal&title=Making%20monoclonal%20antibodies&code=B3&from=gcse", [
+    {id:"gcse-hybridoma", term:"Hybridoma", variants:["hybridomas"], meaning:"A cell made by joining two different cells together."}
+  ]),
+  group("biology", ["b3"], "/science-catch-up/lesson/?generic=1&topic=b3-mabuses&title=Uses%20of%20monoclonal%20antibodies&code=B3&from=gcse", [
+    {id:"gcse-monoclonal-antibody", term:"Monoclonal antibody", variants:["monoclonal antibodies"], meaning:"An antibody made by clones of one cell."}
+  ]),
+  group("biology", ["b3"], "/science-catch-up/lesson/?generic=1&topic=b3-plantdetect&title=Detecting%20plant%20diseases&code=B3&from=gcse", [
+    {id:"gcse-aphid", term:"Aphid", variants:["aphids"], meaning:"A small insect that feeds on plants."}
+  ]),
+  group("biology", ["b3"], "/science-catch-up/lesson/?generic=1&topic=b3-plantdefence&title=Plant%20defences&code=B3&from=gcse", [
+    {id:"gcse-chlorosis", term:"Chlorosis", variants:[], meaning:"Yellowing of leaves."}
+  ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
     {id:"gcse-magnetic-field", term:"Magnetic field", variants:["magnetic fields"],
       meaning:"A region where magnetic forces can act on magnets, magnetic materials or moving charges."},

@@ -1706,6 +1706,8 @@ export function outputOverTwoDays() {
 }
 
 export const gcseLearnFigures = {
+  "b3-monoclonal": {after: 1, build: hybridomaSteps},
+  "b1-culture": {after: 1, build: inhibitionPlate},
   "b5-brain": {after: 1, build: brainRegions},
   "b5-sight": {after: 1, build: sightCorrection},
   "p8-solar": {after: 0, build: solarSystem},
@@ -1862,4 +1864,24 @@ export function brainRegions() {
       line(164, 214, 112, 214, K, 1.4) + large(108, 220, "medulla", "end") +
       lab(8, 260, "front of head", "start") + lab(312, 260, "back", "end"), 320, 270),
     "Cortex: memory, language, intelligence. Cerebellum: balance and movement. Medulla: breathing and heart rate.");
+}
+
+// A plate with three test discs and a water control. 4.1.1.6, required practical 2 (Triple only).
+export function inhibitionPlate() {
+  const disc = (x, y, zone, name) => `${zone ? `<circle cx="${x}" cy="${y}" r="${zone}" fill="#fdfaf0" stroke="#8a8061" stroke-width="1.5" stroke-dasharray="4 3"/>` : ""}<circle cx="${x}" cy="${y}" r="11" fill="#ffffff" stroke="#333" stroke-width="1.5"/>${lab(x, y + 6, name)}`;
+  return picture("Zones of inhibition",
+    diagram("A round Petri dish covered in bacteria, with four paper discs. Disc A has a large clear zone around it, disc B a medium one, disc C a small one, and disc W, soaked in water, has none.",
+      `<circle cx="160" cy="150" r="140" fill="#e6d9a8" stroke="#6f7782" stroke-width="3"/>` + disc(104, 96, 52, "A") + disc(222, 108, 34, "B") + disc(104, 214, 20, "C") + disc(216, 210, 0, "W"), 320, 300),
+    "Yellow: bacteria growing. Pale rings: clear zones. W is the water control. A is the most effective.");
+}
+
+// How monoclonal antibodies are produced. 4.3.2.1 (Triple only).
+export function hybridomaSteps() {
+  const box = (y, a, b, fill) => `<rect x="30" y="${y}" width="260" height="54" rx="10" fill="${fill}" stroke="#59636f"/>${lab(160, y + 23, a)}${lab(160, y + 44, b)}`;
+  const down = y => line(160, y, 160, y + 20, K, 1.6) + `<path d="M155 ${y + 14}L160 ${y + 20}L165 ${y + 14}" fill="none" stroke="${K}" stroke-width="1.6"/>`;
+  const steps = [["Mouse is injected", "with the antigen", "#e9eef3"], ["Lymphocytes collected,", "which make the antibody", "#f6d3c4"], ["Fused with tumour cells:", "hybridoma cells", "#fbe7b5"], ["One hybridoma is cloned:", "many identical cells", "#d9e4f7"], ["Antibody collected", "and purified", "#dcefd9"]];
+  return picture("Making monoclonal antibodies",
+    diagram("A flow chart of five steps. A mouse is injected with the antigen. Its lymphocytes are collected. They are fused with tumour cells to make hybridoma cells. One hybridoma is cloned. The antibody is collected and purified.",
+      steps.map((s, i) => box(4 + i * 76, s[0], s[1], s[2]) + (i < 4 ? down(58 + i * 76) : "")).join(""), 320, 366),
+    "The tumour cell lets the hybridoma keep dividing.");
 }
