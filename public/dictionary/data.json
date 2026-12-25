@@ -2348,9 +2348,10 @@
         "gcse"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/atomic-structure",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0144",
@@ -9886,9 +9887,10 @@
         "gcse"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/atomic-structure",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0597",
@@ -12234,6 +12236,7 @@
       "definition": "Using ionising radiation to damage or destroy targeted abnormal cells.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
@@ -24725,6 +24728,50 @@
       "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/particle-model-of-matter",
       "aliases": [],
       "links": []
+    },
+    {
+      "id": "SCI-1713",
+      "term": "radioactive tracer",
+      "sense": "Physics",
+      "definition": "A radioactive substance used to follow the movement of material through a system, for example inside the body.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/atomic-structure",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1714",
+      "term": "nuclear reactor",
+      "sense": "Physics",
+      "definition": "A device in which a controlled nuclear chain reaction releases energy.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/atomic-structure",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1715",
+      "term": "control rod",
+      "sense": "Physics",
+      "definition": "A rod in a nuclear reactor that absorbs neutrons to help control the chain reaction.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/atomic-structure",
+      "aliases": [],
+      "links": [],
+      "triple": true
     }
   ]
 }

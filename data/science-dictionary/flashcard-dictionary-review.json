@@ -12070,6 +12070,166 @@
       "definition": null,
       "result": "no-entry",
       "reason": "This card recalls a reason or energy change rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-011",
+      "q": "What radiation is always present around us from natural and human-made sources?",
+      "a": "Background radiation",
+      "entry": "SCI-0077",
+      "definition": "Ionising radiation normally present in the environment from natural and human-made sources.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-012",
+      "q": "Give one natural source of background radiation.",
+      "a": "Rocks or cosmic rays",
+      "entry": "SCI-0077",
+      "definition": "Ionising radiation normally present in the environment from natural and human-made sources.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-013",
+      "q": "Give one human-made source of background radiation.",
+      "a": "Fallout from nuclear weapons tests or nuclear accidents",
+      "entry": "SCI-0077",
+      "definition": "Ionising radiation normally present in the environment from natural and human-made sources.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-014",
+      "q": "Name one factor that can affect a person's background radiation dose.",
+      "a": "Their location or occupation",
+      "entry": "SCI-0077",
+      "definition": "Ionising radiation normally present in the environment from natural and human-made sources.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-015",
+      "q": "What radioactive substance can be used to follow material through an organ?",
+      "a": "Radioactive tracer",
+      "entry": "SCI-1713",
+      "definition": "A radioactive substance used to follow the movement of material through a system, for example inside the body.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-016",
+      "q": "Why might a radioactive tracer have a short half-life?",
+      "a": "It stops emitting radiation relatively quickly, reducing exposure",
+      "entry": "SCI-1713",
+      "definition": "A radioactive substance used to follow the movement of material through a system, for example inside the body.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-017",
+      "q": "What medical use of radiation aims to damage or destroy unwanted tissue?",
+      "a": "Radiotherapy",
+      "entry": "SCI-0735",
+      "definition": "Using ionising radiation to damage or destroy targeted abnormal cells.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-018",
+      "q": "What process splits a large unstable nucleus into smaller nuclei?",
+      "a": "Nuclear fission",
+      "entry": "SCI-0596",
+      "definition": "Splitting a heavy nucleus into smaller nuclei, releasing energy and usually neutrons.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-019",
+      "q": "What particle is usually absorbed by a large unstable nucleus before fission?",
+      "a": "Neutron",
+      "entry": "SCI-0596",
+      "definition": "Splitting a heavy nucleus into smaller nuclei, releasing energy and usually neutrons.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-020",
+      "q": "As well as smaller nuclei and gamma radiation, what particles are usually emitted during fission?",
+      "a": "Neutrons",
+      "entry": "SCI-0596",
+      "definition": "Splitting a heavy nucleus into smaller nuclei, releasing energy and usually neutrons.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-021",
+      "q": "What can emitted neutrons trigger in other suitable nuclei?",
+      "a": "Further fission",
+      "entry": "SCI-0596",
+      "definition": "Splitting a heavy nucleus into smaller nuclei, releasing energy and usually neutrons.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-022",
+      "q": "What is a sequence in which neutrons from fission trigger further fissions called?",
+      "a": "Chain reaction",
+      "entry": "SCI-0143",
+      "definition": "A sequence in which products of one nuclear reaction trigger further reactions.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-023",
+      "q": "How is a chain reaction in a nuclear reactor kept under control?",
+      "a": "By controlling the neutrons that cause further fission",
+      "entry": "SCI-1714",
+      "definition": "A device in which a controlled nuclear chain reaction releases energy.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-024",
+      "q": "What absorbs neutrons to help control a nuclear reactor?",
+      "a": "Control rods",
+      "entry": "SCI-1715",
+      "definition": "A rod in a nuclear reactor that absorbs neutrons to help control the chain reaction.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-025",
+      "q": "What process joins two light nuclei to make a heavier nucleus?",
+      "a": "Nuclear fusion",
+      "entry": "SCI-0597",
+      "definition": "Joining light nuclei into a heavier nucleus, releasing energy in suitable reactions.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-026",
+      "q": "What is released in both nuclear fission and nuclear fusion?",
+      "a": "Energy",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an outcome of two processes rather than a separate dictionary term."
     }
   ]
 }
