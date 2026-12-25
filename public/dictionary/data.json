@@ -1099,9 +1099,10 @@
         "gcse"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/quantitative-chemistry",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0070",
@@ -10750,9 +10751,10 @@
         "gcse"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/quantitative-chemistry",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0651",
@@ -16468,7 +16470,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
-      "aliases": [],
+      "aliases": [
+        "actual yield"
+      ],
       "links": []
     },
     {
@@ -24009,6 +24013,57 @@
         "nm"
       ],
       "links": []
+    },
+    {
+      "id": "SCI-1667",
+      "term": "theoretical yield",
+      "sense": "Chemistry",
+      "definition": "The maximum amount of product predicted by a balanced equation.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/quantitative-chemistry",
+      "aliases": [
+        "maximum theoretical yield"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1668",
+      "term": "molar concentration",
+      "sense": "Chemistry",
+      "definition": "The amount of solute, in moles, per cubic decimetre of solution.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/quantitative-chemistry",
+      "aliases": [
+        "concentration in mol/dm³"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1669",
+      "term": "molar gas volume",
+      "sense": "Chemistry",
+      "definition": "The volume occupied by one mole of a gas at a stated temperature and pressure.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "At room temperature and pressure (20 °C and 1 atmosphere), one mole of a gas occupies 24 dm³.",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/quantitative-chemistry",
+      "aliases": [
+        "gas molar volume"
+      ],
+      "links": [],
+      "triple": true
     }
   ]
 }

@@ -10790,6 +10790,116 @@
       "definition": null,
       "result": "no-entry",
       "reason": "This card recalls a comparison, reason, example or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c3-011",
+      "q": "What is the maximum amount of product predicted by a balanced equation called?",
+      "a": "Theoretical yield",
+      "entry": "SCI-1667",
+      "definition": "The maximum amount of product predicted by a balanced equation.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for the equation, unit or a related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c3-012",
+      "q": "What is the actual yield compared with the theoretical maximum as a percentage called?",
+      "a": "Percentage yield",
+      "entry": "SCI-0650",
+      "definition": "The actual yield divided by the theoretical maximum yield, multiplied by 100.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for the equation, unit or a related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c3-013",
+      "q": "What is the equation for percentage yield?",
+      "a": "actual yield÷theoretical yield ×100",
+      "entry": "SCI-0650",
+      "definition": "The actual yield divided by the theoretical maximum yield, multiplied by 100.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for the equation, unit or a related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c3-014",
+      "q": "Give one reason why the actual yield may be below the theoretical maximum.",
+      "a": "A reversible reaction may not finish, product may be lost, or side reactions may occur",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reason or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c3-015",
+      "q": "What measure shows the percentage of reactant mass that ends up in the desired product?",
+      "a": "Atom economy",
+      "entry": "SCI-0069",
+      "definition": "The percentage of reactant mass that ends up in the desired product according to the balanced equation.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for the equation, unit or a related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c3-016",
+      "q": "Using total relative formula masses from the balanced equation, what is the equation for percentage atom economy?",
+      "a": "desired Mr÷total reactant Mr ×100",
+      "entry": "SCI-0069",
+      "definition": "The percentage of reactant mass that ends up in the desired product according to the balanced equation.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for the equation, unit or a related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c3-017",
+      "q": "For sustainability, what is desirable about the atom economy of a reaction?",
+      "a": "High",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reason or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c3-018",
+      "q": "What unit is used for amount of solute per cubic decimetre of solution?",
+      "a": "mol/dm³",
+      "entry": "SCI-1668",
+      "definition": "The amount of solute, in moles, per cubic decimetre of solution.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for the equation, unit or a related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c3-019",
+      "q": "What equation links concentration in mol/dm³, amount in moles and volume in dm³?",
+      "a": "concentration = moles ÷ volume",
+      "entry": "SCI-1668",
+      "definition": "The amount of solute, in moles, per cubic decimetre of solution.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for the equation, unit or a related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c3-020",
+      "q": "At room temperature and pressure, what volume does one mole of a gas occupy in dm³?",
+      "a": "24 dm³",
+      "entry": "SCI-1669",
+      "definition": "The volume occupied by one mole of a gas at a stated temperature and pressure.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for the equation, unit or a related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c3-021",
+      "q": "At the same temperature and pressure, what do equal amounts in moles of gases occupy?",
+      "a": "Equal volumes",
+      "entry": "SCI-1669",
+      "definition": "The volume occupied by one mole of a gas at a stated temperature and pressure.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for the equation, unit or a related fact."
     }
   ]
 }

@@ -58,7 +58,18 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What is the Avogadro constant approximately?","6.02 × 10²³ mol⁻¹",["6.02 x 10^23 per mol"],"H"],
  ["How do you calculate concentration in g/dm³?","Mass of solute (g) ÷ volume of solution (dm³)"],
  ["What is a limiting reactant?","The reactant used up first, which limits the amount of product formed",[],"H"],
- ["Why must a reaction system be closed when checking conservation of mass?","To prevent substances entering or escaping"]
+ ["Why must a reaction system be closed when checking conservation of mass?","To prevent substances entering or escaping"],
+ ["What is the maximum amount of product predicted by a balanced equation called?","Theoretical yield",["maximum theoretical yield","theoretical maximum"],"F","triple"],
+ ["What is the actual yield compared with the theoretical maximum as a percentage called?","Percentage yield",["percent yield","% yield"],"F","triple"],
+ ["What is the equation for percentage yield?","actual yield÷theoretical yield ×100",["actual yield / theoretical yield x 100","100 x actual yield / theoretical yield","actual yield divided by theoretical yield times 100"],"F","triple"],
+ ["Give one reason why the actual yield may be below the theoretical maximum.","A reversible reaction may not finish, product may be lost, or side reactions may occur",[],"F","triple"],
+ ["What measure shows the percentage of reactant mass that ends up in the desired product?","Atom economy",["percentage atom economy","% atom economy"],"F","triple"],
+ ["Using total relative formula masses from the balanced equation, what is the equation for percentage atom economy?","desired Mr÷total reactant Mr ×100",["desired Mr / total reactant Mr x 100","desired product mass / total reactant mass x 100","100 x desired product mass / total reactant mass","Mr of desired product / sum of Mr of reactants x 100"],"F","triple"],
+ ["For sustainability, what is desirable about the atom economy of a reaction?","High",["higher","high atom economy","as high as possible","it should be high"],"F","triple"],
+ ["What unit is used for amount of solute per cubic decimetre of solution?","mol/dm³",["mol/dm3","mol dm-3","moles per cubic decimetre","moles per cubic decimeter"],"H","triple"],
+ ["What equation links concentration in mol/dm³, amount in moles and volume in dm³?","concentration = moles ÷ volume",["concentration = moles / volume","moles / volume"],"H","triple"],
+ ["At room temperature and pressure, what volume does one mole of a gas occupy in dm³?","24 dm³",["24","24 dm3","24 cubic decimetres"],"H","triple"],
+ ["At the same temperature and pressure, what do equal amounts in moles of gases occupy?","Equal volumes",["the same volume","equal volume","same volumes"],"H","triple"]
  ],
  c4:[
  ["What is produced when an acid reacts with a metal?","A salt and hydrogen"],

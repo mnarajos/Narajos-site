@@ -44,6 +44,16 @@ window.KeystoneGcseFlashRules={
   avoid:[
   ],
   reject:[
+   ["Theoretical yield",["actual yield"]],
+   ["Percentage yield",["atom economy"]],
+   ["actual yield÷theoretical yield ×100",["theoretical yield / actual yield x 100"]],
+   ["Atom economy",["percentage yield"]],
+   ["desired Mr÷total reactant Mr ×100",["total reactant Mr / desired Mr x 100"]],
+   ["High",["low"]],
+   ["mol/dm³",["g/dm³"]],
+   ["concentration = moles ÷ volume",["concentration = volume / moles"]],
+   ["24 dm³",["24 cm³"]],
+   ["Equal volumes",["different volumes"]],
    ["Nanoparticles",["coarse particles"]],
    ["Fine particles",["coarse particles"]],
    ["Coarse particles",["fine particles"]],
@@ -284,7 +294,7 @@ window.KeystoneGcseFlashRules={
  ],
  FHINT_AUTO:[
  ],
- TYPED:["Surface area to volume ratio","It increases tenfold","Possible risks","No mate is needed","Faster","It folds","Taking a cutting","An adult body-cell nucleus","An electric shock","The womb","A, C, G and T","Nerve impulses","They dilate","They constrict","It increases","It is expanding","Its direction changes","Outward force from fusion","Distributed through space","They are coloured","Different charges","They loosen","It becomes thicker","They are pulled tight","It becomes thinner","It gets bigger","Distant objects","More strongly","Bacterial colony","Sterilise them","Zone of inhibition","They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons","Enzymes","Pyramid of biomass","At the bottom","Use larger mesh"],
+ TYPED:["actual yield÷theoretical yield ×100","desired Mr÷total reactant Mr ×100","High","concentration = moles ÷ volume","Equal volumes","Surface area to volume ratio","It increases tenfold","Possible risks","No mate is needed","Faster","It folds","Taking a cutting","An adult body-cell nucleus","An electric shock","The womb","A, C, G and T","Nerve impulses","They dilate","They constrict","It increases","It is expanding","Its direction changes","Outward force from fusion","Distributed through space","They are coloured","Different charges","They loosen","It becomes thicker","They are pulled tight","It becomes thinner","It gets bigger","Distant objects","More strongly","Bacterial colony","Sterilise them","Zone of inhibition","They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons","Enzymes","Pyramid of biomass","At the bottom","Use larger mesh"],
  FLIP:[
   "Antibacterial chemicals or poisons",
   "Divide and make the antibody",
