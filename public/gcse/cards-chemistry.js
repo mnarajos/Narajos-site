@@ -33,7 +33,20 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["Why is diamond very hard?","Each carbon atom forms four strong covalent bonds in a giant structure"],
  ["Why do simple molecular substances often have low boiling points?","Weak intermolecular forces require little energy to overcome"],
  ["Why are metals usually good electrical conductors?","They have mobile delocalised electrons"],
- ["What happens to a polymer's monomers during polymerisation?","They join to form long-chain molecules"]
+ ["What happens to a polymer's monomers during polymerisation?","They join to form long-chain molecules"],
+ ["What are particles approximately 1–100 nm across called?","Nanoparticles",["nanoparticle"],"F","triple"],
+ ["What are particles called PM2.5 in the specification commonly called?","Fine particles",["fine particle"],"F","triple"],
+ ["What are particles called PM10 in the specification commonly called?","Coarse particles",["coarse particle","dust"],"F","triple"],
+ ["What is the approximate size range of nanoparticles?","1–100 nm",["1 to 100 nm","1-100 nm","1 to 100 nanometres","1-100 nanometres","1 to 100 nanometers"],"F","triple"],
+ ["What is the study of structures approximately 1–100 nm in size called?","Nanoscience",[],"F","triple"],
+ ["What is the approximate diameter range of fine particles?","100–2500 nm",["100 to 2500 nm","100-2500 nm","100 to 2500 nanometres","100-2500 nanometres"],"F","triple"],
+ ["What is the approximate diameter range of coarse particles?","2500–10,000 nm",["2500 to 10000 nm","2500-10000 nm","2500 to 10000 nanometres","2.5 to 10 micrometres","2.5–10 µm"],"F","triple"],
+ ["What is another name for coarse particles?","Dust",[],"F","triple"],
+ ["Which ratio is high for a nanoparticle compared with the same material in bulk?","Surface area to volume ratio",["surface area volume ratio","surface area : volume ratio","SA:V"],"F","triple"],
+ ["If each side of a cube becomes 10 times smaller, what happens to its surface area to volume ratio?","It increases tenfold",["increases tenfold","increases by a factor of 10","ten times bigger","increases 10 times","increases by a factor of ten","increases ten times","becomes ten times larger"],"F","triple"],
+ ["Why may a smaller quantity of a nanoparticle be effective compared with the bulk material?","It has a high surface area to volume ratio",[],"F","triple"],
+ ["Name one application of nanoparticles.","Medicine, electronics, cosmetics, sun creams, deodorants or catalysts",[],"F","triple"],
+ ["What should be considered as well as benefits when evaluating nanoparticle applications?","Possible risks",["risks","potential risks"],"F","triple"]
  ],
  c3:[
  ["State the law of conservation of mass.","Mass is neither created nor destroyed in a closed system"],

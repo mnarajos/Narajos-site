@@ -10664,6 +10664,132 @@
       "definition": null,
       "result": "no-entry",
       "reason": "This card asks for an efficiency equation rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c2-011",
+      "q": "What are particles approximately 1–100 nm across called?",
+      "a": "Nanoparticles",
+      "entry": "SCI-0569",
+      "definition": "A particle roughly 1–100 nanometres across, often with unusual properties because of its size.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c2-012",
+      "q": "What are particles called PM2.5 in the specification commonly called?",
+      "a": "Fine particles",
+      "entry": "SCI-1664",
+      "definition": "A particle with a diameter between 100 and 2500 nanometres.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c2-013",
+      "q": "What are particles called PM10 in the specification commonly called?",
+      "a": "Coarse particles",
+      "entry": "SCI-1665",
+      "definition": "A particle with a diameter between 2500 and 10,000 nanometres.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c2-014",
+      "q": "What is the approximate size range of nanoparticles?",
+      "a": "1–100 nm",
+      "entry": "SCI-0569",
+      "definition": "A particle roughly 1–100 nanometres across, often with unusual properties because of its size.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a size, common name or specific property in context."
+    },
+    {
+      "course": "gcse",
+      "id": "c2-015",
+      "q": "What is the study of structures approximately 1–100 nm in size called?",
+      "a": "Nanoscience",
+      "entry": "SCI-1663",
+      "definition": "The study of structures with sizes from 1 to 100 nanometres.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c2-016",
+      "q": "What is the approximate diameter range of fine particles?",
+      "a": "100–2500 nm",
+      "entry": "SCI-1664",
+      "definition": "A particle with a diameter between 100 and 2500 nanometres.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a size, common name or specific property in context."
+    },
+    {
+      "course": "gcse",
+      "id": "c2-017",
+      "q": "What is the approximate diameter range of coarse particles?",
+      "a": "2500–10,000 nm",
+      "entry": "SCI-1665",
+      "definition": "A particle with a diameter between 2500 and 10,000 nanometres.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a size, common name or specific property in context."
+    },
+    {
+      "course": "gcse",
+      "id": "c2-018",
+      "q": "What is another name for coarse particles?",
+      "a": "Dust",
+      "entry": "SCI-1665",
+      "definition": "A particle with a diameter between 2500 and 10,000 nanometres.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a size, common name or specific property in context."
+    },
+    {
+      "course": "gcse",
+      "id": "c2-019",
+      "q": "Which ratio is high for a nanoparticle compared with the same material in bulk?",
+      "a": "Surface area to volume ratio",
+      "entry": "SCI-0891",
+      "definition": "The surface area of an object divided by its volume.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a size, common name or specific property in context."
+    },
+    {
+      "course": "gcse",
+      "id": "c2-020",
+      "q": "If each side of a cube becomes 10 times smaller, what happens to its surface area to volume ratio?",
+      "a": "It increases tenfold",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a comparison, reason, example or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c2-021",
+      "q": "Why may a smaller quantity of a nanoparticle be effective compared with the bulk material?",
+      "a": "It has a high surface area to volume ratio",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a comparison, reason, example or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c2-022",
+      "q": "Name one application of nanoparticles.",
+      "a": "Medicine, electronics, cosmetics, sun creams, deodorants or catalysts",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a comparison, reason, example or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c2-023",
+      "q": "What should be considered as well as benefits when evaluating nanoparticle applications?",
+      "a": "Possible risks",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a comparison, reason, example or evaluation rather than a separate dictionary term."
     }
   ]
 }
