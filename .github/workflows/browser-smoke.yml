@@ -586,6 +586,7 @@ jobs:
         run: |
           node scripts/check-gcse-course-choice.mjs
           node scripts/check-triple-space-browser.mjs
+          node scripts/check-triple-all-browser.mjs
       - name: Test GCSE subject and tier across study resources
         run: node scripts/check-gcse-resource-navigation.mjs
       - name: Test Human Biology course, topic and route navigation

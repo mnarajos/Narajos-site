@@ -12120,6 +12120,1036 @@
       "definition": "A mixture of indicators that shows different colours across the pH scale.",
       "result": "fixed",
       "reason": "The dictionary defines the indicator; the card asks about its suitability for titration. AQA 8462 specimen Paper 1 Higher Q08.3 accepts phenolphthalein, methyl orange or litmus and rejects universal indicator."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-011",
+      "q": "Which particles are transferred when insulating materials are rubbed together?",
+      "a": "Electrons",
+      "entry": "SCI-0300",
+      "definition": "A negatively charged particle found around the nucleus of an atom.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-012",
+      "q": "What charge does an object gain if it gains electrons?",
+      "a": "Negative",
+      "entry": "SCI-1707",
+      "definition": "The build-up of electric charge on an object, often caused by transfer of electrons.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-013",
+      "q": "What charge is left on an object if it loses electrons?",
+      "a": "Positive",
+      "entry": "SCI-1707",
+      "definition": "The build-up of electric charge on an object, often caused by transfer of electrons.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-014",
+      "q": "What happens when two objects with the same charge are brought close together?",
+      "a": "They repel",
+      "entry": "SCI-1710",
+      "definition": "A force pushing similarly charged objects away from each other.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-015",
+      "q": "What happens when two objects with opposite charges are brought close together?",
+      "a": "They attract",
+      "entry": "SCI-1709",
+      "definition": "A force pulling oppositely charged objects towards each other.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-016",
+      "q": "What type of force acts between charged objects that are not touching?",
+      "a": "Non-contact force",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reason or energy change rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-017",
+      "q": "What surrounds a charged object and exerts a force on another charge?",
+      "a": "Electric field",
+      "entry": "SCI-1708",
+      "definition": "A region where an electric charge experiences a force.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-018",
+      "q": "Where is the electric field around a charged object strongest?",
+      "a": "Close to the object",
+      "entry": "SCI-1708",
+      "definition": "A region where an electric charge experiences a force.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-019",
+      "q": "What happens to electric field strength as distance from a charged object increases?",
+      "a": "It decreases",
+      "entry": "SCI-1708",
+      "definition": "A region where an electric charge experiences a force.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-020",
+      "q": "Which way do field lines point around an isolated positive charge?",
+      "a": "Away from the charge",
+      "entry": "SCI-1708",
+      "definition": "A region where an electric charge experiences a force.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-021",
+      "q": "Which way do field lines point around an isolated negative charge?",
+      "a": "Towards the charge",
+      "entry": "SCI-1708",
+      "definition": "A region where an electric charge experiences a force.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-022",
+      "q": "What causes a spark between charged objects?",
+      "a": "A sudden movement of charge through the air",
+      "entry": "SCI-1711",
+      "definition": "A sudden movement of charge through the air between objects at different electric potentials.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p3-011",
+      "q": "At constant temperature, what happens to the pressure of a fixed mass of gas when its volume increases?",
+      "a": "It decreases",
+      "entry": "SCI-1712",
+      "definition": "The force per unit area exerted by gas particles colliding with a surface.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p3-012",
+      "q": "Why does gas pressure fall when its volume increases at constant temperature?",
+      "a": "Particles collide with the walls less often",
+      "entry": "SCI-1712",
+      "definition": "The force per unit area exerted by gas particles colliding with a surface.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p3-013",
+      "q": "For a fixed mass of gas at constant temperature, what is the equation linking pressure and volume?",
+      "a": "pressure × volume = constant",
+      "entry": "SCI-1712",
+      "definition": "The force per unit area exerted by gas particles colliding with a surface.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p3-014",
+      "q": "What happens to the internal energy of a gas when work is done on it?",
+      "a": "It increases",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reason or energy change rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p3-015",
+      "q": "Why can compressing an enclosed gas cause its temperature to rise?",
+      "a": "Work done on the gas increases its internal energy",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reason or energy change rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-011",
+      "q": "What radiation is always present around us from natural and human-made sources?",
+      "a": "Background radiation",
+      "entry": "SCI-0077",
+      "definition": "Ionising radiation normally present in the environment from natural and human-made sources.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-012",
+      "q": "Give one natural source of background radiation.",
+      "a": "Rocks or cosmic rays",
+      "entry": "SCI-0077",
+      "definition": "Ionising radiation normally present in the environment from natural and human-made sources.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-013",
+      "q": "Give one human-made source of background radiation.",
+      "a": "Fallout from nuclear weapons tests or nuclear accidents",
+      "entry": "SCI-0077",
+      "definition": "Ionising radiation normally present in the environment from natural and human-made sources.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-014",
+      "q": "Name one factor that can affect a person's background radiation dose.",
+      "a": "Their location or occupation",
+      "entry": "SCI-0077",
+      "definition": "Ionising radiation normally present in the environment from natural and human-made sources.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-015",
+      "q": "What radioactive substance can be used to follow material through an organ?",
+      "a": "Radioactive tracer",
+      "entry": "SCI-1713",
+      "definition": "A radioactive substance used to follow the movement of material through a system, for example inside the body.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-016",
+      "q": "Why might a radioactive tracer have a short half-life?",
+      "a": "It stops emitting radiation relatively quickly, reducing exposure",
+      "entry": "SCI-1713",
+      "definition": "A radioactive substance used to follow the movement of material through a system, for example inside the body.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-017",
+      "q": "What medical use of radiation aims to damage or destroy unwanted tissue?",
+      "a": "Radiotherapy",
+      "entry": "SCI-0735",
+      "definition": "Using ionising radiation to damage or destroy targeted abnormal cells.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-018",
+      "q": "What process splits a large unstable nucleus into smaller nuclei?",
+      "a": "Nuclear fission",
+      "entry": "SCI-0596",
+      "definition": "Splitting a heavy nucleus into smaller nuclei, releasing energy and usually neutrons.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-019",
+      "q": "What particle is usually absorbed by a large unstable nucleus before fission?",
+      "a": "Neutron",
+      "entry": "SCI-0596",
+      "definition": "Splitting a heavy nucleus into smaller nuclei, releasing energy and usually neutrons.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-020",
+      "q": "As well as smaller nuclei and gamma radiation, what particles are usually emitted during fission?",
+      "a": "Neutrons",
+      "entry": "SCI-0596",
+      "definition": "Splitting a heavy nucleus into smaller nuclei, releasing energy and usually neutrons.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-021",
+      "q": "What can emitted neutrons trigger in other suitable nuclei?",
+      "a": "Further fission",
+      "entry": "SCI-0596",
+      "definition": "Splitting a heavy nucleus into smaller nuclei, releasing energy and usually neutrons.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-022",
+      "q": "What is a sequence in which neutrons from fission trigger further fissions called?",
+      "a": "Chain reaction",
+      "entry": "SCI-0143",
+      "definition": "A sequence in which products of one nuclear reaction trigger further reactions.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-023",
+      "q": "How is a chain reaction in a nuclear reactor kept under control?",
+      "a": "By controlling the neutrons that cause further fission",
+      "entry": "SCI-1714",
+      "definition": "A device in which a controlled nuclear chain reaction releases energy.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-024",
+      "q": "What absorbs neutrons to help control a nuclear reactor?",
+      "a": "Control rods",
+      "entry": "SCI-1715",
+      "definition": "A rod in a nuclear reactor that absorbs neutrons to help control the chain reaction.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-025",
+      "q": "What process joins two light nuclei to make a heavier nucleus?",
+      "a": "Nuclear fusion",
+      "entry": "SCI-0597",
+      "definition": "Joining light nuclei into a heavier nucleus, releasing energy in suitable reactions.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a source, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p4-026",
+      "q": "What is released in both nuclear fission and nuclear fusion?",
+      "a": "Energy",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an outcome of two processes rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-011",
+      "q": "What is the turning effect of a force about a pivot called?",
+      "a": "Moment",
+      "entry": "SCI-1716",
+      "definition": "The turning effect of a force about a pivot, equal to force multiplied by perpendicular distance from the pivot to the force's line of action.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-012",
+      "q": "What is the equation for the moment of a force?",
+      "a": "moment = force × perpendicular distance",
+      "entry": "SCI-1716",
+      "definition": "The turning effect of a force about a pivot, equal to force multiplied by perpendicular distance from the pivot to the force's line of action.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-013",
+      "q": "What distance is used to calculate the moment of a force?",
+      "a": "Perpendicular distance from pivot to line of action",
+      "entry": "SCI-1716",
+      "definition": "The turning effect of a force about a pivot, equal to force multiplied by perpendicular distance from the pivot to the force's line of action.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-014",
+      "q": "What is the unit of a moment of a force?",
+      "a": "Newton metre",
+      "entry": "SCI-1716",
+      "definition": "The turning effect of a force about a pivot, equal to force multiplied by perpendicular distance from the pivot to the force's line of action.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-015",
+      "q": "For a balanced object, how do clockwise and anticlockwise moments compare?",
+      "a": "They are equal",
+      "entry": "SCI-1716",
+      "definition": "The turning effect of a force about a pivot, equal to force multiplied by perpendicular distance from the pivot to the force's line of action.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-016",
+      "q": "What is the point about which a lever turns called?",
+      "a": "Pivot",
+      "entry": "SCI-1717",
+      "definition": "The point about which an object turns.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-017",
+      "q": "What devices can transmit the turning effect of forces using toothed wheels?",
+      "a": "Gears",
+      "entry": "SCI-1719",
+      "definition": "A toothed wheel that can transmit a turning effect to another gear.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-018",
+      "q": "What two states of matter are fluids?",
+      "a": "Liquids and gases",
+      "entry": "SCI-1720",
+      "definition": "A substance that can flow, such as a liquid or a gas.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-019",
+      "q": "In what direction does pressure in a fluid act on a surface?",
+      "a": "Perpendicular to the surface",
+      "entry": "SCI-1720",
+      "definition": "A substance that can flow, such as a liquid or a gas.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-020",
+      "q": "What equation links pressure, force normal to a surface and area?",
+      "a": "pressure = force ÷ area",
+      "entry": "SCI-0702",
+      "definition": "The perpendicular force acting on a surface divided by the area over which it acts.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-021",
+      "q": "What happens to pressure due to a liquid as depth increases?",
+      "a": "It increases",
+      "entry": "SCI-0702",
+      "definition": "The perpendicular force acting on a surface divided by the area over which it acts.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-022",
+      "q": "What equation gives the pressure due to a column of liquid?",
+      "a": "pressure = height × density × gravitational field strength",
+      "entry": "SCI-0702",
+      "definition": "The perpendicular force acting on a surface divided by the area over which it acts.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-023",
+      "q": "What is the resultant upward force on an object in a fluid called?",
+      "a": "Upthrust",
+      "entry": "SCI-1721",
+      "definition": "The resultant upward force on an object caused by pressure differences in a fluid.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-024",
+      "q": "Why is there an upthrust on an object submerged in a fluid?",
+      "a": "The pressure is greater at the bottom than at the top",
+      "entry": "SCI-1721",
+      "definition": "The resultant upward force on an object caused by pressure differences in a fluid.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-025",
+      "q": "What happens to atmospheric pressure as altitude increases?",
+      "a": "It decreases",
+      "entry": "SCI-1722",
+      "definition": "The pressure caused by particles of air colliding with a surface.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-026",
+      "q": "Why does atmospheric pressure decrease with increasing altitude?",
+      "a": "There is less air above the surface",
+      "entry": "SCI-1722",
+      "definition": "The pressure caused by particles of air colliding with a surface.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-027",
+      "q": "What is the force equal to in terms of momentum change?",
+      "a": "Rate of change of momentum",
+      "entry": "SCI-1228",
+      "definition": "Mass multiplied by velocity.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-028",
+      "q": "Why do airbags reduce the force on a person in a collision?",
+      "a": "They increase the time taken for the momentum to change",
+      "entry": "SCI-1228",
+      "definition": "Mass multiplied by velocity.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-029",
+      "q": "When a falling object reaches terminal velocity, how do its weight and drag compare?",
+      "a": "They are equal",
+      "entry": "SCI-0903",
+      "definition": "A constant speed reached when resistive forces balance the driving force.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-030",
+      "q": "How does a greater braking force affect a vehicle's deceleration?",
+      "a": "It increases",
+      "entry": "SCI-1723",
+      "definition": "A force that opposes a vehicle's motion when its brakes are applied.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-011",
+      "q": "What is a wave returning from a boundary into its original medium called?",
+      "a": "Reflection",
+      "entry": "SCI-0766",
+      "definition": "A wave returning from a boundary into the original medium.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-012",
+      "q": "What is the typical range of human hearing?",
+      "a": "20 Hz to 20 kHz",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a range, equation or effect rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-013",
+      "q": "What is sound with a frequency above the upper limit of human hearing called?",
+      "a": "Ultrasound",
+      "entry": "SCI-1724",
+      "definition": "Sound waves with frequencies above the upper limit of human hearing.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-014",
+      "q": "Why can reflected ultrasound be used to find the depth of a boundary?",
+      "a": "The reflection time indicates the distance to the boundary",
+      "entry": "SCI-1724",
+      "definition": "Sound waves with frequencies above the upper limit of human hearing.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-015",
+      "q": "What waves are produced by earthquakes and travel through the Earth?",
+      "a": "Seismic waves",
+      "entry": "SCI-1725",
+      "definition": "A wave that travels through the Earth, often produced by an earthquake.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-016",
+      "q": "What type of seismic wave is longitudinal and travels through solids and liquids?",
+      "a": "P-wave",
+      "entry": "SCI-1726",
+      "definition": "A longitudinal seismic wave that can travel through solids and liquids.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-017",
+      "q": "What type of seismic wave is transverse and cannot travel through liquids?",
+      "a": "S-wave",
+      "entry": "SCI-1727",
+      "definition": "A transverse seismic wave that can travel through solids but not liquids.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-018",
+      "q": "What does a lens do to light to form an image?",
+      "a": "Refracts it",
+      "entry": "SCI-1262",
+      "definition": "A change in the direction of a wave, caused by a change in its speed.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-019",
+      "q": "What type of lens brings parallel rays to a focus?",
+      "a": "Converging lens",
+      "entry": "SCI-1590",
+      "definition": "A lens that brings parallel light rays together to a focus.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-020",
+      "q": "What type of lens spreads parallel rays apart?",
+      "a": "Diverging lens",
+      "entry": "SCI-1589",
+      "definition": "A lens that makes parallel light rays spread out.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-021",
+      "q": "What is the distance from a lens to its principal focus called?",
+      "a": "Focal length",
+      "entry": "SCI-1729",
+      "definition": "The distance from a lens to its principal focus.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-022",
+      "q": "What type of image forms where light rays actually meet?",
+      "a": "Real image",
+      "entry": "SCI-1730",
+      "definition": "An image formed where light rays actually meet.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-023",
+      "q": "What type of image forms where rays appear to meet but do not actually meet?",
+      "a": "Virtual image",
+      "entry": "SCI-1731",
+      "definition": "An image formed where light rays appear to meet but do not actually meet.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-024",
+      "q": "What type of image does a diverging lens always form?",
+      "a": "Virtual image",
+      "entry": "SCI-1731",
+      "definition": "An image formed where light rays appear to meet but do not actually meet.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-025",
+      "q": "What is the equation for magnification using image height and object height?",
+      "a": "magnification = image height ÷ object height",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a range, equation or effect rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-026",
+      "q": "What is reflection from a smooth surface in one direction called?",
+      "a": "Specular reflection",
+      "entry": "SCI-1732",
+      "definition": "Reflection from a smooth surface in which parallel incoming rays are reflected in one direction.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-027",
+      "q": "What is scattering of reflected light from a rough surface called?",
+      "a": "Diffuse reflection",
+      "entry": "SCI-1733",
+      "definition": "Reflection from a rough surface in which parallel incoming rays are scattered in different directions.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-028",
+      "q": "What happens to wavelengths not transmitted by a colour filter?",
+      "a": "They are absorbed",
+      "entry": "SCI-1738",
+      "definition": "A material that transmits some wavelengths of visible light and absorbs others.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-029",
+      "q": "What determines the colour of an opaque object in white light?",
+      "a": "The wavelengths it reflects most strongly",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a range, equation or effect rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-030",
+      "q": "What does a white object do to the wavelengths of visible light?",
+      "a": "Reflects them all approximately equally",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a range, equation or effect rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-031",
+      "q": "What does a black object do to the wavelengths of visible light?",
+      "a": "Absorbs them",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a range, equation or effect rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-032",
+      "q": "What ideal object absorbs all the radiation incident on it?",
+      "a": "Black body",
+      "entry": "SCI-1737",
+      "definition": "An ideal object that absorbs all radiation incident on it and reflects or transmits none.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-033",
+      "q": "How does heating an object affect the infrared radiation it emits each second?",
+      "a": "It emits more",
+      "entry": "SCI-1737",
+      "definition": "An ideal object that absorbs all radiation incident on it and reflects or transmits none.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-034",
+      "q": "At constant temperature, how do the rates of radiation absorbed and emitted compare?",
+      "a": "They are equal",
+      "entry": "SCI-1737",
+      "definition": "An ideal object that absorbs all radiation incident on it and reflects or transmits none.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-035",
+      "q": "What happens to an object’s temperature if it absorbs radiation faster than it emits radiation?",
+      "a": "It increases",
+      "entry": "SCI-1737",
+      "definition": "An ideal object that absorbs all radiation incident on it and reflects or transmits none.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-011",
+      "q": "What effect produces a potential difference when a conductor moves relative to a magnetic field?",
+      "a": "Generator effect",
+      "entry": "SCI-1739",
+      "definition": "The induction of a potential difference when a conductor moves relative to a magnetic field or the magnetic field around it changes.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-012",
+      "q": "What must be present for an induced potential difference to produce a current?",
+      "a": "A complete circuit",
+      "entry": "SCI-1739",
+      "definition": "The induction of a potential difference when a conductor moves relative to a magnetic field or the magnetic field around it changes.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-013",
+      "q": "How can the induced potential difference be increased when a conductor moves through a magnetic field?",
+      "a": "Move it faster or use a stronger magnetic field",
+      "entry": "SCI-1739",
+      "definition": "The induction of a potential difference when a conductor moves relative to a magnetic field or the magnetic field around it changes.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-014",
+      "q": "What happens to the direction of induced potential difference if the direction of movement is reversed?",
+      "a": "It reverses",
+      "entry": "SCI-1739",
+      "definition": "The induction of a potential difference when a conductor moves relative to a magnetic field or the magnetic field around it changes.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-015",
+      "q": "What effect does an induced current have on the change producing it?",
+      "a": "It opposes the change",
+      "entry": "SCI-1739",
+      "definition": "The induction of a potential difference when a conductor moves relative to a magnetic field or the magnetic field around it changes.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-016",
+      "q": "Which generator produces alternating current?",
+      "a": "Alternator",
+      "entry": "SCI-1741",
+      "definition": "A generator that produces alternating current.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-017",
+      "q": "Which generator produces direct current?",
+      "a": "Dynamo",
+      "entry": "SCI-1742",
+      "definition": "A generator that produces direct current.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-018",
+      "q": "What effect is used by a moving-coil microphone?",
+      "a": "Generator effect",
+      "entry": "SCI-1749",
+      "definition": "A device that uses the generator effect to convert sound vibrations into changing current.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-019",
+      "q": "What effect is used by a moving-coil loudspeaker?",
+      "a": "Motor effect",
+      "entry": "SCI-1748",
+      "definition": "A device that uses the motor effect to convert changing current into sound vibrations.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-020",
+      "q": "What energy transfer does a moving-coil microphone produce?",
+      "a": "Sound to electrical",
+      "entry": "SCI-1749",
+      "definition": "A device that uses the generator effect to convert sound vibrations into changing current.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-021",
+      "q": "What energy transfer does a moving-coil loudspeaker produce?",
+      "a": "Electrical to sound",
+      "entry": "SCI-1748",
+      "definition": "A device that uses the motor effect to convert changing current into sound vibrations.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-022",
+      "q": "What type of current is needed in a transformer primary coil?",
+      "a": "Alternating current",
+      "entry": "SCI-1743",
+      "definition": "A device that changes an alternating potential difference using coils and a changing magnetic field.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-023",
+      "q": "What component links the primary and secondary coils of a basic transformer?",
+      "a": "Iron core",
+      "entry": "SCI-1743",
+      "definition": "A device that changes an alternating potential difference using coils and a changing magnetic field.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-024",
+      "q": "What is the input coil of a transformer called?",
+      "a": "Primary coil",
+      "entry": "SCI-1746",
+      "definition": "The input coil of a transformer, connected to the alternating supply.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-025",
+      "q": "What is the output coil of a transformer called?",
+      "a": "Secondary coil",
+      "entry": "SCI-1747",
+      "definition": "The output coil of a transformer, in which a potential difference is induced.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-026",
+      "q": "What type of transformer increases potential difference?",
+      "a": "Step-up transformer",
+      "entry": "SCI-1744",
+      "definition": "A transformer that increases alternating potential difference.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-027",
+      "q": "What type of transformer decreases potential difference?",
+      "a": "Step-down transformer",
+      "entry": "SCI-1745",
+      "definition": "A transformer that decreases alternating potential difference.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-028",
+      "q": "In a step-up transformer, how does the secondary potential difference compare with the primary?",
+      "a": "It is greater",
+      "entry": "SCI-1744",
+      "definition": "A transformer that increases alternating potential difference.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-029",
+      "q": "What equation links primary and secondary potential differences and turns in a transformer?",
+      "a": "Vp ÷ Vs = Np ÷ Ns",
+      "entry": "SCI-1743",
+      "definition": "A device that changes an alternating potential difference using coils and a changing magnetic field.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-030",
+      "q": "If a transformer is 100% efficient, how do its input and output powers compare?",
+      "a": "They are equal",
+      "entry": "SCI-1743",
+      "definition": "A device that changes an alternating potential difference using coils and a changing magnetic field.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-031",
+      "q": "Why does a transformer require a changing current in its primary coil?",
+      "a": "A changing magnetic field induces a potential difference in the secondary coil",
+      "entry": "SCI-1743",
+      "definition": "A device that changes an alternating potential difference using coils and a changing magnetic field.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p1-011",
+      "q": "What is the variable changed when comparing insulating materials?",
+      "a": "The insulating material",
+      "entry": "SCI-1768",
+      "definition": "The use of materials to reduce the rate of thermal energy transfer.",
+      "result": "fixed",
+      "reason": "The dictionary defines thermal insulation; the card asks about a practical investigation."
+    },
+    {
+      "course": "gcse",
+      "id": "p1-012",
+      "q": "In a cooling investigation, name a measurement used to compare insulators.",
+      "a": "Temperature change over a fixed time",
+      "entry": "SCI-1768",
+      "definition": "The use of materials to reduce the rate of thermal energy transfer.",
+      "result": "fixed",
+      "reason": "The dictionary defines thermal insulation; the card asks about a practical investigation."
+    },
+    {
+      "course": "gcse",
+      "id": "p1-013",
+      "q": "For a fair comparison of insulating materials, name one variable to control.",
+      "a": "Starting temperature, water volume or insulation thickness",
+      "entry": "SCI-1768",
+      "definition": "The use of materials to reduce the rate of thermal energy transfer.",
+      "result": "fixed",
+      "reason": "The dictionary defines thermal insulation; the card asks about a practical investigation."
+    },
+    {
+      "course": "gcse",
+      "id": "p1-014",
+      "q": "What indicates a better thermal insulator in a cooling investigation?",
+      "a": "A smaller temperature decrease over the same time",
+      "entry": "SCI-1768",
+      "definition": "The use of materials to reduce the rate of thermal energy transfer.",
+      "result": "fixed",
+      "reason": "The dictionary defines thermal insulation; the card asks about a practical investigation."
     }
   ]
 }

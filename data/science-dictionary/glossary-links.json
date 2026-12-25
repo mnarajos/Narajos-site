@@ -3930,8 +3930,7 @@
     "reason": "no GCSE dictionary entry linked yet for this Triple word"
   },
   "gcse-electric-field": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1708"
   },
   "gcse-compressed": {
     "entry": null,
@@ -3946,28 +3945,23 @@
     "reason": "no GCSE dictionary entry linked yet for this Triple word"
   },
   "gcse-chain-reaction": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-0143"
   },
   "gcse-moment": {
     "entry": null,
     "reason": "no GCSE dictionary entry linked yet for this Triple word"
   },
   "gcse-pivot": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1717"
   },
   "gcse-lever": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1718"
   },
   "gcse-upthrust": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1721"
   },
   "gcse-atmospheric-pressure": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1722"
   },
   "gcse-rate-of-change-of-momentum": {
     "entry": null,
@@ -3986,24 +3980,19 @@
     "reason": "no GCSE dictionary entry linked yet for this Triple word"
   },
   "gcse-seismic-wave": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1725"
   },
   "gcse-principal-focus": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1728"
   },
   "gcse-virtual-image": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1731"
   },
   "gcse-colour-filter": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1738"
   },
   "gcse-black-body": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1737"
   },
   "gcse-relay": {
     "entry": null,
@@ -4014,15 +4003,12 @@
     "reason": "no GCSE dictionary entry linked yet for this Triple word"
   },
   "gcse-generator-effect": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1739"
   },
   "gcse-alternator": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1741"
   },
   "gcse-transformer": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1743"
   }
 }

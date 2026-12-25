@@ -2145,7 +2145,7 @@ window.SiteVocabularyData.push({
     {id:"gcse-thermal-insulator", term:"Thermal insulator", variants:["thermal insulators"], meaning:"A material that slows energy transfer by heating."}
   ]),
   group("physics", ["p2"], "/science-catch-up/lesson/?generic=1&topic=p2-static&title=Static%20electricity&code=P2&from=gcse", [
-    {id:"gcse-electric-field", term:"Electric field", variants:["electric fields"], meaning:"The region where a charge feels a force."}
+    {id:"gcse-electric-field", term:"Electric field", variants:["electric fields"], meaning:"A region where an electric charge experiences a force."}
   ]),
   group("physics", ["p3"], "/science-catch-up/lesson/?generic=1&topic=p3-pressuregas&title=Pressure%20in%20gases&code=P3&from=gcse", [
     {id:"gcse-compressed", term:"Compressed", variants:[], meaning:"Squashed into a smaller volume."}
@@ -2155,20 +2155,20 @@ window.SiteVocabularyData.push({
     {id:"gcse-sievert", term:"Sievert", variants:["sieverts"], meaning:"A unit of radiation dose."}
   ]),
   group("physics", ["p4"], "/science-catch-up/lesson/?generic=1&topic=p4-fission&title=Fission%20and%20fusion&code=P4&from=gcse", [
-    {id:"gcse-chain-reaction", term:"Chain reaction", variants:["chain reactions"], meaning:"A reaction in which each step causes more steps."}
+    {id:"gcse-chain-reaction", term:"Chain reaction", variants:["chain reactions"], meaning:"A sequence in which products of one nuclear reaction trigger further reactions."}
   ]),
   group("physics", ["p5"], "/science-catch-up/lesson/?generic=1&topic=p5-moments&title=Moments&code=P5&from=gcse", [
     {id:"gcse-moment", term:"Moment", variants:["moments"], meaning:"The turning effect of a force."},
-    {id:"gcse-pivot", term:"Pivot", variants:[], meaning:"The point something turns about."}
+    {id:"gcse-pivot", term:"Pivot", variants:[], meaning:"The point about which an object turns."}
   ]),
   group("physics", ["p5"], "/science-catch-up/lesson/?generic=1&topic=p5-levers&title=Levers%20and%20gears&code=P5&from=gcse", [
-    {id:"gcse-lever", term:"Lever", variants:["levers"], meaning:"A bar that turns about a pivot."}
+    {id:"gcse-lever", term:"Lever", variants:["levers"], meaning:"A rigid object that turns about a pivot and can transmit the turning effect of a force."}
   ]),
   group("physics", ["p5"], "/science-catch-up/lesson/?generic=1&topic=p5-fluidpressure&title=Pressure%20in%20liquids&code=P5&from=gcse", [
-    {id:"gcse-upthrust", term:"Upthrust", variants:[], meaning:"The upward force a fluid puts on an object."}
+    {id:"gcse-upthrust", term:"Upthrust", variants:[], meaning:"The resultant upward force on an object caused by pressure differences in a fluid."}
   ]),
   group("physics", ["p5"], "/science-catch-up/lesson/?generic=1&topic=p5-atmosphere&title=Atmospheric%20pressure&code=P5&from=gcse", [
-    {id:"gcse-atmospheric-pressure", term:"Atmospheric pressure", variants:[], meaning:"The pressure due to the air around us."}
+    {id:"gcse-atmospheric-pressure", term:"Atmospheric pressure", variants:[], meaning:"The pressure caused by particles of air colliding with a surface."}
   ]),
   group("physics", ["p5"], "/science-catch-up/lesson/?generic=1&topic=p5-impulse&title=Changes%20in%20momentum&code=P5&from=gcse", [
     {id:"gcse-rate-of-change-of-momentum", term:"Rate of change of momentum", variants:[], meaning:"The change in momentum each second."}
@@ -2181,17 +2181,17 @@ window.SiteVocabularyData.push({
   ]),
   group("physics", ["p6"], "/science-catch-up/lesson/?generic=1&topic=p6-detection&title=Detection&code=P6&from=gcse", [
     {id:"gcse-echo-sounding", term:"Echo sounding", variants:[], meaning:"Using echoes to find the depth of water."},
-    {id:"gcse-seismic-wave", term:"Seismic wave", variants:["seismic waves"], meaning:"A wave from an earthquake."}
+    {id:"gcse-seismic-wave", term:"Seismic wave", variants:["seismic waves"], meaning:"A wave that travels through the Earth, often produced by an earthquake."}
   ]),
   group("physics", ["p6"], "/science-catch-up/lesson/?generic=1&topic=p6-lenses&title=Lenses&code=P6&from=gcse", [
-    {id:"gcse-principal-focus", term:"Principal focus", variants:[], meaning:"Where rays parallel to the axis meet after a lens."},
-    {id:"gcse-virtual-image", term:"Virtual image", variants:["virtual images"], meaning:"An image that rays only appear to come from."}
+    {id:"gcse-principal-focus", term:"Principal focus", variants:[], meaning:"The point where rays parallel to the principal axis converge after passing through a converging lens, or appear to diverge from after a diverging lens."},
+    {id:"gcse-virtual-image", term:"Virtual image", variants:["virtual images"], meaning:"An image formed where light rays appear to meet but do not actually meet."}
   ]),
   group("physics", ["p6"], "/science-catch-up/lesson/?generic=1&topic=p6-colour&title=Colour&code=P6&from=gcse", [
-    {id:"gcse-colour-filter", term:"Colour filter", variants:["colour filters"], meaning:"Something that lets only some colours of light through."}
+    {id:"gcse-colour-filter", term:"Colour filter", variants:["colour filters"], meaning:"A material that transmits some wavelengths of visible light and absorbs others."}
   ]),
   group("physics", ["p6"], "/science-catch-up/lesson/?generic=1&topic=p6-blackbody&title=Black%20bodies&code=P6&from=gcse", [
-    {id:"gcse-black-body", term:"Black body", variants:["black bodies"], meaning:"An object that absorbs all the radiation that reaches it."}
+    {id:"gcse-black-body", term:"Black body", variants:["black bodies"], meaning:"An ideal object that absorbs all radiation incident on it and reflects or transmits none."}
   ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?generic=1&topic=p7-devices&title=Electromagnetic%20devices&code=P7&from=gcse", [
     {id:"gcse-relay", term:"Relay", variants:["relays"], meaning:"A switch worked by an electromagnet."}
@@ -2200,11 +2200,11 @@ window.SiteVocabularyData.push({
     {id:"gcse-loudspeaker", term:"Loudspeaker", variants:["loudspeakers"], meaning:"A device that turns current into sound."}
   ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?generic=1&topic=p7-generator&title=The%20generator%20effect&code=P7&from=gcse", [
-    {id:"gcse-generator-effect", term:"Generator effect", variants:[], meaning:"A changing magnetic field making a potential difference."},
-    {id:"gcse-alternator", term:"Alternator", variants:["alternators"], meaning:"A generator that gives alternating current."}
+    {id:"gcse-generator-effect", term:"Generator effect", variants:[], meaning:"The induction of a potential difference when a conductor moves relative to a magnetic field or the magnetic field around it changes."},
+    {id:"gcse-alternator", term:"Alternator", variants:["alternators"], meaning:"A generator that produces alternating current."}
   ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?generic=1&topic=p7-transformers&title=Transformers&code=P7&from=gcse", [
-    {id:"gcse-transformer", term:"Transformer", variants:["transformers"], meaning:"Two coils on a core that change potential difference."}
+    {id:"gcse-transformer", term:"Transformer", variants:["transformers"], meaning:"A device that changes an alternating potential difference using coils and a changing magnetic field."}
   ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
     {id:"gcse-magnetic-field", term:"Magnetic field", variants:["magnetic fields"],
