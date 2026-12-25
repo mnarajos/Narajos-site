@@ -7882,7 +7882,7 @@ function route(focus,previousHash){
  LIVE=null;RV=null;closeLeave();
  var gr=document.getElementById("gear");if(gr)gr.open=false;
  var h=location.hash.slice(1),m;
- if(/^flash(?:cards|review|weak|mixed|resume)(?:-[bcp])?$/.test(h)||/^cards-[bcp]\d+$/.test(h)||/^paperflash-[bcp]\d$/.test(h)){
+ if(/^flash(?:cards|review|weak|mixed|resume|secure)(?:-[bcp])?$/.test(h)||/^cards-[bcp]\d+$/.test(h)||/^paperflash-[bcp]\d$/.test(h)){
   L=null;LIVE=null;RV=null;
   document.body.dataset.view=/^flashcards(?:-[bcp])?$/.test(h)?"page":"lesson";
   document.body.dataset.sci=(/-(\w)/.exec(h)||[])[1]||"";

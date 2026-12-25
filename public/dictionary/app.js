@@ -82,6 +82,7 @@
     const a = node('article'), title = node('h2', e.term);
     a.className = 'dictionary-word-card';
     a.append(title);
+    if (e.triple && course.value === 'gcse') { const tag = node('p', 'Triple only'); tag.className = 'dictionary-triple'; a.append(tag); }
     if (meaning(e)) { const meta = node('p', meaning(e)); meta.className = 'meta'; a.append(meta); }
     a.append(node('p',e.definition));
     if (e.note) a.append(node('p',e.note));

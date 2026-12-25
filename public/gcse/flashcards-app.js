@@ -8,6 +8,13 @@ function create(env){
  var cards=[],byId={},active=null;
  var topicInfo={};
  E.SCI.forEach(function(sc){sc.topics.forEach(function(t){topicInfo[t[0]]={name:t[2],subject:sc.name};});});
+ /* Flashcard topics that exist only in Triple. A deck listed here joins its subject and paper once it has cards,
+    and is offered only while Triple is on. Every card in it must be marked "triple". */
+ var TRIPLE_DECKS=[{id:"p8",name:"Space physics",subject:"Physics",paper:"p2"}];
+ TRIPLE_DECKS=TRIPLE_DECKS.filter(function(d){return (root.KeystoneGcseDecks||{})[d.id];});
+ TRIPLE_DECKS.forEach(function(d){topicInfo[d.id]={name:d.name,subject:d.subject,triple:true};});
+ function topicsOn(list){return list.filter(function(id){return !(topicInfo[id]&&topicInfo[id].triple)||E.isTriple();});}
+ function papersNow(){return E.PAPERS.map(function(p){return Object.assign({},p,{topics:topicsOn(p.topics.concat(TRIPLE_DECKS.filter(function(d){return d.paper===p.id;}).map(function(d){return d.id;})))});});}
  Object.keys(root.KeystoneGcseDecks||{}).forEach(function(t){
   (root.KeystoneGcseDecks[t]||[]).forEach(function(row,i){
    var card={id:t+"-"+String(i+1).padStart(3,"0"),topic:t,front:row[0],back:row[1],
@@ -22,7 +29,12 @@ function create(env){
  });
  /* My topics: new cards come only from the topics the student has ticked. */
  var topics=root.KeystoneFlashTopics?root.KeystoneFlashTopics.create({key:"narajos-gcse-flashcard-topics-v1",
-  groups:E.SCI.map(function(sc){return {title:sc.name,subject:sc.topics[0][0].charAt(0),topics:sc.topics.filter(function(t){return (root.KeystoneGcseDecks||{})[t[0]];}).map(function(t){return {id:t[0],label:t[2]};})};}),
+  groups:E.SCI.map(function(sc){
+   var all=sc.topics.filter(function(t){return (root.KeystoneGcseDecks||{})[t[0]];}).map(function(t){return {id:t[0],label:t[2]};})
+    .concat(TRIPLE_DECKS.filter(function(d){return d.subject===sc.name;}).map(function(d){return {id:d.id,label:d.name+" (Triple only)"};}));
+   /* "all" keeps a Triple tick while Combined is on; "topics" is what is offered now. */
+   return {title:sc.name,subject:sc.topics[0][0].charAt(0),all:all,get topics(){var on=topicsOn(all.map(function(t){return t.id;}));return all.filter(function(t){return on.indexOf(t.id)>=0;});}};
+  }),
   started:function(t){return cards.some(function(c){return c.topic===t&&!!engine.get(c.id);});}}):null;
  function isNew(c){return !engine.get(c.id)&&(!topics||topics.has(c.topic));}
  function valid(card){return card&&!(card.tier==="H"&&E.getTier()==="F")&&!(card.triple&&!E.isTriple());}
@@ -51,7 +63,7 @@ function create(env){
   var due=pool.filter(function(c){return engine.due(c.id)&&!engine.secure(c.id);}).length;
   var secureAll=pool.filter(function(c){return engine.secure(c.id);}),secDue=secureAll.filter(function(c){return engine.due(c.id);}).length;
   var fresh=pool.filter(isNew).length,st=engine.stats(ids),weak=st.weak;
-  var papers=E.PAPERS.filter(function(p){return !subject||p.id.startsWith(subject);});
+  var papers=papersNow().filter(function(p){return !subject||p.id.startsWith(subject);});
   var acts=[];
   if(hasResume)acts.push({id:"resume",href:"#flashresume"+suffix,label:"Resume your review ("+resume.queue.length+" left)"});
   if(due)acts.push({id:"due",href:"#flashreview"+suffix,label:"Start today’s review ("+due+" due)"});
@@ -102,7 +114,7 @@ function create(env){
   else if(/^flashmixed(?:-[bcp])?$/.test(route))ids=root.KeystoneFlashRunner.distinct(shuffle(base.filter(isNew)),function(c){return c.back;}).slice(0,12);
   else if(/^cards-[bcp]\d+$/.test(route))ids=base.filter(function(c){return c.topic===route.slice(6);});
   else if(/^paperflash-[bcp]\d$/.test(route)){
-   var p=E.PAPERS.filter(function(p){return p.id===route.slice(11);})[0];ids=p?base.filter(function(c){return p.topics.indexOf(c.topic)>=0;}):[];
+   var p=papersNow().filter(function(p){return p.id===route.slice(11);})[0];ids=p?base.filter(function(c){return p.topics.indexOf(c.topic)>=0;}):[];
    ids=shuffle(ids).slice(0,15);
   }
   return shuffle(ids).map(function(c){return c.id;});
