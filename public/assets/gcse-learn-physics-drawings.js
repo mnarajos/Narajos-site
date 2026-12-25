@@ -356,11 +356,11 @@ export function distanceTimeGraph() {
 }
 
 export function rulerDrop() {
-  // Seen from the side. The fingers pass behind the ruler and the thumb lies in front of it.
+  // Seen from the side. The four fingers pass behind the ruler and the thumb lies in front of it, level with the index finger.
   // Each hand is drawn pointing left, with the ruler's centre line at x = 0, and is mirrored for the other arm.
   const EDGE = "#7a4a2e", NAIL = "#fbe6da";
   const place = (x, y, flip, inner) => `<g transform="translate(${x} ${y})${flip ? " scale(-1 1)" : ""}" stroke-linejoin="round" stroke-linecap="round">${inner}</g>`;
-  const fingers = [[-7, -25], [5, -27], [17, -22]].map(([y, tip]) => `<rect x="${tip}" y="${y}" width="${44 - tip}" height="12" rx="6" fill="${SKIN}" stroke="${EDGE}" stroke-width="1.8"/>`).join("");
+  const fingers = [[-19, -25], [-7, -27], [5, -25], [17, -20]].map(([y, tip]) => `<rect x="${tip}" y="${y}" width="${44 - tip}" height="12" rx="6" fill="${SKIN}" stroke="${EDGE}" stroke-width="1.8"/>`).join("");
   const body = (sleeve, edge) => `<path d="M17 -25C34 -31 52 -24 66 -13L90 -7V31H64C48 35 30 33 19 27C12 23 12 -19 17 -25Z" fill="${SKIN}" stroke="${EDGE}" stroke-width="1.8"/>
     <rect x="72" y="-14" width="20" height="48" rx="3" fill="${sleeve}" stroke="${edge}" stroke-width="1.8"/>
     <path d="M21 3q6 -1 9 2M21 15q6 -1 9 2" fill="none" stroke="${EDGE}" stroke-width="1.2"/>`;
