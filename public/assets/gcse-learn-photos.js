@@ -3,18 +3,19 @@
 import { antibodySpecific, outputOverTwoDays, phagocytosisStages } from "./gcse-learn-figures.js";
 import { bloodVesselSections, coronaryNarrowed, doubleCirculation, extractionByReactivity, heartSection, heatingWaterAluminium, oxygenToCarbon, resistorsTwoWays, specificHeatApparatus, thermistorLdrGraphs, wireLengthGraph } from "./gcse-learn-figures.js";
 import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureCellImage, metalStructure, plantCellLabelled, sodiumChlorideDotCross } from "./gcse-learn-figures.js";
-import { agarCubes, alphaEquation, alveolusGases, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel, xylemPhloemArrows } from "./gcse-learn-figures.js";
-import { antibodyTwoResponses, directAlternating, energyUsefulWasted, enzymeTemperatureCurve, flemingDirections, gasCollisions, glucoseAfterMeal, halfLifeGraph, heartRateExercise, heatingTwoFlats, iodineSpottingTile, ionGradientBars, leadBromideCell, lockKeyDenatured, menstrualHormoneRoles, nationalGridFlow, powerTwoMotors, profileEndothermic, profileExothermic, punnettHeterozygous, reflexArcFlow, synapseGap, threeCoreCable, velocityTimeThree } from "./gcse-learn-figures.js";
+import { agarCubes, alphaEquation, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
+import { antibodyTwoResponses, directAlternating, energyUsefulWasted, enzymeTemperatureCurve, flemingDirections, gasCollisions, glucoseAfterMeal, halfLifeGraph, heartRateExercise, heatingTwoFlats, iodineSpottingTile, leadBromideCell, menstrualHormoneRoles, nationalGridFlow, powerTwoMotors, profileEndothermic, profileExothermic, punnettHeterozygous, threeCoreCable, velocityTimeThree } from "./gcse-learn-figures.js";
+import { alveolusCapillary, bacterialCell, carbonCycle, enzymeDenatured, insulinGeneTransfer, meiosisStages, plantTransport, reflexArc, rootHairIons, synapseChemical, thyroxineFeedback } from "./gcse-learn-biology-drawings.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
   "b1-active": [
-    {after: 2, build: ionGradientBars},
+    {after: 2, build: rootHairIons},
     {after: 2, id: "lettuce-roots-hydroponics", title: "Lettuce roots",
       note: "This lettuce was grown in a plastic tube, not in soil. Water that contains mineral ions flows past its roots. The root hair cells absorb the ions."}
   ],
   "b2-enzymes": [
-    {after: 1, build: lockKeyDenatured},
+    {after: 1, build: enzymeDenatured},
     {after: 2, build: enzymeTemperatureCurve},
     {after: 3, id: "fried-egg-white-set", title: "Egg white after heating",
       note: "Egg white contains a lot of protein. Raw egg white is clear. The high temperature has changed the shape of the protein molecules, so the egg white is now white and solid. It does not change back when it cools."}
@@ -37,8 +38,8 @@ export const gcseLearnPhotos = {
   "b5-nervous": [
     {after: 0, id: "brain-mri-side-view", title: "Part of the central nervous system",
       note: "This scan shows the inside of a head from the side. The face is on the left. The brain fills the skull. The top of the spinal cord goes down into the neck."},
-    {after: 2, build: reflexArcFlow},
-    {after: 3, build: synapseGap}
+    {after: 2, build: reflexArc},
+    {after: 3, build: synapseChemical}
   ],
   "b5-glucose": [
     {after: 0, id: "blood-glucose-meter-reading", title: "Measuring the blood glucose concentration",
@@ -120,12 +121,12 @@ export const gcseLearnPhotos = {
       note: "Two peppered moths found in England in 2025. They are the same species. This is variation. The dark form first appeared because of a mutation."}
   ],
   "b2-lungs": [
-    {after: 1, build: alveolusGases},
+    {after: 1, build: alveolusCapillary},
     {after: 4, id: "emphysema-lung-sem", title: "Lung tissue damaged by emphysema",
       note: "Lung tissue seen with a scanning electron microscope. The walls between the alveoli have broken down and left large spaces. So the surface area for gas exchange is smaller."}
   ],
   "b2-transpiration": [
-    {after: 0, build: xylemPhloemArrows},
+    {after: 0, build: plantTransport},
     {after: 1, id: "xylem-cells-thick-red-walls", title: "Xylem cells in a plant",
       note: "The large cells with thick, red-stained walls and empty centres are xylem cells. The walls are strengthened with lignin."}
   ],
@@ -203,8 +204,11 @@ export const gcseLearnPhotos = {
     {after: 2, id: "blood-film-neutrophil", title: "A white blood cell among red blood cells",
     note: "A stained blood film. The white blood cell in the middle has a purple nucleus split into lobes. The paler pink red blood cells around it have no nucleus."}
   ],
-  "b1-pro": {after: 1, id: "e-coli-sem", title: "A prokaryote: E. coli bacteria",
-    note: "Each rod is one bacterial cell. The scale bar at the bottom is 2 micrometres, so these cells are very small."},
+  "b1-pro": [
+    {after: 1, build: bacterialCell},
+    {after: 1, id: "e-coli-sem", title: "A prokaryote: E. coli bacteria",
+    note: "Each rod is one bacterial cell. The scale bar at the bottom is 2 micrometres, so these cells are very small."}
+  ],
   "b1-stem": {after: 1, id: "neurons-from-embryonic-stem-cells", title: "Nerve cells grown from stem cells",
     note: "These nerve cells were grown from embryonic stem cells. The green threads are parts of the nerve cells and the blue dots are nuclei. The colours come from fluorescent stains."},
   "b1-sav": [
@@ -343,7 +347,7 @@ export const gcseLearnPhotos = {
   "b2-lungs2": [
     {after: 0, id: "airways-3d-print", title: "A model of the airways in a person's lungs",
     note: "A 3D print made from hospital scans of one person. The trachea at the top divides into two bronchi, which divide into smaller and smaller tubes. The alveoli are too small to show."},
-    {after: 2, build: alveolusGases}
+    {after: 2, build: alveolusCapillary}
   ],
   "b2-transpiration2": [
     {after: 1, id: "stomata-two-on-leaf-surface", title: "Two stomata on the surface of a leaf",
@@ -436,8 +440,11 @@ export const gcseLearnPhotos = {
     note: "Left: a normal photo. Right: a photo taken with ultraviolet. A sun was drawn on the skin with sun cream. It looks dark on the right because the sun cream absorbs ultraviolet, so less reaches the skin."}],
   "p6-emprops": {after: 1, id: "pencil-refraction-in-water", title: "A pencil that looks broken",
     note: "The pencil is straight. Light from the part under water changes direction as it leaves the water and glass, so that part seems to be in a different place."},
-  "b6-geneng": {after: 2, id: "human-insulin-vial", title: "Human insulin made by bacteria",
-    note: "A bottle of human insulin for injection. The human insulin gene was put into bacteria, and the bacteria make the insulin. The label is in Czech."},
+  "b6-geneng": [
+    {after: 1, build: insulinGeneTransfer},
+    {after: 2, id: "human-insulin-vial", title: "Human insulin made by bacteria",
+    note: "A bottle of human insulin for injection. The human insulin gene was put into bacteria, and the bacteria make the insulin. The label is in Czech."}
+  ],
   "b7-chains2": {after: 0, id: "quadrat-counting-on-grass", title: "Counting in a quadrat",
     note: "The frame is a quadrat. You count the chosen organism inside it, then repeat this in other places. The small squares help you to keep track of what you have counted."},
   "c9-greenhouse": {after: 1, id: "rice-terraces-in-valley", title: "Rice fields",
@@ -605,8 +612,11 @@ export const gcseLearnPhotos = {
     note: "Growers have bred plants like these for flowers with different colours, sizes and petal shapes."},
     {after: 1, build: breedingLargerFlowers}
   ],
-  "b6-meiosis": {after: 2, id: "newly-fertilised-human-egg", title: "A human egg soon after fertilisation",
-    note: "Seen through a light microscope. The two round shapes in the middle are the nuclei from the egg and the sperm. They have not joined yet."},
+  "b6-meiosis": [
+    {after: 0, build: meiosisStages},
+    {after: 2, id: "newly-fertilised-human-egg", title: "A human egg soon after fertilisation",
+    note: "Seen through a light microscope. The two round shapes in the middle are the nuclei from the egg and the sperm. They have not joined yet."}
+  ],
   "c9-today": {after: 0, id: "atmosphere-thin-layer-from-orbit", title: "The atmosphere seen from orbit",
     note: "A photo from the Space Shuttle in 1995, just after sunset. The thin band of colour along the edge of the Earth is the atmosphere."},
   "b1-spec": [{after: 1, build: muscleCell}, {after: 1, id: "nerve-cell-lucifer-yellow", title: "A nerve cell under the microscope",
@@ -615,8 +625,11 @@ export const gcseLearnPhotos = {
       note: "The brown part is the seed, and a root is growing out of it. Each white thread is the long extension of a root hair cell. There are many of them, so the root has a large surface area for taking in water and mineral ions."}],
   "b2-health": {after: 1, id: "emphysema-lung-sem", title: "Lung tissue damaged by emphysema",
     note: "Lung tissue seen with a scanning electron microscope. Emphysema is a lung disease, and smoking is a risk factor for it. The walls between the air sacs break down and leave large spaces, so there is less surface for gas exchange."},
-  "b5-feedback": {after: 2, id: "impala-running", title: "Muscles working at full speed",
-    note: "Two impala running in Namibia. The photographer thought that these two were running for fun. If a lion came near, adrenaline would increase their heart rate, and their muscles would get more oxygen and glucose for running like this."},
+  "b5-feedback": [
+    {after: 1, build: thyroxineFeedback},
+    {after: 2, id: "impala-running", title: "Muscles working at full speed",
+    note: "Two impala running in Namibia. The photographer thought that these two were running for fun. If a lion came near, adrenaline would increase their heart rate, and their muscles would get more oxygen and glucose for running like this."}
+  ],
   "p5-freebody": {after: 0, id: "aircraft-in-level-flight", title: "Four forces on an aircraft",
     note: "Weight acts down and lift acts up. Thrust from the engines acts forwards and air resistance acts backwards. When an aircraft flies level at a steady speed, lift equals weight and thrust equals air resistance, so the resultant force is zero."},
   "b3-defence": [
@@ -781,8 +794,11 @@ export const gcseLearnPhotos = {
     note: "Leads join a power supply to two electrodes that dip into a blue solution. The bottle behind is labelled copper(II) chloride."},
   "c8-pure": {after: 1, id: "melting-point-apparatus-panels", title: "Testing a solid with a melting point apparatus",
     note: "White crystals sit on a watch glass (upper photographs). The lower photographs show a melting point apparatus with a thermometer. A pure solid melts at one sharp temperature."},
-  "b7-cycles": {after: 1, id: "bracket-fungus-on-tree-base", title: "Fungi on a tree trunk",
-    note: "Brown fungi grow in tiers up the base of a tree trunk, with moss around its roots. Many fungi break down dead organisms, which returns carbon dioxide and mineral ions to the environment."},
+  "b7-cycles": [
+    {after: 0, build: carbonCycle},
+    {after: 1, id: "bracket-fungus-on-tree-base", title: "Fungi on a tree trunk",
+    note: "Brown fungi grow in tiers up the base of a tree trunk, with moss around its roots. Many fungi break down dead organisms, which returns carbon dioxide and mineral ions to the environment."}
+  ],
   "b7-chains": [{after: 0, id: "sea-lettuce-in-rocky-gully", title: "A producer on the shore",
     note: "Sea lettuce, a green seaweed, lines a gully between wet rocks. It is an alga, so it makes glucose by photosynthesis."},
     {after: 1, id: "ladybird-among-aphids", title: "A predator and its prey",

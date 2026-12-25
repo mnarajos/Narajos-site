@@ -50,7 +50,7 @@
     problemSets: ['A', 'B', 'C'],
     derive: derive,
     learn: learn,
-    back: { href: '/alevel/#topic-a8', label: 'Return to Topic 8: The control of gene expression' },
+    back: { href: '/alevel/#topic-a8', label: 'Return to Topic 8: Gene expression & technologies' },
     next: { practice: { href: '/alevel/#theory-a8-fingerprint?route=challenge', label: 'Challenge: genetic fingerprinting' } },
     questions: [
       { n: 1, model: [

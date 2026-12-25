@@ -5,7 +5,7 @@ export const gcseLearnTextB1 = {
   idea: "Eukaryotic cells have their genetic material inside a nucleus. Prokaryotic cells do not, and they are much smaller.",
   parts: [
    ["Eukaryotic cells", "Animal and plant cells are eukaryotic cells. Each has a nucleus that contains the genetic material. Each also has cytoplasm, a cell membrane and mitochondria. Plant cells also have a cell wall, a permanent vacuole and chloroplasts."],
-   ["Prokaryotic cells", "Bacteria are prokaryotic cells. Their genetic material is one loop of DNA that lies free in the cytoplasm, because there is no nucleus. They may also have small rings of DNA called plasmids. They have a cell wall and a cell membrane. The photo below shows E. coli, a bacterium, as tiny rods."],
+   ["Prokaryotic cells", "Bacteria are prokaryotic cells. Their genetic material is one loop of DNA that lies free in the cytoplasm, because there is no nucleus. They may also have small rings of DNA called plasmids. They have a cell wall and a cell membrane, as the diagram below shows. The photo below shows E. coli, a bacterium, as tiny rods."],
    ["Comparing size", "Prokaryotic cells are much smaller than eukaryotic cells. A bacterium is about 1 micrometre (µm) long. A micrometre is one millionth of a metre, which is 1 × 10⁻⁶ m. Most eukaryotic cells are between 10 and 100 µm across."],
    ["Units you need", "Milli means one thousandth. Micro means one millionth. Nano means one thousand millionth. Standard form, such as 1 × 10⁻⁶ m, keeps very small numbers short and easy to compare."]
   ],
@@ -107,7 +107,7 @@ export const gcseLearnTextB1 = {
  "b1-diffusion": {
   idea: "Diffusion is the spreading out of particles from a region of higher concentration to a region of lower concentration.",
   parts: [
-   ["What diffusion is", "Particles in a gas or in a solution move randomly. They spread out until they are evenly mixed. The net movement is from where there are more particles to where there are fewer, which is down the concentration gradient. Diffusion needs no energy from the cell."],
+   ["What diffusion is", "Particles in a gas or in a solution move randomly. They spread out until they are evenly mixed. The net movement is from where there are more particles to where there are fewer, which is down the concentration gradient. The diagram below shows this. Diffusion needs no energy from the cell."],
    ["Diffusion in living things", "Dissolved substances such as oxygen and carbon dioxide move into and out of cells by diffusion. Urea, a waste substance, diffuses from cells into the blood plasma, and the kidneys remove it from the blood in urine. Size matters too. Partially permeable tubing has very small holes. Small molecules such as glucose can diffuse through it, but large molecules such as starch cannot."],
    ["What changes the rate", "The rate of diffusion is faster when the concentration gradient is steeper. It is faster when the temperature is higher, because the particles have more kinetic energy. It is faster when the surface area of the membrane is larger."]
   ],
@@ -200,7 +200,7 @@ export const gcseLearnTextB1 = {
   parts: [
    ["Against the gradient", "Diffusion moves particles from a higher concentration to a lower concentration. Active transport is the opposite. It moves substances from a more dilute solution to a more concentrated solution. This is against the concentration gradient."],
    ["It needs energy", "Active transport needs energy. The energy comes from respiration. Cells that carry out a lot of active transport have many mitochondria, because mitochondria are where aerobic respiration takes place."],
-   ["Root hair cells", "The soil contains mineral ions in a very dilute solution. The concentration of the ions is higher inside a root hair cell. So the cell absorbs the ions by active transport. Plants need mineral ions for healthy growth. The chart below compares the concentrations. The photo shows the roots of a plant that was grown without soil."],
+   ["Root hair cells", "The soil contains mineral ions in a very dilute solution. The concentration of the ions is higher inside a root hair cell. So the cell absorbs the ions by active transport. Plants need mineral ions for healthy growth. The diagram below shows this. The photo shows the roots of a plant that was grown without soil."],
    ["In the small intestine", "Sometimes the concentration of sugar in the gut is lower than the concentration in the blood. Active transport lets the sugar be absorbed into the blood against the gradient. The cells use the sugar for respiration."],
    ["Three ways to cross a membrane", "Diffusion and osmosis need no energy from the cell. Both go down a concentration gradient. Osmosis is for water only. Active transport goes against the gradient, and it needs energy from respiration."]
   ],
