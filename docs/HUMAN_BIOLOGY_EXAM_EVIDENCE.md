@@ -348,7 +348,14 @@ After the work above, every applied F170 and F171 lesson had at least four Revis
 
 Forms in the second batch: 31 choose one, 27 match, sort or order, 12 written, 3 calculations.
 
-**Limits.** Seven papers cannot show what a later paper will ask. 23 applied lessons still have four or five Revise questions of their own.
+**Third batch.** `public/human-biology/fuller-revise-3.js` (F170, 77 questions) and `public/human-biology/fuller-revise-4.js` (F171, 42 questions) finish the lessons that had only four or five. Each of these 23 now has at least ten:
+
+- **F170 (15 lessons):** `1.1.1.surfaces`, `1.1.2.counting`, `1.1.2.powers`, `1.1.4.linegraph`, `1.1.5.inheritance`, `2.1.3.arteries`, `2.1.3.bowel`, `2.1.3.cirrhosis`, `2.1.3.sections`, `2.1.3.stomach`, `2.2.2.sketches`, `3.1.2.temperature`, `3.2.1.trace`, `3.3.1.variation`, `3.3.2.pregnancy`.
+- **F171 (8 lessons):** `1.2.1.aorta`, `1.2.1.digestive`, `1.2.1.hiatus`, `1.2.1.hodgkin`, `1.2.1.movement`, `1.2.1.renal`, `2.2.lines`, `4.2.1.averages`.
+
+Forms in the third batch: 50 choose one, 38 match, sort or order, 19 written, 12 calculations. Six older figures are reused; there are no new ones.
+
+**Limits.** Seven papers cannot show what a later paper will ask. No applied lesson now has fewer than six Revise questions of its own. 33 lessons have six to nine.
 
 ### A Challenge for 13 lessons (25 December 2026)
 
