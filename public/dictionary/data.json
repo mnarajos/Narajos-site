@@ -358,12 +358,13 @@
         "aaq"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
       "aliases": [
         "Antidiuretic hormone",
         "Vasopressin"
       ],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0024",
@@ -1050,7 +1051,8 @@
       "definition": "Reproduction involving one parent without the joining of gametes.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -3326,10 +3328,11 @@
       "definition": "An organism that obtains food by feeding on other organisms.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
-      "source": "https://lfatq.org.uk/curriculum-copy/",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
     },
@@ -4060,12 +4063,14 @@
       "definition": "Treatment that removes wastes and excess fluid from blood when kidneys cannot do so adequately.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0251",
@@ -4415,7 +4420,8 @@
       "definition": "The molecule that carries genetic information in living organisms.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -6474,7 +6480,8 @@
       "definition": "Differences caused by inherited or newly changed DNA.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -9235,12 +9242,16 @@
       "definition": "Identical antibodies produced from one clone of cells and binding the same specific antigen site.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
-      "aliases": [],
-      "links": []
+      "aliases": [
+        "monoclonal antibodies"
+      ],
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0561",
@@ -13828,7 +13839,8 @@
       "definition": "Reproduction involving the joining of gametes, usually from two parents.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -14125,9 +14137,10 @@
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-1094",
@@ -15617,9 +15630,10 @@
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0934",
@@ -21535,16 +21549,18 @@
     {
       "id": "SCI-1511",
       "term": "Cerebellum",
-      "sense": "OCR Cambridge Advanced National Human Biology",
-      "definition": "A part of the brain involved in coordinating movement and balance.",
+      "sense": "General",
+      "definition": "A part of the brain towards the lower back of the head that coordinates movement and balance.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-1512",
@@ -22163,18 +22179,20 @@
     {
       "id": "SCI-1552",
       "term": "positive phototropism",
-      "sense": "AQA A-level Biology",
+      "sense": "General",
       "definition": "Growth towards light.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only; https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
       "aliases": [
         "positive phototropic response"
       ],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-1553",
@@ -23012,6 +23030,943 @@
       "aliases": [
         "artificial satellites"
       ],
+      "links": []
+    },
+    {
+      "id": "SCI-1607",
+      "term": "lymphocyte",
+      "sense": "General",
+      "definition": "A type of white blood cell involved in the immune response.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/infection-and-response",
+      "aliases": [
+        "lymphocytes"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1608",
+      "term": "hybridoma",
+      "sense": "General",
+      "definition": "A cell made by combining an antibody-producing lymphocyte with a tumour cell; it can divide and produce the same antibody.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/infection-and-response",
+      "aliases": [
+        "hybridoma cell",
+        "hybridoma cells"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1609",
+      "term": "chlorosis",
+      "sense": "General",
+      "definition": "Yellowing of leaves caused by too little chlorophyll.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/infection-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1610",
+      "term": "aphid",
+      "sense": "General",
+      "definition": "A small insect that feeds on plants.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/infection-and-response",
+      "aliases": [
+        "aphids",
+        "greenfly"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1611",
+      "term": "waxy cuticle",
+      "sense": "General",
+      "definition": "A protective, waxy layer on the surface of a plant.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/infection-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1612",
+      "term": "tobacco mosaic virus",
+      "sense": "General",
+      "definition": "A virus that causes a mosaic pattern of discolouration in the leaves of infected plants.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "TMV"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1613",
+      "term": "magnesium ion",
+      "sense": "General",
+      "definition": "A positively charged ion formed when a magnesium atom loses two electrons.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Plants need magnesium ions to make chlorophyll.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "magnesium ions",
+        "Mg2+",
+        "Mg²⁺"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1614",
+      "term": "nitrate ions",
+      "sense": "Plant nutrition",
+      "definition": "Ions absorbed by plants from the soil and used to make amino acids and proteins.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "nitrate",
+        "nitrate ion",
+        "NO3-",
+        "NO₃⁻"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1615",
+      "term": "fluorescent dye",
+      "sense": "General",
+      "definition": "A dye that gives out light and can make labelled molecules visible.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/infection-and-response",
+      "aliases": [
+        "fluorescent label"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1616",
+      "term": "cerebral cortex",
+      "sense": "General",
+      "definition": "The folded outer region of the brain, involved in consciousness, intelligence, memory and language.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1617",
+      "term": "medulla",
+      "sense": "Brain",
+      "definition": "A region of the brain that controls unconscious activities such as breathing and heart rate.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1618",
+      "term": "thermoregulatory centre",
+      "sense": "General",
+      "definition": "A region of the brain that monitors and controls body temperature.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "temperature control centre"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1619",
+      "term": "vasodilation",
+      "sense": "General",
+      "definition": "The widening of blood vessels.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1620",
+      "term": "vasoconstriction",
+      "sense": "General",
+      "definition": "The narrowing of blood vessels.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1621",
+      "term": "selective reabsorption",
+      "sense": "Kidneys",
+      "definition": "The return of useful substances to the blood from fluid filtered by the kidneys.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1622",
+      "term": "deamination",
+      "sense": "General",
+      "definition": "A process in the liver that changes excess amino acids to produce ammonia.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1623",
+      "term": "urea",
+      "sense": "General",
+      "definition": "A waste substance made in the liver and removed from the body in urine.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1624",
+      "term": "tropism",
+      "sense": "General",
+      "definition": "A growth response towards or away from a stimulus.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1625",
+      "term": "phototropism",
+      "sense": "General",
+      "definition": "A plant growth response to light.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1626",
+      "term": "gravitropism",
+      "sense": "General",
+      "definition": "A plant growth response to gravity.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "geotropism"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1627",
+      "term": "auxin",
+      "sense": "General",
+      "definition": "A plant hormone involved in controlling growth.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "auxins"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1628",
+      "term": "gibberellin",
+      "sense": "General",
+      "definition": "A plant hormone that can help start seed germination.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "gibberellins"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1629",
+      "term": "ethene",
+      "sense": "Plant hormone",
+      "definition": "A gaseous plant hormone that helps control fruit ripening and cell division.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "ethylene"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1630",
+      "term": "glucose",
+      "sense": "General",
+      "definition": "A simple sugar that cells use in respiration.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1631",
+      "term": "pituitary gland",
+      "sense": "General",
+      "definition": "A gland at the base of the brain that releases hormones into the blood.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "pituitary"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1632",
+      "term": "kidney",
+      "sense": "General",
+      "definition": "An organ that filters blood and helps control water and ion levels, producing urine.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "kidneys"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1633",
+      "term": "ammonia",
+      "sense": "General",
+      "definition": "A compound of nitrogen and hydrogen with the formula NH₃.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Ammonia formed in deamination is toxic and converted to urea in the liver.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "NH3",
+        "NH₃"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1634",
+      "term": "nerve impulse",
+      "sense": "Nervous system",
+      "definition": "A brief electrical change that travels along a neurone.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "nerve impulses",
+        "nervous impulse",
+        "nervous impulses"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1635",
+      "term": "nucleotide",
+      "sense": "DNA",
+      "definition": "A unit of DNA made of a sugar, a phosphate group and one base.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [
+        "nucleotides"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1636",
+      "term": "DNA base",
+      "sense": "DNA",
+      "definition": "A part of a DNA nucleotide that can be A, C, G or T.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [
+        "DNA bases",
+        "base (DNA)"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1637",
+      "term": "base triplet",
+      "sense": "DNA",
+      "definition": "A sequence of three DNA bases that can code for an amino acid.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [
+        "triplet of bases",
+        "DNA triplet"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1638",
+      "term": "tissue culture",
+      "sense": "Plant propagation",
+      "definition": "A method of growing identical plants from small groups of cells.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1639",
+      "term": "cutting",
+      "sense": "Plant propagation",
+      "definition": "A piece of a parent plant used to grow another plant.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [
+        "cuttings",
+        "plant cutting",
+        "plant cuttings"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1640",
+      "term": "embryo transplant",
+      "sense": "Animal cloning",
+      "definition": "A cloning method in which an early embryo is split and the identical embryos are placed into host mothers.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [
+        "embryo transplantation"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1641",
+      "term": "adult cell cloning",
+      "sense": "General",
+      "definition": "A method of producing an embryo using the nucleus of an adult body cell and an egg cell whose nucleus has been removed.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1642",
+      "term": "amino acid",
+      "sense": "General",
+      "definition": "A small molecule that joins with others to make proteins.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "amino acids"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1643",
+      "term": "protein",
+      "sense": "General",
+      "definition": "A large molecule made of amino acids joined together. Proteins are used for growth and repair, and to make enzymes.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "proteins"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1644",
+      "term": "phosphate group",
+      "sense": "DNA structure",
+      "definition": "A phosphorus-containing group that forms part of each DNA nucleotide.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [
+        "phosphate groups"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1645",
+      "term": "carrier molecule",
+      "sense": "Protein synthesis",
+      "definition": "A molecule that brings a specific amino acid to a growing protein chain.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [
+        "carrier molecules"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1646",
+      "term": "uterus",
+      "sense": "General",
+      "definition": "The organ in which an embryo develops during pregnancy.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "womb"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1647",
+      "term": "embryo",
+      "sense": "General",
+      "definition": "An early stage of development of a multicellular organism.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "embryos"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1648",
+      "term": "compost",
+      "sense": "Ecology",
+      "definition": "Decayed organic material used as a natural fertiliser.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1649",
+      "term": "biogas",
+      "sense": "Ecology",
+      "definition": "A mixture of gases produced by anaerobic decay, including methane.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1650",
+      "term": "methane",
+      "sense": "General",
+      "definition": "A hydrocarbon gas with the formula CH₄.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "CH4",
+        "CH₄"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1651",
+      "term": "herbivore",
+      "sense": "Ecology",
+      "definition": "An animal that eats plants or algae.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "herbivores"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1652",
+      "term": "carnivore",
+      "sense": "Ecology",
+      "definition": "An animal that eats other animals.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "carnivores"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1653",
+      "term": "apex predator",
+      "sense": "Ecology",
+      "definition": "A predator at the top of a food chain, with no natural predators.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [
+        "apex predators"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1654",
+      "term": "pyramid of biomass",
+      "sense": "Ecology",
+      "definition": "A diagram showing the amount of biomass at each trophic level in a food chain.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [
+        "biomass pyramid"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1655",
+      "term": "food security",
+      "sense": "Ecology",
+      "definition": "Having enough food to feed a population.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1656",
+      "term": "fish stock",
+      "sense": "Ecology",
+      "definition": "The population of a fish species in a particular area.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [
+        "fish stocks"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1657",
+      "term": "fishing quota",
+      "sense": "Ecology",
+      "definition": "A limit on the amount of fish that may be caught.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [
+        "fishing quotas",
+        "catch quota"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1658",
+      "term": "mycoprotein",
+      "sense": "Ecology",
+      "definition": "A protein-rich food made from a fungus.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1659",
+      "term": "Fusarium",
+      "sense": "Ecology",
+      "definition": "A fungus grown to produce mycoprotein.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1660",
+      "term": "primary consumer",
+      "sense": "Ecology",
+      "definition": "An organism that eats producers.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "primary consumers"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1661",
+      "term": "secondary consumer",
+      "sense": "Ecology",
+      "definition": "An organism that eats primary consumers.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "secondary consumers"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1662",
+      "term": "tertiary consumer",
+      "sense": "Ecology",
+      "definition": "An organism that eats secondary consumers.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "tertiary consumers"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1775",
+      "term": "dialysis fluid",
+      "sense": "Biology",
+      "definition": "A solution used in dialysis that initially contains no urea and has normal blood concentrations of glucose and useful ions.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1776",
+      "term": "ethene",
+      "sense": "Chemistry",
+      "definition": "An alkene with the formula C₂H₄.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
       "links": []
     }
   ]
