@@ -172,6 +172,32 @@ export const gcseLearnQuestionsC1 = {
    ["Melting point decreases and reactivity decreases", "The reactivity increases down Group 1."],
    ["Melting point increases and reactivity decreases", "Both trends are the other way round."]]
  },
+ "c1-transition": {
+  prior: ["Which statement describes the Group 1 metals?", "Soft metals that react quickly with water", "Group 1 metals are soft and very reactive.",
+   ["Hard metals that react slowly with water", "Group 1 metals are soft, and they react quickly."],
+   ["Coloured gases that react with most metals", "That is closer to the halogens in Group 7."],
+   ["Unreactive gases with full outer shells", "These are the noble gases in Group 0."]],
+  parts: [
+   ["Which of these is a transition metal?", "Iron", "Iron is in the middle block of the periodic table.",
+    ["Sodium", "Sodium is in Group 1."], ["Calcium", "Calcium is in Group 2."], ["Aluminium", "Aluminium is in Group 3."]],
+   ["How do the physical properties of copper compare with those of potassium?", "Copper is denser and has a higher melting point", "Transition metals are denser and melt at higher temperatures than Group 1 metals.",
+    ["Copper is less dense and has a lower melting point", "This is the wrong way round."],
+    ["Copper is softer and has a higher melting point", "Transition metals are harder than Group 1 metals."],
+    ["Copper is denser and has a lower melting point", "Copper melts at a much higher temperature than potassium."]],
+   ["How does iron compare with sodium when each is put in water?", "Iron reacts much more slowly than sodium", "Transition metals are less reactive than Group 1 metals.",
+    ["Iron reacts much more quickly than sodium", "Sodium is far more reactive than iron."],
+    ["Iron and sodium react at about the same rate", "Sodium fizzes at once. Iron only rusts slowly."],
+    ["Iron floats and fizzes but sodium sinks", "Sodium floats and fizzes. Iron sinks."]],
+   ["Which is a typical property of transition metals?", "They form ions with different charges", "For example, iron forms Fe²⁺ and Fe³⁺ ions.",
+    ["They form only ions with a 1+ charge", "That is true of Group 1 metals."],
+    ["They form mostly white or colourless compounds", "Transition metal compounds are often coloured."],
+    ["They are used up when they act as catalysts", "A catalyst is not used up in a reaction."]]
+  ],
+  apply: ["Element X has a high melting point, reacts very slowly with water and forms a green compound. What is X most likely to be?", "A transition metal", "All three are properties of transition metals.",
+   ["A Group 1 metal", "Group 1 metals melt at low temperatures and react quickly with water."],
+   ["A Group 0 element", "Noble gases are unreactive gases."],
+   ["A Group 7 element", "Halogens are non-metals."]]
+ },
  "c1-g7": {
   prior: ["What is the formula of a chlorine molecule?", "Cl₂", "Chlorine exists as molecules of two atoms, Cl₂.",
    ["Cl", "A single atom is Cl. Chlorine exists as Cl₂."],

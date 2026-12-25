@@ -345,15 +345,15 @@
       "id": "9SGAicn9rXY",
       "title": "GCSE Biology - How the Eye Works (Part 1) - Structure of the Eye & Iris Reflex",
       "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/ZldBWVNaWmE/5.4-the-eye-structure-iris-reflex",
-      "decision": "not-added",
-      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+      "decision": "added",
+      "reason": "Added on 25 December 2026 for the Triple lesson on the eye."
     },
     {
       "id": "-BqvOucCTYg",
       "title": "GCSE Biology - How the Eye Works (Part 2) - Accommodation",
       "source": "https://cognito.org/courses/gcse/biology-triple/aqa/higher/notes/SFFzb0lRY3o/5.5-the-eye-accommodation-defects",
-      "decision": "not-added",
-      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+      "decision": "added",
+      "reason": "Added on 25 December 2026 for the Triple lesson on the eye."
     },
     {
       "id": "IGsQi0JZUTw",
@@ -3950,5 +3950,24 @@
       "id": "nKRT0zWEEGw",
       "name": "Root-tip squash and mitotic index"
     }
+  },
+  "gcseTripleMappings": {
+    "b5-eye": [
+      {
+        "id": "9SGAicn9rXY",
+        "name": "The eye and the iris reflex"
+      },
+      {
+        "id": "-BqvOucCTYg",
+        "name": "Focusing the eye and glasses"
+      }
+    ],
+    "b1-pro": [
+      {
+        "id": "r7_nj3AZX6w",
+        "name": "Growing bacteria",
+        "creator": "Freesciencelessons"
+      }
+    ]
   }
 }

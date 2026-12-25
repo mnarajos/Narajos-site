@@ -71,7 +71,7 @@ Owner decisions, 25 December 2026. GCSE is one course with a Combined or Triple 
 - **Lesson pages.** A Learn lesson that has Triple content shows a button in its top bar: the word is the course the student is on, and the boxed arrows mean "switch". Pressing it opens a box that says so. It scrolls away with the bar. Other lessons do not show it.
 - **Nothing changes part-way.** A question set or flashcard session that has started stays as it is; a new choice applies from the next one. In a lesson, Triple parts are hidden, not removed, so answers are kept. They count towards finishing the lesson only in Triple.
 - A link with `?course=triple` sets the choice once and then leaves the address.
-- **Marking content as Triple:** a lesson in the GCSE app has `triple:true`; a flashcard row has "triple" as its fifth value; a part of a Learn lesson goes in `public/assets/gcse-learn-triple.js`. Each is checked against AQA's separate specification for its subject. A topic that is not written yet is listed as "Coming soon" and is not a link.
+- **Marking content as Triple:** a lesson in the GCSE app has `triple:true`; a flashcard row has "triple" as its fifth value; a part of a Learn lesson goes in `public/assets/gcse-learn-triple.js`. Each is checked against AQA's separate specification for its subject. A topic that is only in Triple (Space physics) joins the Physics and Paper 2 lists only in Triple; opened in Combined, it says it is only for Triple Science.
 - AQA sets the separate papers on the same dates as the Combined Science papers (May/June 2027 timetable, version 1.3), so the exam dates are shared.
 - The shared code is `public/assets/gcse-course-choice.js` and `.css`; `scripts/check-gcse-course-choice.mjs` checks it.
 

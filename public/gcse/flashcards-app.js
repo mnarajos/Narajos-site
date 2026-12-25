@@ -14,7 +14,7 @@ function create(env){
  TRIPLE_DECKS=TRIPLE_DECKS.filter(function(d){return (root.KeystoneGcseDecks||{})[d.id];});
  TRIPLE_DECKS.forEach(function(d){topicInfo[d.id]={name:d.name,subject:d.subject,triple:true};});
  function topicsOn(list){return list.filter(function(id){return !(topicInfo[id]&&topicInfo[id].triple)||E.isTriple();});}
- function papersNow(){return E.PAPERS.map(function(p){return Object.assign({},p,{topics:topicsOn(p.topics.concat(TRIPLE_DECKS.filter(function(d){return d.paper===p.id;}).map(function(d){return d.id;})))});});}
+ function papersNow(){return E.PAPERS.map(function(p){return Object.assign({},p,{topics:topicsOn(p.topics.concat(TRIPLE_DECKS.filter(function(d){return d.paper===p.id&&p.topics.indexOf(d.id)<0;}).map(function(d){return d.id;})))});});}
  Object.keys(root.KeystoneGcseDecks||{}).forEach(function(t){
   (root.KeystoneGcseDecks[t]||[]).forEach(function(row,i){
    var card={id:t+"-"+String(i+1).padStart(3,"0"),topic:t,front:row[0],back:row[1],
@@ -30,7 +30,7 @@ function create(env){
  /* My topics: new cards come only from the topics the student has ticked. */
  var topics=root.KeystoneFlashTopics?root.KeystoneFlashTopics.create({key:"narajos-gcse-flashcard-topics-v1",
   groups:E.SCI.map(function(sc){
-   var all=sc.topics.filter(function(t){return (root.KeystoneGcseDecks||{})[t[0]];}).map(function(t){return {id:t[0],label:t[2]};})
+   var all=sc.topics.filter(function(t){return (root.KeystoneGcseDecks||{})[t[0]]&&!TRIPLE_DECKS.some(function(d){return d.id===t[0];});}).map(function(t){return {id:t[0],label:t[2]};})
     .concat(TRIPLE_DECKS.filter(function(d){return d.subject===sc.name;}).map(function(d){return {id:d.id,label:d.name+" (Triple only)"};}));
    /* "all" keeps a Triple tick while Combined is on; "topics" is what is offered now. */
    return {title:sc.name,subject:sc.topics[0][0].charAt(0),all:all,get topics(){var on=topicsOn(all.map(function(t){return t.id;}));return all.filter(function(t){return on.indexOf(t.id)>=0;});}};

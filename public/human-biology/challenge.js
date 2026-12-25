@@ -662,10 +662,19 @@ function orderForm(q,answer){
  return '<li><span class="k-order-num">'+(pos+1)+'</span><span>'+esc(q.items[idx])+(answer.correction&&idx!==pos?' <span class="k-row-status">Review position</span>':'')+'</span><span class="k-order-controls"><button class="k-small-btn" type="button" data-move="up" data-pos="'+pos+'" aria-label="Move step '+(pos+1)+' up" '+(pos===0?"disabled":"")+'>↑</button><button class="k-small-btn" type="button" data-move="down" data-pos="'+pos+'" aria-label="Move step '+(pos+1)+' down" '+(pos===current.length-1?"disabled":"")+'>↓</button></span></li>';
  }).join("")+'</ol><p class="k-hint">Use the arrows to put the steps in order.</p>';
 }
+/* Show the rows in a mixed order. The bank lists them group by group, which would give the answers away. The order is saved with the answer. */
+function sortRowOrder(q){
+ var ids=q.rows.map(function(_,i){return i;}),order=ids,tries=0;
+ function grouped(list){var runs=list.filter(function(i,pos){return !pos||q.rows[i][1]!==q.rows[list[pos-1]][1];}).length;return runs===new Set(q.rows.map(function(row){return row[1];})).size;}
+ do{order=shuffle(ids);tries++;}while(grouped(order)&&tries<30);
+ return order;
+}
 function sortForm(q,answer){
  var selected=answer&&Array.isArray(answer.sort)?answer.sort:[];
+ if(!usableOrder({items:q.rows},answer.rowOrder)){answer.rowOrder=sortRowOrder(q);session.answers[q.id]=answer;save();}
  return '<div class="k-sort"><p class="k-hint">Choose one group for each statement.</p>'+
- q.rows.map(function(row,i){
+ answer.rowOrder.map(function(i){
+  var row=q.rows[i];
   return '<fieldset class="k-sort-row"'+(answer.correction&&answer.correction[i]?' disabled':'')+'><legend>'+esc(row[0])+'</legend>'+rowStatus(answer,i)+'<div class="k-sort-choices">'+q.groups.map(function(group,j){
    return '<label><input type="radio" name="ksort-'+i+'" value="'+j+'" data-sort-row="'+i+'"'+(selected[i]!==undefined&&selected[i]!==''&&Number(selected[i])===j?' checked':'')+'><span>'+esc(group)+'</span></label>';
   }).join("")+'</div></fieldset>';

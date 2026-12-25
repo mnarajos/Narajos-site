@@ -262,7 +262,7 @@ window.KeystoneHumanScaffolds={
  "lp-f170-aneurysm-watch":{"frame": ["He may not notice …, because …", "The scan shows …", "If it gets wider, …"], "hints": ["Does an aneurysm always cause symptoms?", "What can happen to a weak wall?"]},
  "lp-f170-two-tumours":{"frame": ["In patient A, the tumour …, so …", "In patient B, the tumour …, so …"], "hints": ["Which part of the pancreas carries enzymes?", "Which part releases insulin?"]},
  "lp-f170-cirrhosis-surgery":{"frame": ["Her damaged liver makes fewer …", "So her blood …", "During the operation, she could …"], "hints": ["Which proteins does the liver make?", "What happens if blood clots slowly?"]},
- "lp-f170-emphysema-section":{"frame": ["The left side has …", "So the surface area …", "Less oxygen …"], "hints": ["Compare the number of walls on each side.", "Where does gas exchange take place?"]},
+ "lp-f170-emphysema-section":{"frame": ["Between the bundles, there is …","This tissue …","So the heart …"], "hints": ["Look at the pale areas.","Can fibrous tissue contract?"]},
  "lp-f170-outlet-weight":{"frame": ["Food leaves his stomach …, because …", "So he feels …", "He absorbs …"], "hints": ["What does a narrow outlet do to food?", "How does he feel after a small meal?"]},
  "lp-f170-sweat-sketch":{"frame": ["… is on the x-axis and … is on the y-axis.", "The line …", "Then the line …"], "hints": ["Time always goes on the same axis.", "What does a steady rate look like?"]},
  "lp-f170-old-man-cold":{"frame": ["Cold hands show only …", "Confusion …", "Hypothermia means …"], "hints": ["Can skin be cold when the core is normal?", "At what core temperature does hypothermia start?"]},

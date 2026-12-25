@@ -84,7 +84,12 @@ function restoreSession(){try{var old=JSON.parse(localStorage.getItem(sessionKey
  if(old.type==="cards"&&!old.queue.every(function(id){return !!byCard[id];}))return null;
  if(old.type==="practice"&&!old.queue.every(function(id){return !!bySection[id];}))return null;
  return old;}catch(_){return null;}}
-function render(html){main.innerHTML=html;window.scrollTo(0,0);main.focus({preventScroll:true});}
+function render(html){
+ /* The same page may already be showing from start.js. Then the student keeps their place on it. */
+ var start=window.KeystoneHumanStart,keep=start&&start.takeOver(currentRoute());
+ main.innerHTML=html;
+ if(keep)keep();else{window.scrollTo(0,0);main.focus({preventScroll:true});}
+}
 function link(h,label,cls){return '<a class="button '+(cls||"secondary")+'" href="#'+esc(h)+'">'+esc(label)+'</a>';}
 function metric(n,label){return '<div class="metric"><strong>'+esc(n)+'</strong><span>'+esc(label)+'</span></div>';}
 function stats(){var ids=cards.map(function(c){return c.id;}),r=review.stats(ids);var done=Object.keys(progress).filter(function(id){return progress[id]&&progress[id].good>0;}).length;
@@ -155,6 +160,7 @@ function showHome(section){
  if(window.NarajosTopicFinder)h+=front.label("Looking for something?")+window.NarajosTopicFinder.markup;
  h+='<p class="k-privacy-small">Your progress stays in this browser.</p></div>';
  render(h);
+ window.KeystoneHumanStart?.remember();
  mountStudyFinder();
  const focus=section==="find"?main.querySelector("[data-topic-finder] input"):section==="units"?document.getElementById("hb-units"):null;
  if(focus)focus.focus();
