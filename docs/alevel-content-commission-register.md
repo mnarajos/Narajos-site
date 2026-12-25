@@ -1818,3 +1818,7 @@ was inspected; no physical-phone or screen-reader user test is claimed.
 ## Topic 2 Independent Practice rewrite (25 December 2026)
 
 The three Topic 2 pages were rewritten for the model in `docs/independent-practice.md`. Addresses are unchanged. `fractionation-evidence` is now "Cell fractionation and microscopes" (20 marks, adds magnification, resolution, electron microscopes and graticule calibration). `hiv-evidence` is "HIV and monoclonal antibodies" (22 marks, adds AIDS, antibiotics, monoclonal antibodies and ELISA). `immunity-evidence` is "Immune responses and vaccines" (20 marks). Earlier descriptions of these three pages in this register are history.
+
+## Topic 1 Independent Practice rewrite (25 December 2026)
+
+The three Topic 1 pages were rewritten for the model in `docs/independent-practice.md`. Addresses are unchanged. `enzyme-rate-evidence` is now "Enzyme rates and inhibitors" (19 marks). `polymer-evidence` is "Polysaccharides and enzymes" (22 marks). `replication-evidence` is "DNA replication" (18 marks, adds the mechanism of replication and base percentages). Earlier descriptions of these three pages in this register are history.
