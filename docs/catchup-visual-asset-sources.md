@@ -443,7 +443,7 @@ From the photograph banks and pictures already on the site:
 
 Limits: the kettle photo is taken from the back, so the printing on the glass is reversed. The ovary is from a rhesus monkey, and the caption says so. The two mice are of different breeds, and the caption does not give a genotype for either mouse. The transformer record does not say if it is step-up or step-down, so the caption does not either.
 
-GCSE Revise photo questions (`public/gcse/photo-questions.js`, 24 December 2026) reuse photographs that are recorded in this file. One question was added to each of 56 lessons. `scripts/check-gcse-photo-questions.mjs` compares each photograph with its entry in `public/assets/catchup-photos.js`.
+GCSE Revise photo questions (`public/gcse/photo-questions.js`, 24 December 2026) reuse photographs that are recorded in this file. There are 145 questions in 136 lessons. `scripts/check-gcse-photo-questions.mjs` compares each photograph with its entry in `public/assets/catchup-photos.js`.
 
 A-level Biology Revise photo questions (`public/alevel/photo-questions.js`, 24 December 2026) reuse photographs that were already on the site. One question was added to each of 70 lessons that had fewer than 20 questions. `scripts/check-alevel-photo-questions.mjs` compares each registered photograph with its entry in `public/assets/catchup-photos.js`. The photographs below are not in that register, so their sources are listed here again.
 
