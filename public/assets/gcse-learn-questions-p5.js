@@ -222,6 +222,10 @@ export const gcseLearnQuestionsP5 = {
     ["100 m/s²", "You multiplied the numbers."],
     ["0.25 m/s²", "You divided the time by the speed."],
     ["25 m/s²", "You added the numbers."]],
+   ["A car slows from 22 m/s to 13 m/s in 3 s. What is its acceleration?", "−3 m/s²", "a = ⟦change in velocity|time⟧ = ⟦13 − 22|3⟧ = −3 m/s². The negative sign shows that the car is slowing down.",
+    ["3 m/s²", "The velocity falls, so the acceleration is negative."],
+    ["−27 m/s²", "You multiplied by the time. Divide by the time."],
+    ["11.7 m/s²", "You added the velocities. Subtract them."]],
    ["Which equation is used for constant acceleration over a distance?", "v² − u² = 2 × a × s", "The equation links final speed, starting speed, acceleration and distance.",
     ["v = u × a × s", "That is not the correct equation."],
     ["v² + u² = 2 × a × s", "The squares are subtracted."],
@@ -317,7 +321,11 @@ export const gcseLearnQuestionsP5 = {
    ["How do you find the mass if you know the force and acceleration?", "Mass = ⟦force|acceleration⟧", "Rearrange F = m a.",
     ["Mass = force × acceleration", "That gives a force."],
     ["Mass = ⟦acceleration|force⟧", "This is upside down."],
-    ["Mass = force − acceleration", "You divide the force by the acceleration."]]
+    ["Mass = force − acceleration", "You divide the force by the acceleration."]],
+   ["How does the padding in a helmet reduce the force on the head in a crash?", "The head takes longer to stop", "A longer time gives a smaller deceleration. F = m a, so the force is smaller.",
+    ["The head stops in a shorter time", "A shorter time gives a bigger deceleration and a bigger force."],
+    ["The mass of the head becomes smaller", "The mass of the head does not change."],
+    ["The change in velocity becomes zero", "The head still stops, so its velocity still changes."]]
   ],
   apply: ["A force of 12 N gives a trolley an acceleration of 4 m/s². What is its mass?", "3 kg", "F = m a, so m = ⟦F|a⟧ = ⟦12|4⟧ = 3 kg.",
    ["48 kg", "You multiplied the numbers."],

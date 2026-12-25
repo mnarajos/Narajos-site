@@ -2781,7 +2781,9 @@
     }).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
     offer();
   }
-  document.addEventListener("DOMContentLoaded", addQuestionSupport, { once: true });
+  // This file loads after the page itself (stage 3 in index.html), so the event may already have passed.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addQuestionSupport, { once: true });
+  else addQuestionSupport();
 
   window.ALevelExamSkills = {
     families,

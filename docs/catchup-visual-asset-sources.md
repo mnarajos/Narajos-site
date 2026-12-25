@@ -443,7 +443,7 @@ From the photograph banks and pictures already on the site:
 
 Limits: the kettle photo is taken from the back, so the printing on the glass is reversed. The ovary is from a rhesus monkey, and the caption says so. The two mice are of different breeds, and the caption does not give a genotype for either mouse. The transformer record does not say if it is step-up or step-down, so the caption does not either.
 
-GCSE Revise photo questions (`public/gcse/photo-questions.js`, 24 December 2026) reuse photographs that are recorded in this file. One question was added to each of 56 lessons. `scripts/check-gcse-photo-questions.mjs` compares each photograph with its entry in `public/assets/catchup-photos.js`.
+GCSE Revise photo questions (`public/gcse/photo-questions.js`, 24 December 2026) reuse photographs that are recorded in this file. There are 145 questions in 136 lessons. `scripts/check-gcse-photo-questions.mjs` compares each photograph with its entry in `public/assets/catchup-photos.js`.
 
 A-level Biology Revise photo questions (`public/alevel/photo-questions.js`, 24 December 2026) reuse photographs that were already on the site. One question was added to each of 70 lessons that had fewer than 20 questions. `scripts/check-alevel-photo-questions.mjs` compares each registered photograph with its entry in `public/assets/catchup-photos.js`. The photographs below are not in that register, so their sources are listed here again.
 
@@ -473,6 +473,7 @@ A-level Biology Revise photo questions (`public/alevel/photo-questions.js`, 24 D
 | `micrographs/ileum-villi-and-microvilli.webp` (960 × 1544) | [A: Inner surface of ileum](https://wellcomecollection.org/works/rmkkq4qs) · Giorgio Gabella, Wellcome Collection · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [B: Gut](https://wellcomecollection.org/works/khrr6mne) · Kevin Mackenzie, University of Aberdeen, Wellcome Collection · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · cropped, labels added, converted to WebP | `a2-active` |
 | `own-photos/kidney-cut-open-labelled.webp` (830 × 790) | Author’s own photograph | `a6-loop` |
 | `own-photos/lichen-on-granite.webp` (960 × 1280) | Author’s own photograph | `a7-succession` |
+| `own-photos/mycorrhiza-root-section.webp` (972 × 720) | Author’s own photograph (bank nos. 155 and 156, cropped and lettered A and B) | `a5-phosphorus` |
 | `catchup-photos/mycorrhizal-root-tips.webp` (600 × 446) | [Mycorrhizal root tips (amanita)](https://commons.wikimedia.org/wiki/File:Mycorrhizal_root_tips_%28amanita%29.jpg) · Ellen Larsson · [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) · converted to WebP | `a5-phosphorus` |
 | `contributed-photos/respirometer-with-larvae-and-beans.webp` (820 × 900) | Miss Gray, with permission | `a5-respiro` |
 | `catchup-photos/root-nodules-medicago.webp` (730 × 487) | [Medicago italica root nodules 2](https://commons.wikimedia.org/wiki/File:Medicago_italica_root_nodules_2.JPG) · Ninjatacoshell · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · cropped and converted to WebP | `a5-nitrogen` |
@@ -590,6 +591,42 @@ Non-commercial licences are allowed by the owner's decision of 22 December 2026 
 | `own-photos/cockroach-tracheae-stained.webp` (960 x 791) | Still from the clip `own-cockroach-tracheae-close.mp4` (bank `own-304`) | Dr Narajos | Author's own photograph | Cropped, WebP | A-level insect gas exchange notes; photo flashcard, trachea |
 | `flashcard-photos/ringed-tube-edge.webp` (640 x 828) | Still from the same clip | Dr Narajos | Author's own photograph | Cropped, WebP | A-level photo flashcard, trachea |
 | `flashcard-photos/thin-smooth-branches.webp` (900 x 650) | Still from the clip `own-cockroach-tracheae-close.mp4` (bank `own-308`) | Dr Narajos | Author's own photograph | Cropped, enlarged, WebP | A-level photo flashcard, tracheoles |
+| `flashcard-photos/airway-lining-sem.webp` (960 x 663) | [Bronchus, Wellcome Collection](https://wellcomecollection.org/works/vq9sxkb3) | David Gregory and Debbie Marshall | CC BY 4.0 | Resized, WebP | Photo flashcards: GCSE Cilia, Human Biology Cilia |
+| `flashcard-photos/pink-stacked-membranes.webp` (960 x 684) | [Golgi complex and mitochondria, Wellcome Collection](https://wellcomecollection.org/works/y6b2buv7) | Dr David Furness | CC BY-NC 4.0 | Resized, WebP | Photo flashcards: A-level Golgi apparatus, Human Biology Golgi apparatus |
+| `flashcard-photos/ball-of-tiny-vessels.webp` (960 x 652) | [Glomerulus, SEM, Wellcome Collection](https://wellcomecollection.org/works/h2parxes) | David Gregory & Debbie Marshall | CC BY 4.0 | Cropped, resized, WebP | Photo flashcards: A-level glomerulus |
+| `flashcard-photos/green-cell-fragments.webp` (874 x 960) | [Platelets and red blood cells, Wellcome Collection](https://wellcomecollection.org/works/kdvz2equ) | University of Edinburgh | CC BY-NC 4.0 | Resized, WebP | Photo flashcards: GCSE Platelets, Human Biology Platelets |
+| `flashcard-photos/dividing-cell-red-and-green.webp` (940 x 960) | [Human cell in metaphase, Wellcome Collection](https://wellcomecollection.org/works/qm2g2bqg) | Matthew Daniels | CC BY 4.0 | Resized, WebP | Photo flashcards: A-level metaphase, Human Biology Metaphase |
+| `flashcard-photos/green-branches-red-ends.webp` (960 x 960) | [Mouse neuromuscular junctions, Wellcome Collection](https://wellcomecollection.org/works/t3a6cw9x) | James N. Sleigh | CC BY-NC 4.0 | Resized, WebP | Photo flashcards: A-level neuromuscular junction |
+| `flashcard-photos/small-metal-heart-device.webp` (638 x 960) | [Cardiac pacemaker 1990, Wellcome Collection](https://wellcomecollection.org/works/p9e8py6f) | Wellcome Collection (photographer not named) | CC BY 4.0 | Resized, WebP | Photo flashcards: GCSE Artificial pacemaker, Human Biology Pacemaker |
+| `flashcard-photos/eye-layer-section.webp` (960 x 692) | [Retina showing rods and cones, Wellcome Collection](https://wellcomecollection.org/works/v9s6attu) | Chris Guerin | CC BY-NC 4.0 | Resized, WebP | Photo flashcards: A-level retina |
+| `flashcard-photos/dark-rings-tem.webp` (960 x 640) | [Myelinated nerves in a mouse brain, TEM, Wellcome Collection](https://wellcomecollection.org/works/nren3agm) | Mikaela Laine, University of Helsinki | CC BY 4.0 | Resized, WebP | Photo flashcards: A-level myelin sheath, Human Biology Myelin sheath |
+| `flashcard-photos/blue-vesicles-sem.webp` (960 x 683) | [Synapse showing neurotransmitter vesicles, Wellcome Collection](https://wellcomecollection.org/works/d4zgfrq9) | Dr David Furness | CC BY-NC 4.0 | Resized, WebP | Photo flashcards: GCSE Synapse, A-level synapse |
+| `flashcard-photos/pancreas-red-cells-few.webp` (960 x 466) | [Alpha cells secreting glucagon, human pancreas, Wellcome Collection](https://wellcomecollection.org/works/rrk2f7g7) | Anne Clark, University of Oxford | CC BY 4.0 | Cropped, resized, WebP | Photo flashcards: A-level glucagon |
+| `flashcard-photos/pancreas-red-cells-many.webp` (960 x 421) | [Beta cells secreting insulin in human pancreas, Wellcome Collection](https://wellcomecollection.org/works/unaeb288) | Anne Clark, University of Oxford | CC BY 4.0 | Cropped, resized, WebP | Photo flashcards: A-level insulin |
+| `flashcard-photos/cell-colony-in-culture.webp` (960 x 717) | [Mouse embryonic stem cells, Wellcome Collection](https://wellcomecollection.org/works/ex89tfyg) | Jenny Nichols | CC BY 4.0 | Resized, WebP | Photo flashcards: GCSE Stem cells, A-level pluripotent |
+| `flashcard-photos/cell-dark-red-bodies.webp` (869 x 960) | [Phagocytic vesicle and lysosomes inside a macrophage, Wellcome Collection](https://wellcomecollection.org/works/y5x5hgyk) | University of Edinburgh | CC BY-NC 4.0 | Resized, WebP | Photo flashcards: A-level lysosomes, Human Biology Lysosomes |
+| `flashcard-photos/heart-artery-x-ray.webp` (704 x 498) | [LAD occlusion with successful percutaneous intervention, Radiopaedia](https://radiopaedia.org/cases/179591) | Stefan Tigges (rID 179591) | CC BY-NC-SA 3.0 | Cropped, labelled, WebP | Photo flashcards: GCSE Coronary heart disease |
+| `flashcard-photos/cell-large-purple-part.webp` (900 x 883) | Photo bank `own-311` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE nucleus |
+| `flashcard-photos/spread-purple-rods.webp` (900 x 640) | Photo bank `own-347` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE and Human Biology chromosomes, second photo |
+| `flashcard-photos/leaf-blue-black-patch.webp` (800 x 800) | Photo bank `own-394` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE starch, second photo |
+| `flashcard-photos/nettles-and-brambles.webp` (900 x 804) | Photo bank `own-403` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE competition |
+| `flashcard-photos/drooping-leaves.webp` (900 x 643) | Photo bank `own-410` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE osmosis |
+| `flashcard-photos/five-different-hens.webp` (900 x 521) | Photo bank `own-417` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE selective breeding |
+| `flashcard-photos/yellow-patches-on-rock.webp` (900 x 727) | Photo bank `own-415` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: A-level pioneer species, second photo |
+| `flashcard-photos/pink-comb-section.webp` (667 x 900) | Photo bank `own-391` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: A-level gills, third photo |
+| `flashcard-photos/layers-with-large-yellow-cells.webp` (759 x 900) | Photo bank `own-332` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: Human Biology cerebellum |
+| `own-photos/motorcyclist-with-helmet.webp` (960 x 842) | Photo bank `own-418` | Dr Narajos | Author's own photograph | Cropped, number plate blurred, WebP | GCSE Learn `p5-newton`, after part 5 |
+| `own-photos/motorcycle-lying-still.webp` (960 x 723) | Photo bank `own-419` | Dr Narajos | Author's own photograph | Cropped, plate blurred, WebP | GCSE Learn `p5-newton1`, after part 1 |
+| `flashcard-photos/tube-with-pale-band.webp` (833 x 900) | Photo bank `own-398` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE and Human Biology trachea |
+| `flashcard-photos/root-cells-full-of-threads.webp` (691 x 900) | Photo bank `own-368` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: A-level mycorrhizae, second photo |
+| `flashcard-photos/nucleus-with-coiled-threads.webp` (800 x 727) | Photo bank `own-340` | Dr Narajos | Author's own photograph | Cropped, enlarged, WebP | Photo flashcards: A-level and Human Biology prophase |
+| `own-photos/human-female-chromosome-spread.webp` (1280 x 904) | Photo bank `own-347` | Dr Narajos | Author's own photograph | WebP | Human Biology F172, reading a chromosome picture |
+| `flashcard-photos/leaf-edge-small-plants.webp` (900 x 833) | Photo bank `own-324` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE asexual reproduction |
+| `flashcard-photos/leaf-rows-of-small-plants.webp` (888 x 900) | Photo bank `own-325` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE asexual reproduction, second photo |
+| `flashcard-photos/pad-with-long-spines.webp` (900 x 833) | Photo bank `own-348` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: A-level xerophyte, second photo |
+| `flashcard-photos/spiral-with-chambers.webp` (515 x 530) | Photo bank `own-365` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE fossils, second photo |
+
+Added on 25 December 2026. What each Wellcome picture shows is taken from its catalogue record. Considered and not used: Wellcome work `bjbtbs4s`, titled "Pacemaker", because the device is stamped "implantable cardioverter defibrillator". The printed words "Insulin" and "glucagon" are cropped from the two pancreas pictures, because they are the answers.
 
 Reused files already recorded for Human Biology: `hb-lung-mitochondrion-tem.webp` and `hb-blood-cells-sem.webp` (A-level microscopes, step "TEM and SEM") and `hb-gel-electrophoresis.webp` (A-level genetic fingerprinting notes). `hb-coeliac-biopsy.webp` (Coeliac_path.jpg, Samir, English Wikipedia, CC BY-SA 3.0; already used in Human Biology coursework) is also shown in Human Biology F174 biomarkers, step "Comparing samples".
 
@@ -715,3 +752,10 @@ New original figures, drawn by script. All data are examples, with a little scat
 - `public/human-biology/f170-diffusion-line.svg`: concentration of a dye in a model cell over 10 minutes (line of best fit y = 2x + 4).
 - `public/human-biology/f171-urea-line.svg`: blood urea in the three days after dialysis (line of best fit y = 5x + 8).
 - `public/human-biology/f170-four-sketches.svg`: four sketch graphs without numbers.
+
+### Human Biology lesson Challenges: figures added 25 December 2026
+
+New original figures, drawn by script. All data are examples:
+
+- `public/human-biology/f170-sensor-lag.svg`: blood glucose and a sensor reading over one hour.
+- `public/human-biology/f171-two-children-weight.svg`: the weight of two children from birth to 18 months.

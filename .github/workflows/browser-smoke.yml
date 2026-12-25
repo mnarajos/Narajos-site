@@ -202,6 +202,8 @@ jobs:
         run: node scripts/check-alevel-challenge-figure-text.mjs
       - name: Check practical figure text is legible on a phone
         run: node scripts/check-alevel-practical-figure-text.mjs
+      - name: Check Revise question figure labels on a phone
+        run: node scripts/check-alevel-revise-figure-labels.mjs
       - name: Check retina scientific precision
         run: node scripts/check-alevel-retina-precision.mjs
       - name: Check inhibitor scientific precision
@@ -551,6 +553,8 @@ jobs:
         run: node scripts/check-school-learning-navigation.mjs
       - name: Test course front pages
         run: node scripts/check-course-fronts.mjs
+      - name: Test GCSE Combined and Triple
+        run: node scripts/check-gcse-course-choice.mjs
       - name: Test GCSE subject and tier across study resources
         run: node scripts/check-gcse-resource-navigation.mjs
       - name: Test Human Biology course, topic and route navigation
@@ -609,6 +613,10 @@ jobs:
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support
         run: node scripts/check-pedagogical-pilots.mjs
+      - name: Test the quick start of the A-level course
+        run: node scripts/check-alevel-start.mjs
+      - name: Check the A-level start page is up to date
+        run: node scripts/alevel-start-page.mjs --check
       - name: Test A-level polysaccharide hints
         run: |
           node scripts/check-alevel-polysaccharide-choice-hints.mjs

@@ -74,7 +74,7 @@ export const gcseLearnTextB7 = {
  "b7-cycles": {
   idea: "Materials such as carbon and water are recycled between living things and the environment.",
   parts: [
-   ["The carbon cycle", "Plants and algae take carbon dioxide from the air in photosynthesis, and the carbon is built into glucose, starch and other compounds. Animals get carbon compounds by eating plants and other animals. Plants, animals and microorganisms release carbon dioxide back into the air in respiration. Burning fossil fuels and wood also releases carbon dioxide."],
+   ["The carbon cycle", "Plants and algae take carbon dioxide from the air in photosynthesis, and the carbon is built into glucose, starch and other compounds. Animals get carbon compounds by eating plants and other animals. Plants, animals and microorganisms release carbon dioxide back into the air in respiration. Burning fossil fuels and wood also releases carbon dioxide. The diagram below shows the cycle."],
    ["Decay", "When organisms die, microorganisms (decomposers) break down their bodies. This releases carbon dioxide and returns mineral ions to the soil, where plants take them up again. The photo below shows fungi growing in tiers from the base of a tree trunk. Many fungi are decomposers."],
    ["The water cycle", "Energy from the Sun makes water evaporate from the sea, lakes and land. The water vapour rises, cools and condenses to form clouds. Water falls as precipitation (rain, hail or snow) onto land and sea. The water cycle provides fresh water for plants and animals on land before it drains into the sea."]
   ],

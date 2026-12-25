@@ -300,4 +300,71 @@ Appendix D of the specification lists the maths skills and the F170 and F171 sec
 
 - **Practice.** `public/human-biology/maths-skills-revise.js` has five Revise questions and one Challenge for each lesson, and one question on the volume of a cylinder. The skills area gains two families of generated tasks, "Orders of magnitude" and "Straight-line graphs". "Mean, median and mode" now asks for all three averages.
 - **How the exams ask.** In the papers read, these skills appear as "how many times larger" (January 2026), the uncertainty of a reading (June 2026) and readings from graphs. No paper read so far asks for an intercept, a median or a sketch graph, but the appendix allows them. OCR states that any formula needed is given in the paper.
-- **Limits.** Students do not plot or draw graphs on the site. The lesson on shapes asks them to choose or describe one. Uncertainties that are combined by multiplying or dividing are named in M1.5 and are not taught yet. The volume of a rectangular block has no practice question.
+- **Limits.** Students do not plot or draw graphs on the site. The lesson on shapes asks them to choose or describe one. **Added on 25 December:** combining uncertainties by multiplying, dividing or squaring (M1.5; three questions, in `f170/1.1.2.uncertainty`) and the volume and surface area of blocks and cylinders (M4.2; two questions, in `f170/1.1.2.units`). Every skill that Appendix D links to F170 or F171 now has teaching and practice.
+
+### Fuller Revise sets (25 December 2026)
+
+After the work above, every applied F170 and F171 lesson had at least four Revise questions of its own, but 52 of the 87 had only four or five. `public/human-biology/fuller-revise-1.js` adds 79 questions, so that 14 of these lessons now have ten each.
+
+**How the lessons were chosen.** The seven papers read (F170: sample, practice, January 2026, June 2026; F171: sample, practice, June 2026) were listed part by part with their marks. A lesson was chosen if its content appears in at least one paper and examiners reported weak answers, or if its content appears in more than one paper.
+
+| Lesson | New | Where the papers ask for it |
+| --- | ---: | --- |
+| `f170/2.2.3.heartchecks` | 5 | Blood pressure readings (practice); heart rate from an ECG (June) |
+| `f170/2.2.3.othertests` | 6 | Peak flow method (sample); ultrasound and FeNO (June) |
+| `f170/3.2.2.cord` | 6 | Parts of the spinal cord and cerebrospinal fluid (June; few candidates identified the parts) |
+| `f170/4.1.1.capsule` | 5 | The missing outer layer (June; often answered as the cell wall) |
+| `f170/3.3.1.male` | 6 | Parts of the testis and side view (practice, January; many did not name the vas deferens) |
+| `f170/1.1.3.evidence` | 6 | The nucleolus, rough and smooth ER, linked functions (sample, January; the nucleolus was less well known) |
+| `f170/2.1.2.airways` | 5 | Rib movement and breathing rate in exercise (June; only some named the intercostal muscles) |
+| `f171/3.1.antibodies` | 6 | Structure (sample); three functions (June; most answers were not clear) |
+| `f171/4.2.1.growth` | 6 | Growth chart (June; the meaning of a fall was rarely explained) |
+| `f171/1.2.1.pkd` | 5 | Evidence for PKD, its effects and why it is not cured (June) |
+| `f171/2.2.therapies` | 6 | Exercise in COPD and therapies for Parkinson's disease (sample) |
+| `f171/4.1.practitioners` | 5 | The consultation and the actions of a doctor (sample, practice) |
+| `f171/5.2.method` | 6 | Strengths and weaknesses of a method (practice, 9 marks) |
+| `f171/3.2.1.cancer` | 6 | Immunodeficiency (June) |
+
+**Forms.** 36 choose one, 4 calculations or readings, 27 match, sort or order, 12 written. Each written question has sentence starters and two hints.
+
+**Second batch.** `public/human-biology/fuller-revise-2.js` adds 73 questions, so that 14 more lessons have ten each.
+
+| Lesson | New | Where the papers ask for it |
+| --- | ---: | --- |
+| `f170/1.1.1.endosymbiosis` | 5 | Ribosomes in mitochondria (sample, January) |
+| `f170/1.1.1.signals` | 5 | Rod cells (June); motor and other neurones (sample, practice) |
+| `f170/2.2.2.transport` | 5 | Substances in the blood and functions of the lymphatic system (January) |
+| `f170/2.1.2.vessels` | 5 | Pressure and the route of blood (practice) |
+| `f170/3.2.2.planes` | 5 | Sections of the brain and spinal cord (practice, June) |
+| `f170/3.3.2.timing` | 5 | Roles of LH (January) |
+| `f170/3.3.3.pregnancy` | 5 | An advantage and a disadvantage of a later pregnancy (January) |
+| `f170/3.1.2.monitoring` | 5 | Glucose results and an artificial pancreas (sample) |
+| `f171/1.2.1.oxygen` | 5 | Causes of cystic fibrosis (June); effects of a disease on the body and daily life |
+| `f171/1.3.1.viruses` | 6 | Barriers to a virus (practice); acquired immunodeficiency (June) |
+| `f171/1.3.1.fungi` | 6 | Sources and prevention of infection (sample, practice) |
+| `f171/2.1.diet` | 6 | Diet in COPD (sample); a missing nutrient (June) |
+| `f171/2.1.transplants` | 5 | Limits of immunosuppressants and of treatments that do not cure (June) |
+| `f171/5.2.trials` | 5 | Weaknesses of a method (practice, 9 marks); a control (sample) |
+
+Forms in the second batch: 31 choose one, 27 match, sort or order, 12 written, 3 calculations.
+
+**Limits.** Seven papers cannot show what a later paper will ask. 23 applied lessons still have four or five Revise questions of their own.
+
+### A Challenge for 13 lessons (25 December 2026)
+
+Thirteen of the lessons above had a full Revise set but no Challenge of their own. `public/human-biology/lesson-challenges-1.js` adds one for each. Every Challenge is a written answer to new evidence: nine use a table, two use a new graph, one uses the numbered diagram of the spinal cord and one uses a short case. The demand comes from using the evidence, not from facts that the lesson does not teach; any such fact is given in the question. Each has sentence starters and two hints.
+
+| Lesson | What the student works out |
+| --- | --- |
+| `f170/1.1.1.endosymbiosis` | If chloroplasts could also have come from bacteria |
+| `f170/3.1.2.monitoring` | Why a sensor can miss a low blood glucose |
+| `f170/3.2.2.cord` | The effect of losing the cell bodies of motor neurones |
+| `f170/3.2.2.planes` | What one section cannot show about a tumour |
+| `f170/3.3.1.male` | Which man may have a blocked vas deferens |
+| `f170/3.3.3.pregnancy` | Why counts and percentages of miscarriages disagree |
+| `f170/4.1.1.capsule` | What the capsule does, from an experiment with a control |
+| `f171/2.1.diet`, `f171/2.2.therapies` | If the data support a claim |
+| `f171/3.1.antibodies` | The function of two antibodies from two tests |
+| `f171/3.2.1.cancer` | Why immunosuppressants and skin cancer are linked, and a caution |
+| `f171/4.2.1.growth` | What two growth records show that one weight does not |
+| `f171/5.2.method` | Which of three research plans is feasible and answers the question |

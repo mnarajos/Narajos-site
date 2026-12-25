@@ -160,13 +160,14 @@ Dr Narajos' rule when a shared page is split: every Learn page has a Revise less
 
 ## Photo questions in Revise (24 December 2026)
 
-One question about a photograph was added to each of 56 Revise lessons: 25 in Biology, 15 in Chemistry and 16 in Physics. Most of these lessons had 10 or 11 questions. All 241 Revise lessons had fewer than 20 questions before this. The other 185 lessons did not get one, because a photograph would not help to test their content.
+136 of the 241 GCSE Revise lessons have a question about a photograph: 52 in Biology, 48 in Chemistry and 36 in Physics. Nine of these lessons have two. They were added in two sets on 24 December: 56 questions, then 89 more for lessons that still had only 10 or 11 questions. No lesson has more than 20 questions. Most of the lessons without one are exam traps, new contexts, linking ideas and calculation lessons, where a photograph would not help to test the content.
 
 - The questions are in `public/gcse/photo-questions.js`. They follow the photo-stimulus question standard: the scene is in one paragraph, the question is in its own last paragraph, and the wrong answers come from common mistakes.
-- The text says what the photograph shows, and points to the detail that matters. No question relies on recognising something from the photograph alone (Dr Narajos, 24 December 2026, about photo flashcards and photo questions). For example, the text names the nerve cell, the foxglove and the filter paper.
+- The text says what the photograph shows, and points to the detail that matters. No question relies on recognising something from the photograph alone (Dr Narajos, 24 December 2026, about photo flashcards and photo questions). For example, the text names the nerve cell, the foxglove and the filter paper, and says that the large red-stained cells are xylem, which are hollow and carry water.
 - The wording of symptoms, adaptations, processes and definitions follows the specification. No further paper was read for them.
 - A photograph's credit is closed at first, because its title can give the answer.
 - Where a photograph is a real one with an invented story, such as the starting mass of the potato, the story is only the practical that the photograph shows.
+- The numbers in a calculation are given in the question. They were not measured from the photograph, except for the readings on the balance, the meters and the thermometers.
 
 ## Chemistry lessons (22 December 2026)
 

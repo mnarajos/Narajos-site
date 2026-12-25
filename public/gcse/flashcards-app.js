@@ -11,13 +11,13 @@ function create(env){
  Object.keys(root.KeystoneGcseDecks||{}).forEach(function(t){
   (root.KeystoneGcseDecks[t]||[]).forEach(function(row,i){
    var card={id:t+"-"+String(i+1).padStart(3,"0"),topic:t,front:row[0],back:row[1],
-    aliases:row[2]||[],tier:row[3]||"F"};
+    aliases:row[2]||[],tier:row[3]||"F",triple:row[4]==="triple"};
    cards.push(card);byId[card.id]=card;
   });
  });
  /* Photo cards have their own IDs, so adding one never moves another card. */
  (root.KeystoneFlashPhotos?root.KeystoneFlashPhotos.cards("gcse"):[]).forEach(function(p){
-  var c={id:p.deck+"-photo"+p.key,topic:p.deck,front:p.front,back:p.back,aliases:p.aliases,tier:"F",photos:p.photos};
+  var c={id:p.deck+"-photo"+p.key,topic:p.deck,front:p.front,back:p.back,aliases:p.aliases,tier:p.tier,photos:p.photos};
   cards.push(c);byId[c.id]=c;
  });
  /* My topics: new cards come only from the topics the student has ticked. */
@@ -25,7 +25,7 @@ function create(env){
   groups:E.SCI.map(function(sc){return {title:sc.name,subject:sc.topics[0][0].charAt(0),topics:sc.topics.filter(function(t){return (root.KeystoneGcseDecks||{})[t[0]];}).map(function(t){return {id:t[0],label:t[2]};})};}),
   started:function(t){return cards.some(function(c){return c.topic===t&&!!engine.get(c.id);});}}):null;
  function isNew(c){return !engine.get(c.id)&&(!topics||topics.has(c.topic));}
- function valid(card){return card&&!(card.tier==="H"&&E.getTier()==="F");}
+ function valid(card){return card&&!(card.tier==="H"&&E.getTier()==="F")&&!(card.triple&&!E.isTriple());}
  function subjectForRoute(route){return (/^flash(?:cards|review|weak|mixed|resume|secure)-([bcp])$|^(?:cards|paperflash)-([bcp])\d+$/.exec(route)||[]).slice(1).find(Boolean);}
  function menuLink(subject){return "#flashcards"+(subject?"-"+subject:"");}
  function reviewPool(subject){return cards.filter(function(c){return valid(c)&&(!subject||c.topic.startsWith(subject));});}

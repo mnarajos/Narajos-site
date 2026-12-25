@@ -184,6 +184,14 @@ try{
   }
 
   // Learn page with Independent Practice: a quiet link under the tabs and a button after the teaching, each once.
+  // Topic buttons: short names, one height. AQA's own title stays on the topic page, and search still finds it.
+  await page.goto(app);await page.locator('main ul.topics a.topic').first().waitFor();
+  const heights=await page.locator('main ul.topics a.topic').evaluateAll(all=>all.map(a=>a.getBoundingClientRect().height));
+  assert.equal(heights.length,8);assert(Math.max(...heights)-Math.min(...heights)<=1.5,'topic buttons have one height: '+heights);
+  if(width>=360)assert(Math.max(...heights)<70,'topic names fit on one line: '+heights);
+  await page.goto(app+'#topic-a4');assert.equal(await page.locator('main h1').innerText(),'Topic 4: DNA, variation & diversity');
+  assert.equal(await page.locator('main .aqa-title').innerText(),'AQA’s title: Genetic information, variation, and relationships between organisms');
+  await page.goto(app+'#topic-a2');await page.locator('main h1').waitFor();assert.equal(await page.locator('main .aqa-title').count(),0);
   await page.goto(app+'#catchup-a2-active');
   const lessonMore=page.getByRole('navigation',{name:'More for this lesson'});await lessonMore.waitFor();
   assert.equal(await lessonMore.locator('.lesson-more-item').count(),await lessonMore.locator('a').count(),'each link sits in its own item, separated by a middle dot');
@@ -209,14 +217,23 @@ try{
   await page.goto(app+'#catchup-a2-micro');
   assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Maths skill: Magnification and units'}).getAttribute('href'),'#practice-magu');
   // The end of the lesson offers it again: alone, two skills together, and beside Independent Practice.
-  for(const [lesson,skills,practice] of [['catchup-a7-hardy',[['Hardy–Weinberg','hw']],0],['catchup-a4-aseptic',[['Area of a clear zone','zone'],['Logarithms','logs']],0],['catchup-a6-speed',[['Nerve impulses: speed and frequency','nerve']],1],['catchup-a5-chromat',[['Rf values','rf']],0],['catchup-a8-fragments',[['Restriction fragments','frag'],['Logarithms','logs']],1],['theory-a2-osmosis',[['Percentage change in mass','pct']],0],['practical-2?route=learn',[['Mitotic index','mitidx']],0]]){
+  for(const [lesson,skills,practice] of [['catchup-a7-hardy',[['Hardy–Weinberg','hw']],0],['catchup-a4-aseptic',[['Area of a clear zone','zone'],['Logarithms','logs']],0],['catchup-a6-speed',[['Nerve impulses: speed and frequency','nerve']],1],['catchup-a5-chromat',[['Rf values','rf']],0],['catchup-a8-fragments',[['Restriction fragments','frag'],['Logarithms','logs']],1],['theory-a2-osmosis?route=learn&task=learn-apply',[['Percentage change in mass','pct']],0],['practical-2?route=learn&task=learn-size',[['Mitotic index','mitidx']],0]]){
    await page.goto(app+'#'+lesson);const end=page.locator('main .lesson-next');await end.waitFor();
    assert.equal(await end.count(),1,lesson);
    assert.deepEqual(await end.locator('.lesson-next-skills a').evaluateAll(links=>links.map(a=>[a.textContent.replace('Practise: ',''),a.getAttribute('href').replace('#practice-','')])),skills,lesson);
    assert.equal(/one step at a time/.test(await end.innerText()),!/chromat|fragments/.test(lesson),lesson+': steps are promised only where the skill has them');
    assert.equal(await end.getByRole('link',{name:/^Next: Independent Practice/}).count(),practice,lesson);
    assert.equal(await end.locator('a.primary').count(),1,lesson+': one main button');
+   const sizes=await end.locator('a.btn').evaluateAll(all=>all.map(a=>{const r=a.getBoundingClientRect();return [Math.round(r.width),Math.round(r.height)];}));
+   assert.equal(new Set(sizes.map(s=>s[0])).size,1,lesson+': buttons in the box have one width: '+sizes);
+   const skillHeights=sizes.slice(0,skills.length).map(s=>s[1]);assert(Math.max(...skillHeights)-Math.min(...skillHeights)<=1,lesson+': skill buttons have one height');
    assert(await fits(page),lesson);
+  }
+  // Lessons that move through tasks on one page show the box on the last task only, also when moving between tasks.
+  for(const [early,last] of [['theory-a2-osmosis?route=learn&task=learn-cells','theory-a2-osmosis?route=learn&task=learn-apply'],['practical-2?route=learn&task=learn-apply','practical-2?route=learn&task=learn-size']]){
+   await page.goto(app+'#'+early);await page.locator('main .lesson-more').waitFor();assert.equal(await page.locator('main .lesson-next').count(),0,early);
+   await page.evaluate(h=>{location.hash='#'+h;},last);await page.locator('main .lesson-next').waitFor();
+   await page.evaluate(h=>{location.hash='#'+h;},early);await page.waitForFunction(()=>!document.querySelector('main .lesson-next'));
   }
   await page.goto(app+'#catchup-a7-hardy');await page.locator('.lesson-next-skills a').click();
   await page.locator('#tryone').waitFor();assert.match(await page.locator('main h1').innerText(),/Hardy–Weinberg/);

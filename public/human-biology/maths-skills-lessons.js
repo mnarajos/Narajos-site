@@ -45,8 +45,8 @@
           "The virus is 2 × 10⁻⁷ m long. The egg cell is 1 × 10⁻⁴ m wide. Divide 0.0001 by 0.0000002 to get 500, so the egg cell is 500 times larger.", "1 nm = 10⁻⁹ m, and 1 mm = 10⁻³ m."]
       ] },
     { k: "f170/1.1.2.uncertainty", p: "1.1.2", t: "How can you check a measurement and a calculation?",
-      g: "Find the percentage uncertainty of a measurement, and use an estimate to check an answer.",
-      h: ["The uncertainty of one reading is the smallest measurement your instrument can make.", "Percentage uncertainty: divide the uncertainty by the measurement, then multiply by 100%.", "To estimate an answer, round each number to 1 significant figure first."],
+      g: "Find the percentage uncertainty of one measurement or of a calculated value, and use an estimate to check an answer.",
+      h: ["The uncertainty of one reading is the smallest measurement your instrument can make.", "Percentage uncertainty: divide the uncertainty by the measurement, then multiply by 100%. When you multiply or divide measurements, add their percentage uncertainties.", "To estimate an answer, round each number to 1 significant figure first."],
       s: [
         ["i", "percent", "Percentage uncertainty", [
           "The uncertainty of one reading is the smallest measurement your instrument can make. If a ruler has a line at every millimetre, the uncertainty is ± 1 mm.",
@@ -64,6 +64,16 @@
           "Change = 38.4 − 37.9 = 0.5 °C",
           "Uncertainty = 0.1 + 0.1 = 0.2 °C",
           "The change is larger than its uncertainty, so the temperature did rise."]],
+        ["i", "combine", "The uncertainty when you multiply or divide", [
+          "Sometimes you multiply two measurements, or divide one by the other. Then add their percentage uncertainties.",
+          "Example: a patient drinks 400 cm³ of water in 8 minutes. The uncertainty is 1% for the volume and 2% for the time.",
+          "Rate = ⟦400|8⟧",
+          "Rate = 50 cm³ per minute",
+          "Uncertainty = 1% + 2% = 3%",
+          "If you square a measurement, you multiply it by itself. So you add its percentage uncertainty twice. If the radius of a circle has an uncertainty of 4%, the area has an uncertainty of 8%."]],
+        ["c", "combine-check", "Magnification is the image size divided by the actual size. The uncertainty is 2% for the image size and 5% for the actual size. What is the uncertainty of the magnification?", "7%",
+          [["3%", "Do not subtract the uncertainties, even when you divide the measurements."], ["2.5%", "Do not divide the uncertainties. Add the two percentages."], ["10%", "Do not multiply the uncertainties. Add the two percentages."]],
+          "You divide the measurements, but you add their percentage uncertainties: 2% + 5% = 7%.", "Each measurement brings its own uncertainty. What do you do with the two percentages?"],
         ["i", "estimate", "Estimate to check your answer", [
           "An estimate shows if an answer is sensible. Round each number to 1 significant figure, and then calculate.",
           "Example: a patient takes 19 breaths per minute. Each breath is 480 cm³. What volume does he breathe in each minute?",

@@ -188,7 +188,7 @@ try {
       assert.equal(await direct.locator('.crumb a').getAttribute('href'), '#practical-4');
     }
     await direct.goto(app + '#catchup-a2-membrane');
-    assert.equal(await direct.getByRole('link', { name: 'Explore the practical', exact: true }).getAttribute('href'), '#practical-4');
+    assert.equal(await direct.getByRole('navigation', { name: 'More for this lesson' }).getByRole('link', { name: 'Required practical 4' }).getAttribute('href'), '#practical-4');
   } finally { await direct.close(); }
 
   // Routes preserve the existing practical, and an unfinished Challenge has an

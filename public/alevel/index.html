@@ -67,6 +67,7 @@ h2{font-size:1.25rem;margin:1.5rem 0 .6rem}
 .bar{display:block;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar>span{display:block;height:100%;background:var(--acc);transition:width .3s}
 .topics,.concepts{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.topics{grid-auto-rows:1fr}.topics .topic{align-content:center}@media(max-width:389px){.topics .topic{padding-inline:.7rem .5rem;column-gap:.5rem}}.aqa-title{margin:.1rem 0 .3rem;color:var(--muted);font-size:.95rem}
 @media (min-width:40rem){.topics{grid-template-columns:1fr 1fr}}
 .topic{display:grid;grid-template-columns:auto 1fr;gap:.1rem .7rem;padding:.8rem 1rem;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);height:100%}
 .topic .code{font-weight:800;color:var(--acc);grid-row:span 2}
@@ -481,140 +482,13 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/assets/spaced-review.css">
 <link rel="stylesheet" href="/assets/catchup-visuals.css">
 <link rel="stylesheet" href="/assets/cross-builder.css">
-<script src="/assets/fractions.js"></script>
-<script src="/assets/catchup-visuals.js"></script>
 <link rel="stylesheet" href="/assets/skill-steps.css">
-<script src="/assets/skill-steps.js"></script>
-<script src="/alevel/skill-steps.js"></script>
-<script src="/alevel/catchup-figures.js"></script>
-<script src="/alevel/catchup-molecules-figures.js"></script>
-<script src="/alevel/catchup-cell-figures.js"></script>
-<script src="/alevel/catchup-exchange-figures.js"></script>
-<script src="/alevel/catchup-genetics-figures.js"></script>
-<script src="/alevel/catchup-energy-neural-figures.js"></script>
-<script src="/alevel/catchup-gene-regulation-figures.js"></script>
-<script src="/alevel/catchup-energy-mechanism-figures.js"></script>
-<script src="/alevel/catchup-calvin-supply.js"></script>
-<script src="/alevel/catchup-transcription-access.js"></script>
-<script src="/alevel/catchup-population-figures.js"></script>
-<script src="/alevel/catchup-gene-control-figures.js"></script>
-<script src="/alevel/catchup-response-figures.js"></script>
-<script src="/alevel/catchup-synapse-figures.js"></script>
-<script src="/alevel/cross-builder.js"></script>
-<script src="/alevel/catchup-guided-figures.js"></script>
-<script src="/alevel/catchup-practicals-figures.js"></script>
-<script src="/alevel/catchup-biomolecule-extra-figures.js"></script>
-<script src="/alevel/catchup-regulation-figures.js"></script>
-<script src="/alevel/catchup-population-processes.js"></script>
-<script src="/alevel/catchup-metabolism-practicals.js"></script>
-<script src="/alevel/catchup-cell-reuse-figures.js"></script>
-<script src="/alevel/catchup-gene-techniques.js"></script>
-<script src="/alevel/catchup-exchange-extra-figures.js"></script>
-<script src="/alevel/catchup-muscle-figures.js"></script>
-<script src="/alevel/catchup-cardiac-figures.js"></script>
-<script src="/alevel/catchup-exchange-disease-figures.js"></script>
-<script src="/alevel/catchup-farming-figures.js"></script>
-<script src="/alevel/catchup-energy-recap-figures.js"></script>
-<script src="/alevel/catchup-risk-surface-figures.js"></script>
-<script src="/alevel/catchup-response-recap-figures.js"></script>
-<script src="/alevel/catchup-practical-extra-figures.js"></script>
-<script src="/alevel/catchup-inheritance-details.js"></script>
-<script src="/alevel/catchup-context-molecules.js"></script>
-<script src="/alevel/catchup-pedigree-figures.js"></script>
-<script src="/alevel/catchup-response-core-figures.js"></script>
-<script src="/alevel/catchup-conservation-details.js"></script>
-<script src="/alevel/catchup-gene-recap-figures.js"></script>
-<script src="/alevel/catchup-chisq-figures.js"></script>
-<script src="/alevel/catchup-population-recap.js"></script>
-<script src="/alevel/catchup-paper2-links.js"></script>
-<script src="/alevel/catchup-genome-context.js"></script>
-<script src="/alevel/catchup-variation-pool.js"></script>
-<script src="/alevel/catchup-antigen-bonds.js"></script>
-<script src="/alevel/catchup-ecology-recap.js"></script>
-<script src="/alevel/catchup-paper1-wording.js"></script>
-<script src="/alevel/catchup-immunity-figures.js"></script>
-<script src="/alevel/catchup-transport-figures.js"></script>
-<script src="/alevel/catchup-transport-details.js"></script>
-<script src="/alevel/catchup-foundation-gene-figures.js"></script>
-<script src="/alevel/catchup-compact-cells.js"></script>
-<script src="/alevel/catchup-compact-lungs.js"></script>
-<script src="/alevel/catchup-selection-frequency.js"></script>
-<script src="/alevel/catchup-enzyme-denaturation.js"></script>
-<script src="/alevel/catchup-cell-organisation.js"></script>
-<script src="/alevel/catchup-protein-detail.js"></script>
-<script src="/alevel/catchup-herd-immunity.js"></script>
-<script src="/alevel/catchup-cellulose-structure.js"></script>
-<script src="/alevel/catchup-mitosis-cancer.js"></script>
-<script src="/alevel/catchup-nucleic-comparison.js"></script>
-<script src="/alevel/catchup-osmosis-chain.js"></script>
-<script src="/assets/lesson-animation.js"></script>
-<script src="/alevel/lesson-animations.js"></script>
-<script src="/alevel/lesson-photos.js"></script>
-<script src="/alevel/catchup-antibody-drug.js"></script>
-<script src="/alevel/catchup-xerophyte-roll.js"></script>
-<script src="/alevel/catchup-lipid-storage.js"></script>
-<script src="/alevel/catchup-single-cell-exchange.js"></script>
-<script src="/alevel/catchup-ileum-adaptations.js"></script>
-<script src="/alevel/catchup-plant-fungus.js"></script>
-<script src="/alevel/catchup-microscope-comparison.js"></script>
-<script src="/alevel/catchup-antagonistic-muscles.js"></script>
-<script src="/alevel/catchup-context-reuse.js"></script>
-<script src="/alevel/catchup-ultrafiltration.js"></script>
-<script src="/alevel/catchup-sticky-ends.js"></script>
-<script src="/alevel/catchup-diabetes-treatment.js"></script>
-<script src="/alevel/catchup-quadrat-estimate.js"></script>
-<script src="/alevel/take-home.js"></script>
-<script src="/alevel/take-home-data-1.js"></script>
-<script src="/alevel/exam-notes-data.js"></script>
-<script src="/alevel/exam-traps-data.js"></script>
-<script src="/assets/exam-traps.js"></script>
-<script src="/alevel/catchup-abo-dominance.js"></script>
-<script src="/alevel/catchup-promoter-terminator.js"></script>
-<script src="/alevel/catchup-running-mean.js"></script>
-<script src="/alevel/catchup-colorimeter-preparation.js"></script>
-<script src="/alevel/catchup-phosphorus-decomposition.js"></script>
-<script src="/alevel/catchup-predator-prey-cause.js"></script>
-<script src="/alevel/catchup-niche-example.js"></script>
-<script src="/alevel/catchup-plasmid-amplification.js"></script>
-<script src="/alevel/catchup-fertiliser-release.js"></script>
-<script src="/alevel/catchup-adh-receptor.js"></script>
-<script src="/alevel/catchup-chloroplast-preparation.js"></script>
-<script src="/alevel/catchup-phloem-loading.js"></script>
-<script src="/alevel/catchup-vein-valves.js"></script>
-<script src="/alevel/catchup-respirometer-control.js"></script>
-<script src="/alevel/catchup-linked-crossover.js"></script>
-<script src="/alevel/catchup-homeostasis-purpose.js"></script>
-<script src="/alevel/catchup-proton-leak.js"></script>
-<script src="/alevel/catchup-light-electron-flow.js"></script>
-<script src="/alevel/catchup-forced-expiration.js"></script>
-<script src="/alevel/catchup-succession-competition.js"></script>
-<script src="/alevel/catchup-xylem-water-potential.js"></script>
-<script src="/alevel/catchup-gene-synthesis.js"></script>
-<script src="/alevel/catchup-fibre-oxygen.js"></script>
-<script src="/alevel/catchup-segment-changes.js"></script>
-<script src="/alevel/catchup-synaptic-delay.js"></script>
-<script src="/alevel/catchup-antibiotic-targets.js"></script>
-<script src="/alevel/catchup-smooth-lysosome.js"></script>
-<script src="/alevel/catchup-named-vessels.js"></script>
-<script src="/alevel/catchup-phloem-tracer.js"></script>
-<script src="/alevel/catchup-viral-assembly.js"></script>
-<script src="/alevel/catchup-osmosis-practical.js"></script>
-<script src="/alevel/catchup-membrane-fluidity.js"></script>
-<script src="/alevel/catchup-meiosis-ii-nondisjunction.js"></script>
-<script src="/alevel/catchup-aseptic-actions.js"></script>
-<script src="/alevel/catchup-transpiration-air.js"></script>
-<script src="/alevel/catchup-water-solvent.js"></script>
-<script src="/alevel/catchup-solute-water-potential.js"></script>
-<script src="/alevel/catchup-glucose-standards.js"></script>
-<script src="/alevel/catchup-magnification-example.js"></script>
-<script src="/alevel/catchup-sampling-choice.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <link rel="stylesheet" href="/assets/lesson-media.css">
 <link rel="stylesheet" href="/assets/lesson-animation.css">
 <link rel="stylesheet" href="/assets/topic-finder.css">
-<script src="/assets/topic-finder.js"></script>
 <link rel="stylesheet" href="/alevel/exam-skills.css">
 <link rel="stylesheet" href="/assets/exam-traps.css">
 <link rel="stylesheet" href="/alevel/plan-investigation.css">
@@ -653,15 +527,24 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/assets/question-return.css">
 <script defer src="/assets/question-return.js"></script>
 <link rel="stylesheet" href="/assets/exam-countdown.css">
-<script defer src="/assets/exam-countdown.js"></script>
 <link rel="stylesheet" href="/assets/course-front.css">
-<script src="/assets/course-front.js"></script>
 <link rel="stylesheet" href="/alevel/alevel-skin.css">
 <link rel="stylesheet" href="/alevel/lesson-hub.css">
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
-<script defer src="/assets/coloured-overlay.js"></script>
 <script defer src="/assets/course-data-reset.js"></script>
+<style>html.start-other .start-home,html:not(.start-other) .start-opening{display:none}</style>
+<script>
+/* Quick start (docs/learning-and-ui-standards.md, "Quick start"): only the front page's own HTML is shown at once.
+   Any other address shows "Opening…" until the files it needs have loaded. */
+(function(){
+ function show(){document.documentElement.classList.toggle("start-other",!/^#?(topics)?$/.test(location.hash));}
+ show();
+ /* A tap in the first moments shows "Opening…" at once. */
+ window.addEventListener("hashchange",function(){if(window.ALevelStart.stage<1)show();});
+})();
+window.ALevelStart={stage:0,then:null,late:null,reach:function(n){this.stage=n;if(n===3&&this.late)this.late();if(this.then)this.then();}};
+</script>
 </head>
 <body class="course-alevel" data-skin-dark>
 <a class="skip" href="#main">Skip to content</a>
@@ -674,7 +557,12 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
     <a class="settings-shortcut" href="#settings" data-n="settings" aria-label="Settings" title="Settings"><span class="settings-shortcut-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="settings-shortcut-label">Settings</span></a>
   </div>
 </header>
-<main id="main" class="wrap" tabindex="-1"></main>
+<main id="main" class="wrap" tabindex="-1"><p class="start-opening lead" role="status">Opening…</p><div class="start-home">
+<!-- start-home: written by scripts/alevel-start-page.mjs -->
+<div class="cf-front"><p class="cf-greet"></p><h1 class="cf-title">What are we revising today?<svg class="cf-squiggle" viewBox="0 0 220 12" aria-hidden="true" focusable="false"><path d="M2 8c18-7 30 5 48-1s30-6 46 0 30 5 46-1 32-5 44 0 22 4 30 0"></path></svg></h1><p class="cf-sub">A-level Biology</p><a class="cf-flash" href="#flashcards" aria-labelledby="cf-flash-name" aria-describedby="cf-flash-note"><svg class="cf-flash-drawing" viewBox="0 0 56 48" aria-hidden="true" focusable="false"><path d="M9 14 33 8l7 26-24 6zM22 12l22 4-4 25-9-2M17 22l12-3M19 28l9-2"></path></svg><span class="cf-flash-text"><strong id="cf-flash-name">Flashcards</strong><small id="cf-flash-note">Practise little and often.</small></span><span class="cf-flash-arrow" aria-hidden="true">→</span></a><p class="cf-label">Or go straight to</p><nav class="cf-row" aria-label="Course content"><a href="#practicals">Practicals</a><a href="#exam">Exam Skills</a><a href="#papers">By paper</a></nav><h2 class="cf-section">Topics</h2><ul class="topics"><li><a class="topic tc-a1" href="#topic-a1"><span class="code">Topic 1</span><span class="tname">Biological molecules</span></a></li><li><a class="topic tc-a2" href="#topic-a2"><span class="code">Topic 2</span><span class="tname">Cells</span></a></li><li><a class="topic tc-a3" href="#topic-a3"><span class="code">Topic 3</span><span class="tname">Exchange and transport</span></a></li><li><a class="topic tc-a4" href="#topic-a4"><span class="code">Topic 4</span><span class="tname">DNA, variation &amp; diversity</span></a></li><li><a class="topic tc-a5" href="#topic-a5"><span class="code">Topic 5</span><span class="tname">Energy transfers</span></a></li><li><a class="topic tc-a6" href="#topic-a6"><span class="code">Topic 6</span><span class="tname">Responding to change</span></a></li><li><a class="topic tc-a7" href="#topic-a7"><span class="code">Topic 7</span><span class="tname">Inheritance &amp; ecosystems</span></a></li><li><a class="topic tc-a8" href="#topic-a8"><span class="code">Topic 8</span><span class="tname">Gene expression &amp; technologies</span></a></li></ul><exam-countdown data-course="alevel" data-layout="panel" hidden=""></exam-countdown><p class="cf-label">Looking for something?</p><section class="study-finder" data-topic-finder="" aria-labelledby="study-find-heading"><h2 id="study-find-heading" class="study-finder-heading">Find a topic</h2><label class="study-finder-search"><span class="study-finder-label">Topic or keyword</span><input type="search" placeholder="Search topics, e.g. enzymes or cells" autocomplete="off"></label><div class="study-finder-chips" data-finder-chips="" role="group" aria-label="Show results from" hidden=""></div><p role="status"></p><ul aria-label="Topic results"></ul></section></div>
+<!-- /start-home -->
+</div></main>
+<script>(function(h){document.querySelector(".start-home .cf-greet").textContent=h>=5&&h<12?"Good morning":h>=12&&h<18?"Good afternoon":"Good evening";})(new Date().getHours());</script>
 <footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><details class="settings" id="setbox">
     <summary>Settings</summary>
     <div data-overlay-settings></div>
@@ -691,6 +579,12 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <div id="hold" hidden></div>
 <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 
+<link rel="stylesheet" href="/alevel/topic-navigation.css">
+<!-- Stage 1: what the front page needs. A new lesson file goes in stage 3. -->
+<script src="/assets/coloured-overlay.js"></script>
+<script src="/assets/exam-countdown.js"></script>
+<script src="/assets/topic-finder.js"></script>
+<script src="/assets/course-front.js"></script>
 <script src="/assets/science-answer.js"></script>
 <script src="/assets/learning-feedback.js"></script>
 <script src="/assets/spaced-review.js"></script>
@@ -701,88 +595,24 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/assets/flashcard-backup.js"></script>
 <script src="/assets/flashcard-photos.js"></script>
 <script src="/assets/flashcard-runner.js"></script>
-<script src="/alevel/teaching-data.js"></script>
-<script src="/alevel/question-interpretation.js"></script>
 <script src="/assets/vocabulary-panel.js"></script>
 <script src="/alevel/vocabulary-topics-1-4.js"></script>
 <script src="/alevel/vocabulary-topics-5-8.js"></script>
 <script src="/alevel/vocabulary-skills.js"></script>
 <script src="/assets/vocabulary-engine.js"></script>
 <script src="/alevel/vocabulary.js"></script>
-<script src="/alevel/passage-practice.js"></script>
-<script src="/alevel/investigation-practice.js"></script>
-<script src="/alevel/required-practicals.js"></script>
 <script src="/assets/option-order.js"></script>
-<script src="/alevel/learning-pilot.js"></script>
-<script src="/alevel/lesson-challenges/engine.js"></script>
-<script src="/alevel/water-thermal-evidence.js"></script>
 <script src="/alevel/lesson-hub.js"></script>
-<script src="/alevel/gene-expression-learn/activity.js"></script>
-<script src="/alevel/gene-expression-challenge/activity.js"></script>
-<script src="/alevel/gene-expression-challenge/lessons.js"></script>
-<script src="/alevel/gene-expression-pilot.js"></script>
-<script src="/alevel/cancer-evidence/challenge.js"></script>
-<script src="/alevel/probe-screening-pilot.js"></script>
-<script src="/alevel/fingerprint-evidence.js"></script>
-<script src="/alevel/immunity/learning.js"></script>
-<script src="/alevel/polymer-specificity/learning.js"></script>
-<script src="/alevel/fractionation-evidence/learning.js"></script>
-<script src="/alevel/microscopy-evidence/learning.js"></script>
-<script src="/alevel/lesson-challenges/topic1.js"></script>
-<script src="/alevel/lesson-challenges/topic2.js"></script>
-<script src="/alevel/lesson-challenges/topic3.js"></script>
-<script src="/alevel/lesson-challenges/topic4.js"></script>
-<script src="/alevel/lesson-challenges/topic5.js"></script>
-<script src="/alevel/lesson-challenges/topic6.js"></script>
-<script src="/alevel/lesson-challenges/topic7.js"></script>
-<script src="/alevel/lesson-challenges/topic8.js"></script>
-<script src="/alevel/lipid-evidence/learning.js"></script>
-<script src="/alevel/haemoglobin-evidence/learning.js"></script>
-<script src="/alevel/adh-evidence/learning.js"></script>
-<script src="/alevel/rp6-antimicrobial-pilot.js"></script>
-<script src="/alevel/rp5-heart-evidence.js"></script>
-<script src="/alevel/osmosis-pilot.js"></script>
-<script src="/alevel/osmosis-theory-pilot.js"></script>
-<script src="/alevel/mitosis-pilot.js"></script>
-<script src="/alevel/chromatography-pilot.js"></script>
-<script src="/alevel/energy-transfers/activities.js"></script>
-<script src="/alevel/nutrient-cycles/learning.js"></script>
-<script src="/alevel/productivity-evidence/learning.js"></script>
-<script src="/alevel/population-evidence/challenge.js"></script>
-<script src="/alevel/stem-cell-evidence/challenge.js"></script>
-<script src="/alevel/hardy-challenge/challenge.js"></script>
-<script src="/alevel/cross-challenge/challenge.js"></script>
-<script src="/alevel/replication-evidence/learning.js"></script>
-<script src="/alevel/neural-evidence/learning.js"></script>
-<script src="/alevel/receptor-evidence/challenge.js"></script>
-<script src="/alevel/glucose-evidence/learning.js"></script>
-<script src="/alevel/diversity-evidence/learning.js"></script>
-<script src="/alevel/hiv-evidence/learning.js"></script>
-<script src="/alevel/enzyme-rate-evidence/learning.js"></script>
-<script src="/alevel/auxin-evidence/learning.js"></script>
-<script src="/alevel/transect-evidence/challenge.js"></script>
-<script src="/alevel/chloroplast-evidence/learning.js"></script>
-<script src="/alevel/yeast-evidence/learning.js"></script>
-<script src="/alevel/membrane-pilot.js"></script>
-<script src="/alevel/plant-transport/plant-transport.js"></script>
 <script src="/alevel/photo-questions.js"></script>
-<script src="/alevel/essay-practice.js"></script>
-<script src="/alevel/drawing-bank.js"></script>
-<script src="/alevel/drawing-worked.js"></script>
-<script src="/alevel/plan-investigation-data.js"></script>
-<script src="/alevel/plan-investigation-progression.js"></script>
-<script src="/alevel/plan-investigation.js"></script>
-<link rel="stylesheet" href="/alevel/topic-navigation.css">
 <script src="/alevel/topic-navigation.js"></script>
 <script src="/alevel/course-navigation.js"></script>
-<script src="/alevel/exam-skills.js"></script>
 <script>
 (function(){
 "use strict";
 
 /* ---------- Course outline (AQA 8464) ---------- */
 var SCI=[
- {name:"A-level Biology",topics:[["a1","Topic 1","Biological molecules"],["a2","Topic 2","Cells"],["a3","Topic 3","Organisms exchange substances with their environment"],["a4","Topic 4","Genetic information, variation, and relationships between organisms"],["a5","Topic 5","Energy transfers in and between organisms"],["a6","Topic 6","Organisms respond to changes in their internal and external environments"],["a7","Topic 7","Genetics, populations, evolution, and ecosystems"],["a8","Topic 8","The control of gene expression"]]}
+ {name:"A-level Biology",topics:[["a1","Topic 1","Biological molecules"],["a2","Topic 2","Cells"],["a3","Topic 3","Exchange and transport"],["a4","Topic 4","DNA, variation & diversity"],["a5","Topic 5","Energy transfers"],["a6","Topic 6","Responding to change"],["a7","Topic 7","Inheritance & ecosystems"],["a8","Topic 8","Gene expression & technologies"]]}
 ];
 
 /* ---------- Topic content ----------
@@ -1511,7 +1341,7 @@ DATA.a2={
 };
 
 DATA.a3={
- title:"Exchange and transport",code:"Topic 3",paper:"Paper 1",
+ title:"Exchange and transport",full:"Organisms exchange substances with their environment",code:"Topic 3",paper:"Paper 1",
  note:"Core questions cover each specification statement. Stretch questions apply the same ideas to unfamiliar contexts, data, and evaluation, as in the harder exam questions.",
  concepts:[
  {id:"sav",title:"Surface area to volume ratio",spec:"3.3.1",needs:[],key:["The size and metabolic rate of an organism affect the amount of each substance it must exchange with its environment.","As an organism gets larger, its <b>surface area to volume ratio</b> gets smaller. Its surface is too small for diffusion alone to supply all its cells, and the diffusion distance to the cells in the middle is too long.","Larger organisms are adapted by a <b>flattened shape</b> or <b>specialised exchange surfaces</b> (gills, lungs, villi) and by <b>mass transport</b> systems.","Efficient exchange surfaces have a <b>large surface area</b>, a <b>short diffusion distance</b> and a <b>steep concentration gradient</b> that is maintained.","Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate."],gate:"Surface area to volume ratio explains why every exchange system in this topic exists. Every adaptation is about area, distance, or gradient.",st:1,
@@ -1982,7 +1812,7 @@ DATA.a3={
 };
 
 DATA.a4={
- title:"Genetic information, variation, and relationships between organisms",code:"Topic 4",paper:"Paper 1",
+ title:"DNA, variation & diversity",full:"Genetic information, variation, and relationships between organisms",code:"Topic 4",paper:"Paper 1",
  note:"Core questions cover each specification statement. Stretch questions apply the same ideas to unfamiliar contexts, data, and evaluation, as in the harder exam questions. The last concept links ideas from all four Paper 1 topics.",
  concepts:[
  {id:"dnachrom",title:"DNA, genes, and chromosomes",spec:"3.4.1",needs:[],key:["Typical bacterial chromosomes are <b>circular</b> and are not enclosed in a nucleus. Their DNA binds proteins but is not packaged around histones like eukaryotic nuclear DNA.","In the nucleus of eukaryotic cells, DNA molecules are very <b>long</b>, <b>linear</b> and associated with proteins called <b>histones</b>. Together, a DNA molecule and its associated proteins form a <b>chromosome</b>.","Mitochondria and chloroplasts usually contain short, circular DNA, resembling typical bacterial DNA in shape.","A <b>gene</b> is a base sequence of DNA that codes for the amino acid sequence of a polypeptide or for a functional RNA (including ribosomal RNA and tRNA).","A gene occupies a fixed position, called a <b>locus</b>, on a particular DNA molecule.","Bacterial DNA is a double helix, like eukaryotic DNA, and has no introns. Bacteria may also contain small circular DNA molecules called <b>plasmids</b> as well as the main chromosome. When you compare DNA, refer to the DNA itself, not to the cell or nucleus as a whole."],gate:"The definition of a gene is examined word for word. Learn both halves: polypeptide or functional RNA.",st:1,
@@ -2432,7 +2262,7 @@ DATA.a4={
 };
 
 DATA.a5={
- title:"Energy transfers in and between organisms",code:"Topic 5",paper:"Paper 2",
+ title:"Energy transfers",full:"Energy transfers in and between organisms",code:"Topic 5",paper:"Paper 2",
  note:"Core questions cover each specification statement. Stretch questions apply the same ideas to unfamiliar contexts, data, and evaluation, as in the harder exam questions.",
  concepts:[
  {id:"lightdep",title:"The light-dependent reaction",spec:"3.5.1",needs:[],key:["Photosynthesis has two stages. The <b>light-dependent reaction</b> happens on the <b>thylakoid membranes</b> of the chloroplast; the light-independent reaction happens in the <b>stroma</b>.","Light is absorbed by chlorophyll. This causes <b>photoionisation</b> of chlorophyll: electrons are excited and lost from the chlorophyll, leaving it positively charged.","Some of the energy from these electrons is conserved in the production of <b>ATP</b> and <b>reduced NADP</b>.","<b>Photolysis</b> of water: light splits water into <b>protons</b>, <b>electrons</b> and <b>oxygen</b>. The electrons replace those lost from chlorophyll."],gate:"Photosynthesis questions reward precise words: photoionisation, photolysis, reduced NADP. Vague answers about ‘energy from light’ score little.",st:2,
@@ -2615,7 +2445,7 @@ DATA.a5={
  {id:"krebs",title:"The link reaction and the Krebs cycle",spec:"3.5.2",needs:["glycolysis"],key:["In aerobic respiration, pyruvate enters the <b>mitochondrial matrix</b> by active transport.","<b>Link reaction</b>: pyruvate is oxidised to acetate, producing <b>reduced NAD</b> and releasing <b>CO₂</b>. Acetate combines with <b>coenzyme A</b> to form <b>acetylcoenzyme A</b>.","<b>Krebs cycle</b>: acetylcoenzyme A reacts with a <b>four-carbon</b> molecule, releasing coenzyme A and producing a <b>six-carbon</b> molecule.","A series of oxidation–reduction reactions regenerates the four-carbon molecule. These produce <b>reduced coenzymes</b> (reduced NAD), <b>ATP</b> (by substrate-level phosphorylation) and release <b>CO₂</b>."],gate:"Keep a running tally per pyruvate: carbon atoms out as CO₂, hydrogen out on NAD.",st:2,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"prerequisiteOnly":true,"q":"From GCSE: which gas is a waste product of aerobic respiration?","opts":["Carbon dioxide","Oxygen","Nitrogen","Methane"],"a":0,"why":"Carbon dioxide is released. At A-level, you learn that this happens in the link reaction and the Krebs cycle."},
-   {"t":"tap","tier":"F","mode":"label","fig":"krebsFig","q":"Label the link reaction and Krebs cycle.","pts":[[80,30],[80,112],[250,108],[250,232]],"labels":["pyruvate","acetylcoenzyme A","six-carbon compound","four-carbon compound"],"why":"Pyruvate → acetylcoenzyme A (link reaction). Acetylcoenzyme A + 4C → 6C, which is converted back to 4C in the Krebs cycle.","extra":["glucose"]},
+   {"t":"tap","tier":"F","mode":"label","fig":"krebsFig","q":"Label the link reaction and Krebs cycle.","pts":[[120,24],[120,104],[120,178],[120,302]],"labels":["pyruvate","acetylcoenzyme A","six-carbon compound","four-carbon compound"],"why":"Pyruvate → acetylcoenzyme A (link reaction). Acetylcoenzyme A + 4C → 6C, which is converted back to 4C in the Krebs cycle.","extra":["glucose"]},
    {"t":"order","tier":"F","q":"Put these in order, starting with pyruvate.","items":["Pyruvate is actively transported into the mitochondrial matrix","Pyruvate is oxidised to acetate, releasing CO₂ and making reduced NAD","Acetate combines with coenzyme A to form acetylcoenzyme A","Acetylcoenzyme A reacts with a four-carbon molecule","A six-carbon molecule is formed and enters the Krebs cycle"],"why":"Matrix → link reaction → acetylcoenzyme A → 6C molecule."},
    {"t":"multi","tier":"F","q":"Which three are produced in the Krebs cycle?","n":3,"opts":["Reduced NAD","ATP","Carbon dioxide","Glucose","Oxygen"],"a":[0,1,2],"why":"The Krebs cycle produces reduced NAD, a small amount of ATP (by substrate-level phosphorylation) and carbon dioxide."},
    {"t":"mcq","tier":"F","q":"Where do the link reaction and the Krebs cycle take place?","opts":["In the mitochondrial matrix","In the cytoplasm","On the outer mitochondrial membrane","In the intermembrane space"],"a":0,"fb":[null,"Glycolysis happens in the cytoplasm.","No respiration stage happens on the outer membrane.","Protons are pumped into the intermembrane space."],"why":"Both happen in the matrix."},
@@ -2758,9 +2588,9 @@ DATA.a5={
  {id:"nitrogen",title:"The nitrogen cycle",spec:"3.5.4",needs:[],key:["Nutrients are recycled within natural ecosystems. Microorganisms play a vital role.","<b>Saprobionts</b> decompose dead organisms and waste, releasing ammonium ions: <b>ammonification</b>.","<b>Nitrification</b>: nitrifying bacteria oxidise ammonium ions to nitrites and then to nitrates. This needs oxygen.","<b>Nitrogen fixation</b>: nitrogen-fixing bacteria (free-living or in root nodules) convert nitrogen gas to ammonia/ammonium.","<b>Denitrification</b>: in anaerobic (waterlogged) soil, denitrifying bacteria convert nitrates to nitrogen gas."],gate:"Name the process, the organism and the conditions: that is what nitrogen cycle mark schemes look for.",st:1,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"From GCSE: plants need nitrate ions to make which molecules?","opts":["Proteins","Glucose","Starch","Water"],"a":0,"why":"Nitrate ions provide the nitrogen needed to make amino acids and proteins."},
-   {"t":"tap","tier":"F","mode":"spot","fig":"nitroFig","q":"Look at the nitrogen cycle. Tap the arrow that shows denitrification.","pts":[[22,130],[104,180],[166,208],[286,182],[283,78],[218,116]],"names":["Arrow 1","Arrow 2","Arrow 3","Arrow 4","Arrow 5","Arrow 6"],"a":4,"why":"Denitrification converts nitrates back to nitrogen gas, in anaerobic conditions.","tip":"Tap one of the circles on the diagram.","need":"Tap a circle on the diagram first.","hint":"Denitrification returns nitrogen to the air."},
-   {"t":"tap","tier":"F","mode":"spot","fig":"nitroFig","q":"Tap the arrow that shows nitrogen fixation.","pts":[[22,130],[104,180],[166,208],[286,182],[283,78],[218,116]],"names":["Arrow 1","Arrow 2","Arrow 3","Arrow 4","Arrow 5","Arrow 6"],"a":0,"why":"Nitrogen fixation converts nitrogen gas into ammonium compounds.","tip":"Tap one of the circles on the diagram.","need":"Tap a circle on the diagram first.","hint":"Fixation takes nitrogen out of the air."},
-   {"t":"tap","tier":"F","mode":"spot","fig":"nitroFig","q":"Tap the arrow that shows ammonification by saprobionts.","pts":[[22,130],[104,180],[166,208],[286,182],[283,78],[218,116]],"names":["Arrow 1","Arrow 2","Arrow 3","Arrow 4","Arrow 5","Arrow 6"],"a":1,"why":"Saprobionts break down proteins in dead organisms and waste, releasing ammonium ions.","tip":"Tap one of the circles on the diagram.","need":"Tap a circle on the diagram first.","hint":"Ammonification makes ammonium."},
+   {"t":"tap","tier":"F","mode":"spot","fig":"nitroFig","q":"Look at the nitrogen cycle. Tap the arrow that shows denitrification.","pts":[[22,186],[104,180],[186,204],[286,182],[283,78],[218,116]],"names":["Arrow 1","Arrow 2","Arrow 3","Arrow 4","Arrow 5","Arrow 6"],"a":4,"why":"Denitrification converts nitrates back to nitrogen gas, in anaerobic conditions.","tip":"Tap one of the circles on the diagram.","need":"Tap a circle on the diagram first.","hint":"Denitrification returns nitrogen to the air."},
+   {"t":"tap","tier":"F","mode":"spot","fig":"nitroFig","q":"Tap the arrow that shows nitrogen fixation.","pts":[[22,186],[104,180],[186,204],[286,182],[283,78],[218,116]],"names":["Arrow 1","Arrow 2","Arrow 3","Arrow 4","Arrow 5","Arrow 6"],"a":0,"why":"Nitrogen fixation converts nitrogen gas into ammonium compounds.","tip":"Tap one of the circles on the diagram.","need":"Tap a circle on the diagram first.","hint":"Fixation takes nitrogen out of the air."},
+   {"t":"tap","tier":"F","mode":"spot","fig":"nitroFig","q":"Tap the arrow that shows ammonification by saprobionts.","pts":[[22,186],[104,180],[186,204],[286,182],[283,78],[218,116]],"names":["Arrow 1","Arrow 2","Arrow 3","Arrow 4","Arrow 5","Arrow 6"],"a":1,"why":"Saprobionts break down proteins in dead organisms and waste, releasing ammonium ions.","tip":"Tap one of the circles on the diagram.","need":"Tap a circle on the diagram first.","hint":"Ammonification makes ammonium."},
    {"t":"order","tier":"F","q":"Put these in order, starting with a dead leaf.","items":["Saprobionts break down proteins in the dead leaf","Ammonium ions are released","Nitrifying bacteria convert ammonium ions to nitrites","Nitrites are converted to nitrates","Plants absorb nitrates and use them to make amino acids"],"why":"Ammonification → nitrification → uptake by plants."},
    {"t":"two","tier":"F","q":"A field becomes waterlogged. What happens to the rate of denitrification?","opts":["It increases","It decreases","It stays the same"],"a":0,"q2":"Which is the best reason?","opts2":["Denitrifiers are anaerobic","Water dilutes the nitrates in the soil, so less denitrification happens than in dry soil","Nitrifying bacteria grow faster in water","Water adds nitrogen gas to the soil"],"a2":0,"why":"Denitrifying bacteria are anaerobic, so they thrive in waterlogged soil and nitrates are lost.","fixed":true},
    {"t":"two","tier":"H","q":"Farmers plough fields to aerate the soil. What happens to the rate of nitrification?","opts":["It increases","It decreases","It stays the same"],"a":0,"q2":"Which is the best reason?","opts2":["Nitrifying bacteria need oxygen, so more ammonium is converted to nitrate","Ploughing kills all the bacteria in the soil, including the nitrifying bacteria","Ploughing adds nitrogen gas to the soil","Denitrification increases in aerated soil"],"a2":0,"why":"Aeration helps aerobic nitrifying bacteria and reduces anaerobic denitrification.","fixed":true},
@@ -2860,7 +2690,7 @@ DATA.a5={
 };
 
 DATA.a6={
- title:"Organisms respond to changes in their internal and external environments",code:"Topic 6",paper:"Paper 2",
+ title:"Responding to change",full:"Organisms respond to changes in their internal and external environments",code:"Topic 6",paper:"Paper 2",
  note:"Core questions cover each specification statement. Stretch questions apply the same ideas to unfamiliar contexts, data, and evaluation, as in the harder exam questions.",
  concepts:[
  {id:"tropisms",title:"Tropisms and IAA",spec:"3.6.1.1",needs:[],key:["Organisms increase their chance of survival by responding to changes in their environment.","In flowering plants, specific growth factors move from growing regions to other tissues, where they regulate growth in response to directional stimuli.","<b>Indoleacetic acid (IAA)</b> is a growth factor. In <b>shoots</b>, light causes IAA to move to the shaded side, where it causes <b>cell elongation</b>, so the shoot bends towards the light (positive phototropism).","In the relevant concentration range in <b>roots</b>, more IAA can <b>inhibit</b> cell elongation. Gravity causes IAA to collect on the lower side, so the upper side grows more and the root bends downwards (positive gravitropism).","A <b>tropism</b> is a growth response towards (positive) or away from (negative) a directional stimulus."],gate:"IAA responses depend on concentration and tissue. State the relevant range and compare growth with a control.",st:1,
@@ -3382,7 +3212,7 @@ DATA.a6={
 };
 
 DATA.a7={
- title:"Genetics, populations, evolution, and ecosystems",code:"Topic 7",paper:"Paper 2",
+ title:"Inheritance & ecosystems",full:"Genetics, populations, evolution, and ecosystems",code:"Topic 7",paper:"Paper 2",
  concepts:[
  {id:"genterms",learnRoutes:true,title:"Genetic terms and monohybrid crosses",spec:"3.7.1",needs:[],key:["The <b>genotype</b> is the combination of gene versions an organism carries. The <b>phenotype</b> is what you can observe or measure about an organism, shaped by its genotype and environment.","Alleles may be <b>dominant</b>, <b>recessive</b> or <b>codominant</b>. A diploid individual is <b>homozygous</b> at a locus if its alleles are the same, or <b>heterozygous</b> if they differ.","A <b>monohybrid cross</b> follows one gene. If T is completely dominant to t and offspring have equal survival, Tt × Tt produces gametes T and t from each parent. Random fertilisation gives 1 TT : 2 Tt : 1 tt, or an expected 3 dominant : 1 recessive phenotype ratio.","Observed ratios rarely match expected ratios exactly, because fertilisation is random and samples are small."],gate:"Every cross in this topic uses the same steps: parental genotypes → gametes → offspring genotypes → phenotypes and ratio.",st:1,
   qs:[
@@ -3782,7 +3612,7 @@ DATA.a7={
 };
 
 DATA.a8={
- title:"The control of gene expression",code:"Topic 8",paper:"Paper 2",
+ title:"Gene expression & technologies",full:"The control of gene expression",code:"Topic 8",paper:"Paper 2",
  note:"Core questions cover each specification statement. Stretch questions apply the same ideas to unfamiliar contexts, data, and evaluation, as in the harder exam questions.",
  concepts:[
  {id:"mut8",learnRoutes:true,title:"Gene mutations and protein structure",spec:"3.8.1",needs:[],key:["Gene mutations might arise during DNA replication. They include <b>addition, deletion, substitution, inversion, duplication, and translocation</b> of bases.","Gene mutations occur spontaneously. The mutation rate is increased by <b>mutagenic agents</b>.","Some mutations change only one triplet. Because the genetic code is <b>degenerate</b>, not all of these change the amino acid sequence.","Some mutations change all the base triplets downstream: a <b>frame shift</b>.","A change in the amino acid sequence can change the tertiary structure – for an enzyme, the active site may no longer be complementary to the substrate.","A mutation in <b>non-coding DNA</b>, such as the promoter next to a gene, does not change any triplet or amino acid. It can still change how much of the protein is made, for example if RNA polymerase binds less well, so less is transcribed and translated."],gate:"A mutation changes the base sequence of DNA. It does not change amino acids ‘in the gene’ – genes contain bases, not amino acids.",st:1,
@@ -4776,7 +4606,7 @@ FIGS.ebBP=function(){return barsFig(["Group A","Group B"],[16.8,17.6],[1.4,1.6],
  .replace('x="189" y="242"','x="189" y="258"')
  .replace('viewBox="0 0 340 250"','viewBox="-36 -46 376 322"');};
 FIGS.predPrey=function(){return lineChart({label:"Illustrative graph of hare and lynx numbers over 12 years. Hare numbers rise and fall in a cycle, peaking in years 3 and 9. Lynx numbers follow the same pattern about one year later, with lower peaks.",
-  series:[{name:"Hares",li:3,lx:9,ly:-4,pts:[[0,20],[1,40],[2,70],[3,80],[4,50],[5,25],[6,20],[7,40],[8,70],[9,80],[10,50],[11,25],[12,20]]},{name:"Lynx",li:1,lx:4,ly:18,pts:[[0,10],[1,10],[2,20],[3,35],[4,40],[5,25],[6,12],[7,10],[8,20],[9,35],[10,40],[11,25],[12,12]]}],x0:0,x1:12,xs:2,xm:1,xd:0,y0:0,y1:100,ys:20,ym:10,xt:"Time (years)",yt:"Number of animals (thousands)"}).replace(/class="f-sm"(?= x=)/g,'class="f-sm" style="font-size:15px"');};
+  series:[{name:"Hares",li:3,lx:9,ly:-4,pts:[[0,20],[1,40],[2,70],[3,80],[4,50],[5,25],[6,20],[7,40],[8,70],[9,80],[10,50],[11,25],[12,20]]},{name:"Lynx",li:3,lx:-2,ly:42,pts:[[0,10],[1,10],[2,20],[3,35],[4,40],[5,25],[6,12],[7,10],[8,20],[9,35],[10,40],[11,25],[12,12]]}],x0:0,x1:12,xs:2,xm:1,xd:0,y0:0,y1:100,ys:20,ym:10,xt:"Time (years)",yt:"Number of animals (thousands)"}).replace(/class="f-sm"(?= x=)/g,'class="f-sm" style="font-size:15px"');};
 FIGS.profileExo=function(){return svg("0 0 340 220","Reaction profile. The reactants start at a higher energy level. The curve rises to a peak, then falls to the products at a lower energy level. Arrow A goes from the reactants level up to the peak. Arrow B goes from the reactants level down to the products level.",
   '<line class="f-axis" x1="40" y1="12" x2="40" y2="195"/><line class="f-axis" x1="40" y1="195" x2="330" y2="195"/>'+
   '<text class="f-sm" transform="translate(16 105) rotate(-90)" text-anchor="middle">Energy</text><text class="f-sm" x="185" y="213" text-anchor="middle">Progress of reaction</text>'+
@@ -4907,7 +4737,7 @@ FIGS.dnaLadder=function(){var g="",P=[["A","T",2],["G","C",3],["C","G",3]];
 FIGS.atpS=function(){return FIGS.atpFig(false).replace("Positions 1, 2 and 3 mark, respectively,","Leaders from positions 1, 2 and 3 mark, respectively,").replace('viewBox="0 0 340 200"','viewBox="0 0 340 240"').replace("</svg>",Ln(176,110,176,190,"f-thin")+Ln(225,110,225,190,"f-thin")+Ln(275,110,275,190,"f-thin")+"</svg>");};
 FIGS.atpFig=function(nl){var g='<rect class="f-n" x="20" y="88" width="76" height="44" rx="6"/>'+Ln(96,110,118,110)+'<polygon class="f-cyto" points="140,84 166,103 156,134 124,134 114,103"/>'+'<circle cx="140" cy="84" r="7" style="fill:var(--card)"/>'+T_(140,88,"O",{s:11})+Ln(166,110,187,110)+
  '<circle class="f-p" cx="200" cy="110" r="13"/>'+Ln(213,110,237,110)+'<circle class="f-p" cx="250" cy="110" r="13"/>'+Ln(263,110,287,110)+'<circle class="f-p" cx="300" cy="110" r="13"/>';
- if(!nl)g+=T_(58,114,"Adenine",{s:13})+T_(140,118,"Ribose",{s:11})+T_(200,114,"P",{s:12})+T_(250,114,"P",{s:12})+T_(300,114,"P",{s:12});
+ if(!nl)g+=T_(58,114,"Adenine",{s:13})+T_(140,153,"Ribose",{s:13})+T_(200,114,"P",{s:12})+T_(250,114,"P",{s:12})+T_(300,114,"P",{s:12});
  if(nl)g+=Ln(58,132,58,158,"f-thin")+Ln(140,77,140,58,"f-thin")+Ln(300,123,300,158,"f-thin");
  return svg("0 0 340 200",nl?"Diagram of ATP without labels: a rectangle joined to a five-sided ring containing an oxygen atom, which is joined to a chain of three circles. Numbered leaders 1, 2 and 3 point respectively to the rectangle, the ring and the last circle.":"Diagram of ATP: adenine (rectangle) joined to ribose (a five-sided ring containing an oxygen atom), joined to a chain of three phosphate groups (circles labelled P). Positions 1, 2 and 3 mark, respectively, the links from ribose to the first phosphate, from the first to the second phosphate, and from the second to the third phosphate.",g);};
 FIGS.inhibGraph=function(){return lineChart({label:"Line graph of the rate of an enzyme-controlled reaction against substrate concentration. Line A rises steeply and reaches 99 at a substrate concentration of 10. Line B rises more slowly and reaches 86 at 10. Line C rises and reaches 50 at 10.",
@@ -5033,9 +4863,9 @@ FIGS.cardiacGraph=function(){var T=[0,.05,.1,.15,.2,.25,.3,.35,.4,.45,.5,.55,.6,
   nomark:true,series:[{name:"Aorta",li:11,ly:-8,pts:P(A)},{name:"Ventricle",li:8,ly:0,dash:"none",pts:P(V)},{name:"Atrium",li:12,ly:-8,dash:"2 3",pts:P(Ra)}],x0:0,x1:0.8,xs:0.1,xm:0.05,xd:1,y0:0,y1:18,ys:2,ym:1,xt:"Time (s)",yt:"Pressure (kPa)"});};
 FIGS.ringFig=function(){var g='<rect class="f-cyto" x="130" y="10" width="40" height="70"/><path class="f-cyto" d="M130 80Q116 96 130 112H170Q184 96 170 80Z"/><rect class="f-vac" x="142" y="112" width="16" height="34"/><rect class="f-cyto" x="130" y="146" width="40" height="84"/>';
  g+=lab(178,96,214,82,"swollen region")+lab(158,128,214,128,"ring of bark removed")+lab(170,40,214,40,"leaves above")+lab(170,190,214,190,"roots below");
- return svg("0 0 390 240","Diagram of a tree stem with a ring of bark, including the phloem, removed. A narrower central section remains across the gap. The stem just above the gap is swollen.",g);};
+ return svg("62 0 328 240","Diagram of a tree stem with a ring of bark, including the phloem, removed. A narrower central section remains across the gap. The stem just above the gap is swollen.",g);};
 FIGS.polyChain=function(nl,second){var g="";for(var i=0;i<7;i++){if(i<6)g+=Ln(30+i*46,34,76+i*46,34,"f-ink")+Ln(53+i*46,36,53+i*46,60,"f-thin");g+=circ(30+i*46,34,15,"f-cyto")+'<text class="f-ptxt" x="'+(30+i*46)+'" y="38" text-anchor="middle">aa</text>';}
- g+='<text class="f-sm" x="30" y="12" text-anchor="middle">end</text><text class="f-sm" x="306" y="12" text-anchor="middle">end</text>';
+ g+='<text class="f-sm" x="30" y="13" text-anchor="middle">end</text><text class="f-sm" x="306" y="13" text-anchor="middle">end</text>';
  return svg("0 0 340 92","A polypeptide of seven amino acids joined in a chain by six peptide bonds. A short line points down from each bond."+(nl?(second?" Positions 1, 2 and 3 mark the first, fourth and sixth bonds from the left.":" Positions 1, 2 and 3 mark the first, third and fourth bonds from the left."):""),g);};
 FIGS.polyChain2=function(nl){return FIGS.polyChain(nl,true);};
 FIGS.cvdTable=function(){return htmlTable("Deaths from cardiovascular disease per 100 000 men per year, by number of cigarettes smoked per day (illustrative data from a large survey).",["Cigarettes per day","Deaths per 100 000 per year"],[["0","120"],["1–14","230"],["15–24","310"],["25 or more","420"]]);};
@@ -5079,7 +4909,7 @@ function arw(pts){var d="M"+pts.map(function(p){return p[0]+" "+p[1];}).join("L"
  var p1=[b[0]-L*Math.cos(t)+W*Math.sin(t),b[1]-L*Math.sin(t)-W*Math.cos(t)],p2=[b[0]-L*Math.cos(t)-W*Math.sin(t),b[1]-L*Math.sin(t)+W*Math.cos(t)];
  return '<path d="'+d+'" style="fill:none;stroke:var(--ink);stroke-width:2"/><path d="M'+b[0]+' '+b[1]+'L'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'L'+p2[0].toFixed(1)+' '+p2[1].toFixed(1)+'Z" style="fill:var(--ink)"/>';}
 function bx(x,y,w,h,t,nl,cls){var r='<rect class="'+(cls||"f-cyto")+'" x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="8"/>';
- if(!nl){var ls=t.split("|");ls.forEach(function(l,i){r+='<text class="f-ptxt" style="font-size:12px" x="'+x+'" y="'+(y+4+(i-(ls.length-1)/2)*14)+'" text-anchor="middle">'+l+'</text>';});}return r;}
+ if(!nl){var ls=t.split("|");ls.forEach(function(l,i){r+='<text class="f-ptxt" style="font-size:12px" x="'+x+'" y="'+(y+5+(i-(ls.length-1)/2)*17)+'" text-anchor="middle">'+l+'</text>';});}return r;}
 FIGS.chloroFig=function(){var g='<ellipse cx="170" cy="110" rx="150" ry="85" style="fill:#e3f1d8;stroke:var(--ink);stroke-width:2"/><ellipse cx="170" cy="110" rx="143" ry="78" style="fill:#e3f1d8;stroke:var(--ink)"/>';
  [[105,95],[175,70],[245,105],[165,140]].forEach(function(p,k){for(var i=0;i<5;i++)g+='<rect x="'+(p[0]-17)+'" y="'+(p[1]-14+i*6)+'" width="34" height="5" rx="2" style="fill:#5aa55a;stroke:var(--ink);stroke-width:.6"/>';});
  g+='<path d="M122 100L158 78M192 78L228 103M122 104L148 140M182 140L228 112" style="fill:none;stroke:#367a36;stroke-width:2"/>';
@@ -5110,13 +4940,13 @@ FIGS.calvinFig=function(nl){var g=bx(70,60,96,34,"RuBP",nl)+bx(270,60,96,34,"GP"
  g+='<text class="f-sm" style="font-size:19px" x="170" y="83" text-anchor="middle">rubisco</text><text class="f-sm" style="font-size:19px" x="258" y="132">ATP and</text><text class="f-sm" style="font-size:19px" x="258" y="154">reduced</text><text class="f-sm" style="font-size:19px" x="258" y="176">NADP</text><text class="f-sm" style="font-size:19px" x="40" y="128" text-anchor="start">ATP</text><text class="f-sm" style="font-size:19px" x="170" y="260" text-anchor="middle">useful organic</text><text class="f-sm" style="font-size:19px" x="170" y="282" text-anchor="middle">substances</text>';
  g=g.replace(/class="f-cyto"/g,'class="f-cyto" style="fill:#f7f1d6"').replace(/font-size:12px/g,"font-size:19px").replace(/class="f-ptxt"/g,'class="f-ptxt" transform="translate(0,3)"');
  return svg("0 0 340 300",nl?"The Calvin cycle with the names of the compounds removed. Three boxes are joined by arrows in a cycle: the top-left box is joined to the top-right box by an arrow labelled rubisco, which a gas joins from above. The top-right box goes to the bottom box, using ATP and reduced NADP. The bottom box goes back to the top-left box, using ATP, and also leads to useful organic substances. Positions 1, 2 and 3 mark the top-left, top-right and bottom boxes; position 4 marks the incoming gas.":"The Calvin cycle. Carbon dioxide joins RuBP in a reaction catalysed by rubisco, forming GP. GP is converted to triose phosphate using ATP and reduced NADP. Some triose phosphate regenerates RuBP, using ATP; some is used to make useful organic substances.",g);};
-FIGS.krebsFig=function(nl){var g=bx(80,30,130,32,"Pyruvate",nl)+bx(80,112,130,32,"Acetylcoenzyme A",nl);
- g+=arw([[80,46],[80,96]])+'<text class="f-sm" x="92" y="70">CO₂, reduced NAD</text>';
- g+='<circle cx="250" cy="170" r="62" style="fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4"/>';
- g+=bx(250,108,154,30,"6-carbon compound",nl)+bx(250,232,154,30,"4-carbon compound",nl);
- g+=arw([[145,112],[170,110]])+arw([[312,160],[312,186]])+arw([[188,186],[188,160]]);
- g+='<text class="f-sm" x="320" y="160">CO₂, reduced NAD,</text><text class="f-sm" x="320" y="174">ATP</text><text class="f-sm" x="180" y="200" text-anchor="end">regenerated</text>';
- return svg("0 0 440 256",nl?"The link reaction and Krebs cycle with the names of the compounds removed. A top-left box leads down to a second box, releasing CO₂ and reduced NAD. The second box feeds into a cycle at a top box. The cycle passes round to a bottom box, releasing CO₂, reduced NAD and ATP, and an arrow leads from the bottom box back to the top box. Positions 1 and 2 mark the top-left and lower-left boxes; positions 3 and 4 mark the top and bottom boxes of the cycle.":"The link reaction and Krebs cycle. Pyruvate is converted to acetylcoenzyme A, releasing CO₂ and reduced NAD. Acetylcoenzyme A combines with a 4-carbon compound to form a 6-carbon compound. The 6-carbon compound is converted back to the 4-carbon compound, releasing CO₂, reduced NAD and ATP.",g);};
+FIGS.krebsFig=function(nl){var g=bx(120,24,150,34,"Pyruvate",nl)+bx(120,104,170,34,"Acetylcoenzyme A",nl);
+ g+=arw([[120,41],[120,86]])+'<text class="f-sm" x="132" y="69">CO₂, reduced NAD</text>';
+ g+='<circle cx="120" cy="240" r="62" style="fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4"/>';
+ g+=bx(120,178,190,34,"6-carbon compound",nl)+bx(120,302,190,34,"4-carbon compound",nl);
+ g+=arw([[120,121],[120,160]])+arw([[182,232],[182,256]])+arw([[58,250],[58,226]]);
+ g+='<text class="f-sm" x="196" y="228">CO₂, ATP,</text><text class="f-sm" x="196" y="247">reduced NAD,</text><text class="f-sm" x="196" y="266">reduced FAD</text>';
+ return svg("0 0 340 324",nl?"The link reaction and Krebs cycle with the names of the compounds removed. A top box leads down to a second box, releasing CO₂ and reduced NAD. The second box feeds into a cycle at a top box. The cycle passes round to a bottom box, releasing CO₂, ATP, reduced NAD and reduced FAD, and an arrow leads from the bottom box back to the top box. Positions 1 and 2 mark the first and second boxes; positions 3 and 4 mark the top and bottom boxes of the cycle.":"The link reaction and Krebs cycle. Pyruvate is converted to acetylcoenzyme A, releasing CO₂ and reduced NAD. Acetylcoenzyme A combines with a 4-carbon compound to form a 6-carbon compound. The 6-carbon compound is converted back to the 4-carbon compound, releasing CO₂, ATP, reduced NAD and reduced FAD.",g);};
 FIGS.chromFig=function(){var g='<rect x="100" y="8" width="110" height="246" style="fill:var(--card);stroke:var(--ink)"/>';
  g+='<line x1="100" y1="230" x2="210" y2="230" style="stroke:var(--ink);stroke-dasharray:4 3"/><line x1="100" y1="30" x2="210" y2="30" style="stroke:#3a7bd5;stroke-dasharray:6 3;stroke-width:2"/>';
  for(var c=0;c<=8;c++){var y=230-c*25;g+=Ln(58,y,70,y,"f-ink")+'<text class="f-sm" x="52" y="'+(y+4)+'" text-anchor="end">'+c+'</text>';}
@@ -5129,8 +4959,8 @@ FIGS.limitGraph=function(){return lineChart({label:"Graph of the rate of photosy
  series:[{name:"0.4% CO₂",li:2,lx:-9,ly:-4,anc:"end",pts:[[0,0],[2,14],[4,26],[6,35],[8,40],[10,40]]},{name:"0.04% CO₂",li:3,ly:18,pts:[[0,0],[2,12],[4,19],[6,20],[8,20],[10,20]]}],x0:0,x1:10,xs:2,xm:1,xd:0,y0:0,y1:50,ys:10,ym:5,xt:"Light intensity (arbitrary units)",yt:"Rate of photosynthesis (arbitrary units)"}).replace(/class="f-sm"(?= x=)/g,'class="f-sm" style="font-size:15px"').replace('x="46" y="208" text-anchor="end">0<','x="43" y="208" text-anchor="end">0<').replace('x="52" y="220" text-anchor="middle">0<','x="52" y="222" text-anchor="middle">0<');};
 FIGS.dcpipGraph=function(){return lineChart({label:"Graph of the absorbance of DCPIP mixed with a chloroplast extract against time. In the light, absorbance falls from 0.80 at 0 minutes to 0.10 at 10 minutes. In the dark, absorbance remains close to 0.80.",
  series:[{name:"In the dark",li:3,ly:-10,pts:[[0,0.8],[2,0.8],[4,0.8],[6,0.79],[8,0.8],[10,0.8]]},{name:"In the light",li:2,lx:-9,ly:18,anc:"end",pts:[[0,0.8],[2,0.62],[4,0.45],[6,0.3],[8,0.18],[10,0.1]]}],x0:0,x1:10,xs:2,xm:1,xd:0,y0:0,y1:1,ys:0.2,ym:0.1,xt:"Time (minutes)",yt:"Absorbance"}).replace(/class="f-sm"/g,'class="f-sm" style="font-size:15px"').replace('x="46" y="56" text-anchor="end">0.8<','x="42" y="56" text-anchor="end">0.8<');};
-FIGS.nitroFig=function(){var g=bx(190,26,190,30,"Nitrogen gas in the air")+bx(104,126,124,40,"Proteins in plants|and animals")+bx(102,226,110,30,"Ammonium ions")+bx(220,226,90,30,"Nitrites")+bx(312,132,84,30,"Nitrates");
- g+=arw([[95,26],[22,26],[22,226],[47,226]])+arw([[104,146],[104,210]])+arw([[157,226],[174,226]])+arw([[265,216],[306,148]])+arw([[306,116],[260,40]])+arw([[269,134],[168,128]]);
+FIGS.nitroFig=function(){var g=bx(190,26,190,30,"Nitrogen gas in the air")+bx(106,126,152,44,"Proteins in plants|and animals")+bx(108,226,140,30,"Ammonium ions")+bx(236,226,82,30,"Nitrites")+bx(312,132,84,30,"Nitrates");
+ g+=arw([[95,26],[20,26],[20,226],[37,226]])+arw([[104,148],[104,210]])+arw([[179,226],[193,226]])+arw([[268,211],[306,148]])+arw([[306,116],[260,40]])+arw([[269,134],[183,128]]);
  return svg("0 0 360 250","The nitrogen cycle with six arrows, each marked by a numbered circle. 1: from nitrogen gas in the air, down the left side, to ammonium ions. 2: from proteins in plants and animals to ammonium ions. 3: from ammonium ions to nitrites. 4: from nitrites to nitrates. 5: from nitrates to nitrogen gas in the air. 6: from nitrates to proteins in plants and animals.",g);};
 FIGS.energyTable=function(){return htmlTable("Energy transfer in a grassland (kJ m⁻² year⁻¹).",["Measurement","Energy"],[["Gross primary production (producers)","24 000"],["Respiratory loss (producers)","14 000"],["Chemical energy ingested by primary consumers","2 000"],["Energy lost in faeces and urine (primary consumers)","900"],["Respiratory loss (primary consumers)","800"]]);};
 FIGS.respTable=function(){return htmlTable("Distance moved by the coloured liquid in a respirometer containing yeast, in 5 minutes. The capillary tube has a radius of 0.5 mm.",["Temperature (°C)","Distance moved (mm)"],[["15","6"],["25","14"],["35","24"],["45","9"]]);};
@@ -5160,7 +4990,7 @@ FIGS.sarcomereFig=function(nl){var g='';
  g+='<path d="M140 30V24H220V30" style="fill:none;stroke:var(--ink)"/><path d="M100 178V184H260V178" style="fill:none;stroke:var(--ink)"/><text class="f-sm" x="180" y="198" text-anchor="middle">A band</text>';
  g+='<path class="f-thin" d="M30 170L14 192M60 60L60 14M250 135L306 196M180 24L180 10"/>';
  return svg("0 0 360 210","Diagram of a sarcomere. Thin blue filaments are attached to a thick vertical line at each end. Thick red filaments with small heads lie in the middle, overlapping the thin filaments; the middle of the thick filaments has no heads. A bracket below the thick filaments is labelled A band. "+(nl?"Positions 1 to 4":"Lines")+" point, respectively, to: the thick line at the left end; a thin filament; a thick filament; and a bracket above the central region where there are only thick filaments.",g);};
-FIGS.nephronFig=function(){var g='<line x1="0" y1="112" x2="340" y2="112" style="stroke:var(--ink);stroke-dasharray:5 4"/><text class="f-sm" x="292" y="106">cortex</text><text class="f-sm" x="292" y="126">medulla</text>';
+FIGS.nephronFig=function(){var g='<line x1="0" y1="112" x2="340" y2="112" style="stroke:var(--ink);stroke-dasharray:5 4"/><text class="f-sm" x="44" y="106">cortex</text><text class="f-sm" x="44" y="129">medulla</text>';
  g+='<path d="M84 48C70 20 34 22 34 48C34 74 70 76 84 52" style="fill:none;stroke:var(--ink);stroke-width:7"/>';
  g+='<path d="M50 40c6-8 14 0 8 8s8 14 0 8-14 0-8-8" style="fill:none;stroke:#c2513b;stroke-width:3"/>'+Ln(20,44,48,46,"f-ink");
  var tub=function(d){return '<path d="'+d+'" style="fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/><path d="'+d+'" style="fill:none;stroke:#f4e3b1;stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/>';};
@@ -5173,7 +5003,7 @@ FIGS.heartConduct=function(){var g='<path class="f-cyto" d="M60 40Q150 10 240 40
  g+='<path d="M150 130V200" style="fill:none;stroke:#c2513b;stroke-width:4"/><path d="M150 200Q100 230 70 180Q55 150 60 125M150 200Q200 230 230 180Q245 150 240 125" style="fill:none;stroke:#c2513b;stroke-width:3"/>';
  g+='<circle cx="86" cy="56" r="8" style="fill:#e3a21a;stroke:var(--ink)"/><circle cx="140" cy="118" r="8" style="fill:#e3a21a;stroke:var(--ink)"/>';
  g+='<path class="f-thin" d="M86 48L40 14M134 116L72 84M154 168L222 150M64 178L22 222"/>';
- g+='<text class="f-sm" x="292" y="70" text-anchor="end">atria</text><text class="f-sm" x="292" y="246" text-anchor="end">ventricles</text>';
+ g+='<text class="f-sm" x="205" y="82" text-anchor="middle">atria</text><text class="f-sm" x="297" y="256" text-anchor="end">ventricles</text>';
  return svg("0 0 300 262","Diagram of the heart showing its electrical conducting tissue, drawn as if facing the person. Positions 1 to 4 point, respectively, to: a small patch in the wall of the upper chamber on the left of the diagram; a small patch near the centre where the atria meet the ventricles; a band of fibres running down the wall between the ventricles; and fibres spreading up through the ventricle walls from the bottom of the heart.",g);};
 FIGS.apGraph=function(nl){return lineChart({label:"Graph of membrane potential against time during an action potential. The potential is −70 mV until 0.5 ms, rises steeply to +40 mV at 1.2 ms, falls to −80 mV at 2.4 ms, then returns to −70 mV by 3.5 ms."+(nl?" Positions 1 to 4 mark, respectively, the flat segment before the rise, the rising segment, the falling segment after the peak, and the lowest dip after the fall.":""),
  nomark:true,signed:true,pts:[[0,-70],[0.5,-70],[0.7,-55],[1,-10],[1.2,40],[1.6,0],[2,-60],[2.4,-80],[3,-75],[3.5,-70],[4,-70]],x0:0,x1:4,xs:1,xm:0.5,xd:1,y0:-100,y1:60,ys:20,ym:10,xt:"Time (ms)",yt:"Membrane potential (mV)"});};
@@ -5184,7 +5014,27 @@ FIGS.iaaTable=function(){return htmlTable("IAA collected in agar blocks from the
 
 function apAxisCaption(){return '<figcaption class="rate-axis-caption"><span>Horizontal axis: Time (ms)</span><span>Vertical axis: Membrane potential (mV)</span></figcaption>';}
 function gelCaption(){return '<figcaption class="gel-legend">M = marker · C = crime scene · 1–3 = suspects</figcaption>';}
-function figHTML(name,nl){if(!FIGS[name])return "";var f=FIGS[name](nl);if(name==="apGraph")f=f.replace("</svg>","</svg>"+apAxisCaption());if(name==="ebScatter")f=f.replace('style="font-size:12px">r =','style="font-size:var(--scatter-stat-size,12px)">r =');if(name==="rateTemp")f=f.replace("</svg>",'</svg><figcaption class="rate-axis-caption"><span>Horizontal axis: Temperature (°C)</span><span>Vertical axis: Rate of reaction <span class="rate-axis-unit">(cm³ min⁻¹)</span></span></figcaption>');if(name==="ebEnzyme")f=f.replace("</svg>",'</svg><figcaption class="rate-axis-caption"><span>Horizontal axis: Temperature (°C)</span><span>Vertical axis: Rate (arbitrary units)</span><span>Bars: ± 2 standard deviations</span></figcaption>');var ec={cardiacGraph:["Horizontal axis: Time (s)","Vertical axis: Pressure (kPa)"],dissocCurve:["Horizontal axis: Partial pressure of oxygen (kPa)","Vertical axis: Saturation of haemoglobin (%)","Solid line with crosses: Low CO₂; dashed line with circles: High CO₂"],dnaGraph:["Horizontal axis: Time (hours)","Vertical axis: Mass of DNA per cell (arbitrary units)"],antibodyGraph:["Horizontal axis: Time (days)","Vertical axis: Antibody concentration (arbitrary units)"],mouseCurve:["Horizontal axis: Partial pressure of oxygen (kPa)","Vertical axis: Saturation of haemoglobin (%)","Solid line with crosses: Human; dashed line with circles: Mouse"],fetalCurve:["Horizontal axis: Partial pressure of oxygen (kPa)","Vertical axis: Saturation of haemoglobin (%)","Solid line with crosses: Foetal; dashed line with circles: Adult"],dcpipGraph:["Horizontal axis: Time (minutes)","Vertical axis: Absorbance","Solid line with crosses: In the dark; dashed line with circles: In the light"],limitGraph:["Horizontal axis: Light intensity (arbitrary units)","Vertical axis: Rate of photosynthesis (arbitrary units)","Solid line with crosses: 0.4% CO₂; dashed line with circles: 0.04% CO₂"],predPrey:["Horizontal axis: Time (years)","Vertical axis: Number of animals (thousands)","Solid line with crosses: Hares; dashed line with circles: Lynx"],glucMeal:["Horizontal axis: Time after meal (hours)","Vertical axis: Blood glucose (mmol dm⁻³)","Solid line with crosses: Type 1 diabetes; dashed line with circles: No diabetes"],ebSeedlings:["Left: Without fertiliser; Right: With fertiliser","Vertical axis: Mean height (cm)","Error bars: ± 2 standard deviations"],ebStomata:["Left: Upper surface; Right: Lower surface","Vertical axis: Mean stomata per mm²","Error bars: ± 2 standard deviations"],ebBP:["Left: Group A; Right: Group B","Vertical axis: Mean blood pressure (kPa)","Error bars: ± 2 standard deviations"],ebBand:["Horizontal axis: Exercise (minutes per day)","Vertical axis: Relative risk of type 2 diabetes","Solid line: mean; dashed lines: ± 2 standard deviations"],ebScatter:["Horizontal axis: Cups of coffee per day","Vertical axis: Resting heart rate (beats per minute)","The vertical axis starts at 50"]};if(ec[name])f=f.replace("</svg>",'</svg><figcaption class="rate-axis-caption">'+ec[name].map(function(t){return '<span>'+esc(t)+'</span>';}).join("")+'</figcaption>');return '<figure class="fig">'+f+(name==="dblBact"?'<figcaption>Example: doubling from one bacterium.</figcaption>':name==="dblDNA"?'<figcaption>Ideal doubling in every cycle; real PCR efficiency can differ.</figcaption>':name==="gelFig"?gelCaption():'')+'</figure>';}
+/* Labels in question figures are at least 13.6px on a 320px phone, where a figure is 296px wide (diagram standard: 14px, 13.5px allowed).
+   The size is worked out from the width of the drawing, so a new figure needs no special care. Check: scripts/check-alevel-revise-figure-labels.mjs */
+var LABEL_SIZE={"f-txt":15,"f-in":15,"f-sm":12,"f-ptxt":11,"f-pedn":14,"f-pedg":13,"f-pedk":13};
+function growLabels(f){var vb=/viewBox="[\d.-]+ [\d.-]+ ([\d.]+)/.exec(f);if(!vb)return f;var least=Math.ceil((f.indexOf("rotate(-90)")>0?14.4:13.6)*vb[1]/296*10)/10;
+ return f.replace(/<text\b[^>]*>/g,function(t){var own=/font(?:-size)?:(?:\d+ )?([\d.]+)px/.exec(t)||/font-size="([\d.]+)/.exec(t),cls=/class="([^" ]+)/.exec(t),now=own?+own[1]:cls&&LABEL_SIZE[cls[1]]||16;
+  if(now>=least)return t;if(own)return t.replace(own[0],own[0].replace(own[1],least));
+  return /style="/.test(t)?t.replace(/style="/,'style="font-size:'+least+'px;'):t.replace("<text",'<text style="font-size:'+least+'px"');});}
+/* Larger labels need room: the upright axis title moves away from the numbers, a long title takes two lines, and crowded numbers are thinned.
+   Not for figures with tap targets, whose positions are worked out from the original viewBox, or for a figure that already starts left of 0, which was spaced by hand. */
+function axisRoom(f){var m=/viewBox="([\d.-]+) ([\d.-]+) ([\d.]+) ([\d.]+)"/.exec(f),t=/(<text\b[^>]*transform="translate\()([\d.-]+) ([\d.-]+)(\) rotate\(-90\)"[^>]*>)([^<]*)<\/text>/.exec(f);if(!m||!t||+t[2]>20||+m[1]<0)return f;
+ var size=/font-size:([\d.]+)px/.exec(t[0]),em=size?+size[1]:15.6,room=8,long=t[5].length*em*.52>205,x=+t[2],lines=[t[5]];
+ if(long){var cut=t[5].indexOf(" (");if(cut<0){cut=t[5].lastIndexOf(" ",Math.ceil(t[5].length/2)+3);}lines=[t[5].slice(0,cut),t[5].slice(cut+1)];room+=em*1.1;}
+ f=f.replace(t[0],lines.map(function(l,i){return t[1]+(x-8-(lines.length-1-i)*em*1.1).toFixed(1)+" "+t[3]+t[4]+l+"</text>";}).join(""));
+ var left=+m[1],need=x-8-(lines.length-1)*em*1.1-em*.9,grow=Math.max(0,left-need);
+ f=f.replace(m[0],'viewBox="'+(left-grow).toFixed(1)+" "+m[2]+" "+(+m[3]+grow).toFixed(1)+" "+(+m[4]+5)+'"');
+ var right=left+ +m[3];f=f.replace(/<text\b[^>]*text-anchor="middle"[^>]*>[^<]*/g,function(t2){var a=/ x="([\d.-]+)" y="(2[1-4]\d(?:\.\d+)?)"/.exec(t2);if(!a||+a[2]<213)return t2;
+  var half=t2.slice(t2.indexOf(">")+1).length*em*.265,cx=Math.min(+a[1],half>40?right-half-3:+a[1]);return t2.replace(a[0],' x="'+cx.toFixed(1)+'" y="'+(+a[2]+5)+'"');});
+ var ys=[],re=/<text\b[^>]* y="([\d.-]+)"[^>]*text-anchor="end"[^>]*>[−-]?[\d.]+<\/text>/g,k;while((k=re.exec(f)))ys.push([+k[1],k[0]]);
+ if(ys.length>4&&Math.abs(ys[1][0]-ys[0][0])<em*1.25)ys.forEach(function(y,i){if(i%2)f=f.replace(y[1],"");});
+ return f;}
+function figHTML(name,nl){if(!FIGS[name])return "";var f=axisRoom(growLabels(FIGS[name](nl)));if(name==="apGraph")f=f.replace("</svg>","</svg>"+apAxisCaption());if(name==="ebScatter")f=f.replace('style="font-size:12px">r =','style="font-size:var(--scatter-stat-size,12px)">r =');if(name==="rateTemp")f=f.replace("</svg>",'</svg><figcaption class="rate-axis-caption"><span>Horizontal axis: Temperature (°C)</span><span>Vertical axis: Rate of reaction <span class="rate-axis-unit">(cm³ min⁻¹)</span></span></figcaption>');if(name==="ebEnzyme")f=f.replace("</svg>",'</svg><figcaption class="rate-axis-caption"><span>Horizontal axis: Temperature (°C)</span><span>Vertical axis: Rate (arbitrary units)</span><span>Bars: ± 2 standard deviations</span></figcaption>');var ec={cardiacGraph:["Horizontal axis: Time (s)","Vertical axis: Pressure (kPa)"],dissocCurve:["Horizontal axis: Partial pressure of oxygen (kPa)","Vertical axis: Saturation of haemoglobin (%)","Solid line with crosses: Low CO₂; dashed line with circles: High CO₂"],dnaGraph:["Horizontal axis: Time (hours)","Vertical axis: Mass of DNA per cell (arbitrary units)"],antibodyGraph:["Horizontal axis: Time (days)","Vertical axis: Antibody concentration (arbitrary units)"],mouseCurve:["Horizontal axis: Partial pressure of oxygen (kPa)","Vertical axis: Saturation of haemoglobin (%)","Solid line with crosses: Human; dashed line with circles: Mouse"],fetalCurve:["Horizontal axis: Partial pressure of oxygen (kPa)","Vertical axis: Saturation of haemoglobin (%)","Solid line with crosses: Foetal; dashed line with circles: Adult"],dcpipGraph:["Horizontal axis: Time (minutes)","Vertical axis: Absorbance","Solid line with crosses: In the dark; dashed line with circles: In the light"],limitGraph:["Horizontal axis: Light intensity (arbitrary units)","Vertical axis: Rate of photosynthesis (arbitrary units)","Solid line with crosses: 0.4% CO₂; dashed line with circles: 0.04% CO₂"],predPrey:["Horizontal axis: Time (years)","Vertical axis: Number of animals (thousands)","Solid line with crosses: Hares; dashed line with circles: Lynx"],glucMeal:["Horizontal axis: Time after meal (hours)","Vertical axis: Blood glucose (mmol dm⁻³)","Solid line with crosses: Type 1 diabetes; dashed line with circles: No diabetes"],ebSeedlings:["Left: Without fertiliser; Right: With fertiliser","Vertical axis: Mean height (cm)","Error bars: ± 2 standard deviations"],ebStomata:["Left: Upper surface; Right: Lower surface","Vertical axis: Mean stomata per mm²","Error bars: ± 2 standard deviations"],ebBP:["Left: Group A; Right: Group B","Vertical axis: Mean blood pressure (kPa)","Error bars: ± 2 standard deviations"],ebBand:["Horizontal axis: Exercise (minutes per day)","Vertical axis: Relative risk of type 2 diabetes","Solid line: mean; dashed lines: ± 2 standard deviations"],ebScatter:["Horizontal axis: Cups of coffee per day","Vertical axis: Resting heart rate (beats per minute)","The vertical axis starts at 50"]};if(ec[name])f=f.replace("</svg>",'</svg><figcaption class="rate-axis-caption">'+ec[name].map(function(t){return '<span>'+esc(t)+'</span>';}).join("")+'</figcaption>');return '<figure class="fig">'+f+(name==="dblBact"?'<figcaption>Example: doubling from one bacterium.</figcaption>':name==="dblDNA"?'<figcaption>Ideal doubling in every cycle; real PCR efficiency can differ.</figcaption>':name==="gelFig"?gelCaption():'')+'</figure>';}
 
 /* ---------- Exam navigation: papers, required practicals, equations; hints; extra figures ---------- */
 var PAPERS=[
@@ -6561,10 +6411,10 @@ var SKILLS=[
  {id:"mitidx",sci:"Topic 2: Cells",t:"a2",name:"Mitotic index",d:"Cells in mitosis ÷ total cells; time spent in mitosis (MS 0.3)."},
  {id:"savc",sci:"Topic 3: Exchange and transport",t:"a3",name:"Surface area to volume ratio",d:"Cuboid-shaped organisms (MS 4.1)."},
  {id:"ventco",sci:"Topic 3: Exchange and transport",t:"a3",name:"Ventilation and cardiac output",d:"Pulmonary ventilation rate = tidal volume × breathing rate; cardiac output = stroke volume × heart rate (MS 2.2)."},
- {id:"chromo",sci:"Topic 4: Genetics, variation, and relationships",t:"a4",name:"Chromosome numbers in mitosis and meiosis",d:"Haploid and diploid numbers; chromosomes, chromatids, bivalents, and DNA mass at each stage; non-disjunction; combinations 2ⁿ and (2ⁿ)² (MS 0.5)."},
- {id:"indiv",sci:"Topic 4: Genetics, variation, and relationships",t:"a4",name:"Index of diversity",d:"d = ⟦N(N − 1)|Σn(n − 1)⟧ (MS 0.5, 1.2)."},
- {id:"zone",sci:"Topic 4: Genetics, variation, and relationships",t:"a4",name:"Area of a clear zone",d:"πr² for antimicrobial investigations (MS 4.1)."},
- {id:"logs",p3:true,ts:["a4","a8"],sci:"Topic 4: Genetics, variation, and relationships",t:"a4",name:"Logarithms",d:"Doubling (2ⁿ) in bacterial growth and PCR, how many generations or cycles, and log scales (MS 0.5, 2.5)."},
+ {id:"chromo",sci:"Topic 4: DNA, variation & diversity",t:"a4",name:"Chromosome numbers in mitosis and meiosis",d:"Haploid and diploid numbers; chromosomes, chromatids, bivalents, and DNA mass at each stage; non-disjunction; combinations 2ⁿ and (2ⁿ)² (MS 0.5)."},
+ {id:"indiv",sci:"Topic 4: DNA, variation & diversity",t:"a4",name:"Index of diversity",d:"d = ⟦N(N − 1)|Σn(n − 1)⟧ (MS 0.5, 1.2)."},
+ {id:"zone",sci:"Topic 4: DNA, variation & diversity",t:"a4",name:"Area of a clear zone",d:"πr² for antimicrobial investigations (MS 4.1)."},
+ {id:"logs",p3:true,ts:["a4","a8"],sci:"Topic 4: DNA, variation & diversity",t:"a4",name:"Logarithms",d:"Doubling (2ⁿ) in bacterial growth and PCR, how many generations or cycles, and log scales (MS 0.5, 2.5)."},
  {id:"rf",sci:"Topic 5: Energy transfers",t:"a5",name:"Rf values",d:"Chromatography of photosynthetic pigments (MS 1.1)."},
  {id:"respvol",sci:"Topic 5: Energy transfers",t:"a5",name:"Rate of respiration from a respirometer",d:"πr²l ÷ time (MS 4.1)."},
  {id:"prodeff",sci:"Topic 5: Energy transfers",t:"a5",name:"Production and efficiency",d:"NPP = GPP − R, N = I − (F + R), and percentage efficiency between trophic levels (MS 0.3, 2.2)."},
@@ -6572,11 +6422,11 @@ var SKILLS=[
  {id:"dilb",p3:true,sci:"Topic 6: Responding to change",t:"a6",name:"Dilutions with large dilution factors",d:"Volumes of stock and water; counting bacteria from a diluted culture (MS 0.2, 2.2)."},
  {id:"stats",p3:true,sci:"Statistics",t:"a4",name:"Choosing and using a statistical test",d:"Chi-squared, Student’s t-test or correlation coefficient – then P values and critical values: reject the null hypothesis or not? (MS 1.4, 1.9)"},
  {id:"sdbar",p3:true,sci:"Statistics",t:"a4",name:"Standard deviation bars",d:"Ranges of ± 2 standard deviations: do they overlap, and what can you conclude? (MS 1.10)"},
- {id:"gratio",sci:"Topic 7: Genetics, populations, evolution, and ecosystems",t:"a7",name:"Genetic ratios and probabilities",d:"Expected numbers from 3 : 1 and 9 : 3 : 3 : 1; probabilities that include the sex; two genes; lethal genotypes (MS 0.3, 1.4)."},
- {id:"chi",p3:true,sci:"Topic 7: Genetics, populations, evolution, and ecosystems",t:"a7",name:"Calculating chi-squared",d:"χ² = Σ⟦(O − E)²|E⟧ (MS 1.9)."},
- {id:"hw",sci:"Topic 7: Genetics, populations, evolution, and ecosystems",t:"a7",name:"Hardy–Weinberg",d:"p + q = 1 and p² + 2pq + q² = 1 (MS 2.4)."},
- {id:"mrr",sci:"Topic 7: Genetics, populations, evolution, and ecosystems",t:"a7",name:"Mark–release–recapture",d:"Estimating the size of a population (MS 2.2)."},
- {id:"frag",sci:"Topic 8: The control of gene expression",t:"a8",name:"Restriction fragments",d:"Fragments from cutting linear and circular DNA (MS 0.1)."},
+ {id:"gratio",sci:"Topic 7: Inheritance & ecosystems",t:"a7",name:"Genetic ratios and probabilities",d:"Expected numbers from 3 : 1 and 9 : 3 : 3 : 1; probabilities that include the sex; two genes; lethal genotypes (MS 0.3, 1.4)."},
+ {id:"chi",p3:true,sci:"Topic 7: Inheritance & ecosystems",t:"a7",name:"Calculating chi-squared",d:"χ² = Σ⟦(O − E)²|E⟧ (MS 1.9)."},
+ {id:"hw",sci:"Topic 7: Inheritance & ecosystems",t:"a7",name:"Hardy–Weinberg",d:"p + q = 1 and p² + 2pq + q² = 1 (MS 2.4)."},
+ {id:"mrr",sci:"Topic 7: Inheritance & ecosystems",t:"a7",name:"Mark–release–recapture",d:"Estimating the size of a population (MS 2.2)."},
+ {id:"frag",sci:"Topic 8: Gene expression & technologies",t:"a8",name:"Restriction fragments",d:"Fragments from cutting linear and circular DNA (MS 0.1)."},
  {id:"pct",sci:"Topic 2: Cells",t:"a2",name:"Percentage change in mass",d:"For osmosis and water potential practicals (MS 0.3)."}
 ];
 function sfig(x){x=Math.abs(+x);if(!isFinite(x)||x===0)return 1;var t=String(+x.toPrecision(12)).replace(".","").replace(/^0+/,"").replace(/0+$/,"");return Math.max(1,t.length);}
@@ -6829,7 +6679,7 @@ function renderExtra(q){
   return '<p class="hint">'+(q.err?'One word in this answer is wrong. Tap it.':'Read the text. Then tap the word in the text that answers each question.')+'</p><p class="pick">'+ph+'</p><h2 class="q2" id="pkq" tabindex="-1">'+(q.asks.length>1?'Part 1 of '+q.asks.length+': ':'')+fmt(q.asks[0][0])+'</h2><div id="pkr"></div>';
  }
  if(q.t==="tap"){
-  var fh=FIGS[q.fig](true),vb=(fh.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)||[0,300,200]),VW=+vb[1],VH=+vb[2];
+  var fh=growLabels(FIGS[q.fig](true)).replace(/<text\b[^>]*>[−-]100<\/text>/,""),vb=(fh.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)||[0,300,200]),VW=+vb[1],VH=+vb[2];
   var bt=q.pts.map(function(p,i){var x=p[0],y=p[1];if(q.ax){x=52+(x-q.ax[0])/(q.ax[1]-q.ax[0])*274;y=204-(y-q.ax[2])/(q.ax[3]-q.ax[2])*190;}
    var nm=q.names?q.names[i]:"position "+(i+1);
    return q.mode==="spot"?'<button type="button" class="tgt spot" data-k="'+i+'" aria-pressed="false" aria-label="'+esc(nm)+'" style="left:'+(x/VW*100).toFixed(2)+'%;top:'+(y/VH*100).toFixed(2)+'%"></button>'
@@ -7033,10 +6883,10 @@ FIGS.logPairW=function(){return pairFig(2,6,"Two graphs of the same bacterial cu
 /* 3. Tap where a value goes on one decade of a log axis */
 function axisNum(v){var e=Math.round(Math.log10(v));return v>=1e5&&Math.abs(v-Math.pow(10,e))<1e-6*v?p10(e):nf(v);}
 function tapAxisFig(base,mark,desc,cands){var g='<line class="f-axis" x1="20" y1="46" x2="320" y2="46"/>',X=function(f){return 40+f*260;};
- g+='<line class="f-axis" x1="40" y1="34" x2="40" y2="58"/><line class="f-axis" x1="300" y1="34" x2="300" y2="58"/><text class="f-txt" x="40" y="28" text-anchor="middle">'+axisNum(base)+'</text><text class="f-txt" x="300" y="28" text-anchor="middle">'+axisNum(10*base)+'</text>';
+ g+='<line class="f-axis" x1="40" y1="34" x2="40" y2="58"/><line class="f-axis" x1="300" y1="34" x2="300" y2="58"/><text class="f-txt" x="40" y="31" text-anchor="middle">'+axisNum(base)+'</text><text class="f-txt" x="300" y="31" text-anchor="middle">'+axisNum(10*base)+'</text>';
  for(var m=2;m<=9;m++){var x=X(Math.log10(m)).toFixed(1);g+='<line class="f-thin" x1="'+x+'" y1="39" x2="'+x+'" y2="53"/>';}
  (cands||[]).forEach(function(f){var x=X(f).toFixed(1);g+='<line class="f-zero" x1="'+x+'" y1="50" x2="'+x+'" y2="72"/>';});
- g+='<text class="f-sm" x="170" y="12" text-anchor="middle">Small ticks: '+axisNum(2*base)+', '+axisNum(3*base)+', '+axisNum(4*base)+' … '+axisNum(9*base)+'</text>';
+ g+='<text class="f-sm" x="170" y="13" text-anchor="middle">Small ticks: '+axisNum(2*base)+', '+axisNum(3*base)+', '+axisNum(4*base)+' … '+axisNum(9*base)+'</text>';
  if(mark!=null)g+=circ(X(mark).toFixed(1),46,7,"f-dot");
  return svg("0 0 340 "+(cands?100:66),desc,g);}
 FIGS.logTap300=function(){return tapAxisFig(100,null,"One section of a log scale from 100 to 1000. Eight small unlabelled ticks between them mark 200, 300 and so on up to 900; the ticks get closer together towards 1000. Four dashed pointers lead to numbered circles. From left to right: position 1 is before the first small tick; position 2 is at the second small tick; position 3 is at the fourth; position 4 is at the seventh.",[0.222,0.477,0.699,0.903]);};
@@ -7058,7 +6908,7 @@ FIGS.dblDNA=function(){var g='',rows=[1,2,4,8];rows.forEach(function(c,r){var y=
  return svg("0 0 340 196","Ideal PCR model: one DNA molecule at the start, 2 after cycle 1, 4 after cycle 2 and 8 after cycle 3. Assuming each cycle doubles the copies gives 2 to the power n from one molecule after n cycles; real efficiency can differ.",g+'<text class="f-sm" x="170" y="192" text-anchor="middle">Ideal: 2<tspan dy="-5" font-size="9">n</tspan><tspan dy="5"> copies from one after n cycles</tspan></text>');};
 /* 5. Real biology on log axes */
 function hivFig(a,b){var xs=[0,2,4,6,8,10,12],pts=[[0,a],[8,b],[12,b]];return svg("0 0 340 250","Graph of HIV particles per cm³ of blood against time in weeks, with a log y-axis from 10 to the power 1 to 10 to the power 7. The line starts at 10 to the power "+a+" at week 0, falls in a straight line to 10 to the power "+b+" at week 8, then stays level to week 12.",logPlot({lo:1,hi:7,xs:xs,xlab:"Time / weeks of treatment",ylab:"HIV particles per cm³",series:[{pts:pts}]}));}
-function abFig(p,s){var xs=[0,10,20,30,40,50,60],pts=[[0,0],[5,0],[15,p],[30,p-1],[33,p-1],[40,s],[60,s]];return svg("0 0 340 266","Graph of antibody concentration against time in days, with a log y-axis from 10 to the power 0 to 10 to the power 5. After the first exposure at day 0 the concentration rises to a peak of 10 to the power "+p+" at day 15, then falls. After a second exposure at day 30 it rises to 10 to the power "+s+" by day 40 and stays there.",'<text class="f-txt" x="5" y="12" style="font-size:12px">First exposure: day 0</text><text class="f-txt" x="335" y="12" text-anchor="end" style="font-size:12px">Second exposure: day 30</text><g transform="translate(0 16)">'+logPlot({lo:0,hi:5,xs:xs,xlab:"Time / days",ylab:"Antibody (arbitrary units)",series:[{pts:pts}]})+'</g>');}
+function abFig(p,s){var xs=[0,10,20,30,40,50,60],pts=[[0,0],[5,0],[15,p],[30,p-1],[33,p-1],[40,s],[60,s]];return svg("0 0 340 288","Graph of antibody concentration against time in days, with a log y-axis from 10 to the power 0 to 10 to the power 5. After the first exposure at day 0 the concentration rises to a peak of 10 to the power "+p+" at day 15, then falls. After a second exposure at day 30 it rises to 10 to the power "+s+" by day 40 and stays there.",'<text class="f-txt" x="5" y="13" style="font-size:12px">First exposure: day 0</text><text class="f-txt" x="5" y="32" style="font-size:12px">Second exposure: day 30</text><g transform="translate(0 38)">'+logPlot({lo:0,hi:5,xs:xs,xlab:"Time / days",ylab:"Antibody (arbitrary units)",series:[{pts:pts}]})+'</g>');}
 function yeastFig(a,k){var e=2+k,xs=[0,1,2,3,4,5,6,7,8,9,10],pts=[[0,a],[2,a],[e,a+k],[10,a+k]];return svg("0 0 340 250","Growth curve of yeast cells per cm³ against time in hours, with a log y-axis from 10 to the power "+(a-1)+" to 10 to the power "+(a+k+1)+". The line is level at 10 to the power "+a+" for 2 hours, rises in a straight line to 10 to the power "+(a+k)+" at hour "+e+", then levels off.",logPlot({lo:a-1,hi:a+k+1,xs:xs,xlab:"Time / hours",ylab:"Yeast cells per cm³",series:[{pts:pts}]}));}
 FIGS.hivLogW=function(){return hivFig(6,3);};
 FIGS.abLogW=function(){return abFig(2,5);};
@@ -7171,7 +7021,13 @@ function showHome(focus){
   '<h2 class="cf-section">Topics</h2><ul class="topics">'+topics.map(topicCard).join("")+'</ul>'+
   '<exam-countdown data-course="alevel" data-layout="panel" hidden></exam-countdown>'+
   (window.NarajosTopicFinder?front.label("Looking for something?")+window.NarajosTopicFinder.markup:"")+'</div>';
- render(h,focus);
+ /* On the first visit the same page is already showing (.start-home). Keep it, so that nothing moves or loses a tap. */
+ var shown=focus===false&&main.querySelector(".start-home"),plain=function(html){var d=document.createElement("div");d.innerHTML=html;d.querySelectorAll("exam-countdown,.cf-greet").forEach(function(x){x.remove();});return d.innerHTML.trim();};
+ if(shown&&!FCRET&&plain(h.slice(fcRemind().length))===plain(shown.innerHTML.replace(/<!--[^]*?-->/g,""))){
+  shown.insertAdjacentHTML("beforebegin",fcRemind());shown.replaceWith.apply(shown,Array.from(shown.children));
+  var opening=main.querySelector(".start-opening");if(opening)opening.remove();
+  window.ALevelVocabulary.setPage({});navMark();
+ }else render(h,focus);
  mountStudyFinder();
 }
 function showPapers(focus){
@@ -7184,11 +7040,12 @@ function mountStudyFinder(){
  const finder=window.NarajosTopicFinder;
  if(!finder)return;
  const groups=[{id:"p1",label:"Paper 1"},{id:"p2",label:"Paper 2"},{id:"exam",label:"Exam Skills"}];
+function collect(){
  const skills=window.ALevelExamSkills?window.ALevelExamSkills.searchActivities():[];
  const byConcept=new Map(skills.filter(e=>e.equivalent).map(e=>[e.equivalent,e]));
- const entries=PAPERS.filter(p=>p.id!=="p3").flatMap(p=>p.topics.filter(t=>DATA[t]).flatMap(t=>{
+ const list=PAPERS.filter(p=>p.id!=="p3").flatMap(p=>p.topics.filter(t=>DATA[t]).flatMap(t=>{
   const topic=DATA[t];
-  return [{group:p.id,title:topic.title,context:p.name,actions:[["Browse topic","#topic-"+t]]},
+  return [{group:p.id,title:topic.title,context:p.name,keywords:topic.full||"",actions:[["Browse topic","#topic-"+t]]},
    ...topic.concepts.filter(avail).filter(c=>t!=="a8"||c.id!=="transfac").map(c=>{
     const skill=byConcept.get(t+"-"+c.id);
     const questions=isUnlocked(t,c)?[["Revise","#lesson-"+t+"-"+c.id]]:[];
@@ -7199,8 +7056,16 @@ function mountStudyFinder(){
       {group:p.id,title:c.title,context:topic.title,concept:true,actions:[["Learn",learn],...questions]};
    })];
  }));
- entries.push(...skills.filter(skill=>!skill.equivalent));
+ list.push(...skills.filter(skill=>!skill.equivalent));
+ return list;
+ }
+ const entries=collect();
  finder.mount(main,{groups,entries});
+ // Exam skills load last. When they arrive, add them to the same list and refresh a search already typed.
+ if(!window.ALevelExamSkills)window.ALevelStart.late=function(){
+  entries.splice(0,entries.length,...collect());
+  const search=main.querySelector("[data-topic-finder] input");if(search&&search.value)search.dispatchEvent(new Event("input",{bubbles:true}));
+ };
 }
 function pRange(nums){nums=nums.slice().sort(function(a,b){return a-b;});return nums.length?nums[0]+(nums.length>1?"–"+nums[nums.length-1]:""):"";}
 function pRPs(p){var built=p.topics.filter(function(t){return DATA[t];});return RPS.filter(function(r){return built.indexOf(r[2])>-1&&DATA[r[2]].byId[r[3]];});}
@@ -7611,7 +7476,7 @@ function showPopulationEvidence(concept,params,focus){
 function showRegulationEvidence(concept,focus){
  var c=DATA.a8.byId[concept],returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a8-'+concept;
  L=null;window._tc='a8';
- render('<p class="crumb"><a href="#topic-a8">← Topic 8: The control of gene expression</a></p><h1>'+esc(c.title)+'</h1><p class="spec">AQA A-level Biology · Challenge</p>'+
+ render('<p class="crumb"><a href="#topic-a8">← Topic 8: Gene expression &amp; technologies</a></p><h1>'+esc(c.title)+'</h1><p class="spec">AQA A-level Biology · Challenge</p>'+
   (returning?'<p><a href="#lesson-a8-'+concept+'">Return to your question</a></p>':'')+
   topicRouteNav('a8',c,'challenge')+'<div id="regulation-evidence"></div><p><a href="#exam-regulation">Gene expression investigations</a></p>',focus);
  window.ALevelExamSkills.regulationEvidence($('#regulation-evidence'),concept);
@@ -7639,7 +7504,7 @@ function showTopic(t,focus,paper){
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1||(p.skills3&&p.skills3.some(function(x){return x[0]===t;}));})[0];
  var parent=(window.ALevelCourseNavigation.parent()||(paper?["Paper "+paper.slice(1),"#paper-"+paper]:null))||(pp?[pp.name,"#paper-"+pp.id]:["Home","#"]);
  var applicationFirst=/^a[1-8]$/.test(t)&&(paper==='p3'||parent[1]==='#paper-p3'||parent[1]==='#ptopics-p3');
- var h=fcRemind()+'<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p>'+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(applicationFirst?'Paper 3 · application and skills':T.paper)+'</p>';
+ var h=fcRemind()+'<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p>'+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>'+T.code+': '+esc(T.title)+'</h1>'+(T.full?'<p class="aqa-title">AQA’s title: '+esc(T.full)+'</p>':'')+'<p class="spec">'+esc(applicationFirst?'Paper 3 · application and skills':T.paper)+'</p>';
  if(/^a[1-8]$/.test(t)&&KSReview.topics&&KSReview.topics())h+=KSReview.topics().button(t,esc);
  if(t==='a7'&&!(window.ALevelLessonHub&&window.ALevelLessonHub.groups(t)))h+='<nav aria-label="Topic 7 specification sections" class="sklinks">'+['Inheritance','Populations','Evolution may lead to speciation','Populations in ecosystems'].map(function(name,i){return '<a href="#st'+i+'" onclick="event.preventDefault();var target=document.getElementById(this.hash.slice(1));for(var node=target.parentElement;node;node=node.parentElement)if(node.tagName===\'DETAILS\')node.open=true;target.scrollIntoView();target.focus();">3.7.'+(i+1)+' '+name+'</a>';}).join(' · ')+'</nav>';
   if(t==="a8")h+='<p><a class="al-quiet-link" href="/teaching/simulations/gene-expression-mutation/">Gene expression and mutation model</a>. <a class="al-quiet-link" href="/teaching/simulations/gene-technologies/">Gene technologies models: PCR, genetic fingerprinting, recombinant DNA, and DNA probes</a>.</p>';
@@ -9059,7 +8924,7 @@ function plantTransportRoute(hash){
 }
 function showPlantTransport(options,focus){
  L=null;window._tc="a3";
- render('<p class="crumb"><a href="#topic-a3">← Topic 3: Organisms exchange substances with their environment</a></p><p class="spec">AQA A-level Biology · Topic 3</p><h1 id="plant-transport-page-heading">Plant transport</h1>'+(suspendedA1Lesson&&/^lesson-a3-(?:xylem|phloem)$/.test(suspendedA1Lesson.lesson)?'<p><a href="#'+suspendedA1Lesson.lesson.replace('lesson-','catchup-')+'">Return to topic teaching</a> · <a href="#'+suspendedA1Lesson.lesson+'">Return to your topic question</a></p>':'')+'<div id="plant-transport-pilot"></div>',focus);
+ render('<p class="crumb"><a href="#topic-a3">← Topic 3: Exchange and transport</a></p><p class="spec">AQA A-level Biology · Topic 3</p><h1 id="plant-transport-page-heading">Plant transport</h1>'+(suspendedA1Lesson&&/^lesson-a3-(?:xylem|phloem)$/.test(suspendedA1Lesson.lesson)?'<p><a href="#'+suspendedA1Lesson.lesson.replace('lesson-','catchup-')+'">Return to topic teaching</a> · <a href="#'+suspendedA1Lesson.lesson+'">Return to your topic question</a></p>':'')+'<div id="plant-transport-pilot"></div>',focus);
  window.ALevelVocabulary.setPage({topic:"a3"});
  options.focus=focus;
  leavePlantTransport=window.PlantTransportPilot.mount($("#plant-transport-pilot"),options);
@@ -9154,7 +9019,7 @@ function showProbeScreening(params,focus){
  L=null;window._tc="a8";
  var route=params.get("route")==="challenge"?"challenge":"learn";
  var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a8-probes";
- render('<p class="crumb"><a href="#topic-a8">← Topic 8: The control of gene expression</a></p><h1 id="probe-screening-heading">DNA probes and genetic screening</h1><p class="spec">AQA A-level Biology · '+(route==='challenge'?'Challenge':'Learn')+'</p>'+(returning?'<p><a href="#lesson-a8-probes">Return to your question</a></p>':'')+'<div id="probe-screening-pilot"></div><p><a href="#catchup-a8-probes">Review key ideas</a> · <a href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>',focus);
+ render('<p class="crumb"><a href="#topic-a8">← Topic 8: Gene expression &amp; technologies</a></p><h1 id="probe-screening-heading">DNA probes and genetic screening</h1><p class="spec">AQA A-level Biology · '+(route==='challenge'?'Challenge':'Learn')+'</p>'+(returning?'<p><a href="#lesson-a8-probes">Return to your question</a></p>':'')+'<div id="probe-screening-pilot"></div><p><a href="#catchup-a8-probes">Review key ideas</a> · <a href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>',focus);
  var host=$("#probe-screening-pilot");
  leaveOsmosisPilot=window.ALevelProbePilot.mount(host,{route:route,task:params.get("task"),returnTask:params.get("return"),modeFrom:params.get("from"),modeOverview:params.get("overview")==="1"});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
@@ -9163,7 +9028,7 @@ function showFingerprintEvidence(params,focus){
  L=null;window._tc="a8";
  var route=params.get("route")==="challenge"?"challenge":"learn";
  var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a8-fingerprint";
- render('<p class="crumb"><a href="#topic-a8">← Topic 8: The control of gene expression</a></p><h1 id="fingerprint-heading">Genetic fingerprinting</h1><p class="spec">AQA A-level Biology · '+(route==='challenge'?'Challenge':'Learn')+'</p>'+(returning?'<p><a href="#lesson-a8-fingerprint">Return to your question</a></p>':'')+'<div id="fingerprint-pilot"></div><p><a href="#catchup-a8-fingerprint">Review key ideas and diagrams</a> · <a href="/alevel/independent-practice/fingerprint-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p><p>Related resources (open in new tabs): <a href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">DNA probes and screening</a> · <a href="/alevel/inheritance-carrier/" target="_blank" rel="noopener noreferrer">Genetic crosses</a> · <a href="#exam-regulation" target="_blank" rel="noopener noreferrer">Gene regulation investigation</a></p>',focus);
+ render('<p class="crumb"><a href="#topic-a8">← Topic 8: Gene expression &amp; technologies</a></p><h1 id="fingerprint-heading">Genetic fingerprinting</h1><p class="spec">AQA A-level Biology · '+(route==='challenge'?'Challenge':'Learn')+'</p>'+(returning?'<p><a href="#lesson-a8-fingerprint">Return to your question</a></p>':'')+'<div id="fingerprint-pilot"></div><p><a href="#catchup-a8-fingerprint">Review key ideas and diagrams</a> · <a href="/alevel/independent-practice/fingerprint-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p><p>Related resources (open in new tabs): <a href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">DNA probes and screening</a> · <a href="/alevel/inheritance-carrier/" target="_blank" rel="noopener noreferrer">Genetic crosses</a> · <a href="#exam-regulation" target="_blank" rel="noopener noreferrer">Gene regulation investigation</a></p>',focus);
  var host=$("#fingerprint-pilot");
  leaveOsmosisPilot=window.ALevelFingerprintEvidence.mount(host,{route:route,task:params.get("task"),returnTask:params.get("return"),modeFrom:params.get("from"),modeOverview:params.get("overview")==="1"});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
@@ -9311,7 +9176,16 @@ function suspendedPracticalMatches(saved,hash){
  var match=/^catchup-(a[1-7])-([a-z0-9]+)$/.exec(saved.teaching), practical=match&&practicalFor(match[1],match[2]);
  return !!practical&&new RegExp("^practical-"+practical[0]+"(?:$|[?-])").test(hash);
 }
+/* The page starts in stages, so that the topic list does not wait for every lesson file (see the head of this page).
+   The front page works in stage 1, topic pages in stage 2 and everything else in stage 3. */
+function startStageFor(hash){return hash===""||hash==="topics"?1:/^topic-a[1-8](?:\?paper=p[12])?$/.test(hash)?2:3;}
 function route(focus){
+ if(window.ALevelStart.stage<startStageFor(location.hash.slice(1))){
+  window.ALevelStart.then=function(){if(this.stage>=startStageFor(location.hash.slice(1))){this.then=null;route(focus);}};
+  if(!main.querySelector(".start-opening")||!document.documentElement.classList.contains("start-other")){main.innerHTML='<p class="start-opening lead" role="status">Opening…</p>';document.documentElement.classList.add("start-other");window.scrollTo(0,0);}
+  return;
+ }
+ window.ALevelStart.then=null;
  var p3a=/^(catchup|lesson|challenge|learn)-(p3[sew])-([a-z0-9]+)(.*)$/.exec(location.hash.slice(1));
  if(p3a&&P3ALIAS[p3a[2]+"-"+p3a[3]]){window._p3Sec=p3a[1]==="catchup"?p3a[3]:"";history.replaceState(null,"","#"+p3a[1]+"-"+p3a[2]+"-"+P3ALIAS[p3a[2]+"-"+p3a[3]]+p3a[4]);}
  /* The eight "Common exam traps" lessons were retired: old bookmarks open the topic, whose lessons now hold those questions. */
@@ -9675,7 +9549,207 @@ window.addEventListener("beforeunload",function(e){
  if(siteWorkActive()&&!siteLeaveAllowed&&!siteWorkSaved()){e.preventDefault();e.returnValue="";}
 });
 
+window.ALevelStart.stage=1;
 route(false);
+})();
+</script>
+<!-- Stage 2: what topic pages also need. -->
+<script src="/assets/fractions.js"></script>
+<script src="/alevel/lesson-challenges/engine.js"></script>
+<script src="/alevel/lesson-challenges/topic1.js"></script>
+<script src="/alevel/lesson-challenges/topic2.js"></script>
+<script src="/alevel/lesson-challenges/topic3.js"></script>
+<script src="/alevel/lesson-challenges/topic4.js"></script>
+<script src="/alevel/lesson-challenges/topic5.js"></script>
+<script src="/alevel/lesson-challenges/topic6.js"></script>
+<script src="/alevel/lesson-challenges/topic7.js"></script>
+<script src="/alevel/lesson-challenges/topic8.js"></script>
+<script>ALevelStart.reach(2)</script>
+<!-- Stage 3: teaching, figures and activities, needed only inside a lesson. They are fetched after stage 2, in this order. -->
+<script type="text/plain" data-stage="3" src="/assets/catchup-visuals.js"></script>
+<script type="text/plain" data-stage="3" src="/assets/skill-steps.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/skill-steps.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-molecules-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-cell-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-exchange-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-genetics-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-energy-neural-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-gene-regulation-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-energy-mechanism-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-calvin-supply.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-transcription-access.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-population-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-gene-control-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-response-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-synapse-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/cross-builder.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-guided-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-practicals-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-biomolecule-extra-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-regulation-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-population-processes.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-metabolism-practicals.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-cell-reuse-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-gene-techniques.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-exchange-extra-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-muscle-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-cardiac-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-exchange-disease-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-farming-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-energy-recap-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-risk-surface-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-response-recap-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-practical-extra-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-inheritance-details.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-context-molecules.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-pedigree-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-response-core-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-conservation-details.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-gene-recap-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-chisq-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-population-recap.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-paper2-links.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-genome-context.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-variation-pool.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-antigen-bonds.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-ecology-recap.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-paper1-wording.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-immunity-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-transport-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-transport-details.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-foundation-gene-figures.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-compact-cells.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-compact-lungs.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-selection-frequency.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-enzyme-denaturation.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-cell-organisation.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-protein-detail.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-herd-immunity.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-cellulose-structure.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-mitosis-cancer.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-nucleic-comparison.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-osmosis-chain.js"></script>
+<script type="text/plain" data-stage="3" src="/assets/lesson-animation.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/lesson-animations.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/lesson-photos.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-antibody-drug.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-xerophyte-roll.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-lipid-storage.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-single-cell-exchange.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-ileum-adaptations.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-plant-fungus.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-microscope-comparison.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-antagonistic-muscles.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-context-reuse.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-ultrafiltration.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-sticky-ends.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-diabetes-treatment.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-quadrat-estimate.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/take-home.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/take-home-data-1.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/exam-notes-data.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/exam-traps-data.js"></script>
+<script type="text/plain" data-stage="3" src="/assets/exam-traps.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-abo-dominance.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-promoter-terminator.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-running-mean.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-colorimeter-preparation.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-phosphorus-decomposition.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-predator-prey-cause.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-niche-example.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-plasmid-amplification.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-fertiliser-release.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-adh-receptor.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-chloroplast-preparation.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-phloem-loading.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-vein-valves.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-respirometer-control.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-linked-crossover.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-homeostasis-purpose.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-proton-leak.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-light-electron-flow.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-forced-expiration.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-succession-competition.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-xylem-water-potential.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-gene-synthesis.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-fibre-oxygen.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-segment-changes.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-synaptic-delay.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-antibiotic-targets.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-smooth-lysosome.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-named-vessels.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-phloem-tracer.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-viral-assembly.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-osmosis-practical.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-membrane-fluidity.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-meiosis-ii-nondisjunction.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-aseptic-actions.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-transpiration-air.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-water-solvent.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-solute-water-potential.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-glucose-standards.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-magnification-example.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/catchup-sampling-choice.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/teaching-data.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/question-interpretation.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/passage-practice.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/investigation-practice.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/required-practicals.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/learning-pilot.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/water-thermal-evidence.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/gene-expression-learn/activity.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/gene-expression-challenge/activity.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/gene-expression-challenge/lessons.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/gene-expression-pilot.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/cancer-evidence/challenge.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/probe-screening-pilot.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/fingerprint-evidence.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/immunity/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/polymer-specificity/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/fractionation-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/microscopy-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/lipid-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/haemoglobin-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/adh-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/rp6-antimicrobial-pilot.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/rp5-heart-evidence.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/osmosis-pilot.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/osmosis-theory-pilot.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/mitosis-pilot.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/chromatography-pilot.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/energy-transfers/activities.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/nutrient-cycles/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/productivity-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/population-evidence/challenge.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/stem-cell-evidence/challenge.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/hardy-challenge/challenge.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/cross-challenge/challenge.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/replication-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/neural-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/receptor-evidence/challenge.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/glucose-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/diversity-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/hiv-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/enzyme-rate-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/auxin-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/transect-evidence/challenge.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/chloroplast-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/yeast-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/membrane-pilot.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/plant-transport/plant-transport.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/essay-practice.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/drawing-bank.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/drawing-worked.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/plan-investigation-data.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/plan-investigation-progression.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/plan-investigation.js"></script>
+<script type="text/plain" data-stage="3" src="/alevel/exam-skills.js"></script>
+<script>
+(function(){
+ var files=document.querySelectorAll('script[data-stage="3"]'),left=files.length;
+ function settled(){if(!--left)ALevelStart.reach(3);}
+ files.forEach(function(tag){var s=document.createElement("script");s.async=false;s.onload=s.onerror=settled;s.src=tag.getAttribute("src");document.body.appendChild(s);});
 })();
 </script>
 </body>

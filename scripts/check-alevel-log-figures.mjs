@@ -33,8 +33,8 @@ try {
     async function checkAntibodyHeadings(){
       const values=await page.locator('#qf > figure svg').first().locator(':scope > text').evaluateAll(es=>es.map(e=>{const b=e.getBBox();return {text:e.textContent,left:b.x,right:b.x+b.width,bottom:b.y+b.height}}));
       assert.equal(values.length,2);assert.ok(values[0].text.includes('day 0'));assert.ok(values[1].text.includes('day 30'));
-      assert.ok(values[0].left>=0&&values[1].right<=340&&values[0].right+2<values[1].left);
-      assert.ok(values.every(v=>v.bottom<30));
+      assert.ok(values.every(v=>v.left>=0&&v.right<=340)&&values[1].bottom-values[0].bottom>=16,'The two headings sit on separate lines');
+      assert.ok(values.every(v=>v.bottom<46));
     }
     async function checkPairAxis(){
       const svg=page.locator('#qf > figure svg').first();

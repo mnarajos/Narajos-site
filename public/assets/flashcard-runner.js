@@ -160,8 +160,9 @@ function create(E){
   var id=active.queue[0],base=lookup(id);if(!base){active.queue.shift();saveActive();return show();}
   var front=base.front,answer=base.back,photo=photoOf(base);
   var pattern=hintPattern(answer),autoHint=!!(E.fhintAuto&&E.fhintAuto(answer));
-  /* Typed only if there is one answer a student could be expected to type: short enough, on the keyboard, and not in the course's FLIP list. */
-  var typeMode=active.mode==="type"&&(!E.typeable||E.typeable(base))&&!(E.flipOnly&&E.flipOnly(answer))&&keyboardable(answer,base.aliases),total=active.original.length,toast=active.toast;delete active.toast;
+  /* Typed only if there is one answer a student could be expected to type: short enough, on the keyboard, and not in the course's FLIP list.
+     That list is for loosely worded word cards, so photo cards ignore it: each has one agreed answer. */
+  var typeMode=active.mode==="type"&&(!E.typeable||E.typeable(base))&&!(E.flipOnly&&!base.photos&&E.flipOnly(answer))&&keyboardable(answer,base.aliases),total=active.original.length,toast=active.toast;delete active.toast;
   var h='<p class="crumb"><a href="'+E.esc(E.leaveHref||homeHref())+'">'+E.esc(E.leaveLabel||"✕ Leave review")+'</a></p><h1>Flashcard review</h1>'+(E.context&&E.context(base)?'<p class="kr-subtle">'+E.esc(E.context(base))+'</p>':"")+(toast?'<p class="kr-toast" role="status">'+E.esc(toast)+'</p>':'')+
     '<p class="kr-subtle">'+Math.min(total,active.complete)+' of '+total+' done'+(active.undo&&active.phase!=="back"?undoButton:'')+'</p>'+
     '<div class="kr-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+Math.min(total,active.complete)+'" aria-label="Cards completed"><div style="width:'+(100*Math.min(1,active.complete/total))+'%"></div></div>'+

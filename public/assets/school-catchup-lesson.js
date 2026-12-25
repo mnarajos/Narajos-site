@@ -10,6 +10,7 @@ import { gcseLearnPhotos } from "./gcse-learn-photos.js";
 import { gcseLearnFigures } from "./gcse-learn-figures.js";
 import { gcseLearnVideos } from "./gcse-learn-videos.js";
 import { gcseLearnQuestions, learnSteps } from "./gcse-learn-questions.js";
+import { tripleSteps } from "./gcse-learn-triple.js";
 import { photo } from "./catchup-photos.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
 import { readableGcseFigure } from "./gcse-more-step-visuals.js";
@@ -280,6 +281,7 @@ function mountGenericLearn() {
       const idea = textElement("p", written.idea); idea.className = "ks3-instruction";
       model.append(textElement("h2", "Key idea"), idea);
       const steps = learnSteps(id, written, bank, pictureBuilder, picture ? picture.after : -1, pictures.length > 1 || (picture && (picture.animation || picture.media)) ? pictures : []);
+      steps.push(...tripleSteps(id));
       host.append(model);
       mountInlineJourney(model, model, {id, year: 10, code, steps, completion: [{label: "Revise: " + title, href: window.GcseTierJourney.courseHref("#lesson-" + id)}]});
       const end = model.querySelector(".school-completion");

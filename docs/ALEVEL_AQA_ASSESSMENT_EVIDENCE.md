@@ -59,7 +59,11 @@ One question about a photograph or micrograph was added to each of 70 Revise les
 - They follow the photo-stimulus question standard: the scene is in one paragraph, the question is in its own last paragraph, and the wrong answers come from common mistakes.
 - The text says what the photograph shows. No question relies on recognising something from the photograph alone (Dr Narajos, 24 December 2026). For example, the text says that the cell in the blood film is a lymphocyte, and the question asks what would show that it is a helper T cell.
 - The terms follow the specification and the mark schemes that this file and the exam traps pages already use: impulses, water potential, tertiary structure, hydrolyse, directional selection, intraspecific competition and pioneer species. No further paper was read for them, and no teacher has reviewed them yet.
-- Twelve of the 70 are Stretch questions, because they use the topic in a new context, such as coeliac disease, pig insulin or a drug that has a similar shape to oestrogen.
+- Three were changed after Dr Narajos reviewed a sample (25 December 2026).
+  - Pig insulin: the answer now gives the chain of a different primary structure, a different tertiary structure and a non-self antigen.
+  - Valve cords: they are not in the specification, so the text explains them and the marks are for the pressures. The [June 2019 Paper 3 mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74023-W-MS-JUN19.PDF) credits a higher pressure in the ventricle than in the atrium causing the valve to close.
+  - Quadrat: the answer is now percentage cover, not percentage frequency. The [June 2019 Paper 2 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-WRE-JUN19.PDF) credits counting plants or determining the percentage cover.
+- Thirteen of the 70 are Stretch questions, because they use the topic in a new context, such as coeliac disease, pig insulin or a drug that has a similar shape to oestrogen.
 - A photograph's credit is closed at first, because its title can give the answer.
 
 ## Exam traps in Learn: sources (22 December 2026)
