@@ -129,6 +129,7 @@ export const gcseLearnTextC1 = {
    "A more reactive halogen displaces a less reactive one from a solution of its salt."
   ]
  },
+ "c2-nano": {"idea":"Very small particles have a lot of surface for their size, and that changes how they behave.","parts":[["How small","Nanoparticles are between 1 nm and 100 nm across and contain a few hundred atoms. A nanometre is 1 × 10⁻⁹ m. Fine particles (PM2.5) are larger, from 100 to 2500 nm. Coarse particles (PM10), often called dust, are from 2500 to 10 000 nm."],["Surface area to volume","For a cube, surface area is 6 × side², and volume is side³. As the side gets 10 times smaller, the surface area to volume ratio gets 10 times bigger. So nanoparticles have much more surface for their size than bulk materials. This means a smaller quantity may be needed, for example as a catalyst."],["Uses and risks","Nanoparticles are used in medicine, electronics, cosmetics and sun creams, deodorants and as catalysts. Sun creams with nanoparticles give good protection and do not leave white marks. Because they are so small, they might enter the body and cells, and their long-term effects are not fully known."]],"watch":"Say 'surface area to volume ratio', not just 'surface area'.","take":["1 to 100 nm, a few hundred atoms.","Large surface area to volume ratio.","Useful, but possible risks need research."]},
  "c2-bonds": {
   idea: "There are three types of strong chemical bond: ionic, covalent and metallic.",
   parts: [

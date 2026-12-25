@@ -2083,6 +2083,28 @@ window.SiteVocabularyData.push({
   group("biology", ["b7"], "/science-catch-up/lesson/?generic=1&topic=b7-sustainfood&title=Sustainable%20fisheries&code=B7&from=gcse", [
     {id:"gcse-mycoprotein", term:"Mycoprotein", variants:[], meaning:"A protein-rich food made from a fungus."}
   ]),
+  group("chemistry", ["c2"], "/science-catch-up/lesson/?generic=1&topic=c2-nano&title=Nanoparticles&code=C2&from=gcse", [
+    {id:"gcse-nanoparticle", term:"Nanoparticle", variants:["nanoparticles"], meaning:"A very small particle, measured in nanometres."}
+  ]),
+  group("chemistry", ["c3"], "/science-catch-up/lesson/?generic=1&topic=c3-yield&title=Percentage%20yield&code=C3&from=gcse", [
+    {id:"gcse-percentage-yield", term:"Percentage yield", variants:[], meaning:"A comparison of the product made with the most possible."}
+  ]),
+  group("chemistry", ["c3"], "/science-catch-up/lesson/?generic=1&topic=c3-atomeconomy&title=Atom%20economy&code=C3&from=gcse", [
+    {id:"gcse-atom-economy", term:"Atom economy", variants:[], meaning:"A measure of how much of the reactants becomes useful product."}
+  ]),
+  group("chemistry", ["c3"], "/science-catch-up/lesson/?generic=1&topic=c3-gasvol&title=Volumes%20of%20gases&code=C3&from=gcse", [
+    {id:"gcse-room-temperature-and-pressure", term:"Room temperature and pressure", variants:[], meaning:"Twenty degrees Celsius and one atmosphere."}
+  ]),
+  group("chemistry", ["c4"], "/science-catch-up/lesson/?generic=1&topic=c4-titration&title=Titrations&code=C4&from=gcse", [
+    {id:"gcse-titration", term:"Titration", variants:["titrations"], meaning:"A method using measured volumes of two solutions that react."},
+    {id:"gcse-burette", term:"Burette", variants:[], meaning:"A tube with a tap and a scale for adding liquid."}
+  ]),
+  group("chemistry", ["c4"], "/science-catch-up/lesson/?generic=1&topic=c4-titrcalc&title=Titration%20calculations&code=C4&from=gcse", [
+    {id:"gcse-titre", term:"Titre", variants:["titres"], meaning:"The volume added from a burette."}
+  ]),
+  group("chemistry", ["c5"], "/science-catch-up/lesson/?generic=1&topic=c5-fuelcells&title=Fuel%20cells&code=C5&from=gcse", [
+    {id:"gcse-fuel-cell", term:"Fuel cell", variants:["fuel cells"], meaning:"A device that makes electricity from a fuel supplied to it."}
+  ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
     {id:"gcse-magnetic-field", term:"Magnetic field", variants:["magnetic fields"],
       meaning:"A region where magnetic forces can act on magnets, magnetic materials or moving charges."},
