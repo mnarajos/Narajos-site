@@ -6,7 +6,7 @@ import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureC
 import { agarCubes, alphaEquation, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
 import { antibodyTwoResponses, directAlternating, energyUsefulWasted, enzymeTemperatureCurve, flemingDirections, gasCollisions, glucoseAfterMeal, halfLifeGraph, heartRateExercise, heatingTwoFlats, iodineSpottingTile, leadBromideCell, menstrualHormoneRoles, nationalGridFlow, powerTwoMotors, profileEndothermic, profileExothermic, punnettHeterozygous, threeCoreCable, velocityTimeThree } from "./gcse-learn-figures.js";
 import { alveolusCapillary, bacterialCell, carbonCycle, enzymeDenatured, insulinGeneTransfer, meiosisStages, plantTransport, reflexArc, rootHairIons, synapseChemical, thyroxineFeedback } from "./gcse-learn-biology-drawings.js";
-import { addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushWall, refractionBlock, resolveForce, skydiverGraph, springGraph, stoppingBars, trolleyCollision, waveMeasurements, waveSpeed, waveTypes, weightEarthMoon, workDoneBox, accelerationGraph, trolleySetup, balancedMotion, forceAndMass, distanceTimeGraph, rulerDrop, vectorArrows, emHarm, emUses, rippleTank, stringWaves } from "./gcse-learn-physics-drawings.js";
+import { addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushWall, refractionBlock, resolveForce, skydiverGraph, springGraph, stoppingBars, trolleyCollision, waveMeasurements, waveSpeed, waveTypes, weightEarthMoon, workDoneBox, accelerationGraph, balancedMotion, forceAndMass, distanceTimeGraph, rulerDrop, vectorArrows } from "./gcse-learn-physics-drawings.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -855,14 +855,10 @@ const physicsDrawings = {
   "p6-infrared": [{after: 2, build: leslieCube}],
   "p6-wavespeed": [{after: 1, build: waveSpeed}],
   "p5-accel": [{after: 4, build: accelerationGraph}],
-  "p5-accelrp": [{after: 0, build: trolleySetup}],
   "p5-newton1": [{after: 0, build: balancedMotion}],
   "p5-newton": [{after: 2, build: forceAndMass}],
   "p5-speed": [{after: 3, build: distanceTimeGraph}],
   "p5-stopping": [{after: 2, build: rulerDrop}],
-  "p5-vectors": [{after: 0, build: vectorArrows}],
-  "p6-hazards": [{after: 1, build: emHarm}],
-  "p6-uses": [{after: 0, build: emUses}],
-  "p6-waverp": [{after: 0, build: rippleTank}, {after: 2, build: stringWaves}]
+  "p5-vectors": [{after: 0, build: vectorArrows}]
 };
 for (const [lesson, drawings] of Object.entries(physicsDrawings)) gcseLearnPhotos[lesson] = [...drawings, ...[].concat(gcseLearnPhotos[lesson] || [])];

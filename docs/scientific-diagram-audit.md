@@ -8377,7 +8377,7 @@ Changes marked (T) were asked for by Dr Narajos after seeing the drawings.
 
 ## 25 December 2026: forces and waves lessons that had no still drawing
 
-Eleven drawings in ten GCSE Learn lessons (acceleration, its practical, Newton's first and second laws, speed, reaction time, vectors, EM hazards, EM uses, wave speed practical). Each was viewed at 320 px and 375 px. Division in captions uses the shared stacked fraction marker.
+Six drawings in six GCSE Learn lessons (acceleration, Newton's first and second laws, speed, reaction time, vectors). Each was viewed on a phone-width screen. The ruler drop was redrawn from the site owner's feedback and reference photographs. Division in captions uses the shared stacked fraction marker.
 
 ## 25 December 2026: GCSE Biology Learn drawings
 
