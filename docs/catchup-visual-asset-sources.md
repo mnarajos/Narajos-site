@@ -586,7 +586,7 @@ Non-commercial licences are allowed by the owner's decision of 22 December 2026 
 | `flashcard-photos/stem-cells-wide-view.webp` (800 x 744) | Photo bank `own-302` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards, xylem |
 | `flashcard-photos/cells-with-dark-nuclei.webp` (480 x 823) | Photo bank `own-303` | Dr Narajos | Author's own photograph | Cropped, WebP | GCSE photo flashcard, eukaryotic cells |
 | `flashcard-photos/outer-cell-layer.webp` (800 x 528) | Photo bank `own-139` | Dr Narajos | Author's own photograph | Cropped, WebP | GCSE photo flashcard, epidermis |
-| `flashcard-photos/spiral-bands.webp` (800 x 616) | Photo bank `own-145` | Dr Narajos | Author's own photograph | Cropped, WebP | A-level photo flashcard, lignin |
+| `flashcard-photos/algal-filaments.webp` (800 x 616) | Photo bank `own-145` | Dr Narajos | Author's own photograph | Cropped, WebP | A-level photo flashcard, chloroplasts in an alga |
 | `own-photos/cockroach-tracheae-stained.webp` (960 x 791) | Still from the clip `own-cockroach-tracheae-close.mp4` (bank `own-304`) | Dr Narajos | Author's own photograph | Cropped, WebP | A-level insect gas exchange notes; photo flashcard, trachea |
 | `flashcard-photos/ringed-tube-edge.webp` (640 x 828) | Still from the same clip | Dr Narajos | Author's own photograph | Cropped, WebP | A-level photo flashcard, trachea |
 | `flashcard-photos/thin-smooth-branches.webp` (900 x 650) | Still from the clip `own-cockroach-tracheae-close.mp4` (bank `own-308`) | Dr Narajos | Author's own photograph | Cropped, enlarged, WebP | A-level photo flashcard, tracheoles |
