@@ -13070,6 +13070,46 @@
       "definition": "A mixture of indicators that shows different colours across the pH scale.",
       "result": "fixed",
       "reason": "The dictionary defines the indicator; the card asks about its suitability for titration. AQA 8462 specimen Paper 1 Higher Q08.3 accepts phenolphthalein, methyl orange or litmus and rejects universal indicator."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-068",
+      "q": "What can unequal distributions of auxin cause in a growing plant?",
+      "a": "Unequal growth rates",
+      "entry": "SCI-1627",
+      "definition": "A plant hormone involved in controlling growth.",
+      "result": "fixed",
+      "reason": "The dictionary defines the hormone or response; this card asks for a growth effect. AQA 8461/2H June 2024 Q04.6 credits greater auxin on the lower side and slower growth there."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-069",
+      "q": "What is growth towards a light source called?",
+      "a": "Positive phototropism",
+      "entry": "SCI-1552",
+      "definition": "Growth towards light.",
+      "result": "fixed",
+      "reason": "The dictionary defines the hormone or response; this card asks for a growth effect. AQA 8461/2H June 2024 Q04.6 credits greater auxin on the lower side and slower growth there."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-070",
+      "q": "In a root, what effect can a higher auxin concentration have on growth?",
+      "a": "It slows growth",
+      "entry": "SCI-1627",
+      "definition": "A plant hormone involved in controlling growth.",
+      "result": "fixed",
+      "reason": "The dictionary defines the hormone or response; this card asks for a growth effect. AQA 8461/2H June 2024 Q04.6 credits greater auxin on the lower side and slower growth there."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-071",
+      "q": "If auxin slows growth on the lower side of a root, which side grows faster?",
+      "a": "Upper side",
+      "entry": "SCI-1627",
+      "definition": "A plant hormone involved in controlling growth.",
+      "result": "fixed",
+      "reason": "The dictionary defines the hormone or response; this card asks for a growth effect. AQA 8461/2H June 2024 Q04.6 credits greater auxin on the lower side and slower growth there."
     }
   ]
 }

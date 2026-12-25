@@ -149,7 +149,11 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["Which plant hormone can be used as a rooting powder?","Auxin",["auxins"],"H","triple"],
  ["Which plant hormone helps control fruit ripening?","Ethene",["ethylene"],"H","triple"],
  ["Which group of plant hormones can help initiate seed germination?","Gibberellins",["gibberellin"],"H","triple"],
- ["Name one way gibberellins can be used in horticulture.","End seed dormancy, promote flowering or increase fruit size",[],"H","triple"]
+ ["Name one way gibberellins can be used in horticulture.","End seed dormancy, promote flowering or increase fruit size",[],"H","triple"],
+ ["What can unequal distributions of auxin cause in a growing plant?","Unequal growth rates",[],"F","triple"],
+ ["What is growth towards a light source called?","Positive phototropism",["positive phototropic response"],"F","triple"],
+ ["In a root, what effect can a higher auxin concentration have on growth?","It slows growth",["slows growth","slows root growth","reduces growth rate"],"F","triple"],
+ ["If auxin slows growth on the lower side of a root, which side grows faster?","Upper side",["the upper side","top side","the top side"],"F","triple"]
  ],
  b6:[
  ["What is a gene?","A small section of DNA that codes for a protein",["a section of DNA"]],

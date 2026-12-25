@@ -22223,14 +22223,16 @@
       "definition": "Growth towards light.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only; https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
       "aliases": [
         "positive phototropic response"
       ],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-1553",
