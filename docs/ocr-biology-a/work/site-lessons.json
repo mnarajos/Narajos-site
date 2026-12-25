@@ -1,0 +1,2587 @@
+[
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "monopoly",
+    "title": "Monomers, polymers, condensation, and hydrolysis",
+    "spec": "3.1.1",
+    "key": [
+      "A <b>monomer</b> is a small molecular unit capable of joining to other units. A <b>polymer</b> contains many monomer units linked into a larger molecule.",
+      "Biologically important monomers include monosaccharides, amino acids, and nucleotides.",
+      "In a <b>condensation reaction</b>, molecules become joined by a new covalent bond and a molecule of water is released.",
+      "In <b>hydrolysis</b>, a molecule of water is used to break a covalent bond, such as the bond linking two units of a polymer.",
+      "Focus on the chemical change rather than memorising a particular sentence: hydrolysis splits a bond within a larger molecule, and water supplies the H and OH groups added to the products."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "sugars",
+    "title": "Monosaccharides and disaccharides",
+    "spec": "3.1.2",
+    "key": [
+      "A <b>monosaccharide</b> is a single sugar unit that can contribute to larger carbohydrates. Common examples are glucose, galactose, and fructose.",
+      "Two monosaccharides can join through condensation, creating a <b>glycosidic bond</b> and releasing water.",
+      "Disaccharides: <b>maltose</b> = glucose + glucose; <b>sucrose</b> = glucose + fructose; <b>lactose</b> = glucose + galactose.",
+      "Glucose has two isomers, <b>α-glucose</b> and <b>β-glucose</b>. They differ in the position of the OH group on carbon 1: below the ring in α, above the ring in β."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "polysac",
+    "title": "Starch, glycogen, and cellulose",
+    "spec": "3.1.2",
+    "key": [
+      "<b>Starch</b> and <b>glycogen</b> contain α-glucose units connected by glycosidic bonds. <b>Cellulose</b> contains β-glucose units joined together.",
+      "Starch (plants) and glycogen (animals) are energy stores: insoluble, so they do not affect water potential; compact; easily hydrolysed to glucose.",
+      "Glycogen is more highly branched than starch, so there are more ends where enzymes can hydrolyse it, releasing glucose rapidly.",
+      "In cellulose, alternate β-glucose molecules are inverted, giving long straight chains. Hydrogen bonds between parallel chains form <b>microfibrils</b>, which give strength to plant cell walls."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "tests",
+    "title": "Biochemical tests",
+    "spec": "3.1.2 · 3.1.3 · 3.1.4.1",
+    "key": [
+      "<b>Reducing sugars</b> (all monosaccharides, and some disaccharides such as maltose and lactose): heat with Benedict’s reagent; a brick-red precipitate is positive.",
+      "<b>Non-reducing sugars</b> (such as sucrose): if Benedict’s stays blue, heat a new sample with dilute hydrochloric acid, neutralise with sodium hydrogencarbonate, then heat with Benedict’s reagent again.",
+      "<b>Starch</b>: iodine/potassium iodide solution turns from orange to blue-black. <b>Lipids</b>: emulsion test – shake with ethanol, then add water; a white emulsion forms. <b>Proteins</b>: biuret test turns purple.",
+      "A dilution series of glucose and a colorimeter give a <b>calibration curve</b>, used to estimate the concentration of an unknown sample within the validated range. The standards, blank and measurement method must match the sample method.",
+      "<b>Interpret the evidence.</b> Use working positive and negative controls. A negative result means the target was not detected under those conditions, not proof that none is present. Benedict’s detects reducing sugars rather than glucose alone; lactose and its hydrolysis products can all give positive results."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "lipids",
+    "title": "Triglycerides and phospholipids",
+    "spec": "3.1.3",
+    "key": [
+      "A triglyceride contains one <b>glycerol</b> molecule linked to three <b>fatty acids</b>. Each linkage is an <b>ester bond</b>, formed when glycerol and a fatty acid undergo condensation.",
+      "The R-group of a fatty acid may be <b>saturated</b> (no C=C double bonds) or <b>unsaturated</b> (one or more C=C double bonds).",
+      "In a typical <b>phospholipid</b>, a phosphate-containing group occupies one of the positions that holds a fatty acid in a triglyceride.",
+      "Triglycerides have many C–H bonds; their overall oxidation transfers energy for ATP synthesis. They are insoluble. Phospholipids have a hydrophilic phosphate head and hydrophobic fatty acid tails, so they form a bilayer in membranes."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "proteins",
+    "title": "Amino acids and protein structure",
+    "spec": "3.1.4.1",
+    "key": [
+      "Proteins are built from amino acids linked in polypeptide chains. The twenty commonly occurring amino acids share a general structure but have different <b>R groups</b>.",
+      "Condensation links two amino acids with a <b>peptide bond</b>, yielding a dipeptide. Longer chains are polypeptides; a functioning protein may consist of one polypeptide or several associated chains.",
+      "<b>Primary</b> structure: the sequence of amino acids. <b>Secondary</b>: α-helix or β-pleated sheet, held by hydrogen bonds. <b>Tertiary</b>: further folding into a specific 3D shape, held by hydrogen bonds, ionic bonds, and disulfide bridges. <b>Quaternary</b>: more than one polypeptide.",
+      "The primary structure determines where these bonds form, so it determines the tertiary structure – and therefore the protein’s function."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "enzymes",
+    "title": "How enzymes work",
+    "spec": "3.1.4.2",
+    "key": [
+      "An enzyme increases the rate of its catalysed reaction by lowering the <b>activation energy</b> needed.",
+      "An enzyme's tertiary structure determines the shape and chemical environment of its <b>active site</b>. A suitably <b>complementary</b> substrate can bind there, forming an <b>enzyme–substrate complex</b>.",
+      "<b>Induced-fit model</b>: the active site changes shape slightly as the substrate binds, putting strain on bonds in the substrate and lowering the activation energy.",
+      "Enzymes show <b>specificity</b>: the active site's shape and chemical environment help determine which substrates bind and react. Some enzymes act on more than one related substrate. Models of enzyme action changed (lock and key → induced fit) as new evidence was found."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "enzfactors",
+    "title": "Factors affecting enzyme activity (part 1)",
+    "spec": "3.1.4.2 · RP1",
+    "key": [
+      "Rate increases with <b>enzyme concentration</b> and <b>substrate concentration</b> until another factor becomes limiting; at high substrate concentration all active sites are occupied.",
+      "At sufficiently high <b>temperature</b> or extreme <b>pH</b>, hydrogen and ionic bonds stabilising the tertiary structure can be disrupted. The active site changes shape and the enzyme is <b>denatured</b>.",
+      "A <b>competitive inhibitor</b> has a shape similar to the substrate and binds to the active site; more substrate reduces its effect. A <b>non-competitive inhibitor</b> binds at a site other than the active site, changing the active site’s shape; more substrate does not reduce its effect.",
+      "Required practical 1: the <b>initial rate</b> is the gradient of a tangent drawn at time 0. pH = −log₁₀[H⁺]."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "enzfactors2",
+    "title": "Factors affecting enzyme activity (part 2)",
+    "spec": "3.1.4.2 · RP1",
+    "key": [
+      "Rate increases with <b>enzyme concentration</b> and <b>substrate concentration</b> until another factor becomes limiting; at high substrate concentration all active sites are occupied.",
+      "At sufficiently high <b>temperature</b> or extreme <b>pH</b>, hydrogen and ionic bonds stabilising the tertiary structure can be disrupted. The active site changes shape and the enzyme is <b>denatured</b>.",
+      "A <b>competitive inhibitor</b> has a shape similar to the substrate and binds to the active site; more substrate reduces its effect. A <b>non-competitive inhibitor</b> binds at a site other than the active site, changing the active site’s shape; more substrate does not reduce its effect.",
+      "Required practical 1: the <b>initial rate</b> is the gradient of a tangent drawn at time 0. pH = −log₁₀[H⁺]."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "nucleic",
+    "title": "Structure of DNA and RNA",
+    "spec": "3.1.5.1",
+    "key": [
+      "DNA stores genetic information, while RNA has several roles in gene expression and protein synthesis. Ribosomes contain ribosomal RNA alongside proteins.",
+      "A nucleotide is made of a <b>pentose sugar</b>, a <b>nitrogen-containing organic base</b> and a <b>phosphate group</b>.",
+      "DNA: deoxyribose and the bases adenine, cytosine, guanine, and thymine. RNA: ribose and the bases adenine, cytosine, guanine, and uracil.",
+      "Nucleotides become connected by <b>phosphodiester bonds</b> during condensation. DNA usually consists of two antiparallel polynucleotide strands in a double helix; complementary bases pair by hydrogen bonding (A–T and C–G). RNA is typically single-stranded and shorter than DNA."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "replication",
+    "title": "DNA replication",
+    "spec": "3.1.5.2",
+    "key": [
+      "The <b>semi-conservative replication</b> of DNA ensures genetic continuity between generations of cells: each new molecule contains one original strand and one new strand.",
+      "<b>DNA helicase</b> unwinds the double helix and breaks the hydrogen bonds between complementary bases in the polynucleotide strands.",
+      "Free DNA nucleotides are attracted to exposed bases on the template strands, where they pair by complementary base pairing.",
+      "<b>DNA polymerase</b> catalyses the condensation reaction that joins adjacent nucleotides.",
+      "Meselson and Stahl used ¹⁵N (heavy) and ¹⁴N (light) nitrogen to show that replication is semi-conservative."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "atp",
+    "title": "ATP",
+    "spec": "3.1.6",
+    "key": [
+      "A molecule of adenosine triphosphate (<b>ATP</b>) is a nucleotide derivative, formed from a molecule of <b>ribose</b>, a molecule of <b>adenine</b> and three <b>phosphate groups</b>.",
+      "Hydrolysis of ATP to ADP and an inorganic phosphate (Pi) is catalysed by <b>ATP hydrolase</b>. It can be coupled to energy-requiring reactions in cells. For example, the sodium–potassium pump uses ATP directly to move ions against their concentration gradients.",
+      "The Pi released can be used to <b>phosphorylate</b> other compounds, often making them more reactive.",
+      "ATP is resynthesised by the condensation of ADP and Pi, catalysed by <b>ATP synthase</b> during photosynthesis or respiration."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "water",
+    "title": "Water and inorganic ions",
+    "spec": "3.1.7 · 3.1.8",
+    "key": [
+      "Water is a <b>metabolite</b> in many metabolic reactions, including condensation and hydrolysis, and an important <b>solvent</b> in which metabolic reactions occur.",
+      "Water has a relatively high <b>heat capacity</b>, buffering changes in temperature, and a relatively large <b>latent heat of vaporisation</b>, providing a cooling effect with little water loss. When sweat evaporates, energy is transferred from the skin. At the same air temperature and air speed, higher humidity generally slows evaporation.",
+      "Strong <b>cohesion</b> between water molecules supports columns of water in the tube-like transport cells of plants and produces surface tension where water meets air. These properties come from hydrogen bonds between polar water molecules.",
+      "Inorganic ions: <b>hydrogen ions</b> affect pH; <b>iron ions</b> are a component of haemoglobin; <b>sodium ions</b> are used in the co-transport of glucose and amino acids; <b>phosphate ions</b> are components of DNA and ATP."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "ctx1",
+    "title": "Unfamiliar contexts: biological molecules",
+    "spec": "3.1",
+    "key": [
+      "Exam questions often put Topic 1 ideas into a context you have not met. <b>Find the familiar idea underneath</b>: bonds, structure, and function, the fit between enzyme and substrate, or a food test.",
+      "Use the information you are given, and link it to A-level detail: name the <b>bond</b>, the <b>level of protein structure</b> or the <b>active site</b>.",
+      "Enzymes from hot environments can have additional stabilising interactions, such as <b>disulfide bridges</b>, that help the active site keep its shape at high temperature.",
+      "A <b>competitive inhibitor</b> has a similar shape to the substrate and competes for the active site.",
+      "Sucrose is a <b>non-reducing sugar</b>. Its hydrolysis gives glucose and fructose, which are reducing sugars.",
+      "Changing one amino acid can change where <b>hydrogen bonds, ionic bonds, and disulfide bridges</b> form between R groups, so the <b>tertiary structure</b> can change."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "pass1",
+    "title": "Read the passage: lactose intolerance",
+    "spec": "3.1",
+    "key": [
+      "<b>Read the whole passage once</b> before the questions. Then go back to the lines each question names.",
+      "‘<b>Use information from the passage</b>’ means use what the lines say. ‘<b>…and your own knowledge</b>’ means also add A-level biology that the passage does not give.",
+      "The passage is often about something you have not studied. The questions still test the specification: here, disaccharides, enzymes and the test for reducing sugars."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a1",
+    "topicTitle": "Biological molecules",
+    "id": "pass1b",
+    "title": "Read the passage 2: spider silk",
+    "spec": "3.1",
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "‘<b>Use the information in the passage and your own knowledge</b>’: use what the lines say, and add the A-level biology that the passage does not give.",
+      "The questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "euk",
+    "title": "Eukaryotic cell structure",
+    "spec": "3.2.1.1",
+    "key": [
+      "The nucleus contains chromosomes, made of <b>protein-bound, linear DNA</b>, and one or more <b>nucleoli</b>. It is surrounded by a nuclear envelope with pores.",
+      "<b>Mitochondria</b> are the site of aerobic respiration. <b>Chloroplasts</b> (in plants and algae) are the site of photosynthesis.",
+      "<b>Ribosomes</b> make proteins. <b>Rough endoplasmic reticulum</b> has ribosomes and processes proteins; <b>smooth ER</b> makes and processes lipids.",
+      "The <b>Golgi apparatus</b> modifies and packages proteins and lipids into <b>Golgi vesicles</b>. For example, it adds carbohydrate to make <b>glycoproteins</b> and <b>glycolipids</b>. Ribosomes are not made in the Golgi apparatus. <b>Lysosomes</b> are membrane-bound organelles, formed from Golgi vesicles, that release hydrolytic enzymes to break down materials inside cells.",
+      "Plants and algae have a cellulose <b>cell wall</b> and a <b>cell vacuole</b>. Fungi have a cell wall made of <b>chitin</b>.",
+      "In complex multicellular organisms, specialised cells are organised into tissues, tissues into organs, and organs into systems."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "prok",
+    "title": "Prokaryotic cells and viruses",
+    "spec": "3.2.1.2",
+    "key": [
+      "Prokaryotic cells are much smaller than eukaryotic cells. Their cytoplasm <b>lacks membrane-bound organelles</b>, they have <b>smaller ribosomes</b> and no nucleus.",
+      "Typically, bacteria have a single <b>circular DNA</b> molecule free in the cytoplasm. It is associated with DNA-binding proteins, but is not packaged around histones like eukaryotic nuclear DNA.",
+      "Typical bacterial cell walls contain <b>murein</b>, also called peptidoglycan. It consists of sugar chains joined by short peptides.",
+      "Many prokaryotic cells also have one or more <b>plasmids</b>, a <b>capsule</b> around the cell and one or more <b>flagella</b>.",
+      "Viruses are <b>acellular</b> and non-living. A virus particle contains genetic material, a <b>capsid</b> and <b>attachment proteins</b>."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "micro",
+    "title": "Microscopes and magnification",
+    "spec": "3.2.1.3",
+    "key": [
+      "<b>Magnification</b> = ⟦size of image|size of real object⟧.",
+      "<b>Resolution</b> is the minimum distance apart two objects can be for them to be seen as separate.",
+      "Optical microscopes use light. Light has a long wavelength, so resolution is low: you cannot see ribosomes or the inside of mitochondria.",
+      "Electron microscopes use a beam of electrons, which has a much shorter wavelength, so resolution is much higher.",
+      "A <b>transmission electron microscope</b> passes electrons through a thin specimen: very high resolution, 2-D image. A <b>scanning electron microscope</b> scans electrons across the surface: 3-D image, lower resolution than a transmission electron microscope.",
+      "Electron microscopes need a vacuum, so specimens must be dead. Preparation can create <b>artefacts</b>.",
+      "An <b>eyepiece graticule</b> is calibrated with a <b>stage micrometer</b> so that cells can be measured."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "fract",
+    "title": "Cell fractionation and ultracentrifugation",
+    "spec": "3.2.1.3",
+    "key": [
+      "Cell fractionation separates organelles so they can be studied.",
+      "Tissue is put in a solution that is <b>cold</b>, <b>isotonic</b> (the same water potential as the organelles) and <b>buffered</b>, then homogenised (broken up) in a blender, and the mixture is filtered.",
+      "<b>Ultracentrifugation</b>: the filtrate is spun at low speed; the heaviest organelles form a pellet. The <b>supernatant</b> is spun again at a higher speed, and so on.",
+      "In a simplified sequence, fractions enriched in nuclei form first, then chloroplasts (plants), mitochondria, lysosomes and ER, and finally ribosomes. Fractions may contain other components and are not necessarily pure."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "mitosis",
+    "title": "Mitosis and the cell cycle",
+    "spec": "3.2.2",
+    "key": [
+      "Not all cells in a multicellular organism keep the ability to divide. Those that do follow the <b>cell cycle</b>.",
+      "<b>DNA replication</b> happens during <b>interphase</b>, so each chromosome is made of two identical sister chromatids.",
+      "Mitosis has four stages: <b>prophase</b> (chromosomes condense, nuclear envelope breaks down, spindle forms), <b>metaphase</b> (chromosomes line up at the equator, attached to spindle fibres), <b>anaphase</b> (centromeres divide; chromatids are pulled to opposite poles) and <b>telophase</b> (nuclear envelopes reform). <b>Cytokinesis</b> then divides the cytoplasm.",
+      "Mitosis produces two genetically identical daughter cells.",
+      "Uncontrolled cell division can lead to tumours and cancers. Many cancer treatments control the rate of cell division.",
+      "Prokaryotic cells divide by <b>binary fission</b>. Viruses do not divide: the host cell replicates them."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "mitindex",
+    "title": "Root tip squash and mitotic index (RP2)",
+    "spec": "3.2.2",
+    "key": [
+      "Required practical 2: prepare a stained squash of root tip cells and use an optical microscope to find the <b>mitotic index</b>.",
+      "Root tips are used because the tip (meristem) contains many dividing cells.",
+      "The tip is put in hydrochloric acid to separate the cells, then stained (for example with toluidine blue) so the chromosomes can be seen. It is squashed to give a single layer of cells.",
+      "Mitotic index = ⟦number of cells in mitosis|total number of cells counted⟧.",
+      "For a representative sample of cycling cells with similar cycle lengths and approximately uniformly distributed positions in the cycle, the fraction in mitosis can estimate the fraction of the cycle spent in mitosis. This estimate depends on those assumptions."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "membrane",
+    "title": "The fluid-mosaic model and membrane permeability (RP4)",
+    "spec": "3.2.3",
+    "key": [
+      "The basic structure of all cell membranes is the <b>fluid-mosaic model</b>: a <b>phospholipid bilayer</b> with proteins scattered through it.",
+      "It is <b>fluid</b> because the phospholipids can move; it is a <b>mosaic</b> because the proteins are scattered like tiles.",
+      "Membranes also contain <b>glycoproteins</b> and <b>glycolipids</b> (receptors and recognition), and <b>cholesterol</b>, which restricts the movement of phospholipids and makes the membrane more stable.",
+      "Required practical 4: the effect of a named variable on the permeability of cell-surface membranes, often using beetroot. Damaged membranes let more red pigment leak out, which is measured with a colorimeter."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "diffusion",
+    "title": "Simple and facilitated diffusion",
+    "spec": "3.2.3",
+    "key": [
+      "<b>Simple diffusion</b>: the net movement of molecules from a higher to a lower concentration, directly through the phospholipid bilayer. Only small, non-polar or lipid-soluble molecules (such as oxygen and carbon dioxide) can do this.",
+      "<b>Facilitated diffusion</b> uses <b>channel proteins</b> (a water-filled pore for ions) or <b>carrier proteins</b> (change shape when a specific molecule binds).",
+      "Both are passive: they do not use ATP.",
+      "The rate of movement depends on the surface area, the difference in concentration and the number of channel or carrier proteins."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "osmosis",
+    "title": "Osmosis and water potential (RP3)",
+    "spec": "3.2.3",
+    "key": [
+      "<b>Water potential</b> (ψ) is a measure of the tendency of water to move. It is measured in kPa.",
+      "At atmospheric pressure, pure water has a water potential of <b>0 kPa</b>. Adding solutes makes the water potential more negative.",
+      "<b>Osmosis</b> is the net movement of water from a higher (less negative) water potential to a lower (more negative) water potential, across a partially permeable membrane.",
+      "Required practical 3: make a dilution series of a solute and find the water potential of plant tissue from a calibration curve. The point where the line crosses 0% change shows no net movement of water."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "active",
+    "title": "Active transport and co-transport",
+    "spec": "3.2.3",
+    "key": [
+      "<b>Active transport</b> moves substances against their concentration gradient, using <b>carrier proteins</b> and energy from the hydrolysis of <b>ATP</b>.",
+      "<b>Co-transport</b>: a carrier protein moves two substances together. The movement of one down its gradient drives the other against its gradient.",
+      "Absorption of glucose in the ileum: the sodium–potassium pump uses ATP directly to move sodium ions out of epithelial cells, keeping their sodium concentration low. Sodium ions move into the cell down their electrochemical gradient through a co-transporter, carrying glucose with them. The co-transporter does not use ATP directly. Glucose then moves into the blood by facilitated diffusion.",
+      "Cells adapted for rapid transport have <b>microvilli</b> (larger surface area), many <b>carrier proteins</b> and many <b>mitochondria</b>."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "phago",
+    "title": "Antigens and phagocytosis",
+    "spec": "3.2.4",
+    "key": [
+      "Surface molecules, including proteins, help the immune system recognise <b>pathogens</b>, <b>cells from other organisms</b> of the same species and <b>abnormal body cells</b>. The immune system can also recognise soluble <b>toxins</b>.",
+      "An <b>antigen</b> is a molecule or part of a molecule that the immune system can recognise specifically. Foreign antigens can trigger an immune response.",
+      "<b>Antigen variability</b>: if pathogen antigens change enough, existing memory cells may recognise them less effectively.",
+      "<b>Phagocytosis</b>: a phagocyte engulfs a pathogen in a <b>phagosome</b>. A <b>lysosome</b> fuses with it and supplies enzymes that break down the pathogen."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "cellmed",
+    "title": "T lymphocytes and the cellular response",
+    "spec": "3.2.4",
+    "key": [
+      "The response of <b>T lymphocytes</b> to a foreign antigen presented on a body cell is the <b>cellular response</b>.",
+      "After phagocytosis, the phagocyte <b>presents</b> the antigens on its surface (an antigen-presenting cell).",
+      "A <b>helper T cell</b> with a complementary <b>receptor protein</b> binds to the antigen. It is stimulated to divide by mitosis.",
+      "Helper T cells stimulate <b>cytotoxic T cells</b> (which kill infected cells), <b>B cells</b> (which divide and differentiate into plasma cells that secrete antibodies) and phagocytes (which engulf pathogens)."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "humoral",
+    "title": "B lymphocytes and antibodies",
+    "spec": "3.2.4",
+    "key": [
+      "The response of <b>B lymphocytes</b> to a foreign antigen is the <b>humoral response</b>. It involves <b>clonal selection</b>: the B cell with a complementary antibody on its surface is selected.",
+      "Stimulated by a helper T cell, a selected B cell divides by mitosis to form a clone, including <b>plasma cells</b> and <b>memory cells</b>. Plasma cells from one clone secrete antibodies of the same specificity (monoclonal antibodies). A pathogen can activate several clones, producing a polyclonal response.",
+      "An <b>antibody</b> is a protein made of four polypeptide chains. It has a <b>variable region</b> with an antigen-binding site and a <b>constant region</b>. Binding forms an <b>antigen–antibody complex</b>.",
+      "Antibodies cause <b>agglutination</b> (clumping) of pathogens, which helps phagocytes engulf them.",
+      "The <b>primary response</b> is slow. In the <b>secondary response</b>, memory cells divide rapidly into plasma cells, so antibodies are made faster and in larger amounts."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "vaccines",
+    "title": "Vaccines and immunity",
+    "spec": "3.2.4",
+    "key": [
+      "A <b>vaccine</b> contains antigens (for example from dead or weakened pathogens). It can stimulate a primary response and the formation of <b>memory cells</b>. If the person later meets the pathogen, immune memory can produce a faster response, reducing the risk of illness or severe disease.",
+      "<b>Herd immunity</b>: population immunity reduces transmission of an infection, indirectly protecting susceptible people. Some spread can still occur.",
+      "<b>Active immunity</b>: the person makes their own antibodies (after infection or vaccination). It can be long-lasting because memory cells are made.",
+      "<b>Passive immunity</b>: antibodies are given (across the placenta, in breast milk or by injection). This can provide prompt, usually temporary protection. Receiving antibodies alone does not form memory cells, and the supplied antibodies are broken down.",
+      "The use of vaccines raises <b>ethical issues</b>. Give each one with its reason. Testing vaccines on animals may make the animals suffer. A few people have side effects, so each person takes a small risk that also protects others. Making vaccination compulsory would remove a person’s choice, but high coverage gives herd immunity, which protects people who cannot be vaccinated."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "hiv",
+    "title": "HIV and monoclonal antibodies",
+    "spec": "3.2.4",
+    "key": [
+      "The structure of HIV: <b>attachment proteins</b>, a <b>lipid envelope</b>, a <b>capsid</b>, <b>RNA</b> and the enzyme <b>reverse transcriptase</b>.",
+      "HIV replicates in helper T cells. Its attachment proteins bind to a receptor on the helper T cell. Reverse transcriptase makes DNA from the viral RNA, and this DNA is inserted into the cell’s DNA.",
+      "Without effective treatment, HIV can reduce helper T-cell numbers, weakening immune responses and increasing the risk of opportunistic infections and some cancers associated with <b>AIDS</b>.",
+      "Antibiotics are ineffective against viruses: viruses have no murein wall or ribosomes of their own for antibiotics to act on.",
+      "<b>Monoclonal antibodies</b> come from a single clone of plasma cells, so they are all identical. You do not need to recall how they are made. If a question shows the process, reason from it: in a <b>hybridoma</b> (a B cell fused with a cancer cell) the B cell part makes the antibody and the cancer cell part divides without limit. They are used to target medication to specific cells, in medical diagnosis and in pregnancy tests.",
+      "<b>ELISA</b> uses antibodies to detect a specific antigen or, in another format, antibodies in a sample.",
+      "<b>Ethical issue</b>: mice are often used to make monoclonal antibodies, and they are killed so that their B cells can be collected. Some people object because animals suffer for a human benefit. Others say that the tests and treatments save lives. People in a trial take a risk, so they must give <b>informed consent</b>."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "ctx2",
+    "title": "Unfamiliar contexts: cells",
+    "spec": "3.2",
+    "key": [
+      "Find the familiar idea underneath the new context: <b>membrane transport</b>, <b>organelle function</b>, <b>cell recognition</b> or the <b>immune response</b>.",
+      "If one step of a process is blocked, follow the chain: what stops, and what happens <b>next</b> because of it?",
+      "<b>Co-transport</b> of glucose depends on a sodium ion gradient, which is kept by the <b>active transport</b> of sodium ions out of the cell.",
+      "Viruses enter cells when their <b>attachment proteins</b> bind to complementary receptor proteins on the cell.",
+      "Water moves by osmosis from a less negative to a more negative water potential."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "pass2",
+    "title": "Read the passage: cholera and oral rehydration",
+    "spec": "3.2",
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "‘<b>Use information from the passage</b>’ means use what the lines say; ‘<b>…and your own knowledge</b>’ means add A-level biology the passage does not give.",
+      "This passage tests osmosis, active transport, and co-transport, in a context you may not have studied."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "pass2b",
+    "title": "Read the passage 2: phage therapy",
+    "spec": "3.2",
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "‘<b>Use the information in the passage and your own knowledge</b>’: use what the lines say, and add the A-level biology that the passage does not give.",
+      "The questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a2",
+    "topicTitle": "Cells",
+    "id": "osmchain",
+    "title": "Osmosis answers: what moves, and the full chain",
+    "spec": "3.2.3",
+    "key": [
+      "Name <b>water</b> as the substance moving by osmosis. If the context involves tissue fluid or seawater, describe the movement of water from that solution.",
+      "Describe osmosis with <b>water potential</b>: net water movement is from higher to lower water potential across a partially permeable membrane. Do not write ‘water concentration’.",
+      "Full marks need the whole chain: <b>cause</b> (what changes the water potential: solutes or pressure) → <b>comparison</b> (which side has the more negative water potential) → <b>movement</b> (water moves by osmosis, from where to where) → <b>consequence</b> (what happens to the cell or organism).",
+      "At equal <b>water potentials</b>, there is no net movement of water by osmosis.",
+      "Fluid is forced out of capillaries by <b>hydrostatic pressure</b>, not by osmosis."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "sav",
+    "title": "Surface area to volume ratio",
+    "spec": "3.3.1",
+    "key": [
+      "The size and metabolic rate of an organism affect the amount of each substance it must exchange with its environment.",
+      "As an organism gets larger, its <b>surface area to volume ratio</b> gets smaller. Its surface is too small for diffusion alone to supply all its cells, and the diffusion distance to the cells in the middle is too long.",
+      "Larger organisms are adapted by a <b>flattened shape</b> or <b>specialised exchange surfaces</b> (gills, lungs, villi) and by <b>mass transport</b> systems.",
+      "Efficient exchange surfaces have a <b>large surface area</b>, a <b>short diffusion distance</b> and a <b>steep concentration gradient</b> that is maintained.",
+      "Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "insects",
+    "title": "Gas exchange in single-celled organisms and insects",
+    "spec": "3.3.2",
+    "key": [
+      "Single-celled organisms exchange gases by diffusion across their <b>cell-surface membrane</b>: they have a large surface area to volume ratio and a short diffusion distance.",
+      "Insects have a <b>tracheal system</b>. Air enters through <b>spiracles</b>, moves along <b>tracheae</b>, then into narrow <b>tracheoles</b> that reach the cells. Oxygen diffuses directly into the cells.",
+      "Rhythmic <b>abdominal pumping</b> ventilates the tracheae. During flight, <b>lactate</b> in muscle makes the water potential more negative, so water moves out of the tracheoles by osmosis and more air reaches the cells.",
+      "Insects limit water loss with a <b>waterproof, waxy cuticle</b>, <b>spiracles that can close</b>, and hairs around the spiracles that trap moist air."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "fish",
+    "title": "Gas exchange in fish",
+    "spec": "3.3.2",
+    "key": [
+      "Fish gills are made of many <b>gill filaments</b>, each covered in thin <b>lamellae</b>. This gives a large surface area and a short diffusion distance.",
+      "Water enters the mouth and is forced over the gills.",
+      "In the <b>countercurrent</b> system, blood in the lamellae flows in the <b>opposite direction</b> to the water. Water can maintain a higher oxygen partial pressure than the adjacent blood along the <b>whole length</b> of the lamella, maintaining a diffusion gradient.",
+      "In parallel flow, the gradient decreases and may reach equilibrium; where the partial pressures are equal, there is no net diffusion."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "leafgas",
+    "title": "Gas exchange in leaves and xerophytes",
+    "spec": "3.3.2",
+    "key": [
+      "In a dicotyledonous leaf, gases diffuse through the <b>stomata</b> and through the <b>air spaces</b> in the spongy mesophyll. Many cells have a surface in contact with the air, giving a large surface area and a short diffusion distance.",
+      "Guard cells open and close the stomata, controlling gas exchange and water loss.",
+      "<b>Xerophytes</b> are plants adapted to dry conditions. Their adaptations reduce water loss: a <b>thick waxy cuticle</b>, <b>sunken stomata</b> in pits, <b>hairs</b> on the leaves, <b>rolled leaves</b> and fewer stomata.",
+      "Sunken stomata, hairs and rolled leaves trap moist air next to the stomata. This reduces the water potential gradient, so less water evaporates."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "lungs",
+    "title": "The human gas exchange system",
+    "spec": "3.3.2",
+    "key": [
+      "Air passes down the <b>trachea</b>, into two <b>bronchi</b>, then into narrower <b>bronchioles</b>, and finally into millions of <b>alveoli</b>.",
+      "The <b>alveolar epithelium</b> is made of thin, flattened cells, one cell thick. Each alveolus is surrounded by a network of capillaries whose <b>endothelium</b> is also one cell thick.",
+      "Oxygen diffuses from the alveolar air across the alveolar epithelium and the capillary endothelium into the blood.",
+      "Millions of alveoli give a very large surface area. <b>Ventilation</b> and <b>blood flow</b> maintain a steep concentration gradient."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "ventilation",
+    "title": "Ventilation",
+    "spec": "3.3.2",
+    "key": [
+      "<b>Inspiration</b>: the <b>external intercostal muscles</b> contract and the internal intercostal muscles relax, so the ribcage moves up and out. The <b>diaphragm</b> contracts and flattens.",
+      "The volume of the thorax increases, so the pressure in the lungs falls below atmospheric pressure. Air moves into the lungs.",
+      "<b>Expiration</b> at rest is mainly passive: the external intercostal muscles and the diaphragm relax, and the lungs recoil elastically. The volume of the thorax decreases, so the pressure rises above atmospheric pressure. Air moves out.",
+      "In <b>forced expiration</b>, the <b>internal intercostal muscles</b> contract, pulling the ribcage down and in."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "lungdata",
+    "title": "Pulmonary ventilation rate and lung disease data",
+    "spec": "3.3.2",
+    "key": [
+      "<b>Tidal volume</b> is the volume of air breathed in or out in each breath at rest. <b>Breathing rate</b> is the number of breaths per minute.",
+      "<b>Pulmonary ventilation rate = tidal volume × breathing rate</b> (dm³ min⁻¹).<div class='note'><b>Check the wording.</b> Breathing rate is the number of breaths per minute. Pulmonary ventilation rate is the volume of air breathed per minute. Older exam papers, and doctors, may say “ventilation rate” for the number of breaths per minute, so write “pulmonary ventilation rate” in full for the volume.</div>",
+      "A spirometer records lung volume against time.",
+      "Lung diseases reduce gas exchange: <b>fibrosis</b> thickens the alveolar walls (longer diffusion distance); <b>emphysema</b> breaks down alveolar walls (smaller surface area, less elastic recoil); <b>asthma</b> narrows the bronchioles (less airflow).",
+      "You need to interpret data on risk factors and lung disease. A <b>correlation</b> is not the same as a <b>causal</b> relationship."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "dissect",
+    "title": "Dissection (RP5)",
+    "spec": "3.3.2 · RP5",
+    "key": [
+      "Required practical 5: dissect an animal or plant gas exchange system or mass transport system, or an organ within one (for example lungs, trachea, heart, or fish gills).",
+      "Use a <b>sharp</b> scalpel, cut <b>away from your body</b>, on a dissecting board. Wash your hands afterwards and dispose of tissue safely.",
+      "Scientific drawings use clear, continuous lines, no shading, label lines drawn with a ruler that do not cross, and a scale or magnification.",
+      "Ethical issues: animals may be killed for dissection. Organs from animals killed for food reduce this concern."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "digestion",
+    "title": "Digestion",
+    "spec": "3.3.3",
+    "key": [
+      "Digestion is the <b>hydrolysis</b> of large biological molecules into smaller molecules that can be absorbed across cell membranes.",
+      "<b>Carbohydrates</b>: amylases (from the salivary glands and pancreas) hydrolyse starch into maltose. <b>Membrane-bound disaccharidases</b> (maltase, sucrase, lactase) on the ileum epithelium hydrolyse disaccharides into monosaccharides.",
+      "<b>Lipids</b>: <b>bile salts</b> emulsify lipids into small droplets, increasing the surface area for <b>lipase</b>. Lipase hydrolyses the ester bonds, producing <b>monoglycerides and fatty acids</b>.",
+      "<b>Proteins</b>: <b>endopeptidases</b> hydrolyse peptide bonds within a polypeptide; <b>exopeptidases</b> hydrolyse the bonds at the ends; <b>membrane-bound dipeptidases</b> hydrolyse dipeptides into amino acids."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "absorption",
+    "title": "Absorption in the ileum",
+    "spec": "3.3.3",
+    "key": [
+      "<b>Monosaccharides</b> (glucose, galactose) and <b>amino acids</b> are absorbed by <b>co-transport</b> with sodium ions. Sodium ions are actively transported out of the epithelial cells into the blood, keeping the sodium concentration in the cells low.",
+      "Monoglycerides and fatty acids stay associated with bile salts in <b>micelles</b>, which carry them to the epithelial cells. Being lipid-soluble, they diffuse across the membrane.",
+      "Inside the cell they are made into triglycerides at the endoplasmic reticulum. In the Golgi apparatus they combine with proteins to form <b>chylomicrons</b>.",
+      "Chylomicrons leave by <b>exocytosis</b> and enter the <b>lacteals</b> (lymphatic vessels) in the villi.",
+      "The ileum wall has <b>villi</b>. Each epithelial cell has <b>microvilli</b> (a folded membrane, giving a large surface area), many <b>mitochondria</b> (ATP for active transport) and many carrier and co-transport proteins (fast absorption). When asked for a feature of a cell, name the cell feature, not villi, and say what it does.",
+      "Water is absorbed in the ileum by <b>osmosis</b>. Absorbed solutes lower the water potential inside the epithelial cells, so water moves from the lumen, which has the higher water potential, into the cells. Say osmosis, not diffusion, and state which way the water moves.",
+      "The sodium–potassium pump moves sodium ions out of the epithelial cell, so the sodium ion concentration is lower inside the cell than in the lumen. Sodium ions then move into the cell down this gradient through a <b>co-transport</b> protein, carrying glucose or an amino acid with them."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "haemo",
+    "title": "Haemoglobin and the dissociation curve",
+    "spec": "3.3.4.1",
+    "key": [
+      "Haemoglobins are a group of chemically similar proteins with a <b>quaternary structure</b>: four polypeptide chains, each with a <b>haem group</b> containing iron (Fe²⁺) that binds oxygen.",
+      "Haemoglobin <b>loads</b> (associates with) oxygen where the partial pressure of oxygen is high, such as the lungs, and <b>unloads</b> (dissociates) it where the partial pressure is low, such as respiring tissues.",
+      "<b>Affinity</b> is how readily haemoglobin binds oxygen.",
+      "The oxyhaemoglobin dissociation curve is S-shaped. Binding of the first oxygen changes the shape of the haemoglobin, making it easier for further oxygen molecules to bind: <b>cooperative binding</b>.",
+      "<b>Carbon monoxide</b> binds to haem groups and forms <b>carboxyhaemoglobin</b>. Fewer haem groups are left for oxygen, so the maximum saturation falls. The remaining haem groups hold oxygen more tightly, so less oxygen is unloaded where the partial pressure of oxygen is low."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "bohr",
+    "title": "The Bohr effect and different haemoglobins",
+    "spec": "3.3.4.1",
+    "key": [
+      "The <b>Bohr effect</b>: a higher concentration of carbon dioxide lowers the affinity of haemoglobin for oxygen. The curve shifts to the <b>right</b>, so more oxygen is unloaded in respiring tissues.",
+      "Carbon dioxide forms an acid in the blood, lowering the pH. This changes the shape of the haemoglobin.",
+      "Different organisms have different types of haemoglobin with different oxygen transport properties.",
+      "A curve to the <b>left</b> (higher affinity) suits a <b>foetus</b> or an animal in a <b>low-oxygen environment</b>. A curve to the <b>right</b> (lower affinity) suits a small, active animal with a high metabolic rate."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "circulation",
+    "title": "The mammalian circulatory system",
+    "spec": "3.3.4.1",
+    "key": [
+      "Mammals have a <b>closed, double circulatory system</b>: blood passes through the heart twice in each complete circuit – once to the lungs (pulmonary circulation) and once to the rest of the body (systemic circulation).",
+      "Blood is returned to the heart after the lungs, so it can be pumped to the body at a high pressure. The <b>septum</b> separates the ventricles. If there is an opening between them, blood can flow from the higher-pressure ventricle to the lower-pressure one.",
+      "Blood vessels to know: <b>vena cava</b> and <b>aorta</b> (body), <b>pulmonary artery</b> and <b>pulmonary vein</b> (lungs), <b>renal artery</b> and <b>renal vein</b> (kidneys).",
+      "The <b>coronary arteries</b> supply the heart muscle with oxygenated blood. A blockage can cause a myocardial infarction (heart attack)."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "heart",
+    "title": "The heart and the cardiac cycle",
+    "spec": "3.3.4.1",
+    "key": [
+      "The heart has two atria and two ventricles. <b>Atrioventricular valves</b> lie between the atria and ventricles; <b>semilunar valves</b> lie at the bases of the aorta and pulmonary artery.",
+      "Valves open and close because of <b>pressure differences</b>: blood pushes a valve open when the pressure behind it is higher, and shut when the pressure in front is higher. This keeps blood flowing one way.",
+      "The cardiac cycle: <b>atrial systole</b> (atria contract), <b>ventricular systole</b> (ventricles contract, AV valves close, semilunar valves open), <b>diastole</b> (heart muscle relaxes, semilunar valves close, chambers fill).",
+      "<b>Cardiac output = stroke volume × heart rate.</b>"
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "vessels",
+    "title": "Blood vessels and tissue fluid",
+    "spec": "3.3.4.1",
+    "key": [
+      "<b>Arteries</b>: thick walls with muscle and elastic tissue, narrow lumen and a smooth <span data-context-vocabulary='endothelium'>endothelium</span> (the inner lining). The elastic tissue stretches and recoils, keeping the pressure high and smoothing the flow. An outer coat containing protein (collagen) stops the wall splitting under high pressure.",
+      "<b>Arterioles</b>: muscle in the wall contracts or relaxes to control blood flow to tissues.",
+      "<b>Veins</b>: thin walls, wide lumen, valves to stop backflow; blood is at low pressure.",
+      "<b>Capillaries</b>: endothelium one cell thick, narrow, and very numerous, giving a large surface area and short diffusion distance.",
+      "<b>Tissue fluid</b> forms when capillary hydrostatic pressure drives water and small solutes out into the spaces between cells. Much of the plasma protein remains in the blood. The <b>lymphatic system</b> collects tissue fluid and returns it to the blood. In the simplified capillary model, lower hydrostatic pressure near the venule end can allow water to re-enter by <b>osmosis</b> when blood water potential is lower than that of the tissue fluid."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "cvd",
+    "title": "Cardiovascular disease: risk factors and data",
+    "spec": "3.3.4.1",
+    "key": [
+      "Risk factors for cardiovascular disease include smoking, high blood pressure, high blood cholesterol, lack of exercise, obesity, a diet high in salt or saturated fat, and genetic factors.",
+      "You need to analyse data on risk factors and the incidence of cardiovascular disease.",
+      "A <b>correlation</b> shows two variables change together. It does not show that one <b>causes</b> the other: other factors may be involved.",
+      "Evaluate evidence by looking at sample size, how representative the sample is, whether other variables were controlled, and whether different studies agree."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "xylem",
+    "title": "Xylem and the cohesion-tension theory",
+    "spec": "3.3.4.2",
+    "key": [
+      "<b>Xylem</b> is the tissue that transports water and mineral ions in solution. Xylem vessels are long, hollow tubes of dead cells with no end walls, strengthened by lignin.",
+      "<b>Cohesion-tension</b>: water evaporates from mesophyll cells into the air spaces and diffuses out through the stomata (<b>transpiration</b>). This makes the water potential of the mesophyll cells more negative, so water moves into them from the xylem.",
+      "This pulls water up the xylem, creating <b>tension</b>. Water molecules are held together by <b>hydrogen bonds</b> (<b>cohesion</b>), so a continuous column of water is pulled up. Water also sticks to the xylem walls (<b>adhesion</b>).",
+      "In a well-watered plant, transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement. Other conditions and changes in stomatal opening can affect the response. A <b>potometer</b> measures water uptake, which estimates transpiration."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "phloem",
+    "title": "Phloem and the mass flow hypothesis",
+    "spec": "3.3.4.2",
+    "key": [
+      "<b>Phloem</b> transports organic substances such as sucrose: <b>translocation</b>. It moves them from <b>sources</b> (where they are made or released, such as leaves) to <b>sinks</b> (where they are used or stored, such as roots, fruits, and growing tips).",
+      "<b>Mass flow hypothesis</b>: at the source, sucrose is actively loaded into the sieve tube elements (with the help of companion cells). This makes the water potential more negative, so water enters by osmosis from the xylem, raising the <b>hydrostatic pressure</b>.",
+      "At the sink, sucrose is removed and used in respiration or stored. Water leaves, so the hydrostatic pressure is lower. The solution flows from high to low pressure.",
+      "Evidence: <b>ringing experiments</b> (removing a ring of bark and phloem causes swelling above the ring) and <b>radioactive tracers</b> (¹⁴C from ¹⁴CO₂ appears in the phloem). Ringing and tracers support transport in phloem but do not alone establish the pressure-driven mechanism. Different rates in separate sieve tubes can be consistent with mass flow.",
+      "The solution moves by <b>mass flow</b>, not by diffusion along a pressure gradient. Sucrose is loaded by active transport, which can involve co-transport with H⁺ ions, and is unloaded at the sink by active transport or facilitated diffusion. Phloem carries other organic substances as well as sucrose, such as amino acids."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "ctx3",
+    "title": "Unfamiliar contexts: exchange and transport",
+    "spec": "3.3",
+    "key": [
+      "Find the familiar idea underneath: <b>surface area to volume ratio</b>, <b>diffusion gradients</b>, <b>haemoglobin’s affinity for oxygen</b>, or <b>water potential</b>.",
+      "If one part of a system changes, follow the chain: what happens to the gradient, then to the rate of exchange?",
+      "A dissociation curve to the <b>left</b> means a <b>higher affinity</b>: more oxygen is loaded at low partial pressures.",
+      "<b>Water</b> from the tissue fluid returns to the capillaries by <b>osmosis</b>, because plasma proteins make the water potential of the blood more negative. (Name water as the substance moving by osmosis.)",
+      "Cardiac output = stroke volume × heart rate."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "pass3",
+    "title": "Read the passage: geese over the Himalayas",
+    "spec": "3.3",
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "Numbers in a passage are there to be used: calculations often come from them.",
+      "This passage tests ventilation, haemoglobin, and exchange surfaces, in an animal you have not studied."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "pass3b",
+    "title": "Read the passage 2: aphids and phloem",
+    "spec": "3.3",
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "‘<b>Use the information in the passage and your own knowledge</b>’: use what the lines say, and add the A-level biology that the passage does not give.",
+      "The questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a3",
+    "topicTitle": "Exchange and transport",
+    "id": "bwater",
+    "title": "Beyond Spec (A/A*): water potential and tissue fluid",
+    "spec": "Beyond the specification",
+    "key": [
+      "<b>Read this first.</b> Some exam questions use a simplified model of water exchange in capillaries. This lesson compares that model with measurements of fluid exchange in the body.",
+      "<b>What water potential is.</b> It measures how strongly water tends to move. Pure water at atmospheric pressure is 0 kPa. In this model, water potential = solute potential + pressure potential. Dissolved solutes lower the <b>solute potential</b>. Pressure above atmospheric pressure raises the <b>pressure potential</b>, and tension can make it negative.",
+      "<b>Why not ‘water concentration’?</b> A plant cell in pure water stops gaining water, even though its cytoplasm still has more solute than the water outside. The cell wall pushes back on the swollen cell, raising its pressure potential until its water potential reaches 0 kPa – the same as the water outside. Concentration alone cannot explain this; water potential can.",
+      "<b>How water crosses.</b> Some water crosses the phospholipid bilayer directly, but much passes through channel proteins called <b>aquaporins</b>. Cells change how permeable they are to water by adding or removing aquaporins – this is how ADH acts on the collecting duct.",
+      "<b>Tissue fluid, measured.</b> In many tissues under steady conditions, capillaries continue to filter fluid and there is little sustained reabsorption near the venule end. Lymphatic vessels return most of the filtered fluid to the blood. <span data-context-vocabulary='oncotic-pressure'>Oncotic pressure</span> is the part of osmotic pressure due to proteins. The effect of retained plasma proteins generally opposes filtration.",
+      "<b>Apply the model named in the question.</b> Hydrostatic pressure drives filtration. If the question describes water re-entering a capillary, a lower blood water potential explains why water moves in by osmosis. If it asks how the lymphatic system returns tissue fluid, describe that route."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "dnachrom",
+    "title": "DNA, genes, and chromosomes",
+    "spec": "3.4.1",
+    "key": [
+      "Typical bacterial chromosomes are <b>circular</b> and are not enclosed in a nucleus. Their DNA binds proteins but is not packaged around histones like eukaryotic nuclear DNA.",
+      "In the nucleus of eukaryotic cells, DNA molecules are very <b>long</b>, <b>linear</b> and associated with proteins called <b>histones</b>. Together, a DNA molecule and its associated proteins form a <b>chromosome</b>.",
+      "Mitochondria and chloroplasts usually contain short, circular DNA, resembling typical bacterial DNA in shape.",
+      "A <b>gene</b> is a base sequence of DNA that codes for the amino acid sequence of a polypeptide or for a functional RNA (including ribosomal RNA and tRNA).",
+      "A gene occupies a fixed position, called a <b>locus</b>, on a particular DNA molecule.",
+      "Bacterial DNA is a double helix, like eukaryotic DNA, and has no introns. Bacteria may also contain small circular DNA molecules called <b>plasmids</b> as well as the main chromosome. When you compare DNA, refer to the DNA itself, not to the cell or nucleus as a whole."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "code",
+    "title": "The genetic code",
+    "spec": "3.4.1",
+    "key": [
+      "A sequence of three DNA bases, called a <b>triplet</b>, codes for a specific amino acid.",
+      "The genetic code is <b>nearly universal</b>: almost all organisms use the same triplet assignments. AQA calls this property universal. The code is also <b>non-overlapping</b> (each base is part of only one triplet in a reading frame) and <b>degenerate</b> (more than one triplet codes for most amino acids).",
+      "In eukaryotes, much of the nuclear DNA is <b>non-coding</b>: it does not code for polypeptides (or for functional RNA such as tRNA and rRNA). There are <b>multiple repeats</b> of base sequences <b>between</b> genes.",
+      "Within a gene, only some sequences, called <b>exons</b>, code for amino acids. These are separated by non-coding sequences called <b>introns</b>. Introns are non-coding, but they lie inside genes, so they are not the repeats between genes."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "rnas",
+    "title": "Genome, proteome, mRNA, and tRNA",
+    "spec": "3.4.2",
+    "key": [
+      "The <b>genome</b> is all the genetic material in a cell, including genes and other DNA. The <b>proteome</b> is the range of proteins a cell can produce. The proteins present can vary between cell types and conditions.",
+      "<b>mRNA</b> is a single, linear strand. Each set of three bases is a <b>codon</b>. In eukaryotic cells, it carries the code from the nucleus to ribosomes.",
+      "<b>tRNA</b> is a single strand folded into a clover-leaf shape, held by hydrogen bonds between base pairs. It has an <b>anticodon</b> at one end and an <b>amino acid binding site</b> at the other.",
+      "RNA contains ribose and uracil instead of deoxyribose and thymine."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "transcription",
+    "title": "Transcription and splicing",
+    "spec": "3.4.2",
+    "key": [
+      "In eukaryotic cells, <b>transcription</b> happens in the nucleus. The hydrogen bonds between the two DNA strands break, so the helix unwinds. One strand acts as a <b>template</b>.",
+      "Free RNA nucleotides line up by <b>complementary base pairing</b> (A with U, T with A, C with G, G with C).",
+      "<b>RNA polymerase</b> joins the RNA nucleotides together, forming phosphodiester bonds.",
+      "In <b>prokaryotes</b>, transcription produces mRNA directly. In <b>eukaryotes</b>, it produces <b>pre-mRNA</b>, which is <b>spliced</b> to remove the introns, forming mRNA."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "translation",
+    "title": "Translation",
+    "spec": "3.4.2",
+    "key": [
+      "<b>Translation</b> happens at the <b>ribosomes</b> in the cytoplasm.",
+      "The mRNA attaches to a ribosome. A <b>tRNA</b> with an anticodon complementary to the first codon brings its specific amino acid.",
+      "A second tRNA binds to the next codon. A <b>peptide bond</b> forms between the two amino acids. The ribosome moves along the mRNA, and the first tRNA leaves.",
+      "<b>ATP</b> provides the energy needed for this (for example, attaching amino acids to tRNA and forming peptide bonds).",
+      "Translation continues until a <b>stop codon</b> is reached."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "mutation",
+    "title": "Gene mutations",
+    "spec": "3.4.3",
+    "key": [
+      "<b>Gene mutations</b> are changes in the base sequence of DNA. A gene mutation produces a <b>new allele</b> of the gene. Mutations might arise during DNA replication.",
+      "A <b>substitution</b> replaces one base with another. Because the code is <b>degenerate</b>, the new triplet may code for the same amino acid, so there may be no change to the polypeptide.",
+      "Adding or deleting one base shifts the <b>reading frame</b>, changing how later bases are grouped into triplets; some resulting triplets can coincidentally remain the same. For example, inserting A after the first triplet in ATG CCC GAA gives ATG ACC CGA A… . The amino acid sequence may change and an early stop may result.",
+      "A change in the amino acid sequence can change the tertiary structure of a protein, for example the active site of an enzyme.",
+      "The mutation rate is increased by <b>mutagenic agents</b> such as ionising radiation and some chemicals.",
+      "A gene mutation does not always change the individual. It may have no effect if the code is degenerate, if the change is in an intron, or if the new allele is recessive. It may have a positive effect if the new polypeptide improves the protein’s properties, increasing the chance of survival and reproduction."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "chromut",
+    "title": "Chromosome mutations",
+    "spec": "3.4.3",
+    "key": [
+      "<b>Mutations in the number of chromosomes</b> can arise spontaneously by <b>chromosome non-disjunction</b> during meiosis.",
+      "In non-disjunction, homologous chromosomes or sister chromatids fail to separate. One gamete gets an extra chromosome and another gets one fewer.",
+      "If a gamete with an extra chromosome is fertilised, the zygote has three copies of that chromosome. An example is Down syndrome (three copies of chromosome 21)."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "meiosis",
+    "title": "Meiosis",
+    "spec": "3.4.3",
+    "key": [
+      "Crossing over and independent assortment during meiosis generate <b>genetic variation</b> among daughter cells.",
+      "From a diploid starting cell, <b>two nuclear divisions</b> normally produce <b>four haploid</b> daughter cells.",
+      "In <b>meiosis I</b>, homologous chromosomes pair up and are separated. In <b>meiosis II</b>, sister chromatids are separated.",
+      "Compare with mitosis: one division normally produces two genetically identical cells with the same chromosome number as the parent cell."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "meiosisvar",
+    "title": "How meiosis produces genetic variation",
+    "spec": "3.4.3",
+    "key": [
+      "<b>Independent segregation</b> of homologous chromosomes: the way each pair lines up in meiosis I is random, so the gametes get different combinations of maternal and paternal chromosomes.",
+      "<b>Crossing over</b>: homologous chromosomes pair and form <b>chiasmata</b>. Sections of chromatids are exchanged, producing new combinations of alleles.",
+      "Number of chromosome combinations from independent segregation = <b>2ⁿ</b>, where n = number of homologous pairs.",
+      "<b>Random fertilisation</b> of gametes adds more variation: (2ⁿ)² combinations for a zygote, ignoring crossing over."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "natsel",
+    "title": "Genetic diversity and natural selection",
+    "spec": "3.4.4",
+    "key": [
+      "<b>Genetic diversity</b> is the number of different alleles of genes in a population. It is a factor enabling natural selection to occur.",
+      "Natural selection: <b>random mutation</b> can produce new alleles. Some alleles are advantageous: individuals with them are more likely to <b>survive and reproduce</b> (reproductive success).",
+      "They pass the advantageous allele on to their offspring. Over many generations, the <b>frequency of the allele increases</b> in the population.",
+      "Mutations are random: they are not caused by the need to adapt.",
+      "In antibiotic resistance questions, the antibiotic is the <b>selection pressure</b>. Some bacteria already have the resistance <b>allele</b>; the antibiotic does not cause the mutation. Immunity (antibodies, white blood cells) is not the explanation."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "selection",
+    "title": "Directional and stabilising selection",
+    "spec": "3.4.4",
+    "key": [
+      "<b>Directional selection</b> favours individuals at one extreme of the range. The mean shifts. Example: antibiotic resistance in bacteria.",
+      "<b>Stabilising selection</b> favours individuals near the mean. The mean stays the same and the range (standard deviation) decreases. Example: human birth weights.",
+      "Natural selection can result in populations that are better adapted to their current environment over generations. Adaptations may be <b>anatomical</b> (structure), <b>physiological</b> (processes inside the body) or <b>behavioural</b> (what the organism does)."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "aseptic",
+    "title": "Aseptic technique and antimicrobials (RP6)",
+    "spec": "3.4.4 · RP6",
+    "key": [
+      "Required practical 6: use aseptic techniques to investigate the effect of antimicrobial substances on microbial growth.",
+      "<b>Aseptic technique</b> stops the culture being contaminated by other microorganisms, and stops the microorganisms escaping. It includes: disinfecting the bench, working near a Bunsen flame, flaming the neck of bottles, sterilising loops, and lifting the Petri dish lid only slightly.",
+      "Paper discs soaked in different antimicrobial substances are placed on a lawn of bacteria. A <b>control</b> disc contains the same solvent but no antimicrobial, so it tests the effect of the disc and solvent.",
+      "A <b>zone of inhibition</b> is the region around a disc without visible growth. Zone size depends on diffusion and concentration as well as susceptibility. For a circular total zone including the disc, area = πr².",
+      "Plates are taped (not fully sealed) and incubated at about 25 °C, to reduce the growth of human pathogens."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "species",
+    "title": "Species and courtship behaviour",
+    "spec": "3.4.5",
+    "key": [
+      "Two organisms belong to the same <b>species</b> if they are able to produce <b>fertile offspring</b>.",
+      "<b>Courtship behaviour</b> is a necessary precursor to successful mating. It enables individuals to recognise members of their <b>own species</b>, identify a mate that is capable of breeding, and synchronise mating.",
+      "Courtship behaviour is often species-specific, so it can contribute evidence for species classification."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "taxonomy",
+    "title": "Phylogenetic classification",
+    "spec": "3.4.5",
+    "key": [
+      "<b>Phylogenetic classification</b> groups species based on their evolutionary history (phylogeny).",
+      "It is <b>hierarchical</b>: small groups are placed inside larger groups, with no overlap.",
+      "The hierarchy is: <b>domain, kingdom, phylum, class, order, family, genus, species</b>.",
+      "Each species has a universally used scientific name in two parts (<b>binomial</b>): the genus name (capital letter) and the species name (lower case), e.g. <i>Homo sapiens</i>.",
+      "On a phylogenetic tree, the more recently two species share a common ancestor, the more closely related they are. The common ancestor is often extinct: species evolve from a shared ancestor, not from each other."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "biodiv",
+    "title": "Biodiversity and the index of diversity",
+    "spec": "3.4.6",
+    "key": [
+      "Biodiversity can relate to a range of habitats, from a small local habitat to the whole Earth.",
+      "<b>Species richness</b> is a measure of the number of different species in a community.",
+      "An <b>index of diversity</b> describes the relationship between the number of species in a community and the number of individuals in each species: <b>d = N(N − 1) ÷ Σn(n − 1)</b>, where N is the total number of organisms of all species and n is the number of each species. <a href='#practice-indiv' target='_blank' rel='noopener noreferrer'>Worked calculation and practice (opens in a new tab)</a>",
+      "Farming techniques (removing hedgerows, monoculture, pesticides, herbicides) reduce biodiversity. Conservation must be balanced with farming."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "investdiv",
+    "title": "Investigating genetic diversity",
+    "spec": "3.4.7",
+    "key": [
+      "Genetic diversity within, or between, species can be investigated by comparing: the frequency of observable characteristics, the <b>base sequence of DNA</b>, the <b>base sequence of mRNA</b> and the <b>amino acid sequence</b> of the proteins encoded.",
+      "The fewer the differences in sequence, the more closely related the species are.",
+      "Gene technology has changed the methods: scientists used to infer diversity from observable characteristics; now they can compare DNA and protein sequences directly, giving more detailed evidence."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "sampling",
+    "title": "Variation within a species: sampling and standard deviation",
+    "spec": "3.4.7",
+    "key": [
+      "Investigations of variation within a species involve <b>random sampling</b> and a <b>large enough sample</b>, to avoid bias and reduce the effect of chance.",
+      "The <b>mean</b> is the average value. The <b>standard deviation</b> (SD) measures the spread of values around the mean.",
+      "AQA questions may tell you that the <b>mean ± 2 SD</b> includes over 95% of the data. Work out mean − 2 SD and mean + 2 SD for each sample. If the two ranges <b>overlap</b>, the <b>difference</b> between the means is likely to be due to chance (no significant difference). If they do not overlap, the difference is unlikely to be due to chance. Write about the difference between the means, not about “the results”.",
+      "The standard deviation describes spread. It is not a statistical test."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "linkp1",
+    "title": "Linking ideas across Paper 1",
+    "spec": "3.1–3.4",
+    "key": [
+      "Paper 1 questions often link topics. The chain <b>gene → mRNA → amino acid sequence → tertiary structure → function</b> connects topic 4 to proteins and enzymes in topic 1, membranes in topic 2 and haemoglobin in topic 3.",
+      "Antibiotic resistance links antibiotics (topic 2), mutation (topic 4) and natural selection (topic 4).",
+      "Antigen variability (topic 2) comes from mutation of the genes that code for antigens.",
+      "Bonds and reactions recur: hydrogen bonds (DNA, tRNA, water), peptide bonds (translation, digestion), ester bonds (lipids), glycosidic bonds (carbohydrates)."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "wordp1",
+    "title": "Exam wording: Paper 1",
+    "spec": "3.1–3.4",
+    "key": [
+      "Mark schemes reward the right <b>meaning</b>. One wrong word can change the biology: <b>maltase</b> is an enzyme, <b>maltose</b> is a sugar.",
+      "Use the precise word: <b>resolution</b> (not magnification) explains why finer detail is seen; <b>allele</b> frequency (not gene frequency) changes in selection; ATP hydrolysis <b>releases</b> energy (energy is never produced or created); a mutation changes the <b>base sequence</b>, so different amino acids may be <b>coded for</b>.",
+      "<b>Complementary</b>, not ‘the same shape’ or ‘matching’: an active site is complementary to its substrate; an antibody is complementary to its antigen.",
+      "Learn the distinction, not a sentence to copy. The same word can be credited in one question and not in another, because the examiner is checking whether your answer shows the right biology."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "ctx4",
+    "title": "Unfamiliar contexts: genetic information and variation",
+    "spec": "3.4",
+    "key": [
+      "Find the familiar idea underneath: <b>transcription and translation</b>, <b>mutation</b>, <b>meiosis</b>, <b>natural selection</b> or <b>classification</b>.",
+      "A <b>single-base deletion</b> in a coding sequence shifts the <b>reading frame</b>, regrouping later bases into triplets; the amino acid sequence may change. A substitution changes at most one amino acid.",
+      "Natural selection acts on variation that <b>already exists</b>: individuals with an advantageous allele survive and reproduce more, so its frequency rises.",
+      "Comparing <b>DNA base sequences</b> or <b>amino acid sequences</b> shows how closely species are related.",
+      "Index of diversity, d = ⟦N(N − 1)|Σn(n − 1)⟧."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "pass4",
+    "title": "Read the passage: beaks and drought",
+    "spec": "3.4",
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "Separate what the passage <b>shows</b> from what it <b>does not show</b>: this is where evaluation marks come from.",
+      "This passage tests variation and natural selection in a real population you may not have studied."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a4",
+    "topicTitle": "DNA, variation & diversity",
+    "id": "pass4b",
+    "title": "Read the passage 2: where does the red panda belong?",
+    "spec": "3.4",
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "‘<b>Use the information in the passage and your own knowledge</b>’: use what the lines say, and add the A-level biology that the passage does not give.",
+      "The questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "lightdep",
+    "title": "The light-dependent reaction",
+    "spec": "3.5.1",
+    "key": [
+      "Photosynthesis has two stages. The <b>light-dependent reaction</b> happens on the <b>thylakoid membranes</b> of the chloroplast; the light-independent reaction happens in the <b>stroma</b>.",
+      "Light is absorbed by chlorophyll. This causes <b>photoionisation</b> of chlorophyll: electrons are excited and lost from the chlorophyll, leaving it positively charged.",
+      "Some of the energy from these electrons is conserved in the production of <b>ATP</b> and <b>reduced NADP</b>.",
+      "<b>Photolysis</b> of water: light splits water into <b>protons</b>, <b>electrons</b> and <b>oxygen</b>. The electrons replace those lost from chlorophyll."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "chemios",
+    "title": "ATP production by chemiosmosis",
+    "spec": "3.5.1 · 3.5.2",
+    "key": [
+      "The production of ATP involves <b>electron transfer</b> along an <b>electron transfer chain</b>, and <b>chemiosmosis</b>.",
+      "As electrons pass along the chain, they lose energy. This energy is used by <b>proton pumps</b> to move protons (H⁺) across a membrane, building up a <b>proton gradient</b>.",
+      "Protons diffuse back through <b>ATP synthase</b>, which uses the energy to make ATP from ADP and Pi.",
+      "In chloroplasts, protons are pumped into the <b>thylakoid space</b>. In mitochondria, protons are pumped into the <b>intermembrane space</b>."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "calvin",
+    "title": "The light-independent reaction",
+    "spec": "3.5.1",
+    "key": [
+      "The light-independent reaction (the <b>Calvin cycle</b>) happens in the <b>stroma</b>.",
+      "Carbon dioxide reacts with <b>ribulose bisphosphate (RuBP)</b> to form two molecules of <b>glycerate 3-phosphate (GP)</b>. This reaction is catalysed by the enzyme <b>rubisco</b>.",
+      "ATP and reduced NADP from the light-dependent reaction are used to reduce GP to <b>triose phosphate</b>. In an exam, write ‘triose phosphate’ in full rather than TP.",
+      "Some of the triose phosphate is used to <b>regenerate RuBP</b>, using ATP. Some is converted to useful organic substances, such as glucose, amino acids, and lipids."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "limiting",
+    "title": "Limiting factors and agriculture",
+    "spec": "3.5.1",
+    "key": [
+      "The rate of photosynthesis is limited by the factor in shortest supply: <b>light intensity</b>, <b>carbon dioxide concentration</b> or <b>temperature</b>.",
+      "On a graph, while the line is rising, the factor on the x-axis is limiting. Where it levels off, another factor is limiting.",
+      "Growers use these ideas to increase yield, for example in glasshouses: adding light, burning fuel to raise carbon dioxide and temperature – but only if the extra yield is worth the cost."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "chromat",
+    "title": "Chromatography of photosynthetic pigments (RP7)",
+    "spec": "3.5.1 · RP7",
+    "key": [
+      "Required practical 7: use chromatography to investigate the pigments isolated from leaves of different plants, for example leaves from shade-tolerant and shade-intolerant plants.",
+      "Grind the leaves with a solvent (such as propanone) to extract the pigments. Spot the extract repeatedly on a pencil <b>origin line</b>, drying between spots.",
+      "Place the paper in a solvent, with the origin <b>above</b> the solvent level. Remove before the solvent reaches the top and mark the <b>solvent front</b>.",
+      "<b>Rf = distance moved by the pigment ÷ distance moved by the solvent</b>, both measured from the origin. Use the centre of the pigment spot. Compare with reference pigments run under the same conditions to help identify a pigment.",
+      "Different pigments absorb different <b>wavelengths</b> of light, so having several lets a leaf absorb more light for photosynthesis."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "dcpip",
+    "title": "Dehydrogenase activity in chloroplasts (RP8)",
+    "spec": "3.5.1 · RP8",
+    "key": [
+      "Required practical 8: investigate the effect of a named factor on the rate of dehydrogenase activity in extracts of chloroplasts.",
+      "Grinding leaves in a <b>cold, isotonic, buffered</b> solution and filtering off debris produces a chloroplast-containing extract. Centrifugation can enrich the chloroplast fraction.",
+      "<b>DCPIP</b> is an artificial electron acceptor. The oxidised dye is blue under these conditions; the reduced dye is colourless. Chlorophyll can leave the suspension green.",
+      "A falling colorimeter absorbance follows the loss of blue dye. The readout is evidence of light-dependent electron transfer. Measuring carbon fixation or glucose production requires a different method."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "glycolysis",
+    "title": "Glycolysis",
+    "spec": "3.5.2",
+    "key": [
+      "Respiration produces ATP. <b>Glycolysis</b> is the first stage of both aerobic and anaerobic respiration. It happens in the <b>cytoplasm</b>.",
+      "Glucose is <b>phosphorylated</b> to glucose phosphate, using ATP.",
+      "Glucose phosphate is split to form <b>triose phosphate</b>.",
+      "Triose phosphate is <b>oxidised</b> to <b>pyruvate</b>, with a <b>net gain of ATP</b> and <b>reduced NAD</b>.",
+      "For each glucose: 2 ATP used, 4 ATP made, so a net gain of 2 ATP; and 2 reduced NAD."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "anaerobic",
+    "title": "Anaerobic respiration",
+    "spec": "3.5.2",
+    "key": [
+      "Without oxygen, pyruvate is converted to <b>lactate</b> (in animals and some bacteria) or to <b>ethanol and carbon dioxide</b> (in plants and fungi such as yeast).",
+      "These reactions <b>regenerate NAD</b> by oxidising reduced NAD. This allows glycolysis to continue, producing a small amount of ATP.",
+      "Anaerobic respiration produces much less ATP per glucose than aerobic respiration (2 compared with about 30–32)."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "krebs",
+    "title": "The link reaction and the Krebs cycle",
+    "spec": "3.5.2",
+    "key": [
+      "In aerobic respiration, pyruvate enters the <b>mitochondrial matrix</b> by active transport.",
+      "<b>Link reaction</b>: pyruvate is oxidised to acetate, producing <b>reduced NAD</b> and releasing <b>CO₂</b>. Acetate combines with <b>coenzyme A</b> to form <b>acetylcoenzyme A</b>.",
+      "<b>Krebs cycle</b>: acetylcoenzyme A reacts with a <b>four-carbon</b> molecule, releasing coenzyme A and producing a <b>six-carbon</b> molecule.",
+      "A series of oxidation–reduction reactions regenerates the four-carbon molecule. These produce <b>reduced coenzymes</b> (reduced NAD), <b>ATP</b> (by substrate-level phosphorylation) and release <b>CO₂</b>."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "oxphos",
+    "title": "Oxidative phosphorylation",
+    "spec": "3.5.2",
+    "key": [
+      "<b>Oxidative phosphorylation</b> makes most of the ATP in aerobic respiration. It happens on the <b>inner mitochondrial membrane</b>, which is folded into <b>cristae</b>.",
+      "Reduced coenzymes, such as reduced NAD, deliver electrons to the <b>electron transfer chain</b>. As electrons move along it, energy is used to pump protons into the <b>intermembrane space</b>.",
+      "Protons diffuse back into the matrix through <b>ATP synthase</b>, producing ATP (chemiosmosis).",
+      "<b>Oxygen is the final electron acceptor</b>. It combines with electrons and protons to form water."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "substrates",
+    "title": "Other respiratory substrates; comparing respiration and photosynthesis",
+    "spec": "3.5.2",
+    "key": [
+      "Lipids and proteins can also be used as <b>respiratory substrates</b>. Their breakdown products enter respiration at different stages.",
+      "Lipids are hydrolysed to <b>glycerol and fatty acids</b>. Fatty acids are broken into two-carbon fragments that form acetylcoenzyme A, releasing many reduced coenzymes – so lipids release more energy per gram than carbohydrates.",
+      "Amino acids from proteins are deaminated; their carbon skeletons can enter respiratory pathways at different stages.",
+      "Photosynthesis and respiration both make ATP by chemiosmosis. Photosynthesis reduces NADP; respiration reduces NAD."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "respiro",
+    "title": "Rate of respiration in single-celled organisms (RP9)",
+    "spec": "3.5.2 · RP9",
+    "key": [
+      "Required practical 9: investigate the effect of a named variable on the rate of respiration of cultures of single-celled organisms, such as baker’s yeast.",
+      "In the <b>methylene-blue method</b>, the indicator loses its blue colour as respiring yeast reduces it. With the same quantity of dye and endpoint, use <b>1 ÷ time</b> to compare rates.",
+      "In the <b>respirometer</b> method used in the questions, soda lime absorbs carbon dioxide. Oxygen uptake lowers chamber pressure and draws the marker towards the organisms. The displaced volume is <b>πr²l</b>, where r is the capillary radius and l is the distance moved.",
+      "Keep the apparatus at a stable temperature. A matched control with the same gas space and no live organisms shows marker movement from other causes."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "biomass",
+    "title": "Biomass and its energy",
+    "spec": "3.5.3",
+    "key": [
+      "Plants make organic compounds from carbon dioxide in the air or water. Some sugars are used as <b>respiratory substrates</b>; some are used to make biological molecules that contribute to plant <b>biomass</b>.",
+      "Biomass can be measured as the <b>mass of carbon</b> or the <b>dry mass</b> of tissue per given area.",
+      "The chemical energy store in dry biomass can be estimated using <b>calorimetry</b>: the sample is burned and the temperature rise of a known mass of water is measured.",
+      "To find dry mass, heat the sample without burning it, then reweigh until the mass stays <b>constant</b>."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "productivity",
+    "title": "Production, productivity, and energy transfer",
+    "spec": "3.5.3",
+    "key": [
+      "<b>Gross primary production (GPP)</b> is the chemical energy captured by producers in a given area or volume over a given time.",
+      "<b>Net primary production (NPP)</b> is the energy retained in producers’ new biomass after respiratory losses: <b>NPP = GPP − R</b>. NPP is available for plant growth and reproduction, and to other trophic levels.",
+      "Net production of consumers: <b>N = I − (F + R)</b>, where I is the chemical energy in ingested food, F is the energy lost in faeces and urine, and R is respiratory losses.",
+      "<b>Primary and secondary productivity</b> are rates of production per area or volume, expressed as biomass or energy per unit time, e.g. kJ ha⁻¹ year⁻¹.",
+      "Energy is lost between trophic levels in food that is not eaten or digested, in urine, and as heat from respiration. Write that it is lost, not ‘used up’."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "farming",
+    "title": "Farming practices and productivity",
+    "spec": "3.5.3",
+    "key": [
+      "Some farming practices aim to increase energy transfer to humans by <b>simplifying food webs</b>, reducing transfers to other food chains.",
+      "Examples include controlling pests and weeds, which can reduce competition and increase crop production.",
+      "Farmers can <b>reduce respiratory losses</b> by providing suitable warmth when conditions would otherwise be cold and limiting livestock movement. With other losses and intake comparable, more energy can be retained in growth."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "nitrogen",
+    "title": "The nitrogen cycle",
+    "spec": "3.5.4",
+    "key": [
+      "Nutrients are recycled within natural ecosystems. Microorganisms play a vital role.",
+      "<b>Saprobionts</b> decompose dead organisms and waste, releasing ammonium ions: <b>ammonification</b>.",
+      "<b>Nitrification</b>: nitrifying bacteria oxidise ammonium ions to nitrites and then to nitrates. This needs oxygen.",
+      "<b>Nitrogen fixation</b>: nitrogen-fixing bacteria (free-living or in root nodules) convert nitrogen gas to ammonia/ammonium.",
+      "<b>Denitrification</b>: in anaerobic (waterlogged) soil, denitrifying bacteria convert nitrates to nitrogen gas."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "phosphorus",
+    "title": "The phosphorus cycle and mycorrhizae",
+    "spec": "3.5.4",
+    "key": [
+      "Phosphate ions are found in rocks. <b>Weathering</b> and erosion release them into soil and water.",
+      "Plants absorb phosphate ions and use them to make <b>ATP, phospholipids, and nucleic acids</b>. Animals get phosphate by eating plants.",
+      "Saprobionts release phosphate ions from dead organisms and waste. Some phosphate forms sediments that become rock over long periods.",
+      "<b>Mycorrhizae</b> are associations between fungi and plant roots. The fungal hyphae increase the <b>surface area</b> for the uptake of water and inorganic ions (such as phosphate); the fungus receives carbohydrates from the plant."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "fertil",
+    "title": "Fertilisers, leaching, and eutrophication",
+    "spec": "3.5.4",
+    "key": [
+      "Harvesting crops and removing livestock transfers nitrogen- and phosphorus-containing compounds out of the ecosystem. <b>Fertilisers</b> replenish nutrients.",
+      "Manure and compost contain organic nutrients that can release ions through decomposition; some ions may already be readily available. Some <b>artificial fertilisers</b> supply soluble nitrate and phosphate; release rates vary.",
+      "<b>Leaching</b>: soluble ions are washed out of the soil by rain into rivers and lakes.",
+      "<b>Eutrophication</b>: extra nitrate and phosphate cause rapid growth of algae (an algal bloom). This blocks light, so submerged plants cannot photosynthesise and die. Saprobionts decompose the dead plants, using up oxygen in aerobic respiration. The oxygen concentration of the water falls, so fish and other aerobic organisms die."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "ctx5",
+    "title": "Unfamiliar contexts: energy transfers",
+    "spec": "3.5",
+    "key": [
+      "Find the familiar idea underneath: the <b>light-dependent</b> or <b>light-independent reaction</b>, <b>chemiosmosis</b>, <b>anaerobic respiration</b> or <b>energy transfer</b> between trophic levels.",
+      "If one step is blocked, follow what builds up and what runs out: for example, no ATP and reduced NADP means GP is not reduced to triose phosphate.",
+      "In <b>chemiosmosis</b>, protons diffuse back through <b>ATP synthase</b>, making ATP. Anything that stops this flow, or lets protons leak back another way, means less ATP.",
+      "Without oxygen as the final electron acceptor, cells rely on glycolysis and regenerate NAD by making <b>lactate</b> or <b>ethanol</b>.",
+      "Efficiency of energy transfer = ⟦energy in the next trophic level|energy in the level before⟧ × 100."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "pass5",
+    "title": "Read the passage: less ATP, more oxygen",
+    "spec": "3.5",
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "When a passage gives data, check exactly what was measured – and what was not.",
+      "This passage tests chemiosmosis, in a bacterium rather than a mitochondrion. The data are made up for practice."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a5",
+    "topicTitle": "Energy transfers",
+    "id": "pass5b",
+    "title": "Read the passage 2: coral bleaching",
+    "spec": "3.5",
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "‘<b>Use the information in the passage and your own knowledge</b>’: use what the lines say, and add the A-level biology that the passage does not give.",
+      "The questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "tropisms",
+    "title": "Tropisms and IAA",
+    "spec": "3.6.1.1",
+    "key": [
+      "Organisms increase their chance of survival by responding to changes in their environment.",
+      "In flowering plants, specific growth factors move from growing regions to other tissues, where they regulate growth in response to directional stimuli.",
+      "<b>Indoleacetic acid (IAA)</b> is a growth factor. In <b>shoots</b>, light causes IAA to move to the shaded side, where it causes <b>cell elongation</b>, so the shoot bends towards the light (positive phototropism).",
+      "In the relevant concentration range in <b>roots</b>, more IAA can <b>inhibit</b> cell elongation. Gravity causes IAA to collect on the lower side, so the upper side grows more and the root bends downwards (positive gravitropism).",
+      "A <b>tropism</b> is a growth response towards (positive) or away from (negative) a directional stimulus."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "taxes",
+    "title": "Taxes, kineses and animal responses (RP10)",
+    "spec": "3.6.1.1 · RP10",
+    "key": [
+      "A <b>taxis</b> is a directional movement of a whole organism towards (positive) or away from (negative) a stimulus.",
+      "A <b>kinesis</b> is a non-directional response: the rate of movement or turning changes with the intensity of the stimulus. Example: woodlice move faster and turn less in dry conditions, so they spend more time in damp places.",
+      "Required practical 10: investigate the effect of an environmental variable on the movement of an animal using a <b>choice chamber</b> or a <b>maze</b>.",
+      "Animals should be handled carefully and returned to their habitat; this is an ethical consideration."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "reflex",
+    "title": "Reflex arcs",
+    "spec": "3.6.1.1",
+    "key": [
+      "A simple reflex is a rapid, automatic (involuntary) response to a stimulus. It protects the body from harm.",
+      "A <b>reflex arc</b> involves three neurones: a <b>sensory neurone</b>, a <b>relay neurone</b> (in the central nervous system – the spinal cord for many reflexes, the brain for others such as the pupil and blink reflexes) and a <b>motor neurone</b>.",
+      "The pathway is: stimulus → receptor → sensory neurone → relay neurone → motor neurone → effector → response.",
+      "Reflexes are fast because few synapses are involved. Transmission across a synapse is much slower than conduction along an axon, because the neurotransmitter has to be released and diffuse across the cleft. No conscious decision is needed, even when the reflex passes through the brain."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "pacinian",
+    "title": "Receptors: the Pacinian corpuscle",
+    "spec": "3.6.1.2",
+    "key": [
+      "Receptors are <b>specific</b>: each responds to only one type of stimulus.",
+      "The <b>Pacinian corpuscle</b> detects mechanical pressure. The end of a sensory neurone is surrounded by layers of connective tissue (lamellae).",
+      "Pressure deforms the lamellae, which stretches the neurone membrane and opens <b>stretch-mediated sodium ion channels</b>.",
+      "Sodium ions diffuse in, producing a <b>generator potential</b>. If this reaches the <b>threshold</b>, an action potential is produced.",
+      "For example, if threshold is 10 mV above rest, a generator potential of 6 mV above rest is too small to trigger an action potential. A generator potential can vary in size; an action potential is all or nothing."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "eye",
+    "title": "Rods and cones",
+    "spec": "3.6.1.2",
+    "key": [
+      "The retina contains two types of photoreceptor: <b>rods</b> and <b>cones</b>. Differences between them are explained by their light-sensitive pigments and by their connections to neurones in the optic nerve.",
+      "<b>Rods</b>: many rods connect to one neurone (retinal convergence). Generator potentials from several rods <b>summate</b>, so the threshold is reached in dim light: <b>high sensitivity</b>, but <b>low visual acuity</b>. Rods give black-and-white vision.",
+      "<b>Cones</b>: in a simplified foveal pathway, individual cones can have separate connections through retinal neurones, preserving detail and giving <b>high visual acuity</b>. Cone pathways are generally less sensitive in dim light; connectivity varies across the retina.",
+      "There are three types of cone, sensitive to different wavelengths, giving colour vision. Cones are concentrated at the fovea."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "heartrate",
+    "title": "Myogenic stimulation of the heart",
+    "spec": "3.6.1.3",
+    "key": [
+      "Cardiac muscle is <b>myogenic</b>: it contracts without needing nervous stimulation.",
+      "The <b>sinoatrial node (SAN)</b> in the wall of the right atrium sends out a wave of electrical activity across the atria, so the atria contract.",
+      "A layer of non-conducting tissue stops the wave passing straight to the ventricles. The <b>atrioventricular node (AVN)</b> delays it, so the atria finish contracting first.",
+      "The wave passes down the <b>bundle of His</b> and through the <b>Purkyne tissue</b> in the ventricle walls, so the ventricles contract from the apex upwards."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "hrcontrol",
+    "title": "Control of heart rate",
+    "spec": "3.6.1.3",
+    "key": [
+      "Heart rate is controlled by a centre in the <b>medulla oblongata</b> of the brain.",
+      "<b>Chemoreceptors</b> in the aorta and carotid arteries detect changes in blood pH (caused by carbon dioxide). <b>Baroreceptors</b> (pressure receptors) in the walls of the aorta and the carotid arteries detect changes in blood pressure.",
+      "Impulses along <b>sympathetic</b> neurones to the SAN <b>increase</b> heart rate. Impulses along <b>parasympathetic</b> neurones to the SAN <b>decrease</b> heart rate.",
+      "During exercise, more CO₂ lowers blood pH → chemoreceptors → medulla → more impulses along sympathetic neurones → SAN → faster heart rate. In exam answers write <b>impulses</b>, not signals or messages."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "resting",
+    "title": "Neurones and the resting potential",
+    "spec": "3.6.2.1",
+    "key": [
+      "A myelinated motor neurone has a <b>cell body</b>, dendrites, a long <b>axon</b> covered by a <b>myelin sheath</b> (made by Schwann cells), with gaps called <b>nodes of Ranvier</b>.",
+      "At rest, the inside of the axon is negative compared with the outside: the <b>resting potential</b> is about <b>−70 mV</b>. The membrane is <b>polarised</b>.",
+      "The <b>sodium–potassium pump</b> actively transports 3 Na⁺ out for every 2 K⁺ in.",
+      "The membrane is more permeable to K⁺ (many K⁺ channels are open), so K⁺ diffuses back out. Na⁺ cannot easily diffuse back in."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "actionpot",
+    "title": "Action potentials",
+    "spec": "3.6.2.1",
+    "key": [
+      "A stimulus opens some sodium channels. Na⁺ diffuses in and the membrane <b>depolarises</b>.",
+      "If the <b>threshold</b> (about −55 mV) is reached, many <b>voltage-gated sodium channels</b> open, Na⁺ floods in, and the inside becomes positive (about +40 mV).",
+      "The sodium channels then close and <b>voltage-gated potassium channels</b> open. K⁺ diffuses out: <b>repolarisation</b>.",
+      "Continued K⁺ movement out briefly <b>hyperpolarises</b> the membrane. As voltage-gated K⁺ channels close, the potential returns towards rest. The sodium–potassium pump maintains the ion gradients.",
+      "Action potentials are <b>all-or-nothing</b>: if threshold is reached, an action potential of the same size is produced. A stronger stimulus produces <b>more frequent</b> action potentials, not bigger ones."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "speed",
+    "title": "Speed of conduction and the refractory period",
+    "spec": "3.6.2.1",
+    "key": [
+      "The speed of conduction is increased by <b>myelination</b> (saltatory conduction: local current spreads beneath myelin and action potentials are regenerated at the nodes of Ranvier), a larger <b>axon diameter</b> and a higher <b>temperature</b> (up to the point where proteins denature).",
+      "Immediately after an action potential, many voltage-gated sodium channels are inactivated and must recover before they can open again. During the early <b>refractory period</b>, that patch cannot generate another action potential.",
+      "Local current can spread in both directions. In normal propagation, the region just behind the impulse is still refractory, so the next action potential is generated ahead. The refractory period keeps impulses <b>separate</b> and limits their <b>maximum frequency</b>."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "synapse",
+    "title": "Synaptic transmission",
+    "spec": "3.6.2.2",
+    "key": [
+      "At a <b>cholinergic synapse</b>, an action potential arrives at the presynaptic knob. <b>Calcium ion channels</b> open and Ca²⁺ diffuses in.",
+      "Vesicles containing <b>acetylcholine</b> fuse with the presynaptic membrane and release it into the <b>synaptic cleft</b> by exocytosis.",
+      "Acetylcholine diffuses across the cleft and binds to <b>receptors</b> on the postsynaptic membrane. Sodium channels open, Na⁺ diffuses in, and the postsynaptic membrane depolarises.",
+      "<b>Acetylcholinesterase</b> hydrolyses acetylcholine; choline returns to the presynaptic knob and is reused to make acetylcholine.",
+      "At this synapse, acetylcholine is released from the presynaptic knob and binds to receptors on the postsynaptic membrane, so the signal crosses in one direction."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "summation",
+    "title": "Summation, inhibition, the neuromuscular junction, and drugs",
+    "spec": "3.6.2.2",
+    "key": [
+      "<b>Spatial summation</b>: several presynaptic neurones release neurotransmitter onto one postsynaptic neurone. <b>Temporal summation</b>: one presynaptic neurone releases neurotransmitter several times in quick succession. Either can bring the postsynaptic membrane to threshold.",
+      "<b>Inhibitory synapses</b> reduce the likelihood of an action potential. For example, if Cl⁻ enters or K⁺ leaves through opened channels, the postsynaptic membrane can become <b>hyperpolarised</b>, moving it further from threshold. The direction of ion movement depends on the gradients.",
+      "A <b>neuromuscular junction</b> is a synapse between a motor neurone and a muscle fibre. It is always excitatory.",
+      "Drugs can <b>stimulate</b> (e.g. mimic the neurotransmitter or inhibit the enzyme that breaks it down) or <b>inhibit</b> (e.g. block receptors) synaptic transmission."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "muscle",
+    "title": "Skeletal muscle structure",
+    "spec": "3.6.3",
+    "key": [
+      "Skeletal muscles act in <b>antagonistic pairs</b> against an incompressible skeleton: when one contracts, the other relaxes.",
+      "A muscle is made of muscle fibres, which contain <b>myofibrils</b>. Myofibrils are made of repeating units called <b>sarcomeres</b>.",
+      "Thin filaments are <b>actin</b>; thick filaments are <b>myosin</b>. Each sarcomere runs from one <b>Z line</b> to the next.",
+      "The <b>A band</b> is the length of the myosin; the <b>I band</b> has actin only; the <b>H zone</b> has myosin only. When a sarcomere contracts, the I band and H zone get shorter, but the A band stays the same."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "sliding",
+    "title": "The sliding filament theory (part 1)",
+    "spec": "3.6.3",
+    "key": [
+      "An action potential reaches the muscle fibre and spreads inside. The <b>sarcoplasmic reticulum</b> releases <b>calcium ions</b>.",
+      "Ca²⁺ causes <b>tropomyosin</b> to move, exposing the myosin-binding sites on actin.",
+      "<b>Myosin heads</b> (holding ADP and Pi) bind to actin, forming <b>actinomyosin cross-bridges</b>.",
+      "<b>Pivot (power stroke):</b> while attached, each head changes angle, pulling actin towards the centre of the sarcomere. This uses energy stored in the head when it was recocked. Pi, then ADP, is released from the head.",
+      "<b>ATP binds</b> to the myosin head, so the head detaches from actin.",
+      "<b>Recock:</b> Ca²⁺ activates ATP hydrolase, which hydrolyses the ATP to ADP and Pi. The energy released moves the head back into its high-energy (recocked) position, still holding ADP and Pi, ready to bind further along actin.",
+      "<b>Exam tip:</b> mark schemes credit ‘ATP hydrolysis provides energy to move the myosin head’, and accept pivot, power stroke or recock for that point. Still learn which movement is which, because they are different stages.",
+      "When stimulation stops, Ca²⁺ is actively transported back into the sarcoplasmic reticulum, and tropomyosin blocks the binding sites again."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "sliding2",
+    "title": "The sliding filament theory (part 2)",
+    "spec": "3.6.3",
+    "key": [
+      "An action potential reaches the muscle fibre and spreads inside. The <b>sarcoplasmic reticulum</b> releases <b>calcium ions</b>.",
+      "Ca²⁺ causes <b>tropomyosin</b> to move, exposing the myosin-binding sites on actin.",
+      "<b>Myosin heads</b> (holding ADP and Pi) bind to actin, forming <b>actinomyosin cross-bridges</b>.",
+      "<b>Pivot (power stroke):</b> while attached, each head changes angle, pulling actin towards the centre of the sarcomere. This uses energy stored in the head when it was recocked. Pi, then ADP, is released from the head.",
+      "<b>ATP binds</b> to the myosin head, so the head detaches from actin.",
+      "<b>Recock:</b> Ca²⁺ activates ATP hydrolase, which hydrolyses the ATP to ADP and Pi. The energy released moves the head back into its high-energy (recocked) position, still holding ADP and Pi, ready to bind further along actin.",
+      "<b>Exam tip:</b> mark schemes credit ‘ATP hydrolysis provides energy to move the myosin head’, and accept pivot, power stroke or recock for that point. Still learn which movement is which, because they are different stages.",
+      "When stimulation stops, Ca²⁺ is actively transported back into the sarcoplasmic reticulum, and tropomyosin blocks the binding sites again."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "fibres",
+    "title": "Phosphocreatine and fibre types",
+    "spec": "3.6.3",
+    "key": [
+      "<b>Phosphocreatine</b> is stored in both fibre types. Its phosphate can be transferred to ADP to regenerate ATP rapidly. This transfer does not directly require oxygen.",
+      "<b>Slow twitch fibres</b> contract more slowly and resist fatigue. Many mitochondria, abundant myoglobin and a rich capillary supply support aerobic respiration. Muscles that sustain posture usually have a high proportion of slow fibres.",
+      "<b>Fast twitch fibres</b> contract quickly. In the usual comparison, fibres suited to brief powerful contractions rely more on phosphocreatine and anaerobic ATP supply and fatigue sooner. Muscles contain mixtures of fibres, and some fast fibres have substantial aerobic capacity."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "homeo",
+    "title": "Principles of homeostasis",
+    "spec": "3.6.4.1",
+    "key": [
+      "<b>Homeostasis</b> in mammals involves physiological control systems that maintain the internal environment within restricted limits.",
+      "It is important to keep core temperature and blood pH stable, because they affect enzymes. Blood glucose must be stable to supply respiration and to keep a stable water potential.",
+      "<b>Negative feedback</b> restores systems to their original level. Having <b>separate mechanisms</b> for changes in each direction gives a greater degree of control.",
+      "<b>Positive feedback</b> amplifies a change, for example the opening of more sodium channels during an action potential."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "glucose",
+    "title": "Control of blood glucose",
+    "spec": "3.6.4.2",
+    "key": [
+      "Blood glucose is affected by diet, by the breakdown of glycogen and by <span data-context-vocabulary='gluconeogenesis'>gluconeogenesis</span>.",
+      "In the liver: <b>glycogenesis</b> converts glucose to glycogen; <b>glycogenolysis</b> breaks down glycogen and can supply glucose to the blood. <b>Gluconeogenesis</b> makes glucose from substances such as glycerol, lactate and some amino acids. These starting substances are not carbohydrates.",
+      "<b>Insulin</b> (from β cells) binds to receptors on target cells. It increases the number of <span data-context-vocabulary='glucose-carrier'>glucose carriers</span> (GLUT4) in muscle and fat cell membranes, increasing glucose uptake by facilitated diffusion. It also stimulates glycogen synthesis in liver and muscle.",
+      "<b>Glucagon</b> (from α cells) binds to receptors on liver cells and activates enzymes for glycogenolysis and gluconeogenesis.",
+      "<b>Adrenaline</b> also raises blood glucose by activating glycogenolysis."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "secondmsg",
+    "title": "The second messenger model",
+    "spec": "3.6.4.2",
+    "key": [
+      "Adrenaline and glucagon cannot enter cells. They act using the <b>second messenger model</b>.",
+      "The hormone binds to a specific receptor on the cell-surface membrane of a liver cell. This activates the enzyme <b>adenylate cyclase</b>.",
+      "Adenylate cyclase converts ATP into <b>cyclic AMP (cAMP)</b>, the second messenger.",
+      "cAMP activates <b>protein kinase</b>, which activates a series of enzymes that cause <b>glycogenolysis</b>."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "diabetes",
+    "title": "Diabetes",
+    "spec": "3.6.4.2",
+    "key": [
+      "<b>Type I diabetes</b>: the body cannot produce insulin (the β cells are destroyed by the immune system). It is controlled by insulin injections, matched to diet and exercise.",
+      "<b>Type II diabetes</b>: tissues respond less effectively to insulin and the pancreas may not supply enough insulin to compensate. It is linked to obesity and is controlled by diet, exercise, and sometimes drugs or insulin.",
+      "You need to evaluate the positions of health advisers and the food industry on the rising incidence of type II diabetes, for example sugar taxes, food labelling, and reformulation."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "glucal",
+    "title": "Glucose calibration curve (RP11)",
+    "spec": "3.6.4.2 · RP11",
+    "key": [
+      "Required practical 11: produce a dilution series of a glucose solution and use colorimetric techniques to produce a calibration curve, then use it to find the glucose concentration of an unknown sample (such as artificial urine).",
+      "Heat each standard with quantitative Benedict’s reagent. More glucose reduces more blue copper(II) ions and leaves a paler solution.",
+      "Let the white precipitate settle and transfer the liquid above it to a cuvette. In this example, use a distilled-water blank and measure absorbance at 680 nm. Plot absorbance against glucose concentration.",
+      "Read the unknown’s value within the calibration range. If you diluted the sample before the assay, multiply the estimate by the dilution factor."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "kidney",
+    "title": "The nephron: ultrafiltration and selective reabsorption",
+    "spec": "3.6.4.3",
+    "key": [
+      "The nephron has a <b>glomerulus</b> inside a <b>Bowman’s capsule</b>, a <b>proximal convoluted tubule</b>, a <b>loop of Henle</b>, a <b>distal convoluted tubule</b> and a <b>collecting duct</b>.",
+      "<b>Ultrafiltration</b>: the afferent arteriole is wider than the efferent arteriole, so hydrostatic pressure in the glomerulus is high. Water, glucose, ions and urea are forced into the Bowman’s capsule. Blood cells and large proteins stay in the blood.",
+      "<b>Selective reabsorption</b> in the proximal convoluted tubule: all the glucose is reabsorbed (by co-transport with sodium ions), along with many ions and much of the water (by osmosis).",
+      "Cells of the proximal convoluted tubule have <b>microvilli</b> and many <b>mitochondria</b>."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "loop",
+    "title": "The loop of Henle and the collecting duct",
+    "spec": "3.6.4.3",
+    "key": [
+      "The <b>ascending limb</b> of the loop of Henle actively transports sodium ions (and chloride ions) out into the medulla. It is <b>impermeable to water</b>.",
+      "This makes the water potential of the medulla <b>more negative</b> (high ion concentration), and more negative still deeper into the medulla.",
+      "Water leaves the <b>descending limb</b> by osmosis.",
+      "As filtrate passes down the <b>collecting duct</b> through the medulla, water leaves by osmosis and is reabsorbed into the blood.",
+      "Animals in dry habitats have <b>longer loops of Henle</b>, making the water potential of the medulla more negative, so more water is reabsorbed."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "adh",
+    "title": "ADH and the control of blood water potential",
+    "spec": "3.6.4.3",
+    "key": [
+      "The <b>hypothalamus</b> detects that the water potential of the blood has become more negative. ADH is made in the hypothalamus.",
+      "The <b>posterior pituitary</b> releases more <b>antidiuretic hormone (ADH)</b> into the blood.",
+      "ADH binds to receptors on cells of the <b>distal convoluted tubule</b> and <b>collecting duct</b>, making their membranes more permeable to water.",
+      "More water is reabsorbed by osmosis, so a small volume of concentrated urine is produced. When blood water potential becomes less negative, less ADH is released (negative feedback). The medulla needs a lower water potential than the duct fluid for net water reabsorption. The loop of Henle helps establish this gradient; ADH changes duct permeability."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "ctx6",
+    "title": "Unfamiliar contexts: responding to change",
+    "spec": "3.6",
+    "key": [
+      "Find the familiar idea underneath: <b>action potentials</b>, <b>synaptic transmission</b>, <b>receptors</b>, <b>muscle contraction</b> or <b>homeostasis</b>.",
+      "If a drug acts on one step of synaptic transmission, follow every step after it: calcium ions, vesicles, neurotransmitter, receptors, sodium ions, depolarisation.",
+      "No sodium ions entering means no depolarisation, so no action potential.",
+      "Several <b>rods</b> connect to one neurone, so their generator potentials combine (summation): rods are sensitive in dim light.",
+      "A longer loop of Henle makes the water potential of the medulla more negative, so more water is reabsorbed."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "pass6",
+    "title": "Read the passage: botulinum toxin",
+    "spec": "3.6",
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "When a passage compares two things (here, two poisons), expect a question that asks you to contrast them.",
+      "This passage tests synaptic transmission at a neuromuscular junction and muscle contraction."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a6",
+    "topicTitle": "Responding to change",
+    "id": "pass6b",
+    "title": "Read the passage 2: the Venus flytrap",
+    "spec": "3.6",
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "‘<b>Use the information in the passage and your own knowledge</b>’: use what the lines say, and add the A-level biology that the passage does not give.",
+      "The questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "genterms",
+    "title": "Genetic terms and monohybrid crosses",
+    "spec": "3.7.1",
+    "key": [
+      "The <b>genotype</b> is the combination of gene versions an organism carries. The <b>phenotype</b> is what you can observe or measure about an organism, shaped by its genotype and environment.",
+      "Alleles may be <b>dominant</b>, <b>recessive</b> or <b>codominant</b>. A diploid individual is <b>homozygous</b> at a locus if its alleles are the same, or <b>heterozygous</b> if they differ.",
+      "A <b>monohybrid cross</b> follows one gene. If T is completely dominant to t and offspring have equal survival, Tt × Tt produces gametes T and t from each parent. Random fertilisation gives 1 TT : 2 Tt : 1 tt, or an expected 3 dominant : 1 recessive phenotype ratio.",
+      "Observed ratios rarely match expected ratios exactly, because fertilisation is random and samples are small."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "codom",
+    "title": "Codominance and multiple alleles",
+    "spec": "3.7.1",
+    "key": [
+      "<b>Codominant</b> alleles are both expressed in the phenotype of a heterozygote.",
+      "Codominant alleles are written as a letter for the gene with superscripts for the alleles, such as Cᴿ and Cᵂ.",
+      "Some genes have <b>multiple alleles</b> – more than two alleles exist in the population, but each individual has only two.",
+      "In the ABO model, Iᴬ and Iᴮ are codominant: group AB red blood cells carry both A and B antigens. Both alleles are dominant to Iᴼ. In incomplete dominance the heterozygote has an intermediate phenotype, such as pink snapdragon flowers."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "sexlink",
+    "title": "Sex linkage",
+    "spec": "3.7.1",
+    "key": [
+      "In humans, females are XX and males are XY.",
+      "A <b>sex-linked</b> gene is carried on a sex chromosome – usually the X. The Y chromosome is smaller and does not carry most of these genes.",
+      "In the usual XX/XY model, a male has one X; for an X-linked gene absent from the Y, a recessive allele on that X is expressed. Such conditions are generally more common in males.",
+      "Write the allele as a superscript on the X: Xᴴ and Xʰ. For a gene absent from the Y, show no allele on Y. For XᴴXʰ × XᴴY, one of four equally likely offspring is XʰY: probability of an affected son is ¼, but probability of being affected given a son is ½.",
+      "A father passes his X to all his daughters and his Y to all his sons."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "dihybrid",
+    "title": "Dihybrid crosses",
+    "spec": "3.7.1",
+    "key": [
+      "A <b>dihybrid cross</b> follows two genes at once.",
+      "Each gamete has <b>one allele of each gene</b>. A parent AaBb makes four types of gamete in equal numbers: AB, Ab, aB and ab – if the genes are on different chromosomes.",
+      "With complete dominance at both loci, no gene interaction and equal survival, AaBb × AaBb gives an expected phenotype ratio of <b>9 : 3 : 3 : 1</b>: 9 A_B_, 3 A_bb, 3 aaB_ and 1 aabb. An underscore represents either allele.",
+      "Under the same assumptions, AaBb × aabb (a test cross) gives 1 : 1 : 1 : 1: the recessive parent always supplies ab, so offspring reveal the four equally likely gametes from AaBb.",
+      "These ratios require independent assortment. Linked loci can produce unequal gamete frequencies; crossing over can make recombinant gametes, so infer linkage from the evidence rather than a ratio alone."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "linkage",
+    "title": "Autosomal linkage",
+    "spec": "3.7.1",
+    "key": [
+      "Genes on the same autosome (a chromosome that is not a sex chromosome) are <b>linked</b>.",
+      "Linked genes do not segregate independently: the alleles on one chromosome tend to be <b>inherited together</b>.",
+      "In a test cross, closely linked loci give more non-recombinant than recombinant offspring. Widely separated loci on the same chromosome can give frequencies close to independent assortment.",
+      "<b>Crossing over</b> between the two loci produces a few <b>recombinant</b> gametes with new combinations. These are fewer because crossing over between two nearby loci is rare."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "epistasis",
+    "title": "Epistasis",
+    "spec": "3.7.1",
+    "key": [
+      "<b>Epistasis</b> is when one gene affects or masks the expression of another gene.",
+      "It often happens when two genes control steps in the same <b>metabolic pathway</b>. If the enzyme for the first step is not made, the second gene cannot have its effect.",
+      "Epistasis changes the 9 : 3 : 3 : 1 ratio – for example to 9 : 3 : 4 or 9 : 7 – because some classes look the same.",
+      "You do not need to learn the ratios. Work them out from the information given."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "chisq",
+    "title": "The chi-squared test",
+    "spec": "3.7.1",
+    "key": [
+      "The <b>chi-squared (χ²) test</b> compares observed counts with the counts predicted by a model.",
+      "For a genetic cross, the <b>null hypothesis</b> is that the offspring follow the stated expected proportions. Sample counts can depart from the proportions by chance.",
+      "χ² = Σ⟦(O − E)²|E⟧. For these genetic crosses, degrees of freedom = number of categories − 1.",
+      "An upper-tail χ² value above the critical value at the 5% level is in the rejection region.",
+      "Below the critical value, do not reject the null hypothesis. The sample does not establish that the expected proportions are true."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "genepool",
+    "title": "Populations, gene pools and allele frequencies",
+    "spec": "3.7.2",
+    "key": [
+      "At one gene, each person (or other diploid organism) inherits <b>two alleles</b>: one from each parent. So every individual carries two copies of the gene.",
+      "A <b>population</b> is a group of organisms of the same species occupying a particular space at a particular time that can potentially interbreed.",
+      "The <b>gene pool</b> is all the alleles of all the genes in a population. <b>Allele frequency</b> is the fraction of all copies of a gene in a population that are a particular allele.",
+      "Count <b>alleles</b>, not individuals: <i>n</i> individuals carry 2<i>n</i> copies of the gene. At a gene with two alleles, the allele frequencies add to 1.",
+      "The <b>Hardy–Weinberg principle</b> predicts that allele frequencies will not change from generation to generation, provided there is no selection, mutation, or migration, mating is random and the population is large."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "hweq",
+    "title": "The Hardy–Weinberg equations",
+    "spec": "3.7.2",
+    "key": [
+      "At a gene with two alleles, <b>p</b> is the frequency of the dominant allele and <b>q</b> is the frequency of the recessive allele. <b>p + q = 1</b>.",
+      "In <b>p² + 2pq + q² = 1</b>, each term is a genotype frequency: <b>p²</b> homozygous dominant (AA), <b>2pq</b> heterozygous (Aa) and <b>q²</b> homozygous recessive (aa).",
+      "p and q are allele frequencies; p², 2pq and q² are genotype frequencies (shares of individuals). The heterozygote term is 2pq, not pq."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "hardy",
+    "title": "Hardy–Weinberg calculations",
+    "spec": "3.7.2",
+    "key": [
+      "Work in this order: the recessive phenotype gives <b>q²</b>, then <b>q</b>, then <b>p</b>, then the term the question asks for.",
+      "If all aa individuals and only aa individuals show the recessive phenotype, its frequency estimates <b>q²</b> at equilibrium. Take the square root to find q, then use p = 1 − q.",
+      "<b>2pq</b> is the frequency of heterozygotes (carriers of a recessive allele). Multiply a frequency by the population size only if a number of individuals is asked for.",
+      "The calculation applies only at equilibrium. Selection, mutation, migration, non-random mating or a small population can change allele frequencies."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "varsel",
+    "title": "Variation and types of selection",
+    "spec": "3.7.3",
+    "key": [
+      "Individuals in a population show variation in phenotype, caused by genetic and environmental factors.",
+      "<b>Mutation</b> creates new alleles. Independent assortment and crossing over in <b>meiosis</b>, followed by random fertilisation, produce new combinations of existing alleles.",
+      "Predation, disease and competition result in <b>differential survival and reproduction</b>: natural selection. Organisms with advantageous phenotypes are more likely to produce offspring and pass on their favourable alleles.",
+      "<b>Stabilising</b> selection favours intermediate phenotypes; <b>directional</b> selection favours one extreme; <b>disruptive</b> selection favours both extremes over intermediate phenotypes. Changes in the distribution depend on heritable variation and reproductive success.",
+      "Selection changes <b>allele frequencies</b> in a population: this is evolution."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "speciation",
+    "title": "Speciation and genetic drift",
+    "spec": "3.7.3",
+    "key": [
+      "<b>Speciation</b> is the formation of new species from existing ones.",
+      "Reduced gene flow allows populations to diverge: mutation, natural selection and genetic drift can change allele frequencies differently. Reproductive isolation can develop gradually; complete isolation need not exist at the outset.",
+      "If the populations diverge until they can no longer interbreed to produce fertile offspring, they are separate species.",
+      "<b>Allopatric</b> speciation: the populations are separated geographically. <b>Sympatric</b> speciation: they live in the same area but are separated in another way, such as breeding at different times.",
+      "<b>Genetic drift</b> is a change in allele frequency due to chance. It is important in <b>small populations</b>."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "ecosys",
+    "title": "Populations, communities, and niches",
+    "spec": "3.7.4",
+    "key": [
+      "Populations of different species form a <b>community</b>. A community and the non-living components of its environment together form an <b>ecosystem</b>. Ecosystems range from very small to very large.",
+      "A species’ <b>niche</b> includes the conditions and resources it uses and its interactions with other organisms. For example, two bird species in one woodland may use different food or feeding sites, reducing competition.",
+      "The <b>carrying capacity</b> is the population size an environment can sustain under its current conditions; it can change as resources and other conditions change.",
+      "Population size can vary as a result of <b>abiotic factors</b> (non-living, such as temperature, light, pH, water) and <b>biotic factors</b> (interactions between organisms: competition and predation)."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "interact",
+    "title": "Competition and predation",
+    "spec": "3.7.4",
+    "key": [
+      "<b>Intraspecific</b> competition is between members of the same species. <b>Interspecific</b> competition is between members of different species.",
+      "Organisms compete for resources: food, water, light, mineral ions, space, mates.",
+      "In a simplified <b>predator–prey</b> model, populations may cycle. More prey can support predator survival and reproduction. Increased predation can reduce prey numbers, leaving less food for predators.",
+      "In a simple cycle, predator peaks lag behind prey peaks because predator survival and reproduction respond over time. Real populations need not cycle regularly; compare numbers only when axes and units permit.",
+      "To explain effects on plants, link the resource to a process: fewer nitrate ions → less protein and DNA made → less growth."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "niche",
+    "title": "Niche overlap and coexistence",
+    "spec": "3.7.4",
+    "key": [
+      "Where two species use the same limiting resource, their niches <b>overlap</b> and they compete (interspecific competition).",
+      "If the overlap is complete and the resource is limited, the better competitor can exclude the other species from the habitat. Gause’s Paramecium cultures show this. The term is not named in the specification, but it explains the outcome.",
+      "Species can coexist where their niches differ enough to reduce competition: in space (robins and blue tits), in diet (kestrels and buzzards) or in time (bluebells and trees).",
+      "To explain coexistence, name the resource, say how the two species use it differently, and link this to less competition."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "capacity",
+    "title": "Carrying capacity and population size",
+    "spec": "3.7.4",
+    "key": [
+      "A population grows slowly, then rapidly, then levels off: an S-shaped curve. It levels off around the <b>carrying capacity</b>, the population size the environment can support.",
+      "Use the term carrying capacity, not ‘maximum population’. Real populations fluctuate around it.",
+      "The carrying capacity is set by abiotic factors (such as temperature, light, pH and water availability) and by interspecific competition, intraspecific competition and predation.",
+      "To explain why a population stops growing, name the specific factor (for example glucose concentration, not ‘lack of food’) and link it to fewer individuals surviving and reproducing."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "fieldwork",
+    "title": "Quadrats and transects (RP12)",
+    "spec": "3.7.4",
+    "key": [
+      "<b>Random sampling</b> reduces selection bias but does not guarantee a representative sample. Lay out two tapes as axes, use a random number generator to get coordinates, and place the quadrat there.",
+      "Sample across the area of interest. A <b>running mean</b> shows how the estimate changes as you sample and can help judge when it has stabilised. Check that the sampling locations cover the area of interest.",
+      "To estimate population size, multiply mean number per quadrat by habitat area ÷ quadrat area. For example, 5 plants per 0.25 m² quadrat over 100 m² gives 5 × (⟦100|0.25⟧) = 2000 plants. The estimate relies on samples representing the habitat.",
+      "A <b>transect</b> is used where conditions change along a line (systematic sampling). Place quadrats at regular intervals along a tape.",
+      "Abundance can be measured as a count, as percentage cover, or as frequency. Measure the abiotic factor (such as light intensity or soil pH) at each quadrat."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "mrrc",
+    "title": "Mark–release–recapture",
+    "spec": "3.7.4",
+    "key": [
+      "<b>Mark–release–recapture</b> is used to estimate the population of a motile (moving) species.",
+      "Catch a sample, mark them and release them. Allow time for them to mix with the rest of the population, then catch a second sample.",
+      "Estimate population = ⟦number marked and released × total caught in second sample|number marked in second sample⟧. For example, 40 marked, 50 caught later and 10 marked recaptured gives 40 × ⟦50|10⟧ = 200. This assumes the sample’s marked fraction estimates the population’s.",
+      "Assumptions: marked animals mix with the population; marks remain visible and do not change survival or the chance of capture; marked and unmarked animals are equally likely to be caught; and births, deaths, immigration and emigration are negligible during sampling.",
+      "If marks are lost, fewer marked animals are recognised and the estimate is too high. The second sample can contain marked and unmarked animals; if none are recognised as marked, this estimate cannot be calculated."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "succession",
+    "title": "Succession",
+    "spec": "3.7.4",
+    "key": [
+      "In <b>primary succession</b>, <b>pioneer species</b> colonise a surface without soil. A relatively stable <b>climax community</b> can develop under prevailing conditions.",
+      "Pioneer species can survive hostile abiotic conditions, such as bare rock with no soil.",
+      "Pioneers can weather rock and add organic material when they die and decompose. Developing soil retains more water and mineral ions, allowing plants with different requirements to establish.",
+      "This makes it <b>more suitable for other species</b> with different adaptations, which may out-compete the earlier species.",
+      "During succession, biodiversity often increases. A climax community can remain relatively stable while still changing over time."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "conserve",
+    "title": "Conservation",
+    "spec": "3.7.4",
+    "key": [
+      "<b>Conservation</b> of habitats frequently involves the <b>management of succession</b>.",
+      "Many rare species live in habitats from the middle of succession, such as heathland or chalk grassland. Where climate and soil favour trees, a loss of grazing or cutting can allow scrub or woodland to develop.",
+      "Succession can be held back by grazing, mowing, cutting, coppicing, or controlled burning.",
+      "Which way to manage depends on the stage the rare species need: hold succession back for open habitats such as heathland, and let it continue if the species need scrub or woodland.",
+      "There is often a <b>conflict</b> between human needs (farming, housing, income) and conservation. Managing this conflict helps keep natural resources <b>sustainable</b>.",
+      "When evaluating, use the evidence given and consider both the conservation and the human side."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "ctx7",
+    "title": "Unfamiliar contexts: genetics, populations, and ecosystems",
+    "spec": "3.7",
+    "key": [
+      "Find the familiar idea underneath: a <b>genetic cross</b>, <b>Hardy–Weinberg</b>, <b>selection and speciation</b>, <b>competition</b> or <b>succession</b>.",
+      "At a two-allele locus in Hardy–Weinberg equilibrium, the expected genotype frequencies are p², 2pq and q². Use the phenotype frequency for q² only if it identifies the aa individuals.",
+      "Linked loci tend to be inherited together. <b>Crossing over</b> between them can generate recombinant combinations; for sufficiently close loci, non-recombinant combinations are generally more frequent.",
+      "Reduced gene flow can allow populations to diverge in allele frequencies. Reproductive isolation may eventually develop so they cannot interbreed to produce fertile offspring.",
+      "Low genetic diversity gives fewer heritable variants, which can reduce the chance that some individuals survive a new selection pressure; survival still depends on the variants present and the pressure."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "pass7",
+    "title": "Read the passage: red and grey squirrels",
+    "spec": "3.7",
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "A passage often gives more than one cause. Questions may ask which evidence supports which cause.",
+      "This passage tests competition, niches, population size, and conservation."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "pass7b",
+    "title": "Read the passage 2: rabbits and myxomatosis",
+    "spec": "3.7",
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "‘<b>Use the information in the passage and your own knowledge</b>’: use what the lines say, and add the A-level biology that the passage does not give.",
+      "The questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a7",
+    "topicTitle": "Inheritance & ecosystems",
+    "id": "pedigree",
+    "title": "Family trees: dominant, recessive, or sex-linked?",
+    "spec": "3.7.1",
+    "key": [
+      "In a family tree, <b>squares</b> are males and <b>circles</b> are females. <b>Shaded</b> shapes are affected. A horizontal line joins two parents; lines below lead to their children.",
+      "For a single <b>autosomal recessive</b> trait, two unaffected parents with an affected child must both be heterozygous.",
+      "For a single <b>autosomal dominant</b> trait, two affected parents with an unaffected child must both be heterozygous.",
+      "How common a phenotype is in the family tells you <b>nothing</b> about which allele is dominant. Use two parents and their child.",
+      "A son gets his X from his mother. A daughter gets an X from each parent. So a recessive allele <b>cannot be X-linked</b> if an affected daughter has an unaffected father.",
+      "Distinguish joint and conditional probabilities. For XᴴXʰ × XᴴY, P(affected son) = ½ × ½ = ¼; given the child is a son, P(affected) = ½. Each birth is a separate event under this model."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "mut8",
+    "title": "Gene mutations and protein structure",
+    "spec": "3.8.1",
+    "key": [
+      "Gene mutations might arise during DNA replication. They include <b>addition, deletion, substitution, inversion, duplication, and translocation</b> of bases.",
+      "Gene mutations occur spontaneously. The mutation rate is increased by <b>mutagenic agents</b>.",
+      "Some mutations change only one triplet. Because the genetic code is <b>degenerate</b>, not all of these change the amino acid sequence.",
+      "Some mutations change all the base triplets downstream: a <b>frame shift</b>.",
+      "A change in the amino acid sequence can change the tertiary structure – for an enzyme, the active site may no longer be complementary to the substrate.",
+      "A mutation in <b>non-coding DNA</b>, such as the promoter next to a gene, does not change any triplet or amino acid. It can still change how much of the protein is made, for example if RNA polymerase binds less well, so less is transcribed and translated."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "stemcells",
+    "title": "Totipotency and stem cells",
+    "spec": "3.8.2.1",
+    "key": [
+      "<b>Totipotent</b> cells can divide and produce any type of body cell. As cells specialise, they express different sets of genes. DNA is transcribed into RNA and mRNA is translated into polypeptides. The resulting proteins help give specialised cells their structures and functions.",
+      "For example, a developing red blood cell makes haemoglobin as it specialises. Detecting haemoglobin shows that a characteristic protein is present. Evidence that it binds oxygen is a separate check of function.",
+      "Totipotent cells occur only for a limited time in early mammalian embryos.",
+      "<b>Pluripotent</b> cells are found in embryos. <b>Multipotent</b> and <b>unipotent</b> cells are found in mature mammals and can divide to form a limited number of different cell types.",
+      "Unipotent cells in the heart can form cardiomyocytes.",
+      "<b>Induced pluripotent stem cells (iPS cells)</b> can be produced from adult somatic cells using appropriate protein transcription factors.",
+      "Pluripotent stem cells can divide in unlimited numbers and could be used to treat human disorders.",
+      "To <b>evaluate</b> a stem cell treatment, give benefits and risks, then any ethical issue with its reason. Collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells are made from the patient’s own body cells, so no embryo is destroyed and rejection is less likely. Any dividing stem cells could divide uncontrollably and form a tumour."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "transfac",
+    "title": "Transcription factors and oestrogen",
+    "spec": "3.8.2.2",
+    "key": [
+      "In eukaryotes, <b>transcription</b> of target genes can be stimulated or inhibited when specific <b>transcription factors</b> move from the cytoplasm into the nucleus.",
+      "A transcription factor binds to a specific regulatory DNA sequence. Depending on the factor and the gene, this can promote or inhibit transcription.",
+      "<b>Oestrogen</b> is a steroid hormone. It is lipid-soluble, so it diffuses through the cell-surface membrane.",
+      "Oestrogen binds to an intracellular receptor. The activated receptor acts as a transcription factor. It can bind to DNA and stimulate transcription of a target gene."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "epigen",
+    "title": "Epigenetics: methylation and acetylation",
+    "spec": "3.8.2.2",
+    "key": [
+      "<b>Epigenetics</b> involves heritable changes in gene function <b>without changes to the base sequence of DNA</b>. Some epigenetic changes arise during development; environmental factors can also influence them.",
+      "<b>Increased methylation of DNA</b> (methyl groups added to cytosine bases) can inhibit transcription, for example by reducing access to a gene’s promoter. The effect depends on where methylation occurs.",
+      "<b>Decreased acetylation of histones</b> can make chromatin more condensed, reducing access to DNA and inhibiting transcription.",
+      "In this model: increased promoter methylation or decreased histone acetylation can reduce transcription. Increased access alone does not guarantee transcription; suitable transcription factors are also needed."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "rnai",
+    "title": "RNA interference",
+    "spec": "3.8.2.2",
+    "key": [
+      "In eukaryotes and some prokaryotes, <b>translation</b> of the mRNA produced from target genes can be inhibited by <b>RNA interference (RNAi)</b>.",
+      "Small interfering RNA (<b>siRNA</b>) is a short, double-stranded RNA. One strand joins a protein complex.",
+      "The siRNA strand is complementary to part of the target mRNA, so it binds by complementary base pairing.",
+      "The mRNA is then cut up, so it cannot be translated. The gene is transcribed, but no protein is made.",
+      "In an unfamiliar context, a single-stranded RNA that is complementary to an mRNA (called antisense RNA in some questions) acts in the same way: it binds to the mRNA, not to the gene, so the mRNA is broken down or cannot be translated."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "cancer",
+    "title": "Gene expression and cancer",
+    "spec": "3.8.2.3",
+    "key": [
+      "<b>Benign</b> tumours remain localised. <b>Malignant</b> tumours invade neighbouring tissues and can spread to distant sites (metastasis). Growth rates vary. A rapidly growing mass alone does not show invasion.",
+      "<b>Tumour suppressor genes</b> help control cell division. Their roles vary, including limiting division or repairing DNA. A mutation that stops them working – or abnormal <b>increased methylation</b> – can lead to uncontrolled cell division.",
+      "<b>Proto-oncogenes</b> stimulate cell division. A mutation can turn one into an <b>oncogene</b>, producing an overactive growth signal. Decreased promoter methylation can also increase transcription in some contexts.",
+      "Increased <b>oestrogen</b> concentrations are linked to some breast cancers: oestrogen can activate genes that stimulate cell division."
+    ],
+    "stage": 3,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "genome",
+    "title": "Using genome projects",
+    "spec": "3.8.3",
+    "key": [
+      "Sequencing projects have read the <b>genomes</b> of a wide range of organisms, including humans.",
+      "In organisms with compact genomes, coding regions can often be identified and their amino acid sequences predicted using the genetic code. These predictions can help identify potential antigens for <b>vaccine</b> research.",
+      "An organism’s DNA sequence gives its protein-coding potential. Which proteins are present depends on <b>gene expression</b>. In humans, much of the genome is non-coding and regulation and splicing affect the result. Liver and muscle cells in the same person generally share a genome but express different genes and contain different proteins.",
+      "Sequencing methods are continuously updated and have become <b>automated</b>."
+    ],
+    "stage": 1,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "fragments",
+    "title": "Making DNA fragments and PCR",
+    "spec": "3.8.4.1",
+    "key": [
+      "Fragments of DNA can be produced by: <b>reverse transcriptase</b> making DNA from mRNA (cDNA); <b>restriction endonucleases</b> cutting DNA at specific recognition sequences; or a <b>gene machine</b> making DNA from a known sequence.",
+      "Restriction endonucleases cut at palindromic recognition sequences, often leaving <b>sticky ends</b>.",
+      "Promoter and terminator regions may be added to the fragment, so it can be transcribed.",
+      "The <b>polymerase chain reaction (PCR)</b> copies a fragment <i>in vitro</i>. Cycle: 95 °C separates strands; about 55 °C lets <b>primers</b> bind; about 72 °C lets <b>DNA polymerase</b> extend the primers at their 3′ ends.",
+      "In an ideal model, the number of copies doubles each cycle: starting copies × 2ⁿ. Real PCR efficiency can differ."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "invivo",
+    "title": "Vectors and in vivo cloning",
+    "spec": "3.8.4.1",
+    "key": [
+      "Fragments can be amplified <i>in vivo</i> by inserting them into a <b>vector</b> (often a plasmid) and transferring it into host cells.",
+      "The plasmid is cut with the <b>same restriction endonuclease</b>, so its sticky ends are complementary to those of the fragment. <b>DNA ligase</b> joins them.",
+      "Host cells take up the plasmid: <b>transformation</b>. Only a few do.",
+      "<b>Marker genes</b> can show which cells (or embryos, or organisms) have taken up the vector or gene, and so are genetically modified, or help distinguish vectors with an insert, depending on their design. “To see the gene” is too vague to say what a marker gene is for. A vector can close without the desired gene, so an additional insert-specific check may be needed.",
+      "Recombinant DNA technology can transfer genes between organisms because the genetic code is nearly universal and transcription and translation use shared principles. Functional expression also needs suitable regulatory signals and processing.",
+      "Even so, a bacterium may not make a <b>working</b> human protein. It cannot splice out introns if the gene has them, and it has no Golgi apparatus to modify the protein. In an exam, give the reason <b>and</b> say what it causes: “bacteria cannot splice” alone is only half the answer.",
+      "Recombinant DNA technology raises <b>ethical, financial and social issues</b>. Humanitarian benefits include crops with higher yields or added nutrients, and medicines such as human insulin. Environmentalists point to genes spreading to wild plants and to effects on biodiversity. Anti-globalisation activists object that a few large companies own the technology, for example through patents on seed. Give both sides and use the information in the question.",
+      "<b>Gene therapy</b> uses recombinant DNA technology to put a working allele into a patient’s cells, often with a virus as the vector. When you evaluate it, choose points that fit the information given, such as an immune response to the vector, an effect that does not last, or unknown long-term effects."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "probes",
+    "title": "DNA probes and genetic screening",
+    "spec": "3.8.4.2",
+    "key": [
+      "A <b>DNA probe</b> is a short, <b>single-stranded</b> length of DNA, labelled with a radioactive or fluorescent marker.",
+      "The probe binds by complementary base pairing to a target sequence: <b>DNA hybridisation</b>. A detected label supports binding under the stated conditions; controls help interpret the result.",
+      "This allows <b>genetic screening</b> for inherited conditions, drug responses, or health risks.",
+      "Results can be used for <b>genetic counselling</b> and for <b>personalised medicine</b> – choosing the drug and dose that suit a person’s genotype."
+    ],
+    "stage": 2,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "fingerprint",
+    "title": "Genetic fingerprinting",
+    "spec": "3.8.4.3",
+    "key": [
+      "<b>Variable number tandem repeats (VNTRs)</b> vary between individuals. Comparing several informative loci can give stronger evidence than one; interpretation also depends on their frequencies and sample quality.",
+      "In <b>genetic fingerprinting</b>, DNA is cut into fragments, which are separated by length using <b>gel electrophoresis</b>.",
+      "DNA is negatively charged, so it moves towards the <b>positive electrode</b>. <b>Smaller fragments move further</b> through the gel.",
+      "A probe or stain shows the bands. The pattern is compared with others. To find the length of an unknown fragment, compare its position with fragments of known length on the same gel.",
+      "Uses: forensic science, paternity testing, medical diagnosis, animal and plant breeding."
+    ],
+    "stage": 4,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "endtx",
+    "title": "Beyond Spec (A/A*): how transcription ends",
+    "spec": "Beyond the specification",
+    "key": [
+      "<b>Read this first.</b> The specification says promoter and terminator regions are added to DNA fragments (3.8.4.1), and AQA’s June 2022 mark scheme credits “terminator” for a construct going into goat cells. Use that word in the exam. This lesson goes further than the specification and is not needed for those marks. It explains why “terminator” is a simplified idea.",
+      "<b>In bacteria,</b> transcription ends when RNA polymerase reaches a <b>terminator</b>, a sequence of DNA just after the gene. The polymerase comes off the DNA and the mRNA is released.",
+      "<b>In human cells,</b> it is less simple. RNA polymerase keeps transcribing past the end of the gene. The new transcript is cut at a signal sequence, and a <b>poly(A) tail</b>, a chain of adenine nucleotides, is added to the end of the mRNA. The polymerase comes off the DNA a little further along.",
+      "<b>Why a construct still has a terminator.</b> A gene put into mammalian cells needs a sequence at its end that makes the transcript end and get its poly(A) tail. It does the job of a terminator. So “terminator region” is a practical name for it, in a bacterium or in a goat cell.",
+      "<b>For the exam.</b> Say that the promoter is where RNA polymerase binds and the terminator ends transcription. These are regions of DNA, not codons. The extra detail here is not needed for the mark."
+    ],
+    "stage": null,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "linkp2",
+    "title": "Linking ideas across Paper 2",
+    "spec": "3.5–3.8",
+    "key": [
+      "Paper 2 questions often link topics. ATP and electron transfer appear in photosynthesis, respiration, muscle and the nervous system.",
+      "<b>Receptors</b> link Topics 6 and 8: glucagon and adrenaline act through a second messenger; oestrogen acts on a transcription factor.",
+      "<b>Mutation → allele → selection</b> links Topic 7 to Topic 8.",
+      "Membranes keep gradients: protons (chloroplasts, mitochondria), sodium ions (neurones) and water potential (kidney)."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "wordp2",
+    "title": "Exam wording: Paper 2",
+    "spec": "3.5–3.8",
+    "key": [
+      "Many Paper 2 wording errors are about <b>which molecule does what</b>. Hormones bind to receptors and activate enzymes; they are not enzymes. ADH makes membranes more permeable to water; it does not move water itself.",
+      "Say what moves. ‘Sodium ion channels open’ is not enough: add that <b>sodium ions diffuse in</b> and the membrane is <b>depolarised</b>.",
+      "Muscle contraction: ATP <b>binding</b> detaches the myosin head; ATP <b>hydrolysis</b> recocks it; the <b>pivot</b> (power stroke) pulls actin. Mark schemes credit ‘ATP hydrolysis provides energy to move the myosin head’.",
+      "Use the right coenzyme: <b>reduced NADP</b> in photosynthesis, <b>reduced NAD</b> in respiration. Energy is <b>transferred</b> or <b>lost as heat</b>; it is never used up or produced. <b>Allele</b> frequencies change in populations."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "ctx8",
+    "title": "Unfamiliar contexts: control of gene expression",
+    "spec": "3.8",
+    "key": [
+      "Find the familiar idea underneath: <b>transcription factors</b>, <b>epigenetics</b>, <b>RNA interference</b>, <b>stem cells</b> or <b>gene technology</b>.",
+      "Increased <b>methylation</b> of DNA inhibits transcription; decreased <b>acetylation</b> of histones also inhibits transcription.",
+      "In <b>RNA interference</b>, small RNA molecules bind to complementary mRNA, so it is broken down or not translated.",
+      "Genes contain <b>introns</b>. Bacteria cannot remove them, so <b>cDNA</b> made from mRNA is used to express human genes in bacteria.",
+      "If ideal doubling is assumed in PCR, copies = starting copies × 2ⁿ. Real PCR efficiency can differ.",
+      "<b>Read the opening sentence.</b> If the question explains what a new term or sequence does, use that explanation to answer. Repeating the stem earns nothing. For a gene added to an animal, ask: <b>where</b> is it switched on, and what would happen if it were switched on <b>elsewhere</b>?"
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "pass8",
+    "title": "Read the passage: oestrogen and breast cancer",
+    "spec": "3.8",
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "Percentages in a passage can be compared: work out the difference, or the percentage change.",
+      "This passage tests transcription factors, oestrogen, and cancer."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  },
+  {
+    "topic": "a8",
+    "topicTitle": "Gene expression & technologies",
+    "id": "pass8b",
+    "title": "Read the passage 2: queen bees and royal jelly",
+    "spec": "3.8",
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "‘<b>Use the information in the passage and your own knowledge</b>’: use what the lines say, and add the A-level biology that the passage does not give.",
+      "The questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
+    ],
+    "stage": 5,
+    "hasQuestions": 0
+  }
+]

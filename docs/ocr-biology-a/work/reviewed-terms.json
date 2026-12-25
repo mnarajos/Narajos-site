@@ -1,0 +1,121 @@
+{
+  "SCI-0009": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, PDF p34, Useful terms",
+    "ocr_paraphrase": "Closeness of one result to the true value, with an accepted reference value usable in practice.",
+    "reason": "The AQA entry includes both true and accepted values."
+  },
+  "SCI-0051": {
+    "classification": "OCR words it differently",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, PDF p34, Useful terms",
+    "ocr_paraphrase": "An observation judged outside the inherent variation of its results set.",
+    "reason": "The AQA entry says the value appears inconsistent and should be investigated; OCR specifies a judgement about inherent variation."
+  },
+  "SCI-0195": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, PDF p34, Useful terms",
+    "ocr_paraphrase": "A qualitative judgement about whether the evidence justifies a conclusion.",
+    "reason": "The site's conclusion-focused wording captures the same distinction."
+  },
+  "SCI-0698": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, PDF p34, Useful terms",
+    "ocr_paraphrase": "The agreement of independent measurements under the same conditions, reflecting their spread rather than proximity to the true value.",
+    "reason": "The site gives the shorter core concept; the OCR conditions and independence are useful teaching detail."
+  },
+  "SCI-0774": {
+    "classification": "OCR words it differently",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, PDF p34, Useful terms",
+    "ocr_paraphrase": "Avoid the ambiguous word reliability; use repeatability or reproducibility for data, and confidence for conclusions.",
+    "reason": "The site explicitly labels reliability informal and also directs pupils to more precise alternatives, so it is not a scientific contradiction."
+  },
+  "SCI-0780": {
+    "classification": "OCR words it differently",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, PDF p34, Useful terms",
+    "ocr_paraphrase": "Precision over a short time, in one place, using the same equipment and the same person or group.",
+    "reason": "The site says same person, method and apparatus; OCR also allows the same group and states short timescale and place."
+  },
+  "SCI-0786": {
+    "classification": "OCR words it differently",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, PDF p34, Useful terms",
+    "ocr_paraphrase": "Precision over a wider time, with different people using equivalent equipment in different equivalent places.",
+    "reason": "The site gives different people or apparatus as examples of changed conditions; OCR gives a fuller set of conditions."
+  },
+  "SCI-0791": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, PDF p34, Useful terms",
+    "ocr_paraphrase": "The smallest change in the measured quantity that an instrument can detect.",
+    "reason": "The wording is equivalent."
+  },
+  "SCI-1195": {
+    "classification": "OCR words it differently",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, PDF p34, Useful terms",
+    "ocr_paraphrase": "An estimated range attached to a measurement within which the true value is asserted to lie.",
+    "reason": "The site adds an explicit confidence or probability level; OCR's teaching description does not state one."
+  },
+  "SCI-0951": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, PDF p34, Useful terms",
+    "ocr_paraphrase": "An investigative procedure is valid when it is suitable for answering the question.",
+    "reason": "The site entry describes validity of the investigation; OCR also distinguishes validity of a single measurement."
+  },
+  "SCI-0016": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "June 2025 H420/01 Q17(a)(ii–iv) mark scheme and examiner report",
+    "ocr_paraphrase": "The substrate binds at the active site.",
+    "reason": "The report explicitly distinguishes the active site from the separate allosteric binding site."
+  },
+  "SCI-1455": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "June 2025 H420/01 Q17(a)(ii–iv) mark scheme and examiner report",
+    "ocr_paraphrase": "The inhibitor binds at an allosteric position away from the enzyme active site, altering the enzyme or active-site shape.",
+    "reason": "The site definition expresses the same core distinction; OCR marks the mechanism in context."
+  },
+  "SCI-1004": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "June 2025 H420/01 Q17(a)(ii–iv) mark scheme and examiner report",
+    "ocr_paraphrase": "An inhibitor can bind away from the active site and change the enzyme or active-site shape so substrate binds less readily.",
+    "reason": "The dictionary gives a shorter general definition consistent with this marked example."
+  },
+  "SCI-0997": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "June 2025 H420/01 Q17(a)(ii–iv) mark scheme and examiner report",
+    "ocr_paraphrase": "A competitive inhibitor competes for the active site; OCR discusses the match between inhibitor and active-site shape.",
+    "reason": "The existing definition gives the core competition; shape is contextual supporting detail."
+  },
+  "SCI-1118": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "June 2025 H420/01 Q17(a)(ii–iv) mark scheme and examiner report",
+    "ocr_paraphrase": "Phosphorylation is the addition of a phosphate group; OCR distinguishes the ATP-consuming step from ATP-generating substrate-level phosphorylation.",
+    "reason": "The dictionary is compatible; the separate mechanism should not be substituted in that question."
+  },
+  "SCI-1039": {
+    "classification": "OCR words it differently",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 specification 4.2.1(d); June 2025 H420/02 Q18(c)(i) mark scheme; AQA 7402 specification 3.4.6",
+    "ocr_paraphrase": "Simpson’s Index of Diversity combines species proportions as 1 minus the sum of squared proportions.",
+    "reason": "The dictionary’s general relationship is compatible, but the taught AQA and OCR equations are distinct and give different numerical results."
+  },
+  "SCI-1042": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 specification 4.2.1(c); June 2025 H420/02 Q18(b)(i) question and mark scheme",
+    "ocr_paraphrase": "Species richness is the number of different species in a habitat.",
+    "reason": "The existing AQA dictionary definition is equivalent; distinguish richness from evenness."
+  }
+}
