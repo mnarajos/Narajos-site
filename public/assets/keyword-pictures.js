@@ -685,7 +685,7 @@ export const keywordPictures = [
     "hypha"],
   ["mycorrhizal-root-tips", "/assets/catchup-photos/mycorrhizal-root-tips.webp", 600, 446, "A close-up of short, swollen root tips covered in a pale, felt-like layer of fungus. A few very fine threads spread out from the roots.", ["Mycorrhizal root tips (amanita)", "https://commons.wikimedia.org/wiki/File:Mycorrhizal_root_tips_(amanita).jpg", "Ellen Larsson", "CC BY 2.5", "https://creativecommons.org/licenses/by/2.5/", "WebP"], 
     "mycorrhiza"],
-  ["villus", "/assets/keyword-pictures/villus.webp", 860, 743, "A villus of the ileum in section, a finger-like projection into the lumen. Its wall is one layer of epithelial cells. The surface of each cell facing the lumen has microvilli. A capillary runs just beneath the epithelium, up one side and down the other. A blind-ended lacteal is in the centre.", 0, 
+  ["villus", "/assets/keyword-pictures/villus.webp", 860, 765, "A villus of the ileum in section, a finger-like projection into the lumen. Its wall is one layer of epithelial cells. The surface of each cell facing the lumen has microvilli. A capillary runs just beneath the epithelium, up one side and down the other. A blind-ended lacteal is in the centre.", 0, 
     "lacteal villus"],
   ["microvillus", "/assets/keyword-pictures/microvillus.webp", 824, 798, "A simplified intestinal epithelial cell faces the lumen. Microvilli project from its surface into the lumen, increasing its membrane surface area. Mitochondria inside the cell provide ATP needed by sodium pumps. The microvilli and organelles are enlarged and fewer than in a real cell.", 0, 
     "aaq-microvilli microvillus"],
