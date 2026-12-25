@@ -1154,18 +1154,18 @@ additions.push(...[
 // A small set of independent transfers from the assessment audit.
 additions.push({
  id:"cell-testis-photo-evidence",unit:"f170",area:3,section:"3.3.1",catchup:"3.3.1",type:"diagram",level:"apply",
- stem:"The image shows tissue from a reproductive organ. The large white area is a space called a lumen. Many layers of round cells line it. Which structure is this?",
- figure:{src:"/assets/micrographs/hb-testis.webp",width:479,height:590,
-  alt:"A pale central space has several layers of cells along its edge. Some profiles project into the space.",
-  credit:"Nephron",licenceName:"CC BY-SA 3.0",adaptation:"Resized and converted to WebP",
-  source:"https://commons.wikimedia.org/wiki/File:Seminiferous_tubule_and_sperm.jpg",
-  licence:"https://creativecommons.org/licenses/by-sa/3.0/"},
- options:["A seminiferous tubule, where sperm develop","A follicle, where an egg develops","The endometrium, which lines the uterus","A blood vessel, which carries red blood cells"],
- correct:0,model:"This is a seminiferous tubule in a testis.",
- explain:"Sperm develop in layers of cells in the wall of the tubule. The cells move towards the lumen as they develop.",
- optionFeedback:[null,"A follicle has one large egg cell inside it. Here, there is a space in the middle.","The endometrium has a surface with glands below it. It does not have layers of round cells around a lumen.","The inside of a blood vessel is lined by one layer of flat cells. Here, there are many layers of round cells."],
- hintCue:"Which structure makes many new cells all the time?",
- misconception:"The colour depends on the stain. Use the shape and position of the cells to recognise a tissue."
+ stem:"This photograph shows round tubes cut across. Each tube is packed with layers of small cells. Which organ is this tissue from?",
+ figure:{src:"/assets/micrographs/hb-tubule-teaching.webp",width:1000,height:875,
+  alt:"Several round and curved tubes cut across. Each has a wall made of many layers of small cells.",
+  credit:"CoRus13",licenceName:"CC BY-SA 4.0",adaptation:"Left-middle field cropped, resized and converted to WebP.",
+  source:"https://commons.wikimedia.org/wiki/File:Normal_spermatogenesis,_intermed._mag.jpg",
+  licence:"https://creativecommons.org/licenses/by-sa/4.0/"},
+ options:["Testis, where sperm are made","Ovary, where eggs mature","Uterus, where an embryo implants","Vagina, which receives the penis"],
+ correct:0,model:"This is testis tissue.",
+ explain:"A testis is full of narrow tubes called seminiferous tubules. Sperm develop in the layers of cells in the tube walls.",
+ optionFeedback:[null,"An ovary has follicles. Each follicle has one large egg cell, not a tube.","The uterus has a lining with glands and a thick muscle wall.","The wall of the vagina has a flat lining and muscle. It is not full of tubes."],
+ hintCue:"Which organ makes millions of new cells every day?",
+ misconception:"The colour depends on the stain. Look at the shapes and how the cells are arranged."
 },{
  id:"f171-rested-pressure-interpret",independentFollowups:["p-health-bp-repeat-diagnostic"],unit:"f171",area:4,section:"4.2.2",type:"single",level:"apply",
  stem:"A student says that these records show a rise in blood pressure at rest. What do the records show?",
