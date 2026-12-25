@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The eye simulation – Narajos Keystone</title>
+<meta name="description" content="See how the iris responds to dim and bright light, and how the eye focuses on near and distant objects.">
+<link rel="canonical" href="https://narajos.com/teaching/simulations/eye/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Narajos">
+<meta property="og:title" content="The eye simulation – Narajos Keystone">
+<meta property="og:description" content="See how the iris responds to dim and bright light, and how the eye focuses on near and distant objects.">
+<meta property="og:url" content="https://narajos.com/teaching/simulations/eye/">
+<meta property="og:image" content="https://narajos.com/assets/social/gcse-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA GCSE Science">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The eye simulation – Narajos Keystone"><meta name="twitter:description" content="See how the iris responds to dim and bright light, and how the eye focuses on near and distant objects."><meta name="twitter:image" content="https://narajos.com/assets/social/gcse-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA GCSE Science">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<style>
+/* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
+:root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
+--shadow:0 1px 2px rgba(28,28,30,.05),0 4px 14px rgba(28,28,30,.05);--tc:#2e7a33;
+--o2:#2f6fb5;--co2:#b8691c;--cc:#4a5565;--water:#d6eaf8;--susp:#f7f1d6;--oil:#f0cf5e;--yeast:#c9a86a;--yeast-b:#a49d90;--yeast-s:#7d6536;--pellet:#f4f1ea;--dye:#c2513b;--bung:#5a6372;--glass:#fbfdff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}}
+:root[data-theme=dark]{color-scheme:dark;--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1rem}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top-inner{display:flex;align-items:center;padding-top:.55rem;padding-bottom:.55rem}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem;min-height:44px;display:inline-flex;align-items:center}
+.brand .btxt{display:flex;flex-direction:column;line-height:1.15}.brand .eyebrow{display:block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.brand .logo{width:2.3em;height:1.45em;margin-right:.45rem;flex:none}
+.lg-arch{fill:var(--ink);stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
+main{padding-top:1.25rem;padding-bottom:2rem}
+h1{font-size:1.6rem;line-height:1.2;margin:.25rem 0 .5rem;font-weight:800;letter-spacing:-.01em;border-bottom:4px solid var(--tc);padding-bottom:.35rem;display:inline-block}
+h2{font-size:1.25rem;margin:1.5rem 0 .6rem}
+h3{font-size:1.06rem;margin:0 0 .4rem}
+.lead{color:var(--muted)}
+.spec{color:var(--muted);font-size:.86rem;margin:.15rem 0 .3rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.55rem 1.1rem;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 rgba(28,28,30,.18);transition:transform .08s,box-shadow .08s}
+.btn.primary{background:var(--acc);color:var(--acc-ink);box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(28,28,30,.18)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.note{background:var(--warn-soft);border-radius:10px;padding:.65rem .85rem;font-size:.93rem;margin:1rem 0}
+.badge{font-size:.78rem;padding:.08rem .55rem;border-radius:99px;background:var(--warn-soft);color:var(--ink);border:1px solid var(--line);font-weight:700}
+.opt{display:flex;align-items:flex-start;gap:.75rem;min-height:44px;box-sizing:border-box;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--tc)}
+.opt input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
+.opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.opt .otext{flex:1}
+.mark{font-weight:700;font-size:.9rem;white-space:nowrap}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.right .mark{color:var(--good)}.wrong .mark{color:var(--bad)}
+.opt.out{opacity:.6;cursor:default}
+fieldset.q{border:0;padding:0;margin:0;min-width:0}
+fieldset.q legend{font-size:1.1rem;font-weight:700;line-height:1.4;margin-bottom:.4rem;padding:0}
+.fb{border-radius:14px;padding:.2rem 1rem .7rem;margin:.6rem 0;border:2px solid}
+.fb.good{background:var(--good-soft);border-color:var(--good)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb.good.new{animation:pop .4s ease-out}.fb.bad.new{animation:nudge .3s ease-in-out}
+.fb.idk{background:var(--acc-soft);border-color:var(--acc)}
+.fb h3{margin:.6rem 0 .3rem;font-size:1.1rem}
+@keyframes pop{0%{transform:scale(.94);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.fb.good,.fb.bad{animation:none}}
+.fig{margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem;box-shadow:var(--shadow)}
+.fig table{border-collapse:collapse;margin:.4rem 0;font-size:.92rem;width:100%}
+.fig caption{caption-side:top;text-align:left;font-size:.88rem;color:var(--muted);padding-bottom:.35rem}
+.fig th,.fig td{border:1px solid var(--line);padding:.25rem .6rem;text-align:left}
+.fig td.n{text-align:right;font-variant-numeric:tabular-nums}
+a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:50;background:var(--card);padding:.6rem 1rem;border-radius:8px}
+/* Page-specific: the two pictures and their controls */
+.sim-utility-nav{margin:0 0 .6rem;line-height:1.9}
+.modes,.pick{display:grid;gap:.45rem}
+.modes{grid-template-columns:repeat(3,minmax(0,1fr));margin:.2rem 0 1rem}
+.modes .btn,.pick .btn{padding:.45rem .5rem;line-height:1.25}
+.pick{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lg{font-weight:700;margin:0 0 .4rem}
+.grp{margin:0 0 .9rem}
+.pics{display:grid;gap:1rem}
+.pic{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.4rem .4rem .5rem;box-shadow:var(--shadow);min-width:0}
+.pic figcaption{color:#1b1b1d;font-weight:700;padding:.2rem .5rem .1rem}
+.pic svg{display:block;width:100%}
+.pic .views{padding:0 .4rem .2rem}
+.pic .views .btn{background:#fff;color:#0a6b66;border-color:#0a6b66}.pic .views .btn[aria-pressed=true]{background:#0a6b66;color:#fff}
+.say{border-left:4px solid var(--acc);padding:.15rem 0 .15rem .8rem;margin:.2rem 0 1rem;min-height:6.3em}
+.state{border-collapse:collapse;width:100%;margin:1.1rem 0 1.2rem}
+.state caption{text-align:left;font-weight:700;padding:0 0 .3rem}
+.state th,.state td{border-bottom:1px solid var(--line);padding:.42rem .3rem;text-align:left;vertical-align:top}
+.state th{font-weight:600}.state td{font-weight:700}
+.tis{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.4rem,1fr));gap:.45rem}
+.tis button{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.4rem .6rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.tis i{flex:none;width:1.15rem;height:1.15rem;border-radius:5px;border:2px solid var(--muted);display:grid;place-items:center;font-style:normal;font-size:.85rem;line-height:1}
+.tis [aria-pressed=true] i{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.tis [aria-pressed=false]{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}.row .btn{flex:1 1 8rem}
+.task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.9rem 1rem 1rem;margin:.6rem 0 1.6rem;box-shadow:var(--shadow);max-width:46rem}
+.task .n{font-size:.875rem;font-weight:700;color:var(--muted);margin:0 0 .3rem}
+.task .ask{margin-top:.8rem}.task .ask .btn{width:100%}
+.task h2,.task h3.q{font-size:1.1rem;line-height:1.45;margin:0 0 .5rem}
+.task textarea,.task input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.55rem .7rem;width:100%}
+.task textarea{min-height:8rem}.task input[type=text]{max-width:9rem;min-height:44px}
+.task .count{max-width:26rem}
+.areas .btn{flex:0 1 auto;padding:.5rem .8rem}
+.pts{list-style:none;padding:0;margin:.5rem 0}.pts label{display:flex;gap:.7rem;padding:.5rem 0;align-items:flex-start;min-height:44px}.pts input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
+.done-list{margin:.4rem 0 1rem;padding-left:1.2rem}
+.opt{flex-wrap:wrap}.opt .otext{flex:1 1 0;min-width:0}.opt .mark{flex:1 0 100%;padding-left:2.05rem}
+@media(min-width:700px){.say{min-height:3.1em}}
+@media(min-width:860px){.pics{grid-template-columns:1fr 1fr}.ctl2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}}
+@media(max-width:360px){.modes .btn{font-size:.95rem;padding:.4rem .25rem}}
+</style>
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-help.js"></script>
+</head>
+<body data-tc="b5"><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/gcse/" aria-label="AQA GCSE Science, Narajos Keystone"><svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span class="btxt"><span class="eyebrow">Narajos Keystone</span>AQA GCSE Science</span></a>
+    <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/gcse/#subtopic-b5-eye">← The eye lesson</a> · <a href="/teaching/simulations/">All simulations</a></nav>
+  <p class="spec">GCSE Biology · Triple</p>
+  <h1>The eye</h1>
+  <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
+  <section aria-label="Questions" id="tasks"></section>
+  <h2 id="model">The model</h2>
+  <div class="modes" id="modes" role="group" aria-label="What to look at"></div>
+  <div class="ctl2" id="ctl"></div>
+  <p class="say" id="say" role="status" aria-live="polite"></p>
+  <div class="pics">
+    <figure class="pic"><figcaption>Layers of the eye</figcaption><svg id="v3" role="img"></svg><div class="views pick" id="views" role="group" aria-label="Direction of view"></div></figure>
+    <figure class="pic"><figcaption>The eye cut in half, from the side</figcaption><svg id="v2" role="img"></svg></figure>
+  </div>
+  <table class="state" id="state"></table>
+  <p class="lg" id="tl">Add or remove parts of the eye</p>
+  <div class="tis" id="tis" role="group" aria-labelledby="tl"></div>
+  <p class="spec" style="margin-top:1.4rem">A model: the parts are not to scale, and the changes are larger than in a real eye.</p>
+</main>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><p>Your answers are saved on this device only.</p></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),still=matchMedia("(prefers-reduced-motion:reduce)");
+const PARTS=[["sclera","Sclera"],["cornea","Cornea"],["iris","Iris"],["ciliary","Ciliary muscles"],["lig","Suspensory ligaments"],["lens","Lens"],["retina","Retina"],["nerve","Optic nerve"]];
+const on=o=>Object.fromEntries(PARTS.map(p=>[p[0],o.includes(p[0])]));
+/* Each mode opens on the layers and the view that show its change best. Both controls are kept when the mode changes. */
+const MODES={light:{name:"Light",show:["light"],view:"front",parts:on(["sclera","cornea","iris","ciliary","lig","lens","retina","nerve"])},
+ focus:{name:"Focusing",show:["dist"],view:"angle",parts:on(["ciliary","lig","lens","retina","nerve"])},
+ both:{name:"Both",show:["light","dist"],view:"angle",parts:on(["iris","ciliary","lig","lens","retina","nerve"])}};
+/* One state draws both pictures.
+   lit: light arriving, 0 dim to 1 bright.  pup: how far the iris has responded.  obj: 0 distant to 1 near.  acc: how far the eye has focused.
+   th: angle of view in radians, 0 from the front.  zoom follows it. */
+const S={mode:"light",light:"bright",dist:"far",view:"front",parts:{...MODES.light.parts},lit:1,pup:1,obj:0,acc:0,th:0,anim:null,stage:""};
+const mixv=(a,b,t)=>a+(b-a)*t,ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x),f=n=>Math.round(n*100)/100;
+
+/* Proportions, in eye radii, shared by both pictures. The front of the eye is at a = -1. */
+/* Focusing uses a medium pupil and medium light, so the bending of the rays is easy to see. */
+const G=()=>({pupil:S.mode==="focus"?.29:mixv(.35,.12,S.pup),iris:.565,aIris:-.76,ciO:.8,ciI:mixv(.67,.55,S.acc),aCil:-.55,lensR:mixv(.43,.36,S.acc),lensT:mixv(.075,.2,S.acc),slack:ease(S.acc),aLens:-.52});
+const C={ink:"#1b1b1d",sclera:"#fff",scleraE:"#8a949e",cornea:"#d8ecfa",corneaE:"#4f86b5",iris:"#8fb0dc",irisE:"#41618f",circ:"#b3362f",rad:"#a65a12",mus:"#d9786c",musE:"#8e352b",lens:"#cfe6f7",lensE:"#2f5f96",lig:"#59636f",ret:"#d8845f",retE:"#a34c29",nerve:"#f6dfae",nerveE:"#b98f1d",ray:"#c96a00"};
+
+/* ---------- the layered view: a flat drawing of each layer, turned by th ---------- */
+let W3=340,W2=340;const H3=()=>W3>440?350:318,H2=()=>W2>440?300:250;
+function draw3(){
+ const g=G(),W=W3,H=H3(),P=S.parts,t=S.th,s=Math.sin(t),c=Math.cos(t),front=1-ease(t/.95);
+ const z=mixv(1,S.mode==="focus"?1.12:1.45,front),R=Math.min(W*.335,H*.4)*z,cx=W/2-R*.12*s,cy=H/2;
+ const X=(a,zz)=>f(cx+R*(a*s+zz*c)),Y=y=>f(cy+R*y);
+ const disc=(a,r)=>`M${X(a,-r)} ${cy}A${f(R*r*c)} ${f(R*r)} 0 1 1 ${X(a,r)} ${cy}A${f(R*r*c)} ${f(R*r)} 0 1 1 ${X(a,-r)} ${cy}Z`;
+ const pt=(a,r,q)=>[X(a,r*Math.cos(q)),Y(r*Math.sin(q))];
+ const line=(p,w,col,o="")=>`<path d="M${p.map(q=>q.join(" ")).join("L")}" fill="none" stroke="${col}" stroke-width="${f(w)}" stroke-linecap="round"${o}/>`;
+ let o=`<defs><radialGradient id="gs" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f3f4f5"/><stop offset="1" stop-color="#bfc6cc"/></radialGradient>
+ <radialGradient id="gr" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#eba27e"/><stop offset="1" stop-color="#b9623c"/></radialGradient>
+ <radialGradient id="gi" cx=".62" cy=".5" r=".6"><stop offset="0" stop-color="#b8603d"/><stop offset="1" stop-color="#e39a76"/></radialGradient>
+ <radialGradient id="gl" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#d9edfa"/><stop offset="1" stop-color="#8dbbe0"/></radialGradient>
+ <radialGradient id="gc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#cfe8f8" stop-opacity=".12"/><stop offset="1" stop-color="#8fc3e8" stop-opacity=".5"/></radialGradient>
+ <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee9a8e"/><stop offset="1" stop-color="#c25a4d"/></linearGradient>
+ <clipPath id="cp"><path d="${disc(-.835,.55)}"/></clipPath><clipPath id="pv"><rect width="${W}" height="${H}" rx="8"/></clipPath></defs><g clip-path="url(#pv)">`;
+ if(P.nerve){const a0=.8,a1=1.62,r=.12,y0=.36,y1=.62;o+=`<path d="M${X(a0,-r*0)} ${Y(y0-r)}L${X(a1,0)} ${Y(y1-r)}A${f(R*r*Math.max(.25,c))} ${f(R*r)} 0 0 1 ${X(a1,0)} ${Y(y1+r)}L${X(a0,0)} ${Y(y0+r)}Z" fill="${C.nerve}" stroke="${C.nerveE}" stroke-width="2"/>`;}
+ /* everything behind the iris */
+ let inner="";
+ if(P.lens){const hw=Math.hypot(g.lensT*s,g.lensR*c);inner+=`<ellipse cx="${X(g.aLens,0)}" cy="${cy}" rx="${f(R*hw)}" ry="${f(R*g.lensR)}" fill="url(#gl)" fill-opacity=".9" stroke="${C.lensE}" stroke-width="2"/>`;}
+ if(P.lig){const n=22;for(let i=0;i<n;i++){const q=i/n*6.2832+.06,A=P.ciliary?g.ciI:g.ciI,p0=pt(g.aCil,A+.01,q),p3=pt(g.aLens,g.lensR,q),sg=(i%2?1:-1)*g.slack,m1=pt(g.aLens+.09*sg,mixv(A,g.lensR,.33),q+.085*sg),m2=pt(g.aLens-.09*sg,mixv(A,g.lensR,.66),q-.085*sg);
+  inner+=`<path d="M${p0.join(" ")}C${m1.join(" ")} ${m2.join(" ")} ${p3.join(" ")}" fill="none" stroke="#3f2a24" stroke-width="4.2"/><path d="M${p0.join(" ")}C${m1.join(" ")} ${m2.join(" ")} ${p3.join(" ")}" fill="none" stroke="#fff6dc" stroke-width="2.2"/>`;}}
+ if(P.ciliary){const con=S.acc;
+  if(s>.05)inner+=`<path d="${disc(g.aCil+.12,g.ciO)}${disc(g.aCil+.12,g.ciI)}" fill-rule="evenodd" fill="#9d4338"/>`;
+  inner+=`<path d="${disc(g.aCil,g.ciO)}${disc(g.aCil,g.ciI)}" fill-rule="evenodd" fill="url(#gm)" stroke="${C.musE}" stroke-width="1.8"/>`;
+  for(let i=1;i<=4;i++)inner+=`<path d="${disc(g.aCil,mixv(g.ciI,g.ciO,i/5))}" fill="none" stroke="${C.musE}" stroke-width="${f(mixv(.9,2.3,con))}" stroke-opacity="${f(mixv(.45,.85,con))}"/>`;}
+ if(P.sclera){o+=`<circle cx="${f(cx)}" cy="${cy}" r="${f(R)}" fill="url(#gs)" stroke="${C.scleraE}" stroke-width="2"/>`;
+  o+=`<path d="${disc(-.835,.55)}" fill="#3a2b2b"/>`+`<g clip-path="url(#cp)">${inner}</g>`;}
+ else{
+  if(P.retina){const r=.93,a0=-.4,rr=Math.sqrt(r*r-a0*a0),k=s>.02?a0/(r*s):-2,ph=k<=-1?Math.PI:Math.acos(k),x1=f(cx+R*r*Math.cos(ph)),y1=R*r*Math.sin(ph);
+   o+=ph>3.1?`<circle cx="${f(cx)}" cy="${cy}" r="${f(R*r)}" fill="url(#gr)" stroke="${C.retE}" stroke-width="1.6"/>`:`<path d="M${x1} ${f(cy-y1)}A${f(R*r)} ${f(R*r)} 0 1 1 ${x1} ${f(cy+y1)}Z" fill="url(#gr)" stroke="${C.retE}" stroke-width="1.6"/>`;
+   o+=`<path d="${disc(a0,rr)}" fill="url(#gi)" stroke="${C.retE}" stroke-width="2"/>`;}
+  o+=inner;}
+ if(P.iris){const p=g.pupil,b=mixv(.07,.105,S.pup),I=g.iris,a=g.aIris,con=S.pup;
+  o+=`<path d="${disc(a,I)}${disc(a,p)}" fill-rule="evenodd" fill="${C.iris}" stroke="${C.irisE}" stroke-width="2"/>`;
+  const n=30;for(let i=0;i<n;i++){const q=(i+.5)/n*6.2832;o+=line([pt(a,p+b+.025,q),pt(a,I-.035,q)],mixv(4.4,1.7,con)*z/1.3,C.rad,` stroke-opacity="${f(mixv(1,.62,con))}"`);}
+  for(let i=0;i<4;i++)o+=`<path d="${disc(a,p+b*(i+.5)/4)}" fill="none" stroke="${C.circ}" stroke-width="${f(mixv(1.3,3.5,con)*z/1.3)}" stroke-opacity="${f(mixv(.62,1,con))}"/>`;
+  if(!P.lens||P.sclera||S.mode==="light")o+=`<path d="${disc(a,p)}" fill="#111"/>`;}
+ if(P.cornea){const r=.56,h=.26,a=-.83,wl=Math.hypot(h*s,r*c);o+=`<path d="M${X(a,0)} ${Y(-r)}A${f(R*wl)} ${f(R*r)} 0 0 0 ${X(a,0)} ${Y(r)}A${f(R*r*c)} ${f(R*r)} 0 0 0 ${X(a,0)} ${Y(-r)}Z" fill="url(#gc)" stroke="${C.corneaE}" stroke-width="2"/><path d="M${f(X(a,0)-R*wl*.62)} ${Y(-.24)}Q${f(X(a,0)-R*wl*.5)} ${Y(-.4)} ${f(X(a,0)-R*wl*.24)} ${Y(-.45)}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-opacity=".9"/>`;}
+ o+="</g>";
+ /* labels: only the parts that change in this mode, and only when they can be seen */
+ const L=[],add=(n,slot,p)=>L.push([n,slot,p]),q=(a,r,d)=>pt(a,r,d*Math.PI/180);
+ if(!S.anim){
+  if(S.mode!=="focus"&&P.iris){add("Circular muscles","TL",q(g.aIris,g.pupil+.05,-125));add("Radial muscles","TR",q(g.aIris,.42,-52));if(S.mode==="light")add("Pupil","BL",q(g.aIris,g.pupil*.4,140));}
+  if(S.mode==="focus"&&!P.sclera&&!P.iris||S.mode==="both"&&!P.sclera){if(P.ciliary)add("Ciliary muscles",S.mode==="both"?"BL":"TL",q(g.aCil,(g.ciI+g.ciO)/2,S.mode==="both"?118:-118));
+   if(S.mode==="focus"){if(P.lig)add("Suspensory ligaments","BL",q(g.aLens,(g.ciI+g.lensR)/2,112));if(P.lens)add("Lens","TR",q(g.aLens,g.lensR*.55,-30));}}
+  if(S.mode==="focus"&&P.nerve&&S.view==="angle")add("Optic nerve","BR",[X(1.4,0),Y(.55)]);}
+ o+=labels(L,W,H,W>440?16:15);
+ const el=$("v3");el.setAttribute("viewBox",`0 0 ${W} ${H}`);el.setAttribute("height",H);el.innerHTML=o;el.setAttribute("aria-label",say3());}
+function labels(L,W,H,fs){return L.map(([n,sl,p])=>{const top=sl[0]==="T",R=sl[1]==="R",M=sl[1]==="C",x=R?W-6:M?W/2:6,y=top?17:H-7,w=n.length*fs*.54,fx=R?x-w/2:M?x:x+w/2;return`<path d="M${f(fx)} ${top?y+6:y-fs}L${p[0]} ${p[1]}" stroke="${C.ink}" stroke-width="1.2" fill="none"/><text x="${x}" y="${y}" font-size="${fs}" font-weight="600" fill="${C.ink}" text-anchor="${R?"end":M?"middle":"start"}" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px">${n}</text>`;}).join("");}
+
+/* ---------- the section, with rays worked out from the same state ---------- */
+const NEAR=1.9,XR=.9,XC=-1.02,LX=-.52,CP=.42;        /* CP: bending at the cornea, which stays the same */
+const power=m=>{const q=m/NEAR-CP;return q/(1+q*(LX-XC))+1/(XR-LX);};      /* bending at the lens that focuses an object at m */
+function draw2(){
+ const lit=S.mode==="focus"?.6:S.lit,g=G(),W=W2,H=H2(),P=S.parts,R=Math.min(W*.214,H*.345),cx=W-R*1.62,cy=H*.5,X=a=>f(cx+R*a),Y=y=>f(cy+R*y),op=k=>P[k]?1:.16;
+ let o="";
+ const bodyClip=`<clipPath id="ball"><circle cx="${X(0)}" cy="${cy}" r="${f(R*.94)}"/></clipPath>`;
+ o+=`<defs>${bodyClip}</defs>`;
+ o+=`<g opacity="${op("nerve")}"><path d="M${X(.86)} ${Y(.22)}L${X(1.5)} ${Y(.42)}L${X(1.42)} ${Y(.7)}L${X(.78)} ${Y(.5)}Z" fill="${C.nerve}" stroke="${C.nerveE}" stroke-width="2"/></g>`;
+ const aO=-.835,yO=.55;                                /* where the sclera meets the cornea */
+ o+=`<circle cx="${X(0)}" cy="${cy}" r="${f(R*.97)}" fill="#fff"/>`;
+ /* rays: object to cornea to lens to the back of the eye */
+ const q=S.obj/NEAR-CP,K=power(S.acc),aI=g.aIris,rays=[],lim=g.pupil*.86;
+ for(const u of[-1,-.5,0,.5,1]){const hi=u*lim,hc=hi/(1+q*(aI-XC)),hl=hc*(1+q*(LX-XC)),s2=hc*q-K*hl,xb=XR;rays.push([hc,hl,hl+s2*(xb-LX)]);}
+ const x0=2,src=XC-NEAR/Math.max(S.obj,1e-6),path=(r,back)=>{const xs=Math.max(src,(x0-cx)/R),ys=r[0]*(1+(S.obj/NEAR)*(xs-XC));return`M${X(xs)} ${Y(ys)}L${X(XC)} ${Y(r[0])}L${X(LX)} ${Y(r[1])}L${X(XR)} ${Y(r[2])}`;};
+ const a=rays[0],b=rays[4],xs=Math.max(src,(x0-cx)/R),yy=r=>r[0]*(1+(S.obj/NEAR)*(xs-XC));
+ o+=`<path d="M${X(xs)} ${Y(yy(a))}L${X(XC)} ${Y(a[0])}L${X(LX)} ${Y(a[1])}L${X(XR)} ${Y(a[2])}L${X(XR)} ${Y(b[2])}L${X(LX)} ${Y(b[1])}L${X(XC)} ${Y(b[0])}L${X(xs)} ${Y(yy(b))}Z" fill="#ffd34d" fill-opacity="${f(mixv(.14,.62,lit))}"/>`;
+ rays.forEach((r,i)=>{if(i===1||i===3)return;o+=`<path d="${path(r)}" fill="none" stroke="${C.ray}" stroke-width="${f(mixv(1.3,2.1,lit))}" stroke-opacity="${f(mixv(.7,1,lit))}" stroke-linejoin="round"/>`;});
+ /* arrowheads show the direction of the light */
+ for(const r of[a,b]){const xa=mixv(xs,XC,.55),ya=r[0]*(1+(S.obj/NEAR)*(xa-XC)),an=Math.atan2(r[0]*S.obj/NEAR,1)*57.3;o+=`<path d="M-5 -4.5L4 0L-5 4.5Z" fill="${C.ray}" transform="translate(${X(xa)} ${Y(ya)}) rotate(${f(an)})"/>`;}
+ /* sclera, retina, cornea */
+ const arc=(r,a1,a2)=>{const p=(t)=>[X(r*Math.cos(t)),Y(r*Math.sin(t))],m=p(a1),n=p(a2);return`M${m.join(" ")}A${f(R*r)} ${f(R*r)} 0 1 1 ${n.join(" ")}`;};
+ const t0=Math.atan2(-yO,aO),t1=Math.atan2(yO,aO);
+ o+=`<path d="${arc(1,t0,t1)}" fill="none" stroke="${C.scleraE}" stroke-width="6" opacity="${op("sclera")}"/>`;
+ o+=`<path d="${arc(.93,-2.0,2.0)}" fill="none" stroke="${C.ret}" stroke-width="5" opacity="${op("retina")}"/>`;
+ o+=`<path d="M${X(aO)} ${Y(-yO)}Q${X(-1.33)} ${cy} ${X(aO)} ${Y(yO)}" fill="${C.cornea}" fill-opacity=".45" stroke="${C.corneaE}" stroke-width="3.4" opacity="${op("cornea")}"/>`;
+ for(const s of[-1,1]){
+  o+=`<g opacity="${op("lig")}">`;for(const d of[-.045,.045]){const x1=X(g.aCil+d),y1=Y(s*(g.ciI+.02)),x2=X(LX+d*.7),y2=Y(s*(g.lensR-.02)),k=g.slack*.16*(d>0?1:-1);o+=`<path d="M${x1} ${y1}C${X(g.aCil+d+k)} ${Y(s*mixv(g.ciI,g.lensR,.3))} ${X(LX+d-k)} ${Y(s*mixv(g.ciI,g.lensR,.7))} ${x2} ${y2}" fill="none" stroke="${C.lig}" stroke-width="1.8"/>`;}o+="</g>";
+  o+=`<ellipse cx="${X(g.aCil)}" cy="${Y(s*(g.ciI+.77)/2)}" rx="${f(R*mixv(.1,.135,S.acc))}" ry="${f(R*(.77-g.ciI)/2)}" fill="${C.mus}" stroke="${C.musE}" stroke-width="1.8" opacity="${op("ciliary")}"/>`;
+  o+=`<path d="M${X(aI)} ${Y(s*g.pupil)}L${X(aI+.02)} ${Y(s*.6)}" stroke="${C.irisE}" stroke-width="${f(R*mixv(.1,.075,S.pup)+2)}" stroke-linecap="round" opacity="${op("iris")}"/><path d="M${X(aI)} ${Y(s*g.pupil)}L${X(aI+.02)} ${Y(s*.6)}" stroke="${C.iris}" stroke-width="${f(R*mixv(.1,.075,S.pup)-1.5)}" stroke-linecap="round" opacity="${op("iris")}"/>`;}
+ o+=`<ellipse cx="${X(LX)}" cy="${cy}" rx="${f(R*g.lensT)}" ry="${f(R*g.lensR)}" fill="${C.lens}" fill-opacity=".72" stroke="${C.lensE}" stroke-width="2.2" opacity="${op("lens")}"/>`;
+ if(S.obj>.97)o+=`<circle cx="${X(src)}" cy="${cy}" r="5.5" fill="${C.ink}"/>`;
+ const L=[],fs=W>440?16:15;
+ const T=(n,x,y,anc,p)=>L.push(`${p?`<path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}" stroke="${C.ink}" stroke-width="1.2"/>`:""}<text x="${f(x)}" y="${f(y)}" font-size="${fs}" font-weight="600" fill="${C.ink}" text-anchor="${anc}" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px">${n}</text>`);
+ const top=17,bot=H-7;
+ if(!S.anim){
+  T("Cornea",6,top,"start",[52,top+4,X(-1.0),Y(-.3)]);
+  T("Retina",W-6,top,"end",[W-28,top+6,X(.66),Y(-.66)]);
+  if(S.mode==="focus"){T("Lens",W*.5,top,"middle",[W*.5,top+6,X(LX-.01),Y(-g.lensR*.55)]);T("Ciliary muscles",6,bot,"start",[86,bot-fs,X(g.aCil-.06),Y((g.ciI+.77)/2)]);if(W<325){T("Suspensory",W-6,bot-17,"end",[W-60,bot-17-fs,X(g.aCil+.03),Y((g.ciI+g.lensR)/2)]);T("ligaments",W-6,bot,"end");}else T("Suspensory ligaments",W-6,bot,"end",[W-110,bot-fs,X(g.aCil+.03),Y((g.ciI+g.lensR)/2)]);}
+  else{T("Iris",W*.5,top,"middle",[W*.5,top+6,X(aI),Y(-.5)]);T("Pupil",6,bot,"start",[42,bot-fs+2,X(aI),Y(g.pupil*.35)]);T(S.mode==="both"?"Ciliary muscles":"Optic nerve",W-6,bot,"end",S.mode==="both"?[W-74,bot-fs,X(g.aCil+.03),Y((g.ciI+.77)/2)]:[W-40,bot-fs,X(1.3),Y(.55)]);}
+  if(S.obj>.97)T("Near object",4,cy+R*.72,"start",[22,f(cy+R*.72-fs),X(src),f(cy+7)]);else if(S.mode!=="light")T("Light from a",4,cy+R*.66,"start"),T("distant object",4,cy+R*.66+18,"start");}
+ o+=L.join("");
+ const el=$("v2");el.setAttribute("viewBox",`0 0 ${W} ${H}`);el.setAttribute("height",H);el.innerHTML=o;el.setAttribute("aria-label",say2());
+ S.spot=Math.abs(rays[4][2]);}
+
+/* ---------- words ---------- */
+const seen=()=>PARTS.filter(p=>S.parts[p[0]]).map(p=>p[1].toLowerCase());
+const say3=()=>`Layers of the eye, ${S.view==="front"?"from the front":"at an angle"}. Showing: ${seen().join(", ")||"no parts"}. ${S.mode==="focus"?"":`The pupil is ${S.light==="bright"?"small":"large"}. `}The lens is ${S.dist==="near"?"thicker":"thinner"}.`;
+const say2=()=>`Section through the eye with its front on the left. ${S.dist==="near"?"Light rays spread out from a near object, are refracted strongly, and meet on the retina.":"Almost parallel light rays from a distant object are refracted slightly by the lens and meet on the retina."} ${S.mode==="focus"?"":S.light==="bright"?"The pupil is small, so a narrow beam passes through it.":"The pupil is large, so a wide beam passes through it."}`;
+const TXT={
+ bright:["The light is brighter. More light reaches the retina.","Muscles in the iris contract and make the pupil smaller, so less light enters the eye. The circular muscles contract, and the radial muscles relax."],
+ dim:["The light is dimmer. Little light reaches the retina.","Muscles in the iris make the pupil larger, so more light enters the eye. The radial muscles contract, and the circular muscles relax."],
+ near:["The object is near. The light would focus behind the retina, so the image is blurred.","The ciliary muscles contract and the suspensory ligaments loosen. The lens gets thicker and refracts the light strongly, so it focuses on the retina."],
+ far:["The object is distant. The light would focus in front of the retina, so the image is blurred.","The ciliary muscles relax and the suspensory ligaments are pulled tight. The lens is pulled thin and refracts the light only slightly, so it focuses on the retina."]};
+function words(){if(S.anim)return S.anim.msg;const m=S.mode;if(S.last)return S.last;return m==="light"?TXT[S.light][1]:m==="focus"?TXT[S.dist][1]:"Change the light or the object, and watch which muscles respond.";}
+function table(){const b=S.light==="bright",n=S.dist==="near",r=[];
+ if(S.mode!=="focus")r.push(["Circular muscles in the iris",b?"Contracted":"Relaxed"],["Radial muscles in the iris",b?"Relaxed":"Contracted"],["Pupil",b?"Small":"Large"]);
+ if(S.mode!=="light")r.push(["Ciliary muscles",n?"Contracted":"Relaxed"],["Suspensory ligaments",n?"Loose":"Pulled tight"],["Lens",n?"Thicker":"Thinner"],["Refraction by the lens",n?"Strong":"Slight"]);
+ return`<caption>${S.anim?"Changing…":"What each part is like now"}</caption>`+r.map(([a,c])=>`<tr><th scope="row">${a}</th><td>${S.anim?"…":c}</td></tr>`).join("");}
+
+/* ---------- controls ---------- */
+const B=(act,v,label,p)=>`<button type="button" class="btn" data-act="${act}" data-v="${v}" aria-pressed="${p}">${label}</button>`;
+function controls(){
+ $("modes").innerHTML=Object.entries(MODES).map(([k,m])=>B("mode",k,m.name,S.mode===k)).join("");
+ const sh=MODES[S.mode].show;
+ $("ctl").innerHTML=(sh.includes("light")?`<div class="grp" role="group" aria-label="Light"><p class="lg">Light</p><div class="pick">${B("light","dim","Dim",S.light==="dim")}${B("light","bright","Bright",S.light==="bright")}</div></div>`:"")+(sh.includes("dist")?`<div class="grp" role="group" aria-label="Object"><p class="lg">Object</p><div class="pick">${B("dist","far","Distant",S.dist==="far")}${B("dist","near","Near",S.dist==="near")}</div></div>`:"");
+ $("views").innerHTML=B("view","front","From the front",S.view==="front")+B("view","angle","At an angle",S.view==="angle");
+ $("tis").innerHTML=PARTS.map(([k,n])=>`<button type="button" data-part="${k}" aria-pressed="${S.parts[k]}"><i aria-hidden="true">${S.parts[k]?"✓":""}</i>${n}</button>`).join("");}
+function draw(){draw3();draw2();}
+function render(focus){controls();$("say").textContent=words();$("state").innerHTML=table();draw();if(focus){const b=document.querySelector(focus);if(b)b.focus({preventScroll:true});}}
+/* A change runs in two parts: the light or the object changes first, then the eye responds. */
+let raf=0;
+function change(kind,v){
+ const cur=kind==="light"?S.light:S.dist;if(cur===v&&!S.anim)return;stop();S[kind]=v;const to=v==="bright"||v==="near"?1:0,from={lit:S.lit,pup:S.pup,obj:S.obj,acc:S.acc},end={...from};
+ if(kind==="light")end.lit=end.pup=to;else end.obj=end.acc=to;
+ S.last="";S.anim={from,end,kind,v,msg:TXT[v][0],t:0,last:0};
+ if(still.matches)return stop(true);
+ render(`[data-act="${kind}"][data-v="${v}"]`);raf=requestAnimationFrame(tick);}
+function tick(n){const A=S.anim;if(!A)return;A.t+=A.last?Math.min(50,n-A.last)/4200:0;A.last=n;const a=ease(A.t/.22),b=ease((A.t-.5)/.45);
+ S.lit=mixv(A.from.lit,A.end.lit,a);S.obj=mixv(A.from.obj,A.end.obj,a);S.pup=mixv(A.from.pup,A.end.pup,b);S.acc=mixv(A.from.acc,A.end.acc,b);
+ if(A.t>.5&&A.msg===TXT[A.v][0]){A.msg=TXT[A.v][1];$("say").textContent=A.msg;}
+ if(A.t>=1)return stop(true);draw();raf=requestAnimationFrame(tick);}
+function stop(show){cancelAnimationFrame(raf);const A=S.anim;if(A){Object.assign(S,A.end);S.anim=null;S.last=TXT[A.v][1];}if(show){const k=document.activeElement&&document.activeElement.dataset?document.activeElement:null;render(k&&k.dataset.act?`[data-act="${k.dataset.act}"][data-v="${k.dataset.v}"]`:null);}}
+let vraf=0;
+function turn(v,fast){S.view=v;const a=S.th,b=v==="front"?0:1.12;cancelAnimationFrame(vraf);if(fast||still.matches){S.th=b;draw3();return;}const t0=performance.now();const go=n=>{const t=Math.min(1,(n-t0)/900);S.th=mixv(a,b,ease(t));draw3();if(t<1)vraf=requestAnimationFrame(go);};vraf=requestAnimationFrame(go);}
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+ if(b.dataset.part){const k=b.dataset.part;S.parts[k]=!S.parts[k];render(`[data-part="${k}"]`);return;}
+ if(a==="light"||a==="dist")change(a,v);
+ else if(a==="view"){turn(v);controls();const n=document.querySelector(`[data-act="view"][data-v="${v}"]`);n.focus({preventScroll:true});}
+ else if(a==="mode"){stop();S.mode=v;S.last="";S.parts={...MODES[v].parts};S.view=MODES[v].view;render(`[data-act="mode"][data-v="${v}"]`);turn(MODES[v].view);}});
+new ResizeObserver(()=>{const w=$("v3").parentNode.clientWidth-13,x=$("v2").parentNode.clientWidth-13;if(Math.abs(w-W3)>1||Math.abs(x-W2)>1){W3=w;W2=x;if(!S.anim)draw();}}).observe($("v3").parentNode);
+W3=$("v3").parentNode.clientWidth-13;W2=$("v2").parentNode.clientWidth-13;
+window.__eye={S,G,power,render};
+/* ---------- questions ---------- */
+const O=(t,fb)=>({t,fb,ok:!fb});
+const TASKS=[
+{id:"c1",area:"core",type:"control",short:"The largest pupil",q:"Set the model so that the pupil is as large as possible. Then press Check.",
+ check:()=>S.anim?"Wait for the pupil to stop changing.":S.light==="dim"?"":"The pupil is small at the moment.",why:"In dim light, the pupil gets larger, so more light reaches the retina.",
+ hint:"When would the eye need to let in more light?",answer:()=>"<p>Choose Light, then press Dim.</p>"},
+{id:"c2",area:"core",type:"mcq",short:"The iris in bright light",q:"What happens in the iris in bright light?",opts:[O("The circular muscles contract, and the radial muscles relax"),O("The circular muscles relax, and the radial muscles contract","This makes the pupil larger, which happens in dim light."),O("The circular muscles and the radial muscles all contract","The two sets work in opposite ways. When one contracts, the other relaxes."),O("The ciliary muscles contract, and the iris muscles relax","The ciliary muscles change the shape of the lens, not the size of the pupil.")],
+ why:"The circular muscles form rings around the pupil. When these muscles contract, the pupil gets smaller, so less light enters the eye.",hint:"Press Dim, then Bright. Which set of muscles looks thicker and darker in bright light?"},
+{id:"c3",area:"core",type:"mcq",short:"Why the pupil gets smaller",q:"Why is it useful for the pupil to get smaller in bright light?",opts:[O("Less light enters the eye, so the retina is not damaged"),O("Less light enters the eye, so the lens can get thinner","The shape of the lens depends on how far away the object is."),O("More light enters the eye, so the image is brighter","A smaller pupil lets in less light."),O("Light is refracted more, so the image is focused","The pupil is a hole. The cornea and the lens refract light.")],
+ why:"Too much light can damage the receptor cells in the retina. A smaller pupil lets in less light.",hint:"Which part at the back of the eye has receptor cells?"},
+{id:"c4",area:"core",type:"control",short:"The thickest lens",q:"Set the model so that the lens is as thick as possible. Then press Check.",
+ check:()=>S.anim?"Wait for the lens to stop changing.":S.dist==="near"?"":"The lens is thin at the moment.",why:"To focus on a near object, the lens gets thicker and refracts light rays strongly.",
+ hint:"Rays from which kind of object spread out, and so need to be refracted the most?",answer:()=>"<p>Choose Focusing, then press Near.</p>"},
+{id:"c5",area:"core",type:"mcq",short:"Focusing on a near object",q:"Which list gives the steps for focusing on a near object in the right order?",opts:[O("Ciliary muscles contract → suspensory ligaments loosen → lens gets thicker"),O("Ciliary muscles contract → suspensory ligaments tighten → lens gets thicker","When the ciliary muscles contract, the ring gets narrower. Does that pull the ligaments, or let them go loose?"),O("Ciliary muscles relax → suspensory ligaments loosen → lens gets thicker","Look at the ciliary muscles when you press Near. They get thicker."),O("Suspensory ligaments contract → ciliary muscles relax → lens gets thicker","Ligaments cannot contract. Only muscles can.")],
+ why:"The thicker lens refracts the light rays strongly, so they meet on the retina.",hint:"Press Distant, then Near. Look at the ring of muscle first, then the ligaments, then the lens."},
+{id:"c6",area:"core",type:"mcq",short:"Focusing on a distant object",q:"Why is the lens thin when the eye focuses on a distant object?",opts:[O("The suspensory ligaments are pulled tight, so they pull the lens thin"),O("The suspensory ligaments are loose, so the lens can spread out thin","A lens gets thicker when the ligaments are loose."),O("The ciliary muscles contract, so they squeeze the lens thin","The ciliary muscles relax. They do not touch the lens."),O("The lens has muscles inside it, and they contract to make it thin","The lens has no muscles. The ciliary muscles around it change its shape.")],
+ why:"The ciliary muscles relax, so the ring gets wider and pulls the ligaments tight. The thin lens refracts light only slightly.",hint:"What joins the lens to the ring of muscle? Is it loose or tight?"},
+{id:"c7",area:"core",type:"mcq",short:"Iris muscles or ciliary muscles?",q:"A student looks up from a book at a distant hill. The light does not change. Which muscles change?",opts:[O("The ciliary muscles relax"),O("The ciliary muscles contract","They contract for a near object. The hill is distant."),O("The muscles in the iris relax","Iris muscles respond to a change in light. The light is the same."),O("The muscles in the iris contract","Iris muscles respond to a change in light. The light is the same.")],
+ why:"Ciliary muscles change the shape of the lens, for focusing. Muscles in the iris change the size of the pupil, when the light changes.",hint:"What has changed: how bright it is, or how far away the object is?"},
+{id:"i1",area:"further",type:"control",short:"Reading in dim light",q:"Set the model to show an eye reading a book in dim light. Then press Check.",
+ check:()=>S.anim?"Wait for the eye to stop changing.":S.light!=="dim"?"The light is bright at the moment.":S.dist!=="near"?"The object is distant at the moment.":"",why:"The pupil is large, to let in more light. The lens is thick, to focus on something near.",
+ hint:"There are two things to set: how much light there is, and how far away the book is.",answer:()=>"<p>Choose Both. Then press Dim, and press Near.</p>"},
+{id:"i2",area:"further",type:"mcq",short:"Muscles that contract for reading",q:"Which muscles are contracted when the eye reads a book in dim light?",opts:[O("The radial muscles and the ciliary muscles"),O("The circular muscles and the ciliary muscles","The circular muscles contract in bright light."),O("The radial muscles only","These make the pupil larger. What focuses the eye on the book?"),O("The ciliary muscles only","These focus the eye on the book. What makes the pupil larger?")],
+ why:"The radial muscles in the iris make the pupil larger. The ciliary muscles let the lens get thicker.",hint:"Take the light and the distance one at a time. Which muscles respond to each?"},
+{id:"i3",area:"further",type:"mcq",short:"Why the ligaments loosen",q:"The ciliary muscles form a ring. Why do the suspensory ligaments go loose when this ring contracts?",opts:[O("The ring gets narrower, so its edge moves closer to the lens"),O("The ring gets wider, so its edge moves away from the lens","A ring of muscle gets narrower when it contracts. Moving away would pull the ligaments tight."),O("The ring pushes on the lens, so the lens moves away from it","The ring does not touch the lens."),O("The ligaments relax, because they are part of the ring of muscle","Ligaments are not muscle. They cannot contract or relax.")],
+ why:"The ligaments join the ring to the lens. When the ring is closer to the lens, they are no longer pulled tight.",hint:"Choose Focusing, then From the front. Press Near, and watch the gap between the ring and the lens."},
+{id:"i4",area:"further",type:"mcq",short:"Two sets of iris muscles",q:"Why does the iris need two sets of muscles to change the size of the pupil?",opts:[O("Muscles can only pull, so each set reverses what the other does"),O("Muscles can only push, so each set reverses what the other does","Muscles get shorter and pull. They cannot push."),O("One set is for each eye, so that both pupils change together","Each iris has both sets."),O("One set changes the pupil, and the other changes the lens","Both sets are in the iris, and both change the pupil.")],
+ why:"The circular muscles make the pupil smaller, and the radial muscles make it larger. When one set contracts, the other relaxes.",hint:"Think about the muscles that bend and straighten your arm."},
+{id:"i5",area:"further",type:"mcq",short:"A reflex",q:"The change in the pupil in bright light is a reflex. Which row is right?",opts:[O("Receptor: cells in the retina. Effector: muscles in the iris"),O("Receptor: cells in the retina. Effector: the optic nerve","The optic nerve carries impulses to the brain. An effector is a muscle or a gland."),O("Receptor: muscles in the iris. Effector: cells in the retina","These are the wrong way round. What detects the light?"),O("Receptor: the pupil. Effector: muscles in the iris","The pupil is a hole. It cannot detect light.")],
+ why:"Receptor cells in the retina detect the bright light. The muscles in the iris are the effectors, because they carry out the response.",hint:"A receptor detects the stimulus. An effector carries out the response."},
+{id:"a1",area:"apply",type:"num",ans:4,short:"Area of the pupil",q:"In dim light, a pupil is 8 mm across. In bright light, it is 4 mm across. How many times smaller is the area of the pupil in bright light?",unit:"times",
+ why:()=>"Area = π × radius². In dim light: π × 4² = 50.3 mm². In bright light: π × 2² = 12.6 mm². 50.3 ÷ 12.6 = 4 times smaller.",near:v=>v===2?"The diameter is 2 times smaller. Work out each area, and compare those.":v===16?"Check that you used the radius, not the diameter, for both areas.":"Work out the area of each circle first. Area = π × radius².",hint:"Area of a circle = π × radius². The radius is half of the distance across."},
+{id:"a2",area:"apply",type:"mcq",short:"A stiffer lens",q:"As people get older, the lens gets stiffer and changes shape less easily. What do they find harder?",opts:[O("Focusing on near objects, because the lens cannot get thick enough"),O("Focusing on distant objects, because the lens cannot get thick enough","A distant object needs a thin lens."),O("Seeing in dim light, because the pupil cannot get large enough","The lens does not change the size of the pupil."),O("Focusing on near objects, because the lens cannot get thin enough","A near object needs a thick lens.")],
+ why:"When the ligaments loosen, a stiff lens does not spring back into its thicker shape. It cannot refract the rays from a near object strongly enough.",hint:"What shape is the lens for a near object? What makes it take that shape?"},
+{id:"a3",area:"apply",type:"mcq",short:"Eye drops",q:"An optician uses eye drops that stop the circular muscles in the iris from contracting. What should the patient be told?",opts:[O("Bright light may be uncomfortable, because the pupils will stay large"),O("It may be hard to see in dim light, because the pupils will stay small","Which set of muscles makes the pupil smaller?"),O("Bright light may be uncomfortable, because the lenses will stay thick","The iris muscles do not change the lens."),O("It may be hard to see in dim light, because the irises will let in no light","Light passes through the pupil, which will still be open.")],
+ why:"The circular muscles make the pupil smaller. If they cannot contract, too much light enters in bright conditions.",hint:"What do the circular muscles do in bright light? What happens if they cannot?"},
+{id:"a4",area:"apply",type:"written",short:"Looking up from a phone",q:"A student looks up from her phone to read the number on a distant bus. Explain how her eyes change to focus on the bus. (4 marks)",
+ pts:["The ciliary muscles relax.","The suspensory ligaments are pulled tight.","The lens is pulled thin.","The lens refracts the light rays only slightly, so they are focused on the retina."],
+ model:"The ciliary muscles relax. This pulls the suspensory ligaments tight, and the ligaments pull the lens thin. The thin lens refracts the light rays only slightly, so they are focused on the retina.",hint:"Name three parts in order, and say what happens to each. Then say what this does to the light."}
+];
+const TEACH={
+c1:["Pupil and iris",["The pupil is the hole that light passes through.","The iris is the coloured ring around it.","Muscles in the iris change the size of the hole."],"Think about when it helps to let in more light."],
+c2:["Rings and spokes",["The circular muscles go round the pupil, like rings.","The radial muscles run outwards, like the spokes of a wheel.","A muscle gets shorter when it contracts.","When the spokes shorten, they pull the edge of the pupil outwards."],"Now think about what happens to the hole when the rings shorten."],
+c3:["Controlling the light",["The retina has receptor cells that detect light.","In dim light, they need as much light as possible.","So the pupil gets larger in the dark."],"In bright light, the problem is the opposite."],
+c4:["Rays from near and distant objects",["Rays from a distant object are almost parallel when they reach the eye.","Rays from a near object are still spreading out.","All of them must meet on the retina."],"The rays that spread out need more bending."],
+c5:["Following the parts in order",["The ciliary muscles are joined to the suspensory ligaments, which are joined to the lens.","So the muscles change first, then the ligaments, then the lens.","For a distant object: the muscles relax, the ligaments are pulled tight, and the lens is pulled thin."],"For a near object, each step is the opposite."],
+c6:["What shapes the lens?",["The lens is elastic. Left alone, it springs into a thick, round shape.","Ligaments all round its edge join it to the ring of muscle.","When the ring contracts, the ligaments go loose and the lens gets thicker."],"Now think about what happens when the ring relaxes."],
+c7:["Two jobs, two sets of muscles",["Muscles in the iris answer the question: how bright is it?","Ciliary muscles answer the question: how far away is it?","If a lamp is switched on while you read, only the iris muscles change."],"Decide which question fits this case."],
+i1:["Two changes at once",["The eye can respond to light and distance at the same time.","The iris controls the light, and the lens does the focusing.","On a sunny beach, looking out to sea, the pupil is small and the lens is thin."],"Now work out both for this case."],
+i2:["Which muscles contract?",["Start with the light, and choose the set of iris muscles.","Then take the distance, and decide about the ciliary muscles.","On a sunny beach, looking out to sea, only the circular muscles contract."],"Do the same for a book in dim light."],
+i3:["A ring that contracts",["Pull a drawstring bag shut: the opening gets narrower.","A ring of muscle does the same when it contracts.","Now imagine threads from the ring to a ball in the middle."],"What happens to the threads as the ring closes in?"],
+i4:["Muscles in pairs",["A muscle pulls when it contracts. It cannot push itself back.","The biceps bends the arm, and the triceps straightens it.","When one contracts, the other relaxes."],"The two sets in the iris work in the same way."],
+i5:["Parts of a reflex",["A stimulus is detected by a receptor.","Impulses pass along neurones to the brain or spinal cord, and then to an effector.","When you touch something hot, the receptor is in the skin, and the effector is a muscle in the arm."],"Find the same two parts for the pupil."],
+a1:["Comparing areas: an example",["One circle is 6 mm across, and another is 2 mm across.","The radius of each is half: 3 mm and 1 mm.","The areas are π × 3² = 28.3 mm² and π × 1² = 3.14 mm².","28.3 ÷ 3.14 = 9, so the small circle is 9 times smaller."],"The small circle is 3 times narrower, but 9 times smaller in area."],
+a2:["An elastic lens",["The lens is elastic, so it springs back when it is not being pulled.","Tight ligaments pull it thin.","When they loosen, it springs back to a thick shape."],"Which of these two changes fails if the lens is stiff?"],
+a3:["Taking away one set of muscles",["Work out what the muscles do normally.","Then ask what is left when they stop working.","If the radial muscles could not contract, the pupil could not get larger, and it would be hard to see in dim light."],"Do the same for the circular muscles."],
+a4:["Planning the answer",["Use the order: ciliary muscles, suspensory ligaments, lens, light.","For a near object, that gives: contract, loosen, thicker, refracted strongly.","Say “ciliary muscles”, not “iris muscles”."],"The bus is distant, so change each step."]};
+const AREAS=[["core","Core"],["further","Investigate further"],["apply","Apply"]];
+const KEY="nj-eye-v1";
+let P={area:"core",at:{},res:{},hint:{},vr:{},wr:{},tried:{},teach:{},ans:{},sel:{},txt:{},ord:{},pts:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&typeof d==="object")P={...P,...d};}catch(e){}
+if(!AREAS.some(a=>a[0]===P.area))P.area="core";P.ans={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){$("save-warning").hidden=false;}}
+const say=t=>{$("live").textContent="";setTimeout(()=>{$("live").textContent=t;},30);};
+const HELP=simHelp({st:()=>P,save,say,run:()=>null,teach:TEACH});
+const inArea=a=>TASKS.filter(t=>t.area===a),cur=()=>inArea(P.area)[P.at[P.area]||0];
+function order(t){if(t.fixed)return t.opts.map((_,i)=>i);if(!P.ord[t.id]){const a=t.opts.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}P.ord[t.id]=a;}return P.ord[t.id];}
+let msg=null;                          /* feedback for the question on screen: {ok,t} */
+const go=(act,label,cls="")=>`<button type="button" class="btn${cls}" data-act="${act}">${label}</button>`;
+function card(){
+ const list=inArea(P.area),n=P.at[P.area]||0,t=list[n];
+ const top=`<div class="row areas" role="group" aria-label="Sets of questions">${AREAS.map(([k,l])=>`<button type="button" class="btn" data-area="${k}" aria-pressed="${k===P.area}">${l}</button>`).join("")}</div>`;
+ if(!t){const c=list.filter(x=>P.res[x.id]).length;return top+`<div class="task"><h2 tabindex="-1" id="qh">Answers checked: ${c} of ${list.length}</h2><ul class="done-list">${list.filter(x=>P.res[x.id]).map(x=>`<li>${x.short}</li>`).join("")}</ul><div class="row">${go("first","Back to the first question")}${(i=>i<AREAS.length-1?`<button type="button" class="btn primary" data-area="${AREAS[i+1][0]}">Go to ${AREAS[i+1][1]}</button>`:"")(AREAS.findIndex(a=>a[0]===P.area))}</div></div>`;}
+ const done=!!P.res[t.id],wr=P.wr[t.id+":0"]||[];let h=`<p class="n">Question ${n+1} of ${list.length}</p>`;
+ const data=t.data?`<table class="count"><thead><tr><th scope="col">${t.data[0]}</th><th scope="col">${t.data[1]}</th></tr></thead><tbody>${t.data[2].map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</tbody></table>`:"";
+ if(t.type==="mcq")h+=`<fieldset class="q"><legend tabindex="-1" id="qh">${t.q}</legend>${data}${order(t).map(i=>{const o=t.opts[i],w=wr.includes(i),r=done&&o.ok;return`<label class="opt${r?" right":w?" wrong":done?" out":""}"><input type="radio" name="o" value="${i}"${P.sel[t.id]===i?" checked":""}${done?" disabled":""}><span class="otext">${o.t}</span>${r?'<span class="mark">✓ Correct</span>':w?'<span class="mark">✗ Not this one</span>':""}</label>`;}).join("")}</fieldset>`;
+ else h+=`<h2 tabindex="-1" id="qh">${t.q}</h2>${data}`;
+ if(t.type==="num")h+=`<label><span class="sr-only">Your answer</span><input type="text" inputmode="decimal" id="num" autocomplete="off" value="${(P.txt[t.id]||"").replace(/[^0-9.,%\s-]/g,"")}"${done?" disabled":""}></label> <b>${t.unit||""}</b>`;
+ if(t.type==="written")h+=`<label class="sr-only" for="wr">Your answer</label><textarea id="wr"></textarea>`;
+ if(t.type==="written"&&done)h+=`<h3>Mark points</h3><p>Tick each point that your answer makes.</p><ul class="pts">${t.pts.map((p,i)=>`<li><label><input type="checkbox" data-pt="${i}"${(P.pts[t.id]||[]).includes(i)?" checked":""}><span>${p}</span></label></li>`).join("")}</ul><h3>Model answer</h3><p>${t.model}</p>`;
+ const why=typeof t.why==="function"?t.why():t.why;
+ h+=`<div id="fb" tabindex="-1">${done&&t.type!=="written"?`<div class="fb good"><h3>Correct</h3><p>${why}</p></div>`:msg?`<div class="fb bad"><h3>Not yet</h3><p>${msg}</p></div>`:""}</div>`;
+ h+=`<div class="ask">${done?go("next",n<list.length-1?"Next question":"Finish"," primary"):go("check",t.type==="written"?"Check with the mark points":"Check"," primary")}</div>`+HELP.helpRow(t);
+ h+=`<div class="row" style="margin-top:.8rem">${n?go("prev","Previous"):""}${done&&t.type!=="written"?go("redo","Try again"):""}${done?"":go("next",n<list.length-1?"Skip":"Finish")}</div>`;
+ return top+`<div class="task">${h}</div>`;}
+function show(focus){const el=$("tasks");el.innerHTML=card();const t=cur();if(t&&t.type==="written"){$("wr").value=P.txt[t.id]||"";}
+ if(window.narajosFractions)window.narajosFractions(el);
+ if(focus){const f=$(focus);if(f){f.focus({preventScroll:true});f.scrollIntoView({block:focus==="fb"?"center":"nearest",behavior:"auto"});}}}
+function check(){const t=cur();if(!t||P.res[t.id])return;msg=null;
+ if(t.type==="written"){P.res[t.id]=1;save();show("qh");say("The mark points and a model answer are below your answer.");return;}
+ if(t.type==="control"){const m=t.check();if(m){msg=m;P.tried[t.id]=1;}else P.res[t.id]=1;}
+ else if(t.type==="num"){const raw=$("num").value.trim().replace(/%$/,"").trim().replace(",","."),v=Number(raw);P.txt[t.id]=$("num").value;if(raw===""||!isFinite(v)){msg="Enter a number.";}else if(Math.abs(v-t.ans)<.05)P.res[t.id]=1;else{msg=t.near(v);P.tried[t.id]=1;}}
+ else{const i=P.sel[t.id];if(i==null){msg="Choose an answer first.";}else if(t.opts[i].ok)P.res[t.id]=1;else{msg=t.opts[i].fb;const k=t.id+":0";P.wr[k]=[...new Set([...(P.wr[k]||[]),i])];}}
+ save();show("fb");}
+const move=n=>{P.at[P.area]=n;msg=null;P.ans={};save();show("qh");};
+$("tasks").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.area){P.area=b.dataset.area;if(!cur())P.at[P.area]=0;move(P.at[P.area]||0);return;}
+ const a=b.dataset.act,t=cur(),n=P.at[P.area]||0;if(t&&HELP.press(a,t))return;
+ if(a==="check")check();else if(a==="next")move(n+1);else if(a==="prev")move(n-1);else if(a==="first")move(0);
+ else if(a==="redo"){for(const k of["res","tried","sel","ord","hint"])delete P[k][t.id];delete P.wr[t.id+":0"];if(t.type==="num")delete P.txt[t.id];HELP.reset(t);move(n);}});
+$("tasks").addEventListener("change",e=>{const t=cur();if(e.target.name==="o"){P.sel[t.id]=+e.target.value;save();}
+ else if(e.target.dataset.pt!=null){const s=new Set(P.pts[t.id]||[]),i=+e.target.dataset.pt;e.target.checked?s.add(i):s.delete(i);P.pts[t.id]=[...s];save();}});
+$("tasks").addEventListener("input",e=>{if(e.target.id==="wr"||e.target.id==="num"){P.txt[cur().id]=e.target.value;save();}});
+$("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="num"){e.preventDefault();check();}});
+Object.assign(window.__eye,{TASKS,TEACH,get saved(){return P;}});
+show();
+
+render();
+})();
+</script>
+</body>
+</html>
