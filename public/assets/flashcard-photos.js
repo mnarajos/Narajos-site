@@ -185,7 +185,8 @@ var PHOTOS={
  combsection:["/assets/flashcard-photos/pink-comb-section.webp",667,900,"Light micrograph, stained pink. A row of filaments, each with many fine side plates, stands out from a thick support.","own"],
  yellowcells:["/assets/flashcard-photos/layers-with-large-yellow-cells.webp",759,900,"Light micrograph. A few large yellow cells lie between a layer packed with small orange dots and a pale layer.","own"],
  paleband:["/assets/flashcard-photos/tube-with-pale-band.webp",833,900,"Light micrograph of part of a wide, open tube cut across. A thick, curved, blue-grey band lies outside a thin pink-purple lining.","own"],
- rootthreads:["/assets/flashcard-photos/root-cells-full-of-threads.webp",691,900,"Light micrograph, stained purple. Several large plant cells near the dark outer edge are packed with fine, tangled threads.","own"]
+ rootthreads:["/assets/flashcard-photos/root-cells-full-of-threads.webp",691,900,"Light micrograph, stained purple. Several large plant cells near the dark outer edge are packed with fine, tangled threads.","own"],
+ coiled:["/assets/flashcard-photos/nucleus-with-coiled-threads.webp",800,727,"Light micrograph of purple-stained nuclei. The one in the centre is filled with thin, dark, coiled threads. The others look smooth.","own"]
 };
 var CARDS={
  gcse:[
@@ -340,7 +341,8 @@ var CARDS={
   {key:"allopatric",deck:"a7",clue:"These mockingbirds live on different Galapagos islands. Their populations were separated by sea and became different species. What type of speciation is this?",answer:"allopatric",also:["allopatric speciation"],photos:["mockingbirds"]},
   {key:"phenotype",deck:"a7",clue:"These geese are the same species but have different colours. Their genotypes, interacting with the environment, produce this. What is an observable characteristic like this called?",answer:"phenotype",also:["phenotypes"],photos:["geese"]},
   {key:"tumour",deck:"a8",clue:"These breast cancer cells divided by mitosis at an uncontrolled rate and formed rounded masses. What is a mass of abnormal cells like this called?",answer:"tumour",also:["tumor", "a tumour", "tumours"],photos:["spheres"]},
-  {key:"pluripotent",deck:"a8",clue:"These cells from an early mouse embryo can form every type of body cell, but not the placenta. What word describes stem cells like these?",answer:"pluripotent",also:["pluripotent stem cells"],photos:["colony"]}
+  {key:"pluripotent",deck:"a8",clue:"These cells from an early mouse embryo can form every type of body cell, but not the placenta. What word describes stem cells like these?",answer:"pluripotent",also:["pluripotent stem cells"],photos:["colony"]},
+  {key:"prophase",deck:"a2",clue:"In the nucleus at the centre, the chromosomes are condensing and becoming visible as threads. Which stage of mitosis is this?",answer:"prophase",also:[],photos:["coiled"]}
  ],
  human:[
   {key:"redblood",deck:"1.1.1",clue:"These cells have no nucleus and carry oxygen around the body. What type of blood cell are they?",answer:"Red blood cells",also:["red blood cell","red cell","red cells","erythrocyte","erythrocytes"],photos:["discs"]},
@@ -380,7 +382,8 @@ var CARDS={
   {key:"ultrasound",deck:"f171-4.2.1",clue:"High-frequency sound waves were used to make this image of a foetus. No ionising radiation is needed. What is this type of scan called?",answer:"Ultrasound",also:["ultrasound scan", "an ultrasound", "ultrasound imaging"],photos:["scan12"]},
   {key:"mri",deck:"f171-4.2.1",clue:"A strong magnetic field and radio waves were used to make this image. No ionising radiation is needed. What is this type of scan called?",answer:"MRI",also:["MRI scan", "magnetic resonance imaging"],photos:["headscan"]},
   {key:"cerebellum",deck:"3.2.2",clue:"This tissue is from the part of the brain that controls balance and coordinates movement. The large yellow cells are neurones. What is this part called?",answer:"Cerebellum",also:["the cerebellum"],photos:["yellowcells"]},
-  {key:"trachea",deck:"2.1.2",clue:"Air passes through this wide tube on its way to the bronchi. The curved, blue-grey band is a ring of cartilage, which keeps the tube open. What is the tube called?",answer:"Trachea",also:["the trachea", "windpipe"],photos:["paleband"]}
+  {key:"trachea",deck:"2.1.2",clue:"Air passes through this wide tube on its way to the bronchi. The curved, blue-grey band is a ring of cartilage, which keeps the tube open. What is the tube called?",answer:"Trachea",also:["the trachea", "windpipe"],photos:["paleband"]},
+  {key:"prophase",deck:"1.1.5",clue:"In the nucleus at the centre, the chromosomes are becoming shorter and thicker, so they can be seen. Which stage of mitosis is this?",answer:"Prophase",also:[],photos:["coiled"]}
  ]
 };
 function cards(course){
