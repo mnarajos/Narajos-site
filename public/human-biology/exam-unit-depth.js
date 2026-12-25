@@ -58,9 +58,9 @@ C("f170-skeletal-muscle-organisation", "f170", 1, "1.2.2", "1.1.1.muscle", "core
  "Cardiac muscle is striped too, but its cells are short and branched.", "Which muscle type has long fibres with many nuclei?");
 C("f170-cardiac-muscle-organisation", "f170", 1, "1.2.2", "1.1.1.muscle", "apply",
  "Cardiac muscle cells are branched and joined end to end. How does this help the heart?",
- "Contraction spreads quickly from cell to cell",
- [["Each cell can contract entirely on its own", "Joined cells contract together, not separately."], ["The cells can store extra oxygen in fat", "The branches and joins are about linking cells, not storage."], ["The muscle is under conscious control", "Cardiac muscle is not under conscious control."]],
- "The joins let the signal to contract pass quickly from cell to cell, so the cells of a chamber contract together.", "Branched, joined cells form a network. The signal to contract passes through the joins, so the chamber wall contracts as one.",
+ "The signal to contract spreads quickly",
+ [["Each cell can contract at its own time", "The cells need to contract together."], ["The cells can stop for a rest in turns", "Heart cells do not take turns."], ["We can decide when the heart contracts", "Heart muscle is not under conscious control."]],
+ "The signal to contract spreads quickly", "Branched, joined cells form a network. The signal to contract passes through the joins, so the chamber wall contracts as one.",
  "Cardiac muscle cells do not each need their own nerve to make them contract.", "What must the cells of a heart chamber do at the same time?");
 C("f171-personal-health-data", "f171", 5, "5.3", "5.3", "core",
  "Which item is health data, which needs extra protection, and not only personal data?",

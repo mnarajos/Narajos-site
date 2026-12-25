@@ -855,10 +855,10 @@ load("human-biology/f174-nutrient-excess.js");
 load("human-biology/f175-pre-eclampsia.js");
 load("human-biology/f175-treatment-outcomes.js");
 for (const [id, route, expected] of [
- ["f170-nucleolus-export","1.1.3.evidence",/transport out through the nuclear pores/],
- ["f170-ribosome-fractions","1.1.3.evidence",/falls in X, while Y remains active/],
- ["f170-graft-recognition","1.1.4.surface",/accessible donor antigens/],
- ["f170-division-variation","1.1.5.meiosis",/crossover between the two positions/]
+ ["f170-nucleolus-export","1.1.3.evidence",/few leave the nucleus/],
+ ["f170-ribosome-fractions","1.1.3.evidence",/70S ribosomes stop, and the 80S ones carry on/],
+ ["f170-graft-recognition","1.1.4.surface",/recognise these proteins on donor cells/],
+ ["f170-division-variation","1.1.5.meiosis",/Crossing over between the chromosomes/]
 ]) {
  const q=db.questions.find(item=>item.id===id);
  assert.match(q.options[q.correct],expected,id);
