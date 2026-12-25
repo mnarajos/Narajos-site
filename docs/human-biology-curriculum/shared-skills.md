@@ -121,7 +121,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M0.2-r01 | Use standard form and decimal notation | Knowledge | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
+| M0.2-r01 | Use standard form and decimal notation | Knowledge | [f170/1.1.2.powers](https://narajos.com/human-biology/#catchup/f170/1.1.2.powers) | worked sizes of cells and viruses | `lp-f170-powers-match`, `lp-f170-powers-order`; `skills:magnitude` | table of sizes | Small sizes in standard form are taught and practised (24 December 2026). Large numbers have one worked example. Teacher review of breadth still needed. | Practised | Medium | Review |
 
 ## M0.3
 
@@ -137,7 +137,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M0.4-r01 | Estimate and check plausibility | Knowledge | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
+| M0.4-r01 | Estimate and check plausibility | Knowledge | [f170/1.1.2.uncertainty](https://narajos.com/human-biology/#catchup/f170/1.1.2.uncertainty) | ventilation estimated to 1 significant figure | `lp-f170-estimate-ventilation` | — | Rounding each number to estimate an answer, and using it to reject a wrong one, is taught and practised (24 December 2026). Teacher review of breadth still needed. | Practised | Medium | Review |
 
 ## M0.5
 
@@ -161,7 +161,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M1.2-r01 | Distinguish and calculate mean, median and mode | Calculate/interpret | — | — | `health-count-mean` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| M1.2-r01 | Distinguish and calculate mean, median and mode | Calculate/interpret | [f171/4.2.1.averages](https://narajos.com/human-biology/#catchup/f171/4.2.1.averages) | one data set with all three averages | `lp-f171-average-words`, `lp-f171-median-find`, `lp-f171-mode-find`, `lp-f171-average-choose`, `lp-f171-missing-pulse`; `skills:averages` | table of three averages | All three averages, an even number of values, and the effect of one very large value are taught and practised (24 December 2026). Teacher review of breadth still needed. | Practised | Medium | Review |
 
 ## M1.3
 
@@ -177,7 +177,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M1.4-r01 | Compare orders of magnitude | Explain/apply | — | — | `skills:uncertainty` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| M1.4-r01 | Compare orders of magnitude | Explain/apply | [f170/1.1.2.powers](https://narajos.com/human-biology/#catchup/f170/1.1.2.powers) | bacterium and egg cell; cell and bacterium | `lp-f170-powers-thousand`, `lp-f170-powers-virus`, `lp-f170-powers-axon`, `lp-f170-powers-model`; `skills:magnitude` | table of sizes | Orders of magnitude and ‘how many times larger’ are taught and practised separately (24 December 2026). Teacher review of breadth still needed. | Practised | Medium | Review |
 
 ## M1.5
 
@@ -185,7 +185,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M1.5-r01 | Interpret uncertainties in readings and calculated results | Calculate/interpret | — | — | `skills:uncertainty` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| M1.5-r01 | Interpret uncertainties in readings and calculated results | Calculate/interpret | [f170/1.1.2.uncertainty](https://narajos.com/human-biology/#catchup/f170/1.1.2.uncertainty) | percentage uncertainty; uncertainty of a change | `lp-f170-percent-balance`, `lp-f170-smallest-percent`, `lp-f170-temperature-change`, `lp-f170-two-meters`; `ep-f171-uncertainty-thermometer`; `skills:uncertainty` | — | One reading, a percentage and a difference between two readings are taught and practised (24 December 2026). Products, quotients and powers are not. Teacher review of breadth still needed. | Practised | Medium | Review |
 
 ## M1.6
 
@@ -217,7 +217,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M2.1-r01 | Use comparison and proportionality notation | Explain/apply | — | — | `skills:ventilation` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| M2.1-r01 | Use comparison and proportionality notation | Explain/apply | [f170/1.1.4.linegraph](https://narajos.com/human-biology/#catchup/f170/1.1.4.linegraph) | y ∝ x for a line that starts at zero | `lp-f170-line-words` | — | The symbol ∝ and the word proportional are taught (24 December 2026). The other symbols are not practised on their own. Teacher review of breadth still needed. | Taught | Medium | Review |
 
 ## M2.2
 
@@ -257,7 +257,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M3.1-r01 | Translate between graphical, numerical and algebraic forms | Knowledge | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
+| M3.1-r01 | Translate between graphical, numerical and algebraic forms | Knowledge | [f170/1.1.4.linegraph](https://narajos.com/human-biology/#catchup/f170/1.1.4.linegraph) | graph, slope and equation of the same line | `lp-f170-line-predict`, `lp-f171-line-parts`, `lp-f170-trace-change`; `skills:graph`, `skills:linegraph` | diffusion graph | A graph, its values and its equation are linked (24 December 2026). Teacher review of breadth still needed. | Practised | Medium | Review |
 
 ## M3.2
 
@@ -265,7 +265,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M3.2-r01 | Plot data with appropriate scales and units | Knowledge | — | — | `skills:cardiac` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| M3.2-r01 | Plot data with appropriate scales and units | Knowledge | [f170/2.2.2.sketches](https://narajos.com/human-biology/#catchup/f170/2.2.2.sketches) | axes and scales | `lp-f170-scale-choice` | — | Choosing axes, scales and units is taught and practised (24 December 2026). Students do not plot points on the site. Teacher review of breadth still needed. | Represented | Medium | Review |
 
 ## M3.3
 
@@ -273,7 +273,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M3.3-r01 | Model a linear relation with slope and intercept | Calculate/interpret | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
+| M3.3-r01 | Model a linear relation with slope and intercept | Calculate/interpret | [f170/1.1.4.linegraph](https://narajos.com/human-biology/#catchup/f170/1.1.4.linegraph); [f171/2.2.lines](https://narajos.com/human-biology/#catchup/f171/2.2.lines) | y = 2x + 4 for a dye; y = 5x + 8 for blood urea | `lp-f170-line-predict`, `lp-f170-line-when`, `lp-f171-line-two-days`, `lp-f171-urea-when`; `skills:linegraph`, `skills:cardiac` | diffusion graph; urea graph | The equation is read, used to predict and used to work backwards (24 December 2026). Teacher review of breadth still needed. | Practised | Medium | Review |
 
 ## M3.4
 
@@ -281,7 +281,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M3.4-r01 | Interpret the slope and intercept of a line | Calculate/interpret | — | — | `p-cell-epithelium-foundation` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| M3.4-r01 | Interpret the slope and intercept of a line | Calculate/interpret | [f170/1.1.4.linegraph](https://narajos.com/human-biology/#catchup/f170/1.1.4.linegraph); [f171/2.2.lines](https://narajos.com/human-biology/#catchup/f171/2.2.lines) | slope as a rate of diffusion; intercept as the value at the start | `lp-f170-slope-core`, `lp-f170-slope-points`, `lp-f170-steeper-line`, `lp-f171-urea-slope`, `lp-f171-output-slope`, `lp-f171-same-slope`; `skills:linegraph` | diffusion graph; urea graph | Both are calculated and interpreted in context (24 December 2026). Teacher review of breadth still needed. | Practised | Medium | Review |
 
 ## M3.5
 
@@ -297,7 +297,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M3.6-r01 | Sketch the expected shape of a relationship | Knowledge | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
+| M3.6-r01 | Sketch the expected shape of a relationship | Knowledge | [f170/2.2.2.sketches](https://narajos.com/human-biology/#catchup/f170/2.2.2.sketches) | four shapes with examples | `lp-f170-sketch-match`, `lp-f170-sketch-breathing`, `lp-f170-sketch-needs`, `lp-f170-sketch-recovery`, `lp-f170-sketch-trained` | four sketch graphs | Students choose or describe a shape and explain it (24 December 2026). They do not draw on the site. Teacher review of breadth still needed. | Practised | Medium | Review |
 
 ## M4.1
 
@@ -313,7 +313,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M4.2-r01 | Calculate circumference, area and related surface quantities | Calculate/interpret | [f170/1.1.2.units](https://narajos.com/human-biology/#catchup/f170/1.1.2.units) | worked volume, surface area and surface area to volume ratio of a round cell | `sa-f170-sphere-volume`, `sa-f170-surface-ratio`, `sa-f171-cell-ratio`, `sa-f171-clear-zone-area` | — | The volume and surface area of a sphere, the ratio of the two, and the area of a circle are taught and practised (24 December 2026). Cylinders and blocks are not practised yet. | Practised | Medium | Review |
+| M4.2-r01 | Calculate circumference, area and related surface quantities | Calculate/interpret | [f170/1.1.2.units](https://narajos.com/human-biology/#catchup/f170/1.1.2.units) | worked volume, surface area and surface area to volume ratio of a round cell | `sa-f170-sphere-volume`, `sa-f170-surface-ratio`, `lp-f170-cylinder-volume`, `sa-f171-cell-ratio`, `sa-f171-clear-zone-area` | — | The volume and surface area of a sphere, the ratio of the two, and the area of a circle are taught and practised (24 December 2026). The volume of a cylinder is practised with a given formula. Rectangular blocks are not practised yet. | Practised | Medium | Review |
 
 ## E
 

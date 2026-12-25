@@ -707,3 +707,11 @@ New original figures, drawn by script:
 - `public/human-biology/f170-three-arteries.svg`: a normal artery, an artery with a plaque inside its wall and an artery with a bulge, cut lengthways. Not to scale.
 
 Four photographs already in lessons are also used in questions, with the same credits: `hb-cardiac-interstitial-fibrosis.webp`, `hb-lung-emphysema-comparison.webp`, `wellcome-normal-brain-sagittal-mri.webp` and `radiopaedia-normal-cervical-axial-mri.webp`.
+
+### Human Biology maths lessons: figures added 24 December 2026
+
+New original figures, drawn by script. All data are examples, with a little scatter around the line:
+
+- `public/human-biology/f170-diffusion-line.svg`: concentration of a dye in a model cell over 10 minutes (line of best fit y = 2x + 4).
+- `public/human-biology/f171-urea-line.svg`: blood urea in the three days after dialysis (line of best fit y = 5x + 8).
+- `public/human-biology/f170-four-sketches.svg`: four sketch graphs without numbers.
