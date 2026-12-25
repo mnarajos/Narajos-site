@@ -272,3 +272,115 @@ export function waveSpeed() {
       `, 320, 174),
     ["At 4 Hz, four waves are made each second. So the front of the wave travels 12 m in 1 s.", "wave speed = frequency × wavelength", "wave speed = 4 × 3", "wave speed = 12 m/s"]);
 }
+
+// ---- Lessons that had no still drawing ----
+
+const STEEL = "#59636f", WOOD = "#d9b98a", BRASS = "#d9c27a", BRASS_EDGE = "#7d6a2c", SKIN = "#f0c9a8";
+const box = (x, y, w, h, fill = FILL, edge = K, width = 2, round = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${round}" fill="${fill}" stroke="${edge}" stroke-width="${width}"/>`;
+const dot = (x, y, r, fill = K, edge = fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${edge}" stroke-width="2"/>`;
+
+export function accelerationGraph() {
+  const X = t => 56 + t * 56, Y = v => 232 - v * 7;
+  const ticks = [0, 1, 2, 3, 4].map(t => `${line(X(t), 232, X(t), 237, K, 1.5)}${lab(X(t), 254, t, "middle", 14)}`).join("")
+    + [0, 5, 10, 15, 20, 25].map(v => `${line(51, Y(v), 56, Y(v), K, 1.5)}${line(56, Y(v), X(4), Y(v), GRID, 1)}${lab(46, Y(v) + 5, v, "end", 14)}`).join("");
+  return working("The gradient gives the acceleration",
+    diagram("A velocity–time graph. The line goes straight from 5 metres per second at 0 seconds to 25 metres per second at 4 seconds. A dashed triangle shows the change in velocity, 20 metres per second, and the time, 4 seconds.", `
+      ${ticks}${axes(56, 40, 232, 296)}
+      ${line(X(0), Y(5), X(4), Y(25), BLUE, 4)}${dashed(`M${X(0)} ${Y(5)}H${X(4)}V${Y(25)}`, F)}
+      ${lab(X(2), Y(5) + 20, "time = 4 s")}${lab(X(4) - 8, Y(12), "change = 20 m/s", "end", 15)}
+      ${lab(8, 24, "velocity in m/s", "start", 15)}${lab(176, 276, "time in s", "middle", 15)}
+      `, 320, 284),
+    ["a = ⟦Δv|t⟧", "a = ⟦25 − 5|4⟧", "a = ⟦20|4⟧", "a = 5 m/s²"]);
+}
+
+export function balancedMotion() {
+  const block = (y, title, speed) => `${lab(10, y, title, "start")}${box(122, y + 26, 76, 40)}${line(20, y + 67, 300, y + 67, STEEL, 2)}
+    ${speed ? `${arrow(122, y + 46, 62, y + 46, F)}${arrow(198, y + 46, 258, y + 46, F)}${lab(92, y + 36, "resistive", "middle", 15)}${lab(236, y + 36, "driving", "middle", 15)}` : ""}
+    ${lab(160, y + 92, speed ? "constant velocity" : "stays still")}`;
+  return picture("No resultant force",
+    diagram("Top: a box at rest with no resultant force stays still. Bottom: a box that is already moving has a driving force and a resistive force of the same size, so it keeps moving at a constant velocity.", `
+      ${block(20, "at rest", false)}${block(140, "already moving", true)}
+      `, 320, 248),
+    "In both, the resultant force is zero. The motion does not change. A moving object does not need a resultant force to keep it moving.");
+}
+
+export function forceAndMass() {
+  const trolley = (y, mass, a) => `${lab(10, y, `mass = ${mass} kg`, "start")}${box(60, y + 30, 70, 20 + mass * 10, "#c94f43", "#7a2a22")}
+    ${dot(74, y + 60 + mass * 10, 9, "#333")}${dot(116, y + 60 + mass * 10, 9, "#333")}${line(20, y + 70 + mass * 10, 300, y + 70 + mass * 10, STEEL, 2)}
+    ${arrow(130, y + 42, 210, y + 42, F)}${lab(220, y + 47, "10 N", "start")}
+    ${arrow(196, y + 18, 196 + a * 9, y + 18, BLUE)}${lab(186, y + 23, `a = ${a} m/s²`, "end", 15)}`;
+  return working("The same force on a bigger mass",
+    diagram("Two trolleys each pulled by a 10 newton force. The 1 kilogram trolley accelerates at 10 metres per second squared. The 2 kilogram trolley accelerates at 5 metres per second squared.", `
+      ${trolley(20, 1, 10)}${trolley(140, 2, 5)}
+      `, 320, 236),
+    ["F = m a", "a = ⟦F|m⟧", "1 kg: a = ⟦10|1⟧ = 10 m/s²", "2 kg: a = ⟦10|2⟧ = 5 m/s²"]);
+}
+
+export function distanceTimeGraph() {
+  const X = t => 46 + t * 8.5, Y = d => 232 - d * 1.8;
+  const ticks = [0, 10, 20, 30].map(t => `${line(X(t), 232, X(t), 237, K, 1.5)}${lab(X(t), 254, t, "middle", 14)}`).join("")
+    + [0, 25, 50, 75, 100].map(d => `${line(41, Y(d), 46, Y(d), K, 1.5)}${line(46, Y(d), X(30), Y(d), GRID, 1)}${lab(37, Y(d) + 5, d, "end", 14)}`).join("");
+  return working("Reading a distance–time graph",
+    diagram("A distance–time graph in three parts. From 0 to 10 seconds a sloping line rises to 25 metres. From 10 to 20 seconds the line is horizontal. From 20 to 30 seconds a steeper line rises to 100 metres.", `
+      ${ticks}${axes(46, 36, 232, 310)}
+      <path d="M${X(0)} ${Y(0)}L${X(10)} ${Y(25)}H${X(20)}L${X(30)} ${Y(100)}" fill="none" stroke="${BLUE}" stroke-width="4"/>
+      ${lab(X(8), Y(48), "slow", "middle", 15)}${lead(X(8), Y(44), X(6), Y(16))}
+      ${lab(X(15), Y(5), "stationary", "middle", 15)}${lead(X(15), Y(11), X(15), Y(24))}
+      ${lab(X(20), Y(78), "faster", "middle", 15)}${lead(X(21.5), Y(74), X(25), Y(63))}
+      ${lab(8, 22, "distance in m", "start", 15)}${lab(174, 276, "time in s", "middle", 15)}
+      `, 320, 284),
+    ["speed = ⟦distance|time⟧", "slow: speed = ⟦25|10⟧ = 2.5 m/s", "faster: speed = ⟦75|10⟧ = 7.5 m/s"]);
+}
+
+export function rulerDrop() {
+  // Drawn from the site owner's reference photographs: the palm faces us, four straight fingers lie behind the
+  // ruler and the thumb closes across the front of it. Each hand is drawn pointing left, with the ruler's centre
+  // line at x = 0, and is mirrored for the other arm.
+  const EDGE = "#7a4a2e", NAIL = "#fbe6da";
+  const place = (x, y, flip, inner) => `<g transform="translate(${x} ${y})${flip ? " scale(-1 1)" : ""}" stroke-linejoin="round" stroke-linecap="round">${inner}</g>`;
+  const fingers = [[-12, -36], [-1, -42], [10, -40], [21, -29]].map(([y, tip]) => `<rect x="${tip}" y="${y}" width="${40 - tip}" height="11.5" rx="5.7" fill="${SKIN}" stroke="${EDGE}" stroke-width="1.8"/><path d="M${tip + 13} ${y + 3}v6" stroke="${EDGE}" stroke-width="1"/>`).join("");
+  const palm = (sleeve, edge) => `<path d="M21 -17C29 -31 56 -31 72 -17L98 -7V35H74C60 45 34 43 22 35C15 28 15 -9 21 -17Z" fill="${SKIN}" stroke="${EDGE}" stroke-width="1.8"/>
+    <rect x="84" y="-13" width="16" height="52" rx="3" fill="${sleeve}" stroke="${edge}" stroke-width="1.8"/>
+    <path d="M36 -6C52 2 58 20 55 36M24 6q5 4 4 12" fill="none" stroke="${EDGE}" stroke-width="1.2"/>`;
+  const thumb = lift => `<g transform="rotate(${lift} 48 -14)"><path d="M54 -27L1 -23Q-10 -15 0 -7L44 -2Z" fill="${SKIN}"/><path d="M40 -26L1 -23Q-10 -15 0 -7L36 -3" fill="none" stroke="${EDGE}" stroke-width="1.8"/>
+    <rect x="-5" y="-20" width="11" height="10" rx="3.5" fill="${NAIL}" stroke="${EDGE}" stroke-width="1"/><path d="M22 -21v5M24 -9v4" stroke="${EDGE}" stroke-width="1"/></g>`;
+  // A 30 cm ruler, 4 units to 1 cm, with a mark every 2 cm.
+  const ruler = (x, zero) => `${box(x - 10, zero - 126, 20, 134, "#fbeea8", BRASS_EDGE, 1.5, 2)}${Array.from({length: 16}, (_, n) => line(x - 10, zero - n * 8, x - (n % 5 ? 5 : 1), zero - n * 8, K, 1)).join("")}${[0, 10, 20, 30].map(v => `<text x="${x + 3}" y="${zero - v * 4 + 4}" fill="${K}" font-size="10" text-anchor="middle" font-weight="600">${v}</text>`).join("")}`;
+  const A = ["#6d4aa0", "#3f2a63"], B = ["#2f7fc1", "#1c4f7c"];
+  // One picture: the dropper's arm from the left at the top, the catcher's arm from the right, resting on a bench.
+  // top is the y of the picture's top edge. The top of the catcher's index finger is at top + 174.
+  // After the catch the dropper's hand is left out: it no longer matters.
+  const scene = (top, zero, released) => `${released ? "" : place(150, top + 74, true, fingers)}${place(150, top + 186, false, fingers)}${ruler(150, top + zero)}
+    ${released ? "" : place(150, top + 74, true, palm(...A) + thumb(0))}
+    ${box(206, top + 222, 44, 9, WOOD, BRASS_EDGE)}${line(240, top + 231, 240, top + 256, STEEL, 5)}
+    ${place(150, top + 186, false, palm(...B) + thumb(released ? 0 : 30))}`;
+  const T = 226;
+  return picture("The ruler drop test",
+    diagram("Two pictures, one above the other, seen from the side with the palms facing us. Before the drop: the dropper holds the top of a vertical ruler between thumb and fingers. The catcher rests an arm on a bench with the thumb lifted away from the fingers, and the zero mark at the bottom of the ruler is level with the top of the catcher's index finger. After the drop: the ruler has fallen and the catcher's thumb has closed on it. The distance from the zero mark up to the top of the catcher's index finger is the distance the ruler fell.", `
+      ${lab(10, 22, "before drop", "start")}
+      ${scene(0, 174, false)}
+      ${dashed("M84 174H140", F)}
+      ${lab(204, 79, "dropper", "start", 15)}${lead(200, 74, 193, 74)}
+      ${lab(96, 216, "catcher", "end", 15)}${lead(99, 211, 107, 211)}
+      ${lab(84, 252, "zero level with", "middle", 15)}${lab(84, 270, "top of index finger", "middle", 15)}
+      ${line(0, 284, 300, 284, GRID, 2)}
+      ${lab(10, 308, "after drop", "start")}
+      ${scene(T, 226, true)}
+      ${dashed(`M84 ${T + 174}H113M84 ${T + 226}H140`, F)}${arrow(92, T + 174, 92, T + 226, F, 2.4, true)}
+      ${lab(78, T + 197, "distance", "end", 15)}${lab(78, T + 215, "fallen", "end", 15)}
+      `, 300, T + 262),
+    "Rest your arm on the bench. Do not warn the person when you let go. Read the ruler level with the top of the index finger. Repeat and take a mean. A bigger distance means a longer reaction time.");
+}
+
+export function vectorArrows() {
+  const grid = Array.from({length: 10}, (_, n) => line(20 + n * 30, 20, 20 + n * 30, 200, GRID, 1)).join("") + Array.from({length: 7}, (_, n) => line(20, 20 + n * 30, 290, 20 + n * 30, GRID, 1)).join("");
+  return picture("Vectors drawn to scale",
+    diagram("Three arrows on squared paper, where one square is 5 newtons. A 10 newton force to the right is two squares long. A 20 newton force to the right is four squares long. A 15 newton force upwards is three squares long.", `
+      ${grid}
+      ${arrow(50, 50, 110, 50, F, 4)}${lab(122, 56, "10 N to the right", "start", 15)}
+      ${arrow(50, 110, 170, 110, F, 4)}${lab(182, 116, "20 N", "start", 15)}
+      ${arrow(230, 200, 230, 110, F, 4)}${lab(222, 165, "15 N up", "end", 15)}
+      ${arrow(50, 222, 80, 222, K, 2, true)}${lab(92, 228, "1 square = 5 N", "start", 15)}
+      `, 320, 236),
+    "The length of the arrow shows the size. The way it points shows the direction. Twice the force is drawn twice as long.");
+}
