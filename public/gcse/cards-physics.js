@@ -11,7 +11,11 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What is the energy store of a moving object?","Kinetic energy store"],
  ["What is the energy store of a stretched spring?","Elastic potential energy store"],
  ["How can the rate of energy transfer through a wall be reduced?","Add insulation or use a material with low thermal conductivity"],
- ["What happens to energy during a transfer?","It is conserved, although some may be dissipated into less useful stores"]
+ ["What happens to energy during a transfer?","It is conserved, although some may be dissipated into less useful stores"],
+ ["What is the variable changed when comparing insulating materials?","The insulating material",["material","type of insulation","type of insulating material"],"F","triple"],
+ ["In a cooling investigation, name a measurement used to compare insulators.","Temperature change over a fixed time",[],"F","triple"],
+ ["For a fair comparison of insulating materials, name one variable to control.","Starting temperature, water volume or insulation thickness",[],"F","triple"],
+ ["What indicates a better thermal insulator in a cooling investigation?","A smaller temperature decrease over the same time",[],"F","triple"]
  ],
  p2:[
  ["What is the SI unit of electric current?","Ampere",["amp","A"]],

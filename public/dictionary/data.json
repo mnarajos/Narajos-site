@@ -3173,10 +3173,11 @@
       "definition": "Transfer of thermal energy through matter by interactions between particles.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
-      "source": "https://lfatq.org.uk/curriculum-copy/",
+      "source": "https://lfatq.org.uk/curriculum-copy/; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/physics-subject-content",
       "aliases": [],
       "links": []
     },
@@ -7682,10 +7683,11 @@
       "definition": "A material that reduces the transfer of thermal energy or electric charge, depending on context.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
-      "source": "https://lfatq.org.uk/curriculum-copy/",
+      "source": "https://lfatq.org.uk/curriculum-copy/; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/physics-subject-content",
       "aliases": [],
       "links": []
     },
@@ -25563,6 +25565,20 @@
       "aliases": [
         "microwaves"
       ],
+      "links": []
+    },
+    {
+      "id": "SCI-1768",
+      "term": "thermal insulation",
+      "sense": "Physics",
+      "definition": "The use of materials to reduce the rate of thermal energy transfer.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/energy; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/physics-subject-content",
+      "aliases": [],
       "links": []
     }
   ]

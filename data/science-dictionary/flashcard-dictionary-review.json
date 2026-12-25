@@ -12890,6 +12890,46 @@
       "definition": "A device that changes an alternating potential difference using coils and a changing magnetic field.",
       "result": "fixed",
       "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p1-011",
+      "q": "What is the variable changed when comparing insulating materials?",
+      "a": "The insulating material",
+      "entry": "SCI-1768",
+      "definition": "The use of materials to reduce the rate of thermal energy transfer.",
+      "result": "fixed",
+      "reason": "The dictionary defines thermal insulation; the card asks about a practical investigation."
+    },
+    {
+      "course": "gcse",
+      "id": "p1-012",
+      "q": "In a cooling investigation, name a measurement used to compare insulators.",
+      "a": "Temperature change over a fixed time",
+      "entry": "SCI-1768",
+      "definition": "The use of materials to reduce the rate of thermal energy transfer.",
+      "result": "fixed",
+      "reason": "The dictionary defines thermal insulation; the card asks about a practical investigation."
+    },
+    {
+      "course": "gcse",
+      "id": "p1-013",
+      "q": "For a fair comparison of insulating materials, name one variable to control.",
+      "a": "Starting temperature, water volume or insulation thickness",
+      "entry": "SCI-1768",
+      "definition": "The use of materials to reduce the rate of thermal energy transfer.",
+      "result": "fixed",
+      "reason": "The dictionary defines thermal insulation; the card asks about a practical investigation."
+    },
+    {
+      "course": "gcse",
+      "id": "p1-014",
+      "q": "What indicates a better thermal insulator in a cooling investigation?",
+      "a": "A smaller temperature decrease over the same time",
+      "entry": "SCI-1768",
+      "definition": "The use of materials to reduce the rate of thermal energy transfer.",
+      "result": "fixed",
+      "reason": "The dictionary defines thermal insulation; the card asks about a practical investigation."
     }
   ]
 }
