@@ -328,8 +328,8 @@ export function irradiationContamination() {
       ${wave(64, 60, 40, 100)}${wave(80, 60, 32, 90)}${wave(98, 60, 40, 72)}
       ${[[222, 160], [240, 142], [256, 168], [236, 178], [266, 146], [250, 126]].map(([x, y]) => atom(x, y)).join("")}
       ${wave(216, 152, 24, 205)}${wave(274, 140, 24, -25)}${wave(252, 118, 24, -80)}
-      ${word(110, 51, "Source", "start")}${word(126, 84, "Radiation", "start")}${lead(124, 78, 109, 76)}
-      ${word(316, 224, "Radioactive atoms", "end")}${lead(238, 206, 236, 184)}
+      ${word(110, 51, "source", "start")}${word(126, 84, "radiation", "start")}${lead(124, 78, 109, 76)}
+      ${word(316, 224, "radioactive atoms", "end")}${lead(238, 206, 236, 184)}
       `, 320, 234),
     "Irradiation: the radioactive atoms stay in the source, so the exposure stops when the source is taken away. Contamination: the atoms are on the hand, so the exposure goes on until they decay or are removed.");
 }
@@ -346,7 +346,7 @@ export function hydrogenChlorideDotCross() {
       ${large(82, 89, "H").replace('font-size="19"', 'font-size="24"')}${large(204, 90, "Cl").replace('font-size="19"', 'font-size="24"')}
       ${dot(138, 70)}${cross(138, 94)}
       ${cross(188, 14)}${cross(208, 14)}${cross(266, 72)}${cross(266, 92)}${cross(188, 150)}${cross(208, 150)}
-      ${large(72, 164, "Shared pair")}${lead(100, 146, 132, 104)}
+      ${large(72, 164, "shared pair")}${lead(100, 146, 132, 104)}
       ${dot(20, 190)}${large(34, 197, "electron from hydrogen", "start")}
       ${cross(20, 218)}${large(34, 225, "electron from chlorine", "start")}
       `, 320, 236),
@@ -446,7 +446,7 @@ export function sameCurrentLoop() {
       <path d="M150 16V52" stroke="#000" stroke-width="2.2"/><path d="M170 24V44" stroke="#000" stroke-width="6"/>
       <circle cx="160" cy="186" r="22" fill="#fff6d6" stroke="#000" stroke-width="2.2"/><path d="M144.5 170.5L175.5 201.5M175.5 170.5L144.5 201.5" stroke="#000" stroke-width="2.2"/>
       ${meter(84, 110)}${meter(236, 110)}
-      ${large(34, 117, "0.3 A")}${large(286, 117, "0.3 A")}${large(160, 76, "Cell")}${large(160, 153, "Lamp")}
+      ${large(34, 117, "0.3 A")}${large(286, 117, "0.3 A")}${large(160, 76, "cell")}${large(160, 153, "lamp")}
       `, 320, 216),
     "The current is the same on both sides of the lamp. The lamp transfers energy, but it does not use up the charge.");
 }
@@ -646,8 +646,8 @@ export function atomLithium() {
       <circle cx="100" cy="112" r="50" fill="none" stroke="#8a949e" stroke-width="1.4"/><circle cx="100" cy="112" r="88" fill="none" stroke="#8a949e" stroke-width="1.4"/>
       ${N(88, 100)}${P(106, 100)}${P(84, 116)}${N(100, 114)}${P(116, 116)}${N(92, 130)}${N(110, 130)}
       ${E(100, 62)}${E(100, 162)}${E(188, 112)}
-      ${lead(112, 96, 212, 30)}${large(216, 37, "Proton", "start")}${lead(118, 128, 212, 190)}${large(216, 197, "Neutron", "start")}${lead(194, 108, 212, 100)}${large(216, 107, "Electron", "start")}
-      ${large(100, 224, "Nucleus at the centre")}
+      ${lead(112, 96, 212, 30)}${large(216, 37, "proton", "start")}${lead(118, 128, 212, 190)}${large(216, 197, "neutron", "start")}${lead(194, 108, 212, 100)}${large(216, 107, "electron", "start")}
+      ${large(100, 224, "nucleus at the centre")}
       `, 320, 232),
     "The atom is not drawn to scale. In a real atom, the nucleus is far too small to see at this size.");
 }
@@ -759,7 +759,7 @@ export function voltmeterParallel() {
       ${cellSym(154, 34)}${meterSym(40, 92, "A")}${resistorSym(160, 150, 56)}
       <path d="M100 150V206H141M179 206H220V150" ${WIRE}/>${meterSym(160, 206, "V")}
       <circle cx="100" cy="150" r="3.6" fill="#000"/><circle cx="220" cy="150" r="3.6" fill="#000"/>
-      ${large(160, 76, "Cell")}${large(160, 128, "Resistor")}
+      ${large(160, 76, "cell")}${large(160, 128, "resistor")}
       ${large(66, 99, "in series", "start")}${large(160, 250, "in parallel")}
       `, 320, 258),
     "The ammeter (A) is in the same loop as the resistor. The voltmeter (V) is connected across the resistor.");
@@ -799,8 +799,8 @@ export function penetrationThree() {
       <rect x="128" y="34" width="6" height="140" fill="#fff" stroke="#59636f" stroke-width="1.8"/>
       <rect x="196" y="34" width="12" height="140" fill="#cfd6dd" stroke="#59636f" stroke-width="1.8"/>
       <rect x="262" y="34" width="46" height="140" fill="#7f8a96" stroke="#3b444d" stroke-width="1.8"/>
-      ${row(62, "Alpha", 126, "#b4540a", false)}${row(104, "Beta", 194, "#2f5f96", false)}${row(146, "Gamma", 284, "#3f6b2a", true)}
-      ${large(131, 24, "Paper")}${large(202, 198, "Aluminium")}${large(285, 24, "Lead")}
+      ${row(62, "alpha", 126, "#b4540a", false)}${row(104, "beta", 194, "#2f5f96", false)}${row(146, "gamma", 284, "#3f6b2a", true)}
+      ${large(131, 24, "paper")}${large(202, 198, "aluminium")}${large(285, 24, "lead")}
       `, 320, 208),
     "Thick lead reduces gamma radiation, but some can still pass through. The gamma arrow is dashed, because gamma is a wave and not a particle.");
 }
@@ -866,18 +866,21 @@ export function flemingDirections() {
 // A coil between two poles: one side is pushed up and the other is pushed down.
 export function coilForces() {
   const arrow = (x, y1, y2, c) => `<path d="M${x} ${y1}V${y2 + (y2 < y1 ? 12 : -12)}" stroke="${c}" stroke-width="5"/><path d="M${x} ${y2}L${x - 8} ${y2 + (y2 < y1 ? 14 : -14)}H${x + 8}Z" fill="${c}"/>`;
+  const side = (x, y, towards) => `<circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="#8a5a1a" stroke-width="4"/>` +
+    (towards ? `<circle cx="${x}" cy="${y}" r="4" fill="#000"/>` : `<path d="M${x - 5.5} ${y - 5.5}l11 11M${x + 5.5} ${y - 5.5}l-11 11" stroke="#000" stroke-width="2.6"/>`);
   return picture("Forces on the two sides of a coil",
-    diagram("A rectangular coil lies between the north pole of a magnet on the left and the south pole on the right. An arrow on the left side of the coil points up, labelled force up. An arrow on the right side of the coil points down, labelled force down. A curved arrow shows that the coil rotates.", `
+    diagram("A coil seen from one end, between the north pole of a magnet on the left and the south pole on the right. The two sides of the coil appear as two circles. The current in the left side comes towards you and an arrow shows that this side is pushed up. The current in the right side goes away from you and this side is pushed down. A curved arrow shows that the coil turns about its centre.", `
       <rect x="6" y="70" width="52" height="90" fill="#f3b6a6" stroke="#9c3d27" stroke-width="2"/>${large(32, 122, "N")}
       <rect x="262" y="70" width="52" height="90" fill="#bcd4f0" stroke="#2f5f96" stroke-width="2"/>${large(288, 122, "S")}
-      <path d="M100 96L220 96L220 134L100 134Z" fill="none" stroke="#8a5a1a" stroke-width="5"/>
-      <path d="M72 115H248" stroke="#8a949e" stroke-width="1.4" stroke-dasharray="5 4"/>
-      ${arrow(100, 90, 34, "#b4540a")}${arrow(220, 140, 196, "#b4540a")}
-      ${large(112, 44, "force up", "start")}${large(208, 196, "force down", "end")}
-      <path d="M138 62A30 30 0 0 1 184 62" fill="none" stroke="#000" stroke-width="2.4"/><path d="M190 68L176 62L186 54Z" fill="#000"/>
-      ${large(160, 232, "The coil rotates")}
-      `, 320, 242),
-    "The current flows one way in the left side of the coil and the other way in the right side. So the two forces are in opposite directions.");
+      <path d="M118 115H202" stroke="#8a5a1a" stroke-width="5"/><circle cx="160" cy="115" r="4.5" fill="#000"/>
+      ${side(105, 115, true)}${side(215, 115, false)}
+      ${arrow(105, 96, 36, "#b4540a")}${arrow(215, 134, 194, "#b4540a")}
+      ${large(117, 40, "force up", "start")}${large(203, 196, "force down", "end")}
+      <path d="M138 92A30 30 0 0 1 182 92" fill="none" stroke="#000" stroke-width="2.4"/><path d="M188 99L174 93L184 84Z" fill="#000"/>
+      ${side(40, 228, true)}${large(62, 235, "current towards you", "start")}
+      ${side(40, 264, false)}${large(62, 271, "current away from you", "start")}
+      `, 320, 284),
+    "You are looking at the coil from one end. The current flows one way in one side and the other way in the other side. So the two forces are in opposite directions, and the coil rotates.");
 }
 
 // The three stages of making a soluble salt.
@@ -1041,7 +1044,7 @@ export function threeCoreCable() {
       <path d="M112 110H214" fill="none" stroke="#2a6fd0" stroke-width="14"/>
       <path d="M112 130C150 130 150 176 214 176" fill="none" stroke="#3a9a3a" stroke-width="14"/>
       <path d="M112 130C150 130 150 176 214 176" fill="none" stroke="#f1d530" stroke-width="14" stroke-dasharray="9 9"/>
-      ${large(240, 50, "Live", "start")}${large(240, 116, "Neutral", "start")}${large(240, 182, "Earth", "start")}
+      ${large(240, 50, "live", "start")}${large(240, 116, "neutral", "start")}${large(240, 182, "earth", "start")}
       `, 330, 200),
     "The live wire is brown and is at about 230 V. The neutral wire is blue. The earth wire has green and yellow stripes. The neutral and earth wires are at, or close to, 0 V.");
 }
@@ -1098,17 +1101,17 @@ export function heatingTwoFlats() {
     "The temperature does not change on the two flat parts. There, the energy supplied changes the state of the substance.");
 }
 export function gasCollisions() {
-  const mol = (x, y, dx, dy) => `<circle cx="${x}" cy="${y}" r="6" fill="#7fb2e5" stroke="#000" stroke-width="1.4"/><path d="M${x} ${y}l${dx} ${dy}" stroke="#000" stroke-width="1.8"/>`;
+  const mol = (x, y, dx, dy) => `<circle cx="${x}" cy="${y}" r="6" fill="#7fb2e5" stroke="#000" stroke-width="1.4"/><path d="M${x} ${y}l${dx} ${dy}" stroke="#000" stroke-width="1.8"/><path transform="translate(${x + dx} ${y + dy}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI})" d="M5 0L-5 -4.5V4.5Z" fill="#000"/>`;
   const set = k => [[40, 70, 14, -10], [92, 118, -12, 12], [118, 62, 10, 14], [60, 150, 14, 6], [126, 158, -10, -14]].map(([x, y, dx, dy]) => mol(x, y, dx * k, dy * k)).join("");
   return picture("The molecules of a gas at two temperatures",
-    diagram("Two sealed boxes of gas with the same number of molecules. In the cooler gas, the lines that show speed are short. In the hotter gas, the lines are longer, which shows that the molecules move faster.", `
+    diagram("Two sealed boxes of gas with the same number of molecules. In the cooler gas, the arrows that show speed are short. In the hotter gas, the arrows are longer, which shows that the molecules move faster.", `
       ${large(80, 24, "Cooler gas")}${large(250, 24, "Hotter gas")}
       <rect x="14" y="38" width="132" height="146" fill="#fff" stroke="#000" stroke-width="3"/>
       <g transform="translate(170 0)"><rect x="14" y="38" width="132" height="146" fill="#fff" stroke="#000" stroke-width="3"/>${set(1.9)}</g>
       ${set(0.9)}
       ${large(80, 208, "slower")}${large(250, 208, "faster")}
       `, 330, 218),
-    "A longer line shows a faster molecule. Faster molecules hit the walls more often and with more force, so the pressure is higher.");
+    "A longer arrow shows a faster molecule. Faster molecules hit the walls more often and with more force, so the pressure is higher.");
 }
 
 export function lockKeyDenatured() {
@@ -1279,8 +1282,8 @@ export function diamondStructure() {
       ${bonds.filter(pair => !own(pair)).map(([m, n]) => bond(atoms[m], atoms[n], 1.5)).join("")}
       ${bonds.filter(own).map(([m, n]) => bond(atoms[m], atoms[n], 5).replace("#2b3238", "#b4540a")).join("")}
       ${atoms.map((atom, i) => i === middle ? "" : carbon(atom, "#6b747c", 5)).join("")}${carbon(atoms[middle], "#f0a35c", 7.5)}
-      ${lead(218, 41, 198.5, 40)}${lab(222, 40, "Covalent", "start")}${lab(222, 59, "bond", "start")}
-      ${lead(218, 106, 192, 106)}${lab(222, 105, "Carbon", "start")}${lab(222, 124, "atom", "start")}
+      ${lead(218, 41, 198.5, 40)}${lab(222, 40, "covalent", "start")}${lab(222, 59, "bond", "start")}
+      ${lead(218, 106, 192, 106)}${lab(222, 105, "carbon", "start")}${lab(222, 124, "atom", "start")}
       `, 326, 214),
     "The orange carbon atom has four covalent bonds. So does every other carbon atom inside a diamond. This is a small part of the structure, which goes on in all directions.");
 }
@@ -1301,9 +1304,9 @@ export function graphiteLayers() {
   return picture("The structure of graphite",
     diagram("Part of the structure of graphite. Three flat layers lie one above another. In each layer, carbon atoms are joined by covalent bonds into hexagons. Dashed lines between the layers show weak forces.", `
       ${forces}${layer(24)}${layer(98)}${layer(172)}
-      ${lead(214, 34, 191, 34)}${lab(218, 40, "Layer", "start")}
-      ${lead(214, 74, 153, 74)}${lab(218, 76, "Weak", "start")}${lab(218, 95, "forces", "start")}
-      ${lead(214, 126, 183, 114)}${lab(218, 134, "Covalent", "start")}${lab(218, 153, "bond", "start")}
+      ${lead(214, 34, 191, 34)}${lab(218, 40, "layer", "start")}
+      ${lead(214, 74, 153, 74)}${lab(218, 76, "weak", "start")}${lab(218, 95, "forces", "start")}
+      ${lead(214, 126, 183, 114)}${lab(218, 134, "covalent", "start")}${lab(218, 153, "bond", "start")}
       `, 326, 216),
     "Each carbon atom inside a layer has three covalent bonds. The forces between the layers are weak, so the layers can slide. The delocalised electrons are not shown.");
 }
@@ -1316,8 +1319,8 @@ export function metalStructure() {
       <rect x="4" y="6" width="204" height="150" rx="6" fill="#f6f8fa" stroke="#b9c2ca" stroke-width="1.4"/>
       ${[0, 1, 2].flatMap(r => [0, 1, 2, 3].map(c => { const x = 34 + c * 48, y = 36 + r * 45; return metalIon(x, y, 15) + large(x, y + 6, "+"); })).join("")}
       ${electrons.map(([x, y]) => `<g transform="translate(${x} ${y})"><circle r="5.5" fill="#bcd4f0" stroke="#2f5f96" stroke-width="1.3"/><path d="M-2.8 0H2.8" stroke="#000" stroke-width="1.4"/></g>`).join("")}
-      ${lead(220, 36, 189, 36)}${lab(224, 34, "Positive", "start")}${lab(224, 53, "ion", "start")}
-      ${lead(220, 104, 159, 104)}${lab(224, 104, "Delocalised", "start")}${lab(224, 123, "electron", "start")}
+      ${lead(220, 36, 189, 36)}${lab(224, 34, "positive", "start")}${lab(224, 53, "ion", "start")}
+      ${lead(220, 104, 159, 104)}${lab(224, 104, "delocalised", "start")}${lab(224, 123, "electron", "start")}
       `, 336, 164),
     "The electrons move freely through the whole structure. The positive ions are attracted to them. This attraction is the metallic bond.");
 }
@@ -1530,11 +1533,11 @@ export function specificHeatApparatus() {
       <circle cx="156" cy="112" r="3.6" fill="#000"/><circle cx="252" cy="112" r="3.6" fill="#000"/>
       ${meterSym(204, 112, "V")}${meterSym(252, 74, "A")}
       <rect x="188" y="26" width="32" height="28" fill="#f3f7f6"/><circle cx="188" cy="40" r="4" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="220" cy="40" r="4" fill="#fff" stroke="#000" stroke-width="2"/>
-      ${lab(204, 20, "Power supply")}
-      ${lab(4, 116, "Thermometer", "start")}${lead(84, 122, 117, 140)}
-      ${lab(318, 178, "Heater", "end")}${lead(256, 180, 194, 184)}
-      ${lab(4, 348, "Insulation", "start")}${lead(58, 332, 80, 308)}
-      ${lab(250, 348, "Metal block")}${lead(232, 332, 212, 288)}
+      ${lab(204, 20, "power supply")}
+      ${lab(4, 116, "thermometer", "start")}${lead(84, 122, 117, 140)}
+      ${lab(318, 178, "heater", "end")}${lead(256, 180, 194, 184)}
+      ${lab(4, 348, "insulation", "start")}${lead(58, 332, 80, 308)}
+      ${lab(250, 348, "metal block")}${lead(232, 332, 212, 288)}
       `, 320, 358),
     "The ammeter (A) and the voltmeter (V) are used to work out the energy that the heater transfers: energy = potential difference × current × time. The insulation reduces the energy transferred to the surroundings.");
 }
@@ -1588,7 +1591,7 @@ export function oxygenToCarbon() {
   return picture("Carbon takes the oxygen from copper oxide",
     diagram("Before the reaction there are two units of copper oxide, each with one copper and one oxygen, and one carbon atom. After the reaction there are two copper atoms on their own and one carbon dioxide molecule, in which both oxygen atoms are joined to the carbon.", `
       ${Cu(28, 30)}${O(61, 30)}${Cu(112, 30)}${O(145, 30)}${large(194, 37, "+")}${C(252, 30)}
-      ${lab(86, 74, "Copper oxide")}${lab(252, 74, "Carbon")}
+      ${lab(86, 74, "Copper oxide")}${lab(252, 74, "carbon")}
       <path d="M160 92V122" stroke="#000" stroke-width="3"/><path d="M160 136L152 122H168Z" fill="#000"/>
       ${Cu(52, 166)}${Cu(102, 166)}${large(160, 173, "+")}${O(219, 166)}${C(252, 166)}${O(285, 166)}
       ${lab(77, 210, "Copper")}${lab(252, 210, "Carbon dioxide", "middle")}

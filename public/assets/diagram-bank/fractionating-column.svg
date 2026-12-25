@@ -27,12 +27,12 @@
 <path d="M46 312c-7-6-4-11 0-17c1 5 7 8 0 17z" fill="#e8743b"/>
 <path d="M61 312c-7-6-4-11 0-17c1 5 7 8 0 17z" fill="#e8743b"/>
 <path d="M76 312c-7-6-4-11 0-17c1 5 7 8 0 17z" fill="#e8743b"/>
-<text x="254" y="26">Refinery</text><text x="254" y="47">gases</text>
-<text x="254" y="106">Petrol</text>
-<text x="254" y="150">Kerosene</text>
-<text x="254" y="194">Diesel oil</text>
-<text x="254" y="238">Fuel oil</text>
-<text x="254" y="336">Bitumen</text>
-<text x="4" y="234">Crude oil</text><text x="61" y="332" text-anchor="middle">Heater</text>
-<text x="126" y="82" text-anchor="end">Cool</text><text x="126" y="304" text-anchor="end">Hot</text>
+<text x="254" y="26">refinery</text><text x="254" y="47">gases</text>
+<text x="254" y="106">petrol</text>
+<text x="254" y="150">kerosene</text>
+<text x="254" y="194">diesel oil</text>
+<text x="254" y="238">fuel oil</text>
+<text x="254" y="336">bitumen</text>
+<text x="4" y="234">crude oil</text><text x="61" y="332" text-anchor="middle">heater</text>
+<text x="126" y="82" text-anchor="end">cool</text><text x="126" y="304" text-anchor="end">hot</text>
 </svg>
