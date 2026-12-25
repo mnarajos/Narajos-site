@@ -2,7 +2,7 @@
 // Cells follow docs/diagram-standard.md: soft colour at GCSE, black labels and straight black label lines.
 import { circle, diagram, line, picture, violet, waterArrow } from "./catchup-models.js";
 import { leafSection } from "./leaf-section.js";
-import { diffusionSpreading } from "./gcse-learn-biology-drawings.js";
+import { biomassLosses, dialysisMembrane, diffusionSpreading, etheneRipening, meshSize, skinTemperature } from "./gcse-learn-biology-drawings.js";
 
 const K = "#000", WALL = "#b0735f", MITO = "#a8693c";
 const lab = (x, y, value, anchor = "middle") => `<text x="${x}" y="${y}" fill="${K}" font-size="17" text-anchor="${anchor}" font-weight="600">${value}</text>`;
@@ -1706,6 +1706,11 @@ export function outputOverTwoDays() {
 }
 
 export const gcseLearnFigures = {
+  "b5-bodytemp": {after: 2, build: skinTemperature},
+  "b5-kidneyfail": {after: 0, build: dialysisMembrane},
+  "b5-plantuses": {after: 1, build: etheneRipening},
+  "b7-biomass": {after: 1, build: biomassLosses},
+  "b7-sustainfood": {after: 0, build: meshSize},
   "p6-lenses": {after: 2, build: convexLens},
   "p5-moments": {after: 1, build: seesawMoments},
   "c10-haber": {after: 1, build: haberLoop},
