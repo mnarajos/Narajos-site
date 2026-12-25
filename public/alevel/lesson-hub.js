@@ -61,7 +61,7 @@
   phago:{video:{id:"GTbqp5La8ls",name:"Phagocytosis"}},
   cellmed:{video:{id:"VtMguo7P_k0",name:"Cell-mediated response"},practice:IMMUNITY},humoral:{video:{id:"mrCnPEHFCs4",name:"Humoral response"},practice:IMMUNITY},vaccines:{practice:IMMUNITY},
   hiv:{practice:{href:"/alevel/independent-practice/hiv-evidence/",name:"HIV evidence"}},
-  fract:{practice:{href:"/alevel/independent-practice/fractionation-evidence/",name:"cell fractionation evidence"}},
+  fract:{simulation:"/teaching/simulations/cell-fractionation/",practice:{href:"/alevel/independent-practice/fractionation-evidence/",name:"cell fractionation evidence"}},
   micro:{skill:{id:"magu",name:"Magnification and units"}},
   membrane:{practical:4,simulation:"/alevel/beetroot/"},osmosis:{practical:3,simulation:"/alevel/water-potential/",exam:{href:"#exam-osmosis",name:"Water potential and calibration"},skill:{id:"pct",name:"Percentage change in mass"}},mitindex:{video:{"id":"nKRT0zWEEGw","name":"Root-tip squash and mitotic index"},practical:2,simulation:"/alevel/root-tip-mitosis/",skill:{id:"mitidx",name:"Mitotic index"}}
  }};

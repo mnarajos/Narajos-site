@@ -545,12 +545,13 @@ function practiceLabel(unit,id,topic){
  if(unit==="f170"&&id==="1.1.5.meiosis")return "Practise crossing over";
  return (unit==="f171"&&labels[id])||"Practise "+topic.replace(/\S+/g,function(w){return /[A-Z].*[A-Z]/.test(w)?w:w.toLowerCase();});
 }
-// Lessons that open the bacteria-and-antibiotics simulation: F170 4.1.3 and 4.1.4 (sampling, aseptic technique, bacterial growth) and F171 2.1 (treating disease).
-var simulationLessons={"f170/4.1.3":1,"f170/4.1.4":1,"f171/a2":1};
+// Lessons that open a simulation. Bacteria and antibiotics: F170 4.1.3 and 4.1.4 (sampling, aseptic technique, bacterial growth) and F171 2.1 (treating disease). Cell fractionation: F170 1.1.2 and F173 3.4 (centrifugation).
+var BACTERIA_SIM="/human-biology/bacteria-antibiotics/",FRACTION_SIM="/teaching/simulations/cell-fractionation/?course=hb";
+var simulationLessons={"f170/4.1.3":BACTERIA_SIM,"f170/4.1.4":BACTERIA_SIM,"f171/a2":BACTERIA_SIM,"f170/1.1.2":FRACTION_SIM,"f173/3.4.centrifugation":FRACTION_SIM};
 function simulationLink(unit,id){
  if(!simulationLessons[unit+"/"+id])return "";
  var eye=window.KeystoneHumanChallenge&&window.KeystoneHumanChallenge.icon?window.KeystoneHumanChallenge.icon("eye"):"";
- return '<p class="hb-model-link"><a data-hb-simulation href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener">'+eye+'Open simulation<span class="sr-only"> (opens in a new tab)</span></a></p>';
+ return '<p class="hb-model-link"><a data-hb-simulation href="'+simulationLessons[unit+"/"+id]+'" target="_blank" rel="noopener">'+eye+'Open simulation<span class="sr-only"> (opens in a new tab)</span></a></p>';
 }
 // The unit overviews show the simulation under the last F170 bacteria lesson (4.1.4) and under F171 Area 2 (treating disease), so it can be found without opening a lesson first.
 function simulationRow(unit,id){
@@ -763,6 +764,7 @@ function lessonExtras(unit,id){
  if(prac?.href)out.push({kind:"practical",label:"Required practical: "+(prac.name||"this lesson"),text:"Required practical",href:prac.href});
  if(lesson.exam?.href)out.push({kind:"exam",label:"Exam skill: "+(lesson.exam.name||"this lesson"),text:"Exam skill",href:lesson.exam.href});
  if((unit==="f170"&&id==="4.1.4")||(unit==="f171"&&id==="a2"))out.push({kind:"simulation",label:"Simulation: bacteria and antibiotics",text:"Simulation",href:"/human-biology/bacteria-antibiotics/",newTab:true});
+ if(simulationLessons[unit+"/"+id]===FRACTION_SIM)out.push({kind:"simulation",label:"Simulation: cell fractionation",text:"Simulation",href:FRACTION_SIM,newTab:true});
  (lessonFor(unit,id)?.skills||[]).map(k=>library?.get(k)).filter(Boolean).forEach(skill=>out.push({kind:"skill",label:"Maths skill: "+skill.name,text:skill.name,href:"#skills/"+skill.unit+"/"+skill.id}));
  const t=lessonRouteTargets(unit,id);
  if(t.challenge)out.push({kind:"challenge",label:"Challenge",text:"Challenge",href:"#"+t.challenge,tab:true});

@@ -258,6 +258,7 @@ var diagrams={
 var simulations={
  kinetics:{name:"Enzyme kinetics",href:"/teaching/simulations/enzyme-kinetics/"},
  inhibition:{name:"Enzyme inhibition",href:"/teaching/simulations/enzyme-inhibition/"},
+ fractionation:{name:"Cell fractionation simulation",href:"/teaching/simulations/cell-fractionation/"},
  molecular:{name:"Molecular biology simulation (opens on DNA replication; select a process)",href:"/teaching/simulations/molecular-biology/"},
  molTranscription:{name:"Transcription in the molecular biology simulation",href:"/teaching/simulations/molecular-biology/?tab=transcription"},
  molSplicing:{name:"Splicing in the molecular biology simulation",href:"/teaching/simulations/molecular-biology/?tab=splicing"},
@@ -284,6 +285,7 @@ var curated={
  "a1/enzfactors":{diagram:"enzyme",links:["kinetics","inhibition"]},
  "a1/enzfactors2":{diagram:"enzyme",links:["inhibition"]},
  "a1/replication":{diagram:"dna",links:["molecular"]},
+ "a2/fract":{links:["fractionation"]},
  "a2/osmosis":{diagram:"osmosis"},
  "a2/membrane":{diagram:"osmosis"},
  "a4/transcription":{diagram:"expression",links:["molTranscription","molSplicing"]},
