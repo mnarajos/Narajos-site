@@ -43,9 +43,10 @@ try {
       const labels = await figures.locator('svg[role="img"], .catchup-drawing img').evaluateAll(list => list.map(s => (s.getAttribute('aria-label') || s.alt || '').length));
       assert.ok(labels.length >= drawn && labels.every(length => length > 30), k + ' drawn figure needs a text alternative');
     }
-    if (wantsPhoto) {
+    // A lesson can have drawings only, so there is no picture file to credit or load.
+    const photoFigures = figures.filter({has: page.locator('img')});
+    if (wantsPhoto && (photoEntries.some(entry => !entry.animation && !entry.build) || await photoFigures.count())) {
       // The site owner's own photos (licence "own" in catchup-photos.js) carry no credit line.
-      const photoFigures = figures.filter({has: page.locator('img')});
       const ownPhoto = photoEntries.filter(entry => !entry.animation && !entry.build).every(entry => photoRegistrySource.includes('"' + entry.id + '": ["", "", "own"'));
       if (!ownPhoto) {
         const credit = await photoFigures.first().locator('figcaption small').innerText();
