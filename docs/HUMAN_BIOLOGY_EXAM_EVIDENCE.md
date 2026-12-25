@@ -349,3 +349,22 @@ After the work above, every applied F170 and F171 lesson had at least four Revis
 Forms in the second batch: 31 choose one, 27 match, sort or order, 12 written, 3 calculations.
 
 **Limits.** Seven papers cannot show what a later paper will ask. 23 applied lessons still have four or five Revise questions of their own.
+
+### A Challenge for 13 lessons (25 December 2026)
+
+Thirteen of the lessons above had a full Revise set but no Challenge of their own. `public/human-biology/lesson-challenges-1.js` adds one for each. Every Challenge is a written answer to new evidence: nine use a table, two use a new graph, one uses the numbered diagram of the spinal cord and one uses a short case. The demand comes from using the evidence, not from facts that the lesson does not teach; any such fact is given in the question. Each has sentence starters and two hints.
+
+| Lesson | What the student works out |
+| --- | --- |
+| `f170/1.1.1.endosymbiosis` | If chloroplasts could also have come from bacteria |
+| `f170/3.1.2.monitoring` | Why a sensor can miss a low blood glucose |
+| `f170/3.2.2.cord` | The effect of losing the cell bodies of motor neurones |
+| `f170/3.2.2.planes` | What one section cannot show about a tumour |
+| `f170/3.3.1.male` | Which man may have a blocked vas deferens |
+| `f170/3.3.3.pregnancy` | Why counts and percentages of miscarriages disagree |
+| `f170/4.1.1.capsule` | What the capsule does, from an experiment with a control |
+| `f171/2.1.diet`, `f171/2.2.therapies` | If the data support a claim |
+| `f171/3.1.antibodies` | The function of two antibodies from two tests |
+| `f171/3.2.1.cancer` | Why immunosuppressants and skin cancer are linked, and a caution |
+| `f171/4.2.1.growth` | What two growth records show that one weight does not |
+| `f171/5.2.method` | Which of three research plans is feasible and answers the question |

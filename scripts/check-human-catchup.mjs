@@ -226,14 +226,20 @@ export async function checkHumanCatchup(browser, base) {
     assert.equal(await micro.getAttribute("width"), "640");
     assert.equal(await micro.getAttribute("src"), "/assets/micrographs/hb-pancreas-tem.webp");
 
-    // Every applied F170 and F171 lesson has its own Revise set. Check that Practise opens this set and that it holds the named question,
+    // Every applied F170 and F171 lesson has its own Revise set. Check that Practise opens this set and that the named question belongs to the lesson
+    // (a set shows eight questions, so a lesson with more does not show every question each time),
     // then open that question alone, with the lesson as its origin, for the checks below.
     const openFromOwnSet = async (route, questionId) => {
       const [unit, id] = route.split("/");
       await page.locator("[data-hb-practice]").press("Enter");
       await page.locator(".k-question-view").waitFor();
       const set = (await saved(practiceKey + "-topic-" + unit + "/lesson-" + id + "-revise")).queue;
-      assert(set.length >= 4 && set.includes(questionId), `${route}: Practise opens the lesson's own set`);
+      const outside = await page.evaluate(([ids, lesson]) => {
+        const bank = window.KeystoneHumanChallenges.questions;
+        return ids.filter(id => !bank.some(q => q.id === id && q.catchup === lesson && q.level !== "stretch"));
+      }, [[...set, questionId], id]);
+      assert(set.length >= 4, `${route}: Practise opens the lesson's own set`);
+      assert.deepEqual(outside, [], `${route}: every question belongs to the lesson`);
       await open("challenge/" + unit + "/" + questionId + "?from=catchup/" + route);
     };
 
