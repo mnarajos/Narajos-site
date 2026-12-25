@@ -175,14 +175,15 @@ var PHOTOS={
  leafedge:["/assets/flashcard-photos/leaf-edge-small-plants.webp",900,833,"The edge of a thick green leaf. Many tiny plants with small leaves are growing along it.","own"],
  leafrows:["/assets/flashcard-photos/leaf-rows-of-small-plants.webp",888,900,"Thick green leaves with toothed edges. Rows of tiny plants are growing on the edge of the largest leaf.","own"],
  longspines:["/assets/flashcard-photos/pad-with-long-spines.webp",900,833,"Close view of a thick, green, flat stem with groups of long, sharp spines.","own"],
- chambers:["/assets/flashcard-photos/spiral-with-chambers.webp",515,530,"A flat piece of dark rock with a large spiral shell shape in it, divided into small chambers.","own"]
+ chambers:["/assets/flashcard-photos/spiral-with-chambers.webp",515,530,"A flat piece of dark rock with a large spiral shell shape in it, divided into small chambers.","own"],
+ rods:["/assets/flashcard-photos/spread-purple-rods.webp",900,640,"Light micrograph of many separate, short, purple rods of different lengths, spread out on a pale background.","own"]
 };
 var CARDS={
  gcse:[
   {key:"chloroplast",deck:"b1",clue:"Photosynthesis takes place in the small green structures inside these plant cells. What are they called?",answer:"Chloroplasts",also:["chloroplast"],photos:["pondweed"]},
   {key:"nervecell",deck:"b1",clue:"This specialised cell carries electrical impulses around the body. What type of cell is it?",answer:"Nerve cell",also:["nerve cells","neurone","neurones","neuron","neurons"],photos:["branches"]},
   {key:"roothair",deck:"b1",clue:"The fine white threads on this young root give it a large surface area for absorbing water. Which specialised cells form them?",answer:"Root hair cells",also:["root hair cell","root hairs","root hair"],photos:["seedling"]},
-  {key:"chromosome",deck:"b1",clue:"These came from the nucleus of one human cell. They are made of DNA and carry genes. What are they called?",answer:"Chromosomes",also:["chromosome"],photos:["pairs"]},
+  {key:"chromosome",deck:"b1",clue:"These came from the nucleus of one human cell. They are made of DNA and carry genes. What are they called?",answer:"Chromosomes",also:["chromosome"],photos:["pairs", "rods"]},
   {key:"bacteria",deck:"b1",clue:"These cells have no nucleus. Their DNA is a single loop in the cytoplasm. What type of microorganism are they?",answer:"Bacteria",also:["bacterium","bacterial cells","bacterial cell"],photos:["rods"]},
   {key:"microscope",deck:"b1",clue:"This instrument uses lenses to magnify cells, but it has a lower resolution than an electron microscope. What is it called?",answer:"Light microscope",also:["optical microscope"],photos:["bench"]},
   {key:"villi",deck:"b1",clue:"These finger-like projections in the small intestine give a large surface area for absorbing food molecules. What are they called?",answer:"Villi",also:["villus"],photos:["fingers"]},
@@ -333,7 +334,7 @@ var CARDS={
   {key:"microscope",deck:"1.1.2",clue:"This instrument uses lenses to magnify cells, but it has a lower resolution than an electron microscope. What is it called?",answer:"Light microscope",also:["optical microscope"],photos:["bench"]},
   {key:"mitochond",deck:"1.1.3",clue:"The long organelle across the centre has a folded inner membrane and is the site of aerobic respiration. What is it called?",answer:"Mitochondrion",also:["mitochondria"],photos:["folds"]},
   {key:"rougher",deck:"1.1.3",clue:"The parallel membranes around this nucleus have ribosomes on their surface. What is this organelle called?",answer:"Rough endoplasmic reticulum",also:["RER","rough ER"],photos:["layers"]},
-  {key:"chromosome",deck:"1.1.5",clue:"These came from the nucleus of one human cell. They are made of DNA and carry genes. What are they called?",answer:"Chromosomes",also:["chromosome"],photos:["pairs"]},
+  {key:"chromosome",deck:"1.1.5",clue:"These came from the nucleus of one human cell. They are made of DNA and carry genes. What are they called?",answer:"Chromosomes",also:["chromosome"],photos:["pairs", "rods"]},
   {key:"anaphase",deck:"1.1.5",clue:"In the cell at the centre, spindle fibres are pulling the chromatids to opposite ends. Which stage of mitosis is this?",answer:"Anaphase",also:[],photos:["dividing","roottip"]},
   {key:"alveoli",deck:"2.1.2",clue:"This is lung tissue. Oxygen diffuses from the air in these hollows into the blood. What are they called?",answer:"Alveoli",also:["alveolus"],photos:["hollows"]},
   {key:"dialysis",deck:"2.1.3",clue:"This patient's kidneys have failed. The machine filters waste from the blood. What is this treatment called?",answer:"Dialysis",also:["haemodialysis","kidney dialysis"],photos:["filtering"]},
