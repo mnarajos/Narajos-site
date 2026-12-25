@@ -13,6 +13,12 @@ function arrow(x1, y1, x2, y2, colour = K, width = 3, both = false) {
   return `<path d="M${(both ? x1 + back * c : x1).toFixed(1)} ${(both ? y1 + back * s : y1).toFixed(1)}L${(x2 - back * c).toFixed(1)} ${(y2 - back * s).toFixed(1)}" stroke="${colour}" stroke-width="${width}"/>${head(x2, y2, 1)}${both ? head(x1, y1, -1) : ""}`;
 }
 const axes = (x, top, base, right) => `<path d="M${x} ${top}V${base}H${right}" fill="none" stroke="${K}" stroke-width="2"/>`;
+// Caption with worked working: one step on each line, and a line with "=" can only break before the "=".
+const working = (title, drawing, lines) => {
+  const figure = picture(title, drawing, lines.map(l => l.includes("=") ? l.replace(/ /g, "\u00a0").replace("\u00a0=", " =") : l).join("\n"));
+  figure.querySelector("figcaption span").style.whiteSpace = "pre-line";
+  return figure;
+};
 const dashed = (d, colour = K) => `<path d="${d}" fill="none" stroke="${colour}" stroke-width="1.6" stroke-dasharray="6 5"/>`;
 const sine = (x0, x1, mid, amp, length) => { let d = ""; for (let x = x0; x <= x1; x += 2) d += `${d ? "L" : "M"}${x} ${(mid - amp * Math.sin((x - x0) / length * 2 * Math.PI)).toFixed(1)}`; return d; };
 
@@ -165,7 +171,7 @@ export function pushWall() {
 
 export function trolleyCollision() {
   const trolley = (x, y, w, mass) => `<rect x="${x}" y="${y}" width="${w}" height="34" rx="4" fill="${FILL}" stroke="${K}" stroke-width="2"/><circle cx="${x + 12}" cy="${y + 40}" r="6" fill="#59636f"/><circle cx="${x + w - 12}" cy="${y + 40}" r="6" fill="#59636f"/>${lab(x + w / 2, y + 23, mass)}`;
-  return picture("A collision between two trolleys",
+  return working("A collision between two trolleys",
     diagram("Before: a 2 kilogram trolley moves right at 6 metres per second towards a 1 kilogram trolley that is not moving. After: the two trolleys are joined and move right together at 4 metres per second.", `
       ${lab(10, 14, "before", "start")}
       ${arrow(36, 44, 108, 44, F, 3.5)}${lab(72, 34, "6 m/s")}${trolley(30, 56, 84, "2 kg")}
@@ -175,7 +181,7 @@ export function trolleyCollision() {
       ${arrow(130, 160, 202, 160, F, 3.5)}${lab(166, 150, "4 m/s")}${trolley(92, 172, 84, "2 kg")}${trolley(176, 172, 68, "1 kg")}
       ${line(10, 224, 310, 224, "#59636f", 2)}
       `, 320, 232),
-    "Momentum before: 2 × 6 = 12 kg m/s. Momentum after: 3 × 4 = 12 kg m/s. Total momentum is conserved.");
+    ["momentum = mass × velocity", "Before: 2 × 6 = 12 kg m/s", "After: 3 × 4 = 12 kg m/s", "Total momentum is conserved."]);
 }
 
 export function addingForces() {
@@ -194,24 +200,25 @@ export function addingForces() {
 }
 
 export function weightEarthMoon() {
-  const meter = (x, place, reading, at) => `${lab(x, 20, place)}${line(x - 40, 34, x + 40, 34, K, 3)}${line(x, 34, x, 48, K, 2)}<rect x="${x - 15}" y="48" width="30" height="104" rx="6" fill="#fff" stroke="${K}" stroke-width="2"/>${[0, 1, 2, 3, 4].map(n => line(x - 15, 60 + n * 20, x - 5, 60 + n * 20, K, 1.3)).join("")}${line(x - 12, at, x + 12, at, F, 4)}${line(x, 152, x, 180, K, 2)}<rect x="${x - 30}" y="180" width="60" height="40" rx="4" fill="${FILL}" stroke="${K}" stroke-width="2"/>${lab(x, 206, "8 kg")}${lab(x, 248, reading)}`;
-  return picture("The same mass on the Earth and the Moon",
-    diagram("An 8 kilogram mass hangs from a newtonmeter. On Earth the newtonmeter reads 80 newtons. On the Moon the same 8 kilogram mass gives a reading of about 13 newtons.", `
-      ${meter(86, "Earth", "80 N", 140)}${meter(234, "Moon", "13 N", 73)}
-      `, 320, 258),
-    "Earth: 8 × 10 = 80 N. Moon, where g is about 1.6 N/kg: 8 × 1.6 = 12.8 N. The mass is the same but the weight is smaller.");
+  // Both scales run from 0 to 100 N, 1 unit to 1 N, so the pointers show the readings to scale.
+  const meter = (x, place, weight, reading) => `${lab(x, 20, place)}${line(x - 40, 34, x + 40, 34, K, 3)}${line(x, 34, x, 48, K, 2)}<rect x="${x - 28}" y="48" width="56" height="140" rx="6" fill="#fff" stroke="${K}" stroke-width="2"/>${lab(x + 22, 66, "N", "end", 14)}${[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(n => `${line(x - 28, 76 + n, x - (n % 20 ? 21 : 15), 76 + n, K, 1.2)}${n % 20 ? "" : `<text x="${x + 22}" y="${81 + n}" fill="${K}" font-size="14" text-anchor="end">${n}</text>`}`).join("")}${line(x - 28, 76 + weight, x - 4, 76 + weight, F, 3)}<path d="M${x - 28} ${76 + weight}l-11 -6v12z" fill="${F}"/>${line(x, 188, x, 206, K, 2)}<rect x="${x - 30}" y="206" width="60" height="40" rx="4" fill="${FILL}" stroke="${K}" stroke-width="2"/>${lab(x, 232, "8 kg")}${lab(x, 272, reading)}`;
+  return working("The same mass on the Earth and the Moon",
+    diagram("An 8 kilogram mass hangs from a newtonmeter with a scale from 0 to 100 newtons. On Earth the pointer is at 80 newtons. On the Moon the same 8 kilogram mass gives a reading of 12.8 newtons.", `
+      ${meter(86, "Earth", 80, "80 N")}${meter(234, "Moon", 12.8, "12.8 N")}
+      `, 320, 282),
+    ["W = m g", "Earth: W = 8 × 10 = 80 N", "Moon: W = 8 × 1.6 = 12.8 N", "On the Moon, g is about 1.6 N/kg. The mass is the same but the weight is smaller."]);
 }
 
 export function workDoneBox() {
   const box = (x, dash) => `<rect x="${x}" y="70" width="62" height="56" rx="4" fill="${dash ? "none" : FILL}" stroke="${K}" stroke-width="2"${dash ? ' stroke-dasharray="6 5"' : ""}/>`;
-  return picture("Work done pushing a box",
+  return working("Work done pushing a box",
     diagram("A box is pushed to the right along the floor by a force of 30 newtons. A dashed box shows where it ends up. An arrow underneath shows that it moves a distance of 5 metres.", `
       ${box(58, false)}${box(230, true)}
       ${arrow(6, 98, 58, 98, F, 4)}${lab(10, 60, "30 N", "start")}
       ${line(10, 127, 310, 127, "#59636f", 2.5)}
       ${dashed("M89 132V172M261 132V172")}${arrow(89, 160, 261, 160, BLUE, 2.6, true)}${lab(175, 188, "5 m")}
       `, 320, 198),
-    "work done = force × distance, so 30 × 5 = 150 J. The distance is measured along the direction of the force.");
+    ["work done = force × distance", "work done = 30 × 5", "work done = 150 J", "The distance is measured along the direction of the force."]);
 }
 
 export function leslieCube() {
@@ -231,7 +238,7 @@ export function leslieCube() {
 }
 
 export function waveSpeed() {
-  return picture("Why wave speed is frequency × wavelength",
+  return working("Why wave speed is frequency × wavelength",
     diagram("Four whole waves in a row, each 3 metres long. Together they are 12 metres long. They are the waves made in one second by a source with a frequency of 4 hertz.", `
       ${dashed("M16 90H304")}
       <path d="${sine(16, 304, 90, 30, 72)}" fill="none" stroke="${BLUE}" stroke-width="3.5"/>
@@ -239,5 +246,5 @@ export function waveSpeed() {
       ${arrow(16, 40, 88, 40, F, 2.4, true)}${lab(52, 27, "3 m")}
       ${arrow(16, 140, 304, 140, F, 2.4, true)}${lab(160, 164, "4 waves × 3 m = 12 m")}
       `, 320, 174),
-    "At 4 Hz, four waves are made each second. So the front of the wave travels 12 m in 1 s: v = 4 × 3 = 12 m/s.");
+    ["At 4 Hz, four waves are made each second. So the front of the wave travels 12 m in 1 s.", "wave speed = frequency × wavelength", "wave speed = 4 × 3", "wave speed = 12 m/s"]);
 }
