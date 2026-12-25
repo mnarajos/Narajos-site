@@ -2173,6 +2173,39 @@ window.SiteVocabularyData.push({
   group("physics", ["p5"], "/science-catch-up/lesson/?generic=1&topic=p5-impulse&title=Changes%20in%20momentum&code=P5&from=gcse", [
     {id:"gcse-rate-of-change-of-momentum", term:"Rate of change of momentum", variants:[], meaning:"The change in momentum each second."}
   ]),
+  group("physics", ["p6"], "/science-catch-up/lesson/?generic=1&topic=p6-reflection&title=Reflection&code=P6&from=gcse", [
+    {id:"gcse-angle-of-incidence", term:"Angle of incidence", variants:[], meaning:"The angle between the incoming ray and the normal."}
+  ]),
+  group("physics", ["p6"], "/science-catch-up/lesson/?generic=1&topic=p6-sound&title=Sound&code=P6&from=gcse", [
+    {id:"gcse-eardrum", term:"Eardrum", variants:[], meaning:"A thin sheet in the ear that sound makes vibrate."}
+  ]),
+  group("physics", ["p6"], "/science-catch-up/lesson/?generic=1&topic=p6-detection&title=Detection&code=P6&from=gcse", [
+    {id:"gcse-echo-sounding", term:"Echo sounding", variants:[], meaning:"Using echoes to find the depth of water."},
+    {id:"gcse-seismic-wave", term:"Seismic wave", variants:["seismic waves"], meaning:"A wave from an earthquake."}
+  ]),
+  group("physics", ["p6"], "/science-catch-up/lesson/?generic=1&topic=p6-lenses&title=Lenses&code=P6&from=gcse", [
+    {id:"gcse-principal-focus", term:"Principal focus", variants:[], meaning:"Where rays parallel to the axis meet after a lens."},
+    {id:"gcse-virtual-image", term:"Virtual image", variants:["virtual images"], meaning:"An image that rays only appear to come from."}
+  ]),
+  group("physics", ["p6"], "/science-catch-up/lesson/?generic=1&topic=p6-colour&title=Colour&code=P6&from=gcse", [
+    {id:"gcse-colour-filter", term:"Colour filter", variants:["colour filters"], meaning:"Something that lets only some colours of light through."}
+  ]),
+  group("physics", ["p6"], "/science-catch-up/lesson/?generic=1&topic=p6-blackbody&title=Black%20bodies&code=P6&from=gcse", [
+    {id:"gcse-black-body", term:"Black body", variants:["black bodies"], meaning:"An object that absorbs all the radiation that reaches it."}
+  ]),
+  group("physics", ["p7"], "/science-catch-up/lesson/?generic=1&topic=p7-devices&title=Electromagnetic%20devices&code=P7&from=gcse", [
+    {id:"gcse-relay", term:"Relay", variants:["relays"], meaning:"A switch worked by an electromagnet."}
+  ]),
+  group("physics", ["p7"], "/science-catch-up/lesson/?generic=1&topic=p7-loudspeakers&title=Loudspeakers&code=P7&from=gcse", [
+    {id:"gcse-loudspeaker", term:"Loudspeaker", variants:["loudspeakers"], meaning:"A device that turns current into sound."}
+  ]),
+  group("physics", ["p7"], "/science-catch-up/lesson/?generic=1&topic=p7-generator&title=The%20generator%20effect&code=P7&from=gcse", [
+    {id:"gcse-generator-effect", term:"Generator effect", variants:[], meaning:"A changing magnetic field making a potential difference."},
+    {id:"gcse-alternator", term:"Alternator", variants:["alternators"], meaning:"A generator that gives alternating current."}
+  ]),
+  group("physics", ["p7"], "/science-catch-up/lesson/?generic=1&topic=p7-transformers&title=Transformers&code=P7&from=gcse", [
+    {id:"gcse-transformer", term:"Transformer", variants:["transformers"], meaning:"Two coils on a core that change potential difference."}
+  ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
     {id:"gcse-magnetic-field", term:"Magnetic field", variants:["magnetic fields"],
       meaning:"A region where magnetic forces can act on magnets, magnetic materials or moving charges."},
