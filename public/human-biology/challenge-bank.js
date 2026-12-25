@@ -1169,20 +1169,20 @@ window.KeystoneHumanChallenges={
       "section": "2.1",
       "type": "single",
       "level": "apply",
-      "stem": "A teaching laboratory compared existing records for two antibiotics against the same bacterial sample. Which conclusion follows from these fictional results?",
+      "stem": "A laboratory tested two antibiotics against the same bacteria. What can you conclude from these results?",
       "figure": null,
       "options": [
-        "B had the larger zone in this test. The difference alone does not rank clinical effectiveness.",
-        "B is clinically more effective because a 6 mm larger zone means a stronger treatment at that site.",
-        "The carrier result establishes that differences in diffusion played no role.",
-        "The zone sizes alone classify the sample as resistant to A and susceptible to B."
+        "On this plate, B stopped growth over a larger area than A.",
+        "B is better for patients, because its zone is 6 mm wider.",
+        "A and B move through agar at the same speed, because the solvent had no zone.",
+        "The bacteria are resistant to A, because A had the smaller zone."
       ],
       "correct": 0,
-      "model": "B had a larger measured zone under the test conditions. Clinical effectiveness and susceptibility need additional evidence.",
-      "explain": "The measured zones differ by 6 mm. Zone size can depend on diffusion and the conditions. Susceptibility interpretation uses criteria for the relevant organism, drug and test.",
-      "misconception": "An inhibition zone alone does not establish the best treatment for every patient.",
+      "model": "On this plate, B stopped growth over a larger area than A.",
+      "explain": "The zone shows how well the antibiotic stops growth on this plate. In a patient, the dose and the place of the infection also matter.",
+      "misconception": "A larger clear zone does not always mean a better treatment for a patient.",
       "samAligned": true,
-      "hintCue": "Separate what was measured on the plate from what would be needed to interpret the result.",
+      "hintCue": "What was measured on the plate? What was not measured?",
       "assessmentRevision": 1,
       "evidenceTable": {
         "caption": "Recorded clear-zone diameters",
@@ -1217,9 +1217,9 @@ window.KeystoneHumanChallenges={
       },
       "optionFeedback": [
         null,
-        "This measures inhibition in a test. Treatment effects also depend on whether suitable concentrations reach the site and other clinical factors.",
-        "The carrier result checks whether the carrier appeared to inhibit growth. Different substances can still diffuse differently.",
-        "A diameter needs a relevant validated interpretation criterion before it can support a susceptibility category."
+        "A test on an agar plate is not the same as treatment in a patient.",
+        "The solvent disc does not show how fast each antibiotic moves through agar.",
+        "A smaller zone is still a clear zone. A standard table is needed to decide on resistance."
       ],
       "independentFollowups": [
         "health-antibiotic-control-v2"
@@ -1232,25 +1232,25 @@ window.KeystoneHumanChallenges={
       "section": "2.1",
       "type": "single",
       "level": "apply",
-      "stem": "Why include a disc containing only solvent in an agar diffusion test?",
+      "stem": "Why does an agar plate test include a disc with only solvent and no antibiotic?",
       "options": [
-        "Estimate the contribution of the solvent to any clear zone",
-        "Estimate how much zone size varies across repeats",
-        "Estimate the effect of the antibiotic dose on zone size",
-        "Estimate the effect of the type of bacterium on zone size"
+        "To check if the solvent alone stops growth",
+        "To check if the results are repeatable",
+        "To check if a higher dose gives a larger zone",
+        "To check if other bacteria are also killed"
       ],
       "correct": 0,
-      "model": "To check for an effect of the solvent",
-      "explain": "A negative control can help attribute inhibition to the antibiotic rather than its carrier.",
-      "misconception": "Without a control, an observed effect may have an alternative explanation.",
+      "model": "To check if the solvent alone stops growth",
+      "explain": "The solvent disc is a control. If it has no clear zone, the antibiotic caused the zones on the other discs.",
+      "misconception": "Without a control, you cannot be sure what caused the clear zone.",
       "samAligned": true,
       "hintCue": "Ask whether the liquid used to deliver the drug could itself have an effect.",
       "assessmentRevision": 1,
       "optionFeedback": [
         null,
-        "Repeated readings estimate variation. A solvent-only comparison asks whether the carrier contributed to inhibition.",
-        "A concentration comparison needs results at different doses. The solvent-only result checks for an effect of the carrier.",
-        "A comparison between organisms needs data from both. The control isolates the effect of the carrier."
+        "Repeats on other plates would show this.",
+        "Discs with different doses would show this.",
+        "Tests on other bacteria would show this."
       ],
       "independentFollowups": [
         "health-antibiotic-control-v2"
@@ -1274,7 +1274,7 @@ window.KeystoneHumanChallenges={
       "correct": 0,
       "model": "Antigen-binding region",
       "explain": "The tips of the Y-shaped antibody contain variable regions that bind specific antigens.",
-      "misconception": "The stem is the Fc region, not the antigen-binding site.",
+      "misconception": "The stem of an antibody does not bind to the antigen.",
       "samAligned": true,
       "hintCue": "Identify the region that makes specific contact with an antigen rather than the constant stem.",
       "assessmentRevision": 1,
@@ -1419,25 +1419,25 @@ window.KeystoneHumanChallenges={
       "section": "3.2.2",
       "type": "single",
       "level": "core",
-      "stem": "Why can a vaccinated person mount a faster specific response on later exposure to the same antigen?",
+      "stem": "Why does a vaccinated person respond faster when the pathogen enters the body?",
       "options": [
-        "Antigen-specific memory cells can respond and multiply rapidly",
-        "The vaccine supplies antibodies that keep multiplying after vaccination",
-        "Antigen remains in the blood and directly neutralises the pathogen",
-        "Memory cells engulf matching pathogens before other cells respond"
+        "Memory cells recognise the antigen and divide quickly.",
+        "Antibodies from the vaccine divide in the blood.",
+        "The antigen stays in the blood and kills the pathogen.",
+        "Memory cells engulf the pathogen at once."
       ],
       "correct": 0,
-      "model": "Antigen-specific memory lymphocytes enable a faster response",
-      "explain": "Memory lymphocytes can support a more rapid specific response to the same antigen.",
-      "misconception": "Immunity is not always sterilising or lifelong.",
+      "model": "Memory cells recognise the antigen and divide quickly.",
+      "explain": "Memory cells stay in the body after a vaccine. They respond quickly when the same antigen returns.",
+      "misconception": "Immunity does not always last for life.",
       "samAligned": false,
       "hintCue": "Think about why later exposure can evoke a more rapid antibody response.",
       "assessmentRevision": 1,
       "optionFeedback": [
         null,
-        "Antibodies are proteins. They cannot divide. Activated lymphocytes can proliferate.",
-        "Antigen provides the target recognised during a response. It does not neutralise the pathogen.",
-        "Some phagocytes engulf material. Memory lymphocytes help organise a faster specific response."
+        "Antibodies are proteins. They cannot divide.",
+        "An antigen starts a response. It does not kill pathogens.",
+        "Phagocytes engulf pathogens. Memory cells divide and respond."
       ],
       "independentFollowups": [
         "health-immunisation-v2"
@@ -1492,14 +1492,14 @@ window.KeystoneHumanChallenges={
       "section": "2.1",
       "type": "single",
       "level": "apply",
-      "stem": "Which process most directly selects for existing antibiotic-resistant bacteria during antibiotic exposure?",
-      "options": ["Susceptible bacteria die while resistant variants survive and multiply","Each bacterium deliberately mutates its DNA until it becomes resistant","Resistant bacteria are produced by the antibiotic itself during treatment","The patient's body becomes resistant to the antibiotic, not the bacteria"],
+      "stem": "How does the use of an antibiotic increase the number of resistant bacteria?",
+      "options": ["Resistant bacteria survive and multiply.","Bacteria mutate on purpose to survive.","The antibiotic changes bacteria into resistant ones.","The patient’s body becomes resistant."],
       "correct": 0,
-      "model": "Selection of resistant variants",
-      "explain": "Antibiotic pressure favours bacteria carrying resistance determinants.",
-      "misconception": "Resistance arises by genetic change or acquisition; antibiotics do not create purposeful adaptive mutations.",
+      "model": "Resistant bacteria survive and multiply.",
+      "explain": "The antibiotic kills the other bacteria. The resistant ones survive and pass on their genes.",
+      "misconception": "Antibiotics do not make bacteria mutate. They kill the other bacteria, so the resistant ones increase.",
       "samAligned": false,
-      "hintCue": "Consider what happens to bacterial variants that were already less susceptible to the drug."
+      "hintCue": "Which bacteria are still alive after the antibiotic?"
     },
     {
       "id": "health-therapy-categories",
@@ -1580,17 +1580,17 @@ window.KeystoneHumanChallenges={
       "section": "5.2",
       "type": "single",
       "level": "apply",
-      "stem": "How could a bar chart's y-axis starting well above zero affect the visual interpretation of counts?",
+      "stem": "The y-axis of a bar chart starts well above zero. How can this mislead the reader?",
       "options": [
-        "It may make differences between counts appear much larger than they are",
-        "It makes the smallest count on the chart become equal to zero",
-        "It converts the original observed counts into percentages",
-        "It removes random variation from the values used for each bar"
+        "It can make a small difference look large.",
+        "It can make a large difference look small.",
+        "It changes the counts into percentages.",
+        "It makes the counts less accurate."
       ],
       "correct": 0,
-      "model": "A truncated y-axis can exaggerate the visual differences between counts.",
-      "explain": "The numerical values remain unchanged, but the displayed bar-height differences can be misleading.",
-      "misconception": "Bar charts representing counts are usually most interpretable when the vertical scale starts at zero.",
+      "model": "It can make a small difference look large.",
+      "explain": "When the axis does not start at zero, only the top of each bar is shown. Read the numbers on the axis.",
+      "misconception": "A bar chart of counts should usually start at zero.",
       "samAligned": false,
       "hintCue": "Compare the apparent height of the bars with the numerical difference between their values."
     },
@@ -1734,7 +1734,7 @@ window.KeystoneHumanChallenges={
       "correct": 0,
       "model": "Physiotherapy to maintain function",
       "explain": "Supportive treatment can improve symptoms and independence without necessarily removing the underlying disorder.",
-      "misconception": "Distinguish the defining function from related but different biological ideas.",
+      "misconception": "Supportive treatment is useful, even if it does not cure the disease.",
       "hints": [
         "Recall the main function before checking the options.",
         "Which option focuses primarily on daily function?"
@@ -1955,30 +1955,30 @@ window.KeystoneHumanChallenges={
       "section": "2.1",
       "type": "best",
       "level": "apply",
-      "stem": "Which clinical conclusion follows from a large zone of inhibition around an antibiotic disc?",
+      "stem": "There is a large clear zone around an antibiotic disc. What does this show about the antibiotic?",
       "options": [
-        "Growth was inhibited under test conditions; treating a patient needs more evidence.",
-        "The antibiotic will cure infections caused by other strains of that species.",
-        "The largest zone shows that the disc contains the greatest dose of drug.",
-        "The zone confirms the exact antibiotic dose needed for a patient."
+        "It stops the growth of these bacteria on the plate.",
+        "It will cure every patient who is infected with these bacteria.",
+        "The disc has a higher dose than the other discs.",
+        "The width of the zone gives the dose that a patient needs."
       ],
       "correct": 0,
       "reasons": [
-        "A zone is influenced by testing conditions and does not directly establish clinical effectiveness.",
-        "The agar and all human tissues maintain the same antibiotic concentration.",
-        "All strains of one bacterial species respond identically to the same drug.",
-        "A zone directly measures the safe dose of a drug in the patient's bloodstream."
+        "The body is not the same as an agar plate.",
+        "The antibiotic reaches the same concentration in every tissue.",
+        "All bacteria of one species respond in the same way.",
+        "The clear zone shows the dose in the patient’s blood."
       ],
       "reasonCorrect": 0,
-      "model": "An agar result supports a limited laboratory conclusion.",
-      "explain": "Drug distribution, safety, susceptibility and the clinical context also affect treatment.",
-      "misconception": "Do not infer guaranteed patient outcomes from a single agar result.",
+      "model": "It stops the growth of these bacteria on the plate.",
+      "explain": "A plate has no blood, organs or immune system. Doctors also need evidence from patients.",
+      "misconception": "A result on a plate does not show that a patient will get better.",
       "hints": [
         "Decide which explanation is scientifically accurate before looking at the reasons.",
         "What is actually measured on the agar plate?"
       ],
       "samAligned": false,
-      "hintCue": "What can you conclude about microbial growth on agar, and what remains unknown about a patient?"
+      "hintCue": "Where did this test take place?"
     },
     {
       "id": "best-f171-screening",
@@ -1987,30 +1987,30 @@ window.KeystoneHumanChallenges={
       "section": "4.2.1",
       "type": "best",
       "level": "apply",
-      "stem": "Which interpretation of a positive screening result is justified?",
+      "stem": "What does a positive screening result mean?",
       "options": [
-        "The result may require diagnostic confirmation because false positives can occur.",
-        "A positive screen definitively establishes disease regardless of prevalence.",
-        "A positive screening result has little value until symptoms develop.",
-        "A positive screening result is proof that treatment should start immediately."
+        "The person may have the disease, so another test is needed.",
+        "The person has the disease, so treatment should start today.",
+        "The person is healthy, because they have no symptoms.",
+        "The result means nothing until symptoms start."
       ],
       "correct": 0,
       "reasons": [
-        "Predictive value depends partly on test sensitivity, specificity, and condition prevalence.",
-        "All screening tests have complete specificity.",
-        "A screening result is always the same as a definitive diagnosis.",
-        "Screening identifies all affected people without any diagnostic uncertainty."
+        "A screening test can give a false positive.",
+        "A screening test is always correct.",
+        "Screening and diagnosis are the same.",
+        "A disease always has symptoms when it starts."
       ],
       "reasonCorrect": 0,
-      "model": "Screening is distinct from confirming a diagnosis.",
-      "explain": "Even useful screening tests can produce false-positive results.",
-      "misconception": "A test's positive predictive value depends on context.",
+      "model": "The person may have the disease, so another test is needed.",
+      "explain": "A screening test can give a false positive. A diagnostic test confirms the result.",
+      "misconception": "A positive screening result is not a diagnosis.",
       "hints": [
         "Decide which explanation is scientifically accurate before looking at the reasons.",
         "What would happen if a test occasionally misclassified a healthy patient?"
       ],
       "samAligned": false,
-      "hintCue": "Screening performance and how common a disease is both affect what a positive result means."
+      "hintCue": "Is a screening test always correct?"
     },
     {
       "id": "error-f170-sphase",

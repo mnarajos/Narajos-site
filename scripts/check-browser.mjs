@@ -1231,7 +1231,7 @@ try{
  await navPage.locator('[data-finder-chips] [data-group="f171"]').click();
  const castQuestion=navPage.getByRole("link",{name:/Challenge: Compare plaster/});
  await castQuestion.click();
- await navPage.getByRole("heading",{name:/main purpose of a cast/}).waitFor();
+ await navPage.getByRole("heading",{name:/What does a cast do/}).waitFor();
  await navPage.getByRole("link",{name:"← Leave this set"}).click();
  await navPage.getByRole("link",{name:/6- and 9-mark questions/}).click();
  await navPage.getByRole("link",{name:/Follow-up after screening/}).click();
