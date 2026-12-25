@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="300" viewBox="0 0 320 300" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="300" viewBox="-6 0 332 300" role="img" aria-labelledby="title desc">
 <title id="title">A chemical synapse</title><desc id="desc">An action potential travels down to a presynaptic terminal. A wavy arrow shows calcium ions entering the terminal through a channel in its membrane. One vesicle lies inside the terminal and another is fusing with the membrane, releasing neurotransmitter into the synaptic cleft. A second wavy arrow shows neurotransmitter crossing the cleft to a receptor on the postsynaptic cell. Labels on the right name the presynaptic terminal, a vesicle, the neurotransmitter, the receptor and the postsynaptic cell; the synaptic cleft is named on the left.</desc>
 <defs><linearGradient id="post" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef6f2"/><stop offset="1" stop-color="#eef6f2" stop-opacity="0"/></linearGradient></defs>
-<rect width="320" height="300" rx="12" fill="#fff"/>
+<rect x="-6" width="332" height="300" rx="12" fill="#fff"/>
 <g font-family="system-ui,sans-serif" fill="#111">
 <path d="M96 30 V58 Q96 66 84 70 Q50 80 50 118 Q50 165 110 165 Q170 165 170 118 Q170 80 136 70 Q124 66 124 58 V30" fill="#eef6f2" stroke="#32776d" stroke-width="3" stroke-linejoin="round"/>
 <!-- Calcium ion channel: a pore through the membrane of the presynaptic terminal. -->

@@ -6,7 +6,7 @@
 <text x="140" y="87">Alveolar air</text><text x="140" y="110">Higher O₂ partial pressure</text>
 <path d="M35 139q105-12 210 0v14q-105-12-210 0z" fill="#d8ece7" stroke="#23656c" stroke-width="2"/>
 <path d="M35 168q105-12 210 0v14q-105-12-210 0z" fill="#e5d9ec" stroke="#69447f" stroke-width="2" stroke-dasharray="5 3"/>
-<path d="M140 119v88" stroke="#98451e" stroke-width="3" marker-end="url(#a)"/><text x="190" y="159">O₂</text>
+<path d="M140 119v88" stroke="#98451e" stroke-width="3" marker-end="url(#a)"/><text x="164" y="202">O₂</text>
 <text x="140" y="237">Incoming capillary blood</text><text x="140" y="261">Lower O₂ partial pressure</text>
 <text x="140" y="299">Net diffusion is into blood.</text><text x="140" y="324">Barrier layers enlarged.</text>
 </g></svg>
