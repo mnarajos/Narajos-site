@@ -1154,18 +1154,18 @@ additions.push(...[
 // A small set of independent transfers from the assessment audit.
 additions.push({
  id:"cell-testis-photo-evidence",unit:"f170",area:3,section:"3.3.1",catchup:"3.3.1",type:"diagram",level:"apply",
- stem:"Which interpretation is best supported by the cell arrangement around the pale space in this field?",
+ stem:"The image shows tissue from a reproductive organ. The large white area is a space called a lumen. Many layers of round cells line it. Which structure is this?",
  figure:{src:"/assets/micrographs/hb-testis.webp",width:479,height:590,
   alt:"A pale central space has several layers of cells along its edge. Some profiles project into the space.",
   credit:"Nephron",licenceName:"CC BY-SA 3.0",adaptation:"Resized and converted to WebP",
   source:"https://commons.wikimedia.org/wiki/File:Seminiferous_tubule_and_sperm.jpg",
   licence:"https://creativecommons.org/licenses/by-sa/3.0/"},
- options:["A seminiferous tubule because developing cells form layers towards its lumen","An ovarian follicle because a large oocyte occupies the centre","Endometrium because separate glands lie below a free epithelial surface","A blood vessel because a single thin lining surrounds red blood cells"],
- correct:0,model:"Layers of developing germ cells around a lumen support identification of a seminiferous tubule.",
- explain:"Identify the boundary of the space first. The lining contains multiple cell layers rather than a single cell at the centre.",
- optionFeedback:[null,"A follicle identification needs evidence of an oocyte surrounded by follicle cells. The central feature here is a space.","Endometrial glands would appear as separate profiles within supporting tissue beneath a surface.","A vessel lumen has an endothelial lining. The multiple layers shown support a different structure."],
- hintCue:"Compare the cell arrangement around the pale space with the arrangement each explanation requires.",
- misconception:"Colour can vary with stains. Use spatial features to distinguish tissue."
+ options:["A seminiferous tubule, where sperm develop","A follicle, where an egg develops","The endometrium, which lines the uterus","A blood vessel, which carries red blood cells"],
+ correct:0,model:"This is a seminiferous tubule in a testis.",
+ explain:"Sperm develop in layers of cells in the wall of the tubule. The cells move towards the lumen as they develop.",
+ optionFeedback:[null,"A follicle has one large egg cell inside it. Here, there is a space in the middle.","The endometrium has a surface with glands below it. It does not have layers of round cells around a lumen.","The inside of a blood vessel is lined by one layer of flat cells. Here, there are many layers of round cells."],
+ hintCue:"Which structure makes many new cells all the time?",
+ misconception:"The colour depends on the stain. Use the shape and position of the cells to recognise a tissue."
 },{
  id:"f171-rested-pressure-interpret",independentFollowups:["p-health-bp-repeat-diagnostic"],unit:"f171",area:4,section:"4.2.2",type:"single",level:"apply",
  stem:"A teammate says the first and last visits prove that resting pressure rose. Which conclusion follows from these fictional records?",
@@ -1601,17 +1601,17 @@ additions.push({
 });
 additions.push({
  id:"f170-phage-micrograph-evidence",unit:"f170",area:4,section:"4.1.5",catchup:"4.1.5",type:"diagram",level:"apply",
- stem:"Which identification is best supported by the shapes visible in this electron micrograph?",
+ stem:"The image was taken with an electron microscope. Many of the particles have a head and a thin tail. What are they?",
  figure:{src:"/assets/micrographs/hb-phage-tem.png",width:893,height:1214,
   alt:"A grey electron micrograph shows several small particles. Many have a roughly polygonal head with a narrow tail-like extension. Two particles have numbered pointers; a scale bar is shown.",
   credit:"Šimoliūnas and colleagues",licenceName:"CC BY 4.0",adaptation:"Unchanged Commons extract",
   source:"https://commons.wikimedia.org/wiki/File:Viruses-07-02932-g002B-T4.png",licence:"https://creativecommons.org/licenses/by/4.0/"},
- options:["Tailed bacteriophages, because several particles have a head and a narrow tail","Bacterial cells, because each particle shows a cell wall surrounding cytoplasm","Mitochondria, because each particle shows folded inner membranes","Red blood cells, because each particle has a biconcave disc shape"],
- correct:0,model:"The repeated head-and-tail shapes support identification as tailed bacteriophages.",
- explain:"Several particles show a roughly polygonal head joined to a thin tail. This visible arrangement is consistent with a tailed bacteriophage. The image alone does not show the genetic material or prove how any particle interacts with a host.",
- optionFeedback:[null,"A cell wall and cytoplasm cannot be distinguished in these particles; the repeated head-and-tail arrangement supports a different identification.","The image does not show the internal folded membranes used to recognise a mitochondrion.","The particles have narrow tail-like extensions, rather than the biconcave disc form of a red blood cell."],
- misconception:"Identify structures from visible evidence; do not infer a feature that the image does not resolve.",
- hintCue:"Compare the outline of several particles, including the extension attached to each head."
+ options:["Bacteriophages, which are viruses that infect bacteria","Bacteria, which have a cell wall and cytoplasm","Mitochondria, which have a folded inner membrane","Sperm cells, which have a head, a tail and a nucleus"],
+ correct:0,model:"They are bacteriophages.",
+ explain:"A bacteriophage has a head with straight sides and a thin tail. The head contains its genetic material.",
+ optionFeedback:[null,"Bacteria are much larger. Most are rods, spheres or spirals.","A mitochondrion is a larger oval shape with folded membranes inside.","A sperm cell is far larger. Look at the scale bar. The heads here also have straight sides."],
+ misconception:"A head and a tail do not always mean a sperm cell. Use the scale bar to check the size.",
+ hintCue:"Use the scale bar. Are these particles larger or smaller than a cell?"
 },{
  id:"f170-microbe-scale-comparison",unit:"f170",area:4,section:"4.1.5",type:"number",level:"apply",
  stem:"In one image, a scale bar representing 200 nm spans 24 image units and a bacterium spans 144 of the same units. A virus is 80 nm across. How many times greater is the bacterium's stated linear dimension?",
