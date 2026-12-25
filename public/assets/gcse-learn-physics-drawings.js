@@ -1,0 +1,179 @@
+// Drawn figures for the GCSE forces and waves Learn lessons.
+// Black labels and straight black label lines; force arrows start at the object and their length shows their size.
+import { diagram, line, picture } from "./catchup-models.js";
+
+const K = "#000", F = "#b4540a", BLUE = "#2f5f96", GRID = "#d5dbe1", FILL = "#dce8f5";
+const lab = (x, y, value, anchor = "middle", size = 17) => `<text x="${x}" y="${y}" fill="${K}" font-size="${size}" text-anchor="${anchor}" font-weight="600">${value}</text>`;
+const lead = (x1, y1, x2, y2) => line(x1, y1, x2, y2, K, 1.3);
+// A straight arrow with a solid head. "both" adds a head at the start.
+function arrow(x1, y1, x2, y2, colour = K, width = 3, both = false) {
+  const a = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(a), s = Math.sin(a), h = 9 + width;
+  const head = (x, y, d) => `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${(x - d * (h * c - h * .55 * s)).toFixed(1)} ${(y - d * (h * s + h * .55 * c)).toFixed(1)}L${(x - d * (h * c + h * .55 * s)).toFixed(1)} ${(y - d * (h * s - h * .55 * c)).toFixed(1)}Z" fill="${colour}"/>`;
+  const back = h - 2;
+  return `<path d="M${(both ? x1 + back * c : x1).toFixed(1)} ${(both ? y1 + back * s : y1).toFixed(1)}L${(x2 - back * c).toFixed(1)} ${(y2 - back * s).toFixed(1)}" stroke="${colour}" stroke-width="${width}"/>${head(x2, y2, 1)}${both ? head(x1, y1, -1) : ""}`;
+}
+const axes = (x, top, base, right) => `<path d="M${x} ${top}V${base}H${right}" fill="none" stroke="${K}" stroke-width="2"/>`;
+const dashed = (d, colour = K) => `<path d="${d}" fill="none" stroke="${colour}" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+const sine = (x0, x1, mid, amp, length) => { let d = ""; for (let x = x0; x <= x1; x += 2) d += `${d ? "L" : "M"}${x} ${(mid - amp * Math.sin((x - x0) / length * 2 * Math.PI)).toFixed(1)}`; return d; };
+
+export function waveTypes() {
+  let coils = "";
+  for (let i = 0; i < 40; i++) { const u = 16 + i * 7.4; coils += line(u + 11 * Math.sin((u - 16) / 118 * 2 * Math.PI), 196, u + 11 * Math.sin((u - 16) / 118 * 2 * Math.PI), 246, BLUE, 2.2); }
+  return picture("Transverse and longitudinal waves",
+    diagram("Top: a transverse wave on a rope. The energy moves to the right and each part of the rope moves up and down. Bottom: a longitudinal wave on a spring. The energy moves to the right and each coil moves left and right. Where coils are close together is a compression and where they are spread out is a rarefaction.", `
+      ${lab(10, 20, "transverse", "start")}${arrow(196, 14, 308, 14)}${lab(190, 20, "energy", "end")}
+      <path d="${sine(16, 306, 92, 36, 145)}" fill="none" stroke="${BLUE}" stroke-width="3.5"/>
+      ${arrow(52, 50, 52, 134, F, 2.6, true)}${lab(62, 148, "oscillation", "start")}
+      ${lab(10, 178, "longitudinal", "start")}${arrow(196, 172, 308, 172)}${lab(190, 178, "energy", "end")}
+      ${coils}
+      ${lab(75, 281, "compression")}${lead(75, 265, 75, 249)}
+      ${lab(252, 281, "rarefaction")}${lead(252, 265, 252, 249)}
+      ${arrow(120, 298, 200, 298, F, 2.6, true)}${lab(160, 322, "oscillation")}
+      `, 320, 330),
+    "Transverse: the oscillations are perpendicular (at right angles) to the direction of energy transfer. Longitudinal: the oscillations are parallel to it. In both, energy moves along but the material does not.");
+}
+
+export function waveMeasurements() {
+  return picture("Amplitude and wavelength",
+    diagram("A wave drawn either side of a dashed rest position. An arrow from the rest position up to a crest shows the amplitude. An arrow from one crest to the next crest shows the wavelength.", `
+      ${dashed("M10 130H310")}
+      <path d="${sine(20, 300, 130, 58, 140)}" fill="none" stroke="${BLUE}" stroke-width="3.5"/>
+      ${dashed("M55 72V34M195 72V34")}${arrow(55, 40, 195, 40, F, 2.4, true)}${lab(125, 27, "wavelength")}
+      ${arrow(195, 130, 195, 74, F, 2.4, true)}${lab(204, 108, "amplitude", "start")}
+      ${lab(55, 105, "crest")}${lead(55, 89, 55, 75)}
+      ${lab(125, 222, "trough")}${lead(125, 205, 125, 190)}
+      ${lab(314, 222, "rest position", "end")}${lead(282, 206, 308, 132)}
+      `, 320, 232),
+    "Measure the amplitude from the rest position, not from trough to crest. A wavelength is one complete wave.");
+}
+
+export function refractionBlock() {
+  const rad = d => d * Math.PI / 180, i = rad(50), r = rad(31);
+  const inX = 112, inY = 90, height = 100, outX = inX + height * Math.tan(r), outY = inY + height, len = 82;
+  const sx = inX - len * Math.sin(i), sy = inY - len * Math.cos(i), ex = outX + 70 * Math.sin(i), ey = outY + 70 * Math.cos(i);
+  const arc = (cx, cy, from, to, rr) => `<path d="M${(cx + rr * Math.cos(rad(from))).toFixed(1)} ${(cy + rr * Math.sin(rad(from))).toFixed(1)}A${rr} ${rr} 0 0 ${to > from ? 1 : 0} ${(cx + rr * Math.cos(rad(to))).toFixed(1)} ${(cy + rr * Math.sin(rad(to))).toFixed(1)}" fill="none" stroke="${K}" stroke-width="1.4"/>`;
+  return picture("Refraction through a glass block",
+    diagram("A ray of light enters the top of a rectangular glass block and bends towards the normal, a dashed line at right angles to the surface. At the bottom of the block it leaves and bends away from the normal, so it is parallel to the ray that went in. i is the angle of incidence and r is the angle of refraction.", `
+      <rect x="30" y="${inY}" width="232" height="${height}" fill="${FILL}" stroke="${BLUE}" stroke-width="2"/>
+      ${dashed(`M${inX} 26V154`)}${dashed(`M${outX.toFixed(1)} 150V258`)}
+      ${line(sx, sy, inX, inY, F, 3)}${arrow(sx, sy, (sx + inX) / 2, (sy + inY) / 2, F, 3)}
+      ${line(inX, inY, outX, outY, F, 3)}${arrow(inX, inY, (inX + outX) / 2, (inY + outY) / 2, F, 3)}
+      ${line(outX, outY, ex, ey, F, 3)}${arrow(outX, outY, outX + 46 * Math.sin(i), outY + 46 * Math.cos(i), F, 3)}
+      ${arc(inX, inY, -140, -90, 30)}${lab(96, 52, "i")}
+      ${arc(inX, inY, 90, 59, 46)}${lab(123, 152, "r")}
+      ${lab(314, 30, "normal", "end")}${lead(252, 26, inX + 2, 34)}
+      ${lab(256, 124, "glass", "end")}${lab(36, 82, "air", "start")}
+      `, 320, 262),
+    "Higher tier. Light slows down in glass, so it bends towards the normal. It speeds up again as it leaves, so it bends away from the normal.");
+}
+
+export function emSpectrum() {
+  const groups = [["radio waves", "#f4e3d3"], ["microwaves", "#f6e9c9"], ["infrared", "#f3d5cf"], ["visible light", "#dcefd9"], ["ultraviolet", "#e3dbf2"], ["X-rays", "#dbe6f4"], ["gamma rays", "#d8edee"]];
+  return picture("The electromagnetic spectrum",
+    diagram("Seven boxes from top to bottom: radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays. Frequency increases down the list. Wavelength increases up the list.", `
+      ${groups.map(([name, colour], n) => `<rect x="76" y="${12 + n * 38}" width="168" height="34" rx="4" fill="${colour}" stroke="#59636f" stroke-width="1.4"/>${lab(160, 35 + n * 38, name)}`).join("")}
+      ${arrow(46, 272, 46, 16, F, 3)}<text transform="translate(28 144) rotate(-90)" font-size="17" font-weight="600" text-anchor="middle" fill="${K}">longer wavelength</text>
+      ${arrow(274, 16, 274, 272, BLUE, 3)}<text transform="translate(292 144) rotate(90)" font-size="17" font-weight="600" text-anchor="middle" fill="${K}">higher frequency</text>
+      `, 320, 284),
+    "All of these travel at the same speed in a vacuum. Radio waves have the longest wavelength. Gamma rays have the highest frequency.");
+}
+
+export function carFreeBody() {
+  return picture("A free body diagram of a car",
+    diagram("A car drawn as a box. An arrow up shows the normal contact force and an arrow of the same length down shows the weight. A long arrow to the right shows the driving force and a shorter arrow to the left shows friction.", `
+      <rect x="126" y="112" width="68" height="44" rx="5" fill="${FILL}" stroke="${K}" stroke-width="2"/>
+      ${arrow(160, 112, 160, 36, F, 3.5)}${arrow(160, 156, 160, 232, F, 3.5)}${arrow(194, 134, 306, 134, F, 3.5)}${arrow(126, 134, 62, 134, F, 3.5)}
+      ${lab(160, 24, "normal contact force")}${lab(160, 254, "weight")}
+      ${lab(312, 106, "driving", "end")}${lab(312, 126, "force", "end")}${lab(62, 122, "friction")}
+      `, 320, 264),
+    "Up and down are equal, so they balance. The driving force is longer than the friction arrow, so the resultant force is to the right and the car accelerates.");
+}
+
+export function resolveForce() {
+  return picture("Resolving a force",
+    diagram("A single force points up and to the right from a dot. Its horizontal component points right and its vertical component points up. Dashed lines complete a rectangle with the force as its diagonal.", `
+      ${dashed("M250 182V62H60")}
+      ${arrow(60, 182, 250, 62, F, 4)}${arrow(60, 182, 250, 182, BLUE, 3)}${arrow(60, 182, 60, 62, BLUE, 3)}
+      <circle cx="60" cy="182" r="6" fill="${K}"/>
+      ${lab(190, 140, "force", "start")}${lead(186, 132, 158, 122)}
+      ${lab(155, 212, "horizontal component")}${lab(10, 40, "vertical component", "start")}
+      `, 320, 224),
+    "Higher tier. Draw it to scale: the two components at right angles have the same effect as the one force.");
+}
+
+export function fallingForces() {
+  const faller = (x, air, title) => `${lab(x, 20, title[0], "middle", 16)}${lab(x, 39, title[1], "middle", 16)}<circle cx="${x}" cy="140" r="11" fill="${FILL}" stroke="${K}" stroke-width="2"/>${arrow(x, 151, x, 223, F, 3.5)}${air ? arrow(x, 129, x, 129 - air, BLUE, 3.5) : ""}`;
+  return picture("Forces on a falling skydiver",
+    diagram("Three stages of a fall. At the start there is only a long weight arrow down. As the skydiver speeds up, a shorter air resistance arrow points up. At terminal velocity the air resistance arrow is the same length as the weight arrow.", `
+      ${faller(56, 0, ["start of", "the fall"])}${faller(160, 36, ["speeding", "up"])}${faller(264, 72, ["terminal", "velocity"])}
+      <path d="M12 252h26" stroke="${F}" stroke-width="5"/>${lab(46, 258, "weight", "start")}
+      <path d="M140 252h26" stroke="${BLUE}" stroke-width="5"/>${lab(174, 258, "air resistance", "start")}
+      `, 320, 268),
+    "The weight stays the same. Air resistance grows as the speed grows, so the resultant force and the acceleration get smaller until both are zero.");
+}
+
+export function skydiverGraph() {
+  return picture("A skydiver's velocity–time graph",
+    diagram("A velocity–time graph. The velocity rises steeply, then less steeply, and levels off at a high terminal velocity. When the parachute opens the velocity falls quickly and then levels off at a much lower terminal velocity.", `
+      ${axes(40, 30, 214, 312)}
+      <path d="M40 214C62 130 90 66 140 62H178C186 150 206 170 244 172H304" fill="none" stroke="${BLUE}" stroke-width="3.6"/>
+      ${dashed("M178 62V214")}
+      ${lab(96, 46, "terminal velocity", "start", 16)}
+      ${lab(196, 100, "parachute opens", "start", 16)}
+      ${lab(312, 192, "new, lower", "end", 16)}${lab(312, 209, "terminal velocity", "end", 16)}
+      ${lab(8, 18, "Velocity", "start")}${lab(176, 240, "Time")}
+      `, 320, 248),
+    "A flat line means the forces are balanced. When the parachute opens, air resistance is much bigger than weight, so the skydiver slows until the forces balance again.");
+}
+
+export function springGraph() {
+  return picture("Force and extension for a spring",
+    diagram("A graph of force against extension. The line is straight from the origin up to a point marked as the limit of proportionality. After that point the line curves.", `
+      ${axes(46, 30, 210, 310)}
+      <path d="M46 210L186 80" fill="none" stroke="${BLUE}" stroke-width="3.6"/>
+      <path d="M186 80C214 54 246 48 296 48" fill="none" stroke="${F}" stroke-width="3.6"/>
+      <circle cx="186" cy="80" r="5" fill="${K}"/>
+      ${lab(312, 130, "limit of", "end")}${lab(312, 149, "proportionality", "end")}${lead(222, 116, 190, 85)}
+      ${lab(128, 190, "straight line", "start")}${lead(136, 174, 110, 152)}
+      ${lab(8, 18, "Force (N)", "start")}${lab(178, 236, "Extension (m)")}
+      `, 320, 244),
+    "In the straight part, extension is directly proportional to force, and the gradient of this graph is the spring constant.");
+}
+
+export function stoppingBars() {
+  const m = 3.5, row = (y, speed, think, brake) => `${lab(12, y - 10, speed, "start")}<rect x="12" y="${y}" width="${think * m}" height="32" fill="#f6e9c9" stroke="${K}" stroke-width="1.5"/><rect x="${12 + think * m}" y="${y}" width="${brake * m}" height="32" fill="${FILL}" stroke="${K}" stroke-width="1.5"/>${lab(12 + think * m / 2, y + 22, think + " m", "middle", 15)}${lab(12 + (think + brake / 2) * m, y + 22, brake + " m", "middle", 15)}`;
+  return picture("Stopping distance at two speeds",
+    diagram("Two bars. At 30 miles per hour the thinking distance is 9 metres and the braking distance is 14 metres. At 60 miles per hour the thinking distance is 18 metres and the braking distance is 55 metres.", `
+      ${row(34, "30 mph", 9, 14)}${row(100, "60 mph", 18, 55)}
+      <rect x="12" y="158" width="18" height="18" fill="#f6e9c9" stroke="${K}" stroke-width="1.5"/>${lab(38, 173, "thinking distance", "start")}
+      <rect x="12" y="186" width="18" height="18" fill="${FILL}" stroke="${K}" stroke-width="1.5"/>${lab(38, 201, "braking distance", "start")}
+      `, 320, 212),
+    "Typical values from the Highway Code. Doubling the speed doubles the thinking distance but makes the braking distance about four times bigger.");
+}
+
+export function pushWall() {
+  return picture("A pair of forces",
+    diagram("A person pushes a wall. One arrow on the wall points right, showing the force of the person on the wall. An arrow of the same length on the person points left, showing the force of the wall on the person.", `
+      <rect x="226" y="34" width="34" height="182" fill="#e4dbd3" stroke="${K}" stroke-width="2"/>
+      <g fill="none" stroke="#3d4a55" stroke-width="7" stroke-linecap="round"><path d="M148 92L138 150L112 212M138 150L166 212M147 100L222 104"/></g><circle cx="154" cy="68" r="18" fill="#f1d9c8" stroke="#3d4a55" stroke-width="2.5"/>
+      ${arrow(226, 124, 296, 124, F, 4)}${arrow(222, 124, 152, 124, BLUE, 4)}
+      ${lab(314, 150, "person", "end", 15)}${lab(314, 167, "on wall", "end", 15)}
+      ${lab(192, 148, "wall on", "middle", 15)}${lab(192, 165, "person", "middle", 15)}
+      `, 320, 226),
+    "The two forces are the same size, in opposite directions, and act on different objects. So they do not cancel out.");
+}
+
+export function trolleyCollision() {
+  const trolley = (x, y, w, mass) => `<rect x="${x}" y="${y}" width="${w}" height="34" rx="4" fill="${FILL}" stroke="${K}" stroke-width="2"/><circle cx="${x + 12}" cy="${y + 40}" r="6" fill="#59636f"/><circle cx="${x + w - 12}" cy="${y + 40}" r="6" fill="#59636f"/>${lab(x + w / 2, y + 23, mass)}`;
+  return picture("A collision between two trolleys",
+    diagram("Before: a 2 kilogram trolley moves right at 6 metres per second towards a 1 kilogram trolley that is not moving. After: the two trolleys are joined and move right together at 4 metres per second.", `
+      ${lab(10, 14, "before", "start")}
+      ${arrow(36, 44, 108, 44, F, 3.5)}${lab(72, 34, "6 m/s")}${trolley(30, 56, 84, "2 kg")}
+      ${lab(230, 34, "0 m/s")}${trolley(196, 56, 68, "1 kg")}
+      ${line(10, 108, 310, 108, "#59636f", 2)}
+      ${lab(10, 136, "after", "start")}
+      ${arrow(130, 160, 202, 160, F, 3.5)}${lab(166, 150, "4 m/s")}${trolley(92, 172, 84, "2 kg")}${trolley(176, 172, 68, "1 kg")}
+      ${line(10, 224, 310, 224, "#59636f", 2)}
+      `, 320, 232),
+    "Momentum before: 2 × 6 = 12 kg m/s. Momentum after: 3 × 4 = 12 kg m/s. Total momentum is conserved.");
+}

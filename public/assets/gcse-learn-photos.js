@@ -6,6 +6,7 @@ import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureC
 import { agarCubes, alphaEquation, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
 import { antibodyTwoResponses, directAlternating, energyUsefulWasted, enzymeTemperatureCurve, flemingDirections, gasCollisions, glucoseAfterMeal, halfLifeGraph, heartRateExercise, heatingTwoFlats, iodineSpottingTile, leadBromideCell, menstrualHormoneRoles, nationalGridFlow, powerTwoMotors, profileEndothermic, profileExothermic, punnettHeterozygous, threeCoreCable, velocityTimeThree } from "./gcse-learn-figures.js";
 import { alveolusCapillary, bacterialCell, carbonCycle, enzymeDenatured, insulinGeneTransfer, meiosisStages, plantTransport, reflexArc, rootHairIons, synapseChemical, thyroxineFeedback } from "./gcse-learn-biology-drawings.js";
+import { carFreeBody, emSpectrum, fallingForces, pushWall, refractionBlock, resolveForce, skydiverGraph, springGraph, stoppingBars, trolleyCollision, waveMeasurements, waveTypes } from "./gcse-learn-physics-drawings.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
@@ -835,3 +836,18 @@ export const gcseLearnPhotos = {
       note: "A thin slice of plant tissue seen through a light microscope. Each ring of small cells contains large round vessels with red walls. These bundles carry water, mineral ions and sugars."}
   ],
 };
+
+// Forces and waves drawings. Each goes before any photograph that follows the same part.
+const physicsDrawings = {
+  "p5-freebody": [{after: 0, build: carFreeBody}, {after: 2, build: resolveForce}],
+  "p5-terminal": [{after: 1, build: fallingForces}, {after: 3, build: skydiverGraph}],
+  "p5-springs": [{after: 3, build: springGraph}],
+  "p5-braking": [{after: 3, build: stoppingBars}],
+  "p5-newton3": [{after: 1, build: pushWall}],
+  "p5-momentum": [{after: 3, build: trolleyCollision}],
+  "p6-types": [{after: 2, build: waveTypes}],
+  "p6-props": [{after: 0, build: waveMeasurements}],
+  "p6-emprops": [{after: 1, build: refractionBlock}],
+  "p6-em": [{after: 0, build: emSpectrum}]
+};
+for (const [lesson, drawings] of Object.entries(physicsDrawings)) gcseLearnPhotos[lesson] = [...drawings, ...[].concat(gcseLearnPhotos[lesson] || [])];
