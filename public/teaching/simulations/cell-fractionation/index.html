@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cell fractionation simulation – Narajos Keystone</title>
-<meta name="description" content="Prepare chloroplasts, mitochondria, and other organelles from a leaf by cell fractionation and ultracentrifugation.">
+<meta name="description" content="Separate chloroplasts, mitochondria, and other organelles from six tissues by cell fractionation and ultracentrifugation.">
 <link rel="canonical" href="https://narajos.com/teaching/simulations/cell-fractionation/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Narajos">
 <meta property="og:title" content="Cell fractionation simulation – Narajos Keystone">
-<meta property="og:description" content="Prepare chloroplasts, mitochondria, and other organelles from a leaf by cell fractionation and ultracentrifugation.">
+<meta property="og:description" content="Separate chloroplasts, mitochondria, and other organelles from six tissues by cell fractionation and ultracentrifugation.">
 <meta property="og:url" content="https://narajos.com/teaching/simulations/cell-fractionation/">
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cell fractionation simulation – Narajos Keystone"><meta name="twitter:description" content="Prepare chloroplasts, mitochondria, and other organelles from a leaf by cell fractionation and ultracentrifugation."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cell fractionation simulation – Narajos Keystone"><meta name="twitter:description" content="Separate chloroplasts, mitochondria, and other organelles from six tissues by cell fractionation and ultracentrifugation."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <style>
 /* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
@@ -100,7 +100,25 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
 .count td{text-align:right;font-variant-numeric:tabular-nums}
 .count thead th:not(:first-child){text-align:right}
 @media(min-width:860px){.bench{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.6rem;align-items:start}}
+.task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.9rem 1rem 1rem;margin:.6rem 0 1.6rem;box-shadow:var(--shadow);max-width:46rem}
+.task .n{font-size:.875rem;font-weight:700;color:var(--muted);margin:0 0 .3rem}
+.task .ask{margin-top:.8rem}.task .ask .btn{width:100%}
+.task h2,.task h3.q{font-size:1.1rem;line-height:1.45;margin:0 0 .5rem}
+.task textarea,.task input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.55rem .7rem;width:100%}
+.task textarea{min-height:8rem}.task input[type=text]{max-width:9rem;min-height:44px}
+.task .count{max-width:26rem}
+.areas .btn{flex:0 1 auto;padding:.5rem .8rem}
+.pts{list-style:none;padding:0;margin:.5rem 0}.pts label{display:flex;gap:.7rem;padding:.5rem 0;align-items:flex-start;min-height:44px}.pts input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
+.done-list{margin:.4rem 0 1rem;padding-left:1.2rem}
+.pick3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:360px){.pick .btn{font-size:.95rem;padding:.45rem .3rem}}
+.opt{flex-wrap:wrap}.opt .otext{flex:1 1 0;min-width:0}.opt .mark{flex:1 0 100%;padding-left:2.05rem}
+.sim-utility-nav{margin:0 0 .6rem;line-height:1.9}
 </style>
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-help.js"></script>
 </head>
 <body data-tc="a2"><a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -110,48 +128,68 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
   </div>
 </header>
 <main id="main" class="wrap" tabindex="-1">
-  <p class="crumb"><a href="/alevel/#topic-a2">← Topic 2: Cells</a> · <a href="/teaching/simulations/">Models and simulations</a></p>
-  <p class="spec">3.2.1.3 · Methods of studying cells</p>
+  <nav class="sim-utility-nav" aria-label="Simulation navigation"><a id="back" href="/alevel/#lesson-a2-fract">← Cell fractionation lesson</a> · <a href="/teaching/simulations/">All simulations</a></nav>
+  <p class="spec" id="spec">3.2.1.3 · Methods of studying cells</p>
   <h1>Cell fractionation</h1>
-  <p class="lead">Break open leaf cells and separate their organelles.</p>
+  <p class="lead">Break open cells and separate their organelles.</p>
+  <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
+  <section aria-label="Questions" id="tasks"></section>
+  <h2 id="model">The model</h2>
   <ol class="steps" id="steps" aria-label="Steps"></ol>
   <div class="bench">
     <figure class="stage"><canvas id="cv" role="img"></canvas></figure>
     <section aria-label="Controls"><p class="say" id="say" role="status" aria-live="polite"></p><div id="ctl"></div></section>
   </div>
-  <p class="spec" style="margin-top:1.4rem">A model: sizes and times are not to scale, and the numbers are simulated.</p>
+  <p class="spec" style="margin-top:1.4rem">A model: sizes and times are not to scale, and the numbers are simulated. Real pellets overlap more, and purer samples need further steps. The speeds are typical values, not ones to learn. Some parts, such as the Golgi apparatus, are left out.</p>
 </main>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><p>Your answers are saved on this device only.</p></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
 <script>
 (function(){
 "use strict";
 const $=id=>document.getElementById(id),cv=$("cv"),g=cv.getContext("2d");
 const still=matchMedia("(prefers-reduced-motion:reduce)");
 
+/* The Human Biology link (?course=hb) shows animal tissue only, and the words that course uses. */
+const HB=new URLSearchParams(location.search).get("course")==="hb",X=(a,h)=>HB?h:a;
 /* ---------- the model ----------
    Each kind of particle has a rate k. In one spin at force G, a particle falls the fraction k*G of the depth of the liquid.
    Particles start spread evenly through the liquid, so the share of a kind that reaches the pellet is k*G, up to all of it.
    This is why each pellet is enriched in one organelle but never pure. Forces are typical values from published methods. */
 const KIND={
- N:{one:"nucleus",many:"Nuclei",k:.0017,n:8,r:9},
- C:{one:"chloroplast",many:"Chloroplasts",k:.00044,n:40,r:10},
- M:{one:"mitochondrion",many:"Mitochondria",k:.000085,n:50,r:6},
- F:{one:"membrane fragment",many:"Membrane fragments",k:.000011,n:36,r:4},
- R:{one:"ribosome",many:"Ribosomes",k:.0000095,n:150,r:2}};
+ N:{one:"nucleus",many:"Nuclei",k:.0017,r:9},
+ C:{one:"chloroplast",many:"Chloroplasts",k:.00044,r:10},
+ M:{one:"mitochondrion",many:"Mitochondria",k:.000085,r:6},
+ L:{one:"lysosome",many:"Lysosomes",k:.00006,r:4.5},
+ Y:{one:"protein filament",many:"Protein filaments",k:.0014,r:8},
+ E:{one:"piece of rough endoplasmic reticulum",many:"Pieces of rough endoplasmic reticulum",k:.0000125,r:6},
+ F:{one:"membrane fragment",many:"Membrane fragments",k:.000011,r:4},
+ R:{one:"ribosome",many:"Ribosomes",k:.0000095,r:2}};
 const BURST_K=.00004;               /* what is left of a burst organelle is much smaller */
+/* How many of each kind a sample holds. The ratios between liver and pancreas follow the share of cell volume in published
+   measurements (mitochondria about 22% and 8%, rough endoplasmic reticulum about 9% and 20%). The rest are typical, not measured. */
+const TISSUE={
+ leaf:{name:"Leaf",piece:"Leaf pieces",of:"leaf",wall:1,col:"#5fa04a",edge:"#2e6420",mush:"#a9cf95",cyto:"#f3f7e6",n:{N:8,C:40,M:50,E:10,F:26,R:150}},
+ root:{name:"Root",piece:"Root pieces",of:"root",wall:1,col:"#efe3c4",edge:"#8d7a4c",mush:"#ece2c6",cyto:"#faf6e8",n:{N:12,M:50,E:14,F:26,R:150}},
+ liver:{name:"Liver",piece:"Liver pieces",of:"liver",col:"#9c4a3c",edge:"#5c241b",mush:"#c98a7d",cyto:"#fcefe6",n:{N:8,M:90,L:12,E:40,F:20,R:130}},
+ muscle:{name:"Muscle",piece:"Muscle pieces",of:"muscle",col:"#cf5f57",edge:"#7f2621",mush:"#e0a19b",cyto:"#fdeeec",long:1,n:{N:14,M:34,Y:42,F:26,R:60}},
+ pancreas:{name:"Pancreas",piece:"Pancreas pieces",of:"pancreas",col:"#eec0a0",edge:"#a2694a",mush:"#f0d3bf",cyto:"#fdf3ea",n:{N:8,M:33,L:5,E:90,F:12,R:200}},
+ blood:{name:"Red blood cells",piece:"Red blood cells",of:"red blood cells",col:"#d8433a",edge:"#8c1d17",mush:"#e5897f",cyto:"#dd584d",red:1,n:{F:30}}};
+const cop=(n,a)=>a.find(q=>{let x=q,y=n;while(y)[x,y]=[y,x%y];return x===1;})||1;
 const SPEEDS=[["Low",600],["Medium",2000],["High",10000],["Very high",100000]];
 const OPT={
  temp:["Temperature",[["cold","Ice-cold"],["room","Room temperature"]]],
- wp:["Water potential, compared with the organelles",[["high","Higher"],["same","The same"],["low","Lower"]]],
+ wp:X(["Water potential, compared with the organelles",[["high","Higher"],["same","The same"],["low","Lower"]]],["Solution, compared with the organelles",[["high","More dilute"],["same","Isotonic"],["low","More concentrated"]]]),
  buf:["pH",[["yes","Buffered"],["no","Not buffered"]]]};
 const num=n=>n>=10000?String(n).replace(/\B(?=(\d{3})+$)/g," "):String(n);
 const rnd=seed=>()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646;};
 
-let S;
-function fresh(){S={phase:"solution",sol:{temp:"",wp:"",buf:""},parts:[],tube:0,spun:null,rack:[],look:null,name:"Filtrate"};}
+let S;const TI=()=>TISSUE[S.tissue];
+function fresh(){S={phase:"solution",tissue:HB?"liver":S?S.tissue:"leaf",sol:{temp:"",wp:"",buf:""},parts:[],tube:0,spun:null,rack:[],look:null,name:"Filtrate"};}
 /* Which of a kind are damaged, spread evenly through the set so results do not depend on luck. */
 function damageOf(kind,i,n){
- if(kind==="R"||kind==="F")return"";
- const u=((i*3+2)%n+.5)/n,{temp,wp}=S.sol;
+ if(!"NCML".includes(kind))return"";
+ const u=((i*cop(n,[3,7,11,13])+2)%n+.5)/n,{temp,wp}=S.sol;
  if(wp==="high"&&u<.85)return"burst";
  if(wp==="low"&&u<.8)return"shrunk";
  if(temp==="room"&&u<.6)return"digested";
@@ -159,9 +197,9 @@ function damageOf(kind,i,n){
 function mix(parts){                    /* spread a sample evenly through a tube */
  const by={};parts.forEach(p=>(by[p.t]=by[p.t]||[]).push(p));
  const r=rnd(77+S.tube*13);
- for(const t in by){const a=by[t],n=a.length;a.forEach((p,i)=>{p.h=(((i*(n%5?5:7))%n)+.5)/n;p.x=.06+.88*r();p.a=r()*6.28;p.down=false;});}
+ for(const t in by){const a=by[t],n=a.length;a.forEach((p,i)=>{p.h=(((i*cop(n,[7,5,11,13,17]))%n)+.5)/n;p.x=.06+.88*r();p.a=r()*6.28;p.down=false;});}
  return parts;}
-function makeParts(){const out=[];for(const t in KIND)for(let i=0;i<KIND[t].n;i++)out.push({t,d:damageOf(t,i,KIND[t].n)});S.parts=mix(out);}
+function makeParts(){const out=[];const n=TI().n;for(const t in n)for(let i=0;i<n[t];i++)out.push({t,d:damageOf(t,i,n[t])});S.parts=mix(out);}
 const rate=p=>p.d==="burst"?Math.min(BURST_K,KIND[p.t].k):p.d==="digested"?KIND[p.t].k*.6:KIND[p.t].k;
 /* h is the height above the bottom, from 0 to 1. */
 function settle(G){S.parts.forEach(p=>{p.fall=rate(p)*G;p.down=p.fall>=p.h;});}
@@ -187,10 +225,13 @@ function organelle(p,x,y,rot,s,em,dmg=p.d,amt=1){
   if(!ragged){g.setLineDash([]);if(em){g.lineWidth=.55;for(const cx of[-6,-2,2.2,6.2])for(let j=-2;j<=2;j++){g.beginPath();g.moveTo(cx-1.5,j*1.05);g.lineTo(cx+1.5,j*1.05);g.stroke();}g.beginPath();g.moveTo(-8,0);g.lineTo(8,0);g.stroke();}
    else for(const cx of[-5.6,0,5.6]){ell(cx,0,1.5,2.4);g.fillStyle="#2f7a27";g.fill();}}}
  else if(p.t==="M"){ell(0,0,6.6,3.3);fill(em?"#a9adb1":"#ee9a62");g.strokeStyle=em?line:"#9a4210";g.stroke();if(!ragged){g.setLineDash([]);g.lineWidth=Math.max(.5,.8/s);g.beginPath();g.moveTo(-4.6,.4);[[-3.2,-1.7],[-1.8,1.7],[-.4,-1.8],[1,1.8],[2.4,-1.7],[3.8,1.3]].forEach(q=>g.lineTo(q[0],q[1]));g.stroke();}}
+ else if(p.t==="L"){ell(0,0,4.3,4.3);fill(em?"#75797e":"#d678a8");g.strokeStyle=em?line:"#8e2f63";g.stroke();}
+ else if(p.t==="Y"){g.beginPath();g.rect(-8,-1.7,16,3.4);g.fillStyle=em?"#c9ccd0":"#eb9d97";g.fill();g.strokeStyle=em?line:"#9c3a33";g.stroke();g.lineWidth=1.2;g.beginPath();for(const q of[-5,0,5]){g.moveTo(q,-1.7);g.lineTo(q,1.7);}g.stroke();}
+ else if(p.t==="E"){g.strokeStyle=em?"#55595e":"#3d7f9d";g.lineWidth=1.5;g.beginPath();g.moveTo(-6,1);g.quadraticCurveTo(0,-2.6,6,1);g.stroke();g.fillStyle="#111";for(const[q,z]of[[-4.6,-1.6],[-1.7,-2.6],[1.7,-2.6],[4.6,-1.6]]){ell(q,z,.95,.95);g.fill();}}
  else if(p.t==="R"){ell(0,0,1.35,1.35);g.fillStyle="#111";g.fill();}
  else{g.strokeStyle=em?"#55595e":"#7d7f86";g.lineWidth=Math.max(.8,1.4/s);g.beginPath();g.moveTo(-3.6,1);g.quadraticCurveTo(0,-3,3.6,1);g.stroke();}
  g.restore();}
-function liquid(){const s=S.sol;return s.temp==="room"?"#eef3ea":"#e6f1f8";}
+function liquid(){const s=S.sol;if(TI().red&&(S.phase!=="solution"&&(S.phase!=="homog"||S.done||S.anim)))return"#f6b3ab";return s.temp==="room"?"#eef3ea":"#e6f1f8";}
 
 function drawSolution(){
  const cx=W/2,b=H-62,w=150,h=170,t=b-h,cold=S.sol.temp==="cold";
@@ -200,27 +241,41 @@ function drawSolution(){
  g.fillStyle="#fff";g.beginPath();g.roundRect(cx-w/2,t,w,h,[2,2,14,14]);g.fill();
  const chosen=S.sol.temp&&S.sol.wp&&S.sol.buf;
  g.fillStyle=chosen?liquid():"#f0f3f5";g.beginPath();g.roundRect(cx-w/2+3,t+58,w-6,h-61,[0,0,12,12]);g.fill();
- const r=rnd(9);for(let i=0;i<9;i++){g.save();g.translate(cx-46+(i%3)*46+8*(r()-.5),b-26-Math.floor(i/3)*27);g.rotate(r()*2);g.fillStyle="#5fa04a";g.strokeStyle="#2e6420";g.lineWidth=1;g.beginPath();g.roundRect(-13,-9,26,18,3);g.fill();g.stroke();g.beginPath();g.moveTo(-13,2);g.lineTo(13,-3);g.stroke();g.restore();}
+ const r=rnd(9),K=TI();if(K.red){for(let i=0;i<70;i++){g.fillStyle=K.col;ell(cx-w/2+14+(w-28)*r(),b-12-88*r(),3.6,2.2);g.fill();}}else for(let i=0;i<9;i++){g.save();g.translate(cx-46+(i%3)*46+8*(r()-.5),b-26-Math.floor(i/3)*27);g.rotate(r()*2);g.fillStyle=K.col;g.strokeStyle=K.edge;g.lineWidth=1;g.beginPath();g.roundRect(-13,-9,26,18,3);g.fill();g.stroke();g.beginPath();g.moveTo(-13,2);g.lineTo(13,-3);g.stroke();g.restore();}
  g.strokeStyle="#4d6f8f";g.lineWidth=2.2;g.beginPath();g.moveTo(cx-w/2-5,t);g.lineTo(cx-w/2,t+4);g.lineTo(cx-w/2,b-14);g.arcTo(cx-w/2,b,cx-w/2+14,b,14);g.lineTo(cx+w/2-14,b);g.arcTo(cx+w/2,b,cx+w/2,b-14,14);g.lineTo(cx+w/2,t+4);g.lineTo(cx+w/2+5,t);g.stroke();
- text("Leaf pieces",cx-20,t-46,"center");lead(cx-20,t-34,cx-6,b-84);
+ text(TI().piece,cx-20,t-46,"center");lead(cx-20,t-34,cx-6,b-84);
  if(cold)text("Ice",cx,H-20,"center");}
 
-/* Close-up of one leaf cell. Positions are in units of the panel: before (in the cell) and after (released). */
-const CELL=(()=>{const L=[];
- const add=(t,x,y,a,X,Y,A)=>L.push({t,x,y,a,X,Y,A,d:""});
- add("N",-.62,.1,0,-.3,-.05,.4);
- [[-.3,-.66,0,-.1,-.78,.3],[.12,-.68,0,.42,-.5,-.6],[.55,-.62,.2,.84,-.72,.8],[.8,.05,1.5,.72,.12,.5],[.5,.66,0,.36,.72,-.3],[.05,.68,0,-.12,.42,.9],[-.36,.66,0,-.82,.56,-.5]].forEach(q=>add("C",...q));
- [[-.74,-.5,.6,-.66,-.52,.5],[.8,-.38,1.4,.2,.12,1.1],[.82,.46,1.7,.9,.52,.2],[-.76,.58,-.6,-.5,.76,1],[-.1,.46,.1,-.78,-.02,-.6]].forEach(q=>add("M",...q));
- [[-.44,-.18,1.2,-.5,.3,.2],[-.42,.1,1.4,.1,-.3,1],[-.46,.36,1,.56,.42,.6]].forEach(q=>add("F",...q));
- const r=rnd(31);for(let i=0;i<30;i++){const s=i%4,u=-.88+1.76*r();const p=s===0?[u,-.86]:s===1?[u,.86]:s===2?[-.88,u]:[.92,u];add("R",p[0],p[1],0,-.95+1.9*r(),-.9+1.8*r(),0);}
- return L;})();
+/* Close-up of one cell. Positions are in units of the panel: before (in the cell) and after (released). */
+function makeCell(k){
+ const L=[],K=TISSUE[k],r=rnd(31+k.length*7),add=(t,x,y,a,X,Y,A)=>L.push({t,x,y,a,X,Y,A,d:""});
+ if(k==="leaf"||k==="root"){
+  add("N",-.62,.1,0,-.3,-.05,.4);
+  if(k==="leaf")[[-.3,-.66,0,-.1,-.78,.3],[.12,-.68,0,.42,-.5,-.6],[.55,-.62,.2,.84,-.72,.8],[.8,.05,1.5,.72,.12,.5],[.5,.66,0,.36,.72,-.3],[.05,.68,0,-.12,.42,.9],[-.36,.66,0,-.82,.56,-.5]].forEach(q=>add("C",...q));
+  [[-.74,-.5,.6,-.66,-.52,.5],[.8,-.38,1.4,.2,.12,1.1],[.82,.46,1.7,.9,.52,.2],[-.76,.58,-.6,-.5,.76,1],...(k==="root"?[[-.2,.68,.1,-.12,.42,.9],[.3,.66,-.3,.36,.72,-.3],[.1,-.68,.2,.42,-.5,-.6]]:[[-.1,.46,.1,-.78,-.02,-.6]])].forEach(q=>add("M",...q));
+  [[-.44,-.18,1.2,-.5,.3,.2],[-.42,.1,1.4,.1,-.3,1],[-.46,.36,1,.56,.42,.6]].forEach(q=>add("E",...q));
+  for(let i=0;i<30;i++){const s=i%4,u=-.88+1.76*r();const p=s===0?[u,-.86]:s===1?[u,.86]:s===2?[-.88,u]:[.92,u];add("R",p[0],p[1],0,-.95+1.9*r(),-.9+1.8*r(),0);}
+  return L;}
+ if(k==="blood")return L;
+ const want=[],put=[],size={N:.26,M:.15,L:.12,E:.13,Y:.16,R:.035};
+ const free=(t,x,y,list)=>!list.some(q=>Math.hypot(q[0]-x,(q[1]-y)*.72)<(size[t]+size[q[2]])*.92);
+ if(k==="muscle"){[[-.55,-.82],[.42,-.82],[.05,.82]].forEach(q=>want.push(["N",...q,0]));
+  for(const y of[-.42,-.14,.14,.42])for(const x of[-.72,-.36,0,.36,.72])want.push(["Y",x,y,0]);
+  [[-.54,-.28],[.2,-.28],[.62,0],[-.2,0],[-.6,.28],[.34,.28]].forEach(q=>want.push(["M",...q,0]));}
+ else{want.push(["N",k==="pancreas"?-.3:0,.05,0]);const cx=want[0][1];
+  (k==="pancreas"?[.42,.58,.74]:[.42,.56]).forEach((R,j)=>{const n=k==="pancreas"?8+j*2:5;for(let i=0;i<n;i++){const a=(k==="pancreas"?-1.5+i/(n-1)*3:-2.6+i/(n-1)*2.1),x=cx+Math.cos(a)*R,y=.05+Math.sin(a)*R*1.15;if(x*x+y*y<.74)want.push(["E",x,y,a+Math.PI/2]);}});
+  const list=want.map(q=>[q[1],q[2],q[0]]);
+  [["M",k==="pancreas"?4:10],["L",k==="pancreas"?1:3],["R",30]].forEach(([t,n])=>{for(let i=0;i<n;i++)for(let j=0;j<400;j++){const a=r()*6.28,q=Math.sqrt(r())*.82,x=Math.cos(a)*q,y=Math.sin(a)*q;if(free(t,x,y,list)){list.push([x,y,t]);want.push([t,x,y,r()*3]);break;}}});}
+ want.forEach(([t,x,y,a])=>{let X=0,Y=0;for(let j=0;j<500;j++){X=-.9+1.8*r();Y=-.82+1.64*r();if(free(t,X,Y,put))break;}put.push([X,Y,t]);add(t,x,y,a,X,Y,r()*3);});
+ return L;}
+const CELLS={};for(const k in TISSUE)CELLS[k]=makeCell(k);
 const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),mixv=(a,b,t)=>a+(b-a)*t;
 function blender(cx,b,run,t){
  const j=run?Math.sin(t*60)*1.2:0;g.save();g.translate(cx+j,b);g.lineWidth=2;g.strokeStyle="#4d6f8f";
  g.fillStyle="#fff";g.beginPath();g.moveTo(-34,-108);g.lineTo(34,-108);g.lineTo(25,-32);g.lineTo(-25,-32);g.closePath();g.fill();
  const k=run?ease(t/.6):S.done?1:0;
- g.fillStyle=k>.5?"#a9cf95":liquid();g.beginPath();g.moveTo(-30.5,-80);g.lineTo(30.5,-80);g.lineTo(24,-33);g.lineTo(-24,-33);g.closePath();g.fill();
- if(k<=.5){const r=rnd(4);for(let i=0;i<7;i++){g.fillStyle="#5fa04a";g.save();g.translate(-18+36*r(),-68+28*r());g.rotate(r()*3+(run?t*20:0));g.fillRect(-6,-4,12,8);g.restore();}}
+ g.fillStyle=k>.5?TI().mush:liquid();g.beginPath();g.moveTo(-30.5,-80);g.lineTo(30.5,-80);g.lineTo(24,-33);g.lineTo(-24,-33);g.closePath();g.fill();
+ if(k<=.5){const r=rnd(4);for(let i=0;i<7;i++){g.fillStyle=TI().col;g.save();g.translate(-18+36*r(),-68+28*r());g.rotate(r()*3+(run?t*20:0));g.fillRect(-6,-4,12,8);g.restore();}}
  g.beginPath();g.moveTo(-34,-108);g.lineTo(34,-108);g.lineTo(25,-32);g.lineTo(-25,-32);g.closePath();g.stroke();
  const c=run?Math.cos(t*50):1;g.strokeStyle="#333";g.beginPath();g.moveTo(-14*c,-42);g.lineTo(0,-38);g.lineTo(14*c,-42);g.stroke();
  g.fillStyle="#5a6372";g.beginPath();g.roundRect(-32,-31,64,31,6);g.fill();g.fillStyle="#fff";ell(0,-15,5,5);g.fill();g.restore();}
@@ -229,34 +284,40 @@ function drawHomog(t){ /* t: 0 whole cell, 0 to .55 blending, .55 to 1 the solut
  const run=S.anim&&t<.55;
  if(w)blender(66,H/2+60,run,t);else blender(W/2-46,118,run,t);
  if(w)text("Homogeniser",66,H/2+82,"center");else text("Homogeniser",W/2+2,60);
- const sh=run?Math.sin(t*160)*2.4*(1-t/.55):0,m=ease((t-.12)/.4),cw=pw*.4,ch=ph*.36;
+ const K=TI(),CELL=CELLS[S.tissue],round=!K.wall&&!K.long;const sh=run?Math.sin(t*160)*2.4*(1-t/.55):0,m=ease((t-.12)/.4),cw=pw*.4,ch=ph*.36;
  g.save();g.translate(px+sh,py);
  g.fillStyle=mixcol(m);g.strokeStyle="#b9bdc4";g.lineWidth=1;g.beginPath();g.roundRect(-pw/2,-ph/2,pw,ph,16);g.fill();g.stroke();
  g.beginPath();g.roundRect(-pw/2,-ph/2,pw,ph,16);g.clip();
- if(m<1){g.globalAlpha=1-m;g.fillStyle="#f3f7e6";g.beginPath();g.roundRect(-cw,-ch,cw*2,ch*2,16);g.fill();
-  const v=ease((t-.06)/.2);g.globalAlpha=(1-v);g.fillStyle="#d5e9f5";g.strokeStyle="#6f9dbb";g.lineWidth=1.5;g.beginPath();g.roundRect(-cw*.36*(1+v*.4),-ch*.42*(1+v*.4),cw*1*(1+v*.4),ch*.84*(1+v*.4),18);g.fill();g.stroke();g.globalAlpha=1;}
+ if(m<1){g.globalAlpha=1-m;g.fillStyle=K.cyto;if(round)ell(0,0,cw,ch);else{g.beginPath();g.roundRect(-cw,-ch,cw*2,ch*2,16);}g.fill();if(K.red){g.fillStyle="#f08d83";ell(0,0,cw*.42,ch*.42);g.fill();}
+  const v=K.wall?ease((t-.06)/.2):1;g.globalAlpha=(1-v);g.fillStyle="#d5e9f5";g.strokeStyle="#6f9dbb";g.lineWidth=1.5;g.beginPath();g.roundRect(-cw*.36*(1+v*.4),-ch*.42*(1+v*.4),cw*1*(1+v*.4),ch*.84*(1+v*.4),18);g.fill();g.stroke();g.globalAlpha=1;}
  /* the wall: eight pieces that separate */
- const seg=8,per=[];const P=(u)=>{const a=2*cw,b=2*ch,L=2*(a+b);let d=((u%1)+1)%1*L;if(d<a)return[-cw+d,-ch];d-=a;if(d<b)return[cw,-ch+d];d-=b;if(d<a)return[cw-d,ch];d-=a;return[-cw,ch-d];};
+ const seg=8,per=[];const P=(u)=>{if(round){const q=u*6.2832;return[Math.cos(q)*cw,Math.sin(q)*ch];}const a=2*cw,b=2*ch,L=2*(a+b);let d=((u%1)+1)%1*L;if(d<a)return[-cw+d,-ch];d-=a;if(d<b)return[cw,-ch+d];d-=b;if(d<a)return[cw-d,ch];d-=a;return[-cw,ch-d];};
  const far=[[-.62,-.86,.2],[.2,-.92,-.2],[.66,-.3,1.3],[.92,.86,.4],[.1,.92,.1],[-.52,.52,.6],[-.93,.24,1.4],[-.93,-.8,.9]];
  for(let i=0;i<seg;i++){const pts=[];for(let j=0;j<=8;j++)pts.push(P((i+j/8*(1-.16*m))/seg));const mx=(pts[0][0]+pts[8][0])/2,my=(pts[0][1]+pts[8][1])/2,f=far[i];
   g.save();g.translate(mixv(mx,f[0]*pw/2*.94,m),mixv(my,f[1]*ph/2*.94,m));g.rotate(f[2]*m);const k=1-.45*m;g.scale(k,k);
-  g.lineJoin="round";g.lineCap=m>0?"round":"square";g.beginPath();pts.forEach((q,j)=>j?g.lineTo(q[0]-mx,q[1]-my):g.moveTo(q[0]-mx,q[1]-my));g.strokeStyle="#7a5c2e";g.lineWidth=8/k*(1-.2*m);g.stroke();g.strokeStyle="#d9bf86";g.lineWidth=5/k*(1-.2*m);g.stroke();g.restore();}
+  g.lineJoin="round";g.lineCap=m>0?"round":"square";g.beginPath();pts.forEach((q,j)=>j?g.lineTo(q[0]-mx,q[1]-my):g.moveTo(q[0]-mx,q[1]-my));if(K.wall){g.strokeStyle="#7a5c2e";g.lineWidth=8/k*(1-.2*m);g.stroke();g.strokeStyle="#d9bf86";g.lineWidth=5/k*(1-.2*m);g.stroke();}else{g.strokeStyle=K.red?K.edge:"#6b6f7a";g.lineWidth=3.2/k*(1-.35*m);g.stroke();}g.restore();}
  const act=ease((t-.58)/.34);
  CELL.forEach((p,i)=>{const n={N:1,C:7,M:5}[p.t]||1;const x=mixv(p.x*cw*.96,p.X*pw/2*.92,m),y=mixv(p.y*ch*.96,p.Y*ph/2*.88,m),a=mixv(p.a,p.A,m);
-  let d="";if(p.t in{N:1,C:1,M:1}){const s=S.sol,q=i%5;d=s.wp==="high"&&q!==4?"burst":s.wp==="low"&&q!==4?"shrunk":s.temp==="room"&&q<3?"digested":"";}
+  let d="";if(p.t in{N:1,C:1,M:1,L:1}){const s=S.sol,q=i%5;d=s.wp==="high"&&q!==4?"burst":s.wp==="low"&&q!==4?"shrunk":s.temp==="room"&&q<3?"digested":"";}
   const sw=d==="burst"&&act>0&&act<.55?1+act*.55:1;
-  const sc=(p.t==="N"?2:p.t==="R"?1.15:1.75)*sw*(pw/330);
+  const sc=(p.t==="N"?(K.long?1.25:2):p.t==="R"?1.15:p.t==="Y"?1.5:p.t==="E"?1.5:1.75)*sw*(pw/330);
   organelle(p,x,y,a,sc,false,act>=.55||d!=="burst"?d:"",d==="burst"?ease((act-.55)/.45):act);});
  g.restore();
- const at=(i,k)=>{const p=CELL[i];return[px+mixv(p.x*cw*.96,p.X*pw/2*.92,k),py+mixv(p.y*ch*.96,p.Y*ph/2*.88,k)];};
- const top=py-ph/2-14,bot=py+ph/2+18,L=px-pw/2,R=px+pw/2;
- if(t===0){let q=at(0,0);text("Nucleus",L+4,bot);lead(L+34,bot-10,q[0],q[1]+4);
-  q=at(5,0);text("Chloroplast",px+8,bot,"center");lead(px+14,bot-10,q[0],q[1]+2);
-  text("Mitochondrion",R,bot,"right");q=at(10,0);lead(R-34,bot-10,q[0],q[1]+3);
-  text("Cell wall",L+4,top);lead(L+40,top+9,px-cw*.62,py-ch);text("Vacuole",px+34,top,"center");lead(px+34,top+9,px+22,py-ch*.1);}
- else if(t>=1){let q=at(1,1);text("Chloroplast",px+4,top,"center");lead(px,top+9,q[0]+4,q[1]-3);
-  text("Cell wall fragment",L+2,bot);lead(px-20,bot-10,px+.1*pw*.47,py+.92*ph*.47-1);
-  q=at(10,1);text("Mitochondrion",R,bot,"right");lead(R-26,bot-10,q[0],q[1]+4);}}
+ /* Labels: each points at the nearest part of its kind, so the line stays short. */
+ const top=py-ph/2-14,bot=py+ph/2+18,Lx=px-pw/2,Rx=px+pw/2,at=(p,k)=>[px+mixv(p.x*cw*.96,p.X*pw/2*.92,k),py+mixv(p.y*ch*.96,p.Y*ph/2*.88,k)];
+ const slot={TL:[Lx+4,top,"left"],TC:[px+10,top,"center"],TR:[Rx-2,top,"right"],BL:[Lx+4,bot,"left"],BC:[px,bot,"center"],BR:[Rx-2,bot,"right"]};
+ const put=(name,where,target)=>{const[x,y,al]=slot[where];text(name,x,y,al);g.font='600 15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';const w2=g.measureText(name).width,fx=al==="left"?x+w2/2:al==="right"?x-w2/2:x,fy=y+(where[0]==="T"?9:-10);
+  let q=target;if(typeof target==="string"){const c=CELL.filter(p=>p.t===target).map(p=>at(p,t>=1?1:0)).sort((m,n)=>Math.hypot(m[0]-fx,m[1]-fy)-Math.hypot(n[0]-fx,n[1]-fy))[0];if(!c)return;q=c;}lead(fx,fy,q[0],q[1]);};
+ if(t===0){
+  if(K.wall){put("Cell wall","TL",[px-cw*.62,py-ch]);put("Vacuole","TC",[px+22,py-ch*.1]);put("Nucleus","BL","N");if(S.tissue==="leaf")put("Chloroplast","BC","C");put("Mitochondrion","BR","M");}
+  else if(K.red)put("Cell membrane","TC",[px+10,py-ch]);
+  else if(K.long){put("Nucleus","TL","N");put("Protein filaments","BL","Y");put("Mitochondrion","BR","M");}
+  else{put("Rough endoplasmic reticulum","TC","E");put("Nucleus","BL","N");if(S.tissue==="liver")put("Lysosome","BC","L");put("Mitochondrion","BR","M");}}
+ else if(t>=1&&!K.red){
+  if(K.wall)put("Cell wall fragment","BL",[px-20+.1*pw*.2,py+.92*ph*.47-1]);
+  else put("Nucleus","BL","N");
+  if(S.tissue==="leaf")put("Chloroplast","TC","C");else if(K.long)put("Protein filament","TC","Y");else if(!K.wall)put("Rough endoplasmic reticulum","TC","E");
+  put("Mitochondrion","BR","M");}}
 function mixcol(m){return m>.5?liquid():"#fafafa";}
 
 /* the centrifuge tube: geometry shared by the filter and spin pictures */
@@ -269,12 +330,12 @@ function restXY(p,G){const pad=KIND[p.t].r*.8,y=G.bot-8-p.h*(G.bot-8-G.liq-8),hw
 /* Pellet: particles pack from the bottom in the order they arrive. */
 function packPellet(G){
  const list=S.parts.filter(p=>p.down).sort((a,b)=>a.h/a.fall-b.h/b.fall),r=rnd(3);let y=G.bot-2,area=0;
- list.forEach(p=>{const R=KIND[p.t].r,need=(p.t==="R"?5:p.t==="F"?16:p.t==="M"?66:p.t==="C"?165:240);area+=need;while(area>0&&y>G.liq+40){const s=halfAt(G,y)*2;area-=s;y-=1;}
+ list.forEach(p=>{const R=KIND[p.t].r,need=(p.t==="R"?5:p.t==="F"?16:p.t==="E"?34:p.t==="L"?40:p.t==="Y"?70:p.t==="M"?66:p.t==="C"?165:240);area+=need;while(area>0&&y>G.liq+40){const s=halfAt(G,y)*2;area-=s;y-=1;}
   const yy=Math.min(G.bot-R*.55-2.5,y+R*.25),hw=Math.max(2,halfAt(G,yy)-R*.95-1);p.py=yy;p.pxr=(r()*2-1);p.px=G.cx+p.pxr*hw;p.pa=(r()-.5)*.7;});
- return list.length?y:null;}
+ return area+(G.bot-2-y)*40>90?y:null;}
 const tS={N:1,C:1,M:1,F:1,R:1};
 function drawFilter(t){
- const G=tubeGeo(),gy=128,fw=wide()?92:84,cx=G.cx,prog=ease(t/.92);
+ const K=TI(),G=tubeGeo(),gy=128,fw=wide()?92:84,cx=G.cx,prog=ease(t/.92);
  const lvl=G.bot-6-(G.bot-6-G.liq)*prog;
  g.fillStyle=liquid();const up=40+(gy-44)*prog;
  g.save();g.beginPath();g.moveTo(cx-fw,30);g.lineTo(cx+fw,30);g.lineTo(cx+30,gy);g.lineTo(cx-30,gy);g.closePath();g.clip();if(prog<1)g.fillRect(cx-fw,up,fw*2,gy-up);g.restore();
@@ -287,15 +348,16 @@ function drawFilter(t){
   else if(u<1){const q=(u-.45)/.55;x=mixv(cx,rx,q*q);y=mixv(gy+14,Math.max(ry,lvl+4),q);}
   else{x=rx;y=Math.max(ry,lvl+5);}
   organelle(p,x,y,p.a,p.t==="R"?.9:.8,false);});
- const deb=[[-30,0,.1],[4,-4,-.2],[32,-1,.25],[-12,-15,.4],[20,-17,-.4],[-34,-19,.6]];
+ const deb=[[-30,0,.1],[4,-4,-.2],[32,-1,.25],[-12,-15,.4],[20,-17,-.4],[-34,-19,.6]].filter((d,i)=>K.wall||i%2);
  deb.forEach((d,i)=>{const y=mixv(56+i*9,gy-8+d[1],ease(t/.6));g.save();g.translate(cx+d[0]*.66,y);g.rotate(d[2]);
-  if(i===1){g.fillStyle="#dfecc9";g.strokeStyle="#7a5c2e";g.lineWidth=3;g.beginPath();g.roundRect(-15,-10,30,20,4);g.fill();g.stroke();g.fillStyle="#5fae4e";for(const x of[-7,0,7]){ell(x,x?5:-5,3.4,2);g.fill();}}
+  if(!K.wall){g.fillStyle=K.cyto;g.strokeStyle=K.edge;g.lineWidth=2;ell(0,0,K.long?16:11,7);g.fill();g.stroke();if(!K.red){g.fillStyle="#8a6bb1";ell(0,0,3,3);g.fill();}}
+  else if(i===1){g.fillStyle=K.cyto;g.strokeStyle="#7a5c2e";g.lineWidth=3;g.beginPath();g.roundRect(-15,-10,30,20,4);g.fill();g.stroke();g.fillStyle=K.n.C?"#5fae4e":"#ee9a62";for(const x of[-7,0,7]){ell(x,x?5:-5,3.4,2);g.fill();}}
   else{g.strokeStyle="#7a5c2e";g.lineWidth=6;g.lineCap="round";g.beginPath();g.moveTo(-10,0);g.lineTo(9,2);g.stroke();g.strokeStyle="#d9bf86";g.lineWidth=3.4;g.stroke();}g.restore();});
  g.strokeStyle="#4d6f8f";g.lineWidth=2.4;g.beginPath();g.moveTo(cx-fw,30);g.lineTo(cx-30,gy);g.lineTo(cx-12,gy+18);g.lineTo(cx-12,gy+52);g.moveTo(cx+fw,30);g.lineTo(cx+30,gy);g.lineTo(cx+12,gy+18);g.lineTo(cx+12,gy+52);g.stroke();
  g.setLineDash([4,3]);g.strokeStyle="#333";g.lineWidth=3;g.beginPath();g.moveTo(cx-29,gy+1);g.lineTo(cx+29,gy+1);g.stroke();g.setLineDash([]);
  tubeFront(G);
  const lx=6;text("Filter",W-6,gy+34,"right");lead(W-44,gy+30,cx+27,gy+2);
- if(t>=1){text("Unbroken cells\nand cell wall\nfragments",lx,160);lead(lx+62,150,cx-20,gy-9);
+ if(t>=1){text(K.wall?"Unbroken cells\nand cell wall\nfragments":"Unbroken\ncells",lx,160);lead(lx+62,150,cx-20,gy-9);
   text("Filtrate",W-6,H-150,"right");lead(W-62,H-150,cx+G.w/2-16,H-150);}
  else text("Homogenate",cx,14,"center");}
 function rotor(x,y,G0,t,run){ /* seen from above */
@@ -321,10 +383,10 @@ function drawSpin(t){
 function lead2(x,y,X,Y){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();g.beginPath();g.moveTo(X-6,Y-9);g.lineTo(X,Y);g.lineTo(X+6,Y-9);g.stroke();}
 function drawLook(){
  const R=Math.min(W/2-8,H/2-10),cx=W/2,cy=H/2;g.save();ell(cx,cy,R,R);g.fillStyle="#e4e6e8";g.fill();g.clip();
- const EM={N:4.1,C:2.75,M:2.2,F:1.9,R:1.1},rad={N:37,C:26,M:14,F:7,R:2},r=rnd(19);
+ const EM={N:4.1,C:2.75,M:2.2,F:1.9,R:1.1,L:2.4,E:2.3,Y:2.6},rad={N:37,C:26,M:14,F:7,R:2,L:10,E:13,Y:20},r=rnd(19);
  const list=S.look.parts,ar=list.reduce((s,p)=>s+rad[p.t]*rad[p.t]*(p.t==="C"||p.t==="M"?2:3.1),0),keep=Math.min(1,R*R*3.14*.62/Math.max(1,ar));
  const seen={},put=[];
- ["N","C","M","F","R"].forEach(t=>{const a=list.filter(p=>p.t===t),n=a.length?Math.max(1,Math.round(a.length*keep)):0;
+ ["N","C","Y","M","L","E","F","R"].forEach(t=>{const a=list.filter(p=>p.t===t),n=a.length?Math.max(1,Math.round(a.length*keep)):0;
   for(let i=0;i<n;i++){const p=a[Math.floor((i+.5)*a.length/n)];for(let k=0;k<260;k++){const x=(r()*2-1)*R,y=(r()*2-1)*R;if(x*x+y*y>(R-rad[t]*.7)**2)continue;if(put.some(q=>(q.x-x)**2+(q.y-y)**2<((q.r+rad[t])*(k>140?.72:.9))**2))continue;put.push({p,x,y,r:rad[t],a:r()*3.14});break;}}});
  put.forEach(q=>organelle(q.p,cx+q.x,cy+q.y,q.a,EM[q.p.t],true));
  g.restore();ell(cx,cy,R,R);g.strokeStyle="#2b2d30";g.lineWidth=3;g.stroke();}
@@ -339,22 +401,22 @@ const tally=parts=>{const o={};parts.forEach(p=>{const k=o[p.t]=o[p.t]||{ok:0,ba
 const listOf=a=>a.length<2?a.join(""):a.length===2?a.join(" and "):a.slice(0,-1).join(", ")+", and "+a[a.length-1];
 function describe(){
  if(S.look)return"Electron microscope view of "+S.look.name+". "+listOf(Object.entries(tally(S.look.parts)).map(([t,c])=>KIND[t].many.toLowerCase()+": "+(c.ok+c.bad)))+".";
- if(S.phase==="solution")return"Leaf pieces in a beaker of solution"+(S.sol.temp==="cold"?", standing in ice":"")+".";
- if(S.phase==="homog")return S.done?"The cell has been broken open. Its organelles and pieces of cell wall are spread through the solution.":"A homogeniser, and a close-up of one leaf cell with its cell wall, vacuole, nucleus, chloroplasts, and mitochondria.";
- if(S.phase==="filter")return S.done?"Cell wall fragments and unbroken cells on the filter. The filtrate, with the organelles, is in the tube below.":"The homogenate in a funnel, above a filter and an empty tube.";
+ if(S.phase==="solution")return TI().piece+" in a beaker of solution"+(S.sol.temp==="cold"?", standing in ice":"")+".";
+ if(S.phase==="homog")return S.done?"The cell has been broken open. Its contents are spread through the solution.":"A homogeniser, and a close-up of one cell from "+TI().of+"."+(TI().red?" It has no organelles.":" It contains "+listOf([...new Set(CELLS[S.tissue].map(p=>KIND[p.t].many.toLowerCase()))])+".");
+ if(S.phase==="filter")return S.done?(TI().wall?"Cell wall fragments and unbroken cells":"Unbroken cells")+" on the filter. The filtrate is in the tube below.":"The homogenate in a funnel, above a filter and an empty tube.";
  return S.spun?"A centrifuge tube after a spin at "+num(S.spun)+" g, with a pellet at the bottom and the supernatant above.":"A centrifuge tube holding the "+S.name.toLowerCase()+", with organelles spread through it.";}
-function effect(){const s=S.sol,o=["The cells broke open and released their organelles. The vacuole burst."];
- if(s.wp==="high")o.push("Water entered the organelles by osmosis. Many burst.");
- if(s.wp==="low")o.push("Water left the organelles by osmosis. Many shrank.");
+function effect(){const s=S.sol,o=["The cells broke open and released their contents."+(TI().wall?" The vacuole burst.":"")];if(TI().red)return o[0];
+ if(s.wp==="high")o.push("Water entered the organelles by osmosis. Many of them burst.");
+ if(s.wp==="low")o.push("Water left the organelles by osmosis. Many of them shrank.");
  if(s.temp==="room")o.push("Enzymes released from the cells digested many organelles.");
  if(s.buf==="no")o.push("The pH changed.");return o.join(" ");}
 function words(){
  if(S.look){return"This is "+S.look.name+", under a transmission electron microscope.";}
  if(S.anim)return{homog:"Breaking open the cells…",filter:"Filtering…",spin:"Spinning at "+num(S.spun)+" g…"}[S.phase];
- if(S.phase==="solution")return"Choose the solution that the leaf pieces go in.";
- if(S.phase==="homog")return S.done?effect():"Homogenise the leaf pieces to break open the cells.";
- if(S.phase==="filter")return S.done?"Cell wall fragments and unbroken cells stayed on the filter. The organelles passed through.":"Pour the homogenate through the filter.";
- if(S.spun)return"The larger, denser particles have moved furthest. Choose which part to use next.";
+ if(S.phase==="solution")return HB?"Choose a solution for the liver pieces.":"Choose a tissue, and a solution to put it in.";
+ if(S.phase==="homog")return S.done?effect():"Homogenise the tissue to break open the cells.";
+ if(S.phase==="filter")return S.done?(TI().wall?"Cell wall fragments and unbroken cells":"Unbroken cells")+" stayed on the filter. The filtrate passed through.":"Pour the homogenate through the filter.";
+ if(S.spun&&S.parts.filter(p=>p.down).length<4)return"Almost nothing has reached the bottom of the tube.";if(S.spun)return"The larger, denser particles have moved furthest. Choose which part to use next.";
  return S.tube?"This tube holds "+S.name.toLowerCase()+". Choose a speed.":"This tube holds the filtrate. Choose a speed.";}
 
 /* ---------- controls ---------- */
@@ -364,9 +426,9 @@ function controls(){
  const again=`<div class="set">${B("again","↺ Start again")}</div>`;
  if(S.anim)return`<div class="row">${B("pause",S.anim.pause?"Play":"Pause")}${B("skip","Skip to the end")}</div>`;
  if(S.look){const c=tally(S.look.parts);if(!S.look.parts.length)return`<p>There are no organelles in this sample. Dissolved molecules are too small to see here.</p>${B("back","Back to the tube",{go:1,wide:1})}`;const low=S.sol.buf==="no";
-  return`<table class="count"><thead><tr><th scope="col">Number in the sample</th><th scope="col">Intact</th><th scope="col">Damaged</th></tr></thead><tbody>${["N","C","M","R","F"].filter(t=>c[t]).map(t=>`<tr><th scope="row">${KIND[t].many}</th>${t==="F"?"<td colspan=2>"+c[t].ok+" in total</td>":`<td>${c[t].ok}</td><td>${c[t].bad}</td>`}</tr>`).join("")}</tbody></table><p><b>Enzyme activity in the organelles:</b> ${low?"low. Many of the enzymes are denatured.":"normal."}</p>${B("back","Back to the tube",{go:1,wide:1})}`;}
+  return`<table class="count"><thead><tr><th scope="col">Number in the sample</th><th scope="col">Intact</th><th scope="col">Damaged</th></tr></thead><tbody>${["N","C","M","L","R","E","Y","F"].filter(t=>c[t]).map(t=>`<tr><th scope="row">${KIND[t].many}</th>${"FEY".includes(t)?"<td colspan=2>"+c[t].ok+" in total</td>":`<td>${c[t].ok}</td><td>${c[t].bad}</td>`}</tr>`).join("")}</tbody></table><p><b>Enzyme activity in the organelles:</b> ${low?"low. Many of the enzymes are denatured.":"normal."}</p>${window.fracCheck&&fracCheck()?`<p>${B("checkit","Check this sample",{go:1,wide:1})}</p>`+B("back","Back to the tube",{wide:1}):B("back","Back to the tube",{go:1,wide:1})}`;}
  if(S.phase==="solution"){const ok=S.sol.temp&&S.sol.wp&&S.sol.buf;
-  return Object.entries(OPT).map(([k,[l,o]])=>`<div class="grp" role="group" aria-label="${l}"><p class="lg">${l}</p><div class="pick" style="--n:${o.length}">${o.map(([v,x])=>B("sol",x,{v:k+":"+v,on:S.sol[k]===v})).join("")}</div></div>`).join("")+B("next","Use this solution",{go:1,wide:1,off:!ok});}
+  return(HB?"":`<div class="grp" role="group" aria-label="Tissue"><p class="lg">Tissue</p><div class="pick pick3">${Object.entries(TISSUE).map(([k,t])=>B("tissue",t.name,{v:k,on:S.tissue===k})).join("")}</div></div>`)+Object.entries(OPT).map(([k,[l,o]])=>`<div class="grp" role="group" aria-label="${l}"><p class="lg">${l}</p><div class="pick" style="--n:${o.length}">${o.map(([v,x])=>B("sol",x,{v:k+":"+v,on:S.sol[k]===v})).join("")}</div></div>`).join("")+B("next","Use this solution",{go:1,wide:1,off:!ok});}
  if(S.phase==="homog")return(S.done?B("next","Go to the filter",{go:1,wide:1}):B("run","Homogenise",{go:1,wide:1}))+again;
  if(S.phase==="filter")return(S.done?B("next","Go to the centrifuge",{go:1,wide:1}):B("run","Filter",{go:1,wide:1}))+again;
  const rack=S.rack.length?`<div class="set"><p class="lg"><b>Look at a sample from earlier</b></p><div class="row">${S.rack.map((r,i)=>B("rack",r.label,{v:i})).join("")}</div></div>`:"";
@@ -376,7 +438,7 @@ function controls(){
 function render(focus){
  const at=STEPS.findIndex(s=>s[0]===S.phase);
  $("steps").innerHTML=STEPS.map(([k,l],i)=>`<li${i<at?' class="past"':i===at?' aria-current="step"':""}>${l}</li>`).join("");
- $("say").textContent=words();$("ctl").innerHTML=controls();draw();
+ $("say").textContent=words();if(window.fracLook)fracLook();$("ctl").innerHTML=controls();draw();
  if(focus){const b=$("ctl").querySelector(focus===true?"button:not(:disabled)":focus);if(b)b.focus({preventScroll:true});}}
 
 /* ---------- running ---------- */
@@ -387,23 +449,164 @@ function finish(){cancelAnimationFrame(raf);S.anim=null;S.done=true;render(true)
 const part=w=>S.parts.filter(p=>w==="pellet"?p.down:!p.down).map(p=>({...p}));
 const title=w=>(w==="pellet"?"pellet ":"supernatant ")+(S.tube+1);
 $("ctl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.act,v=b.dataset.v;
- if(a==="sol"){const[k,x]=v.split(":");S.sol[k]=x;render(`[data-v="${v}"]`);}
+ if(a==="tissue"){S.tissue=v;render(`[data-v="${v}"]`);}
+ else if(a==="checkit")window.fracCheck(true);
+ else if(a==="sol"){const[k,x]=v.split(":");S.sol[k]=x;render(`[data-v="${v}"]`);}
  else if(a==="next"){if(S.phase==="solution")S.phase="homog";else if(S.phase==="homog"){S.phase="filter";makeParts();}else{S.phase="spin";}S.done=false;render(true);}
  else if(a==="run")run(S.phase==="homog"?6500:6000);
  else if(a==="spin"){S.spun=+v;settle(S.spun);S.done=false;run(5500);}
  else if(a==="pause"){S.anim.pause=!S.anim.pause;b.textContent=S.anim.pause?"Play":"Pause";}
  else if(a==="skip")finish();
- else if(a==="look"){S.look={name:title(v),parts:part(v)};render(true);}
+ else if(a==="look"){S.look={name:title(v),parts:part(v),from:v,tissue:S.tissue};render(true);}
  else if(a==="rack"){S.look=S.rack[+v];render(true);}
  else if(a==="back"){S.look=null;render(true);}
  else if(a==="keep"){const other=v==="pellet"?"super":"pellet";
-  S.rack.push({label:(other==="pellet"?"Pellet ":"Supernatant ")+(S.tube+1),name:title(other),parts:part(other)});
+  S.rack.push({label:(other==="pellet"?"Pellet ":"Supernatant ")+(S.tube+1),name:title(other),parts:part(other),from:other,tissue:S.tissue});
   S.name=v==="pellet"?"Pellet "+(S.tube+1)+" (mixed with fresh solution)":"Supernatant "+(S.tube+1);S.parts=mix(part(v).map(p=>({t:p.t,d:p.d})));S.tube++;S.spun=null;render(true);}
  else if(a==="again"){fresh();render(true);}
 });
 new ResizeObserver(()=>{if(cv.parentNode.clientWidth-16!==W&&!S.anim)draw();}).observe(cv.parentNode);
-fresh();render();
-window.__frac={get state(){return S;},tally,settle};
+if(HB){document.title="Cell fractionation simulation – Narajos Human Biology";const b=document.querySelector(".brand");b.href="/human-biology/";b.setAttribute("aria-label","Cambridge OCR Advanced National in Human Biology, Narajos.com");b.querySelector(".btxt").innerHTML='<span class="eyebrow">Narajos.com</span>OCR AAQ Human&nbsp;Biology';
+ $("back").href="/human-biology/#catchup/f170/1.1.2";$("spec").textContent="Unit F170 · Topic 1.1.2";}
+fresh();
+window.__frac={get state(){return S;},tally,settle,HB,TISSUE,render};
+/* ---------- questions ---------- */
+const O=(t,fb)=>({t,fb,ok:!fb}),count=()=>tally(S.look.parts),sum=c=>c?c.ok+c.bad:0;
+/* A bench question reads the sample on screen. It says what the sample holds, not what to do about it. */
+function sampleCheck(tissue,kind,least){
+ const K=KIND[kind],many=K.many.toLowerCase();
+ if(!S.look)return"Look at a sample under the microscope first.";
+ if(S.look.tissue!==tissue)return"This sample is from "+TISSUE[S.look.tissue].of+", not "+TISSUE[tissue].of+".";
+ if(S.look.from!=="pellet")return"This is a supernatant. The question asks for a pellet.";
+ const c=count(),me=c[kind]||{ok:0,bad:0},all=["N","C","M","L"].reduce((s,t)=>s+sum(c[t]),0);
+ if(S.sol.buf==="no")return"The organelles look intact, but many of their enzymes are denatured.";
+ if(me.bad>me.ok)return"Most of the "+many+" in this pellet are damaged.";
+ if(kind!=="N"&&c.N&&c.N.ok>1)return"This pellet also holds "+c.N.ok+" intact nuclei.";
+ if(me.ok<least)return"This pellet holds only "+me.ok+" intact "+(me.ok===1?K.one:many)+".";
+ if(me.ok<=all/2)return"Fewer than half of the organelles in this pellet are "+many+".";
+ return"";}
+const TASKS=[
+{id:"c1",area:"core",type:"control",al:1,short:"Chloroplasts from leaf",q:"Use the model to obtain a pellet from leaf that is mostly intact chloroplasts. Look at your pellet under the microscope, then check it.",
+ check:()=>sampleCheck("leaf","C",15),why:"The low speed removed the nuclei. The next speed brought down most of the chloroplasts, and left most of the mitochondria in the supernatant.",
+ hint:"Something larger and denser than a chloroplast has to come out of the liquid first. Which part of the tube still holds the chloroplasts after that?",
+ answer:()=>"<ol><li>Choose leaf, and a solution that is ice-cold, has the same water potential, and is buffered.</li><li>Homogenise, then filter.</li><li>Spin at 600 g. The nuclei form the pellet.</li><li>Put the supernatant in a clean tube and spin it at 2000 g. This pellet is mostly chloroplasts.</li></ol>"},
+{id:"c2",area:"core",type:"mcq",hb:1,al:1,short:"Why the solution is ice-cold",q:"Why is the solution ice-cold?",opts:[O("It reduces the activity of enzymes that would break down the organelles"),O("It kills the enzymes that would break down the organelles","Enzymes are not alive, so they cannot be killed. Cold does not denature them either."),O("It stops water from moving into the organelles by osmosis","That depends on the water potential of the solution, not on its temperature."),O("It keeps the pH steady, so the organelles are not damaged","A buffer does this.")].map(o=>HB&&/potential/.test(o.fb||"")?{...o,fb:"That depends on how dilute the solution is, not on its temperature."}:o),
+ why:"Breaking open the cells releases enzymes. At a low temperature they work slowly, so they break down fewer organelles.",hint:"Breaking open the cells mixes the organelles with enzymes. What does a low temperature do to enzyme activity?"},
+{id:"c3",area:"core",type:"mcq",hb:1,al:1,short:X("Why the water potential is the same","Why the solution is isotonic"),q:X("Why must the solution have the same water potential as the organelles?","Why must the solution be isotonic?"),opts:[O("So that there is no net movement of water, and the organelles do not burst or shrink"),O("So that no water molecules cross the membranes, and the organelles stay the same size","Water molecules still cross in both directions. What matters is the net movement."),O("So that enzymes from the cells cannot reach the organelles and digest them","The enzymes are in the same solution. A low temperature is what slows them down."),O("So that all the organelles sink at the same speed when the tube is spun","They sink at different speeds because they differ in size and density.")],
+ why:"With no net movement of water by osmosis, the organelles neither swell and burst nor shrink.",hint:"Think about osmosis across the membranes around the organelles. What would happen in distilled water?"},
+{id:"c4",area:"core",type:"mcq",hb:1,al:1,short:"Why the solution is buffered",q:"Why is the solution buffered?",opts:[O("It keeps the pH constant, so proteins in the organelles are not denatured"),O("It keeps the temperature constant, so proteins in the organelles are not denatured","Ice keeps the temperature low. A buffer controls something else."),O("It keeps water out of the organelles, so they are not damaged by osmosis",X("The water potential of the solution controls this.","An isotonic solution controls this.")),O("It raises the pH, so enzymes in the organelles stop working","A buffer resists a change in pH. The enzymes in the organelles need to keep working.")],
+ why:"Substances released from the cells can change the pH. A buffer resists the change, so enzymes and other proteins keep their shape.",hint:"What does a buffer resist? How would that change affect the shape of a protein?"},
+{id:"c5",area:"core",type:"mcq",hb:1,al:1,short:"The first pellet",q:"The filtrate is spun at a low speed. Why do nuclei form the first pellet?",opts:[O("They are the largest and densest organelles"),O("They are the smallest organelles, so they move the fastest","Nuclei are the largest organelles, not the smallest."),O("They are the most common organelles in the cell","Most cells have one nucleus and many mitochondria."),O("They have broken into pieces that sink easily","Intact nuclei form the first pellet. Pieces are smaller, so they stay suspended.")],
+ why:"Large, dense organelles move to the bottom of the tube at a low speed. Smaller, less dense ones stay in the supernatant.",hint:"Look at the tube after a spin at 600 g. How do the parts at the bottom differ from the parts still in the liquid?"},
+{id:"c6",area:"core",type:"mcq",hb:1,al:1,short:"Pellet or supernatant",q:"The nuclei have formed a pellet. Which part is spun again to collect the mitochondria?",opts:[O("The supernatant, because the mitochondria are still suspended in it"),O("The supernatant, because it now contains only mitochondria","It also holds smaller parts, such as ribosomes."),O("The pellet, because the mitochondria have sunk into it","Most mitochondria are too small to reach the bottom at a low speed."),O("The pellet, because the nuclei have been removed from it","The nuclei are in the pellet.")],
+ why:"Most mitochondria are still in the liquid above the pellet. A faster spin brings them down.",hint:"Mitochondria are smaller than nuclei. Where are they after a slow spin?"},
+{id:"c7",area:"core",type:"control",hb:1,al:1,short:"Mitochondria from liver",q:"Use the model to obtain a pellet from liver that is mostly intact mitochondria. Look at your pellet under the microscope, then check it.",
+ check:()=>sampleCheck("liver","M",40),why:"The low speed removed the nuclei. A high speed then brought down most of the mitochondria, and left the ribosomes in the supernatant.",
+ hint:"Remove the largest organelles first. Then find a speed that brings down mitochondria but leaves ribosomes in the liquid.",
+ answer:()=>"<ol>"+(HB?"":"<li>Choose liver.</li>")+"<li>Use a solution that is ice-cold, "+X("has the same water potential, and is buffered","isotonic, and buffered")+".</li><li>Homogenise, then filter.</li><li>Spin at 600 g. The nuclei form the pellet.</li><li>Put the supernatant in a clean tube and spin it at 10 000 g. This pellet is mostly mitochondria.</li></ol>"},
+{id:"i1",area:"further",type:"mcq",al:1,fixed:1,short:"Root compared with leaf",q:"Use the same method with root, spinning the supernatant at each speed in turn. Which pellet is much smaller than the one from leaf?",opts:[O("The pellet at 600 g","Both tissues have nuclei, which form this pellet."),O("The pellet at 2000 g"),O("The pellet at 10 000 g","Both tissues have mitochondria, which form this pellet."),O("The pellet at 100 000 g","Both tissues have ribosomes, which form this pellet.")],
+ why:"In leaf, most of the pellet at 2000 g is chloroplasts. Root cells have none, because they are not exposed to light.",hint:"Which organelle do leaf cells have that root cells do not? At which speed did it form a pellet?"},
+{id:"i2",area:"further",type:"mcq",al:1,short:"Red blood cells",q:"Spin the filtrate from human red blood cells at 10 000 g. Why is there no pellet of organelles?",opts:[O("Mature red blood cells have no nucleus and no mitochondria"),O("Their organelles are so small that they stay suspended","Even at 100 000 g the pellet has no ribosomes, only pieces of membrane."),O("Their organelles burst when the cells are homogenised","Use the same solution with liver: most organelles stay intact."),O("Haemoglobin stops the organelles from sinking","Haemoglobin is dissolved in the liquid. It does not hold organelles up.")],
+ why:"These cells lose their nucleus and other organelles as they mature, which leaves more room for haemoglobin.",hint:"Look at the close-up of the cell before you homogenise it. What is missing?"},
+{id:"i3",area:"further",type:"mcq",al:1,short:"Pancreas",q:"Compare the pellet at 100 000 g from pancreas with the one from muscle. Pancreas gives far more rough endoplasmic reticulum and ribosomes. Why?",opts:[O("Pancreas cells make large amounts of protein to secrete, such as enzymes and insulin"),O("Pancreas cells release large amounts of energy, so that they can contract","Contracting is what muscle does, and mitochondria release the energy."),O("Pancreas cells store large amounts of glycogen, which is made on ribosomes","Liver and muscle store glycogen. Ribosomes make proteins, not glycogen."),O("Pancreas cells divide so often that each needs more than one nucleus","The number of nuclei would change the first pellet, not the last.")],
+ why:"Ribosomes on the rough endoplasmic reticulum make proteins for secretion. Cells that secrete a lot of protein have a lot of both.",hint:"What do ribosomes make? What does the pancreas release into the blood and the small intestine?"},
+{id:"i4",area:"further",type:"mcq",hb:1,al:1,short:"Why a pellet is not pure",q:"The pellet from liver at 600 g holds nuclei, but also a few mitochondria. Why?",opts:[O("Some mitochondria began near the bottom, so they had only a short way to sink"),O("Some mitochondria are inside the nuclei, so they sank with them","Mitochondria are in the cytoplasm, not in the nucleus."),O("Some mitochondria are larger and denser than nuclei, so they sank faster","No mitochondrion here is larger than a nucleus."),O("Some mitochondria passed back through the filter, so they sank first","Everything in the tube has already passed through the filter.")],
+ why:"At the start, every kind of organelle is spread through the whole tube. A mitochondrion that starts close to the bottom gets there even though it sinks slowly. So a pellet is rich in one organelle, but not pure.",hint:"Watch the tube during the spin. Where were the mitochondria that ended up in the pellet?"},
+{id:"i5",area:"further",type:"mcq",hb:1,al:1,short:"Distilled water",q:"A student homogenises liver in ice-cold, buffered distilled water. How does the pellet at 10 000 g change?",opts:[O("It has fewer intact mitochondria, because water enters them and they burst"),O("It has fewer intact mitochondria, because water leaves them and they shrink","Water would leave them in a concentrated solution. Distilled water has no solutes."),O("It has more intact mitochondria, because they swell and become heavier","Swelling breaks the membranes. Few stay intact."),O("It has the same number of intact mitochondria, because the water is cold","Cold slows enzymes. It does not stop osmosis.")],
+ why:X("Distilled water has a higher water potential than the inside of the mitochondria. Water enters by osmosis, and many of them burst.","Distilled water is more dilute than the inside of the mitochondria. Water enters by osmosis, and many of them burst."),hint:"Try it in the model. In which direction does water move, and what does that do to the membranes?"},
+{id:"i6",area:"further",type:"mcq",hb:1,al:1,short:"No buffer",q:"A pellet prepared without a buffer has intact mitochondria, but their enzyme activity is low. Which explanation fits?",opts:[O("The pH changed, so many of the enzymes in the mitochondria were denatured"),O("The pH changed, so many of the enzymes in the mitochondria were digested","A change in pH alters the shape of an enzyme. Digestion is a different process."),O("The mitochondria burst, so their enzymes were lost in the supernatant","The mitochondria are intact."),O("The solution was too cold, so the enzymes were permanently damaged","Cold slows enzymes only while they are cold.")],
+ why:"A change in pH alters the shape of the active site. The membranes can still look normal under the microscope.",hint:"The structure looks normal, but the proteins do not work. What changes the shape of an enzyme?"},
+{id:"i7",area:"further",type:"mcq",al:1,short:"Muscle",q:"The pellet at 600 g from muscle holds nuclei and many protein filaments. Which proteins are in the filaments?",opts:[O("Actin and myosin"),O("Haemoglobin and collagen","Haemoglobin is in red blood cells, dissolved in the cytoplasm."),O("Insulin and glucagon","These are hormones that the pancreas secretes."),O("Tubulin and histones","Tubulin forms spindle fibres, and histones hold DNA.")],
+ why:"Muscle fibres are packed with filaments of actin and myosin, which slide past each other when the muscle contracts.",hint:"Which filaments slide past each other when a muscle contracts?"},
+{id:"a1",area:"apply",type:"mcq",al:1,short:"Two muscles",q:"The same mass of two muscles, P and Q, was homogenised. The mass of the pellet rich in mitochondria was measured. Which muscle has more slow fibres, and why?",
+ data:["Muscle","Mass of pellet / mg",[["P","0.6"],["Q","2.1"]]],opts:[O("Q, because slow fibres rely on aerobic respiration"),O("Q, because slow fibres rely on anaerobic respiration","Mitochondria are where aerobic respiration takes place."),O("P, because slow fibres contract slowly, so they need fewer mitochondria","Slow fibres work for long periods, which takes a steady supply of ATP."),O("P, because slow fibres get their ATP mainly from phosphocreatine","Fast fibres depend more on phosphocreatine.")],
+ why:"Slow fibres work for long periods and make ATP by aerobic respiration, so they have many mitochondria.",hint:"Which type of fibre works for a long time without getting tired? Which kind of respiration supplies it?"},
+{id:"a2",area:"apply",type:"mcq",al:1,short:"An unknown tissue",q:"The filtrate from an unknown tissue was spun at each speed in turn. Which tissue is it most likely to be?",
+ data:["Speed / g","Size of pellet",[["600","Medium"],["2000","Very small"],["10 000","Small"],["100 000","Very large"]]],opts:[O("Pancreas"),O("Leaf","Leaf gives a large pellet at 2000 g."),O("Liver","Liver gives a large pellet at 10 000 g."),O("Red blood cells","Red blood cells have no nuclei to form a pellet at 600 g.")],
+ why:"The last pellet holds pieces of rough endoplasmic reticulum and ribosomes. Pancreas cells have many, and fewer mitochondria than liver cells.",hint:"What does each pellet hold? Which organelles does this tissue have many of, and which does it have few of?"},
+{id:"a3",area:"apply",type:"num",hb:1,al:1,ans:32,short:"Percentage recovered",q:"A filtrate held 150 intact mitochondria. The final pellet held 48 intact and 12 damaged mitochondria. Calculate the percentage of the intact mitochondria that were recovered.",unit:"%",
+ why:()=>"48 ÷ 150 × 100% = 32%. The 12 damaged mitochondria are not counted.",near:v=>v===40?"60 is all the mitochondria in the pellet. How many of them are intact?":v===80?"48 out of 60 is the percentage of the pellet that is intact. Compare with the filtrate.":"Compare the intact mitochondria in the pellet with those in the filtrate.",hint:"Recovered means intact ones in the pellet, out of intact ones at the start."},
+{id:"a4",area:"apply",type:"written",hb:1,al:1,short:X("Mitochondria from root","Mitochondria from kidney"),q:X("Describe and explain how you would obtain a sample of mitochondria from root tissue. (6 marks)","Describe and explain how you would obtain a sample of mitochondria from kidney tissue. (6 marks)"),
+ pts:["Homogenise the tissue to break open the cells and release the organelles.","Filter to remove "+X("cell wall fragments and unbroken cells","unbroken cells")+".","Use an ice-cold solution, to reduce the activity of enzymes that would break down the organelles.",X("Use a solution with the same water potential (isotonic), so that the organelles do not burst or shrink.","Use an isotonic solution, so that the organelles do not burst or shrink."),"Use a buffered solution, to keep the pH constant so that proteins are not denatured.","Centrifuge at a low speed and remove the pellet of nuclei. Then spin the supernatant at a higher speed, so that the mitochondria form a pellet."],
+ model:X("Put the root in a solution that is ice-cold, isotonic, and buffered. The cold reduces the activity of enzymes that would break down the organelles. The same water potential prevents osmosis from bursting or shrinking them. The buffer keeps the pH constant, so proteins are not denatured. Homogenise the root to break open the cells, then filter it to remove cell wall fragments and unbroken cells. Centrifuge the filtrate at a low speed, so that nuclei form a pellet. Spin the supernatant at a higher speed, so that the mitochondria form a pellet.","Put the kidney tissue in a solution that is ice-cold, isotonic, and buffered. The cold reduces the activity of enzymes that would break down the organelles. The isotonic solution stops them bursting or shrinking. The buffer keeps the pH constant, so proteins are not denatured. Homogenise the tissue to break open the cells, then filter it to remove unbroken cells. Centrifuge the filtrate at a low speed, so that nuclei form a pellet. Spin the supernatant at a higher speed, so that the mitochondria form a pellet."),
+ hint:"Cover the solution (three conditions, each with a reason), breaking open the cells, filtering, and two spins."},
+{id:"a5",area:"apply",type:"mcq",hb:1,al:1,short:"Skipping the slow spin",q:"To save time, a student spins the filtrate from liver only once, at 10 000 g, to collect mitochondria. What is the problem with this pellet?",opts:[O("It holds nuclei as well as mitochondria"),O("It holds ribosomes but few mitochondria","Most ribosomes are too small to sink at this speed."),O("It holds only mitochondria that have burst","The speed of the spin does not burst them. The solution protects them."),O("It holds no organelles, as they are all in the supernatant","At this speed the larger organelles sink.")],
+ why:"The nuclei sink at any speed that brings down the mitochondria. A slow spin first removes them.",hint:"Try it in the model. What else sinks at this speed?"}
+].filter(t=>HB?t.hb:t.al);
+const TEACH={
+c1:["Separating by size and density",["Organelles are spread through the filtrate at the start.","In each spin, the largest and densest ones reach the bottom first.","Pouring off the liquid leaves that pellet behind.","A faster spin then brings down the next largest."],"To collect one organelle, first remove everything that sinks more easily than it does."],
+c2:["Enzymes and temperature",["Cells keep some enzymes apart from their organelles, for example inside lysosomes.","Breaking open the cells mixes them together.","At a low temperature, enzymes and substrates have less kinetic energy.","They collide less often, so the reaction is slower."],"Cold slows an enzyme. It does not change its shape."],
+c3:["Osmosis and organelles",X(["Many organelles have a membrane around them.","Water moves by osmosis from a higher to a lower water potential.","A red blood cell in pure water takes in water until it bursts.","In a very salty solution it loses water and shrinks."],["Many organelles have a membrane around them.","Water moves by osmosis from a dilute solution to a more concentrated one.","A red blood cell in pure water takes in water until it bursts.","In a very salty solution it loses water and shrinks."]),"Now think of a solution in which neither of these happens."],
+c4:["pH and proteins",["The shape of a protein depends on bonds between parts of its chain.","Hydrogen ions affect some of these bonds.","If the concentration of hydrogen ions changes, some bonds break and the shape changes.","Broken cells can release acids into the solution."],"A buffer takes up or releases hydrogen ions as needed."],
+c5:["What makes something sink faster?",["Stir sand and flour into water, then leave the jar to stand.","The grains of sand reach the bottom first.","The fine flour stays suspended for much longer.","Spinning a tube does the same thing, but with a much larger force."],"Compare the organelles in the same way."],
+c6:["Following one organelle",["After a spin, the tube has a pellet and a liquid above it.","Anything that has sunk is in the pellet.","Anything that has not sunk is still in the liquid.","Ribosomes, for example, stay in the liquid until the fastest spin."],"Ask of each organelle: has it sunk yet?"],
+c7:["Choosing a speed",["A speed that is too low leaves the organelle in the liquid.","A speed that is too high brings down smaller parts too.","With leaf, for example, 2000 g suits chloroplasts after 600 g has removed the nuclei."],"Mitochondria are smaller than chloroplasts. Would they need a lower or a higher speed?"],
+i1:["Linking a pellet to an organelle",["Each speed brings down mainly one kind of organelle.","If a tissue does not have that organelle, its pellet is missing or very small.","Muscle, for example, has few pieces of rough endoplasmic reticulum, so its last pellet is small."],"Look at the close-up of each cell to see what it has."],
+i2:["Structure and function",["The organelles in a cell suit what the cell does.","Phagocytes have many lysosomes, which hold digestive enzymes.","Some cells lose organelles as they become specialised.","Xylem vessels, for example, lose all their contents."],"Now think about what a red blood cell needs room for."],
+i3:["Reading a cell from its organelles",["Mitochondria carry out aerobic respiration, so cells that use a lot of ATP have many.","Lysosomes hold digestive enzymes, so cells that destroy pathogens have many.","Plasma cells have a lot of rough endoplasmic reticulum, because they secrete antibodies."],"What do antibodies have in common with the substances that the pancreas secretes?"],
+i4:["Starting positions",["Imagine ten people walking to a door at different speeds.","The fast walkers get there from anywhere in the room.","A slow walker gets there in time only by starting beside the door."],"Now think of the bottom of the tube as the door.",true],
+i5:["Predicting osmosis",X(["Compare the water potential on each side of the membrane.","Water moves towards the lower water potential.","Organelles in concentrated sucrose solution lose water and shrink."],["Compare how concentrated the solution is on each side of the membrane.","Water moves towards the more concentrated solution.","Organelles in concentrated sucrose solution lose water and shrink."]),"Distilled water is at the other extreme."],
+i6:["Two ways to spoil a sample",["A sample can lose its structure: the membranes break.","A sample can also lose its function: the proteins stop working.","High temperatures, for example, change the shape of the active site while the cell still looks whole."],"Decide which kind of damage this is, and what caused it."],
+i7:["What is in a muscle fibre?",["A muscle fibre has several nuclei and many long myofibrils.","Each myofibril is made of repeating units called sarcomeres.","Each sarcomere has thick filaments and thin filaments."],"Name the protein in each kind of filament."],
+a1:["Fast and slow fibres",["Fast fibres contract quickly and powerfully for a short time.","They make much of their ATP by anaerobic respiration.","They tire quickly, and have few mitochondria."],"Slow fibres differ in each of these ways."],
+a2:["Reading a set of pellets",["Go through the speeds one at a time, and name the organelle.","For example, a large pellet at 10 000 g means many mitochondria.","Then ask what kind of cell would have that mixture."],"Rule out any tissue that does not fit one of the pellets."],
+a3:["Percentage recovered: an example",["A filtrate holds 80 intact nuclei. The pellet holds 60 intact nuclei and 5 damaged ones.","Use only the intact ones: 60 out of 80.","60 ÷ 80 × 100% = 75%."],"Damaged organelles are not counted as recovered."],
+a4:["Planning a longer answer",["List the steps in order before you write.","For each step, add a reason: “… so that …” or “… because …”.","Check that you say which part of the tube you keep after each spin."],"The question says describe and explain, so the steps alone are not enough."],
+a5:["What does each spin remove?",["Each spin brings down everything that sinks at that speed or below.","A single spin at 100 000 g would bring down nearly every organelle together.","Spinning in stages removes one group at a time."],"Now think about which group is left in when a stage is missed."]};
+const AREAS=X([["core","Core"],["further","Investigate further"],["apply","Apply"]],[["core","Core"],["further","Investigate further"],["apply","Apply"]]);
+const KEY=HB?"nj-cellfrac-hb-v1":"nj-cellfrac-v1";
+let P={area:"core",at:{},res:{},hint:{},vr:{},wr:{},tried:{},teach:{},ans:{},sel:{},txt:{},ord:{},pts:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&typeof d==="object")P={...P,...d};}catch(e){}
+if(!AREAS.some(a=>a[0]===P.area))P.area="core";P.ans={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){$("save-warning").hidden=false;}}
+const say=t=>{$("live").textContent="";setTimeout(()=>{$("live").textContent=t;},30);};
+const HELP=simHelp({st:()=>P,save,say,run:()=>null,teach:TEACH});
+const inArea=a=>TASKS.filter(t=>t.area===a),cur=()=>inArea(P.area)[P.at[P.area]||0];
+function order(t){if(t.fixed)return t.opts.map((_,i)=>i);if(!P.ord[t.id]){const a=t.opts.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}P.ord[t.id]=a;}return P.ord[t.id];}
+let msg=null;                          /* feedback for the question on screen: {ok,t} */
+const go=(act,label,cls="")=>`<button type="button" class="btn${cls}" data-act="${act}">${label}</button>`;
+function card(){
+ const list=inArea(P.area),n=P.at[P.area]||0,t=list[n];
+ const top=`<div class="row areas" role="group" aria-label="Sets of questions">${AREAS.map(([k,l])=>`<button type="button" class="btn" data-area="${k}" aria-pressed="${k===P.area}">${l}</button>`).join("")}</div>`;
+ if(!t){const c=list.filter(x=>P.res[x.id]).length;return top+`<div class="task"><h2 tabindex="-1" id="qh">Answers checked: ${c} of ${list.length}</h2><ul class="done-list">${list.filter(x=>P.res[x.id]).map(x=>`<li>${x.short}</li>`).join("")}</ul><div class="row">${go("first","Back to the first question")}${(i=>i<AREAS.length-1?`<button type="button" class="btn primary" data-area="${AREAS[i+1][0]}">Go to ${AREAS[i+1][1]}</button>`:"")(AREAS.findIndex(a=>a[0]===P.area))}</div></div>`;}
+ const done=!!P.res[t.id],wr=P.wr[t.id+":0"]||[];let h=`<p class="n">Question ${n+1} of ${list.length}</p>`;
+ const data=t.data?`<table class="count"><thead><tr><th scope="col">${t.data[0]}</th><th scope="col">${t.data[1]}</th></tr></thead><tbody>${t.data[2].map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</tbody></table>`:"";
+ if(t.type==="mcq")h+=`<fieldset class="q"><legend tabindex="-1" id="qh">${t.q}</legend>${data}${order(t).map(i=>{const o=t.opts[i],w=wr.includes(i),r=done&&o.ok;return`<label class="opt${r?" right":w?" wrong":done?" out":""}"><input type="radio" name="o" value="${i}"${P.sel[t.id]===i?" checked":""}${done?" disabled":""}><span class="otext">${o.t}</span>${r?'<span class="mark">✓ Correct</span>':w?'<span class="mark">✗ Not this one</span>':""}</label>`;}).join("")}</fieldset>`;
+ else h+=`<h2 tabindex="-1" id="qh">${t.q}</h2>${data}`;
+ if(t.type==="num")h+=`<label><span class="sr-only">Your answer in per cent</span><input type="text" inputmode="decimal" id="num" autocomplete="off" value="${(P.txt[t.id]||"").replace(/[^0-9.,%\s-]/g,"")}"${done?" disabled":""}></label> <b>${t.unit}</b>`;
+ if(t.type==="written")h+=`<label class="sr-only" for="wr">Your answer</label><textarea id="wr"></textarea>`;
+ if(t.type==="written"&&done)h+=`<h3>Mark points</h3><p>Tick each point that your answer makes.</p><ul class="pts">${t.pts.map((p,i)=>`<li><label><input type="checkbox" data-pt="${i}"${(P.pts[t.id]||[]).includes(i)?" checked":""}><span>${p}</span></label></li>`).join("")}</ul><h3>Model answer</h3><p>${t.model}</p>`;
+ const why=typeof t.why==="function"?t.why():t.why;
+ h+=`<div id="fb" tabindex="-1">${done&&t.type!=="written"?`<div class="fb good"><h3>Correct</h3><p>${why}</p></div>`:msg?`<div class="fb bad"><h3>Not yet</h3><p>${msg}</p></div>`:""}</div>`;
+ h+=`<div class="ask">${done?go("next",n<list.length-1?"Next question":"Finish"," primary"):go("check",t.type==="written"?"Check with the mark points":"Check",t.type==="control"&&!S.look?"":" primary")}</div>`+HELP.helpRow(t);
+ h+=`<div class="row" style="margin-top:.8rem">${n?go("prev","Previous"):""}${done&&t.type!=="written"?go("redo","Try again"):""}${done?"":go("next",n<list.length-1?"Skip":"Finish")}</div>`;
+ return top+`<div class="task">${h}</div>`;}
+function show(focus){const el=$("tasks");el.innerHTML=card();const t=cur();if(t&&t.type==="written"){$("wr").value=P.txt[t.id]||"";}
+ if(window.narajosFractions)window.narajosFractions(el);
+ if(focus){const f=$(focus);if(f){f.focus({preventScroll:true});f.scrollIntoView({block:focus==="fb"?"center":"nearest",behavior:"auto"});}}}
+function check(){const t=cur();if(!t||P.res[t.id])return;msg=null;
+ if(t.type==="written"){P.res[t.id]=1;save();show("qh");say("The mark points and a model answer are below your answer.");return;}
+ if(t.type==="control"){const m=t.check();if(m){msg=m;P.tried[t.id]=1;}else P.res[t.id]=1;}
+ else if(t.type==="num"){const raw=$("num").value.trim().replace(/%$/,"").trim().replace(",","."),v=Number(raw);P.txt[t.id]=$("num").value;if(raw===""||!isFinite(v)){msg="Enter a number.";}else if(Math.abs(v-t.ans)<.05)P.res[t.id]=1;else{msg=t.near(v);P.tried[t.id]=1;}}
+ else{const i=P.sel[t.id];if(i==null){msg="Choose an answer first.";}else if(t.opts[i].ok)P.res[t.id]=1;else{msg=t.opts[i].fb;const k=t.id+":0";P.wr[k]=[...new Set([...(P.wr[k]||[]),i])];}}
+ save();show("fb");if(S.look)render();}
+const move=n=>{P.at[P.area]=n;msg=null;P.ans={};save();show("qh");if(S.look)render();};
+/* Check becomes the filled button once a sample is on screen. */
+window.fracLook=()=>{const b=document.querySelector('#tasks [data-act="check"]'),t=cur();if(b&&t&&t.type==="control")b.classList.toggle("primary",!!S.look);};
+$("tasks").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.area){P.area=b.dataset.area;if(!cur())P.at[P.area]=0;move(P.at[P.area]||0);return;}
+ const a=b.dataset.act,t=cur(),n=P.at[P.area]||0;if(t&&HELP.press(a,t))return;
+ if(a==="check")check();else if(a==="next")move(n+1);else if(a==="prev")move(n-1);else if(a==="first")move(0);
+ else if(a==="redo"){for(const k of["res","tried","sel","ord","hint"])delete P[k][t.id];delete P.wr[t.id+":0"];if(t.type==="num")delete P.txt[t.id];HELP.reset(t);move(n);}});
+$("tasks").addEventListener("change",e=>{const t=cur();if(e.target.name==="o"){P.sel[t.id]=+e.target.value;save();}
+ else if(e.target.dataset.pt!=null){const s=new Set(P.pts[t.id]||[]),i=+e.target.dataset.pt;e.target.checked?s.add(i):s.delete(i);P.pts[t.id]=[...s];save();}});
+$("tasks").addEventListener("input",e=>{if(e.target.id==="wr"||e.target.id==="num"){P.txt[cur().id]=e.target.value;save();}});
+$("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="num"){e.preventDefault();check();}});
+window.fracCheck=doIt=>{const t=cur(),open=!!t&&t.type==="control"&&!P.res[t.id];if(doIt&&open)check();return open;};
+Object.assign(window.__frac,{TASKS,TEACH,get saved(){return P;}});
+show();
+
+render();
 })();
 </script>
 </body>

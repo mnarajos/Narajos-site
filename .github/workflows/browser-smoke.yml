@@ -224,6 +224,8 @@ jobs:
         run: node scripts/check-alevel-nutrient-cycles.mjs
       - name: Reteach and Show answer in the A-level practicals
         run: node scripts/check-practical-help.mjs
+      - name: Test the cell fractionation simulation
+        run: node scripts/check-cell-fractionation.mjs
       - name: Check Reteach on the Topic 8 simulations
         run: node scripts/check-simulation-reteach.mjs
       - name: Check Show answer on the simulations
