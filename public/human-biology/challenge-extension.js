@@ -32,10 +32,10 @@ var additions=[
     "section": "2.1.1",
     "type": "single",
     "level": "core",
-    "stem": "Which investigation primarily studies physiology rather than anatomy?",
-    "options": ["Measuring breathing-rate changes during exercise","Naming the four chambers of a dissected heart","Locating the pancreas in a dissected abdomen","Describing the shape of a vertebra in a skeleton"],
+    "stem": "Which of these is a study of physiology, not anatomy?",
+    "options": ["Measuring breathing rate during exercise","Naming the chambers of a dissected heart","Finding the pancreas in a dissected body","Describing the shape of a vertebra"],
     "correct": 0,
-    "model": "Measuring breathing-rate changes during exercise",
+    "model": "Measuring breathing rate during exercise",
     "explain": "Physiology concerns how living systems function and respond; anatomy describes their structures and locations.",
     "misconception": "Naming or locating a structure does not in itself show how that structure functions.",
     "hintCue": "Choose an investigation of a changing bodily function, rather than a description of structure."
@@ -1244,11 +1244,11 @@ additions.push({
 });
 additions.push({
  id:"f170-microscopy-preparation-transfer",unit:"f170",area:1,section:"1.1.2",type:"single",level:"apply",
- stem:"A team needs to compare the beating of cilia on living epithelial cells over a short period. Which preparation would let them record the required observation?",
- options:["A living specimen observed with a light microscope.","A fixed, very thin section examined with a TEM.","A prepared, coated surface examined with SEM.","An enlarged print of a stained, fixed section."],
- correct:0,model:"Light microscopy of a living specimen can show movement over time.",
+ stem:"A team wants to record cilia beating on living cells. Which preparation should they use?",
+ options:["A living sample, viewed with a light microscope","A thin fixed section, viewed with a TEM","A coated sample, viewed with a SEM","A stained fixed slide, viewed with a light microscope"],
+ correct:0,model:"A living sample, viewed with a light microscope",
  explain:"The required evidence is change in position. A fixed electron micrograph can reveal detail of a structure, and an enlarged still image cannot record its movement.",
- optionFeedback:[null,"TEM can show internal structure in a thin fixed section. That does not record live movement.","SEM can show surface detail. The preparation does not show living cilia beating.","A larger still image cannot supply a record over time."],
+ optionFeedback:[null,"Fixing kills the cells, so the cilia cannot beat.","SEM preparation kills the cells, so no movement can be recorded.","A fixed slide shows one moment. The cells are dead."],
  misconception:"Higher resolution is useful only when the method records the feature being investigated.",
  hintCue:"Decide whether the evidence needs to show fine structure or movement over time."
 },{
@@ -1265,11 +1265,11 @@ additions.push({
 });
 additions.push({
  id:"f170-cell-counting-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2.counting",type:"single",level:"apply",
- stem:"Two small samples contain round intact cells and irregular fragments of similar volume. The aim is to estimate the concentration of the intact cells only. What approach provides the most useful evidence?",
- options:["Take a Coulter count and treat each pulse as an intact cell.","Use a haemocytometer and count cells that meet the visible criteria in the known grid volume.","Use a Coulter counter and assume particles of the target volume are intact cells.","Count intact cells in one area of an ordinary slide and report the total as cells per mL."],
- correct:1,model:"Inspect and count intact cells in the haemocytometer’s known volume, then account for any dilution.",
+ stem:"A sample has intact cells and broken pieces of about the same volume. How should the intact cells be counted?",
+ options:["Use a Coulter counter and count every pulse as one intact cell","Use a haemocytometer and count only the round, intact cells","Use a Coulter counter and only count pulses of the usual cell size","Count the cells in one field of an ordinary slide"],
+ correct:1,model:"Use a haemocytometer and count only the round, intact cells",
  explain:"The distinction depends on appearance rather than volume alone. The chamber allows visual selection and supplies the volume needed for concentration.",
- optionFeedback:["Both fragments and cells can produce pulses.","", "Fragments overlap the cells in volume. This size filter cannot reliably distinguish them.","Visible identification is useful, but concentration also needs a known sampled volume."],
+ optionFeedback:["Fragments of similar size also make pulses.","", "The fragments have a similar volume, so size cannot separate them.","An ordinary slide has no known volume, so no concentration can be found."],
  safeOptionFeedback:[2],
  misconception:"An electrical pulse indicates a particle. It does not identify that particle as an intact cell.",
  hintCue:"Decide what distinguishes the intact cells in this particular mixture."
@@ -1296,29 +1296,29 @@ additions.push({
 });
 additions.push({
  id:"f170-organelle-coordination-transfer",unit:"f170",area:1,section:"1.1.3",type:"single",level:"apply",
- stem:"In a fictional cell model, one nuclear gene stops producing a protein normally imported into mitochondria for aerobic respiration. The mitochondrial DNA has not changed. What is the most direct prediction?",
- options:["ATP production stays normal because imported proteins cannot affect mitochondria.","ATP production may fall because mitochondria rely on some proteins encoded by nuclear genes.","ATP production rises because mitochondria can translate the missing nuclear gene directly.","ATP production moves to the nucleolus because it assembles ribosome subunits."],
- correct:1,model:"Loss of a nuclear-encoded mitochondrial protein may reduce ATP production.",
+ stem:"One gene in the nucleus stops making a protein that mitochondria need for aerobic respiration. What is the most likely result?",
+ options:["ATP production stays the same, because mitochondria have their own DNA","ATP production may fall, because mitochondria need that protein","ATP production rises, because mitochondria make the missing protein themselves","ATP production stops in the nucleus, because that is where the gene is"],
+ correct:1,model:"ATP production may fall, because mitochondria need that protein",
  explain:"The nucleus supplies instructions for most mitochondrial proteins. A protein made in the cytoplasm may be imported and act inside mitochondria. Unchanged mitochondrial DNA does not guarantee unchanged mitochondrial function.",
- optionFeedback:["The stated protein is needed inside the mitochondrion. Its source does not make it dispensable.","","Mitochondria cannot replace every missing nuclear-encoded protein using their own DNA.","The nucleolus makes ribosomal components. It does not take over aerobic ATP production."],
+ optionFeedback:["Mitochondrial DNA codes for only some of the proteins that mitochondria need.","","Mitochondria cannot read a gene that is in the nucleus.","ATP is mainly made in mitochondria, not in the nucleus."],
  misconception:"Having its own DNA does not make a mitochondrion independent of nuclear gene expression.",
  hintCue:"Separate where the protein is encoded from where it acts."
 },{
  id:"f170-microvilli-transfer",unit:"f170",area:1,section:"1.1.1",type:"single",level:"apply",
- stem:"Two fictional epithelial samples have the same number of cells and the same footprint. In sample P the exposed membranes have many short projections; in sample Q they are relatively flat. With similar transporter density per unit of membrane, which prediction is most reasonable?",
- options:["P could transfer solute faster because more exposed membrane is available for transport.","P could transfer solute faster because the projections pump liquid along the surface.","Both must transfer solute at the same rate because cell number and footprint match.","Q could transfer solute faster because a flat surface provides more membrane per cell."],
- correct:0,model:"Microvilli increase the exposed cell membrane area and can increase transport capacity.",
+ stem:"Sample P has cells with many microvilli. Sample Q has flat cells. Both have the same number of cells. Which takes in solute faster?",
+ options:["P is faster, because it has more membrane for transport","P is faster, because its projections beat and move the liquid along","Both are equal, because they have the same number of cells","Q is faster, because a flat surface lets the solute spread more easily"],
+ correct:0,model:"P is faster, because it has more membrane for transport",
  explain:"The projections are extensions of the membrane. They increase the area available for transport even when the cell count and footprint are unchanged.",
- optionFeedback:["","This confuses microvilli with motile cilia, whose movement can move material along a surface.","The footprint omits the extra membrane covering the projections.","A flat surface has less area than the same footprint with membrane projections."],
+ optionFeedback:["","Beating hairs are cilia. Microvilli add surface area.","The same number of cells can have very different amounts of membrane.","A flat surface has less membrane, so there are fewer transport proteins."],
  misconception:"Microvilli increase membrane area. Motile cilia have a different function.",
  hintCue:"Compare the exposed membrane area rather than the overall footprint."
 },{
  id:"f170-microscopy-slide-transfer",unit:"f170",area:1,section:"1.1.2",type:"single",level:"apply",
- stem:"A wet mount drifts and wrinkles on its slide, and its cell boundaries are difficult to see. A separate thick fixed tissue sample shows many overlapping layers. Which plan best addresses the problems?",
- options:["Stain both samples more strongly, because stronger staining makes the fixed tissue thinner and keeps the wet mount still.","Use a coverslip to improve contrast, and cut thicker fixed sections so that more cells stay in view in each layer.","Use a coverslip to hold the wet mount flat and a suitable stain if compatible with the aim; cut a thin fixed section with a microtome.","Use higher magnification for the wet mount and increase lamp brightness for the fixed sample so the layers separate."],
- correct:2,model:"Use physical support for the wet mount, suitable contrast and a thin section for overlapping layers.",
+ stem:"A liquid sample drifts and wrinkles on a slide. A thick tissue sample shows overlapping layers. What would help?",
+ options:["Use more stain on both samples, to hold them still and make them thinner","Put a coverslip on the liquid sample, and cut the fixed tissue more thickly","Add a coverslip to the liquid sample, and cut a thinner tissue section","Use a higher magnification for both samples"],
+ correct:2,model:"Add a coverslip to the liquid sample, and cut a thinner tissue section",
  explain:"The slide supports the sample and the coverslip steadies and flattens it. A stain can improve contrast. In the fixed sample, cutting a thin slice reduces overlapping layers and lets transmitted light pass through.",
- optionFeedback:["Stain changes contrast. It does not remove overlapping layers.","A coverslip holds the mount flat. Cutting a thicker section increases overlap.","","Magnification and brightness do not stabilise a wet mount or remove overlying cells."],
+ optionFeedback:["Stain adds contrast. It does not hold or thin a sample.","A thicker section has even more overlapping layers.","","Magnification does not stop drifting or separate layers."],
  misconception:"Physical support, optical contrast and tissue thickness are distinct preparation choices.",
  hintCue:"Identify which problem is due to movement, weak contrast or superimposed layers."
 },{
@@ -1414,19 +1414,19 @@ additions.push({
 });
 additions.push({
  id:"f170-nucleolus-export",unit:"f170",area:1,section:"1.1.3",catchup:"1.1.3.evidence",type:"single",level:"apply",
- stem:"A label enters newly assembled ribosomal subunits in a human cell. The labelled subunits build up inside the nucleus and few reach the cytoplasm. Which interpretation uses both observations?",
- options:["Nucleolar assembly has stopped, since few labelled subunits reach the cytoplasm.","The subunits are made in the Golgi and then transferred into the nucleus.","Assembly still occurs. Investigate transport out through the nuclear pores.","Translation has moved into the nucleolus, where the subunits accumulate."],correct:2,
- model:"Subunits are being assembled in the nucleolus, but their appearance in the cytoplasm is reduced.",
+ stem:"New ribosome subunits are labelled. They build up in the nucleus and few reach the cytoplasm. What does this suggest?",
+ options:["The nucleolus has stopped making subunits","The subunits are made in the Golgi body","Subunits are made, but few leave the nucleus","The cytoplasm is making more subunits than usual"],correct:2,
+ model:"Subunits are made, but few leave the nucleus",
  explain:"The build-up distinguishes production inside the nucleus from export through its envelope. A failure somewhere in the export process fits these data. They do not identify a particular defective pore.",
- optionFeedback:["The presence of newly assembled labelled subunits is evidence that assembly still occurs.","The Golgi sorts cellular products. Ribosomal subunit assembly occurs mainly in the nucleolus.","","Finding subunits in a location does not show that they make polypeptides there."],
+ optionFeedback:["The label is in new subunits, so they were made.","The nucleolus assembles the subunits.","","Few labelled subunits reach the cytoplasm."],
  misconception:"A low amount at the destination can reflect delivery even when assembly continues.",hintCue:"Where was the newly assembled material actually found?"
 },{
  id:"f170-ribosome-fractions",unit:"f170",area:1,section:"1.1.3",catchup:"1.1.3.evidence",type:"single",level:"apply",
- stem:"A lab mixes two purified preparations, typical bacterial ribosomes and human cytoplasmic ribosomes. It then separates particles by sedimentation. Peak X is 70S and peak Y is 80S. Which result would fit a reagent that acts only on these bacterial ribosomes?",
- options:["Protein synthesis falls in X, while Y remains active.","Protein synthesis falls in Y, because attachment to human rough ER produces 70S particles.","Both peaks stop working because all ribosomes have the same sedimentation behaviour.","X loses the ability to make lipids, while Y can still assemble proteins."],correct:0,
- model:"The bacterial 70S preparation is affected. The human cytoplasmic 80S preparation remains active.",
+ stem:"A reagent acts only on bacterial (70S) ribosomes. It is added to these and to human (80S) ribosomes. What happens to protein synthesis?",
+ options:["The 70S ribosomes stop, and the 80S ones carry on","The 80S ribosomes stop, and the 70S ones carry on","Both stop, because all ribosomes are the same","Both carry on, because ribosomes cannot be affected"],correct:0,
+ model:"The 70S ribosomes stop, and the 80S ones carry on",
  explain:"Both preparations make polypeptides. Their different sedimentation properties distinguish the two populations specified here. Attachment of a human cytoplasmic ribosome to ER does not make it 70S.",
- optionFeedback:["","This reverses the two preparations and confuses location with type.","A shared function does not make the two particles structurally identical.","Ribosomes join amino acids to make polypeptides."],
+ optionFeedback:["","The reagent acts on bacterial ribosomes, which are 70S.","70S and 80S ribosomes differ.","Some antibiotics act on bacterial ribosomes."],
  misconception:"A shared job does not imply identical ribosome structure.",hintCue:"Use the two stated sources of the purified particles."
 },{
  id:"f170-lysosome-evidence",unit:"f170",area:1,section:"1.1.3",catchup:"1.1.3.evidence",type:"written",level:"apply",
@@ -1437,11 +1437,11 @@ additions.push({
  misconception:"Finding an enzyme in the right place does not establish that conditions support its activity.",hintCue:"Which observation tests delivery, and which changes the conditions for digestion?"
 },{
  id:"f170-graft-recognition",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"single",level:"apply",
- stem:"Recipient immune cells respond strongly to donor cells but weakly to the recipient's own cells. Masking particular external donor HLA proteins reduces the response. Donor cells remain alive and still take up glucose. Which conclusion fits?",
- options:["Masking the donor cells blocked most membrane transport.","The donor proteins normally carry glucose through the bilayer.","Masking the proteins proves that rejection is impossible in the recipient.","Recognition of accessible donor antigens contributes to the immune response."],correct:3,
- model:"Recognition of the donor's surface antigens contributes to immune activation and can lead to tissue rejection.",
+ stem:"Immune cells react strongly to donor cells. Covering some donor surface proteins (HLA) weakens the reaction, and the cells stay healthy. What does this show?",
+ options:["The masked proteins are the ones that carry glucose into the cells","Masking the proteins has killed most of the donor cells","Masking shows that this transplant can never be rejected","Immune cells recognise these proteins on donor cells"],correct:3,
+ model:"Immune cells recognise these proteins on donor cells",
  explain:"The response falls when the donor markers are masked while uptake of glucose continues. The experiment supports a role for surface recognition, without measuring the eventual outcome of a transplant.",
- optionFeedback:["Glucose uptake continues, so general transport failure does not fit.","The evidence links the protein to recognition and provides no evidence that it carries glucose.","A reduced response in this experiment cannot predict every immune pathway in a recipient.",""],
+ optionFeedback:["The cells still take up glucose when the proteins are masked.","The donor cells remain alive.","One test on cells cannot show this.",""],
  misconception:"Recognition and transport can be tested separately.",hintCue:"Which measured function changed when the external marker was masked?"
 },{
  id:"f170-vesicle-directions",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"written",level:"apply",
@@ -1453,11 +1453,11 @@ additions.push({
 });
 additions.push({
  id:"f170-division-variation",unit:"f170",area:1,section:"1.1.5",catchup:"1.1.5.meiosis",type:"single",level:"apply",
- stem:"In a cell that will form gametes, one chromosome of a homologous pair carries A and B together and its partner carries a and b. A gamete has a chromosome carrying A and b. No mutations occurred. Which event explains this new combination?",
- options:["Independent orientation of intact homologous pairs at metaphase I, without exchange of DNA.","A crossover between the two positions on non-sister chromatids during prophase I.","Copying an intact AB chromosome during the interval between meiosis I and II.","Separating unchanged sister chromatids during mitosis."],correct:1,
- model:"Crossing over between the loci can put A and b on the same chromatid.",
+ stem:"One chromosome carries A and B. Its partner carries a and b. A gamete gets a chromosome with A and b. What caused this?",
+ options:["Independent assortment of the two chromosomes at metaphase I","Crossing over between the chromosomes in prophase I","Sister chromatids separating during anaphase II","DNA being copied again between meiosis I and meiosis II"],correct:1,
+ model:"Crossing over between the chromosomes in prophase I",
  explain:"Independent orientation changes which whole chromosomes from different homologous pairs travel together. It cannot alone rearrange two alleles on the same chromosome. Exchanging corresponding segments between the chromosomes of a homologous pair can.",
- optionFeedback:["Orientation can change the combination across chromosomes. These markers are on the same chromosome.","","There is no additional S phase between the divisions. Copying an intact AB sequence also keeps the two alleles together.","Separating unchanged copies does not exchange their segments."],
+ optionFeedback:["Assortment moves whole chromosomes. It does not mix A and b on one chromosome.","","This separates copies. It does not exchange sections.","DNA is not copied between the two divisions."],
  safeOptionFeedback:[0],
  misconception:"Recombination within a chromosome and assortment of entire homologous pairs can give different evidence.",hintCue:"Are the two markers on one chromosome or on separate pairs?"
 });
@@ -1510,11 +1510,11 @@ additions.push({
 });
 additions.push({
  id:"f170-fractionation-guided",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"single",level:"core",
- stem:"A filtered cell homogenate (mixture of broken cell parts) is spun at a low speed. Most nuclei form pellet P. The supernatant is transferred into a clean tube and spun faster; many mitochondria form pellet Q. Which material was spun a second time?",
- options:["Pellet P, containing most of the nuclei, which stayed in the first tube.","The liquid above pellet P, containing particles that had not sedimented in the first spin.","The original filtered homogenate, which was returned to the centrifuge with pellet P.","Only mitochondria that had already formed pellet Q before the second spin began."],
- correct:1,model:"The first supernatant is transferred and spun again. It contains the particles that remained suspended after the first spin.",
+ stem:"Broken cells are spun slowly. Nuclei form pellet P. Some material is moved to a new tube and spun faster, giving pellet Q. What was spun again?",
+ options:["Pellet P, which held most of the nuclei after the first spin","The liquid left above pellet P","The whole mixture, after pellet P was stirred back into it","Pellet Q, which already held many of the mitochondria"],
+ correct:1,model:"The liquid left above pellet P",
  explain:"Follow the actual material moved between tubes. Pellet P stays behind, so it is not spun in the second tube. The second pellet forms from particles in the transferred liquid.",
- optionFeedback:["The first pellet is left in its tube. Follow the liquid transferred into the clean tube.","","The first pellet is not transferred with the supernatant in this procedure.","Pellet Q forms during the second spin; it cannot already be the starting material for that spin."],
+ optionFeedback:["The pellet stays in the first tube. The liquid above it is moved.","","This would put the nuclei back into the mixture.","Pellet Q only forms during the second spin."],
  safeOptionFeedback:[0,2,3],
  misconception:"Each new pellet forms from the supernatant transferred from the preceding spin, not from the pellet left behind.",hintCue:"Which part of the first tube moves to the clean tube?"
 },{
@@ -1576,19 +1576,19 @@ additions.push({
  misconception:"A risk factor makes a disease more likely. It does not make it certain.",hintCue:"Consider what else might differ between the groups."
 },{
  id:"f170-receptor-response-transfer",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"single",level:"apply",
- stem:"In a fictional experiment, cells exposed to a signalling molecule normally increase glucose uptake. A treatment blocks the molecule's binding to a surface receptor; uptake no longer rises. The cells still take up glucose without the signal. Which interpretation best fits?",
- options:["The receptor helps trigger a response that increases uptake; the evidence does not show it transports glucose itself.","The receptor is probably the glucose channel because uptake changed when its binding was blocked.","The treatment stopped all glucose transport into the cells, so the receptor is essential for uptake.","The signal probably passed through the lipid bilayer to bind DNA and change gene expression."],correct:0,
- model:"Surface binding contributes to the response that increases uptake. Baseline uptake continues, and the experiment does not identify the glucose transporter.",
+ stem:"A signal molecule makes cells take up more glucose. Blocking its surface receptor stops the increase, but some glucose still enters. What does this suggest?",
+ options:["The receptor starts a response that increases uptake","The receptor is the channel that glucose passes through","Blocking the receptor stops all glucose from entering","The signal molecule carries glucose into the cell"],correct:0,
+ model:"The receptor starts a response that increases uptake",
  explain:"A receptor can relay a signal to processes inside the cell. A change in uptake after blocking binding does not establish that the receptor carries glucose across the membrane.",
- optionFeedback:["","The response depends on binding, but the experiment does not identify the protein that transports glucose.","Baseline glucose uptake continues.","The stated observation concerns binding at the cell surface, not entry to the nucleus."],
+ optionFeedback:["","Cells still take up glucose without the signal.","The cells still take up some glucose.","The signal binds a receptor. It does not carry glucose."],
  misconception:"A membrane receptor can change transport without being the transporter.",hintCue:"Separate detection of the signal from movement of glucose."
 },{
  id:"f170-cytokinesis-evidence-transfer",unit:"f170",area:1,section:"1.1.5",catchup:"1.1.5",type:"single",level:"apply",
- stem:"A time-lapse of an animal cell shows separated chromosome groups, then two nuclei inside one boundary. Later a furrow closes and two cells are visible. What does the later change show?",
- options:["Cytokinesis has divided the cytoplasm into two cells after nuclear division.","DNA replication has produced two nuclei without nuclear division.","The furrow is the separation of sister chromatids at anaphase.","Two nuclei prove that two cells existed before the furrow closed."],correct:0,
- model:"The closing furrow divides the cytoplasm, completing cytokinesis and producing two cells.",
+ stem:"An animal cell has two nuclei. Then a furrow closes and two cells form. What is the furrow doing?",
+ options:["Cytokinesis is dividing the cytoplasm","The DNA is being copied before the nucleus divides","The sister chromatids are being pulled apart","The second nucleus is being formed"],correct:0,
+ model:"Cytokinesis is dividing the cytoplasm",
  explain:"Chromosome separation and re-formation of nuclei are events of nuclear division. Cytokinesis separates the cell contents; two nuclei alone do not establish two separate cells.",
- optionFeedback:["","DNA replication precedes nuclear division and does not itself form two nuclei.","Chromatids separated earlier. The furrow divides the cell's cytoplasm.","The observation describes one cell boundary around both nuclei before the furrow closes."],
+ optionFeedback:["","DNA is copied earlier, in interphase.","The chromosome groups had already separated.","Both nuclei were already there."],
  misconception:"Nuclear division and division of the whole cell are distinguishable events.",hintCue:"Track the cell boundary as well as the nuclei."
 },{
  id:"f171-tb-symptom-evidence-transfer",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.bacteria",type:"single",level:"apply",
@@ -1859,12 +1859,12 @@ additions.push({
  catchup:"3.3.1.variation",
  type:"single",
  level:"apply",
- stem:"A person has a variation in sex traits (intersex). Which statement about how this could arise is best supported?",
- options:["It happens only when a person produces too many gametes after puberty.", "Hormone levels, or cell responses to them, differ from the usual pattern in development.", "It is always caused by an infection that begins after birth.", "It means the person can never develop any secondary sexual characteristics."],
+ stem:"A person has a variation in sex traits (intersex). What could cause this?",
+ options:["A person makes too many gametes after puberty", "Hormones, or the body’s response to them, differ", "An infection after birth always causes it", "The person can never develop adult sexual features"],
  correct:1,
- model:"During development, hormone levels or the way cells respond to hormones can differ from the usual pattern. This can change which reproductive structures form.",
+ model:"Hormones, or the body’s response to them, differ",
  explain:"Hormones help to direct development before birth and affect secondary sexual characteristics and gamete production later. Differences in them can lead to differences in structures.",
- optionFeedback:["Variations in sex traits are linked to development, not to how many gametes are made after puberty.", "", "Variations in sex traits are present from development. A later infection is not the usual cause.", "Hormone levels can affect secondary sexual characteristics, but that does not mean they cannot develop."],
+ optionFeedback:["Sex traits mostly form before birth and at puberty.", "", "It is not caused by an infection.", "Many people do develop them."],
  misconception:"A variation in sex traits is not an illness, and it arises from differences in development, not from a later infection.",
  correctionHint:"Think about what hormones do during development.",
  hintCue:"Ask what hormones do before birth and which structures they help to direct."
@@ -1931,12 +1931,12 @@ additions.push({
  catchup:"2.2.3.tools",
  type:"single",
  level:"apply",
- stem:"A doctor suspects bleeding from the lining of the colon. Why might a colonoscopy be chosen rather than a radial pulse reading?",
- options:["It measures how fast the heart beats and whether the rhythm is regular.", "It needs no preparation of the bowel and carries no risk at all.", "It shows the oxygen concentration in the blood leaving the lungs.", "It shows the colon lining directly and allows a tissue sample."],
+ stem:"A doctor thinks the lining of the colon is bleeding. Why use a colonoscopy?",
+ options:["It measures the pulse rate of the blood vessels in the colon", "It takes an X-ray picture through the wall of the abdomen", "It measures how much blood has been lost in the past week", "It shows the lining directly and can take a sample"],
  correct:3,
- model:"A colonoscopy lets the doctor see the lining of the colon directly and take a biopsy. A radial pulse gives only heart rate and rhythm.",
+ model:"It shows the lining directly and can take a sample",
  explain:"Choose the tool that can show the colon. A radial pulse cannot show where bleeding is. A colonoscopy can.",
- optionFeedback:["That describes a radial pulse reading, which does not show the colon.", "A colonoscopy needs the bowel emptied first and has a small risk of damaging the bowel wall.", "Oxygen concentration is not what a colonoscopy shows.", ""],
+ optionFeedback:["A colonoscopy is a camera. It does not measure a pulse.", "A colonoscopy uses a camera inside the colon.", "It shows where bleeding comes from, not how much was lost.", ""],
  misconception:"A tool must be able to show the part of the body in question. A pulse reading cannot locate bleeding in the colon.",
  correctionHint:"Which tool can show the inside of the colon?",
  hintCue:"Ask which tool can show the inside of the colon."
@@ -1949,11 +1949,11 @@ additions.push({
  type:"single",
  level:"apply",
  stem:"On a hot day, the blood vessels supplying the skin widen. How does this help thermoregulation?",
- options:["Less blood flows near the skin, so less heat is lost to the air.", "More heat is made in the skin cells by increased respiration.", "More blood flows near the skin, so more heat can be lost to the surroundings.", "Sweat glands stop working, so less water is lost from the body."],
+ options:["Less blood flows near the skin, so less heat is lost", "More blood flows near the skin, so more heat is made", "More blood flows near the skin, so more heat is lost", "The vessels move nearer the surface, so sweat can leak out"],
  correct:2,
- model:"Widening of the skin blood vessels (vasodilation) increases blood flow near the surface, so more heat can be lost to the surroundings.",
+ model:"More blood flows near the skin, so more heat is lost",
  explain:"The blood carries heat from the body to the skin. More blood near the surface means more heat can be transferred to cooler surroundings.",
- optionFeedback:["Widening vessels increase the blood flow near the surface.", "Widening vessels carry more heat to the skin. They do not make heat.", "", "Sweating is a separate response. Widening vessels do not switch sweat glands off."],
+ optionFeedback:["Wider vessels let more blood flow near the skin.", "The blood carries heat there. It does not make more.", "", "Vessels do not move. Sweat comes from sweat glands."],
  misconception:"The circulatory system helps thermoregulation by changing how much blood flows near the skin surface.",
  correctionHint:"What does the blood carry to the skin when the vessels widen?",
  hintCue:"Ask what the blood carries and where more of it flows."
@@ -2051,11 +2051,11 @@ additions.push({
  type:"single",
  level:"core",
  stem:"A nutrient broth is cloudy after incubation. Which statement is a limitation of this observation?",
- options:["It shows that no growth took place", "It cannot show how many kinds of bacteria grew", "It proves that aseptic technique failed", "It gives an exact count of living cells"],
+ options:["It shows that no bacteria grew at all", "It cannot show how many kinds of bacteria grew", "It proves that aseptic technique failed", "It gives an exact count of living cells"],
  correct:1,
- model:"Cloudiness shows growth but not how many kinds of bacteria are present.",
+ model:"It cannot show how many kinds of bacteria grew",
  explain:"A cloudy broth shows that microbes have grown. It does not separate different kinds, and dead cells still add to the cloudiness.",
- optionFeedback:["Cloudiness is evidence that growth took place.", "", "Growth is expected if the broth was inoculated on purpose.", "Cloudiness gives only a rough idea, and dead cells are included."],
+ optionFeedback:["A cloudy broth suggests growth.", "", "The broth may hold the sample that was added on purpose.", "Cloudiness is not a count."],
  misconception:"A cloudy broth shows growth but not which bacteria, how many kinds or how many are alive.",
  correctionHint:"What can you not see in a cloudy liquid?",
  hintCue:"Ask what cloudiness cannot tell you."
@@ -2119,11 +2119,11 @@ additions.push({
  type:"single",
  level:"core",
  stem:"Why must a person fast before a glucose tolerance test?",
- options:["So that recent food does not raise the starting blood glucose", "So that the stomach is empty for an ultrasound scan", "So that the person makes no insulin during the test", "So that the glucose drink tastes sweeter"],
+ options:["So that food does not raise the starting level", "So that the stomach can be seen clearly", "So that no insulin is made during the test", "So that the drink is digested more slowly"],
  correct:0,
- model:"Fasting gives a true starting value, so any rise is caused by the glucose drink.",
+ model:"So that food does not raise the starting level",
  explain:"Recent food would raise blood glucose before the test begins. Fasting gives a baseline, so the change after the drink can be interpreted.",
- optionFeedback:["", "A glucose tolerance test uses blood samples, not a scan.", "The test relies on the person's own insulin response.", "Taste has nothing to do with the result."],
+ optionFeedback:["", "No scan is used in this test.", "The test needs the body to release insulin.", "The aim is a steady starting level."],
  misconception:"A fasting baseline means that the rise and fall in blood glucose are caused by the test drink alone.",
  correctionHint:"What would a recent meal do to blood glucose?",
  hintCue:"Ask what a meal would do to the first reading."

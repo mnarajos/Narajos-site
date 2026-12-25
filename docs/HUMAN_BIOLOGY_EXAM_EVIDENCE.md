@@ -406,3 +406,5 @@ All 246 older F171 choose-one questions were read as a weaker student would read
 The older F170 choose-one questions have not had this review.
 
 Testis identification (25 December 2026). Dr Narajos could not work out the organ from the cropped close-up or its text. `cell-testis-photo-evidence` now uses the whole-tubule photograph already in the 3.3.1 lesson, says what can be seen, and asks which organ it is (3.3.1, interpreting photomicrographs).
+
+Older F170 choose-one questions (25 December 2026). The F171 review was applied to the older F170 set (464 questions read; 127 rewritten): wrong answers made believable, shorter wording, and the right answer less often the longest (107 to 51 of 464). Question ids, scopes and lesson links are unchanged.

@@ -183,21 +183,21 @@ export async function checkHumanCatchup(browser, base) {
     await fractionation.elementHandle()));
     assert(await page.getByText(/particles that collect at the bottom|material that collects at the bottom/).first().isVisible());
     await page.getByRole("link", {name:"Practise separating cell fractions"}).press("Enter");
-    await page.getByRole("radio", {name:/Pellet P, containing most of the nuclei/}).check();
+    await page.getByRole("radio", {name:/Pellet P, which held most of the nuclei/}).check();
     await page.locator('[data-k-action="check"]').press("Enter");
-    await page.getByText("The first pellet is left in its tube. Follow the liquid transferred into the clean tube.", {exact:true}).waitFor();
+    await page.getByText("The pellet stays in the first tube. The liquid above it is moved.", {exact:true}).waitFor();
     assert.equal(await page.locator(".k-model").count(), 0, "A wrong check does not reveal the model answer");
     assert.equal(await page.locator('[data-help-content]').count(), 0, "A wrong check does not open Help");
     const fractionGuided = practiceKey + "-topic-f170/f170-fractionation-guided";
     assert.equal((await saved(fractionGuided)).outcomes[0], "incorrect");
     await page.reload();
-    await page.getByText("The first pellet is left in its tube. Follow the liquid transferred into the clean tube.", {exact:true}).waitFor();
+    await page.getByText("The pellet stays in the first tube. The liquid above it is moved.", {exact:true}).waitFor();
     assert.equal(await page.locator(".k-model").count(), 0, "Reload does not reveal the model answer");
     await page.locator('[data-k-action="retry"]').press("Enter");
-    await page.getByRole("radio", {name:/Only mitochondria that had already formed pellet Q/}).check();
+    await page.getByRole("radio", {name:/Pellet Q, which already held many of the mitochondria/}).check();
     await page.locator('[data-k-action="check"]').press("Enter");
-    await page.getByText("Pellet Q forms during the second spin; it cannot already be the starting material for that spin.", {exact:true}).waitFor();
-    assert.equal(await page.getByText("The first pellet is left in its tube. Follow the liquid transferred into the clean tube.", {exact:true}).count(), 0, "Feedback follows the selected option");
+    await page.getByText("Pellet Q only forms during the second spin.", {exact:true}).waitFor();
+    assert.equal(await page.getByText("The pellet stays in the first tube. The liquid above it is moved.", {exact:true}).count(), 0, "Feedback follows the selected option");
     await open("catchup/f170/1.1.2");
     await page.getByRole("link", {name:"Apply fractionation to a fresh sample"}).press("Enter");
     const fractionAnswer = "The supernatant moved on; the target organelles later settled in B. Other material could still be there.";
@@ -261,9 +261,9 @@ export async function checkHumanCatchup(browser, base) {
     assert.equal((await saved(matchKey)).outcomes[0], "corrected");
 
     for (const [route, questionId, wrongAnswer, diagnosis] of [
-      ["f170/1.1.5.meiosis", "f170-division-variation", /Independent orientation of intact/, /markers are on the same chromosome/],
+      ["f170/1.1.5.meiosis", "f170-division-variation", /Independent assortment of the two/, /moves whole chromosomes/],
       ["f171/1.3.1.viruses", "f171-route-prevention-transfer", /because both are viruses/, /HIV does not spread through the air/],
-      ["f170/1.1.2.counting", "f170-cell-counting-transfer", /target volume/, /overlap the cells in volume/],
+      ["f170/1.1.2.counting", "f170-cell-counting-transfer", /usual cell size/, /size cannot separate them/],
       ["f171/1.2.1.hiatus", "f171-hiatus-mechanism-transfer", /makes more acid/, /It does not increase the acid/],
       ["f171/1.2.1.hodgkin", "f171-hodgkin-mechanism-transfer", /immune system weaker/, /does not explain why food cannot pass/]
     ]) {
