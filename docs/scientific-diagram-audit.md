@@ -8744,6 +8744,16 @@ Follows the rules from Dr Narajos's review of the heart, cell and mycorrhiza dra
 - **Reabsorption in the proximal tubule:** the cell has real microvilli and a mitochondrion with cristae. Water passes through the cell instead of below it. Four numbered steps match the numbers in the drawing. Sentences moved to the caption.
 - **ADH receptors and feedback:** the receptor looked like an antibody. The drawing now shows ADH bound to its receptor, a vesicle with aquaporins, and aquaporins in the membrane facing the filtrate. Duct on the left and blood on the right, as in the proximal tubule drawing.
 
+## 25 December 2026: labels in A-level Revise question figures
+
+The 68 labelled figures used in A-level Revise questions were looked at at phone width. Most had labels of 9 to 12 px on a phone.
+
+- **One rule for size:** `growLabels()` in `public/alevel/index.html` works out the smallest allowed text from the width of each drawing, so that labels are about 14 px in a figure 296 px wide.
+- **Room for larger labels:** `axisRoom()` moves the upright axis title away from the numbers, puts a long title on two lines and thins crowded numbers. It is not used for tap questions, because their targets are placed from the original drawing size.
+- **Redrawn:** Krebs cycle (was very wide, with text over the boxes; it now also shows reduced FAD, which was missing), nitrogen cycle, ringing of a stem, ATP, nephron and heart conduction labels, antibody graph titles, hare and lynx graph.
+- **Tap questions:** every target was checked against its figure. Targets moved in the Krebs cycle and nitrogen cycle questions.
+- **Check:** `scripts/check-alevel-revise-figure-labels.mjs` fails if a label is too small, runs out of the drawing or overlaps another label.
+
 ## 23 December 2026: GCSE figures for the weakest Year 11 topics
 
 The owner chose to redraw all six figures on the shortlist and add the missing osmosis graph. The figures on 28 GCSE Learn pages and 5 by-year lessons (ions and formulae, moles, acids, electrolysis, osmosis practical) were looked at by eye first; most were sound.

@@ -202,6 +202,8 @@ jobs:
         run: node scripts/check-alevel-challenge-figure-text.mjs
       - name: Check practical figure text is legible on a phone
         run: node scripts/check-alevel-practical-figure-text.mjs
+      - name: Check Revise question figure labels on a phone
+        run: node scripts/check-alevel-revise-figure-labels.mjs
       - name: Check retina scientific precision
         run: node scripts/check-alevel-retina-precision.mjs
       - name: Check inhibitor scientific precision
