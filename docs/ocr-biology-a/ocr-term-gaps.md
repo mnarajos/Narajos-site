@@ -27,3 +27,5 @@
 | Immobilised enzymes | 6.2.1(i) | No matching **dictionary entry or flashcard**. The A-level lesson vocabulary and a lactase passage already mention immobilisation; extend rather than treating it as entirely absent from the website. |
 
 The 2025 H420/01 report discusses interpreting ECGs and gibberellin evidence; the 2025 H420/02 report discusses calculating/interpreting Simpson's index and apoptosis. See [official sources](sources.md). This initial list must be extended by a systematic pass through all OCR learning outcomes before the audit is called complete.
+
+OCR’s H420 BSL terminology workbook provides another search aid. The 159 module-associated terms without an exact A-level dictionary or card-answer match are recorded in [the candidate queue](work/ocr-bsl-unmatched-candidates.csv). **They are not established gaps:** plurals, aliases, alternate spellings and equivalent concepts need checking individually, and the workbook is not an exhaustive statement of syllabus requirements.
