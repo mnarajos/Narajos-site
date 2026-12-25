@@ -10100,6 +10100,273 @@
       "definition": null,
       "result": "no-entry",
       "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-011",
+      "q": "What is an advantage of sexual reproduction if the environment changes?",
+      "a": "Variation may give a survival advantage",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-012",
+      "q": "What are the repeating units of DNA called?",
+      "a": "Nucleotides",
+      "entry": "SCI-1635",
+      "definition": "A unit of DNA made of a sugar, a phosphate group and one base.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-013",
+      "q": "Which part of a DNA nucleotide joins the base and phosphate group?",
+      "a": "Sugar",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-014",
+      "q": "Which group is part of a DNA nucleotide alongside a sugar and a base?",
+      "a": "Phosphate group",
+      "entry": "SCI-1644",
+      "definition": "A phosphorus-containing group that forms part of each DNA nucleotide.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-015",
+      "q": "What part of a DNA nucleotide can be labelled A, C, G or T?",
+      "a": "Base",
+      "entry": "SCI-1636",
+      "definition": "A part of a DNA nucleotide that can be A, C, G or T.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-016",
+      "q": "How many different bases occur in DNA?",
+      "a": "Four",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-017",
+      "q": "Which four letters represent the bases found in DNA?",
+      "a": "A, C, G and T",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-018",
+      "q": "How many DNA bases form the code for one amino acid?",
+      "a": "Three",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-019",
+      "q": "What name is given to a sequence of three DNA bases coding for an amino acid?",
+      "a": "Base triplet",
+      "entry": "SCI-1637",
+      "definition": "A sequence of three DNA bases that can code for an amino acid.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-020",
+      "q": "In complementary DNA strands, which base pairs with C?",
+      "a": "G",
+      "entry": "SCI-1636",
+      "definition": "A part of a DNA nucleotide that can be A, C, G or T.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card recalls a specific example or relationship in its own clue."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-021",
+      "q": "In complementary DNA strands, which base pairs with A?",
+      "a": "T",
+      "entry": "SCI-1636",
+      "definition": "A part of a DNA nucleotide that can be A, C, G or T.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card recalls a specific example or relationship in its own clue."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-022",
+      "q": "What brings specific amino acids to the growing protein chain?",
+      "a": "Carrier molecules",
+      "entry": "SCI-1645",
+      "definition": "A molecule that brings a specific amino acid to a growing protein chain.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-023",
+      "q": "What happens to a completed protein chain to give it a unique shape?",
+      "a": "It folds",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-024",
+      "q": "What can some non-coding parts of DNA switch on and off?",
+      "a": "Genes",
+      "entry": "SCI-1188",
+      "definition": "A small section of DNA that codes for a specific protein.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-025",
+      "q": "What might no longer fit an enzyme if a mutation changes its shape?",
+      "a": "The substrate",
+      "entry": "SCI-0886",
+      "definition": "The substance an enzyme binds and acts on in a reaction.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-026",
+      "q": "What method grows identical plants from small groups of plant cells?",
+      "a": "Tissue culture",
+      "entry": "SCI-1638",
+      "definition": "A method of growing identical plants from small groups of cells.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-027",
+      "q": "What plant-cloning method grows a new plant from a piece of a parent?",
+      "a": "Taking a cutting",
+      "entry": "SCI-1639",
+      "definition": "A piece of a parent plant used to grow another plant.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-028",
+      "q": "What is removed from an unfertilised egg cell before an adult body-cell nucleus is inserted?",
+      "a": "The nucleus",
+      "entry": "SCI-1202",
+      "definition": "The part of a plant or animal cell that contains its genetic material.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-029",
+      "q": "What is inserted into the prepared egg cell in adult cell cloning?",
+      "a": "An adult body-cell nucleus",
+      "entry": "SCI-1202",
+      "definition": "The part of a plant or animal cell that contains its genetic material.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card recalls a specific example or relationship in its own clue."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-030",
+      "q": "What stimulates the prepared egg cell to divide in adult cell cloning?",
+      "a": "An electric shock",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-031",
+      "q": "Where is the cloned embryo inserted to continue its development?",
+      "a": "The womb",
+      "entry": "SCI-1646",
+      "definition": "The organ in which an embryo develops during pregnancy.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-032",
+      "q": "Which scientist developed the theory of evolution by natural selection after a round-the-world expedition?",
+      "a": "Charles Darwin",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-033",
+      "q": "Which scientist independently proposed natural selection and published joint writings with Darwin?",
+      "a": "Alfred Russel Wallace",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-034",
+      "q": "Which scientist suggested that changes acquired during an organism's lifetime could be inherited?",
+      "a": "Lamarck",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-035",
+      "q": "Which scientist's plant-breeding experiments revealed inherited units?",
+      "a": "Gregor Mendel",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-036",
+      "q": "What name is given to Mendel's inherited units today?",
+      "a": "Genes",
+      "entry": "SCI-1188",
+      "definition": "A small section of DNA that codes for a specific protein.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-037",
+      "q": "What is the formation of new species called?",
+      "a": "Speciation",
+      "entry": "SCI-0847",
+      "definition": "The formation of new species, often when populations become reproductively isolated.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-038",
+      "q": "Name one reason Darwin's theory was not immediately accepted.",
+      "a": "It challenged beliefs, evidence was limited, and inheritance was not understood",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
     }
   ]
 }

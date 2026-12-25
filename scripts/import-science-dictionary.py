@@ -26,6 +26,8 @@ aliases.update({'SCI-1593': ['main sequence'], 'SCI-1597': ['red super giant'], 
 aliases.update({'SCI-1022': ['monoclonal antibodies'], 'SCI-1607': ['lymphocytes'], 'SCI-1608': ['hybridoma cell', 'hybridoma cells'], 'SCI-1610': ['aphids', 'greenfly'], 'SCI-1612': ['TMV'], 'SCI-1613': ['magnesium ions', 'Mg2+', 'Mg²⁺'], 'SCI-1614': ['nitrate', 'nitrate ion', 'NO3-', 'NO₃⁻'], 'SCI-1615': ['fluorescent label']})
 aliases.update({'SCI-1618': ['temperature control centre'], 'SCI-1626': ['geotropism'], 'SCI-1627': ['auxins'], 'SCI-1628': ['gibberellins'], 'SCI-1629': ['ethylene'], 'SCI-1631': ['pituitary'], 'SCI-1632': ['kidneys'], 'SCI-1633': ['NH3', 'NH₃']})
 aliases.update({'SCI-1634': ['nerve impulses', 'nervous impulse', 'nervous impulses']})
+aliases.update({'SCI-1635': ['nucleotides'], 'SCI-1636': ['DNA bases', 'base (DNA)'], 'SCI-1637': ['triplet of bases', 'DNA triplet'], 'SCI-1639': ['cuttings', 'plant cutting', 'plant cuttings'], 'SCI-1640': ['embryo transplantation'], 'SCI-1642': ['amino acids'], 'SCI-1643': ['proteins']})
+aliases.update({'SCI-1644': ['phosphate groups'], 'SCI-1645': ['carrier molecules'], 'SCI-1646': ['womb'], 'SCI-1647': ['embryos']})
 links = {'SCI-0253':[{'label':'Learn about diffusion', 'href':'/gcse/#lesson-b1-diffusion', 'course':'gcse'}],
          'SCI-1177':[{'label':'Learn about osmosis', 'href':'/science-catch-up/lesson/?topic=osmosis', 'course':'gcse'}],
          'SCI-0323':[{'label':'Learn about enzymes', 'href':'/science-catch-up/lesson/?topic=enzymes', 'course':'gcse'}]}

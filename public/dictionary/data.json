@@ -1051,7 +1051,8 @@
       "definition": "Reproduction involving one parent without the joining of gametes.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -4418,7 +4419,8 @@
       "definition": "The molecule that carries genetic information in living organisms.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -6477,7 +6479,8 @@
       "definition": "Differences caused by inherited or newly changed DNA.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -13835,7 +13838,8 @@
       "definition": "Reproduction involving the joining of gametes, usually from two parents.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -14132,9 +14136,10 @@
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-1094",
@@ -23471,6 +23476,222 @@
         "nerve impulses",
         "nervous impulse",
         "nervous impulses"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1635",
+      "term": "nucleotide",
+      "sense": "DNA",
+      "definition": "A unit of DNA made of a sugar, a phosphate group and one base.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [
+        "nucleotides"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1636",
+      "term": "DNA base",
+      "sense": "DNA",
+      "definition": "A part of a DNA nucleotide that can be A, C, G or T.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [
+        "DNA bases",
+        "base (DNA)"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1637",
+      "term": "base triplet",
+      "sense": "DNA",
+      "definition": "A sequence of three DNA bases that can code for an amino acid.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [
+        "triplet of bases",
+        "DNA triplet"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1638",
+      "term": "tissue culture",
+      "sense": "Plant propagation",
+      "definition": "A method of growing identical plants from small groups of cells.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1639",
+      "term": "cutting",
+      "sense": "Plant propagation",
+      "definition": "A piece of a parent plant used to grow another plant.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [
+        "cuttings",
+        "plant cutting",
+        "plant cuttings"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1640",
+      "term": "embryo transplant",
+      "sense": "Animal cloning",
+      "definition": "A cloning method in which an early embryo is split and the identical embryos are placed into host mothers.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [
+        "embryo transplantation"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1641",
+      "term": "adult cell cloning",
+      "sense": "General",
+      "definition": "A method of producing an embryo using the nucleus of an adult body cell and an egg cell whose nucleus has been removed.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1642",
+      "term": "amino acid",
+      "sense": "General",
+      "definition": "A small molecule that joins with others to make proteins.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "amino acids"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1643",
+      "term": "protein",
+      "sense": "General",
+      "definition": "A large molecule made of amino acids joined together.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "proteins"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1644",
+      "term": "phosphate group",
+      "sense": "DNA structure",
+      "definition": "A phosphorus-containing group that forms part of each DNA nucleotide.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [
+        "phosphate groups"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1645",
+      "term": "carrier molecule",
+      "sense": "Protein synthesis",
+      "definition": "A molecule that brings a specific amino acid to a growing protein chain.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/inheritance-variation-and-evolution",
+      "aliases": [
+        "carrier molecules"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1646",
+      "term": "uterus",
+      "sense": "General",
+      "definition": "The organ in which an embryo develops during pregnancy.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "womb"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1647",
+      "term": "embryo",
+      "sense": "General",
+      "definition": "An early stage of development of a multicellular organism.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "embryos"
       ],
       "links": []
     }
