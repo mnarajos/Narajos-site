@@ -2,6 +2,7 @@
 // Cells follow docs/diagram-standard.md: soft colour at GCSE, black labels and straight black label lines.
 import { circle, diagram, line, picture, violet, waterArrow } from "./catchup-models.js";
 import { leafSection } from "./leaf-section.js";
+import { diffusionSpreading } from "./gcse-learn-biology-drawings.js";
 
 const K = "#000", WALL = "#b0735f", MITO = "#a8693c";
 const lab = (x, y, value, anchor = "middle") => `<text x="${x}" y="${y}" fill="${K}" font-size="17" text-anchor="${anchor}" font-weight="600">${value}</text>`;
@@ -21,11 +22,11 @@ export function muscleCell() {
   return picture("Inside a muscle cell",
     diagram("A long, spindle-shaped muscle cell with protein fibres along its length, many mitochondria, a small nucleus to one side and tiny ribosomes in the cytoplasm, all inside the cell membrane.", `
       ${cell}${fibres}${mitochondria}${nucleus}${ribosomes}
-      ${lab(8, 22, "Ribosome", "start")}${lead(38, 30, 95.5, 99)}
-      ${lab(314, 22, "Cell membrane", "end")}${lead(270, 30, 262, 88.5)}
-      ${lab(150, 222, "Protein fibres")}${lead(150, 206, 150, 151.5)}
-      ${lab(8, 252, "Mitochondrion", "start")}${lead(42, 236, 70, 119)}
-      ${lab(314, 252, "Nucleus", "end")}${lead(286, 236, 237.6, 154.4)}
+      ${lab(8, 22, "ribosome", "start")}${lead(38, 30, 95.5, 99)}
+      ${lab(314, 22, "cell membrane", "end")}${lead(270, 30, 262, 88.5)}
+      ${lab(150, 222, "protein fibres")}${lead(150, 206, 150, 151.5)}
+      ${lab(8, 252, "mitochondrion", "start")}${lead(42, 236, 70, 119)}
+      ${lab(314, 252, "nucleus", "end")}${lead(286, 236, 237.6, 154.4)}
       `, 320, 262),
     "Protein fibres shorten to make the cell contract, and the many mitochondria release the energy for this. The tiny dots are ribosomes, which make proteins.");
 }
@@ -41,8 +42,8 @@ export function agarCubes() {
   return picture("Agar cubes cut in half after the same time in acid",
     diagram("The cut faces of three agar cubes with sides of 1 centimetre, 2 centimetres and 3 centimetres. Each has a colourless outer layer of the same thickness. The 1 centimetre cube is colourless all the way through. The 2 centimetre cube has a small pink centre. The 3 centimetre cube has a large pink centre.", `
       ${cube(12, 44)}${cube(72, 88)}${cube(176, 132)}
-      ${big(12, 84, "Colourless", "start")}${lead(58, 92, 83, 142)}
-      ${big(242, 28, "Pink")}${lead(242, 36, 242, 112)}
+      ${big(12, 84, "colourless", "start")}${lead(58, 92, 83, 142)}
+      ${big(242, 28, "pink")}${lead(242, 36, 242, 112)}
       ${big(34, 224, "1 cm")}${big(116, 224, "2 cm")}${big(242, 224, "3 cm")}
       `, 320, 236),
     "The agar is pink until acid reaches it. The acid diffuses in from every surface and has moved the same distance into each cube. Only the smallest cube, which has the largest surface area to volume ratio, is colourless all the way through.");
@@ -68,12 +69,12 @@ export function contraceptionSites() {
   return picture("Where an IUD and a diaphragm are placed",
     diagram("Front view of the uterus with an oviduct leading from each side towards an ovary, and the vagina below. A small T-shaped IUD sits inside the uterus. A curved diaphragm covers the opening of the uterus at the top of the vagina.", `
       ${anatomy}
-      ${big(6, 22, "Ovary", "start")}${lead(30, 28, 46, 71)}
-      ${big(314, 22, "Oviduct", "end")}${lead(276, 28, 236, 51)}
-      ${big(6, 142, "Uterus", "start")}${lead(66, 131, 131, 94)}
+      ${big(6, 22, "ovary", "start")}${lead(30, 28, 46, 71)}
+      ${big(314, 22, "oviduct", "end")}${lead(276, 28, 236, 51)}
+      ${big(6, 142, "uterus", "start")}${lead(66, 131, 131, 94)}
       ${big(314, 128, "IUD", "end")}${lead(278, 119, 161, 88)}
-      ${big(314, 186, "Diaphragm", "end")}${lead(216, 176, 178, 155)}
-      ${big(6, 202, "Vagina", "start")}${lead(70, 194, 137, 184)}
+      ${big(314, 186, "diaphragm", "end")}${lead(216, 176, 178, 155)}
+      ${big(6, 202, "vagina", "start")}${lead(70, 194, 137, 184)}
       `, 320, 212),
     "An IUD is placed inside the uterus. A diaphragm covers the opening of the uterus, so sperm cannot reach an egg.");
 }
@@ -125,14 +126,14 @@ export function vapourGradient() {
   const big = (x, y, value, anchor = "middle") => lab(x, y, value, anchor).replace('font-size="17"', 'font-size="19"');
   return picture("Why moving air speeds up transpiration",
     diagram("Two leaves side by side, each with a stoma between two guard cells in its lower surface and the same number of dots of water vapour inside. Left, humid air: many dots of water vapour outside the leaf and a thin arrow of water vapour leaving. Right, moving air: very few dots outside the leaf and a thick arrow of water vapour leaving.", `
-      ${big(78, 26, "Humid air")}${big(242, 26, "Moving air")}
+      ${big(78, 26, "humid air")}${big(242, 26, "moving air")}
       ${leaf(4)}${leaf(168)}
       ${[[16, 146], [38, 160], [50, 138], [104, 140], [122, 158], [140, 142], [28, 178], [112, 180], [56, 184], [136, 184]].map(dot).join("")}
       ${[[300, 148], [280, 182]].map(dot).join("")}
       ${vapour(78, 2.2, 152)}${vapour(242, 6, 166)}
       <path d="M214 204H286" stroke="${WIND}" stroke-width="3"/><path d="M302 204L286 197V211Z" fill="${WIND}"/>
-      ${big(6, 232, "Water vapour", "start")}${lead(40, 215, 29, 183)}
-      ${big(182, 232, "Guard cell")}${lead(186, 215, 226, 124)}
+      ${big(6, 232, "water vapour", "start")}${lead(40, 215, 29, 183)}
+      ${big(182, 232, "guard cell")}${lead(186, 215, 226, 124)}
       `, 320, 240),
     "Each dot is water vapour. Humid air already contains a lot, so less diffuses out of the leaf. Moving air carries the vapour away, so more diffuses out.");
 }
@@ -172,16 +173,16 @@ export function pathogenDamage() {
   const bodyCell = (x, y) => `<rect x="${x}" y="${y}" width="40" height="46" rx="10" fill="${BODY}" stroke="${BODYEDGE}" stroke-width="2"/><circle cx="${x + 20}" cy="${y + 24}" r="8" fill="#9a86b8" stroke="${violet}" stroke-width="1.5"/>`;
   return picture("Two ways to damage the body",
     diagram("Two panels. Left, bacteria: three rod-shaped bacteria lie outside a row of body cells and release small triangles labelled toxins, which reach the cells. Right, viruses: one large body cell contains many small viruses, and some are leaving through a gap in its membrane.", `
-      ${large(78, 22, "Bacteria")}${large(242, 22, "Viruses")}
+      ${large(78, 22, "bacteria")}${large(242, 22, "viruses")}
       ${rod(34, 58, -20)}${rod(80, 48, 12)}${rod(122, 62, -8)}
       ${[[30, 84], [52, 74], [58, 100], [84, 72], [92, 96], [112, 86], [132, 90], [38, 112], [74, 118], [118, 114], [14, 126], [50, 136], [94, 134], [138, 132]].map(toxin).join("")}
       ${bodyCell(26, 146)}${bodyCell(70, 146)}${bodyCell(114, 146)}
-      ${large(4, 232, "Toxins", "start")}${lead(14, 214, 14, 131)}
-      ${large(158, 232, "Body cells", "end")}${lead(134, 214, 134, 194)}
+      ${large(4, 232, "toxins", "start")}${lead(14, 214, 14, 131)}
+      ${large(158, 232, "body cells", "end")}${lead(134, 214, 134, 194)}
       <path d="M262 62Q306 78 306 122Q306 184 242 184Q178 184 178 122Q178 62 230 60" fill="${BODY}" stroke="${BODYEDGE}" stroke-width="2.4"/>
       <circle cx="210" cy="146" r="17" fill="#9a86b8" stroke="${violet}" stroke-width="1.8"/>
       ${[[212, 88], [234, 104], [258, 92], [282, 110], [206, 114], [250, 126], [274, 138], [240, 154], [264, 164], [246, 68], [250, 42], [274, 48]].map(([x, y]) => virion(x, y)).join("")}
-      ${large(242, 232, "Virus inside a cell")}${lead(242, 214, 240.5, 162)}
+      ${large(242, 232, "virus inside a cell")}${lead(242, 214, 240.5, 162)}
       `, 320, 242),
     "Bacteria may release toxins, which damage body tissues. Viruses reproduce inside a body cell and damage it when they leave. Not to scale: viruses are far smaller than bacteria.");
 }
@@ -197,9 +198,9 @@ export function mosaicLeaf() {
   return picture("The mosaic pattern of tobacco mosaic virus",
     diagram("Two tomato leaves of the same size. The healthy leaf is green all over. The leaf with TMV is green with many pale yellow patches between the veins.", `
       <defs><clipPath id="tmv-leaf"><path d="${shape}"/></clipPath></defs>
-      ${large(78, 22, "Healthy leaf")}${large(242, 22, "Leaf with TMV")}
+      ${large(78, 22, "healthy leaf")}${large(242, 22, "leaf with TMV")}
       ${leaf(78, false)}${leaf(242, true)}
-      ${large(160, 232, "Discoloured patch")}${lead(184, 214, 222, 150)}
+      ${large(160, 232, "discoloured patch")}${lead(184, 214, 222, 150)}
       `, 320, 242),
     "The pale patches contain less chlorophyll, so they absorb less light for photosynthesis.");
 }
@@ -214,10 +215,10 @@ export function malariaVector() {
     [[142, 117], [150, 113], [158, 114]].map(dot).join("");
   return picture("How a mosquito passes on malaria",
     diagram("Three pictures joined by arrows. A person labelled infected person contains many blue dots. An arrow leads to a mosquito with a few blue dots in its body. A second arrow leads to another person with a few blue dots. A label names the dots as the protist.", `
-      ${large(48, 34, "Infected")}${large(160, 34, "Mosquito")}${large(272, 34, "Bitten")}
+      ${large(48, 34, "infected")}${large(160, 34, "mosquito")}${large(272, 34, "bitten")}
       ${person(48, many)}${mosquito}${person(272, [[-10, 116], [6, 110], [2, 130]].map(dot).join(""))}
       ${flow(78, 116, 62)}${flow(202, 240, 62)}
-      ${large(118, 202, "Protist")}${lead(96, 186, 54, 143)}${lead(130, 184, 149, 118)}
+      ${large(118, 202, "protist")}${lead(96, 186, 54, 143)}${lead(130, 184, 149, 118)}
       `, 320, 222),
     "The mosquito takes in the protist with the blood of an infected person. Part of the life cycle of the protist takes place inside the mosquito. The mosquito passes the protist on when it bites someone else.");
 }
@@ -229,10 +230,10 @@ export function resistantStrain() {
     spots.map(([a, b], i) => rod(x + a, 100 + b, turns[i], kind === "later" || i === 6, kind === "antibiotic" && i !== 6)).join("");
   return picture("How a resistant strain takes over",
     diagram("Three circles in a row. Before: seven bacteria, one of them striped. With the antibiotic: the striped bacterium is still there and the other six are dashed outlines. Later: seven bacteria, all striped. A label names the striped one as a resistant bacterium.", `
-      ${large(54, 34, "Before")}${large(160, 34, "Antibiotic")}${large(266, 34, "Later")}
+      ${large(54, 34, "before")}${large(160, 34, "antibiotic")}${large(266, 34, "later")}
       ${stage(54, "before")}${stage(160, "antibiotic")}${stage(266, "later")}
-      ${large(6, 190, "Resistant", "start")}${lead(43, 173, 44, 134)}
-      ${large(176, 190, "Killed")}${lead(177, 173, 178, 133)}
+      ${large(6, 190, "resistant", "start")}${lead(43, 173, 44, 134)}
+      ${large(176, 190, "killed")}${lead(177, 173, 178, 133)}
       `, 320, 202),
     "One bacterium was already resistant, because of a random mutation. The antibiotic kills the others. The resistant one survives and reproduces, so later all of the bacteria are resistant.");
 }
@@ -245,11 +246,11 @@ export function placeboCapsules() {
   const open = (x, y, drug) => `<rect x="${x - 47}" y="${y - 15}" width="94" height="30" rx="15" fill="#fdfcf8" stroke="${EDGE}" stroke-width="2.2" stroke-dasharray="5 3"/>${grains(x, y, drug)}`;
   return picture("The drug and the placebo",
     diagram("Two columns headed drug and placebo. At the top are two capsules that look the same. Below, each capsule is shown cut open. The one in the drug column contains purple triangles labelled drug among white grains. The one in the placebo column contains only white grains, labelled no drug.", `
-      ${large(80, 26, "Drug")}${large(240, 26, "Placebo")}
+      ${large(80, 26, "drug")}${large(240, 26, "placebo")}
       ${whole(80, 58)}${whole(240, 58)}
-      ${large(160, 108, "The outsides look the same")}
+      ${large(160, 108, "the outsides look the same")}
       ${open(80, 146, true)}${open(240, 146, false)}
-      ${large(80, 206, "Contains drug")}${lead(80, 189, 81, 157)}${large(240, 206, "No drug")}
+      ${large(80, 206, "contains drug")}${lead(80, 189, 81, 157)}${large(240, 206, "no drug")}
       `, 320, 218),
     "The patients cannot tell which capsule they have been given. In a double-blind trial, the doctors do not know either.");
 }
@@ -407,7 +408,7 @@ export function motorEnergyFlow() {
 // Where six endocrine glands are found. Glands are violet; the organs that help you to find them are grey.
 export function endocrineGlands() {
   const G = `fill="#c9b6de" stroke="${violet}" stroke-width="1.8"`, FAINT = 'fill="#eceff2" stroke="#8a949e" stroke-width="1.2"', BODY = `fill="#fdf1ea" stroke="${WALL}" stroke-width="1.8"`;
-  const rows = [["Pituitary gland", 104, 64, 60], ["Thyroid gland", 112, 101, 106], ["Pancreas", 126, 200, 176], ["Adrenal glands", 137, 212, 226], ["Ovaries", 121, 306, 296], ["Testes", 109, 372, 374]];
+  const rows = [["pituitary gland", 104, 64, 60], ["thyroid gland", 112, 101, 106], ["pancreas", 126, 200, 176], ["adrenal glands", 137, 212, 226], ["ovaries", 121, 306, 296], ["testes", 109, 372, 374]];
   return picture("Endocrine glands in the human body",
     diagram("Outline of a human body with six labelled glands. The pituitary gland is a small gland at the base of the brain. The thyroid gland is in the front of the neck. The pancreas lies across the body just below the stomach. The adrenal glands sit on top of the two kidneys. Two ovaries, for a female, are in the lower abdomen. Two testes, for a male, are below the abdomen.", `
       <path d="M86 108C58 110 40 118 36 140L42 248C36 290 36 330 42 396H88L98 356H102L112 396H158C164 330 164 290 158 248L164 140C160 118 142 110 114 108Z" ${BODY}/>
@@ -503,8 +504,8 @@ export function photosynthesisInOut() {
   return picture("Photosynthesis in a chloroplast",
     diagram("Carbon dioxide and water go into a green chloroplast from above. A wavy yellow arrow labelled light goes into the chloroplast from the left. Glucose and oxygen come out below.", `
       ${large(206, 22, "carbon dioxide + water")}${arrow(32, 66)}
-      <rect x="104" y="68" width="204" height="82" rx="36" fill="#cfe8c4" stroke="#3f7a35" stroke-width="2.4"/>${large(206, 104, "Chloroplast")}<text x="206" y="130" font-size="19" text-anchor="middle" fill="#000">absorbs light</text>
-      ${large(38, 96, "Light")}<path d="M12 116Q20 104 28 116T44 116T60 116T76 116" fill="none" stroke="#b07a00" stroke-width="4"/><path d="M74 106L92 116L74 126Z" fill="#b07a00"/>
+      <rect x="104" y="68" width="204" height="82" rx="36" fill="#cfe8c4" stroke="#3f7a35" stroke-width="2.4"/>${large(206, 104, "chloroplast")}<text x="206" y="130" font-size="19" text-anchor="middle" fill="#000">absorbs light</text>
+      ${large(38, 96, "light")}<path d="M12 116Q20 104 28 116T44 116T60 116T76 116" fill="none" stroke="#b07a00" stroke-width="4"/><path d="M74 106L92 116L74 126Z" fill="#b07a00"/>
       ${arrow(152, 186)}${large(206, 208, "glucose + oxygen")}
       `, 320, 220),
     "Light transfers energy from the environment to the chloroplast. This is why photosynthesis is endothermic.");
@@ -528,7 +529,7 @@ export function limitingTwoLines(nameOnTop = false) {
 
 // The five structures that animal cells have.
 export function animalCellLabelled() {
-  const rows = [["Cell membrane", 151, 49, 40], ["Nucleus", 109, 98, 86], ["Cytoplasm", 150, 126, 130], ["Mitochondrion", 141, 172, 174], ["Ribosomes", 112, 214, 218]];
+  const rows = [["cell membrane", 151, 49, 40], ["nucleus", 109, 98, 86], ["cytoplasm", 150, 126, 130], ["mitochondrion", 141, 172, 174], ["ribosomes", 112, 214, 218]];
   return picture("An animal cell",
     diagram("A rounded animal cell with five labels: the cell membrane around the outside, a nucleus, the cytoplasm that fills the cell, a mitochondrion and several tiny ribosomes.", `
       <ellipse cx="92" cy="128" rx="84" ry="112" fill="#fdf1ea" stroke="${WALL}" stroke-width="3"/>
@@ -584,7 +585,7 @@ export function digestionOrgans() {
   const G = `fill="#c9b6de" stroke="${violet}" stroke-width="1.8"`, BODY = `fill="#fdf1ea" stroke="${WALL}" stroke-width="1.8"`;
   const tube = (d, edge, fill, w) => `<path d="${d}" fill="none" stroke="${edge}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="${w - 3.4}" stroke-linejoin="round" stroke-linecap="round"/>`;
   const coil = "M94 209C78 207 73 220 74 236C75 256 82 262 94 262H110C122 262 122 277 110 277H72C60 277 60 292 72 292H110C122 292 122 307 110 307H72C60 307 60 322 72 322H110C122 322 122 337 110 337H54";
-  const rows = [["Salivary glands", "amylase", 115, 72, 56], ["Stomach", "proteases", 137, 184, 162], ["Pancreas", "all three types", 137, 231, 226], ["Small intestine", "all three types", 119, 299, 294]];
+  const rows = [["salivary glands", "amylase", 115, 72, 56], ["stomach", "proteases", 137, 184, 162], ["pancreas", "all three types", 137, 231, 226], ["small intestine", "all three types", 119, 299, 294]];
   return picture("Where digestive enzymes are made",
     diagram("Outline of a human body. The salivary glands, near the mouth, make amylase. The stomach makes proteases. The pancreas, just below the stomach, makes all three types of enzyme. The small intestine, which is a long coiled tube below the stomach, makes all three types. The liver is above and to the left of the stomach, and the small gall bladder is under it.", `
       <path d="M74 108C46 110 26 118 20 142L27 250C21 300 21 346 27 390H149C155 346 155 300 149 250L156 142C150 118 130 110 102 108Z" ${BODY}/>
@@ -600,7 +601,7 @@ export function digestionOrgans() {
       <path d="M63 215C64 222 67 226 74 227" fill="none" stroke="#3f6b2a" stroke-width="3"/><ellipse cx="61" cy="207" rx="6" ry="10" transform="rotate(-24 61 207)" fill="#8fbf6b" stroke="#3f6b2a" stroke-width="1.8"/>
       <path d="M84 228C96 221 122 223 136 226C142 228 141 234 134 235C118 237 98 239 87 236C82 234 81 230 84 228Z" ${G}/>
       ${rows.map(([name, makes, x, y, ty]) => lead(x, y, 172, ty) + large(176, ty + 7, name, "start") + `<text x="176" y="${ty + 29}" font-size="19" fill="#000">${makes}</text>`).join("")}
-      ${large(62, 184, "Liver")}
+      ${large(62, 184, "liver")}
       `, 320, 398),
     "The purple organs make digestive enzymes. The liver makes bile. The small green bag under the liver is the gall bladder, which stores the bile. The large intestine is grey.");
 }
@@ -610,10 +611,10 @@ export function bileDroplets() {
   const drop = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#f8dc85" stroke="#8c6410" stroke-width="2"/>`;
   return picture("Emulsifying fat",
     diagram("On the left is one large drop of fat. An arrow labelled bile points to eight small droplets on the right. The volume of fat is the same, but the droplets have twice the total surface area.", `
-      ${large(68, 24, "One large drop")}${large(240, 24, "Eight droplets")}
+      ${large(68, 24, "one large drop")}${large(240, 24, "eight droplets")}
       ${drop(62, 116, 44)}${flow(114, 158, 116)}${large(135, 104, "bile")}
       ${[[188, 62], [240, 62], [292, 62], [188, 114], [240, 114], [292, 114], [214, 166], [266, 166]].map(([x, y]) => drop(x, y, 22)).join("")}
-      ${large(160, 216, "Same volume of fat,")}${large(160, 238, "twice the surface area")}
+      ${large(160, 216, "same volume of fat,")}${large(160, 238, "twice the surface area")}
       `, 320, 248),
     "Lipase works at the surface of the fat. With more surface area, more lipase can work at the same time.");
 }
@@ -955,7 +956,7 @@ export function osmosisMembrane() {
       ${water([[26, 60], [50, 78], [80, 58], [112, 70], [138, 56], [30, 104], [62, 116], [92, 96], [112, 104], [24, 150], [54, 160], [88, 146], [118, 164], [142, 148], [70, 136]])}${sugar([[108, 134]])}
       ${water([[184, 62], [226, 150], [270, 60], [296, 112], [212, 118], [252, 104]])}${sugar([[210, 86], [246, 62], [286, 84], [262, 146], [196, 156]])}
       <rect x="156" y="108" width="8" height="22" fill="#fff"/>${waterArrow(128, 194, 119, 2.6)}
-      ${large(84, 28, "Dilute")}${large(236, 28, "Concentrated")}
+      ${large(84, 28, "dilute")}${large(236, 28, "concentrated")}
       `, 320, 190),
     "The small circles are water molecules. The blue wavy arrow shows the net movement of water. The squares are sugar molecules, which are too large to pass through the membrane.");
 }
@@ -1063,12 +1064,12 @@ export function leafTissues() {
   return picture("Tissues in a leaf",
     diagram("A slice through a leaf from top to bottom. A single layer of epidermis cells is at the top, under a thin waxy layer. Below it is palisade mesophyll: tall, closely packed cells with many chloroplasts. Below that is spongy mesophyll: rounded cells with air spaces between them. A vein in this layer contains xylem above phloem. A lower layer of epidermis has a gap, a stoma, between two guard cells.", `
       <g transform="translate(4 4)">${leafSection({vein: true})}</g>
-      ${lead(222, 22, 196, 22)}${lab(226, 28, "Epidermis", "start")}
-      ${lead(222, 56, 192, 56)}${lab(226, 56, "Palisade", "start")}${lab(226, 75, "mesophyll", "start")}
-      ${lead(222, 100, 190, 104)}${lab(226, 106, "Xylem", "start")}
-      ${lead(222, 126, 189, 123)}${lab(226, 132, "Phloem", "start")}
-      ${lead(222, 154, 200, 144)}${lab(226, 160, "Spongy", "start")}${lab(226, 179, "mesophyll", "start")}
-      ${lead(141, 192, 141, 162)}${lab(141, 208, "Stoma")}
+      ${lead(222, 22, 196, 22)}${lab(226, 28, "epidermis", "start")}
+      ${lead(222, 56, 192, 56)}${lab(226, 56, "palisade", "start")}${lab(226, 75, "mesophyll", "start")}
+      ${lead(222, 100, 190, 104)}${lab(226, 106, "xylem", "start")}
+      ${lead(222, 126, 189, 123)}${lab(226, 132, "phloem", "start")}
+      ${lead(222, 154, 200, 144)}${lab(226, 160, "spongy", "start")}${lab(226, 179, "mesophyll", "start")}
+      ${lead(141, 192, 141, 162)}${lab(141, 208, "stoma")}
       `, 334, 216),
     "The xylem and phloem are in a vein. The green dots are chloroplasts, and the palisade mesophyll cells contain the most. There are air spaces between the spongy mesophyll cells.");
 }
@@ -1383,7 +1384,7 @@ export function measureCellImage() {
 
 export function plantCellLabelled() {
   const chloroplast = (x, y, t) => `<g transform="translate(${x} ${y}) rotate(${t})"><ellipse rx="11" ry="6" fill="#7dbb74" stroke="#2f6f3a" stroke-width="1.4"/><path d="M-6 -1.5H6M-6 1.5H6" stroke="#2f6f3a" stroke-width="1"/></g>`;
-  const rows = [["Cell wall", 146, 24, 22], ["Cell membrane", 138, 50, 52], ["Chloroplast", 124, 84, 82], ["Cytoplasm", 130, 112, 112], ["Permanent vacuole", 92, 140, 142], ["Nucleus", 122, 176, 172], ["Mitochondrion", 120, 210, 202], ["Ribosomes", 101, 232, 232]];
+  const rows = [["cell wall", 146, 24, 22], ["cell membrane", 138, 50, 52], ["chloroplast", 124, 84, 82], ["cytoplasm", 130, 112, 112], ["permanent vacuole", 92, 140, 142], ["nucleus", 122, 176, 172], ["mitochondrion", 120, 210, 202], ["ribosomes", 101, 232, 232]];
   return picture("A plant cell",
     diagram("A tall plant cell with eight labels. The cell wall is a thick outer band and the cell membrane is a thin line just inside it. A large permanent vacuole fills the middle. The nucleus, chloroplasts, a mitochondrion and ribosomes are in the cytoplasm around the vacuole.", `
       <rect x="8" y="8" width="142" height="240" rx="10" fill="#efe6c8" stroke="#8a7a4a" stroke-width="1.6"/>
@@ -1429,16 +1430,16 @@ export function heartSection() {
       ${side(["M182 142Q194 130 208 142Q213 158 207 176L203 199H186L182 176Q177 158 182 142Z", "M162 200Q172 192 184 190Q194 194 203 188C204 212 197 244 186 264C176 248 166 226 162 200Z"], [[aortaRoot, 13], [lungVein, 14]], OXY)}
       ${side(["M86 142Q98 130 116 142Q121 160 115 178L112 199H91L87 178Q82 160 86 142Z", "M90 188C100 194 108 194 114 190Q126 188 140 198C144 226 147 254 152 282C126 270 96 248 88 218C85 206 86 194 90 188Z"], [[cava, 15], [lungArtery, 13]], DEOXY)}
       ${flap(91, 187, 98, 204, -3)}${flap(113, 187, 106, 204, 3)}${flap(185, 187, 191, 204, -3)}${flap(204, 187, 198, 204, 3)}
-      ${lab(4, 50, "Vena", "start")}${lab(4, 70, "cava", "start")}${lead(46, 56, 99, 56)}
-      ${lab(4, 136, "Right", "start")}${lab(4, 156, "atrium", "start")}${lead(62, 150, 100, 150)}
-      ${lab(4, 200, "Valve", "start")}${lead(52, 194, 95, 194)}
-      ${lab(4, 236, "Right", "start")}${lab(4, 256, "ventricle", "start")}${lead(52, 230, 114, 230)}
-      ${lab(236, 46, "Aorta", "start")}${lead(232, 40, 212, 40)}
-      ${lab(236, 88, "Pulmonary", "start")}${lab(236, 108, "artery", "start")}${lead(232, 90, 212, 90)}
-      ${lab(236, 142, "Pulmonary", "start")}${lab(236, 162, "vein", "start")}${lead(232, 148, 214, 148)}
-      ${lab(236, 188, "Left atrium", "start")}${lead(232, 182, 199, 170)}
-      ${lab(236, 216, "Valve", "start")}${lead(232, 210, 200.5, 197)}
-      ${lab(236, 248, "Left", "start")}${lab(236, 268, "ventricle", "start")}${lead(232, 243, 188, 234)}
+      ${lab(4, 50, "vena", "start")}${lab(4, 70, "cava", "start")}${lead(46, 56, 99, 56)}
+      ${lab(4, 136, "right", "start")}${lab(4, 156, "atrium", "start")}${lead(62, 150, 100, 150)}
+      ${lab(4, 200, "valve", "start")}${lead(52, 194, 95, 194)}
+      ${lab(4, 236, "right", "start")}${lab(4, 256, "ventricle", "start")}${lead(52, 230, 114, 230)}
+      ${lab(236, 46, "aorta", "start")}${lead(232, 40, 212, 40)}
+      ${lab(236, 88, "pulmonary", "start")}${lab(236, 108, "artery", "start")}${lead(232, 90, 212, 90)}
+      ${lab(236, 142, "pulmonary", "start")}${lab(236, 162, "vein", "start")}${lead(232, 148, 214, 148)}
+      ${lab(236, 188, "left atrium", "start")}${lead(232, 182, 199, 170)}
+      ${lab(236, 216, "valve", "start")}${lead(232, 210, 200.5, 197)}
+      ${lab(236, 248, "left", "start")}${lab(236, 268, "ventricle", "start")}${lead(232, 243, 188, 234)}
       `, 320, 322),
     "The right side of the heart is on the left of the picture, as if the person is facing you. Blue shows deoxygenated blood and red shows oxygenated blood. Real blood is never blue: deoxygenated blood is dark red. Compare the thickness of the walls of the two ventricles.");
 }
@@ -1456,10 +1457,10 @@ export function doubleCirculation() {
       <path d="M160 150H100Q84 150 84 170V206Q84 228 104 228H160Z" fill="${DEOXY}"/><path d="M160 150H220Q236 150 236 170V206Q236 228 216 228H160Z" fill="${OXY}"/>
       <path d="M100 150H220Q236 150 236 170V206Q236 228 216 228H104Q84 228 84 206V170Q84 150 100 150ZM160 150V228" fill="none" stroke="${HEARTWALL}" stroke-width="4"/>
       ${head(118, 92, true)}${head(202, 116, false)}${head(118, 262, true)}${head(202, 286, false)}
-      ${large(160, 22, "Lungs")}${large(160, 368, "Body")}
-      ${lab(122, 184, "Right")}${lab(122, 204, "side")}${lab(198, 184, "Left")}${lab(198, 204, "side")}
-      ${lab(4, 96, "Pulmonary", "start")}${lab(4, 116, "artery", "start")}${lab(222, 96, "Pulmonary", "start")}${lab(222, 116, "vein", "start")}
-      ${lab(4, 266, "Vena", "start")}${lab(4, 286, "cava", "start")}${lab(222, 276, "Aorta", "start")}
+      ${large(160, 22, "lungs")}${large(160, 368, "body")}
+      ${lab(122, 184, "right")}${lab(122, 204, "side")}${lab(198, 184, "left")}${lab(198, 204, "side")}
+      ${lab(4, 96, "pulmonary", "start")}${lab(4, 116, "artery", "start")}${lab(222, 96, "pulmonary", "start")}${lab(222, 116, "vein", "start")}
+      ${lab(4, 266, "vena", "start")}${lab(4, 286, "cava", "start")}${lab(222, 276, "aorta", "start")}
       `, 320, 378),
     "Follow the arrows. Blood passes through the heart twice on each complete journey: once on the right side and once on the left side. Blue shows deoxygenated blood and red shows oxygenated blood.");
 }
@@ -1470,18 +1471,18 @@ export function bloodVesselSections() {
   const joins = [30, 90, 150, 210, 270, 330].map(a => { const t = a * Math.PI / 180; return `<path d="M${(74 + 19.5 * Math.cos(t)).toFixed(1)} ${(256 + 19.5 * Math.sin(t)).toFixed(1)}L${(74 + 26.5 * Math.cos(t)).toFixed(1)} ${(256 + 26.5 * Math.sin(t)).toFixed(1)}" stroke="${HEARTWALL}" stroke-width="1.4"/>`; }).join("");
   return picture("Three types of blood vessel",
     diagram("Cross-sections of blood vessels. The artery has a thick wall and a narrow lumen. The vein has a thin wall and a large lumen. The capillary has a wall that is one cell thick. A fourth drawing shows a vein cut lengthways, with a valve made of two flaps.", `
-      ${large(74, 22, "Artery")}${large(238, 22, "Vein")}
+      ${large(74, 22, "artery")}${large(238, 22, "vein")}
       <circle cx="74" cy="84" r="48" fill="${MUSCLE}" stroke="${HEARTWALL}" stroke-width="2"/><circle cx="74" cy="84" r="20" fill="${OXY}" stroke="${HEARTWALL}" stroke-width="1.6"/>
       <ellipse cx="238" cy="84" rx="50" ry="46" fill="${MUSCLE}" stroke="${HEARTWALL}" stroke-width="2"/><ellipse cx="238" cy="84" rx="39" ry="35" fill="${DEOXY}" stroke="${HEARTWALL}" stroke-width="1.6"/>
-      ${lab(20, 164, "Wall")}${lead(24, 148, 45, 104)}${lab(104, 164, "Lumen")}${lead(100, 148, 80, 94)}
-      ${lab(188, 164, "Wall")}${lead(192, 148, 209, 116.5)}${lab(270, 164, "Lumen")}${lead(266, 148, 248, 96)}
-      ${large(74, 212, "Capillary")}${large(238, 212, "Valve in a vein")}
+      ${lab(20, 164, "wall")}${lead(24, 148, 45, 104)}${lab(104, 164, "lumen")}${lead(100, 148, 80, 94)}
+      ${lab(188, 164, "wall")}${lead(192, 148, 209, 116.5)}${lab(270, 164, "lumen")}${lead(266, 148, 248, 96)}
+      ${large(74, 212, "capillary")}${large(238, 212, "valve in a vein")}
       <circle cx="74" cy="256" r="26.5" fill="${MUSCLE}" stroke="${HEARTWALL}" stroke-width="1.6"/><circle cx="74" cy="256" r="19.5" fill="#f2b8b2" stroke="${HEARTWALL}" stroke-width="1.4"/>${joins}${cells}
-      ${lab(74, 326, "Wall one")}${lab(74, 346, "cell thick")}${lead(74, 310, 74, 279)}
+      ${lab(74, 326, "wall one")}${lab(74, 346, "cell thick")}${lead(74, 310, 74, 279)}
       <path d="M166 228H310V292H166Z" fill="${DEOXY}"/><path d="M166 228H310M166 292H310" stroke="${HEARTWALL}" stroke-width="9"/><path d="M166 228H310M166 292H310" stroke="${MUSCLE}" stroke-width="6"/>
       <path d="M208 232Q222 246 252 247M208 288Q222 274 252 273" fill="none" stroke="#5e2c22" stroke-width="3.4" stroke-linecap="round"/>
       <path d="M176 260H284" stroke="#000" stroke-width="2.4"/><path d="M298 260L284 253V267Z" fill="#000"/>
-      ${lab(238, 326, "Valve")}${lead(238, 310, 232, 276)}
+      ${lab(238, 326, "valve")}${lead(238, 310, 232, 276)}
       `, 320, 356),
     "The lumen is the space that blood flows through. The arrow shows blood pushing the valve open. If blood starts to flow backwards, the two flaps close. The drawings are not to scale: a capillary is far too small to see without a microscope.");
 }
@@ -1490,12 +1491,12 @@ export function bloodVesselSections() {
 export function coronaryNarrowed() {
   return picture("A narrowed coronary artery",
     diagram("Two cross-sections of a coronary artery with the same outside width. The healthy artery has a round lumen. In the narrowed artery, fatty material inside the wall pushes the lining inwards, so the lumen is much smaller.", `
-      ${large(80, 22, "Healthy")}${large(240, 22, "Narrowed")}
+      ${large(80, 22, "healthy")}${large(240, 22, "narrowed")}
       <circle cx="80" cy="98" r="58" fill="${MUSCLE}" stroke="${HEARTWALL}" stroke-width="2.4"/><circle cx="80" cy="98" r="38" fill="${OXY}" stroke="${HEARTWALL}" stroke-width="1.8"/>
       <circle cx="240" cy="98" r="58" fill="${MUSCLE}" stroke="${HEARTWALL}" stroke-width="2.4"/>
       <g transform="translate(16.6 -34.4) scale(1.0545)"><path d="M203 85.3A37 37 0 1 1 203 158.7A6 6 0 0 1 198.4 148.8C207.4 138 214 131 214 122S207.4 106 198.4 95.2A6 6 0 0 1 203 85.3Z" fill="${OXY}" stroke="${HEARTWALL}" stroke-width="1.8"/><path d="M172.4 97.8A43 43 0 0 0 172.4 146.2Q176 152.5 183 151C196 148 207 138 207 122S196 96 183 93Q176 91.5 172.4 97.8Z" fill="#e6bf6e" stroke="#72502d" stroke-width="1.6"/></g>
-      ${lab(34, 196, "Wall")}${lead(38, 180, 49, 135)}${lab(112, 196, "Lumen")}${lead(108, 180, 90, 112)}
-      ${lab(206, 196, "Fatty")}${lab(206, 216, "material")}${lead(206, 180, 211, 116)}
+      ${lab(34, 196, "wall")}${lead(38, 180, 49, 135)}${lab(112, 196, "lumen")}${lead(108, 180, 90, 112)}
+      ${lab(206, 196, "fatty")}${lab(206, 216, "material")}${lead(206, 180, 211, 116)}
       `, 320, 226),
     "The fatty material builds up in the wall of the artery and narrows the lumen. Less blood can flow through, so the heart muscle beyond it gets less oxygen.");
 }
@@ -1623,8 +1624,8 @@ export function phagocytosisStages() {
       ${step(100, 119)}${cell(154, 88, arms)}${germRod(186, 87, 0)}
       ${step(212, 234)}${cell(276, 88, round)}<circle cx="290" cy="90" r="14.5" fill="#fbfaf5" stroke="${WBCEDGE}" stroke-width="1.6"/>
       <g fill="${GERM}" stroke="${GERMEDGE}" stroke-width="1.3"><path d="M282 85a4 4 0 0 1 7 -2l-1 5h-6Z"/><path d="M293 84l6 1a4 4 0 0 1 -1 6l-5 -1Z"/><path d="M285 94l6 0l1 6a4 4 0 0 1 -7 -1Z"/></g>
-      ${lab(4, 162, "White blood cell", "start")}${lead(36, 146, 36, 112)}
-      ${lab(186, 162, "Pathogen")}${lead(186, 146, 186, 91)}
+      ${lab(4, 162, "white blood cell", "start")}${lead(36, 146, 36, 112)}
+      ${lab(186, 162, "pathogen")}${lead(186, 146, 186, 91)}
       `, 320, 174),
     "The white blood cell surrounds the pathogen, takes it in and digests it.");
 }
@@ -1640,13 +1641,13 @@ export const pathogenWithAntigens = (x, y, shape = "triangle") => {
 export function antibodySpecific() {
   return picture("An antibody fits only one type of antigen",
     diagram("The same antibody is shown twice. On the left, its two notched tips fit the triangular antigens on pathogen A. On the right, pathogen B has round antigens, and the antibody does not fit them.", `
-      ${large(80, 20, "Pathogen A")}${large(240, 20, "Pathogen B")}
+      ${large(80, 20, "pathogen A")}${large(240, 20, "pathogen B")}
       <path d="M160 8V236" stroke="#8a949e" stroke-width="1.4" stroke-dasharray="4 4"/>
       ${pathogenWithAntigens(80, 92)}${antibodyShape(80, 92.5)}
       ${pathogenWithAntigens(240, 92, "round")}${antibodyShape(240, 112)}
-      ${lab(8, 150, "Antigen", "start")}${lead(38, 134, 55, 99)}
-      ${lab(4, 196, "Antibody", "start")}${lead(42, 180, 78, 158)}
-      ${large(80, 230, "Fits")}${large(240, 230, "Does not fit")}
+      ${lab(8, 150, "antigen", "start")}${lead(38, 134, 55, 99)}
+      ${lab(4, 196, "antibody", "start")}${lead(42, 180, 78, 158)}
+      ${large(80, 230, "fits")}${large(240, 230, "does not fit")}
       `, 320, 240),
     "The antibody binds to the antigens on pathogen A, so pathogen A can be destroyed. It has no effect on pathogen B. White blood cells must make a different antibody for pathogen B. The drawing is not to scale.");
 }
@@ -1702,6 +1703,7 @@ export function outputOverTwoDays() {
 }
 
 export const gcseLearnFigures = {
+  "b1-diffusion": {after: 0, build: diffusionSpreading},
   "c5-bonds": {after: 2, build: bondEnergyLevels},
   "b2-digestion": [
     {after: 2, build: digestionOrgans},

@@ -14,7 +14,7 @@ window.NARAJOS_IP = {
   ],
   back: {
     href: "/alevel/#topic-a4",
-    label: "Return to Topic 4: Genetic information, variation and relationships"
+    label: "Return to Topic 4: DNA, variation & diversity"
   },
   next: {
     practice: {

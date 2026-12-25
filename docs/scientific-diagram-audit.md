@@ -206,7 +206,6 @@ Additional confirmed assessment diagrams (both original site assets, each used b
 | `public/assets/practice-diagrams/mitosis-cell.svg` | Human Biology F170 Challenge `cell-stage-anaphase`; name the stage of mitosis from where the chromosomes are. Unlabelled: the question asks for the stage. | Added and verified (20 December 2026) — the question used to describe the chromosome movement in words and asked "what stage is shown?" with nothing shown. Drawn as a simple cell with fibres from each end and two V-shaped chromosomes near each end, pointed ends towards the nearer end, no nuclear envelope and no pinching in, in the colours of the existing mitosis stages figure (teal cell, brown chromosomes). Accessible description in the figure registry names no stage. Rendered at 390 px in the real question: fits the width, no sideways scroll. Limit: one model cell (two chromosomes per end), not a micrograph; recognition on an unfamiliar real image is still open. |
 | `public/assets/practice-diagrams/chromatogram.svg` | Human Biology F173 Challenge `f173-chromatogram-transfer`; calculate Rf and interpret a match. | Updated and verified — P1: enlarged the existing measurement and lane labels, and adjusted the plate edge to accommodate larger front and baseline labels. Compared the actual question before and after at 320, 768 and 1280 px; positions, question cues and accessible description are unchanged. Incorrect-ratio feedback still works. Mobile front and baseline labels remain small; a larger question image needs a separate layout solution. Human Biology catch-up, visual-integrity and site checks passed. See Git history. |
 
-
 Focused Writing quadrats review: the model shows six equal sampling grids per patch, and the question asks which item defines one sample area. B describes the area around the grids in Patch A but its endpoint lay inside a grid; moved it into the patch outside the grids. The supplied counts, A target and assessed answer are unchanged. Compared model and question views before/after at 320, 768 and 1280 px; no page overflow observed. Keyboard selection of A, correct feedback, enlargement and focus return passed at 320 px. `node scripts/check-diagram-clarity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. P1 deferred: at 320 px large question targets overlap several grids and B/C approach or cross figure edges; a more spacious mobile arrangement needs contextual verification. Colour-vision, contrast, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
 Focused Writing insulation review: the model compares two cooling setups and the question asks students to identify the independent variable. On the 320 px question A was clipped at the top, B covered the wrapped-can heat arrow and C obscured the can label. Moved the three markers into available outer space while retaining their targets; the values and question demand are unchanged. Compared model and question views before/after at 320, 768 and 1280 px; no page overflow observed. Keyboard selection of B, correct feedback, enlargement and focus return passed at 320 px. `node scripts/check-diagram-clarity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Colour-vision, contrast, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
@@ -2597,7 +2596,6 @@ Discovery: the 14 `CS` / `csSVG` drawings in `public/gcse/index.html` appear in 
 
 Inspected all 14 generated choice questions at 320 px, representative tablet and desktop contexts, and the 320 px standalone LDR figure question. Compared representative choice views before/after at 320 and 1280 px; drawings and answers are unchanged. The standalone figure still exposes its shape description. The symbols use shape and line direction rather than colour alone; inspected an LED choice in dark theme, and calculated ink/background contrast of 13.30:1 in light and 12.49:1 in dark. `check-gcse-symbol-choice-descriptions.mjs` exercises all 14 choice questions, their unique radio names, keyboard selection and feedback at 320 and 1280 px, plus the standalone-figure accessibility path. Accuracy-target, GCSE selection, site and diff checks passed. The additional standalone and function-question review is recorded below. Browser zoom, colour-vision simulation and manual screen-reader checks remain. See the corresponding commit in PR #230.
 
-
 Circuit-symbol standalone and function-context follow-up: inspected all 14 “Name the symbol” figures and all 12 available “What does it do?” figures in their generated 320 px question contexts. The drawings use the same source as the previously reviewed choices, and their alternatives describe the visible geometry without naming the component. The paired questions display their text choices and Check control; no visual source change was made. `check-gcse-symbol-figures.mjs` checks all 26 generated contexts, their exposed alternatives, keyboard selection and correct feedback at 320 and 1280 px; the site and diff checks passed. Representative choice layouts at 768 and 1280 px were inspected in the preceding review. Further wide-layout inspection: reviewed the LDR name question and the LED and resistor function questions at 768 px, and the battery name and thermistor function questions at 1280 px. Their line shapes, prompt, choices and Check control were separated and readable. The diagrams and assessment were unchanged. The remaining standalone contexts at tablet and desktop widths, actual browser zoom, colour-vision and manual screen-reader behaviour remain to check.
 
 Deferred P1 — function-question ambiguity: generated thermistor questions can offer both “Its resistance decreases as temperature increases” and “Has a fixed resistance at a constant temperature”. A learner could reasonably consider the latter true under constant conditions. One such generated question was reproduced; whether and how to exclude that distractor needs subject review so the intended assessment demand is preserved. The diagram and question generator are unchanged. See the corresponding commit in PR #230.
@@ -2634,11 +2632,9 @@ Discovery: extracted live `DATA` question objects from `public/alevel/index.html
 | Venn sort: a8/invivo question 10 | `/alevel/#topic-a8`; Tap where each feature goes: in vivo cloning only, both, or the polymerase chain reaction (PCR) only. | Updated and verified — P1: headings no longer clip or overlap; Check no longer covers sorting controls. The overlap contains DNA amplification and polymerase involvement. Dense filled-view text remains deferred. |
 | Venn sort: p3s/controls question 7 | `/alevel/#topic-p3s`; Tap where each feature goes: control variable only, both, or control experiment only. | Updated and verified — P1: headings no longer clip or overlap; Check no longer covers sorting controls. The overlap contains contribution to validity. Dense filled-view text remains deferred. |
 
-
 A-level graph-choice follow-up: reviewed the four alternatives in all 14 actual question contexts at 320 px, and representative substrate questions at 768 and 1280 px. The curve descriptions and expected relationships match the depicted choices in the checked contexts. At tablet and desktop widths the sticky Check action covered the lower graph choices; scoped the action to ordinary document flow only when the question contains graph choices. Compared representative question renders before and after at 320, 768 and 1280 px. Other question types retain their sticky action. `check-alevel-graph-choice-audit.mjs` checks all 14 sets at 320 and 1280 px for descriptive radio names, keyboard selection, feedback and the scoped action layout; it also verifies a non-graph question retains the sticky action. `check-site.mjs` and `git diff --check` passed. The plotted curves and assessed answers are unchanged. Phone follow-up: added readable captions naming the existing horizontal and vertical axes, without changing the curves or assessed answers. Compared the substrate question before and after at 320 px; inspected the updated substrate, osmosis and oxyhaemoglobin contexts at 320 px and the substrate context at 768 and 1280 px. The graph-choice regression checks the captions against the original axis labels in every set at phone and desktop widths. A subsequent phone caption also identifies the already marked zero line in the osmosis choices without indicating which curve to select. Compared the question before and after at 320 px and inspected the updated question at 768 and 1280 px; the graph-choice regression checks the zero caption and preserves keyboard and feedback checks for all choices. Deferred P1: the SVG axis labels and the zero marker themselves remain small on phones; a roomier shared layout needs an assessment-sensitive design that preserves side-by-side comparison. Further theme, colour-vision, contrast, actual zoom, screen-reader and all-context tablet/desktop visual checks remain. See the corresponding commit in PR #230.
 
 Deferred P2: the early-PCR copy-number choice uses a smooth exponential sketch for counts after discrete cycles; check whether the instructional context should explicitly describe it as a trend through cycle values. The respirometer cumulative-uptake line begins slightly above the unnumbered horizontal axis; check whether it should start at the origin without changing the shared line used in other questions. No scientific model changes were made.
-
 
 A-level Venn follow-up: inspected all 11 empty and correctly filled question states at 320 px, and representative DNA/RNA, rod/cone, Hardy–Weinberg and control diagrams at 768 and 1280 px. The mark–release–recapture heading previously extended beyond the SVG; moved both headings to opposite in-bounds anchors, preserving font size. Compared the affected heading and sorting layout before/after on phone; inspected the updated views at tablet and desktop widths. The sticky Check action previously covered sorting rows, so it now follows the rows in document flow for Venn questions, as already done for graph choices. Changed the hint to “Choose a group for each item below” to match the actual controls. The items, circle relationships, answer ordering and descriptions are unchanged. `check-alevel-venn-audit.mjs` checks both headings stay in bounds and separate, alternatives, keyboard selection and correct feedback in all 11 contexts at 320 and 1280 px; graph-choice, question-interpretation, site and diff checks passed. Filled-view text is still very small on phones and some long terms cross circle boundaries; a roomier presentation is deferred. Other tablet/desktop contexts, dark theme, colour-vision, contrast, actual zoom, incorrect-response feedback and manual screen-reader checks remain. See the corresponding commit in PR #230.
 
@@ -2661,9 +2657,7 @@ Deferred science review: the DNA/RNA sorting question presents two strands as DN
 
 Source inspection of the A-level `GEN` definitions from the balance generator through `genQ` found explicit generated figure assignments only in `GEN.logs`; those sources are recorded here and in PR #198. This finding does not cover figures introduced by shared renderers, worked examples, other question banks or routes. Continue tracing those uses; this is not yet an exhaustive inventory.
 
-
 A-level doubling follow-up: in the level 1 questions, both figures show counts through generation/cycle 3, including eight; the generated question could ask for that exact count. Excluded only the three-step case from the starting-one binary-fission and PCR question ranges, retaining the same doubling model, worked scaffold, answer types and existing 4–10-step cases. The separate starting-many case remains unchanged. The sticky Check action covered the question and worked example, so it now follows the question in document flow when either doubling figure is used. Compared representative level 1 question renders before and after at 320, 768 and 1280 px. `check-alevel-doubling-practice.mjs` exercises both diagrams, the 4 and 10 boundaries, multiple-choice and numeric levels, alternatives, keyboard response and feedback at 320 and 1280 px. Graph-choice, Venn, question-interpretation, site and diff checks passed. Deferred P1: figure labels are small on phones. Deferred P2: the same figure appears both above the question and inside its worked example; consider removing the duplicate after checking the shared worked-example flow. Starting-many follow-up is recorded below; other worked-example placements, dark theme, colour-vision, contrast, actual zoom and manual screen-reader checks remain. See the corresponding commit in PR #230.
-
 
 A-level starting-many doubling follow-up: the generated practice question can start with five or more bacteria while the adjacent `dblBact` picture starts from one; its in-picture qualification is very small on phones. Added a readable figure caption identifying the one-bacterium example, including its reused worked-example placement. Compared the generated five-bacterium question before/after at 320 px and inspected updated 768 and 1280 px layouts. The diagram, calculation, question and options are unchanged. `check-alevel-doubling-practice.mjs` now checks the starting-many example caption and correct multiple-choice/numeric feedback at 320 and 1280 px as well as the existing starting-one cases. The example picture still appears twice when a worked example is open; a coordinated reuse change remains deferred. Further seeded cases, dark theme, contrast, colour-vision, actual zoom and manual screen-reader checks remain. See corresponding commit in PR #230.
 
@@ -2779,7 +2773,6 @@ Inspected the worked example with its surrounding explanation at 320, 768 and 12
 
 Discovery progress: the locally defined scientific stills in `school-catchup-year9-scaffolds.js` have now been matched to their mounted teaching or question contexts and recorded in this follow-up. Shared Year 9 models and the palisade asset remain grouped under their existing sources. Further route reuses and the accessibility checks noted in each entry remain open; table-only references are excluded. See PR #230.
 
-
 ## Year 9 cell-structure scaffold diagrams
 
 These stills in `public/assets/school-catchup-year9-scaffolds.js` appear in successive steps of `/science-catch-up/lesson/?topic=cell-structures`. The separately inventoried palisade-cell and root-cell assessment SVGs are reused alongside them.
@@ -2792,7 +2785,6 @@ These stills in `public/assets/school-catchup-year9-scaffolds.js` appear in succ
 
 Inspected the animal-cell state at 320 px, muscle state at 320 and 768 px, and plant comparison at 320 and 1280 px, in their actual lesson journey on the PR #198 branch. The first three associated questions were reached and answered with keyboard controls and positive feedback at 320, 768 and 1280 px. The teaching illustrations remain visible when each check opens, as deliberate scaffolding; no new assessment cues or source changes were added. Other width/state inspections, contrast, colour-vision, actual zoom, manual screen-reader and further reuse checks remain. See PRs #198 and #230.
 
-
 ## Year 9 transport scaffold diagrams
 
 | Source and teaching context | Outcome |
@@ -2802,9 +2794,7 @@ Inspected the animal-cell state at 320 px, muscle state at 320 and 768 px, and p
 
 Inspected both step-1 panels at 320 and 768 px and the gut panel at 320 and 1280 px in the actual lesson journey on the PR #198 branch. Inspected the step-3 question at 320 px: its separate assessment diagram supplies the concentration comparison without naming the process; the teaching panel is behind the question overlay. All three initial questions accepted keyboard responses and advanced with positive feedback at 320, 768 and 1280 px. No diagram or assessment content changed. Other width/state inspections, colour-vision, measured contrast, actual zoom, manual screen-reader and additional reuse checks remain. See PRs #198 and #230.
 
-
 Year 9 transport comparison follow-up: inspected both step-1 panels together in the 1280 px lesson, completing the earlier width coverage, and inspected a 320 px grayscale rendering. Headings, counts, arrows and carrier shape distinguish the two processes without colour; the intentional protein–membrane overlap remains clear. Calculated contrast against the panel background is 10.67:1 for text, 6.33:1 for membrane outlines and 7.26:1 for arrows; particle outline to fill is 3.60:1 and carrier outline to fill is 5.02:1. **Reviewed — no change.** Additional colour-vision simulations, actual browser zoom, manual screen-reader use and other reuse contexts remain to check. PR #230.
-
 
 ## Year 9 exchange surfaces and dissolved ions
 
@@ -2815,7 +2805,6 @@ Year 9 transport comparison follow-up: inspected both step-1 panels together in 
 
 Inspected the actual guided question and the worked example at 320, 768 and 1280 px on the PR #198 branch; the relevant questions were answered with keyboard and positive feedback at all three widths. The solution and molten figures place electrode polarities on opposite sides, but each uses explicit signs and correct arrow directions; consider consistent orientation as a P2 follow-up only if it helps comparison without changing meaning. The shared air-sac and molten-salt sources remain recorded in PR #198. Colour-vision simulation, measured contrast, actual zoom, manual screen-reader and additional reuse checks remain. No source changes. See PRs #198 and #230.
 
-
 ## Year 9 brine and tissue-growth diagrams
 
 | Source and context | Outcome |
@@ -2824,7 +2813,6 @@ Inspected the actual guided question and the worked example at 320, 768 and 1280
 | `mitosisInTissues()` in the same file, `/science-catch-up/lesson/?topic=mitosis`, step 3 | Reviewed — no change. The simplified skin and root-tip examples connect the separately inventoried mitosis model to repair and growth, with captions identifying both contexts. |
 
 Compared the brine lesson before and after at 320 px and inspected the updated teaching view at 768 and 1280 px. The labels remain inside their respective areas and clear of the two arrows; the separate question contains no added answer cue. Inspected the tissue-growth example at 320, 768 and 1280 px on the PR #198 branch. For both journeys the first three questions accepted keyboard answers and advanced with positive feedback at 320, 768 and 1280 px. Catch-up visual-integrity, site and diff checks passed. A subsequent 320 px grayscale rendering retained the labels and both arrow directions. Calculated source-colour contrast is 5.81:1 for the cell text, 5.77:1 for the brine text, and at least 6.66:1 for the blue arrows against their backgrounds. A dark colour-scheme preference retained the same light appearance in the checked page. The diagram still scales down on phones; further enlargement, colour-vision simulation, actual zoom, manual screen-reader and additional reuse checks remain. The earlier separate particle-count ambiguity in the main osmosis model remains deferred in PR #198. See PRs #198 and #230.
-
 
 ## Year 9 lamp-efficiency worked diagram
 
@@ -2855,7 +2843,6 @@ Inspected all five representative 320 px final reduced-motion Reteach states in 
 | Gene-expression overview canvas in `public/teaching/simulations/molecular-biology/index.html`, `/teaching/simulations/molecular-biology/`, Gene expression → Overview | Deferred — P1: the fixed overview contains a cell, nucleus, chromatin, gene, mRNA and ribosome, with numbered control points; its embedded labels and right-hand explanation become unreadably small at 320 px. A compact canvas arrangement or accessible alternative needs coordinated work with the separate simulation audit because the drawn regions are selectable. |
 
 Inspected the initial overview at 320, 768 and 1280 px and the selected epigenetic-control state at 320 px on the PR #198 branch. Keyboard activation of the first numbered control produced a readable description outside the canvas at all three widths; other control states remain to inspect. The previous unqualified statement that every cell carries the same genes was subsequently corrected as described below. The epigenetic description still needs subject review; the underlying model is unchanged. Contrast, colour-vision, actual zoom and manual screen-reader checks remain. No simulation behaviour or source changed. The initial states of the other five process tabs were discovered through the activity; determine whether any contain independently reviewable static reference components before closing that discovery. See PRs #198 and #230.
-
 
 Gene-expression overview wording follow-up — **Updated and verified, P2**: changed the canvas subtitle and corresponding fallback description from an unqualified “every cell” claim to “most body cells” sharing the same genes. This preserves the intended gene-expression comparison while allowing for exceptions. Compared the rendered overview before and after at 1280 px and inspected the updated 320 and 768 px views; only the wording changed. A browser check exercised all three control-point buttons and all nine part buttons by keyboard at 320, 768 and 1280 px, confirming their pressed states and descriptions, with no page errors; the site and diff checks passed. The unreadably small phone canvas labels remain deferred for coordinated simulation-layout work, as do subject review of the epigenetic wording, colour-vision, contrast, actual zoom and manual screen-reader checks. See PR #230.
 
@@ -3113,16 +3100,13 @@ Traced the `showQ()` / `renderExtra()` paths in `public/gcse/index.html` against
 
 Adjacent usability finding, outside diagram scope: in the sampled 320 px tick-table and microscopy-card questions, the sticky Check control covers response content. This needs a separately scoped question-layout review; no question or layout changed here. PR #230.
 
-
 ### GCSE radiation Venn clarification
 
 The earlier beta-only statement “stopped by a few mm of aluminium” was also true of alpha. Changed it to “Passes through paper; stopped by a few mm of aluminium”, matching the existing explanatory feedback. Learners still classify radiation by its penetration, and the question, correct category and other items remain unchanged; the new wording does not name the answer. Compared the actual initial and completed phone questions before and after, and inspected completed states at 768 and 1280 px. The longer completed label fits the checked region, although all completed text remains small on phones. `check-gcse-venn-audit.mjs` verifies the clarified statement, the unchanged alpha-paper category, keyboard sorting, correct feedback and grouped alternative at 320, 768 and 1280 px; GCSE selection, site and diff checks passed. The earlier mobile text-summary trial remains reverted; evaluate any new summary against the other deferred assessment-science concerns. Colour-vision, measured contrast, actual browser zoom and manual screen-reader checks remain. PR #230.
 
-
 ### GCSE meiosis Venn qualification
 
 The completed diagram and its feedback previously stated without qualification that all gametes are genetically different. Added “usually” to the assessed statement, feedback and related lesson key idea; the learner still distinguishes the same meiosis characteristic from mitosis, and the category and other items are unchanged. Compared the rendered phone question and feedback before and after, and inspected the completed tablet and desktop states. The longer text fits its checked region but remains small on phones. `check-gcse-venn-audit.mjs` checks the wording, unchanged category, key idea, keyboard sorting, correct feedback and grouped alternative at 320, 768 and 1280 px. GCSE selection, site and diff checks passed. Colour-vision, measured contrast, actual browser zoom and manual screen-reader checks remain. PR #230.
-
 
 ### GCSE circuit Venn clarification
 
@@ -3132,11 +3116,9 @@ The previous statement “Adding a resistor lowers total resistance” omitted h
 
 Tested a one-column phone layout for atom and single-ion choices. Compared the calcium-atom question before and after at 320 px and inspected the trial sodium-ion and oxide-ion questions at 320 px. The larger figures make electron marks easier to count, but the four alternatives become widely separated vertically and require substantial scrolling to compare. Reverted the trial because the impact on comparison and working memory is uncertain. A selectable enlargement or another assessment-sensitive comparison layout needs design and verification across the shared choice families; no diagram, answer or interaction changed. Existing small-mark findings remain open. PR #230.
 
-
 ### A-level bark-ringing assessment
 
 Reviewed both `ringFig` questions in `/alevel/#topic-a3`: the figure shows swelling above the removed bark and a narrow section remaining across the gap. The first asks what the observation supports; the second asks for a likely root consequence and its reason. Changed the alternative from naming the unlabelled central tissue to describing its visible shape, so it does not resolve a distractor for nonvisual learners. Changed “The ring remains in place” to “The gap remains” in the second prompt, and put Check in document flow for these two figures. Answers, feedback and drawing remain unchanged. Compared the phone question before and after, inspected the second question at 768 px and first at 1280 px, and inspected the second-stage phone question. `check-alevel-ring-figure.mjs` exercises both contexts, the non-answer-revealing alternative, keyboard selection, both second-question stages and correct feedback at 320, 768 and 1280 px. A-level graph-choice, site and diff checks passed. The schematic is simplified; provenance, measured contrast, colour-vision, actual browser zoom and manual screen-reader checks remain. PR #230.
-
 
 ### A-level action-potential graph contexts
 
@@ -3451,7 +3433,6 @@ A-level ecology recap sizing: traced the three renderer mappings to their respec
 
 In `/ks3/particles/#activity-syringe`, pupils should recognise that the piston moves towards the sealed end while the same gas remains trapped. The syringe, direction arrow and labelled leaders make the initial setup recognisable; the caption states the constant-temperature assumption. Inspected the teaching view at 320, 768 and 1280 px and the first point-selection question at 320 and 1280 px. The question retains its unlabelled letter targets and does not reveal the answer. **Reviewed — no change.** A single still cannot show the reduced volume or more frequent collisions; the preceding lesson explanation and interactive model address the changing state. A paired before/after teaching still could be considered in a coordinated pedagogical review, without changing the assessment or simulation. Other question states, contrast, colour-vision simulation, actual zoom and manual screen-reader checks remain. PR #230.
 
-
 KS3 syringe remaining questions: inspected the choice, ordering and written-explanation disclosures at 320, 768 and 1280 px in the actual lesson. These do not repeat the diagram: pupils refer back to the model above. The ordered statements connect inward piston movement, reduced volume, more frequent wall collisions and increased pressure at the stated constant temperature; the written prompt asks for the same causal chain. At phone width this requires scrolling back to the figure, but duplicating or redesigning the model needs a coordinated pedagogical decision. No change made. Keyboard selection and correct feedback for the choice and ordering states, and the written explanation comparison, passed at all three widths. PR #230.
 
 ### KS3 complete-circuit novice revisit
@@ -3740,16 +3721,13 @@ The same pass raised the smaller labels in four Human Biology diagrams in the sa
 
 **Coverage note.** `docs/catchup-visual-coverage-alevel.md` counts only shared figures, so it shows 151 of 171 A-level concepts with “No shared figure mapped”. In the rendered site, 149 of 171 concept pages show at least one figure before the learner starts. Of the other 22, 16 are passage-reading and consolidation pages. The rest are the microscope, active transport, cell-mediated response, B-cell and HIV pages, which have figures in their steps, and species and courtship behaviour, which has a photograph.
 
-
 **Updated and verified — Human Biology airway narrowing figure, 13 December 2026.** `public/human-biology/airway-narrowing.svg` (F171 COPD lessons) was two plain circles labelled "Wider" and "Narrowed". It is redrawn with the subject teacher from the AQA (June 2010 BLY3F) and CCEA bronchiole cross-sections: healthy and COPD sections of equal outer size, each with a dashed muscle ring, an airway wall and a folded lining around a white air passage. The COPD section keeps the same muscle thickness; its wall is thicker, its folds deeper and it holds labelled mucus. Shared labels sit between the sections with black straight lines to both. Alt text and captions in `teaching-f171.js` and `f171-oxygen-teaching-figures.js` updated. Checked in the F171 1.2.1 lesson at 320 and 768 px; text is about 14 px at 320 px.
 
 **Updated and verified — GCSE "Water entering a root hair cell" figure, 15 December 2026.** `rootHairOsmosis` in `public/assets/gcse-more-step-visuals.js` (GCSE plant transport lesson) had the hair pointing left, no nucleus or vacuole, a straight arrow and coloured labels. It now follows the cells and organelles convention in `docs/diagram-standard.md` in soft colour: horizontal cell with the long thin hair to the right, pale wall band with the membrane close against it, pale cytoplasm, white irregular vacuole and a solid nucleus in the body only. Water is a thin wavy arrow crossing the wall and membrane into the hair, labelled at its start. All labels and label lines are black. Alt text and caption updated. No GCSE or A-level muscle cell figure exists, and the A-level root pathways figure shows water routes rather than cell structure, so neither was changed. Checked at 360 and 700 px.
 
 **Updated and verified — KS3 Forces "Forces on a pupil sitting still" figure, 16 December 2026.** `sittingStill` in `public/assets/ks3-catchup-models.js` drew the pupil as a stick figure on a chair, which could distract pupils from the forces. It now shows a plain, realistic pupil seen from the front, sitting cross-legged on the floor with hands on knees. As in a free body diagram, both arrows start on the pupil and point outwards: the weight arrow down from where the pupil meets the floor, the reaction force arrow up from the top of the head. Both are 500 N, the same length, and labelled beside their arrowheads. Labels are black. The lesson text and take-home line now say the floor pushes up, to match. Checked in the KS3 forces lesson at 320 and 768 px with no console errors and no sideways overflow.
 
-
 **Updated and verified — three deferred P2 diagram items, 16 December 2026.** Year 8 distance–time graph (`dtgraph`, Reteach cards), cholinergic synapse release figure (`public/assets/practice-diagrams/synapse-release.svg`) and A-level phospholipid figure (`a1/lipids/1`). Each was rendered at about 360 px wide and checked; details are in the updated rows above.
-
 
 **Practice-diagram label lines, 16 December 2026.** Label lines drawn by `public/assets/diagram-practice.js` are now black and no longer end in a dot, matching `docs/diagram-standard.md`. This applies to every practice diagram.
 
@@ -3872,8 +3850,6 @@ Eight initial/correctly filled contexts320/390/768/1280 × light/dark pass keybo
 
 Prok follow-up: two normal320/1280-light lesson journeys pass, including preliminary bacterial-DNA question, partial placement Reteach/Back preservation, completion/explicit Check and checked feedback/six-entry list after Reteach/Back. No injected queue or substituted response. This closes that limited return-verification gap; dark returns/native zoom remain untested. Both diagrams’ filled-label layout findings remain open. Evidence: /workspace/check-hiv-{before,after}-current.mjs, hiv-{before,after}-current-results.txt, check-hiv-after-vision.mjs and four vision captures, hiv-cell-regression-results.txt; check-prokaryote-normal-return.mjs/results/images; identification-palette-combined-cell-results.txt. Prior audit descriptions of a palette candidate as unimplemented are superseded by this tested local repair, not a production claim.
 
-
-
 ### 17 December — blood-pressure and exercise-risk sources revisited on main
 
 **Two sources/two assessment consumers, Deferred pending the following candidate verification/delivery.** Current main86cf7b77 public/alevel/index.html: FIGS.ebBP, a3/cvd cardiovascular-risk question; FIGS.ebBand, p3e/graphread evidence question. Intended ideas: distinguish means from spread and recognise overlapping versus separated ranges; avoid inferring significance or cause from SD bars alone. Source use scan finds one authored DATA question each. Reviewed actual question/choices at320/390/768/1280 ×light/dark (16 placements), plus tablet captures; keyboard/correct feedback passes. Inspected phone light both sources, phone dark exercise, desktop dark BP and both light tablets. Both have9.304px supporting text on phone. Nearby captions supply quantities/key but do not make the numerical scale legible: P1. Font bounding boxes protrude beyond BP frame for title/key; inspected glyphs do not establish serious clipping, so do not inflate this into a major graphical failure.
@@ -3885,7 +3861,6 @@ Checked fresh open PR list and patches for all15 PRs editing the A-level page; o
 **Local BP candidate only:** supporting font20 including appended key; local frame -36 -46 376 322, move key above plot, move y title left8units and group title down16units. At320light supporting text14.0217px; no label shrinking. Eight width/theme question renders pass text-frame bounds/keyboard/correct feedback; inspected phone-light and desktop-dark before/after. Existing complete error-bar regression passes. Independent comparison confirms identical plotted marks/axes/ticks/grid/error bars and aria-label, byte-identical shared helpers and every other page byte unchanged. No question/answer or shared renderer edit. Exercise graph has no candidate edit yet. Candidate colour/contrast, normal return, actual zoom and final release-head checks remain; no production or whole-audit completion claim.
 
 Evidence: /workspace/check-bp-band-before.mjs, bp-band-before-results.txt and bp-band-before-*.png; initial bounds assertion stopped before captures, separate exploratory rerun records failures without treating them as passes. Tablet probe/captures check-bp-band-tablet.mjs; check-bp-candidate.mjs/bp-candidate-results.txt/images; bp-geometry.mjs; bp-maintained-error-results.txt. Candidate on audit/bp-band-current; separate #476 and #889 changes retained in their own delivery branches.
-
 
 ### 17 December — BP local verification completed and current main preserved
 
@@ -3899,7 +3874,6 @@ Native shared Chromium on local candidate127.0.0.1:45777, normal sequence throug
 
 Evidence: bp-access-results.txt and bp-vision-*.png; bp-current-main-{geometry,error,site}-results (geometry command output recorded by execution, script bp-current-main-geometry.mjs); bp-candidate-tablet-results.txt/capture. No exercise-risk candidate edit in this commit; old #483 remains unchanged pending coherent source reconciliation. #47632c9c0c9 fresh CI still running; merge only after full gates/readiness checks. GIF recommendation remains **no** for BP.
 
-
 ### 17 December — exercise-risk label repair verified locally
 
 **Updated and verified locally; delivery pending.** FIGS.ebBand, one p3e/graphread assessment use. Supporting font20 (minimum14.0217px at320light), local frame -36 -46 376 342, y title moved left, x tick labels/title lowered and two legend samples/text rows moved above the data. All curves,0–60/0.2–1.4 scales, tick marks, SD calculation, accessible data and question/feedback unchanged. One label/spacing repair, no scientific mechanism or assessment-demand change. Independent combined BP/Band comparison against main946254a2 confirms every plotted mark and accessible data unchanged; only Band legend sample y positions differ, with style/length retained. Shared helpers and every non-target page byte match main. An obsolete BP-only outside-page assertion failed after the deliberate Band edit; combined two-source probe fixes the scope and passes, rather than treating that old assertion as a product failure.
@@ -3909,7 +3883,6 @@ Eight width/theme fixtures pass frame bounds, keyboard selection and positive fe
 Actual shared Chromium local45777 normal sequence through question13of19, no Skip ahead/injected queue. Reloaded to load edited helper, checked actual viewBox matches candidate. Inspected legend, complete curves/scales, titles and caption at200%/400% (popup and read-only ratio2/4,width590/295); no page overflow, restored100%. Native light only. Direct pointer MCQ selection automatically checked the first warm-up; attempted explicit Check locator therefore had no match. Inspected positive feedback and continued with observed automatic-check behaviour, no product edit. This is distinct from the explicit keyboard Check in headless regressions.
 
 Evidence: check-band-candidate.mjs/band-candidate-results.txt; check-band-access.mjs/band-access-results.txt, all band-vision-*.png and band-candidate-*.png; check-band-normal-sequence.mjs/band-normal-sequence-results.txt/images; bp-band-geometry.mjs/bp-band-geometry-results.txt; bp-band-maintained-results.txt/bp-band-final-site-results.txt; /workspace/shared/diagram-audit/band-native-400-{plot,caption-upper,caption-lower}.png. GIF **no**: fixed observational-data comparison, not motion. Dataset provenance/calibration, manual screen reader/physical device and production verification remain; no clinical/causal claim added.
-
 
 ### 17 December — #483 current-main reconciliation
 
@@ -3923,8 +3896,6 @@ Rehearsal with #47632c9c0c9 found historical-ancestry conflicts in the A-level p
 
 Combined inherited/current-main source passes the48-placement retained regression and site91pages/27scripts/635links check. Main-relative diff is3files, whitespace clean. Full release-head CI and #476 delivery remain required before #483 can merge.
 
-
-
 ### Scatterplot/rate–temperature current-main candidate — #481 follow-up
 
 **Two canonical sources, one assessment consumer each; P1 phone labels.** Main2d9a136e, public/alevel/index.html: ebScatter in p3e/graphread tests correlation versus causation and interpretation of r/P; rateTemp in p3e/wordp3 tests a numerical description with units. Inspected original question/options/caption contexts before/after at320/390/768/1280 ×light/dark (16 placements per version, test-fixture selected original question objects). Representative phone-light/dark, tablet and desktop renders inspected; all eight grayscale/CVD captures inspected. Current9.30px phone ticks become14.02px. Local20-unit text, extra frame/axis spacing and scatter correlation annotation above the plot. No shared renderer/style, questions, answers, numerical alternatives or rate data table changed.
@@ -3935,9 +3906,7 @@ Retained error-bar regression48 placements passes; annotation20px expectation re
 
 **Deferred — release/verification refresh.** Candidate on audit/scatter-rate-current in /workspace/Narajos-scatter-rate-current; reconcile into existing #481 oldhead1e2bcaea/baseaudit/enzyme-graph-review after #479, preserving delivered #476/#483 and newer owner changes. No competing PR. Native zoom, normal non-injected journeys/return limits, fresh hosted gates and production verification remain before delivery. Existing Paper3 teaching-return P1 must remain explicit; no fixture pass establishes a return journey. Evidence /workspace/check-scatter-rate-{before,candidate,access}.mjs, scatter-rate-{before,candidate,access,maintained-rate,maintained-error,site}-results.txt and before/after/CVD PNGs.
 
-
 Scatter/rate verification continuation: /workspace/check-scatter-rate-normal-sequence.mjs passes8 real non-injected target encounters (two sources ×320/1280 ×light/dark), keyboard answers/positive feedback, exact helper equality, min14/bounds/reflow; rate data table opens by keyboard. No Reteach/Back success claimed: existing Paper3 baseline limitation retained. Native shared Chrome reached rateTemp at wording-question2 and ebScatter at graphread-question14 through normal UI responses, no queue injection. Both inspected at actual200%/400% (ratios2/4,widths590/295), all title/scale/mark/annotation/caption regions checked by scrolling, no horizontal overflow; rate data table keyboard-opened and inspected at400%. Restored100%. Light native only; dark width/theme checks separate. Pointer sort auto-check advanced after the explicit act click; inspected current question before continuing, no product change. Candidate local verification now complete for this scope; provenance/manual screen-reader/physical-device limits remain. Reconcile #481 preserving exact #4796121914b as a release dependency; do not deliver inherited enzyme work ahead of its own gates and live verification.
-
 
 #481 delivery reconciliation: ordinary main merge36dfd77e plus exact #4796121914b dependency merge59c3adf9 preserve currentmain2d9a136e and all reviewed helpers/tests. Initial future-squash rehearsal exposed audit-log append conflict only; moved this PR's entry before the existing F171 screening heading (13a05c7f), preserving inherited #479 tail unchanged. Rehearsal against local-only synthetic #479 squashaae193b4 then clean (tree4ed35246). This synthetic commit is not a real release, not pushed and not a branch update. Combined enzyme40, error-bar48, rate8 placements and site91/27/637 pass; all three helper equality checks and non-target page isolation pass. Keep draft until #479 green/merged/live and fresh own gates pass, then verify actual-main merge tree and narrowed4file scope. No force push or safeguard bypass.
 
@@ -3953,7 +3922,6 @@ Before/after inspected in actual guided/recap contexts with nearby explanation/q
 
 GIF **no**: simultaneous row/column comparison is the teaching job; motion would not repair small labels. No current question-feedback/return, native zoom, physical-device or manual screen-reader claim. Other assets and broader lesson quality remain outside this local repair. Evidence: /workspace/check-screen-outcomes-context.mjs, screen-outcomes-{before,after}-results.json/txt and screenshots; check-screen-outcomes-access.mjs/results, four vision captures, screen-outcomes-regression-results.txt. Source branch audit/screening-outcomes-readability, worktree /workspace/Narajos-screening-outcomes-readability, based on current main12f6d41f; fresh hosted gates and eventual production verification required before release. Broader audit discovery remains incomplete.
 
-
 ### 17 December — Paper3 label candidate saved against current main
 
 **Deferred pending final verification/delivery — two revisited sources, three assessment uses.** FIGS.ebSeedlings and FIGS.ebStomata in public/alevel/index.html, Paper3 p3e. Current-main candidate expands only each figure frame/margins, sets supporting text including the SD key to20 SVG units, wraps category labels onto two lines and moves the key/x-axis title clear of those labels. At320px light, supporting text is14.327px (baseline9.304px). Numerical tick glyphs inspected in context: readable, despite overlapping font line boxes; no automatic geometry-based repositioning. Bars, error-bar endpoints, numeric ticks/grid/scale and both aria-label data strings compare exactly equal to the saved main baseline. Shared svg/gx/gy/r6/ebAxes/ebBar/barsFig/sdKey declarations are byte-identical. No assessment answers, alternatives or statistical claims changed. GIF **no**: a simultaneous fixed-data comparison is the task.
@@ -3964,9 +3932,7 @@ Site check passes90pages/27inline scripts/627links; diff whitespace check passes
 
 Evidence: /workspace/paper3-error-{prototype20,maintained,vision,site,visual}-results.txt; check-paper3-error-prototype20.mjs, check-paper3-error-vision.mjs; /tmp/paper3-geometry.mjs compares plotted markup and shared helper declarations. Candidate is saved on audit/paper3-error-bars-current, not deployed.
 
-
 **#476 reconciliation:** ordinary merge from historical head6bd0a259 to current main5e8afadf; resolve all paths to the current-main tree, then apply only the two candidate helpers, retained/extended error-bar check and this concise audit entry. The87 historical commits remain in ancestry but their unrelated source differences are not imported. Final diff against current main must contain exactly these three files. Candidate9f8ca451 retained separately; no force push. Draft remains pending final checks; earlier text describes the pre-reconciliation checkpoint.
-
 
 ### 17 December — Paper3 contrast, native zoom and existing return limitation
 
@@ -3980,13 +3946,11 @@ Actual shared Chromium local candidate: normal question sequence to stomatal t-t
 
 Full visual suite running on the earlier equivalent candidate source via external system-Chromium launch shim; not yet claimed passed. #8895910 still waits for its chromium-checks job; completed latest-head gates are green. Neither PR newly merged in this checkpoint.
 
-
 ### 17 December — Paper3 release reconciled after screening delivery
 
 Ordinary main946254a2 merge resolves only the audit-log append conflict: preserve current-main whole document including delivered #889, then append the exact prior Paper3 entries. Both target helpers byte-identical to2c410a81; every non-target page byte matches main946254a2, preserving #870/#891/#892/#893/#894 and owner CI repairs. Combined-source48-placement retained/extended error-bar check and site check90pages/27scripts/629links pass. Final main-relative diff remains3files and whitespace check passes. Fresh hosted gates required on this merge head; earlier2c410a81 runs cannot qualify it. No force push.
 
 Additional native seedling review: normal shared Chromium sequence through actual question16, no Skip ahead/injected queue, inspected key/0–18scale/error bars/categories/caption at200%/400% (ratio2/4,width590/295), no page overflow; restored100%. Together with earlier stomata review, both graph sources have light-desktop native zoom evidence. Dark viewport/theme sweeps remain distinct from native-dark testing. /workspace/shared/diagram-audit/paper3-seedling-native-400-{middle,caption}.png. Existing Paper3 teaching-return failure remains separately deferred; no routing edit added.
-
 
 ### Enzyme error-bar graph: current-main review and saved candidate
 
@@ -3998,12 +3962,9 @@ Retained scripts/check-alevel-enzyme-error-bars.mjs assertions plus40 width/them
 
 **Deferred — delivery/verification refresh:** saved candidate on audit/enzyme-current-review in /workspace/Narajos-enzyme-current-review. Reconcile into existing #479 (oldhead3462f8d5/baseaudit/seedling-graph-labels) through current-main-safe ancestry; no competing PR opened and no oldhead blindly delivered. Native zoom, new CVD/contrast verification, current shared-file ownership refresh, full hosted gates and production verification still required. Existing numerical-alt/assessment equivalence decision remains deferred for subject/accessibility judgement; do not remove nonvisual data or add answer cues. This local viewport/interaction pass does not resolve that separate design issue or establish whole-site completion.
 
-
 Enzyme verification continuation: native shared Chrome reached trend question2 through normal warm-up/Continue, no injected queue. Inspected key, all means/error bars, axes/ticks/titles and phone captions by vertical scrolling at actual200% (ratio2,width590) and400% (ratio4,width295); no horizontal overflow; restored100% (ratio1,width1180). This is local light desktop, not native dark or production. Eight width/theme contrast probes pass on actual white figure: text8.0228:1, axes/error bars13.1183:1, mean6.3485:1. Inspected achromatopsia/deuteranopia/protanopia/tritanopia phone captures: line/points/error bars remain distinguishable; no colour-only category meaning. /workspace/check-enzyme-access.mjs and enzyme-access-results.txt. Fresh changed-line scan of11 other open A-level-index PRs finds no ebEnzyme target-name edits (#905/#835/#834/#831/#822/#818/#530/#529/#483/#481/#280). #479 converted to draft before ancestry reconciliation. Subject/accessibility equivalence and empirical provenance remain deferred.
 
-
 #479 delivery reconciliation: ordinary main merge866f7e04 resolves historical conflicts to current maina916b099 plus exactly the reviewed enzyme helper, retained-test additions and this scoped record. Main-relative scope3files; no force push. Candidate/delivery page and retained-test files identical. Reconciled enzyme40 placements, adjacent six error-bar variants48 placements and site91/27/637 all pass; main-relative whitespace check clean. Generic merge-parent whitespace check also reported existing main whitespace in unrelated inherited files; none changed here. PR now draft against main, pending fresh hosted gates. Native/CVD/contrast continuation above closes those local limits; production, manual screen-reader, empirical provenance and assessment-equivalence judgement remain open.
-
 
 ### RP2 authored micrograph-marker review — four composites
 
@@ -4076,7 +4037,6 @@ Noted but left unchanged: the ribosome is drawn as one oval, and ATP synthase as
   - **Stage 2, "The AVN delays the signal":** arrows run down either side of the septum to the apex.
   - **Stage 3, "Ventricles contract from the apex upwards":** a new panel shown with stage 2. Arrows run up the Purkyne tissue in both ventricle walls.
 
-
 ### GCSE assessed electron choices — narrow-layout readability
 
 Canonical source: `public/gcse/dotx.js` drawings, reused by `public/gcse/index.html` diagram-choice wrapper. **Updated and verified locally**; delivery commit accompanies this entry, hosted checks/production pending. Same sources/options counted once, not once per width.
@@ -4108,7 +4068,6 @@ Ten overlapping A-level-page PR patches checked: #947/#930/#835/#834/#831/#822/#
 
 Remaining before release: native zoom, refreshed simulated CVD/contrast with final leader routes, hosted gates and production verification. No physical-device/manual screen-reader claim; draft only until those gates close. GIF **No**: static structural identification; HIV replication is a separate teaching mechanism and not a reason to animate the assessment. Broader model/recognition redesign deferred, not undertaken. Evidence /workspace/hiv-current-refresh-results.txt, hiv-spacing-elbows-results.txt, hiv-clearance-90-results.txt, hiv-normal-return-current-results.txt, hiv-spacing-{cell-regression,site}-results.txt, hiv-long-wrong-final-*.png and HIV current/trial renders. These are workspace evidence, not committed product images. This entry accompanies the candidate product commit; PR reference recorded in cumulative checkpoint.
 
-
 ### Prokaryotic identification — local label and DNA-pointer repair grouped with #957
 
 Canonical `FIGS.prokA`, public/alevel/index.html, one authored `/alevel/#lesson-a2-prok` assessment. Learner should distinguish capsule/wall, flagellum, plasmid, main circular DNA and ribosome by tracing each leader; nucleus remains the distractor. P1: filled phone circular-DNA panel hides the boundary/nearby ribosome relationship. Enlarging the view also confirms its existing leader ends below the main DNA stroke. No change to bacterial structures or assessed demand.
@@ -4122,7 +4081,6 @@ Native local Chrome normal warm-up→question2, keyboard six placements, inspect
 Coordination:11 open A-level-page PR patches show no prokA target edits. Integrate with draft#957's HIV label repair because these adjacent constructors share the retained cell regression; no competing prokaryote PR. The exact verified prok helper/anchors/test were applied to /workspace/Narajos-hiv-label-clearance, proving every HIV/shared/non-prok page byte identical to reviewed24d29e82. **Updated and verified locally:** combined source passes both90-case suites (180 placements), retained cell regression, site and whitespace checks. Full fresh hosted gates/reviews/main merge rehearsal and production verification remain pending. GIF **No** for fixed cell identification. Wider cell diversity/model redesign and other animal-cell layouts remain Deferred.
 
 Evidence: /workspace/prok-current-refresh-results.txt; prok-clearance-{third-trial,90,normal-return,cell,site,vision}-results.txt; prok-clearance-trial-*.png and four prok-clearance-vision-*.png. Combined outputs cell-clearance-combined-{hiv,prok,regression,site}-results.txt. Standalone experiment worktree /workspace/Narajos-prokaryote-label-clearance; exact narrow patch preserved at /workspace/prok-clearance-product.patch. Prepared production probes check-hiv-clearance-live.mjs and check-prok-clearance-live.mjs syntax-check only, not run before delivery. Workspace screenshots are evidence, not product assets. Grouped commit accompanies this entry on audit/hiv-label-clearance in draft#957; no live claim.
-
 
 Combined #957 local verification also supersedes the historical HIV entry's native/CVD pending limits: exact HIV24d29e82 helper unchanged; inspected normal HIV MCQ→question2 native200/400 light correct state, five labels reachable by vertical scroll, no overlap/horizontal overflow, positive keyboard Check/five entries, restored100%. Four final320light vision modes inspected; leader/white13.118, leader/envelope11.562, leader/capsid8.647, RNA/capsid3.778 and dot outline/fill7.495:1. No physical-device/manual AT/native-dark or production claim. Existing four normal draft/checked returns per diagram remain separate evidence; no injected queue in those journeys.
 
@@ -4173,7 +4131,6 @@ Actual native Chrome200% (ratio2,width590) and400% (ratio4,width295) comparison 
 Measured actual text contrast in both themes: minimum6.163:1 against light figure background,6.552:1 against white dark-theme figure background. Four320px simulated achromatopsia/deuteranopia/protanopia/tritanopia images inspected: shape/count and direct words retain essential distinction. Evidence: `/workspace/gas-exchange-{variants-current,variants-after}-results.txt`, `gas-exchange-{current,after}-{surface,healthy,thick}-*.png`, `alveoli-surface-access-results.txt` and four `alveoli-surface-{vision}.png`; workspace evidence is not committed asset content. Source/entry committed together on `audit/alveoli-surface-label-size`; PR reference to be recorded in cumulative checkpoint.
 
 **Deferred — remaining shared-airSac context/scientific clarity review.** This closes Year9 thin-wall healthy/thicker visual-context refresh only, not all KS3/GCSE reused placements or the worked-example disclosure. Current arrowhead stops in the shaded barrier short of the blood boundary (owner#850 intentional geometry); surrounding prose says oxygen enters blood. Assess any novice endpoint ambiguity across contexts with owner science before changing it; no competing arrow/barrier repair here. airSac(false,false), GCSE respiration-exercise and optional worked-example current contexts remain Not reviewed. Surface comparison's anatomical simplification is stated; further anatomical/quantitative redesign is outside this font repair. Existing lesson animation is reused, not duplicated.
-
 
 ### Current clonal-expansion teaching diagram — local label-size repair
 
@@ -4359,7 +4316,6 @@ The records below were collected on the revisions named in each entry. Where a f
 - **Discovery.** Source-grouped user-facing inventory remains incomplete. Recent reconciliations cover the #965 Learn changes, the #994 niche lesson, and inactive KS3 temperature-map entries. #890 muscle-fibre Independent Practice was already traced below. Generated states, indirect reuse, CSS diagrams and editable raster provenance remain open.
 - **Decisions and evidence.** See the [change and GIF list](#current-change-and-gif-candidates) and subsequent source-specific entries. This log remains on the documentation branch for #485. Its historical base is a separate delivery concern.
 
-
 ### Earlier checkpoint — 17 December 2026
 
 **Audit active; inventory and context verification incomplete.** This checkpoint supersedes old “ready/unmerged” notes. Source entries below retain their exact verification limits; none establishes whole-site conformance.
@@ -4370,7 +4326,6 @@ The records below were collected on the revisions named in each entry. Where a f
 - **Preserve concurrent work:** maina8f5b2ba includes #890 muscle-fibre learning/independent practice, #893 workbooks, #894 osmosis, #889 screening and prior owner CI synchronisation. All retained. Fresh overlap scan found15 A-level-page PRs; only old #483 touches BP/exercise targets. Historical ancestry conflicted with #476 despite separate main-relative source changes: ordinary dependency merge preserves exact reviewed helpers/tests. No force push or safeguard bypass. The new muscle-fibre page needs discovery tracing; its creation is not a diagram review here.
 - **Discovery remaining:** no complete current-main source/consumer census. The last broad scans used95313756; newer selective tracing confirms30 configured practice assets and distinguishes actual routes/Challenge reuse from inactive legacy construction, not30 reviewed diagrams. Cycle/screening widgets are absent from the checked normal flow entries; their current lesson replacements already have inventory records. CSS-only/raster discovery, generated variants, indirect uses, provenance and further states remain. No reliable whole-site remaining-work estimate is available.
 - **Record/resumption:** cumulative log on audit/diagram-main-reconciliation via historical #485; do not blindly merge/retarget that stack. #476 delivery worktree /workspace/Narajos-paper3-label-delivery at32c9c0c9. #483 delivery /workspace/Narajos-bp-band-delivery at31487a1d (remote audit/bp-graph-labels); candidate backup /workspace/Narajos-bp-band-current at9bd08c80, do not push backup over delivery head. All tracked product work clean. Live screening probes completed. /workspace/check-paper3-live-sequence.mjs now passes twelve production encounters; results in paper3-live-sequence-results.txt. Existing Paper3 return failures remain distinct from passing normal no-detour sequences.
-
 
 ### Historical checkpoint — 12 December 2026
 
@@ -4383,11 +4338,9 @@ The records below were collected on the revisions named in each entry. Where a f
 
 The GIF list distinguishes static repairs from potential short animations and existing resources that should be reviewed before duplication. The existing enzyme-binding clip already covers binding/products/release in sampled frames; particle-animation ownership and other existing resources are recorded in their respective entries. Full simulations remain outside this audit.
 
-
 ### Confirmed diagrams: A-level co-transport Independent Practice
 
 The seven static SVG sources plus the refresher’s reduced-motion still below are site-authored (introduced in commit `979c209`), each used once in `/alevel/independent-practice/co-transport/`. Source and surrounding questions were read together. The question figures intentionally omit gradient answers; answer figures appear inside the corresponding Check and improve disclosure. Their intersections between carrier and membrane are intentional. No diagram was changed. No priority finding or deferred redesign was identified for this group. Reference: this audit commit (see Git history for this document).
-
 
 ### Confirmed diagrams: A-level required practicals
 
@@ -4401,7 +4354,6 @@ The seven static SVG sources plus the refresher’s reduced-motion still below a
 | Hill reaction (`public/assets/required-practicals/rp8-hill.svg`) | RP8 Independent Practice (`/alevel/#practical-8-practice`), generated by `public/alevel/practical-mechanisms.js`; teaching setup for DCPIP readings. | Updated and verified — P1: moved tube letters clear of the light rays and thermometer, and enlarged the labels. Small mobile text remains deferred. |
 | Yeast tubes (`public/assets/required-practicals/rp9-yeast.svg`) | RP9 Independent Practice (`/alevel/#practical-9-practice`), generated by `public/alevel/practical-mechanisms.js`; teaching setup and controls. | Updated and verified — P1: identified the heat-killed control and enlarged the labels. Small mobile text remains deferred. |
 | Respirometer (`public/assets/required-practicals/rp9-respirometer.svg`) | RP9 Independent Practice (`/alevel/#practical-9-practice`), generated by `public/alevel/practical-mechanisms.js`; related apparatus and control. | Updated and verified — P1: moved the clipped direction label inside the viewBox, cleared the soda-lime label, connected the seed leader and enlarged selected labels. Deferred P1: small labels on narrow screens need a more accessible layout. |
-
 
 ### Confirmed diagrams: shared diagram practice
 
@@ -4417,7 +4369,6 @@ The seven static SVG sources plus the refresher’s reduced-motion still below a
 | `screening-grid.svg` | Human Biology F171: Interpreting screening results — Fictional results | `/human-biology/#catchup/f171/4.2.1`, `/human-biology/#catchup/f171/a4` when the guided-sequence script is unavailable; current normal flow omits the legacy widget | Deferred — P1: saved #587 has local evidence for two failure-fallback lessons; normal supported activity entry and other verification remain unresolved. No release claim. |
 
 Screening-grid route reconciliation at `8f8ec5f`: loaded both recorded routes at 320, 390, 768 and 1280 CSS px. Neither mounted a `diagram-practice` component. The current `4.2.1` lesson instead presents a classification figure and semantic tables with different fictional values; inspected those teaching and initial question-area views at all four widths. The old `screening-grid.svg` and its `screening` practice definition remain in the repository, so do not mark the earlier P1 resolved or recommend an animation until other student-facing uses are traced. The first two explicit recap URLs for each recorded route also mounted no screening practice; the legacy `/diagram-practice/#screening` link redirected to the newer lesson without it. `humanPractice` in `public/assets/catchup-visuals.js` still maps both lesson IDs to the old practice, and `companion.js` can call that renderer, so a fallback or indirect use cannot yet be excluded. This is a route reconciliation, not a full scientific or accessibility review of the replacement lesson. See PR #422.
-
 
 ### Confirmed diagrams: A-level generated teaching figures
 
@@ -4501,7 +4452,6 @@ Screening-grid route reconciliation at `8f8ec5f`: loaded both recorded routes at
 | `public/alevel/catchup-ileum-adaptations.js` — `a2/active`, group 1 | A-level ileum `/alevel/#catchup-a3-absorption`; identify absorptive-cell adaptations. The current active-transport guided steps did not show this figure in the checked journey. | Updated and locally verified — P1: PR #563 reroutes the nucleus leader around a mitochondrion; CI pending. |
 | `public/alevel/catchup-antigen-bonds.js` — `a4/linkp1/1`, antigen change | A-level Paper 1 links `/alevel/#catchup-a4-linkp1` and guided phagocytosis `/alevel/#catchup-a2-phago`; compare one possible mutation outcome. | Reviewed — no change; no priority finding in checked uses. |
 
-
 ### Confirmed diagrams: Human Biology standalone figures
 
 | Source | Context and purpose | Status |
@@ -4536,7 +4486,6 @@ Screening-grid route reconciliation at `8f8ec5f`: loaded both recorded routes at
 | `public/human-biology/f170-growth-graph.svg` | F170 bacterial growth teaching and fallback worked model `/human-biology/#catchup/f170/4.1.4`; interpret illustrative log viable counts. | Deferred — P2: mobile worked-model rendering reduces graph labels; normal teaching and fallback first step rechecked at 320 and 1280 px. |
 | `public/human-biology/body-composition.svg` | F174 nutrition lesson `/human-biology/#catchup/f174/a2` and recap `/human-biology/#catchup/f174/a2/2`; compare equal totals with different body compositions. | Updated and verified — P1: directly labelled both bar segments so the distinction does not rely on colour; no further change in the checked lesson. |
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and cystic-fibrosis teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. Current teaching uses rechecked at 320 and 1280 px. |
-
 
 ### Discovery still required
 
@@ -4575,7 +4524,6 @@ KS3 respiration main recheck at `6d664037`: inspected the muscle and root states
 Year 9 periodic context recheck on main `7942ec5` after PR #428: the lesson now leads with the existing lithium and sodium shell diagrams and places the full periodic table in an optional disclosure. Inspected both diagrams in context at 320, 768 and 1280 px: their 2,1 and 2,8,1 arrangements and one outer electron agree with the captions and comparison. Opened the optional table by keyboard at 320 and 1280 px and inspected the phone disclosure. No diagram changed; this is not a new full-table scientific review. Actual zoom, colour-vision simulation, measured contrast and manual screen-reader checks remain. See Git history.
 
 Year 9 gas-exchange context recheck on main `7942ec5` after PR #428: inspected the healthy and thicker-barrier states in the lesson at 320, 768 and 1280 px, with the existing playable gas-exchange visual and explanation immediately above. The thick state still represents the longer diffusion path as an empty gap; the caption describes a thicker barrier. Whether the schematic needs an indicated tissue layer or an explicit model limitation remains a subject-review decision. The adjacent 16-second gas-exchange animation played and paused by keyboard at 320 px and exposes a written description. Inspected five frames sampled across its loop: it depicts inhaled and exhaled gas, blood flow and labelled oxygen and carbon-dioxide exchange. Sampling is not a continuous scientific or full accessibility review. Contrast, colour-vision, actual zoom and manual screen-reader checks remain. No product change. See Git history.
-
 
 ### Possible embedded, referenced or generated graphics
 
@@ -4703,13 +4651,11 @@ Year 9 gas-exchange context recheck on main `7942ec5` after PR #428: inspected t
 - [ ] `public/teaching/simulations/molecular-biology/index.html` — Partial discovery: the gene-expression overview and five timeline-driven process canvases are recorded below. Check the remaining gene-expression views and other static reference states before closing discovery.
 - [x] `public/terms/index.html` — Discovery complete: Terms and site logo; no scientific figure.
 
-
 ### Human Biology Challenge figure discovery
 
 | Source figure | Question identifier and instructional purpose | Status |
 | --- | --- | --- |
 | `hb-oviduct` | F175 `f175-diagram-oviduct`; identify a reproductive structure. | Updated and verified on main by PR #471; independently inspected the actual challenge question at 320 and 1280 px. A points to the tube and the finger-like ends remain separate from each ovary. Correct selection and feedback worked at 320, 768 and 1280 px; the alternative describes A without naming the assessed structure. No GIF recommended for this fixed identification task. Dark theme, actual zoom, colour-vision and manual screen-reader checks remain. |
-
 
 ### Human Biology shared graph generator
 
@@ -4721,7 +4667,6 @@ Year 9 gas-exchange context recheck on main `7942ec5` after PR #428: inspected t
 | Kidney transplant creatinine | `kidney-evidence`, patient A guided graph; read fictional measurements. | Updated and verified — mobile axis caption added; small ticks and other steps remain to check. See shared graph axes follow-up. |
 | Cumulative heartbeat count | F171 `f171-method-time-rate`; calculate a rate from a fictional graph. | Updated and verified — mobile axis caption added; P1 small ticks remain deferred. See shared graph axes follow-up. |
 
-
 ### Focused Questions classroom Reteach diagrams
 
 | Source | Reteach card(s) and intended purpose | Status |
@@ -4729,7 +4674,6 @@ Year 9 gas-exchange context recheck on main `7942ec5` after PR #428: inspected t
 | `states` | `states`, `states2`, `particles`; compare particle arrangements. | Updated on main — PR #505 (`9bfcca0c`) makes particle counts equal and labels this. PR #514 enlarges the state labels and note, passed all checks and is ready for review; further mobile enlargement and card-context review remain; the dissolution reuse may need a different representation. |
 | `dtgraph` | `dtgraph8`; interpret a distance–time graph with straight segments. | Deferred — P1: graph labels are very small on mobile; check remaining card uses. PR #505 gives `dtgraph11` its own curve figure. |
 | `dtgraph11` | `dtgraph11`; find speed from the tangent to a distance–time curve. | Updated and verified locally — PR #505 (`9bfcca0c`) supplies a curve, tangent and rise/run triangle; PR #518 enlarges the labels, passed all checks and is ready for review. Further mobile enlargement and accessibility checks remain. |
-
 
 ### GCSE revision generated question figures: initial inventory
 
@@ -4746,7 +4690,6 @@ Year 9 gas-exchange context recheck on main `7942ec5` after PR #428: inspected t
 | `FIGS.gasCurve` | `/gcse/#topic-c6` | Interpret instantaneous rate and a gas-volume plateau (two assessment uses). | Deferred — P1: labels shrink at 320 px and the origin marker crowds zero. Rendered both questions at 320, 768 and 1280 px; the curve and description agree. A shared responsive chart treatment needs verification across its many uses without revealing answers. PR #198. |
 | `FIGS.rateTwo` | `/gcse/#topic-c6` | Compare concentration and temperature effects on reaction rate (two assessment uses). | Updated and verified — P1: separated and enlarged the previously overlapping experiment labels, placing each beside its line; solid/cross and dashed/circle conventions remain distinct without colour. The opt-in vertical offset preserves other charts’ default label positions. Inspected both question contexts at 320 px and the comparison at 768 and 1280 px, grayscale, and dark theme at CSS 200% magnification; plotted values and assessment demand remain unchanged. Shared graph labels and origin markers are still small/crowded on mobile (deferred, as for `rateGraph`). Site and GCSE graph-point checks passed. PR #198. |
 | `FIGS.emGap` | `/gcse/#topic-p6` | Identify a missing spectrum region and compare frequency (two assessment uses). | Updated and verified — P1 partial: the current phone caption supplies the readable existing wavelength sequence without identifying X; the graphic labels remain small. Both questions and keyboard feedback rechecked at 320, 768 and 1280 px. Further responsive, accessibility and provenance checks remain. |
-
 
 ### A-level revision generated question figures: initial inventory
 
@@ -4794,13 +4737,11 @@ Main reconciliation (PR #471, merged as `9b18a428`): the earlier deferred findin
 | `ebStomata` | p3e | Compare mean/ranges and interpret a separately stated P-value; two assessment uses. | Deferred — P1 current main phone text9.30px; saved #476 key9.14px/main labels11.43px minimum. Both current/saved question contexts and stages reviewed17 December; no science/answer change. #476 draft at6bd0a259; responsive plot/label space and remaining verification required. |
 | `rateTemp` | p3e | A question asks: “Describe how the rate of reaction changes between 10 °C and 40 °C.” Which answer earns the marks? (1 use). | Updated and verified — P1: enlarged the ticks and horizontal title, with the first plotted point kept clear. Further phone enlargement and provenance remain deferred; see follow-up below. |
 
-
 ### Cardiac-cycle graph backgrounds
 
 | Diagram and source | Student context and purpose | Status |
 | --- | --- | --- |
 | Pressure/volume traces, `drawGraphMech()` in `public/teaching/simulations/cardiac-cycle/index.html` | Cardiac-cycle model; compare atrial, ventricular and aortic pressures with ventricular volume and valve events. | Deferred — P1: valve-event labels crowd at 320 px; an earlier 1280 px capture showed a repeated bottom section; this was not reproduced in the current-main recheck. Lines have distinct styles, but the canvas alternative does not describe the relationships. Repair requires coordinating canvas sizing, accessible description and click-to-seek mapping with the simulation audit. PR #198. |
-
 
 ### Follow-up audit
 
@@ -4808,25 +4749,21 @@ Main reconciliation (PR #471, merged as `9b18a428`): the earlier deferred findin
 | --- | --- | --- |
 | GCSE particle states assessment | `public/gcse/index.html`, `FIGS.statesFig` for liquid identification and density; `FIGS.statesMassFig` for internal energy. | Updated on main — P0 same-mass mismatch repaired by PR #457 (`f82601b6`); the question specifies heating the same mass through the states and the separate figure shows nine particles per box. Density and internal-energy question layouts independently inspected at 320 and 1280 px; earlier C2 context was inspected before the repair. Colour-vision, contrast, actual zoom, keyboard and manual screen-reader verification remain. |
 
-
 ### A-level logarithms: generated-question discovery
 
 | Source / diagram | Student-facing purpose and reuse | Status |
 | --- | --- | --- |
 | `function hivFig(a,b)` via generated `GEN.logs` questions (viral-load graph; distinct from `FIGS.hivFig`) | Interpret changes in HIV particle count; shares its source with `FIGS.hivLogW` in PR #198. | Updated and verified — Check now follows the generated question. The plotted fall and plateau match the description; phone logarithmic labels remain small. |
 
-
 ### A-level rate–temperature assessment graph
 
 Rate–temperature tick follow-up: enlarged the existing tick labels and horizontal title from 12 to 15 SVG units, moved the vertical tick column and its smaller title left to keep the first plotted point clear, and widened the viewBox on the left. Compared the real question before and after at 320, 768 and 1280 px and inspected the phone view in grayscale; browser geometry found text within the SVG bounds. The plotted values, vertical title wording, data table, alternative and assessment are unchanged. The rate–temperature regression checks keyboard table access and correct feedback at all three widths; error-bar, site and diff checks passed. The changed text contrasts 8.02:1 against the light figure background by calculation. The vertical title and phone labels remain small; a roomier assessment view is deferred. Dark-theme contrast, colour-vision simulation, actual zoom, provenance and manual screen-reader checks remain. See Git history.
-
 
 ### A-level enzyme-rate error bars
 
 Enzyme graph accessibility and assessment recheck: loaded all five actual question objects in the A-level renderer at 320 px and inspected the direct-value question. The same SVG alternative enumerates each plotted mean and range, including the value requested by that question. Those data also give a nonvisual learner access to the graph; removing them without an equivalent representation would create an accessibility barrier. Defer a question-aware accessible graph or assessment approach for accessibility and subject review, preserving the data needed for the calculation and interpretation questions. The phone labels and bars remain small. No graphic, alternative or question changed. Wider individual states, actual zoom, measured contrast, colour-vision and manual screen-reader testing remain. See Git history.
 
 Enzyme graph label follow-up: increased this figure's axis and tick text from 12 to 15 SVG units, gave its rotated title and key more viewBox space, and separated its horizontal title from the ticks. Compared the actual trend-question renderer before and after at 320, 768 and 1280 px, inspected the direct-value question and a 320 px grayscale view, and checked text bounds in the browser at all three widths. The plotted data, error bars, alternative and five question demands are unchanged. The existing enzyme-error-bar regression exercises all five contexts and correct feedback at 320 and 1280 px. Site, scientific-precision and diff checks passed. Text and the unchanged key remain small on phones; a roomier view and the accessible-assessment design above remain deferred. Measured contrast, colour-vision simulation, actual zoom, other wider question states, provenance and manual screen-reader checks remain. See Git history.
-
 
 ### A-level comparison and risk error bars
 
@@ -4838,11 +4775,9 @@ Blood-pressure graph follow-up: increased its axis, tick and group labels from 1
 
 Exercise and diabetes-risk graph follow-up: enlarged axis, tick and key text from 12 to 14 SVG units and extended the viewBox to accommodate the long vertical title and horizontal title. Compared the actual assessment before and after at 320, 768 and 1280 px; browser geometry found text within the SVG bounds. The mean, dashed ±2 SD lines, alternative and question are unchanged. The existing error-bar regression exercises keyboard selection and feedback at 320 and 1280 px; site, scientific-precision and diff checks passed. Text remains small on phones; defer a roomier assessment layout. Dark-theme contrast, colour-vision simulation, grayscale, actual zoom, provenance and manual screen-reader checks remain. See Git history.
 
-
 ### A-level correlation scatterplot
 
 Scatterplot tick follow-up: PR #198 has since merged. Enlarged the existing axis and tick text from 12 to 15 SVG units and expanded the viewBox around the vertical title and horizontal title. The points, corrected `r = 0.97` annotation, alternative and question are unchanged. Compared the actual assessment before and after at 320, 768 and 1280 px and inspected a 320 px grayscale view; browser checks found text within SVG bounds. The error-bar regression checks keyboard selection and correct feedback at 320 and 1280 px; scientific-precision, site and diff checks passed. The changed text contrasts 8.02:1 against the light figure background by calculation. Phone text remains small, and a roomier layout, dark-theme contrast, colour-vision simulation, actual zoom, provenance and manual screen-reader checks remain. See Git history.
-
 
 ### Human Biology screening table follow-up
 
@@ -4850,11 +4785,9 @@ Scatterplot tick follow-up: PR #198 has since merged. Enlarged the existing axis
 | --- | --- |
 | `screening-grid.svg`, shared diagram-practice overlay; F171 `/human-biology/#catchup/f171/4.2.1` and `/human-biology/#catchup/f171/a4` | Updated and verified locally — P1: PR #587 exposes values in the two tested failure-fallback lessons using a scrollable grid and clear marker leaders; other verification remains. |
 
-
 ### Year 9 Group 1 worked diagrams and scaffold discovery
 
 Context update: PR #428 subsequently moved the full lesson table into an optional disclosure on main `7942ec5`, reducing its default prominence. Inspected the current worked example at 320 and 1280 px: it now shows the potassium shell schematic, its explicit inner-electron omission note and the comparison with the earlier lithium and sodium diagrams, without a second full table. The previously observed default duplication is resolved in these checked contexts. See the Year 9 periodic context recheck above.
-
 
 ### Focused Questions Reteach reuse contexts
 
@@ -4863,7 +4796,6 @@ Context update: PR #428 subsequently moved the full lesson table into an optiona
 | `states` / `particles`, `mp1_0`: describe liquid particles | Updated on main — PR #505 equalised the particle counts in `states`. The static comparison conveys arrangement but not motion, and its labels are very small on phones. Independently inspected the merged card at 320 and 1280 px; do not duplicate the separately owned KS3 particle-animation work. |
 | `dtgraph` / `dtgraph8`, `mp6_5`: interpret a downward-sloping line | Updated on main per contributor review — P2, 16 December 2026: the shared `dtgraph` figure in `public/teacher/index.html` now has a downward “going back” section after the steep section, and the vertical axis reads “distance from start (m)”. |
 | `dtgraph11`, `fc8_3`: find speed at a point on a curve | Updated on main — PR #505 supplies a curve, tangent and rise/run triangle and clarifies that the curve gets steeper. The new figure and context were independently inspected before merge; very small phone labels and other reuses remain to check. |
-
 
 ### Main update discovery: F172/F173 and A-level reuse
 
@@ -4921,7 +4853,6 @@ F173 reference-range review: inspected the teaching figure, caption and nearby q
 F173 food-test review: inspected the figure with its lesson and following Benedict’s question before and after at 320, 390, 768 and 1280 CSS px. The four tests name their colours and the teaching text includes the intermediate Benedict’s colours; the question already interprets blue as no reducing sugar detected. Replaced the figure’s “no molecule” / “molecule present” footer with “not detected” / “detected” and increased it from 13 to 14 SVG units. The colours, arrows, question, figure alternative and result relationships are unchanged. The footer now avoids claiming a negative result proves absence. At 320 px the 14-unit labels render around 12.4 px; further mobile sizing is deferred. The footer appears below the last row and the arrows could be interpreted as a time sequence; consider a clearer comparison layout with appropriate educational review. Human Biology catch-up, visual-integrity, site and diff checks passed. Other placements, colour-vision, measured contrast, actual browser zoom and manual screen-reader use remain outstanding. See PR #422.
 
 F173 gel review: inspected the lesson, figure, caption and nearby question before and after at 320, 390, 768 and 1280 CSS px. The question asks about two individual fragments X and Y; the prior graphic used X and Y for two samples containing several bands, inviting an unintended one-to-one comparison. Renamed the samples and updated the SVG description; the image alternative, direction, band positions, teaching explanation, question and assessed comparison are unchanged. The figure's arrows and polarity match the caption's smaller-fragments-further relationship for the DNA example. The smallest labels render about 12.4 px at 320 px and remain below the 14 px site target; a roomier mobile layout needs further consideration. Human Biology catch-up, visual-integrity, site and diff checks passed. Other placements, contrast, colour-vision, actual browser zoom and manual screen-reader use remain outstanding. See PR #422.
-
 
 ### Active diagram discovery
 
@@ -5004,7 +4935,6 @@ IVF/ICSI animation cross-check: inspected the audit-branch `/human-biology/#catc
 IVF/ICSI symbol repair: PR #510 adds “Dots: sperm” beside the two methods, identifying the existing symbols without altering the procedures, alternative, questions or conditional transfer and implantation wording. Compared the phone teaching view before and after, inspected teaching and recap views at 320 and 768 px and the desktop teaching view, and checked known lesson/recap placements and page overflow at 320, 768 and 1280 px. SVG text bounds fit; site, Human Biology, diagram-clarity, visual-integrity and diff checks passed locally. Actual zoom, colour-vision, manual screen-reader and untraced fallback-use checks remain; CI is pending. A GIF is optional for the procedural sequence, not required for this key.
 
 KS3 food-protein animation cross-check: inspected current main `/ks3/lesson/?topic=health-and-lifestyle` at 320 and 1280 px with the adjacent food-energy figure and question. Lentils, amino acids and cells are labelled, but the cell and muscle symbols are abstract circles and an outline; the caption states that the circles are a simplified model. The nearby optional video is about food calories, and its content was not inspected. A limited search of digestion-, protein- and amino-acid-named assets and lesson-animation definitions found no matching local process animation; this is not exhaustive. A more recognisable static depiction needs pedagogical and scientific review; optional motion must preserve the separate food-energy and protein-building routes and question demand. Other states, contrast, colour vision, zoom and screen-reader checks remain.
-
 
 ### Current change and GIF candidates
 
@@ -5276,91 +5206,73 @@ Phloem candidate reconciliation at `8f8ec5f`: opened the actual label question a
 
 Nephron and I–V circuit candidate reconciliation at `8f8ec5f`: opened each actual label question at 320, 390, 768 and 1280 CSS px and inspected the four rendered widths. Controls crowd the cited features most at 320 px; wider views make the leaders and structures more distinct. The existing teaching keys and alternatives remain available. No diagram, interaction or assessment changed. Other question states, shared contexts, colour-vision, actual zoom and manual screen-reader use remain to check. See PR #422.
 
-
 ### F171 sleep-study graph recap and worked use
 
 Revisited `f171-sleep-study-bars.svg` in the actual F171 evidence lesson, its worked example and key-idea recap. The graph shows fictional reported mean gains of 35 and 15 minutes and their 20-minute difference; the text explains that the comparison alone does not establish causation. Enlarged its existing text from 14 to 16 SVG units without changing values, bar heights, alternative text or question demand. Compared the teaching, worked and recap renders before and after at 320, 768 and 1280 px; at 320 px the recap image is about 248 px wide, so text increases from about 12.4 to 14.2 px. No text overlap or clipping was observed; a browser geometry check also found all 12 SVG text boxes inside the viewBox and mutually non-overlapping. The nearby comparison question gave correct feedback at 320 px, with no page overflow. Text, axes and both bars have calculated contrast ratios of at least 3:1 against the SVG background; text contrast is 10.62:1. The bars have direct labels and values, so identification does not depend on colour alone. `node scripts/check-site.mjs`, `node scripts/check-diagram-clarity.mjs` and `git diff --check` passed. Grayscale, colour-vision simulation, actual browser zoom and manual screen-reader checks remain. See PR #440.
-
 
 ### F171 sleep-study confounding model follow-up
 
 Revisited `f171-sleep-study-confounding.svg` beside the fictional group comparison in the F171 teaching lesson, worked example and key-idea recap. Learners trace two possible paths from motivation and distinguish plausible links from proof. The heading and arrow caveat were smaller than the main labels on phones. Enlarged the heading from 15 to 16 SVG units and changed the caveat from “Arrows are possible influences, not proof.” at 14 units to “Arrows: possible links, not proof.” at 16 units. The arrows, alternative descriptions, surrounding explanation and assessment are unchanged. Compared before/after in the actual teaching, worked and recap views at 320, 768 and 1280 px; at 320 px the 248 px image gives the revised text about 14.2 px. The changed text fits the viewBox and clears the other labels in browser geometry checks; no clipping or collision was seen. Both teaching uses retain their descriptions and no page overflow was observed; the nearby group-comparison question still returned correct feedback at 320 px. Site, diagram-clarity and diff checks passed. Grayscale, colour-vision simulation, measured contrast of the model, actual browser zoom and manual screen-reader checks remain. See PR #440.
 
-
 ### F171 screening recap alternatives
 
 Revisited the shared `f171-screen-mismatches.svg` table in the prevention, screening and monitoring recap routes. The four cells correctly classify a screen against the simplified later assessment; adjacent teaching explains false results and why a positive screen is not itself a diagnosis. The two original alternatives named false outcomes but referred to the true cells only implicitly, while the monitoring alternative did not name all four outcomes. Expanded the alternatives in `f171-screen-treatment-recap-figures.js` and `f171-measure-evidence-recaps.js` to identify each displayed outcome and its row/column relationship. The image, visual content and assessment demand are unchanged. Captured each route at 320, 768 and 1280 px and inspected representative views at each width. Browser checks confirmed all four terms in each live image alternative and no page overflow at those widths; site and diff checks passed. **Deferred — P2:** the 248 px phone image leaves 14–15 unit table labels around 12.4–13.3 px, and enlarging them needs a roomier table layout. Grayscale, colour-vision simulation, measured contrast, actual browser zoom and manual screen-reader checks remain. See PR #440.
-
 
 ### F171 vaccine comparison follow-up
 
 Revisited the two original vaccine comparisons in `/human-biology/#catchup/f171/3.2.2`, including the delivery teaching figure and both worked figures, and the delivery and vaccine-safety recaps `/2` and `/4`. The intended comparison distinguishes mRNA and viral-vector instructions from a directly supplied subunit, and inactivated organisms from live attenuated organisms and toxoids; the captions identify the drawings as schematic. Enlarged the 14-unit explanatory text to 16 units in both SVGs and shortened the subunit arrow slightly to clear its enlarged label. The represented categories, arrow meanings, text alternatives and questions are unchanged. Compared the teaching and recap renders before and after at 320, 768 and 1280 px and inspected the updated worked figures at 320 px. At 320 px a 248 px-wide image makes the enlarged text about 14.2 px rather than 12.4 px; browser geometry checks found all text within each viewBox. The nearby mRNA question returned correct feedback and the page had no horizontal overflow at all three widths. Site, diagram-clarity and diff checks passed. Grayscale, colour-vision simulation, measured contrast, actual zoom and manual screen-reader checks remain. Captured the updated organism recap `/1` at all three widths and inspected its phone and desktop contexts. See PR #440.
 
-
 ### F171 conjugate-vaccine recap follow-up
 
 Revisited `f171-conjugate-vaccine.svg` in `/human-biology/#catchup/f171/3.2.2/3`, where learners connect a polysaccharide to a carrier protein and follow B-cell presentation and helper-T-cell support. The caption and alternative qualify the simplified sequence. Enlarged the 14-unit explanatory labels to 16 units without changing the diagram's arrows, labels, scientific relationships or alternative. Compared the actual recap before and after at 320, 768 and 1280 px. At 320 px the 248 px-wide image makes the enlarged text about 14.2 px rather than 12.4 px; the 15-unit T-cell-help label remains about 13.3 px and needs a roomier arrow arrangement for further enlargement. Browser geometry checks found all text within the viewBox; no clipping or unintended collision was observed. The alternative, page overflow, keyboard next and return passed at all three widths. Site, diagram-clarity and diff checks passed. Grayscale, colour-vision simulation, measured contrast, actual zoom and manual screen-reader checks remain. Follow-up branch `audit/diagram-review-next2`, based on PR #440.
-
 
 ### F171 antigen-recognition teaching context
 
 Revisited `f171-antigen-presentation.svg` in `/human-biology/#catchup/f171/a3`. The two rows distinguish a helper T-cell receptor recognising a displayed peptide–MHC complex from a B-cell receptor binding a feature of intact antigen; the adjacent teaching and alternative retain that distinction. Inspected the actual teaching context at 320, 768 and 1280 px. At 320 px the 248 px-wide figure renders its 14-unit explanatory lines at about 12.4 px and its 13-unit caveat at about 11.5 px; the labels and leader lines fit but need a roomier presentation. The current standard lesson mounted one copy in teaching; although `f171-vaccine-recap-figures.js` maps a worked-model use, no second copy appeared in the loaded lesson. Trace any separate or fallback model route before changing the shared asset. **Deferred — P2:** enlarge or reflow the small text after reconciling that use. No product change. Grayscale, colour-vision simulation, measured contrast, actual zoom and manual screen-reader checks remain. Follow-up branch `audit/diagram-review-next2`, based on PR #440.
 
-
 ### F171 antigen-recognition worked mapping and label follow-up
 
 The current guided lesson's `teaching-flow-f171-immunity.js` uses `modelDiagrams[0]` in the adaptive-response input. The single image observed in the prior review is therefore that worked-model figure presented in the teaching section; the separate explanation mapping does not add another image there. Enlarged its four explanatory lines from 14 to 16 SVG units and the simplified-model caveat from 13 to 15, without changing the two recognition routes, leaders, alternative or assessment. Compared before/after in the actual lesson at 320, 768 and 1280 px; browser bounds checks found all text inside the viewBox, and no clipping or unintended collision was observed. At 320 px the explanatory text is about 14.2 px; the caveat remains about 13.3 px. The live alternative, correct helper-response feedback and page overflow checks passed at all three widths, as did site, diagram-clarity and diff checks. Grayscale, colour-vision simulation, measured contrast, actual browser zoom and manual screen-reader checks remain. See PR #441.
-
 
 ### KS3 rock-formation GIF decision
 
 Revisited the `rockFormation()` teaching diagrams in `/ks3/lesson/?topic=earth-structure` at 320, 768 and 1280 px with the key-idea text and adjacent sandstone question visible. The sedimentary panel shows two similar layered blocks and the igneous panel shows an abstract container followed by zigzags; their captions state the processes, but the changes are not evident from the drawings themselves. The surrounding lesson also supplies credited rock photographs, which remain outside the original-diagram audit. The earlier P2 finding stands: a more concrete representation needs pedagogical design and subject review; no product or assessment change was made. A short, clearly time-compressed animation is a candidate if reviewed frames genuinely show the relevant processes and equivalent stills and text remain available. Contrast, colour-vision, actual zoom, screen-reader and question feedback checks remain. See PR #441.
 
-
 ### KS3 filtration animation candidates
 
 Revisited the opening and guided worked-example use of `public/assets/ks3-diagrams/filtration.svg` in the separating-techniques lesson at 320, 768 and 1280 px. Its side-by-side funnel and beaker read as stages rather than directly connected apparatus, and the adjacent lesson asks pupils to trace sand and dissolved salt. The previous P2 pedagogical redesign remains deferred. Added it and the separately authored `public/assets/practice-diagrams/filtration.svg` to the change/GIF list using the earlier contextual review of that assessment-sensitive practice figure; this pass did not re-exercise its label question. A short filtration sequence might help the teaching use, but must preserve the dissolved-salt distinction and be assessed against the existing filter and evaporation controls. The practice question still needs a usable static figure. No product change. Question feedback, colour-vision, actual zoom and manual screen-reader checks remain for this pass. See PR #441.
-
 
 ### GCSE Group 1 graph reconciliation
 
 Revisited the `FIGS.g1Bar` question in its ordinary GCSE question renderer using the existing question fixture at 320, 768 and 1280 px. The lithium, sodium, potassium and rubidium values decrease, the question asks for a prediction below rubidium, and the data table remains available. The earlier mobile caption makes the axes and categories readable, but the SVG ticks remain small at 320 px. Updated the stale inventory status to reflect the earlier repair; `energyMix` had the same stale status. Added the previously reviewed bar-chart group to the change/GIF list, retaining the independent subject-review concern for the species comparison. No product change. This pass did not repeat feedback, colour-vision, contrast, actual zoom or screen-reader checks; the prior contextual and regression checks are recorded in the GCSE bar-chart sections above. See PR #441.
 
-
 ### KS3 Science Skills toy-ramp reuse
 
 Traced the same `toy-ramp` component to `/ks3/lesson/?topic=fair-tests`, in addition to the previously recorded Focused Writing use. Inspected the initial and completed reduced-motion states in the Science Skills lesson at 320, 768 and 1280 px. The scale's zero aligns with the ramp–floor junction and the example stop agrees with the displayed 89 cm; the keyboard Roll action and text result worked at each width. Ruler numbers remain very small at 320 px, so the prior P1 responsive-scale finding applies to both uses. The moving model and its coordinates are outside this static-diagram audit; a fix needs coordination with the simulation audit. Added the shared component to the change/GIF list: an extra GIF would duplicate the existing motion and not repair the ruler. No product change. Contrast, colour-vision, actual zoom and manual screen-reader checks remain. See PR #441.
-
 
 ### KS3 rotation and orbit GIF decision
 
 Revisited `earthOrbit()` in `/ks3/lesson/?topic=space` at 320, 768 and 1280 px with the surrounding explanation and adjacent year-length question visible. The spin arrow and one-year orbit label distinguish the intended movements, and the caption states that sizes and distances are not to scale. The flattened path is not identified as a perspective view, so the prior concern about an apparently exaggerated orbital eccentricity remains; a scientifically and visually considered correction is deferred. The lesson already has a separate day/night model, so any proposed short rotation/orbit GIF must be checked against it, make time compression explicit and retain a labelled still and equivalent text. No product or assessment change. This pass did not repeat question feedback, colour-vision, contrast, actual zoom or manual screen-reader checks. See PR #441.
 
-
 ### KS3 human fertilisation GIF decision
 
 Revisited the `humanFertilisation()` teaching figures in `/ks3/lesson/?topic=reproduction` at 320, 768 and 1280 px with the flowering-plant comparison and adjacent question visible. The human figure shows sperm approaching an egg; the caption states that fertilisation involves joining sex-cell nuclei, but that later event is not depicted. The earlier P2 recommendation for a second explanatory state remains deferred pending pedagogical and subject review. A short controlled sequence could support the teaching, provided it avoids unsupported detail, retains equivalent stills and text, and does not add a new answer cue to the question. A local search found the separate existing flower sequence in `science-sequences.js`; it is not a complete search of all reproduction resources. No product or assessment change. This pass did not repeat feedback, contrast, colour-vision, actual zoom or manual screen-reader checks. See PR #441.
-
 
 ### Human Biology peak-flow method reuse
 
 Revisited `peak-flow-method.svg` in F170 `/human-biology/#catchup/f170/2.2.3`, F171 `/human-biology/#catchup/f171/4.1` teaching and worked uses, and F171 `/human-biology/#catchup/f171/a4/1` recap. The schematic depicts a sealed mouthpiece, forceful outward blow and indicator, with written instructions to repeat acceptable blows and record the highest reading. Enlarged the 15-unit instruction text to 16 units, and corrected the embedded SVG description: it referred to a repeat-blow symbol although the figure uses words. Compared before/after renders in all four placements at 320, 768 and 1280 px; browser bounds checks found all text inside the viewBox and no clipping or unintended overlap was observed. At 320 px the enlarged text is about 14.2 px instead of 13.3 px. The nearby F171 peak-flow question gave correct feedback with no page overflow at all three widths; site, diagram-clarity and diff checks passed. Against the figure background, text contrast is 11.65:1 and the principal stroke and indicator colours are at least 3.81:1 by calculation; contrast between adjacent internal elements remains to check. Grayscale, colour-vision simulation, actual zoom and manual screen-reader checks remain. See PR #442.
 
-
 ### F171 exhaled-volume graph follow-up
 
 Revisited `f171-expired-volume-time.svg` in the worked comparison at `/human-biology/#catchup/f171/4.1`. The fictional curves show 1.5 L and 1 L at one second and share the same initial tangent in this illustrative model; different line styles distinguish them without colour alone. Enlarged 14- and 15-unit labels to 16 units and moved the rotated vertical title three units inward so its bounds stay inside the viewBox. The curves, data, alternative and question demand are unchanged. Compared the actual worked example before and after at 320, 768 and 1280 px; no clipping or unintended collision was observed, and a transformed-text bounds check included the rotated axis. At 320 px the 248 px figure renders enlarged text at about 14.2 px. The nearby peak-flow question still returned correct feedback with no page overflow at all three widths; site, diagram-clarity and diff checks passed. Against the figure background, text contrast is 10.52:1 and the axes and two curve colours contrast at least 4.48:1 by calculation. Grayscale, colour-vision simulation, actual zoom and manual screen-reader checks remain. See PR #442.
-
 
 ### A-level graph-choice mobile follow-up
 
 Revisited the `a2/osmosis` graph-choice question using its actual question object in the normal A-level renderer at 320, 768 and 1280 px. The shared caption identifies concentration, percentage mass change and the horizontal zero line; the four graphs retain distinct choices and no answer cue was added. At 320 px the individual SVG axis titles and zero marks remain very small, while the plot shapes are visible; wider views provide more space. The prior P1 shared-layout finding remains for this and the other 13 recorded graph-choice sets. Added the grouped issue to the change/GIF list; animation would not resolve the small axes or preserve comparison as well as a readable still. No product change. This pass did not repeat keyboard, feedback, contrast, colour-vision, actual zoom or manual screen-reader checks; the earlier all-set regression is recorded above. Follow-up branch `audit/diagram-review-next4`, based on PR #442.
 
-
 ### A-level Venn filled-state mobile follow-up
 
 Revisited the `a4/meiosis` sorting question using its actual question object in the normal A-level renderer at 320, 768 and 1280 px. The checked completed diagram groups the listed features into mitosis, overlap and meiosis; the qualification refers to typical division of a diploid cell. Keyboard selection and correct feedback passed at all three widths, and the completed SVG alternative names each group and item. At 320 px the filled Venn text is very small, though the selected item rows and alternative remain available. The earlier P1 shared filled-layout finding remains for this and the other ten recorded Venn contexts; a roomier view needs assessment-sensitive design. Added the group to the change/GIF list, recommending a readable still rather than animation. No product change. This pass did not repeat incorrect-answer, contrast, colour-vision, actual zoom or manual screen-reader checks; the earlier all-set regression is recorded above. Follow-up branch `audit/diagram-review-next4`, based on PR #442.
-
 
 ### F171 airway-to-alveoli context follow-up
 
@@ -5489,57 +5401,43 @@ PR #531 CI follow-up: all required checks passed at `dfa41074`; it was marked re
 
 RP11 filter-sensitivity follow-up on main `19a42718`: inspected the actual f3 question and paired graphs at 320, 768 and 1280 px, including the full second graph on phone. The red-filter graph falls from about 0.80 to 0.10 on an axis ending at 1.0; the orange-filter graph falls from about 0.30 to 0.04 on an axis ending at 0.6. Captions give those ranges, but different scales make the relative numerical slopes less direct to compare. Correct feedback and the second graph’s keyboard magnifier/focus return passed at 320 and 1280 px; the phone enlargement requires panning. No product or simulation source changed. Shared-scale design, measured contrast, colour vision, actual zoom, provenance and manual screen-reader checks remain. GIF: no for the comparison issue.
 
-
 RP11 paired scales follow-up: PR #535, commit `181a2fbb`, gives both blank graphs a 1.8 absorbance maximum and both filter graphs a 1.0 maximum, retaining the original readings, captions, questions and sample markers. The minimum scale applies only to these two comparison pairs; the other pairs and model runs retain automatic scaling. Compared the actual question contexts before and after at 320, 768 and 1280 px; correct feedback and keyboard enlargement/focus return passed at 320 and 1280 px. Site checks and the full practical Chromium journey passed. Small default labels and phone magnifier panning remain, as do actual browser zoom, measured contrast, colour-vision and manual screen-reader checks. GIF: no; the issue is static scale comparability.
-
 
 RP11 transmission and best-fit paired graphs on main `19a42718`: inspected the actual t1, l1 and l2 question contexts at 320, 768 and 1280 px, including each second graph on phones. The first pair plots the same readings as absorbance and percentage transmission, with opposite trends; their captions name the axes and state the relationship. The second pair uses the same plotted points with a curve and a poor straight fit; construction lines display the estimates. Correct feedback and second-graph keyboard enlargement/focus return passed at 320 and 1280 px. The l1 response was explicitly recorded as correct after support because the construction line showed the value; this is intentional existing feedback, not treated as a new answer leak. The two alternatives identify experimental settings but not the different axes, fits or readings, leaving a nonvisual interpretation gap. No source or simulation behaviour changed. GIF: no for this gap or small labels. Wrong feedback, actual zoom, measured contrast, colour vision, provenance and manual screen-reader checks remain.
 
 PR #532 CI follow-up: the retried synthetic performance job passed, as did all other checks at `91a17c36`; the PR was marked ready for review. It remains based on #531.
 
-
 RP7 Apply chromatogram follow-up: draft PR #536 (`fe3a6dbe`) enlarges the existing spot, line and ruler labels from 12 to 15 SVG units, spreads the leaders and extends the viewBox. Compared both plate uses before and after at 320, 768 and 1280 px and inspected updated phone dark views. All four question uses, including both numeric variants, returned correct feedback at each width; keyboard enlargement and focus return passed and text bounds stayed inside the viewBox. Ruler and spot coordinates, alternatives, questions and simulation are unchanged. Text contrast against the background calculates to 7.48:1 light and 9.31:1 dark. RP7 paper geometry, accessibility and MCQ feedback checks, site and diff checks passed. Phone labels remain modest; actual browser zoom, colour-vision simulation, provenance and manual screen-reader checks remain. GIF: no for label size.
 
 PR #533 CI follow-up: all required checks passed at `46c4ce3b`; it was marked ready for review.
-
 
 RP7 autumn chromatogram follow-up on main `19a42718`: inspected the a6 diagram and question context at 320, 768 and 1280 px, including a grayscale conversion of the phone capture. Chlorophyll spots are very faint; names and positions are labelled, but interpreting relative spot strength remains visually demanding. The existing alternative states that chlorophyll spots are faint and carotene and xanthophyll strong, matching the correct interpretation; resolve visibility and equivalent nonvisual question demand together. Correct feedback and keyboard enlargement/focus return passed at all three widths. No source or assessment changed. Incorrect-feedback variants, actual browser zoom, colour-vision simulation beyond grayscale, provenance and manual screen-reader behaviour remain. GIF: no for this visibility and assessment issue.
 
 RP7 shade-pigment comparison follow-up on main `19a42718`: inspected the actual k3 paired diagrams and captions at 320, 768 and 1280 px, including the full second diagram on phone. The labels identify pigments and the captions explicitly compare chlorophyll b strength; a shared note describes this as an illustrative model and says real intensity is not calibrated. The captions provide the first answer as existing scaffolding, so do not remove or duplicate it without reviewing intended demand. Both question variants returned correct feedback and the second diagram’s keyboard enlargement restored focus at all three widths. No source changed. The mobile comparison requires vertical scrolling; incorrect feedback, measured contrast, colour vision, actual browser zoom, provenance and manual screen-reader checks remain. GIF: no for comparing fixed model spots.
 
-
 RP7 flawed setup follow-up: draft PR #538 (`63c9b1fc`) enlarges existing labels from 12 to 16 SVG units, wraps the unchanged student note and maintains clearance between leaders and text. Compared the a3 question context before and after at 320, 768 and 1280 px and inspected the final phone dark view. The four correct selections returned correct feedback, text bounds and pairwise text separation were checked, and keyboard enlargement restored focus at all three widths. The intended incorrect apparatus, note meaning, alternative and assessment are unchanged. RP7 accessibility, site and diff checks passed; merge-tree rehearsal with PR #536 was clean. Text contrast against the background calculates to 7.48:1 light and 9.31:1 dark. Actual browser zoom, colour-vision simulation, provenance and manual screen-reader checks remain. GIF: no for label size.
-
 
 RP3 error-bar graph follow-up: draft PR #540 (`d007a250`) increases the fixed Apply graph tick labels from 10 to 15 and axis titles from 11 to 15 SVG units, provides space at the origin and extends its viewBox. The plotted means and error bars, data table, alternative, question and live simulation are unchanged. Compared the question and graph before and after at 320, 768 and 1280 px and inspected the updated phone dark view. Correct feedback and text bounds and separation passed at all widths; the full RP3 Chromium journey, site and diff checks passed. Label contrast against the card calculates to 8.02:1 light and 8.42:1 dark. Phone labels and error bars remain small and the question and figure require scrolling; actual zoom, colour-vision simulation, provenance and manual screen-reader checks remain. GIF: no for this static comparison.
 
 PR #534 CI follow-up: all required checks passed at `646abbcb`; it was marked ready for review.
 
-
 RP9 capillary-radius comparison follow-up on main `19a42718`: inspected c6 and c7 in their paired-example contexts at 320, 768 and 1280 px, including example B on phone. Captions report movement of 24 mm at radius 0.5 mm and 6 mm at radius 1 mm over the same time; πr²l gives 18.84 mm³ for either. Both c6 numeric variants and c7 returned correct feedback, and example B’s keyboard enlargement restored focus at each width. The diagram labels and ruler remain small, although the alternative supplies each radius and adjacent text supplies the readings. No source or simulation behaviour changed. Wrong feedback, actual browser zoom, contrast, colour-vision simulation, provenance and manual screen-reader checks remain. GIF: no for label size.
 
-
 RP9 absorber, low-movement and methods comparison follow-up on main `19a42718`: inspected c1, c3, c4 and c5 paired views at 320, 768 and 1280 px, including the full B figures on phone. The captions and symbols distinguish the presence of a CO₂ absorber, the two causes of little net movement, and the dye tube before its endpoint from the gas-volume reading. Correct feedback for both c1, c3 and c5 variants and example B keyboard enlargement/focus return passed at all widths. The c4 written-response review was not exercised in this pass. Shared labels and scales remain small in the phone views; the written captions retain the simulated readings. No source or simulation behaviour changed. Incorrect feedback, actual zoom, measured contrast, colour vision, provenance and manual screen-reader checks remain. GIF: no for the label problem.
-
 
 A-level retinal pathway alias and recap reconciliation on main `19a42718`: traced `a6/eye/1` to the same source as `a6/eye/0` and `ctx6/1` to a separate recap reuse. Inspected both actual eye lesson groups and the recap at 320, 768 and 1280 px. The repeated still sits with the rod explanation and then the cone explanation; its shapes and connections distinguish convergence from separate foveal pathways, and its caption and alternative explicitly qualify the simplified circuitry. The same still supports the recap’s summation text. No source or assessment changed; deciding whether to reduce repeated placement is deferred because it also keeps the comparison close to both explanations. Other indirect uses, measured contrast, colour vision, actual browser zoom and manual screen-reader checks remain. GIF: no for this static connectivity comparison.
 
 PR #535 CI follow-up: all required checks passed at `181a2fbb`; it was marked ready for review.
 
-
 A-level tropisms reuse reconciliation on main `19a42718`: traced the recap renderer’s `tropisms/0` to the same `a6/tropisms/1` source as the subsequent direct teaching group. Inspected both actual lesson placements at 320, 768 and 1280 px. The text and caption distinguish increased shoot elongation on the shaded side from inhibited root elongation on the lower side; the diagram shows the resulting directions but its short marks are not explicitly keyed. No source changed. A clearer model and a possible time-compressed teaching sequence need scientific and pedagogical review; check for existing resources before commissioning. Other reuses, contrast, colour vision, actual browser zoom, provenance and manual screen-reader checks remain.
 
-
 A-level proximal-tubule recheck on main `19a42718`: inspected the actual kidney teaching placement at 320, 768 and 1280 px and phone dark mode. Labelled arrows show sodium and glucose entering the cell, glucose leaving for blood, sodium leaving via an ATP-labelled pump and water moving towards blood; the caption and alternative explain the gradient and qualify the drawing as simplified. No diagram or question changed. The adjacent explanation says “all the glucose is reabsorbed” without stating normal conditions; subject review can decide whether it should acknowledge exceptions such as transport saturation. A separate co-transport refresher already exists; no extra GIF is recommended for the checked static structure and labels. Other uses, measured contrast, colour vision, actual zoom, provenance and manual screen-reader checks remain.
-
 
 A-level Pacinian section contrast follow-up: draft PR #541 (`18c162e0`) darkens the three inner lamella outlines from `#7aa49e` to `#5f8b85`; contrast against `#e6f0ee` rises from 2.37:1 to 3.27:1. Compared the actual teaching view before and after at 320 px and inspected the updated view at 768 and 1280 px plus phone dark and grayscale views. The layer geometry, label, alternative and question content are unchanged. Site, catch-up visual-integrity and diff checks passed. The adjacent pressure-to-signal figure and its threshold condition were re-inspected at the same widths without changes. Actual browser zoom, colour-vision simulation beyond grayscale, other reuses and manual screen-reader checks remain. GIF: no for layer contrast.
 
 PR #536 CI follow-up: all required checks passed at `fe3a6dbe`; it was marked ready for review.
 
-
 A-level glucose pathways current-main recheck (`19a42718`): inspected the teaching figure with its explanation and caption at 320, 768 and 1280 px and in phone dark mode. Opposing arrows distinguish glycogenesis from glycogenolysis, and a separate upward arrow and labelled examples represent gluconeogenesis. The caption and alternative explain the three relationships; the display is schematic. No new diagram or question change. Other reuses, colour-vision simulation, actual browser zoom, provenance and manual screen-reader checks remain. GIF: no for distinguishing these labelled directions; a still lets students compare them at their own pace.
-
 
 A-level fluid-mosaic current-main and PR #486 follow-up: inspected the actual initial and correctly filled label question at 320, 768 and 1280 px on main `19a42718` and PR #486 head `9c038f43`. Main’s sixth leader ends in a gap; the PR moves its endpoint to a phospholipid head without changing the alternative or answer mapping. All six correct placements and feedback passed by pointer at all widths on both heads; keyboard selection, placement and Check passed on #486 at all widths. At 320 px the correctly filled labels still cover parts of the bilayer and proteins; PR #525 owns the separate numbered feedback-list repair. The initial redraw keeps numbered controls outside the structure. No new source or assessment changed. Incorrect and reveal states, actual zoom, contrast, colour vision, provenance and manual screen-reader checks remain. GIF: no for assessment identification.
 
@@ -5553,12 +5451,9 @@ PR #540 CI follow-up: all required checks passed at `d007a250`; it was marked re
 
 PR #538 CI follow-up: all required checks passed at `63c9b1fc`; it was marked ready for review.
 
-
 A-level antibody filled-state reconciliation on main `19a42718`: inspected the current #480 redraw before and after correct placement at 320, 768 and 1280 px and checked keyboard selection, placement and Check at those widths. The numbered initial targets remain outside the diagram and the alternative describes positions without naming answers. At 320 px the filled antigen-binding and variable-region labels cover part of the arm; larger views separate them. The same keyboard journey passed in the isolated main + #486 + #525 rehearsal, where #525 restores a numbered feedback list. No source or assessment changed. Incorrect and reveal states for this figure, actual zoom, colour-vision simulation, provenance and manual screen-reader checks remain. GIF: no for structural identification.
 
-
 A-level cell and HIV filled-state reconciliation on main `19a42718`: inspected the current #482 redraws in the actual `eukCell`, `prokA` and `hivFig` initial and correctly filled questions at 320, 768 and 1280 px. All labels were selected and placed by keyboard, and Check returned correct feedback at all widths. The initial alternatives describe the numbered positions without naming the answers and identify the figures as not to scale. In each 320 px filled view, labels cover portions of the structure; tablet and desktop views are less crowded. PR #525 separately owns restoration of the numbered feedback list. No source or question changed. Incorrect and reveal states, actual zoom, measured contrast, colour-vision simulation, provenance and manual screen-reader checks remain. GIF: no for structural identification.
-
 
 RP1 milk-clearing endpoint follow-up: draft PR #543 (`30768047`), based on #422 to retain its milk-label repair, changes the final panel heading to “Mix, then time” and the label beneath the visible cross to “Endpoint: cross visible”; its image alternative identifies the endpoint too. Compared the actual Independent Practice context against #422 at 320, 768 and 1280 px. SVG text bounds stayed within the viewBox, the full-size link opened by keyboard, and the method question returned correct feedback. Practical navigation, site, catch-up visual-integrity and diff checks passed. The apparatus, numerical endpoint question and answers are unchanged. Small phone labels remain deferred; actual browser zoom, colour vision and manual screen-reader checks remain. The existing possible teaching GIF recommendation remains, subject to checking the related interval stills and filmstrip before commissioning.
 
@@ -5826,7 +5721,6 @@ Teacher PR performance failure diagnosis: connected GitHub job logs show #571 ti
 
 Dissolved-solute animation lesson-context check on main `d743366c`: opened the actual Year 9 Active Transport lesson at 320, 768 and 1280 px and inspected phone and desktop. The animation and its caption appear in “Two possible directions” before the separate membrane diagrams; the caption explicitly describes already-dissolved particles spreading through water. Keyboard play and pause passed at all three widths, the button references the longer text description, and no page overflow was detected. The phone image labels are small but the adjacent caption remains readable. This is a placement and basic-control check, not continuous scientific, actual-zoom or manual screen-reader verification. The asset can illustrate diffusion of dissolved particles, but is not evidence that an animation of the initial dissolving process exists.
 
-
 ### F175 newly discovered teaching-flow figures
 
 Current-main discovery on `d743366c`: `teaching-flow-f175-gaps.js` mounts five locally authored SVGs introduced by PRs #446 and #450. Each appeared in the normal lesson route during a desktop check; sources are grouped once. These are teaching inputs with subsequent questions, not assessment diagrams. Remaining placements and all unreviewed figures need visual, scientific and accessibility review; discovery of other newer teaching-flow sources is incomplete.
@@ -5852,7 +5746,6 @@ F175 fertility-investigation review on current main `68f1ccde`: captured the act
 PR #571 CI retry outcome: all reported workflow checks passed on `143d40d6`, including the retried performance sample; the PR is marked ready for review. PR #573’s performance retry passed, while its Chromium retry remains in progress.
 
 F175 assisted-reproduction comparison review and repair on current main `68f1ccde`: inspected the actual `#catchup/f175/a4` teaching view at 320 and 1280 px and captured 768 px. The figure and prose presented gamete meeting and embryo transfer as certain; the caption described location as the sole difference although IVF and ICSI also differ in how sperm and oocyte are brought together. PR #577 (`2996ef73`) makes the meeting and transfer conditional in the figure, its SVG description, the HTML alternative and prose, and corrects the caption. Compared before and after at phone and desktop; the adjacent IUI question returned correct feedback after keyboard checking at 320, 768 and 1280 px. Site, Human Biology catch-up and diff checks passed locally. PR #510 edits a separate IVF/ICSI figure. Other placements, full clinical review, actual zoom, measured contrast, colour vision and manual screen-reader use remain unchecked. GIF: no for the static comparison correction; a distinct procedural sequence remains optional as recorded separately. CI is pending.
-
 
 ### Human Biology F172–F174 source discovery
 
@@ -5899,7 +5792,6 @@ Delivery and discovery reconciliation: website and browser workflows passed at t
 
 F174 deamination follow-up: inspected the saved 768 px lesson render in addition to the previously inspected 320 and 1280 px views on `68f1ccde`; the diagram source and reference are unchanged on checked main `70888589`. The sequence explicitly removes the amino group before showing ammonia, urea production in the liver and kidney excretion, supporting the associated question about where urea is made. It is a summary of nitrogen disposal, not a complete metabolic pathway. Text contrast is 11.29:1 on white and 10.71:1 on the pale background; box-outline contrast against the background is 4.35:1. No information depends on colour, and boxes, arrows and labels remain separate in these views. Exact filename search found the single teaching source. No source or assessment changed. **GIF: no for this summary**; the static sequence already gives the essential order and organ distinction. Other indirect reuses, actual zoom, colour-vision simulation and manual screen-reader checks remain.
 
-
 ### RP6 antimicrobial evidence plate — additional source reconciliation
 
 | Source and ownership | Confirmed contexts and instructional purpose | Status |
@@ -5940,7 +5832,6 @@ Inspected the open screening label question in its actual `4.2.1` fallback lesso
 
 A-level diabetes-treatment current-use follow-up on main `95313756`: the single `ALevelDiabetesTreatment.render` consumer remains the main A-level lesson renderer, and the source returns a figure only for `a6/diabetes/0`; the full-source symbol search found no additional consumer. This closes discovery for that module's current definition and direct mapping, rather than asserting future code cannot reuse it. Re-captured the actual `/alevel/#catchup-a6-diabetes` teaching figure with its surrounding explanation at 320/768/1280 px in light and dark schemes; inspected phone and desktop light views and the phone dark view. **Reviewed — no change:** the paired headings, direct option labels and caption distinguish type 1 insulin replacement from individual type 2 options without implying a fixed treatment sequence. The caption includes monitoring and support, and the alternative states the comparison. No labels or outlines collide in inspected views; the white graphic panel persists in dark mode. Text contrast on white is 11.26:1; selected syringe, plate, medicine and person outlines are 4.59:1, 3.91:1, 5.66:1 and 5.79:1. No product source or assessment changed. **GIF: no for this fixed comparison**; learners benefit from keeping the options available together. Other lesson/return states, actual browser zoom, colour-vision simulations and manual screen-reader use remain unchecked.
 
-
 A-level ecology recap reuse reconciliation on main `95313756` (11 December 2026): `catchup-ecology-recap.js` defines exactly three original static figures, with one global renderer consumer in `index.html`'s `catchupChunks`. Guards map the recessive-epistasis grid to a7/epistasis/group 1, abundance to a7/fieldwork/group 2 and nitrate to a7/interact/group 2. Corrected the discovery checklist's farming-lesson attribution. A fresh epistasis Learn entry uses the guided pathway and omits this older recap; entering Learn from its Revise question exposes it in “Review key knowledge”. Followed actual question → Learn → recap → “Return to your question” journeys for all three sources at 320, 768 and 1280 px. For fieldwork, entered its questions with “Start questions” first. Keyboard Enter activated the links, and the returned question text/options matched the original at every width. An earlier comparison from fieldwork's initial key-idea screen was not a question-preservation check and is not counted as one.
 
 **Reviewed — no further change** in these current placements; earlier #230 width repairs remain. Inspected all nine rendered figure-and-explanation captures. Epistasis shows all 16 genotypes, agreeing with the qualified 9:3:4 mechanism, independence and equal-viability assumptions; the key uses genotype labels in addition to shading and states that the colours are not literal coat colours. Abundance distinguishes four individuals, half-area cover and occurrence in three of four quadrats (75%) without conflating their measures. The nitrate arrows identify uptake into roots and the amino-acid → protein → growth sequence; the caption explicitly omits intermediate reactions and qualifies nitrate limitation. No obscured label or clipped feature was found in these inspected views, and headings were visible after scrolling. Embedded text `#233e4c` has at least 8.01:1 contrast on its actual fills; `#537a94` grid/boundary strokes have at least 3.26:1, and the plant, soil and process strokes exceed 3:1 on their actual adjacent fills. Colour-vision simulation, dark-theme inspection, actual browser zoom, manual screen-reader checks and other entry/return states remain. No scientific content, assessment or product source changed.
@@ -5948,7 +5839,6 @@ A-level ecology recap reuse reconciliation on main `95313756` (11 December 2026)
 **GIF decision:** no new GIF recommended for these three current uses. The fixed inheritance grid and abundance comparison benefit from simultaneous comparison; the compact, directly labelled nitrate sequence already makes the causal ordering visible and qualifies the omitted chemistry. Motion would not address a demonstrated barrier here. Related inheritance models and other animation recommendations remain separately recorded; this does not rule out a distinct teaching sequence with a different learning objective.
 
 Delivery checkpoint: website and browser workflows passed at unchanged #581 `140f9e57`, #585 `1ce9d05a` and #586 `b231c51a`; marked those PRs ready for independent review and left them unmerged. Keep #581 stacked on #579 until its base is integrated. #587 `196996c6` remains draft while its browser suite runs; its website check passed. #485 remains the documentation-only cumulative record against #483. This review adds no new product scope. See this commit in #485 for the inventory reconciliation.
-
 
 ### Phylogenetic assessment labels — 12 December 2026
 
@@ -5961,7 +5851,6 @@ Delivery checkpoint: website and browser workflows passed at unchanged #581 `140
 **Current-main reconciliation:** main advanced from `95313756` to `ebb1b4a3` through #588–#594 and #596: Human Biology/A-level course skins, controls and take-home content, plus the retired standalone Hardy–Weinberg explorer's integration into two Learn lessons. This review uses the new A-level skin; earlier viewport/theme claims for other sources remain historical until rechecked. Source inspection identifies two added `catchup-guided-figures.js` states: `hardy/11` is a slider-driven genotype-frequency bar with equivalent table, and `hardy/12` is a simulated sampling/text panel. Their changing behaviour belongs to the separate simulation audit; do not create a competing GIF or count them as two newly verified static diagrams. Current lesson placement, model limits and the static scaffold reuses around them remain to reconcile. #595 and #599 own further shared course skins/feedback changes, and #597/#598 own take-home content; preserve those changes on integration. CSS-only/raster discovery, generated variants and other indirect uses remain open, so no reliable whole-site remaining-work estimate is claimed.
 
 **Delivery:** #587's unchanged `196996c6` passed both workflows and was marked ready for independent review, unmerged. #600 is a separate two-file product/test PR against current main; #485 stays the cumulative documentation PR against #483. Neither PR is merged. This entry and the inventory/GIF row are preserved in #485's next audit commit.
-
 
 ### Raster discovery reconciliation — 12 December 2026
 
@@ -5997,7 +5886,6 @@ The particle folder's eight unmatched filenames are four existing resource group
 
 This closes grouping for nineteen existing animation poster pairs and four known particle resource pairs only. It does not close raster discovery, inspect nineteen poster layouts or increase the count of scientifically reviewed diagrams. No product source changed; `git diff --check` passed. See this commit in #485 for this discovery increment.
 
-
 ### Phylogeny delivery checkpoint — baseline timeout
 
 PR #600 remains draft at unchanged head `deb8b1da`. Website CI passed. In browser run `48966950850`, performance job `150608795837` completed with `page.goto: Timeout 30000ms exceeded` while navigating to the unchanged **before** checkout's `/alevel/`, waiting for `domcontentloaded` (`scripts/measure-site.mjs:52`). It had printed the before/home and before/GCSE samples and had not started candidate sampling. The job log identifies baseline `aaff476f` and merge ref `3ef6c59f`; #598 had merged into main while this PR was being prepared. That additional commit changes KS3 take-home text/style and its check, not the A-level tree. Source inspection found no new scientific diagram in those additions; current KS3 learning contexts still need their recorded follow-up. A `git merge-tree --write-tree` rehearsal between #600 and current main succeeds; that is source mergeability, not a new combined runtime test.
@@ -6005,7 +5893,6 @@ PR #600 remains draft at unchanged head `deb8b1da`. Website CI passed. In browse
 Retried the completed failed job once through the connected GitHub tool. GitHub returned **403: “The workflow run containing this job is already running”**; it did not start a retry. Leave the other running jobs undisturbed. Human Biology skin, Firefox, WebKit and Chromium interactions have passed; Chromium checks and readability remain running at the last check. When the run finishes, inspect every conclusion and retry only failed jobs where justified; do not cancel successful/running work or mark the PR ready before its required checks pass.
 
 Independent local diagnosis used the repository's performance sampler with only its browser import/launch adjusted for installed Chromium. All ten baseline desktop/slower-mobile route samples completed, including A-level, but the candidate pass then timed out loading `/alevel/` before measurement. Four separate unthrottled page-load checks subsequently passed: baseline/candidate with normal requests and with font requests blocked, each reaching DOMContentLoaded in under one second. Normal font requests reported a certificate-authority error in this environment; no certificate bypass was used. These results do not establish the timeout's cause or demonstrate a performance regression from the unused-on-home tree definition. No app, timeout, performance threshold or CI source was changed. The focused diagram/feedback/return checks and local site/visual-integrity results remain as recorded. Preserve this unresolved delivery issue and the exact head for the next CI check; the wider audit can continue independently.
-
 
 ### Dissection drawing example: model limits and current uses
 
@@ -6018,7 +5905,6 @@ Full-source symbol search finds one `ALevelPracticalExtraFigures.render` consume
 **Current-main discovery:** #595's course skins and recent F171 teaching/ledger merges advanced main to `38e5e28b`. The new original `public/human-biology/f171-igg-structure.svg` from #439 is now referenced by the `igg-structure` input step in `teaching-flow-f171-immunity.js` (adaptive immunity, a3), immediately before its structure question. **Updated and verified locally in #609:** the subsequent rendered review, local label repair and question checks are recorded below. The original source-only discovery did not establish those results. None of the checked 124 open PR file lists edits this new SVG. Other updated F171 lesson diagrams/reuses and the new course skins remain to reconcile; the old full-source scans are historical. Do not add a second independent source count for the same IgG figure's later reuse.
 
 **Performance coordination:** open #366 (`4ed204ba`) already owns bounded fresh-context retry of throttled A-level page-load hangs in `measure-site.mjs`. Its author reports repeated throttled stalls and successful unthrottled loads; this audit has not independently repeated that full experiment. Preserve that ownership rather than duplicating a harness repair in #600/#601. #366 explicitly remains unmerged for the site owner's coordination. #600's remaining Chromium job continues; all its other browser jobs except the recorded baseline performance failure have passed. Retry only failed jobs after the run finishes, inspect the outcomes and leave #600 draft until required checks are green. No branch protections or checks were changed.
-
 
 ### F171 IgG structure: rendered review and local readability repair
 
@@ -6034,7 +5920,6 @@ The repair stays inside this SVG: 23-unit labels, short line wraps, moved label-
 
 This portion revisited two dissection schematics (one clarified, one unchanged) and reviewed the newly merged IgG source (one local repair): three sources, two modified, one unchanged in the stated contexts. These are review-portion counts, not a site-wide total. Other F171 immunity diagrams and changed teaching contexts, plus the newer KS3/Year 9 take-home placements, still require selective reconciliation. Discovery of original editable rasters, CSS-only figures, generated states and indirect reuses remains incomplete; a whole-site remaining-work estimate is still unreliable.
 
-
 ### Delivery resolution and remaining baseline dependency
 
 #600's unchanged `deb8b1da` passed website and browser workflows after GitHub accepted the failed performance-job retry once the original run had ended. Marked it ready for independent review, unmerged. Its earlier timeout diagnosis and #366 ownership remain historical evidence, not an unresolved failure at that tested head. Later main integrations still require their normal checks; no branch protection or workflow was bypassed.
@@ -6042,7 +5927,6 @@ This portion revisited two dissection schematics (one clarified, one unchanged) 
 #601 remains draft at `43d284e8`. In browser run `48968799040`, the first interaction attempt timed out at `check-browser.mjs:554`, waiting for the last `input[name="kchoice"]` in the F170 units support journey. Requested one targeted retry; interactions and the dependent Chromium aggregate now pass. Website, Chromium checks, Firefox, WebKit, Human Biology skin, readability and performance also pass. The remaining course-skins job reports `course-skin-learn-generated.css is out of date` at `check-course-skins.mjs:22`. On baseline main `38e5e28b`, generated expected CSS in a temporary file and reproduced the mismatch. Baseline and #601's committed stylesheet have identical SHA-256 `05d59f397dbd8023ca2a506dbeb1c18bbb54bc90bc06cf42811fcfe821892d4c`. The sole missing KS3 take-home rule is present as an added line in active #599's patch (`eac5f385` checked). Keep that shared-file repair with its owner; do not add it to this one-file caption PR. Recheck main/active head and required checks after integration. No CSS, expectation, timeout or CI setting changed here. The audit remains able to advance independently.
 
 Latest fetched main is `e7dabbef`, adding #597/#603 take-home content and F171 ledger merges after the reviewed `38e5e28b` snapshot. Those additions are recorded for context/discovery follow-up, not claimed as re-audited. #485 remains documentation-only against #483; the new repair stays separate in #609. The cumulative log preserves the earlier particle/periodic-table work and the current static-change/GIF list.
-
 
 ### A-level farming — current lesson and direct-reuse reconciliation
 
@@ -6064,7 +5948,6 @@ Latest fetched main is `e7dabbef`, adding #597/#603 take-home content and F171 l
 
 **Remaining discovery and delivery:** `e0903842` adds documentation to the previous `e7dabbef` main snapshot; it adds no diagram source in this latest increment. CSS-only/raster authorship, generated variants and outstanding indirect placements remain open, so this three-source review does not establish a site-wide count or remaining-time estimate. #609 still has passing website CI and queued browser checks at unchanged `b37d1f0a`. #601 remains draft pending the generated stylesheet repair already owned by #599; do not duplicate it. The current change/GIF table now reflects #600's green/ready status and #601's actual remaining check rather than their superseded queued states. No PR was merged.
 
-
 ### Guided dihybrid test cross — correct column meanings and source attribution
 
 **One original source, two current uses:** `public/alevel/catchup-guided-figures.js`, `dihy/5`, at model index 6 (“A test cross”) of the ten-step `dihybrid` teaching family. Verified in normal Exam Skills `/alevel/#exam-dihybrid` and embedded Learn `/alevel/#catchup-a7-dihybrid` on main `e0903842`. The pupil should notice that a gamete from RrYy combines with an ry gamete from rryy to make one of four offspring types. The adjacent quick check asks for the expected phenotype ratio if the genes are unlinked; this is teaching support, not an answer-free assessment figure.
@@ -6078,7 +5961,6 @@ Latest fetched main is `e7dabbef`, adding #597/#603 take-home content and F171 l
 **Limits:** the inherited 17-unit font renders at 14.68px on the light 320px view, 13.77px on the narrower dark view and 18.13px at wider widths. The dark-phone shortfall from the site's 14px target remains; the regression check preserves this baseline rather than labelling it conformant. Typography was not reduced to accommodate the repair. Other magnifications, formal colour-vision simulations and manual screen-reader checks remain. No GIF is recommended for this fixed label/relationship repair.
 
 **Shared-file coordination and delivery:** checked changed-file lists for 125 open PRs. #604 owns new monohybrid/Punnett work in this module; #564 owns the HIV leader. Dry-run `git merge-tree --write-tree` checks between #612 head and #604 `03d5bb8d` / #564 `e2b0c9e1` exit successfully with no textual conflicts; these are not combined functional verification. Historical stacked #266 also contains this exact original test-cross block, rather than a competing repair. Keep all three sources of work on integration. #612 is a small two-file product/test PR, draft and unmerged pending required checks; the cumulative inventory remains separate in #485.
-
 
 ### Current guided-source discovery: the nine-state count is superseded
 
@@ -6097,7 +5979,6 @@ A literal-key scan finds **64 definitions across 17 families** in current main: 
 
 Direct source references now found are in `exam-skills.js`, `catchup-cell-reuse-figures.js`, `catchup-exchange-extra-figures.js` and `osmosis-theory-pilot.js`. The first also chooses registries/families dynamically from teaching metadata. No separate editable generator source for the step-lesson block was located by the distinctive source-marker/heading search. Trace the metadata choices and conditional lesson/recap uses; do not assume that comments such as “generated” establish a separate authoritative file or that a basename-only scan enumerates all states. The X-linked recap announced for follow-up was not visually reviewed during this repair and remains outstanding. Wider raster/CSS and indirect-state discovery remains open; a reliable whole-site remaining-work estimate is still unavailable.
 
-
 ### Drawing repair delivery — main integration resolves the old stylesheet dependency
 
 **PR #601 refreshed, not blocked on #599:** the earlier failed course-skins job used an older merge snapshot. Main `e0903842` now contains both relevant generated take-home rules; `git log` attributes the later generated additions to #603 and the preceding integration. Updated `audit/drawing-model-limits` with current main, preserving the caption/alternative repair and all merged main changes. The verified remote merge commit is `2127be8861f0c8c71e1f3cbe0f1d7265ad238660`, with parents `43d284e8` and `e0903842`. The resulting diff against main remains only the original drawing caption/alternative, one source file.
@@ -6105,7 +5986,6 @@ Direct source references now found are in `exam-skills.js`, `catchup-cell-reuse-
 Generated the course stylesheet afresh and compared its bytes with the committed file: they match. Site, catch-up visual-integrity and diff checks pass, as do all eight keyboard selected-response dissection question → Learn → return/feedback checks at 320/390/768/1280px in light/dark. Re-inspected the refreshed light desktop and dark phone drawing views in their surrounding teaching; the 14px caption is unclipped and no page overflow is measured. Remote/local tree SHA `56fad3fd2aa6c5792f43204424f8d0d642431918` matches the tested merge. Actual zoom/manual screen-reader checks remain outstanding for this drawing repair. Keep #601 draft and unmerged pending required CI at this new head. Preserve #599's other shared-style work; none was copied here. Earlier failure and waiting notes remain historical, superseded by this entry.
 
 At this checkpoint #612's website workflow has passed and browser workflow is queued. #609's browser workflow is running, with course-skins, interactions, performance, WebKit, Firefox, readability/accessibility and Human Biology skin jobs already passing; its remaining Chromium jobs have not yet completed. Neither is treated as fully green or merged.
-
 
 ### Current dihybrid teaching sequence — five diagrams completed against merged cross-builder main
 
@@ -6133,7 +6013,6 @@ Inspected the completed grid/table phone state in grayscale and linear-RGB prota
 
 **GIF recommendation:** `/2` could benefit from a short, subject-reviewed alignment → homologous separation → gamete-type teaching sequence that keeps chromosome/allele identity visible across the transition. It must accurately distinguish duplicated chromosomes, homologues and sister chromatids; distinguish the four products of one meiosis from the pool of possible types; and qualify omitted crossing over. Coordinate with the existing Human Biology crossing-over/assortment recommendation before commissioning a shared resource. A useful still/comparison, equivalent text, controls and reduced-motion alternative are necessary. No animation was made or commissioned. Retain the current comparison still; whether a new clip materially improves teaching enough to justify production remains deferred for subject review. The genotype/phenotype matrices should remain static for simultaneous comparison.
 
-
 ### Main reconciliation and remaining discovery after #604/#606
 
 The latest main advance from `e0903842` to `d3a5438d` preserves #599 course/feedback styles, #604's cross builder and monohybrid lesson, and #606 blood-glucose evidence. Read the updated learning/UI, language and course-skin guidance. The duplicate Independent assortment figure heading is intentionally removed by the shared presentation when the step already supplies it; an initial capture locator expecting the redundant heading was corrected. That locator failure is not recorded as a site defect or a visual review.
@@ -6151,13 +6030,11 @@ Existing CSS/raster editability, generated identifiers, conditional/fallback sta
 
 **Other delivery:** #609 at unchanged `b37d1f0a` now has passing website and browser workflows and was marked ready for independent review, unmerged. #601 at refreshed `2127be88` has passing website CI and browser CI running; #612 at `04c22112` has passing website CI and browser CI running. Keep the latter repairs draft pending their checks; their existing verification records are preserved. No PR was merged in this update.
 
-
 ### Drawing repair CI follow-up — failed jobs retried without source changes
 
 At #601 head `2127be88`, the refreshed **course-skins job passes**. Browser run `48979723682` then failed in two other jobs: synthetic performance timed out at `measure-site.mjs:52` loading unchanged baseline `e0903842` `/alevel/` (30 seconds waiting for DOMContentLoaded, before candidate measurement), and Chromium checks timed out at `check-gene-expression-integration.mjs:32` waiting for feedback `#fb`. `chromium-smoke` reported the latter's failed dependency rather than a separate browser assertion. These failures do not establish a drawing regression or a diagnosed root cause.
 
 Ran the unchanged gene-expression integration check locally against current main `d3a5438d`: all four concept routes, route switches and exact checked-question returns pass at 320/1280px. This does not prove CI will pass, but the failure did not reproduce there. The drawing PR's source change remains its local caption/alternative. Confirmed the head is unchanged and requested **one failed-jobs rerun**, accepted by GitHub. Keep #601 draft and preserve the failure record until the required jobs pass; no thresholds or harness code were changed, and #366 still owns the broader intermittent performance-load retry work. The audit itself remains able to advance.
-
 
 ### Monohybrid HTML teaching tables — readable labels and boundaries
 
@@ -6174,7 +6051,6 @@ Ran the unchanged gene-expression integration check locally against current main
 **Current-main and remaining discovery:** main advanced from `d3a5438d` to `9d24320d` through #478 support layouts, #608 microscopy-baseline protection, #293 F170 viral visual/size/evidence practice and #616 release records. The two tables were reviewed with those merged layouts; no Human Biology assessment was changed. Reconcile the new `public/assets/micrographs/hb-phage-tem.png` placement/provenance/editability before classifying it as an original diagram or excluded photograph. It is not counted as a reviewed original merely from its folder/filename. The guided literal-definition count remains 66; the two native table rows above are now reviewed, while other generated identifiers, conditional/fallback uses, question-grid scaffolds and raster/CSS discovery remain open. No reliable whole-site count or remaining-work estimate is claimed.
 
 **Other PR status:** #612 at unchanged `04c22112` now has passing website/browser workflows and was marked ready for independent review, unmerged. #609 remains ready/green. #601's failed-jobs retry at `2127be88` and #617's browser workflow at `d5b5a9c2` are running; preserve their earlier failure/verification records and leave draft until green. No PR was merged in this update.
-
 
 ### Linkage: five current guided figures and a separate animation decision
 
@@ -6198,7 +6074,6 @@ Ran the unchanged gene-expression integration check locally against current main
 
 **Delivery checkpoint:** #617 at unchanged `d5b5a9c2` now has both required workflows passing and is ready for independent review, unmerged. #601 at unchanged `2127be88` also has both passing after its one accepted failed-job retry and is ready/unmerged; the earlier failure record is preserved, with no threshold/harness change by this repair. #619 at `9b3166ea` has passing website and performance jobs, with its browser workflow still running; keep draft. #612/#609 remain ready. No PR was merged in this update. All findings/GIF recommendations are preserved in this cumulative document via #485.
 
-
 ### Epistasis: clear pathway endpoints, model assumptions and retained practice blanks
 
 **Four originals, five teaching placements:** `public/alevel/catchup-guided-figures.js` `epi/0`–`epi/3`, current snapshot main `c413182e`, normal Learn `/alevel/#catchup-a7-epistasis` and supported Exam Skills `/alevel/#exam-a7epistasis`. `a7epistasis.stepFigures` is `[null,0,0,1,2,3,null,null]`: the pathway occurs in two consecutive steps with different questions. Both were inspected/checked, but the source is counted once. The initial lesson key also uses index 0 through the shared family mapping; its separate disclosure state remains to exercise. These are distinct from `catchup-population-figures.js` A/B two-enzyme practice and `catchup-ecology-recap.js` recessive grid; prior reviews of those sources do not approve these four.
@@ -6220,7 +6095,6 @@ Ran the unchanged gene-expression integration check locally against current main
 
 **Other delivery:** #619 at unchanged `9b3166ea` now has both required workflows passing and was marked ready for independent review, unmerged. #622 at `4315b7fa` has passing website CI and browser CI running; keep draft. #601/#617/#612/#609 remain ready. No PR was merged in this update. Cumulative findings and GIF decisions remain in #485; no new scope was added to older #230.
 
-
 ### Native 200% zoom follow-up: linkage and epistasis
 
 Native browser tools became available again. At unchanged #622 `4315b7fa` and #623 `74b92d4c`, inspected **all five linkage figures and all four unique epistasis figures** in their actual Learn lessons at native Chromium **200% browser zoom**, visibly confirmed by the browser's zoom popup. The browser window was about 1212px wide, with a measured 590px CSS content viewport at this zoom. Used vertical scrolling to inspect complete figures, captions and adjacent question headings; keyboard next-step navigation remained available. Linkage locus labels, parental arrows, crossover model-limit caption, test-cross rows and graph key remain legible. Epistasis fork endpoints, all four intentional task question marks, phenotype words, grouping brackets and expected-class caption remain legible. No horizontal page overflow was measured in the checked states. Restored 100%, confirmed by the popup and final lesson view. No product source changed or CI rerun was needed for this verification.
@@ -6228,7 +6102,6 @@ Native browser tools became available again. At unchanged #622 `4315b7fa` and #6
 This closes the recorded lack of an actual zoom check for these nine source figures; the earlier unavailable-tool notes remain historical. It does **not** verify every feedback state, repeated placement, initial key-figure disclosure, theme or magnification at 200%, nor manual screen-reader behaviour. Both PR descriptions now report the follow-up accurately. Website CI passes for both; browser CI remains running at the same heads. Keep draft/unmerged until required checks pass. No PR was merged.
 
 Main meanwhile advanced to `8667853a` through #565 micelle-product clarification, #615 biodiversity evidence/Challenge and #618 biochemical-inference precision. Preserve #565's merged diagram repair rather than duplicating it. #615 removes the old `biodiv/1` automatic fallback in `catchup-genetics-figures.js`; reconcile that changed reuse and any new evidence/Challenge drawing-code states before counting them as reviewed. No new complete-inventory claim follows from this checkpoint.
-
 
 ### Chi-squared: five current guided figures, readable axis and coordinated science repair
 
@@ -6254,7 +6127,6 @@ A dry-run merge of this diagram tree with all of #496 reports a content conflict
 
 **Delivery checkpoint:** #622 at unchanged `4315b7fa` now has both required workflows passing and was marked ready for independent review, unmerged; its native-zoom follow-up is recorded above and in its description. #623 at `74b92d4c` has passing website CI with browser CI still running; #627 is draft pending required checks. #619/#617/#601/#612/#609 remain ready. No PR was merged in this update. Keep cumulative findings/GIF decisions in #485 and preserve merged #565/#615/#618 work from the current main reconciliation.
 
-
 ## Integration and delivery checkpoint — 2026-12-12, main 26343b75
 
 - Combined five small PRs with main b24bd2f5 in an isolated worktree. Site, catch-up visual integrity, existing cross builder, test-cross headings, monohybrid tables, linkage and epistasis focused browser checks pass. Width/theme/route/keyboard/feedback/return checks retained. No new manual visual inspection claimed in this integration pass; prior before/after inspections remain recorded above.
@@ -6265,7 +6137,6 @@ A dry-run merge of this diagram tree with all of #496 reports a content conflict
 - Wider source/reuse discovery, uncertain science and GIF recommendations remain as above. No additional diagrams reviewed during this integration checkpoint.
 
 Production follow-up (same day): the next fresh browser run confirms the repaired linkage, epistasis, monohybrid-table and test-cross lessons are now served at narajos.com. All four focused scripts pass at 320/1280px in light theme on both supported routes, exercising keyboard answers, feedback, response restoration, values and geometry. Test-only ignoreHTTPSErrors was required for the executor's certificate trust failure; these public content/interaction results do not verify TLS trust. No new manual production screenshot/zoom/dark-theme or screen-reader inspection claimed. #617 browser CI has started; #627 remains pending at last check. The earlier stale-caption observation is superseded for these checked production journeys.
-
 
 ## Active-transport guided-state discovery — 2026-12-12
 
@@ -6283,7 +6154,6 @@ act/1 repair follow-up: draft PR #629 at f0a534b757a41902de8b923c7ce6707b4936cef
 
 Native zoom follow-up: act/1 inspected in actual Learn on own #629 source at Chromium200%, popup confirmed; complete figure readable with vertical scrolling, labels/arrowheads/footer clear, CSS viewport590px and no measured horizontal overflow. Restored100% with popup screenshot. Dark/native zoom combination, other magnifications and manual screen-reader remain untested. All small repair verification now sufficient for act/1 Updated and verified within checked teaching routes; broader source/reuse discovery still open. #629 browser CI remains pending at last check. #627 both workflows passed at unchanged4840129e; no submitted reviews/threads; merged cleanly into combined rehearsal and all96 focused cases pass. Merged through GitHub after marking ready; production recheck still pending. Surrounding lesson wording remains separately owned by #496, not approved by the figure repair.
 
-
 ## Adjacent active-transport figures — initial context review, 2026-12-12
 
 - act/0, basic carrier pump: **Deferred — reuse verification remains**, no change warranted in inspected model-index1 Learn context. Pupil should notice fewer particles above, more below, transport against concentration gradient and ATP hydrolysis. Inspected 320/1280px rendered figures with surrounding explanation/question captured and read. Arrow crosses carrier correctly; ATP annotation clear of structure; no obstructing label collision. Particle counts are schematic, not quantities to calculate. Static figure is sufficient for direction/gradient comparison; a cycle animation would need conformational-state/model-limit review, not required here. Model-index2 repeat and other supported placements/themes/zoom still unreviewed; do not count entire source fully reviewed.
@@ -6298,7 +6168,6 @@ Transport repeated-context follow-up: captured model-index2 and5–7 at320/1280p
 Transport desktop-repeat follow-up: inspected1280px model-index2,5,7 complete lesson screenshots and the visible figure/explanation area of index6. No new scientific mismatch or label/structure collision; source and question demand unchanged. Index6 screenshot presentation did not establish the whole adjacent layout, so no claim of complete screenshot review there. act/0 andact/2 retain pending key-figure/Exam/theme/zoom checks rather than a full closure claim.
 
 CI job-level checkpoint: #617 run48991389801 has7jobs successful and chromium-checks still running its Punnett/flow/table step. #629 run48992127634 has6jobs successful; course-skins andchromium-checks still running. No failure yet and no retry/cancel/test threshold changes warranted. Goal continues independently; pending CI is not a site-audit blocker.
-
 
 ## Helper T-cell guided figures — discovery/context review, 2026-12-12
 
@@ -6322,7 +6191,6 @@ T-cell individual reviews completed for initial Learn contexts: visually inspect
 Clonal-expansion small fix implemented in existing coherent T-cell PR#630, latest4fd394a31fd1f142d34dfa4d1b56edc33cff86bd. tcell/2 arrow label now two lines “Repeated mitosis”; alternative qualifies drawn count as illustrative rather than single-division output. Cell geometry and task demand unchanged. Inspected actual lesson/question before/after at320/1280px; label clear of cells/arrow. Updated32-case route/width/theme test checks clarification before existing outcome feedback/return tests, passes. Comparing66outputs asserts onlytcell/2 andtcell/3 differ; builderfunctions byte-identical (comparison console sentence was stale, assertion was correct). Syntax/diffpass, local/remote trees match. Status remains Deferred pending remaining clone-specific theme/zoom/geometry checks and new CI. Outcome art unchanged and prior verification retained. PRtitle/body updated around final two-figure scope; no additional sourcefamilies added.
 
 Clone verification follow-up at#630head4fd394a3: inspected grayscale/protanopia/deuteranopia320px renders and complete320px dark lesson/question after label change; no collision/colour-only dependency. Lightphone labels14.68px, no overflow; no claim of14px minimum in every inherited dark size. Text/white uses established#233e4c11.26:1 and existing greenoutline/fill retained. Native Chromium200% popup confirmed in actual Learn clone step, repeated-mitosis label and all cells clear with vertical scrolling, no measured horizontaloverflow; restored100% with popup screenshot. Site/visualintegrity/diff checks rerunpass aftertwo-figurechange. tcell/2 andtcell/3 **Updated and verified within checked teaching contexts**; other model/disclosure/reuse andmanualSR limits retained. LatestwebsiteCIpasses, browserCIrunning. No further sourcechanges; screenshots /tmp/clone-{gray,protan,deutan}-2-320.png and/tmp/tcell-dark-2-320.png. Native tab6 atclone step on8775, zoom100.
-
 
 ## B-cell guided family — five-source context inventory, 2026-12-12
 
@@ -6358,7 +6226,6 @@ Adjacentconstant-region ownershipprobe: checkedchanged-line snippets in teaching
 
 Delivery approval-review checkpoint: #629 bothrequiredworkflows passed atunchangedf0a534b7; no submittedreviews/threads; combinedmain974e5d67 checks pass. Markedready successfully. GitHub connector merge request was rejected by automatic approval review: it considered protected/default-branch mutation consequential and found the task didnotclearlyauthorise merging thisPR or establish automatedmergepermission. No mergeperformed for#629; donotclaimlive or retrythroughCLI/indirectworkaround. Existinggoal text includes delivery intent, but rejection needs authorisation clarification before thismerge can proceed. LeavegreenreadyPRintact; continue unaffected source/context audit. This isnotanoverallgoalblocker. Prior successfulmerges remain recorded.
 
-
 ## Microscope guided family — initial context review, 2026-12-12
 
 Familya2micro, Learn#catchup-a2-micro, fourunique micro/0–3 withplacements[null,0,1,2,3,0,null],keyFigure0. Captured/readfiveplacementsat320/1280px; inspectedcomplete320px firstfourcontexts. Desktopandrepeat0notvisuallyreviewedyet. Sourcesunchanged, separatefrommicroscopephotos/interactivepracticals. Scratch/tmp/micro-review.mjs,/tmp/micro-context.txt,/tmp/micro-{0..4}-{320,1280}.png finished.
@@ -6369,7 +6236,6 @@ Familya2micro, Learn#catchup-a2-micro, fourunique micro/0–3 withplacements[nul
 - micro/3 TEM/SEM: Deferred—subjectprecisionandremainingverification. PhoneSVGtablelegiblebut“highest/lower”resolutionand“3D”surfacewordingareunqualified; conventionalGCSE/A-levelcomparisonneedsreliablecourse/referencecheckbeforechanging. Vacuum/deadspecimensscopedtoconventionalmethods; donotintroduceexceptionaltechniqueswithoutpedagogicalneed. Adjacentprosescope/activePRownershipmustbechecked. StaticcomparisonpreferabletoGIF.
 
 Resolution repair experiment—reverted: isolated/workspace/Narajos-resolution-comparison branchaudit/resolution-comparison basedmain974e5d67. Guardedknownsharedpatches#630/#629/#631/#628/#564; no changedmicro/2 lines (#631mentionedmicroonlyunchangedhunkcontext). Triedlow-rescx60/100toequalhigh-res40-unitseparation, retainingellipse/radii. Actual320px before/after lesson/question inspection showed distinct low-res spots nowmoreobvious, stilllabelled“oneblur”: localcoordinatechangewouldintroduceanotherpedagogicalcontradiction. Revertedtrackedsourcefully; worktreeclean, noPR/codecommit. Site/visualintegritypassedbutcannotestablishscientificmodelquality. **Deferred—P1 subject/representationrepair**: needsreviewedblurprofilesatafixedobjectseparationandappropriatecontrast; notafont/coordinate-onlyfix. Donotpublishscreensasapprovedorcountupdated. Capture/tmp/micro-after-2-320.png isrejectedexperiment, script/tmp/micro-after.mjs finished. OthercorrectedstaticPRs unaffected.
-
 
 ## Guided source-to-lesson mapping snapshot — main974e5d67, 2026-12-12
 
@@ -6450,7 +6316,6 @@ Guidedmappingfallback reconciliation: searchedallpublicJS/HTMLrenderer consumers
 
 Dihybridlegacydefinitionsdihybrid/0,/1 have fallbackcode onlyafterfamily.figureFamilyearlyreturn; currentdihybridfamilyusesfigureFamilydihy+stepFigures, so normaljourneyrequestsactive dihy/0,/1, nottheselegacykeys. Publicconsumersearchfoundnootherdirectlegacyrequest. dihy/3 currentstepmappingnullafter#611builder;nootherdirectrequestfound. Retainallthreeas **Deferred—dormant/unconfirmedcurrentcontext**, outsideconfirmedcurrentstudent-facingcountpendingindirectdisclosures/plugins; donotdeleteorcountReviewed-nochange. Sourcecomparison/catalogueseparatesdihybridanddihykeys. Otherreuse discoveries: osmosis0/1alsoinnewtheorypilot andCellReuse(osmosis0,osmosis1,osmchain0,ctx2/2); newconsumercontext reviewsremain, oldsourcefindingspreserved. No productchange.
 
-
 ## Sex-linkage guided family — actual route reconciliation, 2026-12-12
 
 Threeunique sexl/0–2, familya7pedigree stepFigures[null,0,1,1,null,2,2],keyFigure0. **Routecorrection:** storedfamily.catchup a7-pedigree isstale forcurrentLearn routing; exam-skills map sends a7-pedigree→a7familytrees and a7-sexlink→a7pedigree. CorrectLearn#catchup-a7-sexlink, supportedExam#exam-a7pedigree (notyetexercisedhere). InitialwrongroutecapturedfamilytreeandtimetoutwaitingfornonexistentlaterNext; notcountedsexlreview. Correctedscript/tmp/sexl-current-review.mjs completed, overwrote/tmp/sexl-{0..5}-{320,1280}.png withactualsexlinkcontexts; readmodel/questions andinspected320pxindices1,2,5,6. Desktop/remainingrepeat/keycontextuninspected. Metadata mappingtablemustnotbetreatedasverifiedroutecatalogue; reconcilingruntimealiases remainsdiscoverywork.
@@ -6463,13 +6328,11 @@ Sex-linkage wording repair checkpoint: local/workspace/Narajos-sexlink-model-sco
 
 Sex-linkage repair publisheddraft#633 atc07547696e99923b22b1326a69a3fa2060eb5442; local/remotetreesmatch. Focused scripts/check-alevel-sexlink-scope.mjs passes96placements (firstfigure+twocrosscontexts×2routes×4widths×2themes), retained0.25joint/0.5conditionalanswers,wrong/correctfeedbackandreturnretention,textbounds,nopageoverflow. All66outputscompareonlysexl/0,/2different; builderfunctionsbyteidentical. Site/visualintegrity/syntax/diffpass. Remainsdraftforcolour/contrast/nativezoom/manualSR+CI/currentintegrationchecks; no runningtests/captures. /tmp/compare-sexl.mjs sourcebase iscleanmain974e5d67worktree, notmixedPRsource. NoGIFforstaticwordingfixes. #629mergeremainsawaitingexplicituseranswerafterapprovalreviewrejection; no workaround attempted.
 
-
 ## Sex-linkage repair — colour, theme and native zoom follow-up, 2026-12-12
 
 PR #633 remains at c07547696e99923b22b1326a69a3fa2060eb5442. Inspected both changed sources in grayscale, protan and deutan simulation at 320px; labels and genotypes remain distinguishable without colour. Inspected dark Learn first-figure and conditional-cross contexts at 320/768px. Actual native Chrome zoom popup confirmed 200% (CSS viewport 590px): scrolled through complete chromosome structures/footer and cross cells, gamete labels and qualified caption beside the joint-probability question; no page overflow. Restored 100%. This was native browser zoom, separate from viewport emulation. Conditional repeat was inspected at phone/tablet widths, not separately at native200%. No new manual screen-reader claim. Screenshot evidence /tmp/sexl-{gray,protan,deutan}-{0,4}-320.png and /tmp/sexl-dark-{0,5}-{320,768}.png; stale copied capture metadata title says Helper T-cell outcomes, but inspected images and actual content are sex-linkage. Colour screenshots previously truncated in a tool output were re-opened individually before counting inspection.
 
 Calculated existing essential-outline contrast against adjacent fills: blue chromosome 4.04:1, blue grid 4.34:1, orange affected-cell outline 4.21:1 (no palette change). Normal light 320px labels measured14.68px. Keep inherited dark typography limits recorded; not a blanket WCAG certification. sexl/0 and /2 **Updated and verified for the local repair**, publication pending CI/integration; sexl/1 unchanged with broader reuse/accessibility work still recorded. No GIF required. Current CI: website checks pass for #630, #631 and #633; browser smoke workflows still running. No failed workflow was cancelled or bypassed. #629 remains unmerged after the recorded automatic merge-approval rejection, awaiting an explicit answer; independent audit continues.
-
 
 ## Codominance — actual Learn review and source reuse reconciliation, 2026-12-12
 
@@ -6484,7 +6347,6 @@ No product changes or new PR for this group. The flower representation is a stat
 
 Delivery checkpoint: #630 at4fd394a3 now has both required workflows successful and was marked **ready for review**, unmerged. #631 browser final Chromium job still running; #633 several browser jobs still running, website checks passed for both. Combined local rehearsal main974e5d67+#629+#630+#631+#633 is97a822b1; no source merge conflict. The additional sex-linkage96-placement check passes on that combination, as do website and catchup-visual-integrity checks. The initially guessed scripts/check-visual-integrity.mjs filename did not exist; reran the actual scripts/check-catchup-visual-integrity.mjs successfully. Earlier128 combined placements for #629/#630/#631 were recorded separately; no new claim of production delivery or approval to merge.
 
-
 ## Selection — source/reuse and lesson review checkpoint, 2026-12-12
 
 Actual route is /alevel/#catchup-a7-varsel → a7selection (confirmed runtime alias), not inferred #catchup-a7-selection. Initial inferred route opened the topic index and was not counted; corrected script /tmp/selection-review.mjs completed all five model placements at320/1280px. Family keyFigure literal sel/0; stepFigures[null,null,2,sel/0,sel/0]. Numeric2 resolves to ALevelSelectionFrequency varsel/2 in public/alevel/catchup-selection-frequency.js, not another guided definition. Thus two sources, with key/directional/stabilising reuses grouped. Inspected selection2phone and selection3phone/desktop plus selection4phone with prose/questions visible; remaining entry/Exam/theme/zoom contexts not yet verified. Full read text /tmp/selection-context.txt. No product mutation.
@@ -6494,9 +6356,7 @@ Actual route is /alevel/#catchup-a7-varsel → a7selection (confirmed runtime al
 
 Remaining discovery: actual Exam/key/recap reuses for both selection sources, existing motion media, and current ownership before modifying the shared source. This is an open resumable high-priority repair, not a claim that selection accessibility is complete.
 
-
 Delivery follow-up: #631 atc182bec87e79048da39df0c0d5256dff4a71239e now has both required workflows successful and was marked ready for review, unmerged. #633 atc0754769 remains draft while browser smoke workflow runs; website successful. #630 remains green/ready. No merge attempted after the earlier automatic approval rejection; audit can continue independently. All local product changes remain committed/published in their logical PRs; cumulative log preserved in #485. Current overall audit remains incomplete.
-
 
 ## Selection quantity clarification — verified local repair, 2026-12-12
 
@@ -6508,9 +6368,7 @@ Verification: actual Learn before/after320/1280px; inspected dark320 stabilising
 
 **Discovery correction:** the normal a7-varsel key page ALSO appends “From parental genotypes to offspring” from public/alevel/catchup-variation-pool.js via exam-skills.js. The previous two-source count covered the step mappings, not the full lesson offering. This third lesson source/reuse is ALREADY recorded earlier as a7/varsel/0 fertilisation (Reviewed — no change in checked lesson), alongside the environment example from the same array. Preserve that existing review; this pass saw it during native-zoom restoration and did not conduct a fresh systematic audit. Do not add a new diagram count or reset it to Not reviewed. Additional uses/accessibility verification remain open in the existing discovery checklist. Actual appending condition and other course/recap contexts remain to trace. Source metadata alone is insufficient to close discovery. Existing subject-level schematic distribution interpretation remains Deferred; quantity-key fix does not resolve that wider judgement. No GIF required for this repair; optional selection/generation GIF recommendations preserved separately.
 
-
 Selection integration follow-up: isolated local rehearsal151f987a combines main974e5d67 with#629/#630/#631/#633/#634. No merge conflict; existing selection figure reuse/step-lesson test passes on the combined source. No protected/default-branch mutation, merge attempt or production-delivery claim. PR#634 remains draft pending CI. Rediscovered variation-pool fertilisation is an existing inventory item (earlier table entry), not a newly identified diagram; earlier review preserved and reuse/accessibility checklist remains open.
-
 
 ## Hardy–Weinberg calculation route — current static-state review, 2026-12-12
 
@@ -6528,7 +6386,6 @@ Inspected full phone Learn model1–5 screenshots with explanation/check visible
 
 The later validity model explicitly states HW assumptions and simple recessive-phenotype assumption; no independent rewrite of the scientific model or condition scope. These five static calculation scaffolds are best retained as still references, not GIF replacements: animation would hide intermediate quantities needed while answering. A supplementary sequential reveal is not necessary for these findings. Further work: confirm supporting label measures/contrast; all key/Exam/equation-route reuses; hardy0/1/3–6 current contexts; model limits alongside conditions. No full-family accessibility clearance, new diagram count or whole-site completion claim.
 
-
 ## Current-main reconciliation and measured Hardy labels, 2026-12-12
 
 Latest fetched main6177d2329bc4d39f2fc5ea3a3e918c9d7aa3ce56 has substantial new teaching/navigation/diagram work since974e5d67. Preserve main audit updates: KS3 respiration cells, subject-teacher protein redraw/status and Human Biology airway narrowing, including their recorded verification/provenance; these are imported records, not new independent rendered verification by this pass. A three-way documentation patch conflicted at two appended passages; retained both earlier historical findings and newer updates, with no conflict markers left. No default-branch merge was performed.
@@ -6539,14 +6396,11 @@ PR#633 atc0754769 and#634 at60798f02 completed both required workflows successfu
 
 Guided-source discovery now finds73literaldefinitions (none removed): new idiv/0, idiv/1,dil/0,sarc/0,sarc/1,wood/0,wood/1. Six are HTML data tables and one is a sarcomere SVG; tables need purpose/context classification before counting as diagrams. All seven are Not reviewed for this resumed audit, despite source availability. Existing definitions/consumer aliases and newly recoloured dihy/linkage states require change-specific reconciliation. Full open-PR file lists refreshed for123PRs with no failures; shared source owners#564/#629/#630/#631/#633/#634, while#266/#628 are no longer open. Site-wide inventory remains incomplete for generated/reused/CSS-only/raster contexts.
 
-
 Current-main verification completed: co-transport32, helper-T32, B-cell64 and sex-linkage96placements all pass on the local6177d232-plus-five-repairs rehearsal; existing selection check also passes9route/width combinations. Website87pages/608links and catchup-visual-integrity checks pass (now458Human Biology local diagrams in that check, not a completed audit count). #633 test-only update publishedd6f5562a0a01e2e3e7fb87f27741c3726bb637d4; all original assertions retained, only scenario-to-stage lookup adapted to the new builder insertion. Earlier green status belongs toc0754769; freshCI required atd6f5562a. #634 remains green at60798f02; no default-branch merge/deployment claim. Native/rendered current-main visual comparisons for these saved repairs remain separate from automated checks.
-
 
 Current-main rendered checkpoint: /tmp/current-repair-contexts.mjs completed Learn captures at320/1280px on6177d232-plus-repairs. Actually inspected current sexl firstfigure320/1280, builder320, jointcross320 and conditionalcross1280; helper-T clone320 andoutcomes320/1280; B-cell selection320/1280 andresponsegraph320/1280; selection stabilising320/directional1280. Co-transport initial capture usedmodel2 (the unchanged ATP pump), not the changed model3; corrected /tmp/current-cotransport-context.mjs completed and /tmp/current-act-3-{320,1280}.png both inspected. Do not treat model2 as repaired co-transport evidence. Changed labels, arrow relationships, caption clearance and surrounding questions remain readable in these inspected current contexts. These are current-main light renders; earlier dark/CVD/nativezoom checks remain tied to their earlier snapshots, with no fresh current-main equivalent claimed.
 
 The newly inserted sex-linked builder (main#635) puts maternal eggs along the top and paternal sperm down the side; following static sexl/2 uses father-top/mother-side. Both label their axes explicitly and show valid crosses, so no scientific error is inferred. Record **P2 Deferred — convention alignment/coordination** before any static transposition or builder change; different parents/examples and assessed demand must be preserved. No builder interaction/behaviour changed. #633 now returned to draft atd6f5562a while freshCI and this checkpoint settle; #634 stays green/ready. Native zoom, screen-reader and full new lesson navigation/convention rollout are not implied by the focused checks. Audit remains active and incomplete.
-
 
 ## New sarcomere representation — lesson review, 2026-12-12
 
@@ -6563,9 +6417,7 @@ Capture scripts /tmp/sarc-current-review.mjs and /tmp/sarc-tablet-review.mjs com
 
 Hardy measurement cross-check repeated on current6177d232 product tree (/tmp/hardy-current-label-measures.jsonl): same14.68px light/13.77px dark across the five inspected static states, confirming earlier974e5d67 measurement was not wrongly applied after the main advance. No typography change justified from the superseded12px estimate. Main standards now require black labels/plain leader endings and retain14px displayed supporting-text target; phased adoption and current source-specific limitations remain recorded, not an excuse for sweeping unverified palette/layout changes.
 
-
 Sarcomere verification result: scoped existing calculation check passed all20step placements at320/1280px, including correct responses, authored typical-slip feedback, keyboard button operation, console-error and no-page-overflow assertions. No product source/test files changed. #633 remains draft atd6f5562a while browserCI runs; website successful. No check bypassed or cancelled.
-
 
 ## Index of diversity — table classification and lesson review, 2026-12-12
 
@@ -6581,9 +6433,7 @@ Actual lesson/context captures completed320/390/768/1280px via /tmp/idiv-current
 
 **GIF recommendation:** retain both tables as stable references while calculating/comparing; no GIF recommended. The earlier illustrative richness/evenness diagram has a separate source-specific record and does not need an automatic animated replacement. Remaining verification: dark themes, numerical contrast, magnification/manualSR and other consumers. Scientific/layout findings here are scoped to inspected Learn contexts, not blanket family/site accessibility clearance.
 
-
 Index-of-diversity verification result: existing calculation check scoped in /tmp/idiv-existing-check.mjs passes20step placements across320/1280px, with authored correct/slip feedback, keyboard button actions, no console errors and no page overflow. The original repository test remains unchanged; this scoped run does not claim the other five calculation lessons were re-exercised. #633 atd6f5562a still awaits browser workflow; website passed. No merge or check bypass attempted.
-
 
 ## Guided indirect ELISA — P0 scientific drawing correction, 2026-12-12
 
@@ -6596,7 +6446,6 @@ Verified actual Learn before/after320/1280px and captured390/768px; inspected re
 Existing stroke contrast against#f7f9fawell fill: blue4.34:1, purple6.33:1, green4.98:1; normaltext#233e4conwhite11.26:1. Palette unchanged; positions/labels give information beyond colour. Inherited dark-label size13.77px versus14pxtarget remains a separate limitation; manualSR and other nativezoom/theme combinations unverified. New focused test scripts/check-alevel-indirect-elisa-binding.mjs checks actual rendered contact relationships and label bounds, two reused question contexts × two routes × four widths × two themes = **32diagram placements in16journeys**, wrong/correct keyboard feedback and saved-response returns. Assertions passed before final counter-message correction; final dynamic-count run pending at checkpoint. Site/catchup-visual-integrity/syntax/diff pass; all existing tests retained. First colour command used the wrong working directory and failed before editing; reran in correct worktree and inspected successful output, not counted as verification failure of the diagram.
 
 Ownership: all124open PR file lists returned, shared owners#564/#629/#630/#631/#633/#634. Fresh changed-line patches contain no competinghiv/2change. #564 fixeshiv/0capsidleader only: greenate2b0c9e1 but GitHub reportsmergeablefalse, needs its own current-main reconciliation; no duplicate capsid edit made here. Guidedhiv/0and/1currentcaptures produced, remaining systematic context review stillopen. Surrounding HIV/ELISA wording/clinical interpretation not blanket-cleared by this drawing fix. No GIF required: stable bound-complex relationships must be correct first; any optional procedural wash/add sequence requires a distinct reviewed teaching purpose and existing-media check.
-
 
 ### Verification-count correction — authoritative matrices
 
@@ -6613,13 +6462,11 @@ Some prior fixed console messages copied into this log doubled **placements** by
 
 These supersede the conflicting earlier placement totals (including their appearances in PR descriptions). Tests’ prior fixed-message wording is recorded as an output-metadata limitation to correct on the next relevant test edit; avoid rerunning/changing scientific tests merely to manufacture larger totals. None of these totals is the number of unique audited diagrams. Existing merged-group counts require their own matrix if reused; do not extrapolate this correction beyond the inspected sources. User informed of the reporting error.
 
-
 ELISA completion checkpoint: final dynamic-counter run passes **32placements**, and the same32placement check also passes after clean local integration with#629/#630/#631/#633/#634 on current-main rehearsalbb9c08e3. Local/published679source+testtrees match; local branch synced tob06ab95a. Website CI passes atb06ab95a; browserCI stillrunning. No merge/deployment claim. PRdescriptions#629/#630/#631/#633 rewritten around final change/evidence with the corrected matrices, removing stale pending-verification prose and doubled-placement claims. Earlier underlying fixed-console strings remain historical output-metadata issues; no scientific assertion or coverage removed.
 
 GuidedHIV sources0/1 additionally inspected in current phone lesson context (/tmp/current-hiv-{1,2}-320.png, explanation/check visible). hiv/0 structure: capsid/envelope/RNA/enzyme roles match the simplified/not-to-scale model; capsid leader touches an attachment protein before reaching its target, confirming owned#564issue. **Deferred — existing#564delivery/rebase**, not a duplicate fix; do not mark its source repaired onmain. Other structure contexts/contrasts unchanged from their recorded snapshots until rechecked. hiv/1 five-step replication: **Reviewed — no change in inspected phone Learn context**. Text boxes are grouped, in order, fit the viewport and match adjacent explanation; no collision or scientifically incorrect direction observed. CD4 selectivity, additional cofactors/molecular detail remain curriculum/model-limit judgement, not grounds to invent detail. Desktop/other consumer/theme/zoom checks remain open.
 
 GIF/static recommendations: HIVstructure should stay a stable labelled diagram, with ownedleader repair. The word-only HIVreplication flow is a conditional **GIF-suitable supplement** candidate (entry→reverse transcription→integration→newvirions), provided existing cell-model/linked teaching motion is reviewed first and a subject-reviewed minimal storyboard avoids implying instant/inevitable replication or unsupported molecular detail. Do not replace a useful still reference or full simulation. IndirectELISA bound-complex still now corrected; a short procedural add-serum/wash/add-secondary/wash/substrate clip may help novices distinguish bound from unbound antibody, but requires existing-media review, correct wash stages, equivalent still/text and motion controls; it is deferred and not needed for this localP0repair.
-
 
 ## PR#564 current-main reconciliation — capsid leader, 2026-12-12
 
@@ -6635,9 +6482,7 @@ Combined local rehearsal **dbc03baf** includes currentmain plus#629/#630/#631/#6
 
 Further discovery from main advance: public/human-biology/f170-stem-cell-states.svg changed in#236/e643history and requires current-revision lesson-context recheck, preserving its prior source record. Exact indirect consumers still to trace; initial searches of three lesson modules did not find its literal filename. New photo assets are not automatically counted as original diagrams; provenance/context classification remains necessary. No claim to have reviewed these new revisions while reconciling#564.
 
-
 Delivery follow-up: #633d6f5562a fresh website/browser workflows bothsuccessful; markedreadyagain after the recorded current-main checks, unmerged. #679b06ab95a browserworkflow stillrunning, websitepassed; #5645339d2f4 browserworkflowqueued, websitepassed. No checks bypassed/cancelled and no default-branch merge. New F170 stem source discovery resolved to public/human-biology/f170-stem-recap-figures.js, HumanF170StemRecapFigures keyf170/1.1.1/2; source alternative/caption explicitly conceptual/example lineages. The runtime mapping/actual lesson stage and changed SVG still need rendered current-revision review; this source read is not visual verification.
-
 
 ### F170 stem-cell states: current teaching revision, label readability (#682)
 
@@ -6646,7 +6491,6 @@ Delivery follow-up: #633d6f5562a fresh website/browser workflows bothsuccessful;
 - **Teaching/science:** adult example communicates quiescence, activation and division; accompanying text qualifies that another daughter can remain a stem cell. Lower pluripotency panel gives labelled nerve/gut/muscle examples and explicitly calls the cells schematic and the lineage incomplete. Do not interpret its generic circles as anatomical morphology. No high-confidence scientific change indicated. Preserve the existing Explore stem cells and differentiation resource rather than add duplicate media.
 - **Verification:** 16 layout placements (two contexts × 320/390/768/1280 × light/dark), no page overflow; inspected phone/desktop comparisons and normal-flow explanation/question context. Grayscale, protan and deutan phone previews inspected: labels and arrows carry relationships without reliance on colour. Text/background contrast 10.62:1; arrow/background 6.75:1. Four keyboard journeys at 320/1280 × light/dark passed wrong/correct feedback, Reteach, recap navigation and return preserving selection. Site check (87 pages/608 links), catch-up visual-integrity (458 HB diagrams counted by checker, **not** audited unique sources), and diff check passed; existing tests retained.
 - **Limits/deferred:** native browser zoom and manual screen-reader testing not repeated for this repair; viewport checks do not establish native zoom. Broader reuse discovery remains incomplete. No GIF needed for label readability; an activation/self-renewal clip would need existing-media and subject review. Earlier no-change entries describe their historical revisions and do not replace this current-version finding.
-
 
 ### Remaining guided-table classification: glucose and woodlice (main e6431912)
 
@@ -6662,9 +6506,7 @@ Rendered each table with its surrounding explanation and question at 320/390/768
 
 **GIF recommendations:** keep these data tables static. The woodlice lesson separately explains non-directional kinesis and explicitly warns that endpoint counts do not identify movement mechanism. A movement clip, if still needed after checking existing practical/simulation media, must show speed/turning differences and avoid implying purposeful travel towards damp conditions; this needs subject review and is not a table replacement. Existing RP11 media already includes settling/sampling according to earlier audit records; no duplicate glucose clip proposed. No new illustration added to the inventory total. The seven recently discovered guided definitions now have initial context/purpose records (idiv/sarc in earlier entries; dil/wood here), but the site-wide authored-source/reuse inventory remains incomplete.
 
-
 F170 #682 zoom follow-up at unchanged head `0d8a711a`: actual native Chrome 200% inspected in recap `/human-biology/#catchup/f170/1.1.1/2`, with zoom popup confirming 200% and CSS viewport 590 px. Scrolled through both panels, all labels, arrows, lower model-limit notes and accompanying caption; no clipping/collision obscuring meaning or page overflow observed. Restored 100% (popup and CSS 1180 px confirmed). This supersedes only the native-recap-zoom limitation in the entry above; manual screen-reader, other native magnifications and native zoom in the normal teaching flow remain open. PR body updated; no source change or CI restart.
-
 
 ### F170 DNA pairing: first current lesson-context review
 
@@ -6673,9 +6515,7 @@ F170 #682 zoom follow-up at unchanged head `0d8a711a`: actual native Chrome 200%
 - **Measured issue:** image width 248 px at 320 viewport and 320 px at 1280 viewport (viewBox width 360). Source 18 px bottom backbone label displays approximately 12.4 px on phone, headers 13.78 px, base letters 14.47 px. No page overflow. Candidate: enlarge the two smaller type styles locally after refreshing active-PR ownership and verifying text bounds/rendered spacing; do not shrink or redraw scientific objects. Not yet implemented or fully accessibility-verified. Dark/CVD, tablet, native zoom, manual SR and additional consumers remain open.
 - **GIF:** no need to animate this complementary-pair reference. Replication/template copying could benefit from a carefully staged clip, but it is a separate process objective and needs existing-media/subject review, correct complementary strands and a retained static reference; do not turn pairing into a full simulation or depict bonds as generic identical molecular sticks.
 
-
 Delivery checkpoint: #679 indirect ELISA correction at unchanged `b06ab95a` now has both hosted gates successful (website49384353771, browser49384354142), alongside the earlier 32-placement combined-main e6431912 rehearsal. Rechecked PR head and open state, updated evidence in its description and marked ready for independent review; unmerged, no default-branch action. #564 browser49386892906 still in progress; #682 website49390082790 passed, browser49390082675 queued. Executor disconnected after publishing DNA review `88d4ae43`; that remote audit commit is preserved, local sync was not confirmed and must be checked before repeating it. No DNA product source edited. This is a delivery status update, not additional diagram reviews or production verification.
-
 
 ### F170 DNA backbone label repair — #685
 
@@ -6684,7 +6524,6 @@ Delivery checkpoint: #679 indirect ELISA correction at unchanged `b06ab95a` now 
 Before/after phone and wider teaching renders inspected with explanation and model limits; updated320 light/dark and768 light inspected, earlier1280 baseline inspected and updated1280 captured (not independently inspected). Eight placements passed at320/390/768/1280 ×light/dark, no page overflow and all text bounds within360×260viewBox. Normal text contrast11.82:1 onwhite, base letters10.23:1 ontheirfill, backbone7.45:1 and connectors7.65:1 onwhite. Source science/assessment demand unchanged; site87pages/608links, catch-up visual-integrity and diff checks pass. No new persistent mirror test; existing tests retained. Nativezoom, CVD emulation, manualSR and additional consumers remain limits, not failed checks. Hosted CI pending; unmerged and not production-verified. Existing static-reference/GIF recommendation above remains. This supersedes the deferred typography candidate, not its broader verification limits.
 
 Reconnect checkpoint: local audit checkout successfully fast-forwarded through remote `ba56d602` before this repair. New product branch tree verified equal to remote tree before aligning local head; only runtime node_modules symlink untracked. Audit remains incomplete for site-wide source/reuse discovery.
-
 
 ### Active #684: change-specific diagram reconciliation (not a full PR approval)
 
@@ -6696,14 +6535,11 @@ Reviewed exact unmerged head `b1e8bb1822d1b6a99d8b01a9c24ebd9ba90a400b`, base ma
 
 Evidence scratch `/tmp/pr684-link-review.mjs` (initial bbox-toJSON probe failed; corrected read-only measurement rerun passed all8 placements), `/tmp/pr684-square-review.mjs` (four widths, keyboard completion), checked existing test unchanged on both source snapshots. Complete PR review, mobile/dark/CVD/nativezoom/manualSR and other scopes remain separate. Historical dihybrid/linkage audit entries retained with their original commits.
 
-
 #684 conditional linkage reuse follow-up, unchanged head `b1e8bb18`: **Reviewed — no change** for the terminology delta in `ALevelPopulationProcesses` key `a7/linkage/1` (`public/alevel/catchup-population-processes.js`). Actual student path `/alevel/#lesson-a7-linkage` → keyboard Reteach → Learn reference notes renders this legacy diagram, although ordinary fresh step-by-step entry suppresses the fold-out. Inspected figure at320/1280 with its parent explanation read: nearby text explicitly says closely linked loci and distinguishes widely separated loci; caption qualifies nearby loci and typical frequencies. Learner compares AB/ab non-recombinant combinations with Ab/aB recombinant possibilities. The longer heading fits (SVG286px at320viewport, source text boundsx22.93–277.32 inside300), no page overflow or obstructing collisions observed. Preserve allele/case labels rather than rely on blue/orange alone. This closes the specific rendered-context discovery item in the prior entry; full return-answer retention, dark/CVD/nativezoom/manualSR and other consumers not newly verified. No source change, no GIF, no PR-wide approval. #684 head unchanged and earlier320px builder regression remains; its website gate passed while browser gate queued at latest check. #564/#682 browser gates still running and #685 queued at checked heads. No check weakened or default-branch action taken.
-
 
 ### User-requested delivery and pause checkpoint
 
 User explicitly authorised merging/deploying ready PRs and then pausing the goal. Rechecked saved heads, both hosted gates, submitted reviews (none), unresolved review threads (none) and current main d8c734af (only documentation beyond tested e6431912 baseline). GitHub safeguards accepted serial expected-head-guarded squash merges: #629 `d3f907749b922a63e535b0c2effbef7516920e19`; #630 `a72e34a6ecf76dc9bec412055981a5cc5fee9faa`; #631 `a1caf619e073ed57a4d294bbf0c1c55113d8b73e`; #633 `fc2fe03ff744796c1b6a26415204ae3f4552e5ce`; #634 `e79208e94b0d90434dc317e0788891c94b9c7e7f`; #679 `071c53b5849c7e7444e75c83ebe36a4b05f386e3`. No branch protection bypass, forced default update or invented external approval. Another task then merged #680 `96a04ab0`, one reduced-motion option in a Human Biology review test, no product change. Production verification is in progress: first direct production asset fetch still served the old diagram source, so a merge alone is not yet claimed as deployed. #564/#682 browserCI still running, #685 queued; leave pending PRs unmerged unless fresh gates establish readiness during this bounded delivery. #684's recorded320px regression remains at its checked head; do not merge it. Inventory/GIF recommendations and uncertainty records retained; no new diagram audit scope after this pause instruction.
-
 
 ### Paused after verified delivery — user instruction
 
@@ -6713,13 +6549,11 @@ Focused production checks passed at320/1280px, light/reduced motion, on supporte
 
 Final saved-PR check: #564 head5339d2f4 websitepassed/browserqueued; #682 head0d8a711a websitepassed/browserrunning; #685 head4a0c49d2 websitepassed/browserqueued. They remain draft/unmerged because required browser checks are incomplete. #684 remains outside delivery with documented320px regression. #485 remains draft documentation-only against historical#483, not ready for a blind main merge. No further diagram review/new fixes will run while paused. Audit/GIF inventory, ownership checks, uncertain science, redesigns and remaining discovery are preserved for selective resumption; the whole-site audit is **not complete**. This pause is explicitly requested by the user, not an assertion that the audit objective has been achieved.
 
-
 ### Audit resumed: saved ready fixes delivered on current main
 
 User resumed the goal after the explicit pause; goal active again. Main moved to `f0dd3631` (93 changed files since96a04ab0); preserve new catalogue, feedback, GCSE lock/key scope and merged#684. Rehearsed all three saved fixes together on that main: source merges clean, capsid16journeys/32key/step placements pass, stem16layout placements plus4keyboard wrong/correct/Reteach/recap-return journeys pass, DNA8layout placements and bounds pass. Current phone capsid and stem renders inspected. Site87pages/608links, visual-integrity and diff checks pass. Existing unchanged cross-builder check still fails at320px line72; #684's recorded regression is now on main, not fixed by its later head. Do not claim a complete green main suite or stale#684 closure.
 
 Both hosted gates passed at each unchanged saved head; no submitted reviews/unresolved threads. Updated PR evidence, marked ready, and GitHub accepted serial expected-head guarded squash merges: #564 `f8984b77ad88a2f4994faef1b2d31a0d85460f25`, #682 `8821a4478a1289eb293fd1c0c5e6069a00d078ca`, #685 `29798b83ae480445c23a8dc4cf9f361e4c8146c8`. No protections bypassed. Production rollout/verification pending at this checkpoint. Source/reuse inventory still incomplete; these are delivery updates, not extra reviewed diagrams. Next: verify deployed fixes, refresh shared-builder ownership and pursue a small verifiable320px layout repair without reducing control/label readability or changing genotype behaviour.
-
 
 ### P1 dihybrid narrow panel repair — #701
 
@@ -6729,11 +6563,9 @@ Small scoped repair: up to360px, two-gene question card uses existing surroundin
 
 Before/after actual lesson renders inspected at320, wrong/focused state inlight/dark320 and correctdesktop1280. After repair at320, wrong/correct table241.22px fits panelclient246px; wrong state also fits360/361/390/1280. Captures/measures cover those5widths plus dark320/390; no claim all captures independently inspected. Existing full cross-builder check passes mono/dihybrid/sexlink reuses. Extended that existing check with keyboard wrong-state non-colour feedback, focused control, narrow-panel fit and≥44pxheight assertions; retain original correct-state test, accepting its existing Tryagain control after the added wrong attempt. Site88pages/616links anddiff checks pass. One initial card-space-only change passed the old correct-state test but failed wrong-state inspection; the final marker fix addresses this before publication. No font shrink, answer cue or data removed. Nativezoom/CVD/manualSR remain unverified. No GIF required for this layout repair. Local and remote tree7f7efff6 matched; runtime node_modules symlink alone untracked. Unmerged/not deployed at this record.
 
-
 ### Saved fixes: production rollout verified after resumption
 
 #564/#682/#685 merged as recorded above. Production rollout initially exposed only#564: early stem/DNA journey passes did not prove new typography because old assets still served. Later direct public stem/DNA SVGs match the merged local assets byte-for-byte; DNA now has all3font-size21styles. Reran light320/1280 current production stem4layout placements (two consumers) plus2keyboard feedback/Reteach/recap-return journeys and DNA2layout placements/bounds; inspected deployed stemphone and DNAphone context. Capsid production4Learn/Exam journeys/8key-step placements passed clearance, feedback and retained returns, with current phone screenshot captured. No claim early old-font passes verified the typography; subsequent source comparison and renders establish rollout. Cloudflare active deployment `02c0b463-9ad2-45ab-9379-b208be5d9d9f`, version `7e36c4d0-6a6b-44c7-b57e-f054232f703f`100%, build `73f66efa-cc45-4c44-b354-5de869594d7c` success for main `6d1192e3aa93845027fd21d65e0c4146b9d742f0` includes all3saved fixes and intervening tasks. Preserve their newer content. These are representative delivery checks, not a complete accessibility/scientific audit of intervening main.
-
 
 ### Newly released epithelial support: initial in-context review
 
@@ -6745,9 +6577,7 @@ Measured image248×208.14px at320viewport and280×235px desktop; no page overflo
 
 #701 delivery recheck: unchanged65188360, website49624035977passed, browser49624035790queued. Keep draft/unmerged; goal remains active. Existing checklist/remaining source discovery retained; no whole-site total or completion estimate inferred from this one source.
 
-
 Static-asset delta reconciliation96a04ab0→14631483: only five changed image paths found. Two are the delivered stem/DNA fixes, one the new epithelial SVG recorded above. `public/assets/animations/enzyme-lock-and-key-poster.png` is a **Not reviewed current poster variant/reuse** in the existing enzyme-binding media family: merged#694 crops the existing video/poster to its lock/key half for GCSE/Year9–11 enzymes (`lesson-animation-placements.js` enzymes.opening; metadata `lesson-animation.js` enzyme-lock-and-key464×540). A-level/Human Biology retain two-model enzyme-binding. Group related source/poster/media uses; do not count the PNG as a new independent scientific model, claim playback review from metadata, recreate an animation or alter specification scope. Original editable generation source/provenance and actual static/reduced-motion lesson state remain to trace before editing. New `catchup-photos/iron-filings-magnet.webp` is an externally sourced CC-BY-SA photograph with attribution in `docs/catchup-visual-asset-sources.md`, excluded from original editable static-diagram repairs. This closes the bounded changed-image-path classification only; HTML/CSS/drawing-code and indirect media/source discovery remain incomplete.
-
 
 ### Epithelial-support label repair — #704
 
@@ -6756,7 +6586,6 @@ Static-asset delta reconciliation96a04ab0→14631483: only five changed image pa
 Verified8layout placements (320/390/768/1280 ×light/dark), no page overflow; all labels within280×235viewBox. Before/after320/1280 captured; independently inspected before320/1280, after320light/dark and768light. Grayscale/protan/deutanphone previews inspected; direct labels, sheet boundaries and leaders distinguish layers without colour. Text/white12.98:1 and leader/white11.28:1; epithelial outlines5.15:1 againstfill, basement5.02:1 againstadjacentconnectivefill. Full diagram/caption inspected at actual native Chrome200% zoom (popup confirmed, CSS606px); no obstructing collision/clipping/overflow, restored100% (CSS1212px). No claim manualSR or other magnifications. Site88pages/616links, visual-integrity anddiff checks passed; checker461HBlocaldiagrams is not an audited-unique count. Existing tests retained; no new mirror test for this single-style repair. Manual question interaction not newly exercised because no question source/control changes.
 
 Local/remote blob175ba3dd and treeb18eb5bb matched before aligning local head. Only runtime node_modules symlink untracked. Hosted CI pending; not merged/deployed. GIF recommendation unchanged: retain static support-layer reference, coordinate any repair-process media with existing resources and subject review. This does not close generic-versus-cuboidal instructional interpretation or indirect reuse discovery.
-
 
 ### Earlier saved SVG fixes: current-main review and merge
 
@@ -6770,11 +6599,9 @@ Reconciled three already-reviewed, green, unmerged source fixes together against
 
 All40current page/theme/width visits passed no-page-overflow at320/390/768/1280 ×light/dark,64actualimageplacements (IVF32,asthma24,levodopa8); counts are reuses, not unique diagrams. Current before/after normalphone screenshots for all3 independently inspected with explanation/figure/caption; additional desktop/recap captures exist but not all newly inspected. Normal source registry and instructional purpose read; no new answer cues added to assessment diagrams. Site88pages/616links, visual-integrity anddiff checks pass. Original reviews/verification kept; nativezoom/CVD/manualSR, artificialfallback routes and further consumers are not newly closed by this delivery. No new interaction test required/inferred for these SVG-only changes. Both hosted workflows passed at unchangedheads; no submitted reviews or unresolved threads. Updated PR evidence and serial expected-head GitHub squash merges accepted. Production rollout/verification pending; no deployment claim from merge alone. Static key/label repairs need no GIF. #512/#514/#518 are stillgreen savedcandidates requiring separate current-context reconciliation; #701/#704 gatedelivery stillpending.
 
-
 ### Three saved SVG fixes: production verification completed
 
 Cloudflare build `3dcb1a8c-a0ba-46d3-98c5-5d23c7281976` succeeded for main `44a768c805946b98b5ac9730dbb625f3d521997f`, containing#510/#519/#520 merges. Active deployment `975543c5-8df7-4c3d-8458-97bec0d38c3d`, version `cb9409f7-08dd-4fee-aa08-12a26f350ac8`,100%. Earlier queued/old-source responses were rollout timing; subsequent direct public fetches of all3SVGs match the verified merged local assets byte-for-byte. Production light320/1280 across5normal/numbered lesson contexts passed10page visits/16image placements and no page overflow; deployed normalphone IVF/asthma/levodopa images inspected with surrounding explanation/caption. These are layout/source delivery checks, not newly executed answer-feedback/keyboard journeys or a complete accessibility audit. Existing modestphone-text/nativezoom/CVD/manualSR limits remain.
-
 
 ### Teacher particle/tangent saved PRs: phone-size follow-up, not yet delivered
 
@@ -6784,20 +6611,17 @@ Updated existing PR branches after rechecking unchanged heads and guarding oldfi
 
 **Remaining pedagogical judgements:** states2 includes dissolution prose with a shared states image; retain earlier mismatch deferral. Particle still does not visually demonstrate vibration/randommotion; coordinate existing KS3 particle media before any motion resource and do not duplicateGIFs. fc8_0/fc8_7 concern basic/straight-line gradient while sharing the more elaborate curved/tangent card; contextual density/appropriate alternative needs separate judgement. The tangent itself remains mathematically consistent at its marked curvepoint. Font repairs do not imply those teaching mismatches or every reuse have been resolved. No GIF needed to fix the identified typography; no simulation behaviour change. These sources are reused originals, not new-diagram counts.
 
-
 ### Saved aseptic leader #512: current review, merge and production
 
 **Updated and verified** for `ALevelCatchupFigures` aseptic/0 in `public/alevel/catchup-genetics-figures.js`, normal `/alevel/#catchup-a4-aseptic` Opening a Petri dish. Rehearsed unchanged8688c559 onmain44a768c8 in isolated `/workspace/Narajos-aseptic-release`; only intended leader path differs. Before/afterphone inspected in actual explanation/photo/figure sequence; updatedphone dark inspected,8layout visits320/390/768/1280×light/dark pass no page overflow. Labels14.3px at320viewport. New lineM28278L300115 meets exposed handle; all itsxcoordinates exceed lidmax265, avoiding the old lid crossing and5pxshortfall toshaft. Diagram shows one phase of a method, not full aseptic procedure. Apparatus, wording, alternative/caption and questions unchanged. Site88pages/616links, visual-integrity anddiff checks pass. Both hosted gates passed atunchangedhead, no submittedreviews/unresolvedthreads. GitHub expected-head squash merge accepted as `ee78f043d536e231d5c5b482721bc32368a7e73c`.
 
 Production: Cloudflare build `afe203dc-4692-44e0-b15d-8fee0e64dfc9` succeeded foree78f043; active deployment `20b11e92-38bc-4bfb-8b0e-1273e66b1483`, version `a1904642-a6b5-4303-90c7-324508e488f9`100%. Full publiccatchup-genetics-figures.js matched merged verified source;2production320/1280 page/figure checks pass, phone leader render inspected. This verifies the checked normal use, not every conditional/recap context or answer/return journey. Nativezoom/CVD/manualSR remain unverified. Adjacent photographic content is excluded and was not independently validated from these viewport captures. No GIF required for leader clarity; coordinate existing practical resources before any separate method-motion recommendation.
 
-
 ### Inhibition-zone boundaries: P1 contrast repair #709
 
 **Updated and verified locally; hosted gates pending**, source same module aseptic/1, normalaseptic Learn Zones of inhibition. This is a distinct source from aseptic/0, not a new reuse of its apparatus. Learner compares3clear zones with solvent-onlycontrol and reads centre-to-boundaryr for totalcirculararea includingdisc; caption/text explicitly define that quantity. Geometryradii25/23/19 anddiscradius7 retained. Originalzone stroke#91aaa5 has2.17:1 againstlawn#e6f3f1 and2.47:1 againstwhite, below3:1 for the essential boundaries. Switch one groupstroke attribute to established#537a94:4.03:1 againstlawn/4.59:1 white. Allpositions/sizes/fills, discs, control, radiusarrow, labels, alternatives, captions andquestions unchanged.
 
 Draft#709 commit `cb2f27f4195145ec17e8d32d4e76ee01c864c56b`, basedmain ee78f043. Ownership refreshed across96openPR filelists, no sourceowner. Before/afterphone and updateddarkphone inspected in full teaching text/figure context; grayscale/protan/deutanphone previews inspected.8layoutvisits320/390/768/1280×light/dark pass with nooverflow, labels≥14.3px at320. Site88pages/616links, visual-integrity anddiff checks rerun after actualedit passed; existingtestsretained, no mirrortest for onecolourattribute. Local/remote blob4804b66f/tree6e4ef83b matched before localhead alignment; runtime node_modules symlink aloneuntracked. Notmerged/deployed. Nativezoom/manualSR andadditionalconsumers remainunverified; no newinteraction verification inferred. **GIF:no** for this fixed measurement/reference diagram; motion would not fix boundary contrast. Earlier independent-practice/Challenge/RP6 plates are separate sources with their own records, not automatically re-reviewed by this change.
-
 
 ### GCSE enzyme active-site leader — focused user report (#713)
 
@@ -6807,7 +6631,6 @@ Draft#709 commit `cb2f27f4195145ec17e8d32d4e76ee01c864c56b`, basedmain ee78f043.
 - **Verification:** Before/after rendered lesson figures inspected at 320 and 1280; final narrow selector/figure inspected in light and dark themes. Focused browser checks passed 16 visits / 48 still states: 320/390/768/1280, light/dark, normal/guided entry; keyboard stage selection, label bounds, >=14px displayed labels, unchanged substrate dimensions and no horizontal overflow. Geometric sampling confirmed the new leader interiors remain outside enzyme material. Existing Year 7–9 regression passed 37 lesson entries, checks, worked examples, guided practice, independent follow-up and draft persistence. Syntax, site links (88 pages/616 links) and diff checks passed.
 - **Coordination/limits:** Refreshed 98 open PR file lists before editing; no competing source-file owner. Preserve separate #695 enzyme page sample and #586 A-level binding work. Native browser zoom, manual screen-reader review and additional colour-vision rendering were not newly performed. Hosted CI/merge/production verification remain pending. No additional diagram discovery or broad inventory completion is claimed.
 
-
 ### Continuation checkpoint — current main 96db790d
 
 - **Delivery readiness:** Re-read heads and hosted runs for #701/#704/#709/#713/#514/#518; all remain open/unmerged. Website checks passed for all except #713 (queued); required browser checks queued except #518 running. Submitted reviews and inline review threads empty for all six at this check. No incomplete gate bypassed. Queueing prevents delivery of these PRs but does not block independent audit work.
@@ -6816,7 +6639,6 @@ Draft#709 commit `cb2f27f4195145ec17e8d32d4e76ee01c864c56b`, basedmain ee78f043.
 - **Linkage reuse discovery (partial review; not whole-family completion):** Actual normal `/alevel/#catchup-a7-linkage` opening at current main renders “Two linked genes” from `catchup-guided-figures.js` (link family opening), not fallback `catchup-population-processes.js` a7/linkage/1. Inspected complete phone lesson context and desktop figure: homologous chromosomes, aligned A/a and B/b loci and AaBb genotype are clear; no opening-figure layout edit needed. Stepped states, assessment/feedback and fallback placement remain **Not reviewed** for this current reconciliation. Do not close a7/linkage/1 from the opening screenshot. Source traces show revised fallback heading “Non-recombinant combinations”; its current rendered reuse still needs discovery.
 - **Subject judgement deferred:** Linkage opening prose generalises “a few recombinant gametes” without a visible close-loci qualifier. The later model discusses closer loci and recombination, but selecting scientifically appropriate scope across the lesson and its questions requires coordinated content review; no unsupported local diagram/model change made. Keep distinct from a label/collision repair. A controllable short crossing-over GIF could complement these stills if existing appropriate media is absent; source/media ownership and four-chromatid accuracy must be checked before commissioning. No new animation implementation.
 - **Remaining discovery:** Inventory remains incomplete for indirect/generated/conditional uses and main redraws recorded above; no reliable whole-audit remaining-work estimate. This checkpoint adds no global diagram count and leaves existing GIF recommendations and assessment-demand safeguards intact.
-
 
 ### Linkage stepped stills — bounded current-context review
 
@@ -6831,12 +6653,9 @@ Current main96db790d, normal `/alevel/#catchup-a7-linkage`, Start step by step; 
 
 Verification: inspected all four phone and all four desktop figure/caption renders; read actual step explanations and questions. Initial desktop screenshot placement was obscured by the sticky header; recaptured after moving figures below the header, then inspected complete diagrams. No clipping/collision requiring a local source edit in these final views. Existing opening link/0 reuse remains grouped once. This closes only the specified current normal lesson visual contexts: dark/tablet/native zoom/manual screen reader, checked feedback/return journeys and other reuses have not been independently rechecked here. Fallback a7/linkage/1 placement remains Not reviewed. No code change or new GIF implemented; no full-family or whole-audit completion claim.
 
-
 Linkage verification extension: inspected all four link/1–4 figure/caption renders with dark colour preference at320 and768px (eight additional placements). White diagram panels remain legible against the dark surroundings; labels, outlines, dashed keys and captions remain clear, with no new collision observed. No source changes needed. This closes the dark-preference phone/tablet visual checks for these normal stepped contexts only; light-tablet, native zoom, manual screen reader, checked feedback/return and indirect reuses remain as previously limited. Environment briefly disconnected before the command ran; confirmed the scratch file was absent, then recreated and completed the captures after reconnection. #713 hosted website/browser checks still queued at latest check; no merge or deployment claimed.
 
-
 Link/2 assessment-context verification: at320/1280 on the same current-main rehearsal, opened normal linkage lesson and stepped to Crossing over using Enter. Selected wrong AB/ab using keyboard Space; checked via Enter, verified feedback says those are non-recombinant and programmatic focus reaches the status. Selected Ab/aB and retried with Enter; verified scientific explanation, then Previous step / Next step restores the correct selection and feedback. No page horizontal overflow. Inspected complete320px wrong and returned-correct panels including surrounding explanation, still, simplified-model limitation, question, controls and visible focus. No new static fix required and no answers added before assessment. Desktop journey assertions passed; its full feedback panel was captured but not independently visually inspected. This closes the representative link/2 checked-feedback/step-return limitation only, not other step questions, topic-return/reteach, native zoom or manual assistive-technology testing. Source and simulation behaviour unchanged.
-
 
 ### Current epistasis stepped stills — selective reconciliation
 
@@ -6851,7 +6670,6 @@ Main96db790d, actual `/alevel/#catchup-a7-epistasis` → Start step by step; sha
 
 GIF recommendation: retain these labelled comparisons as stills; no evident motion-dependent teaching gap in the inspected ratio/pathway questions. Do not convert to animation merely for novelty. Review does not validate a particular real animal's pigment mechanism; broader replacement with named-species anatomy or molecular detail would need subject judgement and coordinated lesson changes. Verification limits: these are normal light phone/desktop rendered states, not checked feedback/reteach returns, dark/tablet/native zoom/manual screen reader or every reuse. Existing deferred records and assessment demand retained. Current saved fix PR browser gates remain queued/running; no merger bypass or production claim.
 
-
 ### Eukaryotic lesson stills — current-context reconciliation
 
 Main96db790d, actual `/alevel/#catchup-a2-euk` → Start step by step. Read rendered steps0–6 with explanations/questions; inspected four distinct sources at320/1280. These are teaching figures; **this does not close the separate redrawn FIGS assessment diagrams from #482**, which still require their own question-state audit.
@@ -6865,7 +6683,6 @@ Main96db790d, actual `/alevel/#catchup-a2-euk` → Start step by step. Read rend
 
 Grouping: euk/0 reused twice in these steps, euk/1 twice; count each source once, not each placement. No new code edit or duplicate model. GIF recommendation: a short controlled ER→Golgi→vesicle transport sequence could clarify movement if suitable reviewed media is not already available; retain labelled still and audit existing media/ownership before commissioning. Plant/yeast comparison and organisation hierarchy need no GIF in these contexts. Limits remain: dark/tablet/native zoom, manual screen reader, checked-feedback/return and all indirect uses not independently checked here. Review of other current assessment redrafts remains open; no whole-inventory completion or scientific molecular-detail validation claimed.
 
-
 ### Current assessment cell filled-state / saved #525 delivery review
 
 Current-main96db790d question-state fixtures for eukCell,prokA,hivFig in `public/alevel/index.html`: used the existing kstest question-selection seam to render actual Revise questions, labels and feedback, not isolated SVG substitutes. Keyboard label placement and correct checks passed all three at320/768/1280 (nine question states); inspected all three full320px filled question/feedback captures. Numbered initial alternatives remain descriptive without naming answers. **P1 Deferred still present:** large correct-label overlays obscure some animal-cell/HIV structures at320. Do not close the prior shared-layout issue or claim these assessment redraws wholly verified; incorrect/reveal/zoom and broader accessibility remain open. GIF remains unsuitable for these static identification tasks.
@@ -6876,7 +6693,6 @@ Combined-main/#525 cell fixture checks passed nine correct question states at320
 
 Do not merge#525 until its new head passes hosted gates and fresh reviews/status checks. Keep separate saved fixes and audit#485 draft base constraints. Production verification has not occurred for#525. No new assessment labels/answers were added before checking/reveal and no simulation behaviour changed.
 
-
 ### Prokaryote lesson reuse — current-context review
 
 - **Source:** `public/alevel/catchup-figures.js` a2/prok/0; actual `/alevel/#catchup-a2-prok`, main96db790d. Same source repeats in steps1–3 (absence of nucleus/organelles, bacterial DNA, exterior structures); group as **one diagram**, six step placements across320/1280, not six diagrams.
@@ -6885,7 +6701,6 @@ Do not merge#525 until its new head passes hosted gates and fresh reviews/status
 - **Discovery correction:** Virus step4 on this actual route is text/question only; no static virus diagram was rendered there. Do not claim a virus figure review from inspecting its prose or count it as a diagram. Virus assessment and other teaching sources remain separate inventory work.
 - **GIF:** Not recommended for this structural identification still. Flagellar motion or binary fission would be a different learning objective; don't animate as decoration or imply they are taught here.
 - **Limits/reference:** No code edit; audit checkpoint only. Dark/tablet/native zoom/manual screen reader and checked-feedback/return/indirect reuses remain unverified here. Course-level simplifications in bacterial DNA prose were not expanded into uncertain new mechanisms. Updated saved#525 head74b3a404 has both hosted gates queued; preserve its test repair and do not merge using the earlier head's green checks.
-
 
 ### Membrane teaching lesson — current-context reconciliation
 
@@ -6899,7 +6714,6 @@ Main96db790d, normal `/alevel/#catchup-a2-membrane` → Start step by step; read
 
 GIF recommendation refinement: the inspected two-state fluidity comparison already communicates the movement objective without new motion. Retain this still; no high-priority conversion or duplicate animation warranted in this context. A future controlled motion illustration would need to preserve leaflet/anchoring limitations and justify added teaching value. Structural reference stills likewise remain suitable. No source/assessment/simulation changes. RP4 steps4/5 here are text/question only and are not counted as additional diagrams. Limits: normal light phone/desktop visual context only; dark/tablet/native zoom/manual screen reader, checked feedback/returns and indirect reuses not independently checked. No whole-family or whole-inventory completion claim.
 
-
 ### RP2 route reconciliation — indirect still reuse
 
 Main96db790d: actual `/alevel/#catchup-a2-mitindex` now mounts the RP2 Learn pilot, not `.al-catchup-journey`. An old stepped-selector capture timed out; inspected the actual page and corrected the context mapping rather than treating it as a diagram failure. Canonical preparation state `/alevel/#practical-2?route=learn&task=learn-squash`.
@@ -6911,7 +6725,6 @@ Main96db790d: actual `/alevel/#catchup-a2-mitindex` now mounts the RP2 Learn pil
 - **GIF:** no for these identified needs. Simultaneous field/proportion comparison and fixed preparation sequence support inspection; motion would not clarify the example-to-example distinction or replace explicit assumptions. Existing simulation remains separately linked and unchanged.
 - **Limits:** light phone/desktop opening and phone preparation only; no new dark/tablet/native-zoom/manual-screen-reader/feedback-return review. Old meristem and mitosis-stage sources have not been reviewed merely because this route was opened; continue tracing their actual placements. No new diagram count, full practical review or completed inventory claimed.
 
-
 ### Ready saved PR delivery — #486 phospholipid assessment leader
 
 - Refreshed main96db790d→a2e6c616: #711 adds overcrowding brief; #539/#550 change fieldwork/enzyme-practical hints, retries and tests in separate practical HTML. Reviewed delta scope and read the new brief; do not substitute a lesson redesign for static fixes. Refreshed search found other open diagram/hint owners, including#625 Topic2 content and#422 scroll/assumption-caption work. The scrolling discoverability and mitotic-assumption suggestions above already have saved ownership in#422; coordinate that PR instead of introducing competing edits. Query was selective, not an exhaustive ownership file inventory for a new edit.
@@ -6921,9 +6734,7 @@ Main96db790d: actual `/alevel/#catchup-a2-mitindex` now mounts the RP2 Learn pil
 - Production access: initial route.fetch direct network refused; using configured proxy plus the existing live-check HTTPS handling reaches actual scripts. A guarded live question check then correctly stopped because production still had the old leader while deployment was pending. A proxy/certificate-induced missing vocabulary module in an intermediate harness run is not claimed as a product regression. Re-run current live fixture only after new source arrives, then inspect phone render and verify keyboard correct feedback. Do not report merged=deployed.
 - #713 websiteCI now passed, browser queued; #525 new-head gates queued at last check. Leave pending fixes unmerged. Other diagram reviews and cumulative inventory remain incomplete.
 
-
 #486 production verification completed: Cloudflare build31a7622d-29d2-46cb-b11a-7934f8fe2dc6 succeeded for merge50931b935e9e869abd95c589eb8cf349da894b99. Active deploymentf9a02c0b-d555-4bc0-8212-2ce71cc9b442 serves version8eaff10d-0a6f-4230-bd94-fc6db0f8daca at100%; version→build metadata confirms that exact commit. Guarded actual production question fixtures at320/1280 find the new M32096L386110 leader, retain descriptive alternative, and accept all six keyboard placements with correct feedback. Inspected complete production phone initial and filled views. These fixtures select the actual question through the existing kstest seam and leave the production renderer/assets intact; not a complete normal catalogue/reteach return journey. Filled overlays still crowd structures as already deferred; no new native-zoom/manual-screen-reader claim. Deployment access limitations were resolved by the configured proxy/HTTPS handling; no continuing blocker or product outage inferred. #486 is merged and deployed, not merely queued. Other pending fixes remain subject to their current hosted gates.
-
 
 ### Saved #488 radiation contrast — delivery checkpoint
 
@@ -6932,12 +6743,9 @@ Main96db790d: actual `/alevel/#catchup-a2-mitindex` now mounts the RP2 Learn pil
 - Expected-head guarded normal squash merge succeeded: **#488→d16f644b8eeb1366b42c0ff525c0bd0caa9edbfb**. Main had independently gained#553 (3ab9377d) antimicrobial hints/feedback and simulation-source support/caption changes; no overlapping GCSE source. Preserve that work and do not claim its new caption/conditional diagram contexts reviewed from this diff. Simulation audit remains separate.
 - Cloudflare build9510d616-5e8f-4145-b89a-a1def61fd4d5 queued for exact merge at checkpoint. Guarded production matching fixture prepared; not yet reported live. Saved older phone barrier-label smallness and native zoom/CVD/manual-screen-reader limits remain. No GIF required for this matching question; animation would not repair contrast and could cue assessed labels. No protection bypass or full-practical audit claim.
 
-
 #488 production verification completed: build9510d616-5e8f-4145-b89a-a1def61fd4d5 succeeded for merged16f644b8eeb1366b42c0ff525c0bd0caa9edbfb. Active deployment0d75dc6b-e846-4960-90a7-de46aa2723d5 serves versionead2b12c-d3e7-472f-85dc-5bbb7e040f30 at100%; version→build metadata confirms exact merge. Guarded actual production GCSE P4 decay matching fixtures at320/768/1280 ×light/dark passed six visits: new outgoing opacity.75, preserved descriptive alternative, X/Alpha Y/Beta Z/Gamma correct feedback, no page overflow. Inspected full production320px initial question light/dark. Existing kstest seam selects actual question; production assets/renderer remain intact. Not a normal full catalogue/reteach return journey. Small barrier labels and further native zoom/CVD/manual-screen-reader review remain open; no GIF or simulation behaviour change. #488 is merged and deployed. Pending #713/#525 website gates passed, browser gates not complete at latest check; #518 browser queued. Audit goal active, inventory incomplete.
 
-
 #713 native-zoom limitation narrowed: inspected the actual branch lesson in visible shared Chrome at `http://127.0.0.1:8786/science-catch-up/lesson/?topic=enzymes`. Selected Heat strongly through its real control. Native keyboard zoom UI confirmed200%; CSS viewport1180→590 and DPR1→2, no document horizontal overflow. Scrolled to inspect the entire enlarged diagram/caption: substrate label centred, substrate/enzyme separated, dark bent leader terminates on recess edge without crossing enzyme material; all text legible. Restored100%, confirmed CSS1180/DPR1 and no overflow. This is actual browser zoom rather than CSS scaling or device emulation, on the verified feature-branch source, not production. Manual screen-reader review and other native magnifications remain open. Existing neighbouring worked-example reference still says “The substrate fits” after changing the still; coordinate that P2 contextual wording with separate enzyme page sample#695 rather than expanding this leader-only fix. Animation not modified or playback-audited here. PR#713 description updated with zoom evidence; websiteCI passed, browserCI still running at last check, PR remains draft/unmerged. No safeguard bypass.
-
 
 ### KS3/Year9 shared cell labels — #493/#494 delivered; #716 placement repair
 
@@ -6949,7 +6757,6 @@ Main96db790d: actual `/alevel/#catchup-a2-mitindex` now mounts the RP2 Learn pil
 - **#716 Updated and verified on branch, not production:** local `/workspace/Narajos-cell-transfer-width`, `public/assets/school-catchup-transfer.js`, appendTransfer cell-structures only. Remove this figure's inline margins; image289.22px and labels14.46px at320. No SVG, label/leader, question/model answer, self-review, other transfer figures or event changes. Ownership refreshed across94 open PR file lists, no competing component edit. Commit80c1dfa77982048386ac91843d4b8577b9d85b1a; uploaded blobbfe1ec8c matches local, tracked clean.
 - #716 verification:32 before/after placements,320/390/768/1280 ×light/dark ×normal/guided; after labels>=14px, no page overflow, keyboard Show model answer works and written response retained. Inspected phone before/after light, after dark and desktop. Existing broad Year7–9 regression passed37 lesson entries, checks, worked examples, guided practice, independent follow-up and draft persistence; syntax/site/diff checks pass. Native zoom/CVD/manual screen reader not newly checked for this placement. Draft#716 awaits hosted gates; #713 browser gate still running. Wider inventory and full review remain incomplete.
 
-
 ### Saved #504 sex-linkage comparison — delivered
 
 - **Source/context:** `public/alevel/catchup-inheritance-details.js` a7/sexlink/0; `/alevel/inheritance-carrier/#sex-linkage` optional View a related visual. Purpose: identify an X-linked locus in an explicitly idealised XX/XY example, matching the carrier-parent question; Y lacks that locus. Teaching reference, not a request to label chromosome identities. Normal checked teaching uses another figure; fallback/other source consumers remain to trace.
@@ -6958,7 +6765,6 @@ Main96db790d: actual `/alevel/#catchup-a2-mitindex` now mounts the RP2 Learn pil
 - Expected-head guarded merge preserves dependent#506 ancestry: **#504→1d8695041b15adc89b67c7827d4203be781541b2**. Retargeted#506 from the now-merged base to main; its remaining genetic-terms/dihybrid/codominance edits still require current review, not automatically approved. Preserve independent#507 shared-registry work.
 - **Production:** Cloudflare build74ea2029-9bbb-41a3-ae27-8d29a6e863c4 succeeded for1d869504; active deploymentb78c32d8-c240-435e-b001-c6c01f08f56a/version7941d245-d1b6-4f57-82c0-ff9069122de8 at100%, version/build metadata confirms exact merge. Registry byte-matches verified source. First live pass still received old labels during rollout; after source arrival reran all eight production placements, all label bounds and>=14px pass (minimum15.81). Inspected live phone visual in full question context. Two additional actual production journeys320/1280 use keyboard disclosure/Check, accept the four correct gamete/genotype/probability responses, Continue to next transfer and browser Back restore response and checked feedback, no page overflow. No kstest selection seam needed on this direct practice route.
 - **Limits/coordination:** actual zoom, CVD simulation and manual screen reader not newly performed; dark preference does not imply a separate dark scientific palette. No other figure or model changed. #713 website gate and seven browser jobs passed at latest inspection; final Chromium suite remains in progress (dictionary and later course checks), no reported failure and no merge yet. #716/#525 retain fresh hosted gates. Audit/inventory remains incomplete and active; no protection bypass.
-
 
 ### Saved #506 inheritance comparison labels — merge checkpoint
 
@@ -6970,9 +6776,7 @@ Sources `public/alevel/catchup-inheritance-details.js` a7/genterms/0, a7/codom/0
 - Saved non-draft head6003e3db: both hosted gates green; fresh reviews/threads empty. Clean rehearse on1d869504 then integrate actual newmain d148d48e (separate#706 GCSE option edits), only this one registry differs from main. Before/after24 placements each (three practice sources ×four widths320/390/768/1280 ×two colour preferences); final all text bounds fit and minimum15.81px. Inspected all three phone before/after contexts, genetic-terms/dihybrid desktop, and codominance opening/step1 phone plus step1 desktop. Related-visual layout/disclosure check and full19-step journey1280/375, wrong/right cases, review/feedback/navigation/reflow, support timing/keyboard/storage/restore and teaching returns pass; site88pages/616links and diff checks pass. Existing tests retained.
 - Expected-head guarded squash merge **#506→aaa56d6c26152575fbb32ca1d9af61cb6ded17e6**. Preserves#504, current GCSE choices and separate#507 ownership. Production build/asset/journey verification pending at this checkpoint. No protection bypass, new question labels/answers, simulation behaviour or duplicate GIF. Native zoom/CVD/manual screen reader and remaining fallback/indirect consumers still open. Stills remain appropriate for these comparisons; motion not needed to repair small labels.
 
-
 #506 production verification completed: build5e3fdee9-017b-4251-82bb-2cc9d44f335c succeeded foraaa56d6c26152575fbb32ca1d9af61cb6ded17e6. Active deployment0874a4c8-6e1f-45d1-9271-4dea87719e3b/version24952fec-d2cf-4d78-9dc9-3c002740ba17 at100%; version/build mapping confirms exact merge. Public inheritance registry byte-matches verified source. All24 live practice placements (three cards ×four widths ×two colour preferences) pass text bounds and>=14px, minimum15.81px. Inspected full phone initial question/visual for each card. Six additional direct production journeys (mono/codominance/dihybrid at320/1280) operate disclosure and Check by keyboard, accept independent expected answer cases, Continue then browser Back restore responses/checked feedback, no page overflow. No kstest seam used. Live codominance teaching route not independently revisited in this delivery; local current reuse checks remain as above. Native zoom/CVD/manual screen reader and fallback discovery remain open. #506 is merged and deployed; no wider completion or new animation claim.
-
 
 ### Delivery checkpoint — PR #507 pedigree and two-enzyme pathway
 
@@ -6983,13 +6787,11 @@ Sources `public/alevel/catchup-inheritance-details.js` a7/genterms/0, a7/codom/0
 - **Deferred P2:** pedigree lesson's broad prose about unaffected parents implying recessiveness is less qualified than its diagram caption; do not extrapolate this idealised model to arbitrary human pedigrees. Scope/subject judgement required before changing shared lesson prose. Other fallback placements remain discovery work, not covered by the two practice routes.
 - GCSE enzyme PR #713 remains draft: website CI passed, browser suite still queued; fresh GitHub snapshot reports non-mergeable although main has no source diff since its base. Do not bypass gates; recheck/resolve against fresh remote state before delivery.
 
-
 #### PR #507 production verification completed
 
 - Cloudflare build `2236c2d0-e400-4144-b164-4178f445bbc0` succeeded for merge `62c636c505bf9707df9cf9d14da03f9aa8231bce`; deployment `fb1763f7-9cc8-4f4f-a5fc-2e655bc92e97`, version `e3257799-6ccf-4a0a-b01d-4a04239e3be1` at 100%, mapped back to that build/commit.
 - Both public registries byte-match the reviewed sources. All 16 live diagram placements (two practice routes × four widths × light/dark preference) fit label bounds with minimum 15.81px; inspected both actual phone production contexts. Four production journeys passed at 320/1280: keyboard disclosure and epistasis checked-answer feedback/Continue/browser Back persistence; pedigree written response retained through Continue/Back. No page overflow.
 - This closes this two-source delivery, not remaining pedigree science/context qualifications, fallback reuse discovery or the overall audit. GCSE enzyme #713 still has one queued smoke job; retain verified fix without bypassing CI.
-
 
 ### Delivery checkpoint — inhibition-zone contrast #709 and enzyme #713
 
@@ -6997,12 +6799,10 @@ Sources `public/alevel/catchup-inheritance-details.js` a7/genterms/0, a7/codom/0
 - Current main actual `/alevel/#catchup-a4-aseptic` rendered at 320/390/768/1280; no page overflow and minimum label size 14.3px. Inspected phone context with explanation, radius endpoint and control leader clear. Earlier logged before/after, dark/CVD checks remain applicable to the single unchanged colour attribute. Site and diff checks passed again. Marked ready and guarded squash-merged as `2c2ae3cd191c8bcdc8857925624ca8cd54b40c74`; production verification pending. Static measurement diagram: no GIF recommended.
 - #713 current-main rehearsal on `62c636c5` merged cleanly; repeated 16 lesson visits/48 still states, all keyboard controls, leader outside enzyme material/distinct stroke, unchanged substrate shape, label bounds/≥14px and page overflow checks passed. Inspected current phone/light and desktop/dark-preference renders; site/diff pass. Fresh mergeability is true (prior false status was transient). No review submissions/threads. Browser suite now has eight successful jobs and chromium-smoke queued; do not merge before the complete gate passes.
 
-
 #### PR #709 production verification completed
 
 - **Updated and verified.** Build `19d76495-70d8-4600-9c90-49c34305c760` succeeded for merge `2c2ae3cd191c8bcdc8857925624ca8cd54b40c74`; production deployment `229e0261-b736-43d1-88a9-2413673b8ba7` serves version `3a95fcf6-0f49-4bea-b955-c585bd42fafa` at 100%.
 - Public `catchup-genetics-figures.js` byte-matches the reviewed registry. Four actual live lesson visits at 320/390/768/1280 confirm the new outline, unchanged meaningful alt, minimum 14.3px labels and no page overflow; inspected phone and desktop with adjacent teaching explanation/caption. No behaviour change. Earlier native-zoom/manual-screen-reader/additional-consumer limits remain open.
-
 
 ### Delivery checkpoint — narrow dihybrid grid #701
 
@@ -7012,19 +6812,16 @@ Sources `public/alevel/catchup-inheritance-details.js` a7/genterms/0, a7/codom/0
 - Marked ready and guarded squash-merged #701 as `ac2612125d9711b50b62a6b5fa26b5e8d931d3fd`; production verification pending.
 - #704 browser failure investigated: Chromium checks stopped at `check-alevel-biochemical-inference.mjs:20` because the first hint box was empty (expected “Interpret the initial Benedict”); aggregate smoke correctly failed afterwards. No failing epithelial-asset assertion. The identical unchanged test passed locally on the PR branch at 320/1280. Requested failed-jobs-only rerun of workflow `49626076146`, retaining original assertions and all successful jobs. Keep PR unmerged pending that result; do not infer the font change caused or solved this timing failure.
 
-
 #### PR #701 production verification completed
 
 - **Updated and verified.** Build `254cd9ea-6369-45b5-ab68-be8ecc588603` succeeded for `ac2612125d9711b50b62a6b5fa26b5e8d931d3fd`; deployment `d061b5de-31be-45a2-9e60-39b02a7e9416` serves version `c18ae4bd-4bdb-47ca-91d1-da4499a16efa` at 100%, with version/build mapping confirmed.
 - Initial live check during running deployment still reproduced old wrong-state overflow; do not treat that pre-rollout result as verification. After both public CSS files byte-matched the reviewed files, reran actual Learn square journeys at 320/768/1280: keyboard wrong/correct feedback, focus, question-panel fit, 44px control height and no page errors passed. Inspected production phone wrong/correct states; rightmost genotypes and error markers remain inside the grid.
 - #704 failed-jobs rerun is queued; #713 final aggregate smoke remains queued. Neither merged. Overall audit, discovery and deferred subject/context work remain incomplete.
 
-
 ### Delivery checkpoint — GCSE enzyme leader #713
 
 - Both hosted gates now success on `8449b515`; no submitted reviews or review threads. Marked ready, rehearsed cleanly against latest main `6d4d2271` (preserving #708 multi-hint concealment and #701 grid changes). Only the expected enzyme source differs. Repeated 16 visits/48 static states with all three keyboard controls, meaningful label bounds, distinct leader outside enzyme material, constant substrate shape and no page overflow; site/diff checks passed.
 - Guarded squash merge completed as `0b6998029b8e8a6a9db689605d1948b75c383eb7`. Existing before/after, light/dark, CVD/grayscale and actual native Chrome 200% inspections are recorded above. No enzyme mechanism, existing animation or assessment demand changed. Production verification pending.
-
 
 #### PR #713 production verification completed
 
@@ -7032,7 +6829,6 @@ Sources `public/alevel/catchup-inheritance-details.js` a7/genterms/0, a7/codom/0
 - Waited for the public registry to byte-match the reviewed source; did not count old-asset queue-time visits as verification of the new leader. Live 16 visits/48 still states passed at 320/390/768/1280 × light/dark preference × normal/guided: all three keyboard stage controls, meaningful label bounds/≥14px, constant substrate shape, distinct leader sampled outside enzyme material, no page overflow. Inspected actual production hot state at phone/light and desktop/dark-preference; leader is distinguishable and no longer concealed by the enzyme outline.
 - Two post-rollout production journeys at 320/1280 passed keyboard wrong/correct question feedback, Reteach/browser Back and temperature model control. No scientific/assessment/animation behaviour change. Earlier native Chrome 200%, grayscale/protan/deutan and broad 37-entry regression evidence remains recorded; manual screen reader remains unperformed.
 - #716 next delivery preparation: isolated clean rehearsal on main `0b699802`; repeated 16 actual cell-structures placements with model-answer control/draft retention/reflow passing. Phone application image 289.22px, labels14.46px, margin0. New screenshots captured but not yet inspected in this repeat; earlier logged before/after inspection remains available. Keep unmerged pending complete hosted gates and fresh review.
-
 
 ### Delivery checkpoint — teacher Reteach particle/tangent #514 and #518
 
@@ -7043,13 +6839,11 @@ Sources `public/alevel/catchup-inheritance-details.js` a7/genterms/0, a7/codom/0
 - Preserve deferred teaching/context work: dissolution card versus state image; curved tangent graph versus straight/basic-gradient questions. Particle figure still does not demonstrate motion: coordinate existing KS3 particle media, no duplicate GIF. Static tangent graph needs no GIF for label readability.
 - #716 current rehearsal: inspected updated phone light/dark self-review images, scientific labels/control leader clear and assessment demand unchanged; site/diff pass. Hosted Chromium checks/course skin still running; keep unmerged.
 
-
 #### Teacher #514/#518 production verification completed
 
 - **Updated and verified (label/layout changes only).** Combined build `040c643b-7cc7-41fd-9354-75380e20e7e3` succeeded for #518 merge `e0f3cdb4` including #514 merge `e9afe0c3`. The superseded #514-only build was skipped, not failed. Deployment `030a5e3c-6866-4ea3-bf22-0bbef231c3b0` serves version `8b7ec6c6-abac-43d9-8ecb-9d92d111002c` at100%; version/build mapping confirmed.
 - Public teacher HTML byte-matches clean reviewed combined source. Eight live selected-card fixtures: particles/fc8_3 ×320/1280 ×normal/reduced motion; all minimum14.08px labels, no page overflow and keyboard Close passed. Inspected both phone production cards. This does not establish full catalogue/student routes or close previously deferred context issues.
 - **P1 follow-up, Not reviewed to completion:** existing `.rt-svg .ptc{fill:#3c7fd0;opacity:.8}` gives solid-state particles approximately2.83:1 against light paper #f8f7f3 (composite rgb97.6/151/215). Their positions/counts are visible in the inspected card, but contrast misses3:1. Animated/reduced-motion `.pop` elements can have different opacity, so do not apply a global particle-style change without fresh ownership/reuse checks and rendered state/theme verification. Prefer a small states-only contrast repair; this issue was not introduced or solved by the label PR. Keep source pedagogical/contrast follow-up open, not “fully audited”.
-
 
 ### Teacher particle-state contrast — PR #721
 
@@ -7059,7 +6853,6 @@ Sources `public/alevel/catchup-inheritance-details.js` a7/genterms/0, a7/codom/0
 - 48 before/after selected-card contexts: three Reteach uses ×320/390/768/1280 ×light/dark ×two versions. Same question/alt/labels and 27particle coordinates/radii; minimum14px labels, no page overflow, keyboard Close; all updated contrast≥3. Inspected phone before/after, dark phone, desktop and grayscale after. Four additional normal-motion contexts (before/after ×320/1280) confirm all18 staged-particle keyframes/delays/durations unchanged and final visibility. The first local run caught an earlier cascade placement being overridden; moved the scoped rule after shared style and reran the full48 successfully.
 - Site88pages/616links and diff checks passed; existing tests retained. Fixtures use real QS objects through existing renderer, not a complete normal catalogue journey. Native zoom, manual screen reader, CVD-specific emulation and wider teacher diagram contrast remain unverified. Existing particle media remains the motion follow-up; no duplicate GIF. Keep draft pending hosted CI, then fresh guarded delivery/production checks.
 
-
 ### Pedigree assessment target review — PR #526 updated
 
 - Four distinct assessment figures `FIGS.pedRec/pedDom/pedXrule/pedX`, shared `pedFig` in `public/alevel/index.html`; actual a7 family-tree tap questions selected through existing kstest seam. Intended notice: affected/unaffected parent–child evidence and the selected individual. Avoidable barrier: target numbers vanish on dark affected symbols; selected white text on translucent teal over an unshaded symbol only3.72:1. Do not reveal which individual answers the question.
@@ -7067,7 +6860,6 @@ Sources `public/alevel/catchup-inheritance-details.js` a7/genterms/0, a7/codom/0
 - **Updated and verified locally; delivery pending.** Committed `e9350c097aff03850ed3ba2b3eea707322ac6fe2` to existing #526. Previous green checks on `b0c81649` do not cover this head. Clean current-main rehearsal on `e0f3cdb4`, local verification commit `93c99dcd`; site/diff pass; no submitted reviews/threads on initial review.
 - 32 before/after actual-question placements: four tap figures ×320/1280 ×light/dark browser preference ×two versions, including initial, keyboard selected and correct checked feedback. Inspected phone B before/after, dark-page phone D and desktop A feedback. All passed page reflow and correct feedback; target accessible names and original pedigrees/alt remain unchanged. Older full13-use checks are historical, not repeated current coverage. Tablet, native zoom, CVD emulation/manual screen reader and full normal catalogue journeys remain open.
 - Fresh ownership checks:89 open PR file lists, no failures;19 other A-level page patches inspected for target-selector/tapwrap changes, none compete. Preserve #525 list feedback and independent content/hint changes. **Deferred subject judgement:** tree C X-linkage inference needs careful model assumptions; no answer cues/wording changed. No GIF recommended for this static assessment evidence.
-
 
 ### Receptor-symbol delivery review — PR #495
 
@@ -7077,7 +6869,6 @@ Sources `public/alevel/catchup-inheritance-details.js` a7/genterms/0, a7/codom/0
 - Site88pages/615links, visual-integrity (461 HB local diagram placements/189 recap mappings, not unique counts), diff checks passed. Both hosted gates success at `48d2f0c4`; no reviews/threads. Guarded squash merge #495 `cefec2d8d9446f0cdd2cb833ea1eb9d361330d6c`; production verification pending.
 - **Discovery/limits:** prior `#catchup/f177/a1/1` recap probe now showed no receptor asset at320/1280; do not count historical recap review as current coverage or infer the whole recap state reviewed. Current model input is one page, not old “See worked example” stepping. Phone figure248px, small14-unit disclaimer remains12.4px but equivalent caption is readable. Actual native zoom, CVD-specific emulation, manual screen reader and untraced uses remain open; this delivery does not close the entire receptor pedagogy audit.
 
-
 #### Receptor #495 resumable delivery checkpoint
 
 - Automatic production build `de1e2c58-c571-4ddd-ba61-53dc6ee857ba` for `cefec2d8` remains queued; public SVG still old after two bounded checks. No manual deployment or safeguard bypass. Current live320/1280 keyboard wrong/correct feedback and Next passed, but these queue-time journeys do not verify the new SVG.
@@ -7085,12 +6876,10 @@ Sources `public/alevel/catchup-inheritance-details.js` a7/genterms/0, a7/codom/0
 - Recap discovery resolved: actual `#catchup/f177/a1/1` is key idea2, “Different drug classes have different targets”, rendering `f177-antibiotic-targets.svg`, not the receptor asset. It is a distinct inventory source; no additional receptor placement to count there. This does not claim a fresh full review of the antibiotic figure.
 - #716 now has all8 browser component jobs successful; only final aggregate chromium-smoke queued. #721/#526/#525/#704 still require fresh complete checks; leave unmerged. Audit remains active and incomplete.
 
-
 #### Receptor #495 production verification completed
 
 - **Updated and verified (production).** Build `de1e2c58-c571-4ddd-ba61-53dc6ee857ba` succeeded for merge `cefec2d8d9446f0cdd2cb833ea1eb9d361330d6c`. Deployment `f3a881fa-d135-4d52-8071-35ec24433ea7` serves version `7425e1dc-da8b-49fd-9843-6127756270ce` at100%; build/version/commit mapping confirmed.
 - Required public SVG byte-match before testing the new asset. Eight live Learn placements at320/390/768/1280 ×light/dark passed image load, unchanged alt and page fit. Inspected live phone/light and desktop/dark with explanation/caption visible. Post-rollout320/1280 actual lesson keyboard wrong/correct feedback and Next passed. Small disclaimer, manual SR/native zoom/CVD-specific checks and any untraced consumer limits remain open.
-
 
 ### Active transport opening reuse — no change
 
@@ -7098,7 +6887,6 @@ Sources `public/alevel/catchup-inheritance-details.js` a7/genterms/0, a7/codom/0
 - Intended notice: lumen → epithelial cell → blood, Na⁺/glucose entry via co-transporter2, Na⁺ pump1 out/K⁺ in and ATP dependence, glucose exit via facilitated diffusion3. ATP must not be read as directly powering co-transporter2. Adjacent principle/take-home messages and nearby numbered mechanism key support this reading; Na⁺ low/glucose high are inside the cell. No movement direction or obstructing label/arrow collision found in this opening use; deliberate protein/membrane overlap retained.
 - **Reviewed — no change for opening context.** Captured/read8 placements320/390/768/1280 ×light/dark, all no page overflow. Visually inspected320light/dark,768light and1280dark with whole explanation and onward controls. Other captures are not claimed individually visually inspected. No source/behaviour edit or new automated test warranted. Earlier worked-step reviews remain separate evidence; distinct Exam/review mounts, native zoom, CVD/manual SR and other repeated-context theme checks remain discovery/verification work.
 - No new GIF recommended for this opening comparison. Existing co-transport video is already linked; any future process animation must be coordinated with existing media and preserve indirect ATP dependence, rather than duplicate it.
-
 
 ### Readable diagram feedback-list delivery — PR #525
 
@@ -7108,12 +6896,10 @@ Sources `public/alevel/catchup-inheritance-details.js` a7/genterms/0, a7/codom/0
 - Site88pages/615links and diff checks passed; both hosted gates success on unchanged head, no review submissions/threads. Guarded squash merge `c720e74891118ac118894b9e5f8e44d7f83ac85f`; production verification pending. Existing tests retained, only their prior timing/navigation adaptation included.
 - These selected fixtures use real DATA questions through the existing test seam, not a complete normal catalogue journey or exhaustive shared-label coverage. Native zoom, CVD, manual screen reader and unreviewed label contexts remain open. Only the text alternative/feedback barrier is reduced; scientific-image readability still needs selective layout work.
 
-
 #### PR #525 production verification completed
 
 - **Updated and verified (production, list-only mitigation).** Build `fc025dfa-340c-4ed6-9613-ffe8fd0a13f8` succeeded for merge `c720e74891118ac118894b9e5f8e44d7f83ac85f`; deployment `d4c5538f-1169-4a3e-9b0c-11f1f700ece5` serves version `ec6fc6b5-bb4b-42c3-90f3-85d2d38a783a` at100%, mapping confirmed.
 - Public A-level HTML byte-matches the reviewed combined source. Repeated all18 energy-figure correct/wrong/reveal cases on production and nine cell/prokaryote/HIV keyboard checked states at320/768/1280; complete lists and original correct feedback passed. Inspected live phone prokaryote/HIV with diagram, list and scientific feedback. Source unchanged before checking/revealing. Overlay geometry remains **P1 Deferred**; do not mark full diagram readability resolved.
-
 
 ### Shared-list consumer inventory (bounded discovery)
 
@@ -7147,7 +6933,6 @@ Runtime extraction through existing kstest seam found **23 authored non-spot tap
 
 The extractor initially attempted DATA outside its closure; corrected the scratch test seam, with no product change. The resulting table is actual loaded question data, not filename matches.
 
-
 ### Line-clearance review — placenta #492 delivered; airway #508 deferred
 
 - **Placenta source** `public/human-biology/f175-placenta-villus.svg`, current normal Learn `/human-biology/#catchup/f175/a2` within the three-scale series. Intended notice: maternal blood surrounds the villus, foetal capillary lies inside, and thick gas-transfer arrows differ from thin label leaders. The barrier leader's label-side end touched “Placental barrier”; #492 shortens only that end (245,338→245,327), preserving target dot(183,240), all structures, gas arrows, wording/alt and assessment demand.
@@ -7156,14 +6941,12 @@ The extractor initially attempted DATA outside its closure; corrected the scratc
 - **Airway source** `public/assets/practice-diagrams/airway.svg`, saved #508 `acb8f10c`: arrow shortened/moved157,64→447,64 to345,64→510,64, same rightward direction. Current actual saved Challenge questions `visual-f170-airway-goblet` and `visual-f170-airway-block` load this source at320/390/768/1280 (16before/after captures); inspected phone goblet before/after. They have no B marker, so the old arrow is already clear in those views. No new assessment cue/model change.
 - **Deferred — verification gap for #508.** Its intended B-marker collision was only demonstrated historically with the normal teaching-flow script disabled. Default `#catchup/f170/1.2.2` does not mount that label activity. Do not count fallback fixtures as current normal student entry. Trace a supported current label-activity route or coordinate integration, then test marker clearance and keyboard placement without disabling the normal script. Left #508 unmerged, body updated; source preserved. No new source edits. Airway and placenta share no diagram source and are not counted as one diagram; the combined rehearsal did not deliver the deferred airway asset.
 
-
 #### Placenta #492 production verification completed
 
 - **Updated and verified (leader-only fix).** Build `3a8b56cc-3904-46da-9bdf-a66a480654d3` succeeded for `7669f434ec616d900cc71cf9fc38630620fe3d8f`. Deployment `df62bb86-b103-431f-acdf-15fb3309d763` serves version `474687da-a1e3-4aca-850a-d19d05fea608` at100%; version/build/merge mapping confirmed.
 - Public villus SVG byte-matches reviewed source. Eight live normal Learn placements320/390/768/1280 ×light/dark pass image, alt and page-fit checks. Inspected live phone/light and desktop/dark with adjacent text. Post-rollout320/1280 keyboard wrong/correct oxygen-gradient feedback and Next to CO₂ question pass.
 - Reuse discovery: `#catchup/f175/a2/0` currently shows the full teaching flow with **two visible uses of this same asset**, “Structure of the placenta” and “Exchange across the barrier” (248px at320;280px at1280). This repeat adds process explanation after structure teaching and is not automatically redundant. `#catchup/f175/a2/1` shows a single use in Key idea2 at those same widths. All four route/width pages fit without overflow. Inspected second-flow phone and Key idea2 phone; desktop captures/measurements exist but are not separately visually reviewed. These are source placements/aliases, not additional diagram counts.
 - No new labels, target or gas directions changed. Keep series-wide small-support-text/roomier-layout, other recap/assessment contexts, native zoom/CVD/manual SR limitations open. #508 remains deferred/unmerged as recorded above.
-
 
 ### Microbiology static drawing review — checkpoint, PRs #546–#549
 
@@ -7180,7 +6963,6 @@ Verification: 80 before/after actual question placements (five contexts × four 
 
 Subject judgement deferred: Human streak feedback overstates that every single colony necessarily derives from one bacterium and guarantees purity; contaminant/resistant appearance wording also warrants coordinated content review. Neither is silently changed within static-source work. Keep the four identification/plate diagrams static: GIFs would not resolve these label, zone and contrast defects. Inventory remains incomplete for wider helper reuse and other actual placements, so no reliable site-wide remaining estimate. Stack #546→#547→#548→#549 remains unmerged; fresh gates/reviews and production verification required before recording delivery.
 
-
 ### Microbiology contrast repair and cell-width delivery checkpoint
 
 - Resolved the newly observed Human resistance-plate dark-theme P1: a Human-only `res-paper` class gives this one SVG a white backing. Existing black Colonies label/leader now remain visible; no scientific geometry, labels, assessment options or behaviour changed. Saved in #549 commit `acb466952a98e37dc7c652a21400384d47ec338f`; fresh CI required. This supersedes the immediately preceding dark-contrast deferral, not the subject-wording deferrals or the small supporting phone annotation limitation.
@@ -7188,13 +6970,11 @@ Subject judgement deferred: Human streak feedback overstates that every single c
 - #716 current head `80c1dfa77982048386ac91843d4b8577b9d85b1a`: all website and browser jobs, including chromium-smoke aggregate, independently confirmed completed/success. No reviews/threads. Current-main rehearsal and 16 normal/guided placements passed, phone figure inspected: 289.22 px wide, labels 14.46 px, keyboard model-answer and typed-response retention preserved. Marked ready and squash merged as `40d2337286528cf60adb7869867b6d15a95fcd65`. Initial automatic merge review incorrectly cited queued checks; explicit refreshed workflow/job evidence resolved rejection. Automatic deployment remains queued/superseded by later main builds, and fetched live transfer asset is still old at this checkpoint. Do not claim production verification until updated asset and live journeys pass.
 - #721 and #526 browser gates remain in progress; #704 browser rerun queued. No bypass or merge of incomplete gates. #546 new head `80263f22` and #549 new head `acb46695` also await fresh hosted checks. Other stack sources remain unchanged.
 
-
 ### #716 live verification and reconciliation of #262 diagram updates
 
 #716 delivery complete: live `/assets/school-catchup-transfer.js` byte-matches the verified source. All 16 live normal/guided placements (320/390/768/1280, light/dark) passed keyboard model-answer interaction, typed-answer retention and page reflow; phone live figure inspected. Two additional desktop/phone journeys navigated to the course catalogue and back and retained the answer. The actual phone figure is 289.22 px wide with 14.46 px labels. Merge `40d2337286528cf60adb7869867b6d15a95fcd65` was included in automatic successful build `ece39adb-d649-473e-98a9-3a9cd8e77cd6` for descendant main `5642f83e`, deployment `474d0609-6a01-4897-b291-2b8951883d55`, version `d3eeb350-8f89-49fa-826f-27896c85dab9` at 100%. Exact version-to-build mapping confirmed. Later unrelated main build queued; no manual deployment.
 
 Reconciled the two previously reviewed sources changed by merged #262 (`116e80d8`): `public/human-biology/cell-culture-vessel.svg` and `organoid-structure.svg`. No competing edits introduced. Revisited actual normal lesson `/human-biology/#catchup/f170/1.2.3` with surrounding explanation/questions, 320/768/1280 in both themes (six placements, both sources). Inspected both phone and desktop context renders. **Reviewed — no change** for the current normal lesson: vessel Cells leader now terminates at a cell edge; organoid Cells leader reaches its target cell edge and Lumen leader starts within the lumen, avoiding the lower cell. The caption and explanation identify simplified controlled conditions, limits of cultured cells, and that this organoid section is one possible 3D model rather than a whole organ. Direct labels and shape/outline distinctions communicate the relevant features without relying on colour. No page overflow. Display widths 248 phone/280 larger; 15-unit supporting labels render ~13.3 px on phone, a residual sizing consideration rather than a new claim of >=14 px. No animation recommended for these static identification purposes; a growth sequence is a distinct learning objective. This is bounded normal-lesson reconciliation, not a new check of every recap/assessment reuse, native zoom, CVD simulation or screen-reader output.
-
 
 ### Shared resistance-plate follow-through — final local checkpoint
 
@@ -7206,20 +6986,17 @@ Sixteen A-level before/after actual question placements passed geometry/text/alt
 
 Delivery pending: #546 `80263f22` → #547 `07473a2d` → #548 `7a424e7d` → #549 `c9bf21a4`, normal merges to preserve stack ancestry, retarget dependants only after prerequisites land, recheck current-head gates/reviews and production before declaring live. Local rehearsal and source-specific branch commits are preserved. No animation recommended for these identification and plate-reading defects.
 
-
 ### Epithelial-support typography delivery — merge checkpoint
 
 #704 current head `507a890932124eb759ef6d4adc6ac5ca74809820` passed both hosted workflows, including all browser jobs and chromium-smoke final aggregate on rerun `49626076146`. Earlier unrelated inference-hint timing failure was rerun with existing tests retained; no test deletion or product workaround. Fresh PR review/thread queries empty. Rehearsal on current main `b83c826f` merges cleanly; product diff remains one SVG font declaration 15→16, no geometry/wording change. Eight actual lesson placements at 320/390/768/1280 in both themes pass reflow, label scale >=14 px and text/viewBox bounds; current phone dark context inspected. Existing native 200%, CVD/grayscale, XML and contrast evidence remains as previously recorded, not newly repeated.
 
 Marked ready and squash merged as **`b3035e51ead46e16964873eeb40bbea8221c8bfc`**. Automatic build `6461022a-beb7-4b2d-8fa5-359d53ebcce9` running at checkpoint; production verification still pending. Generic drawn cell proportions vs nearby simple-cuboidal prose remains deferred, as before. Do not treat this font change as resolution of that subject/context issue.
 
-
 ### #704 production verification complete
 
 Live epithelial-support SVG byte-matches the verified source. All eight actual `/human-biology/#catchup/f170/1.2.2` placements at 320/390/768/1280 light/dark passed page reflow and label scale >=14 px; live SVG text bounds remain inside viewBox. Phone dark context inspected, including explanation, caption and all labels. Merge `b3035e51ead46e16964873eeb40bbea8221c8bfc` mapped to successful build `6461022a-beb7-4b2d-8fa5-359d53ebcce9`, deployment `99e5d6ee-df49-456a-91ba-5f655ced9d93`, version `42880f96-7763-45f7-9694-fd83392457f8` at 100%. Typography fix **Updated and verified** in this placement; prior subject/context and additional-reuse limits remain. No animation required for this label-size defect.
 
 Current resumable delivery queue remains #546–#549 (fresh gates after label/contrast refinements), #721 particle contrast and #526 pedigree target outlines (browser final aggregate queued). Do not merge until current-head gates succeed. #508 remains deferred pending a supported live label-activity entry. Overall audit remains active and incomplete; no reliable site-wide remaining estimate yet.
-
 
 ### A-level ATP labelling — current filled-state follow-up
 
@@ -7230,7 +7007,6 @@ What the learner should identify: adenine rectangle, five-sided ribose ring, and
 Verification: actual authored question mounted in the normal lesson renderer through its existing test-only queue seam, with course/topic, explanation controls and feedback visible; not claimed a normal randomly selected entry journey. Eight correct-feedback placements at 320/390/768/1280 × light/dark passed keyboard label assignment, all three numbered result entries and page reflow. Two additional incorrect-feedback placements at 320/1280 passed with the complete result list. Inspected initial/correct/incorrect phone light and correct desktop dark context renders. The first incorrect-state scratch check expected generic “Not quite” text and timed out; actual feedback correctly uses “0 of 3 correct”; corrected the scratch assertion, with no product/test change. Dedicated zoom/CVD/contrast measurements, manual screen-reader, Show answer and return journeys not newly verified. The O glyph is supporting chemical notation and remains small; no claim that all internal symbols meet 14 px.
 
 Reuse discovery: `FIGS.atpS()` calls `atpFig(false)`, adding internal names and bond-target overlays, so this true/false family is not closed by the present labelling review. Preserve the separate #585 bond-target repair and its limitations. **GIF: no** for this fixed identification assessment; motion would add distraction and could reveal assessed labels. Existing ATP process media is a distinct teaching purpose.
-
 
 ### Nucleotide assessment visibility — PR #738
 
@@ -7248,7 +7024,6 @@ Reuse discovery: `FIGS.atpS()` calls `atpFig(false)`, adding internal names and 
 
 The audit entry point was refreshed at `4c1bec1f`, retaining the old 12 December status as historical rather than presenting obsolete PR states as current.
 
-
 ### Green-head delivery checkpoint — 16 December 2026
 
 Fresh head gates for #546/#549/#721/#526/#738 all completed successfully, with no review submissions or inline threads. Current-main rehearsal on `050db639` preserves the new course typography, diagram/media placements and #747 muscle figure. Combined #721/#526/#738 merges cleanly; current site check passes. Repeated 24 teacher-card placements (three states aliases × four widths × two themes), eight nucleotide placements and 16 pedigree placements (four actual questions × phone/desktop × two preferences) passed existing focused checks and keyboard feedback/Close. Inspected current phone nucleotide filled, particle card and selected pedigree target. These are after-only current-main rechecks; earlier before/after comparisons remain tied to their stated snapshots, not falsely recounted. Microbiology rehearsal on the same main passed all 80 before/after placements again; phone control and dark desktop resistance inspected, #553 and separate #566 behaviour ownership preserved.
@@ -7261,7 +7036,6 @@ Merged through normal safeguards:
 
 #546's automatic branch deletion closed dependent #547 without merging it. Reopened #547 with base main, retaining head `07473a2d`; this correctly triggered fresh website/browser/bacteria runs `49777778738`/`49777778776`/`49777778757`, now queued. Do not substitute old green runs for the new gates. #548/#549 remain dependent and unmerged; retarget/reopen each only after its prerequisite lands. No lost source changes. Production checks for the four merged items remain pending at this checkpoint: #546/#721 automatic builds succeeded, #738 initializing, #526 queued. Existing subject/reuse/native-accessibility limitations remain.
 
-
 ### Live verification — #546, #721, #738 and #526
 
 All four automatic builds succeeded; the live deployment `69acca90-d2d5-41cb-8f26-a1aee29e73cb` serves version `4e5b46e4-c19b-4d60-8ce2-f6c1458db1a3` at 100%, explicitly mapped to successful build `d1bc7423-241c-4668-962b-1988d0f53b36` for main `36ebc3b9`. A-level and teacher HTML byte-match the combined verified current-main rehearsal. #546's live shape constructor byte-matches the verified source and its 26-unit shape/18-unit identifier overrides are present.
@@ -7273,7 +7047,6 @@ All four automatic builds succeeded; the live deployment `69acca90-d2d5-41cb-8f2
 
 #547's retarget/reopen gates now show website and bacteria success; fresh browser workflow remains in progress. #548/#549 remain unmerged behind it. No branch protection or deployment override used; no full simulation behaviour change included.
 
-
 ### Nucleotide return-fixture resolution and resume state
 
 The corrected live lesson-hash fixture now passes partial-label and checked-feedback Reteach return journeys at 320 and 1280. The second scratch failure expected the wrong accessible name: a placed target correctly says “Position 1: phosphate group. Tap to remove.”, not the shorter exact string. No product state defect or product edit was required. Both returns retain the first unsubmitted assignment; after completion, all three numbered result entries and correct feedback are restored.
@@ -7281,7 +7054,6 @@ The corrected live lesson-hash fixture now passes partial-label and checked-feed
 A separate attempt to walk the full random normal lesson by revealing earlier answers stopped at a later stage where the scratch script expected another #qf. That script did not model all intermediate stages; no full random-lesson success is claimed. Layout/answer checks use the actual authored question renderer; return checks use the normal lesson hash plus a bounded test queue. Dedicated full-entry discovery remains a follow-up, not an introduced scientific/diagram issue established by this test.
 
 Resume delivery: #547 fresh browser workflow `49777778776` in progress, website/bacteria successful. Preserve the current #548/#549 source heads and main content when advancing the stack. Four other newly merged fixes are deployed and verified as above. Audit remains active; original source/variant/reuse inventory and discovery limitations remain.
-
 
 ### New-source discovery and muscle-cell lesson review — #747 / #761
 
@@ -7299,7 +7071,6 @@ Resume delivery: #547 fresh browser workflow `49777778776` in progress, website/
 
 PR #547 fresh browser gate is still in progress; website and bacteria checks pass. #548/#549 remain dependent and unmerged. #761 is newly saved as a separate, one-colour logical audit fix, with hosted gates queued.
 
-
 ### Muscle-figure normal-entry and label-size verification clarification
 
 Confirmed the actual GCSE Biology Topic 1 hub at `/gcse/#topic-b1` generates the written Learn link for `b1-spec`; keyboard activation at 320 and 1280 opens its one muscle figure. The `generic=1` parameter is part of the site's generated student-facing URL, not a fallback forced over a different normal lesson. The first scratch locator used an unsupported bare subtopic hash/assumed Learn link and timed out; corrected to the actual hub's authored lesson link without a product change.
@@ -7307,7 +7078,6 @@ Confirmed the actual GCSE Biology Topic 1 hub at `/gcse/#topic-b1` generates the
 Refined label measurement to the SVG text screen transform, excluding SVG padding rather than estimating from its outer box. All 16 before/after placements still pass >=14px; actual minimum is ~14.06px at 320 dark (~14.12 light), superseding the initial outer-width estimate ~14.51px. Geometry/alt remains identical except the fibre colour, and the 3.56:1 fibre contrast is unchanged. This is a measurement correction, not a new font or layout edit.
 
 #761 remains draft at `69ff0af4`, hosted website/browser gates queued at the last check. Broader model/terminology remains Deferred; native zoom/CVD-specific/manual screen-reader limits retained. #547's fresh browser run is still in progress; do not merge it from its old green checks.
-
 
 ### Amino-acid and triglyceride assessment follow-up — current main 9cd9f376
 
@@ -7321,11 +7091,9 @@ Verification: 16 actual authored-question placements (two figures × 320/390/768
 
 **P2 Deferred:** supporting chemical symbols remain below the site's 14px displayed-label target on phones. A larger formula/response arrangement or a suitably scoped enlargement needs separate layout verification; do not indiscriminately enlarge atom letters into bonds. Incorrect/revealed/return states, native zoom, dedicated CVD, measured contrast and manual screen-reader output not newly checked. Additional `triglycS()` unsaturation assessment calls the same constructor with different overlays; this variant is not closed by the present labelled-state review. Other generator/exam reuses remain to trace. **GIF: no** for either fixed identification assessment. Any separate condensation/hydrolysis teaching sequence is a distinct objective and must first check existing media, with reviewed science and a persistent still/text equivalent.
 
-
 ### PR #547 gate investigation — preserved failure
 
 Fresh browser run `49777778776` has a failed **Synthetic performance sample**, job `153352799488`. Log shows the failure during the **before/baseline** sample: navigation to local `/alevel/` timed out after 30,000ms waiting for DOMContentLoaded, at `scripts/measure-site.mjs:52`. The changed Human control-plate comparison was not reached. This is not evidence of a measured after-change performance regression; no timing threshold or test was removed/relaxed. Remaining Chromium checks are still running; other shown browser/interaction/accessibility engine jobs passed. Keep #547 unmerged. When the run completes, rerun only failed jobs once on the unchanged head to establish whether baseline navigation was transient; inspect a repeated failure rather than blindly retrying. #548/#549 remain behind this gate; #761 browser workflow remains queued, website passes.
-
 
 ### Calvin-cycle assessment readability — PR #764
 
@@ -7341,13 +7109,11 @@ Existing energy alternatives/answer regression, shared label-feedback regression
 
 **Limits/reuse:** actual authored questions selected through the normal renderer's existing test-only queue seam with lesson hashes, not a full random entry journey. Incorrect/revealed/return states, native browser zoom, dedicated CVD emulation and manual screen-reader output not newly checked. CSS magnification is not native browser zoom. Other exam/generated reuses remain to trace. Ownership checked 87 open PR file lists and 25 shared-page patches, plus exact #625 head `40c318e3` file because its large patch was unavailable; no competing Calvin change/test owner. Preserve independent hint and molecular-target work. GIF recommendation: no for these fixed assessments; separate process teaching should first review existing photosynthesis media.
 
-
 ### #547 baseline retry resolved and stack advanced
 
 Fresh browser run `49777778776` completed with only the baseline Synthetic performance job failed; all other jobs, including chromium-smoke, passed. Requested one failed-job-only rerun on unchanged `07473a2d`. The retry passed; website/bacteria/browser workflows are now all successful. No timing threshold, test or product workaround changed. Refreshed reviews/threads empty. Current main has no further bacterial source/style changes since #546 beyond its preserved label work; source-specific rehearsal evidence remains applicable.
 
 #547 normal merged as **`870df0036d48fcf6483ef7516c3f98b5b009a7ef`**. Automatic build `b0c2f530-ad1c-4565-a8f4-cdfadfc5c074` queued; production verification pending. Retargeted/reopened #548 at unchanged `7a424e7d` to main after its prerequisite landed, avoiding loss of the downstream streak fix. Await fresh required gates; #549 still depends on it. #761 website passes, browser is in progress; #764 newly saved, hosted gates required. Overall source inventory and context audit remain incomplete.
-
 
 ### #547 live verification and #548 fresh-main integration
 
@@ -7359,7 +7125,6 @@ Retargeting #548 alone did not trigger new workflow runs. Merged current main `c
 
 Fresh #548 gates now queued: website `49785890392`, browser `49785890331`, bacteria `49785890402`. Only these/new-head results cover the sync; old green 7a424e7d runs do not. Leave unmerged pending them. #549 stays on the streak branch, with all source fixes preserved for later integration. #761 browser remains in progress; #764 website succeeded/browser queued. Calvin source and test changes remain committed in their own draft, not folded into the microbiology stack.
 
-
 ### Antibody assessment — current-context review, no product change
 
 **Source/context:** `FIGS.antibodyFig`, `public/alevel/index.html`, authored `a2/humoral` label question, lesson hash `/alevel/#lesson-a2-humoral`. One shared source reviewed once. Learner must distinguish binding tips, variable/constant regions, heavy/light chains and disulfide links from the visible four-chain Y model. Correct pairings remain assessed; no answer cues added. Cross-checked four-chain organisation against AQA 7402 section 3.2.4; schematic is not a molecular-scale depiction.
@@ -7369,7 +7134,6 @@ Fresh #548 gates now queued: website `49785890392`, browser `49785890331`, bacte
 Eight actual question placements (320/390/768/1280 × light/dark) pass keyboard assignment, correct checking, six feedback-list entries and page reflow. Inspected initial and correctly filled 320px light renders and initial 1280px dark render with question/instructions visible. Used the normal renderer's existing test-only queue seam at main snapshot `f45bef49`; not a full random lesson-entry/return journey. Native zoom, dedicated CVD, measured contrast, incorrect/reveal states and manual screen-reader output not newly verified.
 
 **Additional P2 Deferred:** the disulfide leader ends between the two stem cross-links, at the right chain edge. Source geometry corroborates the rendered ambiguity. A five-unit endpoint adjustment could meet the lower link, but its contrast while crossing the heavy chain also needs inspection; do not automatically move scientifically meaningful objects or treat a geometric hit test as sufficient. Review together with the obstructed-label layout rather than introduce an unverified micro-fix. **GIF: no** for this identification task; motion would not resolve the label/leader defects. Broader generated/exam reuses remain to trace. Reference: existing #480 drawing/#525 feedback; no new product PR.
-
 
 ### Human gas-exchange system — bounded current-context review
 
@@ -7381,7 +7145,6 @@ Eight actual question placements at 320/390/768/1280 × light/dark pass keyboard
 
 **GIF recommendation: no** for this fixed identification assessment. A ventilation teaching sequence is a separate objective and should check existing media before proposing a new asset. Other generated/exam reuses still need tracing; this does not close site-wide discovery. Prior #198 alternative improvement preserved; no new product PR.
 
-
 ### Leaf-tissue identification — P1 confirmed, repair checkpoint
 
 **Source/context:** `FIGS.leafFig(nl)` and authored `a3/leafgas` label question in `public/alevel/index.html`; reviewed source at `f45bef49`. Learner must distinguish upper epidermis, tightly packed palisade layer, spongy layer with air spaces, and one guard cell bordering the stoma. Preserve cell geometry, chloroplast distribution, question names/answers and its structure-identification demand. Scientific model is simplified; paired guard cells in section are not a surface view of the stomatal apparatus. No new model change authorised by this finding.
@@ -7391,7 +7154,6 @@ Eight actual question placements at 320/390/768/1280 × light/dark pass keyboard
 Eight actual question placements at 320/390/768/1280 × light/dark pass keyboard correct checking, four feedback entries and reflow; this functional success does not resolve the obstruction. Inspected initial/filled phone light and filled desktop dark with question/feedback. `stoma` text also needs phone size/contrast review; no all-label readability or contrast claim. Native zoom, dedicated CVD, manual screen-reader, incorrect/reveal and full entry/return remain unverified. **GIF: no** for static layer/cell identification; motion cannot solve overlay obstruction.
 
 **Ownership checked before any edit:** 73 open PR file lists; 22 include shared A-level HTML. Twenty-one available patches have no `leafFig`/`leafgas` changes. #625 large patch unavailable, so fetched exact head `40c318e379783057124b28df7f62f06ec6aafde8`: leaf constructor unchanged. #557 owns a separate rolled-leaf Learn illustration, not this assessment constructor. Preserve all other open hint, target, graph and Calvin changes. No product edit made in this checkpoint. Current main advanced to `a85262a2`; reconcile exact source/ownership again before the local repair. Inventory remains incomplete for indirect/generated reuses.
-
 
 ### Leaf guard-cell target — local P1 repair in #765
 
@@ -7403,11 +7165,9 @@ Target 4 moves from `[122,175]` on the cell to `[50,245]` below the drawing. Lab
 
 **Limits:** other tissue labels still cover repeated cells; no claim that every filled label is ideal. Existing simplified guard-cell/cell-layer model remains unchanged and is not a surface-view or anatomy redesign. No new native zoom, dedicated CVD, measured contrast, manual screen-reader, checked-incorrect/reveal or full random-entry verification. Other generated reuses remain to trace. **GIF: no** for this identification defect. 73 open PR file lists/22 shared-page owners checked; no competing leaf constructor/question or gas-exchange test owner. #625 exact-head source and #557 separate rolled-leaf ownership preserved. Hosted gates required before ready/merge; do not count local verification as production delivery.
 
-
 ### Imported current-main contributor review record — c2a046a2
 
 These entries preserve other contributors’ recorded changes and verification, not a new independent visual review by this session. Older dated statements elsewhere remain historical; current scoped entries and later limits take precedence.
-
 
 ### Current-main reconciliation and newly required release gate
 
@@ -7421,7 +7181,6 @@ Merged c2a046a2 cleanly into each branch and pushed normally: **#548 `107f058b25
 
 The site-wide inventory is still not closed: new/replaced sources, indirect/generated variants and all learning/assessment states need selective reconciliation. A file-match count or a no-collision sweep cannot establish novice teaching quality or a reliable remaining-work estimate.
 
-
 ### Reaction-profile axis discrepancy — rendered context confirmed
 
 **Source:** `activationBarrier()` in `public/assets/gcse-more-step-visuals.js`, plus its introductory `gcseCatchup['reaction-profiles']` comparison in `public/assets/gcse-catchup-data.js`. Current main snapshot `c2a046a2` (source last changed by `251531e0`, #790). Normal lesson `/science-catch-up/lesson/?topic=reaction-profiles` renders both figures consecutively with the take-home messages and “Find the barrier” question. One figure shows an energy profile against **Progress of reaction**; the next shows **Time**, and its alternative explicitly calls this energy against time.
@@ -7430,11 +7189,9 @@ The site-wide inventory is still not closed: new/replaced sources, indirect/gene
 
 Rendered four contexts, 320/1280 × light/dark, on the normal lesson route; page reflow passes. Inspected 320 light and 1280 dark with both profiles, captions and nearby teaching visible; the assessment text was also read in the rendered lesson. No fresh answer/feedback/return, measured contrast, magnification, CVD or manual screen-reader verification; this read-only comparison does not establish full lesson conformance. **GIF: no** for this defect. No animation should turn the energy-profile coordinate into an unreviewed clock-time claim.
 
-
 ### Coordination refresh — avoid duplicated molecular/particle work
 
 Connected GitHub confirms #585 merged as `fbc9b2b6f0688ec649e149bd203dc86fcc130390`; current-main history contains its DNA, ATP and dipeptide target/leader constructors and three focused tests. Preserve its defined three-family boundary and recorded verification limits; earlier “ready/unmerged” notes are historical. #416 remains open at unchanged `8d9421b8abddc5a370fff957a956f3b12c7c91a4`, so particle placement ownership remains separate. #790 merged as `251531e0f3457565a5547ffce0d56ca52cfef08c`, confirming the origin of the currently inspected reaction-profile/ruler/calorimetry changes.
-
 
 ### Four verified releases — #548, #761, #764, #765
 
@@ -7451,7 +7208,6 @@ Current heads all passed website, browser and Guidance contract; #548 also passe
 
 Automatic builds succeeded: #548 `38935e63-01c0-4e89-9565-f8e3bfaf618d`; #764 `31e46b0a-9fe0-4841-8b83-bdee6f890fb2`; #765 `e7346971-7b0a-464b-998c-458c8d0d53d6`; #761 `9798bf83-0c5a-4d37-b584-f096762ca118`. Latest checked deployment **`c17a4168-12bd-4be9-9146-fcf95beaed80`**, version **`cd30c84b-8b67-4bf8-b6a2-fe50b23c2d4e`** at 100%, maps to successful build for `0cacadb4`. Git ancestry confirms it contains the earlier three releases; before that, #765 version `ef56ece3-dd80-4255-8361-9eb126ea3c5f` deployed at 100% as `e9cc3ea4-8f2b-42bb-bfd4-acad198646f3`. No manual deployment override.
 
-
 ### Resistance-plate stack advanced — #549 fresh-main head
 
 Retargeted/reopened #549 to main after #548 merged. Merged `3c38c6e6` cleanly into original `c9bf21a4`, retaining all prerequisite changes and producing **`a56fea1b982f60248443690d9446dbc15356f83c`**; pushed normally to `audit/bacteria-resistant-zone`. Four-file/16-added/7-removed-line diff remains the static fix in shared source/CSS and both generated pages. Main's later #764/#765/#761 are independent files/components, not overwritten.
@@ -7460,11 +7216,9 @@ Generator consistency, site, diff and both-course axe/viewport checks pass on re
 
 Updated PR to current evidence template; fresh website `49899199089` and Guidance `49899199276` pass. Browser `49899199099` and bacteria `49899199121` were queued at last check; **leave unmerged until all required gates pass**, then guarded normal merge and production checks. Worktree `/workspace/Narajos-resistant-paper-review`, local branch `audit/resistance-main-sync` tracks the remote head only by explicit push; no uncommitted product edits. This delivery work does not close the overall inventory/context audit.
 
-
 ### Imported contributor review — #813 on main 20e826d9
 
 Preserve this merged topic-2/topic-3 teaching-figure record from `4c5a2f8fc9e6ca7527e52e70752d607dc39311c4`. These are contributor-reported reviews, not new independent inspection in this session. They concern Learn/catch-up modules, distinct from `FIGS.antibodyFig` and other assessment constructors in `public/alevel/index.html`. No duplicate repair is commissioned by importing the record; 19 wide-phone layouts remain a stated decision/review item.
-
 
 ### #549 final verification preparation — checks still running
 
@@ -7476,11 +7230,9 @@ Applicable colour calculations from source/rendered colours: Human zone outline 
 
 Next high-priority candidate remains `FIGS.antibodyFig` filled-tip obstruction. Preparation checked 63 current open PR file lists and all 15 patches touching A-level HTML: none change this constructor/question. The newer #813 work concerns different Learn/catch-up sources, so do not duplicate it. No antibody product edit started before #549 delivery.
 
-
 ### #549 passed required gates and merged
 
 All current-head required workflows completed successfully: Guidance `49899199276`, website `49899199089`, bacteria simulation `49899199121`, browser `49899199099`. The long Chromium sequence and its final dependent smoke aggregator were allowed to finish; no queue cancellation or gate bypass. Fresh reviews/threads empty. Refreshed main to `f44be19e`; merge-tree clean. Guarded normal merge succeeded as **`6d2e7de18bcd0e2d2f78179e3c334b7e573ff6a2`**. Automatic deployment and two-course live verification pending at this checkpoint; do not call the merged fix delivered until those are checked. Next source remains the prepared antibody assessment; its source is unchanged so far.
-
 
 ### #549 delivered and verified live — next priority started
 
@@ -7489,7 +7241,6 @@ All current-head required workflows completed successfully: Guidance `4989919927
 Both deployed bacterial HTML pages byte-match the reviewed shared-source build. **32 live actual authored-question placements** (Human and A-level × core/Explore × 320/390/768/1280 × light/dark) pass course-specific radii (Human S 18; A-level S 14), white backing, all four disc labels >=14px via screen transforms, keyboard correct feedback and page reflow. Inspected Human core phone dark and A-level core phone light with diagram and nearby question controls visible. Fixture selects real questions through saved state in isolated contexts; not a full practical-from-start journey or new simulation-behaviour audit. No new native zoom/CVD/manual screen-reader verification. Small Colonies text, A-level clear-zone contrast and Human purity/appearance wording remain explicitly deferred; this release does not close those findings.
 
 After live verification, refreshed main **`3e6e48a1`**, retaining #744's separate Learn-layout work. Started isolated branch/worktree `audit/antibody-binding-tip` / `/workspace/Narajos-antibody-binding-tip` for the previously confirmed antibody-tip P1. Saved current main baseline at `20e826d9`: eight initial/filled placements and keyboard correct feedback pass, but the filled phone binding-site label still hides the left tip. Inspected that baseline again. Main #813 changes separate teaching figures, and 63 open-PR lists/15 shared-page patches showed no competing antibody constructor/question edit. Scientific model and assessment demand must remain unchanged. No antibody product edit had been made at the moment this checkpoint was saved.
-
 
 ### Antibody binding-tip obstruction and leader endpoints — PR #842
 
@@ -7509,7 +7260,6 @@ All prior eukaryote/prokaryote/membrane/HIV, osmosis and mitosis assertions rema
 
 **Publishing recovery:** local Git commit preserved throughout. The obsolete credential-helper override failed with `could not read Username`; large connector blob creation stalled and was interrupted, with subsequent blob/branch checks confirming no write occurred. After environment restart the normal configured Git helper pushed the exact tested commit successfully, followed by the clean main integration. No force push, duplicate branch or partial connector file replacement. Prefer normal Git configuration on resume.
 
-
 ## 16 December 2026 — antibody delivered; A-level resistance boundaries
 
 **Antibody delivery — Updated and verified.** #842 passed all current-head hosted gates and the fresh ready-for-review guidance gate. Reviews/threads were empty; main integration rehearsed cleanly. Guarded squash merge: `9ba5eaa3eefa9cdc4a094871fe8a9f265621b716`. Automatic build `c976672f-a5b7-4d29-9106-9cc8f98a120b` succeeded; production deployment `b7ff5f1e-80c7-4ef7-ab34-3b5ae890e3d5` serves version `48ae1f7b-cfc2-4800-b91f-20d58df612bf` at 100%, mapped to that build/commit. Live A-level HTML byte-matches the tested source. Eight live question placements (320/390/768/1280 × light/dark), keyboard correct feedback, feedback list and reflow pass; two live partial/checked Reteach returns at 320/1280 preserve responses and feedback. Inspected the live filled phone render: the binding tip is visible and both corrected leaders remain clear. Other arm-label overlap remains deferred as previously recorded. No new native zoom or manual screen-reader claim.
@@ -7519,7 +7269,6 @@ All prior eukaryote/prokaryote/membrane/HIV, osmosis and mitosis assertions rema
 QA-01: generator consistency, site check (88 pages/614 links), diff check and bacteria axe/viewport checks pass. 32 before/after placements cover both contexts, 320/390/768/1280 and light/dark, with keyboard correct feedback and reflow. Normalized SVG equality permits only the three new outline attributes. Inspected phone before/after and dark desktop: S retains its narrow visible halo and the three R colonies remain distinguishable. No new native zoom/manual screen-reader claim. Before/after evidence: `/workspace/zone-outline-{before,after}-alevel-core-320-light.png`; desktop `/workspace/zone-outline-after-alevel-explore-1280-dark.png`; results `/workspace/zone-outline-results.txt` and `zone-outline-a11y-results.txt`.
 
 Ownership: checked 68 current open PR file lists before editing; #566 changes the generated page through separate engine/evidence sources, with no drawing overlap in its patch. Preserve that work when integrating. **Deferred:** small colony annotation and purity/appearance wording require separate attention/subject judgement; this outline does not resolve them. **GIF: no** — stable boundary contrast is the appropriate repair. Remaining discovery is unchanged: CSS/raster ownership, indirect/generated variants and post-scan sources are not closed; no global remaining-work estimate.
-
 
 ## 17 December 2026 — membrane label-state review
 
@@ -7533,7 +7282,6 @@ Ownership: checked 68 current open PR file lists before editing; #566 changes th
 
 **Ownership/limits:** all 71 current open PR file lists checked, then the 20 A-level-page patches: none touches this membrane source/question; no file lists truncated. Preserve other owners' enzyme, nucleic, graph and Challenge work. No new native-zoom, manual screen-reader, checked-incorrect/reveal or full random-entry verification. Phone grayscale and deuteranopia browser-emulated renders also inspected: shapes, outlines and direct labels preserve the six distinctions. This is vision emulation, not user testing; no new whole-diagram contrast-conformance claim. Wider reuse/ownership discovery remains incomplete. **GIF recommendation:** no for fixed assessment identification; potentially useful as a separate, clearly keyed teaching loop of lateral movement within leaflets, after checking existing provision. No animation commissioned or duplicated.
 
-
 ### 17 December — bounded standalone-source reconciliation
 
 Compared `95313756` with current main `9ba5eaa3` for committed public SVG/GIF paths: **27 SVG paths changed, four added and 23 modified; no GIF path delta** in this range. This is a source-change list, not 27 completed reviews. Three added sources already have source-specific entries here (`f170-dna-pairing.svg`, `f170-epithelial-support.svg`, `f171-igg-structure.svg`); retain their later delivery/reuse qualifiers rather than count them again. The fourth was missing from this log and is added below. Modified sources still need reconciliation against their most recent actual-context review; this scan does not close that work, HTML/JS/CSS diagrams or raster ownership.
@@ -7541,7 +7289,6 @@ Compared `95313756` with current main `9ba5eaa3` for committed public SVG/GIF pa
 | Source / grouped context | Intended learning purpose | Status / remaining work |
 | --- | --- | --- |
 | `public/human-biology/f170-light-microscope-path.svg`, introduced by merged #237 (`6177d232`); `f170-microscopy-teaching-figures.js` supplies the one `lightPath` source to `explainDiagrams[3]` in F170 `1.1.2`, expected lesson `/human-biology/#catchup/f170/1.1.2` | Follow light source → specimen on a supported slide → objective → eyepiece; distinguish a pathway model from the outline of a real instrument. | **Not reviewed.** Original-source attribution and the named consumer confirmed in source. Render the actual flow/step before judging science, recognisability, label legibility or GIF suitability; the expected route/placement is not yet browser-confirmed here. Small source type (13–16 units on a 280-unit canvas) warrants phone inspection, not an automatic font-only repair. Repeated rendering of this same source must remain one inventory item. |
-
 
 ## 17 December — microscope pathway legibility reviewed in context
 
@@ -7557,16 +7304,13 @@ Compared `95313756` with current main `9ba5eaa3` for committed public SVG/GIF pa
 
 **Saved PR reconciliation:** GitHub confirms #609 merged `5a59e0e2ddbb9188c3e96fe3ead397fbba1a6e2b`, included in current main; no new production review claimed here. #685 is merged `29798b83` and has the live verification already recorded above; #738 is merged/live verified as `17eb2199`. Earlier ready/unmerged references are historical.
 
-
 ### 17 December — IgG production reconciliation and next heart-state finding
 
 **#609 Updated and verified live for its typography scope.** Confirmed merge `5a59e0e2` is an ancestor of current main `9ba5eaa3`. Production `f171-igg-structure.svg` byte-matches current source. Eight actual `/human-biology/#catchup/f171/a3` lesson placements (320/390/768/1280 × light/dark) and page reflow pass; minimum phone type 14.26px at248px drawing width. Inspected phone light and desktop dark with adjacent binding-site question visible: heavy/light chains, both site labels, constant-region and bond labels remain clear. Evidence `/workspace/igg-live-{320-light,1280-dark}.png`, `igg-live-results.txt`, `igg-live-source.svg`. No new question submission, return, native zoom or manual screen-reader claim. Earlier unmerged entries are superseded; this is delivery reconciliation of one existing source, not a new original-source count.
 
 **Next shared-page priority — `FIGS.heartA`, `public/alevel/index.html`, `a3/circulation`.** Initial/filled screening of the actual authored heart/vessel labelling question completed at320/390/768/1280 ×light/dark; correct keyboard assignment, six feedback entries and reflow pass. **Not reviewed** against the complete audit: this screening establishes a **P1** obstruction, not full scientific/pedagogical closure. Phone filled atrioventricular-valve and left-ventricle labels overlap each other and obscure valve/chamber detail; upper vessel labels also crowd the vessel drawing. Phone filled image inspected, `/workspace/heart-current-heartA-filled-320-light.png`; results `heart-current-results.txt`. Source feature endpoints and assessed labels/answers must be retained when testing a local target-layout correction. Do not merge this into #854 without a separate decision on its tested head; preserve concurrent shared-page owners and finish #854's release/reconciliation first. No heart product change or new GIF recommendation made. Wider scientific/source variants, actual Learn/return and larger-layout verification remain to complete.
 
-
 **Delivery handover, 17 December 07:25 UTC:** #851 remains at `789eb6c93c7e15d035cead77555822fdfd86c804`, ready/open; guidance, website, bacteria, accessibility/readability, performance, hint interaction, skins, Firefox, WebKit and Chromium interactions pass. The broad `chromium-checks` job in workflow `49997539874` is still running; no merge or production claim for #851. Submitted reviews and review threads empty at the checks above. Current main advanced to `9532f148` (#845 Human Biology option refinements); its five-file delta does not touch the three diagram sources, A-level page, diagram guidance or microscope placement (the `teaching-f170.js` delta is a microvilli distractor). #851 merge-tree rehearsal against it is clean. Preserve #845; recheck head/gates/threads/main before merging, then use `/workspace/check-zone-outlines-live.mjs --live` and compare deployed source/build. #854 and #856 retain their independent tested commits with hosted gates pending. Next shared-page P1 is the heart-state finding above; the goal remains active and the full inventory remains incomplete.
-
 
 ## 17 December — heart label-state and dark-contrast repair
 
@@ -7584,28 +7328,23 @@ Existing gas-exchange regression retains all leaf/lung, cardiac-graph and digest
 
 **Ownership/limits:** refreshed75 open PR file lists and22 A-level-page patches; no heart helper/question or gas-exchange regression overlap. A local trial initially inherited #854 for convenience, then the heart-only commit was rebased onto main before publication; #860 contains no membrane changes or #854 tests. Preserve #845 and other shared-page owners. No new native zoom/manual screen-reader, checked-incorrect/reveal or full random-entry verification. Whether this block model supports recognition of an unfamiliar heart remains a separate pedagogical question; other teaching representations are not settled by label clearance; preserve them for subject/pedagogical review rather than implying complete anatomical realism. **GIF: no** for this structure-identification task. Wider inventory and source variants remain incomplete.
 
-
 ### 17 December — preserve newer main diagram ownership
 
 Current main `022809d7` includes #849 (`00da8cd7`) and #844/#848/#846. Their changes are retained: the latter Challenge-route changes do not edit the audited antibody/membrane/heart question helpers or questions; the pilot table CSS change is local to its table. Merge-tree rehearsals against current main for #851/#854/#856/#860 are clean; #854 and #860 also combine cleanly. Required checks still govern delivery; a clean tree is not runtime verification.
 
 The following contributor record from merged #849 is preserved verbatim from main. It is a teacher-directed revision of the existing `ALevelBiomoleculeExtraFigures` `polysac/0` source in `public/alevel/catchup-biomolecule-extra-figures.js`, not a new independent source count. **Not reviewed by this continuation in its new rendered state**; retain the owner’s review and revisit the actual `a1/polysac` learning placement selectively, without competing edits.
 
-
 ### Polysaccharides figure redesign (17 Dec 2026, from teacher sketch)
-
 
 ### 17 December 07:43 UTC — clear-zone boundary fix merged
 
 All14 current-head checks for #851 succeeded, including the follow-on `chromium-smoke` job queued only after `chromium-checks` completed. The initial final-gate assertion caught that queued job and correctly prevented an early merge; waited for it to succeed. Guidance49997539886, website49997539799, bacteria49997539870 and browser49997539874 all green at exact head `789eb6c93c7e15d035cead77555822fdfd86c804`. Submitted reviews/threads empty; GitHub reported CLEAN; merge-tree against main022809d7 clean. Expected-head guarded squash merge accepted without admin/bypass: **`e7e6e4522f7d8f66e059525a961f73b2be25a1ff`**. Automatic production build `a73db5af-0520-45bc-bdee-d92781b78f00` queued for that commit. Live verification remains pending at this checkpoint; local before/after evidence is not substituted for deployed inspection.
-
 
 ### 17 December — #851 production verification complete
 
 **Updated and verified.** Automatic build `a73db5af-0520-45bc-bdee-d92781b78f00` succeeded for merge `e7e6e4522f7d8f66e059525a961f73b2be25a1ff`. Production deployment `6dcc4a95-316c-4194-9721-f0f10497771c` serves version `e15887f8-9950-4a44-8079-8de37949b788` at100%; queried the version-to-build mapping and confirmed the exact successful commit. No manual deployment override.
 
 Live `/alevel/antimicrobial-agar/` HTML byte-matches the tested generated source. Sixteen actual authored diagram placements pass: Core c14 and Investigate further e3,320/390/768/1280 ×light/dark. Three intended outlines, unchanged radii/positions and three colonies, four disc identifiers at>=14 displayedpx, white backing, keyboard correct feedback and page reflow checked. Inspected live phone Core/light and desktop Investigate further/dark: the S halo remains visible, all R colonies distinguishable and new boundaries clear. Evidence `/workspace/zone-outline-live-after-alevel-{core-320-light,explore-1280-dark}.png`, `zone-outline-live-results.txt`, `zone-outline-live-source.html`. Seeded saved lesson state selects the actual authored questions; this is not a full normal-entry/simulation behaviour audit or a new native zoom/manual screen-reader test. Small colony annotation/subject wording findings remain separate and are not hidden by this successful boundary repair.
-
 
 ## 17 December — membrane and microscope fixes delivered
 
@@ -7617,13 +7356,11 @@ Live A-level HTML byte-matches the integrated merge tree, rather than the older 
 
 Production microscope SVG byte-matches the tested source. Eight actual F170 microscopy lesson placements320/390/768/1280 ×light/dark and reflow pass. Inspected deployed phone/light and desktop/dark with the focus explanation and caption: stage/specimen labels and model/focus notes readable, minimum14.17px at248px display. Evidence `/workspace/microscope-live-{320-light,1280-dark}.png`, `microscope-live-results.txt`, `microscope-live-source.svg`. This remains a pathway model, not an unfamiliar whole-instrument identification repair; no new interaction/native zoom/manual screen-reader verification claimed for this five-font-size asset change.
 
-
 ## 17 December — heart fix delivered
 
 **Updated and verified live.** #860 head `3585513afdcbb887a166b6882717ae37e05d9f99` passed all13 statuses including the follow-on smoke check: guidance50002551575, website50002551677, browser50002551594. Reviews and threads empty; merge-tree against main `b4edda51` clean. Expected-head guarded squash merge **`49b92ceae80f4b9bb5f96f908d81eb22c8d7a1c1`** accepted without admin/bypass. Preserves #832 independent-lesson standards and #858/#859 content; their changes do not touch this heart helper/question. Read the newer checklist/teaching-standard diff before further edits; it does not commission a journey redesign for this diagram repair.
 
 Successful automatic build `62ac1d9a-af9c-4dca-8ba3-8c850089de40`; production deployment `1334a28a-0e31-44c0-9578-cfca81dc2c86`, version `0d749102-932a-46b8-8dfe-167e7f995831` at100%, mapped to that exact merge. Live A-level HTML byte-matches the integrated merge source. Eight actual question placements320/390/768/1280 ×light/dark pass, including all seven labels individually at each position (336 single-label assignments) and document-coordinate non-overlap checks for possible distinct-label pairs. Correct keyboard assignment, six feedback entries and reflow pass; two partial/checked Reteach returns at320/1280 retain responses and feedback. Inspected live filled phone/light and desktop/dark: valves/chambers remain visible, dark valve strokes clear and orientation note readable. Evidence `heart-live-heartA-filled-{320-light,1280-dark}.png`, `heart-live-results.txt`, `heart-live-return-results.txt`, `heart-live-{expected,source}.html` under `/workspace`. The later #865 main delta is documentation-only. No new native zoom/manual screen-reader or all-reuse claim; the stated schematic-model limits remain.
-
 
 ### 17 December — practice overlay visibility and leaf pore
 
@@ -7641,20 +7378,15 @@ All prior diagram-clarity assertions retained and pass, with added pore/transpar
 
 **Limits and ownership:** 73 open PR file lists checked for drawing/assets/test, then refreshed68 for the skin file; #572 owns separate response/draft logic in `makeCheck`, not `draw`, and no active skin/drawing owner overlapped. Broader model redesign/other marker findings remain deferred. Reload retains labels but does not automatically redisplay feedback on unchanged main either; independently replayed the original sources and confirmed Check restores it. Left that behaviour to the response-state work, not altered to make a test pass. A first new regression incorrectly used raster intrinsic width for SVG units; corrected to the SVG viewBox. A pan assertion incorrectly demanded horizontal overflow on a desktop where the picture fitted; now checks actual overflowing axes. No new native browser zoom/manual screen-reader or whole independent-lesson review. **GIF: no** for hiding/occlusion problems; existing animation ownership is unchanged.
 
-
 ### Preserved #829 contributor record
 
 Reconciliation found this 16 December owner report missing from the cumulative branch; preserve it from main. Introduced by #829 (`fbec74e9`): `catchup-biomolecule-extra-figures.js` `polysac/0` and `catchup-molecules-figures.js` `polysac/1` (expected `a1/polysac` learning groups). Reported57 is the contributor's figure count, not a rederived unique-source inventory. Its older two-chain cellulose description is historical: the newer #849 teacher-sketch revision recorded above supersedes that part. No independent new-state rendered review of these two sources is claimed here; preserve their owner and revisit actual current learning placements before competing edits.
 
-
 ### A-level topic 1 reference-image check (16 Dec 2026)
-
 
 **#866 final local checkpoint:** all focused checks and the broad course-skin crawl pass at unchanged head `1dbacf92`; PR description updated with the completed result. Keep draft until hosted checks pass, then ready/merge only after the fresh guidance gate and review/main checks. Current inherited source changes from #832/#858/#859/#865 do not touch these five product/test files; do not rebase a long-running test worktree mid-crawl. No generated stylesheet or new scientific model is introduced. The default-renderer and reused-model checks verify static framing only; the remaining unique-diagram/indirect-source inventory still needs reconciliation and no reliable global remaining-work estimate is available.
 
-
 **#866 production baseline / metadata checkpoint:** confirmed the existing P0 on the live KS3 Photosynthesis page at320px/dark: computed leader background `rgb(255,255,255)`, picture absent while labels remain. Inspected `/workspace/leaf-practice-live-before-ks3-320-dark.png`; result `leaf-practice-live-before-results.txt`. This is before evidence, not a deployed repair. The fix remains on draft #866 at exact head `1dbacf9210f55fba4e4e2937d6b6b059994102f8` pending hosted checks. `gh pr edit` hit the deprecated Projects classic GraphQL field; checked that no body update occurred, then successfully updated the exact body through the connected GitHub `update_pull_request` tool and independently confirmed the completed skin-crawl result is present. No source/head or base change. On resume, prefer that connector for metadata updates if the older CLI repeats this error; normal Git remains authenticated.
-
 
 ## 17 December — bounded practice-diagram source/mount inventory
 
@@ -7697,7 +7429,6 @@ A failed fresh-entry mount **does not establish an unused diagram**: existing Ch
 
 **Routes tested (source is shared, not counted again):** legacy destinations from `diagram-practice-redirect.js`, plus KS3 Photosynthesis for `leaf` and `#catchup-a6-sliding2` for `sarcomere`. Exact paths, mounted flags and state assets are preserved in `/workspace/practice-diagram-current-uses.json` and `practice-diagram-discovery-results.txt`; the discovery script is `/workspace/discover-practice-diagram-uses.mjs`. Confirmed labels in the table identify topics, not a promise of complete independent-lesson or all-assessment-state review. Next discovery: trace those seven missing entries and other indirect image/assessment uses, then reconcile with the existing source rows. Whole-site CSS-only/raster ownership and post-scan sources remain open; this bounded group is not a global remaining-work estimate.
 
-
 ### Practice-component route index for resumption
 
 Exact local routes checked in the bounded survey above. These are discovery/mount results, not additional diagram-review statuses. “Not found” used a3.5-second component wait after document load and means only fresh-entry discovery remains; later steps, restored state and other consumers are not ruled out.
@@ -7732,7 +7463,6 @@ Exact local routes checked in the bounded survey above. These are discovery/moun
 | `trolley` | `/teaching/focused-writing/gcse/trolley-acceleration/#activity-trolley` | Component exposed; model states selected/decoded |
 | `inheritance` | `/science-catch-up/lesson/?topic=inheritance-cross&from=gcse#activity-inheritance` | Component exposed; model states selected/decoded |
 
-
 ### 17 December continuation — practice-image assessment consumers reconciled
 
 DOC-01/QA-01: traced the current Human Biology `challenge.js` picture map and runtime question bank at #866 head `1dbacf92` (inherited main snapshot `858c383d`). Eleven current questions reuse seven original practice SVG sources. These are existing inventory entries, **not eleven new diagrams** and not eleven completed scientific reviews:
@@ -7753,7 +7483,6 @@ DOC-01/QA-01: traced the current Human Biology `challenge.js` picture map and ru
 
 Scratch evidence: `/workspace/discover-practice-challenge-uses.mjs`, `practice-challenge-current-uses.json`, `practice-challenge-discovery-results.txt`, `airway-challenge-{320,1280}-{light,dark}.png`. Persistent consumer table above does not depend on these untracked files surviving. No feedback, return, native zoom, physical-device or screen-reader check claimed for this additional bounded discovery. #866 is unchanged and still awaits its complete hosted browser workflow before readiness/merge.
 
-
 ### 17 December continuation — transplant route found; six practice mappings superseded in normal lesson flows
 
 Follow-up to the 30-source practice index: **24 of its sources now have a confirmed current entry route across 21 tested route entries**, including `/human-biology/#catchup/f170/2.1.4.graft` for `kidney-graft.svg`. The old redirect catalogue omitted that route; the current Human Biology topic list links to it. This is discovery reconciliation, not 24 new scientific reviews.
@@ -7763,7 +7492,6 @@ The six other configured topics (`airway`, `cuff`, `cast`, `antibody`, `cycle`, 
 **Transplant diagram — Deferred, existing P1 retained.** Inspected the actual route with surrounding cue, written routes and three unopened interpretation questions at 320-light, 320-dark and 1280-dark; also captured 1280-light. The diagram distinguishes renal artery entering the graft, dashed renal vein leaving it, and ureter reaching the bladder; the written equivalent names each route. Colour is supplemented by names, direction and a dashed vein. No source change made. Recipient-circulation and other picture text remain too small on the narrow display (especially the narrower dark panel); enlarging/panning is available but does not resolve the initial overview. A roomier alternative arrangement needs a separately verified layout rather than another isolated font increase that could collide with vessels. Retain the earlier teaching-only GIF possibility for tracing the three routes, with static/written equivalent and no new assessment cue; no animation implemented. No new claim of full anatomy, feedback/return, contrast/CVD, native zoom, physical-device or screen-reader verification.
 
 Evidence: `/workspace/discover-practice-hidden-lesson-states.mjs`, `practice-hidden-lesson-states-results.txt`, `check-kidney-graft-discovery.mjs`, `kidney-graft-discovery-results.txt`, `kidney-graft-discovery-{320,1280}-{light,dark}.png`. Persistent findings above supersede “no legacy destination; trace other consumers” in the preceding index for the transplant only. Wider inventory completeness and a defensible whole-site remaining-work estimate are still unresolved.
-
 
 ### 17 December delivery — #866 practice-picture visibility and leaf pore clearance
 
@@ -7778,7 +7506,6 @@ Inspected live 320-dark leaf and circuit, 1280-light filled leaf, 320-dark filtr
 Artifacts: `/workspace/check-leaf-practice-live-assets.mjs`, `leaf-practice-live-assets-results.txt`; `check-leaf-practice-live-after.mjs`, `leaf-practice-live-after-results.txt` (16 pass); `check-practice-overlays-live.mjs`, `practice-overlays-live-results.txt` (28 pass); screenshots `leaf-practice-live-filled-*` and `overlay-live-after-*`. Findings, source paths, test scope and release references are preserved here if scratch artifacts disappear. GIF: no for these visibility repairs; separate optional teaching recommendations remain deferred.
 
 **Next work checkpoint:** created clean main-based review worktree `/workspace/Narajos-chromatogram-scale-current`, branch `audit/chromatogram-scale-current`, at `2e8ceb95` (includes #866 and #873). Saved #522 head `6299ffc7` remains unchanged on its original branch/worktree; no cherry-pick or new source edits yet. Current `FIGS.chromFig` still has the older small scale/front/origin text. Review actual current question layouts and the saved patch before deciding whether its improvement is sufficient under current displayed-type guidance; preserve all four Rf questions/spot positions/answers and nearby newer shared changes. #536 owns the separate practical page, not this assessment figure.
-
 
 ### 17 December continuation — #522 chromatogram text and pigment boundaries reconciled
 
@@ -7798,7 +7525,6 @@ Artifacts: `/workspace/check-leaf-practice-live-assets.mjs`, `leaf-practice-live
 
 Evidence: `/workspace/check-chromFig-current.mjs`, `chromFig-{before,saved15,after16,outlined}-results.txt`; `check-chromFig-return-vision.mjs`, `chromFig-return-vision-results.txt` (font-only pass), `chromFig-outlined-return-vision-results.txt` (final limitation); `chromFig-outline-regression-results.txt`, `chromFig-{before,after,outlined}-structure.svg`; images `chromFig-{before,after16,outlined}-*`, with final outlined grayscale/deuteranopia inspected. PR body `/workspace/chromatogram-scale-pr-current.md`. GIF **no** for this static measurement problem; any pigment-development teaching loop should reuse existing RP7 provision and remain separate from the assessed still. Whole-site discovery and remaining-work estimate still incomplete.
 
-
 ### 17 December follow-up — #522 normal lesson returns verified; earlier probe limitation resolved
 
 **Current source remains `0f756b74`, unchanged.** Four actual normal-queue journeys pass: unmodified main-baseline page and final outlined candidate, each at320/1280light. Started at `/alevel/#lesson-a5-chromat`, completed the existing warm-up/single-choice, dropdown matching and step-order activities with UI responses, then reached an existing `chromFig` calculation (B or C according to the normal question variant). No injected queue, custom question selector or source mutation in the final-candidate journey. The existing `kstest` hook was used only to read the current question for assertions/answers; baseline loads the recorded main HTML response for comparison.
@@ -7808,7 +7534,6 @@ For each journey, entered0.2 as an unchecked draft, followed the real Reteach li
 **Probe diagnosis/limits:** positive feedback is not always the literal word “Correct!”; the observed returned heading was “That’s right!” with `data-learning-feedback="correct"`. Final checks accept the component's positive `correct`/`corrected` state and require the expected value/question. Explicit destination waits also remove the old probe's opportunity to go Back before the Reteach page is ready. Early normal-queue probes incorrectly assumed Show answer was immediately available, then confused dropdown matching with paired buttons and lacked an order-response helper; these were test assumptions, not observed site regressions. Final probe uses the actual dropdowns and order arrow buttons and waits for each rendered question. The full RP7 page still has no dedicated question-return link; browser Back is the verified path, not a claim that such a link exists. No native zoom, dark-theme return, screen-reader or physical-device test added by this follow-up.
 
 Evidence: `/workspace/check-chromFig-normal-return.mjs`, `chromFig-normal-return-awaited-results.txt` (four PASS records plus exact returned values/states), `chromFig-normal-return-{baseline,after}-{320,1280}.png`. Earlier failed diagnostic files remain historical; do not treat their literal-string/time-out assertions as product failures. PR #522 description now reflects the successful normal journeys and unchanged source. Latest observed hosted status: website and both Guidance gates pass; course-skins and chromium-checks still running, no failures. Keep draft until the whole browser workflow and its dependent smoke succeed; then recheck current main, review threads and exact head before readiness/merge, automatic deployment and live checks.
-
 
 ### 17 December revisit — animal-cell filled labels remain deferred; local prototype reverted
 
@@ -7824,7 +7549,6 @@ A fuller option is to keep stable numbered targets with a nearby, always-visible
 
 Evidence: `check-animal-cell-before.mjs`, `animal-cell-before-results.txt`, `check-animal-cell-font.mjs`, `animal-cell-font-results.txt`; rejected prototype's `check-animal-cell-after.mjs`, `animal-cell-after-results.txt`, `check-animal-cell-placements.mjs`, `animal-cell-placements-results.txt`; images `animal-cell-before-eukCell-{initial,filled}-320-light.png`, `animal-cell-wrong-long-{1,3}-320.png`. One initial test invocation lacked local-server network permission and failed EPERM before rendering; reran with the authorised local network capability. No native zoom, manual screen-reader, actual-device, current normal-queue return, full CVD/contrast or independent lesson-adequacy claim for this revisit. The separate #522 return investigation is resolved in the preceding entry and must not be conflated with this deferred source.
 
-
 ### 17 December delivery checkpoint — CI timeout addressed; #522/#490 remain draft
 
 **#522:** old-head0f756b74 browser workflow50019656221 was cancelled, not green. Job154189576548 ran09:22:12–10:07:22UTC and was cancelled during “Test KS3 answer selection and checking”; no completed test step failed before cancellation. Its dependent `chromium-smoke` correctly failed, so no merge occurred. Owner PR #876 has since merged as **2f00512cfecc0154a1188a1d0145fa6686329003**. Independently reviewed its workflow: all203 `node scripts/...` invocations/counts preserved; the19-script support block moves to `chromium-lesson-support`; the aggregate explicitly requires that job plus the existing three Chromium groups to succeed. Its full workflow50019705597 passed, including the new job and aggregate. This continuation did not merge or rewrite the owner's repair.
@@ -7837,7 +7561,6 @@ Integrated current main/#876 into #522 by ordinary merge **98874bef380cba1d6fb7c
 
 **Next steps:** verify fresh latest-body gates, full browser workflows including `chromium-lesson-support` and `chromium-smoke`, current main/review threads/heads and clean merge rehearsals. Then ready only after required checks pass, await the ready-event Guidance gate, guarded merge and automatic-deployment/live verification. Do not rerun the cancelled old #522 head without the merged scheduling repair. Keep the animal-cell P1 deferred and rejected prototype out of product branches. Wider actual-source/consumer discovery remains incomplete; these two models and their repeated question states are not new global inventory totals.
 
-
 ### 17 December delivery follow-up — isolated #522 hint failure under investigation
 
 #522 remains draft at98874bef. Browser run50029138547 completed with a failure in the unchanged biochemical hint test: job154222034703, “Test biochemical-test hints”, case biochem-choice-10 at320px, positive-feedback assertion at scripts/check-alevel-biochemical-choice-hints.mjs:75. Downloaded the exact job log with the connected GitHub tool after CLI log retrieval failed. Do not classify this as a proven diagram regression or weaken the assertion.
@@ -7846,20 +7569,17 @@ The unmodified complete test passes locally on both #522 and #490 (16 cases each
 
 #490 latest edited-body Guidance run50031953444 succeeds (supersedes the initial legacy-body failure). Browser50031731732 still running, with all completed groups passing including hint interactions and lesson support; chromium-checks currently testing RP11 glucose calibration. Neither PR merged or deployed. Latest fetched main3132f979 includes owner RP8/oestrogen/bookwork changes; preserve them during eventual merge reconciliation. Inventory completeness and deferred animal-cell status unchanged.
 
-
 ### 17 December — #490 normal checked-return journey verified
 
 Two further actual normal-queue journeys pass at320/1280 light on unchanged #490 head2bc03536. Entered /alevel/#lesson-a3-fish, answered the real preliminary gill-identification question with keyboard controls, reached the existing countercurrent comparison, selected/checked the correct response, followed Reteach to #catchup-a3-fish and waited for the “Gas exchange in fish” heading. Browser Back restores the same question and positive feedback. Inspected both returned screenshots: X/Y, directions, pressure values and labels remain clear. No injected queue, question substitution or application mutation; the existing kstest hook only reads the current question. This closes the normal checked-return limitation for this first figure question, not every possible response/return state or dark-theme returns. Evidence: /workspace/check-gill-normal-return.mjs, gill-normal-return-results.txt, gill-normal-return-{320,1280}.png.
 
 Fresh merge rehearsal against maincbfe9420 succeeds without conflicts; intended #490 diff remains exactly the three recorded files. Both #490/#522 have no review threads in the current50-thread query, remain draft, and have no merge approval claim. #522 targeted retry is attempt2/in progress; #490 full browser suite still pending. No deployment claim.
 
-
 ### 17 December — #522 merged, production verification pending
 
 Targeted retry of the unchanged hint job154250833641 succeeds; whole browser run50029138547 attempt2 succeeds, including lesson-support and aggregate chromium-smoke. All latest-head gates green. Marked ready, awaited the new readiness Guidance50037957819 (success), checked the two-file current-main diff/clean merge rehearsal/no review threads, then guarded squash-merged exact98874bef head. Merge **01f6104b442f1a417df36a171fa51f0711a4b5fe**. No test/application edits made to obtain the retry pass; preserve the isolated failure and local diagnostic history above. Do not claim an established root cause.
 
 Automatic production build dec6b0da-44a9-4517-8eec-c3091ca9bd28 queued at last observation; deployment/source/live journey verification pending. Prepared real-response live script /workspace/check-chromFig-live-normal-return.mjs verifies helper equality, displayed14px minimum, four pigment outlines, reflow and normal draft/checked RP7/Back returns at320/1280 × light/dark. Preparation is not a live pass. #490 still draft while its browser run50031731732 completes; fresh merge rehearsal against main01f6104b succeeds with its intended three-file scope, preserving the delivered chromatogram change.
-
 
 ### 17 December — #522 production delivery verified
 
@@ -7869,18 +7589,15 @@ Four real-response production normal-queue journeys pass:320/1280 × light/dark,
 
 #522 source status Updated and verified now includes production delivery. Original measurements, pigment identities/positions, scale, scientific alternative and assessment demand preserved; GIF not required for this static measurement diagram. #490 remains draft with browser50031731732 still running at this checkpoint; continue that delivery without reopening the completed chromatogram work.
 
-
 ### 17 December — #490 merged and production verified
 
 Merge **19b8fa97672fbf3f5f0c1e1e3a5c97f374e761f7**, guarded against exact head2bc03536 after whole browser50031731732 (including lesson support and aggregate smoke), latest-body Guidance50031953444 and ready-event Guidance50039424425 all passed. The initial legacy-body Guidance failure remains historical, superseded by both later successes. Current-main rehearsal preserved #522 and concurrent owner changes. No review threads observed; no safeguard bypass.
 
 Automatic build ee0601b7-aaa9-4f5b-8451-becda7b3e9a9 succeeds for the exact merge. Production deployment bd46d501-f387-44e7-8393-6d7244eddac3 serves version56cf5e2e-8980-45f2-81e0-e3543d0a2859 at100%; independent version-to-build mapping confirms19b8fa97. Four real-response normal fish-lesson journeys pass at320/1280 × light/dark: preliminary question, actual gill comparison, keyboard correct answer/feedback, Reteach to Gas exchange in fish and Back preserving the same checked question/feedback. Served gillFlow helper equals the reviewed source in each. Inspected live phone-dark and desktop-light returned renders; directions,20 pressures and labels remain legible. No substituted source or queue mutation. Evidence: /workspace/check-gill-live-normal-return.mjs, gill-live-normal-return-results.txt, gill-live-normal-return-{320,1280}-{light,dark}.png. Native zoom and every possible response/return state are not newly claimed. Source status Updated and verified now includes production delivery.
 
-
 ### 17 December — prokaryotic-cell feature contrast (one source, one assessment)
 
 **Delivery/resumption:** draft PR #886, https://github.com/mnarajos/Narajos-site/pull/886, head e6f3b6ab84a4c45756b4392e11e444770c9bb113. Product commit c09398de plus ordinary main reconciliation and audit commit e6f3b6ab; final diff three files,43 insertions/3 deletions. Worktree /workspace/Narajos-prokaryote-label-review, branch audit/prokaryote-label-review; tracked files clean, untracked node_modules symlink only. Post-integration complete cell regression, site and visual-integrity pass; current head includes main19b8fa97 and preserves #490/#522. Hosted gates pending; do not mark delivered or merge until latest-head complete browser/aggregate and Guidance pass, then recheck current main/threads, readiness gate, guarded merge and real production verification. Next scope remains filled-label clearance/wrong-answer review, not animation; the palette-only PR does not claim those are repaired.
-
 
 ### 17 December — #886 normal lesson returns verified; HIV assessment revisit
 
@@ -7892,16 +7609,13 @@ Eight actual question fixtures at320/390/768/1280 × light/dark pass keyboard as
 
 GIF **no** for these obstruction/identification problems; a separately appropriate HIV replication teaching sequence is a different source/purpose. Do not count function hivFig(a,b) used for logarithmic viral-load graphs, or existing HIV teaching figures, as this FIGS.hivFig source. Current-main19b8fa97 worktree /workspace/Narajos-hiv-label-review-current, branch audit/hiv-label-review-current, clean with no product commit/PR. Checked prior overlapping patches and newer #885: no competing FIGS.hivFig edit found; #529’s similarly named log helper is different. Avoid parallel insertions into the shared cell regression while #886 is pending. Next: after current delivery, verify a scoped palette candidate and separately evaluate label clearance/wrong responses. Full CVD/contrast survey, returns, native zoom and screen-reader tests not claimed for this revisit. Evidence: check-hiv-before-current.mjs, hiv-before-current-results.txt, hiv-before-hivFig-* captures; check-hiv-colours-current.mjs, hiv-colours-current-results.txt. Broader source/consumer discovery remains incomplete.
 
-
 ### 17 December — #886 groups two static identification palette repairs
 
 **Current delivery checkpoint:** existing draft #886 now groups both verified palette repairs, head **0c1396d8388c1269908b6a0a9fb3142f3939ea0a**, title “Restore cell and HIV identification-diagram contrast in dark mode”. Ordinary merge60ab4728 retains e6f3b6ab/1098e718, then audit commit0c1396d8. Final current-main diff exactly three files (two figure helpers, existing cell regression, existing audit Markdown),88 insertions/6 deletions. Combined cell regression, site and visual-integrity pass. Original-source helper comparisons confirm conflict resolution preserves both reviewed candidates exactly; test merge retains both new contrast blocks and every old assertion. No independent HIV PR was opened. Active product worktree /workspace/Narajos-prokaryote-label-review is tracked-clean except untracked node_modules symlink. HIV scratch branch remains at1098e718; do not push it over the combined head. Fresh hosted gates on0c1396d8 required, including edited-body/ready Guidance and complete browser/aggregate; no release claim from older-head successes. PR body /workspace/identification-palette-pr.md. Once green, recheck main/threads, ready/gate, guarded merge and exact deployed-source/live normal journeys. Both figures’ label layout issues remain open; no GIF commissioned. Broader audit still incomplete.
 
-
 ### 17 December — combined #886 HIV normal returns verified
 
 On unchanged combined head0c1396d8, two actual normal-queue HIV journeys pass at320/1280 light. Started /alevel/#lesson-a2-hiv, answered the existing preliminary AIDS question by keyboard and reached the original five-position diagram. Placed attachment protein at1, followed Reteach to #catchup-a2-hiv and waited for the “HIV and monoclonal antibodies” heading. Back retained that partial placement and empty position2. Completed the other labels, used explicit Check where required, then repeated Reteach/Back and retained the same question, positive feedback and five result entries. Inspected returned phone and desktop renders. No queue mutation, response substitution or source edit; existing kstest hook only reads the current question. This closes the current normal HIV return limit for these two light contexts; dark returns, wrong-answer layouts, native zoom and manual screen-reader tests remain unverified. Phone filled-label obstruction remains visible/open. Evidence: /workspace/check-hiv-normal-return.mjs, hiv-normal-return-results.txt, hiv-normal-return-{320,1280}.png. Update #886 description only; no additional product commit/restart required. Await complete fresh latest-head gates before readiness/guarded merge/live verification. Earlier statements of HIV normal returns as untested are superseded only to this extent.
-
 
 ### 17 December — legacy cycle/screening consumer reconciliation on current main
 
@@ -7910,7 +7624,6 @@ Rechecked the configured cycle-curves.svg and screening-grid.svg sources without
 Actual initial lesson images are f170-ovarian-hormones.svg/f170-testicular-hormones.svg for hormonal control, f171-screen-mismatches.svg for screening and f171-pressure-readings.svg (twice) plus credited photos in monitoring. These already have inventory entries; no new source counts or new scientific-review status assigned. f171-screen-mismatches.svg remains a useful next static readability review: original280×300 table,14–15-unit small labels and four correctly classified cells; current teaching/recap contexts and a roomier16-unit candidate need rendered inspection before editing. An animation would not address a fixed classification table's legibility. Preserve #886’s separate two-figure scope.
 
 Evidence: /workspace/discover-cycle-screening-current.mjs, cycle-screening-current-discovery.json/results.txt, legacy-discovery-{3.3.2,4.2.1,a4}.png (captured, not newly inspected as scientific diagram evidence). Runtime source unchanged by this discovery. Main has advanced to908726b2 with owner #883/#884; future integrations must preserve those changes. #886 head0c1396d8 still awaiting whole fresh browser workflow50042001618; website and earlier Guidance pass, latest-body Guidance50042276377 queued at checkpoint. No source push/merge/deployment action in this discovery, and no claim the inventory is globally complete.
-
 
 ### 17 December — #886 isolated monomer hint failure; one targeted retry
 
@@ -7922,11 +7635,9 @@ Prepared /workspace/check-prokaryote-live-normal-return.mjs and check-hiv-live-n
 
 **Retry request outcome:** GitHub returned403 “The workflow run containing this job is already running”. No retry started; this is a workflow-state restriction, not approval rejection or evidence the test passed. Wait for browser50042001618 to complete, then re-request the one diagnosed retry of154266296455. Do not count the refused request as a test attempt or rerun the whole suite unnecessarily. All diagnostics and source head remain preserved.
 
-
 ### 17 December — F171 screening classification table readability
 
 **Delivery checkpoint:** draft PR #889, https://github.com/mnarajos/Narajos-site/pull/889, head **8cb7430c9e0ee4cc2f1eb5583ca00c5f87db29b0**. Five-file scope (one SVG, two existing alternative registries, one focused regression, existing audit Markdown),39 insertions/13 deletions. Worktree /workspace/Narajos-screening-outcomes-readability, branch audit/screening-outcomes-readability, tracked-clean with only untracked node_modules symlink. Final 16-context regression includes text/boundary contrast; source/site/visual checks pass. Historical #440’s two-description subset is now carried here, not a claim that #440 as a whole is delivered. Do not merge that old stack blindly. PR body /workspace/screen-outcomes-pr.md. Hosted gates newly queued; keep draft until all required latest-head checks pass, then recheck main/reviews, readiness gate, guarded merge and production. #886 remains draft at0c1396d8; browser50042001618 still in progress (A-level course/paper navigation), with the recorded monomer-hints job failure. Retry154266296455 only once the whole workflow is completed; prior refused request started no attempt. No additional #886 source push or release claim.
-
 
 ### 17 December — actual native-browser zoom for delivered #490/#522
 
@@ -7940,7 +7651,6 @@ Closed a bounded part of the previously explicit native-zoom limit using the sha
 
 Shared browser tab retained on the real checked chromatography question at normal zoom for review. Existing source-level/science findings and CVD measurements unchanged; wider native zoom coverage remains incomplete. #886/#889 source heads unchanged and no merge made while hosted gates remain pending. Browser50042001618 still in progress at last check; the recorded diagnosed monomer-job retry has not started because GitHub refuses it before completion.
 
-
 ### 17 December — Paper3 seedling/stomata current-context review; #476 returned to draft
 
 **Deferred — P1 confirmed, no new product edit.** Current main973130b9 FIGS.ebSeedlings and FIGS.ebStomata, public/alevel/index.html, Paper3 p3e: one seedling two-part question and two stomatal-density questions (two-part graphical comparison and separate stated-P-value question). Two source graphs, three consumers. In24 actual current question placements (three ×320/390/768/1280 × light/dark), keyboard answers/both stages and correct feedback pass; inspected initial phone-light figures. Source means/ranges are internally consistent: seedling12.1 vs13.0cm, difference0.9, ranges10.1–14.1 and10.8–15.2 overlap; stomata40/180mm⁻², ranges28–52/160–200 are separated. Existing feedback correctly distinguishes SD spread from a statistical test; the separate P<0.05 stem supplies its own test result. AQA7402 interpretation of means/standard deviations checked. Empirical dataset provenance/exam calibration not newly established.
@@ -7951,13 +7661,11 @@ Current phone supporting graph text is9.30px light/9.42dark. Nearby large text s
 
 GIF **no** for these static graph comparisons: motion would not repair scales/categories and could reveal the assessed comparison. Full contrast/CVD, actual zoom, incorrect/retry/reveal/return and manual screen-reader verification remain; no claim the review closes those contexts. Evidence: /workspace/check-paper3-error-before.mjs, paper3-error-before-results.txt/images; check-paper3-error-saved15.mjs, paper3-error-saved15-results.txt/images; paper3-error-saved-helpers.json and original saved PR patch. Saved-helper run uses current surrounding questions while replacing exactly two rendering functions through the existing test seam. Preserve current/saved distinction when resuming. This is two revisited sources, not48 independent diagrams.
 
-
 ### 17 December — #886 current-main merge rehearsal and accepted targeted retry
 
 Main973130b9 includes owner #869 Topic3–4 Challenge changes, #883/#884 and #888. Rehearsed actual uncommitted merge of exact0c1396d8 into detached main in /workspace/Narajos-identification-main-rehearsal. Clean merge, index tree **540d59069983c27c5aee87fdf73573d0ffa970b6** matches prior merge-tree calculation. Complete existing/extended cell regression, site check and four normal light320/1280 prok/HIV draft/checked Reteach-return journeys pass on that merged source. This is test-only, with no product branch commit/push; preserve merge state until delivery verified. Initial invocation accidentally continued in the original worktree after worktree creation, so its merge was a harmless self-merge and existing symlink stopped the command. Corrected cwd and only the detached-worktree passes above establish merged-source verification.
 
 Browser50042001618 has now completed with failure from the recorded monomer support job (no new diagnosis inferred). GitHub accepted **one actual targeted rerun of154266296455**, after the earlier request was refused while the run was active. Result pending: latest attempt, lesson-support and aggregate must succeed before readiness/merge. The refused request counts as no test attempt. Current source remains0c1396d8; no application/test edits made to obtain retry. Evidence: identification-main-rehearsal-{cell,site}-results.txt, prokaryote-main-rehearsal-return-results.txt, hiv-main-rehearsal-return-results.txt and returned captures. #889 remains separate at8cb7430c with own browser gate pending. No merge/deployment claim.
-
 
 ### 17 December — #886 merged and production verified; #889 reconciled
 
@@ -7971,7 +7679,6 @@ Live evidence: /workspace/check-prokaryote-live-normal-return.mjs and check-hiv-
 
 **#889 native-zoom addition:** actual shared Chromium local candidate /human-biology/#catchup/f171/4.2.1 at200% and400%, visibly confirmed by browser popup and read-only devicePixelRatio2/4 (effective590/295px). Inspected all four named outcome cells/headers through normal scrolling; no horizontal page overflow. Restored100% and returned browser to the prior public chromatography result; stopped the temporary local server. This closes native light-desktop zoom for that one candidate placement, not production/other reuses/dark native zoom. Screenshots /workspace/shared/diagram-audit/screen-candidate-native-{200,400}-0.png. No source change or CI restart for this extra verification. Prepared screen-outcomes-live.mjs remains unexecuted until eventual #889 deployment. Wider audit still incomplete.
 
-
 ### 17 December — delivery checkpoint and owner CI repair preserved
 
 #889 remains draft at5910e6d5; latest browser50050103031 still has course-skins/chromium-checks running. All completed latest-head checks are green, including chromium-lesson-support and readability/accessibility; no merge or production verification yet. Current main5e8afadf adds only #895 commission-register docs beyond the previously verified1fcdfe92.
@@ -7979,7 +7686,6 @@ Live evidence: /workspace/check-prokaryote-live-normal-return.mjs and check-hiv-
 Owner #887 merged dd5dc613 before #886 and separately stabilized scripts/check-alevel-monomer-choice-hints.mjs (wait for hint readiness/visibility and second stage, assert selection, wait for positive feedback). This is retained owner work, not an audit-authored repair or proof of the precise earlier hosted failure's root cause. Do not duplicate or weaken it. Paper3 local candidate saved as9f8ca451, tracked clean; remaining verification and historical #476 branch reconciliation explicit above. Inventory/source-discovery remains incomplete; no new source count or completion estimate claimed.
 
 Checkpoint source: #476 latest pushed2c410a81; source/test identical to01445187, docs-only verification update. Current screening browser50050103031 still waits for chromium-checks; no newer merge/live claim.
-
 
 ### 17 December — Paper3 normal sequence and full visual suite completed
 
@@ -7989,13 +7695,11 @@ Normal, non-injected Paper3 graphread sequence now separately passes all three t
 
 Latest screening50050103031 browser job is still running, now required-practical navigation; all completed gates green. #889 remains5910e6d5 draft; #476 remains2c410a81 draft pending hosted checks/native seedling/dark scope. No new merge or production verification this continuation. Local reviewed native tab remains at100% on127.0.0.1:44021/alevel/#lesson-p3e-graphread, served by the clean delivery worktree. Goal/inventory remain active/incomplete.
 
-
 ### 17 December — seedling native zoom closes remaining local graph check
 
 #4762c410a81: continued the existing normal shared-Chromium question sequence from stomatal question6 through question16 (seedling two-part), using actual MCQ/numeric/sort/two-stage controls and Continue, without Skip ahead or injected queue. At200% (popup/read-only ratio2,width590), inspected key, upper scale/error bars and lower labels. At400% (ratio4,width295), inspected complete0–18 scale, means/error bars, wrapped categories, key and reflowed caption through normal vertical scrolling; no page horizontal overflow. Restored100% ratio1,width1180 and left the real seedling question visible. Screenshots /workspace/shared/diagram-audit/paper3-seedling-native-400-{middle,caption}.png. An unsupported Prior key did not scroll; coordinate-targeted normal scrolling then supplied the actual inspected scale capture. No product edit. This closes light-desktop native zoom for both candidate graph sources; dark is covered by viewport/theme sweeps, not a native-dark claim.
 
 Current fetched main86cf7b77 preserves owner #870 Topic6 evidence, #891 transcription-factor Challenge and #892 genome reuse, including their routing/test synchronization edits; no target helper edit. #889 latest5910 clean merge-tree against that main9fd9f61ef05bc35dc3e55f44a057242fc0cdc073. Its remaining chromium-checks job has progressed to GCSE Learn questions; all completed gates green. No merge until aggregate success/readiness/fresh checks. #476 remains draft while hosted gates run. Previously recorded Paper3 teaching-return P1 remains separate and unfixed.
-
 
 ### 17 December — screening table delivered and production verified
 
@@ -8009,7 +7713,6 @@ Evidence: /workspace/check-screen-outcomes-live.mjs, screen-outcomes-live-result
 
 **Next saved state:** #476 ordinary current-main merge32c9c0c9 pushed; only3files againstmain, helper bodies unchanged, all other page bytes match946254a2,48-placement retained/extended error-bar check and site90pages/27scripts/629links pass. Docs-only conflict resolved by current-main document then exact prior Paper3 entries plus integration note. Fresh hosted CI pending; older2c runs obsolete for release qualification. BP-only candidate00eebac4 pushed to audit/bp-band-current, no separate duplicate PR and old #483 unchanged. Exercise graph candidate not started. Main/source/consumer census remains incomplete; no whole-audit completion or reliable remaining estimate.
 
-
 ### 17 December — #483 refreshed, dependency protected and future squash rehearsed
 
 Saved BP current-main/local verification asf99dd3c5 and exercise repair as9bd08c80 on audit/bp-band-current; tracked clean, remote backup pushed. Converted old #483cea69d77 to draft. Ordinary merge/current-main reconciliation to maina8f5b2ba preserves its ancestry while excluding unrelated historical source edits: restore main tree, apply only exact BP/Band helpers/test and concise entries, source59a4e80d. BP entries inserted before existing F171 screening heading to avoid an EOF append collision. All unrelated page bytes match main and local48-placement/site91pages/635links pass.
@@ -8019,7 +7722,6 @@ A merge-tree rehearsal against #47632c9c0c9 still found A-level source and docs 
 **Local-only future squash proof:** maina8f5b2ba + #47632c9c0c9 merge cleanly to treebb9893883089a3bded9099392cb4f30a92b69a10. A synthetic single-parent commit0f0f46e3d7f5548e3da3313830eb986b13babd4d (no branch, not pushed, not a real merge) models its squash; merging31487a1d into it is clean and equals actual candidate tree **1989b64029f3000ce77ae7894111c4577c9f4897**. Future diff is exactly3files/two intended graph helpers plus added BP/Band guards/docs. This is rehearsal, not #476 delivery or CI success. PR body records dependency/limits and final behavior.
 
 #476 latest full browser50058409316 remains in progress (required-practical navigation at last check); no merge on partial gates. Prepared /workspace/check-paper3-live-sequence.mjs uses real production responses, exact served-helper comparison, minimum14px/bounds/reflow and12 normal target encounters; syntax check passes, **not executed** until successful deployment mapping. No new production claim. The retained scatterplot test is exercised but not another newly reviewed/cleared diagram. Inventory/context/source census remains incomplete, including tracing new #890 page visuals; no remaining-work estimate or whole-site conformance claim.
-
 
 ### 17 December — current discovery reconciliation while release gates run
 
@@ -8033,7 +7735,6 @@ Main34a86dea (#899 ATP/transport practice links) changes ATP teaching, existing 
 
 Prepared /workspace/check-bp-live-normal-return.mjs and check-band-live-sequence.mjs: syntax checks pass; real production responses, exact helper match, ≥14px labels/bounds/reflow, normal BP draft/checked returns and normal exercise feedback. **Not executed before deployment.** Global CSS/raster/generated-state discovery remains incomplete; these targeted reconciliations do not establish a complete inventory or remaining-work estimate.
 
-
 ### Paper 3 seedling/stomatal graph delivery — #476
 
 **Updated and verified; two shared sources, three assessment uses.** All current-head32c9c0c9 hosted gates passed, including complete browser50058409316/chromium-smoke and ready-event Guidance50067644219. No submitted reviews or inline threads; clean merge-tree against current main. Expected-head guarded squash merge07f2949983388b01e5bdc41ae2272a4973969fc6; no safeguard bypass.
@@ -8046,13 +7747,11 @@ Real production responses, no intercepted content or injected queue: /workspace/
 
 **Deferred — delivery/verification refresh:** saved candidate5132258b on audit/enzyme-current-review in /workspace/Narajos-enzyme-current-review. Reconcile into existing #479 (oldhead3462f8d5/baseaudit/seedling-graph-labels) through current-main-safe ancestry; no competing PR opened and no oldhead blindly delivered. Native zoom, new CVD/contrast verification, current shared-file ownership refresh, full hosted gates and production verification still required. Existing numerical-alt/assessment equivalence decision remains deferred for subject/accessibility judgement; do not remove nonvisual data or add answer cues. This local viewport/interaction pass does not resolve that separate design issue or establish whole-site completion.
 
-
 ### Enzyme release checkpoint — #4796121914b
 
 The saved candidate's additional local verification is complete: shared native Chrome reached trend question2 through normal warm-up; actual200%/400% ratios2/4, widths590/295, all graph regions and caption inspected by scrolling, no horizontal overflow, restored100%. Local light native only. Eight contrast width/theme probes pass (text8.0228, axes/error bars13.1183, mean6.3485); four grayscale/CVD phone captures inspected. Fresh11-other-PR changed-line scan found no ebEnzyme target-name edit.
 
 #479 converted to draft, base main. Ordinary main reconciliation866f7e04 and verification-record commit6121914b preserve currentmaina916b099 and narrow scope to3files: helper, existing enzyme regression, audit entry. Candidate/delivery page and test byte-equality confirmed. Enzyme40 and adjacent error-bar48 placements pass, site91/27/637 and main-relative diff check pass. The generic cached diff against historical merge parent reported baseline main whitespace in unrelated files; did not alter those files. Source data/marks, numerical alternatives, question demand and all shared renderers remain unchanged. Draft waits for fresh complete hosted gates at6121914b. Existing numerical-alt/assessment judgement, empirical provenance and Paper3 teaching-return limitation remain deferred. No production claim; GIF No. Cumulative inventory source remains one graph/five uses. Candidate e58992ef retained as backup, do not push it over delivery.
-
 
 ### Remaining graph discovery checkpoint — maina97541c2
 
@@ -8060,20 +7759,17 @@ Main now also includes #901 succession/conservation teaching-condition correctio
 
 #481 discovery (not a new rendered/scientific review): two canonical sources in public/alevel/index.html, each one authored assessment consumer. FIGS.ebScatter: p3e/graphread coffee-versus-resting-heart-rate association question (preserve r0.97/P<0.05 annotation, nonzero-axis explanation and distinction between correlation and cause). FIGS.rateTemp: p3e/wordp3 exam-wording question (describe rate10→40°C using measured units; preserve data table). Both already have inventory rows; do not add each question/context as a separate diagram. Old #481head1e2bcaea/baseaudit/enzyme-graph-review is not current-main proof and must be reconciled after #479. Phone-label P1 remains pending fresh rendered context; GIF No for fixed assessed values. Remaining generated variants, CSS-only/raster discovery and indirect uses still prevent a reliable whole-site estimate.
 
-
 ### KS3 shared ramp: current learning-context refresh
 
 Canonical ramp(angle,label,measurement) in public/assets/ks3-step-visuals.js; three variants (shallow/steeper comparison and shallow measurement), one source. Inspected actual /ks3/lesson/?topic=fair-tests&guided=1 at320/390/768/1280 ×light/dark,24 placements, without fixture injection, with example table, explanations and questions visible. Locala916b099 source; maina97541c2 differs only in separate succession teaching files. Toy wheels/ramp and floor junction remain recognisable; direct Ramp foot leaders end at180,135 in every variant. Measurement double-arrow spans180→292 below the horizontal surface, aligns with the junction and stopping marker, and accompanying explanation names this measurement origin. No label/arrow obstruction or text clipping seen in inspected phone, tablet and desktop renders; all24 text-bounds/reflow probes pass. Existing junction-leader correction is retained; no object geometry auto-repositioning.
 
 **Deferred — P2 local label refinement and remaining verification.** At320 labels are13.71px (Ramp foot) and12.95px (Stop), readable in inspected captures but below the14px diagram target. A small font/spacing follow-up can be considered after shared-source ownership/checks; no change made during this delivery review. Current repeated-run and controls diagrams remain separate sources, not additional ramp() variants; their earlier records are not new rendered reviews. Current-source colour contrast/CVD and native zoom still need explicit refresh before closing those limitations. GIF not required for this fixed fair-test/measurement relationship: the actual lesson already includes a Roll toy interactive model, which remains outside this static review. Evidence /workspace/check-ks3-ramp-current.mjs, ks3-ramp-current-results.txt and context PNGs. No model behaviour, assessed answers or particle resources changed.
 
-
 ### BP/exercise graph merge — #483
 
 Merged exact reviewed head31487a1d77bc7705f905523a42e746f13edfe5ce through safeguards as2d9a136e5c50f60a82bab2d5aa1655fa6d66a9bc. Full browser50064186270 and aggregate succeed; ready-event Guidance50071302146 succeeds. Historical initial Guidance50064186253 failed old PR-body standards fields; current body already had passing replacements50064368171/50064370827, no tests weakened or obsolete failure blindly rerun. No review submissions or inline threads. Fresh merge-tree against maina97541c2 clean, exactly own BP/Band changes/retained guards/log. Existing #476 and owner #901 changes preserved.
 
 Automatic build76886a81-bb1a-4ee4-8aa2-86f119ccae97 for exact merge observed initializing. Production probes prepared at /workspace/check-bp-live-normal-return.mjs and check-band-live-sequence.mjs; do not claim live pass until successful deployment mapping, execution and render inspection. #4796121914b future merge against actual2d9a136e is clean (tree15af803a), narrowing to its own enzyme helper/test/log and preserving both delivered groups.
-
 
 ### BP/exercise production verification — #483
 
@@ -8087,9 +7783,7 @@ No production native-zoom, physical-device or manual screen-reader claim; local 
 
 #4796121914b browser50070093816 still running (latest observed Topic6 routes/precision); every completed group green, including course skins/accessibility. Prepared /workspace/check-enzyme-live-sequence.mjs syntax-checked, not run before deployment. Preserve #483 production verification and current main2d9a136e.
 
-
 #481 release checkpoint7191865e: existing PR draft against main, exact #4796121914b inherited as dependency. Delivery worktree /workspace/Narajos-scatter-graph remoteaudit/scatter-graph-labels; backupcandidate /workspace/Narajos-scatter-rate-current atbb807979, do not push backup over delivery. Ordinary main merge36dfd77e and dependency merge59c3adf9 preserve exact3reviewed helpers; non-target page bytes match main2d9a136e. Combined enzyme40/error-bar48/rate8 placements and site91/27/637 pass. Source-proof harness initially removed a boundary used for its next helper extraction; corrected extraction order, no product change; final independent isolation pass. Initial local-only future #479 squashaae193b4 had audit-log append conflict only; moved own entry before existing F171 screening heading (13a05c7f). Exact #479 tail retained; final future merge clean treee720a126, eventual4file own diff. Synthetic commit not pushed/not a real release. Fresh hosted gates pending; do not deliver before #479 green, merged and verified live. No force push, no safeguard bypass. #479 final browser50070093816 still progressing (latest required-practical navigation); completed groups all green.
-
 
 ### Raster/source reconciliation — main4e845b5f
 
@@ -8116,7 +7810,6 @@ New canonical group: practical-observations.js marker()/photo() with4new RP2 com
 
 No whole-site remaining-work estimate: current CSS-only drawings, generated variants/indirect consumers and these newly traced contexts still require reconciliation. This narrows raster discovery; it does not reopen already reviewed diagrams without cause or classify all191 as diagrams. Main4e845b5f also preserves #905 Topic3–5 practical Challenge/return links. #479 future merge clean tree9cd0266e; #481 future merge clean treee17e5c9d, no branch modification required for these owner routes.
 
-
 ### Enzyme graph delivery and production verification — #479
 
 **Updated and verified; one canonical ebEnzyme source, five assessment uses.** Exact reviewed head6121914bc2ccb5fc00fa145948ecf1074278bfe6 merged through safeguards as0cf9ea62c3747dc52b8df3941a9676544d316a9b. Complete browser50070093816/aggregate and ready-event Guidance50078150890 passed; no reviews or inline threads. Fresh merge-tree against384dd31d clean with exactly three scoped files. Exact merge build60247809-7179-44f1-890a-758450c593c8 was queued then superseded; no exact-build success claimed.
@@ -8127,26 +7820,19 @@ Existing Paper3 Reteach/Back baseline P1 remains separately deferred; these are 
 
 Current-main reconciliation c1a6a881 preserves main3e5efc7d whole audit record and all owner product changes; resolved audit-log append conflict only. Product diff remains three files. Hosted delivery pending.
 
-
 RP2 delivery checkpoint: new draft #922 atc1a6a8816c7923803e631cd3515de5fb16ea4f0b, exactly three files; final reconciled40-case focused check and site91/27/637 pass. Hosted website and Guidance gates pass; browser jobs queued/running, no merge or production claim. Mainb851b537 adds owner #910 karyotype teaching, preserve it; #481 fresh merge-tree against it clean c16fce2a, own final chromium-checks still in progress. Updated #481 metadata records fulfilled #479 live dependency without altering7191865e source. Next selective review: GCSE FIGS.rateGraph five assessment uses, mainb851b537, branch audit/gcse-rate-graph-context; no product edit yet. Existing P1 tiny axes/origin crowding needs current rendered reassessment. No open-PR listing public/gcse/index.html in latest100 scan.
-
 
 GCSE rate-caption candidate500adcab reconciled with main da6d8e75 through ordinary merge33cabdf9. Own three-file diff retained; owner #909 F175 teaching/sequence checks preserved. Desktop mean-rate before/after also inspected: narrow captions correctly hidden; graph/question unchanged. Forty-case focused regression passes; final merged-source site91/27/637 and main-relative diff pass. Hosted gates/production pending; overall graph remains Deferred P1 for numerical ticks/origin crowding.
 
-
 GCSE rate-caption delivery saved as draft #923, head33cabdf96eefc372f2e30ef3527002a2691a84b0. Fresh mainf42a6dec merge rehearsals clean for #922 (tree34a78acc) and #923 (tree9cf30bcf). Both have exactly scoped three-file product diffs; hosted browser gates running/queued. #4817191865e final job now at GCSE subject/tier checks, completed steps green. No new merge or production claim; all tracked work committed/pushed.
-
 
 RP2 CVD continuation — all16 saved phone captures now individually inspected in bounded two-image batches (four composites ×achromatopsia/deuteranopia/protanopia/tritanopia). Letters and two-tone leader targets remain distinct in each, with adjacent task visible. This supersedes the earlier representative-only inspection limit; it does not certify the external photographs’ interpretation or all pixel contrast. #922 description updated; product head c1a6a881 unchanged, existing CI preserved.
 
-
 #481 release gates: entire browser50075409633 including chromium-smoke aggregate now success at7191865e. Fresh reviews/threads empty, actual mainf42a6dec merge-tree clean8d3d2d06, four own files39insertions/8deletions. Marked ready under existing authorisation; ready-event Guidance50083599094 queued, must pass before guarded merge. No source changes/restarts; #479 live dependency already fulfilled. New #922/#923 remain draft with their fresh gates in progress.
-
 
 ### Scatter/rate merge — #481
 
 Exact7191865e merged through safeguards as76c8d36ec6d917d38a68bfb8ca44e9e0184f78b6. Full browser50075409633 including chromium-smoke and ready-event Guidance50083599094 pass; fresh reviews/threads empty, final main6ee54b13 merge-tree clean705c2054, four own files39insertions/8deletions. No admin/force/bypass. Automatic exact-merge buildca8acdd9-d3f9-4fb5-9c73-6049f9de9d7d observed queued. Production verification pending /workspace/check-scatter-rate-live-sequence.mjs; do not claim live yet. #922 production probe /workspace/check-rp2-marker-live.mjs prepared/syntax-checked only, not run before its own delivery.
-
 
 ### Scatter/rate production verification — #481
 
@@ -8164,12 +7850,9 @@ Independent source-isolation proof restores only translation/frame/leader/label 
 
 **Deferred:** native zoom, final CVD/contrast sweep, fresh hosted gates and production verification. No physical-device/manual-screen-reader claim. Broader model detail/proportions and other energy-diagram filled states remain separately scoped. GIF No for this fixed structure-identification clearance repair; photosynthetic mechanisms are separate resources. Evidence /workspace/check-chloroplast-{before,after,clearance,normal-return}.mjs, corresponding results and chloroplast-state/context/return PNGs. Candidate branch audit/chloroplast-label-context; do not deliver before outstanding release checks.
 
-
 Discovery delta b851b537→76c8d36e: #909 adds antenatal prose/question but reuses existing unchanged booking/monitoring figures; #913 adds energy-normalisation questions/prose without a new diagram; #925 is programme-record documentation; #481 two already inventoried helpers delivered. #910 moves existing external karyotype photo from mutation to new chromosomes input, not an authored diagram; new caption/explanation context not rendered-reviewed here. No new standalone source counted by this limited delta. Full generated/CSS/indirect-consumer census still incomplete.
 
-
 Chloroplast final local/draft checkpoint: #930 headba44e014c901e1bfb2592d792e96af9955bf0aca on audit/chloroplast-label-context, exactly three files. Forty final width/theme/state checks pass with computed inter-stack contrast ≥3; existing energy and label-feedback checks unchanged/pass, final normal four draft/checked returns pass and site91/27/637 passes. Original connection strokes2.56:1 became4.47:1 via #367a36 on unchanged #e3f1d8. Four phone vision captures individually inspected; supersedes earlier CVD-pending and all-colours-unchanged notes for this one stroke. Final source isolation permits precisely translation/frame/label/leader positions plus this colour, all other page bytes identical. Native zoom/full-figure contrast/hosted gates/production remain pending; no delivery claim. New screenshot-only audit harness selector initially also matched feedback icon; narrowed to scientific SVG, final assertions pass. All tracked product changes committed/pushed; no rejected experiment left uncommitted. #922/#923 still draft while their long browser workflows progress, completed groups green.
-
 
 ### Chloroplast actual zoom and reconciled release head — #930
 
@@ -8179,13 +7862,11 @@ Final50-case regression adds295px width ×both themes ×five states; all pass wi
 
 Saved7923015e, ordinary current-main14730a64 merge54cbb876b7b8fc6c1771e82ac2cde780498df3e0, exactly three own files. Independent final latest-main source isolation passes, allowing only rigid translation/frame/matching leader/label positions and one connection stroke colour. Site91/27/637 and diff pass. #930 description refreshed; fresh hosted gates at54cbb876 and production remain. Preserve owner #911 mitochondrial-origin/core-temperature lessons, #912 study-design lesson and #931 register work. Newly added two F170 lesson scripts are prose/questions with no figure/photo/drawing definition or consumer in their new source; discovery classification only, no new scientific-diagram review/count. Broader census remains incomplete.
 
-
 ### GCSE rate captions — native zoom and normal return follow-up #923
 
 Unchanged reviewed head33cabdf9. Shared Chrome actual normal /gcse/#lesson-c6-rate: keyboard-correct unit question, Continue to fastest-interval graph question2. Native light200%/400% inspected axis captions with original graph/question context by scrolling, ratios2/4,width590/295,no horizontal overflow. Captions17px CSS, quantities and cm³ units readable at both. Sticky existing multi-action footer reduces viewing area at400%; vertical scrolling exposes both captions, no new footer change. Default tiny numerical ticks/origin-ring P1 remains unfixed.
 
 At actual400%, keyboard selected0–20s; Reteach opens Learn dialog with Return to question. Closed by keyboard, unsent choice remains selected. Checked answer yields positive feedback, reopened teaching and returned, same checked choice/feedback retained. Restored100%/ratio1,width1180; marked useful live tab. This is one normal/native fastest-interval context/light, not all five native uses, physical-phone/manual-screen-reader evidence or a whole Learn-lesson quality review. #923 metadata updated without changing source/CI head. Hosted browser50082991960 continues; production pending. #930 latest54cbb876 retains saved50-case/native evidence; #922 c1a6a881 long browser50081685861 continues. No new merge in this checkpoint.
-
 
 ### Current generated-source name reconciliation — mainbd18473c
 
@@ -8200,13 +7881,11 @@ Discovery only except the explicit Punnett review below. Regex inventory finds17
 
 Generated-source filename scan (<svg/createElementNS/viewBox/getContext) finds173 matching JS/HTML paths, four previously unnamed basenames. lesson-hub.js, vocabulary-panel.js and lesson-extras.js only construct decorative/navigation/control icons at their matching lines: excluded. public/gcse/dotx.js is the already inventoried dot-and-cross source family extracted/shared with Learn by e190c3a7 and adjusted d2a2cb02; not a newly discovered set of47 diagrams. Current canonical dcSVG/dcAtomG/dxFeedbackSVG/dxAnswer source is dotx.js; dcOptSvg and private target/model/circuit bridges remain in index.html. Static assessed options and revealed answers stay in scope; interactive construction behaviour stays outside. Preserve previous47-combination rendered evidence but mark current extracted-source/reuse refresh Deferred, not newly verified. Do not treat legacy PT data in this file as a newly audited active shared periodic table or compete with its owner. Remaining CSS-only drawings, generated variants, indirect consumers and full context census still unresolved; no whole-site estimate. Evidence /workspace/diagram-generated-name-candidates.txt and git source traces.
 
-
 ### Sex-chromosome Punnett grid — one source/one confirmed use
 
 **Reviewed — no change in inspected assessment.** FIGS.sexPunnett, public/gcse/index.html, actual /gcse/#lesson-b6-disorders authored percentage question. Rendered original question/table/input/feedback at320/390/768/1280 ×light/dark, eight placements; inspected phone-light and desktop-dark. Learner should combine egg-X column with sperm-X/Y row and count the resulting XX/XY cells. Potential misconception is treating this sex-chromosome model as a whole-genome gamete inventory; caption explicitly restricts the grid to sex chromosomes. Two XX and two XY results are internally correct for this supplied model; no whole-human gamete-combination claim or new biological mechanism introduced. Both axes name egg/sperm close to cells; no colour dependency, overlap, clipping or page overflow observed in inspected views. Table cells at least14px in all eight placements, caption/column headers/row headers retained as semantic HTML (scope=col/row). Original keyboard numerical answer50 and positive feedback pass each placement. No label, answer or assessment-demand change.
 
 **Limits/deferred:** no native zoom, CVD-emulation, contrast-ratio or manual screen-reader/physical-device claim for this source; no complete normal-queue return journey or whole teaching lesson review. Broader clinical/biological qualification of the standard sex-chromosome model requires subject context, not a speculative annotation in this assessed grid. GIF No for the fixed probability question: the cells/headers already expose the combinations to count, and moving them could add a cue. Any independent teaching animation of fertilisation is a separate objective, not evidence that this grid should move. Evidence /workspace/check-sex-punnett-current.mjs, sex-punnett-current-results.txt and eight context PNGs. Isolated read-only mainbd18473c worktree /workspace/Narajos-diagram-census-current; no product changes/new PR. Review reference: this audit commit.
-
 
 ### CSS discovery reconciliation — mainbd18473c
 
@@ -8220,18 +7899,15 @@ Scientific-term CSS scan finds12 files, seven basenames not explicitly in this l
 
 No product change/new review beyond the preceding sex-chromosome grid. #903 current-main shared CSS changes are scoped to model-points/paragraph/model-answer controls; do not discard them when integrating. Fresh mainbd18473c merge rehearsals clean: #922 tree381d80c3, #923 treefeeef533, #930 tree8143320b. CI/reviews/deployment still require final release-time refresh; these rehearsals are not merged runtime verification. #922 and #923 final browser jobs progressing with no completed failure, no reviews/threads outstanding at last check. No new merge.
 
-
 Release-probe preparation checkpoint: /workspace/check-gcse-rate-live-normal.mjs passes locally on unchanged33cabdf9 at320/1280 ×light/dark (four normal journeys), exact served helper, caption visibility/wording, data-table keyboard access, selected draft and positive checked feedback retained across both teaching-dialog returns, reflow. Caption text13.12:1 on actual white figure in both phone themes. Inspected local normal phone-dark and desktop-light renders. Production mode prepared but not run before #923 delivery; this does not close tiny numerical-tick/origin P1 or certify whole graph contrast/CVD. Local results gcse-rate-local-normal-results.txt.
 
 /workspace/check-chloroplast-live-normal-return.mjs passes four local normal draft/checked returns on final54cbb876 source. Independently asserts exact reviewed helper and all four current label coordinates before interaction; prepared production mode not run. Results chloroplast-local-release-results.txt. These scripts use normal queues and read-only current-question hooks, no queue/response injection in executed probes. #922 existing /workspace/check-rp2-marker-live.mjs remains prepared, no pre-deployment production pass claimed.
 
 #922 full browser50081685861 completed its final component jobs; chromium-smoke aggregate queued, still not a merge gate pass. Fresh reviews and inline threads empty. Main2f11ef1b exact-head merge-tree clean6d1d1b06 with three own files77insertions/5deletions, preserving owner #908 graticule lesson and #903 model-points styles. #908 adds a prose/question graticule-lesson script; discovery source inspection only, no newly rendered scientific drawing review. #923/#930 gates remain in progress/queued. No new merge; all tracked work committed/pushed.
 
-
 ### Main08f48a75 gas-exchange redraw reconciliation
 
 Preserved #850's exact two owner-authored audit-row updates (airSac thicker-barrier description and alveoliSurface replacing exchangeSurface). These are provenance records, not this audit's new rendered approval. Current airSac(false,false), airSac(true,false), airSac(true,true) share the redrawn barrier/oxygen route; fresh KS3 The Body, Year9 and GCSE respiration-exercise context review is Not reviewed for this new version. New alveoliSurface in school-catchup-visuals.js is one replacement source; old sphere/flat-folded representations retired, not additional unreviewed live drawings. Verify all actual active placements before changing arrow/barrier science; preserve owner #850 work. No competing repair introduced.
-
 
 ### Mitochondrion current-context review — local candidate in progress
 
@@ -8243,9 +7919,7 @@ One confirmed authored mitoFig consumer, public/alevel/index.html a5/oxphos, /al
 
 GIF recommendation: **No** for this fixed structural identification task; any electron/proton mechanism animation is a separate teaching resource, not a replacement for the assessment. Broader mitochondrial mechanism/model redesign, unrelated organelles and shared response behaviour remain outside this change. Native browser zoom, hosted checks and production verification are pending; the shared-browser tool was unavailable in this continuation, so viewport tests are not reported as native zoom. No physical-device or manual screen-reader test. Evidence under `/workspace/mitochondrion-{before,prototype,vision,final-long-pair}-*.png`, `mitochondrion-states-final-results.txt`, `mitochondrion-final-{renders,normal-return,energy,feedback,site}-results.txt`; these workspace captures are session evidence, not committed assets. Commit: this scoped entry accompanies the product commit on `audit/mitochondrion-label-context`; draft PR [#947](https://github.com/mnarajos/Narajos-site/pull/947), product commit `fcbb9ac3`. Whole-site discovery and other energy-figure states remain incomplete.
 
-
 Delivery checkpoint: #922 exact c1a6a881 remains ready with all original browser/aggregate, website and RP gates green, but ready-event Guidance50097848574 queued. #923 exact33cabdf9 full browser50082991960 including aggregate now green; marked ready, fresh reviews empty and main08f48a75 merge-tree b128d5c2 clean; its ready-event Guidance is queued. #930 exact54cbb876 remains draft while chromium-checks runs. No bypass, new merge or production claim. Prepared production probes remain ready for mapped deployments.
-
 
 ### Krebs assessment — current context refresh, main08f48a75
 
@@ -8257,11 +7931,9 @@ No product edit: correcting the tiny product labels and the connected cycle's fi
 
 GIF recommendation: **No** as a replacement for this fixed identification assessment. A separately keyed causal sequence of acetyl-group entry, carbon release and regeneration could benefit from a controllable short animation **only in teaching**, after scientific scope is settled; existing teaching figures must be reviewed/reused first rather than duplicating them. Keep this as a conditional teaching recommendation, not a request to animate the assessment. Evidence: `/workspace/check-krebs-current-context.mjs`, `krebs-current-context-results.txt`, `krebs-current-krebsFig-{initial,filled}-{320,1280}-{light,dark}.png`. Review record commit accompanies this entry; no new product PR for deferred work.
 
-
 ### #947 native browser zoom verification continuation
 
 Shared Chrome became available after the prior unavailable-tool checkpoint. On exact candidate fcbb9ac3 at local45784, reached oxphos question2 through the normal oxygen-role question and Continue; no queue injection. Keyboard placed all four original labels, then inspected upper leaders/body and lower matrix/intermembrane labels by ordinary scrolling at actual200% (devicePixelRatio2, CSSwidth590) and400% (ratio4,width295). At400, outer-membrane panel clears the translated body by2.376CSSpx and crista by10.087px; all four terms and leader relationships remain visible without horizontal overflow. The existing sticky Check footer requires scrolling at high zoom; it does not prevent reaching either pair. Checked at400, observed positive feedback and all four correct entries, then restored100% (ratio1,width1180). This closes native-zoom **local light-theme correct-placement** verification only; wrong-state/native-dark/prod/native AT not claimed. Earlier90 automated viewport/state placements and four normal draft/checked teaching returns remain separate evidence. Source/head unchanged; draft#947 still awaits full hosted gates before release. Browser screenshot evidence was inspected in the tool output; it is not a committed image asset. The historical product-commit entry's pending-native statement is superseded by this continuation, not silently rewritten.
-
 
 ### Year 9 alveoli surface-area comparison — current-main context review
 
@@ -8279,24 +7951,19 @@ Measured actual text contrast in both themes: minimum6.163:1 against light figur
 
 **Deferred — remaining shared-airSac context/scientific clarity review.** This closes Year9 thin-wall healthy/thicker visual-context refresh only, not all KS3/GCSE reused placements or the worked-example disclosure. Current arrowhead stops in the shaded barrier short of the blood boundary (owner#850 intentional geometry); surrounding prose says oxygen enters blood. Assess any novice endpoint ambiguity across contexts with owner science before changing it; no competing arrow/barrier repair here. airSac(false,false), GCSE respiration-exercise and optional worked-example current contexts remain Not reviewed. Surface comparison's anatomical simplification is stated; further anatomical/quantitative redesign is outside this font repair. Existing lesson animation is reused, not duplicated.
 
-
 Delivery checkpoint after Year9 label review: #922 c1a6a881 and #92333cabdf9 remain ready with complete original browser suites green, ready-event Guidance queued. #93054cbb876 final browser aggregate queued; #947fcbb9ac3 draft hosted jobs queued. No failure repaired by bypass/restart, no new merge or production claim. #9527fbf349d is a separate narrow font fix, not an expansion of existing PR scope. Whole-site discovery and all remaining reuse contexts are still incomplete; no reliable whole-site estimate.
-
 
 ### #922 guarded merge — production build pending
 
 Merged exact reviewed head c1a6a881 through GitHub's normal squash endpoint as **5eb22ee4b04c2a9592756288b7d409129691c8a0**. All17 reported checks green, including complete browser/aggregate, RP1/RP2 regression, website, three Guidance checks and Workers preview. PR ready, reviews and inline threads empty. Fresh maincf16a83e merge-tree726c865a clean; own scope remains three files77insertions/5deletions. Preserved owner #918 telomere and #921 patient-information work; their learning contexts are not new diagram reviews. Cloudflare automatic exact-merge build **fb7de6ca-9b26-45bf-bbab-8d626c738417** queued at checkpoint; no manual deploy, live claim or rollback. Prepared40-case real-production probe /workspace/check-rp2-marker-live.mjs must run after successful build/version mapping; inspect production renders. #923 ready-event Guidance still queued; #930 aggregate pending.
 
-
 ### Shared airSac reachability correction, current1d90c996 source
 
 Source census correction: `airSac(false,false)` occurs only in `changedModels["the-body"]` in ks3-catchup-models.js. The sole imported model consumer is ks3-catalogue.js; its explicit changed=true calls are forces/light-and-sound/work-done/earth-structure/respiration, not the-body. Its generic opening call defaults changed=false, and openingModels has no the-body entry. Current The Body explanation uses the maintained gas-exchange animation and a separate labelled oxygen-route illustration/respiration figure. Therefore no current authored student-facing consumer of the simple airSac(false,false) variant was confirmed; retain as an inactive-source candidate, not an additional unreviewed live KS3 drawing. This supersedes the earlier assumption that current The Body necessarily reuses it. Source-level reachability finding only, not a new rendered KS3 lesson review; indirect/generic discovery remains incomplete. The confirmed Year9 healthy/thick and GCSE respiration-exercise references still share airSac(true,...); GCSE actual placement and Year9 worked disclosure remain pending.
 
-
 ### #923 guarded merge; descendant production build pending
 
 Merged exact reviewed33cabdf9 as **52d85fadf957da76d92ef6350ebec4a2c452e8fd**, after all16 reported checks green, ready state, empty reviews/threads and clean current-main5eb22ee4 merge-tree5f306216. Three own files34insertions/1deletion; no safeguards bypassed. Cloudflare automatic build **10354447-7532-43cc-8134-ef0a1cd9945a** queued for this descendant. #922 exact-merge buildfb7de6ca stopped with outcome **skipped**, not success: superseded by the new main build. Verify successful current deployment ancestry contains both merges and exact served sources, then run prepared RP2 marker40-case and GCSE rate four normal-return probes; do not claim either live yet. #923 partial repair still leaves tiny graph ticks/origin and assessment-alternative judgement Deferred.
-
 
 ### GCSE shared alveolus — current worked-example context refresh
 
@@ -8306,13 +7973,11 @@ Eight original-context320/390/768/1280 light/dark placements pass SVG text bound
 
 Delivery checkpoint: #93054cbb876 full browser50088988146 including aggregate now green, marked ready; ready-event Guidance **50106209435** queued, so no merge yet. Clean merge-tree against current main52d85fad: d0230581. #922/#923 production descendant build10354447 still queued at last read; live probes preserved, no production success claimed.
 
-
 ### Year9 worked-example reuse reconciliation — no extra drawing
 
 Current main1d90c996 actual `/science-catch-up/lesson/?topic=gas-exchange` contains an inline “Worked example: Explain why a thin wall helps” before the final check. It is **not** an optional disclosure. The maintained figure-dedupe path (imported by school-catchup-ks3.js) replaces its repeated alveolus figure with “See the diagrams above (An alveolus and its capillary).” Actual DOM has the same four top-level figure instances before/after activation of the first four checks, with one healthy/thicker model; no new hidden worked-example drawing was found. Native lesson source still supplies the original worked visual, so inventory groups it with airSac, not a new source. Earlier “optional worked-example disclosure remains unreviewed” entries are superseded by this reachability/context correction.
 
 Evidence /workspace/year9-gas-worked-discovery-results.txt (all details summaries/figure descriptions), check-year9-gas-worked-journey.mjs and year9-gas-worked-journey-results.txt (normal page, four correct selections/Check activations, no queue injection). This is source/DOM and journey discovery, not an additional rendered CVD/zoom review. The three reasoning lines connect thin barrier→short distance→faster diffusion while holding surface area/concentration difference constant. The cross-reference creates some split attention; whether to repeat or reposition a figure is a P2 teaching-layout judgement, **Deferred**, not a reason to duplicate it automatically. Shared oxygen-arrow endpoint question remains Deferred as above. No product edits. Whole-site inventory still incomplete.
-
 
 ### #922 and #923 delivered and production verified
 
@@ -8324,7 +7989,6 @@ Cloudflare successful descendant build **10354447-7532-43cc-8134-ef0a1cd9945a**,
 
 Remaining before release: native zoom, refreshed simulated CVD/contrast with final leader routes, hosted gates and production verification. No physical-device/manual screen-reader claim; draft only until those gates close. GIF **No**: static structural identification; HIV replication is a separate teaching mechanism and not a reason to animate the assessment. Broader model/recognition redesign deferred, not undertaken. Evidence /workspace/hiv-current-refresh-results.txt, hiv-spacing-elbows-results.txt, hiv-clearance-90-results.txt, hiv-normal-return-current-results.txt, hiv-spacing-{cell-regression,site}-results.txt, hiv-long-wrong-final-*.png and HIV current/trial renders. These are workspace evidence, not committed product images. This entry accompanies the candidate product commit; draft PR [#957](https://github.com/mnarajos/Narajos-site/pull/957), commit `24d29e82`.
 
-
 ### #957 final local visual verification continuation
 
 Exact24d29e82 source unchanged. **Updated and verified locally**, hosted checks/release still pending. Native shared Chrome reached original HIV question2 via normal AIDS MCQ and Continue; no injected queue. Keyboard placed five original terms; inspected upper labels, complete particle/endpoints and lower three labels through ordinary scrolling at actual200% (ratio2,width590) and400% (ratio4,width295), no overlap/obstruction/page horizontal overflow. Existing sticky Check footer requires vertical scrolling but all five panels are reachable. Keyboard Check at400 produced positive feedback/five correct entries; restored100% (ratio1,width1180). This is local light correct-placement native zoom, not native-dark/wrong-state/production or manual AT. Earlier90 viewport/state cases cover wrong/partial placements separately.
@@ -8335,9 +7999,7 @@ Coordination:11 open A-level-page PR patches show no prokA target edits. Integra
 
 Evidence: /workspace/prok-current-refresh-results.txt; prok-clearance-{third-trial,90,normal-return,cell,site,vision}-results.txt; prok-clearance-trial-*.png and four prok-clearance-vision-*.png. Combined outputs cell-clearance-combined-{hiv,prok,regression,site}-results.txt. Standalone experiment worktree /workspace/Narajos-prokaryote-label-clearance; exact narrow patch preserved at /workspace/prok-clearance-product.patch. Prepared production probes check-hiv-clearance-live.mjs and check-prok-clearance-live.mjs syntax-check only, not run before delivery. Workspace screenshots are evidence, not product assets. Committed and pushed as `beeef87f` in grouped draft#957 (HIV plus prokaryote); no live claim.
 
-
 #957 grouped delivery checkpoint: canonical audit/hiv-label-clearance now beeef87f, preserving24d29e82 HIV helper/test and adding verified prokaryote repair/test. Four own files against main (page, two focused tests, scoped audit record), no extra prokaryote PR. Combined180 cases and retained cell/site checks green locally; native/CVD recorded above for each unchanged constituent. Fresh hosted checks required for new combined head. Standalone prok experiment restored to its original main source only after exact helper/test comparisons prove committed canonical copies; narrow patch remains preserved. Prepared live probes syntax-checked but not run before this group merges.
-
 
 ### Extracted GCSE dot-and-cross feedback — current source and learning-context refresh
 
@@ -8357,9 +8019,7 @@ Four320px contrast placements (Cl⁻/NaCl ×themes) meet4.5:1 text and3:1 essent
 
 Evidence: `/workspace/check-dotx-current-feedback-context.mjs`, `dotx-current-feedback-context-results.txt` (final40), `check-dotx-learn-static-context.mjs`/results (normal16), `check-dotx-current-access.mjs`/results (contrast4 and vision4), dotx-current-*.png, dotx-learn-static-*.png. Audit-only commit accompanies this entry; prior product references#230 and extraction e190c3a7/d2a2cb02. Whole-site inventory/current-context census remains incomplete; no reliable whole-site remaining estimate.
 
-
 Delivery continuation: #930 ready-event Guidance remains queued; #947 all browser component jobs now green with chromium-smoke aggregate queued. #952/#957 await fresh full gates. No new merge or failed-source repair. Prepared /workspace/check-mitochondrion-clearance-live.mjs syntax-check only, not executed on production before #947 merges. When integrating #947 and #957, preserve both independently scoped mitochondrial and HIV wrapping selectors if their adjacent stylesheet insertions conflict; no shared-handler rewrite. Rehearse current main/exact head and rerun required checks on any changed head.
-
 
 ### Chloroplast delivery — #930 merged and production verified
 
@@ -8367,13 +8027,11 @@ Delivery continuation: #930 ready-event Guidance remains queued; #947 all browse
 
 Real production `/alevel/#lesson-a5-lightdep`: four normal320/1280 light/dark keyboard journeys, warmup→chloroplast→partial draft Reteach/Back→complete/check→Reteach/Back passed, exact reviewed served constructor/qpts, selection and positive feedback retained. Actually inspected phone-light and desktop-dark production captures with learning context; label panels clear of envelope, granum/starch/stroma pointers unchanged scientifically. No production-native zoom or manual assistive-technology claim; local native200/400 evidence remains above. Status **Updated and verified**. Evidence `/workspace/check-chloroplast-live-normal-return.mjs`, results and chloroplast-live-normal-return PNGs.
 
-
 ### GCSE electron-choice readability — in-progress checkpoint
 
 Current authored census18 choice questions:16 affected atom/ionic/covalent questions (c1 shells4; c2 ionic3, ionic2 three, covalent2 six), two unchanged atomic-model questions. Group by canonical `public/gcse/dotx.js` drawings and `public/gcse/index.html` choice wrapper; repeated options/widths are not new sources. Before phone Cl symbol9.882px/charge10.642px: **P1** hard-to-read assessed electron configurations. Proposed local choice-only one-column narrow/two-column desktop layout with220px SVG cap; drawings, electron counts, descriptions, answers, handlers and larger completed-feedback presentation unchanged. No active competing edits to index/dotx at pre-edit overlap scan.
 
 Candidate preserved uncommitted in `/workspace/Narajos-electron-choice-readability`, branch `audit/electron-choice-readability`, base52d85fad; no product PR yet. New128-case authored fixture test and retained ion/covalent descriptions, selection and site checks passed. Twelve normal non-injected atomic/ionic/covalent lesson draft/checked teaching-return journeys at320/1280 ×themes passed. Helper initially lacked real matching controls; extended scratch helper to tap corresponding pairs and await existing auto-check, no product behaviour change. Inspected six covalent phone questions and desktop ammonia; before/after water confirms readable larger marks without revealing answers. Native water200/400 light inspected: ratio2/width590 and4/width295, one column, root scrollWidth/clientWidth582/582 and291/291; upper/lower diagrams via vertical scroll, visible keyboard focus and correct feedback, restored100%. CUA metrics parseFloat unavailable once; read-only measurement failed, reran simpler valid metrics. Contrast instrumentation currently fails and needs diagnosis before a product commit/PR; do not claim this candidate verified until resolved. Remaining source isolation, contrast/CVD and final diff/log required. Wider discovery incomplete. GIF **No** for static assessed configurations; mechanism animation separately owned.
-
 
 #### Electron-choice checkpoint completed — #984
 
@@ -8387,7 +8045,6 @@ Delivery: committed **931fc115** and pushed, draft **[#989](https://github.com/m
 
 Delivery: committed **88906f5b**, pushed as draft **[#992](https://github.com/mnarajos/Narajos-site/pull/992)**; two own files (shared local helper and scoped audit record), only two font arguments changed in product. Hosted gates/production pending. Latest#947/#952 still queue chromium-smoke aggregate;#957/#984/#989 await full checks. No gate bypass or new merge. Audit remains active; no whole-site completion or estimate claimed.
 
-
 ### Continuous stroma leader, ramp origin, and the next graph scale
 
 - **A-level chloroplast, position 3** (`FIGS.chloroFig`, light-dependent reaction identification). Updated and verified locally in #1007, `06886906`. The latest version uses one continuous thin straight line from the response label to clear pale-green fluid below the right stack. This supersedes the split-line prototype. All four response targets retained. The 50-state diagram check and four ordinary keyboard/feedback/return journeys passed.
@@ -8397,7 +8054,6 @@ Delivery: committed **88906f5b**, pushed as draft **[#992](https://github.com/mn
 - **GCSE gas-volume curve** (`FIGS.gasCurve`, two multiple-choice questions in C6 rate and exam traps). Deferred P1. Both questions were re-exercised at 320/390/768/1280 px in both themes using the question fixture. At 320 px, labels measured 9.30 px light and 9.42 px dark. Inspected the actual tangent-question phone render. Neither question presents a selectable origin ring. The ordinary plotted cross is a data mark. Its axes use minutes, whereas `rateGraph` uses seconds. Preserve that distinction in a follow-up. GIF no for interpreting this fixed curve.
 
 The independent HIV/prokaryote #957, electron-choice #984, mitochondrion #947 and alveoli #952 branches were reconciled with main after #989. The conflicts concerned the append location in this audit document. Both sets of entries were preserved. Release verification remains separate for each new head.
-
 
 ### GCSE gas-volume scales and zoom verification, PR #1009
 
@@ -8409,13 +8065,11 @@ Actual Chromium 200% and 400% zoom exposed the sticky question controls covering
 
 **Release dependency for #947.** Chromium lesson-support job 154717267351 failed at the 10-second Hint assertion in `scripts/check-alevel-revise-controls.mjs`. Reproduced on the exact PR head at two different question entry points. Opened separate test-only PR #1011, `8d198082`, to pause the test clock before navigation. All existing wait, feedback and return assertions passed twice locally. Production lesson code and assessment demand are unaffected. After #1011 passes its checks and merges, reconcile the failed diagram branch with main and rerun the hosted gates.
 
-
 ### Chloroplast live verification and Year 7 fair-test measurements
 
 **Updated and verified in production.** #1007 merged at `15c9d0118b9e57a0c2882049177080d719c6e0f3`. Cloudflare build `f856ba61-b4c5-49ce-9b8e-acc97558af39` succeeded. After propagation, the A-level light-dependent reaction lesson served the exact reviewed chloroplast constructor. Four ordinary production journeys (320/1280 px, light/dark) completed the warm-up, placed the four labels by keyboard, received correct feedback and returned from teaching with both partial and checked responses preserved. Inspected the live phone rendering. The uninterrupted stroma leader ends in clear pale-green fluid. The KS3 ramp corrections in #992 are a separate release.
 
 **Updated and verified locally.** #1013 at `e2483479` covers the two separate Year 7 Science Skills figures `fairTest(2)` and `repeatedRuns()` in `public/assets/ks3-step-visuals.js`, ordinary fair-tests lesson. The three horizontal distance arrows now start on the common zero instead of four SVG units past it. The right tips coincide with the illustrative stop markers. The controls and repeats figures had minimum phone type of 12.19/12.95 px, now 14.47 px at 320 px. Checked both lesson figures before and after at 320/390/768/1280 px in both themes and used the keyboard to answer the actual release-point and repeatability questions in all eight combinations. KS3 explanation-visual and site checks passed. GIF no for comparing fixed conditions and readings.
-
 
 ### Year 8 Health and Lifestyle, PR #1014
 
@@ -8426,13 +8080,11 @@ Updated and verified locally on main `15c9d011`. Two authored sources, three fig
 
 #1011 guidance metadata was corrected and the new Guidance contract passed; hosted browser checks remain pending. #992 still awaits its aggregate browser gate, with the long Chromium suite running at this checkpoint.
 
-
 ### KS3 pH readings and current-main discovery
 
 **Updated and verified locally** in #1015, `a64cb0b3`. The ordinary Acids and Alkalis lesson uses `neutralisation()` from `public/assets/ks3-step-visuals.js` to compare pH 3 and 6 with neutral 7. Blue on the final point could suggest an alkaline solution in a lesson about universal indicator. Equal-colour points now have explicit Start/Finish labels. The change arrow spans the corresponding tick positions. Neutral is directly beneath 7, and the existing caption explains that the final solution is still acidic. Compared the lesson at 320/390/768/1280 px in both themes and checked the adjacent answer by keyboard in all eight layouts. Inspected grayscale, native 200% and 400% zoom. The numerical reading is clear without colour or motion. KS3 explanation visual and site checks passed.
 
 Discovery on main `69932914..15c9d011`: no new SVG, PNG or WebP under public in this delta. This file-extension check alone does not establish diagram coverage. Traced the newly added A-level Niche overlap and coexistence Learn route (#994) through its overview and all five step states at 320 and 1280 px. The new teaching record has no step figures; live DOM of the local main-based lesson confirms the only visible SVGs in these steps are Hint button icons. No new static science diagram for that Learn route. #965 changes the A-level immunity and gene-expression Learn routes; responsive inspection of newly routed uses, and other indirect consumers, remains open. #991 is still a separate unmerged owner PR.
-
 
 ### A-level identification diagrams live and immunity Learn reuses
 
@@ -8444,18 +8096,15 @@ Following #957, resolved audit-record conflicts on #984 (`8b173925`), #992 (`42a
 
 **Discovery follow-up for #965.** Traced all 12 A-level gene-expression Learn task cards (genetic code, transcription, translation and mutation) at 320 and 1280 px. Each card rendered its own task title. There were no scientific SVGs, images, canvas figures or role-image elements in those cards. The transcription worked example reuses two semantic tables from `public/alevel/gene-expression-learn/activity.js`. The columns align corresponding triplets across template DNA, coding DNA and mRNA. The row/column headers and direction markers are visible in the first phone table. Count these as one existing worked table pair for discovery, rather than as 12 new diagrams. Challenge, Reteach and other consumers retain separate coverage.
 
-
 ### KS3 Electricity, average speed and states-of-matter discovery
 
 - **Updated and verified locally** in #1017, `dc0505c1`. `electromagnet()` in `public/assets/ks3-step-visuals.js`, second key idea in the ordinary Electricity lesson. Removed the hollow leader-end marker which resembled a switch contact. Repositioned the coil and clip labels beside their objects using black type. The conductor path, component symbols, colour of the drawing, alt and assessment are preserved. Compared before/after in four widths and both themes, inspected grayscale, 200% and 400% native zoom, and checked positive keyboard feedback in eight placements. KS3 route, site and diagram-mapping checks passed. The remaining pedagogical recommendation is in the GIF list.
 - **Reviewed — no change.** `speedTimeline()` in that file, `/ks3/lesson/?topic=journey-speed`. In the 10 m / 5 s example the distance ticks are evenly spaced at 2 m and the 1 s arrow spans the first interval. The caption distinguishes the illustrated average from a claim of constant speed. The adjacent question uses a different distance. Measured at 320/390/768/1280 px in both themes and inspected phone and desktop renders. Smallest supporting text at 320 px was 14.66 px. A static scale supports comparison without replay.
 - **Discovery correction** on main `0b1de6dd`. The earlier rows for `meltingGraph()` and `warmingParticles()` describe a previous Particles and their Behaviour lesson. The current ordinary and guided routes bypass the old temperature mapping in `explanationVisual()`. At 320 and 1280 px both routes contained the melting interactive, the solid-vibration and liquid-motion figures, the liquid/gas comparison and four existing media stills. Neither legacy temperature figure was present. No current layout or GIF change for those two legacy helpers. Remaining discovery covers indirect consumers elsewhere.
 
-
 ### A-level pressure receptor release refresh, PR #541
 
 **Updated and verified locally.** Merged current main into the PR at `5e622808`. Its only product difference from `0b1de6dd` is the three inner lamella outline colours in `public/alevel/catchup-response-figures.js`. Re-exercised the ordinary `/alevel/#catchup-a6-pacinian` lesson before and after at 320/390/768/1280 px in both themes. The three strokes have 3.27:1 contrast with the fill, up from 2.37:1. Both labels measure at least 14.24 px in the narrow views. Inspected grayscale and actual 200%/400% zoom. Keyboard Start questions and return to the figure passed at both magnifications. Site and visual-integrity checks passed. Updated the PR evidence to meet current guidance. Hosted checks and production verification are pending.
-
 
 ### GCSE rate graphs delivered and checked in production
 
@@ -8471,19 +8120,16 @@ Inspected all three live phone renders. Scale text on the last two sources measu
 
 #947 now includes that test dependency at `5bc30bd4`. The integrated head passed the A-level Revise controls check at 320/1280 px and all 90 mitochondrial width/theme/label-state checks. The figure source matches the previously reviewed candidate. Fresh hosted checks are pending.
 
-
 ### A-level paired calibration and hot colorimeter graphs on current main
 
 - **Updated and verified locally.** #535, `4c11af47`, updates the scale for two pairs from `calSVG` in `public/alevel/glucose-calibration/index.html`. The RP11 Explore optical-blank question previously compared maxima of 1.4 and 1.8. Both now use 1.8. The filter question previously compared maxima of 1.0 and 0.6. Both now use 1.0. This makes equal distances represent equal changes in absorbance within each pair. Exercised eight ordinary lesson journeys per version (two questions, 320/1280 px, both themes). Checked tick identity, keyboard answer feedback and focus return after closing the magnifier. Compared phone and desktop renders. The retained RP11 Chromium journey and site check passed. #534 edits a different part of the same file and its current head merges cleanly in a merge-tree check. Small type and phone magnifier panning remain deferred. A GIF would impede this side-by-side comparison.
 - **Updated and verified locally.** #554, `15911f56`, updates the hot comparison from `graph()` in `public/alevel/enzyme-rate/colorimeter/index.html`. In steps 7 and 8, the dashed tangent key is now fully visible in free space and the 40 °C label clears the time axis. Plotted values and the fixed endpoint are preserved. Checked both steps before and after at 320/390/768/1280 px in both themes, including SVG text bounds, page reflow and keyboard answers. Inspected the plots with and without the endpoint guide. The ten-task practical, opening accessibility and site checks passed. **P1 deferred** for the broader mobile graph treatment: the smallest type at 320 px is 6.37 CSS px. Keep these plots static so learners can compare the tangent and curves at their own pace.
-
 
 ### A-level data-table discovery and native zoom follow-up
 
 Resolved the #606 discovery row for the installed A-level glucose-evidence Challenge and Independent Practice contexts on `13883c06`. Visited all eleven Challenge task URLs and the separate practice page at 320 and 1280 px. Challenge reuses the meal-response and muscle-uptake tables. Independent Practice has three tables for the dose, liver response and assay. No scientific image, canvas, SVG or role-image rendered in these task regions. Inspected the phone muscle table and verified keyboard horizontal access to the last column of the meal table. These are semantic evidence tables. No diagram edit or GIF candidate.
 
 #554 follow-up: actual Chromium 200% and 400% zoom on the hot graph with the fixed endpoint yielded 640 and 320 CSS px viewports, respectively. Inspected both graph renders. Both curve labels and the complete tangent key remained visible, the page fitted and the adjacent keyboard answer returned correct feedback. Default phone text size remains the recorded P1.
-
 
 ### Year 9 active-site visibility and fair-test delivery
 
@@ -8501,7 +8147,6 @@ Resolved the #606 discovery row for the installed A-level glucose-evidence Chall
 
 After #992 deployed, reconciled the overlapping inventory entries with main on #952 (`65f32799`), #1017 (`fbae6ef0`) and #947 (`c3c098b1`). The alveoli comparison passed its two-theme keyboard/contrast check, the electromagnet passed its eight ordinary lesson checks and the mitochondrion passed all 90 label placements and the retained Revise controls check. Site validation passed on all three heads. Fresh hosted checks are pending. #554's PR description now includes its current-base ownership check and native zoom evidence; the corrected Guidance contract passed.
 
-
 ### Year 9 reading an enzyme rate–temperature graph
 
 **Updated and verified locally.** `enzymeRateGraph()` in `public/assets/school-catchup-visuals.js` supplies the graph in “Reading the graph” in the Year 9 Enzymes and temperature lesson. The adjacent question asks pupils to identify the temperature at the highest rate. P2: phone ticks measured 12.41–12.46 CSS px. All graph labels now measure at least 14.89 px at 320 px. P1 assessment equivalence: the accessible description previously stated the answer. It now gives axis scale and approximate curve heights so pupils can compare the plotted positions. Checked those heights against the authored arbitrary-scale data. The curve, options and feedback are preserved. A GIF would make it harder to compare fixed positions.
@@ -8511,7 +8156,6 @@ After #992 deployed, reconciled the overlapping inventory entries with main on #
 **Reviewed — no change to the denatured enzyme figure.** Revisited the historical #713 source, `enzymeExample(true,false)`, in the current production Enzymes and temperature lesson. The ordinary URL, explicit Year 9 URL and guided query all displayed the standalone hot figure beside the denaturation question at 320 and 1280 px. None rendered the historical Cool/Warm/Heat selector at that location. The unchanged substrate is separated from the changed pocket. The dark leader reaches its sloping edge. All six placements had at least 16.60 px type; inspected the phone render. Count these as one source. The static view suits recognition of the shape change. This does not establish reachability of old cool/warm selector states elsewhere.
 
 **Updated and verified in production.** #1016 merged at `d6055d83fed5282ba85cc08bb3659f8b9743482c`; production build `987cb9fe-f270-4b7a-b55b-da9a69022840` succeeded. Checked the three A-level immunity Learn figures in their recognition, clonal-selection and immune-memory questions at 320/1280 px in light and dark. All twelve had labels at least 14 CSS px and no text or document overflow. Keyboard responses gave correct feedback. Inspected the three phone-dark figures.
-
 
 ### RP1 colorimeter graph detail, PR #554
 
@@ -8530,20 +8174,17 @@ Inspected the still with its teaching caption at phone and desktop sizes. Rechec
 
 #541 release checkpoint: the browser job on `5e622808` timed out at the F170 glucose-teaching return test (line 35 after the line 81 call). The pressure-receptor PR has no Human Biology product or route-test changes. The same test passed locally on the exact PR head. The failed hosted jobs of workflow 50180854691 were requeued once. Merge remains gated on the new results.
 
-
 ### RP11 Apply calibration assessments, PR #534
 
 **Updated and verified locally at `f64be2dd`.** The two sources above serve three questions. In a3, the former text alternative gave the endpoints of a curve and Sample W’s 50% transmission. Many curves share those endpoints. The optional table includes 41.7% at 6 and 56.2% at 8 mmol dm⁻³ among all six standards, so pupils can estimate the concentration using adjacent readings. The supernatant questions have the equivalent absorbance table. Both use the plotted data and report the sample’s measured reading. Neither supplies a sample concentration. Keep both graphs static for comparison and interpolation.
 
 Reviewed before and after through ordinary Apply navigation at 320, 390, 768 and 1280 px in light and dark themes. At 320 px the smallest graph label increased from 8 to 9.75 CSS pixels. Checked table headers and values, label bounds and collisions, page overflow, keyboard enlargement, focus return, submission, feedback and progression. Repeated all three questions at native Chromium 200% and 400% zoom and inspected enlarged renders. Four non-Apply renderer outputs matched the main baseline. The retained full RP11 Chromium journey, revised Apply regression, site check and diff check passed. Integration rehearsal with #535 passed. Manual screen-reader testing and production verification remain open.
 
-
 ### RP3 Apply error bars, PR #540
 
 **Updated and verified locally at `85c44d50`.** Reconciled the earlier label fix with the current question in `public/alevel/water-potential/index.html` (`DIAG.bars`). Kept main’s neutral text alternative and its distinction between the sign of the mean and the spread of three measured values. The 0.3 mol dm⁻³ bar reaching zero cannot establish that a measured cylinder gained mass. The axes and six means, SD bars and table rows remain available for inspection. A GIF would add no information to this assessment.
 
 Completed the three preceding numerical questions and the interpretation question by keyboard, on both main and the PR at 320/390/768/1280 px in both themes. At 320 px minimum label size rose from 7.4 to 10.5 CSS pixels. Label bounds intersected before and were clear after at all four widths. No label clipping or page overflow. Inspected the graph at native Chromium 200% and 400% zoom and checked correct feedback. The retained RP3 journey, site check and diff check passed. Manual screen-reader and colour-vision testing, plus production verification, remain open.
-
 
 ### RP9 gas syringe assessment, PR #533
 
@@ -8552,7 +8193,6 @@ Completed the three preceding numerical questions and the interpretation questio
 At 320 px the smallest label increased from 9.9 to 12.3 CSS pixels. Checked both states at 320/390/768/1280 px in both themes, with keyboard feedback, label bounds, intersections, page width and shape containment of the leader endpoints. Inspected phone and desktop renders. The RP9 regression, site check, diff check and integration rehearsals with #531 and #532 passed. The two fixed questions assess how to interpret the set-up, so keep a static view. Production and manual screen-reader checks remain open.
 
 **RP11 paired scales verified in production.** #535 merged as `dc803bd00974e3a9c7e2c28ce34e0718ad2f24b7`. Cloudflare production build `27f05baa-ff04-473f-9371-98f18c52d8fb` succeeded. Completed eight ordinary Explore journeys at narajos.com: the optical-blank and filter questions, 320/1280 px, light/dark. Each journey checked identical ticks across the pair, successful prediction and final feedback, keyboard magnification with focus return, and page width. Inspected live rendered pairs. The updated source rows are `PAIRS.blank` and `PAIRS.filt`; keep them static for direct comparison.
-
 
 ### RP9 indicator reference and Year 9 enzyme release
 
@@ -8575,7 +8215,6 @@ RP9 follow-up: inspected the indicator chart at 320 px under grayscale, deuteran
 RP7 Apply plates: #536 at `27f16e2e` adds the millimetre unit, separates the starting-line and unmoved-spot leaders, and increases label clearance. Both plates retain their plotted distances. Checked all five questions and the numerical retries at 320/390/768/1280 px in both themes, plus native 200%/400% zoom, keyboard feedback, magnifier focus return and page fit. RP7 browser checks and site check passed locally. Hosted CI and production remain pending.
 
 Production verification: #947 merged as `db407ac470dc5cf35392f281ba123778bd1530cf`; its production build passed. The mitochondrial assessment passed normal lesson entry, partially labelled and checked return journeys, and label clearance at 320/768/1280 px in both themes. #1020 merged as `2eb369346a7da41c07e7a12e65ec1ddf9cc1b2e0`; its production build passed. The Year 9 enzyme-rate graph and keyboard question passed at 320/390/768/1280 px in both themes. Manual screen-reader checks remain.
-
 
 ### Release reconciliation after the inline-figure and RP9 label updates
 
@@ -8732,9 +8371,25 @@ Changes marked (T) were asked for by Dr Narajos after seeing the drawings.
 - **Bacterial cell (T):** circular DNA as one long tangled loop, twisted plasmids, very small ribosomes, two flagella and a capsule. The caption says that only some bacteria have a slime capsule, plasmids or flagella.
 - **Osmosis chain:** the vacuole shrank while the membrane stayed against the wall. The membrane now pulls away from the wall, with outside solution in the gap. The cell is drawn about halfway between incipient and full plasmolysis (T).
 - **Antibody structure (two copies):** the disulfide bridge line crossed a chain. One drawing is now used in both places, with a clear path to each part. The variable and constant regions are marked with square brackets (T).
-- **Mycorrhiza:** arrows lay over the hyphae. The root is now drawn as green cells and the fungus as purple hyphae, each under its own bracket, so that they read as two organisms (T). Hyphae grow between and into root cells, and reach further into the soil than a root hair. Water and inorganic ions move inside a hypha to the root, and carbohydrates to the fungus.
+- **Mycorrhiza:** arrows lay over the hyphae. The root is now drawn as green cells and the fungus as purple hyphae, each under its own bracket, so that they read as two organisms (T). Hyphae grow between and into root cells, and reach further into the soil than a root hair. Water and inorganic ions move inside a hypha to the root, and carbohydrates to the fungus. The lesson is about phosphorus, so the drawing now follows phosphate ions from rock, through a hypha, to the plant, in exchange for carbohydrates (T). Mycorrhizal fungi can release phosphate from minerals with acids; the caption says "some".
 - **Villus:** now shows the single layer of epithelial cells, microvilli, a continuous capillary loop and a central lacteal. The lumen is at the top. The capillary is one colour, because the figure is not about oxygenation (T).
 - **Science Dictionary:** 13 pictures copied from lesson drawings retaken with `scripts/capture-keyword-drawings.mjs`: apex of the heart, SAN, AVN, ATP, eukaryotic cell, prokaryotic cell, competitive and non-competitive inhibition, DCPIP, transcription, gill filament, independent segregation and villus.
+
+## 25 December 2026: GCSE Biology Learn drawings
+
+Every drawing in the 75 GCSE Biology Learn lessons was looked at at phone width, using the rules from Dr Narajos's review of the A-level drawings. New drawings are in `public/assets/gcse-learn-biology-drawings.js`.
+
+- **Lessons that had no drawing (6 added):** diffusion; a bacterial cell; meiosis; putting the insulin gene into bacteria; the carbon cycle; negative feedback for thyroxine.
+- **Redrawn (6):**
+  - Active transport was an arrow drawn across a bar chart. It now shows a root hair cell in soil, with few ions outside and many inside.
+  - Alveolus: gases moved between a dome and a flat tube. It now has a wall one cell thick and a capillary that curves round it.
+  - Enzyme: now a circle with a wedge-shaped active site (Dr Narajos's preferred style).
+  - Xylem and phloem were arrows with words only. They are now two tubes in a plant.
+  - Reflex arc was a list of boxes. It now follows Dr Narajos's whiteboard drawing: each neurone named in its own colour, cell body of the sensory neurone on a stalk, cup-shaped ends.
+  - Synapse: neurones have rounded ends, and the arrow shows the chemical diffusing across.
+- **Labels** in the other Biology drawings are in lower case, except graph axes, headings in flow charts and abbreviations.
+- **Meiosis:** two chromatids have swapped their tips, because without this the four gametes in the drawing would be two identical pairs.
+- **Checked and kept:** the other 35 drawings and graphs.
 
 ## 25 December 2026: A-level kidney drawings
 
