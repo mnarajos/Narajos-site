@@ -188,7 +188,7 @@ export const gcseLearnTextC5 = {
   parts: [
    ["Why crack", "Fractional distillation gives more long-chain hydrocarbons than industry needs. There is more demand for short chain hydrocarbons, such as petrol. Cracking breaks long chains into shorter, more useful molecules."],
    ["How", "In catalytic cracking, the hydrocarbon vapour is passed over a hot catalyst. In steam cracking, the vapour is mixed with steam at a high temperature. Cracking is a thermal decomposition reaction. It makes alkanes and alkenes. For example, C₁₀H₂₂ → C₈H₁₈ + C₂H₄."],
-   ["Alkenes", "Alkenes are hydrocarbons with a carbon–carbon double bond, C=C. They are unsaturated. Alkenes are more reactive than alkanes. The general formula is CₙH₂ₙ. The alkenes are ethene, propene, butene and pentene."],
+   ["Alkenes", "Alkenes are hydrocarbons with a carbon–carbon double bond, C=C. They are unsaturated. Alkenes are more reactive than alkanes. The general formula is CₙH₂ₙ. Ethene and propene are examples. You do not need to learn the names of individual alkenes."],
    ["Test", "Bromine water is orange. It turns colourless when it is shaken with an alkene, and it stays orange with an alkane."]
   ],
   watch: "An alkane is saturated and does not decolourise bromine water. An alkene is unsaturated, and it does.",

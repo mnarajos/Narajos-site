@@ -18,9 +18,9 @@ export const gcseLearnTriple = {
     ["To warm the loop so that the bacteria grow faster", "A hot loop would kill the bacteria being transferred, so the loop is left to cool first."],
     ["To kill the bacteria that are going to be grown", "Those are the bacteria you want to keep alive. The loop is sterilised before it picks them up."],
     ["To dry the loop so that more bacteria stick to it", "Drying is not the reason. The flame is used to sterilise the loop."]]},
-  {teach: ["Choosing a safe temperature", "In schools, cultures are generally incubated at 25 °C. Bacteria that are harmful to humans grow well at 37 °C, which is human body temperature. Incubating at 25 °C makes it less likely that harmful bacteria will grow."],
+  {teach: ["Choosing a safe temperature", "In school and college laboratories, cultures are incubated at no more than 25 °C. Bacteria that are harmful to humans grow well at 37 °C, which is human body temperature. Incubating at 25 °C makes it less likely that harmful bacteria will grow."],
    hint: "Compare 37 °C with the temperature of the human body.",
-   question: ["Why are cultures in schools generally incubated at 25 °C and not at 37 °C?", "To reduce the growth of bacteria that harm humans", "37 °C is human body temperature, so bacteria that harm humans grow well at it.",
+   question: ["Why are cultures in schools incubated at no more than 25 °C, and not at 37 °C?", "To reduce the growth of bacteria that harm humans", "37 °C is human body temperature, so bacteria that harm humans grow well at it.",
     ["To kill all of the microorganisms in the Petri dish", "Bacteria still grow at 25 °C. Unwanted microorganisms are killed by sterilising before use."],
     ["To stop condensation dripping onto the agar gel", "Storing the dish upside down stops condensation dripping onto the agar."],
     ["To make the bacteria divide as often as possible", "Many bacteria divide more often at 37 °C. The lower temperature is used for safety."]]}
