@@ -26,12 +26,12 @@ export async function checkHumanAssessment(browser, base) {
       first: {}, outcomes: {}, objectiveFirst: {}, retries: {}, hintsUsed: {}
     })), [session, originalRun, diagnostic]);
     await page.reload();
-    const misleading = page.getByRole("radio", { name: /establishes disease and follow-up/ });
+    const misleading = page.getByRole("radio", { name: /he needs to start treatment/ });
     assert.match(await misleading.locator("..").innerText(), /^B/);
     await misleading.locator("..").tap();
     assert.equal(await page.locator("[data-feedback-heading]").count(), 0, "Selection must not submit");
     await action("check").press("Enter");
-    const note = page.getByText("A positive screen can be a false positive. Diagnosis investigates whether the condition is present.", { exact: true });
+    const note = page.getByText("A screening test can give a false positive.", { exact: true });
     await note.waitFor();
     assert.equal(await page.locator(".k-model").count(), 0, "Wrong-check feedback must not expose the model answer");
     assert(await page.locator("[data-feedback-heading]").evaluate(el => document.activeElement === el));

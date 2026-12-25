@@ -57,7 +57,7 @@ var additions=[
     "correct": 0,
     "model": "It forms a physical barrier to pathogen entry.",
     "explain": "Intact skin is a first-line physical defence, part of the innate immune system.",
-    "misconception": "A barrier is non-specific; producing antigen-specific antibodies belongs to adaptive immunity.",
+    "misconception": "The skin does not make antibodies.",
     "hintCue": "Consider whether intact skin must recognise a particular antigen before protecting the body."
   },
   {
@@ -76,7 +76,7 @@ var additions=[
     ],
     "model": "Recognition → engulfment → fusion with lysosome → digestion.",
     "explain": "Neutrophils and macrophages can engulf pathogens and digest material within intracellular compartments.",
-    "misconception": "Antibodies may help recognition, but they do not themselves engulf bacteria.",
+    "misconception": "Antibodies do not engulf bacteria. Phagocytes do.",
     "hintCue": "Identify the step that brings the pathogen inside the cell before enzymes can digest it."
   },
   {
@@ -96,7 +96,7 @@ var additions=[
     "correct": 0,
     "model": "Mast cell",
     "explain": "Activated mast cells release histamine and other mediators that contribute to local inflammation and allergy symptoms.",
-    "misconception": "Plasma cells mainly secrete antibodies; they are not the main histamine-releasing cells in tissues.",
+    "misconception": "Plasma cells make antibodies. They do not release histamine.",
     "hintCue": "Think of the granule-containing cells found in tissues that contribute to immediate allergic reactions."
   },
   {
@@ -150,7 +150,7 @@ var additions=[
     ],
     "model": "Specific binding; complexes can aid immune clearance.",
     "explain": "Antibodies bind specific antigenic sites; the resulting complexes can neutralise targets or help other immune mechanisms remove them.",
-    "misconception": "Antigens do not transform into antibodies, and erythrocytes do not produce immunoglobulins.",
+    "misconception": "An antigen does not turn into an antibody.",
     "hintCue": "What recognises a particular part of an antigen, and how might that help other immune cells?"
   },
   {
@@ -170,7 +170,7 @@ var additions=[
     "correct": 0,
     "model": "The immune response mistakenly targets self tissues.",
     "explain": "Autoimmunity involves inappropriate immune responses against components of the person's own body.",
-    "misconception": "An immunodeficiency is impaired defence; it is not the same as an autoimmune attack on self.",
+    "misconception": "An immunodeficiency is a weak immune system. It is not an attack on the body’s own cells.",
     "hintCue": "Whose tissues are affected by the immune response in this condition?"
   },
   {
@@ -201,7 +201,7 @@ var additions=[
     ],
     "model": "Primary → inherited defect; acquired → develops later; autoimmune → self tissue; rejection → donor tissue.",
     "explain": "Problems with immune function can involve insufficient defence or an inappropriate immune response against particular targets.",
-    "misconception": "An autoimmune disease should not be described as a general lack of immunity.",
+    "misconception": "In an autoimmune disease, the immune system is active, but it attacks the wrong target.",
     "hintCue": "Ask whether the issue is too little defence, a response against self, or recognition of donor tissue."
   },
   {
@@ -278,18 +278,18 @@ var additions=[
     "section": "3.2.2",
     "type": "single",
     "level": "apply",
-    "stem": "What is the main role of mRNA delivered by an mRNA vaccine?",
+    "stem": "What does the mRNA in an mRNA vaccine do?",
     "options": [
-      "It instructs some recipient cells to make a selected antigen",
-      "It directly supplies ready-made antibodies to the recipient",
-      "It acts as a living attenuated bacterium in the body",
-      "It inserts itself into the recipient's chromosomal DNA"
+      "It tells cells how to make an antigen.",
+      "It gives the body ready-made antibodies.",
+      "It puts weakened pathogens into the body.",
+      "It changes the DNA in the person’s cells."
     ],
     "correct": 0,
-    "model": "Instructions for making a selected antigen",
-    "explain": "Delivered mRNA can be translated by cells into a protein antigen, which can provoke an adaptive immune response.",
-    "misconception": "mRNA vaccination does not require integration into the cell's chromosomal DNA.",
-    "hintCue": "Think about what ribosomes do with a messenger RNA molecule."
+    "model": "It tells cells how to make an antigen.",
+    "explain": "Ribosomes in the cell use the mRNA to make the antigen. The immune system then responds to it.",
+    "misconception": "The mRNA does not change a person’s DNA.",
+    "hintCue": "What do ribosomes do with mRNA?"
   },
   {
     "id": "f171-vaccine-live",
@@ -325,7 +325,7 @@ var additions=[
     "correct": 0,
     "model": "Improve quality of life and relieve suffering.",
     "explain": "Palliative care can manage symptoms and support quality of life alongside other appropriate care, not solely at the very end of life.",
-    "misconception": "Palliative care is not synonymous with giving up all disease-directed treatment.",
+    "misconception": "Palliative care does not mean that all other treatment stops.",
     "hintCue": "Distinguish control of symptoms and distress from removal of the disease's underlying cause."
   },
   {
@@ -366,18 +366,18 @@ var additions=[
     "section": "4.2.2",
     "type": "single",
     "level": "apply",
-    "stem": "Why are measurements repeated under similar conditions when monitoring a chronic condition?",
+    "stem": "A patient has a chronic condition. Why are measurements repeated under similar conditions?",
     "options": [
-      "To compare change over time more meaningfully",
-      "To check whether the condition has been cured",
-      "To find the single reading closest to the true value",
-      "To avoid asking the patient about symptoms"
+      "To see how the condition changes over time",
+      "To check that the condition has been cured",
+      "To find one reading that is the true value",
+      "To replace questions about symptoms"
     ],
     "correct": 0,
-    "model": "To make changes over time more comparable.",
-    "explain": "Standardised repeat measurements help distinguish trends from variation caused by technique or changing conditions.",
-    "misconception": "A series of results needs interpretation; identical values are not expected or necessary.",
-    "hintCue": "Think about whether a difference between visits reflects the patient or a changed measurement method."
+    "model": "To see how the condition changes over time",
+    "explain": "If the conditions are the same, a change in the results probably comes from the patient.",
+    "misconception": "Results do not need to be the same each time. Look for a pattern.",
+    "hintCue": "A chronic condition lasts for a long time. What can happen to it?"
   },
   {
     "id": "f171-pkd-physiology",
@@ -386,12 +386,12 @@ var additions=[
     "section": "1.2.1",
     "type": "single",
     "level": "apply",
-    "stem": "Polycystic kidney disease damages kidney tissue over time. Which body function may be reduced?",
-    "options": ["Removing metabolic wastes and regulating body-fluid composition","Secreting digestive enzymes into the small intestine","Moving air into and out of the lungs during breathing","Producing antibodies in the lymph nodes and spleen"],
+    "stem": "Polycystic kidney disease damages the kidneys over time. Which function becomes weaker?",
+    "options": ["Removing urea from the blood","Digesting food in the small intestine","Moving air into and out of the lungs","Making antibodies against pathogens"],
     "correct": 0,
-    "model": "Kidney filtration and regulation of body-fluid composition.",
-    "explain": "Loss of functioning kidney tissue can impair removal of wastes and regulation of water and dissolved ions.",
-    "misconception": "The kidney's main role is not the digestion of food or ventilation of the lungs.",
+    "model": "Removing urea from the blood",
+    "explain": "Healthy kidneys filter the blood. They remove urea and control the balance of water and salt.",
+    "misconception": "The kidneys do not digest food, and they do not move air.",
     "hintCue": "What normally passes through the kidneys, and how do they help maintain the internal environment?",
     "samAligned": false
   },
@@ -409,7 +409,7 @@ var additions=[
     ],
     "model": "Malaria can destroy infected erythrocytes; reduced red-cell mass decreases oxygen-carrying capacity.",
     "explain": "Connect the pathogen's effect on a particular blood cell to the physiological consequence, rather than listing symptoms.",
-    "misconception": "Anaemia is not caused simply by an absence of oxygen in inhaled air.",
+    "misconception": "In anaemia, there is enough oxygen in the air. The blood carries too little of it.",
     "hintCue": "Identify which blood cells Plasmodium infects and what those cells normally transport.",
     "samAligned": false
   },
@@ -420,18 +420,18 @@ var additions=[
     "section": "2.3",
     "type": "single",
     "level": "core",
-    "stem": "Why is routine vaccination primarily a preventative intervention?",
+    "stem": "Why is vaccination a preventative treatment?",
     "options": [
-      "It prepares specific immune responses before a later infection",
-      "It treats the symptoms once an infection has started",
-      "It kills the pathogens already inside the body",
-      "It restores organs already damaged by a disease"
+      "It gives immunity before an infection.",
+      "It treats the symptoms of an infection.",
+      "It kills pathogens that are already in the body.",
+      "It repairs organs that a disease has damaged."
     ],
     "correct": 0,
-    "model": "Vaccination primes adaptive immunity in advance of future exposure.",
-    "explain": "Vaccination aims to reduce the risk or severity of subsequent illness by stimulating an antigen-specific immune response.",
-    "misconception": "Vaccination is generally preventative, not a treatment that immediately cures an existing infection.",
-    "hintCue": "Consider the timing: how does the immune system change before the pathogen is encountered?",
+    "model": "It gives immunity before an infection.",
+    "explain": "The immune system makes memory cells after a vaccine. They are ready before the pathogen enters.",
+    "misconception": "A vaccine does not cure an infection that a person already has.",
+    "hintCue": "Is a vaccine given before or after an infection?",
     "samAligned": false
   },
   {
@@ -520,18 +520,18 @@ var additions=[
     "section": "4.2.1",
     "type": "single",
     "level": "apply",
-    "stem": "Why might an asthma clinic monitor a patient's breathing measurements over several visits?",
+    "stem": "Why does an asthma clinic measure a patient’s breathing at every visit?",
     "options": [
-      "To recognise changes in control and inform care decisions",
-      "To check that the readings are the same at each appointment",
+      "To see if the treatment controls the asthma",
+      "To check that every reading is the same",
       "To show that the asthma has been cured",
-      "To avoid asking about symptoms and triggers"
+      "To find out which other person gave them asthma"
     ],
     "correct": 0,
-    "model": "Monitor changes and help guide care.",
-    "explain": "Repeated measurements, interpreted alongside symptoms and context, may reveal deterioration or improvement in asthma control.",
-    "misconception": "A single reading does not capture the whole clinical picture, and physiological measurements naturally vary.",
-    "hintCue": "Think about how a trend across visits can be more useful than one isolated result.",
+    "model": "To see if the treatment controls the asthma",
+    "explain": "Asthma changes over time. Results from several visits show if it is getting better or worse.",
+    "misconception": "One reading does not show if asthma is under control.",
+    "hintCue": "What can several results show that one result cannot?",
     "samAligned": false
   },
   {
@@ -541,18 +541,18 @@ var additions=[
     "section": "1.3.1",
     "type": "single",
     "level": "core",
-    "stem": "Which route is most relevant to the spread of infectious pulmonary tuberculosis?",
+    "stem": "How does TB of the lungs usually spread?",
     "options": [
-      "Inhaling airborne particles containing the bacterium",
-      "Receiving a bite from an infected tick",
-      "Swallowing food containing a tapeworm egg",
-      "Touching intact skin briefly without exposure to respiratory particles"
+      "By breathing in droplets from a cough",
+      "By a bite from an infected tick",
+      "By eating food that contains tapeworm eggs",
+      "By shaking hands with an infected person"
     ],
     "correct": 0,
-    "model": "Inhaling airborne particles containing Mycobacterium tuberculosis.",
-    "explain": "Pulmonary TB can spread through inhalation of infectious airborne particles released by someone with infectious disease.",
-    "misconception": "The mode of transmission depends on the pathogen; tick-borne and helminth infections spread differently.",
-    "hintCue": "Consider the organ system primarily affected and how particles from the respiratory tract travel.",
+    "model": "By breathing in droplets from a cough",
+    "explain": "The bacteria leave the lungs in tiny droplets when a person coughs. Another person can breathe them in.",
+    "misconception": "Each pathogen spreads in its own way. Ticks do not spread TB.",
+    "hintCue": "Which organ is infected? How could the bacteria leave it?",
     "samAligned": false
   },
   {
@@ -995,22 +995,22 @@ additions.push(...[
   },
   {
     "id": "visual-f171-cast-followup",
-    "hintCue": "Consider whether the fracture can maintain its alignment during healing without extra support.",
+    "hintCue": "What must the bones do while they heal?",
     "unit": "f171",
     "area": 2,
     "section": "2.1",
-    "stem": "Two fractures have similar positions. What difference would be most relevant to considering additional fixation?",
-    "model": "How stable the bone ends are after alignment",
-    "explain": "Stability and maintenance of alignment are relevant to the method of support.",
-    "misconception": "The choice depends on characteristics of the fracture and the person, not the cast colour.",
+    "stem": "Two fractures look similar on X-rays. Which difference could mean that one patient needs plates or screws?",
+    "model": "How stable the bone ends are",
+    "explain": "If the bones can move out of line, a cast may not be enough. Plates or screws hold them in place.",
+    "misconception": "Not every broken bone needs plates or screws.",
     "level": "apply",
     "samAligned": false,
     "type": "single",
     "options": [
-      "How stable the bone ends are after alignment",
-      "Whether both scans are printed at the same scale",
-      "Which cast colour the person prefers",
-      "Whether both forearms were measured on the same day"
+      "How stable the bone ends are",
+      "Which arm the patient uses for writing",
+      "How painful the arm was on the day of the accident",
+      "How many days ago the X-rays were taken"
     ],
     "correct": 0
   },
@@ -1168,24 +1168,24 @@ additions.push({
  misconception:"The colour depends on the stain. Use the shape and position of the cells to recognise a tissue."
 },{
  id:"f171-rested-pressure-interpret",independentFollowups:["p-health-bp-repeat-diagnostic"],unit:"f171",area:4,section:"4.2.2",type:"single",level:"apply",
- stem:"A teammate says the first and last visits prove that resting pressure rose. Which conclusion follows from these fictional records?",
+ stem:"A student says that these records show a rise in blood pressure at rest. What do the records show?",
  evidenceTable:{caption:"Systolic readings (mmHg)",columns:["Visit","First","Second","Conditions"],
   rows:[["1","132","134","Rested"],["2","131","133","Rested"],["3","151","Missing","Just after cycling"]],focus:[[0,3],[1,3],[2,3]]},
- options:["The rested readings overlap. Visit 3 gives insufficient evidence about resting change.","Visit 3 shows a higher resting pressure because the first reading was 151.","The missing value can be treated as zero to estimate the visit 3 mean.","The higher value proves a systematic error in the monitor, which should be recalibrated."],
- correct:0,model:"The comparable rested readings overlap. A measurement under different conditions does not establish a resting trend.",
- explain:"Visits 1 and 2 used comparable conditions. A single post-activity value cannot establish resting pressure. The second value is unknown.",
- optionFeedback:[null,"The conditions differ. The value of 151 was taken after activity, not under the rested conditions used earlier.","Zero is a value. A missing measurement cannot be included as measured evidence.","There is no instrument comparison. A physiological response to exercise could account for the difference."],
- hintCue:"Compare the test conditions before deciding which visits can be compared.",
- misconception:"An association in the record does not identify what caused the difference."
+ options:["The rested readings are similar. Visit 3 does not show the pressure at rest.","The pressure at rest rose, because the reading at visit 3 was 151.","The mean at visit 3 is 75.5 mmHg, because the missing value counts as zero.","The monitor is faulty, because the reading at visit 3 is too high."],
+ correct:0,model:"The rested readings are similar. Visit 3 does not show the pressure at rest.",
+ explain:"Visits 1 and 2 were at rest, and the readings are almost the same. Visit 3 was just after cycling, so it is not a fair comparison.",
+ optionFeedback:[null,"This reading was taken just after cycling, not at rest.","A missing value is not zero. The mean cannot include it.","Exercise raises blood pressure, so the reading may be correct."],
+ hintCue:"Look at the conditions of each visit first.",
+ misconception:"Compare readings only if they were taken under the same conditions."
 },{
  id:"f171-trial-conclusion-interval",independentFollowups:["p-f171-research-designs-diagnostic"],unit:"f171",area:5,section:"5.2",type:"single",level:"stretch",
- stem:"In a fictional randomised trial, a walking aid group improved by 4 m more on average after four weeks. The 95% confidence interval for that difference runs from −3 to +11 m. Which conclusion fits the evidence?",
- options:["The estimated benefit is 4 m, but the interval includes no difference and the trial gives limited long-term evidence.","The result establishes a benefit because most of the interval lies above zero, so the walking aid group did better.","Random allocation guarantees that sampling uncertainty has been removed, so the 4 m difference can be treated as exact.","Four weeks of improvement establish that rare harms are unlikely after a year, so the aid can be judged safe long term."],
- correct:0,model:"The 4 m estimate is uncertain. Compatible values include zero difference. Longer follow-up and adequate sample sizes are needed for longer-term outcomes and rare harms.",
- explain:"Random allocation reduces systematic imbalance on average. It does not remove sampling uncertainty. Trial duration limits the outcomes it can inform.",
- optionFeedback:[null,"The interval includes zero, so the stated result is compatible with no difference.","Random allocation helps make groups comparable. Estimates can still vary between samples.","A short study cannot establish safety at later times or reliably rule out rare events."],
- hintCue:"Consider whether there are plausible values on both sides of no difference and which outcomes were actually observed.",
- misconception:"Separate sampling uncertainty from differences in how groups were formed."
+ stem:"In a trial, patients with a walking aid improved by 4 m more than the control group. The 95% confidence interval is −3 m to +11 m. Which conclusion is correct?",
+ options:["The mean difference was 4 m, but the true difference could be zero.","The aid works, because most of the interval is above zero.","The aid works, because the patients were put into groups at random.","The aid is safe for a year, because it was safe for four weeks."],
+ correct:0,model:"The mean difference was 4 m, but the true difference could be zero.",
+ explain:"The interval goes from −3 m to +11 m, so it includes zero. A larger trial could give a clearer answer.",
+ optionFeedback:[null,"The interval includes zero, so there may be no real difference.","Random groups make the test fair. They do not make the result certain.","A trial of four weeks cannot show the effects after a year."],
+ hintCue:"Is zero inside the interval?",
+ misconception:"Random groups make a trial fair. They do not make the result certain."
 });
 // Context-first method selection uses the same question session and outcome model.
 additions.push({
@@ -1234,13 +1234,13 @@ additions.push({
  hintCue:"Count observed values before choosing the denominator."
 },{
  id:"f171-method-interpret-reading",unit:"f171",area:4,section:"4.2.2",methodOrder:6,type:"single",level:"stretch",
- stem:"A monitor gives three similar readings with a mean of 132 mmHg. A checked reference taken under comparable conditions gives 124 mmHg. Which interpretation is warranted?",
- options:["The monitor shows repeatability within the set. The difference warrants checking its accuracy.","The similar readings establish accuracy. The reference must be wrong.","The monitor readings lack repeatability because they differ from the reference.","The 8 mmHg difference establishes that the person's resting pressure rose."],
- correct:0,model:"Agreement inside the set is evidence of repeatability. Comparison against a checked reference helps assess accuracy.",
- explain:"A close group of readings can share an offset. The measurements compare devices under comparable conditions and do not establish biological change.",
- optionFeedback:[null,"Agreement among readings shows repeatability. A consistent error can remain.","Repeatability compares repeated readings from the monitor. The reference comparison raises a different issue.","The evidence compares measurement methods. It does not establish a change over time."],
- misconception:"Agreement between readings and agreement with a reference answer different questions.",
- hintCue:"Distinguish comparisons within the group of readings from comparisons with the reference."
+ stem:"A monitor gives three similar readings with a mean of 132 mmHg. A checked monitor gives 124 mmHg under similar conditions. What does this show?",
+ options:["The readings are repeatable, but they may not be accurate.","The readings are accurate, because they are similar.","The readings are not repeatable, because the checked monitor shows 124.","The patient’s blood pressure rose by 8 mmHg."],
+ correct:0,model:"The readings are repeatable, but they may not be accurate.",
+ explain:"Repeatable means that the readings agree with each other. Accurate means that they are close to the true value.",
+ optionFeedback:[null,"Similar readings are repeatable. They can all be wrong by the same amount.","The three readings agree with each other, so they are repeatable.","The two monitors were used under similar conditions. The monitors may differ, not the patient."],
+ misconception:"Repeatable does not mean accurate.",
+ hintCue:"First compare the three readings with each other. Then compare them with 124 mmHg."
 });
 additions.push({
  id:"f170-microscopy-preparation-transfer",unit:"f170",area:1,section:"1.1.2",type:"single",level:"apply",
@@ -1253,15 +1253,15 @@ additions.push({
  hintCue:"Decide whether the evidence needs to show fine structure or movement over time."
 },{
  id:"f171-expiratory-evidence-transfer",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
- stem:"Two fictional records show technically acceptable readings under comparable conditions. Which comparison is supported?",
+ stem:"The table shows readings from two people. Which statement do the readings support?",
  evidenceTable:{caption:"Fictional respiratory measurements",columns:["Record","Peak expiratory flow (L/min)","Volume expired in the first second (L)","Estimated oxygen saturation (%)"],
   rows:[["A","400","2.0","97"],["B","400","2.6","97"]],focus:[[0,2],[1,2]]},
- options:["A and B must have expelled the same volume in the first second.","B had the higher peak expiratory flow, because it expelled more air overall.","B expelled more air in the first second, despite reaching the same recorded peak flow.","B achieved higher oxygen saturation because the expired volume was larger."],
- correct:2,model:"Record B shows 2.6 L in the first second, compared with 2.0 L in A. The highest measured flow was the same.",
- explain:"Peak expiratory flow is the highest recorded rate. The volume over the first second depends on flow throughout that second. The recorded saturations are also equal.",
- optionFeedback:["The first-second volumes are shown in their own column. A matching peak rate does not imply matching volumes.","The peak-flow column is 400 L/min for both records.",null,"The recorded estimates are both 97%. Volume expired is a different measurement."],
- misconception:"A peak rate and the amount moved over an interval are different measurements.",
- hintCue:"Find the column measuring the amount of air moved in the first second."
+ options:["A and B breathed out the same volume in the first second.","B had a higher peak flow, because it breathed out more air.","B breathed out more air than A in the first second.","B had more oxygen in the blood, because it breathed out more air."],
+ correct:2,model:"B breathed out more air than A in the first second.",
+ explain:"Peak flow is the fastest flow of air. The volume in one second is a different measurement.",
+ optionFeedback:["The volume in the first second was 2.0 L for A and 2.6 L for B.","The peak flow was the same for A and B.",null,"The oxygen saturation was the same for A and B."],
+ misconception:"Peak flow and the volume in one second are different measurements.",
+ hintCue:"Find the column with the volume of air in the first second."
 });
 additions.push({
  id:"f170-cell-counting-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2.counting",type:"single",level:"apply",
@@ -1275,24 +1275,24 @@ additions.push({
  hintCue:"Decide what distinguishes the intact cells in this particular mixture."
 },{
  id:"f171-hiatus-mechanism-transfer",figure:"practice-hiatus",unit:"f171",area:1,section:"1.2.1",catchup:"1.2.1.hiatus",type:"single",level:"apply",
- stem:"A fictional image shows the stomach junction above the diaphragm. After a meal, stomach contents are detected in the lower oesophagus and the person reports a sour taste. Which mechanism best connects the findings?",
- options:["The shifted junction increases acid secretion, which explains the findings even with an effective reflux barrier.","The findings are better explained by a sensitive oesophagus, with no change in the movement of stomach contents.","The raised junction establishes that slowed gastric emptying is driving reflux after meals.","Displacement can weaken the barrier to backflow, allowing stomach contents to reach the oesophagus."],
- correct:3,model:"Weaker resistance to backflow can explain why stomach contents reached the oesophagus.",
- explain:"The junction normally works with the diaphragm to reduce reflux. If the two no longer align, the barrier can be less effective. Finding a hernia on its own would not establish that reflux occurred.",
- optionFeedback:["The evidence records the presence of stomach contents in the oesophagus. Increased secretion was not measured.","Sensitivity might affect how the person feels. It does not explain the detected movement of contents.","The observations show reflux but do not measure how quickly the stomach empties.",""],
+ stem:"A scan shows that the top of a patient’s stomach is above the diaphragm. After a meal, stomach contents enter the oesophagus and the patient has a sour taste. Which explanation fits?",
+ options:["The stomach makes more acid when it is in the chest.","The oesophagus is sensitive, but nothing has entered it.","Food leaves the stomach too slowly after every meal.","The barrier that keeps acid down is weaker."],
+ correct:3,model:"The barrier that keeps acid down is weaker.",
+ explain:"The diaphragm normally helps to keep the top of the stomach closed. When the stomach moves up, acid can enter the oesophagus.",
+ optionFeedback:["A hernia changes the position of the stomach. It does not increase the acid.","The question says that stomach contents were found in the oesophagus.","The image shows the position of the stomach, not how fast it empties.",""],
  safeOptionFeedback:[0],
- misconception:"Reflux describes movement of existing contents rather than production of more acid.",
- hintCue:"Trace which way the stomach contents have travelled and what would normally resist that movement."
+ misconception:"In reflux, acid moves up. The stomach does not make more of it.",
+ hintCue:"What normally stops acid from moving up?"
 },{
  id:"f171-hodgkin-mechanism-transfer",unit:"f171",area:1,section:"1.2.1",catchup:"1.2.1.hodgkin",type:"single",level:"apply",
- stem:"In a fictional case, a biopsy confirms Hodgkin lymphoma. Imaging shows enlarged lymph nodes alongside the oesophagus. The person reports difficulty swallowing. Which conclusion is best supported?",
- options:["Expansion of affected lymphatic tissue can press on the oesophagus and contribute to the swallowing difficulty.","Difficulty swallowing shows that the cancer began in the oesophagus rather than in the lymph nodes.","Lymphoma mainly affects immunity, so the location of the nodes does not explain the symptom.","Enlarged nodes establish that stomach acid has damaged the oesophageal lining and caused the symptom."],
- correct:0,model:"The enlarged lymph nodes could compress the adjacent oesophagus.",
- explain:"Tumour tissue and accompanying inflammation can enlarge lymph nodes. A nearby structure may then be compressed, providing a plausible mechanism for the symptom. The symptom alone would not identify the cause.",
- optionFeedback:["","The biopsy identifies the disease in lymphatic tissue. A symptom can come from pressure outside the oesophagus.","An enlarged node can have a local effect on another structure as well as lymphatic or immune effects.","Neither the location of the nodes nor the report of difficulty swallowing measures reflux or injury to the lining."],
+ stem:"A biopsy shows that a patient has Hodgkin lymphoma. A scan shows large lymph nodes next to her oesophagus. Why does she find it hard to swallow?",
+ options:["The large lymph nodes press on her oesophagus.","The cancer started in her oesophagus.","The cancer has made her whole immune system weaker.","Stomach acid has damaged her oesophagus."],
+ correct:0,model:"The large lymph nodes press on her oesophagus.",
+ explain:"Lymph nodes get larger in Hodgkin lymphoma. Large nodes can press on organs next to them.",
+ optionFeedback:["","The biopsy shows Hodgkin lymphoma, which starts in lymphatic tissue.","This can cause infections. It does not explain why food cannot pass.","The scan shows large nodes. There is no evidence of acid."],
  safeOptionFeedback:[2],
- misconception:"Symptoms can arise from the position of an enlarged lymph node rather than from where a person feels the effect.",
- hintCue:"Use the location of the enlarged nodes in relation to the structure involved in swallowing."
+ misconception:"A lymph node can cause a symptom because it presses on another organ.",
+ hintCue:"Where are the large lymph nodes?"
 });
 additions.push({
  id:"f170-organelle-coordination-transfer",unit:"f170",area:1,section:"1.1.3",type:"single",level:"apply",
@@ -1332,13 +1332,13 @@ additions.push({
  hintCue:"Check which term is squared and what the resulting units describe."
 },{
  id:"f171-next-investigation-transfer",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
- stem:"In a fictional investigation, two breast images show a similar patch of altered density. The team needs to distinguish benign (harmless) changes from malignant (cancerous) cells within that specific patch. Which test gives evidence directly relevant to that decision?",
- options:["Compare repeat mammograms to see whether the patch remains visible.","Examine a targeted tissue sample to inspect cell and tissue features in the patch.","Measure a blood-cell count to see whether it is outside the reference range.","Collect a urine sample to check for a change in protein concentration."],
- correct:1,model:"Examine a biopsy sample taken from the patch to assess its tissue and cell features.",
- explain:"Repeat imaging can compare appearance or change over time. A biopsy can provide evidence directly from the tissue in question. The result still depends on adequate sampling and appropriate examination.",
- optionFeedback:["Further images can show persistence or change, but they do not directly inspect the cell types in the patch.","","A blood count is useful for different questions. It does not directly show the cells in the patch.","Urine protein measures a different biological feature and cannot characterise the patch."],
- misconception:"A test must provide the evidence needed for the inference, even when another test can measure a related change.",
- hintCue:"Decide whether the requested evidence concerns location, blood composition or the nature of the tissue."
+ stem:"A mammogram shows a white patch. Doctors need to know if it is benign or malignant. Which test should they use next?",
+ options:["Another mammogram, to see if the patch is still there","A biopsy, to look at cells from the patch","A blood test, to count the blood cells","A urine test, to measure the protein"],
+ correct:1,model:"A biopsy, to look at cells from the patch",
+ explain:"Benign and malignant cells look different under a microscope. Only a sample of the patch shows its cells.",
+ optionFeedback:["This shows the patch again. It does not show the cells.","","This does not show the cells in the patch.","This gives information about the kidneys, not the breast."],
+ misconception:"Choose the test that gives the information that you need.",
+ hintCue:"What must doctors look at to know if cells are cancer cells?"
 });
 additions.push({
  id:"f171-polypharmacy-meaning",unit:"f171",area:1,section:"1.2.2",type:"single",level:"core",
@@ -1353,20 +1353,20 @@ additions.push({
 additions.push({
  id:"f171-polypharmacy-benefit",unit:"f171",area:1,section:"1.2.2",type:"single",level:"apply",
  stem:"A patient has diabetes, high blood pressure and arthritis. Why may taking several medicines be justified?",
- options:["Each medicine treats a different condition", "Taking more medicines always cures the diseases", "The medicines never affect one another", "It means fewer check-ups are ever needed"],
+ options:["Each medicine treats a different condition.", "Several medicines will cure all three diseases.", "Several medicines never affect one another.", "Several medicines mean fewer check-ups."],
  correct:0,model:"Each medicine treats a different condition.",
  explain:"Several conditions may need several treatments, so taking more than one medicine can be the right choice.",
- optionFeedback:["", "Medicines can manage conditions, but more medicines do not always cure them.", "Medicines can interact, so this is not a reason to take several.", "Regular reviews are still needed to check that the medicines are working and safe."],
+ optionFeedback:["", "These diseases can be controlled, but they are not usually cured.", "Medicines can interact, so this is a risk of polypharmacy.", "A person who takes several medicines needs more checks, not fewer."],
  misconception:"Several medicines can be justified when each treats a different condition.",
  hintCue:"Ask what each medicine is for."
 });
 additions.push({
  id:"f171-polypharmacy-limit",unit:"f171",area:1,section:"1.2.2",type:"single",level:"apply",
  stem:"An older patient takes eight medicines. Which is a limitation of this polypharmacy?",
- options:["The medicines may interact and cause side effects", "Each medicine works faster when taken with others", "The patient is certain to be cured", "Fewer doctors then need to see the patient"],
+ options:["The medicines may interact and cause side effects.", "Each medicine works faster when it is taken with the others.", "The body becomes immune to the medicines.", "Each medicine treats a different condition."],
  correct:0,model:"The medicines may interact and cause side effects.",
  explain:"Taking many medicines increases the chance of interactions and side effects, so the medicines need regular review.",
- optionFeedback:["", "Taking medicines together does not make each one work faster, and it can change how they act.", "Several medicines do not make a cure certain.", "Taking more medicines usually means more reviews, not fewer."],
+ optionFeedback:["", "Medicines do not simply speed each other up. They can interact in harmful ways.", "Immunity is a response to pathogens, not to medicines.", "This is a reason to take several medicines. It is not a limitation."],
  misconception:"More medicines mean a higher chance of interactions and side effects.",
  hintCue:"Think about what can happen when different medicines act in the same body."
 });
@@ -1395,14 +1395,14 @@ additions.push({
  hintCue:"Which names refer to worms or yeasts? Then distinguish the remaining pathogen groups."
 },{
  id:"f171-route-prevention-transfer",unit:"f171",area:1,section:"1.3.1",type:"single",level:"apply",
- stem:"A youth centre improves ventilation to reduce respiratory infection risk. Its report calls this an HIV prevention measure too, since HIV and SARS-CoV-2 are both viruses. Which revision is justified?",
- options:["Keep the claim because ventilation reduces exposure to airborne viruses, including HIV and SARS-CoV-2.","Explain the respiratory benefit. For HIV, describe a measure such as condom use that addresses sexual transmission.","Replace ventilation with blood-product screening to prevent both infections in shared air.","Remove both claims because ventilation does not guarantee that nobody will become infected."],
- correct:1,model:"Ventilation addresses shared air. Condoms address one route by which HIV can be transmitted.",
- explain:"The biological group does not specify the exposure. HIV is not acquired by sharing air. Blood-product screening addresses a blood route.",
- optionFeedback:["Viral classification does not imply a shared route.","","Screening donated blood does not reduce exposure to respiratory particles in a room.","A measure can reduce risk without preventing every case."],
+ stem:"A youth centre opens its windows to stop COVID-19 from spreading. A leader says that this also prevents HIV. Which reply is correct?",
+ options:["Fresh air lowers the risk of both, because both are viruses.","Fresh air lowers the risk of COVID-19. Condoms lower the risk of HIV.","Fresh air lowers the risk of HIV, but not of COVID-19.","Fresh air helps with neither, because some people will still be infected."],
+ correct:1,model:"Fresh air lowers the risk of COVID-19. Condoms lower the risk of HIV.",
+ explain:"SARS-CoV-2 spreads through the air. HIV spreads through some body fluids, for example during sex.",
+ optionFeedback:["HIV does not spread through the air.","","It is the other way round. SARS-CoV-2 spreads through the air.","A measure can lower a risk without stopping every infection."],
  safeOptionFeedback:[0],
- misconception:"Preventive measures must act on the relevant route of exposure.",
- hintCue:"Identify the route affected by each proposed measure.",catchup:"1.3.1.viruses"
+ misconception:"To prevent an infection, block the way that it spreads.",
+ hintCue:"How does each virus spread?",catchup:"1.3.1.viruses"
 });
 additions.push({
  id:"f170-gamete-contributions",unit:"f170",area:1,section:"1.1.1",catchup:"3.3.1",type:"written",level:"apply",
@@ -1568,12 +1568,12 @@ additions.push({
  misconception:"A route of transmission and a portal of entry describe different parts of an exposure.",hintCue:"Find how the pathogen travels before identifying where it enters."
 },{
  id:"f171-risk-evidence-transfer",unit:"f171",area:1,section:"1.2.2",catchup:"1.2.1.airways",type:"single",level:"apply",
- stem:"In a fictional observational study, COPD was more common in a group exposed to workplace dust than in a group without that exposure. Smoking histories and ages were not recorded. Which conclusion is justified?",
- options:["Dust exposure is associated with COPD in these groups, but age or smoking could contribute to the difference.","Dust exposure is the main cause of COPD in the first group, since the groups differ in exposure.","Smoking is unlikely to affect COPD because dust exposure was measured and smoking was not recorded.","The association proves that changing dust exposure will prevent most cases of COPD in future."],correct:0,
- model:"The groups show an association. The unmeasured differences prevent this comparison alone from establishing the size of a causal effect.",
- explain:"A risk factor changes the probability of an outcome, not the certainty for an individual. COPD can involve multiple factors; an observational difference can also reflect differences between groups.",
- optionFeedback:["","A group association does not establish a sole cause for each individual.","The study did not measure smoking, so it cannot rule out its contribution.","An association alone does not establish causation or guarantee prevention."],
- misconception:"A risk factor is neither a certain diagnosis nor necessarily the only cause.",hintCue:"Consider what else might differ between the groups."
+ stem:"In a study, COPD was more common in people who worked with dust. The study did not record age or smoking. Which conclusion is correct?",
+ options:["Dust is linked with COPD, but age or smoking may explain it.","Dust is the main cause of COPD in this group of workers.","Smoking does not affect COPD, because it was not recorded.","Less dust at work would prevent most cases of COPD."],correct:0,
+ model:"Dust is linked with COPD, but age or smoking may explain it.",
+ explain:"The people who worked with dust may also be older or smoke more. The study cannot separate these factors.",
+ optionFeedback:["","The study did not check smoking or age, so the cause is not clear.","A factor can matter even if nobody recorded it.","The study shows a link. It does not show what would happen if the dust changed."],
+ misconception:"A risk factor makes a disease more likely. It does not make it certain.",hintCue:"Consider what else might differ between the groups."
 },{
  id:"f170-receptor-response-transfer",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"single",level:"apply",
  stem:"In a fictional experiment, cells exposed to a signalling molecule normally increase glucose uptake. A treatment blocks the molecule's binding to a surface receptor; uptake no longer rises. The cells still take up glucose without the signal. Which interpretation best fits?",
@@ -1592,12 +1592,12 @@ additions.push({
  misconception:"Nuclear division and division of the whole cell are distinguishable events.",hintCue:"Track the cell boundary as well as the nuclei."
 },{
  id:"f171-tb-symptom-evidence-transfer",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.bacteria",type:"single",level:"apply",
- stem:"A fictional patient reports a persistent cough and fatigue, and has a measured fever. A student concludes that these findings alone prove pulmonary tuberculosis. Which evaluation is best?",
- options:["The findings can occur in TB but also have other causes; further investigation is needed.","Fever proves TB because it is measured rather than reported by the patient.","Fatigue rules out TB because it is a symptom rather than a sign.","A cough proves TB is present and that the patient is infectious to others."],correct:0,
- model:"The findings are compatible with TB but are not specific enough to establish the diagnosis.",
- explain:"A measured fever is an observable sign; fatigue and cough are experienced or reported symptoms. These findings can prompt investigation, but other illnesses can produce them too.",
- optionFeedback:["","An objective sign is not necessarily specific to one disease.","A symptom can be relevant evidence, even though it is not sufficient on its own.","Cough has several possible causes and cannot establish infectiousness by itself."],
- misconception:"A genuine sign or symptom can be useful evidence without identifying one disease.",hintCue:"Consider whether the same findings could have another cause."
+ stem:"A patient has a cough, fatigue and a measured fever. A student says that this proves TB. Which reply is correct?",
+ options:["These findings fit TB, but other diseases also cause them.","These findings prove TB, because the fever was measured.","These findings rule out TB, because fatigue is only a symptom.","These findings show that he can infect other people."],correct:0,
+ model:"These findings fit TB, but other diseases also cause them.",
+ explain:"Signs and symptoms tell a doctor what to test for. A test of the sputum can confirm TB.",
+ optionFeedback:["","A measured fever is a sign. It does not show the cause.","Fatigue is common in TB.","The cause is not known yet, so this cannot be decided."],
+ misconception:"A symptom can fit more than one disease.",hintCue:"Could another disease cause the same findings?"
 });
 additions.push({
  id:"f170-phage-micrograph-evidence",unit:"f170",area:4,section:"4.1.5",catchup:"4.1.5",type:"diagram",level:"apply",
@@ -1965,13 +1965,13 @@ additions.push({
  catchup:"2.1.diet",
  type:"single",
  level:"apply",
- stem:"A clinic gives a dietary programme to a person with iron-deficiency anaemia. Which statement best describes its role?",
- options:["It removes the need to look for the cause of the anaemia.", "It works just as well whether or not the person follows it.", "It cures the underlying cause of every type of anaemia.", "It helps replace a nutrient the body lacks, alongside other treatment."],
+ stem:"A person with iron-deficiency anaemia gets a diet plan. How does the plan help?",
+ options:["It cures every type of anaemia.", "It replaces the need for a blood test.", "It works in one day.", "It gives the body more iron."],
  correct:3,
- model:"A dietary programme can help replace a missing nutrient, such as iron, and supports other treatment. The cause of the anaemia still needs to be found.",
- explain:"Reasons for a dietary programme include replacing a missing nutrient and supporting treatment. It does not by itself cure a cause, and it works only if the person can follow it.",
- optionFeedback:["The cause still needs to be found. Diet alone may not address it.", "A programme only helps if the person can follow it.", "A dietary programme supports other treatment. It cannot cure the cause of every anaemia.", ""],
- misconception:"A dietary programme supports treatment. It does not by itself cure a disease or replace the search for a cause.",
+ model:"It gives the body more iron.",
+ explain:"Red blood cells need iron to make haemoglobin. The doctor also looks for the reason why the iron is low.",
+ optionFeedback:["Some types of anaemia, such as sickle cell anaemia, are inherited. Iron does not cure them.", "Doctors still need to find out why her iron is low.", "The body needs weeks to make new red blood cells.", ""],
+ misconception:"A diet plan supports treatment. It does not show why the iron is low.",
  correctionHint:"What is the programme replacing, and does it remove the cause?",
  hintCue:"Ask what the diet adds and what it leaves unchanged."
 },{
@@ -1982,12 +1982,12 @@ additions.push({
  catchup:"2.2.therapies",
  type:"single",
  level:"apply",
- stem:"A person with a long-term illness has cognitive therapy to help with worry. What is the most reasonable benefit to expect?",
- options:["The illness is cured and no further treatment is needed.", "Damaged nerve tissue is repaired and works again.", "Better coping strategies for daily life, though the illness remains.", "The immune system stops attacking the person's own tissues."],
+ stem:"A person with a long-term illness has cognitive therapy because she worries a lot. What benefit is most likely?",
+ options:["The illness is cured by the therapy.", "Damaged nerves are repaired by the therapy.", "She copes better with worry in daily life.", "Her immune system becomes more active."],
  correct:2,
- model:"Cognitive therapy can help a person cope with worry and manage daily life. It does not cure the illness.",
- explain:"Management therapies aim to improve how a person lives with a disease. Cognitive therapy works on thinking and coping, not on the cause of the disease.",
- optionFeedback:["Cognitive therapy helps with coping. It does not cure the illness.", "It helps with thinking and coping. It does not repair nerve tissue.", "", "It helps with coping and thinking. It does not change the immune response."],
+ model:"She copes better with worry in daily life.",
+ explain:"Cognitive therapy changes how a person thinks about problems. It does not remove the illness.",
+ optionFeedback:["The therapy helps her to live with the illness. It does not remove it.", "Talking therapy does not repair nerves.", "", "The therapy works on thoughts and actions, not on the immune system."],
  misconception:"Management therapies change how a person copes with a disease. They do not remove its cause.",
  correctionHint:"Is the therapy aimed at the cause of the disease or at coping with it?",
  hintCue:"Ask what the therapy works on: the cause of the illness or how the person copes."
@@ -1999,12 +1999,12 @@ additions.push({
  catchup:"3.2.1.cancer",
  type:"single",
  level:"apply",
- stem:"Which statement about cancer and the immune system is best supported?",
- options:["The immune system always destroys every abnormal cell.", "Cancer is caused by too many antibodies in the blood.", "An immunodeficiency never changes the risk of cancer.", "Some abnormal cells can escape the immune system and keep dividing."],
+ stem:"The immune system can destroy abnormal cells. Why can cancer still develop?",
+ options:["The immune system acts only against bacteria.", "Cancer cells enter the body from another person.", "Too many antibodies make cells divide.", "Some abnormal cells escape and keep dividing."],
  correct:3,
- model:"The immune system can remove some abnormal cells, but some escape and keep dividing, which is how cancer can develop.",
- explain:"Cancer develops when abnormal cells divide without control and are not removed. An immunodeficiency can raise the risk of some cancers.",
- optionFeedback:["Some abnormal cells escape the immune system, which is why cancer can develop.", "Cancer is a growth of abnormal cells. It is not caused by a high antibody count.", "An immunodeficiency can raise the risk of some cancers as well as infections.", ""],
+ model:"Some abnormal cells escape and keep dividing.",
+ explain:"Cancer develops when abnormal cells divide without control and the immune system does not destroy them.",
+ optionFeedback:["It also destroys cells that contain viruses, and some abnormal cells.", "Cancer cells come from the person’s own cells.", "Antibodies bind to antigens. They do not make cells divide.", ""],
  misconception:"The immune system removes many abnormal cells but not all of them, so cancer can still develop.",
  correctionHint:"Does the immune system remove every abnormal cell?",
  hintCue:"Ask whether the immune system removes every abnormal cell."
@@ -2067,12 +2067,12 @@ additions.push({
  catchup:"1.2.2.causes",
  type:"single",
  level:"core",
- stem:"Why is occupation described as a major cause of economic loss as well as of injury and disease?",
- options:["Ill or injured workers cannot work and need care", "Every job causes an inherited disorder", "Workers are paid more when they are ill", "Injuries at work never need treatment"],
+ stem:"Injuries and diseases caused by work cost a country money. Why?",
+ options:["Workers who are ill need care and lose work.", "Workers who are ill are paid more money.", "Workers can pass on their injuries to their children.", "Workers with injuries never go back to work."],
  correct:0,
- model:"Injured or ill workers cannot work and need care, which costs money.",
- explain:"Occupational injury and disease take people out of work and use health and care services, so there is a cost to the person, the employer and the country.",
- optionFeedback:["", "Occupation does not cause inherited disorders.", "Illness usually reduces earnings.", "Many injuries at work need treatment and time off."],
+ model:"Workers who are ill need care and lose work.",
+ explain:"There is a cost for lost work, for health care and for support at home.",
+ optionFeedback:["", "Many people earn less when they are ill.", "An injury at work is not inherited.", "Many people return after treatment."],
  misconception:"Occupational injury and disease cause lost work and care costs as well as harm to health.",
  correctionHint:"What happens to a person's work when they are injured?",
  hintCue:"Think about lost work and the cost of care."
@@ -2170,11 +2170,11 @@ additions.push({
  type:"single",
  level:"core",
  stem:"A patient has had a cough for eight weeks. Which question in the medical history is most useful for finding the cause?",
- options:["What is your favourite food?", "Do you smoke, or have you smoked?", "How tall were your grandparents?", "Which school did you go to?"],
+ options:["Has anyone in your family had diabetes?", "Do you smoke, or have you ever smoked?", "Do you have any problems with your sight?", "Have you ever broken a bone?"],
  correct:1,
- model:"Asking about smoking, because smoking is a common cause of a long-lasting cough.",
- explain:"A medical history collects information that could explain the symptoms, such as when they began, what affects them, lifestyle, occupation, medicines and family history.",
- optionFeedback:["Favourite food is unlikely to explain a cough.", "", "Grandparents' height does not explain a cough.", "The school attended does not explain a cough."],
+ model:"Do you smoke, or have you ever smoked?",
+ explain:"Smoking is a common cause of a long cough. The best questions are linked to the patient’s symptoms.",
+ optionFeedback:["Diabetes does not usually cause a long cough.", "", "Problems with sight do not explain a cough.", "A broken bone does not explain a cough."],
  misconception:"A medical history is chosen to find information linked to the symptoms.",
  correctionHint:"Which answer could be linked to the lungs?",
  hintCue:"Pick the question linked to the symptom."
@@ -2221,11 +2221,11 @@ additions.push({
  type:"single",
  level:"core",
  stem:"Why are diabetic retinopathy and macular degeneration managed and monitored, and not cured?",
- options:["Damaged cells of the retina cannot be replaced", "The retina is infected by a virus", "Glasses fully correct both conditions", "Both conditions always clear up alone"],
+ options:["Damaged cells of the retina cannot be replaced.", "The retina is infected by a virus.", "Glasses correct both diseases.", "Both diseases usually get better without any treatment."],
  correct:0,
- model:"Damage to the retina cannot be reversed at present, so treatment aims to slow further loss of sight.",
- explain:"Treatment such as laser therapy or injections can slow damage, and regular eye checks find changes early. Lost retinal cells are not replaced.",
- optionFeedback:["", "Neither condition is an infection.", "Glasses correct focusing; they do not repair the retina.", "Without treatment both tend to get worse."],
+ model:"Damaged cells of the retina cannot be replaced.",
+ explain:"Treatment, such as laser therapy or injections, can slow the damage. It cannot bring back lost cells.",
+ optionFeedback:["", "These diseases are not infections.", "Glasses focus light. They cannot replace damaged cells.", "Without treatment, sight can get worse."],
  misconception:"Management slows further damage to the retina; it does not restore lost cells.",
  correctionHint:"Can the retina repair itself?",
  hintCue:"Ask whether the damage can be reversed."

@@ -393,3 +393,14 @@ Thirteen of the lessons above had a full Revise set but no Challenge of their ow
 Dr Narajos noted that the heart muscle question was very difficult, because students had to recognise fibrous tissue in a stained section. All 46 F170 and F171 questions with a picture were read again. Four asked students to recognise something that most have never seen. The text now says what the picture shows, and the question asks about its meaning: `lp-f170-emphysema-section`, `lp-f170-heart-observe`, `cell-testis-photo-evidence` and `f170-phage-micrograph-evidence`. The heart part of lesson 2.1.3.sections now says which areas are muscle and which are fibrous tissue.
 
 Rule: do not ask students to recognise a tissue in a photograph unless the lesson has taught that appearance. Say in words what each area is, and ask what it means.
+
+### Older F171 choose-one questions (25 December 2026)
+
+All 246 older F171 choose-one questions were read as a weaker student would read them. 121 were rewritten. In the others, the idea and the wording were already clear.
+
+- The correct answer was the longest option in 79 of the 246 (32%). It is now 23 (9%). In the 121 rewritten questions, the answer is most often the second or third longest, so length no longer helps.
+- Many wrong options were absurd, for example "An individual bacterium deciding to adapt". They now name a real misconception, a nearby structure, another disease or another stage of care. Each has its own message.
+- Many questions used harder language than the biology, for example "Which response to a positive screening result is scientifically justified?" This is now "A screening result is positive. What should happen next?" Explanations, hints and notes were rewritten in the same way.
+- Some notes and hints are shared by the Warm-up, Check and Challenge questions on one idea, so those also changed.
+
+The older F170 choose-one questions have not had this review.
