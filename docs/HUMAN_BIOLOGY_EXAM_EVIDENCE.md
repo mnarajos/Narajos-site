@@ -355,7 +355,11 @@ Forms in the second batch: 31 choose one, 27 match, sort or order, 12 written, 3
 
 Forms in the third batch: 50 choose one, 38 match, sort or order, 19 written, 12 calculations. Six older figures are reused; there are no new ones.
 
-**Limits.** Seven papers cannot show what a later paper will ask. No applied lesson now has fewer than six Revise questions of its own. 33 lessons have six to nine.
+**Fourth batch.** `public/human-biology/fuller-revise-5.js` (F170, 60 questions for 18 lessons) and `public/human-biology/fuller-revise-6.js` (F171, 45 questions for 15 lessons) top up the lessons that had six to nine. Forms: 44 choose one, 46 match, sort or order, 9 written, 6 calculations.
+
+**Result.** Every applied F170 and F171 lesson (87) now has at least ten Revise questions of its own. A set shows eight at a time.
+
+**Limits.** Seven papers cannot show what a later paper will ask. The four batches were written in two days. They still need a review for wording, repeated ideas and answers that are easy to guess.
 
 ### A Challenge for 13 lessons (25 December 2026)
 
