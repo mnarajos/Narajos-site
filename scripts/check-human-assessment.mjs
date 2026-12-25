@@ -147,6 +147,9 @@ export async function checkHumanAssessment(browser, base) {
     const third = (await read(flash)).queue[0];
     const answer = await page.evaluate(id => {
       const [, section, position] = id.split("-");
+      // Photo cards join the same queue with their own IDs, such as f171-2.1-photo3.
+      const photo = window.KeystoneFlashPhotos?.cards("human").find(card => card.deck === "f171-" + section && "photo" + card.key === position);
+      if (photo) return photo.back;
       return window.KeystoneF171Recall.find(([name]) => section === name)[2][Number(position) - 1][1];
     }, third);
     await page.locator("#kr-input").fill(answer);

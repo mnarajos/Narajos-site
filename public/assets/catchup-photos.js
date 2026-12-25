@@ -49,7 +49,7 @@ const photos = {
   // Food tests photos from Mr Meade, identified by Dr Narajos on 19 December 2026 (bank b3-047, b3-037).
   "food-tests-four-positive-results": ["", "", "meade", 960, 720,
     "Four test tubes in a wooden rack against a dark background. From left to right the liquids are blue-black, yellow-brown, purple and cloudy white."],
-  "benedicts-glucose-series-0-to-10": ["", "", "meade", 750, 580,
+  "benedicts-glucose-series-0-to-10": ["", "", "meade", 750, 620,
     "Six test tubes in a wooden rack, numbered 0, 2, 4, 6, 8 and 10 from left to right. The liquids change from bright blue, through blue-green and green, to olive green."],
   // Microscopy practical photos from Mr Meade (bank b3-063, b3-131, b3-076).
   "toluidine-blue-drop-on-slide": ["", "", "meade", 960, 720,

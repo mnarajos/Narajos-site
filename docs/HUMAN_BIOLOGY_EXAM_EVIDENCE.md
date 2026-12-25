@@ -254,9 +254,7 @@ Smaller additions to lessons already on the site: normal values for adults (`f17
 
 **Sources for the health facts** (read 24 December 2026): NHS pages on the [blood pressure test](https://www.nhs.uk/conditions/blood-pressure-test/), [hypothermia](https://www.nhs.uk/conditions/hypothermia/), [toxoplasmosis](https://www.nhs.uk/conditions/toxoplasmosis/), [prevention of rickets](https://www.nhs.uk/conditions/rickets-and-osteomalacia/prevention/) and [polycystic kidney disease](https://www.nhs.uk/conditions/autosomal-dominant-polycystic-kidney-disease-adpkd/symptoms/).
 
-**Still open.**
-
-- Named maths skills with no teaching or practice yet: order of magnitude, the slope and intercept of a line, and mode.
+**Maths skills** that were still open here are now covered: see "Named maths skills" below.
 
 ### Revise questions for 15 F171 lessons (24 December 2026)
 
@@ -286,3 +284,20 @@ Twenty-four applied F170 lessons had between none and three Revise questions of 
 | 3.3.1 variation; 3.3.2 and 3.3.3 pregnancy; 4.1.1 capsule | 8 | Variations in sex traits, hormones in pregnancy, later pregnancy, layers of a bacterium |
 
 One older question was corrected. `xp-f170-cell-differences-multi` said that a human cell has no smaller (70S-type) ribosomes, which contradicts the endosymbiosis lesson. It now asks about plasmids and the peptidoglycan cell wall, and its explanation says where each kind of ribosome is found.
+
+### Named maths skills (24 December 2026)
+
+Appendix D of the specification lists the maths skills and the F170 and F171 sections that can assess them. At least 10% of the marks in each exam are for these skills. Learn and Revise were checked against every skill that the appendix links to F170 or F171. Six short lessons (`public/human-biology/maths-skills-lessons.js`) teach what was missing.
+
+| Lesson | Skill in Appendix D |
+| --- | --- |
+| `f170/1.1.2.powers` | M0.2 standard form; M1.4 order of magnitude |
+| `f170/1.1.2.uncertainty` | M1.5 uncertainty as a percentage and for a change; M0.4 estimates |
+| `f170/1.1.4.linegraph` | M3.4 slope and intercept; M3.3 y = mx + c; M3.1 graph, numbers and equation; M2.1 the symbol ∝ |
+| `f170/2.2.2.sketches` | M3.6 sketch graphs; M3.2 axes and scales |
+| `f171/4.2.1.averages` | M1.2 mean, median and mode |
+| `f171/2.2.lines` | M3.3 y = mx + c, with blood urea after dialysis and cardiac output |
+
+- **Practice.** `public/human-biology/maths-skills-revise.js` has five Revise questions and one Challenge for each lesson, and one question on the volume of a cylinder. The skills area gains two families of generated tasks, "Orders of magnitude" and "Straight-line graphs". "Mean, median and mode" now asks for all three averages.
+- **How the exams ask.** In the papers read, these skills appear as "how many times larger" (January 2026), the uncertainty of a reading (June 2026) and readings from graphs. No paper read so far asks for an intercept, a median or a sketch graph, but the appendix allows them. OCR states that any formula needed is given in the paper.
+- **Limits.** Students do not plot or draw graphs on the site. The lesson on shapes asks them to choose or describe one. Uncertainties that are combined by multiplying or dividing are named in M1.5 and are not taught yet. The volume of a rectangular block has no practice question.
