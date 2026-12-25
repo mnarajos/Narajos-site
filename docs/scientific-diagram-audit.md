@@ -8413,6 +8413,13 @@ The 68 labelled figures used in A-level Revise questions were looked at at phone
 
 341 drawings collected from the Human Biology lessons were looked at, with an added automatic search for lines running through words. Five layout faults were corrected: words overlapping shapes on the lymph-node biopsy drawing; crowded labels on the inflamed joint; the O₂ label lying across the barrier layers; the epithelial lining label crossed by cell borders; and "Synaptic cleft" touching the left edge. No scientific content changed.
 
+## 25 December 2026: GCSE Chemistry and Physics Learn drawings checked by eye
+
+- Motor coil (P7): the old drawing showed the coil turning about an axis that ran from pole to pole, which those two forces cannot do. Redrawn as a view from one end, with current towards and away from the reader.
+- Part labels in lower case, as in GCSE Biology (teacher rule of 24 December).
+- Gas molecules (P3): the speed lines now have arrowheads.
+- The other drawings seen were left as they were.
+
 ## 23 December 2026: GCSE figures for the weakest Year 11 topics
 
 The owner chose to redraw all six figures on the shortlist and add the missing osmosis graph. The figures on 28 GCSE Learn pages and 5 by-year lessons (ions and formulae, moles, acids, electrolysis, osmosis practical) were looked at by eye first; most were sound.

@@ -617,6 +617,8 @@ jobs:
         run: node scripts/check-alevel-start.mjs
       - name: Check the A-level start page is up to date
         run: node scripts/alevel-start-page.mjs --check
+      - name: Check that each A-level lesson opens with its own topic's files
+        run: node scripts/check-alevel-lesson-files.mjs
       - name: Test A-level polysaccharide hints
         run: |
           node scripts/check-alevel-polysaccharide-choice-hints.mjs

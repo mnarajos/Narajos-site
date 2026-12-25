@@ -42,6 +42,13 @@ for row in rows[1:]:
     if ident in approved:
         if not courses: sys.exit(f'Approved entry has no course: {ident}')
         entries.append(dict(id=ident, term=term, sense=sense, definition=definition, subject=subject, courses=courses, note=note or '', source=source_url or '', aliases=aliases.get(ident, []), links=links.get(ident, [])))
+# Terms that only Triple students need carry a "Triple only" tag in the GCSE dictionary.
+triple_list = root / 'data/science-dictionary/triple-only.json'
+triple = json.loads(triple_list.read_text()) if triple_list.exists() else []
+by_id = {entry['id']: entry for entry in entries}
+for ident in triple:
+    if 'gcse' not in by_id.get(ident, {}).get('courses', []): sys.exit(f'Triple-only ID must be an approved GCSE entry: {ident}')
+    by_id[ident]['triple'] = True
 unknown = set(approved) - seen
 if unknown: sys.exit(f'Unknown approved IDs: {sorted(unknown)}')
 out.write_text(json.dumps({'version': 1, 'entries': entries}, ensure_ascii=False, indent=2) + '\n')

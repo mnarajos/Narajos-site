@@ -101,3 +101,6 @@
 }
 .keyword-picture figcaption small { font-size: inherit; }
 .keyword-picture figcaption a { color: inherit; text-decoration: underline dotted; text-underline-offset: .15em; }
+
+/* A word that only GCSE Triple students need. */
+.dictionary-word-card .dictionary-triple{display:inline-block;width:auto;margin:0 0 .4rem;padding:.1rem .6rem;border:1px solid #c2500f;border-radius:999px;background:#fff1e6;color:#8a3a0b;font-size:.8rem;font-weight:800}
