@@ -8736,6 +8736,14 @@ Changes marked (T) were asked for by Dr Narajos after seeing the drawings.
 - **Villus:** now shows the single layer of epithelial cells, microvilli, a continuous capillary loop and a central lacteal. The lumen is at the top. The capillary is one colour, because the figure is not about oxygenation (T).
 - **Science Dictionary:** 13 pictures copied from lesson drawings retaken with `scripts/capture-keyword-drawings.mjs`: apex of the heart, SAN, AVN, ATP, eukaryotic cell, prokaryotic cell, competitive and non-competitive inhibition, DCPIP, transcription, gill filament, independent segregation and villus.
 
+## 25 December 2026: A-level kidney drawings
+
+Follows the rules from Dr Narajos's review of the heart, cell and mycorrhiza drawings.
+
+- **Water leaves in the medulla:** water is now a blue wavy arrow that starts inside the tube and ends where the water goes. Medulla and filtrate darken towards the bottom, because the lower water potential of the medulla is the reason that water leaves. The caption says that the ascending limb is impermeable to water.
+- **Reabsorption in the proximal tubule:** the cell has real microvilli and a mitochondrion with cristae. Water passes through the cell instead of below it. Four numbered steps match the numbers in the drawing. Sentences moved to the caption.
+- **ADH receptors and feedback:** the receptor looked like an antibody. The drawing now shows ADH bound to its receptor, a vesicle with aquaporins, and aquaporins in the membrane facing the filtrate. Duct on the left and blood on the right, as in the proximal tubule drawing.
+
 ## 23 December 2026: GCSE figures for the weakest Year 11 topics
 
 The owner chose to redraw all six figures on the shortlist and add the missing osmosis graph. The figures on 28 GCSE Learn pages and 5 by-year lessons (ions and formulae, moles, acids, electrolysis, osmosis practical) were looked at by eye first; most were sound.
