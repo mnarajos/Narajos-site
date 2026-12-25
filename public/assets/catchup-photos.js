@@ -597,7 +597,7 @@ const photos = {
   // Mr Meade's photos for the Triple Chemistry lessons, 25 December 2026.
   "gas-syringe-and-stop-clock": ["", "", "meade", 750, 1000,
     "A gas syringe held sideways in a clamp on a blue stand, joined to an orange rubber tube, with a digital stop-clock in front and a bottle of hydrochloric acid behind."],
-  "filtering-under-reduced-pressure": ["", "", "meade", 445, 361,
+  "filtering-under-reduced-pressure": ["", "", "meade", 441, 329,
     "A hand pours a mixture from a flask into a white funnel that sits on top of a second flask held in a clamp, with an orange rubber tube joined to it."],
   "titration-flask-swirled-under-burette": ["", "", "meade", 750, 880,
     "A hand swirls a conical flask of bright pink solution on a white tile, under the tip of a burette."],

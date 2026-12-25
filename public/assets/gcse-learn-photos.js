@@ -36,7 +36,7 @@ export const gcseLearnPhotos = {
   ],
   "c8-anions": [
     {after: 1, id: "white-precipitate-in-a-test-tube", title: "A precipitate",
-      note: "A precipitate is a solid that forms in a solution. This one is white, so you need its colour and the reagents used to name the ion."}
+      note: "A precipitate is a solid that forms in a solution. This one is white. Its colour, and the reagents added, help you to name the ion."}
   ],
   "c10-corrosion": [
     {after: 0, id: "rusty-chain-in-rain", title: "A rusty chain",
