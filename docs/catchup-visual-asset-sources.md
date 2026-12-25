@@ -586,7 +586,7 @@ Non-commercial licences are allowed by the owner's decision of 22 December 2026 
 | `flashcard-photos/stem-cells-wide-view.webp` (800 x 744) | Photo bank `own-302` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards, xylem |
 | `flashcard-photos/cells-with-dark-nuclei.webp` (480 x 823) | Photo bank `own-303` | Dr Narajos | Author's own photograph | Cropped, WebP | GCSE photo flashcard, eukaryotic cells |
 | `flashcard-photos/outer-cell-layer.webp` (800 x 528) | Photo bank `own-139` | Dr Narajos | Author's own photograph | Cropped, WebP | GCSE photo flashcard, epidermis |
-| `flashcard-photos/spiral-bands.webp` (800 x 616) | Photo bank `own-145` | Dr Narajos | Author's own photograph | Cropped, WebP | A-level photo flashcard, lignin |
+| `flashcard-photos/algal-filaments.webp` (800 x 616) | Photo bank `own-145` | Dr Narajos | Author's own photograph | Cropped, WebP | A-level photo flashcard, chloroplasts in an alga |
 | `own-photos/cockroach-tracheae-stained.webp` (960 x 791) | Still from the clip `own-cockroach-tracheae-close.mp4` (bank `own-304`) | Dr Narajos | Author's own photograph | Cropped, WebP | A-level insect gas exchange notes; photo flashcard, trachea |
 | `flashcard-photos/ringed-tube-edge.webp` (640 x 828) | Still from the same clip | Dr Narajos | Author's own photograph | Cropped, WebP | A-level photo flashcard, trachea |
 | `flashcard-photos/thin-smooth-branches.webp` (900 x 650) | Still from the clip `own-cockroach-tracheae-close.mp4` (bank `own-308`) | Dr Narajos | Author's own photograph | Cropped, enlarged, WebP | A-level photo flashcard, tracheoles |
@@ -707,3 +707,11 @@ New original figures, drawn by script:
 - `public/human-biology/f170-three-arteries.svg`: a normal artery, an artery with a plaque inside its wall and an artery with a bulge, cut lengthways. Not to scale.
 
 Four photographs already in lessons are also used in questions, with the same credits: `hb-cardiac-interstitial-fibrosis.webp`, `hb-lung-emphysema-comparison.webp`, `wellcome-normal-brain-sagittal-mri.webp` and `radiopaedia-normal-cervical-axial-mri.webp`.
+
+### Human Biology maths lessons: figures added 24 December 2026
+
+New original figures, drawn by script. All data are examples, with a little scatter around the line:
+
+- `public/human-biology/f170-diffusion-line.svg`: concentration of a dye in a model cell over 10 minutes (line of best fit y = 2x + 4).
+- `public/human-biology/f171-urea-line.svg`: blood urea in the three days after dialysis (line of best fit y = 5x + 8).
+- `public/human-biology/f170-four-sketches.svg`: four sketch graphs without numbers.

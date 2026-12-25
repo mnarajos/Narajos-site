@@ -380,6 +380,10 @@ const focusedLessons={
  "f170/3.3.1.variation":{area:"a3",section:"3.3.1",title:"Why can a reproductive system differ from the typical male or female pattern?",practice:"3.3.1",lines:["Explain how differences in hormone levels during development can lead to variations in sex traits."]},
  "f170/3.3.2.pregnancy":{area:"a3",section:"3.3.2",title:"What do hormones do in pregnancy and at birth?",practice:"3.3.2",lines:["Describe how oestrogen and progesterone support a pregnancy and how hormone changes help to start birth."]},
  "f170/1.1.2.units":{area:"a1",section:"1.1.2",title:"How do we compare sizes and find the volume of a cell?",practice:"1.1.2",lines:["Convert micrometres to nanometres and calculate how many times larger."]},
+ "f170/1.1.2.powers":{area:"a1",section:"1.1.2",title:"How do you compare sizes in powers of 10?",practice:"1.1.2",lines:["Write small sizes in standard form and compare them by order of magnitude."]},
+ "f170/1.1.2.uncertainty":{area:"a1",section:"1.1.2",title:"How can you check a measurement and a calculation?",practice:"1.1.2",lines:["Find a percentage uncertainty, and use an estimate to check an answer."]},
+ "f170/1.1.4.linegraph":{area:"a1",section:"1.1.4",title:"How do you read a straight-line graph?",practice:"1.1.4",lines:["Find the slope and the intercept, and say what they mean."]},
+ "f170/2.2.2.sketches":{area:"a2",section:"2.2.2",title:"What shape will the graph have?",practice:"2.2.2",lines:["Choose the shape of a sketch graph and sensible scales for real data."]},
  "f170/3.2.2.cord":{area:"a3",section:"3.2.2",title:"What can you see in a slice across the spinal cord?",practice:"3.2.2",lines:["Identify grey matter, white matter, the central canal and the meninges."]},
  "f170/3.3.1.male":{area:"a3",section:"3.3.1",title:"What does the male reproductive system look like from the side?",practice:"3.3.1",lines:["Name the parts in a side view and trace the route of sperm."]},
  "f170/4.1.1.capsule":{area:"a4",section:"4.1.1",title:"What is the outermost layer of some bacteria?",practice:"4.1.1",lines:["Name the layers around a bacterial cell in order and describe the capsule."]},
@@ -390,6 +394,8 @@ const focusedLessons={
  "f171/2.1.plates":{area:"a2",title:"How do you test which antibiotic works best?",practice:"a2",lines:["Compare clear zones, explain the control disc and calculate an area."]},
  "f171/2.1.casts":{area:"a2",title:"Plaster or fibreglass: which cast is better?",practice:"a2",lines:["Compare two types of cast and choose one for a patient."]},
  "f171/2.2.nocure":{area:"a2",title:"Why can some diseases be managed but not cured?",practice:"a2",lines:["Explain why inherited, autoimmune and neurodegenerative diseases are managed."]},
+ "f171/2.2.lines":{area:"a2",title:"What does y = mx + c tell you about a patient?",practice:"a2",lines:["Use the slope and the intercept of a line to describe and predict a change."]},
+ "f171/4.2.1.averages":{area:"a4",title:"Which average should you use?",practice:"a4",lines:["Find the mean, the median and the mode, and choose the best one."]},
  "f171/4.1.calculations":{area:"a4",title:"How do you calculate with patient data?",practice:"a4",lines:["Round to significant figures, and calculate a percentage change, a fraction and a ratio."]},
  "f171/4.2.2.choosing":{area:"a4",title:"Which monitoring method suits the patient?",practice:"a4",lines:["Compare ways to monitor a patient and give reasons that fit the patient."]},
  "f171/5.2.trials":{area:"a5",title:"What makes a clinical trial fair?",practice:"a5",lines:["Explain control groups, placebos and samples, and find weaknesses in a plan."]},
@@ -680,15 +686,19 @@ function areaLessonItems(unit,a){
   const num=unit==="f170"?(/<span class="num">([\s\S]*?)<\/span>/.exec(m[4])||[])[1]:"";
   items.push({unit,id:m[3],area:a.code,title:stripTags(strong?strong[1]:m[4]),num:num||"",sub:/hb-lesson-sub/.test(m[1])});
  }
- return unit==="f170"?items:inSpecOrder(items);
+ return placeAfter(unit==="f170"?items:inSpecOrder(items));
 }
 /* Outside F170 the list is built in several parts, so lessons are put in the order of the specification numbers. Without this, a topic page repeats
    its headings (2.1, 2.3, 2.2, 2.1 …). The topic overview stays first, and lessons with the same number keep the order in which they are registered. */
-const lessonAfter={"1.3.1.hospital":"1.3.1.bacteria"};
+const lessonAfter={"1.3.1.hospital":"1.3.1.bacteria","1.1.4.linegraph":"1.1.4.surface"};
 function inSpecOrder(items){
  const parts=id=>(/^\d+(?:\.\d+)*/.exec(id)||["0"])[0].split(".").map(Number);
  const compare=(x,y)=>{const a=parts(x.id),b=parts(y.id);for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]??-1)-(b[i]??-1);if(d)return d;}return (/[a-z]/.test(x.id)&&/^\d/.test(x.id)?1:0)-(/[a-z]/.test(y.id)&&/^\d/.test(y.id)?1:0);};
- const sorted=items.map((item,i)=>({item,i})).sort((x,y)=>compare(x.item,y.item)||x.i-y.i).map(x=>x.item);
+ return items.map((item,i)=>({item,i})).sort((x,y)=>compare(x.item,y.item)||x.i-y.i).map(x=>x.item);
+}
+/* A few lessons come straight after a named lesson of the same section. */
+function placeAfter(items){
+ const sorted=[...items];
  for(const [id,after] of Object.entries(lessonAfter)){
   const from=sorted.findIndex(x=>x.id===id),to=sorted.findIndex(x=>x.id===after);
   if(from>=0&&to>=0&&from<to){const [moved]=sorted.splice(from,1);sorted.splice(to,0,moved);}
