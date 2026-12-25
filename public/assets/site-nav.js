@@ -11,11 +11,16 @@
  // The keystone logo and course name lead to the course front, as in the GCSE, A-level and
  // Human Biology apps.
  var onKs3=location.pathname.indexOf("/ks3/")===0;
- var courseBar=onKs3||location.pathname.indexOf("/science-catch-up/")===0;
+ // So does every other page inside a course (Independent Practice, Challenge and so on),
+ // marked by the course link in its header.
+ var link=header.querySelector("a.narajos-course");
+ var names={"/alevel/":"AQA A-level Biology","/gcse/":"GCSE Science","/human-biology/":"Human Biology"};
+ var own=link&&names[link.getAttribute("href")]?[names[link.getAttribute("href")],link.getAttribute("href")]:null;
+ var courseBar=onKs3||location.pathname.indexOf("/science-catch-up/")===0||!!own;
  var keystone='<svg class="course-brand-logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>';
  function showCourse(){
   var year=Number(document.documentElement.dataset.catchupYear||new URLSearchParams(location.search).get("year"));
-  var course=onKs3||(year&&year<=8)?["KS3 Science","/ks3/"]:year||location.pathname.indexOf("/science-catch-up/lesson/")===0||new URLSearchParams(location.search).has("topic")?["GCSE Science","/gcse/"]:["Science by year","/science-catch-up/"];
+  var course=own?own:onKs3||(year&&year<=8)?["KS3 Science","/ks3/"]:year||location.pathname.indexOf("/science-catch-up/lesson/")===0||new URLSearchParams(location.search).has("topic")?["GCSE Science","/gcse/"]:["Science by year","/science-catch-up/"];
   var start=header.querySelector(".narajos-header-start");
   var home=header.querySelector("a.narajos-home");
   if(!start){start=document.createElement("div");start.className="narajos-header-start";header.prepend(start);}

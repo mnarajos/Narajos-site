@@ -354,7 +354,13 @@ try {
       assert.equal(await page.locator('#plate-s-mm').textContent(), values.S + ' mm');
     }
     assert.equal(await page.locator('.ip-q:visible').count(), 1, 'only the first question is open');
-    assert.equal(await page.locator('.ip-lock-note').count(), 1, 'one note says when the next question opens');
+    const stops = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('.practice-card')].filter(c => c.querySelector('.ip-q'));
+      return cards.length - 1 + (cards[0].querySelectorAll('.ip-q').length > 1 ? 1 : 0);
+    });
+    assert.equal(await page.locator('.ip-lock-note').count(), stops, 'each shut section says when it unlocks');
+    for (const note of await page.locator('.ip-lock-note').all()) assert.match(await note.innerText(), /nlocks after you have marked Q\d+\.$/);
+    assert.equal(await page.locator('.ip-lock-note svg.ip-padlock').count(), stops, 'with a padlock');
 
     const audit = async stage => {
       if (width !== 320) return;
