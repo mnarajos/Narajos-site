@@ -11,7 +11,17 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["How are electrons arranged in an atom?","In energy levels or shells around the nucleus"],
  ["Why do elements in the same group have similar chemical properties?","They have the same number of outer-shell electrons"],
  ["Which group of the periodic table contains the noble gases?","Group 0",["group 8","group 18","0","18","group zero","group eighteen"]],
- ["What happened in Rutherford's alpha-scattering experiment?","A few alpha particles were deflected through large angles or bounced back"]
+ ["What happened in Rutherford's alpha-scattering experiment?","A few alpha particles were deflected through large angles or bounced back"],
+ ["What are the metals in the central block of the periodic table commonly called?","Transition metals",["transition metal","transition elements","transition element"],"F","triple"],
+ ["Compared with Group 1 metals, what are the melting points of transition metals usually like?","Higher",["higher melting points","higher melting point","higher melting temperature"],"F","triple"],
+ ["Compared with Group 1 metals, what are the densities of transition metals usually like?","Higher density",["higher","more dense","denser","higher than group 1","more dense than group 1"],"F","triple"],
+ ["Compared with Group 1 metals, how does the hardness of transition metals generally differ?","Harder",["more hard","greater hardness","higher hardness"],"F","triple"],
+ ["Compared with Group 1 metals, how does the strength of transition metals generally differ?","Stronger",["greater strength","higher strength","more strong"],"F","triple"],
+ ["Compared with Group 1 metals, how reactive are transition metals generally with oxygen, water and halogens?","Less reactive",["less","lower reactivity","less reactive than group 1"],"F","triple"],
+ ["What visual feature do many transition metal compounds have?","They are coloured",["coloured","colored","they are colored","colours","colors","various colours","different colours","colourful","colorful"],"F","triple"],
+ ["What role can many transition metals play in chemical reactions?","Catalysts",["catalyst","act as catalysts","they act as catalysts","used as catalysts"],"F","triple"],
+ ["What can the ions of one transition element have that differs between compounds?","Different charges",["different ion charges","variable charges","different ionic charges","more than one charge","ions with different charges","different charge","different ionic charge","variable ionic charge"],"F","triple"],
+ ["Give one example of a transition metal.","For example, chromium, manganese, iron, cobalt, nickel or copper",[],"F","triple"]
  ],
  c2:[
  ["What is an ionic bond?","Strong electrostatic attraction between oppositely charged ions",[]],
