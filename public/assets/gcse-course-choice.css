@@ -1,0 +1,46 @@
+/* GCSE Combined or Triple: the switch, the "Triple only" tag, the lesson top bar button and the box.
+   See docs/course-skin-standard.md, "GCSE Combined and Triple". */
+:root{--gc-line:#e8792b;--gc-fill:#b4530f;--gc-on-fill:#fff;--gc-soft:#fde7cf;--gc-ink:#3a2410;--gc-word:#8a4a12;--gc-paper:#fff;--gc-text:#24323e;--gc-quiet:#55616a;--gc-edge:#8b989f}
+
+.gcse-course-switch{display:flex;align-items:center;justify-content:flex-end;gap:.6rem;margin:.6rem 0 0}
+.gcse-course-switch>span:first-child{font-size:.9rem;font-weight:700;color:var(--gc-quiet)}
+.gcse-course-seg{display:inline-flex;border:2px solid var(--gc-line);border-radius:999px;background:var(--gc-paper);overflow:hidden}
+.gcse-course-seg button{min-height:44px;margin:0;padding:0 1rem;border:0;border-radius:0;background:transparent;color:var(--gc-word);font:inherit;font-size:.95rem;font-weight:800;cursor:pointer}
+.gcse-course-seg button[aria-pressed="true"]{background:var(--gc-fill);color:var(--gc-on-fill)}
+.gcse-course-seg button:focus-visible{outline:3px solid var(--gc-text);outline-offset:-5px;border-radius:999px}
+.gcse-course-seg button[aria-pressed="true"]:focus-visible{outline-color:var(--gc-on-fill)}
+
+/* The tag is small, but its touch area is 44 px high. */
+button.triple-tag{position:relative;flex:none;display:inline-block;min-height:0;width:auto;margin:0;padding:.1rem .6rem;border:1px solid var(--gc-line);border-radius:999px;background:var(--gc-soft);color:var(--gc-word);font:inherit;font-size:.8rem;font-weight:800;line-height:1.4;white-space:nowrap;cursor:pointer}
+button.triple-tag::after{content:"";position:absolute;inset:50% -.3rem auto;height:44px;transform:translateY(-50%)}
+button.triple-tag:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
+.triple-head{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem}
+
+/* Lesson pages: Triple content is in the page and shown only in Triple, so answers are kept when it is hidden. */
+html:not([data-gcse-course="triple"]) [data-triple]{display:none!important}
+
+button.gcse-course-chip{flex:none;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;width:auto;margin:0 0 0 auto;padding:0 .4rem 0 .8rem;border:2px solid var(--gc-line);border-radius:999px;background:var(--gc-soft);color:var(--gc-ink);font:inherit;font-size:.95rem;font-weight:800;white-space:nowrap;cursor:pointer}
+button.gcse-course-chip:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
+.gcse-course-arrows{display:grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--gc-line);border-radius:999px;background:var(--gc-paper)}
+.gcse-course-arrows svg{width:18px;height:18px;fill:none;stroke:var(--gc-word);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.topbar .topbar-inner.course-bar>.gcse-course-chip+a.narajos-home{margin-left:0}
+@media(max-width:379px){.course-bar:has(.gcse-course-chip) .course-brand .eyebrow{display:none}.course-bar:has(.gcse-course-chip) a.course-brand{font-size:.95rem;gap:.35rem}}
+
+dialog.gcse-course-box{box-sizing:border-box;width:min(21rem,calc(100vw - 2rem));margin:auto;padding:1.1rem;border:1px solid var(--gc-line);border-radius:16px;background:var(--gc-paper);color:var(--gc-text)}
+dialog.gcse-course-box::backdrop{background:rgba(20,28,34,.55)}
+.gcse-course-box p{margin:0 0 .9rem;font-size:1.05rem;font-weight:600;line-height:1.45;color:var(--gc-text)}
+.gcse-course-box div{display:grid;gap:.5rem}
+.gcse-course-box button{min-height:48px;width:100%;margin:0;padding:.4rem 1rem;border:2px solid var(--gc-line);border-radius:999px;background:var(--gc-soft);color:var(--gc-ink);font:inherit;font-weight:800;cursor:pointer}
+.gcse-course-box button.gcse-course-stay{border-color:var(--gc-edge);background:var(--gc-paper);color:var(--gc-text)}
+.gcse-course-box button:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
+
+/* A Triple topic that is not written yet: listed, but not a link. */
+.topic.topic-soon{border-style:dashed}
+.topic.topic-soon .topic-soon-line{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;grid-column:2;font-size:.9rem;color:var(--gc-quiet)}
+
+@media (prefers-color-scheme:dark){
+ :root:has(body[data-skin-dark]){--gc-line:#f0914a;--gc-fill:#f0914a;--gc-on-fill:#1c120a;--gc-soft:#3a2616;--gc-ink:#ffe9d6;--gc-word:#ffb27a;--gc-paper:#1f2a31;--gc-text:#eef3f5;--gc-quiet:#b9c4c9;--gc-edge:#7d8c95}
+ :root:has(body[data-skin-dark]) .gcse-course-seg button:focus-visible,:root:has(body[data-skin-dark]) :is(.gcse-course-box button,.triple-tag,.gcse-course-chip):focus-visible{outline-color:#ffb27a}
+ :root:has(body[data-skin-dark]) .gcse-course-seg button[aria-pressed="true"]:focus-visible{outline-color:#1c120a}
+}
+@media print{.gcse-course-switch,.gcse-course-chip{display:none!important}}
