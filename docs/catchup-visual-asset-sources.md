@@ -779,3 +779,7 @@ New original figures, drawn by script. All data are examples:
 
 - `public/human-biology/f170-sensor-lag.svg`: blood glucose and a sensor reading over one hour.
 - `public/human-biology/f171-two-children-weight.svg`: the weight of two children from birth to 18 months.
+
+### Museum, plaque and food-jar photographs: added 25 December 2026
+
+Dr Narajos' own photographs (credit "Author's own photograph"), cropped, bank nos. 429 to 432 and 438 to 440: `plaque-nerve-impulses`, `plaque-ivf-first-fertilisation`, `echidna-skeleton-red-list-label`, `hermit-crab-and-empty-shell`, `food-jar-hamburger`, `food-jar-pineapple`, `food-jar-kiwi` (all `.webp` in `public/assets/own-photos/`).

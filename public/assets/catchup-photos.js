@@ -62,6 +62,12 @@ const photos = {
   // Files are in /assets/own-photos/. Location tags were removed; composites are labelled A, B and C in the corner of each panel.
   "weathered-stone-lion": ["", "", "author", 800, 889,
     "A carved stone lion's head beside some stone steps. Its eyes, nose and mane have worn almost smooth, and only a rough hole is left for the mouth. The stone is pitted and patchy."],
+  "plaque-nerve-impulses": ["", "", "author", 960, 536,
+    "A pale stone plaque on a brick wall. It says that E. D. Adrian first recorded impulses from single nerve fibres in this building, and that A. L. Hodgkin and A. F. Huxley determined how they are conducted. Below the words is a line that rises to one peak and falls again."],
+  "plaque-ivf-first-fertilisation": ["", "", "author", 775, 506,
+    "An oval stone plaque on a brick wall. It says that Bob Edwards succeeded in fertilising a human egg in vitro in this building. Below the words is a drawing of a sperm beside an egg."],
+  "echidna-skeleton-red-list-label": ["", "", "author", 612, 800,
+    "The skeleton of an animal with a long, thin beak and strong clawed feet, in a museum case. The label reads Western long-beaked echidna, Critically Endangered, New Guinea."],
   "water-birds-crowding": ["", "", "author", 960, 830,
     "Swans, a brown young swan and many gulls crowd together on dark water. Several gulls have their wings raised, and one is flying."],
   "infrared-camera-and-screen": ["", "", "author", 720, 780,
