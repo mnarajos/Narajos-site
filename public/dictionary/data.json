@@ -1099,9 +1099,10 @@
         "gcse"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/quantitative-chemistry",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0070",
@@ -1962,12 +1963,14 @@
       "definition": "An organic compound containing a –COOH group.",
       "subject": "Chemistry",
       "courses": [
+        "gcse",
         "alevel-chemistry"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0123",
@@ -3124,12 +3127,14 @@
       "definition": "Formation of a polymer with the elimination of a small molecule, often water or HCl.",
       "subject": "Chemistry",
       "courses": [
+        "gcse",
         "alevel-chemistry"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0998",
@@ -5470,7 +5475,8 @@
       "definition": "An alcohol that yeast can produce from glucose during fermentation.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -5947,9 +5953,10 @@
         "gcse"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0362",
@@ -6249,12 +6256,14 @@
       "definition": "The part of an organic molecule mainly responsible for its characteristic reactions.",
       "subject": "Chemistry",
       "courses": [
+        "gcse",
         "alevel-chemistry"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0382",
@@ -7139,10 +7148,11 @@
       "definition": "A family of compounds with the same functional group and general formula, with successive members differing by CH₂.",
       "subject": "Chemistry",
       "courses": [
+        "gcse",
         "alevel-chemistry"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/chemistry-subject-content",
       "aliases": [],
       "links": []
     },
@@ -7494,7 +7504,8 @@
       "definition": "A substance that changes colour to give information about a solution, often its pH.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -9410,9 +9421,12 @@
         "gcse"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
-      "aliases": [],
-      "links": []
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/bonding-structure-and-the-properties-of-matter",
+      "aliases": [
+        "nanoparticles"
+      ],
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0570",
@@ -10747,9 +10761,10 @@
         "gcse"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/quantitative-chemistry",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0651",
@@ -16465,7 +16480,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
-      "aliases": [],
+      "aliases": [
+        "actual yield"
+      ],
       "links": []
     },
     {
@@ -23968,6 +23985,787 @@
       "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
       "aliases": [],
       "links": []
+    },
+    {
+      "id": "SCI-1663",
+      "term": "nanoscience",
+      "sense": "General",
+      "definition": "The study of structures with sizes from 1 to 100 nanometres.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/bonding-structure-and-the-properties-of-matter",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1664",
+      "term": "fine particle",
+      "sense": "General",
+      "definition": "A particle with a diameter between 100 and 2500 nanometres.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/bonding-structure-and-the-properties-of-matter",
+      "aliases": [
+        "fine particles",
+        "PM2.5"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1665",
+      "term": "coarse particle",
+      "sense": "General",
+      "definition": "A particle with a diameter between 2500 and 10,000 nanometres.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/bonding-structure-and-the-properties-of-matter",
+      "aliases": [
+        "coarse particles",
+        "PM10"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1666",
+      "term": "nanometre",
+      "sense": "General",
+      "definition": "A unit of length equal to one billionth of a metre.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "nanometres",
+        "nanometer",
+        "nanometers",
+        "nm"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1667",
+      "term": "theoretical yield",
+      "sense": "Chemistry",
+      "definition": "The maximum amount of product predicted by a balanced equation.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/quantitative-chemistry",
+      "aliases": [
+        "maximum theoretical yield"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1668",
+      "term": "molar concentration",
+      "sense": "Chemistry",
+      "definition": "The amount of solute, in moles, per cubic decimetre of solution.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/quantitative-chemistry",
+      "aliases": [
+        "concentration in mol/dm³"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1669",
+      "term": "molar gas volume",
+      "sense": "Chemistry",
+      "definition": "The volume occupied by one mole of a gas at a stated temperature and pressure.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "At room temperature and pressure (20 °C and 1 atmosphere), one mole of a gas occupies 24 dm³.",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/quantitative-chemistry",
+      "aliases": [
+        "gas molar volume"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1670",
+      "term": "titration",
+      "sense": "Chemistry",
+      "definition": "A method for accurately measuring the volumes of solutions that react with each other.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-changes",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1671",
+      "term": "burette",
+      "sense": "Chemistry",
+      "definition": "A graduated tube with a tap used to deliver measured volumes of solution.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-changes",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1672",
+      "term": "volumetric pipette",
+      "sense": "Chemistry",
+      "definition": "A piece of apparatus used to transfer a fixed volume of solution accurately.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-changes",
+      "aliases": [
+        "pipette"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1673",
+      "term": "titration end point",
+      "sense": "Chemistry",
+      "definition": "The point in a titration at which an indicator changes colour.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-changes",
+      "aliases": [
+        "end point",
+        "endpoint"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1674",
+      "term": "battery",
+      "sense": "Chemistry",
+      "definition": "Two or more cells connected together in series.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/energy-changes",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1675",
+      "term": "fuel cell",
+      "sense": "Chemistry",
+      "definition": "A cell supplied continuously with fuel and oxygen or air that produces a potential difference through electrochemical reactions.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/energy-changes",
+      "aliases": [
+        "hydrogen fuel cell"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1676",
+      "term": "alcohol",
+      "sense": "Chemistry",
+      "definition": "An organic compound containing the –OH functional group.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1677",
+      "term": "addition polymerisation",
+      "sense": "Chemistry",
+      "definition": "A reaction in which many unsaturated monomers join to form a polymer, with no other product formed.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1678",
+      "term": "ester",
+      "sense": "Chemistry",
+      "definition": "An organic compound that can be formed when a carboxylic acid reacts with an alcohol.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1679",
+      "term": "ethanoic acid",
+      "sense": "Chemistry",
+      "definition": "A carboxylic acid with the formula CH₃COOH.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1680",
+      "term": "methanol",
+      "sense": "Chemistry",
+      "definition": "An alcohol with the formula CH₃OH.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1681",
+      "term": "propanol",
+      "sense": "Chemistry",
+      "definition": "An alcohol with three carbon atoms in each molecule.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1682",
+      "term": "butanol",
+      "sense": "Chemistry",
+      "definition": "An alcohol with four carbon atoms in each molecule.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1683",
+      "term": "propene",
+      "sense": "Chemistry",
+      "definition": "An alkene with the formula C₃H₆.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1684",
+      "term": "butene",
+      "sense": "Chemistry",
+      "definition": "An alkene with the formula C₄H₈.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1685",
+      "term": "pentene",
+      "sense": "Chemistry",
+      "definition": "An alkene with the formula C₅H₁₀.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1686",
+      "term": "halide ion",
+      "sense": "Chemistry",
+      "definition": "A negatively charged ion formed from a halogen atom, such as chloride, bromide or iodide.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1687",
+      "term": "chloride ion",
+      "sense": "Chemistry",
+      "definition": "A chlorine atom that has gained one electron, forming Cl⁻.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [
+        "chloride"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1688",
+      "term": "bromide ion",
+      "sense": "Chemistry",
+      "definition": "A bromine atom that has gained one electron, forming Br⁻.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [
+        "bromide"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1689",
+      "term": "iodide ion",
+      "sense": "Chemistry",
+      "definition": "An iodine atom that has gained one electron, forming I⁻.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [
+        "iodide"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1690",
+      "term": "sulfate ion",
+      "sense": "Chemistry",
+      "definition": "A negatively charged ion with the formula SO₄²⁻.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [
+        "sulfate"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1691",
+      "term": "carbonate ion",
+      "sense": "Chemistry",
+      "definition": "A negatively charged ion with the formula CO₃²⁻.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [
+        "carbonate"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1692",
+      "term": "flame emission spectroscopy",
+      "sense": "Chemistry",
+      "definition": "An instrumental method that analyses light emitted by a sample in a flame to identify metal ions and measure their concentrations.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [
+        "flame spectroscopy"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1693",
+      "term": "line spectrum",
+      "sense": "Chemistry",
+      "definition": "A pattern of separate lines at particular wavelengths of light.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1694",
+      "term": "rusting",
+      "sense": "Chemistry",
+      "definition": "The corrosion of iron by reaction with oxygen and water.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1695",
+      "term": "galvanising",
+      "sense": "Chemistry",
+      "definition": "Coating iron or steel with zinc to protect it from corrosion.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1696",
+      "term": "sacrificial protection",
+      "sense": "Chemistry",
+      "definition": "Protecting a metal from corrosion by attaching or coating it with a more reactive metal that corrodes instead.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1697",
+      "term": "bronze",
+      "sense": "Chemistry",
+      "definition": "An alloy of copper and tin.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1698",
+      "term": "brass",
+      "sense": "Chemistry",
+      "definition": "An alloy of copper and zinc.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1699",
+      "term": "stainless steel",
+      "sense": "Chemistry",
+      "definition": "A corrosion-resistant alloy of iron containing chromium, often with nickel.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1700",
+      "term": "thermosoftening polymer",
+      "sense": "Chemistry",
+      "definition": "A polymer that softens and melts when heated.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1701",
+      "term": "thermosetting polymer",
+      "sense": "Chemistry",
+      "definition": "A polymer that does not melt when heated.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1702",
+      "term": "composite matrix",
+      "sense": "Chemistry",
+      "definition": "The material in a composite that surrounds and binds the reinforcement.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1703",
+      "term": "composite reinforcement",
+      "sense": "Chemistry",
+      "definition": "Fibres or fragments in a composite that strengthen the material.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1704",
+      "term": "Haber process",
+      "sense": "Chemistry",
+      "definition": "An industrial process that makes ammonia from nitrogen and hydrogen.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1705",
+      "term": "fertiliser",
+      "sense": "Chemistry",
+      "definition": "A substance added to soil or growing media to supply mineral nutrients to plants.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1706",
+      "term": "NPK fertiliser",
+      "sense": "Chemistry",
+      "definition": "A fertiliser containing compounds of nitrogen, phosphorus and potassium.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1769",
+      "term": "concordant results",
+      "sense": "Chemistry",
+      "definition": "Repeat results that are close together.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-changes",
+      "aliases": [
+        "concordant",
+        "concordant titres"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1770",
+      "term": "high-carbon steel",
+      "sense": "Chemistry",
+      "definition": "An alloy of iron with a relatively high carbon content; it is strong but brittle.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1771",
+      "term": "low-carbon steel",
+      "sense": "Chemistry",
+      "definition": "An alloy of iron with a relatively low carbon content; it is softer and more easily shaped.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1772",
+      "term": "soda-lime glass",
+      "sense": "Chemistry",
+      "definition": "A glass made by heating sand, sodium carbonate and limestone.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1773",
+      "term": "borosilicate glass",
+      "sense": "Chemistry",
+      "definition": "A glass made using sand and boron trioxide that melts at a higher temperature than soda-lime glass.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1774",
+      "term": "polymer cross-link",
+      "sense": "Chemistry",
+      "definition": "A bond linking one polymer chain to another.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [
+        "cross-link",
+        "cross-links",
+        "crosslink"
+      ],
+      "links": [],
+      "triple": true
     }
   ]
 }
