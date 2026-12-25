@@ -263,6 +263,9 @@ for(const href of sitemap){
 }
 requireTrue(existsSync(path.join(root,"assets/site.css")),"Site CSS missing");
 requireTrue(existsSync(path.join(root,"assets/simulation-shell.css")),"Simulation shell CSS missing");
+// Published files never link learners to the source repository; credits for Narajos material link to /terms/.
+for(const file of fileList.filter(f=>/\.(html|js|json|css|xml|txt|svg)$/.test(f)))
+ requireTrue(!/(github\.com|githubusercontent\.com)\/mnarajos/i.test(readFileSync(file,"utf8")),"Link to the source repository: "+path.relative(root,file));
 
 if(failures.length){
  console.error("Website check failed ("+failures.length+" issue(s)):");

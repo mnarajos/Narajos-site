@@ -7,8 +7,8 @@
   if (!L || !FK || !T) return;
   const cm = "https://commons.wikimedia.org/wiki/File:";
   const sa3 = "https://creativecommons.org/licenses/by-sa/3.0/", sa4 = "https://creativecommons.org/licenses/by-sa/4.0/";
-  const docsMeade = "https://github.com/mnarajos/Narajos-site/blob/main/docs/meade-photo-bank.md";
-  const docsSrc = "https://github.com/mnarajos/Narajos-site/blob/main/docs/catchup-visual-asset-sources.md";
+  const docsMeade = "/terms/";
+  const docsSrc = "/terms/";
   const a = "/assets/contributed-photos/";
   const common = (file, page, width, height, alt, caption, credit, licence, licenceUrl, changes) => ({ src: a + file, width, height, alt, caption, source: cm + page, credit, licence, licenceUrl, changes });
   const meade = (file, width, height, alt, caption) => ({ src: a + file, width, height, alt, caption, source: docsMeade, credit: "Mr R Meade, with permission", licence: "Used with permission", licenceUrl: docsSrc, changes: "Resized" });

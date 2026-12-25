@@ -5,7 +5,7 @@
   "use strict";
   const L = window.KeystoneHumanLessons, FK = window.KeystoneHumanFlowKit, T = window.KeystoneHumanTeaching;
   if (!L || !FK || !T) return;
-  const docsSrc = "https://github.com/mnarajos/Narajos-site/blob/main/docs/catchup-visual-asset-sources.md";
+  const docsSrc = "/terms/";
   const fig = (file, width, height, alt, caption) => ({ src: "/assets/diagram-bank/" + file, width, height, alt, caption, source: docsSrc, credit: "Drawn for Narajos", licence: "Used by the author", licenceUrl: docsSrc, changes: "Original figure" });
   const place = id => { let h = 7; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 9973; return h; };
   const choice = (kit, id, stem, correct, wrong, explain, hint, review) => ({ type: "ask", id, q: kit.mc(id, "Choose", stem, place(id) % (wrong.length + 1), correct, wrong, explain, [hint], review) });

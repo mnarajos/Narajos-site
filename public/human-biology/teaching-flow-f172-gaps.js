@@ -30,10 +30,10 @@
     chromosomes: () => [{ src: "/assets/own-photos/bank/own-024-chromosome-spreads.webp", width: 860, height: 530, compact: true,
       alt: "Stained human cells seen with a microscope, with a measuring scale across the view. Most cells show a round purple nucleus. In three places a cluster of small, separate purple rods and X shapes can be seen: the chromosomes of a dividing cell, spread out.",
       caption: "A human chromosome preparation. Find the three clusters of separate chromosomes. The round purple shapes are nuclei of cells that were not dividing.",
-      source: "https://github.com/mnarajos/Narajos-site/blob/main/docs/own-photo-bank.md", credit: "Author's own photograph", licence: "Used by the author", licenceUrl: "https://github.com/mnarajos/Narajos-site/blob/main/docs/own-photo-bank.md", changes: "Cropped" }].concat(window.KeystoneCourseworkPhotos?.karyotype || [], [{ src: "/assets/own-photos/human-female-chromosome-spread.webp", width: 1280, height: 904, compact: true,
+      source: "/terms/", credit: "Author's own photograph", licence: "Used by the author", licenceUrl: "/terms/", changes: "Cropped" }].concat(window.KeystoneCourseworkPhotos?.karyotype || [], [{ src: "/assets/own-photos/human-female-chromosome-spread.webp", width: 1280, height: 904, compact: true,
       alt: "Many short and long purple rods, the chromosomes of one human cell, spread apart on a pale background. Some overlap and they are not arranged in order.",
       caption: "Chromosomes from a woman or girl with Down syndrome, who has an extra copy of chromosome 21. You cannot pick out the extra copy in this spread. A karyotype, which sorts the chromosomes by size and banding pattern, is needed to show it.",
-      source: "https://github.com/mnarajos/Narajos-site/blob/main/docs/own-photo-bank.md", credit: "Author's own photograph", licence: "Used by the author", licenceUrl: "https://github.com/mnarajos/Narajos-site/blob/main/docs/own-photo-bank.md", changes: "Cropped" }]),
+      source: "/terms/", credit: "Author's own photograph", licence: "Used by the author", licenceUrl: "/terms/", changes: "Cropped" }]),
     expression: () => [].concat(window.KeystoneCourseworkPhotos?.rabbitKits || [])
   };
   const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {}, PHOTOS[key] ? { photos: PHOTOS[key] } : {});
