@@ -9337,8 +9337,7 @@
       "definition": "Magnetic resonance imaging; a technique using magnetic fields and radio waves to map signals mainly from hydrogen nuclei in tissues.",
       "subject": "Physics",
       "courses": [
-        "alevel-physics",
-        "aaq"
+        "alevel-physics"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/as-a-level/physics-a-h156-h556-from-2015/specification-at-a-glance/",
@@ -25706,6 +25705,20 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1777",
+      "term": "MRI",
+      "sense": "Human Biology",
+      "definition": "A scan that uses a strong magnetic field and radio waves to produce images inside the body.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
       "aliases": [],
       "links": []
     }
