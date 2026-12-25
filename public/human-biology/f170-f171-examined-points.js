@@ -8,7 +8,7 @@
   const F = window.KeystoneGapFigure, hb = "/human-biology/";
   window.KeystoneGapLessons([
     { k: "f170/1.1.2.units", p: "1.1.2", t: "How do we compare sizes and find the volume of a cell?",
-      g: "Convert micrometres to nanometres, compare two sizes, and calculate the volume and the surface area to volume ratio of a round cell.",
+      g: "Convert micrometres to nanometres, compare two sizes, and calculate the volume and the surface area to volume ratio of a cell.",
       h: ["1 micrometre (µm) = 1000 nanometres (nm). Use the same unit before you compare two sizes.", "To find how many times larger, divide the larger size by the smaller size.", "For a round cell, halve the diameter to find the radius first. A smaller cell has a larger surface area to volume ratio."],
       s: [
         ["i", "units", "Two units for very small things", [
@@ -37,6 +37,18 @@
         ["c", "volume-check", "A round cell has a diameter of 8 µm. What is its volume, to the nearest whole number? Use π = 3.14.", "268 µm³",
           [["2144 µm³", "This uses the diameter, 8. The equation needs the radius."], ["67 µm³", "This uses 4 × 4. The equation has r³, so use 4 × 4 × 4."], ["201 µm³", "This leaves out ⟦4|3⟧."]],
           "The radius is 4 µm, and 4 × 4 × 4 = 64. Volume = ⟦4|3⟧ × 3.14 × 64 = 268 µm³.", "Halve the diameter first."],
+        ["i", "shapes", "Cells and tissues with other shapes", [
+          "Not every cell is round. Cells that line the small intestine are almost rectangular blocks. Rod-shaped bacteria are almost cylinders. Use the equation for the shape.",
+          "Volume of a block = length × width × height",
+          "Volume of a cylinder = π × r² × length",
+          "Example: a cell is 25 µm long, 8 µm wide and 6 µm high.",
+          "Volume = 25 × 8 × 6 = 1200 µm³",
+          "A block has six faces, in three equal pairs. To find its surface area, calculate the area of each face, and then add all six.",
+          "Two faces are 25 × 8, two are 25 × 6 and two are 8 × 6.",
+          "Surface area = 400 + 300 + 96 = 796 µm²"]],
+        ["c", "shapes-check", "A cube of liver tissue is 3 mm long, 3 mm wide and 3 mm high. What are its volume and surface area?", "27 mm³ and 54 mm²",
+          [["9 mm³ and 54 mm²", "This is the area of one face, 3 × 3. For the volume, multiply by the height as well."], ["27 mm³ and 9 mm²", "This surface area counts only one face. A cube has six faces."], ["54 mm³ and 27 mm²", "The two values are the wrong way round. The volume is 3 × 3 × 3."]],
+          "Volume = 3 × 3 × 3 = 27 mm³. Each face is 3 × 3 = 9 mm², and there are six faces, so the surface area is 54 mm².", "How many faces does a cube have? What is the area of one face?"],
         ["i", "ratio", "Surface area to volume ratio", [
           "Substances enter a cell through its surface. A small cell has a large surface area for its volume, so substances can diffuse in and out quickly. You can show this with a ratio. For a round cell, use this equation:",
           "Surface area = 4 × π × r²",
