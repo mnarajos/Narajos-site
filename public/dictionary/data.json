@@ -25121,6 +25121,168 @@
       "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
       "aliases": [],
       "links": []
+    },
+    {
+      "id": "SCI-1739",
+      "term": "generator effect",
+      "sense": "Physics",
+      "definition": "The induction of a potential difference when a conductor moves relative to a magnetic field or the magnetic field around it changes.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1740",
+      "term": "electromagnetic induction",
+      "sense": "Physics",
+      "definition": "The production of a potential difference by a changing magnetic field or movement of a conductor relative to a magnetic field.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1741",
+      "term": "alternator",
+      "sense": "Physics",
+      "definition": "A generator that produces alternating current.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1742",
+      "term": "dynamo",
+      "sense": "Physics",
+      "definition": "A generator that produces direct current.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1743",
+      "term": "transformer",
+      "sense": "Physics",
+      "definition": "A device that changes an alternating potential difference using coils and a changing magnetic field.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1744",
+      "term": "step-up transformer",
+      "sense": "Physics",
+      "definition": "A transformer that increases alternating potential difference.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1745",
+      "term": "step-down transformer",
+      "sense": "Physics",
+      "definition": "A transformer that decreases alternating potential difference.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1746",
+      "term": "primary coil",
+      "sense": "Physics",
+      "definition": "The input coil of a transformer, connected to the alternating supply.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1747",
+      "term": "secondary coil",
+      "sense": "Physics",
+      "definition": "The output coil of a transformer, in which a potential difference is induced.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1748",
+      "term": "moving-coil loudspeaker",
+      "sense": "Physics",
+      "definition": "A device that uses the motor effect to convert changing current into sound vibrations.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1749",
+      "term": "moving-coil microphone",
+      "sense": "Physics",
+      "definition": "A device that uses the generator effect to convert sound vibrations into changing current.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": [],
+      "triple": true
     }
   ]
 }

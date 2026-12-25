@@ -12680,6 +12680,216 @@
       "definition": "An ideal object that absorbs all radiation incident on it and reflects or transmits none.",
       "result": "fixed",
       "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-011",
+      "q": "What effect produces a potential difference when a conductor moves relative to a magnetic field?",
+      "a": "Generator effect",
+      "entry": "SCI-1739",
+      "definition": "The induction of a potential difference when a conductor moves relative to a magnetic field or the magnetic field around it changes.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-012",
+      "q": "What must be present for an induced potential difference to produce a current?",
+      "a": "A complete circuit",
+      "entry": "SCI-1739",
+      "definition": "The induction of a potential difference when a conductor moves relative to a magnetic field or the magnetic field around it changes.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-013",
+      "q": "How can the induced potential difference be increased when a conductor moves through a magnetic field?",
+      "a": "Move it faster or use a stronger magnetic field",
+      "entry": "SCI-1739",
+      "definition": "The induction of a potential difference when a conductor moves relative to a magnetic field or the magnetic field around it changes.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-014",
+      "q": "What happens to the direction of induced potential difference if the direction of movement is reversed?",
+      "a": "It reverses",
+      "entry": "SCI-1739",
+      "definition": "The induction of a potential difference when a conductor moves relative to a magnetic field or the magnetic field around it changes.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-015",
+      "q": "What effect does an induced current have on the change producing it?",
+      "a": "It opposes the change",
+      "entry": "SCI-1739",
+      "definition": "The induction of a potential difference when a conductor moves relative to a magnetic field or the magnetic field around it changes.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-016",
+      "q": "Which generator produces alternating current?",
+      "a": "Alternator",
+      "entry": "SCI-1741",
+      "definition": "A generator that produces alternating current.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-017",
+      "q": "Which generator produces direct current?",
+      "a": "Dynamo",
+      "entry": "SCI-1742",
+      "definition": "A generator that produces direct current.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-018",
+      "q": "What effect is used by a moving-coil microphone?",
+      "a": "Generator effect",
+      "entry": "SCI-1749",
+      "definition": "A device that uses the generator effect to convert sound vibrations into changing current.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-019",
+      "q": "What effect is used by a moving-coil loudspeaker?",
+      "a": "Motor effect",
+      "entry": "SCI-1748",
+      "definition": "A device that uses the motor effect to convert changing current into sound vibrations.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-020",
+      "q": "What energy transfer does a moving-coil microphone produce?",
+      "a": "Sound to electrical",
+      "entry": "SCI-1749",
+      "definition": "A device that uses the generator effect to convert sound vibrations into changing current.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-021",
+      "q": "What energy transfer does a moving-coil loudspeaker produce?",
+      "a": "Electrical to sound",
+      "entry": "SCI-1748",
+      "definition": "A device that uses the motor effect to convert changing current into sound vibrations.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-022",
+      "q": "What type of current is needed in a transformer primary coil?",
+      "a": "Alternating current",
+      "entry": "SCI-1743",
+      "definition": "A device that changes an alternating potential difference using coils and a changing magnetic field.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-023",
+      "q": "What component links the primary and secondary coils of a basic transformer?",
+      "a": "Iron core",
+      "entry": "SCI-1743",
+      "definition": "A device that changes an alternating potential difference using coils and a changing magnetic field.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-024",
+      "q": "What is the input coil of a transformer called?",
+      "a": "Primary coil",
+      "entry": "SCI-1746",
+      "definition": "The input coil of a transformer, connected to the alternating supply.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-025",
+      "q": "What is the output coil of a transformer called?",
+      "a": "Secondary coil",
+      "entry": "SCI-1747",
+      "definition": "The output coil of a transformer, in which a potential difference is induced.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-026",
+      "q": "What type of transformer increases potential difference?",
+      "a": "Step-up transformer",
+      "entry": "SCI-1744",
+      "definition": "A transformer that increases alternating potential difference.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-027",
+      "q": "What type of transformer decreases potential difference?",
+      "a": "Step-down transformer",
+      "entry": "SCI-1745",
+      "definition": "A transformer that decreases alternating potential difference.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-028",
+      "q": "In a step-up transformer, how does the secondary potential difference compare with the primary?",
+      "a": "It is greater",
+      "entry": "SCI-1744",
+      "definition": "A transformer that increases alternating potential difference.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-029",
+      "q": "What equation links primary and secondary potential differences and turns in a transformer?",
+      "a": "Vp ÷ Vs = Np ÷ Ns",
+      "entry": "SCI-1743",
+      "definition": "A device that changes an alternating potential difference using coils and a changing magnetic field.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-030",
+      "q": "If a transformer is 100% efficient, how do its input and output powers compare?",
+      "a": "They are equal",
+      "entry": "SCI-1743",
+      "definition": "A device that changes an alternating potential difference using coils and a changing magnetic field.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p7-031",
+      "q": "Why does a transformer require a changing current in its primary coil?",
+      "a": "A changing magnetic field induces a potential difference in the secondary coil",
+      "entry": "SCI-1743",
+      "definition": "A device that changes an alternating potential difference using coils and a changing magnetic field.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a process, comparison or related fact."
     }
   ]
 }
