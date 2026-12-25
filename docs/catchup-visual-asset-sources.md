@@ -617,6 +617,7 @@ Non-commercial licences are allowed by the owner's decision of 22 December 2026 
 | `own-photos/motorcyclist-with-helmet.webp` (960 x 842) | Photo bank `own-418` | Dr Narajos | Author's own photograph | Cropped, number plate blurred, WebP | GCSE Learn `p5-newton`, after part 5 |
 | `own-photos/motorcycle-lying-still.webp` (960 x 723) | Photo bank `own-419` | Dr Narajos | Author's own photograph | Cropped, plate blurred, WebP | GCSE Learn `p5-newton1`, after part 1 |
 | `flashcard-photos/tube-with-pale-band.webp` (833 x 900) | Photo bank `own-398` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE and Human Biology trachea |
+| `flashcard-photos/root-cells-full-of-threads.webp` (691 x 900) | Photo bank `own-368` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: A-level mycorrhizae, second photo |
 | `flashcard-photos/leaf-edge-small-plants.webp` (900 x 833) | Photo bank `own-324` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE asexual reproduction |
 | `flashcard-photos/leaf-rows-of-small-plants.webp` (888 x 900) | Photo bank `own-325` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE asexual reproduction, second photo |
 | `flashcard-photos/pad-with-long-spines.webp` (900 x 833) | Photo bank `own-348` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: A-level xerophyte, second photo |

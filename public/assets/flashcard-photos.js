@@ -184,7 +184,8 @@ var PHOTOS={
  yellowpatch:["/assets/flashcard-photos/yellow-patches-on-rock.webp",900,727,"Bright yellow-green and pale grey crusts cover parts of a bare, dark rock.","own"],
  combsection:["/assets/flashcard-photos/pink-comb-section.webp",667,900,"Light micrograph, stained pink. A row of filaments, each with many fine side plates, stands out from a thick support.","own"],
  yellowcells:["/assets/flashcard-photos/layers-with-large-yellow-cells.webp",759,900,"Light micrograph. A few large yellow cells lie between a layer packed with small orange dots and a pale layer.","own"],
- paleband:["/assets/flashcard-photos/tube-with-pale-band.webp",833,900,"Light micrograph of part of a wide, open tube cut across. A thick, curved, blue-grey band lies outside a thin pink-purple lining.","own"]
+ paleband:["/assets/flashcard-photos/tube-with-pale-band.webp",833,900,"Light micrograph of part of a wide, open tube cut across. A thick, curved, blue-grey band lies outside a thin pink-purple lining.","own"],
+ rootthreads:["/assets/flashcard-photos/root-cells-full-of-threads.webp",691,900,"Light micrograph, stained purple. Several large plant cells near the dark outer edge are packed with fine, tangled threads.","own"]
 };
 var CARDS={
  gcse:[
@@ -307,7 +308,7 @@ var CARDS={
   {key:"chloroplast",deck:"a5",clue:"The small green organelles in these cells contain thylakoid membranes and are the site of photosynthesis. What are they called?",answer:"chloroplasts",also:["chloroplast"],photos:["pondweed"]},
   {key:"chromatog",deck:"a5",clue:"The pigments from a leaf have moved different distances up this plate. Which technique was used to separate them?",answer:"chromatography",also:["thin layer chromatography","thin-layer chromatography","TLC"],photos:["spots"]},
   {key:"rootnodule",deck:"a5",clue:"These swellings on the root of a legume contain nitrogen-fixing bacteria. What are they called?",answer:"root nodules",also:["root nodule","nodules","nodule"],photos:["swellings"]},
-  {key:"mycorrhiza",deck:"a5",clue:"A fungus lives on these roots. It increases the surface area for absorbing water and mineral ions. What is this association called?",answer:"mycorrhizae",also:["mycorrhiza","mycorrhizas"],photos:["feltedroots"]},
+  {key:"mycorrhiza",deck:"a5",clue:"A fungus lives in or on these roots. It increases the surface area for absorbing water and mineral ions. What is this association called?",answer:"mycorrhizae",also:["mycorrhiza","mycorrhizas"],photos:["feltedroots", "rootthreads"]},
   {key:"phototrop",deck:"a6",clue:"This shoot has grown towards the light from the window. What is this growth response called?",answer:"positive phototropism",also:["phototropism"],photos:["windowsill"]},
   {key:"quadrat",deck:"a7",clue:"This frame is placed at random coordinates to estimate the size of a plant population. What is it called?",answer:"quadrat",also:["quadrats","a quadrat"],photos:["frame"]},
   {key:"gel",deck:"a8",clue:"DNA fragments have been separated by size, using an electric current. What is this technique called?",answer:"gel electrophoresis",also:["electrophoresis"],photos:["bands"]},
