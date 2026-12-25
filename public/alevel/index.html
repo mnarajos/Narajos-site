@@ -67,6 +67,7 @@ h2{font-size:1.25rem;margin:1.5rem 0 .6rem}
 .bar{display:block;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar>span{display:block;height:100%;background:var(--acc);transition:width .3s}
 .topics,.concepts{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.topics{grid-auto-rows:1fr}.topics .topic{align-content:center}@media(max-width:389px){.topics .topic{padding-inline:.7rem .5rem;column-gap:.5rem}}.aqa-title{margin:.1rem 0 .3rem;color:var(--muted);font-size:.95rem}
 @media (min-width:40rem){.topics{grid-template-columns:1fr 1fr}}
 .topic{display:grid;grid-template-columns:auto 1fr;gap:.1rem .7rem;padding:.8rem 1rem;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);height:100%}
 .topic .code{font-weight:800;color:var(--acc);grid-row:span 2}
@@ -782,7 +783,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 
 /* ---------- Course outline (AQA 8464) ---------- */
 var SCI=[
- {name:"A-level Biology",topics:[["a1","Topic 1","Biological molecules"],["a2","Topic 2","Cells"],["a3","Topic 3","Organisms exchange substances with their environment"],["a4","Topic 4","Genetic information, variation, and relationships between organisms"],["a5","Topic 5","Energy transfers in and between organisms"],["a6","Topic 6","Organisms respond to changes in their internal and external environments"],["a7","Topic 7","Genetics, populations, evolution, and ecosystems"],["a8","Topic 8","The control of gene expression"]]}
+ {name:"A-level Biology",topics:[["a1","Topic 1","Biological molecules"],["a2","Topic 2","Cells"],["a3","Topic 3","Exchange and transport"],["a4","Topic 4","DNA, variation & diversity"],["a5","Topic 5","Energy transfers"],["a6","Topic 6","Responding to change"],["a7","Topic 7","Inheritance & ecosystems"],["a8","Topic 8","Gene expression & technologies"]]}
 ];
 
 /* ---------- Topic content ----------
@@ -1511,7 +1512,7 @@ DATA.a2={
 };
 
 DATA.a3={
- title:"Exchange and transport",code:"Topic 3",paper:"Paper 1",
+ title:"Exchange and transport",full:"Organisms exchange substances with their environment",code:"Topic 3",paper:"Paper 1",
  note:"Core questions cover each specification statement. Stretch questions apply the same ideas to unfamiliar contexts, data, and evaluation, as in the harder exam questions.",
  concepts:[
  {id:"sav",title:"Surface area to volume ratio",spec:"3.3.1",needs:[],key:["The size and metabolic rate of an organism affect the amount of each substance it must exchange with its environment.","As an organism gets larger, its <b>surface area to volume ratio</b> gets smaller. Its surface is too small for diffusion alone to supply all its cells, and the diffusion distance to the cells in the middle is too long.","Larger organisms are adapted by a <b>flattened shape</b> or <b>specialised exchange surfaces</b> (gills, lungs, villi) and by <b>mass transport</b> systems.","Efficient exchange surfaces have a <b>large surface area</b>, a <b>short diffusion distance</b> and a <b>steep concentration gradient</b> that is maintained.","Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate."],gate:"Surface area to volume ratio explains why every exchange system in this topic exists. Every adaptation is about area, distance, or gradient.",st:1,
@@ -1982,7 +1983,7 @@ DATA.a3={
 };
 
 DATA.a4={
- title:"Genetic information, variation, and relationships between organisms",code:"Topic 4",paper:"Paper 1",
+ title:"DNA, variation & diversity",full:"Genetic information, variation, and relationships between organisms",code:"Topic 4",paper:"Paper 1",
  note:"Core questions cover each specification statement. Stretch questions apply the same ideas to unfamiliar contexts, data, and evaluation, as in the harder exam questions. The last concept links ideas from all four Paper 1 topics.",
  concepts:[
  {id:"dnachrom",title:"DNA, genes, and chromosomes",spec:"3.4.1",needs:[],key:["Typical bacterial chromosomes are <b>circular</b> and are not enclosed in a nucleus. Their DNA binds proteins but is not packaged around histones like eukaryotic nuclear DNA.","In the nucleus of eukaryotic cells, DNA molecules are very <b>long</b>, <b>linear</b> and associated with proteins called <b>histones</b>. Together, a DNA molecule and its associated proteins form a <b>chromosome</b>.","Mitochondria and chloroplasts usually contain short, circular DNA, resembling typical bacterial DNA in shape.","A <b>gene</b> is a base sequence of DNA that codes for the amino acid sequence of a polypeptide or for a functional RNA (including ribosomal RNA and tRNA).","A gene occupies a fixed position, called a <b>locus</b>, on a particular DNA molecule.","Bacterial DNA is a double helix, like eukaryotic DNA, and has no introns. Bacteria may also contain small circular DNA molecules called <b>plasmids</b> as well as the main chromosome. When you compare DNA, refer to the DNA itself, not to the cell or nucleus as a whole."],gate:"The definition of a gene is examined word for word. Learn both halves: polypeptide or functional RNA.",st:1,
@@ -2432,7 +2433,7 @@ DATA.a4={
 };
 
 DATA.a5={
- title:"Energy transfers in and between organisms",code:"Topic 5",paper:"Paper 2",
+ title:"Energy transfers",full:"Energy transfers in and between organisms",code:"Topic 5",paper:"Paper 2",
  note:"Core questions cover each specification statement. Stretch questions apply the same ideas to unfamiliar contexts, data, and evaluation, as in the harder exam questions.",
  concepts:[
  {id:"lightdep",title:"The light-dependent reaction",spec:"3.5.1",needs:[],key:["Photosynthesis has two stages. The <b>light-dependent reaction</b> happens on the <b>thylakoid membranes</b> of the chloroplast; the light-independent reaction happens in the <b>stroma</b>.","Light is absorbed by chlorophyll. This causes <b>photoionisation</b> of chlorophyll: electrons are excited and lost from the chlorophyll, leaving it positively charged.","Some of the energy from these electrons is conserved in the production of <b>ATP</b> and <b>reduced NADP</b>.","<b>Photolysis</b> of water: light splits water into <b>protons</b>, <b>electrons</b> and <b>oxygen</b>. The electrons replace those lost from chlorophyll."],gate:"Photosynthesis questions reward precise words: photoionisation, photolysis, reduced NADP. Vague answers about ‘energy from light’ score little.",st:2,
@@ -2860,7 +2861,7 @@ DATA.a5={
 };
 
 DATA.a6={
- title:"Organisms respond to changes in their internal and external environments",code:"Topic 6",paper:"Paper 2",
+ title:"Responding to change",full:"Organisms respond to changes in their internal and external environments",code:"Topic 6",paper:"Paper 2",
  note:"Core questions cover each specification statement. Stretch questions apply the same ideas to unfamiliar contexts, data, and evaluation, as in the harder exam questions.",
  concepts:[
  {id:"tropisms",title:"Tropisms and IAA",spec:"3.6.1.1",needs:[],key:["Organisms increase their chance of survival by responding to changes in their environment.","In flowering plants, specific growth factors move from growing regions to other tissues, where they regulate growth in response to directional stimuli.","<b>Indoleacetic acid (IAA)</b> is a growth factor. In <b>shoots</b>, light causes IAA to move to the shaded side, where it causes <b>cell elongation</b>, so the shoot bends towards the light (positive phototropism).","In the relevant concentration range in <b>roots</b>, more IAA can <b>inhibit</b> cell elongation. Gravity causes IAA to collect on the lower side, so the upper side grows more and the root bends downwards (positive gravitropism).","A <b>tropism</b> is a growth response towards (positive) or away from (negative) a directional stimulus."],gate:"IAA responses depend on concentration and tissue. State the relevant range and compare growth with a control.",st:1,
@@ -3382,7 +3383,7 @@ DATA.a6={
 };
 
 DATA.a7={
- title:"Genetics, populations, evolution, and ecosystems",code:"Topic 7",paper:"Paper 2",
+ title:"Inheritance & ecosystems",full:"Genetics, populations, evolution, and ecosystems",code:"Topic 7",paper:"Paper 2",
  concepts:[
  {id:"genterms",learnRoutes:true,title:"Genetic terms and monohybrid crosses",spec:"3.7.1",needs:[],key:["The <b>genotype</b> is the combination of gene versions an organism carries. The <b>phenotype</b> is what you can observe or measure about an organism, shaped by its genotype and environment.","Alleles may be <b>dominant</b>, <b>recessive</b> or <b>codominant</b>. A diploid individual is <b>homozygous</b> at a locus if its alleles are the same, or <b>heterozygous</b> if they differ.","A <b>monohybrid cross</b> follows one gene. If T is completely dominant to t and offspring have equal survival, Tt × Tt produces gametes T and t from each parent. Random fertilisation gives 1 TT : 2 Tt : 1 tt, or an expected 3 dominant : 1 recessive phenotype ratio.","Observed ratios rarely match expected ratios exactly, because fertilisation is random and samples are small."],gate:"Every cross in this topic uses the same steps: parental genotypes → gametes → offspring genotypes → phenotypes and ratio.",st:1,
   qs:[
@@ -3782,7 +3783,7 @@ DATA.a7={
 };
 
 DATA.a8={
- title:"The control of gene expression",code:"Topic 8",paper:"Paper 2",
+ title:"Gene expression & technologies",full:"The control of gene expression",code:"Topic 8",paper:"Paper 2",
  note:"Core questions cover each specification statement. Stretch questions apply the same ideas to unfamiliar contexts, data, and evaluation, as in the harder exam questions.",
  concepts:[
  {id:"mut8",learnRoutes:true,title:"Gene mutations and protein structure",spec:"3.8.1",needs:[],key:["Gene mutations might arise during DNA replication. They include <b>addition, deletion, substitution, inversion, duplication, and translocation</b> of bases.","Gene mutations occur spontaneously. The mutation rate is increased by <b>mutagenic agents</b>.","Some mutations change only one triplet. Because the genetic code is <b>degenerate</b>, not all of these change the amino acid sequence.","Some mutations change all the base triplets downstream: a <b>frame shift</b>.","A change in the amino acid sequence can change the tertiary structure – for an enzyme, the active site may no longer be complementary to the substrate.","A mutation in <b>non-coding DNA</b>, such as the promoter next to a gene, does not change any triplet or amino acid. It can still change how much of the protein is made, for example if RNA polymerase binds less well, so less is transcribed and translated."],gate:"A mutation changes the base sequence of DNA. It does not change amino acids ‘in the gene’ – genes contain bases, not amino acids.",st:1,
@@ -6561,10 +6562,10 @@ var SKILLS=[
  {id:"mitidx",sci:"Topic 2: Cells",t:"a2",name:"Mitotic index",d:"Cells in mitosis ÷ total cells; time spent in mitosis (MS 0.3)."},
  {id:"savc",sci:"Topic 3: Exchange and transport",t:"a3",name:"Surface area to volume ratio",d:"Cuboid-shaped organisms (MS 4.1)."},
  {id:"ventco",sci:"Topic 3: Exchange and transport",t:"a3",name:"Ventilation and cardiac output",d:"Pulmonary ventilation rate = tidal volume × breathing rate; cardiac output = stroke volume × heart rate (MS 2.2)."},
- {id:"chromo",sci:"Topic 4: Genetics, variation, and relationships",t:"a4",name:"Chromosome numbers in mitosis and meiosis",d:"Haploid and diploid numbers; chromosomes, chromatids, bivalents, and DNA mass at each stage; non-disjunction; combinations 2ⁿ and (2ⁿ)² (MS 0.5)."},
- {id:"indiv",sci:"Topic 4: Genetics, variation, and relationships",t:"a4",name:"Index of diversity",d:"d = ⟦N(N − 1)|Σn(n − 1)⟧ (MS 0.5, 1.2)."},
- {id:"zone",sci:"Topic 4: Genetics, variation, and relationships",t:"a4",name:"Area of a clear zone",d:"πr² for antimicrobial investigations (MS 4.1)."},
- {id:"logs",p3:true,ts:["a4","a8"],sci:"Topic 4: Genetics, variation, and relationships",t:"a4",name:"Logarithms",d:"Doubling (2ⁿ) in bacterial growth and PCR, how many generations or cycles, and log scales (MS 0.5, 2.5)."},
+ {id:"chromo",sci:"Topic 4: DNA, variation & diversity",t:"a4",name:"Chromosome numbers in mitosis and meiosis",d:"Haploid and diploid numbers; chromosomes, chromatids, bivalents, and DNA mass at each stage; non-disjunction; combinations 2ⁿ and (2ⁿ)² (MS 0.5)."},
+ {id:"indiv",sci:"Topic 4: DNA, variation & diversity",t:"a4",name:"Index of diversity",d:"d = ⟦N(N − 1)|Σn(n − 1)⟧ (MS 0.5, 1.2)."},
+ {id:"zone",sci:"Topic 4: DNA, variation & diversity",t:"a4",name:"Area of a clear zone",d:"πr² for antimicrobial investigations (MS 4.1)."},
+ {id:"logs",p3:true,ts:["a4","a8"],sci:"Topic 4: DNA, variation & diversity",t:"a4",name:"Logarithms",d:"Doubling (2ⁿ) in bacterial growth and PCR, how many generations or cycles, and log scales (MS 0.5, 2.5)."},
  {id:"rf",sci:"Topic 5: Energy transfers",t:"a5",name:"Rf values",d:"Chromatography of photosynthetic pigments (MS 1.1)."},
  {id:"respvol",sci:"Topic 5: Energy transfers",t:"a5",name:"Rate of respiration from a respirometer",d:"πr²l ÷ time (MS 4.1)."},
  {id:"prodeff",sci:"Topic 5: Energy transfers",t:"a5",name:"Production and efficiency",d:"NPP = GPP − R, N = I − (F + R), and percentage efficiency between trophic levels (MS 0.3, 2.2)."},
@@ -6572,11 +6573,11 @@ var SKILLS=[
  {id:"dilb",p3:true,sci:"Topic 6: Responding to change",t:"a6",name:"Dilutions with large dilution factors",d:"Volumes of stock and water; counting bacteria from a diluted culture (MS 0.2, 2.2)."},
  {id:"stats",p3:true,sci:"Statistics",t:"a4",name:"Choosing and using a statistical test",d:"Chi-squared, Student’s t-test or correlation coefficient – then P values and critical values: reject the null hypothesis or not? (MS 1.4, 1.9)"},
  {id:"sdbar",p3:true,sci:"Statistics",t:"a4",name:"Standard deviation bars",d:"Ranges of ± 2 standard deviations: do they overlap, and what can you conclude? (MS 1.10)"},
- {id:"gratio",sci:"Topic 7: Genetics, populations, evolution, and ecosystems",t:"a7",name:"Genetic ratios and probabilities",d:"Expected numbers from 3 : 1 and 9 : 3 : 3 : 1; probabilities that include the sex; two genes; lethal genotypes (MS 0.3, 1.4)."},
- {id:"chi",p3:true,sci:"Topic 7: Genetics, populations, evolution, and ecosystems",t:"a7",name:"Calculating chi-squared",d:"χ² = Σ⟦(O − E)²|E⟧ (MS 1.9)."},
- {id:"hw",sci:"Topic 7: Genetics, populations, evolution, and ecosystems",t:"a7",name:"Hardy–Weinberg",d:"p + q = 1 and p² + 2pq + q² = 1 (MS 2.4)."},
- {id:"mrr",sci:"Topic 7: Genetics, populations, evolution, and ecosystems",t:"a7",name:"Mark–release–recapture",d:"Estimating the size of a population (MS 2.2)."},
- {id:"frag",sci:"Topic 8: The control of gene expression",t:"a8",name:"Restriction fragments",d:"Fragments from cutting linear and circular DNA (MS 0.1)."},
+ {id:"gratio",sci:"Topic 7: Inheritance & ecosystems",t:"a7",name:"Genetic ratios and probabilities",d:"Expected numbers from 3 : 1 and 9 : 3 : 3 : 1; probabilities that include the sex; two genes; lethal genotypes (MS 0.3, 1.4)."},
+ {id:"chi",p3:true,sci:"Topic 7: Inheritance & ecosystems",t:"a7",name:"Calculating chi-squared",d:"χ² = Σ⟦(O − E)²|E⟧ (MS 1.9)."},
+ {id:"hw",sci:"Topic 7: Inheritance & ecosystems",t:"a7",name:"Hardy–Weinberg",d:"p + q = 1 and p² + 2pq + q² = 1 (MS 2.4)."},
+ {id:"mrr",sci:"Topic 7: Inheritance & ecosystems",t:"a7",name:"Mark–release–recapture",d:"Estimating the size of a population (MS 2.2)."},
+ {id:"frag",sci:"Topic 8: Gene expression & technologies",t:"a8",name:"Restriction fragments",d:"Fragments from cutting linear and circular DNA (MS 0.1)."},
  {id:"pct",sci:"Topic 2: Cells",t:"a2",name:"Percentage change in mass",d:"For osmosis and water potential practicals (MS 0.3)."}
 ];
 function sfig(x){x=Math.abs(+x);if(!isFinite(x)||x===0)return 1;var t=String(+x.toPrecision(12)).replace(".","").replace(/^0+/,"").replace(/0+$/,"");return Math.max(1,t.length);}
@@ -7188,7 +7189,7 @@ function mountStudyFinder(){
  const byConcept=new Map(skills.filter(e=>e.equivalent).map(e=>[e.equivalent,e]));
  const entries=PAPERS.filter(p=>p.id!=="p3").flatMap(p=>p.topics.filter(t=>DATA[t]).flatMap(t=>{
   const topic=DATA[t];
-  return [{group:p.id,title:topic.title,context:p.name,actions:[["Browse topic","#topic-"+t]]},
+  return [{group:p.id,title:topic.title,context:p.name,keywords:topic.full||"",actions:[["Browse topic","#topic-"+t]]},
    ...topic.concepts.filter(avail).filter(c=>t!=="a8"||c.id!=="transfac").map(c=>{
     const skill=byConcept.get(t+"-"+c.id);
     const questions=isUnlocked(t,c)?[["Revise","#lesson-"+t+"-"+c.id]]:[];
@@ -7611,7 +7612,7 @@ function showPopulationEvidence(concept,params,focus){
 function showRegulationEvidence(concept,focus){
  var c=DATA.a8.byId[concept],returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a8-'+concept;
  L=null;window._tc='a8';
- render('<p class="crumb"><a href="#topic-a8">← Topic 8: The control of gene expression</a></p><h1>'+esc(c.title)+'</h1><p class="spec">AQA A-level Biology · Challenge</p>'+
+ render('<p class="crumb"><a href="#topic-a8">← Topic 8: Gene expression &amp; technologies</a></p><h1>'+esc(c.title)+'</h1><p class="spec">AQA A-level Biology · Challenge</p>'+
   (returning?'<p><a href="#lesson-a8-'+concept+'">Return to your question</a></p>':'')+
   topicRouteNav('a8',c,'challenge')+'<div id="regulation-evidence"></div><p><a href="#exam-regulation">Gene expression investigations</a></p>',focus);
  window.ALevelExamSkills.regulationEvidence($('#regulation-evidence'),concept);
@@ -7639,7 +7640,7 @@ function showTopic(t,focus,paper){
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1||(p.skills3&&p.skills3.some(function(x){return x[0]===t;}));})[0];
  var parent=(window.ALevelCourseNavigation.parent()||(paper?["Paper "+paper.slice(1),"#paper-"+paper]:null))||(pp?[pp.name,"#paper-"+pp.id]:["Home","#"]);
  var applicationFirst=/^a[1-8]$/.test(t)&&(paper==='p3'||parent[1]==='#paper-p3'||parent[1]==='#ptopics-p3');
- var h=fcRemind()+'<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p>'+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(applicationFirst?'Paper 3 · application and skills':T.paper)+'</p>';
+ var h=fcRemind()+'<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p>'+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>'+T.code+': '+esc(T.title)+'</h1>'+(T.full?'<p class="aqa-title">AQA’s title: '+esc(T.full)+'</p>':'')+'<p class="spec">'+esc(applicationFirst?'Paper 3 · application and skills':T.paper)+'</p>';
  if(/^a[1-8]$/.test(t)&&KSReview.topics&&KSReview.topics())h+=KSReview.topics().button(t,esc);
  if(t==='a7'&&!(window.ALevelLessonHub&&window.ALevelLessonHub.groups(t)))h+='<nav aria-label="Topic 7 specification sections" class="sklinks">'+['Inheritance','Populations','Evolution may lead to speciation','Populations in ecosystems'].map(function(name,i){return '<a href="#st'+i+'" onclick="event.preventDefault();var target=document.getElementById(this.hash.slice(1));for(var node=target.parentElement;node;node=node.parentElement)if(node.tagName===\'DETAILS\')node.open=true;target.scrollIntoView();target.focus();">3.7.'+(i+1)+' '+name+'</a>';}).join(' · ')+'</nav>';
   if(t==="a8")h+='<p><a class="al-quiet-link" href="/teaching/simulations/gene-expression-mutation/">Gene expression and mutation model</a>. <a class="al-quiet-link" href="/teaching/simulations/gene-technologies/">Gene technologies models: PCR, genetic fingerprinting, recombinant DNA, and DNA probes</a>.</p>';
@@ -9059,7 +9060,7 @@ function plantTransportRoute(hash){
 }
 function showPlantTransport(options,focus){
  L=null;window._tc="a3";
- render('<p class="crumb"><a href="#topic-a3">← Topic 3: Organisms exchange substances with their environment</a></p><p class="spec">AQA A-level Biology · Topic 3</p><h1 id="plant-transport-page-heading">Plant transport</h1>'+(suspendedA1Lesson&&/^lesson-a3-(?:xylem|phloem)$/.test(suspendedA1Lesson.lesson)?'<p><a href="#'+suspendedA1Lesson.lesson.replace('lesson-','catchup-')+'">Return to topic teaching</a> · <a href="#'+suspendedA1Lesson.lesson+'">Return to your topic question</a></p>':'')+'<div id="plant-transport-pilot"></div>',focus);
+ render('<p class="crumb"><a href="#topic-a3">← Topic 3: Exchange and transport</a></p><p class="spec">AQA A-level Biology · Topic 3</p><h1 id="plant-transport-page-heading">Plant transport</h1>'+(suspendedA1Lesson&&/^lesson-a3-(?:xylem|phloem)$/.test(suspendedA1Lesson.lesson)?'<p><a href="#'+suspendedA1Lesson.lesson.replace('lesson-','catchup-')+'">Return to topic teaching</a> · <a href="#'+suspendedA1Lesson.lesson+'">Return to your topic question</a></p>':'')+'<div id="plant-transport-pilot"></div>',focus);
  window.ALevelVocabulary.setPage({topic:"a3"});
  options.focus=focus;
  leavePlantTransport=window.PlantTransportPilot.mount($("#plant-transport-pilot"),options);
@@ -9154,7 +9155,7 @@ function showProbeScreening(params,focus){
  L=null;window._tc="a8";
  var route=params.get("route")==="challenge"?"challenge":"learn";
  var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a8-probes";
- render('<p class="crumb"><a href="#topic-a8">← Topic 8: The control of gene expression</a></p><h1 id="probe-screening-heading">DNA probes and genetic screening</h1><p class="spec">AQA A-level Biology · '+(route==='challenge'?'Challenge':'Learn')+'</p>'+(returning?'<p><a href="#lesson-a8-probes">Return to your question</a></p>':'')+'<div id="probe-screening-pilot"></div><p><a href="#catchup-a8-probes">Review key ideas</a> · <a href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>',focus);
+ render('<p class="crumb"><a href="#topic-a8">← Topic 8: Gene expression &amp; technologies</a></p><h1 id="probe-screening-heading">DNA probes and genetic screening</h1><p class="spec">AQA A-level Biology · '+(route==='challenge'?'Challenge':'Learn')+'</p>'+(returning?'<p><a href="#lesson-a8-probes">Return to your question</a></p>':'')+'<div id="probe-screening-pilot"></div><p><a href="#catchup-a8-probes">Review key ideas</a> · <a href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>',focus);
  var host=$("#probe-screening-pilot");
  leaveOsmosisPilot=window.ALevelProbePilot.mount(host,{route:route,task:params.get("task"),returnTask:params.get("return"),modeFrom:params.get("from"),modeOverview:params.get("overview")==="1"});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
@@ -9163,7 +9164,7 @@ function showFingerprintEvidence(params,focus){
  L=null;window._tc="a8";
  var route=params.get("route")==="challenge"?"challenge":"learn";
  var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a8-fingerprint";
- render('<p class="crumb"><a href="#topic-a8">← Topic 8: The control of gene expression</a></p><h1 id="fingerprint-heading">Genetic fingerprinting</h1><p class="spec">AQA A-level Biology · '+(route==='challenge'?'Challenge':'Learn')+'</p>'+(returning?'<p><a href="#lesson-a8-fingerprint">Return to your question</a></p>':'')+'<div id="fingerprint-pilot"></div><p><a href="#catchup-a8-fingerprint">Review key ideas and diagrams</a> · <a href="/alevel/independent-practice/fingerprint-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p><p>Related resources (open in new tabs): <a href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">DNA probes and screening</a> · <a href="/alevel/inheritance-carrier/" target="_blank" rel="noopener noreferrer">Genetic crosses</a> · <a href="#exam-regulation" target="_blank" rel="noopener noreferrer">Gene regulation investigation</a></p>',focus);
+ render('<p class="crumb"><a href="#topic-a8">← Topic 8: Gene expression &amp; technologies</a></p><h1 id="fingerprint-heading">Genetic fingerprinting</h1><p class="spec">AQA A-level Biology · '+(route==='challenge'?'Challenge':'Learn')+'</p>'+(returning?'<p><a href="#lesson-a8-fingerprint">Return to your question</a></p>':'')+'<div id="fingerprint-pilot"></div><p><a href="#catchup-a8-fingerprint">Review key ideas and diagrams</a> · <a href="/alevel/independent-practice/fingerprint-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p><p>Related resources (open in new tabs): <a href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">DNA probes and screening</a> · <a href="/alevel/inheritance-carrier/" target="_blank" rel="noopener noreferrer">Genetic crosses</a> · <a href="#exam-regulation" target="_blank" rel="noopener noreferrer">Gene regulation investigation</a></p>',focus);
  var host=$("#fingerprint-pilot");
  leaveOsmosisPilot=window.ALevelFingerprintEvidence.mount(host,{route:route,task:params.get("task"),returnTask:params.get("return"),modeFrom:params.get("from"),modeOverview:params.get("overview")==="1"});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();

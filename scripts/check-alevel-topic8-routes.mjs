@@ -228,7 +228,7 @@ await checkTopic({
   await waitForGood(p,30000);
 
   await p.goto(course + '#topic-a8');
-  await p.locator('h1').filter({hasText:'Control of gene expression'}).waitFor();
+  await p.locator('h1').filter({hasText:'Gene expression & technologies'}).waitFor();
   await p.goto(course + '#lesson-a8-pass8?task=recurrence-claim');
   await p.locator('#qf legend').filter({hasText:/Tamoxifen stops breast cancer coming back/}).waitFor();
   const recurrenceAnswer = p.getByRole('radio',{name:/In the simulated data, recurrence is lower/});
