@@ -276,19 +276,11 @@ try {
 
       await page.goto(base+'/alevel/independent-practice/immunity-evidence/');
       await loadFont(page);
-      assert.match(await page.locator('main').innerText(),/25–45 minutes/);
-      assert.equal(await page.locator('details.answer').count(),10);
-      const day8=await page.locator('#memory table tbody tr').last().locator('td').allInnerTexts();
-      assert.equal(Number(day8[0])/Number(day8[1]),3,'the displayed day-8 antibody ratio is three');
+      assert.match(await page.locator('main').innerText(),/invented for practice/i);
+      assert.equal(await page.locator('details.answer').count(),4);
       assert.equal(await page.locator('details.answer[open]').count(),0);
-      assert.deepEqual(await page.locator('details.answer summary').evaluateAll(xs=>xs.map(x=>x.getAttribute('aria-label'))),Array.from({length:10},(_,i)=>`Review answer ${i+1}`));
-      await page.getByLabel('Review answer 8').press('Enter');
-      assert.match(await page.locator('details.answer[open]').innerText(),/8.75%.*15%.*6.25 percentage points/s);
-      assert.equal(await page.getByLabel('Review answer 9').locator('..').evaluate(el=>el.open),false,'reviews reveal independently');
-      await page.getByLabel('Review answer 3').press('Enter');
-      assert.match(await page.getByLabel('Review answer 3').locator('..').innerText(),/36\s+12\s*= 3 times/);
-      await page.getByLabel('Review answer 6').press('Enter');
-      assert.match(await page.getByLabel('Review answer 6').locator('..').innerText(),/0.68 versus 0.21/);
+      await page.locator('details.answer summary').nth(2).press('Enter');
+      assert.match(await page.locator('details.answer[open]').innerText(),/6 times/);
       await assertTable(page,'.data th,.data td');
       await audit(page,'main',`Independent Practice ${width}`);
       await page.screenshot({path:`/tmp/narajos-immune-practice-${width}.png`,fullPage:true});

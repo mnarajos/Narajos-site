@@ -20,11 +20,12 @@ const PAGES = ['antimicrobial-evidence', 'co-transport', 'lung-function', 'recom
   'stem-cell-evidence', 'fingerprint-evidence', 'heart-dissection-evidence',
   'adh-evidence', 'glucose-evidence', 'auxin-evidence',
   'muscle-fibre-evidence', 'neural-evidence', 'receptor-evidence',
-  'population-evidence', 'transect-evidence'].map(name => ({
+  'population-evidence', 'transect-evidence',
+  'fractionation-evidence', 'hiv-evidence', 'immunity-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
-const HELD_IN_PAGE = ['diversity-evidence', 'enzyme-rate-evidence', 'fractionation-evidence',
-  'gene-expression-evidence', 'hiv-evidence', 'immunity-evidence',
+const HELD_IN_PAGE = ['diversity-evidence', 'enzyme-rate-evidence',
+  'gene-expression-evidence',
   'nutrient-cycles', 'polymer-evidence',
   'productivity-evidence', 'replication-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
@@ -239,6 +240,20 @@ for (const page of PAGES) {
       const n = k => Number(values[k].replace('−', '-'));
       assert.equal(n('one') + 70, n('change')); assert.equal(n('two') + 70, 2 * n('change'));
       assert.ok(n('two') < -55 && -70 + 3 * n('change') >= -55, `${set}: two stimuli stay below threshold and three reach it`);
+    }
+    if (cfg.id === 'alevel/fractionation-evidence') {
+      const n = k => Number(values[k].replace(/\s/g, ''));
+      assert.ok(n('o2') > 5 * n('o1') && n('o2') > 5 * n('o3'), `${set}: pellet 2 is clearly the mitochondrial one`);
+      assert.equal(n('imageUm'), n('image') * 1000); assert.equal(n('real'), n('imageUm') / n('mag'));
+      assert.equal(n('division'), 100 / n('eye')); assert.equal(n('length'), n('cell') * n('division'));
+    }
+    if (cfg.id === 'alevel/hiv-evidence') {
+      const n = k => Number(values[k]);
+      assert.ok(n('rna') > 90 && n('dna') < 40 && n('virus') < n('dna') && n('virus') > 0, `${set}: entry continues, viral DNA and new viruses fall`);
+    }
+    if (cfg.id === 'alevel/immunity-evidence') {
+      const n = k => Number(values[k]);
+      assert.equal(n('times'), n('second') / n('first')); assert.ok(Number.isInteger(n('times')) && n('times') > 1, `${set}: a whole number of times`);
     }
     if (cfg.id === 'alevel/receptor-evidence') {
       const n = k => Number(values[k]);

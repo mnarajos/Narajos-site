@@ -1814,3 +1814,7 @@ Verification passed at 320/390/1280 CSS px, including the RP2 follow-up run with
 widths after the RP2 change. The
 [phone-width insects screenshot](reviews/video-catalogue-expansion/alevel-insects-390.png)
 was inspected; no physical-phone or screen-reader user test is claimed.
+
+## Topic 2 Independent Practice rewrite (25 December 2026)
+
+The three Topic 2 pages were rewritten for the model in `docs/independent-practice.md`. Addresses are unchanged. `fractionation-evidence` is now "Cell fractionation and microscopes" (20 marks, adds magnification, resolution, electron microscopes and graticule calibration). `hiv-evidence` is "HIV and monoclonal antibodies" (22 marks, adds AIDS, antibiotics, monoclonal antibodies and ELISA). `immunity-evidence` is "Immune responses and vaccines" (20 marks). Earlier descriptions of these three pages in this register are history.

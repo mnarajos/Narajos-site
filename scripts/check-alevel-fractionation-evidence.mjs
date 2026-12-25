@@ -92,38 +92,10 @@ try{
    await page.reload();
    assert.equal(await pilot.getByRole('textbox').inputValue(),'64');
    await page.goto(ip);
-   assert.match(await page.locator('main').innerText(),/25–45 minutes.*simulated/is);
-   assert.equal(await page.locator('details.answer').count(),10);assert.equal(await page.locator('details.answer[open]').count(),0);
-   const rows=await page.locator('.data tbody tr').evaluateAll(rs=>rs.map(r=>Array.from(r.querySelectorAll('td'),x=>Number(x.textContent))));
-   assert.deepEqual(rows,[[10,5,4,3],[2,12,5,2],[1,2,12,2]]);
-   const mitochondria=rows[0].map((n,i)=>n*rows[1][i]),lysosomes=rows[0].map((n,i)=>n*rows[2][i]);
-   assert.deepEqual(mitochondria,[20,60,20,6]);assert.equal(mitochondria.reduce((a,b)=>a+b),106);assert.equal(120-106,14);
-   assert.deepEqual(lysosomes,[10,10,48,6]);assert.equal(lysosomes.reduce((a,b)=>a+b),74);assert.equal(90-74,16);
-   assert.equal(60/120*100,50);assert.equal(120/25,4.8);assert.equal(12/(120/25),2.5);
-   await verifyTableFits(page,'.table-scroll',`Independent Practice ${width}`);
+   assert.match(await page.locator('main').innerText(),/invented for practice/i);
+   assert.equal(await page.locator('details.answer').count(),3);assert.equal(await page.locator('details.answer[open]').count(),0);
    await audit(page,'main',`Independent Practice ${width}`);
    await page.screenshot({path:`/tmp/narajos-fractionation-practice-${width}.png`,fullPage:true});
-   await page.locator('.table-scroll').scrollIntoViewIfNeeded();
-   await page.screenshot({path:`/tmp/narajos-fractionation-practice-viewport-${width}.png`});
-   const models=[
-    /cold slows.*isotonic.*buffer.*filtration removes/is,
-    /P1 is retained separately.*first supernatant.*more kinds of component may sediment together/is,
-    /P2.*12 U mg⁻¹.*P3.*12 U mg⁻¹.*do not directly count/is,
-    /12 U mg⁻¹ × 5 mg = 60 U/is,
-    /60\s+120\s*× 100% = 50%.*not a percentage of intact mitochondria/is,
-    /120 U\s+25 mg\s*= 4\.8 U mg⁻¹.*12\s+4\.8\s*= 2\.5 times.*not a measure of purity/is,
-    /20 U.*20 U.*6 U.*106 U.*14 U/is,
-    /10 U.*10 U.*48 U.*6 U.*74 U.*16 U.*difference alone does not establish/is,
-    /50%.*other fractions also have activity.*does not count intact mitochondria.*lysosomal marker activity/is,
-    /independent biological samples.*equal aliquots.*second-spin forces.*independent markers.*assay blanks/is
-   ];
-   for(let i=1;i<=10;i++){
-    const review=page.getByLabel(`Review answer ${i}`,{exact:true});assert.equal(await review.count(),1);
-    await review.press('Enter');assert.equal(await page.locator('details.answer[open]').count(),1);
-    const text=await review.locator('..').innerText();assert.match(text,/Model answer/s);assert.match(text,models[i-1]);await review.press('Enter');
-   }
-   await page.getByLabel('Review answer 7',{exact:true}).press('Enter');assert.match(await page.locator('details.answer[open]').innerText(),/106 U.*14 U/is);
-   await page.getByLabel('Review answer 7',{exact:true}).press('Enter');
    for(const hash of ['#catchup-a2-fract','#lesson-a2-ctx2','#exam-investigations','#practical-2']){
     await page.goto(app+hash);assert((await page.locator('main').innerText()).length>100,`${hash} remains available`);
    }
@@ -207,12 +179,12 @@ try{
  const enlarged=await browser.newPage({viewport:{width:320,height:850},reducedMotion:'reduce'});
  try{
   await enlarged.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
-  for(const [url,selector,label] of [[app+'#challenge-a2-fract?route=challenge&task=challenge-percent','.fraction-table-scroll','Challenge'],[ip,'.table-scroll','Independent Practice']]){
+  for(const [url,selector,label] of [[app+'#challenge-a2-fract?route=challenge&task=challenge-percent','.fraction-table-scroll','Challenge'],[ip,'.data-table','Independent Practice']]){
    await enlarged.goto(url);await enlarged.addStyleTag({content:'html{font-size:150%}body{font-size:24px !important}'});
    const region=enlarged.locator(selector);await region.waitFor();
    assert(parseFloat(await region.locator('table').evaluate(el=>getComputedStyle(el).fontSize))>=24,`${label}: enlarged table text`);
    assert.equal(await region.getAttribute('tabindex'),'0',`${label}: keyboard focus`);
-   assert(await enlarged.getByText('Scroll the table sideways if needed.',{exact:true}).isVisible(),`${label}: scroll cue`);
+   if(label==='Challenge')assert(await enlarged.getByText('Scroll the table sideways if needed.',{exact:true}).isVisible(),`${label}: scroll cue`);
    const broken=await region.locator('caption,th,td').evaluateAll(cells=>cells.flatMap(cell=>{
     const walk=document.createTreeWalker(cell,NodeFilter.SHOW_TEXT),bad=[];let node;
     while((node=walk.nextNode()))for(const word of node.data.matchAll(/\S+/g)){
@@ -231,5 +203,5 @@ try{
   }
  }finally{await enlarged.close();}
  assert.deepEqual(errors,[],'no browser runtime errors');
- console.log('Fractionation evidence: calculations, controls, rat-liver and original protocol tasks, ten assignment reviews, keyboard, returns, blocked storage, 320/375/1280 and axe passed.');
+ console.log('Fractionation evidence: calculations, controls, rat-liver and original protocol tasks, the Independent Practice page, keyboard, returns, blocked storage, 320/375/1280 and axe passed.');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
