@@ -329,6 +329,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["The equation", "acceleration = ⟦change in velocity|time taken⟧. In symbols, a = ⟦Δv|t⟧. Acceleration is in metres per second squared (m/s²). The photo below shows a rocket sled, which was built to give a person a very large acceleration."],
    ["Worked example", "A car speeds up from 5 m/s to 25 m/s in 4 s. What is its acceleration?\nacceleration = ⟦change in velocity|time taken⟧\nChange in velocity = 25 − 5 = 20 m/s\nacceleration = ⟦20|4⟧\nacceleration = 5 m/s²"],
+   ["Slowing down", "When an object slows down, its final velocity is smaller than its starting velocity. So the change in velocity is negative, and the acceleration is negative. This is called deceleration. The video below shows a car decelerating."],
    ["Constant acceleration", "For an object with constant acceleration, final speed² − initial speed² = 2 × acceleration × distance. In symbols, v² − u² = 2 a s."],
    ["Velocity–time graphs", "On a velocity–time graph, the gradient is the acceleration. A horizontal line means constant velocity. A straight sloping line means constant acceleration."],
    ["Higher tier", "This is Higher tier content. The area under a velocity–time graph is the distance travelled. Also, you can measure the gradient of a curved graph with a tangent to find the acceleration at one moment."]
@@ -358,7 +359,7 @@ export const gcseLearnTextP1 = {
  "p5-newton1": {
   idea: "Newton's first law says that an object stays at rest or keeps moving at a constant velocity unless a resultant force acts on it.",
   parts: [
-   ["The law", "If the resultant force on an object is zero, a stationary object stays stationary. A moving object keeps moving at the same speed in a straight line."],
+   ["The law", "If the resultant force on an object is zero, a stationary object stays stationary. A moving object keeps moving at the same speed in a straight line. The photo below shows a stationary object."],
    ["Inertia", "This tendency to keep the same motion is called inertia. A bigger mass has more inertia, so it is harder to change its motion."],
    ["Everyday examples", "A car travelling at a steady speed has a driving force equal to the resistive forces. A passenger moves forward when the car brakes suddenly because their body tends to keep moving. The photo below shows this in a crash test."],
    ["Higher tier", "This is Higher tier content. Inertia is a measure of how difficult it is to change the velocity of an object. The mass of an object is a measure of its inertia."]
@@ -376,7 +377,8 @@ export const gcseLearnTextP1 = {
    ["The law", "A bigger resultant force gives a bigger acceleration. A bigger mass gives a smaller acceleration for the same force."],
    ["The equation", "resultant force = mass × acceleration. In symbols, F = m a. Force is in newtons, mass in kilograms and acceleration in m/s²."],
    ["Worked example", "A 1200 kg car has a resultant force of 2400 N. What is its acceleration?\nF = m a\nRearrange: a = ⟦F|m⟧\na = ⟦2400|1200⟧\na = 2 m/s²"],
-   ["Rearranging", "Acceleration = ⟦force|mass⟧. Mass = ⟦force|acceleration⟧."]
+   ["Rearranging", "Acceleration = ⟦force|mass⟧. Mass = ⟦force|acceleration⟧."],
+   ["Why riders wear a helmet", "In a crash, a rider's head can hit the road and stop in a very short time. The padding inside a helmet squashes, so the head takes longer to stop. The change in velocity is the same but the time is longer, so the deceleration is smaller. F = m a, so the force on the head is smaller too."]
   ],
   watch: "Use the resultant force, not just one force.",
   take: [

@@ -80,6 +80,13 @@
       caption: "A Slinky hangs from a balcony and is let go. At first the bottom stays almost where it is while the top part collapses towards it. The forces on the bottom are balanced: its weight acts down and the pull of the stretched coils above it acts up.",
       description: "A tall metal spring hangs down a brick wall from a balcony where a man stands. When he lets go, the top of the spring collapses downwards, and the bottom end stays almost where it was for the first few seconds."
     },
+    "own-car-slowing-with-speed-shown": {
+      own: true, file: "/assets/own-photos/video-bank/own-car-slowing-with-speed-shown.mp4", poster: "/assets/own-photos/video-bank/own-car-slowing-with-speed-shown-poster.webp",
+      width: 960, height: 540,
+      title: "A car slowing down",
+      caption: "The view from a car. The speed in the corner falls from about 50 mph to 30 mph (about 22 m/s to 13 m/s), so the car is decelerating.",
+      description: "A car drives along a country road between trees and hedges. The speed shown in the corner stays near 50 miles per hour, then falls to 44, 33 and 30 miles per hour. A white car passes in the other direction."
+    },
     "own-snowy-road-at-dusk": {
       own: true, file: "/assets/own-photos/video-bank/own-snowy-road-at-dusk.mp4", poster: "/assets/own-photos/video-bank/own-snowy-road-at-dusk-poster.webp",
       width: 720, height: 1280,
