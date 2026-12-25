@@ -59,6 +59,18 @@ try{
   }
   await page.close();console.log('Catalogue expansion checked at '+width+' CSS px');
  }
+ // Triple-only videos show in the Triple course and stay out of Combined.
+ const triplePage=await browser.newPage({viewport:{width:390,height:900},hasTouch:true,isMobile:true});
+ triplePage.on('pageerror',e=>errors.push(e.message));
+ await triplePage.route(/^https?:\/\//,r=>new URL(r.request().url()).origin===site.base?r.continue():r.abort());
+ await triplePage.goto(site.base+'/gcse/?course=triple#topic-b1');await triplePage.locator('.hub-row').first().waitFor();
+ for(const [key,list] of Object.entries(audit.gcseTripleMappings)){
+  for(const x of list)assert.equal(evidence[x.id].linkCheck.http,200);
+  const ids=course=>triplePage.evaluate(([k,c])=>{window.NarajosGcseCourse.set(c);return window.GcseLessonVideos.forLesson(k,false).map(v=>v.id);},[key,course]);
+  const triple=await ids('triple'),combined=await ids('combined');
+  for(const x of list){assert(triple.includes(x.id),key+': Triple video shown');if(key!=='b5-eye')assert(!combined.includes(x.id),key+': Triple video hidden in Combined');}
+ }
+ await triplePage.close();
  assert.deepEqual(errors,[]);
  console.log((process.env.VIDEO_ALEVEL_ONLY?'A-level follow-up: ':'90 GCSE mappings and chapter starts; ')+ '16 A-level mappings, explicit/saved tier handling and retained translation clip passed.');
 }finally{await browser.close();site.server.close();}
