@@ -297,23 +297,24 @@ export function accelerationGraph() {
 }
 
 export function trolleySetup() {
-  return picture("Trolley, pulley and hanging masses",
-    diagram("A trolley on a runway on a bench. A card on top of the trolley passes through a light gate. A string goes from the trolley over a pulley at the end of the runway to masses hanging on a hanger.", `
-      ${box(8, 148, 250, 14, WOOD, BRASS_EDGE)}${line(16, 162, 16, 250, STEEL, 6)}${line(240, 162, 240, 250, STEEL, 6)}
-      ${box(48, 112, 80, 24, "#c94f43", "#7a2a22")}${dot(64, 140, 8, "#333")}${dot(112, 140, 8, "#333")}
-      ${box(66, 82, 40, 30, "#fff")}
-      <path d="M156 148V58H86V90" fill="none" stroke="${STEEL}" stroke-width="5"/>${box(75, 88, 22, 16, "#333")}${dot(86, 96, 3, "#e5483b")}
-      ${line(128, 120, 262, 120, K, 1.6)}<path d="M262 120a12 12 0 0 1 12 12" fill="none" stroke="${K}" stroke-width="1.6"/>
-      ${line(258, 148, 262, 132, STEEL, 4)}${pulley(262, 132)}${hanger(274, 132)}
-      ${lab(80, 30, "light gate")}${lead(80, 36, 86, 92)}
-      ${lab(10, 72, "card", "start")}${lead(40, 76, 70, 108)}
-      ${lab(212, 98, "string")}${lead(210, 102, 196, 119)}
-      ${lab(312, 98, "pulley", "end")}${lead(288, 104, 267, 126)}
-      ${lab(88, 196, "trolley")}${lead(88, 180, 88, 126)}
-      ${lab(188, 196, "runway")}${lead(188, 180, 188, 156)}
-      ${lab(312, 224, "masses", "end")}${lead(286, 208, 278, 180)}
-      `, 320, 254),
-    "The weight of the hanging masses is the force. The card breaks the light beam, so the light gate and data logger can measure the speed. Using two light gates, or a card with two sections, gives the acceleration.");
+  // Labels sit beside the parts, with no label lines.
+  const gate = x => `${line(x, 150, x, 108, STEEL, 4)}${box(x - 8, 88, 16, 32, "#2b2f33", "#111", 1.5, 3)}${dot(x, 104, 3, "#e5483b")}`;
+  return picture("Trolley, light gates and hanging masses",
+    diagram("A trolley with an upright card on a runway on a bench. A string goes from the trolley over a pulley clamped at the end of the bench to masses hanging on a hanger. The card passes through two light gates, which are wired to a data logger.", `
+      ${line(24, 166, 24, 270, "#a07c4f", 9)}${line(262, 166, 262, 270, "#a07c4f", 9)}
+      ${box(8, 152, 270, 15, WOOD, BRASS_EDGE)}${box(14, 146, 254, 7, "#c9ced4", STEEL, 1.2, 2)}
+      ${gate(150)}${gate(214)}
+      <path d="M150 120C150 205 130 186 130 212M214 120C214 200 190 188 190 212" fill="none" stroke="#333" stroke-width="1.6"/>
+      ${box(46, 92, 24, 34, "#fff", K, 1.6, 1)}${box(30, 124, 68, 14, "#c94f43", "#7a2a22")}${dot(44, 140, 7, "#333")}${dot(84, 140, 7, "#333")}
+      ${line(98, 128, 284, 128, K, 1.4)}<path d="M284 128a11 11 0 0 1 11 11" fill="none" stroke="${K}" stroke-width="1.4"/>
+      ${line(272, 158, 284, 139, STEEL, 5)}${box(264, 150, 16, 20, STEEL, "#333", 1.2, 2)}${pulley(284, 139)}
+      ${hanger(295, 139, 0)}${line(295, 155, 295, 196, K, 1.4)}${hanger(295, 190, 3)}
+      ${box(112, 212, 96, 46, "#dfe4e9", STEEL, 2, 6)}${box(122, 220, 46, 22, "#cfe8d4", "#4d6b57", 1.2, 2)}${dot(188, 231, 6, "#555")}
+      ${lab(58, 82, "card")}${lab(64, 186, "trolley")}${lab(182, 76, "light gates")}
+      ${lab(112, 119, "string")}${lab(290, 116, "pulley")}${lab(226, 186, "runway")}
+      ${lab(278, 248, "masses", "end")}${lab(160, 278, "data logger")}
+      `, 320, 288),
+    "The weight of the hanging masses is the force. The card breaks each light beam. The data logger uses the two times and the distance apart to work out the acceleration.");
 }
 
 export function balancedMotion() {
@@ -435,40 +436,56 @@ export function emUses() {
 }
 
 export function rippleTank() {
+  // Drawn at an angle, as the apparatus looks on the bench. Labels sit beside the parts.
+  const front = (n, y0, y1) => { return `M${n} ${y0}L${n + 34} ${y1}`; };
+  const waves = (xs, y0, y1, colour, width) => xs.map(x => `<path d="${front(x, y0, y1)}" fill="none" stroke="${colour}" stroke-width="${width}" stroke-linecap="round"/>`).join("");
   return picture("A ripple tank",
-    diagram("A lamp above a shallow glass tank of water. A motor on a bar makes a wooden rod dip into the water and make waves. A white screen underneath the tank shows the wave shadows as bright and dark lines.", `
-      ${dot(170, 34, 16, "#ffe38a", BRASS_EDGE)}${box(160, 12, 20, 9, STEEL, STEEL)}
-      ${dashed("M158 46L70 220M182 46L270 220", "#b59a2f")}
-      <path d="M62 116V146H278V116" fill="none" stroke="${STEEL}" stroke-width="4"/>
-      <path d="M64 130q8-6 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0V144H64z" fill="#bcdcf2" stroke="${BLUE}" stroke-width="1.5"/>
-      ${box(66, 94, 74, 9, WOOD, BRASS_EDGE)}${box(88, 76, 30, 18, "#333")}${box(70, 103, 10, 28, WOOD, BRASS_EDGE)}
-      ${line(78, 146, 66, 214, STEEL, 4)}${line(262, 146, 274, 214, STEEL, 4)}
-      ${box(34, 220, 272, 10, "#fff")}
-      ${[0, 1, 2, 3, 4, 5].map(n => line(96 + n * 30, 225, 110 + n * 30, 225, "#555", 6)).join("")}
-      ${lab(232, 30, "lamp", "start")}${lead(228, 28, 182, 32)}
-      ${lab(20, 62, "motor", "start")}${lead(48, 66, 92, 84)}
-      ${lab(10, 182, "rod", "start")}${lead(28, 166, 74, 126)}
-      ${lab(312, 92, "water", "end")}${lead(290, 98, 246, 138)}
-      ${lab(170, 256, "screen with wave shadows")}${lead(170, 240, 170, 227)}
-      `, 320, 264),
-    "Measure across ten waves and divide by 10 to find the wavelength. Then use wave speed = frequency × wavelength.");
+    diagram("A shallow tank of water on four legs. A wooden rod carrying a small motor hangs on two elastic bands so that it just touches the water and makes straight waves. A lamp above the tank casts shadows of the waves on to a white card underneath, which has a ruler beside it.", `
+      <path d="M26 318L250 318L304 258L80 258Z" fill="#fff" stroke="${STEEL}" stroke-width="1.6"/>
+      ${waves([96, 130, 164, 198, 232], 308, 268, "#8d949c", 4)}
+      ${box(34, 322, 212, 12, "#f3d27a", BRASS_EDGE, 1.2, 1)}${Array.from({length: 22}, (_, n) => line(38 + n * 9.8, 322, 38 + n * 9.8, n % 5 ? 326 : 329, K, .8)).join("")}
+      ${line(80, 152, 80, 272, "#9aa3ac", 6)}${line(294, 152, 294, 272, "#9aa3ac", 6)}
+      <path d="M20 186L260 186L310 130L70 130Z" fill="#e3e7eb" stroke="${STEEL}" stroke-width="2"/>
+      <path d="M37 180L253 180L293 136L80 136Z" fill="#bfe0f4" stroke="${BLUE}" stroke-width="1.5"/>
+      ${waves([118, 148, 178, 208, 238], 176, 140, "#fff", 3)}
+      <path d="M20 186H260L310 130V150L260 206H20Z" fill="#c9d0d7" stroke="${STEEL}" stroke-width="1.6"/>
+      ${line(26, 200, 26, 300, STEEL, 7)}${line(254, 200, 254, 300, STEEL, 7)}
+      ${line(36, 40, 36, 138, STEEL, 5)}${line(36, 46, 96, 46, STEEL, 5)}${line(96, 46, 128, 72, STEEL, 4)}
+      ${line(98, 48, 74, 164, "#e08a2c", 2.4)}${line(127, 72, 104, 132, "#e08a2c", 2.4)}
+      <path d="M62 172L104 126L116 130L74 176Z" fill="${WOOD}" stroke="${BRASS_EDGE}" stroke-width="1.8"/>
+      ${box(78, 134, 30, 20, "#4a525b", "#222", 1.5, 8)}
+      <path d="M93 134C92 92 70 96 52 104" fill="none" stroke="#b3362a" stroke-width="1.6"/>
+      ${box(8, 92, 44, 24, "#3d4650", "#1d2227", 1.5, 3)}${dot(20, 104, 4, "#e5483b")}${dot(38, 104, 4, "#9fd08a")}
+      ${line(222, 0, 222, 22, STEEL, 4)}<path d="M208 22H236L250 48H194Z" fill="#dfe4e9" stroke="${STEEL}" stroke-width="1.6"/>${dot(222, 54, 8, "#ffe38a", BRASS_EDGE)}
+      ${dashed("M214 60L120 134M230 60L268 132", "#b59a2f")}
+      ${lab(256, 40, "lamp", "start")}${lab(96, 122, "motor", "start")}
+      ${lab(30, 134, "power", "middle", 15)}${lab(30, 151, "supply", "middle", 15)}
+      ${lab(82, 201, "wooden rod", "middle", 15)}${lab(214, 120, "water")}
+      ${lab(200, 250, "white card")}${lab(280, 336, "ruler")}
+      `, 320, 342),
+    "Measure across ten waves on the card and divide by 10 to find the wavelength. Then use wave speed = frequency × wavelength.");
 }
 
 export function stringWaves() {
-  const up = x0 => `M${x0} 100q40 -44 80 0`, down = x0 => `M${x0} 100q40 44 80 0`;
+  const loops = sign => Array.from({length: 3}, (_, n) => `M${56 + n * 64} 104q32 ${(n % 2 ? 1 : -1) * sign * 36} 64 0`).join("");
   return picture("Waves on a string",
-    diagram("A vibration generator connected to a signal generator shakes one end of a string. The string passes over a pulley and is pulled tight by hanging masses. The string vibrates in three loops. Each loop is half a wavelength.", `
-      ${box(6, 160, 270, 12, WOOD, BRASS_EDGE)}
-      ${box(12, 112, 36, 48, "#333")}${line(30, 112, 30, 100, STEEL, 5)}
-      <path d="${up(30)}${down(110)}${up(190)}" fill="none" stroke="${BLUE}" stroke-width="3"/>
-      <path d="${down(30)}${up(110)}${down(190)}" fill="none" stroke="${BLUE}" stroke-width="1.6" stroke-dasharray="5 4"/>
-      ${line(270, 100, 282, 100, K, 1.6)}<path d="M282 100a12 12 0 0 1 12 12" fill="none" stroke="${K}" stroke-width="1.6"/>
-      ${line(270, 160, 282, 112, STEEL, 4)}${pulley(282, 112)}${hanger(294, 112)}
-      ${[30, 110, 190, 270].map(x => dot(x, 100, 4)).join("")}
-      ${dashed("M110 92V46M190 92V46")}${arrow(110, 54, 190, 54, F, 2.4, true)}${lab(150, 28, "half a")}${lab(150, 46, "wavelength")}
-      ${lab(52, 40, "node")}${lead(48, 46, 31, 95)}
-      ${lab(10, 196, "vibration", "start")}${lab(10, 215, "generator", "start")}${lead(30, 180, 30, 148)}
-      ${lab(312, 215, "masses", "end")}${lead(292, 198, 294, 160)}
-      `, 320, 226),
-    "The signal generator sets the frequency. Measure from the first node to the last and divide by the number of loops. Double that to get the wavelength.");
+    diagram("A signal generator is wired to a vibration generator on a bench. The vibration generator shakes one end of a string. The string passes over a wooden bridge and a pulley clamped to the bench, and is pulled tight by hanging masses. Between the generator and the bridge the string vibrates in three loops. Each loop is half a wavelength.", `
+      ${line(22, 162, 22, 250, "#a07c4f", 9)}${line(262, 162, 262, 250, "#a07c4f", 9)}
+      ${box(6, 150, 278, 13, WOOD, BRASS_EDGE)}
+      ${box(28, 116, 42, 34, "#d9742b", "#7c3f12", 1.8, 5)}${box(24, 112, 50, 8, "#4a525b", "#222", 1.2, 2)}${line(56, 112, 56, 104, STEEL, 5)}
+      <path d="${loops(1)}" fill="none" stroke="${BLUE}" stroke-width="3"/><path d="${loops(-1)}" fill="none" stroke="${BLUE}" stroke-width="1.6" stroke-dasharray="5 4"/>
+      ${line(248, 104, 290, 104, K, 1.6)}<path d="M290 104a11 11 0 0 1 11 11" fill="none" stroke="${K}" stroke-width="1.6"/>
+      <path d="M248 104L260 150H236Z" fill="${WOOD}" stroke="${BRASS_EDGE}" stroke-width="1.8"/>
+      ${line(276, 150, 290, 116, STEEL, 6)}${box(268, 146, 18, 22, STEEL, "#333", 1.2, 2)}${pulley(290, 115)}
+      ${line(301, 115, 301, 190, K, 1.4)}${hanger(301, 184, 3)}
+      ${[56, 120, 184, 248].map(x => dot(x, 104, 4)).join("")}
+      ${dashed("M120 96V60M184 96V60")}${arrow(120, 66, 184, 66, F, 2.4, true)}
+      <path d="M38 150C30 190 66 176 66 200" fill="none" stroke="#b3362a" stroke-width="2"/><path d="M58 150C58 182 92 176 92 200" fill="none" stroke="#222" stroke-width="2"/>
+      ${box(32, 200, 112, 58, "#dfe4e9", STEEL, 2, 6)}${box(42, 210, 54, 26, "#fff", STEEL, 1.2, 2)}<path d="${sine(46, 92, 223, 8, 23)}" fill="none" stroke="${BLUE}" stroke-width="1.8"/>${dot(122, 224, 11, "#4a525b")}${line(122, 224, 129, 217, "#fff", 2)}${dot(66, 247, 4, "#b3362a")}${dot(92, 247, 4, "#222")}
+      ${lab(152, 34, "half a")}${lab(152, 52, "wavelength")}${lab(184, 136, "node")}
+      ${lab(48, 62, "vibration")}${lab(48, 80, "generator")}
+      ${lab(232, 184, "bridge")}${lab(294, 92, "pulley")}
+      ${lab(280, 236, "masses", "end")}${lab(88, 276, "signal generator")}
+      `, 320, 284),
+    "The signal generator sets the frequency. Count the loops between the vibration generator and the bridge, and measure that length. Divide by the number of loops, then double it to get the wavelength.");
 }
