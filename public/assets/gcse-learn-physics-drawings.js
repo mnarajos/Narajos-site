@@ -202,15 +202,34 @@ export function addingForces() {
 export function weightEarthMoon() {
   // Both scales run from 0 to 100 N, 1 unit to 1 N. As on a real newtonmeter, the spring stretches and the
   // mass hangs lower when the weight is bigger.
-  const spring = (x, end) => `<path d="M${x} 48${Array.from({length: 12}, (_, n) => `L${x + (n % 2 ? 5 : -5)} ${(48 + (end - 48) * (n + .5) / 12).toFixed(1)}`).join("")}L${x} ${end}" fill="none" stroke="#59636f" stroke-width="1.6"/>`;
+  const CAP = "#2f5f96", STEEL = "#59636f";
+  const spring = (x, from, to) => Array.from({length: 11}, (_, n) => {
+    const step = (to - from) / 11, y = from + n * step, f = v => v.toFixed(1);
+    return `<path d="M${x - 9} ${f(y)}C${x - 7} ${f(y - 3)} ${x + 7} ${f(y - 3)} ${x + 9} ${f(y + step / 2)}" fill="none" stroke="#a9b2bb" stroke-width="1.6"/><path d="M${x + 9} ${f(y + step / 2)}C${x + 7} ${f(y + step / 2 + 4)} ${x - 7} ${f(y + step + 1)} ${x - 9} ${f(y + step)}" fill="none" stroke="${STEEL}" stroke-width="2.4"/>`;
+  }).join("");
   const meter = (x, place, weight, reading) => {
-    const at = 76 + weight, top = 196 + weight;
-    return `${lab(x, 20, place)}${line(x - 40, 34, x + 40, 34, K, 3)}${line(x, 34, x, 48, K, 2)}<rect x="${x - 28}" y="48" width="56" height="140" rx="6" fill="#fff" stroke="${K}" stroke-width="2"/>${lab(x + 22, 66, "N", "end", 14)}${[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(n => `${line(x - 28, 76 + n, x - (n % 20 ? 21 : 15), 76 + n, K, 1.2)}${n % 20 ? "" : `<text x="${x + 22}" y="${81 + n}" fill="${K}" font-size="14" text-anchor="end">${n}</text>`}`).join("")}${spring(x - 8, at)}${line(x - 28, at, x - 3, at, F, 3)}<path d="M${x - 28} ${at}l-11 -6v12z" fill="${F}"/>${line(x, 188, x, top, K, 2)}<rect x="${x - 34}" y="${top}" width="68" height="48" rx="4" fill="${FILL}" stroke="${K}" stroke-width="2"/>${lab(x, top + 20, "mass")}${lab(x, top + 40, "8 kg")}${lab(x, 350, reading)}`;
+    const at = 76 + weight, end = 210 + weight, top = end + 16;
+    const ticks = Array.from({length: 21}, (_, k) => k * 5).map(n => `${line(x - 1, 76 + n, x + (n % 20 === 0 ? 10 : n % 10 === 0 ? 7 : 4), 76 + n, K, 1.1)}${n % 20 ? "" : `<text x="${x + 30}" y="${81 + n}" fill="${K}" font-size="13" text-anchor="end">${n}</text>`}`).join("");
+    return `${lab(x, 16, place)}${line(x - 34, 26, x + 34, 26, K, 4)}
+      <circle cx="${x}" cy="36" r="8" fill="none" stroke="${STEEL}" stroke-width="3"/>
+      <rect x="${x - 34}" y="52" width="68" height="138" fill="#eef5fb" stroke="#8fa3b5" stroke-width="1.5"/>
+      <rect x="${x - 2}" y="58" width="34" height="126" fill="#fff" stroke="#c3ccd4" stroke-width="1"/>
+      ${lab(x + 30, 70, "N", "end", 13)}${ticks}
+      <path d="M${x - 29} 58V184" stroke="#fff" stroke-width="3"/>
+      ${spring(x - 16, 58, at)}${line(x - 27, at, x + 11, at, "#c0392b", 3.5)}
+      ${line(x - 16, at, x - 16, 190, STEEL, 2)}${line(x - 16, 190, x, 196, STEEL, 2)}
+      <rect x="${x - 38}" y="42" width="76" height="14" rx="5" fill="${CAP}"/><rect x="${x - 38}" y="184" width="76" height="14" rx="5" fill="${CAP}"/>
+      ${line(x, 198, x, end, STEEL, 3)}
+      <path d="M${x} ${end}c0 4 8 4 8 11c0 10-16 10-16 1" fill="none" stroke="${STEEL}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M${x - 9} ${top + 8}v-3c0-9 18-9 18 0v3" fill="none" stroke="${STEEL}" stroke-width="3"/>
+      <path d="M${x - 32} ${top + 8}h64v46c0 5-14 7-32 7s-32-2-32-7z" fill="#d9c27a" stroke="#7d6a2c" stroke-width="2"/>
+      <ellipse cx="${x}" cy="${top + 8}" rx="32" ry="5" fill="#ecdca0" stroke="#7d6a2c" stroke-width="1.5"/>
+      ${lab(x, top + 31, "mass")}${lab(x, top + 50, "8 kg")}${lab(x, 394, reading)}`;
   };
   return working("The same mass on the Earth and the Moon",
     diagram("An 8 kilogram mass hangs from a newtonmeter with a scale from 0 to 100 newtons. On Earth the spring stretches so that the pointer is at 80 newtons. On the Moon the same 8 kilogram mass stretches it less, so it hangs higher and the reading is 12.8 newtons.", `
       ${meter(86, "Earth", 80, "weight = 80 N")}${meter(234, "Moon", 12.8, "weight = 12.8 N")}
-      `, 320, 360),
+      `, 320, 404),
     ["W = m g", "Earth: W = 8 × 10 = 80 N", "Moon: W = 8 × 1.6 = 12.8 N", "On the Moon, g is about 1.6 N/kg. The mass is the same but the weight is smaller."]);
 }
 
