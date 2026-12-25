@@ -414,8 +414,8 @@
       "q": "This ladybird kills and eats the aphids. What name is given to a consumer that does this?",
       "a": "Predator",
       "entry": "SCI-0700",
-      "definition": "An animal that hunts and eats other animals.",
-      "reason": "The entry covers Predator in this course; the search accepts the displayed answer.",
+      "definition": "A consumer that kills and eats other animals.",
+      "reason": "The entry covers Predator in this course; the search accepts the displayed answer. AQA 8464 describes predators as consumers that kill and eat other animals.",
       "courseSource": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "courseSection": "b7"
     },
