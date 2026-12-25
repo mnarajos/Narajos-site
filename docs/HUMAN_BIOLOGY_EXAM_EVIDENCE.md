@@ -327,4 +327,25 @@ After the work above, every applied F170 and F171 lesson had at least four Revis
 
 **Forms.** 36 choose one, 4 calculations or readings, 27 match, sort or order, 12 written. Each written question has sentence starters and two hints.
 
-**Limits.** Seven papers cannot show what a later paper will ask. 37 applied lessons still have four or five Revise questions of their own.
+**Second batch.** `public/human-biology/fuller-revise-2.js` adds 73 questions, so that 14 more lessons have ten each.
+
+| Lesson | New | Where the papers ask for it |
+| --- | ---: | --- |
+| `f170/1.1.1.endosymbiosis` | 5 | Ribosomes in mitochondria (sample, January) |
+| `f170/1.1.1.signals` | 5 | Rod cells (June); motor and other neurones (sample, practice) |
+| `f170/2.2.2.transport` | 5 | Substances in the blood and functions of the lymphatic system (January) |
+| `f170/2.1.2.vessels` | 5 | Pressure and the route of blood (practice) |
+| `f170/3.2.2.planes` | 5 | Sections of the brain and spinal cord (practice, June) |
+| `f170/3.3.2.timing` | 5 | Roles of LH (January) |
+| `f170/3.3.3.pregnancy` | 5 | An advantage and a disadvantage of a later pregnancy (January) |
+| `f170/3.1.2.monitoring` | 5 | Glucose results and an artificial pancreas (sample) |
+| `f171/1.2.1.oxygen` | 5 | Causes of cystic fibrosis (June); effects of a disease on the body and daily life |
+| `f171/1.3.1.viruses` | 6 | Barriers to a virus (practice); acquired immunodeficiency (June) |
+| `f171/1.3.1.fungi` | 6 | Sources and prevention of infection (sample, practice) |
+| `f171/2.1.diet` | 6 | Diet in COPD (sample); a missing nutrient (June) |
+| `f171/2.1.transplants` | 5 | Limits of immunosuppressants and of treatments that do not cure (June) |
+| `f171/5.2.trials` | 5 | Weaknesses of a method (practice, 9 marks); a control (sample) |
+
+Forms in the second batch: 31 choose one, 27 match, sort or order, 12 written, 3 calculations.
+
+**Limits.** Seven papers cannot show what a later paper will ask. 23 applied lessons still have four or five Revise questions of their own.
