@@ -35,7 +35,7 @@
     problemSets: ['A', 'B', 'C'],
     derive: derive,
     learn: fragments,
-    back: { href: '/alevel/#topic-a8', label: 'Return to Topic 8: The control of gene expression' },
+    back: { href: '/alevel/#topic-a8', label: 'Return to Topic 8: Gene expression & technologies' },
     next: { practice: { href: '/alevel/independent-practice/probe-screening/', label: 'Independent Practice: DNA probes and screening' } },
     questions: [
       { n: 1, model: [

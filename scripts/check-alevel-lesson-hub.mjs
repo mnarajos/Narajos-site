@@ -184,6 +184,14 @@ try{
   }
 
   // Learn page with Independent Practice: a quiet link under the tabs and a button after the teaching, each once.
+  // Topic buttons: short names, one height. AQA's own title stays on the topic page, and search still finds it.
+  await page.goto(app);await page.locator('main ul.topics a.topic').first().waitFor();
+  const heights=await page.locator('main ul.topics a.topic').evaluateAll(all=>all.map(a=>a.getBoundingClientRect().height));
+  assert.equal(heights.length,8);assert(Math.max(...heights)-Math.min(...heights)<=1.5,'topic buttons have one height: '+heights);
+  if(width>=360)assert(Math.max(...heights)<70,'topic names fit on one line: '+heights);
+  await page.goto(app+'#topic-a4');assert.equal(await page.locator('main h1').innerText(),'Topic 4: DNA, variation & diversity');
+  assert.equal(await page.locator('main .aqa-title').innerText(),'AQA’s title: Genetic information, variation, and relationships between organisms');
+  await page.goto(app+'#topic-a2');await page.locator('main h1').waitFor();assert.equal(await page.locator('main .aqa-title').count(),0);
   await page.goto(app+'#catchup-a2-active');
   const lessonMore=page.getByRole('navigation',{name:'More for this lesson'});await lessonMore.waitFor();
   assert.equal(await lessonMore.locator('.lesson-more-item').count(),await lessonMore.locator('a').count(),'each link sits in its own item, separated by a middle dot');

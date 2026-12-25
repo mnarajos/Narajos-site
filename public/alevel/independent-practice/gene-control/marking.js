@@ -33,7 +33,7 @@
     problemSets: ['A', 'B', 'C'],
     derive: derive,
     learn: transfac,
-    back: { href: '/alevel/#topic-a8', label: 'Return to Topic 8: The control of gene expression' },
+    back: { href: '/alevel/#topic-a8', label: 'Return to Topic 8: Gene expression & technologies' },
     next: { practice: { href: '/alevel/independent-practice/recombinant-dna/', label: 'Independent Practice: recombinant DNA and PCR' } },
     questions: [
       { n: 1, model: [
