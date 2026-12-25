@@ -354,11 +354,15 @@
       "definition": "A hormone that increases water reabsorption by the kidneys.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Antidiuretic hormone",
+        "Vasopressin"
+      ],
       "links": []
     },
     {
@@ -1257,11 +1261,14 @@
       "definition": "A single-celled (unicellular) living thing with no nucleus (prokaryotic). It belongs to a kingdom of life. Some bacteria cause disease (pathogenic).",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "aaq"
       ],
-      "note": "In the three-domain system taught by AQA, Bacteria is a domain.",
+      "note": "In the three-domain system, Bacteria is a domain.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Bacteria"
+      ],
       "links": []
     },
     {
@@ -2604,7 +2611,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Chromosomes"
+      ],
       "links": []
     },
     {
@@ -5122,7 +5131,8 @@
       "definition": "Uptake of material by forming vesicles from the cell membrane.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -5609,7 +5619,8 @@
       "definition": "Release of materials when vesicles fuse with the cell membrane.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -5728,7 +5739,8 @@
       "definition": "Net movement of a substance down its concentration gradient through a membrane protein.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "It is passive and does not require energy from ATP.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -5877,6 +5889,7 @@
       "subject": "Biology / Chemistry",
       "courses": [
         "ks3",
+        "gcse",
         "aaq"
       ],
       "note": "In both laboratory separation and biological filtration, the retained components depend on the barrier and conditions.",
@@ -5947,7 +5960,8 @@
       "definition": "A model of cell membranes as a mobile phospholipid bilayer containing proteins and other components.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -6038,7 +6052,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Fossils"
+      ],
       "links": []
     },
     {
@@ -6235,11 +6251,14 @@
       "definition": "A eukaryotic organism such as yeast or mould; some cause disease.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Fungi"
+      ],
       "links": []
     },
     {
@@ -6759,7 +6778,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
-      "aliases": [],
+      "aliases": [
+        "GPP"
+      ],
       "links": []
     },
     {
@@ -6989,7 +7010,8 @@
       "definition": "A muscular organ that pumps blood around the body.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -7647,7 +7669,8 @@
       "definition": "A hormone made by pancreatic beta cells that lowers blood glucose concentration.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "Insulin promotes uptake and storage of glucose.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
@@ -8233,7 +8256,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -9263,11 +9287,14 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Motor neuron"
+      ],
       "links": []
     },
     {
@@ -9482,7 +9509,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
-      "aliases": [],
+      "aliases": [
+        "NPP"
+      ],
       "links": []
     },
     {
@@ -10157,7 +10186,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "aaq"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -11163,11 +11193,14 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Blood plasma"
+      ],
       "links": []
     },
     {
@@ -11584,13 +11617,14 @@
       "id": "SCI-0700",
       "term": "predator",
       "sense": "General",
-      "definition": "An animal that hunts and eats other animals.",
+      "definition": "A consumer that kills and eats other animals.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
-      "source": "https://lfatq.org.uk/curriculum-copy/",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
     },
@@ -11786,11 +11820,14 @@
       "definition": "An organism that makes organic food substances, usually by photosynthesis.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
-      "aliases": [],
+      "aliases": [
+        "Producers"
+      ],
       "links": []
     },
     {
@@ -11815,9 +11852,10 @@
       "definition": "A hormone that helps maintain the uterine lining after ovulation.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "aaq"
       ],
-      "note": "",
+      "note": "Progesterone is important in maintaining the uterine lining during pregnancy.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -12508,7 +12546,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Red blood cells"
+      ],
       "links": []
     },
     {
@@ -13299,11 +13339,14 @@
       "definition": "A specialised plant cell with a long extension that increases absorption of water and mineral ions.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
-      "aliases": [],
+      "aliases": [
+        "Root hair cells"
+      ],
       "links": []
     },
     {
@@ -13356,7 +13399,8 @@
       "definition": "The apparent jumping of an action potential between nodes of Ranvier on a myelinated axon.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -13725,11 +13769,14 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Sensory neuron"
+      ],
       "links": []
     },
     {
@@ -14178,7 +14225,8 @@
       "definition": "A male reproductive cell that can fuse with an egg cell during fertilisation.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "aaq"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -15077,7 +15125,8 @@
       "definition": "A chemical change in which heating causes a compound to break down into simpler substances.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -15775,7 +15824,8 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -16359,6 +16409,7 @@
       "subject": "Biology",
       "courses": [
         "ks3",
+        "gcse",
         "alevel-biology"
       ],
       "note": "",
@@ -16894,7 +16945,9 @@
       ],
       "note": "Decomposers can also break down waste; some fungi grow as large multicellular networks.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Decomposers"
+      ],
       "links": []
     },
     {
@@ -17192,15 +17245,18 @@
     {
       "id": "SCI-1182",
       "term": "mitochondrion",
-      "sense": "AQA AS and A-level Biology",
+      "sense": "General",
       "definition": "A cell structure that carries out the later stages of aerobic respiration and supplies most of the cell’s ATP under aerobic conditions.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
-      "aliases": [],
+      "aliases": [
+        "Mitochondria"
+      ],
       "links": []
     },
     {
@@ -17304,11 +17360,12 @@
     {
       "id": "SCI-1190",
       "term": "plasmid",
-      "sense": "AQA AS and A-level Biology",
+      "sense": "General",
       "definition": "A DNA molecule that can be copied independently of a cell’s main chromosome. In bacteria it is usually a small ring.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -17318,15 +17375,18 @@
     {
       "id": "SCI-1191",
       "term": "chloroplast",
-      "sense": "AQA AS and A-level Biology",
+      "sense": "General",
       "definition": "A structure in plants and algae where photosynthesis takes place.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "alevel-biology"
       ],
       "note": "Chlorophyll absorbs light for photosynthesis.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
-      "aliases": [],
+      "aliases": [
+        "Chloroplasts"
+      ],
       "links": []
     },
     {
@@ -17648,7 +17708,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Chromosomes"
+      ],
       "links": []
     },
     {
@@ -17984,7 +18046,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
-      "aliases": [],
+      "aliases": [
+        "Noble gases"
+      ],
       "links": []
     },
     {
@@ -18746,25 +18810,29 @@
     {
       "id": "SCI-1332",
       "term": "rough endoplasmic reticulum",
-      "sense": "AQA AS and A-level Biology",
+      "sense": "General",
       "definition": "A network of membranes with ribosomes attached. It helps make and process proteins for membranes or export.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
-      "aliases": [],
+      "aliases": [
+        "RER"
+      ],
       "links": []
     },
     {
       "id": "SCI-1333",
       "term": "Golgi apparatus",
-      "sense": "AQA AS and A-level Biology",
+      "sense": "General",
       "definition": "A stack of membrane sacs that modifies, sorts and packages molecules such as proteins.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -18791,11 +18859,12 @@
     {
       "id": "SCI-1335",
       "term": "capsid",
-      "sense": "AQA AS and A-level Biology",
+      "sense": "General",
       "definition": "A protein shell that encloses the genetic material of a virus.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -18933,16 +19002,19 @@
     {
       "id": "SCI-1345",
       "term": "alveolus",
-      "sense": "AQA AS and A-level Biology",
+      "sense": "General",
       "definition": "A tiny air sac in a lung. Oxygen and carbon dioxide move between its air and the nearby blood.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "gcse",
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
       "aliases": [
-        "alveoli"
+        "alveoli",
+        "Alveoli"
       ],
       "links": []
     },
@@ -19375,17 +19447,19 @@
     {
       "id": "SCI-1375",
       "term": "sinoatrial node",
-      "sense": "AQA A-level Biology",
+      "sense": "General",
       "definition": "A group of specialised cells in the right atrium that starts each normal heartbeat.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
       "aliases": [
         "SAN",
-        "SA node"
+        "SA node",
+        "Sino-atrial node"
       ],
       "links": []
     },
@@ -19502,7 +19576,7 @@
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
+      "note": "A gene that prevents pigment production can hide the effect of a second gene that controls pigment colour.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
       "aliases": [],
       "links": []
@@ -19769,16 +19843,19 @@
     {
       "id": "SCI-1401",
       "term": "node of Ranvier",
-      "sense": "AQA A-level Biology",
+      "sense": "General",
       "definition": "A small gap in the myelin coating of an axon.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
       "aliases": [
-        "nodes of Ranvier"
+        "nodes of Ranvier",
+        "Nodes of Ranvier",
+        "Node of Ranvier"
       ],
       "links": []
     },
@@ -19817,15 +19894,18 @@
     {
       "id": "SCI-1404",
       "term": "peptidoglycan",
-      "sense": "AQA AS and A-level Biology",
+      "sense": "General",
       "definition": "A strong mesh of sugar chains linked by short chains of amino acids. It supports bacterial cell walls.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
-      "aliases": [],
+      "aliases": [
+        "Murein"
+      ],
       "links": []
     },
     {
@@ -20069,11 +20149,12 @@
     {
       "id": "SCI-1421",
       "term": "hypothalamus",
-      "sense": "AQA A-level Biology",
+      "sense": "General",
       "definition": "A region at the base of the brain that helps coordinate automatic body functions.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "It detects changes in the concentration of the blood and makes ADH.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
@@ -20217,11 +20298,12 @@
     {
       "id": "SCI-1431",
       "term": "S phase",
-      "sense": "AQA AS and A-level Biology",
+      "sense": "General",
       "definition": "The stage of the cell cycle in which DNA replicates.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -20233,11 +20315,12 @@
     {
       "id": "SCI-1432",
       "term": "anaphase",
-      "sense": "AQA AS and A-level Biology: mitosis",
+      "sense": "Mitosis",
       "definition": "The stage of mitosis in which sister chromatids are pulled to opposite poles.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -20389,7 +20472,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
-      "aliases": [],
+      "aliases": [
+        "NPP"
+      ],
       "links": []
     },
     {
@@ -20403,7 +20488,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
-      "aliases": [],
+      "aliases": [
+        "GPP"
+      ],
       "links": []
     },
     {
@@ -20647,15 +20734,18 @@
     {
       "id": "SCI-1460",
       "term": "glycoprotein",
-      "sense": "AQA AS and A-level Biology",
+      "sense": "General",
       "definition": "Protein with a carbohydrate chain attached.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
-      "aliases": [],
+      "aliases": [
+        "Glycoproteins"
+      ],
       "links": []
     },
     {
@@ -20776,6 +20866,1597 @@
       "aliases": [
         "windpipe"
       ],
+      "links": []
+    },
+    {
+      "id": "SCI-1469",
+      "term": "hydrogen ions",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Positively charged hydrogen atoms (H⁺); a rise in their concentration lowers pH.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [
+        "hydrogen ion",
+        "H+",
+        "H⁺"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1470",
+      "term": "iron ions",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Positively charged iron atoms; iron(II) ions (Fe²⁺) in haemoglobin bind oxygen.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "iron ion",
+        "Fe2+",
+        "Fe²⁺"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1471",
+      "term": "sodium ions",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Positively charged sodium atoms (Na⁺).",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Sodium ions are co-transported with glucose and amino acids in the ileum. In neurones they are actively transported out by the sodium-potassium pump.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "sodium ion",
+        "Na+",
+        "Na⁺"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1472",
+      "term": "phosphate ions",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Negatively charged ions containing phosphorus and oxygen, PO₄³⁻.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Phosphate groups occur in DNA, RNA and ATP.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [
+        "phosphate ion",
+        "phosphate",
+        "PO4",
+        "PO₄³⁻"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1473",
+      "term": "calcium ions",
+      "sense": "AQA A-level Biology",
+      "definition": "Positively charged calcium atoms (Ca²⁺).",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Calcium ions entering a presynaptic neurone trigger neurotransmitter release. In muscle they cause tropomyosin to move, exposing binding sites on actin.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "calcium ion",
+        "Ca2+",
+        "Ca²⁺"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1474",
+      "term": "ammonium ions",
+      "sense": "AQA A-level Biology",
+      "definition": "Positively charged ions, NH₄⁺; they can be produced when decomposers break down nitrogen-containing material.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [
+        "ammonium ion",
+        "ammonium",
+        "NH4+",
+        "NH₄⁺"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1475",
+      "term": "nitrate ions",
+      "sense": "AQA A-level Biology",
+      "definition": "A negatively charged ion, NO₃⁻, taken up by plant roots and used to make amino acids and proteins.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [
+        "nitrate ion",
+        "nitrate",
+        "NO3-",
+        "NO₃⁻"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1476",
+      "term": "nadp",
+      "sense": "AQA A-level Biology",
+      "definition": "A coenzyme that accepts protons and electrons in the light-dependent reaction of photosynthesis.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1477",
+      "term": "adrenaline",
+      "sense": "AQA A-level Biology",
+      "definition": "A hormone released by the adrenal glands that raises blood glucose in the fight-or-flight response.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1478",
+      "term": "retina",
+      "sense": "AQA A-level Biology",
+      "definition": "The light-sensitive layer of the eye containing rod and cone photoreceptors.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1479",
+      "term": "spatial summation",
+      "sense": "AQA A-level Biology",
+      "definition": "The addition of changes in potential caused by activity at several synapses on one postsynaptic neurone.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Several presynaptic neurones can release neurotransmitter onto one postsynaptic neurone together.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1480",
+      "term": "temporal summation",
+      "sense": "AQA A-level Biology",
+      "definition": "The addition of changes in potential caused by repeated activity at one synapse in quick succession.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "One presynaptic neurone can release neurotransmitter many times in quick succession.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1481",
+      "term": "Nucleolus",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A structure within the nucleus involved in ribosome assembly.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1482",
+      "term": "80S",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The ribosome type found in human cytoplasm.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "80 S"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1483",
+      "term": "Cardiac muscle",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "Muscle tissue that forms the wall of the heart.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1484",
+      "term": "Basement membrane",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A membrane supporting epithelial cells and helping tissue repair.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1485",
+      "term": "Organoid",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A three-dimensional miniature tissue model that reproduces some organ features.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1486",
+      "term": "In vitro",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "Work carried out outside a living body, under controlled laboratory conditions.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1487",
+      "term": "Human physiology",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The discipline concerned with how human organs and organ systems function.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "Physiology"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1488",
+      "term": "Anatomy",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The discipline primarily concerned with the structure of the body.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1489",
+      "term": "Physiologist",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A professional who investigates the functions of body systems.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1490",
+      "term": "Myocardium",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The muscular layer of the heart wall.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1491",
+      "term": "Hepatic portal vein",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A blood vessel bringing nutrient-rich blood from the gut to the liver.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1492",
+      "term": "Pancreas",
+      "sense": "General",
+      "definition": "An organ that releases digestive enzymes and hormones, including insulin.",
+      "subject": "Biology",
+      "courses": [
+        "gcse",
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1493",
+      "term": "Atherosclerosis",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "Plaque build-up in arterial walls.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1494",
+      "term": "Cirrhosis",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "Long-term scarring and structural change in the liver that can impair its function.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1495",
+      "term": "DEXA",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "Dual-energy X-ray absorptiometry, a scan used to assess bone mineral density.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "Dual-energy X-ray absorptiometry",
+        "DXA"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1496",
+      "term": "Emphysema",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "An obstructive lung disease associated with damaged alveoli and reduced elastic recoil.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1497",
+      "term": "Transplant rejection",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "Immune attack on transplanted tissue.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1498",
+      "term": "Corrective surgery",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "Surgery repairing a native organ rather than replacing it.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1499",
+      "term": "Circulatory system",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The body system responsible for blood transport.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "Blood circulatory system"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1500",
+      "term": "Excretory system",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The body system that removes wastes and regulates water and ions.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1501",
+      "term": "Musculoskeletal system",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The body system coordinating movements through muscles and skeleton.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1502",
+      "term": "Lymphatic system",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The system that returns excess interstitial fluid towards the bloodstream.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1503",
+      "term": "Haematopoiesis",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The production of blood cells.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "Blood cells are made in bone marrow.",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "Hematopoiesis",
+        "Haemopoiesis",
+        "Hemopoiesis"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1504",
+      "term": "Respiratory system",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The body system that provides ventilation and gas exchange.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1505",
+      "term": "Sphygmomanometer",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A device commonly used to measure arterial blood pressure.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1506",
+      "term": "Peak expiratory flow",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A measure of maximal forced expiratory airflow.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "Peak flow"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1507",
+      "term": "Erythropoietin",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A hormone that stimulates red blood cell production.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "EPO"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1508",
+      "term": "Hypoglycaemia",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "An abnormally low plasma glucose concentration.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1509",
+      "term": "Hyperglycaemia",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "An abnormally high plasma glucose concentration.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1510",
+      "term": "Type 1 diabetes",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A type of diabetes involving autoimmune beta-cell destruction.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "Type 1 diabetes mellitus"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1511",
+      "term": "Cerebellum",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A part of the brain involved in coordinating movement and balance.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1512",
+      "term": "Meninges",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "Protective layers surrounding the brain and spinal cord.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1513",
+      "term": "Cerebrospinal fluid",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "Fluid surrounding and cushioning the brain and spinal cord.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "CSF"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1514",
+      "term": "Oviduct",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A tube connecting an ovary region to the uterus.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "Fallopian tube"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1515",
+      "term": "Epididymis",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The structure where sperm mature and are stored.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1516",
+      "term": "Vas deferens",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The duct transporting sperm from the epididymis towards the urethra.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1517",
+      "term": "Luteinising hormone",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A pituitary hormone that triggers ovulation and supports testosterone production in the testes.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "LH"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1518",
+      "term": "Follicle-stimulating hormone",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A pituitary hormone that supports ovarian follicle development and sperm production.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "FSH"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1519",
+      "term": "Testosterone",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The principal androgen secreted by testicular Leydig cells.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1520",
+      "term": "Menopause",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The life stage marking permanent cessation of menstruation due to ovarian ageing.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1521",
+      "term": "Prostate gland",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A gland below the bladder that adds fluid to semen.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "Prostate"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1522",
+      "term": "Hormone replacement therapy",
+      "sense": "OCR Cambridge Advanced National Human Biology: menopause treatment",
+      "definition": "Treatment that supplies hormones to relieve symptoms of the menopause.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "HRT",
+        "Menopausal hormone therapy"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1523",
+      "term": "70S",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The type of cytoplasmic ribosome found in most bacteria.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "70 S"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1524",
+      "term": "Gram-negative",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "Describes a bacterial group with an outer membrane as well as peptidoglycan.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "Gram negative"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1525",
+      "term": "Chitin",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A structural polymer associated with fungal cell walls.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1526",
+      "term": "Hypha",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A long branching fungal filament.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "Hyphae"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1527",
+      "term": "Mycelium",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A network of fungal hyphae.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1528",
+      "term": "Tinea pedis",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The medical term for athlete's foot.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1529",
+      "term": "Saprotrophic nutrition",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "Obtaining nutrients from non-living organic material.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1530",
+      "term": "Aspergillus",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A fungal genus that can cause aspergillosis.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1531",
+      "term": "Candida",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A fungal genus that can cause vaginal candidiasis.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1532",
+      "term": "Colon",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A large-intestine region with a dense microbial community.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1533",
+      "term": "Mucous membrane",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A biological barrier made of epithelial cells and secreted mucus.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "Mucosa"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1534",
+      "term": "Binary fission",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "Asexual bacterial reproduction by division into two cells.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1535",
+      "term": "Exponential phase",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "The growth-curve phase of rapid repeated doubling.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "Log phase"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1536",
+      "term": "Stationary phase",
+      "sense": "OCR Cambridge Advanced National Human Biology: bacterial growth",
+      "definition": "The growth-curve phase where division and death rates are approximately balanced.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1537",
+      "term": "Bacteriophage",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A virus that infects bacteria.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "Phage",
+        "Bacteriophages"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1538",
+      "term": "Microbiota",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A community of microorganisms living in a particular body site.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1539",
+      "term": "Colonisation resistance",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "An interaction in which resident microbes limit pathogen growth.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "Colonization resistance"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1540",
+      "term": "Probiotic",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A food or product containing live microorganisms intended to confer a health benefit.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1541",
+      "term": "atrium",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A heart chamber that receives blood and passes it to a ventricle.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "atria",
+        "the atria"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1542",
+      "term": "left ventricle",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The heart chamber that pumps oxygenated blood to the body.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1543",
+      "term": "hydrogen",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A gas that burns with a squeaky pop. Its formula is H₂.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "H2",
+        "H₂"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1544",
+      "term": "oxygen",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A gas, O₂, that supports combustion and is used in aerobic respiration.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "A glowing splint relights in oxygen.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "O2",
+        "O₂"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1545",
+      "term": "carbon dioxide",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A gas, CO₂, produced in aerobic respiration and when carbon-containing fuels burn completely. It turns limewater cloudy.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "CO2",
+        "CO₂"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1546",
+      "term": "sulfur dioxide",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A gas, SO₂, formed when sulfur burns in oxygen; it can contribute to acid rain.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "SO2",
+        "SO₂"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1547",
+      "term": "telophase",
+      "sense": "AQA AS and A-level Biology: mitosis",
+      "definition": "The stage of mitosis when chromosomes uncoil and nuclear envelopes reform.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "The chromosomes have reached opposite poles.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [
+        "telophase of mitosis"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1548",
+      "term": "phagocyte",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A cell that takes in particles such as bacteria and can break them down.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1549",
+      "term": "microvillus",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "One of the tiny projections on the surface of an individual cell.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Microvilli on cells lining the intestine give each cell a larger area for absorption.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "microvilli"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1550",
+      "term": "guard cell",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "One of the two cells that change shape to open or close a leaf pore.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "guard cells"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1551",
+      "term": "gill",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "An organ that exchanges gases between an aquatic animal and water.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "gills"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1552",
+      "term": "positive phototropism",
+      "sense": "AQA A-level Biology",
+      "definition": "Growth towards light.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [
+        "positive phototropic response"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1553",
+      "term": "tracheole",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A fine branch of an insect’s air tubes. Gases can diffuse between it and nearby cells.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [
+        "tracheoles"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1554",
+      "term": "lignin",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A waterproof substance that strengthens xylem vessel walls.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1555",
+      "term": "courtship",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "Behaviour that helps members of a species recognise and attract a potential mate.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1556",
+      "term": "sarcomere",
+      "sense": "AQA A-level Biology",
+      "definition": "One repeating contractile unit along a muscle fibre, measured from one Z line to the next.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1557",
+      "term": "peak flow meter",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A device that measures the fastest rate at which a person can blow air out.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1558",
+      "term": "neurone",
+      "sense": "General",
+      "definition": "A specialised cell that carries electrical impulses.",
+      "subject": "Biology",
+      "courses": [
+        "gcse",
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "nerve cell",
+        "neuron"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1559",
+      "term": "sickle cell disease",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "An inherited disease in which red blood cells become sickle-shaped.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "sickle cell anaemia",
+        "sickle cell anemia"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1560",
+      "term": "pulse oximeter",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A device that estimates oxygen saturation in blood.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1561",
+      "term": "inhaler",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "A device that delivers medicine into the airways.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1562",
+      "term": "mammogram",
+      "sense": "OCR Cambridge Advanced National Human Biology",
+      "definition": "An X-ray image of breast tissue.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "mammograms"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1563",
+      "term": "villus",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A finger-like projection in the small intestine that increases the surface area for absorption.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "villi"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1564",
+      "term": "rose black spot",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A fungal disease that causes purple or dark spots on rose leaves.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1565",
+      "term": "starch",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A carbohydrate made of many glucose molecules. Plants use it to store energy.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1566",
+      "term": "potassium",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A reactive Group 1 metal with the symbol K.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "It gives a lilac flame.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1567",
+      "term": "gas syringe",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "Apparatus used to collect and measure the volume of a gas.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1568",
+      "term": "epidermis",
+      "sense": "AQA GCSE Combined Science: Trilogy: plant tissue",
+      "definition": "A layer of cells covering and protecting a plant.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1569",
+      "term": "contraceptive pill",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A tablet containing hormones that can prevent pregnancy, for example by inhibiting egg maturation.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "oral contraceptive pill"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1570",
+      "term": "halogen",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A reactive non-metal in Group 7 of the periodic table.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "halogens"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1571",
+      "term": "universal indicator",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "A mixture of indicators that shows different colours across the pH scale.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1572",
+      "term": "extension",
+      "sense": "AQA GCSE Combined Science: Trilogy",
+      "definition": "The increase in length from the original length.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1573",
+      "term": "electric motor",
+      "sense": "AQA GCSE Combined Science: Trilogy: coil motor",
+      "definition": "A device in which a current-carrying coil turns in a magnetic field.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
       "links": []
     }
   ]

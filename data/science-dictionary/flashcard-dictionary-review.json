@@ -86,7 +86,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes bacterial chromosome structure rather than asking for a named term."
     },
     {
       "course": "gcse",
@@ -174,10 +174,11 @@
       "id": "b2-008",
       "q": "Which part of the heart pumps oxygenated blood to the body?",
       "a": "Left ventricle",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "entry": "SCI-1542",
+      "definition": "The heart chamber that pumps oxygenated blood to the body.",
+      "result": "agrees",
+      "reason": "The GCSE entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-gcse-2026-12"
     },
     {
       "course": "gcse",
@@ -187,7 +188,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "States haemoglobin's function rather than asking for its name."
     },
     {
       "course": "gcse",
@@ -419,10 +420,11 @@
       "id": "b5-005",
       "q": "Which organ detects changes in blood glucose concentration?",
       "a": "Pancreas",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "entry": "SCI-1492",
+      "definition": "An organ that releases digestive enzymes and hormones, including insulin.",
+      "result": "agrees",
+      "reason": "The GCSE entry covers the technical term tested in this card. AQA 8464 biology specification: https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "dictionaryAddition": "flashcard-key-term-gcse-2026-12"
     },
     {
       "course": "gcse",
@@ -450,7 +452,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Lists kidney functions rather than asking for a term."
     },
     {
       "course": "gcse",
@@ -525,7 +527,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Names two sources of variation rather than a single term."
     },
     {
       "course": "gcse",
@@ -582,7 +584,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Defines a producer rather than asking for the term."
     },
     {
       "course": "gcse",
@@ -592,7 +594,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Explains the meaning of food-chain arrows rather than naming a term."
     },
     {
       "course": "gcse",
@@ -656,7 +658,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Explains stability of a community rather than naming a term."
     },
     {
       "course": "gcse",
@@ -720,7 +722,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes the arrangement of electrons rather than asking for a term."
     },
     {
       "course": "gcse",
@@ -748,7 +750,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes an experimental observation rather than naming a term."
     },
     {
       "course": "gcse",
@@ -938,7 +940,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Lists products of an acid-metal reaction rather than naming a single term."
     },
     {
       "course": "gcse",
@@ -948,7 +950,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Lists products of an acid-carbonate reaction rather than naming a single term."
     },
     {
       "course": "gcse",
@@ -1022,7 +1024,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes products of a metal-acid reaction rather than naming a term."
     },
     {
       "course": "gcse",
@@ -1056,10 +1058,11 @@
       "id": "c5-004",
       "q": "Give one example of an endothermic process.",
       "a": "Thermal decomposition",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "entry": "SCI-0908",
+      "definition": "A chemical change in which heating causes a compound to break down into simpler substances.",
+      "result": "agrees",
+      "reason": "The GCSE entry covers the technical term tested in this card. AQA 8464 chemistry specification: https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "dictionaryAddition": "flashcard-key-term-gcse-2026-12"
     },
     {
       "course": "gcse",
@@ -1278,7 +1281,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Explains a hydrocarbon boiling-point trend rather than naming a term."
     },
     {
       "course": "gcse",
@@ -1351,37 +1354,40 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Interprets a chromatogram rather than naming a term."
     },
     {
       "course": "gcse",
       "id": "c8-007",
       "q": "What gas gives a squeaky pop with a lit splint?",
       "a": "Hydrogen",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "entry": "SCI-1543",
+      "definition": "A gas that burns with a squeaky pop. Its formula is H₂.",
+      "result": "agrees",
+      "reason": "The GCSE entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-gcse-2026-12"
     },
     {
       "course": "gcse",
       "id": "c8-008",
       "q": "Which gas relights a glowing splint?",
       "a": "Oxygen",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "entry": "SCI-1544",
+      "definition": "A gas, O₂, that supports combustion and is used in aerobic respiration.",
+      "result": "agrees",
+      "reason": "The GCSE entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-gcse-2026-12"
     },
     {
       "course": "gcse",
       "id": "c8-009",
       "q": "Which gas turns limewater cloudy?",
       "a": "Carbon dioxide",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "entry": "SCI-1545",
+      "definition": "A gas, CO₂, produced in aerobic respiration and when carbon-containing fuels burn completely. It turns limewater cloudy.",
+      "result": "agrees",
+      "reason": "The GCSE entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-gcse-2026-12"
     },
     {
       "course": "gcse",
@@ -1391,7 +1397,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes a litmus colour change rather than naming a term."
     },
     {
       "course": "gcse",
@@ -1461,10 +1467,11 @@
       "id": "c9-008",
       "q": "What gas forms when sulfur-containing fuels burn?",
       "a": "Sulfur dioxide",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "entry": "SCI-1546",
+      "definition": "A gas, SO₂, formed when sulfur burns in oxygen; it can contribute to acid rain.",
+      "result": "agrees",
+      "reason": "The GCSE entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-gcse-2026-12"
     },
     {
       "course": "gcse",
@@ -1564,7 +1571,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes how to prevent rust rather than asking for a term."
     },
     {
       "course": "gcse",
@@ -1655,7 +1662,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Gives ways to reduce heat transfer rather than naming a term."
     },
     {
       "course": "gcse",
@@ -2017,7 +2024,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Gives an equation for moment rather than asking for a term."
     },
     {
       "course": "gcse",
@@ -2127,7 +2134,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes how like magnetic poles interact rather than naming a term."
     },
     {
       "course": "gcse",
@@ -2137,7 +2144,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No GCSE dictionary entry for the card’s central term or sense was found."
+      "reason": "Describes how unlike magnetic poles interact rather than naming a term."
     },
     {
       "course": "gcse",
@@ -2216,10 +2223,11 @@
       "id": "1.1.1-01",
       "q": "Organelle that modifies and packages proteins into vesicles",
       "a": "Golgi apparatus",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1333",
+      "definition": "A stack of membrane sacs that modifies, sorts and packages molecules such as proteins.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 1.1.1 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -2244,10 +2252,11 @@
       "id": "1.1.1-04",
       "q": "Organelle enriched in cells requiring large amounts of ATP",
       "a": "Mitochondria",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1182",
+      "definition": "A cell structure that carries out the later stages of aerobic respiration and supplies most of the cell’s ATP under aerobic conditions.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 1.1.1 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -2338,7 +2347,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "A numerical unit conversion, not a scientific term to define."
     },
     {
       "course": "f170",
@@ -2366,7 +2375,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "An instrument-control choice and justification, not a standalone named term answer."
     },
     {
       "course": "f170",
@@ -2391,40 +2400,44 @@
       "id": "1.1.3-01",
       "q": "Structure within the nucleus involved in ribosome assembly",
       "a": "Nucleolus",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1481",
+      "definition": "A structure within the nucleus involved in ribosome assembly.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "1.1.3-02",
       "q": "Organelle whose ribosomes synthesise many proteins destined for secretion",
       "a": "Rough endoplasmic reticulum",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1332",
+      "definition": "A network of membranes with ribosomes attached. It helps make and process proteins for membranes or export.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 1.1.3 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "1.1.3-03",
       "q": "Ribosome type found in human cytoplasm",
       "a": "80S",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1482",
+      "definition": "The ribosome type found in human cytoplasm.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "1.1.3-04",
       "q": "Process by which a vesicle fuses with the membrane and releases its contents",
       "a": "Exocytosis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1019",
+      "definition": "Release of materials when vesicles fuse with the cell membrane.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 1.1.3 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -2434,7 +2447,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Compares two organelle functions rather than asking for a term."
     },
     {
       "course": "f170",
@@ -2444,7 +2457,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains how cristae support ATP production rather than asking for their name."
     },
     {
       "course": "f170",
@@ -2463,7 +2476,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains cooperation between Golgi and lysosomes, not a term answer."
     },
     {
       "course": "f170",
@@ -2473,67 +2486,73 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Predicts an effect of low ATP on secretion rather than naming a term."
     },
     {
       "course": "f170",
       "id": "1.1.4-01",
       "q": "Membrane model with a mobile phospholipid bilayer and embedded proteins",
       "a": "Fluid mosaic model",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1020",
+      "definition": "A model of cell membranes as a mobile phospholipid bilayer containing proteins and other components.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 1.1.4 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "1.1.4-02",
       "q": "Passive transport down a gradient through membrane proteins",
       "a": "Facilitated diffusion",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-0992",
+      "definition": "Net movement of a substance down its concentration gradient through a membrane protein.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 1.1.4 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "1.1.4-03",
       "q": "Bulk uptake of material by inward budding of the membrane",
       "a": "Endocytosis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1018",
+      "definition": "Uptake of material by forming vesicles from the cell membrane.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 1.1.4 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "1.1.4-04",
       "q": "Substances in the membrane important for cell recognition",
       "a": "Glycoproteins",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1460",
+      "definition": "Protein with a carbohydrate chain attached.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 1.1.4 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "1.1.5-01",
       "q": "Phase of interphase when DNA is replicated",
       "a": "S phase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1431",
+      "definition": "The stage of the cell cycle in which DNA replicates.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 1.1.5 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "1.1.5-02",
       "q": "Mitosis stage when sister chromatids separate",
       "a": "Anaphase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1432",
+      "definition": "The stage of mitosis in which sister chromatids are pulled to opposite poles.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 1.1.5 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -2561,7 +2580,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Lists complementary DNA base pairs rather than naming one term."
     },
     {
       "course": "f170",
@@ -2571,7 +2590,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Lists the three components of a nucleotide, not a single term."
     },
     {
       "course": "f170",
@@ -2581,7 +2600,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains complementary base pairing, rather than asking for a term."
     },
     {
       "course": "f170",
@@ -2591,7 +2610,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains the role of base pairing in DNA copying rather than naming a term."
     },
     {
       "course": "f170",
@@ -2610,7 +2629,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Gives a potential benefit of genome research, not a standalone term."
     },
     {
       "course": "f170",
@@ -2620,7 +2639,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "A worked complementary-base sequence, not a term."
     },
     {
       "course": "f170",
@@ -2645,10 +2664,11 @@
       "id": "1.2.1-03",
       "q": "Level of organisation above an organ",
       "a": "Organ system",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-0618",
+      "definition": "A group of organs working together to carry out a major body function.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 1.2.1 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -2673,30 +2693,33 @@
       "id": "1.2.2-02",
       "q": "Muscle tissue that forms the wall of the heart",
       "a": "Cardiac muscle",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1483",
+      "definition": "Muscle tissue that forms the wall of the heart.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "1.2.2-03",
       "q": "Fluid component of blood carrying cells and dissolved substances",
       "a": "Plasma",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-0676",
+      "definition": "The pale yellow liquid part of the blood that carries blood cells and dissolved substances around the body.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 1.2.2 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "1.2.2-04",
       "q": "Membrane supporting epithelial cells and helping tissue repair",
       "a": "Basement membrane",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1484",
+      "definition": "A membrane supporting epithelial cells and helping tissue repair.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -2715,7 +2738,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Gives the location of the basement membrane rather than naming it."
     },
     {
       "course": "f170",
@@ -2725,7 +2748,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains why epithelial repair can require attachment and support, not a term."
     },
     {
       "course": "f170",
@@ -2735,7 +2758,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Gives an example location for epithelium rather than asking for a key term."
     },
     {
       "course": "f170",
@@ -2745,27 +2768,29 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Describes epithelial cell shape and arrangement rather than naming the tissue."
     },
     {
       "course": "f170",
       "id": "1.2.3-01",
       "q": "Three-dimensional miniature tissue model that reproduces some organ features",
       "a": "Organoid",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1485",
+      "definition": "A three-dimensional miniature tissue model that reproduces some organ features.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "1.2.3-02",
       "q": "Term for maintaining cells or tissues outside the body under laboratory conditions",
       "a": "In vitro",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1486",
+      "definition": "Work carried out outside a living body, under controlled laboratory conditions.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -2775,7 +2800,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "States a limitation of an organoid rather than naming a concept."
     },
     {
       "course": "f170",
@@ -2785,7 +2810,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "States a benefit of human tissue cultures rather than naming a concept."
     },
     {
       "course": "f170",
@@ -2795,7 +2820,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Describes a procedure for starting a culture, not a term."
     },
     {
       "course": "f170",
@@ -2805,7 +2830,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains why culture medium is replaced rather than asking for a term."
     },
     {
       "course": "f170",
@@ -2824,7 +2849,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Lists two culture conditions rather than asking for a single term."
     },
     {
       "course": "f170",
@@ -2843,7 +2868,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Describes an organoid feature rather than asking for its name."
     },
     {
       "course": "f170",
@@ -2853,7 +2878,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Compares a culture's advantage and limitation, not a term."
     },
     {
       "course": "f170",
@@ -2863,7 +2888,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains why cultured cells are transferred, not a term answer."
     },
     {
       "course": "f170",
@@ -2882,37 +2907,40 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains a confounding variable and improvement in a culture experiment."
     },
     {
       "course": "f170",
       "id": "2.1.1-01",
       "q": "Discipline concerned with how human organs and organ systems function",
       "a": "Human physiology",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1487",
+      "definition": "The discipline concerned with how human organs and organ systems function.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.1.1-02",
       "q": "Discipline primarily concerned with the structure of the body",
       "a": "Anatomy",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1488",
+      "definition": "The discipline primarily concerned with the structure of the body.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.1.1-03",
       "q": "Profession that investigates the functions of body systems",
       "a": "Physiologist",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1489",
+      "definition": "A professional who investigates the functions of body systems.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -2922,7 +2950,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Gives the purpose of standardising measurements, not a term."
     },
     {
       "course": "f170",
@@ -2932,7 +2960,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Gives an example measurement and how it supports care, not a term."
     },
     {
       "course": "f170",
@@ -2942,7 +2970,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains a physiologist's possible contribution to a clinic rather than naming a term."
     },
     {
       "course": "f170",
@@ -2952,7 +2980,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains how physiological measurements can support training, not a term."
     },
     {
       "course": "f170",
@@ -2962,7 +2990,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Compares uses of heart-rate measurements in two settings, not a term."
     },
     {
       "course": "f170",
@@ -2978,50 +3006,55 @@
       "id": "2.1.2-01",
       "q": "Muscular layer of the heart wall",
       "a": "Myocardium",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1490",
+      "definition": "The muscular layer of the heart wall.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.1.2-02",
       "q": "Blood vessel bringing nutrient-rich blood from the gut to the liver",
       "a": "Hepatic portal vein",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1491",
+      "definition": "A blood vessel bringing nutrient-rich blood from the gut to the liver.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.1.2-03",
       "q": "Air sacs where gas exchange takes place",
       "a": "Alveoli",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1345",
+      "definition": "A tiny air sac in a lung. Oxygen and carbon dioxide move between its air and the nearby blood.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 2.1.2 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.1.2-04",
       "q": "Organ with both endocrine and exocrine functions",
       "a": "Pancreas",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1492",
+      "definition": "An organ that releases digestive enzymes and hormones, including insulin.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.1.2-05",
       "q": "Which structure normally starts the heartbeat's electrical signal?",
       "a": "Sinoatrial node",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1375",
+      "definition": "A group of specialised cells in the right atrium that starts each normal heartbeat.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 2.1.2 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3031,7 +3064,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains the AV node's timing role rather than asking for its name."
     },
     {
       "course": "f170",
@@ -3041,17 +3074,18 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Lists a two-part cardiac conduction pathway, not one dictionary answer."
     },
     {
       "course": "f170",
       "id": "2.1.2-08",
       "q": "Which chambers normally contract first after the SA node fires?",
       "a": "The atria",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1541",
+      "definition": "A heart chamber that receives blood and passes it to a ventricle.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3061,7 +3095,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Compares two autonomic effects on heart rate rather than naming a term."
     },
     {
       "course": "f170",
@@ -3071,57 +3105,62 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains a consequence of interrupted cardiac conduction, not a term answer."
     },
     {
       "course": "f170",
       "id": "2.1.3-01",
       "q": "Plaque build-up in arterial walls",
       "a": "Atherosclerosis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1493",
+      "definition": "Plaque build-up in arterial walls.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.1.3-02",
       "q": "Chronic liver damage with fibrosis and altered architecture",
       "a": "Cirrhosis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1494",
+      "definition": "Long-term scarring and structural change in the liver that can impair its function.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.1.3-03",
       "q": "Scanning method used to assess bone mineral density",
       "a": "DEXA",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1495",
+      "definition": "Dual-energy X-ray absorptiometry, a scan used to assess bone mineral density.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.1.3-04",
       "q": "Obstructive lung disease associated with damaged alveoli and reduced elastic recoil",
       "a": "Emphysema",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1496",
+      "definition": "An obstructive lung disease associated with damaged alveoli and reduced elastic recoil.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.1.4-01",
       "q": "Immune attack on transplanted tissue",
       "a": "Transplant rejection",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1497",
+      "definition": "Immune attack on transplanted tissue.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3140,67 +3179,73 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Lists possible mechanical-support risks rather than naming a term."
     },
     {
       "course": "f170",
       "id": "2.1.4-04",
       "q": "Surgery repairing a native organ rather than replacing it",
       "a": "Corrective surgery",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1498",
+      "definition": "Surgery repairing a native organ rather than replacing it.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.2.1-01",
       "q": "Group of organs working together to perform a common function",
       "a": "Organ system",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-0618",
+      "definition": "A group of organs working together to carry out a major body function.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 2.2.1 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.2.1-02",
       "q": "System responsible for blood transport",
       "a": "Circulatory system",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1499",
+      "definition": "The body system responsible for blood transport.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.2.1-03",
       "q": "System that removes urea in urine",
       "a": "Excretory system",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1500",
+      "definition": "The body system that removes wastes and regulates water and ions.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.2.1-04",
       "q": "System coordinating movements through muscles and skeleton",
       "a": "Musculoskeletal system",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1501",
+      "definition": "The body system coordinating movements through muscles and skeleton.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.2.2-01",
       "q": "System that returns excess interstitial fluid towards the bloodstream",
       "a": "Lymphatic system",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1502",
+      "definition": "The system that returns excess interstitial fluid towards the bloodstream.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3216,30 +3261,33 @@
       "id": "2.2.2-03",
       "q": "Blood cell production in marrow",
       "a": "Haematopoiesis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1503",
+      "definition": "The production of blood cells.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.2.2-04",
       "q": "System involving trachea, bronchi, lungs, and breathing muscles",
       "a": "Respiratory system",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1504",
+      "definition": "The body system that provides ventilation and gas exchange.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "2.2.3-01",
       "q": "Device commonly used to measure arterial blood pressure",
       "a": "Sphygmomanometer",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1505",
+      "definition": "A device commonly used to measure arterial blood pressure.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3255,10 +3303,11 @@
       "id": "2.2.3-03",
       "q": "Test measuring maximal forced expiratory airflow",
       "a": "Peak expiratory flow",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1506",
+      "definition": "A measure of maximal forced expiratory airflow.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3274,30 +3323,33 @@
       "id": "3.1.1-01",
       "q": "Hormone released by pancreatic beta cells that lowers blood glucose",
       "a": "Insulin",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-0466",
+      "definition": "A hormone made by pancreatic beta cells that lowers blood glucose concentration.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 3.1.1 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.1.1-02",
       "q": "Hormone that increases water reabsorption by kidneys",
       "a": "ADH",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-0023",
+      "definition": "A hormone that increases water reabsorption by the kidneys.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 3.1.1 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.1.1-03",
       "q": "Hormone that stimulates red blood cell production",
       "a": "Erythropoietin",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1507",
+      "definition": "A hormone that stimulates red blood cell production.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3313,30 +3365,33 @@
       "id": "3.1.2-01",
       "q": "Abnormally low plasma glucose concentration",
       "a": "Hypoglycaemia",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1508",
+      "definition": "An abnormally low plasma glucose concentration.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.1.2-02",
       "q": "Abnormally high plasma glucose concentration",
       "a": "Hyperglycaemia",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1509",
+      "definition": "An abnormally high plasma glucose concentration.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.1.2-03",
       "q": "Type of diabetes involving autoimmune beta-cell destruction",
       "a": "Type 1 diabetes",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1510",
+      "definition": "A type of diabetes involving autoimmune beta-cell destruction.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3346,119 +3401,130 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "States why a glucose tolerance test uses fasting, not a term."
     },
     {
       "course": "f170",
       "id": "3.2.1-01",
       "q": "Neurone carrying impulses from a receptor towards the CNS",
       "a": "Sensory neurone",
-      "entry": null,
-      "definition": null,
+      "entry": "SCI-0826",
+      "definition": "A nerve cell carrying impulses from receptors towards the central nervous system.",
       "result": "fixed",
-      "reason": "No Human Biology sensory/motor neurone dictionary entry. Owner has chosen impulses for neurones; OCR Human Biology F170 §3.2.1 calls these nerve impulses, so replace signals in the clue.",
-      "previousQuestion": "Neurone carrying signals from a receptor towards the CNS"
+      "reason": "No Human Biology sensory/motor neurone dictionary entry. Owner has chosen impulses for neurones; OCR Human Biology F170 §3.2.1 calls these nerve impulses, so replace signals in the clue. The Human Biology entry also covers the term. OCR F170 3.2.1 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "previousQuestion": "Neurone carrying signals from a receptor towards the CNS",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.2.1-02",
       "q": "Neurone carrying impulses from the CNS to an effector",
       "a": "Motor neurone",
-      "entry": null,
-      "definition": null,
+      "entry": "SCI-0563",
+      "definition": "A nerve cell carrying impulses from the central nervous system to effectors.",
       "result": "fixed",
-      "reason": "No Human Biology sensory/motor neurone dictionary entry. Owner has chosen impulses for neurones; OCR Human Biology F170 §3.2.1 calls these nerve impulses, so replace signals in the clue.",
-      "previousQuestion": "Neurone carrying signals from the CNS to an effector"
+      "reason": "No Human Biology sensory/motor neurone dictionary entry. Owner has chosen impulses for neurones; OCR Human Biology F170 §3.2.1 calls these nerve impulses, so replace signals in the clue. The Human Biology entry also covers the term. OCR F170 3.2.1 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "previousQuestion": "Neurone carrying signals from the CNS to an effector",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.2.1-03",
       "q": "Gaps between myelin sheaths along an axon",
       "a": "Nodes of Ranvier",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1401",
+      "definition": "A small gap in the myelin coating of an axon.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 3.2.1 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.2.1-04",
       "q": "Jumping-like conduction between nodes on myelinated axons",
       "a": "Saltatory conduction",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1054",
+      "definition": "The apparent jumping of an action potential between nodes of Ranvier on a myelinated axon.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 3.2.1 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.2.2-01",
       "q": "Brain region important in coordinating movement",
       "a": "Cerebellum",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1511",
+      "definition": "A part of the brain involved in coordinating movement and balance.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.2.2-02",
       "q": "Brain region linking homeostatic regulation and endocrine control",
       "a": "Hypothalamus",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1421",
+      "definition": "A region at the base of the brain that helps coordinate automatic body functions.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 3.2.2 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.2.2-03",
       "q": "Membranes protecting the brain and spinal cord",
       "a": "Meninges",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1512",
+      "definition": "Protective layers surrounding the brain and spinal cord.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.2.2-04",
       "q": "Fluid circulating around the CNS and within cerebral ventricles",
       "a": "Cerebrospinal fluid",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1513",
+      "definition": "Fluid surrounding and cushioning the brain and spinal cord.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.3.1-01",
       "q": "Tube carrying an oocyte from ovary towards the uterus",
       "a": "Oviduct",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1514",
+      "definition": "A tube connecting an ovary region to the uterus.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.3.1-02",
       "q": "Structure where sperm mature and are stored",
       "a": "Epididymis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1515",
+      "definition": "The structure where sperm mature and are stored.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.3.1-03",
       "q": "Duct transporting sperm from the epididymis towards the urethra",
       "a": "Vas deferens",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1516",
+      "definition": "The duct transporting sperm from the epididymis towards the urethra.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3474,70 +3540,77 @@
       "id": "3.3.2-01",
       "q": "Pituitary hormone associated with ovulation",
       "a": "Luteinising hormone",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1517",
+      "definition": "A pituitary hormone that triggers ovulation and supports testosterone production in the testes.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.3.2-02",
       "q": "Pituitary hormone supporting ovarian follicle development",
       "a": "Follicle-stimulating hormone",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1518",
+      "definition": "A pituitary hormone that supports ovarian follicle development and sperm production.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.3.2-03",
       "q": "Hormone important in maintaining the uterine lining during pregnancy",
       "a": "Progesterone",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-0713",
+      "definition": "A hormone that helps maintain the uterine lining after ovulation.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 3.3.2 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.3.2-04",
       "q": "Principal androgen secreted by testicular Leydig cells",
       "a": "Testosterone",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1519",
+      "definition": "The principal androgen secreted by testicular Leydig cells.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.3.3-01",
       "q": "Life stage marking the permanent cessation of menstruation due to ovarian ageing",
       "a": "Menopause",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1520",
+      "definition": "The life stage marking permanent cessation of menstruation due to ovarian ageing.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.3.3-02",
       "q": "Organ whose enlargement can obstruct urinary flow in some ageing males",
       "a": "Prostate gland",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1521",
+      "definition": "A gland below the bladder that adds fluid to semen.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "3.3.3-03",
       "q": "Therapy sometimes used to relieve menopausal symptoms",
       "a": "Hormone replacement therapy",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1522",
+      "definition": "Treatment that supplies hormones to relieve symptoms of the menopause.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3547,87 +3620,95 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "States a pregnancy risk associated with maternal age, not a named term definition."
     },
     {
       "course": "f170",
       "id": "4.1.1-01",
       "q": "Major structural polymer in bacterial cell walls",
       "a": "Peptidoglycan",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1404",
+      "definition": "A strong mesh of sugar chains linked by short chains of amino acids. It supports bacterial cell walls.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 4.1.1 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "4.1.1-02",
       "q": "Type of cytoplasmic ribosome found in most bacteria",
       "a": "70S",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1523",
+      "definition": "The type of cytoplasmic ribosome found in most bacteria.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "4.1.1-03",
       "q": "Small extra-chromosomal DNA molecule in many bacteria",
       "a": "Plasmid",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1190",
+      "definition": "A DNA molecule that can be copied independently of a cell’s main chromosome. In bacteria it is usually a small ring.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 4.1.1 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "4.1.1-04",
       "q": "Bacterial group with an outer membrane as well as peptidoglycan",
       "a": "Gram-negative",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1524",
+      "definition": "Describes a bacterial group with an outer membrane as well as peptidoglycan.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "4.1.2-01",
       "q": "Structural polymer associated with fungal cell walls",
       "a": "Chitin",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1525",
+      "definition": "A structural polymer associated with fungal cell walls.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "4.1.2-02",
       "q": "Long branching fungal filament",
       "a": "Hypha",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1526",
+      "definition": "A long branching fungal filament.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "4.1.2-03",
       "q": "Network of fungal hyphae",
       "a": "Mycelium",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1527",
+      "definition": "A network of fungal hyphae.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "4.1.2-04",
       "q": "Medical term for athlete's foot",
       "a": "Tinea pedis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1528",
+      "definition": "The medical term for athlete's foot.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3637,7 +3718,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains fungal cytoplasm and pressure roles rather than naming a term."
     },
     {
       "course": "f170",
@@ -3647,7 +3728,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "States two functions of a fungal cell wall rather than naming it."
     },
     {
       "course": "f170",
@@ -3657,7 +3738,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains a septum and its pore rather than asking for its name."
     },
     {
       "course": "f170",
@@ -3667,7 +3748,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains the effect of closing a fungal pore rather than naming a term."
     },
     {
       "course": "f170",
@@ -3677,17 +3758,18 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Lists functions of fungal spores rather than naming a term."
     },
     {
       "course": "f170",
       "id": "4.1.2-10",
       "q": "What term describes obtaining nutrients from non-living organic material?",
       "a": "Saprotrophic nutrition",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1529",
+      "definition": "Obtaining nutrients from non-living organic material.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3697,27 +3779,29 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Compares two parasitic lifestyles rather than asking for a single term."
     },
     {
       "course": "f170",
       "id": "4.1.2-12",
       "q": "Which fungal genus can cause aspergillosis?",
       "a": "Aspergillus",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1530",
+      "definition": "A fungal genus that can cause aspergillosis.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "4.1.2-13",
       "q": "Which fungal genus can cause vaginal candidiasis?",
       "a": "Candida",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1531",
+      "definition": "A fungal genus that can cause vaginal candidiasis.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3727,7 +3811,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Compares the nutrient relationships in two examples, not a term answer."
     },
     {
       "course": "f170",
@@ -3743,10 +3827,11 @@
       "id": "4.1.3-02",
       "q": "Large-intestine region with a dense microbial community",
       "a": "Colon",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1532",
+      "definition": "A large-intestine region with a dense microbial community.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3756,47 +3841,51 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "States a possible sampling limitation rather than a named technical term."
     },
     {
       "course": "f170",
       "id": "4.1.3-04",
       "q": "Biological barrier made of epithelial cells and secreted mucus",
       "a": "Mucous membrane",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1533",
+      "definition": "A biological barrier made of epithelial cells and secreted mucus.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "4.1.4-01",
       "q": "Asexual bacterial reproduction by division into two cells",
       "a": "Binary fission",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1534",
+      "definition": "Asexual bacterial reproduction by division into two cells.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "4.1.4-02",
       "q": "Growth-curve phase of rapid repeated doubling",
       "a": "Exponential phase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1535",
+      "definition": "The growth-curve phase of rapid repeated doubling.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "4.1.4-03",
       "q": "Growth-curve phase where division and death rates are approximately balanced",
       "a": "Stationary phase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1536",
+      "definition": "The growth-curve phase where division and death rates are approximately balanced.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3806,27 +3895,29 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "A calculated population after doubling, not a term."
     },
     {
       "course": "f170",
       "id": "4.1.5-01",
       "q": "Protein shell enclosing viral nucleic acid",
       "a": "Capsid",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1335",
+      "definition": "A protein shell that encloses the genetic material of a virus.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 4.1.5 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "4.1.5-02",
       "q": "Virus that infects bacteria",
       "a": "Bacteriophage",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1537",
+      "definition": "A virus that infects bacteria.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3836,7 +3927,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Lists two possible virus genome molecules rather than one term."
     },
     {
       "course": "f170",
@@ -3846,7 +3937,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains viral dependence on a host rather than naming a term."
     },
     {
       "course": "f170",
@@ -3856,7 +3947,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Compares bacterial and viral sizes rather than naming a term."
     },
     {
       "course": "f170",
@@ -3866,7 +3957,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains the attachment role of viral spikes rather than naming a term."
     },
     {
       "course": "f170",
@@ -3876,7 +3967,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains a bacteriophage tail's role rather than naming a term."
     },
     {
       "course": "f170",
@@ -3886,7 +3977,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains why genetic material alone cannot synthesise protein, not a term."
     },
     {
       "course": "f170",
@@ -3896,7 +3987,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "States the scale information needed to compare diagrams, not a term."
     },
     {
       "course": "f170",
@@ -3906,7 +3997,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Describes a capsid's role rather than asking for the term."
     },
     {
       "course": "f170",
@@ -3916,37 +4007,40 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "A calculated size ratio, not a scientific term."
     },
     {
       "course": "f170",
       "id": "4.2-01",
       "q": "Community of microorganisms living in a particular body site",
       "a": "Microbiota",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1538",
+      "definition": "A community of microorganisms living in a particular body site.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "4.2-02",
       "q": "Interaction in which resident microbes limit pathogen growth",
       "a": "Colonisation resistance",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1539",
+      "definition": "An interaction in which resident microbes limit pathogen growth.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
       "id": "4.2-03",
       "q": "Food or product containing live microorganisms intended to confer a health benefit",
       "a": "Probiotic",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1540",
+      "definition": "A food or product containing live microorganisms intended to confer a health benefit.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card.",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3956,17 +4050,18 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "States a possible benefit of intestinal bacteria rather than a distinct dictionary term."
     },
     {
       "course": "f170",
       "id": "4.2-05",
       "q": "The human microbiota includes bacteria. Name another group of organisms it can contain, which also includes moulds.",
       "a": "Fungi",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-0382",
+      "definition": "A eukaryotic organism such as yeast or mould; some cause disease.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the technical term tested in this card. OCR F170 4.2 specification: https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "dictionaryAddition": "flashcard-key-term-human-2026-12"
     },
     {
       "course": "f170",
@@ -3976,7 +4071,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains competition between resident microbes and a pathogen, not a term."
     },
     {
       "course": "f170",
@@ -3986,7 +4081,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains one way bacteria can inhibit a pathogen, not a term."
     },
     {
       "course": "f170",
@@ -3996,7 +4091,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Describes an immune-system interaction rather than naming a term."
     },
     {
       "course": "f170",
@@ -4006,7 +4101,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Gives vitamin examples rather than asking for a term to define."
     },
     {
       "course": "f170",
@@ -4016,7 +4111,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Compares microbiota transplantation with probiotics rather than asking for one term."
     },
     {
       "course": "f170",
@@ -4026,7 +4121,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Predicts a possible effect of a probiotic on microbes, not a term."
     },
     {
       "course": "f170",
@@ -4036,7 +4131,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains why a microbial count alone does not establish a health benefit, not a term."
     },
     {
       "course": "f171",
@@ -4046,7 +4141,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains why a fracture is immobilised rather than asking for a term."
     },
     {
       "course": "f171",
@@ -4101,7 +4196,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Applies a Koch postulate and considers its limits, rather than naming a term."
     },
     {
       "course": "f171",
@@ -4147,7 +4242,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains how vaccination prepares a later immune response, not a term."
     },
     {
       "course": "f171",
@@ -4175,7 +4270,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains the purposes of a routine baby review rather than naming a term."
     },
     {
       "course": "f171",
@@ -4185,7 +4280,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains how counselling can adapt a meal plan, not a term."
     },
     {
       "course": "f171",
@@ -4240,7 +4335,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Interprets an arthritis score and its limitation, not a term."
     },
     {
       "course": "f171",
@@ -4250,7 +4345,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains comparable Parkinson's measurements and medication timing, not a term."
     },
     {
       "course": "f171",
@@ -4260,7 +4355,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains the limits of a urine test when sensor data are missing, not a term."
     },
     {
       "course": "f171",
@@ -4270,7 +4365,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains the use and limits of a home urine strip, not a term."
     },
     {
       "course": "f171",
@@ -4280,7 +4375,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Discusses glucose monitoring choices and missing data, not a term."
     },
     {
       "course": "f171",
@@ -4290,7 +4385,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Compares a symptom diary with an arthritis score, not a term."
     },
     {
       "course": "f171",
@@ -4381,7 +4476,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains the breathing effect of lost elastic recoil, not a term."
     },
     {
       "course": "f171",
@@ -4412,7 +4507,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Distinguishes functional improvement from disease progression, not a term."
     },
     {
       "course": "f171",
@@ -4452,7 +4547,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains palliative care in an individual case rather than asking for its name."
     },
     {
       "course": "f171",
@@ -4462,7 +4557,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Applies remission to a Crohn's example rather than asking for a term."
     },
     {
       "course": "f171",
@@ -4472,7 +4567,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Compares reflux-management options and their limits, not a term."
     },
     {
       "course": "f171",
@@ -4509,7 +4604,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "States a helper T-cell role rather than asking for a term."
     },
     {
       "course": "f171",
@@ -4574,7 +4669,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Identifies the tissue targeted in the scenario rather than a distinct technical term."
     },
     {
       "course": "f171",
@@ -4593,7 +4688,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains the purpose of a vaccine booster rather than asking for the name."
     },
     {
       "course": "f171",
@@ -4603,7 +4698,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Describes toxoid vaccine contents rather than asking for the term."
     },
     {
       "course": "f171",
@@ -4691,7 +4786,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Compares two occupational checks and their purposes, not a term."
     },
     {
       "course": "f171",
@@ -4737,7 +4832,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Compares paper and electronic records rather than asking for a term."
     },
     {
       "course": "f171",
@@ -4774,7 +4869,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Explains the limits of a short safety follow-up, not a term."
     },
     {
       "course": "f171",
@@ -4793,7 +4888,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No entry for the complete analytics process. OCR F171 §5.1.2 and its sample mark scheme specify this order, which the owner has already chosen to retain."
+      "reason": "Lists and explains six analytics stages rather than asking for one term."
     },
     {
       "course": "f171",
@@ -4803,7 +4898,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Describes cleaning inconsistent and missing data, not a term answer."
     },
     {
       "course": "f171",
@@ -4813,7 +4908,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Compares four analytics types rather than asking for one term."
     },
     {
       "course": "f171",
@@ -4823,7 +4918,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Calculates and qualifies an attendance finding, not a term."
     },
     {
       "course": "f171",
@@ -4833,7 +4928,7 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No Human Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "Applies four analytics types and explains limits of inference, not a term."
     },
     {
       "course": "alevel-biology",
@@ -6441,10 +6536,11 @@
       "id": "a6-16",
       "q": "Several presynaptic neurones releasing neurotransmitter onto one postsynaptic neurone together",
       "a": "spatial summation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1479",
+      "definition": "The addition of changes in potential caused by activity at several synapses on one postsynaptic neurone.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6629,7 +6725,7 @@
       "entry": "SCI-1383",
       "definition": "When one gene affects how another gene shows up in a trait.",
       "result": "agrees",
-      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context. AQA 7402/2 June 2023 Q04.1 uses an allele that masks a second gene as an epistasis example.",
       "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
@@ -7599,10 +7695,11 @@
       "id": "hormones-3",
       "q": "Raises blood glucose in the fight-or-flight response",
       "a": "adrenaline",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1477",
+      "definition": "A hormone released by the adrenal glands that raises blood glucose in the fight-or-flight response.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7972,40 +8069,44 @@
       "id": "where-31",
       "q": "Where in the eye are rods and cones found?",
       "a": "retina",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1478",
+      "definition": "The light-sensitive layer of the eye containing rod and cone photoreceptors.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "ions-1",
       "q": "The ions that lower the pH of a solution when their concentration rises",
       "a": "hydrogen ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1469",
+      "definition": "Positively charged hydrogen atoms (H⁺); a rise in their concentration lowers pH.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "ions-2",
       "q": "The ions in haemoglobin that oxygen binds to",
       "a": "iron ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1470",
+      "definition": "Positively charged iron atoms; iron(II) ions (Fe²⁺) in haemoglobin bind oxygen.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "ions-3",
       "q": "The ions co-transported with glucose or amino acids into epithelial cells of the ileum",
       "a": "sodium ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1471",
+      "definition": "Positively charged sodium atoms (Na⁺).",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8021,10 +8122,11 @@
       "id": "ions-5",
       "q": "The ions actively transported out of the axon, three for every two potassium ions in",
       "a": "sodium ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1471",
+      "definition": "Positively charged sodium atoms (Na⁺).",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8049,40 +8151,44 @@
       "id": "ions-8",
       "q": "The ions that form part of DNA, RNA, and ATP",
       "a": "phosphate ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "AQA A-level Biology 7402 §3.1.8 explicitly describes phosphate ions as components of DNA and ATP; the RNA extension is consistent with nucleotide structure. No same-sense A-level dictionary entry was found."
+      "entry": "SCI-1472",
+      "definition": "Negatively charged ions containing phosphorus and oxygen, PO₄³⁻.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "ions-9",
       "q": "The ions that mycorrhizae help plant roots absorb, used to make ATP, nucleic acids, and phospholipids",
       "a": "phosphate ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1472",
+      "definition": "Negatively charged ions containing phosphorus and oxygen, PO₄³⁻.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "ions-10",
       "q": "The ions that diffuse into the presynaptic neurone when an action potential arrives, causing vesicles to fuse with the membrane",
       "a": "calcium ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1473",
+      "definition": "Positively charged calcium atoms (Ca²⁺).",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "ions-11",
       "q": "The ions released from the sarcoplasmic reticulum that cause tropomyosin to move",
       "a": "calcium ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1473",
+      "definition": "Positively charged calcium atoms (Ca²⁺).",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8098,10 +8204,11 @@
       "id": "ions-13",
       "q": "The ions that combine with electrons and oxygen to form water at the end of the electron transfer chain",
       "a": "hydrogen ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1469",
+      "definition": "Positively charged hydrogen atoms (H⁺); a rise in their concentration lowers pH.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8117,20 +8224,22 @@
       "id": "ions-15",
       "q": "The ions taken up by plant roots and used to make amino acids and proteins",
       "a": "nitrate ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1475",
+      "definition": "A negatively charged ion, NO₃⁻, taken up by plant roots and used to make amino acids and proteins.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "ions-16",
       "q": "The ions produced by saprobionts from nitrogen compounds in dead organisms",
       "a": "ammonium ions",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry for ammonification was found; denitrification is a different nitrogen-cycle process."
+      "entry": "SCI-1474",
+      "definition": "Positively charged ions, NH₄⁺; they can be produced when decomposers break down nitrogen-containing material.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8381,10 +8490,11 @@
       "id": "confused-24",
       "q": "NAD or NADP? The coenzyme reduced in the light-dependent reaction",
       "a": "NADP",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1476",
+      "definition": "A coenzyme that accepts protons and electrons in the light-dependent reaction of photosynthesis.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8538,20 +8648,22 @@
       "id": "confused-39",
       "q": "Spatial or temporal summation? Several presynaptic neurones release neurotransmitter together",
       "a": "spatial summation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1479",
+      "definition": "The addition of changes in potential caused by activity at several synapses on one postsynaptic neurone.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-40",
       "q": "Spatial or temporal summation? One presynaptic neurone releases neurotransmitter many times in quick succession",
       "a": "temporal summation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1480",
+      "definition": "The addition of changes in potential caused by repeated activity at one synapse in quick succession.",
+      "result": "agrees",
+      "reason": "The new course-specific entry covers the term tested in the card.",
+      "dictionaryAddition": "flashcard-key-term-alevel-authored-2026-12"
     },
     {
       "course": "alevel-biology",
