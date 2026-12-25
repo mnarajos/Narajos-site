@@ -8726,7 +8726,7 @@ The last three topics in the Year 11 results (35%, 39% and 40%). The Learn pages
 
 Changes marked (T) were asked for by Dr Narajos after seeing the drawings.
 
-- **Heart conduction, three drawings (T):** labels are outside the heart, and each drawing labels only what is new in it: SAN; then AVN, bundle of His, non-conducting tissue and apex; then Purkyne tissue. SAN, AVN, bundle of His and Purkyne tissue are written in the colour of the part. Two purple arrows run beside the two branches of the bundle of His towards the apex. Captions are short paragraphs or a numbered list.
+- **Heart conduction, three drawings (T):** labels are outside the heart, and each drawing labels only what is new in it, but keeps parts already met (such as the SAN) in the picture without a label: SAN; then AVN, bundle of His, non-conducting tissue and apex; then Purkyne tissue. SAN, AVN, bundle of His and Purkyne tissue are written in the colour of the part. Two purple arrows run beside the two branches of the bundle of His towards the apex. Captions are short paragraphs or a numbered list.
 - **Common nouns are lower case in labels (T)** in these drawings, so that proper nouns (His, Purkyne, Golgi) stand out.
 - **Animal cell (T):** nuclear envelope drawn as two membranes with pores; mitochondrion with outer and inner membranes and cristae; Golgi apparatus as a stack of flattened sacs with vesicles; one label for "ribosomes on the rough ER".
 - **Bacterial cell (T):** circular DNA as one long tangled loop, twisted plasmids, very small ribosomes, two flagella and a capsule. The caption says that only some bacteria have a slime capsule, plasmids or flagella.
