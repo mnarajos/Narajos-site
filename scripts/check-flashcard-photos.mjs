@@ -28,6 +28,7 @@ for (const [course, { decks, rules, board = "AQA" }] of Object.entries(courses))
     assert(/[.!] [^.]+\?$/.test(card.clue), name + ": says something about the thing before the question");
     for (const word of [card.answer, ...card.also]) assert(!plain(card.clue).includes(plain(word)), name + ": the clue gives the answer away: " + word);
     for (const word of [card.answer, ...card.also]) { assert(["exact", "near"].includes(matcher.match(word, [card.answer, ...card.also])), name + ": should accept " + word); assert(!matcher.reject(), name + ": rejects " + word); }
+    assert(card.tier === undefined || course === "gcse" && card.tier === "H", name + ": tier is only for GCSE Higher cards");
     assert(card.photos.length, name + ": no photo");
     for (const key of card.photos) {
       const photo = PHOTOS[key]; assert(photo, name + ": unknown photo " + key); used.add(key);
@@ -36,6 +37,7 @@ for (const [course, { decks, rules, board = "AQA" }] of Object.entries(courses))
   }
   assert.equal(cards(course).length, list.length);
 }
+const names = [...read("assets/flashcard-photos.js").matchAll(/^ ([a-z0-9]+):\["\//gm)].map(m => m[1]); assert.equal(names.length, Object.keys(PHOTOS).length, "a photo name is used twice: " + names.filter((n, i) => names.indexOf(n) !== i));
 for (const [key, [file, width, height, alt, credit]] of Object.entries(PHOTOS)) {
   assert(used.has(key), key + ": not used"); assert(existsSync(at(file.slice(1))), key + ": missing file " + file);
   assert(width > 0 && height > 0 && alt.length > 20, key + ": needs a size and a description");
@@ -53,8 +55,12 @@ if (process.argv[2] === "browser") {
   };
   try {
     for (const [course, setup] of Object.entries(setups)) for (const width of [390, 320, 1280]) {
+      const jobs = (width === 390 ? CARDS[course] : CARDS[course].slice(0, 3)).flatMap(card => card.photos.slice(0, width === 390 ? undefined : 1).map((_, n) => [card, n]));
+      // Four cards at a time, each in its own context, because the saved progress of one must not reach another.
+      await Promise.all([0, 1, 2, 3].map(async () => {
       const context = await browser.newContext({ viewport: { width, height: width > 1000 ? 900 : 844 }, reducedMotion: "reduce" });
-      for (const card of width === 390 ? CARDS[course] : CARDS[course].slice(0, 3)) for (let n = 0; n < (width === 390 ? card.photos.length : 1); n++) {
+      for (let job; (job = jobs.shift());) {
+        const [card, n] = job;
         const page = await context.newPage(), errors = [], id = setup.id(card), label = course + " " + card.key + " at " + width; page.on("pageerror", e => errors.push(e.message));
         await page.route(/fonts\.(googleapis|gstatic)/, route => route.abort()); await page.route("**/api/answer-reports", route => route.fulfill({ status: 204 }));
         await page.goto(base + "/terms/");
@@ -73,6 +79,16 @@ if (process.argv[2] === "browser") {
         await page.close();
       }
       await context.close();
+      }));
+    }
+    // Foundation students never see a Higher card.
+    const higher = CARDS.gcse.find(c => c.tier === "H"), page = await browser.newPage(), store = setups.gcse.store;
+    for (const tier of ["Higher", "Foundation"]) {
+      await page.goto(base + "/terms/");
+      await page.evaluate(([store, ids, now]) => { localStorage.setItem(store, JSON.stringify({ v: 1, cards: Object.fromEntries(ids.map(id => [id, { seen: 2, good: 2, again: 0, stage: 1, last: now - 2 * 86400000, due: now - 86400000 }])) })); }, [store, [setups.gcse.id(higher)], Date.now()]);
+      await page.goto(base + "/gcse/"); await page.evaluate(tier => { const box = [...document.querySelectorAll("fieldset.tier input, fieldset.tier button")].find(e => new RegExp("^" + tier, "i").test((e.labels?.[0] || e).textContent.trim())); box.click(); }, tier);
+      await page.goto(base + "/gcse/#flashreview"); await page.reload(); await page.waitForTimeout(500);
+      assert.equal(await page.locator(".kr-photo").count(), tier === "Higher" ? 1 : 0, tier + ": a Higher photo card that is due");
     }
     console.log("Photo flashcard screens passed.");
   } finally { await browser.close(); server.close(); }

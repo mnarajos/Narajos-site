@@ -33,6 +33,7 @@ Courses differ only in their course skin (colours, corners, heading font, the co
    - **The text scaffolds the photo** (owner, 24 December 2026). Say what the thing does or how it is used, in the words of that course, and never expect a student to name something from the photo alone. For example, students cannot tell a phagocyte from a lymphocyte by its look, so the card says "engulfs and destroys pathogens". GCSE xylem is described as dead, hollow cells that form tubes carrying water and mineral ions to the leaves.
    - Only content of that course: phototropism is A-level here (and separate science at GCSE, not Combined Science). Accept "phototropism" for "positive phototropism".
    - Pictures beside a definition stay off word cards, because they can give the answer away.
+   - GCSE cards on Higher-only content carry `tier:"H"` (for example moles, momentum, electric motors and IVF), so Foundation students never see them.
    - One clear feature, one right answer, nothing in the photo, its description or the text that names the answer. "Describe" and "evaluate" photo questions belong in Revise and Challenge.
    - Photo cards are added beside word cards and never replace them. Each has its own ID, so saved progress is safe.
    - Where good photos exist, give a card two or three. The card shows the next one at each review, so students learn the feature and not the picture.
