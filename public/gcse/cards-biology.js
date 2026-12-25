@@ -189,7 +189,11 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["Which scientist's plant-breeding experiments revealed inherited units?","Gregor Mendel",["Mendel"],"F","triple"],
  ["What name is given to Mendel's inherited units today?","Genes",["gene"],"F","triple"],
  ["What is the formation of new species called?","Speciation",[],"F","triple"],
- ["Name one reason Darwin's theory was not immediately accepted.","It challenged beliefs, evidence was limited, and inheritance was not understood",[],"F","triple"]
+ ["Name one reason Darwin's theory was not immediately accepted.","It challenged beliefs, evidence was limited, and inheritance was not understood",[],"F","triple"],
+ ["Why can asexual reproduction be more time-efficient than sexual reproduction?","No mate is needed",["no mate needed","no need to find a mate","a mate is not needed"],"F","triple"],
+ ["When conditions are favourable, how does the speed of asexual reproduction compare with sexual reproduction?","Faster",["it is faster","quicker","more rapid"],"F","triple"],
+ ["In which host does the malaria parasite reproduce sexually?","Mosquito",["a mosquito","mosquitoes"],"F","triple"],
+ ["In which host does the malaria parasite reproduce asexually?","Human",["a human","humans","a person"],"F","triple"]
  ],
  b7:[
  ["Define ecosystem","A community of organisms interacting with each other and their non-living environment.",[]],

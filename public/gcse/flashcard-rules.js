@@ -44,6 +44,10 @@ window.KeystoneGcseFlashRules={
   avoid:[
   ],
   reject:[
+   ["No mate is needed",["gametes must fuse"]],
+   ["Faster",["slower"]],
+   ["Mosquito",["human"]],
+   ["Human",["mosquito"]],
    ["Nucleotides",["amino acids"]],
    ["Sugar",["phosphate"]],
    ["Phosphate group",["sugar"]],
@@ -248,7 +252,7 @@ window.KeystoneGcseFlashRules={
  ],
  FHINT_AUTO:[
  ],
- TYPED:["It folds","Taking a cutting","An adult body-cell nucleus","An electric shock","The womb","A, C, G and T","Nerve impulses","They dilate","They constrict","It increases","It is expanding","Its direction changes","Outward force from fusion","Distributed through space","They are coloured","Different charges","They loosen","It becomes thicker","They are pulled tight","It becomes thinner","It gets bigger","Distant objects","More strongly","Bacterial colony","Sterilise them","Zone of inhibition","They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons"],
+ TYPED:["No mate is needed","Faster","It folds","Taking a cutting","An adult body-cell nucleus","An electric shock","The womb","A, C, G and T","Nerve impulses","They dilate","They constrict","It increases","It is expanding","Its direction changes","Outward force from fusion","Distributed through space","They are coloured","Different charges","They loosen","It becomes thicker","They are pulled tight","It becomes thinner","It gets bigger","Distant objects","More strongly","Bacterial colony","Sterilise them","Zone of inhibition","They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons"],
  FLIP:[
   "Antibacterial chemicals or poisons",
   "Divide and make the antibody",

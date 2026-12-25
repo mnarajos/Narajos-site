@@ -10367,6 +10367,46 @@
       "definition": null,
       "result": "no-entry",
       "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-039",
+      "q": "Why can asexual reproduction be more time-efficient than sexual reproduction?",
+      "a": "No mate is needed",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a comparison or a common host organism rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-040",
+      "q": "When conditions are favourable, how does the speed of asexual reproduction compare with sexual reproduction?",
+      "a": "Faster",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a comparison or a common host organism rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-041",
+      "q": "In which host does the malaria parasite reproduce sexually?",
+      "a": "Mosquito",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a comparison or a common host organism rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-042",
+      "q": "In which host does the malaria parasite reproduce asexually?",
+      "a": "Human",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a comparison or a common host organism rather than a separate dictionary term."
     }
   ]
 }
