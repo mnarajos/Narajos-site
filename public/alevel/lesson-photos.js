@@ -95,6 +95,11 @@
    alt: "A gel lit with ultraviolet light, with six vertical lanes of glowing pink DNA bands. The left lane has many evenly spaced bands. The other lanes have fewer bands at different positions.",
    caption: "A real gel under ultraviolet light. Each lane holds the DNA fragments from one sample. The left lane holds fragments of known lengths for comparison."
   },
+  "mycorrhiza-section": {
+   dir: "own-photos", file: "mycorrhiza-root-section", width: 972, height: 720, own: true,
+   alt: "Two purple-stained views of a thin section through the edge of a root, lettered A and B. A, low power: large, pale, empty-looking root cells on the left, and a band of darker cells near the outer edge on the right. B, high power: the darker cells are packed with a tangle of very fine threads.",
+   caption: "The edge of a root with a mycorrhiza, stained purple. A: low power. The darker cells near the outer edge contain the fungus. B: high power. These root cells are packed with tangled fungal hyphae."
+  },
   "mycorrhiza-root-tips": {
    dir: "catchup-photos", file: "mycorrhizal-root-tips", width: 600, height: 446,
    credit: "<a href=\"https://commons.wikimedia.org/wiki/File:Mycorrhizal_root_tips_(amanita).jpg\">Mycorrhizal root tips (amanita)</a> · Ellen Larsson · <a href=\"https://creativecommons.org/licenses/by/2.5/\">CC BY 2.5</a> · WebP",
@@ -209,7 +214,7 @@
   "a3/xylem/1": ["potometer-ruler"],
   "a5/dcpip/1": ["dcpip-solutions"],
   "a8/fingerprint/1": ["gel-uv"],
-  "a5/phosphorus/1": ["mycorrhiza-root-tips"],
+  "a5/phosphorus/1": ["mycorrhiza-root-tips", "mycorrhiza-section"],
   "a5/fertil/1": ["algal-bloom"],
   "a5/nitrogen/1": ["root-nodules"],
   "a3/fish/0": ["tuna-gills"],
