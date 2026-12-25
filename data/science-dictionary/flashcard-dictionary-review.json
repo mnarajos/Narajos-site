@@ -8960,6 +8960,242 @@
       "definition": null,
       "result": "no-entry",
       "reason": "This card explains a culture procedure rather than asking for a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-011",
+      "q": "Which light-sensitive layer of the eye contains receptors?",
+      "a": "Retina",
+      "entry": "SCI-1577",
+      "definition": "The layer at the back of the eye that contains light receptors.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-012",
+      "q": "Which clear front layer of the eye refracts light?",
+      "a": "Cornea",
+      "entry": "SCI-1580",
+      "definition": "The clear front layer of the eye that refracts light.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-013",
+      "q": "Which part of the eye carries impulses from the retina to the brain?",
+      "a": "Optic nerve",
+      "entry": "SCI-1581",
+      "definition": "The nerve that carries impulses from the retina to the brain.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-014",
+      "q": "What is the tough white outer layer of the eye called?",
+      "a": "Sclera",
+      "entry": "SCI-1582",
+      "definition": "The tough white outer layer of the eye.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-015",
+      "q": "Which coloured part of the eye controls the size of the pupil?",
+      "a": "Iris",
+      "entry": "SCI-1583",
+      "definition": "The coloured part of the eye whose muscles control the size of the pupil.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-016",
+      "q": "What opening allows light to enter the eye?",
+      "a": "Pupil",
+      "entry": "SCI-1584",
+      "definition": "The opening in the iris through which light enters the eye.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-017",
+      "q": "Which muscles change the shape of the lens?",
+      "a": "Ciliary muscles",
+      "entry": "SCI-1585",
+      "definition": "Muscles in the eye that change the shape of the lens.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-018",
+      "q": "What connects the lens to the ciliary muscles?",
+      "a": "Suspensory ligaments",
+      "entry": "SCI-1586",
+      "definition": "Fibres that connect the lens to the ciliary muscles.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-019",
+      "q": "What is changing the shape of the lens to focus on near or distant objects called?",
+      "a": "Accommodation",
+      "entry": "SCI-1578",
+      "definition": "Changing the shape of the lens to focus on near or distant objects.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-020",
+      "q": "When focusing on a near object, what do the ciliary muscles do?",
+      "a": "Contract",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-021",
+      "q": "When focusing on a near object, what happens to the suspensory ligaments?",
+      "a": "They loosen",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-022",
+      "q": "When focusing on a near object, what happens to the lens?",
+      "a": "It becomes thicker",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-023",
+      "q": "When focusing on a distant object, what do the ciliary muscles do?",
+      "a": "Relax",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-024",
+      "q": "When focusing on a distant object, what happens to the suspensory ligaments?",
+      "a": "They are pulled tight",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-025",
+      "q": "When focusing on a distant object, what happens to the lens?",
+      "a": "It becomes thinner",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-026",
+      "q": "What happens to the pupil in dim light?",
+      "a": "It gets bigger",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-027",
+      "q": "What is another name for short-sightedness?",
+      "a": "Myopia",
+      "entry": "SCI-1587",
+      "definition": "A focusing defect in which light from distant objects is not focused on the retina.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-028",
+      "q": "What is another name for long-sightedness?",
+      "a": "Hyperopia",
+      "entry": "SCI-1588",
+      "definition": "A focusing defect in which light from near objects is not focused on the retina.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-029",
+      "q": "In dim light, what do the circular muscles of the iris do?",
+      "a": "Relax",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-030",
+      "q": "In dim light, what do the radial muscles of the iris do?",
+      "a": "Contract",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-031",
+      "q": "In myopia, which objects are difficult to see clearly?",
+      "a": "Distant objects",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-032",
+      "q": "Which structure changes shape to focus light on the retina?",
+      "a": "Lens",
+      "entry": "SCI-1579",
+      "definition": "A transparent structure in the eye that changes shape to focus light on the retina.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-033",
+      "q": "When the eye focuses on a near object, how does the lens refract light compared with focusing on a distant object?",
+      "a": "More strongly",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-034",
+      "q": "Which type of spectacle lens is used to correct short-sightedness?",
+      "a": "Diverging lens",
+      "entry": "SCI-1589",
+      "definition": "A lens that makes parallel light rays spread out.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-035",
+      "q": "Which type of spectacle lens is used to correct long-sightedness?",
+      "a": "Converging lens",
+      "entry": "SCI-1590",
+      "definition": "A lens that brings parallel light rays together to a focus.",
+      "result": "agrees"
     }
   ]
 }
