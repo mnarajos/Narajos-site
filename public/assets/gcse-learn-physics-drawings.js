@@ -200,12 +200,17 @@ export function addingForces() {
 }
 
 export function weightEarthMoon() {
-  // Both scales run from 0 to 100 N, 1 unit to 1 N, so the pointers show the readings to scale.
-  const meter = (x, place, weight, reading) => `${lab(x, 20, place)}${line(x - 40, 34, x + 40, 34, K, 3)}${line(x, 34, x, 48, K, 2)}<rect x="${x - 28}" y="48" width="56" height="140" rx="6" fill="#fff" stroke="${K}" stroke-width="2"/>${lab(x + 22, 66, "N", "end", 14)}${[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(n => `${line(x - 28, 76 + n, x - (n % 20 ? 21 : 15), 76 + n, K, 1.2)}${n % 20 ? "" : `<text x="${x + 22}" y="${81 + n}" fill="${K}" font-size="14" text-anchor="end">${n}</text>`}`).join("")}${line(x - 28, 76 + weight, x - 4, 76 + weight, F, 3)}<path d="M${x - 28} ${76 + weight}l-11 -6v12z" fill="${F}"/>${line(x, 188, x, 206, K, 2)}<rect x="${x - 30}" y="206" width="60" height="40" rx="4" fill="${FILL}" stroke="${K}" stroke-width="2"/>${lab(x, 232, "8 kg")}${lab(x, 272, reading)}`;
+  // Both scales run from 0 to 100 N, 1 unit to 1 N. As on a real newtonmeter, the spring stretches and the
+  // mass hangs lower when the weight is bigger.
+  const spring = (x, end) => `<path d="M${x} 48${Array.from({length: 12}, (_, n) => `L${x + (n % 2 ? 5 : -5)} ${(48 + (end - 48) * (n + .5) / 12).toFixed(1)}`).join("")}L${x} ${end}" fill="none" stroke="#59636f" stroke-width="1.6"/>`;
+  const meter = (x, place, weight, reading) => {
+    const at = 76 + weight, top = 196 + weight;
+    return `${lab(x, 20, place)}${line(x - 40, 34, x + 40, 34, K, 3)}${line(x, 34, x, 48, K, 2)}<rect x="${x - 28}" y="48" width="56" height="140" rx="6" fill="#fff" stroke="${K}" stroke-width="2"/>${lab(x + 22, 66, "N", "end", 14)}${[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(n => `${line(x - 28, 76 + n, x - (n % 20 ? 21 : 15), 76 + n, K, 1.2)}${n % 20 ? "" : `<text x="${x + 22}" y="${81 + n}" fill="${K}" font-size="14" text-anchor="end">${n}</text>`}`).join("")}${spring(x - 8, at)}${line(x - 28, at, x - 3, at, F, 3)}<path d="M${x - 28} ${at}l-11 -6v12z" fill="${F}"/>${line(x, 188, x, top, K, 2)}<rect x="${x - 34}" y="${top}" width="68" height="48" rx="4" fill="${FILL}" stroke="${K}" stroke-width="2"/>${lab(x, top + 20, "mass")}${lab(x, top + 40, "8 kg")}${lab(x, 350, reading)}`;
+  };
   return working("The same mass on the Earth and the Moon",
-    diagram("An 8 kilogram mass hangs from a newtonmeter with a scale from 0 to 100 newtons. On Earth the pointer is at 80 newtons. On the Moon the same 8 kilogram mass gives a reading of 12.8 newtons.", `
-      ${meter(86, "Earth", 80, "80 N")}${meter(234, "Moon", 12.8, "12.8 N")}
-      `, 320, 282),
+    diagram("An 8 kilogram mass hangs from a newtonmeter with a scale from 0 to 100 newtons. On Earth the spring stretches so that the pointer is at 80 newtons. On the Moon the same 8 kilogram mass stretches it less, so it hangs higher and the reading is 12.8 newtons.", `
+      ${meter(86, "Earth", 80, "weight = 80 N")}${meter(234, "Moon", 12.8, "weight = 12.8 N")}
+      `, 320, 360),
     ["W = m g", "Earth: W = 8 × 10 = 80 N", "Moon: W = 8 × 1.6 = 12.8 N", "On the Moon, g is about 1.6 N/kg. The mass is the same but the weight is smaller."]);
 }
 
