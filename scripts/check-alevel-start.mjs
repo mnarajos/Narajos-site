@@ -75,6 +75,16 @@ try{
   await page.locator(opening).waitFor();assert.equal(await page.locator('.start-home').evaluateAll(all=>all.filter(e=>e.offsetParent).length),0);
   release();await page.locator('main h1').filter({hasText:'Hardy–Weinberg calculations'}).waitFor();assert.deepEqual(errors,[]);await page.close();
  }
+ // 4b. A practical opens without other topics' questions; Exam Skills opens without any topic's questions.
+ for(const [hash,held,heading] of [
+  ['#practical-3',/\/alevel\/(questions\/a(1|[3-8]))\.js$/,'Osmosis and water potential'],
+  ['#practical-12',/\/alevel\/questions\/a[1-6]\.js$/,'Fieldwork'],
+  ['#exam',/\/alevel\/questions\/a[1-8]\.js$/,'Exam Skills'],
+  ['#practicals',/\/alevel\/(teaching-data|questions\/a[1-8])\.js$/,'A-level Biology']]){
+  const {page,errors,release}=await open(hash,held);
+  await page.locator('main h1').filter({hasText:heading}).first().waitFor();assert.notEqual(await page.evaluate(()=>window.ALevelStart.stage),3,hash);
+  release();await page.waitForFunction(()=>window.ALevelStart.stage===3);assert.deepEqual(errors,[],hash);await page.close();
+ }
  // 5. One lesson file that fails to arrive does not stop the course.
  {
   const page=await browser.newPage();await page.route('**/alevel/catchup-ultrafiltration.js',route=>route.abort());
