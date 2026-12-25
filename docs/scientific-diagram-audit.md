@@ -8375,6 +8375,10 @@ Changes marked (T) were asked for by Dr Narajos after seeing the drawings.
 - **Villus:** now shows the single layer of epithelial cells, microvilli, a continuous capillary loop and a central lacteal. The lumen is at the top. The capillary is one colour, because the figure is not about oxygenation (T).
 - **Science Dictionary:** 13 pictures copied from lesson drawings retaken with `scripts/capture-keyword-drawings.mjs`: apex of the heart, SAN, AVN, ATP, eukaryotic cell, prokaryotic cell, competitive and non-competitive inhibition, DCPIP, transcription, gill filament, independent segregation and villus.
 
+## 25 December 2026: five more forces and waves drawings
+
+Trolley with two light gates, electromagnetic wave hazards, wave uses, ripple tank and waves on a string (four GCSE Learn lessons). Each was viewed on a phone-width screen and revised from the site owner's feedback: more realistic apparatus, no label lines, labels on or beside their objects. The hazards drawing brackets X-rays and gamma rays as ionising, as AQA 4.6.2.3 does, and its caption adds that some high-energy ultraviolet can also ionise.
+
 ## 25 December 2026: forces and waves lessons that had no still drawing
 
 Six drawings in six GCSE Learn lessons (acceleration, Newton's first and second laws, speed, reaction time, vectors). Each was viewed on a phone-width screen. The ruler drop was redrawn from the site owner's feedback and reference photographs. Division in captions uses the shared stacked fraction marker.
