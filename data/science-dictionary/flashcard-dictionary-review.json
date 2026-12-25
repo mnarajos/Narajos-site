@@ -10407,6 +10407,263 @@
       "definition": null,
       "result": "no-entry",
       "reason": "This card recalls a comparison or a common host organism rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-011",
+      "q": "Which gas can be produced by anaerobic decay?",
+      "a": "Methane",
+      "entry": "SCI-1650",
+      "definition": "A hydrocarbon gas with the formula CH₄.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-012",
+      "q": "What decayed organic material do gardeners use as a natural fertiliser?",
+      "a": "Compost",
+      "entry": "SCI-1648",
+      "definition": "Decayed organic material used as a natural fertiliser.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-013",
+      "q": "What can a biogas generator produce for use as a fuel?",
+      "a": "Methane",
+      "entry": "SCI-1650",
+      "definition": "A hydrocarbon gas with the formula CH₄.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-014",
+      "q": "Name one factor that affects the rate of decay of biological material.",
+      "a": "Temperature, water availability or oxygen availability",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-015",
+      "q": "Name one environmental change that can affect species distribution.",
+      "a": "Temperature, water availability or atmospheric gas composition",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-016",
+      "q": "What is an organism's feeding position in a food chain called?",
+      "a": "Trophic level",
+      "entry": "SCI-0933",
+      "definition": "An organism's feeding position in a food chain or food web.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-017",
+      "q": "Which organisms occupy trophic level 1?",
+      "a": "Producers",
+      "entry": "SCI-0711",
+      "definition": "An organism that makes organic food substances, usually by photosynthesis.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-018",
+      "q": "Which numbered trophic level do primary consumers occupy?",
+      "a": "Level 2",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-019",
+      "q": "Which numbered trophic level do secondary consumers occupy?",
+      "a": "Level 3",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-020",
+      "q": "Which numbered trophic level do tertiary consumers occupy?",
+      "a": "Level 4",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-021",
+      "q": "What is a carnivore with no predators called?",
+      "a": "Apex predator",
+      "entry": "SCI-1653",
+      "definition": "A carnivore with no predators.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-022",
+      "q": "Where is trophic level 1 shown on a pyramid of biomass?",
+      "a": "At the bottom",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-023",
+      "q": "What diagram represents the relative biomass at each trophic level in a food chain?",
+      "a": "Pyramid of biomass",
+      "entry": "SCI-1654",
+      "definition": "A diagram showing the amount of biomass at each trophic level in a food chain.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-024",
+      "q": "Approximately what percentage of incident light energy do producers transfer by photosynthesis?",
+      "a": "1%",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-025",
+      "q": "Approximately what percentage of biomass is transferred from one trophic level to the next?",
+      "a": "10%",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-026",
+      "q": "Name one way biomass is lost between trophic levels.",
+      "a": "Some is not absorbed, or is lost as waste such as carbon dioxide, water or urea",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-027",
+      "q": "What do decomposers secrete outside their cells to break down dead material?",
+      "a": "Enzymes",
+      "entry": "SCI-0323",
+      "definition": "A biological catalyst that speeds up a reaction without being used up.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-028",
+      "q": "What is having enough food to feed a population called?",
+      "a": "Food security",
+      "entry": "SCI-1655",
+      "definition": "Having enough food to feed a population.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-029",
+      "q": "Name one factor that can threaten food security.",
+      "a": "Increasing population, changing diets, new pests or pathogens, environmental change, costs or conflict",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-030",
+      "q": "Give two ways to reduce food animals' energy transfer to the surroundings.",
+      "a": "Limit movement and control the temperature of their surroundings",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-031",
+      "q": "What is a limit on the amount of fish that may be caught called?",
+      "a": "Fishing quota",
+      "entry": "SCI-1657",
+      "definition": "A limit on the amount of fish that may be caught.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-032",
+      "q": "How can nets be changed to let smaller fish escape?",
+      "a": "Use larger mesh",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-033",
+      "q": "What protein-rich food is made using the fungus Fusarium?",
+      "a": "Mycoprotein",
+      "entry": "SCI-1658",
+      "definition": "A protein-rich food made from a fungus.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-034",
+      "q": "Which fungus is grown to produce mycoprotein?",
+      "a": "Fusarium",
+      "entry": "SCI-1659",
+      "definition": "A fungus grown to produce mycoprotein.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-035",
+      "q": "What sugar solution is used to grow Fusarium for mycoprotein?",
+      "a": "Glucose syrup",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-036",
+      "q": "What term describes the oxygen-present conditions used to grow Fusarium for mycoprotein?",
+      "a": "Aerobic",
+      "entry": "SCI-0025",
+      "definition": "Describes a process that uses oxygen, such as aerobic respiration.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-037",
+      "q": "What equation gives percentage efficiency of biomass transfer using the amount transferred and the amount available?",
+      "a": "transferred ÷ available × 100",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card asks for an efficiency equation rather than a dictionary term."
     }
   ]
 }

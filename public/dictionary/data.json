@@ -3328,10 +3328,11 @@
       "definition": "An organism that obtains food by feeding on other organisms.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
-      "source": "https://lfatq.org.uk/curriculum-copy/",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
     },
@@ -15629,9 +15630,10 @@
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0934",
@@ -23692,6 +23694,246 @@
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [
         "embryos"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1648",
+      "term": "compost",
+      "sense": "Ecology",
+      "definition": "Decayed organic material used as a natural fertiliser.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1649",
+      "term": "biogas",
+      "sense": "Ecology",
+      "definition": "A mixture of gases produced by anaerobic decay, including methane.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1650",
+      "term": "methane",
+      "sense": "General",
+      "definition": "A hydrocarbon gas with the formula CH₄.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "CH4",
+        "CH₄"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1651",
+      "term": "herbivore",
+      "sense": "Ecology",
+      "definition": "An animal that eats plants or algae.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "herbivores"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1652",
+      "term": "carnivore",
+      "sense": "Ecology",
+      "definition": "An animal that eats other animals.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "carnivores"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1653",
+      "term": "apex predator",
+      "sense": "Ecology",
+      "definition": "A carnivore with no predators.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [
+        "apex predators"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1654",
+      "term": "pyramid of biomass",
+      "sense": "Ecology",
+      "definition": "A diagram showing the amount of biomass at each trophic level in a food chain.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [
+        "biomass pyramid"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1655",
+      "term": "food security",
+      "sense": "Ecology",
+      "definition": "Having enough food to feed a population.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1656",
+      "term": "fish stock",
+      "sense": "Ecology",
+      "definition": "The population of a fish species in a particular area.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [
+        "fish stocks"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1657",
+      "term": "fishing quota",
+      "sense": "Ecology",
+      "definition": "A limit on the amount of fish that may be caught.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [
+        "fishing quotas",
+        "catch quota"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1658",
+      "term": "mycoprotein",
+      "sense": "Ecology",
+      "definition": "A protein-rich food made from a fungus.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1659",
+      "term": "Fusarium",
+      "sense": "Ecology",
+      "definition": "A fungus grown to produce mycoprotein.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1660",
+      "term": "primary consumer",
+      "sense": "Ecology",
+      "definition": "An organism that eats producers.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "primary consumers"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1661",
+      "term": "secondary consumer",
+      "sense": "Ecology",
+      "definition": "An organism that eats primary consumers.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "secondary consumers"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1662",
+      "term": "tertiary consumer",
+      "sense": "Ecology",
+      "definition": "An organism that eats secondary consumers.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "tertiary consumers"
       ],
       "links": []
     }
