@@ -2011,6 +2011,34 @@ window.SiteVocabularyData.push({
     {id:"gcse-satellite", term:"Satellite", variants:["satellites"], meaning:"An object that orbits a larger object, such as a planet."},
     {id:"gcse-red-shift", term:"Red-shift", variants:["red-shifted"], meaning:"An increase in the observed wavelength of light from a source that is moving away."}
   ]),
+  group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-brain&title=The%20brain&code=B5&from=gcse", [
+    {id:"gcse-cerebral-cortex", term:"Cerebral cortex", variants:[], meaning:"The folded outer part of the brain."},
+    {id:"gcse-cerebellum", term:"Cerebellum", variants:[], meaning:"A part of the brain at the lower back of the head."}
+  ]),
+  group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-sight&title=Short%20sight%20and%20long%20sight&code=B5&from=gcse", [
+    {id:"gcse-myopia", term:"Myopia", variants:[], meaning:"Short sight."},
+    {id:"gcse-hyperopia", term:"Hyperopia", variants:[], meaning:"Long sight."}
+  ]),
+  group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-bodytemp&title=Control%20of%20body%20temperature&code=B5&from=gcse", [
+    {id:"gcse-thermoregulatory-centre", term:"Thermoregulatory centre", variants:[], meaning:"The part of the brain that monitors and controls body temperature."}
+  ]),
+  group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-water&title=Water%20balance%20and%20the%20kidneys&code=B5&from=gcse", [
+    {id:"gcse-urea", term:"Urea", variants:[], meaning:"A waste substance that leaves the body in urine."},
+    {id:"gcse-selective-reabsorption", term:"Selective reabsorption", variants:["selectively reabsorb"], meaning:"Taking only some substances back into the blood."}
+  ]),
+  group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-kidneyfail&title=Kidney%20failure%20and%20ADH&code=B5&from=gcse", [
+    {id:"gcse-dialysis", term:"Dialysis", variants:[], meaning:"A treatment that cleans the blood outside the kidneys."},
+    {id:"gcse-dialysis-fluid", term:"Dialysis fluid", variants:[], meaning:"The liquid on the other side of the membrane in a dialysis machine."}
+  ]),
+  group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-plants&title=Plant%20hormones%20and%20tropisms&code=B5&from=gcse", [
+    {id:"gcse-phototropism", term:"Phototropism", variants:[], meaning:"Growth of a plant in response to light."},
+    {id:"gcse-gravitropism", term:"Gravitropism", variants:["geotropism"], meaning:"Growth of a plant in response to gravity."},
+    {id:"gcse-auxin", term:"Auxin", variants:["auxins"], meaning:"A plant hormone that affects growth."}
+  ]),
+  group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-plantuses&title=Uses%20of%20plant%20hormones&code=B5&from=gcse", [
+    {id:"gcse-gibberellin", term:"Gibberellin", variants:["gibberellins"], meaning:"A type of plant hormone."},
+    {id:"gcse-ethene", term:"Ethene", variants:[], meaning:"A gas that acts as a plant hormone."}
+  ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
     {id:"gcse-magnetic-field", term:"Magnetic field", variants:["magnetic fields"],
       meaning:"A region where magnetic forces can act on magnets, magnetic materials or moving charges."},

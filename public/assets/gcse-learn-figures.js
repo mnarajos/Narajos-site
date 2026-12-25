@@ -1706,6 +1706,8 @@ export function outputOverTwoDays() {
 }
 
 export const gcseLearnFigures = {
+  "b5-brain": {after: 1, build: brainRegions},
+  "b5-sight": {after: 1, build: sightCorrection},
   "p8-solar": {after: 0, build: solarSystem},
   "p8-stars": {after: 1, build: starLifeCycle},
   "p8-orbits": {after: 2, build: circularOrbit},
@@ -1821,4 +1823,43 @@ export function redShiftSpectra() {
       `${lab(10, 22, "Source that is not moving", "start")}${bar(32, [60, 110, 185])}${lab(10, 112, "Distant galaxy", "start")}${bar(122, [110, 160, 235])}
       ${lab(10, 196, "shorter wavelength", "start")}${lab(310, 222, "longer wavelength", "end")}`, 320, 232),
     "The dark lines have moved towards the red end: their wavelengths are longer.");
+}
+
+// Short and long sight, before and after correction. 4.5.2.3 (Triple only).
+export function sightCorrection() {
+  const RAY = "#b4540a", LENS = 'fill="#cfe6f7" stroke="#2f5f96" stroke-width="2"';
+  const ray = d => `<path d="${d}" fill="none" stroke="${RAY}" stroke-width="2"/>`;
+  const eye = y => `<circle cx="224" cy="${y}" r="52" fill="#ffffff" stroke="#8a949e" stroke-width="3"/><ellipse cx="184" cy="${y}" rx="9" ry="26" ${LENS}/>`;
+  const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="4" fill="#000"/>`;
+  // x of the retina is 276. Short sight meets before it, long sight would meet beyond it.
+  const panel = (y, title, fx, lens) => {
+    const inTop = lens ? (lens === "concave" ? y - 26 : y - 14) : y - 18, inBot = 2 * y - inTop;
+    const start = lens ? `M16 ${y - 18}H110L184 ${inTop}` : `M16 ${inTop}H184`;
+    const startB = lens ? `M16 ${y + 18}H110L184 ${inBot}` : `M16 ${inBot}H184`;
+    const end = x => fx > 276 ? (y - inTop) * (fx - 276) / (fx - 184) : -(y - inTop) * (276 - fx) / (fx - 184);
+    const off = end();
+    const tail = (from, sign) => fx === 276 ? `L276 ${y}` : fx < 276 ? `L${fx} ${y}L276 ${y - sign * off}` : `L276 ${y - sign * off}`;
+    const shape = lens === "concave" ? `<path d="M100 ${y - 30}H120Q108 ${y} 120 ${y + 30}H100Q112 ${y} 100 ${y - 30}Z" ${LENS}/>` : lens === "convex" ? `<ellipse cx="110" cy="${y}" rx="9" ry="30" ${LENS}/>` : "";
+    return large(8, y - 62, title, "start") + eye(y) + shape + ray(start + tail(inTop, 1)) + ray(startB + tail(inBot, -1)) + (fx <= 276 ? dot(fx, y) : "");
+  };
+  return picture("Short sight and long sight",
+    diagram("Four diagrams of parallel or nearly parallel rays entering an eye. Short sight: the rays meet in front of the retina. With a concave lens they meet on the retina. Long sight: the rays have not met when they reach the retina. With a convex lens they meet on the retina.",
+      panel(76, "Short sight", 244) + panel(214, "Corrected: concave lens", 276, "concave") + panel(352, "Long sight", 312) + panel(490, "Corrected: convex lens", 276, "convex"), 320, 550),
+    "The retina is at the back of the eye. These drawings are simplified.");
+}
+
+// The three regions named in 4.5.2.2 (Triple only): a side view, front of the head on the left.
+export function brainRegions() {
+  return picture("Three regions of the brain",
+    diagram("A side view of the brain with the front on the left. The large folded cerebral cortex covers the top. The smaller cerebellum is underneath at the back. The medulla is the stalk below, leading to the spinal cord.",
+      `<path d="M36 130C28 80 76 40 130 38C176 22 244 36 270 76C300 100 296 146 262 156C236 170 196 154 170 160C130 176 84 172 62 158C44 154 38 144 36 130Z" fill="#f2c9bd" stroke="#8c5a4e" stroke-width="2.5"/>` +
+      `<path d="M62 116q22-20 40-4t36-6M96 70q18 18 40 2t44 8M188 60q10 24 36 20M196 112q22-14 44 4t36-2M70 140q26-10 46 4" fill="none" stroke="#8c5a4e" stroke-width="1.6"/>` +
+      `<path d="M184 164C190 148 232 144 256 158C266 182 236 196 210 192C192 190 182 178 184 164Z" fill="#c9d9ee" stroke="#46618a" stroke-width="2.5"/>` +
+      `<path d="M192 170q30 10 62-4M198 182q24 6 48-4" fill="none" stroke="#46618a" stroke-width="1.4"/>` +
+      `<path d="M150 164L182 166L188 232L170 234Q156 204 150 164Z" fill="#f7e2a8" stroke="#8a6d1d" stroke-width="2.5"/>` +
+      lead(150, 34, 118, 18) + large(8, 16, "cerebral cortex", "start") +
+      line(236, 190, 262, 216, K, 1.4) + large(312, 232, "cerebellum", "end") +
+      line(164, 214, 112, 214, K, 1.4) + large(108, 220, "medulla", "end") +
+      lab(8, 260, "front of head", "start") + lab(312, 260, "back", "end"), 320, 270),
+    "Cortex: memory, language, intelligence. Cerebellum: balance and movement. Medulla: breathing and heart rate.");
 }
