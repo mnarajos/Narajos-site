@@ -24637,6 +24637,94 @@
       "aliases": [],
       "links": [],
       "triple": true
+    },
+    {
+      "id": "SCI-1707",
+      "term": "static electricity",
+      "sense": "Physics",
+      "definition": "The build-up of electric charge on an object, often caused by transfer of electrons.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/electricity",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1708",
+      "term": "electric field",
+      "sense": "Physics",
+      "definition": "A region where an electric charge experiences a force.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/electricity",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1709",
+      "term": "electrostatic attraction",
+      "sense": "Physics",
+      "definition": "A force pulling oppositely charged objects towards each other.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/electricity",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1710",
+      "term": "electrostatic repulsion",
+      "sense": "Physics",
+      "definition": "A force pushing similarly charged objects away from each other.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/electricity",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1711",
+      "term": "electrostatic spark",
+      "sense": "Physics",
+      "definition": "A sudden movement of charge through the air between objects at different electric potentials.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/electricity",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1712",
+      "term": "gas pressure",
+      "sense": "Physics",
+      "definition": "The force per unit area exerted by gas particles colliding with a surface.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/particle-model-of-matter",
+      "aliases": [],
+      "links": []
     }
   ]
 }

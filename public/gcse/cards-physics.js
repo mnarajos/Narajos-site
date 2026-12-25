@@ -23,7 +23,19 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["In a series circuit, what happens to current at different points?","It is the same at every point"],
  ["In a parallel circuit, what happens to potential difference across each branch?","It is the same across each branch"],
  ["What is the UK's nominal mains frequency?","50 Hz",["50 hertz"]],
- ["What is the nominal UK mains potential difference?","230 V",["230 volts"]]
+ ["What is the nominal UK mains potential difference?","230 V",["230 volts"]],
+ ["Which particles are transferred when insulating materials are rubbed together?","Electrons",["electron"],"F","triple"],
+ ["What charge does an object gain if it gains electrons?","Negative",["negative charge","negatively charged"],"F","triple"],
+ ["What charge is left on an object if it loses electrons?","Positive",["positive charge","positively charged"],"F","triple"],
+ ["What happens when two objects with the same charge are brought close together?","They repel",["repel","repel each other"],"F","triple"],
+ ["What happens when two objects with opposite charges are brought close together?","They attract",["attract","attract each other"],"F","triple"],
+ ["What type of force acts between charged objects that are not touching?","Non-contact force",["non contact force","non-contact","non contact"],"F","triple"],
+ ["What surrounds a charged object and exerts a force on another charge?","Electric field",["an electric field"],"F","triple"],
+ ["Where is the electric field around a charged object strongest?","Close to the object",["near the object","closest to the object","near the charge"],"F","triple"],
+ ["What happens to electric field strength as distance from a charged object increases?","It decreases",["decreases","gets weaker","it gets weaker"],"F","triple"],
+ ["Which way do field lines point around an isolated positive charge?","Away from the charge",["away","outwards","outward"],"F","triple"],
+ ["Which way do field lines point around an isolated negative charge?","Towards the charge",["towards","inwards","inward","toward the charge"],"F","triple"],
+ ["What causes a spark between charged objects?","A sudden movement of charge through the air",[],"F","triple"]
  ],
  p3:[
  ["What is the equation for density?","Density = ⟦mass|volume⟧",["ρ = m/V"]],
@@ -35,7 +47,12 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What is specific latent heat?","Energy needed to change the state of 1 kg without changing its temperature",[]],
  ["What is the equation for energy transferred during a change of state?","E = mL"],
  ["What causes pressure in a gas?","Particles colliding with the walls of the container"],
- ["What happens to the pressure of a fixed mass of gas when heated at constant volume?","Pressure increases"]
+ ["What happens to the pressure of a fixed mass of gas when heated at constant volume?","Pressure increases"],
+ ["At constant temperature, what happens to the pressure of a fixed mass of gas when its volume increases?","It decreases",["decreases","pressure decreases","it falls"],"F","triple"],
+ ["Why does gas pressure fall when its volume increases at constant temperature?","Particles collide with the walls less often",[],"F","triple"],
+ ["For a fixed mass of gas at constant temperature, what is the equation linking pressure and volume?","pressure × volume = constant",["pV = constant","pressure x volume = constant","pressure times volume = constant"],"F","triple"],
+ ["What happens to the internal energy of a gas when work is done on it?","It increases",["increases","rises","it rises"],"H","triple"],
+ ["Why can compressing an enclosed gas cause its temperature to rise?","Work done on the gas increases its internal energy",[],"H","triple"]
  ],
  p4:[
  ["What is an isotope?","Atoms of an element with the same number of protons but different numbers of neutrons",[]],

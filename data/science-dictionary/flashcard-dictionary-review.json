@@ -11900,6 +11900,176 @@
       "definition": null,
       "result": "no-entry",
       "reason": "This card recalls a proportion or chemical reaction rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-011",
+      "q": "Which particles are transferred when insulating materials are rubbed together?",
+      "a": "Electrons",
+      "entry": "SCI-0300",
+      "definition": "A negatively charged particle found around the nucleus of an atom.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-012",
+      "q": "What charge does an object gain if it gains electrons?",
+      "a": "Negative",
+      "entry": "SCI-1707",
+      "definition": "The build-up of electric charge on an object, often caused by transfer of electrons.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-013",
+      "q": "What charge is left on an object if it loses electrons?",
+      "a": "Positive",
+      "entry": "SCI-1707",
+      "definition": "The build-up of electric charge on an object, often caused by transfer of electrons.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-014",
+      "q": "What happens when two objects with the same charge are brought close together?",
+      "a": "They repel",
+      "entry": "SCI-1710",
+      "definition": "A force pushing similarly charged objects away from each other.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-015",
+      "q": "What happens when two objects with opposite charges are brought close together?",
+      "a": "They attract",
+      "entry": "SCI-1709",
+      "definition": "A force pulling oppositely charged objects towards each other.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-016",
+      "q": "What type of force acts between charged objects that are not touching?",
+      "a": "Non-contact force",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reason or energy change rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-017",
+      "q": "What surrounds a charged object and exerts a force on another charge?",
+      "a": "Electric field",
+      "entry": "SCI-1708",
+      "definition": "A region where an electric charge experiences a force.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-018",
+      "q": "Where is the electric field around a charged object strongest?",
+      "a": "Close to the object",
+      "entry": "SCI-1708",
+      "definition": "A region where an electric charge experiences a force.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-019",
+      "q": "What happens to electric field strength as distance from a charged object increases?",
+      "a": "It decreases",
+      "entry": "SCI-1708",
+      "definition": "A region where an electric charge experiences a force.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-020",
+      "q": "Which way do field lines point around an isolated positive charge?",
+      "a": "Away from the charge",
+      "entry": "SCI-1708",
+      "definition": "A region where an electric charge experiences a force.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-021",
+      "q": "Which way do field lines point around an isolated negative charge?",
+      "a": "Towards the charge",
+      "entry": "SCI-1708",
+      "definition": "A region where an electric charge experiences a force.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p2-022",
+      "q": "What causes a spark between charged objects?",
+      "a": "A sudden movement of charge through the air",
+      "entry": "SCI-1711",
+      "definition": "A sudden movement of charge through the air between objects at different electric potentials.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p3-011",
+      "q": "At constant temperature, what happens to the pressure of a fixed mass of gas when its volume increases?",
+      "a": "It decreases",
+      "entry": "SCI-1712",
+      "definition": "The force per unit area exerted by gas particles colliding with a surface.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p3-012",
+      "q": "Why does gas pressure fall when its volume increases at constant temperature?",
+      "a": "Particles collide with the walls less often",
+      "entry": "SCI-1712",
+      "definition": "The force per unit area exerted by gas particles colliding with a surface.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p3-013",
+      "q": "For a fixed mass of gas at constant temperature, what is the equation linking pressure and volume?",
+      "a": "pressure × volume = constant",
+      "entry": "SCI-1712",
+      "definition": "The force per unit area exerted by gas particles colliding with a surface.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, effect or equation."
+    },
+    {
+      "course": "gcse",
+      "id": "p3-014",
+      "q": "What happens to the internal energy of a gas when work is done on it?",
+      "a": "It increases",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reason or energy change rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p3-015",
+      "q": "Why can compressing an enclosed gas cause its temperature to rise?",
+      "a": "Work done on the gas increases its internal energy",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reason or energy change rather than a separate dictionary term."
     }
   ]
 }
