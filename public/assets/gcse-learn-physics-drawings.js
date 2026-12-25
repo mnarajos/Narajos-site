@@ -356,33 +356,34 @@ export function distanceTimeGraph() {
 }
 
 export function rulerDrop() {
-  // Seen from the side. The four fingers pass behind the ruler and the thumb lies in front of it, level with the index finger.
-  // Each hand is drawn pointing left, with the ruler's centre line at x = 0, and is mirrored for the other arm.
+  // Drawn from the site owner's reference photographs: the palm faces us, four straight fingers lie behind the
+  // ruler and the thumb closes across the front of it. Each hand is drawn pointing left, with the ruler's centre
+  // line at x = 0, and is mirrored for the other arm.
   const EDGE = "#7a4a2e", NAIL = "#fbe6da";
   const place = (x, y, flip, inner) => `<g transform="translate(${x} ${y})${flip ? " scale(-1 1)" : ""}" stroke-linejoin="round" stroke-linecap="round">${inner}</g>`;
-  const fingers = [[-19, -25], [-7, -27], [5, -25], [17, -20]].map(([y, tip]) => `<rect x="${tip}" y="${y}" width="${44 - tip}" height="12" rx="6" fill="${SKIN}" stroke="${EDGE}" stroke-width="1.8"/>`).join("");
-  const body = (sleeve, edge) => `<path d="M17 -25C34 -31 52 -24 66 -13L90 -7V31H64C48 35 30 33 19 27C12 23 12 -19 17 -25Z" fill="${SKIN}" stroke="${EDGE}" stroke-width="1.8"/>
-    <rect x="72" y="-14" width="20" height="48" rx="3" fill="${sleeve}" stroke="${edge}" stroke-width="1.8"/>
-    <path d="M21 3q6 -1 9 2M21 15q6 -1 9 2" fill="none" stroke="${EDGE}" stroke-width="1.2"/>`;
-  const thumb = lift => `<g transform="rotate(${lift} 34 -9)"><path d="M44 -17L-3 -16Q-11 -9 -3 -3L40 -1Z" fill="${SKIN}"/><path d="M30 -17L-3 -16Q-11 -9 -3 -3L30 -1" fill="none" stroke="${EDGE}" stroke-width="1.8"/>
-    <rect x="-6" y="-14" width="9" height="9" rx="3" fill="${NAIL}" stroke="${EDGE}" stroke-width="1"/></g>`;
-  const ruler = (x, zero) => `${box(x - 10, zero - 150, 20, 160, "#fbeea8", BRASS_EDGE, 1.5, 2)}${Array.from({length: 15}, (_, n) => line(x - 10, zero - n * 10, x - (n % 5 ? 5 : 1), zero - n * 10, K, 1)).join("")}${[10, 20].map(v => `<text x="${x + 3}" y="${zero - v * 5 + 4}" fill="${K}" font-size="10" text-anchor="middle" font-weight="600">${v}</text>`).join("")}`;
+  const fingers = [[-12, -36], [-1, -42], [10, -40], [21, -29]].map(([y, tip]) => `<rect x="${tip}" y="${y}" width="${40 - tip}" height="11.5" rx="5.7" fill="${SKIN}" stroke="${EDGE}" stroke-width="1.8"/><path d="M${tip + 13} ${y + 3}v6" stroke="${EDGE}" stroke-width="1"/>`).join("");
+  const palm = (sleeve, edge) => `<path d="M21 -17C29 -31 56 -31 72 -17L98 -7V35H74C60 45 34 43 22 35C15 28 15 -9 21 -17Z" fill="${SKIN}" stroke="${EDGE}" stroke-width="1.8"/>
+    <rect x="84" y="-13" width="16" height="52" rx="3" fill="${sleeve}" stroke="${edge}" stroke-width="1.8"/>
+    <path d="M36 -6C52 2 58 20 55 36M24 6q5 4 4 12" fill="none" stroke="${EDGE}" stroke-width="1.2"/>`;
+  const thumb = lift => `<g transform="rotate(${lift} 48 -14)"><path d="M54 -27L1 -23Q-10 -15 0 -7L44 -2Z" fill="${SKIN}"/><path d="M40 -26L1 -23Q-10 -15 0 -7L36 -3" fill="none" stroke="${EDGE}" stroke-width="1.8"/>
+    <rect x="-5" y="-20" width="11" height="10" rx="3.5" fill="${NAIL}" stroke="${EDGE}" stroke-width="1"/><path d="M22 -21v5M24 -9v4" stroke="${EDGE}" stroke-width="1"/></g>`;
+  const ruler = (x, zero) => `${box(x - 10, zero - 150, 20, 160, "#fbeea8", BRASS_EDGE, 1.5, 2)}${Array.from({length: 15}, (_, n) => line(x - 10, zero - n * 10, x - (n % 5 ? 5 : 1), zero - n * 10, K, 1)).join("")}${[0, 10, 20].map(v => `<text x="${x + 3}" y="${zero - v * 5 + 4}" fill="${K}" font-size="10" text-anchor="middle" font-weight="600">${v}</text>`).join("")}`;
   const A = ["#6d4aa0", "#3f2a63"], B = ["#2f7fc1", "#1c4f7c"];
-  // One picture: dropper's arm from the left at the top, catcher's arm from the right, resting on a bench.
-  const scene = (x, zero, released) => `${place(x, 70, true, fingers)}${place(x, 216, false, fingers)}${ruler(x, zero)}
-    ${place(x, 70, true, body(...A) + thumb(released ? 16 : 0))}
-    ${box(x + 52, 248, 44, 9, WOOD, BRASS_EDGE)}${line(x + 86, 257, x + 86, 282, STEEL, 5)}
-    ${place(x, 216, false, body(...B) + thumb(0))}`;
+  // One picture: the dropper's arm from the left at the top, the catcher's arm from the right, resting on a bench.
+  const scene = (x, zero, released) => `${place(x, 80, true, fingers)}${place(x, 216, false, fingers)}${ruler(x, zero)}
+    ${place(x, 80, true, palm(...A) + thumb(released ? 30 : 0))}
+    ${box(x + 56, 252, 44, 9, WOOD, BRASS_EDGE)}${line(x + 90, 261, x + 90, 286, STEEL, 5)}
+    ${place(x, 216, false, palm(...B) + thumb(released ? 0 : 30))}`;
   return picture("The ruler drop test",
-    diagram("Two pictures, seen from the side. Before: the dropper holds the top of a vertical ruler between thumb and fingers. The catcher rests an arm on a bench, and the zero mark at the bottom of the ruler is level with the top of the catcher's thumb. Caught: the dropper has let go, the ruler has fallen and the catcher has closed thumb and fingers on it. The distance from the zero mark up to the top of the catcher's thumb is the distance the ruler fell.", `
-      ${lab(120, 18, "before")}${lab(280, 18, "caught")}
-      ${scene(88, 200, false)}${scene(240, 262, true)}
-      ${dashed("M196 200H226M196 262H228", F)}${arrow(204, 200, 204, 262, F, 2.4, true)}
-      ${lab(30, 124, "dropper", "middle", 15)}${lead(30, 108, 30, 98)}
-      ${lab(140, 174, "catcher", "middle", 15)}${lead(140, 178, 140, 196)}
-      ${lab(72, 304, "zero level with", "middle", 15)}${lab(72, 323, "top of thumb", "middle", 15)}
-      ${lab(214, 304, "distance", "middle", 15)}${lab(214, 323, "fallen", "middle", 15)}
-      `, 334, 332),
+    diagram("Two pictures, seen from the side with the palms facing us. Before: the dropper holds the top of a vertical ruler between thumb and fingers. The catcher rests an arm on a bench with the thumb lifted away from the fingers, and the zero mark at the bottom of the ruler is between the thumb and the index finger. Caught: the dropper has let go, the ruler has fallen and the catcher's thumb has closed on it. The distance from the zero mark up to the top of the catcher's thumb is the distance the ruler fell.", `
+      ${lab(160, 18, "before")}${lab(326, 18, "caught")}
+      ${scene(100, 206, false)}${scene(264, 262, true)}
+      ${dashed("M204 193H258M204 262H254", F)}${arrow(211, 193, 211, 262, F, 2.4, true)}
+      ${lab(44, 144, "dropper", "middle", 15)}${lead(44, 128, 44, 121)}
+      ${lab(164, 166, "catcher", "middle", 15)}${lead(164, 170, 164, 192)}
+      ${lab(90, 310, "zero between", "middle", 15)}${lab(90, 329, "thumb and finger", "middle", 15)}
+      ${lab(228, 310, "distance", "middle", 15)}${lab(228, 329, "fallen", "middle", 15)}
+      `, 368, 338),
     "Rest your arm on the bench. Do not warn the person when you let go. Repeat and take a mean. A bigger distance means a longer reaction time.");
 }
 
