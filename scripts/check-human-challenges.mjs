@@ -43,6 +43,8 @@ load("human-biology/fuller-revise-2.js");
 load("human-biology/lesson-challenges-1.js");
 load("human-biology/fuller-revise-3.js");
 load("human-biology/fuller-revise-4.js");
+load("human-biology/fuller-revise-5.js");
+load("human-biology/fuller-revise-6.js");
 load("human-biology/revise-extra-f170.js");
 load("human-biology/question-families.js");
 load("human-biology/progressions.js");
