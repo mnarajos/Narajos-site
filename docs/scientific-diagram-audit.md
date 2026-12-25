@@ -8411,7 +8411,7 @@ The 68 labelled figures used in A-level Revise questions were looked at at phone
 
 ## 25 December 2026: first drawings for GCSE forces and waves
 
-Twelve drawings added to ten Learn lessons that had photographs but no explanatory drawing (`public/assets/gcse-learn-physics-drawings.js`): free body diagram, resolving a force, forces on a falling skydiver, skydiver velocity–time graph, force–extension graph, stopping distance bars, a Newton's third law pair, a trolley collision, transverse and longitudinal waves, amplitude and wavelength, refraction through a glass block, and the electromagnetic spectrum. Checked by eye at phone width. Stopping distances are the Highway Code typical values at 30 and 60 mph.
+Seventeen drawings added to fifteen Learn lessons that had photographs but no explanatory drawing (`public/assets/gcse-learn-physics-drawings.js`): free body diagram, resolving a force, forces on a falling skydiver, skydiver velocity–time graph, force–extension graph, stopping distance bars, a Newton's third law pair, a trolley collision, transverse and longitudinal waves, amplitude and wavelength, refraction through a glass block, the electromagnetic spectrum, adding forces to find a resultant, weight on the Earth and the Moon, work done pushing a box, a Leslie cube and wave speed. Checked by eye at phone width. Stopping distances are the Highway Code typical values at 30 and 60 mph.
 
 ## 25 December 2026: Human Biology lesson drawings checked by eye
 

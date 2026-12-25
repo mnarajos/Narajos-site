@@ -177,3 +177,67 @@ export function trolleyCollision() {
       `, 320, 232),
     "Momentum before: 2 × 6 = 12 kg m/s. Momentum after: 3 × 4 = 12 kg m/s. Total momentum is conserved.");
 }
+
+export function addingForces() {
+  const box = (x, y) => `<rect x="${x}" y="${y - 22}" width="56" height="44" rx="5" fill="${FILL}" stroke="${K}" stroke-width="2"/>`;
+  return picture("Finding a resultant force",
+    diagram("Top: forces of 6 newtons and 4 newtons both act to the right, giving a resultant of 10 newtons to the right. Bottom: 8 newtons acts to the right and 3 newtons to the left, giving a resultant of 5 newtons to the right.", `
+      ${lab(10, 20, "same direction: add", "start")}
+      ${box(30, 62)}${arrow(86, 50, 206, 50, F, 3.5)}${arrow(86, 76, 166, 76, F, 3.5)}${lab(216, 56, "6 N", "start")}${lab(176, 82, "4 N", "start")}
+      ${arrow(58, 108, 258, 108, BLUE, 5)}${lab(160, 132, "resultant 10 N")}
+      ${line(10, 146, 310, 146, GRID, 2)}
+      ${lab(10, 170, "opposite directions: subtract", "start")}
+      ${box(110, 212)}${arrow(166, 212, 286, 212, F, 3.5)}${arrow(110, 212, 65, 212, F, 3.5)}${lab(226, 202, "8 N")}${lab(87, 202, "3 N")}
+      ${arrow(138, 250, 213, 250, BLUE, 5)}${lab(176, 276, "resultant 5 N")}
+      `, 320, 286),
+    "In each example the arrow lengths are to scale. Always give the direction of a resultant force as well as its size.");
+}
+
+export function weightEarthMoon() {
+  const meter = (x, place, reading, at) => `${lab(x, 20, place)}${line(x - 40, 34, x + 40, 34, K, 3)}${line(x, 34, x, 48, K, 2)}<rect x="${x - 15}" y="48" width="30" height="104" rx="6" fill="#fff" stroke="${K}" stroke-width="2"/>${[0, 1, 2, 3, 4].map(n => line(x - 15, 60 + n * 20, x - 5, 60 + n * 20, K, 1.3)).join("")}${line(x - 12, at, x + 12, at, F, 4)}${line(x, 152, x, 180, K, 2)}<rect x="${x - 30}" y="180" width="60" height="40" rx="4" fill="${FILL}" stroke="${K}" stroke-width="2"/>${lab(x, 206, "8 kg")}${lab(x, 248, reading)}`;
+  return picture("The same mass on the Earth and the Moon",
+    diagram("An 8 kilogram mass hangs from a newtonmeter. On Earth the newtonmeter reads 80 newtons. On the Moon the same 8 kilogram mass gives a reading of about 13 newtons.", `
+      ${meter(86, "Earth", "80 N", 140)}${meter(234, "Moon", "13 N", 73)}
+      `, 320, 258),
+    "Earth: 8 × 10 = 80 N. Moon, where g is about 1.6 N/kg: 8 × 1.6 = 12.8 N. The mass is the same but the weight is smaller.");
+}
+
+export function workDoneBox() {
+  const box = (x, dash) => `<rect x="${x}" y="70" width="62" height="56" rx="4" fill="${dash ? "none" : FILL}" stroke="${K}" stroke-width="2"${dash ? ' stroke-dasharray="6 5"' : ""}/>`;
+  return picture("Work done pushing a box",
+    diagram("A box is pushed to the right along the floor by a force of 30 newtons. A dashed box shows where it ends up. An arrow underneath shows that it moves a distance of 5 metres.", `
+      ${box(58, false)}${box(230, true)}
+      ${arrow(6, 98, 58, 98, F, 4)}${lab(10, 60, "30 N", "start")}
+      ${line(10, 127, 310, 127, "#59636f", 2.5)}
+      ${dashed("M89 132V172M261 132V172")}${arrow(89, 160, 261, 160, BLUE, 2.6, true)}${lab(175, 188, "5 m")}
+      `, 320, 198),
+    "work done = force × distance, so 30 × 5 = 150 J. The distance is measured along the direction of the force.");
+}
+
+export function leslieCube() {
+  const wave = (x0, x1, y) => { let d = `M${x0} ${y}`; for (let x = x0; x <= x1 - 12; x += 2) d += `L${x} ${(y + 5 * Math.sin((x - x0) / 7)).toFixed(1)}`; return `<path d="${d}" fill="none" stroke="${F}" stroke-width="2.6"/>${arrow(x1 - 18, y, x1, y, F, 2.6)}`; };
+  return picture("Comparing surfaces with a Leslie cube",
+    diagram("A Leslie cube seen from above, filled with hot water. Its four sides are matt black, shiny black, white and shiny silver. An infrared detector faces the matt black side at a measured distance.", `
+      <rect x="62" y="62" width="100" height="100" fill="#f7d9d2" stroke="${K}" stroke-width="1.5"/>
+      <path d="M162 62V162" stroke="#222" stroke-width="9"/><path d="M62 62H162" stroke="#555" stroke-width="9"/><path d="M62 62V162" stroke="#fff" stroke-width="6"/><path d="M62 162H162" stroke="#aab4be" stroke-width="9"/>
+      ${lab(112, 108, "hot")}${lab(112, 128, "water")}
+      ${lab(112, 36, "shiny black")}${lab(112, 194, "shiny silver")}${lab(10, 112, "white", "start")}
+      ${wave(170, 252, 112)}
+      <rect x="256" y="88" width="30" height="48" rx="5" fill="${FILL}" stroke="${K}" stroke-width="2"/>${lab(271, 74, "detector")}
+      ${lab(178, 36, "matt black", "start")}${lead(196, 42, 165, 76)}
+      ${dashed("M167 162V216M256 140V216")}${arrow(167, 210, 256, 210, BLUE, 2.4, true)}${lab(212, 236, "same distance")}
+      `, 320, 246),
+    "Turn the cube so that each side faces the detector in turn. Keep the distance and the water temperature the same. Matt black gives the highest reading and shiny silver the lowest.");
+}
+
+export function waveSpeed() {
+  return picture("Why wave speed is frequency × wavelength",
+    diagram("Four whole waves in a row, each 3 metres long. Together they are 12 metres long. They are the waves made in one second by a source with a frequency of 4 hertz.", `
+      ${dashed("M16 90H304")}
+      <path d="${sine(16, 304, 90, 30, 72)}" fill="none" stroke="${BLUE}" stroke-width="3.5"/>
+      ${dashed("M16 90V34M88 90V34M304 90V146")}${dashed("M16 90V146")}
+      ${arrow(16, 40, 88, 40, F, 2.4, true)}${lab(52, 27, "3 m")}
+      ${arrow(16, 140, 304, 140, F, 2.4, true)}${lab(160, 164, "4 waves × 3 m = 12 m")}
+      `, 320, 174),
+    "At 4 Hz, four waves are made each second. So the front of the wave travels 12 m in 1 s: v = 4 × 3 = 12 m/s.");
+}
