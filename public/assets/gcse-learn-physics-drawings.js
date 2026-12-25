@@ -356,23 +356,24 @@ export function distanceTimeGraph() {
 }
 
 export function rulerDrop() {
-  // A hand seen from the side. The first finger passes behind the ruler and the thumb in front of it.
+  // One outline for each hand, seen from the front: thumb and first finger are the two sides of a U,
+  // open before the drop and closed on the ruler after it.
   const EDGE = "#8d5a3b";
-  const limb = (d, w) => `<path d="${d}" fill="none" stroke="${EDGE}" stroke-width="${w + 3}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${SKIN}" stroke-width="${w}" stroke-linecap="round"/>`;
-  const behind = (arm) => `${limb(`M46 8L${arm} 10`, 27)}${limb("M40 16q-12 2 -16 10", 9)}${limb("M46 20q-10 4 -13 12", 9)}${limb("M48 2C32 -10 4 -10 -17 -1", 11)}<path d="M28 -6C46 -14 66 -6 66 8C66 22 48 26 34 20Z" fill="${SKIN}" stroke="${EDGE}" stroke-width="1.5"/>`;
-  const thumb = `${limb("M50 17C36 22 14 17 -1 9", 13)}<ellipse cx="1" cy="8" rx="6" ry="3.6" transform="rotate(27 1 8)" fill="#fbe3d5" stroke="${EDGE}" stroke-width="1"/><path d="M36 8q10 -2 16 4" fill="none" stroke="${EDGE}" stroke-width="1.2"/>`;
-  const at = (x, y, part, flip = false) => `<g transform="translate(${x} ${y})${flip ? " scale(-1 1)" : ""}">${part}</g>`;
-  const ruler = (x, zero) => `${box(x - 11, zero - 150, 22, 160, "#fbeea8", BRASS_EDGE, 1.5, 2)}${Array.from({length: 16}, (_, n) => line(x - 11, zero - n * 10, x - (n % 5 ? 6 : 2), zero - n * 10, K, 1)).slice(0, 15).join("")}${[0, 10, 20].map(v => `<text x="${x + 2}" y="${zero - v * 5 + (v ? 4 : -2)}" fill="${K}" font-size="11" text-anchor="middle" font-weight="600">${v}</text>`).join("")}`;
-  const bench = (x, y) => `${box(x, y, 66, 10, WOOD, BRASS_EDGE)}${line(x + 56, y + 10, x + 56, y + 52, STEEL, 5)}`;
+  const hand = (x, y, g, arm, flip = false) => `<g transform="translate(${x} ${y})${flip ? " scale(-1 -1)" : ""}" stroke="${EDGE}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M${-g} 0C${-g} -13 ${-g - 17} -15 ${-g - 18} -2C${-g - 22} 18 ${-g - 14} 40 -12 50C-2 58 16 57 30 52L${arm} 50V22C${arm - 22} 21 46 18 ${g + 27} 9C${g + 20} 0 ${g + 18} -18 ${g + 9} -21C${g + 2} -23 ${g} -14 ${g} 0C${g} 16 9 25 0 25C-9 25 ${-g} 16 ${-g} 0Z" fill="${SKIN}"/>
+    <ellipse cx="${-g - 7}" cy="-3" rx="4" ry="6" fill="#fbe3d5" stroke-width="1"/>
+    <path d="M${g + 3} 17q13 -3 23 3M${g - 3} 30q14 -2 24 4M9 41q10 -1 18 3" fill="none" stroke-width="1.4"/></g>`;
+  const ruler = (x, zero) => `${box(x - 11, zero - 150, 22, 160, "#fbeea8", BRASS_EDGE, 1.5, 2)}${Array.from({length: 15}, (_, n) => line(x - 11, zero - n * 10, x - (n % 5 ? 6 : 2), zero - n * 10, K, 1)).join("")}${[0, 10, 20].map(v => `<text x="${x + 2}" y="${zero - v * 5 + (v ? 4 : -2)}" fill="${K}" font-size="11" text-anchor="middle" font-weight="600">${v}</text>`).join("")}`;
+  const bench = (x, y) => `${box(x, y, 60, 10, WOOD, BRASS_EDGE)}${line(x + 50, y + 10, x + 50, y + 34, STEEL, 5)}`;
   return picture("The ruler drop test",
-    diagram("Left: one person holds the top of a vertical ruler. A second person rests their arm on a bench, with their first finger and thumb open either side of the zero mark at the bottom of the ruler. Right: the ruler has been dropped and the finger and thumb have closed on it higher up the scale. The distance from the zero mark to the catch is the distance the ruler fell.", `
-      ${lab(66, 18, "before")}${lab(246, 18, "caught")}
-      ${bench(104, 235)}${at(66, 210, behind(96))}${at(66, 84, behind(48), true)}${ruler(66, 210)}${at(66, 210, thumb)}${at(66, 84, thumb, true)}
-      ${bench(250, 235)}${at(222, 210, behind(82))}${ruler(222, 282)}${at(222, 210, thumb)}
-      ${dashed("M178 210H202M178 282H211", F)}${arrow(186, 210, 186, 282, F, 2.4, true)}
-      ${lab(196, 314, "distance fallen", "middle", 15)}
-      ${lab(122, 46, "partner", "middle", 14)}${lab(122, 63, "holds", "middle", 14)}${lab(72, 314, "zero level with", "middle", 15)}${lab(72, 333, "finger and thumb", "middle", 15)}
-      `, 320, 342),
+    diagram("Left: a partner holds the top of a vertical ruler between thumb and finger. The person being tested rests their arm on a bench, with their thumb and first finger open either side of the zero mark at the bottom of the ruler. Right: the ruler has been dropped and the thumb and finger have closed on it higher up the scale. The distance from the zero mark to the catch is the distance the ruler fell.", `
+      ${lab(62, 18, "before")}${lab(240, 18, "caught")}
+      ${ruler(62, 210)}${hand(62, 92, 11, 48, true)}${bench(96, 263)}${hand(62, 210, 21, 94)}
+      ${ruler(224, 294)}${bench(256, 263)}${hand(224, 210, 11, 92)}
+      ${dashed("M170 210H192M170 294H213", F)}${arrow(179, 210, 179, 294, F, 2.4, true)}
+      ${lab(122, 55, "partner", "middle", 14)}${lab(122, 72, "holds", "middle", 14)}
+      ${lab(70, 320, "zero level with", "middle", 15)}${lab(70, 339, "thumb and finger", "middle", 15)}${lab(198, 320, "distance fallen", "middle", 15)}
+      `, 320, 348),
     "Rest your arm on the bench. Do not warn the person when you let go. Repeat and take a mean. A bigger distance means a longer reaction time.");
 }
 
