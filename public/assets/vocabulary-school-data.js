@@ -2141,6 +2141,22 @@ window.SiteVocabularyData.push({
   group("chemistry", ["c10"], "/science-catch-up/lesson/?generic=1&topic=c10-haber&title=The%20Haber%20process&code=C10&from=gcse", [
     {id:"gcse-haber-process", term:"Haber process", variants:[], meaning:"The industrial method for making ammonia."}
   ]),
+  group("physics", ["p1"], "/science-catch-up/lesson/?generic=1&topic=p1-insulators&title=Thermal%20insulators&code=P1&from=gcse", [
+    {id:"gcse-thermal-insulator", term:"Thermal insulator", variants:["thermal insulators"], meaning:"A material that slows energy transfer by heating."}
+  ]),
+  group("physics", ["p2"], "/science-catch-up/lesson/?generic=1&topic=p2-static&title=Static%20electricity&code=P2&from=gcse", [
+    {id:"gcse-electric-field", term:"Electric field", variants:["electric fields"], meaning:"The region where a charge feels a force."}
+  ]),
+  group("physics", ["p3"], "/science-catch-up/lesson/?generic=1&topic=p3-pressuregas&title=Pressure%20in%20gases&code=P3&from=gcse", [
+    {id:"gcse-compressed", term:"Compressed", variants:[], meaning:"Squashed into a smaller volume."}
+  ]),
+  group("physics", ["p4"], "/science-catch-up/lesson/?generic=1&topic=p4-background&title=Background%20radiation&code=P4&from=gcse", [
+    {id:"gcse-background-radiation", term:"Background radiation", variants:[], meaning:"The low level of radiation all around us."},
+    {id:"gcse-sievert", term:"Sievert", variants:["sieverts"], meaning:"A unit of radiation dose."}
+  ]),
+  group("physics", ["p4"], "/science-catch-up/lesson/?generic=1&topic=p4-fission&title=Fission%20and%20fusion&code=P4&from=gcse", [
+    {id:"gcse-chain-reaction", term:"Chain reaction", variants:["chain reactions"], meaning:"A reaction in which each step causes more steps."}
+  ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
     {id:"gcse-magnetic-field", term:"Magnetic field", variants:["magnetic fields"],
       meaning:"A region where magnetic forces can act on magnets, magnetic materials or moving charges."},

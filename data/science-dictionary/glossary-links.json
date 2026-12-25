@@ -3973,5 +3973,29 @@
   "gcse-haber-process": {
     "entry": null,
     "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-thermal-insulator": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-electric-field": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-compressed": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-background-radiation": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-sievert": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-chain-reaction": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
   }
 }
