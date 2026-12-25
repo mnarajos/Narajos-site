@@ -44,6 +44,18 @@ window.KeystoneGcseFlashRules={
   avoid:[
   ],
   reject:[
+   ["P-wave",["S-wave","S wave"]],
+   ["S-wave",["P-wave","P wave"]],
+   ["Real image",["virtual image"]],
+   ["Virtual image",["real image"]],
+   ["Step-up transformer",["step-down transformer","step down transformer"]],
+   ["Step-down transformer",["step-up transformer","step up transformer"]],
+   ["Alternator",["dynamo"]],
+   ["Dynamo",["alternator"]],
+   ["Positive",["negative"]],
+   ["Negative",["positive"]],
+   ["Away from the charge",["towards the charge"]],
+   ["Towards the charge",["away from the charge"]],
    ["Phenolphthalein",["universal indicator"]],
    ["CₙH₂ₙ",["CnH2n+2"]],
    ["A double bond",["single bond"]],
