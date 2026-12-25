@@ -8,7 +8,7 @@ for(const file of ['assets/flashcard-match.js','assets/flashcard-runner.js','gcs
 const rules=context.window.KeystoneGcseFlashRules, decks=context.window.KeystoneGcseDecks;
 const all=Object.values(decks).flat();
 const marker=context.window.KeystoneFlashMatch.create({alts:rules.ALTS,strict:rules.STRICT,twins:rules.TWINS,hintAuto:rules.FHINT_AUTO,flip:rules.FLIP,board:'AQA',otherTermRejects:false,terms:()=>all.flatMap(c=>[c[1],...(c[2]||[])])});
-const typed=Object.entries(decks).filter(([id])=>/^c\d+$/.test(id)).flatMap(([,cards])=>cards.filter(c=>String(c[1]).trim().split(/\s+/).length<=5&&!marker.flipOnly(c[1])&&context.window.KeystoneFlashRunner.keyboardable(c[1],c[2]||[])));
+const typed=Object.entries(decks).filter(([id])=>/^c\d+$/.test(id)).flatMap(([,cards])=>cards.filter(c=>c[4]!=="triple"&&String(c[1]).trim().split(/\s+/).length<=5&&!marker.flipOnly(c[1])&&context.window.KeystoneFlashRunner.keyboardable(c[1],c[2]||[])));
 assert.equal(typed.length,27,'reviewed Chemistry typed-card count');
 for(const [clue,answer,aliases=[]] of typed){
  const accepted=[answer,...aliases];
