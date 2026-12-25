@@ -1323,7 +1323,7 @@ function route(r,renderer){
  var revise=/^revise\/f170\/(1\.2\.[123]|2\.1\.[1234]|2\.2\.[123]|3\.1\.[12]|3\.2\.[12]|3\.3\.[123])(?:\?from=(catchup\/f170\/(?:1\.2\.[123]|2\.1\.[1234]|2\.2\.[123]|3\.1\.[12]|3\.2\.[12]|3\.3\.[123])(?:\/\d+)?))?$/.exec(r);
  if(revise&&revise[2]&&revise[2].split("/")[2]!==revise[1])return intro("f170");
  var entry=revise&&ladders?.tissueRoutes?.[revise[1]];
- var m=entry?[r,"f170",entry.scope,revise[2]||("catchup/f170/"+revise[1])]:/^challenge\/(f17[0-7])(?:\/([a-z0-9.-]+))?(?:\?from=(catchup\/f17[0-7]\/[a-z0-9.]+(?:\/\d+)?))?$/.exec(r);
+ var m=entry?[r,"f170",entry.scope,revise[2]||("catchup/f170/"+revise[1])]:/^challenge\/(f17[0-7])(?:\/([A-Za-z0-9.-]+))?(?:\?from=(catchup\/f17[0-7]\/[a-z0-9.]+(?:\/\d+)?))?$/.exec(r);
  if(!m)return landing();
  var unit=m[1],scope=m[2]||null,origin=m[3];
  if(!scope){visible=false;return intro(unit);}
