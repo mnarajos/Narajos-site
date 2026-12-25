@@ -2950,6 +2950,17 @@ Inspected these worked steps and surrounding explanations at 320 px, the study c
 
 Inspected the listed worked states and captions at 320 px and the myelin view at 1280 px on the PR #198 branch; checked full phone page views to distinguish capture cropping from actual clipping. Used the existing page controls to advance. No source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
 
+### F171 sleep-study and vaccination comparisons, PR #440
+
+| Source in `public/human-biology/` | Student-facing purpose and outcome |
+| --- | --- |
+| `f171-sleep-study-bars.svg` | **Updated and verified.** Compare fictional group means of 35 and 15 minutes on one scale. The observed difference of 20 minutes alone cannot establish a workshop effect. Enlarged category labels, scale and values. |
+| `f171-sleep-study-confounding.svg` | **Updated and verified.** Trace how motivation could influence attendance and changes to routine. The larger caveat calls the arrows possible links. Their directions and the explanation of confounding are preserved. |
+| `f171-vaccine-delivery.svg` | **Updated and verified.** Compare two forms of instruction delivery with direct supply of a selected antigen. Enlarged the explanations and kept a gap after the subunit arrow. |
+| `f171-vaccine-organisms.svg` | **Updated and verified.** Compare the inactivated organism, weakened organism and inactivated toxin. The two organism rows distinguish replication explicitly and the toxoid has its own label and shape. Enlarged the explanations. |
+
+Compared all twelve visible placements in F171 a5, a5/1, 3.2.2 and 3.2.2/1, /2 and /4 on main `c8c2b248` and with the candidates, at 320/390/768/1280 px in light and dark. Inspected the captions, adjacent learning context, axes, branch and arrow destinations and multi-line text. The 16-unit labels display at about 14.2 CSS px at 320 px. Every text box fits its viewBox. All four diagrams are best kept static for comparison. The two historical screening alternative-text edits are already on main via #889. Manual screen-reader and native zoom checks remain open.
+
 ## Human Biology nervous-system and baseline worked-model reuse
 
 | Source and instructional context | Outcome |
