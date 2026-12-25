@@ -31,6 +31,7 @@ aliases.update({'SCI-1644': ['phosphate groups'], 'SCI-1645': ['carrier molecule
 aliases.update({'SCI-1650': ['CH4', 'CH₄'], 'SCI-1651': ['herbivores'], 'SCI-1652': ['carnivores'], 'SCI-1653': ['apex predators'], 'SCI-1654': ['biomass pyramid'], 'SCI-1656': ['fish stocks'], 'SCI-1657': ['fishing quotas', 'catch quota'], 'SCI-1660': ['primary consumers'], 'SCI-1661': ['secondary consumers'], 'SCI-1662': ['tertiary consumers']})
 aliases.update({'SCI-0569': ['nanoparticles'], 'SCI-1664': ['fine particles', 'PM2.5'], 'SCI-1665': ['coarse particles', 'PM10'], 'SCI-1666': ['nanometres', 'nanometer', 'nanometers', 'nm']})
 aliases.update({'SCI-0985': ['actual yield'], 'SCI-1667': ['maximum theoretical yield'], 'SCI-1668': ['concentration in mol/dm³'], 'SCI-1669': ['gas molar volume']})
+aliases.update({'SCI-1672':['pipette'], 'SCI-1673':['end point','endpoint'], 'SCI-1675':['hydrogen fuel cell']})
 links = {'SCI-0253':[{'label':'Learn about diffusion', 'href':'/gcse/#lesson-b1-diffusion', 'course':'gcse'}],
          'SCI-1177':[{'label':'Learn about osmosis', 'href':'/science-catch-up/lesson/?topic=osmosis', 'course':'gcse'}],
          'SCI-0323':[{'label':'Learn about enzymes', 'href':'/science-catch-up/lesson/?topic=enzymes', 'course':'gcse'}]}

@@ -81,7 +81,16 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["Which electrode is positive in an electrolytic cell?","Anode",["the anode","positive electrode"]],
  ["What is oxidation in terms of electrons?","Loss of electrons"],
  ["What is reduction in terms of electrons?","Gain of electrons"],
- ["What happens when metals more reactive than hydrogen react with dilute acids?","They produce a salt and hydrogen"]
+ ["What happens when metals more reactive than hydrogen react with dilute acids?","They produce a salt and hydrogen"],
+ ["What method measures the volumes of acid and alkali solutions that react accurately?","Titration",["acid-base titration"],"F","triple"],
+ ["What apparatus delivers a measured variable volume of solution through a tap?","Burette",["a burette"],"F","triple"],
+ ["What apparatus accurately transfers a fixed volume of solution into the flask?","Volumetric pipette",["pipette","a pipette"],"F","triple"],
+ ["What substance changes colour to show the end point of a titration?","Indicator",["an indicator"],"F","triple"],
+ ["What is the point in a titration where the indicator changes colour called?","End point",["endpoint","titration end point"],"F","triple"],
+ ["What colour change tells you that a titration has reached its end point?","The indicator changes colour",[],"F","triple"],
+ ["Why is a white tile placed beneath the flask in a titration?","To see the indicator colour change more easily",[],"F","triple"],
+ ["Why are repeat titrations carried out?","To obtain concordant results",[],"F","triple"],
+ ["How is the volume delivered from a burette calculated?","Final reading minus initial reading",["final reading - initial reading","final minus initial"],"F","triple"]
  ],
  c5:[
  ["What happens to the surroundings in an exothermic reaction?","They gain energy and become warmer"],
@@ -93,7 +102,18 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["Is energy absorbed or released when bonds form?","Released",["release","given out","energy released","energy is released"]],
  ["How can bond energies estimate overall energy change?","Energy needed to break bonds − energy released forming bonds",[],"H"],
  ["What stores energy in a chemical cell?","Chemical reactants"],
- ["What does a negative overall energy change indicate?","An exothermic reaction"]
+ ["What does a negative overall energy change indicate?","An exothermic reaction"],
+ ["What is made of two or more cells connected in series?","Battery",["a battery"],"F","triple"],
+ ["What two things are needed with two different metals to make a simple cell?","An electrolyte and an external connection",[],"F","triple"],
+ ["Name one factor that affects the voltage produced by a cell.","The electrode materials or the electrolyte",[],"F","triple"],
+ ["What happens when a reactant in a non-rechargeable cell is used up?","The chemical reactions stop",[],"F","triple"],
+ ["Why can a rechargeable cell be recharged?","Its reactions can be reversed by an external current",[],"F","triple"],
+ ["What is supplied continuously to a hydrogen fuel cell?","Hydrogen and oxygen",["hydrogen and air","oxygen and hydrogen","air and hydrogen"],"F","triple"],
+ ["What is the overall product of a hydrogen fuel cell?","Water",["H2O"],"F","triple"],
+ ["What type of cell is supplied continuously with fuel and oxygen?","Fuel cell",["a fuel cell"],"F","triple"],
+ ["What happens to the fuel in a fuel cell?","It is oxidised",["oxidised","oxidized","it is oxidized"],"F","triple"],
+ ["Give one reason hydrogen fuel cells may be preferred to batteries.","They can operate while fuel and oxygen are supplied",[],"F","triple"],
+ ["Give one challenge of using hydrogen fuel cells.","Producing, storing or transporting hydrogen",[],"F","triple"]
  ],
  c6:[
  ["Define rate of reaction","Change in amount of reactant used or product formed per unit time",[]],

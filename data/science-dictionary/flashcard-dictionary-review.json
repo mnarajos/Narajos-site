@@ -10900,6 +10900,206 @@
       "definition": "The volume occupied by one mole of a gas at a stated temperature and pressure.",
       "result": "fixed",
       "reason": "The dictionary defines the term; this card asks for the equation, unit or a related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-011",
+      "q": "What method measures the volumes of acid and alkali solutions that react accurately?",
+      "a": "Titration",
+      "entry": "SCI-1670",
+      "definition": "A method for accurately measuring the volumes of solutions that react with each other.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; the card asks for it in a practical context."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-012",
+      "q": "What apparatus delivers a measured variable volume of solution through a tap?",
+      "a": "Burette",
+      "entry": "SCI-1671",
+      "definition": "A graduated tube with a tap used to deliver measured volumes of solution.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; the card asks for it in a practical context."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-013",
+      "q": "What apparatus accurately transfers a fixed volume of solution into the flask?",
+      "a": "Volumetric pipette",
+      "entry": "SCI-1672",
+      "definition": "A piece of apparatus used to transfer a fixed volume of solution accurately.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; the card asks for it in a practical context."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-014",
+      "q": "What substance changes colour to show the end point of a titration?",
+      "a": "Indicator",
+      "entry": "SCI-0454",
+      "definition": "A substance that changes colour to give information about a solution, often its pH.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; the card asks for it in a practical context."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-015",
+      "q": "What is the point in a titration where the indicator changes colour called?",
+      "a": "End point",
+      "entry": "SCI-1673",
+      "definition": "The point in a titration at which an indicator changes colour.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; the card asks for it in a practical context."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-016",
+      "q": "What colour change tells you that a titration has reached its end point?",
+      "a": "The indicator changes colour",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a procedure, reason or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-017",
+      "q": "Why is a white tile placed beneath the flask in a titration?",
+      "a": "To see the indicator colour change more easily",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a procedure, reason or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-018",
+      "q": "Why are repeat titrations carried out?",
+      "a": "To obtain concordant results",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a procedure, reason or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-019",
+      "q": "How is the volume delivered from a burette calculated?",
+      "a": "Final reading minus initial reading",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a procedure, reason or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c5-011",
+      "q": "What is made of two or more cells connected in series?",
+      "a": "Battery",
+      "entry": "SCI-1674",
+      "definition": "Two or more cells connected together in series.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; the card asks for it in a practical context."
+    },
+    {
+      "course": "gcse",
+      "id": "c5-012",
+      "q": "What two things are needed with two different metals to make a simple cell?",
+      "a": "An electrolyte and an external connection",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a procedure, reason or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c5-013",
+      "q": "Name one factor that affects the voltage produced by a cell.",
+      "a": "The electrode materials or the electrolyte",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a procedure, reason or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c5-014",
+      "q": "What happens when a reactant in a non-rechargeable cell is used up?",
+      "a": "The chemical reactions stop",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a procedure, reason or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c5-015",
+      "q": "Why can a rechargeable cell be recharged?",
+      "a": "Its reactions can be reversed by an external current",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a procedure, reason or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c5-016",
+      "q": "What is supplied continuously to a hydrogen fuel cell?",
+      "a": "Hydrogen and oxygen",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a procedure, reason or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c5-017",
+      "q": "What is the overall product of a hydrogen fuel cell?",
+      "a": "Water",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a procedure, reason or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c5-018",
+      "q": "What type of cell is supplied continuously with fuel and oxygen?",
+      "a": "Fuel cell",
+      "entry": "SCI-1675",
+      "definition": "A cell supplied continuously with fuel and oxygen or air that produces a potential difference through electrochemical reactions.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; the card asks for it in a practical context."
+    },
+    {
+      "course": "gcse",
+      "id": "c5-019",
+      "q": "What happens to the fuel in a fuel cell?",
+      "a": "It is oxidised",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a procedure, reason or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c5-020",
+      "q": "Give one reason hydrogen fuel cells may be preferred to batteries.",
+      "a": "They can operate while fuel and oxygen are supplied",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a procedure, reason or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c5-021",
+      "q": "Give one challenge of using hydrogen fuel cells.",
+      "a": "Producing, storing or transporting hydrogen",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a procedure, reason or evaluation rather than a separate dictionary term."
     }
   ]
 }

@@ -7495,7 +7495,8 @@
       "definition": "A substance that changes colour to give information about a solution, often its pH.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -24061,6 +24062,102 @@
       "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/quantitative-chemistry",
       "aliases": [
         "gas molar volume"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1670",
+      "term": "titration",
+      "sense": "Chemistry",
+      "definition": "A method for accurately measuring the volumes of solutions that react with each other.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-changes",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1671",
+      "term": "burette",
+      "sense": "Chemistry",
+      "definition": "A graduated tube with a tap used to deliver measured volumes of solution.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-changes",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1672",
+      "term": "volumetric pipette",
+      "sense": "Chemistry",
+      "definition": "A piece of apparatus used to transfer a fixed volume of solution accurately.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-changes",
+      "aliases": [
+        "pipette"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1673",
+      "term": "titration end point",
+      "sense": "Chemistry",
+      "definition": "The point in a titration at which an indicator changes colour.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-changes",
+      "aliases": [
+        "end point",
+        "endpoint"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1674",
+      "term": "battery",
+      "sense": "Chemistry",
+      "definition": "Two or more cells connected together in series.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/energy-changes",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1675",
+      "term": "fuel cell",
+      "sense": "Chemistry",
+      "definition": "A cell supplied continuously with fuel and oxygen or air that produces a potential difference through electrochemical reactions.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/energy-changes",
+      "aliases": [
+        "hydrogen fuel cell"
       ],
       "links": [],
       "triple": true
