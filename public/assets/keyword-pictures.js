@@ -619,7 +619,7 @@ export const keywordPictures = [
     "SCI-0510@ks3 gcse-liquid"],
   ["solid-cool-still", "/assets/ks3-diagrams/particles/solid-cool-still.png", 360, 360, "Particles of a solid packed in neat rows in one part of the box.", 0, 
     "SCI-0838@ks3 gcse-solid"],
-  ["gas-exchange", "/assets/keyword-pictures/gas-exchange.webp", 860, 641, "Part of an alveolus above a capillary. A red arrow labelled oxygen points down from the air in the alveolus into the blood. A black arrow labelled carbon dioxide points up from the blood into the air in the alveolus.", 0, 
+  ["gas-exchange", "/assets/keyword-pictures/gas-exchange.webp", 860, 747, "An alveolus, a round air sac with a wall one cell thick, and a capillary that curves closely around it. A red wavy arrow shows oxygen moving from the air in the alveolus into a red blood cell. A grey wavy arrow shows carbon dioxide moving from the blood into the air in the alveolus.", 0, 
     "SCI-0387@ks3 gcse-gas-exchange"],
   ["gene", "/assets/keyword-pictures/gene.webp", 860, 578, "A linear DNA molecule contains different genes at particular positions. A gene is a sequence that codes for a polypeptide or functional RNA; its position on the DNA is its locus.", 0, 
     "SCI-1153@alevel-biology gene"],

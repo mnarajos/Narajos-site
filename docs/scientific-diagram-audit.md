@@ -8736,6 +8736,22 @@ Changes marked (T) were asked for by Dr Narajos after seeing the drawings.
 - **Villus:** now shows the single layer of epithelial cells, microvilli, a continuous capillary loop and a central lacteal. The lumen is at the top. The capillary is one colour, because the figure is not about oxygenation (T).
 - **Science Dictionary:** 13 pictures copied from lesson drawings retaken with `scripts/capture-keyword-drawings.mjs`: apex of the heart, SAN, AVN, ATP, eukaryotic cell, prokaryotic cell, competitive and non-competitive inhibition, DCPIP, transcription, gill filament, independent segregation and villus.
 
+## 25 December 2026: GCSE Biology Learn drawings
+
+Every drawing in the 75 GCSE Biology Learn lessons was looked at at phone width, using the rules from Dr Narajos's review of the A-level drawings. New drawings are in `public/assets/gcse-learn-biology-drawings.js`.
+
+- **Lessons that had no drawing (6 added):** diffusion; a bacterial cell; meiosis; putting the insulin gene into bacteria; the carbon cycle; negative feedback for thyroxine.
+- **Redrawn (6):**
+  - Active transport was an arrow drawn across a bar chart. It now shows a root hair cell in soil, with few ions outside and many inside.
+  - Alveolus: gases moved between a dome and a flat tube. It now has a wall one cell thick and a capillary that curves round it.
+  - Enzyme: now a circle with a wedge-shaped active site (Dr Narajos's preferred style).
+  - Xylem and phloem were arrows with words only. They are now two tubes in a plant.
+  - Reflex arc was a list of boxes. It now follows Dr Narajos's whiteboard drawing: each neurone named in its own colour, cell body of the sensory neurone on a stalk, cup-shaped ends.
+  - Synapse: neurones have rounded ends, and the arrow shows the chemical diffusing across.
+- **Labels** in the other Biology drawings are in lower case, except graph axes, headings in flow charts and abbreviations.
+- **Meiosis:** two chromatids have swapped their tips, because without this the four gametes in the drawing would be two identical pairs.
+- **Checked and kept:** the other 35 drawings and graphs.
+
 ## 23 December 2026: GCSE figures for the weakest Year 11 topics
 
 The owner chose to redraw all six figures on the shortlist and add the missing osmosis graph. The figures on 28 GCSE Learn pages and 5 by-year lessons (ions and formulae, moles, acids, electrolysis, osmosis practical) were looked at by eye first; most were sound.
