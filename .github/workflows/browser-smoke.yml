@@ -556,7 +556,9 @@ jobs:
       - name: Test course front pages
         run: node scripts/check-course-fronts.mjs
       - name: Test GCSE Combined and Triple
-        run: node scripts/check-gcse-course-choice.mjs
+        run: |
+          node scripts/check-gcse-course-choice.mjs
+          node scripts/check-triple-space-browser.mjs
       - name: Test GCSE subject and tier across study resources
         run: node scripts/check-gcse-resource-navigation.mjs
       - name: Test Human Biology course, topic and route navigation
