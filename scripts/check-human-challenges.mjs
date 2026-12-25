@@ -173,6 +173,8 @@ for(const section of map){
 for(const section of ["3.1","3.2.1","3.2.2"]){
  assert(db.questions.filter(q=>q.unit==="f171"&&q.section===section).length>=3,"F171 immunology topic needs several question checks: "+section);
 }
+// The page address only opens ids made of these characters.
+for(const q of db.questions)assert.match(q.id,/^[A-Za-z0-9.-]+$/,q.id+": id cannot be opened by direct link");
 for(const q of db.questions){
  assert(!ids.has(q.id),"Duplicate question ID: "+q.id);ids.add(q.id);
  assert(validUnits.has(q.unit),"Missing/incorrect unit: "+q.id);

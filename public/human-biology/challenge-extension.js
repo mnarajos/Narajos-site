@@ -1489,11 +1489,11 @@ additions.push({
  misconception:"Mitochondria release energy; they do not make it, and they do not move substances themselves.",hintCue:"Which organelle releases energy, and which process in the stem needs it?"
 },{
  id:"f170-hepatocyte-rer-id",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"single",level:"core",
- figure:{src:"/assets/micrographs/hb-hepatocyte-tem.webp",width:720,height:798,
-  alt:"An electron micrograph of part of a liver cell. Rounded and elongated profiles coloured green lie in the cytoplasm, and a blue-tinted nucleus edge is at the left. Between them are pale, branching membrane-bound spaces with small dark dots along their edges. A 1 micrometre scale bar is at the bottom right.",
-  credit:"Bochimoto and colleagues, PLoS ONE 2017",licenceName:"CC BY 4.0",adaptation:"Normal pig liver cell, cropped and resized; green and blue colours are the authors' own",
+ figure:{src:"/assets/micrographs/hb-hepatocyte-rer-close.webp",width:640,height:540,
+  alt:"A close view inside a liver cell. Pale channels are surrounded by membranes lined with small dark dots. X points to one of these membranes. Parts of green organelles are at the edges.",
+  credit:"Bochimoto and colleagues, PLoS ONE 2017",licenceName:"CC BY 4.0",adaptation:"Normal pig liver cell; part cropped, enlarged and labelled X; green colour is the authors' own",
   source:"https://commons.wikimedia.org/wiki/File:Hepatocito_TEM.png",licence:"https://creativecommons.org/licenses/by/4.0/"},
- stem:"The micrograph shows part of a liver cell. The pale branching membranes have small dark dots, which are ribosomes. Which organelle is this?",
+ stem:"X points to a membrane lined with small dark dots. The dots are ribosomes. Which organelle is this membrane part of?",
  options:["Rough endoplasmic reticulum","Smooth endoplasmic reticulum","Golgi body","Mitochondrion"],correct:0,
  model:"Membranes with ribosomes attached are rough endoplasmic reticulum.",
  explain:"Rough endoplasmic reticulum has ribosomes on its surface, which look like small dark dots on the membranes. Smooth endoplasmic reticulum has none.",
