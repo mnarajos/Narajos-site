@@ -8375,6 +8375,10 @@ Changes marked (T) were asked for by Dr Narajos after seeing the drawings.
 - **Villus:** now shows the single layer of epithelial cells, microvilli, a continuous capillary loop and a central lacteal. The lumen is at the top. The capillary is one colour, because the figure is not about oxygenation (T).
 - **Science Dictionary:** 13 pictures copied from lesson drawings retaken with `scripts/capture-keyword-drawings.mjs`: apex of the heart, SAN, AVN, ATP, eukaryotic cell, prokaryotic cell, competitive and non-competitive inhibition, DCPIP, transcription, gill filament, independent segregation and villus.
 
+## 25 December 2026: forces and waves lessons that had no still drawing
+
+Eleven drawings in ten GCSE Learn lessons (acceleration, its practical, Newton's first and second laws, speed, reaction time, vectors, EM hazards, EM uses, wave speed practical). Each was viewed at 320 px and 375 px. Division in captions uses the shared stacked fraction marker.
+
 ## 25 December 2026: GCSE Biology Learn drawings
 
 Every drawing in the 75 GCSE Biology Learn lessons was looked at at phone width, using the rules from Dr Narajos's review of the A-level drawings. New drawings are in `public/assets/gcse-learn-biology-drawings.js`.

@@ -272,3 +272,178 @@ export function waveSpeed() {
       `, 320, 174),
     ["At 4 Hz, four waves are made each second. So the front of the wave travels 12 m in 1 s.", "wave speed = frequency × wavelength", "wave speed = 4 × 3", "wave speed = 12 m/s"]);
 }
+
+// ---- Lessons that had no still drawing ----
+
+const STEEL = "#59636f", WOOD = "#d9b98a", BRASS = "#d9c27a", BRASS_EDGE = "#7d6a2c", SKIN = "#f0c9a8";
+const box = (x, y, w, h, fill = FILL, edge = K, width = 2, round = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${round}" fill="${fill}" stroke="${edge}" stroke-width="${width}"/>`;
+const dot = (x, y, r, fill = K, edge = fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${edge}" stroke-width="2"/>`;
+const pulley = (x, y) => `${dot(x, y, 12, "#eef1f4", STEEL)}${dot(x, y, 3, STEEL)}`;
+// A slotted mass on a hanger, hanging from (x, y).
+const hanger = (x, y, discs = 3) => `${line(x, y, x, y + 16 + discs * 12, STEEL, 2.5)}${Array.from({length: discs}, (_, n) => box(x - 14, y + 16 + n * 12, 28, 11, BRASS, BRASS_EDGE, 1.5)).join("")}`;
+
+export function accelerationGraph() {
+  const X = t => 56 + t * 56, Y = v => 232 - v * 7;
+  const ticks = [0, 1, 2, 3, 4].map(t => `${line(X(t), 232, X(t), 237, K, 1.5)}${lab(X(t), 254, t, "middle", 14)}`).join("")
+    + [0, 5, 10, 15, 20, 25].map(v => `${line(51, Y(v), 56, Y(v), K, 1.5)}${line(56, Y(v), X(4), Y(v), GRID, 1)}${lab(46, Y(v) + 5, v, "end", 14)}`).join("");
+  return working("The gradient gives the acceleration",
+    diagram("A velocity–time graph. The line goes straight from 5 metres per second at 0 seconds to 25 metres per second at 4 seconds. A dashed triangle shows the change in velocity, 20 metres per second, and the time, 4 seconds.", `
+      ${ticks}${axes(56, 40, 232, 296)}
+      ${line(X(0), Y(5), X(4), Y(25), BLUE, 4)}${dashed(`M${X(0)} ${Y(5)}H${X(4)}V${Y(25)}`, F)}
+      ${lab(X(2), Y(5) + 20, "time = 4 s")}${lab(X(4) - 8, Y(12), "change = 20 m/s", "end", 15)}
+      ${lab(8, 24, "velocity in m/s", "start", 15)}${lab(176, 276, "time in s", "middle", 15)}
+      `, 320, 284),
+    ["a = ⟦Δv|t⟧", "a = ⟦25 − 5|4⟧", "a = ⟦20|4⟧", "a = 5 m/s²"]);
+}
+
+export function trolleySetup() {
+  return picture("Trolley, pulley and hanging masses",
+    diagram("A trolley on a runway on a bench. A card on top of the trolley passes through a light gate. A string goes from the trolley over a pulley at the end of the runway to masses hanging on a hanger.", `
+      ${box(8, 148, 250, 14, WOOD, BRASS_EDGE)}${line(16, 162, 16, 250, STEEL, 6)}${line(240, 162, 240, 250, STEEL, 6)}
+      ${box(48, 112, 80, 24, "#c94f43", "#7a2a22")}${dot(64, 140, 8, "#333")}${dot(112, 140, 8, "#333")}
+      ${box(66, 82, 40, 30, "#fff")}
+      <path d="M156 148V58H86V90" fill="none" stroke="${STEEL}" stroke-width="5"/>${box(75, 88, 22, 16, "#333")}${dot(86, 96, 3, "#e5483b")}
+      ${line(128, 120, 262, 120, K, 1.6)}<path d="M262 120a12 12 0 0 1 12 12" fill="none" stroke="${K}" stroke-width="1.6"/>
+      ${line(258, 148, 262, 132, STEEL, 4)}${pulley(262, 132)}${hanger(274, 132)}
+      ${lab(80, 30, "light gate")}${lead(80, 36, 86, 92)}
+      ${lab(10, 72, "card", "start")}${lead(40, 76, 70, 108)}
+      ${lab(212, 98, "string")}${lead(210, 102, 196, 119)}
+      ${lab(312, 98, "pulley", "end")}${lead(288, 104, 267, 126)}
+      ${lab(88, 196, "trolley")}${lead(88, 180, 88, 126)}
+      ${lab(188, 196, "runway")}${lead(188, 180, 188, 156)}
+      ${lab(312, 224, "masses", "end")}${lead(286, 208, 278, 180)}
+      `, 320, 254),
+    "The weight of the hanging masses is the force. The card breaks the light beam, so the light gate and data logger can measure the speed. Using two light gates, or a card with two sections, gives the acceleration.");
+}
+
+export function balancedMotion() {
+  const block = (y, title, speed) => `${lab(10, y, title, "start")}${box(122, y + 26, 76, 40)}${line(20, y + 67, 300, y + 67, STEEL, 2)}
+    ${speed ? `${arrow(122, y + 46, 62, y + 46, F)}${arrow(198, y + 46, 258, y + 46, F)}${lab(92, y + 36, "resistive", "middle", 15)}${lab(236, y + 36, "driving", "middle", 15)}` : ""}
+    ${lab(160, y + 92, speed ? "constant velocity" : "stays still")}`;
+  return picture("No resultant force",
+    diagram("Top: a box at rest with no resultant force stays still. Bottom: a box that is already moving has a driving force and a resistive force of the same size, so it keeps moving at a constant velocity.", `
+      ${block(20, "at rest", false)}${block(140, "already moving", true)}
+      `, 320, 248),
+    "In both, the resultant force is zero. The motion does not change. A moving object does not need a resultant force to keep it moving.");
+}
+
+export function forceAndMass() {
+  const trolley = (y, mass, a) => `${lab(10, y, `mass = ${mass} kg`, "start")}${box(60, y + 30, 70, 20 + mass * 10, "#c94f43", "#7a2a22")}
+    ${dot(74, y + 60 + mass * 10, 9, "#333")}${dot(116, y + 60 + mass * 10, 9, "#333")}${line(20, y + 70 + mass * 10, 300, y + 70 + mass * 10, STEEL, 2)}
+    ${arrow(130, y + 42, 210, y + 42, F)}${lab(220, y + 47, "10 N", "start")}
+    ${arrow(196, y + 18, 196 + a * 9, y + 18, BLUE)}${lab(186, y + 23, `a = ${a} m/s²`, "end", 15)}`;
+  return working("The same force on a bigger mass",
+    diagram("Two trolleys each pulled by a 10 newton force. The 1 kilogram trolley accelerates at 10 metres per second squared. The 2 kilogram trolley accelerates at 5 metres per second squared.", `
+      ${trolley(20, 1, 10)}${trolley(140, 2, 5)}
+      `, 320, 236),
+    ["F = m a", "a = ⟦F|m⟧", "1 kg: a = ⟦10|1⟧ = 10 m/s²", "2 kg: a = ⟦10|2⟧ = 5 m/s²"]);
+}
+
+export function distanceTimeGraph() {
+  const X = t => 46 + t * 8.5, Y = d => 232 - d * 1.8;
+  const ticks = [0, 10, 20, 30].map(t => `${line(X(t), 232, X(t), 237, K, 1.5)}${lab(X(t), 254, t, "middle", 14)}`).join("")
+    + [0, 25, 50, 75, 100].map(d => `${line(41, Y(d), 46, Y(d), K, 1.5)}${line(46, Y(d), X(30), Y(d), GRID, 1)}${lab(37, Y(d) + 5, d, "end", 14)}`).join("");
+  return working("Reading a distance–time graph",
+    diagram("A distance–time graph in three parts. From 0 to 10 seconds a sloping line rises to 25 metres. From 10 to 20 seconds the line is horizontal. From 20 to 30 seconds a steeper line rises to 100 metres.", `
+      ${ticks}${axes(46, 36, 232, 310)}
+      <path d="M${X(0)} ${Y(0)}L${X(10)} ${Y(25)}H${X(20)}L${X(30)} ${Y(100)}" fill="none" stroke="${BLUE}" stroke-width="4"/>
+      ${lab(X(8), Y(48), "slow", "middle", 15)}${lead(X(8), Y(44), X(6), Y(16))}
+      ${lab(X(15), Y(5), "stationary", "middle", 15)}${lead(X(15), Y(11), X(15), Y(24))}
+      ${lab(X(20), Y(78), "faster", "middle", 15)}${lead(X(21.5), Y(74), X(25), Y(63))}
+      ${lab(8, 22, "distance in m", "start", 15)}${lab(174, 276, "time in s", "middle", 15)}
+      `, 320, 284),
+    ["speed = ⟦distance|time⟧", "slow: speed = ⟦25|10⟧ = 2.5 m/s", "faster: speed = ⟦75|10⟧ = 7.5 m/s"]);
+}
+
+export function rulerDrop() {
+  // Finger and thumb of the catcher, seen from the front, either side of the ruler.
+  const catcher = (x, y, gap) => `${box(x - gap - 34, y - 9, 34, 18, SKIN, "#a9714b", 2, 9)}${box(x + gap, y - 9, 34, 18, SKIN, "#a9714b", 2, 9)}`;
+  const ruler = (x, zero) => `${box(x - 12, zero - 150, 24, 160, "#fbeea8", BRASS_EDGE, 1.5, 2)}${Array.from({length: 16}, (_, n) => line(x - 12, zero - n * 9, x - (n % 5 ? 6 : 1), zero - n * 9, K, 1)).join("")}${lab(x + 3, zero + 5, "0", "middle", 13)}`;
+  return picture("The ruler drop test",
+    diagram("Left: before the drop, the zero mark of a vertical ruler is level with the finger and thumb, which are open either side of it. Right: after the drop, the finger and thumb have closed on the ruler higher up the scale. The distance from the zero mark to the catch is the distance the ruler fell.", `
+      ${lab(80, 18, "before")}${lab(230, 18, "caught")}
+      ${ruler(80, 188)}${catcher(80, 188, 22)}
+      ${ruler(230, 264)}${catcher(230, 188, 12)}
+      ${dashed("M172 188H218M186 264H218", F)}${arrow(180, 188, 180, 264, F, 2.4, true)}${lab(170, 222, "distance", "end", 15)}${lab(170, 241, "fallen", "end", 15)}
+      ${lab(80, 276, "zero level with")}${lab(80, 296, "finger and thumb")}
+      `, 320, 304),
+    "Do not warn the person when you let go. Repeat and take a mean. A bigger distance means a longer reaction time.");
+}
+
+export function vectorArrows() {
+  const grid = Array.from({length: 10}, (_, n) => line(20 + n * 30, 20, 20 + n * 30, 200, GRID, 1)).join("") + Array.from({length: 7}, (_, n) => line(20, 20 + n * 30, 290, 20 + n * 30, GRID, 1)).join("");
+  return picture("Vectors drawn to scale",
+    diagram("Three arrows on squared paper, where one square is 5 newtons. A 10 newton force to the right is two squares long. A 20 newton force to the right is four squares long. A 15 newton force upwards is three squares long.", `
+      ${grid}
+      ${arrow(50, 50, 110, 50, F, 4)}${lab(122, 56, "10 N to the right", "start", 15)}
+      ${arrow(50, 110, 170, 110, F, 4)}${lab(182, 116, "20 N", "start", 15)}
+      ${arrow(230, 200, 230, 110, F, 4)}${lab(222, 165, "15 N up", "end", 15)}
+      ${arrow(50, 222, 80, 222, K, 2, true)}${lab(92, 228, "1 square = 5 N", "start", 15)}
+      `, 320, 236),
+    "The length of the arrow shows the size. The way it points shows the direction. Twice the force is drawn twice as long.");
+}
+
+// Seven bands of the spectrum, from lowest to highest frequency.
+const BANDS = [["radio", "broadcasting"], ["microwaves", "satellites, cooking"], ["infrared", "heaters, cameras"], ["visible light", "fibre optics"], ["ultraviolet", "lamps, sun tanning"], ["X-rays", "medical images"], ["gamma rays", "treating cancer"]];
+const bandColours = ["#eef4fa", "#e1ecf6", "#d4e4f2", "#fff3c4", "#e9dcf5", "#f6d9d5", "#f0c4be"];
+
+export function emHarm() {
+  const rows = BANDS.map(([name], n) => `${box(58, 30 + n * 32, 120, 32, bandColours[n], STEEL, 1, 0)}${lab(118, 51 + n * 32, name, "middle", 15)}`).join("");
+  return picture("Which waves can harm us",
+    diagram("The electromagnetic spectrum drawn as a column from radio waves at the top to gamma rays at the bottom. Frequency increases downwards. Ultraviolet is linked to sunburn, ageing skin and skin cancer. X-rays and gamma rays are ionising and can cause mutations and cancer.", `
+      ${rows}
+      ${arrow(34, 34, 34, 250, K, 2.4)}<text transform="translate(22 142) rotate(-90)" fill="${K}" font-size="15" text-anchor="middle" font-weight="600">higher frequency</text>
+      ${lab(190, 170, "sunburn,", "start", 15)}${lab(190, 188, "skin cancer", "start", 15)}
+      <path d="M184 192h8v60h-8" fill="none" stroke="${K}" stroke-width="1.5"/>${lab(200, 208, "ionising:", "start", 15)}${lab(200, 226, "mutations,", "start", 15)}${lab(200, 244, "cancer", "start", 15)}
+      `, 320, 262),
+    "The higher the frequency, the more damage the waves can do.");
+}
+
+export function emUses() {
+  const rows = BANDS.map(([name, use], n) => `${box(36, 12 + n * 36, 112, 36, bandColours[n], STEEL, 1, 0)}${lab(92, 35 + n * 36, name, "middle", 15)}${lab(158, 35 + n * 36, use, "start", 15)}`).join("");
+  return picture("One use for each type of wave",
+    diagram("The electromagnetic spectrum from radio waves to gamma rays with one use beside each: radio for broadcasting, microwaves for satellites and cooking, infrared for heaters and cameras, visible light for fibre optics, ultraviolet for lamps and sun tanning, X-rays for medical images and gamma rays for treating cancer.", `
+      ${rows}
+      ${arrow(18, 16, 18, 260, K, 2.4)}<text transform="translate(11 138) rotate(-90)" fill="${K}" font-size="13" text-anchor="middle" font-weight="600">higher frequency</text>
+      `, 320, 272),
+    "Frequency increases and wavelength decreases going down the list.");
+}
+
+export function rippleTank() {
+  return picture("A ripple tank",
+    diagram("A lamp above a shallow glass tank of water. A motor on a bar makes a wooden rod dip into the water and make waves. A white screen underneath the tank shows the wave shadows as bright and dark lines.", `
+      ${dot(170, 34, 16, "#ffe38a", BRASS_EDGE)}${box(160, 12, 20, 9, STEEL, STEEL)}
+      ${dashed("M158 46L70 220M182 46L270 220", "#b59a2f")}
+      <path d="M62 116V146H278V116" fill="none" stroke="${STEEL}" stroke-width="4"/>
+      <path d="M64 130q8-6 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0V144H64z" fill="#bcdcf2" stroke="${BLUE}" stroke-width="1.5"/>
+      ${box(66, 94, 74, 9, WOOD, BRASS_EDGE)}${box(88, 76, 30, 18, "#333")}${box(70, 103, 10, 28, WOOD, BRASS_EDGE)}
+      ${line(78, 146, 66, 214, STEEL, 4)}${line(262, 146, 274, 214, STEEL, 4)}
+      ${box(34, 220, 272, 10, "#fff")}
+      ${[0, 1, 2, 3, 4, 5].map(n => line(96 + n * 30, 225, 110 + n * 30, 225, "#555", 6)).join("")}
+      ${lab(232, 30, "lamp", "start")}${lead(228, 28, 182, 32)}
+      ${lab(20, 62, "motor", "start")}${lead(48, 66, 92, 84)}
+      ${lab(10, 182, "rod", "start")}${lead(28, 166, 74, 126)}
+      ${lab(312, 92, "water", "end")}${lead(290, 98, 246, 138)}
+      ${lab(170, 256, "screen with wave shadows")}${lead(170, 240, 170, 227)}
+      `, 320, 264),
+    "Measure across ten waves and divide by 10 to find the wavelength. Then use wave speed = frequency × wavelength.");
+}
+
+export function stringWaves() {
+  const up = x0 => `M${x0} 100q40 -44 80 0`, down = x0 => `M${x0} 100q40 44 80 0`;
+  return picture("Waves on a string",
+    diagram("A vibration generator connected to a signal generator shakes one end of a string. The string passes over a pulley and is pulled tight by hanging masses. The string vibrates in three loops. Each loop is half a wavelength.", `
+      ${box(6, 160, 270, 12, WOOD, BRASS_EDGE)}
+      ${box(12, 112, 36, 48, "#333")}${line(30, 112, 30, 100, STEEL, 5)}
+      <path d="${up(30)}${down(110)}${up(190)}" fill="none" stroke="${BLUE}" stroke-width="3"/>
+      <path d="${down(30)}${up(110)}${down(190)}" fill="none" stroke="${BLUE}" stroke-width="1.6" stroke-dasharray="5 4"/>
+      ${line(270, 100, 282, 100, K, 1.6)}<path d="M282 100a12 12 0 0 1 12 12" fill="none" stroke="${K}" stroke-width="1.6"/>
+      ${line(270, 160, 282, 112, STEEL, 4)}${pulley(282, 112)}${hanger(294, 112)}
+      ${[30, 110, 190, 270].map(x => dot(x, 100, 4)).join("")}
+      ${dashed("M110 92V46M190 92V46")}${arrow(110, 54, 190, 54, F, 2.4, true)}${lab(150, 28, "half a")}${lab(150, 46, "wavelength")}
+      ${lab(52, 40, "node")}${lead(48, 46, 31, 95)}
+      ${lab(10, 196, "vibration", "start")}${lab(10, 215, "generator", "start")}${lead(30, 180, 30, 148)}
+      ${lab(312, 215, "masses", "end")}${lead(292, 198, 294, 160)}
+      `, 320, 226),
+    "The signal generator sets the frequency. Measure from the first node to the last and divide by the number of loops. Double that to get the wavelength.");
+}
