@@ -1,10 +1,11 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 import { pressHint, waitForGood, waitForHint } from './alevel-test-waits.mjs';
 
-const source = readFileSync('public/alevel/index.html', 'utf8');
+const source = alevelSource();
 const sourceSection = source.slice(source.indexOf('{id:"ctx2"'), source.indexOf('\n  ]},', source.indexOf('{id:"ctx2"')));
 assert.equal((sourceSection.match(/"alt":"c2mag"/g) || []).length, 2, 'both fixed magnification variants remain');
 assert.equal((sourceSection.match(/"methodHint":"Use magnification = image size ÷ actual size\./g) || []).length, 2, 'both variants have the authored method cue');

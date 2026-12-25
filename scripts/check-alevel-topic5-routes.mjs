@@ -1,5 +1,6 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
-import {existsSync,readFileSync} from 'node:fs';
+import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 const ids=['lightdep','chemios','calvin','limiting','chromat','dcpip','glycolysis','anaerobic','krebs','oxphos','substrates','respiro','biomass','productivity','farming','nitrogen','phosphorus','fertil'];
@@ -59,7 +60,7 @@ try{
  }
  assert.deepEqual(errors,[]);await page.close();
  // Cover every distinct question-specific destination, including worked-example query variants.
- const source=readFileSync('public/alevel/index.html','utf8');
+ const source=alevelSource();
  const topicSource=source.slice(source.indexOf('DATA.a5={'),source.indexOf('DATA.a6={'));
  const targets=[...new Set(Array.from(topicSource.matchAll(/"teaching":"([^"]+)"/g),m=>m[1]))].sort();
  const reviewedTargets=['#catchup-a5-biomass','#catchup-a5-calvin','#catchup-a5-chemios','#catchup-a5-ctx5','#catchup-a5-farming','#catchup-a5-glycolysis','#catchup-a5-limiting','#catchup-a5-nitrogen','#catchup-a5-oxphos','#catchup-a5-substrates','#practical-7?route=learn&task=learn-rf','#practical-7?route=learn&task=learn-setup','#practical-8','#practical-8-simulation','#practical-9','#practice-prodeff?example=consumer','#practice-prodeff?example=eff','#practice-prodeff?example=npp','#practice-respvol','#practice-rf'].sort();

@@ -1,10 +1,11 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
-import {existsSync,readFileSync} from 'node:fs';
+import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {servePublic} from './browser-test-site.mjs';
 import {findQuestion} from './alevel-pairs-route-checks.mjs';
-const source=readFileSync('public/alevel/index.html','utf8');
+const source=alevelSource();
 assert.match(source,/In eukaryotic cells, <b>transcription<\/b> happens in the nucleus/);
 assert.match(source,/A DNA template strand reads 3′–TAC AAA CCG–5′.*mRNA sequence 5′ → 3′/);
 assert.match(source,/3′–TAC AAA CCG–5′ gives 5′–AUG UUU GGC–3′/);

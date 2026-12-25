@@ -16,7 +16,7 @@ try {
       body=body.replace(marker,`if(window.name==="kstest")window.__auditLimit=(i)=>{let found=[];Object.keys(DATA).forEach(t=>(DATA[t].concepts||[]).forEach(c=>(c.qs||[]).forEach(q=>{if(q.fig==='limitGraph')found.push([t,c,q])})));let [t,c,q]=found[i];startLesson(t,c);L.queue=[q,DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();return L.cur.q};${marker}`);
       await route.fulfill({response,body});
     });
-    await page.addInitScript(()=>{window.name='kstest';});await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});
+    await page.addInitScript(()=>{window.name='kstest';});await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ALevelStart?.stage===3);
     for(let i=0;i<5;i++) {
       const q=await page.evaluate(i=>window.__auditLimit(i),i);assert.equal(q.fig,'limitGraph');
       const cap=page.locator('figure .rate-axis-caption');

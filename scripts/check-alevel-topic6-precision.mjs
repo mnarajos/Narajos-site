@@ -1,3 +1,4 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -6,7 +7,7 @@ import {findQuestion} from './alevel-pairs-route-checks.mjs';
 
 // Preserve the keyed positions while checking all related variants, not just
 // whichever question the rotating lesson happens to display during a run.
-const source=readFileSync('public/alevel/index.html','utf8');
+const source=alevelSource();
 function questions(start,end){
  const fragment=source.slice(source.indexOf(`{id:"${start}"`),source.indexOf(`{id:"${end}"`));
  assert(fragment.length>0,`${start}: source section exists`);

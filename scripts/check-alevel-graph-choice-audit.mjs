@@ -22,7 +22,7 @@ try {
       await route.fulfill({response,body});
     });
     await page.addInitScript(()=>{window.name='kstest';});
-    await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});
+    await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ALevelStart?.stage===3);
     for(const entry of cases) {
       await page.waitForTimeout(350);
       const q=await page.evaluate(x=>window.__auditShow(x.topic,x.concept,x.index),entry);

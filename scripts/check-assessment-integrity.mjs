@@ -1,3 +1,4 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import vm from "node:vm";
@@ -39,7 +40,7 @@ assert.equal(lessonEvidence(proseOnly).checked,0);
 assert.equal(lessonEvidence(proseOnly).independent,0);
 assert(parse("0.1 kg","mm").incompatibleUnit && !parse("","mm").incompatibleUnit);
 
-const html=read("alevel/index.html");
+const html=alevelSource();
 // The cards and answer rules are in flashcard-data.js; the matcher is shared; the page wires them together.
 vm.createContext(context);
 vm.runInContext(read("assets/flashcard-match.js"),context);

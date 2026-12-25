@@ -1,6 +1,7 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
-const source=readFileSync('public/alevel/index.html','utf8');
+import {existsSync} from 'node:fs';
+const source=alevelSource();
 assert.match(source,/More IAA is measured on the shaded side in light/);
 assert.match(source,/endpoint measurements are consistent with redistribution but do not by themselves show movement/);
 assert.match(source,/sufficiently high concentrations can inhibit it/);

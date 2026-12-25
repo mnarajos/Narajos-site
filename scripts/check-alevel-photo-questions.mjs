@@ -68,7 +68,7 @@ try {
     await route.fulfill({response, body: body.replace(marker, () => `if(window.name==="kstest")window.__photoQuestion=function(t,id,stem){S.tier="FH";var c=DATA[t].byId[id];startLesson(t,c);
       L.queue=[c.qs.find(function(x){return x.q===stem;})];L.i=0;L.total=1;L.first=new Map();L.retried=new Set();L.phase="q";showQ();return c.qs.length;};${marker}`)});
   });
-  await page.goto(base + '/alevel/', {waitUntil: 'domcontentloaded'});
+  await page.goto(base + '/alevel/', {waitUntil: 'domcontentloaded'});await page.waitForFunction(()=>window.ALevelStart?.stage===3);
   for (const [lesson, q] of questions) {
     const at = lesson.indexOf('-'), name = lesson + ' photo question';
     const total = await page.evaluate(args => window.__photoQuestion(...args), [lesson.slice(0, at), lesson.slice(at + 1), q.q]);

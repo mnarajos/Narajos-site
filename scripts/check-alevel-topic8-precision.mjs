@@ -1,3 +1,4 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -7,7 +8,7 @@ import {findQuestion,checkQuestionReturns} from './alevel-pairs-route-checks.mjs
 
 // Assert the original question positions and keyed answers as well as every
 // corrected distractor and explanation, independent of the shuffled UI order.
-const source=readFileSync('public/alevel/index.html','utf8');
+const source=alevelSource();
 function section(start,end){
  const from=source.indexOf(`{id:"${start}"`),to=source.indexOf(`{id:"${end}"`,from);
  assert(from>=0&&to>from,`${start} source section exists`);

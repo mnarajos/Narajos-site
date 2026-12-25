@@ -1,5 +1,6 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
-import {existsSync,readFileSync} from 'node:fs';
+import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {servePublic} from './browser-test-site.mjs';
@@ -122,7 +123,7 @@ try{
   }finally{await page.close();}
  }
  // The two legacy questions retain their original keys and are checked in the UI.
- const source=readFileSync('public/alevel/index.html','utf8').split('\n');
+ const source=alevelSource().split('\n');
  const fract=source.find(line=>line.includes('A student homogenised leaf tissue in distilled water'));
  const ctx=source.find(line=>line.includes('A student homogenised liver cells in a solution with a less negative water potential than the mitochondria'));
  assert.match(fract,/"opts":\["They would swell and could burst".*"a":0.*"a2":0.*swell and may burst/);
