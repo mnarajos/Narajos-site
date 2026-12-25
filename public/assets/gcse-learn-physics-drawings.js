@@ -298,22 +298,24 @@ export function accelerationGraph() {
 
 export function trolleySetup() {
   // Labels sit beside the parts, with no label lines.
-  const gate = x => `${line(x, 150, x, 108, STEEL, 4)}${box(x - 8, 88, 16, 32, "#2b2f33", "#111", 1.5, 3)}${dot(x, 104, 3, "#e5483b")}`;
+  const gate = x => `${line(x, 150, x, 104, STEEL, 4)}${box(x - 9, 66, 18, 42, "#2b2f33", "#111", 1.5, 3)}${dot(x, 92, 3, "#e5483b")}`;
   return working("Trolley, light gates and hanging masses",
     diagram("A trolley with an upright card on a runway on a bench. A string goes from the trolley over a pulley clamped at the end of the bench to masses hanging on a hanger. The card passes through two light gates, which are wired to a data logger.", `
       ${line(24, 166, 24, 270, "#a07c4f", 9)}${line(262, 166, 262, 270, "#a07c4f", 9)}
-      ${box(8, 152, 270, 15, WOOD, BRASS_EDGE)}${box(14, 146, 254, 7, "#c9ced4", STEEL, 1.2, 2)}
+      ${box(8, 152, 270, 21, WOOD, BRASS_EDGE)}${box(14, 146, 254, 7, "#c9ced4", STEEL, 1.2, 2)}
       ${gate(174)}${gate(230)}
-      <path d="M174 120C174 205 130 186 130 212M230 120C230 200 190 188 190 212" fill="none" stroke="#333" stroke-width="1.6"/>
-      ${box(46, 92, 24, 34, "#fff", K, 1.6, 1)}${box(30, 124, 68, 14, "#c94f43", "#7a2a22")}${dot(44, 140, 7, "#333")}${dot(84, 140, 7, "#333")}
+      <path d="M174 150C174 205 130 186 130 212M230 150C230 205 190 188 190 212" fill="none" stroke="#333" stroke-width="1.6"/>
+      ${box(46, 78, 24, 32, "#fff", K, 1.6, 1)}${box(30, 110, 68, 28, "#c94f43", "#7a2a22")}${dot(44, 140, 7, "#333")}${dot(84, 140, 7, "#333")}
       ${line(98, 128, 284, 128, K, 1.4)}<path d="M284 128a11 11 0 0 1 11 11" fill="none" stroke="${K}" stroke-width="1.4"/>
       ${line(272, 158, 284, 139, STEEL, 5)}${box(264, 150, 16, 20, STEEL, "#333", 1.2, 2)}${pulley(284, 139)}
       ${hanger(295, 139, 0)}${line(295, 155, 295, 196, K, 1.4)}${hanger(295, 190, 3)}
       ${box(112, 212, 96, 46, "#dfe4e9", STEEL, 2, 6)}${box(122, 220, 46, 22, "#cfe8d4", "#4d6b57", 1.2, 2)}${dot(188, 231, 6, "#555")}
-      ${arrow(46, 84, 70, 84, K, 1.4, true)}${lab(58, 76, "card 10 cm")}${lab(103, 144, "trolley", "start", 16)}
-      ${lab(202, 76, "light gates")}${lab(124, 119, "string")}${lab(296, 119, "pulley")}${lab(62, 188, "runway")}
-      ${lab(318, 266, "masses", "end")}${lab(160, 278, "data logger")}
-      `, 320, 288),
+      ${line(47, 71, 69, 71, K, 1.3)}<path d="M46 71l5-3v6zM70 71l-5-3v6z" fill="${K}"/>${lab(58, 62, "card 10 cm")}
+      ${lab(64, 129, "trolley", "middle", 16).replace("<text ", '<text style="fill:#fff" ')}
+      <text x="134" y="133" text-anchor="middle" font-size="16" font-weight="600" fill="${K}" stroke="#f4f8f7" stroke-width="5" paint-order="stroke">string</text>
+      ${lab(202, 56, "light gates")}${lab(296, 119, "pulley")}${lab(72, 168, "runway", "middle", 15)}
+      ${lab(299, 265, "masses")}${lab(160, 278, "data logger")}
+      `, 332, 288),
     ["The hanging masses pull the trolley.", "Each gate gives a speed:", "speed = ⟦card length|time⟧", "The data logger also times gate to gate:", "acceleration = ⟦change in speed|time⟧"]);
 }
 
