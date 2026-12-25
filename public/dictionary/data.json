@@ -24772,6 +24772,126 @@
       "aliases": [],
       "links": [],
       "triple": true
+    },
+    {
+      "id": "SCI-1716",
+      "term": "moment of a force",
+      "sense": "Physics",
+      "definition": "The turning effect of a force about a pivot, equal to force multiplied by perpendicular distance from the pivot to the force's line of action.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [
+        "moment",
+        "turning moment"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1717",
+      "term": "pivot",
+      "sense": "Physics",
+      "definition": "The point about which an object turns.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [
+        "fulcrum"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1718",
+      "term": "lever",
+      "sense": "Physics",
+      "definition": "A rigid object that turns about a pivot and can transmit the turning effect of a force.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1719",
+      "term": "gear",
+      "sense": "Physics",
+      "definition": "A toothed wheel that can transmit a turning effect to another gear.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1720",
+      "term": "fluid",
+      "sense": "Physics",
+      "definition": "A substance that can flow, such as a liquid or a gas.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1721",
+      "term": "upthrust",
+      "sense": "Physics",
+      "definition": "The resultant upward force on an object caused by pressure differences in a fluid.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [
+        "air pressure"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1722",
+      "term": "atmospheric pressure",
+      "sense": "Physics",
+      "definition": "The pressure caused by particles of air colliding with a surface.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1723",
+      "term": "braking force",
+      "sense": "Physics",
+      "definition": "A force that opposes a vehicle's motion when its brakes are applied.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [],
+      "links": []
     }
   ]
 }

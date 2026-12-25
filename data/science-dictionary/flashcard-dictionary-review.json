@@ -12230,6 +12230,206 @@
       "definition": null,
       "result": "no-entry",
       "reason": "This card recalls an outcome of two processes rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-011",
+      "q": "What is the turning effect of a force about a pivot called?",
+      "a": "Moment",
+      "entry": "SCI-1716",
+      "definition": "The turning effect of a force about a pivot, equal to force multiplied by perpendicular distance from the pivot to the force's line of action.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-012",
+      "q": "What is the equation for the moment of a force?",
+      "a": "moment = force × perpendicular distance",
+      "entry": "SCI-1716",
+      "definition": "The turning effect of a force about a pivot, equal to force multiplied by perpendicular distance from the pivot to the force's line of action.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-013",
+      "q": "What distance is used to calculate the moment of a force?",
+      "a": "Perpendicular distance from pivot to line of action",
+      "entry": "SCI-1716",
+      "definition": "The turning effect of a force about a pivot, equal to force multiplied by perpendicular distance from the pivot to the force's line of action.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-014",
+      "q": "What is the unit of a moment of a force?",
+      "a": "Newton metre",
+      "entry": "SCI-1716",
+      "definition": "The turning effect of a force about a pivot, equal to force multiplied by perpendicular distance from the pivot to the force's line of action.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-015",
+      "q": "For a balanced object, how do clockwise and anticlockwise moments compare?",
+      "a": "They are equal",
+      "entry": "SCI-1716",
+      "definition": "The turning effect of a force about a pivot, equal to force multiplied by perpendicular distance from the pivot to the force's line of action.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-016",
+      "q": "What is the point about which a lever turns called?",
+      "a": "Pivot",
+      "entry": "SCI-1717",
+      "definition": "The point about which an object turns.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-017",
+      "q": "What devices can transmit the turning effect of forces using toothed wheels?",
+      "a": "Gears",
+      "entry": "SCI-1719",
+      "definition": "A toothed wheel that can transmit a turning effect to another gear.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-018",
+      "q": "What two states of matter are fluids?",
+      "a": "Liquids and gases",
+      "entry": "SCI-1720",
+      "definition": "A substance that can flow, such as a liquid or a gas.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-019",
+      "q": "In what direction does pressure in a fluid act on a surface?",
+      "a": "Perpendicular to the surface",
+      "entry": "SCI-1720",
+      "definition": "A substance that can flow, such as a liquid or a gas.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-020",
+      "q": "What equation links pressure, force normal to a surface and area?",
+      "a": "pressure = force ÷ area",
+      "entry": "SCI-0702",
+      "definition": "The perpendicular force acting on a surface divided by the area over which it acts.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-021",
+      "q": "What happens to pressure due to a liquid as depth increases?",
+      "a": "It increases",
+      "entry": "SCI-0702",
+      "definition": "The perpendicular force acting on a surface divided by the area over which it acts.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-022",
+      "q": "What equation gives the pressure due to a column of liquid?",
+      "a": "pressure = height × density × gravitational field strength",
+      "entry": "SCI-0702",
+      "definition": "The perpendicular force acting on a surface divided by the area over which it acts.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-023",
+      "q": "What is the resultant upward force on an object in a fluid called?",
+      "a": "Upthrust",
+      "entry": "SCI-1721",
+      "definition": "The resultant upward force on an object caused by pressure differences in a fluid.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-024",
+      "q": "Why is there an upthrust on an object submerged in a fluid?",
+      "a": "The pressure is greater at the bottom than at the top",
+      "entry": "SCI-1721",
+      "definition": "The resultant upward force on an object caused by pressure differences in a fluid.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-025",
+      "q": "What happens to atmospheric pressure as altitude increases?",
+      "a": "It decreases",
+      "entry": "SCI-1722",
+      "definition": "The pressure caused by particles of air colliding with a surface.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-026",
+      "q": "Why does atmospheric pressure decrease with increasing altitude?",
+      "a": "There is less air above the surface",
+      "entry": "SCI-1722",
+      "definition": "The pressure caused by particles of air colliding with a surface.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-027",
+      "q": "What is the force equal to in terms of momentum change?",
+      "a": "Rate of change of momentum",
+      "entry": "SCI-1228",
+      "definition": "Mass multiplied by velocity.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-028",
+      "q": "Why do airbags reduce the force on a person in a collision?",
+      "a": "They increase the time taken for the momentum to change",
+      "entry": "SCI-1228",
+      "definition": "Mass multiplied by velocity.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-029",
+      "q": "When a falling object reaches terminal velocity, how do its weight and drag compare?",
+      "a": "They are equal",
+      "entry": "SCI-0903",
+      "definition": "A constant speed reached when resistive forces balance the driving force.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p5-030",
+      "q": "How does a greater braking force affect a vehicle's deceleration?",
+      "a": "It increases",
+      "entry": "SCI-1723",
+      "definition": "A force that opposes a vehicle's motion when its brakes are applied.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
     }
   ]
 }

@@ -316,8 +316,14 @@ window.KeystoneGcseFlashRules={
  ],
  FHINT_AUTO:[
  ],
- TYPED:["Further fission","Close to the object","Away from the charge","Towards the charge","pressure × volume = constant","Pure gold","It resists corrosion","They are recycled","It turns cloudy","CₙH₂ₙ","A double bond","–OH","–COOH","Two","Final reading minus initial reading","It is oxidised","actual yield÷theoretical yield ×100","desired Mr÷total reactant Mr ×100","High","concentration = moles ÷ volume","Equal volumes","Surface area to volume ratio","It increases tenfold","Possible risks","No mate is needed","Faster","It folds","Taking a cutting","An adult body-cell nucleus","An electric shock","The womb","A, C, G and T","Nerve impulses","They dilate","They constrict","It increases","It is expanding","Its direction changes","Outward force from fusion","Distributed through space","They are coloured","Different charges","They loosen","It becomes thicker","They are pulled tight","It becomes thinner","It gets bigger","Distant objects","More strongly","Bacterial colony","Sterilise them","Zone of inhibition","They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons","Enzymes","Pyramid of biomass","At the bottom","Use larger mesh"],
+ TYPED:["They are equal","moment = force × perpendicular distance","Perpendicular to the surface","pressure = force ÷ area","pressure = height × density × gravitational field strength","Rate of change of momentum","Further fission","Close to the object","Away from the charge","Towards the charge","pressure × volume = constant","Pure gold","It resists corrosion","They are recycled","It turns cloudy","CₙH₂ₙ","A double bond","–OH","–COOH","Two","Final reading minus initial reading","It is oxidised","actual yield÷theoretical yield ×100","desired Mr÷total reactant Mr ×100","High","concentration = moles ÷ volume","Equal volumes","Surface area to volume ratio","It increases tenfold","Possible risks","No mate is needed","Faster","It folds","Taking a cutting","An adult body-cell nucleus","An electric shock","The womb","A, C, G and T","Nerve impulses","They dilate","They constrict","It increases","It is expanding","Its direction changes","Outward force from fusion","Distributed through space","They are coloured","Different charges","They loosen","It becomes thicker","They are pulled tight","It becomes thinner","It gets bigger","Distant objects","More strongly","Bacterial colony","Sterilise them","Zone of inhibition","They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons","Enzymes","Pyramid of biomass","At the bottom","Use larger mesh"],
  FLIP:[
+  "Perpendicular distance from pivot to line of action",
+  "Liquids and gases",
+  "The pressure is greater at the bottom than at the top",
+  "There is less air above the surface",
+  "They increase the time taken for the momentum to change",
+
   "Rocks or cosmic rays",
   "Fallout from nuclear weapons tests or nuclear accidents",
   "Their location or occupation",
