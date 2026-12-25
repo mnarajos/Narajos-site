@@ -601,8 +601,12 @@ export const gcseLearnPhotos = {
     note: "Each pill contains hormones. The days printed on the blue pack help the user to take one pill every day."},
     {after: 2, build: contraceptionSites}
   ],
-  "b5-fertility": {after: 1, id: "ivf-embryo-eight-cells", title: "A human embryo made by IVF",
-    note: "Seen through a light microscope. The embryo has eight cells inside a clear outer layer."},
+  "b5-fertility": [
+    {after: 1, id: "ivf-embryo-eight-cells", title: "A human embryo made by IVF",
+      note: "Seen through a light microscope. The embryo has eight cells inside a clear outer layer."},
+    {after: 1, id: "plaque-ivf-first-fertilisation", title: "Where it began",
+      note: "This plaque records that Bob Edwards fertilised a human egg in vitro, which means outside the body. The drawing of a sperm and an egg is not to scale."}
+  ],
   "b6-disorders": [
     {after: 2, id: "human-male-chromosomes-in-pairs", title: "The chromosomes from a human male",
     note: "The chromosomes from one body cell, arranged in pairs. Pairs 1 to 22 are numbered. The last pair is the sex chromosomes: a long X and a short Y."},
@@ -810,8 +814,12 @@ export const gcseLearnPhotos = {
     {after: 1, id: "landfill-compactor-on-waste", title: "A landfill site",
       note: "Waste is dumped and buried at a landfill site. This machine pushes the waste and squashes it down."}
   ],
-  "b7-maintain": {after: 0, id: "cattle-field-with-hedgerows", title: "Hedgerows between fields",
+  "b7-maintain": [
+    {after: 0, id: "cattle-field-with-hedgerows", title: "Hedgerows between fields",
     note: "Cattle graze in a field. The fields beyond are separated by hedgerows and lines of trees."},
+    {after: 0, id: "echidna-skeleton-red-list-label", title: "An endangered species",
+      note: "This skeleton is from a western long-beaked echidna, an egg-laying mammal from New Guinea. The label says that it is Critically Endangered, which means it is at extremely high risk of dying out."}
+  ],
   "b6-variation": [
     {after: 0, id: "frog-on-hand", title: "A yellow-orange frog",
     note: "A small frog with yellow-orange skin and dark markings. Frogs of the same species can differ in colour, partly because of the genes they inherit. A frog can also lighten or darken its skin to match its background."},
