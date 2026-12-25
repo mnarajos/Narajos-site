@@ -250,3 +250,87 @@ export function synapseChemical() {
       `, 320, 186),
     "The electrical impulse does not cross the gap. The first neurone releases a chemical, which diffuses across and starts a new electrical impulse in the next neurone.");
 }
+
+// Triple only: skin when the body is too hot and too cold. The vessels stay in place; only their width and the flow change.
+export function skinTemperature() {
+  const SKIN = "#f7e0d3", SURFACE = "#e7bfa9", BLOOD = "#c0564a", SWEAT = "#7fb6dd";
+  const panel = (y, hot) => {
+    const w = hot ? 17 : 6, loops = [66, 160, 254];
+    return lab(8, y + 18, hot ? "too hot" : "too cold", "start") + (hot ? lab(113, y + 18, "sweat") + lead(113, y + 23, 113, y + 30) : "") +
+      `<rect x="8" y="${y + 44}" width="304" height="100" fill="${SKIN}"/>` +
+      `<rect x="8" y="${y + 44}" width="304" height="14" fill="${SURFACE}"/>` +
+      path(`M14 ${y + 126}H306`, BLOOD, w) +
+      loops.map(x => path(`M${x - 20} ${y + 126}C${x - 20} ${y + 56} ${x + 20} ${y + 56} ${x + 20} ${y + 126}`, BLOOD, hot ? 8 : 2.5)).join("") +
+      (hot ? [113, 207].map(x => path(`M${x} ${y + 108}q-8 -10 0 -18t0 -18t0 -28`, "#8a6f63", 2.5) + path(`M${x} ${y + 108}c-13 -2 -9 14 2 10s6 -15 -6 -9s-2 17 9 11`, "#8a6f63", 2.5) +
+        path(`M${x} ${y + 27}q7 10 0 13q-7 -3 0 -13z`, "#3f7fae", 1.2, SWEAT)).join("") : "") +
+      (hot ? wavy(40, y + 44, 40, y + 6 + 18, ORANGE) + wavy(284, y + 44, 284, y + 6, ORANGE) : wavy(284, y + 44, 284, y + 26, ORANGE, 1.6));
+  };
+  return picture("Skin when too hot and too cold",
+    diagram("Two sections through skin. Too hot: the blood vessel and the capillary loops near the surface are wide, drops of sweat lie on the surface and large arrows show energy leaving. Too cold: the vessel and loops are narrow, there is no sweat and only a small arrow shows energy leaving.",
+      panel(0, true) + panel(158, false) +
+      lab(160, 334, "narrow blood vessel") + lead(160, 318, 160, 287), 320, 342),
+    "Orange arrows show energy transferred to the surroundings. Wider vessels let more blood flow near the surface.");
+}
+
+// Triple only: dialysis. Blood and dialysis fluid on opposite sides of a partially permeable membrane.
+export function dialysisMembrane() {
+  const urea = (x, y) => dot(x, y, 6, PURPLE);
+  const glucose = (x, y) => `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" fill="${ORANGE}"/>`;
+  return picture("Dialysis",
+    diagram("Blood and dialysis fluid separated by a dashed partially permeable membrane. Many urea particles are in the blood and arrows show urea moving through the membrane into the fluid. Glucose is at the same concentration on both sides.",
+      `<rect x="8" y="34" width="304" height="86" fill="#f6dcd8"/><rect x="8" y="120" width="304" height="86" fill="#e3f0f8"/>` +
+      path("M8 120H312", K, 2.6, "none", 'stroke-dasharray="14 9"') +
+      lab(8, 22, "blood", "start") + lab(312, 22, "membrane", "end") + lead(290, 29, 290, 120) +
+      lab(8, 232, "dialysis fluid", "start") +
+      [[34, 58], [84, 84], [138, 56], [196, 80], [250, 60], [66, 100], [230, 98]].map(p => urea(...p)).join("") +
+      [[58, 66], [168, 96], [268, 92]].map(p => glucose(...p)).join("") +
+      [[58, 176], [168, 190], [268, 172]].map(p => glucose(...p)).join("") +
+      wavy(110, 80, 110, 164, PURPLE) + wavy(204, 98, 204, 176, PURPLE) +
+      urea(20, 254) + lab(32, 260, "urea", "start") + glucose(100, 254) + lab(112, 260, "glucose", "start"), 320, 270),
+    "Urea diffuses out of the blood. Glucose is the same concentration on both sides, so there is no overall loss.");
+}
+
+// Triple only: ethene ripens fruit picked unripe.
+export function etheneRipening() {
+  const banana = (x, y, fill, edge) => path(`M${x} ${y}q30 34 76 14q6 -2 4 -8q-40 10 -68 -18q-6 -2 -12 12z`, edge, 2, fill);
+  const stage = (y, fill, edge, a, b) => `<rect x="8" y="${y}" width="304" height="74" rx="10" fill="#f7f8f6" stroke="#8a949e"/>` +
+    banana(26, y + 28, fill, edge) + lab(215, y + 32, a) + lab(215, y + 56, b);
+  const down = y => path(`M160 ${y}v18m-7 -8l7 8l7 -8`, K, 2);
+  return picture("Using ethene to ripen bananas",
+    diagram("Three stages. A green banana is picked while unripe and hard. It is transported while still green. Ethene is added and the banana turns yellow and ripe, ready to sell.",
+      stage(4, "#a9c86a", "#55742c", "picked unripe", "and hard") + down(82) +
+      stage(106, "#a9c86a", "#55742c", "transported", "without damage") + down(184) +
+      stage(208, "#f4d34d", "#8a6d12", "ethene added:", "ripe to sell"), 320, 288),
+    "Ethene is a plant hormone. Using it lets sellers control when fruit ripens.");
+}
+
+// Triple only: where the biomass eaten by an animal goes. Arrow widths are not to scale.
+export function biomassLosses() {
+  const box = (x, y, w, h, fill, ...words) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="#59636f"/>` +
+    words.map((word, i) => lab(x + w / 2, y + h / 2 + 6 + (i - (words.length - 1) / 2) * 21, word)).join("");
+  const go = d => path(d, K, 2);
+  return picture("Where the biomass goes",
+    diagram("A flow chart. Biomass in plants is eaten by an animal. Some is egested in faeces. Some is used in respiration and leaves as carbon dioxide and water. Some leaves in urine. Only about 10 per cent becomes new biomass in the animal.",
+      box(70, 4, 180, 44, "#dcefd9", "plants eaten") + go("M160 48v26m-7 -8l7 8l7 -8") +
+      box(74, 76, 172, 62, "#fbeee9", "animal: 10%", "new biomass") +
+      go("M74 107H62V156m-7 -8l7 8l7 -8") + go("M246 107H258V156m-7 -8l7 8l7 -8") + go("M160 138V236m-7 -8l7 8l7 -8") +
+      box(4, 158, 120, 62, "#eee8dc", "egested", "in faeces") +
+      box(196, 158, 120, 62, "#eee8dc", "urea in", "urine") +
+      box(4, 238, 312, 62, "#eee8dc", "used in respiration: leaves", "as carbon dioxide and water"), 320, 304),
+    "Only about 10% of the biomass is passed to the next level as new biomass.");
+}
+
+// Triple only: a large mesh lets young fish swim through.
+export function meshSize() {
+  const fish = (x, y, s, fill) => `<g transform="translate(${x} ${y}) scale(${s})">` +
+    path("M-30 0Q-8 -20 22 0Q-8 20 -30 0Z", "#2b4a63", 2, fill) + path("M-30 0l-16 -13v26z", "#2b4a63", 2, fill) + dot(8, -4, 2.6, K) + "</g>";
+  let net = "";
+  for (let k = -4; k <= 9; k++) net += `M${190 + k * 34} 30l-120 200M${190 + k * 34 - 120} 30l120 200`;
+  return picture("Net mesh size",
+    diagram("A fishing net with large holes. A small young fish is swimming through one of the holes. A large fish is held back by the net.",
+      `<svg x="152" y="30" width="80" height="200" viewBox="152 30 80 200">${path(net, "#7a6a4f", 2)}</svg>` +
+      fish(95, 100, 1.75, "#a9c9e0") + fish(278, 160, .55, "#a9c9e0") + path("M172 160H250", "#2b4a63", 1.6, "none", 'stroke-dasharray="5 4"') +
+      lab(8, 22, "large fish held", "start") + lab(312, 252, "young fish slips through", "end") + lead(278, 232, 278, 170) +
+      lab(192, 22, "net"), 320, 262),
+    "Young fish can escape, grow and breed, so stocks are not used up.");
+}
