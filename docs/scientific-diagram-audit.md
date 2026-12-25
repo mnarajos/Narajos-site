@@ -8722,12 +8722,19 @@ The last three topics in the Year 11 results (35%, 39% and 40%). The Learn pages
 - **Year 9 to 11 lessons**: the antibody's two binding sites now both fit an antigen; two graphs drawn with straight lines and corners are now smooth curves; the axis of one reaction profile said "Time" and now says "Progress of reaction"; the clinical trials figure no longer uses stick figures.
 - **Limits**: cells, antibodies and pathogens are not to scale.
 
-## 24 December 2026: A-level heart conduction and cell drawings, and their dictionary pictures
+## 24 December 2026: A-level heart conduction, cells, osmosis, antibody, mycorrhiza and villus
 
-- **Heart conduction (3.6.1.3, three drawings):** SAN, AVN, bundle of His and Purkyne tissue were labelled on top of the heart. All labels are now outside it, each with one straight line. Non-conducting tissue and the apex are labelled. The meaning of the purple arrows moved from the drawing to the caption.
-- **Animal cell:** "Nucleolus" ran into "Mitochondrion", which was cut off at the edge, and "Ribosome" ran into "Golgi apparatus". The labels are now on separate rows.
-- **Bacterial cell:** the membrane label line crossed the words "Cell wall". The labels are spaced out, "Membrane" is now "Cell-surface membrane", and the flagellum is labelled.
-- **Science Dictionary:** 12 pictures copied from lesson drawings still showed the earlier versions. All were retaken with `scripts/capture-keyword-drawings.mjs`: apex of the heart, SAN, AVN, ATP, eukaryotic cell, prokaryotic cell, competitive and non-competitive inhibition, DCPIP, transcription, gill filament and independent segregation.
+Changes marked (T) were asked for by Dr Narajos after seeing the drawings.
+
+- **Heart conduction, three drawings (T):** labels are outside the heart, and each drawing labels only what is new in it: SAN; then AVN, bundle of His, non-conducting tissue and apex; then Purkyne tissue. SAN, AVN, bundle of His and Purkyne tissue are written in the colour of the part. Two purple arrows run beside the two branches of the bundle of His towards the apex. Captions are short paragraphs or a numbered list.
+- **Common nouns are lower case in labels (T)** in these drawings, so that proper nouns (His, Purkyne, Golgi) stand out.
+- **Animal cell (T):** nuclear envelope drawn as two membranes with pores; mitochondrion with outer and inner membranes and cristae; Golgi apparatus as a stack of flattened sacs with vesicles; one label for "ribosomes on the rough ER".
+- **Bacterial cell (T):** circular DNA as one long tangled loop, twisted plasmids, very small ribosomes, two flagella and a capsule. The caption says that only some bacteria have a slime capsule, plasmids or flagella.
+- **Osmosis chain:** the vacuole shrank while the membrane stayed against the wall. The membrane now pulls away from the wall, with outside solution in the gap.
+- **Antibody structure (two copies):** the disulfide bridge line crossed a chain. One drawing is now used in both places, with a clear path to each part.
+- **Mycorrhiza:** arrows lay over the hyphae. Hyphae are now drawn as tubes, with water and inorganic ions moving inside them to the root, and carbohydrates to the fungus.
+- **Villus:** now shows the single layer of epithelial cells, microvilli, a continuous capillary loop and a central lacteal.
+- **Science Dictionary:** 13 pictures copied from lesson drawings retaken with `scripts/capture-keyword-drawings.mjs`: apex of the heart, SAN, AVN, ATP, eukaryotic cell, prokaryotic cell, competitive and non-competitive inhibition, DCPIP, transcription, gill filament, independent segregation and villus.
 
 ## 23 December 2026: GCSE figures for the weakest Year 11 topics
 
