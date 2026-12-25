@@ -318,6 +318,17 @@ function route(hash){location.hash="#"+hash;events.hashchange();
  const modal=elem("leave-dialog");
  if(!modal.hidden&&typeof elem("leave-confirm").onclick==="function"){elem("leave-confirm").onclick();events.hashchange();}
 }
+// Sort rows are mixed on the page: the bank lists them group by group, which would give the answers away.
+{const sorts=db.questions.filter(q=>q.type==="sort"&&/^f17[01]$/.test(q.unit)).slice(-12);
+ assert.equal(sorts.length,12);
+ for(const q of sorts){
+  app.discard();app.route("challenge/"+q.unit+"/"+q.id,html=>{main.innerHTML=html;});
+  const shown=[...main.innerHTML.matchAll(/<fieldset class="k-sort-row".*?data-sort-row="(\d+)"/gs)].map(m=>Number(m[1]));
+  assert.equal([...shown].sort((a,b)=>a-b).join(),q.rows.map((_,i)=>i).join(),q.id+": every sort row is shown once");
+  const groups=shown.map(i=>q.rows[i][1]),runs=groups.filter((g,i)=>!i||g!==groups[i-1]).length;
+  assert(runs>new Set(groups).size,q.id+": sort rows must not be shown group by group");
+ }
+ app.discard();}
 // Unit Revise must combine retrieval and application without selecting stretch.
 for (const unit of ["f170", "f171"]) {
  for (let i=0; i<10; i++) {
