@@ -24444,6 +24444,199 @@
       "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
       "aliases": [],
       "links": []
+    },
+    {
+      "id": "SCI-1694",
+      "term": "rusting",
+      "sense": "Chemistry",
+      "definition": "The corrosion of iron by reaction with oxygen and water.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1695",
+      "term": "galvanising",
+      "sense": "Chemistry",
+      "definition": "Coating iron or steel with zinc to protect it from corrosion.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1696",
+      "term": "sacrificial protection",
+      "sense": "Chemistry",
+      "definition": "Protecting a metal from corrosion by attaching or coating it with a more reactive metal that corrodes instead.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1697",
+      "term": "bronze",
+      "sense": "Chemistry",
+      "definition": "An alloy of copper and tin.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1698",
+      "term": "brass",
+      "sense": "Chemistry",
+      "definition": "An alloy of copper and zinc.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1699",
+      "term": "stainless steel",
+      "sense": "Chemistry",
+      "definition": "A corrosion-resistant alloy of iron containing chromium, often with nickel.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1700",
+      "term": "thermosoftening polymer",
+      "sense": "Chemistry",
+      "definition": "A polymer that softens and melts when heated.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1701",
+      "term": "thermosetting polymer",
+      "sense": "Chemistry",
+      "definition": "A polymer that does not melt when heated.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1702",
+      "term": "composite matrix",
+      "sense": "Chemistry",
+      "definition": "The material in a composite that surrounds and binds the reinforcement.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1703",
+      "term": "composite reinforcement",
+      "sense": "Chemistry",
+      "definition": "Fibres or fragments in a composite that strengthen the material.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1704",
+      "term": "Haber process",
+      "sense": "Chemistry",
+      "definition": "An industrial process that makes ammonia from nitrogen and hydrogen.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1705",
+      "term": "fertiliser",
+      "sense": "Chemistry",
+      "definition": "A substance added to soil or growing media to supply mineral nutrients to plants.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1706",
+      "term": "NPK fertiliser",
+      "sense": "Chemistry",
+      "definition": "A fertiliser containing compounds of nitrogen, phosphorus and potassium.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
     }
   ]
 }

@@ -11620,6 +11620,286 @@
       "definition": "An instrumental method that analyses light emitted by a sample in a flame to identify metal ions and measure their concentrations.",
       "result": "fixed",
       "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-011",
+      "q": "What two substances are both needed for iron to rust?",
+      "a": "Oxygen and water",
+      "entry": "SCI-1694",
+      "definition": "The corrosion of iron by reaction with oxygen and water.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-012",
+      "q": "What is corrosion of iron commonly called?",
+      "a": "Rusting",
+      "entry": "SCI-1694",
+      "definition": "The corrosion of iron by reaction with oxygen and water.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-013",
+      "q": "What metal coats iron or steel when it is galvanised?",
+      "a": "Zinc",
+      "entry": "SCI-1695",
+      "definition": "Coating iron or steel with zinc to protect it from corrosion.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-014",
+      "q": "What is coating iron or steel with zinc called?",
+      "a": "Galvanising",
+      "entry": "SCI-1695",
+      "definition": "Coating iron or steel with zinc to protect it from corrosion.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-015",
+      "q": "Why can zinc protect iron even when the coating is scratched?",
+      "a": "Zinc is more reactive and corrodes instead",
+      "entry": "SCI-1696",
+      "definition": "Protecting a metal from corrosion by attaching or coating it with a more reactive metal that corrodes instead.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-016",
+      "q": "What is protection using a more reactive metal that corrodes instead called?",
+      "a": "Sacrificial protection",
+      "entry": "SCI-1696",
+      "definition": "Protecting a metal from corrosion by attaching or coating it with a more reactive metal that corrodes instead.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-017",
+      "q": "What two metals make bronze?",
+      "a": "Copper and tin",
+      "entry": "SCI-1697",
+      "definition": "An alloy of copper and tin.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-018",
+      "q": "What two metals make brass?",
+      "a": "Copper and zinc",
+      "entry": "SCI-1698",
+      "definition": "An alloy of copper and zinc.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-019",
+      "q": "What does 24 carat mean for gold?",
+      "a": "Pure gold",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a proportion or chemical reaction rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-020",
+      "q": "What percentage of an 18 carat gold alloy is gold?",
+      "a": "75%",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a proportion or chemical reaction rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-021",
+      "q": "What property makes stainless steel suitable where corrosion is a concern?",
+      "a": "It resists corrosion",
+      "entry": "SCI-1699",
+      "definition": "A corrosion-resistant alloy of iron containing chromium, often with nickel.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-022",
+      "q": "What type of polymer softens and melts when heated?",
+      "a": "Thermosoftening polymer",
+      "entry": "SCI-1700",
+      "definition": "A polymer that softens and melts when heated.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-023",
+      "q": "What type of polymer does not melt when heated?",
+      "a": "Thermosetting polymer",
+      "entry": "SCI-1701",
+      "definition": "A polymer that does not melt when heated.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-024",
+      "q": "What binds and surrounds the reinforcement in a composite?",
+      "a": "The matrix",
+      "entry": "SCI-1702",
+      "definition": "The material in a composite that surrounds and binds the reinforcement.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-025",
+      "q": "What are the fibres or fragments in a composite called?",
+      "a": "Reinforcement",
+      "entry": "SCI-1703",
+      "definition": "Fibres or fragments in a composite that strengthen the material.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-026",
+      "q": "What industrial process makes ammonia from nitrogen and hydrogen?",
+      "a": "Haber process",
+      "entry": "SCI-1704",
+      "definition": "An industrial process that makes ammonia from nitrogen and hydrogen.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-027",
+      "q": "What two reactant gases are used in the Haber process?",
+      "a": "Nitrogen and hydrogen",
+      "entry": "SCI-1704",
+      "definition": "An industrial process that makes ammonia from nitrogen and hydrogen.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-028",
+      "q": "What is the source of nitrogen for the Haber process?",
+      "a": "Air",
+      "entry": "SCI-1704",
+      "definition": "An industrial process that makes ammonia from nitrogen and hydrogen.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-029",
+      "q": "What is a common source of hydrogen for the Haber process?",
+      "a": "Natural gas",
+      "entry": "SCI-1704",
+      "definition": "An industrial process that makes ammonia from nitrogen and hydrogen.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-030",
+      "q": "What catalyst is used in the Haber process?",
+      "a": "Iron",
+      "entry": "SCI-1704",
+      "definition": "An industrial process that makes ammonia from nitrogen and hydrogen.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-031",
+      "q": "Approximately what temperature is used in the Haber process?",
+      "a": "450 °C",
+      "entry": "SCI-1704",
+      "definition": "An industrial process that makes ammonia from nitrogen and hydrogen.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-032",
+      "q": "Approximately what pressure is used in the Haber process?",
+      "a": "200 atmospheres",
+      "entry": "SCI-1704",
+      "definition": "An industrial process that makes ammonia from nitrogen and hydrogen.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-033",
+      "q": "What happens to ammonia before it is removed in the Haber process?",
+      "a": "It is cooled and liquefies",
+      "entry": "SCI-1704",
+      "definition": "An industrial process that makes ammonia from nitrogen and hydrogen.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-034",
+      "q": "What happens to unreacted nitrogen and hydrogen in the Haber process?",
+      "a": "They are recycled",
+      "entry": "SCI-1704",
+      "definition": "An industrial process that makes ammonia from nitrogen and hydrogen.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-035",
+      "q": "Why is a compromise temperature used in the Haber process?",
+      "a": "It balances the reaction rate and the equilibrium yield",
+      "entry": "SCI-1704",
+      "definition": "An industrial process that makes ammonia from nitrogen and hydrogen.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-036",
+      "q": "Which three elements are supplied by NPK fertilisers?",
+      "a": "Nitrogen, phosphorus and potassium",
+      "entry": "SCI-1706",
+      "definition": "A fertiliser containing compounds of nitrogen, phosphorus and potassium.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, process condition or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-037",
+      "q": "Why is phosphate rock treated with acid before use as a fertiliser?",
+      "a": "To make soluble salts",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a proportion or chemical reaction rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-038",
+      "q": "What ammonium salt forms when ammonia reacts with nitric acid?",
+      "a": "Ammonium nitrate",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a proportion or chemical reaction rather than a separate dictionary term."
     }
   ]
 }

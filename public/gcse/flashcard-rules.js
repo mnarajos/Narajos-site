@@ -316,8 +316,18 @@ window.KeystoneGcseFlashRules={
  ],
  FHINT_AUTO:[
  ],
- TYPED:["It turns cloudy","CₙH₂ₙ","A double bond","–OH","–COOH","Two","Final reading minus initial reading","It is oxidised","actual yield÷theoretical yield ×100","desired Mr÷total reactant Mr ×100","High","concentration = moles ÷ volume","Equal volumes","Surface area to volume ratio","It increases tenfold","Possible risks","No mate is needed","Faster","It folds","Taking a cutting","An adult body-cell nucleus","An electric shock","The womb","A, C, G and T","Nerve impulses","They dilate","They constrict","It increases","It is expanding","Its direction changes","Outward force from fusion","Distributed through space","They are coloured","Different charges","They loosen","It becomes thicker","They are pulled tight","It becomes thinner","It gets bigger","Distant objects","More strongly","Bacterial colony","Sterilise them","Zone of inhibition","They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons","Enzymes","Pyramid of biomass","At the bottom","Use larger mesh"],
+ TYPED:["Pure gold","It resists corrosion","They are recycled","It turns cloudy","CₙH₂ₙ","A double bond","–OH","–COOH","Two","Final reading minus initial reading","It is oxidised","actual yield÷theoretical yield ×100","desired Mr÷total reactant Mr ×100","High","concentration = moles ÷ volume","Equal volumes","Surface area to volume ratio","It increases tenfold","Possible risks","No mate is needed","Faster","It folds","Taking a cutting","An adult body-cell nucleus","An electric shock","The womb","A, C, G and T","Nerve impulses","They dilate","They constrict","It increases","It is expanding","Its direction changes","Outward force from fusion","Distributed through space","They are coloured","Different charges","They loosen","It becomes thicker","They are pulled tight","It becomes thinner","It gets bigger","Distant objects","More strongly","Bacterial colony","Sterilise them","Zone of inhibition","They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons","Enzymes","Pyramid of biomass","At the bottom","Use larger mesh"],
  FLIP:[
+  "Oxygen and water",
+  "Zinc is more reactive and corrodes instead",
+  "Copper and tin",
+  "Copper and zinc",
+  "Nitrogen and hydrogen",
+  "It is cooled and liquefies",
+  "It balances the reaction rate and the equilibrium yield",
+  "Nitrogen, phosphorus and potassium",
+  "To make soluble salts",
+
   "One flame colour can mask another",
   "They can be more accurate, sensitive or rapid",
   "Their identities and concentrations",
