@@ -4144,12 +4144,12 @@ function hubIndependentPractice(t,c){
  var crossName={genterms:'Build a cross from evidence',codom:'Map alleles to a phenotype',sexlink:'Keep sex and phenotype together',dihybrid:'Combine independent gametes',linkage:'Predict linked gamete frequencies',epistasis:'Map genotype classes before ratios',pedigree:'Construct a complete diagram',chisq:'Evaluate an inheritance claim'};
  if(t==='a7'&&cross[c.id])return ['/alevel/inheritance-carrier/#'+cross[c.id],'genetic crosses — '+crossName[c.id]];
  var list=[[isGeneExpressionConcept,base+'gene-expression-evidence/','DNA and protein evidence'],[isEnergyConcept,'#energy-practice','energy transfers'],[isNutrientConcept,base+'nutrient-cycles/','nutrient cycles'],
-  [isTransectEvidenceConcept,base+'transect-evidence/','sampling plants with quadrats and transects'],[isAuxinEvidenceConcept,base+'auxin-evidence/','IAA evidence'],[isEnzymeEvidenceConcept,base+'enzyme-rate-evidence/','enzyme-rate evidence'],
+  [isTransectEvidenceConcept,base+'transect-evidence/','sampling plants with quadrats and transects'],[isAuxinEvidenceConcept,base+'auxin-evidence/','IAA evidence'],[isEnzymeEvidenceConcept,base+'enzyme-rate-evidence/','enzyme rates and inhibitors'],
   [isHIVEvidenceConcept,base+'hiv-evidence/','HIV and monoclonal antibodies'],[isDiversityEvidenceConcept,base+'diversity-evidence/','community-diversity evidence'],[isGlucoseEvidenceConcept,base+'glucose-evidence/','blood-glucose evidence'],
-  [isNeuralEvidenceConcept,base+'neural-evidence/','nerve impulses and synapses'],[isReplicationEvidenceConcept,base+'replication-evidence/','replication evidence'],[isPopulationEvidenceConcept,base+'population-evidence/','allele frequency, selection and speciation'],
+  [isNeuralEvidenceConcept,base+'neural-evidence/','nerve impulses and synapses'],[isReplicationEvidenceConcept,base+'replication-evidence/','DNA replication'],[isPopulationEvidenceConcept,base+'population-evidence/','allele frequency, selection and speciation'],
   [isProductivityConcept,base+'productivity-evidence/','productivity and farming evidence'],[isProbeConcept,base+'probe-screening/','DNA probes and screening'],[isFingerprintConcept,base+'fingerprint-evidence/','genetic fingerprint evidence'],
   [function(t,c){return t==='a3'&&c&&c.id==='absorption';},base+'lipid-evidence/','lipid digestion and absorption'],[isImmunityConcept,base+'immunity-evidence/','immune responses and vaccines'],[isHaemoglobinConcept,base+'haemoglobin-evidence/','oxygen supply and exchange'],[isFractionationConcept,base+'fractionation-evidence/','cell fractionation and microscopes'],
-  [isADHEvidenceConcept,base+'adh-evidence/','ADH and water balance evidence'],[isPolymerConcept,base+'polymer-evidence/','carbohydrate structure and enzyme evidence']];
+  [isADHEvidenceConcept,base+'adh-evidence/','ADH and water balance evidence'],[isPolymerConcept,base+'polymer-evidence/','polysaccharides and enzymes']];
  for(var i=0;i<list.length;i++)if(list[i][0](t,c))return [list[i][1],list[i][2]];
  return null;
 }

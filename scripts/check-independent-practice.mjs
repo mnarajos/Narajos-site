@@ -21,13 +21,14 @@ const PAGES = ['antimicrobial-evidence', 'co-transport', 'lung-function', 'recom
   'adh-evidence', 'glucose-evidence', 'auxin-evidence',
   'muscle-fibre-evidence', 'neural-evidence', 'receptor-evidence',
   'population-evidence', 'transect-evidence',
-  'fractionation-evidence', 'hiv-evidence', 'immunity-evidence'].map(name => ({
+  'fractionation-evidence', 'hiv-evidence', 'immunity-evidence',
+  'enzyme-rate-evidence', 'polymer-evidence', 'replication-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
-const HELD_IN_PAGE = ['diversity-evidence', 'enzyme-rate-evidence',
+const HELD_IN_PAGE = ['diversity-evidence',
   'gene-expression-evidence',
-  'nutrient-cycles', 'polymer-evidence',
-  'productivity-evidence', 'replication-evidence'].map(name => ({
+  'nutrient-cycles',
+  'productivity-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
 async function loadConfig(page) {
@@ -250,6 +251,24 @@ for (const page of PAGES) {
     if (cfg.id === 'alevel/hiv-evidence') {
       const n = k => Number(values[k]);
       assert.ok(n('rna') > 90 && n('dna') < 40 && n('virus') < n('dna') && n('virus') > 0, `${set}: entry continues, viral DNA and new viruses fall`);
+    }
+    if (cfg.id === 'alevel/enzyme-rate-evidence') {
+      const n = k => Number(values[k]);
+      for (const i of [1, 2, 3]) assert.equal(values['r' + i], (1 / n('t' + i)).toPrecision(3), `${set}: 1 / time to three significant figures`);
+      assert.ok(Math.abs(n('rate') - n('ty') / n('tx')) < 1e-9, `${set}: the gradient of the tangent`);
+    }
+    if (cfg.id === 'alevel/polymer-evidence') {
+      const n = k => Number(values[k]);
+      assert.equal(n('corr'), (100 - n('x15')) - (100 - n('b15')), `${set}: loss due to the enzymes`);
+      assert.equal(n('per'), (100 - n('x5')) / 5);
+      assert.ok(n('x5') > n('x10') && n('x10') > n('x15') && n('x5') - n('x10') < 100 - n('x5'), `${set}: the loss slows`);
+      assert.equal(n('water') + 1, { Four: 4, Ten: 10, Six: 6 }[values.n], `${set}: one fewer water than monomers`);
+    }
+    if (cfg.id === 'alevel/replication-evidence') {
+      const n = k => Number(values[k]), generations = { three: 3, four: 4, five: 5 }[values.gens];
+      assert.equal(n('inter'), 200 / 2 ** generations, `${set}: two molecules keep an original strand`);
+      assert.equal(n('inter') + n('heavy'), 100);
+      assert.equal(n('g'), (100 - 2 * n('a')) / 2, `${set}: base pairing`);
     }
     if (cfg.id === 'alevel/immunity-evidence') {
       const n = k => Number(values[k]);
