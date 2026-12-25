@@ -422,7 +422,7 @@ export function emHarm() {
       ${lab(190, 170, "sunburn,", "start", 15)}${lab(190, 188, "skin cancer", "start", 15)}
       <path d="M184 192h8v60h-8" fill="none" stroke="${K}" stroke-width="1.5"/>${lab(200, 208, "ionising:", "start", 15)}${lab(200, 226, "mutations,", "start", 15)}${lab(200, 244, "cancer", "start", 15)}
       `, 320, 262),
-    "The higher the frequency, the more damage the waves can do.");
+    "The higher the frequency, the more damage the waves can do. Some high-energy ultraviolet can also ionise.");
 }
 
 export function emUses() {
