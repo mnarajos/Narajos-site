@@ -292,9 +292,13 @@ export function dialysisMembrane() {
 
 // Triple only: ethene ripens fruit picked unripe.
 export function etheneRipening() {
-  const banana = (x, y, fill, edge) => path(`M${x} ${y}q30 34 76 14q6 -2 4 -8q-40 10 -68 -18q-6 -2 -12 12z`, edge, 2, fill);
+  // A thick crescent with a stalk, a ridge and a dark tip, so it reads as a banana.
+  const banana = (x, y, fill, edge) => `<g transform="translate(${x} ${y})">` +
+    path("M15 14L11 3L21 1L27 12Z", edge, 2, fill) +
+    path("M15 14C22 11 27 12 31 17C42 31 62 34 82 25C91 21 98 26 96 33C88 55 62 65 42 59C20 52 9 33 15 14Z", edge, 2.2, fill) +
+    path("M21 22C27 43 56 57 91 32", edge, 1.4) + path("M91 25L97 24L99 31L95 34Z", "#4a3218", 1.5, "#4a3218") + "</g>";
   const stage = (y, fill, edge, a, b) => `<rect x="8" y="${y}" width="304" height="74" rx="10" fill="#f7f8f6" stroke="#8a949e"/>` +
-    banana(26, y + 28, fill, edge) + lab(215, y + 32, a) + lab(215, y + 56, b);
+    banana(22, y + 6, fill, edge) + lab(215, y + 32, a) + lab(215, y + 56, b);
   const down = y => path(`M160 ${y}v18m-7 -8l7 8l7 -8`, K, 2);
   return picture("Using ethene to ripen bananas",
     diagram("Three stages. A green banana is picked while unripe and hard. It is transported while still green. Ethene is added and the banana turns yellow and ripe, ready to sell.",
