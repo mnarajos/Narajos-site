@@ -118,7 +118,7 @@ jobs:
     container:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
-    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # One of five groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
     timeout-minutes: 25
@@ -254,7 +254,7 @@ jobs:
     container:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
-    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # One of five groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
     timeout-minutes: 25
@@ -330,7 +330,7 @@ jobs:
     container:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
-    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # One of five groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
     # Raised from 25 on 22 December 2026: a step that fails once needs room for its second attempt.
@@ -409,7 +409,7 @@ jobs:
     container:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
-    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # One of five groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
     timeout-minutes: 25
@@ -485,6 +485,33 @@ jobs:
         run: node scripts/check-percent-times-100.mjs
       - name: Test reaction equations stay whole
         run: node scripts/check-reaction-equations.mjs
+      - name: Retain viewport screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-checks-4-screenshots
+          path: /tmp/narajos-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+
+  chromium-checks-5:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
+    # The later GCSE, KS3 and Human Biology route checks, split from group 4 on 25 December 2026
+    # when group 4 reached its 25-minute limit.
+    timeout-minutes: 25
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
       - name: Test GCSE Learn text pages
         run: node scripts/check-gcse-learn-text.mjs
       - name: Test GCSE lesson Reteach
@@ -581,7 +608,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: chromium-checks-4-screenshots
+          name: chromium-checks-5-screenshots
           path: /tmp/narajos-*.png
           if-no-files-found: ignore
           retention-days: 7
@@ -756,7 +783,7 @@ jobs:
 
   chromium-smoke:
     if: ${{ always() }}
-    needs: [scope, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-interactions, alevel-hint-interactions, chromium-lesson-support]
+    needs: [scope, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-checks-5, chromium-interactions, alevel-hint-interactions, chromium-lesson-support]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -869,7 +896,7 @@ jobs:
   gate:
     name: Browser checks gate
     if: ${{ always() }}
-    needs: [scope, human-biology-skin, course-skins, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-interactions, alevel-hint-interactions, chromium-lesson-support, chromium-smoke, additional-browser-smoke, visual-audit, performance-sample]
+    needs: [scope, human-biology-skin, course-skins, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-checks-5, chromium-interactions, alevel-hint-interactions, chromium-lesson-support, chromium-smoke, additional-browser-smoke, visual-audit, performance-sample]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
