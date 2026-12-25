@@ -2084,62 +2084,62 @@ window.SiteVocabularyData.push({
     {id:"gcse-mycoprotein", term:"Mycoprotein", variants:[], meaning:"A protein-rich food made from a fungus."}
   ]),
   group("chemistry", ["c2"], "/science-catch-up/lesson/?generic=1&topic=c2-nano&title=Nanoparticles&code=C2&from=gcse", [
-    {id:"gcse-nanoparticle", term:"Nanoparticle", variants:["nanoparticles"], meaning:"A very small particle, measured in nanometres."}
+    {id:"gcse-nanoparticle", term:"Nanoparticle", variants:["nanoparticles"], meaning:"A particle roughly 1–100 nanometres across, often with unusual properties because of its size."}
   ]),
   group("chemistry", ["c3"], "/science-catch-up/lesson/?generic=1&topic=c3-yield&title=Percentage%20yield&code=C3&from=gcse", [
-    {id:"gcse-percentage-yield", term:"Percentage yield", variants:[], meaning:"A comparison of the product made with the most possible."}
+    {id:"gcse-percentage-yield", term:"Percentage yield", variants:[], meaning:"The actual yield divided by the theoretical maximum yield, multiplied by 100."}
   ]),
   group("chemistry", ["c3"], "/science-catch-up/lesson/?generic=1&topic=c3-atomeconomy&title=Atom%20economy&code=C3&from=gcse", [
-    {id:"gcse-atom-economy", term:"Atom economy", variants:[], meaning:"A measure of how much of the reactants becomes useful product."}
+    {id:"gcse-atom-economy", term:"Atom economy", variants:[], meaning:"The percentage of reactant mass that ends up in the desired product according to the balanced equation."}
   ]),
   group("chemistry", ["c3"], "/science-catch-up/lesson/?generic=1&topic=c3-gasvol&title=Volumes%20of%20gases&code=C3&from=gcse", [
     {id:"gcse-room-temperature-and-pressure", term:"Room temperature and pressure", variants:[], meaning:"Twenty degrees Celsius and one atmosphere."}
   ]),
   group("chemistry", ["c4"], "/science-catch-up/lesson/?generic=1&topic=c4-titration&title=Titrations&code=C4&from=gcse", [
-    {id:"gcse-titration", term:"Titration", variants:["titrations"], meaning:"A method using measured volumes of two solutions that react."},
-    {id:"gcse-burette", term:"Burette", variants:[], meaning:"A tube with a tap and a scale for adding liquid."}
+    {id:"gcse-titration", term:"Titration", variants:["titrations"], meaning:"A method for accurately measuring the volumes of solutions that react with each other."},
+    {id:"gcse-burette", term:"Burette", variants:[], meaning:"A graduated tube with a tap used to deliver measured volumes of solution."}
   ]),
   group("chemistry", ["c4"], "/science-catch-up/lesson/?generic=1&topic=c4-titrcalc&title=Titration%20calculations&code=C4&from=gcse", [
     {id:"gcse-titre", term:"Titre", variants:["titres"], meaning:"The volume added from a burette."}
   ]),
   group("chemistry", ["c5"], "/science-catch-up/lesson/?generic=1&topic=c5-fuelcells&title=Fuel%20cells&code=C5&from=gcse", [
-    {id:"gcse-fuel-cell", term:"Fuel cell", variants:["fuel cells"], meaning:"A device that makes electricity from a fuel supplied to it."}
+    {id:"gcse-fuel-cell", term:"Fuel cell", variants:["fuel cells"], meaning:"A cell supplied continuously with fuel and oxygen or air that produces a potential difference through electrochemical reactions."}
   ]),
   group("chemistry", ["c7"], "/science-catch-up/lesson/?generic=1&topic=c7-alcohols&title=Alcohols&code=C7&from=gcse", [
     {id:"gcse-fermentation", term:"Fermentation", variants:[], meaning:"Using yeast to turn sugar into ethanol and carbon dioxide."}
   ]),
   group("chemistry", ["c7"], "/science-catch-up/lesson/?generic=1&topic=c7-acids&title=Carboxylic%20acids&code=C7&from=gcse", [
-    {id:"gcse-ester", term:"Ester", variants:["esters"], meaning:"A compound made from an acid and an alcohol."}
+    {id:"gcse-ester", term:"Ester", variants:["esters"], meaning:"An organic compound that can be formed when a carboxylic acid reacts with an alcohol."}
   ]),
   group("chemistry", ["c7"], "/science-catch-up/lesson/?generic=1&topic=c7-addpoly&title=Addition%20polymers&code=C7&from=gcse", [
     {id:"gcse-repeating-unit", term:"Repeating unit", variants:["repeating units"], meaning:"The part of a polymer chain that is repeated many times."}
   ]),
   group("chemistry", ["c7"], "/science-catch-up/lesson/?generic=1&topic=c7-condpoly&title=Condensation%20polymers&code=C7&from=gcse", [
-    {id:"gcse-condensation-polymerisation", term:"Condensation polymerisation", variants:[], meaning:"Joining monomers while losing a small molecule."}
+    {id:"gcse-condensation-polymerisation", term:"Condensation polymerisation", variants:[], meaning:"Formation of a polymer with the elimination of a small molecule, often water or HCl."}
   ]),
   group("chemistry", ["c7"], "/science-catch-up/lesson/?generic=1&topic=c7-amino&title=Amino%20acids&code=C7&from=gcse", [
     {id:"gcse-polypeptide", term:"Polypeptide", variants:["polypeptides"], meaning:"A chain of amino acids."}
   ]),
   group("chemistry", ["c8"], "/science-catch-up/lesson/?generic=1&topic=c8-ions&title=Identifying%20positive%20ions&code=C8&from=gcse", [
-    {id:"gcse-flame-test", term:"Flame test", variants:["flame tests"], meaning:"A test using the colour a substance gives a flame."}
+    {id:"gcse-flame-test", term:"Flame test", variants:["flame tests"], meaning:"A test where metal ions give characteristic colours when heated in a flame."}
   ]),
   group("chemistry", ["c8"], "/science-catch-up/lesson/?generic=1&topic=c8-anions&title=Identifying%20negative%20ions&code=C8&from=gcse", [
     {id:"gcse-halide", term:"Halide", variants:["halide","halides"], meaning:"An ion formed from a halogen atom."}
   ]),
   group("chemistry", ["c8"], "/science-catch-up/lesson/?generic=1&topic=c8-instrumental&title=Instrumental%20methods&code=C8&from=gcse", [
-    {id:"gcse-flame-emission-spectroscopy", term:"Flame emission spectroscopy", variants:[], meaning:"A method that splits the light from a flame into lines."}
+    {id:"gcse-flame-emission-spectroscopy", term:"Flame emission spectroscopy", variants:[], meaning:"An instrumental method that analyses light emitted by a sample in a flame to identify metal ions and measure their concentrations."}
   ]),
   group("chemistry", ["c10"], "/science-catch-up/lesson/?generic=1&topic=c10-corrosion&title=Corrosion&code=C10&from=gcse", [
-    {id:"gcse-sacrificial-protection", term:"Sacrificial protection", variants:[], meaning:"Using a more reactive metal to corrode instead."}
+    {id:"gcse-sacrificial-protection", term:"Sacrificial protection", variants:[], meaning:"Protecting a metal from corrosion by attaching or coating it with a more reactive metal that corrodes instead."}
   ]),
   group("chemistry", ["c10"], "/science-catch-up/lesson/?generic=1&topic=c10-alloys&title=Alloys&code=C10&from=gcse", [
-    {id:"gcse-stainless-steel", term:"Stainless steel", variants:[], meaning:"Steel with chromium and nickel that resists corrosion."}
+    {id:"gcse-stainless-steel", term:"Stainless steel", variants:[], meaning:"A corrosion-resistant alloy of iron containing chromium, often with nickel."}
   ]),
   group("chemistry", ["c10"], "/science-catch-up/lesson/?generic=1&topic=c10-materials&title=Materials&code=C10&from=gcse", [
     {id:"gcse-composite", term:"Composite", variants:["composites"], meaning:"A material made of a binder and a reinforcement."}
   ]),
   group("chemistry", ["c10"], "/science-catch-up/lesson/?generic=1&topic=c10-haber&title=The%20Haber%20process&code=C10&from=gcse", [
-    {id:"gcse-haber-process", term:"Haber process", variants:[], meaning:"The industrial method for making ammonia."}
+    {id:"gcse-haber-process", term:"Haber process", variants:[], meaning:"An industrial process that makes ammonia from nitrogen and hydrogen."}
   ]),
   group("physics", ["p1"], "/science-catch-up/lesson/?generic=1&topic=p1-insulators&title=Thermal%20insulators&code=P1&from=gcse", [
     {id:"gcse-thermal-insulator", term:"Thermal insulator", variants:["thermal insulators"], meaning:"A material that slows energy transfer by heating."}
