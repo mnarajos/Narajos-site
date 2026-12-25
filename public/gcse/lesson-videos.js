@@ -972,6 +972,22 @@
     {
       "id": "rJJrR8h-DtA",
       "name": "Magnification & units"
+    },
+    {
+      "id": "r7_nj3AZX6w",
+      "name": "Growing bacteria",
+      "creator": "Freesciencelessons",
+      "triple": true
+    }
+  ],
+  "b5-eye": [
+    {
+      "id": "9SGAicn9rXY",
+      "name": "The eye and the iris reflex"
+    },
+    {
+      "id": "-BqvOucCTYg",
+      "name": "Focusing the eye and glasses"
     }
   ],
   "b1-micro": [
@@ -1802,7 +1818,9 @@
    videos=[];
    SAME[id].forEach(function(pick){var source=VIDEOS[pick[0]]||[];pick[1].forEach(function(n){if(source[n])videos.push(source[n]);});});
   }
-  return videos.filter(function(video){return !(foundation&&video.higher);});
+  // A video marked triple covers a part of the lesson that only Triple students are taught.
+  var separate=!!(window.NarajosGcseCourse&&window.NarajosGcseCourse.isTriple());
+  return videos.filter(function(video){return !(foundation&&video.higher)&&!(video.triple&&!separate);});
  }
  window.GcseLessonVideos={forLesson:forLesson};
 })();

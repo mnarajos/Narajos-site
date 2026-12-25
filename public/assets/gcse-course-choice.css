@@ -35,8 +35,6 @@ dialog.gcse-course-box::backdrop{background:rgba(20,28,34,.55)}
 .gcse-course-box button:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
 
 /* A Triple topic that is not written yet: listed, but not a link. */
-.topic.topic-soon{border-style:dashed}
-.topic.topic-soon .topic-soon-line{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;grid-column:2;font-size:.9rem;color:var(--gc-quiet)}
 
 @media (prefers-color-scheme:dark){
  :root:has(body[data-skin-dark]){--gc-line:#f0914a;--gc-fill:#f0914a;--gc-on-fill:#1c120a;--gc-soft:#3a2616;--gc-ink:#ffe9d6;--gc-word:#ffb27a;--gc-paper:#1f2a31;--gc-text:#eef3f5;--gc-quiet:#b9c4c9;--gc-edge:#7d8c95}

@@ -359,7 +359,15 @@ Forms in the third batch: 50 choose one, 38 match, sort or order, 19 written, 12
 
 **Result.** Every applied F170 and F171 lesson (87) now has at least ten Revise questions of its own. A set shows eight at a time.
 
-**Limits.** Seven papers cannot show what a later paper will ask. The four batches were written in two days. They still need a review for wording, repeated ideas and answers that are easy to guess.
+**Limits.** Seven papers cannot show what a later paper will ask.
+
+**Review of the four batches (25 December 2026).** All 376 questions were reread, and measured with a script.
+
+- **Length.** The correct answer was the longest option in 75 of 161 choose-one questions (47%). It is now the longest in 34 (21%), which is close to chance.
+- **Wrong options.** 76 questions had at least one option that no student would choose, or options that were all shorter than the answer. Their wrong options now name a real misconception, a nearby structure or a different disease, each with its own message.
+- **Repeats.** Three questions were too close to an older question in the same lesson and now ask something different: `lp-f170-ecg-twelve-seconds`, `lp-f170-emphysema-section`, `lp-f171-suppress-word`.
+- **Marking.** `lp-f170-living-liver` could be completed without the reason that it asks for. This is corrected.
+- **Sort questions.** The page showed the rows in the order of the bank. In 123 of the 139 sort questions this was group by group, so the pattern gave the answers away. `challenge.js` now mixes the rows for each student and keeps the order between tries.
 
 ### A Challenge for 13 lessons (25 December 2026)
 
