@@ -33,11 +33,18 @@ try {
       const area = svg.getBoundingClientRect(), scale = area.width / svg.viewBox.baseVal.width;
       const labels = [...svg.querySelectorAll('text')].filter(el => el.textContent.trim()).map(el => ({ text: el.textContent.trim(), size: parseFloat(getComputedStyle(el).fontSize) * scale, box: el.getBoundingClientRect() }));
       const out = [];
+      // A line box is taller in some fonts than the letters in it, so height is taken from the type size. Upright titles keep their box.
+      const ink = label => {
+        const { top, bottom, height, width } = label.box;
+        if (height > width && label.text.length > 3) return { top, bottom };
+        const middle = (top + bottom) / 2, half = Math.min(height, label.size) / 2;
+        return { top: middle - half, bottom: middle + half };
+      };
       labels.forEach((a, i) => {
         if (a.size < 13.2) out.push(`"${a.text}" is ${a.size.toFixed(1)}px`);
         if (a.box.left < area.left - 2 || a.box.right > area.right + 2 || a.box.top < area.top - 3 || a.box.bottom > area.bottom + 3) out.push(`"${a.text}" runs out of the drawing`);
         labels.slice(i + 1).forEach(b => {
-          const x = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left), y = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top);
+          const x = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left), y = Math.min(ink(a).bottom, ink(b).bottom) - Math.max(ink(a).top, ink(b).top);
           if (x > 3 && y > 5) out.push(`"${a.text}" and "${b.text}" overlap`);
         });
       });
