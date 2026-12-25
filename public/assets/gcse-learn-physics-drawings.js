@@ -379,15 +379,15 @@ export function rulerDrop() {
     ${place(150, top + 186, false, palm(...B) + thumb(released ? 0 : 30))}`;
   const T = 226;
   return picture("The ruler drop test",
-    diagram("Two pictures, one above the other, seen from the side with the palms facing us. Before: the dropper holds the top of a vertical ruler between thumb and fingers. The catcher rests an arm on a bench with the thumb lifted away from the fingers, and the zero mark at the bottom of the ruler is level with the top of the catcher's index finger. Caught: the ruler has fallen and the catcher's thumb has closed on it. The distance from the zero mark up to the top of the catcher's index finger is the distance the ruler fell.", `
-      ${lab(10, 22, "1 before", "start")}
+    diagram("Two pictures, one above the other, seen from the side with the palms facing us. Before the drop: the dropper holds the top of a vertical ruler between thumb and fingers. The catcher rests an arm on a bench with the thumb lifted away from the fingers, and the zero mark at the bottom of the ruler is level with the top of the catcher's index finger. After the drop: the ruler has fallen and the catcher's thumb has closed on it. The distance from the zero mark up to the top of the catcher's index finger is the distance the ruler fell.", `
+      ${lab(10, 22, "before drop", "start")}
       ${scene(0, 174, false)}
       ${dashed("M84 174H140", F)}
       ${lab(204, 79, "dropper", "start", 15)}${lead(200, 74, 193, 74)}
       ${lab(96, 216, "catcher", "end", 15)}${lead(99, 211, 107, 211)}
       ${lab(84, 252, "zero level with", "middle", 15)}${lab(84, 270, "top of index finger", "middle", 15)}
       ${line(0, 284, 300, 284, GRID, 2)}
-      ${lab(10, 308, "2 caught", "start")}
+      ${lab(10, 308, "after drop", "start")}
       ${scene(T, 226, true)}
       ${dashed(`M84 ${T + 174}H113M84 ${T + 226}H140`, F)}${arrow(92, T + 174, 92, T + 226, F, 2.4, true)}
       ${lab(78, T + 197, "distance", "end", 15)}${lab(78, T + 215, "fallen", "end", 15)}
