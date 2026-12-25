@@ -46,7 +46,7 @@
           'Lipid soluble',
           { short: 'Diffuses through the phospholipid bilayer', small: 'Reject: through channel or carrier proteins.' }
         ] },
-        { id: '1b', marks: 3, any: 'any three', points: [
+        { id: '1b', marks: 3, ask: 'The question gives you the start and the end. Fill in the steps between them, and say what binds to what.', any: 'any three', points: [
           { short: 'Oestrogen binds to a receptor (on a transcription factor)', small: 'Reject: “active site”.' },
           'Receptor (or transcription factor) changes shape or is activated',
           'Transcription factor binds to DNA (or the promoter)',
@@ -95,7 +95,7 @@
         'The base sequence of the siRNA is **complementary only to the mRNA for the receptor**.',
         'siRNA acts on mRNA **after transcription**, so the rate of transcription does not change.'
       ], parts: [
-        { id: '4a', marks: 3, learn: rnai, points: [
+        { id: '4a', marks: 3, ask: 'The siRNA acts on the mRNA, not on the protein. Follow the mRNA, then finish with the protein.', learn: rnai, points: [
           { short: 'siRNA binds to the mRNA (by complementary base pairing)', small: 'Reject: binds to DNA, the gene or the protein.' },
           'mRNA is broken down (or hydrolysed)',
           { short: 'So less translation', small: 'Reject: “less transcription”.' }
@@ -110,7 +110,7 @@
         'Does not support: **some receptor protein is still made**, so oestrogen can still have an effect.',
         'Does not support: **cell division was not measured**.'
       ], parts: [
-        { id: '5', marks: 3, learn: rnai, any: 'any three, from both sides', needs: { point: [[0], [1, 2, 3, 4]], otherwiseMax: 2 }, points: [
+        { id: '5', marks: 3, ask: 'An “effective treatment” is a bigger claim than the table can show. Say what the table supports, then what was not tested.', learn: rnai, any: 'any three, from both sides', needs: { point: [[0], [1, 2, 3, 4]], otherwiseMax: 2 }, points: [
           'Supports: receptor protein decreased by {dec}% (or to {r1})',
           'Does not support: cells in a culture, not in a person or a tumour',
           'Does not support: some receptor protein is still made, so oestrogen can still have an effect',

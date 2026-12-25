@@ -15,9 +15,9 @@ try {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.clock.install();
-    for (const [route,count] of [['independent-practice/population-evidence/',8]]) {
+    for (const [route,count] of [['independent-practice/population-evidence/',3]]) {
       await page.goto(`${base}/alevel/${route}`);
-      assert.match(await page.locator('main').innerText(), /simulated/i);
+      assert.match(await page.locator('main').innerText(), /invented for practice/i);
       assert.equal(await page.locator('main details').count(),count);
       for (const review of await page.locator('main details').all()) {
         assert.equal(await review.getAttribute('open'),null);
@@ -35,12 +35,12 @@ try {
     await page.goto(`${base}/alevel/challenge/population-evidence/`);
     await page.waitForURL('**/#challenge-a7-varsel');
     await page.goto(`${base}/alevel/independent-practice/population-evidence/`);
-    for (const [hash, expected] of [['#catchup-a7-varsel',/selection/i],['#catchup-a7-speciation',/speciation/i],['#exam-hardy',/Hardy/i],['#practical-12',/practical|sampling|fieldwork/i],['#practice-mrr',/recapture/i]]) {
+    for (const [hash, expected] of [['#exam-hardy',/Hardy/i]]) {
       await page.locator(`a[href="/alevel/${hash}"]`).click();
       await page.locator('main h1').first().waitFor();
       assert.match(await page.locator('main h1').first().innerText(),expected);
       await page.goBack();
-      await page.locator('h1').filter({hasText:'Population change and evidence'}).waitFor();
+      await page.locator('h1').filter({hasText:'Allele frequency, selection and speciation'}).waitFor();
     }
     const course = `${base}/alevel/`;
     await page.goto(course + '#topic-a7');

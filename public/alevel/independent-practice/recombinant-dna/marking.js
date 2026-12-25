@@ -60,7 +60,7 @@
         'Molecules = {start} × {pow} = **{total}**',
         'The number stops increasing because the **primers or nucleotides are used up**.'
       ], parts: [
-        { id: '2a', marks: 4, points: [
+        { id: '2a', marks: 4, ask: 'Give what is in the mixture first. Then, for each temperature, say what happens to the DNA.', points: [
           { short: 'Mixture: DNA (or cDNA), primers, nucleotides AND __DNA__ polymerase', small: 'Accept Taq polymerase. Reject: “polymerase” on its own.' },
           { short: 'Heat to 95 °C: hydrogen bonds break or strands separate', small: 'Accept 90 to 95 °C.' },
           { short: 'Cool to 55 °C: primers bind (or anneal)', small: 'Accept 40 to 65 °C.' },
@@ -112,7 +112,7 @@
         'Does not support: the results **do not show that the gene is transcribed or translated**.',
         'Does not support: the scientists **did not test the colonies for insulin**.'
       ], parts: [
-        { id: '5', learn: invivo, marks: 3, any: 'any three, from both sides', needs: { point: 0, otherwiseMax: 2 }, points: [
+        { id: '5', learn: invivo, marks: 3, ask: 'The number shows only that DNA was inserted. Say what else must happen before a cell makes insulin.', any: 'any three, from both sides', needs: { point: 0, otherwiseMax: 2 }, points: [
           'Supports: {colN} colonies do not glow, so DNA has been inserted in the GFP gene',
           'Does not support: does not show the gene is transcribed or translated (or expressed)',
           'Does not support: inserted DNA may not be the whole insulin cDNA or may be the wrong way round',

@@ -49,7 +49,7 @@
         'The **volume of the thorax increases**, so the **pressure decreases** to below atmospheric pressure, and air moves in.',
         'In forced expiration, the **internal intercostal muscles contract**. This pulls the ribcage **down and in**, so the volume of the thorax decreases more and the pressure rises higher.'
       ], parts: [
-        { id: '1a', marks: 3, learn: { href: '/alevel/#catchup-a3-ventilation', label: 'Learn: ventilation' }, points: [
+        { id: '1a', marks: 3, ask: 'For each set of muscles, say what the muscles do and what moves. Then finish with volume and pressure.', learn: { href: '/alevel/#catchup-a3-ventilation', label: 'Learn: ventilation' }, points: [
           { short: 'Diaphragm (muscles) contract AND diaphragm flattens (or is pulled down)', small: 'Reject: “the diaphragm contracts” with nothing about what this does.' },
           { short: '__External__ intercostal muscles contract AND ribcage pulled up (and out)', small: 'Reject: “intercostal muscles” with no “external”.' },
           { short: 'Volume of thorax (or lungs) increases AND pressure decreases', small: 'Ignore the route the air takes.' }
@@ -86,7 +86,7 @@
           { short: '{dec} (%)', small: 'Reject: {decRound} or {dec4}, which are not to 3 significant figures, and {wrongDec}.' }
         ] },
         { id: '3b', marks: 1, points: ['P: {pP} AND Q: {qP} (%)'] },
-        { id: '3c', marks: 3, points: [
+        { id: '3c', marks: 3, ask: 'Choose the person first. Then use two different measurements, and say what each one tells you about the lungs.', points: [
           'Person Q has fibrosis or person P has asthma',
           'FVC of person Q is (much) lower than healthy, so the lungs hold less air',
           { short: 'Person Q breathes out a similar percentage in the first second to healthy, so the bronchioles are not narrowed', small: 'Or: person P breathes out a much lower percentage, so the bronchioles of person P are narrowed.' }
@@ -97,7 +97,7 @@
         'The lungs are less elastic, so **less air is breathed in and out** in each breath.',
         'So **oxygen diffuses into the blood more slowly**, and **less oxygen reaches the muscles** for aerobic respiration.'
       ], parts: [
-        { id: '4', marks: 3, any: 'any three', points: [
+        { id: '4', marks: 3, ask: 'The question gives two changes: thicker and less elastic. Explain the effect of each one, then link them to the muscles.', any: 'any three', points: [
           { short: 'Thicker alveolar walls, so a longer diffusion distance (or pathway)', small: 'Reject: “thicker cell walls”.' },
           'Less elastic, so less air breathed in and out in each breath or a lower tidal volume',
           { short: 'Oxygen diffuses into the blood more slowly or a lower rate of gas exchange', small: 'Reject: “less oxygen is breathed in” on its own.' },
@@ -109,7 +109,7 @@
         'Does not support: this is a **correlation**, which **does not show that smoking is the cause**.',
         'Does not support: **FEV₁ was measured, not emphysema**. Other lung diseases, such as asthma, also lower FEV₁.'
       ], parts: [
-        { id: '5', marks: 3, any: 'any three, from both sides', needs: { point: 0, otherwiseMax: 2 }, points: [
+        { id: '5', marks: 3, ask: '“Evaluate” needs both sides. Say what the table does show, then look at the word “causes” and at what was measured.', any: 'any three, from both sides', needs: { point: 0, otherwiseMax: 2 }, points: [
           'Supports: mean FEV₁ is lower in smokers or lowest in those who smoked the most',
           'Does not support: a correlation does not show that smoking is the cause',
           { short: 'Does not support: other factors could differ between the groups (e.g. air pollution or work)', small: 'Ignore “age”: all the adults were aged 50 to 60.' },

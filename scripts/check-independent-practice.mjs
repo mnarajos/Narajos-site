@@ -19,13 +19,14 @@ const PAGES = ['antimicrobial-evidence', 'co-transport', 'lung-function', 'recom
   'haemoglobin-evidence', 'lipid-evidence', 'probe-screening',
   'stem-cell-evidence', 'fingerprint-evidence', 'heart-dissection-evidence',
   'adh-evidence', 'glucose-evidence', 'auxin-evidence',
-  'muscle-fibre-evidence', 'neural-evidence', 'receptor-evidence'].map(name => ({
+  'muscle-fibre-evidence', 'neural-evidence', 'receptor-evidence',
+  'population-evidence', 'transect-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
 const HELD_IN_PAGE = ['diversity-evidence', 'enzyme-rate-evidence', 'fractionation-evidence',
   'gene-expression-evidence', 'hiv-evidence', 'immunity-evidence',
-  'nutrient-cycles', 'polymer-evidence', 'population-evidence',
-  'productivity-evidence', 'replication-evidence', 'transect-evidence'].map(name => ({
+  'nutrient-cycles', 'polymer-evidence',
+  'productivity-evidence', 'replication-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
 async function loadConfig(page) {
@@ -245,6 +246,25 @@ for (const page of PAGES) {
       assert.ok(n('apLow') === 0 && n('apMed') > 0 && n('apHigh') > n('apMed'), `${set}: higher pressure gives more frequent action potentials`);
       assert.equal(n('rise'), n('hr1') - n('hr0')); assert.ok(Math.abs(n('rise') / n('hr0') * 100 - n('pct')) < 1e-9, `${set}: a whole-number percentage increase`);
       assert.notEqual(values.pct, values.wrongPct);
+    }
+    if (cfg.id === 'alevel/population-evidence') {
+      const n = k => Number(values[k].replace('−', '-')), near = (a, b) => Math.abs(a - b) < 1e-9;
+      assert.equal(n('b0') + n('b1') + n('b2'), 50); assert.equal(n('a0') + n('a1') + n('a2'), 50);
+      const freq = g => (2 * n(g + '0') + n(g + '1')) / 100, p = freq('a');
+      assert.ok(near(freq('b'), n('p0')) && near(p, n('p5')) && near(1 - p, n('q5')), `${set}: allele frequencies match the genotypes`);
+      assert.ok(near(2 * p * (1 - p), n('het')) && Math.round(100 * p * (1 - p)) === n('exp'), `${set}: expected heterozygous plants`);
+      assert.ok(n('obs') === n('a1') && n('exp') - n('obs') >= 5, `${set}: observed and expected numbers clearly differ`);
+      assert.ok(near(n('change1'), p - freq('b')) && Math.abs(n('change2')) <= 0.01 && n('change3') <= -0.1 && freq('b') + n('change3') > 0, `${set}: selection, little change, and drift`);
+      assert.notEqual(values.wrongP, values.p0);
+    }
+    if (cfg.id === 'alevel/transect-evidence') {
+      const n = k => Number(values[k].replace(/\s/g, '')), mean = k => [0, 1, 2, 3].reduce((t, i) => t + n(k + i), 0) / 4;
+      for (const i of [1, 2, 3]) assert.ok(n('c' + i) > n('c' + (i - 1)) && n('f' + i) < n('f' + (i - 1)), `${set}: cover rises as the soil becomes less compacted`);
+      assert.ok(Math.abs((n('c2') - n('c0')) / n('c0') * 100 - n('inc')) < 1e-9, `${set}: a whole-number percentage increase`);
+      assert.ok(Math.abs(n('count') / (20 * 0.25) * n('field') - n('total')) < 1e-6 && n('total') === 4 * n('wrongTotal'), `${set}: estimate for the field`);
+      assert.equal(mean('w'), n('meanW')); assert.equal(mean('o'), n('meanO'));
+      const v = k => [0, 1, 2, 3].reduce((t, i) => t + (n(k + i) - mean(k)) ** 2, 0) / 3;
+      assert.ok((mean('w') - mean('o')) / Math.sqrt((v('w') + v('o')) / 4) > 2.447, `${set}: a t-test agrees that the means differ`);
     }
     if (cfg.id === 'alevel/recombinant-dna') {
       const n = k => Number(values[k]), total = n('start') * 2 ** n('cycles');

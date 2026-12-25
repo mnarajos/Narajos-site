@@ -49,7 +49,7 @@
   interact:{video:{"id":"g0QoqPGBEkk","name":"Competition and predation"}},
   ecosys:{video:{"id":"g0QoqPGBEkk","name":"Populations and environmental factors"}},
   genterms:{skill:sk("gratio","Genetic ratios and probabilities")},chisq:{skill:sk("chi","Calculating chi-squared"),video:{id:"8LrPbBkflfU",name:"Chi-squared"},exam:{href:"#lesson-p3s-stats",name:"Statistical-testing written practice"}},
-  hweq:{video:HW_VIDEO},hardy:{skill:sk("hw","Hardy–Weinberg"),video:HW_VIDEO,exam:ex("hardy","Hardy–Weinberg calculations")},
+  hweq:{video:HW_VIDEO},hardy:{skill:sk("hw","Hardy–Weinberg"),video:HW_VIDEO,exam:ex("hardy","Hardy–Weinberg calculations"),practice:{href:"/alevel/independent-practice/population-evidence/",name:"allele frequency, selection and speciation"}},
   dihybrid:{video:DI_VIDEO,exam:ex("dihybrid","Derive gametes and crosses")},linkage:{video:DI_VIDEO},epistasis:{video:{id:"PnKPj0pkzdU",name:"Epistasis"}},
   mrrc:{skill:sk("mrr","Mark–release–recapture")}
  },a8:{

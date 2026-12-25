@@ -66,7 +66,7 @@
         'The gene is **transcribed to mRNA only in some cells**.',
         'In these cells, the **mRNA is translated** to make protein N.'
       ], parts: [
-        { id: '2', marks: 3, points: [
+        { id: '2', marks: 3, ask: 'The first sentence rules out one answer: the cells do not have different genes. Explain what happens to the same gene in different cells.', points: [
           'All the cells have the gene for protein N',
           { short: 'The gene is transcribed (to mRNA) only in some cells', small: 'Ignore “the gene is switched on” on its own.' },
           'The mRNA is translated to make protein N'

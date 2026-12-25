@@ -81,7 +81,7 @@
           { short: 'Carry fatty acids and monoglycerides to the cell(-surface membrane) or make them more soluble', small: 'Accept: “to the epithelium”. Ignore “carry lipids”.' },
           { short: 'Fatty acids and monoglycerides diffuse into the cell', small: 'Ignore “micelles diffuse into the cell”.' }
         ] },
-        { id: '3b', marks: 3, any: 'any three', learn: absorption, points: [
+        { id: '3b', marks: 3, ask: 'Follow the molecules in order: what they become, what they are packaged into, how they leave, and where they go.', any: 'any three', learn: absorption, points: [
           'Triglycerides are re-formed (in the endoplasmic reticulum)',
           'Triglycerides combine with proteins to form chylomicrons (in the Golgi apparatus)',
           'Chylomicrons leave the cell by exocytosis',
@@ -96,7 +96,7 @@
         'The tissue was given **fatty acids and monoglycerides, not triglycerides**, so **no hydrolysis by lipase was needed**.'
       ], parts: [
         { id: '4a', marks: 1, learn: absorption, points: [{ short: '{dec} (%)', small: 'Reject: {zOut}, which is the percentage still released.' }] },
-        { id: '4b', marks: 3, learn: absorption, points: [
+        { id: '4b', marks: 3, ask: 'The conclusion is given, so you do not need to argue against it. Use one result for what still enters, and one for what does not leave.', learn: absorption, points: [
           'With Z, more label in triglycerides inside the cells, so fatty acids and monoglycerides still enter',
           'With Z, less label is released in chylomicrons',
           'So Z may affect the formation of chylomicrons (or exocytosis)'
@@ -119,7 +119,7 @@
           'The donor (or the day) was also different',
           'So the donor (or the day) could have caused the difference'
         ] },
-        { id: '5c', marks: 3, any: 'any three', learn: absorption, points: [
+        { id: '5c', marks: 3, ask: 'Each improvement must fit this investigation. Say what to repeat, what to keep the same, and what to do with the results.', any: 'any three', learn: absorption, points: [
           'Use tissue from several donors',
           'Test tissue from each donor with and without Z',
           'Test on the same day, under the same conditions',

@@ -74,7 +74,7 @@
         'At midday, the rate of transpiration is highest, so there is **more tension in the xylem**.',
         'Water molecules **adhere to the walls of the xylem**, so the walls are **pulled inwards** and the trunk is narrower.'
       ], parts: [
-        { id: '3a', marks: 4, any: 'any four', points: [
+        { id: '3a', marks: 4, ask: 'The name gives you two ideas. Explain what causes the tension, then how cohesion keeps the column of water together.', any: 'any four', points: [
           'Water evaporates from the leaves (or is lost by transpiration)',
           'This lowers the water potential of leaf (mesophyll) cells',
           { short: 'Water is pulled up the xylem, creating tension', small: 'Reject: “pushed up by the roots”.' },
@@ -105,7 +105,7 @@
         'There is **mass flow down a pressure gradient** towards the sink.',
         'At the sink, **sucrose is removed** from the phloem.'
       ], parts: [
-        { id: '5', marks: 4, learn: phloem, any: 'any four', points: [
+        { id: '5', marks: 4, ask: 'Work from the source to the sink. At each step, say what happens to the sucrose, the water or the pressure.', learn: phloem, any: 'any four', points: [
           { short: 'Sucrose is actively transported into the phloem (sieve tubes) at the source', small: 'Accept: co-transport with H⁺.' },
           'This lowers the water potential in the phloem, so water enters by osmosis (from the xylem)',
           'This increases the hydrostatic pressure',
@@ -118,7 +118,7 @@
         'Supports: cooling almost stopped movement, so **respiration is needed** for active transport.',
         'Does not support: sucrose and amino acids moved at **different speeds**. Mass flow would move them at the same speed.'
       ], parts: [
-        { id: '6', marks: 3, learn: phloem, any: 'any three, from both sides', needs: { point: [[0, 1], [2, 3]], otherwiseMax: 2 }, points: [
+        { id: '6', marks: 3, ask: 'Find the results that the hypothesis predicts. Then look for a result it cannot explain, and for something that was not measured.', learn: phloem, any: 'any three, from both sides', needs: { point: [[0, 1], [2, 3]], otherwiseMax: 2 }, points: [
           'Supports: sucrose moved from the source (leaf) to sinks (roots and shoot tip)',
           'Supports: cooling almost stopped movement, so respiration (or ATP, or active transport) is needed',
           'Does not support: sucrose and amino acids moved at different speeds; mass flow would move them at the same speed',
