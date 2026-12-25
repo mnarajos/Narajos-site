@@ -606,6 +606,23 @@ Non-commercial licences are allowed by the owner's decision of 22 December 2026 
 | `flashcard-photos/cell-colony-in-culture.webp` (960 x 717) | [Mouse embryonic stem cells, Wellcome Collection](https://wellcomecollection.org/works/ex89tfyg) | Jenny Nichols | CC BY 4.0 | Resized, WebP | Photo flashcards: GCSE Stem cells, A-level pluripotent |
 | `flashcard-photos/cell-dark-red-bodies.webp` (869 x 960) | [Phagocytic vesicle and lysosomes inside a macrophage, Wellcome Collection](https://wellcomecollection.org/works/y5x5hgyk) | University of Edinburgh | CC BY-NC 4.0 | Resized, WebP | Photo flashcards: A-level lysosomes, Human Biology Lysosomes |
 | `flashcard-photos/heart-artery-x-ray.webp` (704 x 498) | [LAD occlusion with successful percutaneous intervention, Radiopaedia](https://radiopaedia.org/cases/179591) | Stefan Tigges (rID 179591) | CC BY-NC-SA 3.0 | Cropped, labelled, WebP | Photo flashcards: GCSE Coronary heart disease |
+| `flashcard-photos/cell-large-purple-part.webp` (900 x 883) | Photo bank `own-311` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE nucleus |
+| `flashcard-photos/spread-purple-rods.webp` (900 x 640) | Photo bank `own-347` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE and Human Biology chromosomes, second photo |
+| `flashcard-photos/leaf-blue-black-patch.webp` (800 x 800) | Photo bank `own-394` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE starch, second photo |
+| `flashcard-photos/nettles-and-brambles.webp` (900 x 804) | Photo bank `own-403` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE competition |
+| `flashcard-photos/drooping-leaves.webp` (900 x 643) | Photo bank `own-410` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE osmosis |
+| `flashcard-photos/five-different-hens.webp` (900 x 521) | Photo bank `own-417` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE selective breeding |
+| `flashcard-photos/yellow-patches-on-rock.webp` (900 x 727) | Photo bank `own-415` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: A-level pioneer species, second photo |
+| `flashcard-photos/pink-comb-section.webp` (667 x 900) | Photo bank `own-391` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: A-level gills, third photo |
+| `flashcard-photos/layers-with-large-yellow-cells.webp` (759 x 900) | Photo bank `own-332` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: Human Biology cerebellum |
+| `own-photos/motorcyclist-with-helmet.webp` (960 x 842) | Photo bank `own-418` | Dr Narajos | Author's own photograph | Cropped, number plate blurred, WebP | GCSE Learn `p5-newton`, after part 5 |
+| `own-photos/motorcycle-lying-still.webp` (960 x 723) | Photo bank `own-419` | Dr Narajos | Author's own photograph | Cropped, plate blurred, WebP | GCSE Learn `p5-newton1`, after part 1 |
+| `flashcard-photos/tube-with-pale-band.webp` (833 x 900) | Photo bank `own-398` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE and Human Biology trachea |
+| `flashcard-photos/root-cells-full-of-threads.webp` (691 x 900) | Photo bank `own-368` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: A-level mycorrhizae, second photo |
+| `flashcard-photos/leaf-edge-small-plants.webp` (900 x 833) | Photo bank `own-324` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE asexual reproduction |
+| `flashcard-photos/leaf-rows-of-small-plants.webp` (888 x 900) | Photo bank `own-325` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE asexual reproduction, second photo |
+| `flashcard-photos/pad-with-long-spines.webp` (900 x 833) | Photo bank `own-348` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: A-level xerophyte, second photo |
+| `flashcard-photos/spiral-with-chambers.webp` (515 x 530) | Photo bank `own-365` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE fossils, second photo |
 
 Added on 25 December 2026. What each Wellcome picture shows is taken from its catalogue record. Considered and not used: Wellcome work `bjbtbs4s`, titled "Pacemaker", because the device is stamped "implantable cardioverter defibrillator". The printed words "Insulin" and "glucagon" are cropped from the two pancreas pictures, because they are the answers.
 
