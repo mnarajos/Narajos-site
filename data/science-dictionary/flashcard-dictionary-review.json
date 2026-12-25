@@ -9641,6 +9641,169 @@
       "entry": "SCI-0862",
       "definition": "A massive glowing sphere of hot gas or plasma that releases energy through nuclear fusion.",
       "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-011",
+      "q": "What kind of antibodies are produced from a single clone of cells and bind to the same site on an antigen?",
+      "a": "Monoclonal antibodies",
+      "entry": "SCI-1022",
+      "definition": "Identical antibodies produced from one clone of cells and binding the same specific antigen site.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-012",
+      "q": "Which mouse white blood cells are stimulated to make a particular antibody during monoclonal antibody production?",
+      "a": "Lymphocytes",
+      "entry": "SCI-1607",
+      "definition": "A type of white blood cell involved in the immune response.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-013",
+      "q": "What kind of cell is formed when an antibody-producing lymphocyte is combined with a tumour cell?",
+      "a": "Hybridoma",
+      "entry": "SCI-1608",
+      "definition": "A cell made by combining a lymphocyte with a tumour cell that can divide and produce an antibody.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-014",
+      "q": "What two useful things can a hybridoma cell do?",
+      "a": "Divide and make the antibody",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-015",
+      "q": "What test can use monoclonal antibodies to help identify pregnancy?",
+      "a": "Pregnancy test",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-016",
+      "q": "What can be attached to a monoclonal antibody to help locate a molecule in a tissue?",
+      "a": "Fluorescent dye",
+      "entry": "SCI-1615",
+      "definition": "A dye that gives out light and can make labelled molecules visible.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-017",
+      "q": "Name one substance that can be attached to a monoclonal antibody to target cancer cells.",
+      "a": "A radioactive substance, a toxic drug or a chemical that stops cell growth",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-018",
+      "q": "Name one sign that may show a plant has a disease.",
+      "a": "Stunted growth, leaf spots, rot, growths, malformed parts, discolouration or pests",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-019",
+      "q": "What small plant pests are also known as greenfly?",
+      "a": "Aphids",
+      "entry": "SCI-1610",
+      "definition": "A small insect that feeds on plants.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-020",
+      "q": "Which mineral ions do plants need to make chlorophyll?",
+      "a": "Magnesium ions",
+      "entry": "SCI-1613",
+      "definition": "A positively charged ion formed when a magnesium atom loses two electrons.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-021",
+      "q": "What is the yellowing of leaves caused by a lack of chlorophyll called?",
+      "a": "Chlorosis",
+      "entry": "SCI-1609",
+      "definition": "Yellowing of leaves caused by too little chlorophyll.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-022",
+      "q": "What effect can a shortage of nitrate ions have on plant growth?",
+      "a": "Stunted growth",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-023",
+      "q": "Name one physical plant defence against microorganisms.",
+      "a": "Cellulose cell walls, a waxy cuticle or layers of dead cells",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-024",
+      "q": "Name one chemical defence that plants use against animals or microorganisms.",
+      "a": "Antibacterial chemicals or poisons",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-025",
+      "q": "Name one mechanical adaptation that can deter animals from eating a plant.",
+      "a": "Thorns or hairs",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-026",
+      "q": "Name one method used to identify a plant disease.",
+      "a": "Use a gardening guide, laboratory testing or an antibody test kit",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-027",
+      "q": "What kinds of cells are combined to produce a hybridoma?",
+      "a": "An antibody-producing lymphocyte and a tumour cell",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
     }
   ]
 }

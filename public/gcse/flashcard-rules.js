@@ -44,6 +44,15 @@ window.KeystoneGcseFlashRules={
   avoid:[
   ],
   reject:[
+   ["Monoclonal antibodies",["antigens"]],
+   ["Lymphocytes",["red blood cells"]],
+   ["Hybridoma",["red blood cell"]],
+   ["Pregnancy test",["litmus test"]],
+   ["Fluorescent dye",["plain water"]],
+   ["Aphids",["bacteria"]],
+   ["Magnesium ions",["nitrate ions"]],
+   ["Chlorosis",["osmosis"]],
+   ["Stunted growth",["faster growth"]],
    ["Big Bang theory",["steady state theory"]],
    ["Solar system",["galaxy"]],
    ["Galaxy",["solar system"]],
@@ -191,6 +200,11 @@ window.KeystoneGcseFlashRules={
  ],
  TYPED:["It increases","It is expanding","Its direction changes","Outward force from fusion","Distributed through space","They are coloured","Different charges","They loosen","It becomes thicker","They are pulled tight","It becomes thinner","It gets bigger","Distant objects","More strongly","Bacterial colony","Sterilise them","Zone of inhibition","They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons"],
  FLIP:[
+  "Antibacterial chemicals or poisons",
+  "Divide and make the antibody",
+  "Use a gardening guide, laboratory testing or an antibody test kit",
+  "An antibody-producing lymphocyte and a tumour cell",
+  "Thorns or hairs",
   "For example, chromium, manganese, iron, cobalt, nickel or copper",
   "To kill unwanted microorganisms",
   "Site of aerobic respiration",

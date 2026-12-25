@@ -9235,12 +9235,16 @@
       "definition": "Identical antibodies produced from one clone of cells and binding the same specific antigen site.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
-      "aliases": [],
-      "links": []
+      "aliases": [
+        "monoclonal antibodies"
+      ],
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0561",
@@ -23013,6 +23017,158 @@
         "artificial satellites"
       ],
       "links": []
+    },
+    {
+      "id": "SCI-1607",
+      "term": "lymphocyte",
+      "sense": "General",
+      "definition": "A type of white blood cell involved in the immune response.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/infection-and-response",
+      "aliases": [
+        "lymphocytes"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1608",
+      "term": "hybridoma",
+      "sense": "General",
+      "definition": "A cell made by combining a lymphocyte with a tumour cell that can divide and produce an antibody.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/infection-and-response",
+      "aliases": [
+        "hybridoma cell",
+        "hybridoma cells"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1609",
+      "term": "chlorosis",
+      "sense": "General",
+      "definition": "Yellowing of leaves caused by too little chlorophyll.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/infection-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1610",
+      "term": "aphid",
+      "sense": "General",
+      "definition": "A small insect that feeds on plants.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/infection-and-response",
+      "aliases": [
+        "aphids",
+        "greenfly"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1611",
+      "term": "waxy cuticle",
+      "sense": "General",
+      "definition": "A protective, waxy layer on the surface of a plant.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/infection-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1612",
+      "term": "tobacco mosaic virus",
+      "sense": "General",
+      "definition": "A virus that causes a mosaic pattern of discolouration in the leaves of infected plants.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "TMV"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1613",
+      "term": "magnesium ion",
+      "sense": "General",
+      "definition": "A positively charged ion formed when a magnesium atom loses two electrons.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Plants need magnesium ions to make chlorophyll.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "magnesium ions",
+        "Mg2+",
+        "Mg²⁺"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1614",
+      "term": "nitrate ions",
+      "sense": "Plant nutrition",
+      "definition": "Ions absorbed by plants from the soil and used to make amino acids and proteins.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "nitrate",
+        "nitrate ion",
+        "NO3-",
+        "NO₃⁻"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1615",
+      "term": "fluorescent dye",
+      "sense": "General",
+      "definition": "A dye that gives out light and can make labelled molecules visible.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/infection-and-response",
+      "aliases": [
+        "fluorescent label"
+      ],
+      "links": [],
+      "triple": true
     }
   ]
 }
