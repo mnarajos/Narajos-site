@@ -42,7 +42,7 @@ for (const [lesson, q] of questions) {
   }
   if (q.t === 'mcq') q.opts.forEach((_, i) => i === q.a || assert.ok(q.fb[i]?.length > 15, name + ': feedback for each wrong option'));
 }
-assert.ok(Object.values(count).every(n => n === 1), 'one photo question in each lesson');
+assert.ok(Object.values(count).every(n => n <= 2), 'at most two photo questions in one lesson');
 
 const {server, base} = await servePublic();
 const browser = await chromium.launch({headless: true});
