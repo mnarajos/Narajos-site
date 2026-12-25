@@ -3873,5 +3873,25 @@
   "gcse-mendel": {
     "entry": null,
     "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-biogas": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-trophic-level": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-apex-predator": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-food-security": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-mycoprotein": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
   }
 }

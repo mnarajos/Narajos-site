@@ -2070,6 +2070,19 @@ window.SiteVocabularyData.push({
   group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-mendel&title=Mendel&code=B6&from=gcse", [
     {id:"gcse-mendel", term:"Mendel", variants:[], meaning:"A scientist who studied inheritance by breeding plants."}
   ]),
+  group("biology", ["b7"], "/science-catch-up/lesson/?generic=1&topic=b7-decay&title=Decomposition&code=B7&from=gcse", [
+    {id:"gcse-biogas", term:"Biogas", variants:[], meaning:"A fuel gas made by microorganisms."}
+  ]),
+  group("biology", ["b7"], "/science-catch-up/lesson/?generic=1&topic=b7-trophic&title=Trophic%20levels&code=B7&from=gcse", [
+    {id:"gcse-trophic-level", term:"Trophic level", variants:["trophic levels"], meaning:"A step in a food chain."},
+    {id:"gcse-apex-predator", term:"Apex predator", variants:["apex predators"], meaning:"A predator at the top of a food chain."}
+  ]),
+  group("biology", ["b7"], "/science-catch-up/lesson/?generic=1&topic=b7-foodsecurity&title=Food%20security&code=B7&from=gcse", [
+    {id:"gcse-food-security", term:"Food security", variants:[], meaning:"Having enough food to feed a population."}
+  ]),
+  group("biology", ["b7"], "/science-catch-up/lesson/?generic=1&topic=b7-sustainfood&title=Sustainable%20fisheries&code=B7&from=gcse", [
+    {id:"gcse-mycoprotein", term:"Mycoprotein", variants:[], meaning:"A protein-rich food made from a fungus."}
+  ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
     {id:"gcse-magnetic-field", term:"Magnetic field", variants:["magnetic fields"],
       meaning:"A region where magnetic forces can act on magnets, magnetic materials or moving charges."},

@@ -1706,6 +1706,7 @@ export function outputOverTwoDays() {
 }
 
 export const gcseLearnFigures = {
+  "b7-trophic": {after: 2, build: biomassPyramid},
   "b3-monoclonal": {after: 1, build: hybridomaSteps},
   "b1-culture": {after: 1, build: inhibitionPlate},
   "b5-brain": {after: 1, build: brainRegions},
@@ -1884,4 +1885,13 @@ export function hybridomaSteps() {
     diagram("A flow chart of five steps. A mouse is injected with the antigen. Its lymphocytes are collected. They are fused with tumour cells to make hybridoma cells. One hybridoma is cloned. The antibody is collected and purified.",
       steps.map((s, i) => box(4 + i * 76, s[0], s[1], s[2]) + (i < 4 ? down(58 + i * 76) : "")).join(""), 320, 366),
     "The tumour cell lets the hybridoma keep dividing.");
+}
+
+// A pyramid of biomass, producer at the bottom. 4.7.4.2 (Triple only).
+export function biomassPyramid() {
+  const bar = (y, w, name, note, fill) => `<rect x="${160 - w / 2}" y="${y}" width="${w}" height="40" fill="${fill}" stroke="#59636f"/>${lab(160, y + 62, `${note}: ${name}`)}`;
+  return picture("A pyramid of biomass",
+    diagram("Four horizontal bars, widest at the bottom. From the bottom: level 1, producers; level 2, primary consumers; level 3, secondary consumers; level 4, tertiary consumers.",
+      bar(10, 26, "tertiary consumers", "Level 4", "#d9e4f7") + bar(90, 70, "secondary consumers", "Level 3", "#f6d3c4") + bar(170, 150, "primary consumers", "Level 2", "#fbe7b5") + bar(250, 300, "producers", "Level 1", "#dcefd9"), 320, 322),
+    "Each bar shows the mass of living material. Not to scale.");
 }
