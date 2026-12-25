@@ -418,5 +418,54 @@
     "reference": "OCR H420 specification 5.2.1(d)",
     "ocr_paraphrase": "OCR requires the light-dependent stage, its ATP and reduced NADP products and role of water, without explicitly defining photolysis in this passage.",
     "reason": "Provisionally compatible; cited passage alone does not confirm every detail of the wording."
+  },
+  "SCI-0001": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.1(a)",
+    "ocr_paraphrase": "OCR requires abiotic factors in ecosystems but does not define the term in the cited outcome.",
+    "reason": "Provisional: this source establishes the topic but does not confirm the complete wording."
+  },
+  "SCI-0097": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.1(a)",
+    "ocr_paraphrase": "OCR requires biotic factors in ecosystems but does not define the term in the cited outcome.",
+    "reason": "Provisional: this source establishes the topic but does not confirm the complete wording."
+  },
+  "SCI-1106": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.4(c)",
+    "ocr_paraphrase": "OCR requires enzyme action and lowering of activation energy; it does not define the threshold in this passage.",
+    "reason": "Provisional: this source establishes the topic but does not confirm the complete wording."
+  },
+  "SCI-0044": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.4(b)",
+    "ocr_paraphrase": "OCR names amylase as an extracellular enzyme, without defining its substrate or products here.",
+    "reason": "Provisional: this source establishes the topic but does not confirm the complete wording."
+  },
+  "SCI-1056": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.2.1(e–f)",
+    "ocr_paraphrase": "OCR describes carbon fixation, the use of ATP and reduced NADP, and production of triose phosphate used to make carbohydrates. The cited outcome does not directly define the whole cycle.",
+    "reason": "Provisional: this source establishes the topic but does not confirm the complete wording."
+  },
+  "SCI-0095": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.1(b)",
+    "ocr_paraphrase": "OCR requires biomass transfer between trophic levels; this outcome does not define whether dead material is included.",
+    "reason": "Provisional: this source establishes the topic but does not confirm the complete wording."
+  },
+  "SCI-1111": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(q)",
+    "ocr_paraphrase": "OCR requires biuret testing for protein but the cited outcome does not state the colour change.",
+    "reason": "Provisional: this source establishes the topic but does not confirm the complete wording."
   }
 }
