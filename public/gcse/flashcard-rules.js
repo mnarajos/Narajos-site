@@ -48,7 +48,7 @@ window.KeystoneGcseFlashRules={
    ["Nutrients",["antibiotics"]],
    ["Binary fission",["mitosis","meiosis"]],
    ["Nutrient broth",["distilled water"]],
-   ["Colonies",["viruses"]],
+   ["Bacterial colony",["virus"]],
    ["Aseptic technique",["photosynthesis"]],
    ["Sterilise them",["contaminate them"]],
    ["Inoculating loop",["thermometer"]],
@@ -123,7 +123,7 @@ window.KeystoneGcseFlashRules={
  ],
  FHINT_AUTO:[
  ],
- TYPED:["Colonies","Sterilise them","Zone of inhibition","They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons"],
+ TYPED:["Bacterial colony","Sterilise them","Zone of inhibition","They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons"],
  FLIP:[
   "To kill unwanted microorganisms",
   "Site of aerobic respiration",
