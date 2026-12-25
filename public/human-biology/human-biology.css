@@ -682,3 +682,4 @@ body.course-human-biology{--card:var(--paper,#fff)}
 .kr-review-card [hidden],.kr-entry [hidden],.kr-actions [hidden]{display:none!important}
 /* Course home: room between the exams panel and the next section. */
 .hb-overview exam-countdown[data-layout="panel"]{margin-bottom:1.75rem}
+.k-action-grid{grid-auto-rows:1fr}

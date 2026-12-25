@@ -8722,6 +8722,20 @@ The last three topics in the Year 11 results (35%, 39% and 40%). The Learn pages
 - **Year 9 to 11 lessons**: the antibody's two binding sites now both fit an antigen; two graphs drawn with straight lines and corners are now smooth curves; the axis of one reaction profile said "Time" and now says "Progress of reaction"; the clinical trials figure no longer uses stick figures.
 - **Limits**: cells, antibodies and pathogens are not to scale.
 
+## 24 December 2026: A-level heart conduction, cells, osmosis, antibody, mycorrhiza and villus
+
+Changes marked (T) were asked for by Dr Narajos after seeing the drawings.
+
+- **Heart conduction, three drawings (T):** labels are outside the heart, and each drawing labels only what is new in it, but keeps parts already met (such as the SAN) in the picture without a label: SAN; then AVN, bundle of His, non-conducting tissue and apex; then Purkyne tissue. SAN, AVN, bundle of His and Purkyne tissue are written in the colour of the part. Two purple arrows run beside the two branches of the bundle of His towards the apex. Captions are short paragraphs or a numbered list.
+- **Common nouns are lower case in labels (T)** in these drawings, so that proper nouns (His, Purkyne, Golgi) stand out.
+- **Animal cell (T):** nuclear envelope drawn as two membranes with pores; mitochondrion with outer and inner membranes and cristae; Golgi apparatus as a stack of flattened sacs with vesicles; one label for "ribosomes on the rough ER".
+- **Bacterial cell (T):** circular DNA as one long tangled loop, twisted plasmids, very small ribosomes, two flagella and a capsule. The caption says that only some bacteria have a slime capsule, plasmids or flagella.
+- **Osmosis chain:** the vacuole shrank while the membrane stayed against the wall. The membrane now pulls away from the wall, with outside solution in the gap. The cell is drawn about halfway between incipient and full plasmolysis (T).
+- **Antibody structure (two copies):** the disulfide bridge line crossed a chain. One drawing is now used in both places, with a clear path to each part. The variable and constant regions are marked with square brackets (T).
+- **Mycorrhiza:** arrows lay over the hyphae. The root is now drawn as green cells and the fungus as purple hyphae, each under its own bracket, so that they read as two organisms (T). Hyphae grow between and into root cells, and reach further into the soil than a root hair. Water and inorganic ions move inside a hypha to the root, and carbohydrates to the fungus.
+- **Villus:** now shows the single layer of epithelial cells, microvilli, a continuous capillary loop and a central lacteal. The lumen is at the top. The capillary is one colour, because the figure is not about oxygenation (T).
+- **Science Dictionary:** 13 pictures copied from lesson drawings retaken with `scripts/capture-keyword-drawings.mjs`: apex of the heart, SAN, AVN, ATP, eukaryotic cell, prokaryotic cell, competitive and non-competitive inhibition, DCPIP, transcription, gill filament, independent segregation and villus.
+
 ## 23 December 2026: GCSE figures for the weakest Year 11 topics
 
 The owner chose to redraw all six figures on the shortlist and add the missing osmosis graph. The figures on 28 GCSE Learn pages and 5 by-year lessons (ions and formulae, moles, acids, electrolysis, osmosis practical) were looked at by eye first; most were sound.

@@ -64,6 +64,7 @@ h2{font-size:1.25rem;margin:1.5rem 0 .6rem}
 .bar{display:block;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar>span{display:block;height:100%;background:var(--acc);transition:width .3s}
 .topics,.concepts{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.topics{grid-auto-rows:1fr}.topics .topic{align-content:center}
 @media (min-width:40rem){.topics{grid-template-columns:1fr 1fr}}
 .topic{display:grid;grid-template-columns:auto 1fr;gap:.1rem .7rem;padding:.8rem 1rem;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);height:100%}
 .topic .code{font-weight:800;color:var(--acc);grid-row:span 2}

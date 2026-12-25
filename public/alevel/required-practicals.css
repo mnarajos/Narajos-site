@@ -145,3 +145,6 @@
 .rp-more { margin-top: 1.5rem; }
 
 .rp-activity:focus-visible, [data-rp-practice]:focus-visible, [data-rp-practice] h2:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* Boxes in one list are the same height. */
+.rp-list { grid-auto-rows: 1fr; }
+.rp-list .rp-entry { height: 100%; box-sizing: border-box; }
