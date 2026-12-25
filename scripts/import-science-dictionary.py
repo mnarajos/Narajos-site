@@ -21,6 +21,7 @@ for key, values in {"SCI-0078": ["Bacteria"], "SCI-0160": ["Chromosomes"], "SCI-
     aliases[key] = list(dict.fromkeys([*aliases.get(key, []), *values]))
 aliases.update({'SCI-0604': ['nutrients'], 'SCI-1575': ['colonies', 'bacterial colonies']})
 aliases.update({'SCI-1585': ['ciliary muscle'], 'SCI-1586': ['suspensory ligament'], 'SCI-1587': ['short sightedness', 'short-sightedness'], 'SCI-1588': ['long sightedness', 'long-sightedness', 'hypermetropia'], 'SCI-1589': ['concave lens'], 'SCI-1590': ['convex lens']})
+aliases.update({'SCI-0923': ['transition metals', 'transition element', 'transition elements'], 'SCI-0127': ['catalysts']})
 links = {'SCI-0253':[{'label':'Learn about diffusion', 'href':'/gcse/#lesson-b1-diffusion', 'course':'gcse'}],
          'SCI-1177':[{'label':'Learn about osmosis', 'href':'/science-catch-up/lesson/?topic=osmosis', 'course':'gcse'}],
          'SCI-0323':[{'label':'Learn about enzymes', 'href':'/science-catch-up/lesson/?topic=enzymes', 'course':'gcse'}]}

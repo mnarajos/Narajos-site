@@ -9196,6 +9196,104 @@
       "entry": "SCI-1590",
       "definition": "A lens that brings parallel light rays together to a focus.",
       "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c1-011",
+      "q": "What are the metals in the central block of the periodic table commonly called?",
+      "a": "Transition metals",
+      "entry": "SCI-0923",
+      "definition": "An element in the central block of the periodic table; these metals often have high melting points and form coloured compounds.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c1-012",
+      "q": "Compared with Group 1 metals, what are the melting points of transition metals usually like?",
+      "a": "Higher",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-013",
+      "q": "Compared with Group 1 metals, what are the densities of transition metals usually like?",
+      "a": "Higher density",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-014",
+      "q": "Compared with Group 1 metals, how does the hardness of transition metals generally differ?",
+      "a": "Harder",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-015",
+      "q": "Compared with Group 1 metals, how does the strength of transition metals generally differ?",
+      "a": "Stronger",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-016",
+      "q": "Compared with Group 1 metals, how reactive are transition metals generally with oxygen, water and halogens?",
+      "a": "Less reactive",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-017",
+      "q": "What visual feature do many transition metal compounds have?",
+      "a": "They are coloured",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-018",
+      "q": "What role can many transition metals play in chemical reactions?",
+      "a": "Catalysts",
+      "entry": "SCI-0127",
+      "definition": "A substance that increases the rate of a reaction without being used up.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c1-019",
+      "q": "What can the ions of one transition element have that differs between compounds?",
+      "a": "Different charges",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-020",
+      "q": "Give one example of a transition metal.",
+      "a": "For example, chromium, manganese, iron, cobalt, nickel or copper",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
     }
   ]
 }

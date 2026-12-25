@@ -2065,7 +2065,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
-      "aliases": [],
+      "aliases": [
+        "catalysts"
+      ],
       "links": []
     },
     {
@@ -15386,9 +15388,14 @@
         "alevel-chemistry"
       ],
       "note": "GCSE descriptions emphasise the central metals and properties; AQA A-level uses an incomplete-d-subshell ion criterion.",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
-      "aliases": [],
-      "links": []
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/atomic-structure-and-the-periodic-table",
+      "aliases": [
+        "transition metals",
+        "transition element",
+        "transition elements"
+      ],
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0924",

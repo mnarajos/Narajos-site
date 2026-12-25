@@ -44,6 +44,15 @@ window.KeystoneGcseFlashRules={
   avoid:[
   ],
   reject:[
+   ["Transition metals",["alkali metals"]],
+   ["Higher",["lower"]],
+   ["Higher density",["lower density"]],
+   ["Harder",["softer"]],
+   ["Stronger",["weaker"]],
+   ["Less reactive",["more reactive"]],
+   ["They are coloured",["colourless"]],
+   ["Catalysts",["reactants"]],
+   ["Different charges",["same charge"]],
    ["Retina",["cornea"]],
    ["Cornea",["retina"]],
    ["Optic nerve",["sclera"]],
@@ -146,8 +155,9 @@ window.KeystoneGcseFlashRules={
  ],
  FHINT_AUTO:[
  ],
- TYPED:["They loosen","It becomes thicker","They are pulled tight","It becomes thinner","It gets bigger","Distant objects","More strongly","Bacterial colony","Sterilise them","Zone of inhibition","They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons"],
+ TYPED:["They are coloured","Different charges","They loosen","It becomes thicker","They are pulled tight","It becomes thinner","It gets bigger","Distant objects","More strongly","Bacterial colony","Sterilise them","Zone of inhibition","They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons"],
  FLIP:[
+  "For example, chromium, manganese, iron, cobalt, nickel or copper",
   "To kill unwanted microorganisms",
   "Site of aerobic respiration",
   "Protein synthesis",
