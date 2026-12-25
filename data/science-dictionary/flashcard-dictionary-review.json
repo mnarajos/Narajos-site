@@ -5302,30 +5302,33 @@
       "id": "a2-2",
       "q": "The organelle with ribosomes on its surface that makes and transports proteins",
       "a": "rough endoplasmic reticulum",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1332",
+      "definition": "A network of membranes with ribosomes attached. It helps make and process proteins for membranes or export.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a2-3",
       "q": "The organelle that modifies proteins and packages them into vesicles",
       "a": "Golgi apparatus",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1333",
+      "definition": "A stack of membrane sacs that modifies, sorts and packages molecules such as proteins.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a2-4",
       "q": "The type of Golgi vesicle that contains hydrolytic enzymes",
       "a": "lysosome",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1334",
+      "definition": "A membrane-enclosed structure containing enzymes that break down substances inside a cell.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -5341,20 +5344,22 @@
       "id": "a2-6",
       "q": "The protein coat around the genetic material of a virus",
       "a": "capsid",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1335",
+      "definition": "A protein shell that encloses the genetic material of a virus.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a2-7",
       "q": "The word that describes viruses, because they are not made of cells",
       "a": "acellular",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1336",
+      "definition": "Having no cells as part of its structure.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -5379,40 +5384,44 @@
       "id": "a2-10",
       "q": "The liquid left above the pellet after a tube is spun in a centrifuge",
       "a": "supernatant",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1337",
+      "definition": "The liquid above the solid material that has settled.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a2-11",
       "q": "The stage of the cell cycle in which DNA replicates",
       "a": "S phase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1431",
+      "definition": "The stage of the cell cycle in which DNA replicates.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a2-12",
       "q": "The stage of mitosis in which sister chromatids are pulled to opposite poles",
       "a": "anaphase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1432",
+      "definition": "The stage of mitosis in which sister chromatids are pulled to opposite poles.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a2-13",
       "q": "The number of cells in mitosis divided by the total number of cells",
       "a": "mitotic index",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1338",
+      "definition": "The fraction of cells counted that are in mitosis.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -5455,10 +5464,11 @@
       "id": "a2-18",
       "q": "Movement of one substance down its gradient that carries another substance against its gradient",
       "a": "co-transport",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1433",
+      "definition": "Movement of one substance down its gradient that carries another substance against its gradient.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -5483,110 +5493,121 @@
       "id": "a2-21",
       "q": "The process in which a white blood cell engulfs and digests a pathogen",
       "a": "phagocytosis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1467",
+      "definition": "A cell surrounds and takes in a particle, such as a bacterium, inside a membrane sac.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a2-22",
       "q": "A cell, cloned from a B cell, that secretes antibodies",
       "a": "plasma cell",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-0677",
+      "definition": "An activated B lymphocyte that produces large amounts of antibody.",
+      "result": "agrees",
+      "reason": "The existing definition also fits the A-level card; AQA 7402 covers this term in https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a2-23",
       "q": "Type of immunity from antibodies introduced into the body; receiving them alone does not form memory cells",
       "a": "passive immunity",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1339",
+      "definition": "Protection from antibodies received from another source.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a2-24",
       "q": "Protection of unvaccinated people because enough of the population is vaccinated",
       "a": "herd immunity",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1340",
+      "definition": "Indirect protection that occurs when enough people are immune to make a disease less likely to spread.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a2-25",
       "q": "The enzyme in HIV that makes DNA from the viral RNA",
       "a": "reverse transcriptase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1341",
+      "definition": "An enzyme that makes DNA by using RNA as the template.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a3-1",
       "q": "In an insect, a larger air tube that branches into tracheoles",
       "a": "trachea",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1463",
+      "definition": "One of the tubes that carries air into an insect from an opening in its body.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a3-2",
       "q": "An opening in an insect’s body surface that can open and close",
       "a": "spiracle",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1342",
+      "definition": "An opening on the body of an insect that lets air enter or leave its internal tubes.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a3-3",
       "q": "Gill arrangement in which blood and water flow in opposite directions",
       "a": "countercurrent flow",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1343",
+      "definition": "The flow of blood and water in opposite directions in gills.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a3-4",
       "q": "A plant adapted to live in dry conditions",
       "a": "xerophyte",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1344",
+      "definition": "A plant with features that help it survive where water is hard to obtain.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a3-5",
       "q": "An air sac in the lungs where gas exchange takes place",
       "a": "alveolus",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1345",
+      "definition": "A tiny air sac in a lung. Oxygen and carbon dioxide move between its air and the nearby blood.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a3-6",
       "q": "Tidal volume × breathing rate",
       "a": "pulmonary ventilation rate",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1462",
+      "definition": "The volume of air breathed per minute.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -5611,60 +5632,66 @@
       "id": "a3-9",
       "q": "The protease that hydrolyses peptide bonds at the ends of a polypeptide",
       "a": "exopeptidase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1346",
+      "definition": "An enzyme that cuts peptide bonds at the ends of protein chains.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a3-10",
       "q": "The protease that hydrolyses peptide bonds within a polypeptide, not at the ends",
       "a": "endopeptidase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1434",
+      "definition": "The protease that hydrolyses peptide bonds within a polypeptide, not at the ends.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a3-11",
       "q": "Tiny droplets of bile salts, monoglycerides and fatty acids that carry lipids to the ileum epithelium",
       "a": "micelle",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level micelle entry. The clue uses a small-droplet description for micelles carrying digestion products; the A-level lesson calls them clusters. There is no established scientific contradiction or exam-board rejection of the clue."
+      "entry": "SCI-1347",
+      "definition": "A tiny cluster that lets products of fat digestion travel through watery fluid in the intestine.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a3-12",
       "q": "The lipoprotein made in ileum epithelial cells that carries triglycerides into the lymph",
       "a": "chylomicron",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1435",
+      "definition": "The lipoprotein made in ileum epithelial cells that carries triglycerides into the lymph.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a3-13",
       "q": "The lymph vessel inside a villus",
       "a": "lacteal",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1348",
+      "definition": "A small lymph vessel inside a villus that takes up particles carrying absorbed fats.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a3-14",
       "q": "How readily haemoglobin associates with oxygen",
       "a": "affinity",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1436",
+      "definition": "How readily haemoglobin associates with oxygen.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -5680,10 +5707,11 @@
       "id": "a3-16",
       "q": "The blood vessels that supply the heart muscle with oxygenated blood",
       "a": "coronary arteries",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1437",
+      "definition": "The blood vessels that supply the heart muscle with oxygenated blood.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -5699,20 +5727,22 @@
       "id": "a3-18",
       "q": "The valve between an atrium and a ventricle",
       "a": "atrioventricular valve",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1438",
+      "definition": "The valve between an atrium and a ventricle.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a3-19",
       "q": "Fluid forced out of the capillaries that bathes the cells",
       "a": "tissue fluid",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1349",
+      "definition": "The liquid in the spaces around tissue cells.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -5728,10 +5758,11 @@
       "id": "a3-21",
       "q": "Water molecules sticking to each other by hydrogen bonds",
       "a": "cohesion",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1350",
+      "definition": "Attraction between particles of the same substance.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -5747,20 +5778,22 @@
       "id": "a3-23",
       "q": "Movement of a whole solution caused by a difference in pressure",
       "a": "mass flow",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1439",
+      "definition": "Movement of a whole solution caused by a difference in pressure.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a3-24",
       "q": "Apparatus that measures the rate of water uptake by a leafy shoot",
       "a": "potometer",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1440",
+      "definition": "Apparatus that measures the rate of water uptake by a leafy shoot.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -5794,10 +5827,11 @@
       "id": "a4-4",
       "q": "The proteins that DNA is wound around in eukaryotic chromosomes",
       "a": "histones",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1351",
+      "definition": "A protein that DNA wraps around to help package it in the nucleus.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -5849,10 +5883,11 @@
       "id": "a4-10",
       "q": "The removal of introns from pre-mRNA",
       "a": "splicing",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1352",
+      "definition": "Removing introns from an RNA copy and joining the remaining sections together.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -5886,40 +5921,44 @@
       "id": "a4-14",
       "q": "Homologous chromosomes or chromatids failing to separate in meiosis",
       "a": "non-disjunction",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1353",
+      "definition": "Failure of chromosomes or sister chromatids to separate during cell division.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a4-15",
       "q": "Describes a cell that has one set of chromosomes",
       "a": "haploid",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1354",
+      "definition": "Having one complete set of chromosomes.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a4-16",
       "q": "The point where chromatids of homologous chromosomes cross over",
       "a": "chiasma",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1441",
+      "definition": "Point where non-sister chromatids cross over.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a4-17",
       "q": "Homologous pairs lining up and separating randomly in meiosis I",
       "a": "independent segregation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1355",
+      "definition": "The members of each chromosome pair separate independently of the other pairs in meiosis.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -5989,10 +6028,11 @@
       "id": "a5-1",
       "q": "Chlorophyll absorbing light energy and losing electrons",
       "a": "photoionisation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1356",
+      "definition": "Light gives an electron enough energy to leave a molecule.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6026,20 +6066,22 @@
       "id": "a5-5",
       "q": "The 5-carbon compound that combines with carbon dioxide in the Calvin cycle",
       "a": "ribulose bisphosphate",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1357",
+      "definition": "The five-carbon molecule that combines with carbon dioxide in the Calvin cycle.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a5-6",
       "q": "The 3-carbon compound formed when carbon dioxide combines with RuBP",
       "a": "glycerate 3-phosphate",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1358",
+      "definition": "A three-carbon molecule formed when carbon dioxide reacts with RuBP.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6055,40 +6097,44 @@
       "id": "a5-8",
       "q": "A factor that limits the rate of a process when it is in short supply",
       "a": "limiting factor",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-0503",
+      "definition": "A condition that restricts the rate of a process.",
+      "result": "agrees",
+      "reason": "The existing definition also fits the A-level card; AQA 7402 covers this term in https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a5-9",
       "q": "The first stage of respiration, which converts glucose to pyruvate",
       "a": "glycolysis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1359",
+      "definition": "A series of reactions that split glucose into two three-carbon molecules of pyruvate.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a5-10",
       "q": "The product of anaerobic respiration in animals",
       "a": "lactate",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1360",
+      "definition": "A three-carbon substance made when animal cells convert pyruvate without using oxygen.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a5-11",
       "q": "The stage of aerobic respiration in which pyruvate is converted to acetylcoenzyme A",
       "a": "link reaction",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1361",
+      "definition": "The step between glycolysis and the Krebs cycle that converts pyruvate to acetyl coenzyme A.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6104,10 +6150,11 @@
       "id": "a5-13",
       "q": "Oxygen’s role at the end of the electron transfer chain: the final …",
       "a": "electron acceptor",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1362",
+      "definition": "A substance that takes up electrons.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6124,26 +6171,28 @@
       "id": "a5-15",
       "q": "Gross primary production minus respiratory losses",
       "a": "net primary production",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
+      "entry": "SCI-1442",
+      "definition": "The chemical energy store in plant biomass after respiratory losses to the environment have been taken into account.",
+      "result": "agrees",
       "otherEntries": [
         "SCI-1061"
       ],
-      "reason": "AQA 7402 §3.5.3 distinguishes production from productivity, the rate of production, and calls NPP net primary production. AQA 7402/2 June 2018 Q04.4 calls NPP net primary productivity, and June 2017 Q05.3 accepts NPP = GPP − R in a productivity explanation. The related productivity entry is not a same-sense production entry. Both terms remain accepted because AQA has used the same abbreviation for both."
+      "reason": "AQA 7402 §3.5.3 distinguishes production from productivity, the rate of production, and calls NPP net primary production. AQA 7402/2 June 2018 Q04.4 calls NPP net primary productivity, and June 2017 Q05.3 accepts NPP = GPP − R in a productivity explanation. The related productivity entry is not a same-sense production entry. Both terms remain accepted because AQA has used the same abbreviation for both. The new entry uses AQA specification wording for production.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a5-16",
       "q": "The chemical energy store in plant biomass, in a given area or volume",
       "a": "gross primary production",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "AQA 7402 §3.5.3 distinguishes production from productivity, the rate of production, and calls NPP net primary production. AQA 7402/2 June 2018 Q04.4 calls NPP net primary productivity, and June 2017 Q05.3 accepts NPP = GPP − R in a productivity explanation. The related productivity entry is not a same-sense production entry. Both terms remain accepted because AQA has used the same abbreviation for both.",
+      "entry": "SCI-1443",
+      "definition": "The chemical energy store in plant biomass, in a given area or volume.",
+      "result": "agrees",
+      "reason": "AQA 7402 §3.5.3 distinguishes production from productivity, the rate of production, and calls NPP net primary production. AQA 7402/2 June 2018 Q04.4 calls NPP net primary productivity, and June 2017 Q05.3 accepts NPP = GPP − R in a productivity explanation. The related productivity entry is not a same-sense production entry. Both terms remain accepted because AQA has used the same abbreviation for both. The new entry uses AQA specification wording for production.",
       "otherEntries": [
         "SCI-1058"
-      ]
+      ],
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6177,30 +6226,33 @@
       "id": "a5-20",
       "q": "The process that converts nitrogen compounds in dead organisms into ammonium compounds",
       "a": "ammonification",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1363",
+      "definition": "The release of ammonia or ammonium as decomposers break down nitrogen-containing compounds in dead material and waste.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a5-21",
       "q": "Associations between fungi and plant roots that increase the surface area for absorption",
       "a": "mycorrhizae",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1364",
+      "definition": "An association between a fungus and the roots of a plant.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a5-22",
       "q": "Soluble compounds being washed out of the soil",
       "a": "leaching",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1365",
+      "definition": "Water moving through a material carries dissolved substances out of it.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6216,115 +6268,126 @@
       "id": "a5-24",
       "q": "Organisms that feed on dead matter by extracellular digestion",
       "a": "saprobionts",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1366",
+      "definition": "An organism that feeds on dead material by releasing enzymes outside itself and absorbing the soluble products.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a6-1",
       "q": "A growth response of a plant towards or away from a directional stimulus",
       "a": "tropism",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1367",
+      "definition": "Growth towards or away from the direction of a stimulus.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a6-2",
       "q": "The plant growth factor that causes cell elongation in shoots",
       "a": "indoleacetic acid",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1368",
+      "definition": "A plant growth regulator that can change how much cells lengthen.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a6-3",
       "q": "Directional movement of a whole organism towards or away from a stimulus",
       "a": "taxis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1369",
+      "definition": "Directional movement of a whole organism towards or away from a stimulus.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a6-4",
       "q": "A change in speed or how often an organism turns in response to a stimulus",
       "a": "kinesis",
-      "entry": null,
-      "definition": null,
+      "entry": "SCI-1370",
+      "definition": "A change in speed or how often an organism turns in response to a stimulus.",
       "result": "fixed",
-      "reason": "Kinesis can change turning and direction; the clue incorrectly says direction does not change. Existing A-level lesson distinguishes a change in speed or turning from movement directed towards or away from a stimulus; AQA 7402 §3.6.1.1 includes kineses.",
+      "reason": "Kinesis can change turning and direction; the clue incorrectly says direction does not change. Existing A-level lesson distinguishes a change in speed or turning from movement directed towards or away from a stimulus; AQA 7402 §3.6.1.1 includes kineses. The new A-level entry also covers the term.",
       "publishedWording": [
         "Movement in which the speed or rate of turning changes, but not the direction",
         "kinesis"
       ],
-      "previousQuestion": "Movement in which the speed or rate of turning changes, but not the direction"
+      "previousQuestion": "Movement in which the speed or rate of turning changes, but not the direction",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a6-5",
       "q": "The receptor in the skin that responds to pressure",
       "a": "Pacinian corpuscle",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1371",
+      "definition": "A pressure receptor with layered tissue wrapped round a nerve ending.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a6-6",
       "q": "The change in potential across a receptor membrane when it is stimulated",
       "a": "generator potential",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1372",
+      "definition": "A change in voltage across the membrane of a sensory receptor when it detects a stimulus.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a6-7",
       "q": "The ability to tell apart two points that are close together",
       "a": "visual acuity",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1373",
+      "definition": "How clearly the eye can distinguish fine details.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a6-8",
       "q": "Describes heart muscle, which starts its own contraction without a nerve impulse",
       "a": "myogenic",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1374",
+      "definition": "Starting within the muscle itself.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a6-9",
       "q": "The group of cells in the right atrium that starts each heartbeat",
       "a": "sinoatrial node",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1375",
+      "definition": "A group of specialised cells in the right atrium that starts each normal heartbeat.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a6-10",
       "q": "The node that delays the impulse before it passes to the ventricles",
       "a": "atrioventricular node",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1376",
+      "definition": "A group of heart cells that briefly delays the wave of electrical activity travelling from the atria to the ventricles.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6367,10 +6430,11 @@
       "id": "a6-15",
       "q": "The enzyme that hydrolyses acetylcholine in the synaptic cleft",
       "a": "acetylcholinesterase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1444",
+      "definition": "The enzyme that hydrolyses acetylcholine in the synaptic cleft.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6387,30 +6451,33 @@
       "id": "a6-17",
       "q": "The cell-surface membrane of a muscle fibre",
       "a": "sarcolemma",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1445",
+      "definition": "The cell-surface membrane of a muscle fibre.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a6-18",
       "q": "The endoplasmic reticulum of a muscle fibre, which stores calcium ions",
       "a": "sarcoplasmic reticulum",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1377",
+      "definition": "A network inside muscle fibres that stores calcium ions.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a6-19",
       "q": "The protein that blocks the myosin-binding sites on actin when a muscle is relaxed",
       "a": "tropomyosin",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1446",
+      "definition": "The protein that blocks the myosin-binding sites on actin when a muscle is relaxed.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6426,30 +6493,33 @@
       "id": "a6-21",
       "q": "The process of breaking down glycogen to release glucose",
       "a": "glycogenolysis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1378",
+      "definition": "Breaking down stored glycogen.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a6-22",
       "q": "The process of making glycogen from glucose",
       "a": "glycogenesis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1379",
+      "definition": "Making glycogen from glucose.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a6-23",
       "q": "The process of making glucose from non-carbohydrates, such as amino acids and glycerol",
       "a": "gluconeogenesis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1380",
+      "definition": "Making new glucose from molecules that are not carbohydrates.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6474,20 +6544,22 @@
       "id": "a6-26",
       "q": "The network of capillaries inside the Bowman’s capsule",
       "a": "glomerulus",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1381",
+      "definition": "A knot of tiny blood vessels at the start of a nephron, where fluid is filtered out of the blood.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a6-27",
       "q": "The hormone that makes the collecting duct more permeable to water",
       "a": "antidiuretic hormone",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1447",
+      "definition": "The hormone that makes the collecting duct more permeable to water.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6521,50 +6593,55 @@
       "id": "a7-4",
       "q": "Describes two alleles that are both expressed in the phenotype of a heterozygote",
       "a": "codominant",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1448",
+      "definition": "Describes two alleles that are both expressed in the phenotype of a heterozygote.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a7-5",
       "q": "Describes a gene carried on a sex chromosome",
       "a": "sex-linked",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1382",
+      "definition": "Inheritance of a gene carried on a sex chromosome.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a7-6",
       "q": "Describes two genes on the same autosome, which are often inherited together",
       "a": "linked",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1131",
+      "definition": "Two or more genes are carried on the same non-sex chromosome. Their alleles tend to be inherited together.",
+      "result": "agrees",
+      "reason": "The existing A-level autosomal linkage entry matches the flashcard; linked genes are an accepted search alias.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a7-7",
       "q": "One gene masking or affecting the expression of another gene",
       "a": "epistasis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1383",
+      "definition": "When one gene affects how another gene shows up in a trait.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a7-8",
       "q": "The statistical test that compares observed and expected frequencies",
       "a": "chi-squared",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1384",
+      "definition": "A statistical test that compares observed counts in categories with counts expected under a starting claim.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6607,10 +6684,11 @@
       "id": "a7-13",
       "q": "Type of speciation in which populations are separated geographically",
       "a": "allopatric speciation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1385",
+      "definition": "The formation of new species after populations are separated by a physical barrier.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6654,20 +6732,22 @@
       "id": "a7-18",
       "q": "Competition between members of the same species",
       "a": "intraspecific competition",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1386",
+      "definition": "Competition among members of the same species.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a7-19",
       "q": "Competition between members of different species",
       "a": "interspecific competition",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1387",
+      "definition": "Competition between members of different species.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6683,20 +6763,22 @@
       "id": "a7-21",
       "q": "The first species to colonise a bare area",
       "a": "pioneer species",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1388",
+      "definition": "A species among the first to establish itself in a newly available area.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a7-22",
       "q": "A relatively stable late community under the prevailing environmental conditions",
       "a": "climax community",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1389",
+      "definition": "A relatively stable late stage of succession for the conditions in that area.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6712,40 +6794,43 @@
       "id": "a8-1",
       "q": "The effect of adding or deleting a base, changing how later bases are grouped into triplets",
       "a": "frame shift",
-      "entry": null,
-      "definition": null,
+      "entry": "SCI-1390",
+      "definition": "A change in how bases are grouped into sets of three when the instructions for a protein are read.",
       "result": "fixed",
-      "reason": "A frameshift changes the grouping of later bases; identical sequence runs mean it need not change the letters of every subsequent triplet. Existing A-level lesson uses the more precise grouping explanation.",
+      "reason": "A frameshift changes the grouping of later bases; identical sequence runs mean it need not change the letters of every subsequent triplet. Existing A-level lesson uses the more precise grouping explanation. The new A-level entry also covers the term.",
       "publishedWording": [
         "The effect of adding or deleting a base, which changes every triplet after it",
         "frame shift"
       ],
-      "previousQuestion": "The effect of adding or deleting a base, which changes every triplet after it"
+      "previousQuestion": "The effect of adding or deleting a base, which changes every triplet after it",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a8-2",
       "q": "Describes early embryo cells able to give rise to all cell types needed for a whole organism, including supporting tissues such as the placenta",
       "a": "totipotent",
-      "entry": null,
-      "definition": null,
+      "entry": "SCI-1391",
+      "definition": "Able to give rise to all cell types needed for a whole organism, including supporting tissues such as the placenta in mammals.",
       "result": "fixed",
-      "reason": "Both pluripotent and totipotent cells can form body cell types; the early-embryo clue should distinguish totipotency by the ability also to make extraembryonic supporting tissues, as the existing A-level lesson does.",
+      "reason": "Both pluripotent and totipotent cells can form body cell types; the early-embryo clue should distinguish totipotency by the ability also to make extraembryonic supporting tissues, as the existing A-level lesson does. The new A-level entry also covers the term.",
       "publishedWording": [
         "Describes early embryo cells that can divide and produce any type of body cell",
         "totipotent"
       ],
-      "previousQuestion": "Describes early embryo cells that can divide and produce any type of body cell"
+      "previousQuestion": "Describes early embryo cells that can divide and produce any type of body cell",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a8-3",
       "q": "Stem cells made from adult body cells using transcription factors",
       "a": "induced pluripotent stem cells",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1392",
+      "definition": "A specialised cell that has been changed so it can again give rise to many types of body cell.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6770,45 +6855,49 @@
       "id": "a8-6",
       "q": "Adding methyl groups to DNA, which can stop a gene being transcribed",
       "a": "methylation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1449",
+      "definition": "Adding methyl groups to DNA, which can stop a gene being transcribed.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a8-7",
       "q": "Short double-stranded RNA used in RNA interference",
       "a": "siRNA",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1393",
+      "definition": "A short RNA that helps a cell find and silence messenger RNA with a matching sequence.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a8-8",
       "q": "A normal gene that stimulates cell division and can mutate into an oncogene",
       "a": "proto-oncogene",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1450",
+      "definition": "A normal gene that stimulates cell division and can mutate into an oncogene.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a8-9",
       "q": "A gene that slows cell division or helps repair DNA, preventing uncontrolled growth",
       "a": "tumour suppressor gene",
-      "entry": null,
-      "definition": null,
+      "entry": "SCI-1451",
+      "definition": "A gene whose normal product helps prevent uncontrolled growth.",
       "result": "fixed",
-      "reason": "The clue implies every tumour suppressor gene both slows division and repairs DNA; existing A-level teaching says roles vary and includes limiting division or supporting DNA repair.",
+      "reason": "The clue implies every tumour suppressor gene both slows division and repairs DNA; existing A-level teaching says roles vary and includes limiting division or supporting DNA repair. The new A-level entry also covers the term.",
       "publishedWording": [
         "A gene that slows cell division and repairs DNA",
         "tumour suppressor gene"
       ],
-      "previousQuestion": "A gene that slows cell division and repairs DNA"
+      "previousQuestion": "A gene that slows cell division and repairs DNA",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6833,10 +6922,11 @@
       "id": "a8-12",
       "q": "The enzyme that makes DNA from an mRNA template",
       "a": "reverse transcriptase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1341",
+      "definition": "An enzyme that makes DNA by using RNA as the template.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6861,10 +6951,11 @@
       "id": "a8-15",
       "q": "Single-stranded overhangs left after DNA is cut",
       "a": "sticky ends",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1394",
+      "definition": "Short, single-stranded tails at the ends of some DNA fragments.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6889,20 +6980,22 @@
       "id": "a8-18",
       "q": "Host cells taking up a plasmid",
       "a": "transformation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1395",
+      "definition": "A cell takes up DNA from its surroundings.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a8-19",
       "q": "A gene used to identify the host cells that have taken up a plasmid",
       "a": "marker gene",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1396",
+      "definition": "A gene whose easily identified effect can help show whether cells carry particular DNA.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6918,20 +7011,22 @@
       "id": "a8-21",
       "q": "A DNA probe binding to a complementary DNA sequence",
       "a": "hybridisation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1397",
+      "definition": "Two strands of DNA, or a strand of DNA and one of RNA, pair where their base sequences match.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "a8-22",
       "q": "Repeated non-coding base sequences used in genetic fingerprinting",
       "a": "VNTRs",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1398",
+      "definition": "A short DNA sequence repeated directly next to itself, with the number of copies varying between individuals.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -6947,60 +7042,66 @@
       "id": "msw-1",
       "q": "Point a depolarisation must reach before an action potential is produced",
       "a": "threshold",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1399",
+      "definition": "The membrane voltage at which an action potential is triggered.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-2",
       "q": "Neurotransmitter at a cholinergic synapse",
       "a": "acetylcholine",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1400",
+      "definition": "A chemical messenger released by some neurones, including those that activate skeletal muscle.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-3",
       "q": "Cell-surface membrane of a muscle fibre",
       "a": "sarcolemma",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1445",
+      "definition": "The cell-surface membrane of a muscle fibre.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-4",
       "q": "Stores and releases calcium ions in a muscle fibre",
       "a": "sarcoplasmic reticulum",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1377",
+      "definition": "A network inside muscle fibres that stores calcium ions.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-5",
       "q": "Gap between sections of myelin sheath",
       "a": "node of Ranvier",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1401",
+      "definition": "A small gap in the myelin coating of an axon.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-6",
       "q": "Cell that wraps around an axon to form the myelin sheath",
       "a": "Schwann cell",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1452",
+      "definition": "Cell that wraps around an axon to form the myelin sheath.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7016,60 +7117,66 @@
       "id": "msw-8",
       "q": "Heat-stable DNA polymerase used in PCR",
       "a": "Taq polymerase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1453",
+      "definition": "Heat-stable DNA polymerase used in PCR.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-9",
       "q": "A pair of homologous chromosomes together in meiosis I",
       "a": "bivalent",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1454",
+      "definition": "A pair of homologous chromosomes together in meiosis I.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-10",
       "q": "Point where non-sister chromatids cross over",
       "a": "chiasma",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1441",
+      "definition": "Point where non-sister chromatids cross over.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-11",
       "q": "Movement of the myosin head that pulls actin",
       "a": "power stroke",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1402",
+      "definition": "The movement of an attached myosin head that pulls on the thin actin filament.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-12",
       "q": "Site on an enzyme, other than the active site, where a non-competitive inhibitor binds",
       "a": "allosteric site",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1455",
+      "definition": "A site away from the active site where binding changes the enzyme’s activity.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-13",
       "q": "The ribosome moving along mRNA one codon at a time",
       "a": "translocation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "The A-level dictionary entry translocation SCI-0926 describes phloem transport; it is not the ribosomal movement asked by this card."
+      "entry": "SCI-1456",
+      "definition": "The ribosome moving along mRNA one codon at a time.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7085,80 +7192,88 @@
       "id": "msw-15",
       "q": "Water channel proteins added to collecting duct membranes by ADH",
       "a": "aquaporins",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1403",
+      "definition": "A channel protein in a cell membrane that allows water to pass through.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-16",
       "q": "Another name for murein",
       "a": "peptidoglycan",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1404",
+      "definition": "A strong mesh of sugar chains linked by short chains of amino acids. It supports bacterial cell walls.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-17",
       "q": "Region of a prokaryotic cell containing the circular DNA",
       "a": "nucleoid",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1457",
+      "definition": "Region of a prokaryotic cell containing the circular DNA.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-18",
       "q": "One protein subunit of a virus capsid",
       "a": "capsomere",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1458",
+      "definition": "One protein subunit of a virus capsid.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-19",
       "q": "Three copies of one chromosome",
       "a": "trisomy",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1459",
+      "definition": "Three copies of one chromosome.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-20",
       "q": "Recognition sequence that reads the same on both strands, 5′ to 3′",
       "a": "palindromic",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1405",
+      "definition": "A DNA sequence that reads the same on both strands when each is read in its usual direction.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-21",
       "q": "Band of a sarcomere containing only actin",
       "a": "I band",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1406",
+      "definition": "The region containing thin actin filaments without overlapping thick myosin filaments.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "msw-22",
       "q": "Region in the middle of a sarcomere containing only myosin",
       "a": "H zone",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1407",
+      "definition": "The central part of the thick filament region where the thin filaments do not overlap.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7180,30 +7295,33 @@
       "id": "proteins-1",
       "q": "Thin filament with binding sites for myosin heads",
       "a": "actin",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1408",
+      "definition": "The protein that makes up most of the thin filaments in muscle.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "proteins-2",
       "q": "Thick filament whose heads bind to actin",
       "a": "myosin",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1409",
+      "definition": "The protein that makes up most of the thick filaments in muscle.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "proteins-3",
       "q": "Blocks the myosin-binding sites on actin at rest",
       "a": "tropomyosin",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1446",
+      "definition": "The protein that blocks the myosin-binding sites on actin when a muscle is relaxed.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7228,10 +7346,11 @@
       "id": "proteins-6",
       "q": "Proteins that DNA is wound around",
       "a": "histones",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1351",
+      "definition": "A protein that DNA wraps around to help package it in the nucleus.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7265,30 +7384,33 @@
       "id": "proteins-10",
       "q": "Protein with a carbohydrate chain attached, on the cell surface",
       "a": "glycoprotein",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1460",
+      "definition": "Protein with a carbohydrate chain attached.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "proteins-11",
       "q": "Viral protein that binds to a receptor on a host cell",
       "a": "attachment protein",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1461",
+      "definition": "Viral protein that binds to a receptor on a host cell.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "proteins-12",
       "q": "Water channels added to collecting duct membranes",
       "a": "aquaporins",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1403",
+      "definition": "A channel protein in a cell membrane that allows water to pass through.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7304,10 +7426,11 @@
       "id": "enzymes-2",
       "q": "Hydrolyses maltose to glucose",
       "a": "maltase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1465",
+      "definition": "The enzyme that hydrolyses maltose into two α-glucose molecules.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7323,30 +7446,33 @@
       "id": "enzymes-4",
       "q": "Protease that hydrolyses peptide bonds within a polypeptide, not at the ends",
       "a": "endopeptidase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1434",
+      "definition": "The protease that hydrolyses peptide bonds within a polypeptide, not at the ends.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "enzymes-5",
       "q": "Membrane-bound enzyme that hydrolyses dipeptides to amino acids",
       "a": "dipeptidase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1410",
+      "definition": "An enzyme that separates two amino acids joined in a dipeptide.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "enzymes-6",
       "q": "Breaks hydrogen bonds between DNA strands",
       "a": "DNA helicase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1411",
+      "definition": "An enzyme that separates the two strands of DNA so each strand can be copied.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7362,20 +7488,22 @@
       "id": "enzymes-8",
       "q": "Joins RNA nucleotides in transcription",
       "a": "RNA polymerase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1412",
+      "definition": "An enzyme that joins RNA nucleotides using a DNA strand as the template.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "enzymes-9",
       "q": "Makes ATP from ADP and Pi",
       "a": "ATP synthase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1413",
+      "definition": "An enzyme that joins ADP and inorganic phosphate to make ATP.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7391,30 +7519,33 @@
       "id": "enzymes-11",
       "q": "Hydrolyses acetylcholine",
       "a": "acetylcholinesterase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1444",
+      "definition": "The enzyme that hydrolyses acetylcholine in the synaptic cleft.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "enzymes-12",
       "q": "Converts ATP to cyclic AMP",
       "a": "adenylate cyclase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1466",
+      "definition": "The enzyme that converts ATP to cyclic AMP.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "enzymes-13",
       "q": "Makes DNA from RNA",
       "a": "reverse transcriptase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1341",
+      "definition": "An enzyme that makes DNA by using RNA as the template.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7439,10 +7570,11 @@
       "id": "enzymes-16",
       "q": "Hydrolyses bacterial cell walls, found in tears",
       "a": "lysozyme",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1414",
+      "definition": "An enzyme that breaks bonds in bacterial cell walls.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7477,30 +7609,33 @@
       "id": "hormones-4",
       "q": "Increases water reabsorption in the kidney",
       "a": "antidiuretic hormone",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1447",
+      "definition": "The hormone that makes the collecting duct more permeable to water.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "hormones-5",
       "q": "Steroid hormone whose activated intracellular receptor can act as a transcription factor",
       "a": "oestrogen",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1464",
+      "definition": "A group of steroid hormones involved in reproduction and other body functions.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "hormones-6",
       "q": "Plant growth factor that causes cell elongation",
       "a": "indoleacetic acid",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1368",
+      "definition": "A plant growth regulator that can change how much cells lengthen.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7516,10 +7651,11 @@
       "id": "hormones-8",
       "q": "Neurotransmitter at a cholinergic synapse",
       "a": "acetylcholine",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1400",
+      "definition": "A chemical messenger released by some neurones, including those that activate skeletal muscle.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7535,10 +7671,11 @@
       "id": "where-2",
       "q": "Where does the link reaction happen?",
       "a": "mitochondrial matrix",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1415",
+      "definition": "The enclosed space inside the inner membrane of a mitochondrion.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7617,110 +7754,121 @@
       "id": "where-11",
       "q": "Where are proteins modified and packaged into vesicles?",
       "a": "Golgi apparatus",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1333",
+      "definition": "A stack of membrane sacs that modifies, sorts and packages molecules such as proteins.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "where-12",
       "q": "Where are lipids made in a eukaryotic cell?",
       "a": "smooth endoplasmic reticulum",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1416",
+      "definition": "A network of membranes without attached ribosomes. One of its jobs is making lipids.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "where-13",
       "q": "Where does gas exchange happen in human lungs?",
       "a": "alveoli",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1345",
+      "definition": "A tiny air sac in a lung. Oxygen and carbon dioxide move between its air and the nearby blood.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "where-14",
       "q": "Where does gas exchange happen in a fish gill?",
       "a": "lamellae",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1417",
+      "definition": "One of the small, thin plates on a gill filament where gases diffuse between water and blood.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "where-15",
       "q": "Where are most products of digestion absorbed?",
       "a": "ileum",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1418",
+      "definition": "The last part of the small intestine. It absorbs products of digestion.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "where-16",
       "q": "Where does ultrafiltration happen in the kidney?",
       "a": "glomerulus",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1381",
+      "definition": "A knot of tiny blood vessels at the start of a nephron, where fluid is filtered out of the blood.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "where-17",
       "q": "Where in the nephron are all the glucose and amino acids reabsorbed?",
       "a": "proximal convoluted tubule",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1419",
+      "definition": "The folded section of a kidney tubule nearest Bowman’s capsule.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "where-18",
       "q": "Where does ADH make the walls more permeable to water?",
       "a": "collecting duct",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1420",
+      "definition": "A tube that receives fluid from several kidney tubules.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "where-19",
       "q": "Where are changes in the water potential of the blood detected?",
       "a": "hypothalamus",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1421",
+      "definition": "A region at the base of the brain that helps coordinate automatic body functions.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "where-20",
       "q": "Where is ADH released into the blood?",
       "a": "posterior pituitary",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1422",
+      "definition": "The rear part of a small gland under the brain.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "where-21",
       "q": "Where does each heartbeat start?",
       "a": "sinoatrial node",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1375",
+      "definition": "A group of specialised cells in the right atrium that starts each normal heartbeat.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7736,20 +7884,22 @@
       "id": "where-23",
       "q": "Where are calcium ions stored in a muscle fibre?",
       "a": "sarcoplasmic reticulum",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1377",
+      "definition": "A network inside muscle fibres that stores calcium ions.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "where-24",
       "q": "Where is acetylcholine hydrolysed?",
       "a": "synaptic cleft",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1423",
+      "definition": "The narrow space between the cells at a synapse.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -7759,7 +7909,7 @@
       "entry": null,
       "definition": null,
       "result": "fixed",
-      "reason": "The claim that most glycogenolysis happens in the liver depends on physiological state and overlooks muscle glycogen breakdown. The revised clue specifies the liver role in maintaining blood glucose, as taught in the A-level lesson.",
+      "reason": "The claim that most glycogenolysis happens in the liver depends on physiological state and overlooks muscle glycogen breakdown. The revised clue specifies the liver role in maintaining blood glucose, as taught in the A-level lesson. This card asks for an organ as a location rather than a specialist term needing a standalone definition.",
       "publishedWording": [
         "In which organ does most glycogenolysis happen?",
         "liver"
@@ -7786,17 +7936,18 @@
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "reason": "This card asks for an ordinary part of a shoot as a location rather than a distinct specialist term."
     },
     {
       "course": "alevel-biology",
       "id": "where-28",
       "q": "In legumes, where do nitrogen-fixing bacteria live?",
       "a": "root nodules",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1424",
+      "definition": "A small swelling on some plant roots that houses microbes.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8046,30 +8197,33 @@
       "id": "confused-5",
       "q": "Glycogenesis or glycogenolysis? Glucose is converted to glycogen",
       "a": "glycogenesis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1379",
+      "definition": "Making glycogen from glucose.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-6",
       "q": "Glycogenesis or glycogenolysis? Glycogen is broken down",
       "a": "glycogenolysis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1378",
+      "definition": "Breaking down stored glycogen.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-7",
       "q": "Glycogenolysis or gluconeogenesis? Glucose is made from glycerol and amino acids",
       "a": "gluconeogenesis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1380",
+      "definition": "Making new glucose from molecules that are not carbohydrates.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8178,10 +8332,11 @@
       "id": "confused-19",
       "q": "Maltose or maltase? The enzyme that hydrolyses this disaccharide into two α-glucose molecules",
       "a": "maltase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1465",
+      "definition": "The enzyme that hydrolyses maltose into two α-glucose molecules.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8215,10 +8370,11 @@
       "id": "confused-23",
       "q": "Photolysis or photoionisation? Chlorophyll absorbs light energy and loses electrons",
       "a": "photoionisation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1356",
+      "definition": "Light gives an electron enough energy to leave a molecule.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8235,10 +8391,11 @@
       "id": "confused-25",
       "q": "NAD or NADP? The coenzyme reduced in glycolysis and the Krebs cycle",
       "a": "NAD",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1425",
+      "definition": "A molecule that carries electrons between reactions.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8281,75 +8438,82 @@
       "id": "confused-30",
       "q": "Active or passive immunity? The body makes its own antibodies and memory cells",
       "a": "active immunity",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1426",
+      "definition": "Protection developed when your immune system responds to an antigen and can remember it.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-31",
       "q": "Active or passive immunity? Antibodies are given; receiving them alone does not form memory cells",
       "a": "passive immunity",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1339",
+      "definition": "Protection from antibodies received from another source.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-32",
       "q": "Endopeptidase or exopeptidase? Hydrolyses peptide bonds within a polypeptide",
       "a": "endopeptidase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1434",
+      "definition": "The protease that hydrolyses peptide bonds within a polypeptide, not at the ends.",
+      "result": "agrees",
+      "reason": "The entry uses existing A-level teaching, card or AQA specification wording for the same term.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-33",
       "q": "Endopeptidase or exopeptidase? Hydrolyses peptide bonds at the ends of a polypeptide",
       "a": "exopeptidase",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1346",
+      "definition": "An enzyme that cuts peptide bonds at the ends of protein chains.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-34",
       "q": "Tropism or taxis? A growth response of a plant to a directional stimulus",
       "a": "tropism",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1367",
+      "definition": "Growth towards or away from the direction of a stimulus.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-35",
       "q": "Taxis or kinesis? The whole organism moves towards or away from a directional stimulus",
       "a": "taxis",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1369",
+      "definition": "Directional movement of a whole organism towards or away from a stimulus.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-36",
       "q": "Taxis or kinesis? Speed or turning changes in response to a stimulus, with no fixed direction towards or away from it",
       "a": "kinesis",
-      "entry": null,
-      "definition": null,
+      "entry": "SCI-1370",
+      "definition": "A change in speed or how often an organism turns in response to a stimulus.",
       "result": "fixed",
-      "reason": "A change in turning necessarily can change direction. Existing A-level teaching says the change in movement is not directed towards or away from the stimulus; use that distinction.",
+      "reason": "A change in turning necessarily can change direction. Existing A-level teaching says the change in movement is not directed towards or away from the stimulus; use that distinction. The new A-level entry also covers the term.",
       "publishedWording": [
         "Taxis or kinesis? The speed or rate of turning changes, but not the direction",
         "kinesis"
       ],
-      "previousQuestion": "Taxis or kinesis? The speed or rate of turning changes, but not the direction"
+      "previousQuestion": "Taxis or kinesis? The speed or rate of turning changes, but not the direction",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8394,30 +8558,33 @@
       "id": "confused-41",
       "q": "Sympathetic or parasympathetic? Nerve impulses that increase heart rate",
       "a": "sympathetic",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1427",
+      "definition": "A branch of the nervous system that automatically adjusts organs during activity or stress.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-42",
       "q": "Sympathetic or parasympathetic? Nerve impulses that decrease heart rate",
       "a": "parasympathetic",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1428",
+      "definition": "A branch of the nervous system that automatically adjusts organs, especially when the body is at rest.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-43",
       "q": "Ultrafiltration or selective reabsorption? Small molecules are forced out of the glomerulus",
       "a": "ultrafiltration",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-0935",
+      "definition": "Pressure-driven filtering of small molecules from blood into the kidney's nephron.",
+      "result": "agrees",
+      "reason": "The existing definition also fits the A-level card; AQA 7402 covers this term in https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8433,40 +8600,44 @@
       "id": "confused-45",
       "q": "Intraspecific or interspecific competition? Between members of the same species",
       "a": "intraspecific competition",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1386",
+      "definition": "Competition among members of the same species.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-46",
       "q": "Intraspecific or interspecific competition? Between members of different species",
       "a": "interspecific competition",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1387",
+      "definition": "Competition between members of different species.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-47",
       "q": "Allopatric or sympatric speciation? The populations are separated geographically",
       "a": "allopatric speciation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1385",
+      "definition": "The formation of new species after populations are separated by a physical barrier.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-48",
       "q": "Allopatric or sympatric speciation? The populations live in the same area but become reproductively separated",
       "a": "sympatric speciation",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "No A-level Biology dictionary entry was found for the card’s central term or sense."
+      "entry": "SCI-1429",
+      "definition": "The formation of new species within the same geographical area.",
+      "result": "agrees",
+      "reason": "The new A-level entry uses existing course teaching; the flashcard tests the same term in context.",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
@@ -8491,30 +8662,32 @@
       "id": "confused-51",
       "q": "Totipotent or pluripotent? Can produce all cell types needed for a whole organism, including supporting tissues such as the placenta",
       "a": "totipotent",
-      "entry": null,
-      "definition": null,
+      "entry": "SCI-1391",
+      "definition": "Able to give rise to all cell types needed for a whole organism, including supporting tissues such as the placenta in mammals.",
       "result": "fixed",
-      "reason": "The paired clues distinguish totipotent and pluripotent by whether all body cell types can be produced, but pluripotent cells can produce the main body cell types too. The existing A-level teaching distinguishes totipotent cells by extraembryonic supporting tissues such as placenta.",
+      "reason": "The paired clues distinguish totipotent and pluripotent by whether all body cell types can be produced, but pluripotent cells can produce the main body cell types too. The existing A-level teaching distinguishes totipotent cells by extraembryonic supporting tissues such as placenta. The new A-level entry also covers the term.",
       "publishedWording": [
         "Totipotent or pluripotent? Can divide and produce any type of body cell",
         "totipotent"
       ],
-      "previousQuestion": "Totipotent or pluripotent? Can divide and produce any type of body cell"
+      "previousQuestion": "Totipotent or pluripotent? Can divide and produce any type of body cell",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
       "id": "confused-52",
       "q": "Totipotent or pluripotent? Can produce all the main body cell types but cannot produce all supporting tissues, such as the placenta",
       "a": "pluripotent",
-      "entry": null,
-      "definition": null,
+      "entry": "SCI-1430",
+      "definition": "Able to give rise to all the main cell types of the body.",
       "result": "fixed",
-      "reason": "The paired clues distinguish totipotent and pluripotent by whether all body cell types can be produced, but pluripotent cells can produce the main body cell types too. The existing A-level teaching distinguishes totipotent cells by extraembryonic supporting tissues such as placenta.",
+      "reason": "The paired clues distinguish totipotent and pluripotent by whether all body cell types can be produced, but pluripotent cells can produce the main body cell types too. The existing A-level teaching distinguishes totipotent cells by extraembryonic supporting tissues such as placenta. The new A-level entry also covers the term.",
       "publishedWording": [
         "Totipotent or pluripotent? Can divide and produce most types of body cell, but not all",
         "pluripotent"
       ],
-      "previousQuestion": "Totipotent or pluripotent? Can divide and produce most types of body cell, but not all"
+      "previousQuestion": "Totipotent or pluripotent? Can divide and produce most types of body cell, but not all",
+      "dictionaryAddition": "flashcard-key-term-alevel-2026-12"
     },
     {
       "course": "alevel-biology",
