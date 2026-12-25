@@ -98,12 +98,14 @@
   });
 
   // Course front pages: every paper in one panel, with its date in view and the nearest marked.
-  function panelMarkup([paper, name, iso], today, { course }, isNext) {
+  function panelMarkup([paper, name, iso], today, { course, tripleExams }, isNext) {
     const remaining = (Date.parse(iso) - Date.parse(today)) / 86400000;
     const weeks = Math.floor(remaining / 7);
     const days = remaining % 7;
     const science = course === "gcse" ? ' data-science="' + paper[0] + '"' : "";
-    const label = course === "gcse" ? gcseSubjects[paper[0]] + " P" + paper[1] : name;
+    // Triple students sit a separate GCSE in each subject. AQA's dates are the same as Combined Science's.
+    const label = course !== "gcse" ? name : tripleExams !== undefined ? name.replace("Paper ", "")
+      : gcseSubjects[paper[0]] + " P" + paper[1];
     const left = remaining === 0 ? "today" : weeks + " " + (weeks === 1 ? "week" : "weeks")
       + " and " + days + " " + (days === 1 ? "day" : "days") + " left";
     return '<li class="exam-panel-item' + (isNext ? " is-next" : "") + '"' + science + '>'
@@ -146,7 +148,7 @@
       if (this.dataset.layout === "panel") {
         const soonest = next.reduce((first, exam) => !first || exam[2] < first[2] ? exam : first, undefined);
         this.style.setProperty("--exam-panel-columns", Math.min(3, Math.max(next.length, 1)));
-        this.innerHTML = '<h2 class="exam-panel-heading">Your exams</h2><ul class="exam-panel-list">'
+        this.innerHTML = '<h2 class="exam-panel-heading">Your exams' + (this.dataset.tripleExams !== undefined ? " · three GCSEs" : "") + '</h2><ul class="exam-panel-list">'
           + next.map(exam => panelMarkup(exam, today, this.dataset, exam === soonest)).join("") + '</ul>';
         this.hidden = next.length === 0;
         return;

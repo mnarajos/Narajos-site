@@ -62,6 +62,19 @@ Owner decisions, 24 December 2026, from mock-ups the owner approved. They apply 
 - **Top bar on Key Stage 3 and Science by year pages** (owner decisions, 24 December 2026). These pages carry a one-row course bar like the GCSE, A-level and Human Biology apps: the keystone logo with "Narajos Keystone" and the course name, which lead to the course front ("KS3 Science" to `/ks3/` for Key Stage 3 pages and Years 7 and 8; "GCSE Science" to `/gcse/` for Years 9 to 11; "Science by year" on the page that lists the years), then the Narajos home link, and the dictionary on Key Stage 3. The **Learning Tools** and **Teaching Tools** menus stay on the site's own pages (the homepage, teaching pages and About). `assets/site-nav.js` builds the bar; `scripts/check-about-navigation.mjs` checks it.
 - Dark mode is checked on every front before a change is shown to the owner. `scripts/check-course-fronts.mjs` checks the order, the dates, the wording and contrast in light and dark.
 
+## GCSE Combined and Triple
+
+Owner decisions, 25 December 2026. GCSE is one course with a Combined or Triple setting. The words are "Combined" and "Triple", never "separate sciences". Combined (AQA Trilogy) is the default; Triple (AQA GCSE Biology, Chemistry and Physics) adds to it.
+
+- **The switch** "Combined | Triple" sits on its own line under the top bar, at the right, on the GCSE front and list pages (subject, topic, practicals, papers and flashcards lists). It is not in Settings, and it is not shown inside a lesson, question set or flashcard session.
+- **"Triple only" tag.** Anything that is only for Triple carries this orange rounded tag. There is no "Triple is on" notice. The tag does not look like a link, but it is a button: it opens a box, "This part is only for Triple Science. Switch to Combined to hide it?", with **Switch to Combined** and **Stay in Triple**.
+- **Lesson pages.** A Learn lesson that has Triple content shows a button in its top bar: the word is the course the student is on, and the boxed arrows mean "switch". Pressing it opens a box that says so. It scrolls away with the bar. Other lessons do not show it.
+- **Nothing changes part-way.** A question set or flashcard session that has started stays as it is; a new choice applies from the next one. In a lesson, Triple parts are hidden, not removed, so answers are kept. They count towards finishing the lesson only in Triple.
+- A link with `?course=triple` sets the choice once and then leaves the address.
+- **Marking content as Triple:** a lesson in the GCSE app has `triple:true`; a flashcard row has "triple" as its fifth value; a part of a Learn lesson goes in `public/assets/gcse-learn-triple.js`. Each is checked against AQA's separate specification for its subject. A topic that is not written yet is listed as "Coming soon" and is not a link.
+- AQA sets the separate papers on the same dates as the Combined Science papers (May/June 2027 timetable, version 1.3), so the exam dates are shared.
+- The shared code is `public/assets/gcse-course-choice.js` and `.css`; `scripts/check-gcse-course-choice.mjs` checks it.
+
 ## Light skins
 
 | | KS3 Science | GCSE Combined Science | A-level Biology | Human Biology |
