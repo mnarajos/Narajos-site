@@ -33,7 +33,7 @@
       { n: 1, model: [
         'Saprobionts **secrete proteases**. Proteins are digested to **amino acids outside their cells**. The amino acids are absorbed and **ammonium ions** are released.',
         '**Nitrification**, carried out by **nitrifying bacteria**.',
-        '⟦{na} − {nw}|{na}⟧ × 100 = **{pct}%**',
+        '⟦{na} − {nw}|{na}⟧ × 100% = **{pct}%**',
         'There is **less oxygen**, so there is less **nitrification**, which is aerobic. **Denitrifying bacteria** change nitrate into **nitrogen gas**.'
       ], parts: [
         { id: '1a', marks: 3, learn: nitrogen, ask: 'Say what they release, where digestion happens, then what is given out.', points: [

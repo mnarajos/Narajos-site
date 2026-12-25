@@ -35,7 +35,7 @@
         'The **chemical energy stored in plant biomass** after **respiratory losses**.',
         '{gpp} − {npp} = **{rp}**',
         '{i} − {r} − {n} = **{fu}**',
-        '⟦{n}|{npp}⟧ × 100 = **{pct}%**',
+        '⟦{n}|{npp}⟧ × 100% = **{pct}%**',
         'Some parts of plants **cannot be reached or eaten**, such as roots, and some plants **die and are decomposed**.'
       ], parts: [
         { id: '1a', marks: 2, learn: productivity, points: ['The chemical energy stored in plant biomass', 'After respiratory losses'] },
@@ -45,7 +45,7 @@
         { id: '1e', marks: 2, learn: productivity, points: ['Some parts of plants cannot be reached or eaten, such as roots', 'Some plants die and are decomposed'] }
       ] },
       { n: 2, model: [
-        '⟦{small} − {big}|{big}⟧ × 100 = **{gain}%**',
+        '⟦{small} − {big}|{big}⟧ × 100% = **{gain}%**',
         'They **move less**, so less energy is lost through **respiration** and more is used to make **new biomass**.',
         'Less respiration is needed to **keep body temperature constant**, so more energy is available for **growth**.'
       ], parts: [

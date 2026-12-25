@@ -58,7 +58,7 @@
         { id: '2c', marks: 2, points: ['Their seeds may be dormant', 'The samples may have missed them'] }
       ] },
       { n: 3, model: [
-        '⟦{v1} − {v0}|{v0}⟧ × 100 = **{pct}%**',
+        '⟦{v1} − {v0}|{v0}⟧ × 100% = **{pct}%**',
         'The flowers provide **food** for insects. More insects visit, so **more pollen is transferred**. So more flowers are **fertilised** and form seeds.',
         '**Hedgerows and woodland are removed** and **herbicides** kill weeds. There are **fewer plant species**, so **fewer habitats and food sources** for other species.'
       ], parts: [
