@@ -1,5 +1,5 @@
 /* Revise and Challenge questions for the six maths lessons in maths-skills-lessons.js, and one on the volume of a cylinder (24 December 2026).
-   Each lesson has five Revise questions and one Challenge. Contexts and data are our own. OCR gives any formula that a student needs.
+   Each lesson has at least five Revise questions and one Challenge. Contexts and data are our own. OCR gives any formula that a student needs.
    Load after lesson-points-revise.js, which has the builders. Hints and sentence starters: scaffolds-f170-f171.js. */
 (function(){
 "use strict";
@@ -86,6 +86,22 @@ w("f170-sketch-trained","2.2.2.sketches","stretch","A trained heart pumps more b
   ["Each beat pumps more blood, so fewer beats are needed to carry the same oxygen to the muscles.",["the stroke volume is larger, so the heart does not need to beat as often"],["the trained person is fitter"]]],
  "Both lines rise and then level off. The line for the trained person levels off at a lower heart rate. This person’s heart pumps more blood with each beat, so fewer beats are needed to carry the same amount of oxygen to the muscles.",
  "Describe the shape of both lines first. Then compare them.","A lower heart rate during exercise does not mean that the muscles get less blood.","What do the two lines have in common? Which one is higher? Why?"),
+/* ---------- F170 1.1.2: uncertainty of a calculated value; blocks ---------- */
+n("f170-combined-flow","1.1.2.uncertainty","apply","A patient breathes out 3.0 L of air in 2.0 s. The percentage uncertainty is 3% for the volume and 5% for the time.\n\nThe flow rate is the volume divided by the time. What is the percentage uncertainty of the flow rate?",8,"%",
+ "Add the two percentage uncertainties: 3% + 5% = 8%.",[[2,"Do not subtract the uncertainties. Each measurement adds its own."],[1.5,"This is the flow rate in litres per second."],[0.6,"Do not divide the uncertainties. Add the two percentages."],[15,"Do not multiply the uncertainties. Add the two percentages."]],
+ "You divide the measurements, but you add their percentage uncertainties.","How many measurements are used? Does each one have an uncertainty?"),
+n("f170-combined-square","1.1.2.uncertainty","apply","A student measures the radius of a round cell on a slide. The percentage uncertainty of the radius is 3%.\n\nArea = π × r²\n\nWhat is the percentage uncertainty of the area?",6,"%",
+ "r² means r × r. Add the uncertainty twice: 3% + 3% = 6%.",[[3,"The radius is used twice, so add its uncertainty twice."],[9,"Do not square the uncertainty. Add it twice."],[1.5,"Do not halve the uncertainty. Add it twice."]],
+ "π is an exact number here, so it adds no uncertainty.","How many times is the radius used in r²?"),
+s("f170-add-which","1.1.2.uncertainty","core","A student divides the volume of urine by the time taken to produce it. How does she find the uncertainty of her answer?","Add the two percentage uncertainties.",
+ [["Divide the two percentage uncertainties.","You divide the measurements, not their uncertainties."],["Subtract the smaller percentage from the larger.","The two uncertainties do not cancel out."],["Use only the larger percentage uncertainty.","Both measurements have an uncertainty, so use both."]],
+ "Add the two percentage uncertainties.","Each measurement brings its own uncertainty, so the total is larger than either one.","Multiplying and dividing follow the same rule: add the percentages.","Does the volume have an uncertainty? Does the time have one?"),
+n("f170-block-volume","1.1.2.units","core","A cell is almost a rectangular block. It is 20 µm long, 9 µm wide and 5 µm high. Calculate its volume.",900,"µm³",
+ "20 × 9 × 5 = 900 µm³.",[[34,"This adds the three lengths. Multiply them."],[180,"This is 20 × 9. Multiply by the height as well."],[650,"This is the total area of the six faces, in µm²."]],
+ "The unit is µm³ because three lengths are multiplied.","How many lengths do you multiply to find a volume?"),
+n("f170-block-ratio","1.1.2.units","apply","A small cube of tissue has sides of 2 mm.\n\nFind its surface area and its volume. Then divide the surface area by the volume. What is the surface area to volume ratio?\n\nGive the first number in the ratio … : 1.",3,": 1",
+ "Surface area = 6 × 2 × 2 = 24 mm². Volume = 2 × 2 × 2 = 8 mm³. 24 divided by 8 is 3, so the ratio is 3 : 1.",[[0.5,"This uses only one face. A cube has six faces."],[24,"This is the surface area. Divide it by the volume."],[8,"This is the volume. Divide the surface area by it."],[0.33,"This divides the volume by the surface area."]],
+ "A cube has six equal faces.","What is the area of one face? How many faces are there?"),
 /* ---------- F170 1.1.2: a cylinder ---------- */
 n("f170-cylinder-volume","1.1.2.units","apply","A rod-shaped bacterium is almost a cylinder. Its radius is 0.5 µm and its length is 4 µm.\n\nVolume = π × r² × length\n\nUse π = 3.14. Calculate the volume.",3.14,"µm³",
  "r² = 0.5 × 0.5 = 0.25. Volume = 3.14 × 0.25 × 4 = 3.14 µm³.",[[12.56,"This uses 1 µm, the diameter. Use the radius, 0.5 µm."],[6.28,"This does not square the radius. r² means 0.5 × 0.5."],[0.785,"This is the area of one end. Now multiply it by the length."]],

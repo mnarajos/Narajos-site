@@ -185,7 +185,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M1.5-r01 | Interpret uncertainties in readings and calculated results | Calculate/interpret | [f170/1.1.2.uncertainty](https://narajos.com/human-biology/#catchup/f170/1.1.2.uncertainty) | percentage uncertainty; uncertainty of a change | `lp-f170-percent-balance`, `lp-f170-smallest-percent`, `lp-f170-temperature-change`, `lp-f170-two-meters`; `ep-f171-uncertainty-thermometer`; `skills:uncertainty` | — | One reading, a percentage and a difference between two readings are taught and practised (24 December 2026). Products, quotients and powers are not. Teacher review of breadth still needed. | Practised | Medium | Review |
+| M1.5-r01 | Interpret uncertainties in readings and calculated results | Calculate/interpret | [f170/1.1.2.uncertainty](https://narajos.com/human-biology/#catchup/f170/1.1.2.uncertainty) | percentage uncertainty; uncertainty of a change; combined percentage uncertainties | `lp-f170-percent-balance`, `lp-f170-smallest-percent`, `lp-f170-temperature-change`, `lp-f170-two-meters`, `lp-f170-add-which`, `lp-f170-combined-flow`, `lp-f170-combined-square`; `ep-f171-uncertainty-thermometer`; `skills:uncertainty` | — | One reading, a percentage and a difference between two readings are taught and practised (24 December 2026). Products, quotients and squares were added on 25 December 2026. Teacher review of breadth still needed. | Practised | Medium | Review |
 
 ## M1.6
 
@@ -313,7 +313,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M4.2-r01 | Calculate circumference, area and related surface quantities | Calculate/interpret | [f170/1.1.2.units](https://narajos.com/human-biology/#catchup/f170/1.1.2.units) | worked volume, surface area and surface area to volume ratio of a round cell | `sa-f170-sphere-volume`, `sa-f170-surface-ratio`, `lp-f170-cylinder-volume`, `sa-f171-cell-ratio`, `sa-f171-clear-zone-area` | — | The volume and surface area of a sphere, the ratio of the two, and the area of a circle are taught and practised (24 December 2026). The volume of a cylinder is practised with a given formula. Rectangular blocks are not practised yet. | Practised | Medium | Review |
+| M4.2-r01 | Calculate circumference, area and related surface quantities | Calculate/interpret | [f170/1.1.2.units](https://narajos.com/human-biology/#catchup/f170/1.1.2.units) | worked volume, surface area and surface area to volume ratio of a round cell; volume and surface area of a block | `sa-f170-sphere-volume`, `sa-f170-surface-ratio`, `lp-f170-cylinder-volume`, `lp-f170-block-volume`, `lp-f170-block-ratio`, `sa-f171-cell-ratio`, `sa-f171-clear-zone-area` | — | The volume and surface area of a sphere, the ratio of the two, and the area of a circle are taught and practised (24 December 2026). The volume of a cylinder is practised with a given formula. Rectangular blocks were added on 25 December 2026. | Practised | Medium | Review |
 
 ## E
 
