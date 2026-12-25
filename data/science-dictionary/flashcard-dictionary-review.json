@@ -12930,6 +12930,126 @@
       "definition": "The use of materials to reduce the rate of thermal energy transfer.",
       "result": "fixed",
       "reason": "The dictionary defines thermal insulation; the card asks about a practical investigation."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-020",
+      "q": "In a titration, what is added to the solution in the flask to show the end point?",
+      "a": "Indicator",
+      "entry": "SCI-0454",
+      "definition": "A substance that changes colour to give information about a solution, often its pH.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for a procedure, reaction or property."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-021",
+      "q": "How should solution be added from the burette close to the end point?",
+      "a": "Drop by drop",
+      "entry": "SCI-1670",
+      "definition": "A method for accurately measuring the volumes of solutions that react with each other.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for a procedure, reaction or property."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-022",
+      "q": "What word describes repeat titres that are close together?",
+      "a": "Concordant",
+      "entry": "SCI-1769",
+      "definition": "Repeat results that are close together.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for a procedure, reaction or property."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-037",
+      "q": "What type of hydrocarbon forms when hydrogen adds to an alkene?",
+      "a": "Alkane",
+      "entry": "SCI-0034",
+      "definition": "An unsaturated hydrocarbon containing at least one carbon–carbon double bond.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for a procedure, reaction or property."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-038",
+      "q": "What type of organic compound forms when water adds to an alkene?",
+      "a": "Alcohol",
+      "entry": "SCI-1676",
+      "definition": "An organic compound with a hydroxyl (–OH) group bonded to a carbon atom that has only single bonds.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for a procedure, reaction or property."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-039",
+      "q": "What acid is formed when ethanol is oxidised?",
+      "a": "Ethanoic acid",
+      "entry": "SCI-1679",
+      "definition": "A carboxylic acid with the formula CH₃COOH.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for a procedure, reaction or property."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-040",
+      "q": "What products form when an alcohol burns completely in oxygen?",
+      "a": "Carbon dioxide and water",
+      "entry": "SCI-1676",
+      "definition": "An organic compound with a hydroxyl (–OH) group bonded to a carbon atom that has only single bonds.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for a procedure, reaction or property."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-039",
+      "q": "Which steel is strong but brittle: high-carbon or low-carbon steel?",
+      "a": "High-carbon steel",
+      "entry": "SCI-1770",
+      "definition": "An alloy of iron with a relatively high carbon content; it is strong but brittle.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for a procedure, reaction or property."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-040",
+      "q": "Which steel is softer and easier to shape: high-carbon or low-carbon steel?",
+      "a": "Low-carbon steel",
+      "entry": "SCI-1771",
+      "definition": "An alloy of iron with a relatively low carbon content; it is softer and more easily shaped.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for a procedure, reaction or property."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-041",
+      "q": "What glass is made from sand, sodium carbonate and limestone?",
+      "a": "Soda-lime glass",
+      "entry": "SCI-1772",
+      "definition": "A glass made by heating sand, sodium carbonate and limestone.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for a procedure, reaction or property."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-042",
+      "q": "What glass is made from sand and boron trioxide and melts at a higher temperature than soda-lime glass?",
+      "a": "Borosilicate glass",
+      "entry": "SCI-1773",
+      "definition": "A glass made using sand and boron trioxide that melts at a higher temperature than soda-lime glass.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for a procedure, reaction or property."
+    },
+    {
+      "course": "gcse",
+      "id": "c10-043",
+      "q": "What bonds between polymer chains stop thermosetting polymers melting?",
+      "a": "Cross-links",
+      "entry": "SCI-1774",
+      "definition": "A bond linking one polymer chain to another.",
+      "result": "fixed",
+      "reason": "The dictionary defines the term; this card asks for a procedure, reaction or property."
     }
   ]
 }

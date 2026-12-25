@@ -25580,6 +25580,102 @@
       "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/energy; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/physics-subject-content",
       "aliases": [],
       "links": []
+    },
+    {
+      "id": "SCI-1769",
+      "term": "concordant results",
+      "sense": "Chemistry",
+      "definition": "Repeat results that are close together.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-changes",
+      "aliases": [
+        "concordant",
+        "concordant titres"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1770",
+      "term": "high-carbon steel",
+      "sense": "Chemistry",
+      "definition": "An alloy of iron with a relatively high carbon content; it is strong but brittle.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1771",
+      "term": "low-carbon steel",
+      "sense": "Chemistry",
+      "definition": "An alloy of iron with a relatively low carbon content; it is softer and more easily shaped.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1772",
+      "term": "soda-lime glass",
+      "sense": "Chemistry",
+      "definition": "A glass made by heating sand, sodium carbonate and limestone.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1773",
+      "term": "borosilicate glass",
+      "sense": "Chemistry",
+      "definition": "A glass made using sand and boron trioxide that melts at a higher temperature than soda-lime glass.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1774",
+      "term": "polymer cross-link",
+      "sense": "Chemistry",
+      "definition": "A bond linking one polymer chain to another.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/using-resources",
+      "aliases": [
+        "cross-link",
+        "cross-links",
+        "crosslink"
+      ],
+      "links": [],
+      "triple": true
     }
   ]
 }

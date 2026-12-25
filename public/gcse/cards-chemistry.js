@@ -90,7 +90,10 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What colour change tells you that a titration has reached its end point?","The indicator changes colour",[],"F","triple"],
  ["Why is a white tile placed beneath the flask in a titration?","To see the indicator colour change more easily",[],"F","triple"],
  ["Why are repeat titrations carried out?","To obtain concordant results",[],"F","triple"],
- ["How is the volume delivered from a burette calculated?","Final reading minus initial reading",["final reading - initial reading","final minus initial"],"F","triple"]
+ ["How is the volume delivered from a burette calculated?","Final reading minus initial reading",["final reading - initial reading","final minus initial"],"F","triple"],
+ ["In a titration, what is added to the solution in the flask to show the end point?","Indicator",["an indicator"],"F","triple"],
+ ["How should solution be added from the burette close to the end point?","Drop by drop",["dropwise","one drop at a time","slowly dropwise"],"F","triple"],
+ ["What word describes repeat titres that are close together?","Concordant",["concordant results","concordant titres"],"F","triple"]
  ],
  c5:[
  ["What happens to the surroundings in an exothermic reaction?","They gain energy and become warmer"],
@@ -163,7 +166,11 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What natural polymers are formed when amino acids join?","Polypeptides",["polypeptide","proteins","protein"],"H","triple"],
  ["What are the monomers of proteins?","Amino acids",["amino acid"],"F","triple"],
  ["What are the monomers of DNA?","Nucleotides",["nucleotide"],"F","triple"],
- ["What are the monomers of starch and cellulose?","Glucose",["glucose molecules","glucose monomers"],"F","triple"]
+ ["What are the monomers of starch and cellulose?","Glucose",["glucose molecules","glucose monomers"],"F","triple"],
+ ["What type of hydrocarbon forms when hydrogen adds to an alkene?","Alkane",["an alkane","alkanes"],"F","triple"],
+ ["What type of organic compound forms when water adds to an alkene?","Alcohol",["an alcohol","alcohols"],"F","triple"],
+ ["What acid is formed when ethanol is oxidised?","Ethanoic acid",["acetic acid"],"F","triple"],
+ ["What products form when an alcohol burns completely in oxygen?","Carbon dioxide and water",["water and carbon dioxide","CO2 and H2O","H2O and CO2"],"F","triple"]
  ],
  c8:[
  ["What is a pure substance in chemistry?","A single element or compound not mixed with another substance",[]],
@@ -253,6 +260,11 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["Why is a compromise temperature used in the Haber process?","It balances the reaction rate and the equilibrium yield",[],"H","triple"],
  ["Which three elements are supplied by NPK fertilisers?","Nitrogen, phosphorus and potassium",[],"F","triple"],
  ["Why is phosphate rock treated with acid before use as a fertiliser?","To make soluble salts",[],"F","triple"],
- ["What ammonium salt forms when ammonia reacts with nitric acid?","Ammonium nitrate",["NH4NO3"],"F","triple"]
+ ["What ammonium salt forms when ammonia reacts with nitric acid?","Ammonium nitrate",["NH4NO3"],"F","triple"],
+ ["Which steel is strong but brittle: high-carbon or low-carbon steel?","High-carbon steel",["high carbon steel","high carbon"],"F","triple"],
+ ["Which steel is softer and easier to shape: high-carbon or low-carbon steel?","Low-carbon steel",["low carbon steel","low carbon"],"F","triple"],
+ ["What glass is made from sand, sodium carbonate and limestone?","Soda-lime glass",["soda lime glass","soda lime"],"F","triple"],
+ ["What glass is made from sand and boron trioxide and melts at a higher temperature than soda-lime glass?","Borosilicate glass",["borosilicate"],"F","triple"],
+ ["What bonds between polymer chains stop thermosetting polymers melting?","Cross-links",["cross links","crosslinks","cross links between chains"],"F","triple"]
  ]
 });
