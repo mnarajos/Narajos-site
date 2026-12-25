@@ -2054,6 +2054,22 @@ window.SiteVocabularyData.push({
   group("biology", ["b3"], "/science-catch-up/lesson/?generic=1&topic=b3-plantdefence&title=Plant%20defences&code=B3&from=gcse", [
     {id:"gcse-chlorosis", term:"Chlorosis", variants:[], meaning:"Yellowing of leaves."}
   ]),
+  group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-dnastructure&title=DNA%20structure&code=B6&from=gcse", [
+    {id:"gcse-nucleotide", term:"Nucleotide", variants:["nucleotides"], meaning:"One of the small units that join to make DNA."}
+  ]),
+  group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-cloning&title=Cloning&code=B6&from=gcse", [
+    {id:"gcse-tissue-culture", term:"Tissue culture", variants:[], meaning:"Growing new plants from small groups of cells."},
+    {id:"gcse-adult-cell-cloning", term:"Adult cell cloning", variants:[], meaning:"Making a clone using the nucleus from a body cell of an adult."}
+  ]),
+  group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-sexasex&title=Comparing%20reproduction&code=B6&from=gcse", [
+    {id:"gcse-asexual-reproduction", term:"Asexual reproduction", variants:[], meaning:"Reproduction with only one parent."}
+  ]),
+  group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-speciation&title=Speciation&code=B6&from=gcse", [
+    {id:"gcse-speciation", term:"Speciation", variants:[], meaning:"The formation of a new species."}
+  ]),
+  group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-mendel&title=Mendel&code=B6&from=gcse", [
+    {id:"gcse-mendel", term:"Mendel", variants:[], meaning:"A scientist who studied inheritance by breeding plants."}
+  ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
     {id:"gcse-magnetic-field", term:"Magnetic field", variants:["magnetic fields"],
       meaning:"A region where magnetic forces can act on magnets, magnetic materials or moving charges."},
