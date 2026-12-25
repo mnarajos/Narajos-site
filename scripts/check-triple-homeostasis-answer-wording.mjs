@@ -8,5 +8,5 @@ for(const [i,row] of added.entries()){
  const reject=rules.ALTS.reject.find(r=>r[0]===row[1]);assert(reject,'reject recorded for '+row[1]);for(const wrong of reject[1]){assert.equal(match.match(wrong,[row[1],...row[2]]),'',row[0]+' rejects '+wrong);assert(match.reject(),'definite reject');}
 }
 const e=new Map(JSON.parse(read('public/dictionary/data.json')).entries.map(x=>[x.id,x]));
-for(const id of ['SCI-0023','SCI-0250','SCI-1511','SCI-1616','SCI-1617','SCI-1618','SCI-1619','SCI-1620','SCI-1621','SCI-1622','SCI-1624','SCI-1625','SCI-1626','SCI-1627','SCI-1628'])assert(e.get(id)?.courses.includes('gcse')&&e.get(id).triple,id+' is Triple only');
-for(const id of ['SCI-1623','SCI-1629','SCI-1630','SCI-1631','SCI-1632','SCI-1633','SCI-1634'])assert(e.get(id)?.courses.includes('gcse')&&!e.get(id).triple,id+' is also relevant to Combined');console.log('Triple homeostasis: existing positions, tier markers, typed answers and dictionary scope checked.');
+for(const id of ['SCI-0023','SCI-0250','SCI-1511','SCI-1616','SCI-1617','SCI-1618','SCI-1619','SCI-1620','SCI-1621','SCI-1622','SCI-1624','SCI-1625','SCI-1626','SCI-1627','SCI-1628','SCI-1629'])assert(e.get(id)?.courses.includes('gcse')&&e.get(id).triple,id+' is Triple only');
+for(const id of ['SCI-1623','SCI-1776','SCI-1630','SCI-1631','SCI-1632','SCI-1633','SCI-1634'])assert(e.get(id)?.courses.includes('gcse')&&!e.get(id).triple,id+' is also relevant to Combined');console.log('Triple homeostasis: existing positions, tier markers, typed answers and dictionary scope checked.');

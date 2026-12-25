@@ -2004,40 +2004,40 @@ window.SiteVocabularyData.push({
   ]);
 
   group("physics", ["p8"], "/science-catch-up/lesson/?generic=1&topic=p8-solar&title=The%20solar%20system&code=P8&from=gcse", [
-    {id:"gcse-nebula", term:"Nebula", variants:["nebulae"], meaning:"A cloud of dust and gas in space."},
-    {id:"gcse-galaxy", term:"Galaxy", variants:["galaxies"], meaning:"A very large group of stars held together by gravity."},
-    {id:"gcse-protostar", term:"Protostar", variants:["protostars"], meaning:"A young star that is still being pulled together, before fusion has started."},
-    {id:"gcse-supernova", term:"Supernova", variants:["supernovae"], meaning:"The explosion of a very massive star."},
-    {id:"gcse-satellite", term:"Satellite", variants:["satellites"], meaning:"An object that orbits a larger object, such as a planet."},
-    {id:"gcse-red-shift", term:"Red-shift", variants:["red-shifted"], meaning:"An increase in the observed wavelength of light from a source that is moving away."}
+    {id:"gcse-nebula", term:"Nebula", variants:["nebulae"], meaning:"A cloud of gas and dust from which stars can form."},
+    {id:"gcse-galaxy", term:"Galaxy", variants:["galaxies"], meaning:"A large collection of stars, gas and dust held together by gravity."},
+    {id:"gcse-protostar", term:"Protostar", variants:["protostars"], meaning:"A young star forming as gravity pulls gas and dust together, before sustained hydrogen fusion begins."},
+    {id:"gcse-supernova", term:"Supernova", variants:["supernovae"], meaning:"The explosion of a massive star at the end of its life."},
+    {id:"gcse-satellite", term:"Satellite", variants:["satellites"], meaning:"An object that travels in orbit around a larger object; it can be natural or artificial."},
+    {id:"gcse-red-shift", term:"Red-shift", variants:["red-shifted"], meaning:"An increase in the observed wavelength of light from a source moving away."}
   ]),
   group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-brain&title=The%20brain&code=B5&from=gcse", [
-    {id:"gcse-cerebral-cortex", term:"Cerebral cortex", variants:[], meaning:"The folded outer part of the brain."},
-    {id:"gcse-cerebellum", term:"Cerebellum", variants:[], meaning:"A part of the brain at the lower back of the head."}
+    {id:"gcse-cerebral-cortex", term:"Cerebral cortex", variants:[], meaning:"The folded outer region of the brain, involved in consciousness, intelligence, memory and language."},
+    {id:"gcse-cerebellum", term:"Cerebellum", variants:[], meaning:"A part of the brain towards the lower back of the head that coordinates movement and balance."}
   ]),
   group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-sight&title=Short%20sight%20and%20long%20sight&code=B5&from=gcse", [
-    {id:"gcse-myopia", term:"Myopia", variants:[], meaning:"Short sight."},
-    {id:"gcse-hyperopia", term:"Hyperopia", variants:[], meaning:"Long sight."}
+    {id:"gcse-myopia", term:"Myopia", variants:[], meaning:"Short sight: a focusing defect in which light from distant objects is not focused on the retina."},
+    {id:"gcse-hyperopia", term:"Hyperopia", variants:[], meaning:"Long sight: a focusing defect in which light from near objects is not focused on the retina."}
   ]),
   group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-bodytemp&title=Control%20of%20body%20temperature&code=B5&from=gcse", [
-    {id:"gcse-thermoregulatory-centre", term:"Thermoregulatory centre", variants:[], meaning:"The part of the brain that monitors and controls body temperature."}
+    {id:"gcse-thermoregulatory-centre", term:"Thermoregulatory centre", variants:[], meaning:"A region of the brain that monitors and controls body temperature."}
   ]),
   group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-water&title=Water%20balance%20and%20the%20kidneys&code=B5&from=gcse", [
-    {id:"gcse-urea", term:"Urea", variants:[], meaning:"A waste substance that leaves the body in urine."},
-    {id:"gcse-selective-reabsorption", term:"Selective reabsorption", variants:["selectively reabsorb"], meaning:"Taking only some substances back into the blood."}
+    {id:"gcse-urea", term:"Urea", variants:[], meaning:"A waste substance made in the liver and removed from the body in urine."},
+    {id:"gcse-selective-reabsorption", term:"Selective reabsorption", variants:["selectively reabsorb"], meaning:"The return of useful substances to the blood from fluid filtered by the kidneys."}
   ]),
   group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-kidneyfail&title=Kidney%20failure%20and%20ADH&code=B5&from=gcse", [
-    {id:"gcse-dialysis", term:"Dialysis", variants:[], meaning:"A treatment that cleans the blood outside the kidneys."},
-    {id:"gcse-dialysis-fluid", term:"Dialysis fluid", variants:[], meaning:"The liquid on the other side of the membrane in a dialysis machine."}
+    {id:"gcse-dialysis", term:"Dialysis", variants:[], meaning:"Treatment that removes wastes and excess fluid from blood when kidneys cannot do so adequately."},
+    {id:"gcse-dialysis-fluid", term:"Dialysis fluid", variants:[], meaning:"A solution used in dialysis that initially contains no urea and has normal blood concentrations of glucose and useful ions."}
   ]),
   group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-plants&title=Plant%20hormones%20and%20tropisms&code=B5&from=gcse", [
-    {id:"gcse-phototropism", term:"Phototropism", variants:[], meaning:"Growth of a plant in response to light."},
-    {id:"gcse-gravitropism", term:"Gravitropism", variants:["geotropism"], meaning:"Growth of a plant in response to gravity."},
-    {id:"gcse-auxin", term:"Auxin", variants:["auxins"], meaning:"A plant hormone that affects growth."}
+    {id:"gcse-phototropism", term:"Phototropism", variants:[], meaning:"A plant growth response to light."},
+    {id:"gcse-gravitropism", term:"Gravitropism", variants:["geotropism"], meaning:"A plant growth response to gravity."},
+    {id:"gcse-auxin", term:"Auxin", variants:["auxins"], meaning:"A plant hormone involved in controlling growth."}
   ]),
   group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-plantuses&title=Uses%20of%20plant%20hormones&code=B5&from=gcse", [
-    {id:"gcse-gibberellin", term:"Gibberellin", variants:["gibberellins"], meaning:"A type of plant hormone."},
-    {id:"gcse-ethene", term:"Ethene", variants:[], meaning:"A gas that acts as a plant hormone."}
+    {id:"gcse-gibberellin", term:"Gibberellin", variants:["gibberellins"], meaning:"A plant hormone that can help start seed germination."},
+    {id:"gcse-ethene", term:"Ethene", variants:[], meaning:"A gaseous plant hormone that helps control fruit ripening and cell division."}
   ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
     {id:"gcse-magnetic-field", term:"Magnetic field", variants:["magnetic fields"],
@@ -2291,7 +2291,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-neurotransmitter", term:"Neurotransmitter", variants:["neurotransmitters"], support:"selective",
       meaning:"A chemical messenger released by a neurone that carries a signal across a synapse."},
     {id:"aaq-cerebellum", term:"Cerebellum",
-      meaning:"A part of the brain involved in coordinating movement and balance."},
+      meaning:"A part of the brain towards the lower back of the head that coordinates movement and balance."},
     {id:"aaq-cerebrum", term:"Cerebrum",
       meaning:"A large part of the brain involved in functions including conscious thought, sensation and voluntary movement."}
   ]);

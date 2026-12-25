@@ -153,7 +153,11 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What can unequal distributions of auxin cause in a growing plant?","Unequal growth rates",[],"F","triple"],
  ["What is growth towards a light source called?","Positive phototropism",["positive phototropic response"],"F","triple"],
  ["In a root, what effect can a higher auxin concentration have on growth?","It slows growth",["slows growth","slows root growth","reduces growth rate"],"F","triple"],
- ["If auxin slows growth on the lower side of a root, which side grows faster?","Upper side",["the upper side","top side","the top side"],"F","triple"]
+ ["If auxin slows growth on the lower side of a root, which side grows faster?","Upper side",["the upper side","top side","the top side"],"F","triple"],
+ ["What fluid is separated from blood by a partially permeable membrane during dialysis?","Dialysis fluid",["dialysate","dialysis solution"],"F","triple"],
+ ["What waste diffuses from blood into fresh dialysis fluid?","Urea",[],"F","triple"],
+ ["Why does urea diffuse from blood into fresh dialysis fluid?","Its concentration is higher in the blood",[],"F","triple"],
+ ["Why does dialysis fluid contain the normal blood concentration of glucose?","To prevent net loss of glucose",[],"F","triple"]
  ],
  b6:[
  ["What is a gene?","A small section of DNA that codes for a protein",["a section of DNA"]],

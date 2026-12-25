@@ -21590,7 +21590,7 @@
       "id": "SCI-1511",
       "term": "Cerebellum",
       "sense": "General",
-      "definition": "A part of the brain involved in coordinating movement and balance.",
+      "definition": "A part of the brain towards the lower back of the head that coordinates movement and balance.",
       "subject": "Biology",
       "courses": [
         "gcse",
@@ -22751,7 +22751,7 @@
       "id": "SCI-1587",
       "term": "myopia",
       "sense": "The eye",
-      "definition": "A focusing defect in which light from distant objects is not focused on the retina.",
+      "definition": "Short sight: a focusing defect in which light from distant objects is not focused on the retina.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -22769,7 +22769,7 @@
       "id": "SCI-1588",
       "term": "hyperopia",
       "sense": "The eye",
-      "definition": "A focusing defect in which light from near objects is not focused on the retina.",
+      "definition": "Long sight: a focusing defect in which light from near objects is not focused on the retina.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -22837,7 +22837,7 @@
       "id": "SCI-1592",
       "term": "protostar",
       "sense": "Space physics",
-      "definition": "A forming star made from gas and dust pulled together by gravity.",
+      "definition": "A young star forming as gravity pulls gas and dust together, before sustained hydrogen fusion begins.",
       "subject": "Physics",
       "courses": [
         "gcse"
@@ -23008,7 +23008,7 @@
       "id": "SCI-1603",
       "term": "red-shift",
       "sense": "Space physics",
-      "definition": "An increase in the wavelength of light from a source moving away.",
+      "definition": "An increase in the observed wavelength of light from a source moving away.",
       "subject": "Physics",
       "courses": [
         "gcse"
@@ -23228,7 +23228,7 @@
       "id": "SCI-1616",
       "term": "cerebral cortex",
       "sense": "General",
-      "definition": "The outer region of the brain involved in consciousness, intelligence, memory and language.",
+      "definition": "The folded outer region of the brain, involved in consciousness, intelligence, memory and language.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -23430,7 +23430,7 @@
       "id": "SCI-1629",
       "term": "ethene",
       "sense": "Plant hormone",
-      "definition": "A plant hormone that helps control fruit ripening.",
+      "definition": "A gaseous plant hormone that helps control fruit ripening and cell division.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -23440,7 +23440,8 @@
       "aliases": [
         "ethylene"
       ],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-1630",
@@ -25678,6 +25679,35 @@
       ],
       "links": [],
       "triple": true
+    },
+    {
+      "id": "SCI-1775",
+      "term": "dialysis fluid",
+      "sense": "Biology",
+      "definition": "A solution used in dialysis that initially contains no urea and has normal blood concentrations of glucose and useful ions.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1776",
+      "term": "ethene",
+      "sense": "Chemistry",
+      "definition": "An alkene with the formula C₂H₄.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": []
     }
   ]
 }

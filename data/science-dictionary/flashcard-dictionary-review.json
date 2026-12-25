@@ -3455,7 +3455,7 @@
       "q": "Brain region important in coordinating movement",
       "a": "Cerebellum",
       "entry": "SCI-1511",
-      "definition": "A part of the brain involved in coordinating movement and balance.",
+      "definition": "A part of the brain towards the lower back of the head that coordinates movement and balance.",
       "result": "agrees",
       "reason": "The Human Biology entry covers the technical term tested in this card.",
       "dictionaryAddition": "flashcard-key-term-human-2026-12"
@@ -9118,7 +9118,7 @@
       "q": "What is another name for short-sightedness?",
       "a": "Myopia",
       "entry": "SCI-1587",
-      "definition": "A focusing defect in which light from distant objects is not focused on the retina.",
+      "definition": "Short sight: a focusing defect in which light from distant objects is not focused on the retina.",
       "result": "agrees"
     },
     {
@@ -9127,7 +9127,7 @@
       "q": "What is another name for long-sightedness?",
       "a": "Hyperopia",
       "entry": "SCI-1588",
-      "definition": "A focusing defect in which light from near objects is not focused on the retina.",
+      "definition": "Long sight: a focusing defect in which light from near objects is not focused on the retina.",
       "result": "agrees"
     },
     {
@@ -9413,7 +9413,7 @@
       "q": "What is the increase in the wavelength of light from distant receding galaxies called?",
       "a": "Red-shift",
       "entry": "SCI-1603",
-      "definition": "An increase in the wavelength of light from a source moving away.",
+      "definition": "An increase in the observed wavelength of light from a source moving away.",
       "result": "agrees"
     },
     {
@@ -9492,7 +9492,7 @@
       "q": "What forms when a nebula is pulled together by gravity?",
       "a": "Protostar",
       "entry": "SCI-1592",
-      "definition": "A forming star made from gas and dust pulled together by gravity.",
+      "definition": "A young star forming as gravity pulls gas and dust together, before sustained hydrogen fusion begins.",
       "result": "agrees"
     },
     {
@@ -9811,7 +9811,7 @@
       "q": "Which region of the brain is involved in consciousness, intelligence, memory and language?",
       "a": "Cerebral cortex",
       "entry": "SCI-1616",
-      "definition": "The outer region of the brain involved in consciousness, intelligence, memory and language.",
+      "definition": "The folded outer region of the brain, involved in consciousness, intelligence, memory and language.",
       "result": "agrees"
     },
     {
@@ -9820,7 +9820,7 @@
       "q": "Which part of the brain coordinates movement and balance?",
       "a": "Cerebellum",
       "entry": "SCI-1511",
-      "definition": "A part of the brain involved in coordinating movement and balance.",
+      "definition": "A part of the brain towards the lower back of the head that coordinates movement and balance.",
       "result": "agrees"
     },
     {
@@ -10079,7 +10079,7 @@
       "q": "Which plant hormone helps control fruit ripening?",
       "a": "Ethene",
       "entry": "SCI-1629",
-      "definition": "A plant hormone that helps control fruit ripening.",
+      "definition": "A gaseous plant hormone that helps control fruit ripening and cell division.",
       "result": "agrees"
     },
     {
@@ -13110,6 +13110,46 @@
       "definition": "A plant hormone involved in controlling growth.",
       "result": "fixed",
       "reason": "The dictionary defines the hormone or response; this card asks for a growth effect. AQA 8461/2H June 2024 Q04.6 credits greater auxin on the lower side and slower growth there."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-072",
+      "q": "What fluid is separated from blood by a partially permeable membrane during dialysis?",
+      "a": "Dialysis fluid",
+      "entry": "SCI-1775",
+      "definition": "A solution used in dialysis that initially contains no urea and has normal blood concentrations of glucose and useful ions.",
+      "result": "fixed",
+      "reason": "The dictionary gives the term; the card asks how dialysis fluid maintains concentration gradients, following the site lesson and AQA 8461 §4.5.3.3."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-073",
+      "q": "What waste diffuses from blood into fresh dialysis fluid?",
+      "a": "Urea",
+      "entry": "SCI-1623",
+      "definition": "A waste substance made in the liver and removed from the body in urine.",
+      "result": "fixed",
+      "reason": "The dictionary gives the term; the card asks how dialysis fluid maintains concentration gradients, following the site lesson and AQA 8461 §4.5.3.3."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-074",
+      "q": "Why does urea diffuse from blood into fresh dialysis fluid?",
+      "a": "Its concentration is higher in the blood",
+      "entry": "SCI-1775",
+      "definition": "A solution used in dialysis that initially contains no urea and has normal blood concentrations of glucose and useful ions.",
+      "result": "fixed",
+      "reason": "The dictionary gives the term; the card asks how dialysis fluid maintains concentration gradients, following the site lesson and AQA 8461 §4.5.3.3."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-075",
+      "q": "Why does dialysis fluid contain the normal blood concentration of glucose?",
+      "a": "To prevent net loss of glucose",
+      "entry": "SCI-1775",
+      "definition": "A solution used in dialysis that initially contains no urea and has normal blood concentrations of glucose and useful ions.",
+      "result": "fixed",
+      "reason": "The dictionary gives the term; the card asks how dialysis fluid maintains concentration gradients, following the site lesson and AQA 8461 §4.5.3.3."
     }
   ]
 }
