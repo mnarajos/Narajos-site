@@ -181,7 +181,9 @@ var PHOTOS={
  mixedplants:["/assets/flashcard-photos/nettles-and-brambles.webp",900,804,"Many plants growing close together: some with toothed, pointed leaves, some with red and black berries, and some with white flowers.","own"],
  drooping:["/assets/flashcard-photos/drooping-leaves.webp",900,643,"Large green leaves of a plant in a pot hang limply over the edge of a shelf.","own"],
  fivehens:["/assets/flashcard-photos/five-different-hens.webp",900,521,"Five hens on grass. One is speckled brown and white, one is white and three are orange-brown.","own"],
- yellowpatch:["/assets/flashcard-photos/yellow-patches-on-rock.webp",900,727,"Bright yellow-green and pale grey crusts cover parts of a bare, dark rock.","own"]
+ yellowpatch:["/assets/flashcard-photos/yellow-patches-on-rock.webp",900,727,"Bright yellow-green and pale grey crusts cover parts of a bare, dark rock.","own"],
+ combsection:["/assets/flashcard-photos/pink-comb-section.webp",667,900,"Light micrograph, stained pink. A row of filaments, each with many fine side plates, stands out from a thick support.","own"],
+ yellowcells:["/assets/flashcard-photos/layers-with-large-yellow-cells.webp",759,900,"Light micrograph. A few large yellow cells lie between a layer packed with small orange dots and a pale layer.","own"]
 };
 var CARDS={
  gcse:[
@@ -295,7 +297,7 @@ var CARDS={
   {key:"microvilli",deck:"a3",clue:"These folds of the cell-surface membrane give the cell a larger surface area for absorption. What are they called?",answer:"microvilli",also:["microvillus"],photos:["cellfolds"]},
   {key:"guardcells",deck:"a3",clue:"The two curved cells around an opening in this leaf surface open and close it. What are they called?",answer:"guard cells",also:["guard cell"],photos:["lettuce","leafsurface"]},
   {key:"alveoli",deck:"a3",clue:"This is lung tissue. Gases are exchanged between the blood and the air in these hollows. What are they called?",answer:"alveoli",also:["alveolus"],photos:["hollows"]},
-  {key:"gills",deck:"a3",clue:"This is the gas exchange organ of a fish. It has many filaments, which are covered in lamellae. What is it called?",answer:"gills",also:["gill"],photos:["fishorgan","fishorgan2"]},
+  {key:"gills",deck:"a3",clue:"This is the gas exchange organ of a fish. It has many filaments, which are covered in lamellae. What is it called?",answer:"gills",also:["gill"],photos:["fishorgan","fishorgan2","combsection"]},
   {key:"avvalve",deck:"a3",clue:"The white cords in this opened heart hold a valve that stops blood flowing back into the atrium. What type of valve is it?",answer:"atrioventricular valve",also:["atrioventricular","AV valve","AV","bicuspid valve","tricuspid valve","mitral valve"],photos:["openheart"]},
   {key:"xylem",deck:"a3",clue:"The large, hollow cells with red walls are dead and strengthened with lignin. They carry water up the stem. What is this tissue called?",answer:"xylem",also:["xylem tissue","xylem vessels","xylem vessel"],photos:["redwalls","stemwide"]},
   {key:"potometer",deck:"a3",clue:"This apparatus measures the uptake of water by a leafy shoot, to estimate the rate of transpiration. What is it called?",answer:"potometer",also:["a potometer"],photos:["shoot"]},
@@ -373,7 +375,8 @@ var CARDS={
   {key:"glucose",deck:"3.1.2",clue:"This meter tests one drop of blood. People with diabetes use it to check that a level is not too high or too low. What does it measure?",answer:"Blood glucose",also:["glucose", "blood sugar", "blood glucose concentration", "blood glucose level"],photos:["drop"]},
   {key:"myelin",deck:"3.2.1",clue:"The thick black layer around each of these axons is an insulator. It helps nerve impulses to travel faster. What is this layer called?",answer:"Myelin sheath",also:["myelin"],photos:["darkrings"]},
   {key:"ultrasound",deck:"f171-4.2.1",clue:"High-frequency sound waves were used to make this image of a foetus. No ionising radiation is needed. What is this type of scan called?",answer:"Ultrasound",also:["ultrasound scan", "an ultrasound", "ultrasound imaging"],photos:["scan12"]},
-  {key:"mri",deck:"f171-4.2.1",clue:"A strong magnetic field and radio waves were used to make this image. No ionising radiation is needed. What is this type of scan called?",answer:"MRI",also:["MRI scan", "magnetic resonance imaging"],photos:["headscan"]}
+  {key:"mri",deck:"f171-4.2.1",clue:"A strong magnetic field and radio waves were used to make this image. No ionising radiation is needed. What is this type of scan called?",answer:"MRI",also:["MRI scan", "magnetic resonance imaging"],photos:["headscan"]},
+  {key:"cerebellum",deck:"3.2.2",clue:"This tissue is from the part of the brain that controls balance and coordinates movement. The large yellow cells are neurones. What is this part called?",answer:"Cerebellum",also:["the cerebellum"],photos:["yellowcells"]}
  ]
 };
 function cards(course){
