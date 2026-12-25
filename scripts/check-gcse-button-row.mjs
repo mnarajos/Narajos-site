@@ -17,6 +17,7 @@ try {
   const found = await page.evaluate(types => window.__k.ev(`(function(types){
     var out={};
     Object.keys(DATA).forEach(function(t){var T=DATA[t];if(!T||!T.byId)return;Object.keys(T.byId).forEach(function(id){
+      if(T.byId[id].triple)return; /* the default course is Combined, which does not open Triple lessons */
       (T.byId[id].qs||[]).forEach(function(q){
         if(types.indexOf(q.t)<0||(q.t==="match"&&q.tp))return;
         var list=out[q.t]=out[q.t]||[];
