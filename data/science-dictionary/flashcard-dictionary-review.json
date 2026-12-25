@@ -9666,7 +9666,7 @@
       "q": "What kind of cell is formed when an antibody-producing lymphocyte is combined with a tumour cell?",
       "a": "Hybridoma",
       "entry": "SCI-1608",
-      "definition": "A cell made by combining a lymphocyte with a tumour cell that can divide and produce an antibody.",
+      "definition": "A cell made by combining an antibody-producing lymphocyte with a tumour cell; it can divide and produce the same antibody.",
       "result": "agrees"
     },
     {
@@ -9997,7 +9997,7 @@
       "q": "What toxic substance is produced when excess amino acids are deaminated?",
       "a": "Ammonia",
       "entry": "SCI-1633",
-      "definition": "A compound made of nitrogen and hydrogen.",
+      "definition": "A compound of nitrogen and hydrogen with the formula NH₃.",
       "result": "agrees"
     },
     {

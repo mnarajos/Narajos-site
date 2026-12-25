@@ -23091,7 +23091,7 @@
       "id": "SCI-1608",
       "term": "hybridoma",
       "sense": "General",
-      "definition": "A cell made by combining a lymphocyte with a tumour cell that can divide and produce an antibody.",
+      "definition": "A cell made by combining an antibody-producing lymphocyte with a tumour cell; it can divide and produce the same antibody.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -23492,7 +23492,7 @@
       "id": "SCI-1633",
       "term": "ammonia",
       "sense": "General",
-      "definition": "A compound made of nitrogen and hydrogen.",
+      "definition": "A compound of nitrogen and hydrogen with the formula NH₃.",
       "subject": "Biology",
       "courses": [
         "gcse"
