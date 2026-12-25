@@ -17,7 +17,7 @@ function create(env){
  });
  /* Photo cards have their own IDs, so adding one never moves another card. */
  (root.KeystoneFlashPhotos?root.KeystoneFlashPhotos.cards("gcse"):[]).forEach(function(p){
-  var c={id:p.deck+"-photo"+p.key,topic:p.deck,front:p.front,back:p.back,aliases:p.aliases,tier:"F",photos:p.photos};
+  var c={id:p.deck+"-photo"+p.key,topic:p.deck,front:p.front,back:p.back,aliases:p.aliases,tier:p.tier,photos:p.photos};
   cards.push(c);byId[c.id]=c;
  });
  /* My topics: new cards come only from the topics the student has ticked. */
