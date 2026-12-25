@@ -10,6 +10,62 @@ import { addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushW
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
+  "b5-plants": [
+    {after: 0, id: "succulent-leaning-to-window", title: "Growing towards the light",
+      note: "This plant's stem has bent towards the window. Growth towards light is called phototropism."}
+  ],
+  "b6-darwin": [
+    {after: 0, id: "darwin-portrait-barraud", title: "Charles Darwin",
+      note: "Darwin developed the idea of natural selection and published it in 1859."}
+  ],
+  "b6-speciation": [
+    {after: 1, id: "darwin-finches-gould", title: "Finches from the Galápagos Islands",
+      note: "These finches, collected on Darwin's voyage, have very different beaks. Populations living apart can change in different ways."}
+  ],
+  "b6-mendel": [
+    {after: 0, id: "gregor-mendel-portrait", title: "Gregor Mendel",
+      note: "Mendel was a monk who carried out breeding experiments with plants."}
+  ],
+  "b6-dnastructure": [
+    {after: 0, id: "dna-double-helix-model", title: "A model of DNA",
+      note: "A computer model of a short piece of DNA. Its two long strands twist round each other to form a double helix."}
+  ],
+  "b7-envchange": [
+    {after: 1, id: "barn-swallow-in-flight", title: "A swallow",
+      note: "Swallows spend the British summer here and fly to Africa before winter, so where they are found changes with the season."}
+  ],
+  "b6-sexasex": [
+    {after: 1, id: "plantlets-on-leaf-edge", title: "Small plants on a leaf",
+      note: "Tiny new plants are growing along the edge of this leaf. Only one parent is involved, so this is asexual reproduction."}
+  ],
+  "b6-cloning": [
+    {after: 0, id: "plant-cuttings-in-water", title: "Cuttings standing in water",
+      note: "Pieces cut from plants are standing in water, where they can grow roots before they are planted."}
+  ],
+  "b3-mabuses": [
+    {after: 0, id: "lateral-flow-test-control-line-only", title: "A test strip with antibodies",
+      note: "Pregnancy tests use a strip like this, with monoclonal antibodies on it. This is a different rapid test: only the control line (C) shows."}
+  ],
+  "b3-plantdetect": [
+    {after: 0, id: "leaf-miner-tracks", title: "Damage on a leaf",
+      note: "Pale patches and tracks show where leaf tissue has been eaten from inside. A small larva, an insect pest, can be seen beside one patch."}
+  ],
+  "b3-plantdefence": [
+    {after: 1, id: "gorse-spines-close", title: "Gorse spines",
+      note: "This gorse shoot is covered in sharp spines, which help to stop animals eating it."}
+  ],
+  "b7-foodsecurity": [
+    {after: 0, id: "barley-ears-in-field", title: "A barley field",
+      note: "Food security depends on harvests like this barley. Failed rains, new pests and new pathogens can all make a harvest smaller."}
+  ],
+  "b7-decay": [
+    {after: 0, id: "banana-with-mould", title: "A banana starting to decay",
+      note: "The fuzzy growth on the black tip looks like mould. Mould is a fungus, one of the decomposers."}
+  ],
+  "b5-water": [
+    {after: 1, id: "kidney-cut-open-labelled", title: "A kidney cut in half",
+      note: "An animal kidney cut lengthways. The kidneys filter the blood, and urine collects in the renal pelvis before it leaves."}
+  ],
   "b1-active": [
     {after: 2, build: rootHairIons},
     {after: 2, id: "lettuce-roots-hydroponics", title: "Lettuce roots",
