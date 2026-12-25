@@ -67,7 +67,7 @@ try{
   assert.equal(by('Osmosis and water potential (RP3)').also,'Required practical 3, Simulation, Maths skill: Percentage change in mass, Exam skill: Water potential and calibration, Challenge');
   assert.deepEqual(by('Osmosis and water potential (RP3)').iconLinks,['practical>#practical-3>Required practical 3: Osmosis and water potential (RP3)','simulation>/alevel/water-potential/>Simulation: Osmosis and water potential (RP3)','skill>#practice-pct>Maths skill: Percentage change in mass: Osmosis and water potential (RP3)','exam>#exam-osmosis>Exam skill: Water potential and calibration: Osmosis and water potential (RP3)','challenge>#theory-a2-osmosis?route=challenge>Challenge: Osmosis and water potential (RP3)']);
   assert.deepEqual(by('HIV and monoclonal antibodies').iconLinks.map(x=>x.split('>')[1]),['/alevel/independent-practice/hiv-evidence/','#challenge-a2-hiv']);
-  assert.equal(by('Microscopes and magnification').also,'Maths skill: Magnification and units, Challenge');
+  assert.equal(by('Microscopes and magnification').also,'Independent Practice, Maths skill: Magnification and units, Challenge');
   assert.equal(by('Microscopes and magnification').iconLinks.filter(x=>x.startsWith('challenge>')).length,1);
   assert.equal(by('Active transport and co-transport').also,'Video in this lesson, Independent Practice, Challenge activity: Cholera and oral rehydration');
   // The specification reference: "2.1.1" beside the title, a quiet link to that section on the AQA website.
@@ -217,7 +217,7 @@ try{
   await page.goto(app+'#catchup-a2-micro');
   assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Maths skill: Magnification and units'}).getAttribute('href'),'#practice-magu');
   // The end of the lesson offers it again: alone, two skills together, and beside Independent Practice.
-  for(const [lesson,skills,practice] of [['catchup-a7-hardy',[['Hardy–Weinberg','hw']],0],['catchup-a4-aseptic',[['Area of a clear zone','zone'],['Logarithms','logs']],0],['catchup-a6-speed',[['Nerve impulses: speed and frequency','nerve']],1],['catchup-a5-chromat',[['Rf values','rf']],0],['catchup-a8-fragments',[['Restriction fragments','frag'],['Logarithms','logs']],1],['theory-a2-osmosis?route=learn&task=learn-apply',[['Percentage change in mass','pct']],0],['practical-2?route=learn&task=learn-size',[['Mitotic index','mitidx']],0]]){
+  for(const [lesson,skills,practice] of [['catchup-a7-hardy',[['Hardy–Weinberg','hw']],1],['catchup-a4-aseptic',[['Area of a clear zone','zone'],['Logarithms','logs']],0],['catchup-a6-speed',[['Nerve impulses: speed and frequency','nerve']],1],['catchup-a5-chromat',[['Rf values','rf']],0],['catchup-a8-fragments',[['Restriction fragments','frag'],['Logarithms','logs']],1],['theory-a2-osmosis?route=learn&task=learn-apply',[['Percentage change in mass','pct']],0],['practical-2?route=learn&task=learn-size',[['Mitotic index','mitidx']],0]]){
    await page.goto(app+'#'+lesson);const end=page.locator('main .lesson-next');await end.waitFor();
    assert.equal(await end.count(),1,lesson);
    assert.deepEqual(await end.locator('.lesson-next-skills a').evaluateAll(links=>links.map(a=>[a.textContent.replace('Practise: ',''),a.getAttribute('href').replace('#practice-','')])),skills,lesson);

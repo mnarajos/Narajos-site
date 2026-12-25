@@ -5,7 +5,7 @@
 (function(){
  "use strict";
  var TOPICS=["a1","a2","a3","a4","a5","a6","a7","a8"];
- var IMMUNITY={href:"/alevel/independent-practice/immunity-evidence/",name:"specific immunity and evidence"};
+ var IMMUNITY={href:"/alevel/independent-practice/immunity-evidence/",name:"immune responses and vaccines"};
  /* Independent Practice and required practical for each lesson, where one exists. */
  function sk(id,name){return {id:id,name:name};}
  function ex(id,name){return {href:"#exam-"+id,name:name};}
@@ -49,7 +49,7 @@
   interact:{video:{"id":"g0QoqPGBEkk","name":"Competition and predation"}},
   ecosys:{video:{"id":"g0QoqPGBEkk","name":"Populations and environmental factors"}},
   genterms:{skill:sk("gratio","Genetic ratios and probabilities")},chisq:{skill:sk("chi","Calculating chi-squared"),video:{id:"8LrPbBkflfU",name:"Chi-squared"},exam:{href:"#lesson-p3s-stats",name:"Statistical-testing written practice"}},
-  hweq:{video:HW_VIDEO},hardy:{skill:sk("hw","Hardy–Weinberg"),video:HW_VIDEO,exam:ex("hardy","Hardy–Weinberg calculations")},
+  hweq:{video:HW_VIDEO},hardy:{skill:sk("hw","Hardy–Weinberg"),video:HW_VIDEO,exam:ex("hardy","Hardy–Weinberg calculations"),practice:{href:"/alevel/independent-practice/population-evidence/",name:"allele frequency, selection and speciation"}},
   dihybrid:{video:DI_VIDEO,exam:ex("dihybrid","Derive gametes and crosses")},linkage:{video:DI_VIDEO},epistasis:{video:{id:"PnKPj0pkzdU",name:"Epistasis"}},
   mrrc:{skill:sk("mrr","Mark–release–recapture")}
  },a8:{
@@ -60,9 +60,9 @@
   active:{video:{id:"zn9ypKnhQZA",name:"Co-transport"},practice:{href:"/alevel/independent-practice/co-transport/",name:"co-transport",time:"approximately 20–25 minutes"}},
   phago:{video:{id:"GTbqp5La8ls",name:"Phagocytosis"}},
   cellmed:{video:{id:"VtMguo7P_k0",name:"Cell-mediated response"},practice:IMMUNITY},humoral:{video:{id:"mrCnPEHFCs4",name:"Humoral response"},practice:IMMUNITY},vaccines:{practice:IMMUNITY},
-  hiv:{practice:{href:"/alevel/independent-practice/hiv-evidence/",name:"HIV evidence"}},
-  fract:{simulation:"/teaching/simulations/cell-fractionation/",practice:{href:"/alevel/independent-practice/fractionation-evidence/",name:"cell fractionation evidence"}},
-  micro:{skill:{id:"magu",name:"Magnification and units"}},
+  hiv:{practice:{href:"/alevel/independent-practice/hiv-evidence/",name:"HIV and monoclonal antibodies"}},
+  fract:{simulation:"/teaching/simulations/cell-fractionation/",practice:{href:"/alevel/independent-practice/fractionation-evidence/",name:"cell fractionation and microscopes"}},
+  micro:{skill:{id:"magu",name:"Magnification and units"},practice:{href:"/alevel/independent-practice/fractionation-evidence/#microscopes",name:"microscope calculations"}},
   membrane:{practical:4,simulation:"/alevel/beetroot/"},osmosis:{practical:3,simulation:"/alevel/water-potential/",exam:{href:"#exam-osmosis",name:"Water potential and calibration"},skill:{id:"pct",name:"Percentage change in mass"}},mitindex:{video:{"id":"nKRT0zWEEGw","name":"Root-tip squash and mitotic index"},practical:2,simulation:"/alevel/root-tip-mitosis/",skill:{id:"mitidx",name:"Mitotic index"}}
  }};
  /* Lessons are listed in specification order, grouped into parts of the topic. A lesson joins the first part whose

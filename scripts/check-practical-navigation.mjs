@@ -220,7 +220,7 @@ try {
         const answer=page.locator('#q1 .model-answer');
         assert.equal(await answer.count(),0);
         assert.equal(await page.locator('main input:not([type=hidden]):not([type=checkbox]),main textarea,main select').count(),0);
-        await page.locator('#q1').getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
+        await page.locator('#q1').getByRole('button',{name:/^I've written my answers?$/}).press('Enter');
         assert(await answer.isVisible());
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
         await page.getByRole('link',{name:`Required practical ${number}`,exact:true}).press('Enter');

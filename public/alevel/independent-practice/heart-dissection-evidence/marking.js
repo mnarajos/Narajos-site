@@ -40,7 +40,7 @@
         'The photograph has **no scale**, so the actual size of the heart is not known.',
         '**Cut away from yourself**, and **disinfect the instruments and surfaces** afterwards.'
       ], parts: [
-        { id: '1a', marks: 4, any: 'any four', points: [
+        { id: '1a', marks: 4, ask: 'The question asks for the rules, not for a drawing. Think about the lines, the size and what to add at the end.', any: 'any four', points: [
           'Use single, continuous lines (no sketching or overlapping lines)',
           'No shading',
           { short: 'Draw only the outline of the tissues', small: 'Accept: “do not draw cells”.' },
@@ -62,7 +62,7 @@
         'This **produces a higher pressure**.',
         'So blood is pumped **all around the body**.'
       ], parts: [
-        { id: '2', marks: 3, learn: heart, points: [
+        { id: '2', marks: 3, ask: '“Importance” means what the thick wall allows the heart to do. Start with the muscle contracting, and finish with where the blood goes.', learn: heart, points: [
           'Contracts with more force',
           'Produces a higher pressure',
           { short: 'So blood is pumped all around the body', small: 'Reject: “to the lungs”.' }
@@ -116,7 +116,7 @@
           'Only one heart was measured',
           'Other mammals (or pigs of different ages or sizes) may have a different ratio'
         ] },
-        { id: '5c', marks: 3, any: 'any three', points: [
+        { id: '5c', marks: 3, ask: 'Each improvement must be about the hearts. Say how many to measure, what to keep the same, and what to do with the results.', any: 'any three', points: [
           'Measure several hearts',
           'Use pigs of the same age (or mass)',
           'Measure at the same positions on each heart',

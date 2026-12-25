@@ -150,7 +150,7 @@
         'Does not support: the **standard deviations overlap**, so the **difference between the means** is likely to be **due to chance**.',
         'Does not support: only **one species** of bacterium was tested, so other species may give different results.'
       ], parts: [
-        { id: '6', marks: 3, any: 'any three, from both sides', needs: { point: 0, otherwiseMax: 2 }, points: [
+        { id: '6', marks: 3, ask: 'The word to test is “always”. Find results that agree and results that do not, then say what the standard deviations show.', any: 'any three, from both sides', needs: { point: 0, otherwiseMax: 2 }, points: [
           'Supports: mean is larger for penicillin or larger on plates 1, 3 and 5',
           'Does not support: streptomycin larger on plate 2 or equal on plate 4',
           'Does not support: standard deviations overlap, so the difference is likely to be due to chance',

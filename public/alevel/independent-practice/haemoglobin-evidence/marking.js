@@ -56,7 +56,7 @@
           'D has a higher affinity for oxygen, so it unloads oxygen less readily (at 3 kPa)',
           'D has a smaller fall in saturation: {dFall}%, compared with {cFall}% for C'
         ] },
-        { id: '1d', marks: 3, points: [
+        { id: '1d', marks: 3, ask: 'The student only looked at loading. The oxygen released is the difference between the lungs and the tissue, so use both values.', points: [
           'D does load more oxygen at 5 kPa: {d5}%, compared with {c5}%',
           'D also keeps more oxygen at 3 kPa: {d3}%, compared with {c3}%',
           'Conclusion is not correct: saturation falls by {cFallLow}% for C and {dFallLow}% for D, so C still releases more'
@@ -109,12 +109,12 @@
         'Part of the way along, the **pO₂ of the water and the blood become equal**.',
         'There is **no gradient along the rest of the lamella**, so **less oxygen** is taken up, not none.'
       ], parts: [
-        { id: '5a', marks: 3, learn: fish, points: [
+        { id: '5a', marks: 3, ask: '“Along the whole lamella” is the key phrase. Explain why there is still a gradient at the far end.', learn: fish, points: [
           'Water and blood flow in opposite directions',
           { short: 'Water always has a higher pO₂ (or oxygen concentration) than the blood beside it', small: 'Accept: {gap} kPa higher at each position.' },
           'Partial pressure (or diffusion or concentration) gradient maintained along the whole length (of the lamella)'
         ] },
-        { id: '5b', marks: 3, learn: fish, points: [
+        { id: '5b', marks: 3, ask: 'The words to test are “no oxygen”. Say what happens where the water and blood first meet, then further along.', learn: fish, points: [
           'Oxygen still diffuses in where the water and blood first meet or there is a gradient at the start',
           'pO₂ of water and blood become equal (or equilibrium is reached) part of the way along',
           'No gradient (or no diffusion) along the rest of the lamella, so less oxygen is taken up, __not__ none'

@@ -42,7 +42,7 @@
           'Na⁺ and glucose move through the **same carrier protein**.',
           'Na⁺ entry drives glucose into the cell **against its own gradient**, from 3 to 9.'
         ],
-        parts: [{ id: '3', marks: 3, points: [
+        parts: [{ id: '3', marks: 3, ask: 'Glucose cannot diffuse in, so something else must move it. Follow the sodium ions first, then the glucose.', points: [
           'Na⁺ enters down its concentration gradient (80 to 20)',
           { short: 'Na⁺ and glucose use the same carrier or co-transport', small: 'Reject: “channel”.' },
           { short: 'Glucose enters against its gradient (3 to 9)', small: 'Reject: “glucose diffuses in”.' }
@@ -54,7 +54,7 @@
           'So Na⁺ **keeps entering down its gradient** through the shared carrier.',
           'This drives **glucose uptake against its gradient**.'
         ],
-        parts: [{ id: '4', marks: 3, any: 'any three', points: [
+        parts: [{ id: '4', marks: 3, ask: 'There are two things to do. Name the protein, then link it to the sodium ions, and the sodium ions to glucose.', any: 'any three', points: [
           'Sodium–potassium pump (not the co-transport carrier)',
           'Pump moves Na⁺ out of the cell, so low Na⁺ concentration inside',
           'Maintains the Na⁺ gradient, so Na⁺ keeps entering',
@@ -83,7 +83,7 @@
           'With external H⁺ at 15, the inward **H⁺ concentration gradient is smaller**.',
           'So there is **less energy** to move sucrose against its gradient.'
         ],
-        parts: [{ id: '7', marks: 3, points: [
+        parts: [{ id: '7', marks: 3, ask: '“Predict” needs a direction: more or less uptake. “Explain” needs the reason, so use the numbers to say what happens to the gradient.', points: [
           { short: 'Sucrose uptake decreases', small: 'Reject: “stops”, because there is still a gradient.' },
           'Smaller H⁺ concentration gradient (15, not 60, outside)',
           'Less energy or driving force for co-transport'
