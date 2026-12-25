@@ -2157,6 +2157,22 @@ window.SiteVocabularyData.push({
   group("physics", ["p4"], "/science-catch-up/lesson/?generic=1&topic=p4-fission&title=Fission%20and%20fusion&code=P4&from=gcse", [
     {id:"gcse-chain-reaction", term:"Chain reaction", variants:["chain reactions"], meaning:"A reaction in which each step causes more steps."}
   ]),
+  group("physics", ["p5"], "/science-catch-up/lesson/?generic=1&topic=p5-moments&title=Moments&code=P5&from=gcse", [
+    {id:"gcse-moment", term:"Moment", variants:["moments"], meaning:"The turning effect of a force."},
+    {id:"gcse-pivot", term:"Pivot", variants:[], meaning:"The point something turns about."}
+  ]),
+  group("physics", ["p5"], "/science-catch-up/lesson/?generic=1&topic=p5-levers&title=Levers%20and%20gears&code=P5&from=gcse", [
+    {id:"gcse-lever", term:"Lever", variants:["levers"], meaning:"A bar that turns about a pivot."}
+  ]),
+  group("physics", ["p5"], "/science-catch-up/lesson/?generic=1&topic=p5-fluidpressure&title=Pressure%20in%20liquids&code=P5&from=gcse", [
+    {id:"gcse-upthrust", term:"Upthrust", variants:[], meaning:"The upward force a fluid puts on an object."}
+  ]),
+  group("physics", ["p5"], "/science-catch-up/lesson/?generic=1&topic=p5-atmosphere&title=Atmospheric%20pressure&code=P5&from=gcse", [
+    {id:"gcse-atmospheric-pressure", term:"Atmospheric pressure", variants:[], meaning:"The pressure due to the air around us."}
+  ]),
+  group("physics", ["p5"], "/science-catch-up/lesson/?generic=1&topic=p5-impulse&title=Changes%20in%20momentum&code=P5&from=gcse", [
+    {id:"gcse-rate-of-change-of-momentum", term:"Rate of change of momentum", variants:[], meaning:"The change in momentum each second."}
+  ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
     {id:"gcse-magnetic-field", term:"Magnetic field", variants:["magnetic fields"],
       meaning:"A region where magnetic forces can act on magnets, magnetic materials or moving charges."},

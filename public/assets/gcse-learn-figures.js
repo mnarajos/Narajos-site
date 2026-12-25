@@ -1706,6 +1706,7 @@ export function outputOverTwoDays() {
 }
 
 export const gcseLearnFigures = {
+  "p5-moments": {after: 1, build: seesawMoments},
   "c10-haber": {after: 1, build: haberLoop},
   "b7-trophic": {after: 2, build: biomassPyramid},
   "b3-monoclonal": {after: 1, build: hybridomaSteps},
@@ -1909,4 +1910,15 @@ export function haberLoop() {
       box(238, "Liquid ammonia", "is removed", "#dcefd9") +
       `<path d="M250 187H292V109H256" fill="none" stroke="${K}" stroke-width="1.8" stroke-dasharray="6 4"/><path d="M264 104L256 109L264 114" fill="none" stroke="${K}" stroke-width="1.8"/>`, 320, 298),
     "Dashed arrow: unreacted nitrogen and hydrogen go back round.");
+}
+
+// A balanced seesaw: 300 N at 2 m balances 400 N at 1.5 m. 4.5.4 (Triple only).
+export function seesawMoments() {
+  const down = (x, y) => line(x, y, x, y + 40, K, 2.4) + `<path d="M${x - 7} ${y + 32}L${x} ${y + 42}L${x + 7} ${y + 32}" fill="none" stroke="${K}" stroke-width="2.4"/>`;
+  return picture("A balanced seesaw",
+    diagram("A level beam on a pivot. A force of 300 newtons pushes down 2 metres to the left of the pivot. A force of 400 newtons pushes down 1.5 metres to the right. The two turning effects are equal.",
+      `<rect x="20" y="70" width="290" height="10" fill="#e6d9a8" stroke="#59636f"/><path d="M180 80L164 112H196Z" fill="#d9e4f7" stroke="#59636f"/>` +
+      down(40, 84) + down(285, 84) + lab(48, 150, "300 N") + lab(278, 150, "400 N") + lab(110, 50, "2 m") + lab(232, 50, "1.5 m") + lab(180, 134, "pivot") +
+      line(40, 58, 180, 58, K, 1.4) + line(180, 58, 285, 58, K, 1.4) + line(40, 52, 40, 64, K, 1.4) + line(180, 52, 180, 64, K, 1.4) + line(285, 52, 285, 64, K, 1.4), 320, 160),
+    "300 × 2 = 600 Nm one way. 400 × 1.5 = 600 Nm the other.");
 }
