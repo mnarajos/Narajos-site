@@ -7154,10 +7154,9 @@
         "alevel-chemistry"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/chemistry-subject-content",
       "aliases": [],
-      "links": [],
-      "triple": true
+      "links": []
     },
     {
       "id": "SCI-0433",
@@ -24203,10 +24202,9 @@
         "gcse"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/biology-subject-content",
       "aliases": [],
-      "links": [],
-      "triple": true
+      "links": []
     },
     {
       "id": "SCI-1677",
@@ -25252,10 +25250,9 @@
         "gcse"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/physics-subject-content",
       "aliases": [],
-      "links": [],
-      "triple": true
+      "links": []
     },
     {
       "id": "SCI-1747",
@@ -25267,10 +25264,9 @@
         "gcse"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/physics-subject-content",
       "aliases": [],
-      "links": [],
-      "triple": true
+      "links": []
     },
     {
       "id": "SCI-1748",
