@@ -204,38 +204,24 @@ try {
       }
 
       await page.goto(`${base}/alevel/independent-practice/nutrient-cycles/`);
-      await page.getByRole("heading", { name: "Nutrient cycles and evidence", level: 1 }).waitFor();
-      assert.match(await page.locator("main").innerText(), /25–45 minutes/);
-      assert.match(await page.locator("main").innerText(), /simulated/i);
-      assert.equal(await page.locator(".ip-q details").count(), 9);
-      // Chromium exposes native summary controls as DisclosureTriangle rather
-      // than the ARIA button role; inspect their actual accessibility tree.
-      const ax = await page.context().newCDPSession(page);
-      await ax.send("Accessibility.enable");
-      const reviewNodes = async () => (await ax.send("Accessibility.getFullAXTree")).nodes.filter(node => node.role?.value === "DisclosureTriangle" && node.name?.value?.startsWith("Review answer to question "));
-      const reviews = await reviewNodes();
-      assert.deepEqual(reviews.map(node => node.name.value).sort(), Array.from({ length: 9 }, (_, index) => `Review answer to question ${index + 1}`).sort(), "review disclosures have distinct accessible names");
-      assert(reviews.every(node => node.properties?.find(property => property.name === "expanded")?.value.value === false), "all review disclosures begin collapsed");
-      assert(await page.locator('table.soil').evaluate(table => table.scrollWidth <= table.parentElement.clientWidth + 1), "soil data fits without horizontal scrolling");
-      assert.equal(await page.locator(".ip-q details[open]").count(), 0, "answers start concealed");
-      await page.locator("#q3 summary").press("Enter");
-      assert.match(await page.locator("#q3 details").innerText(), /\+9.*−17/s);
-      assert.equal(await page.locator("#q2 details[open]").count(), 0, "review opens only the chosen answer");
-      const openedReviews = await reviewNodes();
-      const expanded = number => openedReviews.find(node => node.name.value === `Review answer to question ${number}`).properties.find(property => property.name === "expanded").value.value;
-      assert.equal(expanded(3), true, "opened review reports expanded");
-      assert.equal(expanded(2), false, "another review remains collapsed");
-      await page.locator("#q8 summary").press("Enter");
-      assert.match(await page.locator("#q8 details").innerText(), /0\.3.*1\.7.*1\.4/s);
+      await page.getByRole("heading", { name: "Nutrient cycles", level: 1 }).waitFor();
+      assert.match(await page.locator("main").innerText(), /30 to 40 minutes/);
+      assert.match(await page.locator("main").innerText(), /invented/i);
+      assert.equal(await page.locator("details.answer").count(), 3);
+      assert.equal(await page.locator("details.answer[open]").count(), 0, "answers start concealed");
+      await page.locator("details.answer summary").first().press("Enter");
+      assert.match(await page.locator("details.answer").first().innerText(), /68%/);
+      assert.equal(await page.locator("details.answer[open]").count(), 1, "review opens only the chosen answer");
+      await page.locator("details.answer summary").nth(2).press("Enter");
+      assert.match(await page.locator("details.answer").nth(2).innerText(), /aerobic respiration/);
       await audit(page, `Independent Practice ${viewport.width}`);
-      await ax.detach();
     } finally { await page.close(); }
   }
   assert.deepEqual(failures, [], "no browser errors");
   const learning = readFileSync("public/alevel/nutrient-cycles/learning.js", "utf8");
   const practice = readFileSync("public/alevel/independent-practice/nutrient-cycles/index.html", "utf8");
   assert(learning.includes("answer: 16") && learning.includes("24 − 8 = 16"));
-  assert(practice.includes("18 − 9") && practice.includes("8 − 25") && practice.includes("2.4 − 0.7"));
+  assert(practice.includes("Algae grow quickly") && practice.includes("68%"));
   // Test the production Poppins weights as well as offline fallback fonts. A
   // narrow layout can pass with fallback text but clip when Poppins is loaded.
   const fontCSS = [600, 700].map(weight => {
@@ -257,7 +243,7 @@ try {
       if (mode === "poppins") await page.addStyleTag({ content: fontCSS });
       await page.evaluate(() => document.fonts.ready);
       if (mode === "poppins") assert(await page.evaluate(() => [...document.fonts].some(font => /Source Sans 3/.test(font.family) && font.weight === "700" && font.status === "loaded")), "Poppins fixture loaded");
-      const tables = page.locator(label === "practice" ? ".data-wrap" : "#nutrient-cycles-pilot .osm-table-wrap");
+      const tables = page.locator(label === "practice" ? ".data-table" : "#nutrient-cycles-pilot .osm-table-wrap");
       for (const table of await tables.all()) {
         assert(await table.evaluate(el => el.scrollWidth <= el.clientWidth + 2), `${label}: ${mode} table fits at ${width}px`);
         const cells = await table.locator("th, td, caption").evaluateAll(elements => elements.map(el => ({ text: el.innerText, clipped: el.scrollWidth > el.clientWidth + 2, size: parseFloat(getComputedStyle(el).fontSize) })));

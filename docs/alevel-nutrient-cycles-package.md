@@ -16,7 +16,7 @@ The new module uses the shared learning pilot and the existing nitrogen, phospho
 | --- | --- |
 | Learn | Nitrogen: `learn-decomposition`, `learn-oxygen`, `learn-transfer`; phosphorus: `learn-phosphate-flow`, `learn-phosphorus`; fertiliser and eutrophication: `learn-fertiliser`, `learn-water`. These develop decomposition, nutrient transfer and oxygen reasoning within each selected subtopic. |
 | Challenge | Nitrogen: `challenge-tracer`, `challenge-tracer-interpret`; phosphorus: `challenge-fungi-predict`, `challenge-fungi`; fertiliser and eutrophication: `challenge-water-predict`, `challenge-water`. Each sequence moves from prediction or calculation to interpretation of evidence and its limitations. |
-| Independent Practice | `/alevel/independent-practice/nutrient-cycles/`: nine book-work questions, with an individually revealed self-review for each, covering soil evidence, tracer design, mycorrhizae, harvesting and drainage. The time is an estimate. |
+| Independent Practice | `/alevel/independent-practice/nutrient-cycles/`: eight short book-work parts in three sections, marked with tick boxes, covering saprobionts, nitrification, denitrification, mycorrhizae, fertilisers and eutrophication (rewritten 25 December 2026). |
 
 The three existing topic-specific question banks remain Revise. The new data and investigations are original, explicitly **simulated**, and are not published observations. Written answers use self-review; they are not automatically marked. Existing diagrams are reused in context rather than redrawn.
 

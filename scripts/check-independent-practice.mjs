@@ -7,7 +7,6 @@
 //     Reject, Accept and Ignore opening their meanings without ticking a point,
 //     model answers, saved progress, next steps, print layout,
 //     accessibility and no overflow at 320 px.
-//  3. The same flow on the pages whose questions and marking are held in index.html.
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
@@ -22,13 +21,8 @@ const PAGES = ['antimicrobial-evidence', 'co-transport', 'lung-function', 'recom
   'muscle-fibre-evidence', 'neural-evidence', 'receptor-evidence',
   'population-evidence', 'transect-evidence',
   'fractionation-evidence', 'hiv-evidence', 'immunity-evidence',
-  'enzyme-rate-evidence', 'polymer-evidence', 'replication-evidence'].map(name => ({
-  path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
-}));
-const HELD_IN_PAGE = ['diversity-evidence',
-  'gene-expression-evidence',
-  'nutrient-cycles',
-  'productivity-evidence'].map(name => ({
+  'enzyme-rate-evidence', 'polymer-evidence', 'replication-evidence',
+  'diversity-evidence', 'gene-expression-evidence', 'nutrient-cycles', 'productivity-evidence'].map(name => ({
   path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
 }));
 async function loadConfig(page) {
@@ -41,7 +35,7 @@ const plain = html => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
 
 // ---------- 1. data ----------
 // Owner rule, 24 December 2026: no graph drawing in Independent Practice, and nothing that needs a printed copy.
-for (const page of [...PAGES, ...HELD_IN_PAGE]) {
+for (const page of PAGES) {
   const html = await readFile(page.dir + 'index.html', 'utf8'), asked = html.replace(/<details[\s\S]*?<\/details>/g, '').replace(/<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
   assert.doesNotMatch(await readFile(page.dir + 'marking.js', 'utf8'), /graph paper/i, `${page.path}: no graph paper needed`);
   assert.doesNotMatch(asked, /\b(plot|draw|sketch)\b[^.]*\b(graph|curves?|axes)\b|\bprint(ed)? (out|copy|sheet)\b/i, `${page.path}: nothing to plot or print`);
@@ -252,6 +246,27 @@ for (const page of PAGES) {
       const n = k => Number(values[k]);
       assert.ok(n('rna') > 90 && n('dna') < 40 && n('virus') < n('dna') && n('virus') > 0, `${set}: entry continues, viral DNA and new viruses fall`);
     }
+    if (cfg.id === 'alevel/diversity-evidence') {
+      const n = k => Number(values[k]), index = s => { const a = [1, 2, 3, 4, 5].map(i => n(s + i)), t = a.reduce((x, v) => x + v, 0); return { t, a, d: t * (t - 1) / a.reduce((x, v) => x + v * (v - 1), 0) }; };
+      const c = index('c'), d = index('d');
+      assert.equal(n('cTotal'), c.t); assert.equal(n('dTotal'), d.t); assert.equal(values.cIndex, c.d.toFixed(2)); assert.equal(values.dIndex, d.d.toFixed(2));
+      assert.ok(c.a.filter(v => v > 0).length === 5 && d.a.filter(v => v > 0).length === 3 && d.d > c.d, `${set}: more species at C, higher index at D`);
+      assert.equal(n('pct'), (n('v1') - n('v0')) * 100 / n('v0'));
+    }
+    if (cfg.id === 'alevel/gene-expression-evidence') {
+      const n = k => Number(values[k]);
+      assert.equal(values.or, (n('ov') / n('oa')).toFixed(2)); assert.equal(values.mr, (n('mv') / n('ma')).toFixed(2));
+      assert.ok(n('mr') < n('or'), `${set}: the mutant is less active per unit of protein`);
+    }
+    if (cfg.id === 'alevel/nutrient-cycles') {
+      const n = k => Number(values[k]);
+      assert.equal(n('pct'), Math.round((n('na') - n('nw')) / n('na') * 100));
+    }
+    if (cfg.id === 'alevel/productivity-evidence') {
+      const n = k => Number(values[k].replace(/\s/g, ''));
+      assert.equal(n('rp'), n('gpp') - n('npp')); assert.equal(n('fu'), n('i') - n('r') - n('n'));
+      assert.equal(n('pct'), Math.round(n('n') / n('npp') * 100)); assert.equal(n('gain'), Math.round((n('small') - n('big')) / n('big') * 100));
+    }
     if (cfg.id === 'alevel/enzyme-rate-evidence') {
       const n = k => Number(values[k]);
       for (const i of [1, 2, 3]) assert.equal(values['r' + i], (1 / n('t' + i)).toPrecision(3), `${set}: 1 / time to three significant figures`);
@@ -427,56 +442,7 @@ try {
     await context.close();
   }
 
-  // ---------- 3. pages whose questions are held in index.html ----------
-  const tidy = t => t.replace(/\s+/g, ' ').trim();
-  for (const def of HELD_IN_PAGE) {
-    const cfg = await loadConfig(def), context = await browser.newContext({ viewport: { width: 320, height: 900 }, reducedMotion: 'reduce' });
-    // What the page holds, read without the shared component.
-    const raw = await context.newPage(); await quiet(raw);
-    await raw.route('**/assets/independent-practice.js', r => r.abort());
-    await raw.goto(base + def.path);
-    const held = await raw.locator('.ip-q').evaluateAll(all => all.map(sec => {
-      const groups = [{ title: '', n: 0 }];
-      for (const c of sec.querySelector('.model-points').children) c.matches('p') ? groups.push({ title: c.textContent.trim(), n: 0 }) : groups.at(-1).n += c.querySelectorAll('li').length;
-      const used = groups.filter(g => g.n && g.title !== 'Creditworthy examples');
-      return { id: sec.id, model: sec.querySelector('.model-answer').textContent, ticks: used.reduce((t, g) => t + g.n, 0),
-        of: used.reduce((t, g) => t + (/any one/i.test(g.title) ? 1 : /any two/i.test(g.title) ? 2 : g.n), 0) };
-    }));
-    await raw.close();
-    assert.deepEqual(held.map(q => q.id), held.map((_, i) => 'q' + (i + 1)), `${def.path} question order`);
-    const page = await context.newPage(), errors = []; page.on('pageerror', e => errors.push(e.message)); await quiet(page);
-    await page.goto(base + def.path);
-    const start = await page.locator('.ip-start').innerText();
-    assert.match(start, /about \d+ to \d+ minutes/); assert.match(start, /Do now: write the title and date/); assert.ok(start.includes(cfg.title));
-    assert.equal(await page.locator('.ip-legacy:visible, details.answer').count(), 0);
-    assert.equal(await page.locator('.ip-q:visible').count(), 1, `${def.path} opens on Q1 only`);
-    assert.ok(cfg.learn.length > 0, `${def.path} has a Learn link`);
-    await page.emulateMedia({ media: 'print' });
-    assert.equal(await page.locator('.ip-q:visible').count(), held.length); assert.equal(await page.locator('#main button:visible').count(), 0);
-    await page.emulateMedia({ media: 'screen' });
-    let total = 0;
-    for (const [i, q] of held.entries()) {
-      const box = page.locator('#' + q.id); await openScheme(box);
-      const ticks = box.locator('.model-points-check input');
-      assert.equal(await ticks.count(), q.ticks, `${def.path} ${q.id}: every point can be ticked`);
-      assert.equal(tidy(await box.locator('.model-answer').textContent()), tidy(q.model), `${def.path} ${q.id}: model answer unchanged`);
-      assert.equal(await box.locator('.ip-summary strong').innerText(), `Q${i + 1}: 0/${q.of}`);
-      if (i % 2 === 0) { for (const t of await ticks.all()) await t.check(); total += q.of; assert.equal(await box.locator('.ip-summary strong').innerText(), `Q${i + 1}: ${q.of}/${q.of}`); }
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, `${def.path} ${q.id} overflow`);
-      if (i === 0) {
-        await page.reload(); assert.equal(await box.locator('.model-points-check input:checked').count(), q.ticks, 'ticks kept after a reload');
-        await page.addScriptTag({ content: axe.source });
-        assert.deepEqual(await page.evaluate(async () => (await window.axe.run(document.querySelector('#main'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })).violations.map(v => v.id + ': ' + v.nodes[0].html)), [], def.path);
-      }
-      await box.locator('.ip-block-end button').click();
-    }
-    const finish = await page.locator('#ip-end').innerText();
-    assert.match(finish, new RegExp(`${total}/${held.reduce((t, q) => t + q.of, 0)}[\\s\\S]*Go over these next`));
-    assert.deepEqual(errors, [], def.path);
-    await context.close();
-  }
-  // Two pages follow the device's dark mode: the panel, tick boxes and model answers must stay readable.
-  for (const def of [...HELD_IN_PAGE, ...PAGES].filter(d => /adh-evidence|heart-dissection/.test(d.path))) {
+  for (const def of PAGES.filter(d => /adh-evidence|heart-dissection/.test(d.path))) {
     const dark = await (await browser.newContext({ viewport: { width: 390, height: 900 }, colorScheme: 'dark', reducedMotion: 'reduce' })).newPage();
     await quiet(dark); await dark.goto(base + def.path);
     await openScheme(dark.locator('#q1')); await dark.locator('#q1 input').first().check();
