@@ -23,6 +23,7 @@
 | Apoptosis | 6.1.1(d) | No matching A-level entry or card. It appears in A-level questions, but no dedicated course concept was identified. |
 | Micropropagation | 6.2.1(b) | No matching A-level entry or card; include alongside plant tissue-culture cloning. |
 | Batch and continuous fermentation | 6.2.1(g) | No matching A-level entries or cards under these names; a dedicated biotechnology unit is needed. |
+| Sustainable use of a resource | 6.3.2(d); June 2025 H420/02 Q15 and mark scheme | No matching A-level dictionary entry or card; the existing conservation lesson covers related management. OCR credits use that does not exhaust the resource in this question. |
 | Immobilised enzymes | 6.2.1(i) | No matching **dictionary entry or flashcard**. The A-level lesson vocabulary and a lactase passage already mention immobilisation; extend rather than treating it as entirely absent from the website. |
 
 The 2025 H420/01 report discusses interpreting ECGs and gibberellin evidence; the 2025 H420/02 report discusses calculating/interpreting Simpson's index and apoptosis. See [official sources](sources.md). This initial list must be extended by a systematic pass through all OCR learning outcomes before the audit is called complete.

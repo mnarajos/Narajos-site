@@ -117,5 +117,61 @@
     "reference": "OCR H420 specification 4.2.1(c); June 2025 H420/02 Q18(b)(i) question and mark scheme",
     "ocr_paraphrase": "Species richness is the number of different species in a habitat.",
     "reason": "The existing AQA dictionary definition is equivalent; distinguish richness from evenness."
+  },
+  "SCI-0622": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 specification 2.1.5(e), PDF p26",
+    "ocr_paraphrase": "Water moves by osmosis down a water-potential gradient through a partially permeable membrane.",
+    "reason": "The AQA entry gives the net direction and the same membrane condition."
+  },
+  "SCI-0017": {
+    "classification": "OCR words it differently",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 specification 2.1.5(d), PDF p25; June 2025 H420/03 Q1(c) mark scheme",
+    "ocr_paraphrase": "The specification names ATP as the immediate energy source; the phloem question separates a proton pump from sucrose co-transport.",
+    "reason": "The AQA dictionary says energy from respiration, while its associated lesson names ATP. The question-specific OCR mark scheme accepts active loading but does not credit the phrase active transport of sucrose for its marked point."
+  },
+  "SCI-0994": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "June 2025 H420/03 Q1(c) mark scheme, mark points 3–5",
+    "ocr_paraphrase": "An active proton pump and subsequent proton–sucrose co-transport contribute to active loading.",
+    "reason": "This marked example is consistent with the existing explanation of transport driven by a separately established ion gradient; the mark scheme does not give a standalone definition. The gradient element is not explicitly established by the cited mark points."
+  },
+  "SCI-1433": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "June 2025 H420/03 Q1(c) mark scheme, mark point 4",
+    "ocr_paraphrase": "Sucrose is carried with protons into a companion cell.",
+    "reason": "The marked coupled transport is consistent with the dictionary description; the mark scheme does not itself spell out both gradient directions. The gradient element is not explicitly established by the cited mark points."
+  },
+  "SCI-1367": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "June 2024 H420/01 Q19(a)(i) question and mark scheme",
+    "ocr_paraphrase": "Growth whose direction depends on a stimulus, such as growth towards or away from it.",
+    "reason": "OCR awards a mark for directional growth in response to a stimulus; the existing AQA definition preserves the required directional feature."
+  },
+  "SCI-0092": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 specification 4.2.1(a), PDF p35",
+    "ocr_paraphrase": "Biodiversity can be considered at habitat, species and genetic levels.",
+    "reason": "The site's definition names variation between habitats, between species and within species, matching the three OCR levels."
+  },
+  "SCI-1043": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 specification 4.2.2(a–d), PDF p37",
+    "ocr_paraphrase": "Classification uses a hierarchy and a two-part system to name species.",
+    "reason": "The short dictionary meaning remains usable, but OCR requires five-kingdom and three-domain detail beyond it."
+  },
+  "SCI-1314": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 specification 4.2.2(h); June 2025 H420/02 Q19(b)(iii) mark scheme",
+    "ocr_paraphrase": "Genetic variation, selection pressure and differences in reproductive success change how common advantageous traits are over generations.",
+    "reason": "The AQA definition keeps inherited features, differential offspring and generational change."
   }
 }

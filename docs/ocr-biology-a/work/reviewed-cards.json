@@ -1,0 +1,80 @@
+{
+  "a1-16": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "June 2025 H420/01 Q17(a)(ii–iii) question, mark scheme and examiner report",
+    "note": "OCR identifies the active site as the place where substrate binds."
+  },
+  "a1-18": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "June 2025 H420/01 Q17(a)(ii–iii) question, mark scheme and examiner report",
+    "note": "OCR uses shape and active-site competition in the marked example."
+  },
+  "a1-25": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "June 2025 H420/01 Q17(a)(i) question, mark scheme and examiner report",
+    "note": "OCR calls phosphate addition phosphorylation and distinguishes this ATP-consuming step from substrate-level ATP production."
+  },
+  "a1-41": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "June 2025 H420/01 Q17(a)(ii–iii) question, mark scheme and examiner report",
+    "note": "The marked example places the non-competitive inhibitor at a site away from the active site."
+  },
+  "a2-16": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 specification 2.1.5(e)",
+    "note": "OCR requires a water-potential gradient and a partially permeable membrane."
+  },
+  "a2-17": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 specification 2.1.5(b,d)",
+    "note": "OCR describes membrane proteins and names ATP as the immediate energy source for active transport."
+  },
+  "a2-18": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "June 2025 H420/03 Q1(c) mark scheme",
+    "note": "The marked example confirms coupled proton–sucrose movement; it does not itself state both gradient directions. The full clue needs further OCR evidence."
+  },
+  "a4-23": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "June 2025 H420/02 Q18(b)(i) question and mark scheme",
+    "note": "OCR asks for and credits the number of different species shown."
+  },
+  "a6-1": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "June 2024 H420/01 Q19(a)(i) question and mark scheme",
+    "note": "OCR credits directional plant growth in response to a stimulus."
+  },
+  "msw-12": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "June 2025 H420/01 Q17(a)(ii–iii) question, mark scheme and examiner report",
+    "note": "OCR accepts allosteric site or a binding site away from the active site in this example."
+  },
+  "confused-34": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "June 2024 H420/01 Q19(a)(i); OCR H420 specification 5.1.5(a)",
+    "note": "OCR confirms the tropism part. The comparison with taxis has not yet been established as an OCR requirement."
+  },
+  "confused-53": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook PDF p34",
+    "note": "OCR associates accuracy with closeness to the true value."
+  },
+  "confused-54": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook PDF p34",
+    "note": "OCR associates precision with closeness among measurements under the same conditions."
+  }
+}
