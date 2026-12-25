@@ -11100,6 +11100,266 @@
       "definition": null,
       "result": "no-entry",
       "reason": "This card recalls a procedure, reason or evaluation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-011",
+      "q": "What is the general formula of the alkene homologous series?",
+      "a": "CₙH₂ₙ",
+      "entry": "SCI-0034",
+      "definition": "An unsaturated hydrocarbon containing at least one carbon–carbon double bond.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-012",
+      "q": "What carbon–carbon bond is found in alkenes?",
+      "a": "A double bond",
+      "entry": "SCI-0034",
+      "definition": "An unsaturated hydrocarbon containing at least one carbon–carbon double bond.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-013",
+      "q": "What term describes an alkene because it contains a carbon–carbon double bond?",
+      "a": "Unsaturated",
+      "entry": "SCI-0034",
+      "definition": "An unsaturated hydrocarbon containing at least one carbon–carbon double bond.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-014",
+      "q": "Name the first four alkenes.",
+      "a": "Ethene, propene, butene and pentene",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reaction, condition or list rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-015",
+      "q": "What type of reaction adds atoms across an alkene double bond?",
+      "a": "Addition",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reaction, condition or list rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-016",
+      "q": "What happens to the carbon–carbon double bond in an alkene addition reaction?",
+      "a": "It becomes a single bond",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reaction, condition or list rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-017",
+      "q": "What type of organic compound contains the functional group –OH?",
+      "a": "Alcohol",
+      "entry": "SCI-1676",
+      "definition": "An organic compound with a hydroxyl (–OH) group bonded to a carbon atom that has only single bonds.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-018",
+      "q": "What functional group is present in alcohols?",
+      "a": "–OH",
+      "entry": "SCI-1676",
+      "definition": "An organic compound with a hydroxyl (–OH) group bonded to a carbon atom that has only single bonds.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-019",
+      "q": "Name the first four alcohols.",
+      "a": "Methanol, ethanol, propanol and butanol",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reaction, condition or list rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-020",
+      "q": "What gas is produced when an alcohol reacts with sodium?",
+      "a": "Hydrogen",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reaction, condition or list rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-021",
+      "q": "What kind of reaction produces ethanol from sugar using yeast?",
+      "a": "Fermentation",
+      "entry": "SCI-0355",
+      "definition": "Anaerobic energy-releasing processes carried out by microorganisms, such as yeast producing ethanol.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-022",
+      "q": "What conditions are needed to ferment sugar using yeast?",
+      "a": "Warm conditions without oxygen",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reaction, condition or list rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-023",
+      "q": "What type of organic compound contains the functional group –COOH?",
+      "a": "Carboxylic acid",
+      "entry": "SCI-0122",
+      "definition": "An organic compound containing a –COOH group.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-024",
+      "q": "What functional group is present in carboxylic acids?",
+      "a": "–COOH",
+      "entry": "SCI-0122",
+      "definition": "An organic compound containing a –COOH group.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-025",
+      "q": "Name the first four carboxylic acids.",
+      "a": "Methanoic, ethanoic, propanoic and butanoic acid",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reaction, condition or list rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-026",
+      "q": "What gas is produced when a carboxylic acid reacts with a carbonate?",
+      "a": "Carbon dioxide",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reaction, condition or list rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-027",
+      "q": "What type of organic compound forms when a carboxylic acid reacts with an alcohol?",
+      "a": "Ester",
+      "entry": "SCI-1678",
+      "definition": "An organic compound that can be formed when a carboxylic acid reacts with an alcohol.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-028",
+      "q": "Why is a carboxylic acid a weak acid?",
+      "a": "It only partially ionises in water",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reaction, condition or list rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-029",
+      "q": "What type of polymerisation joins alkene monomers without forming another product?",
+      "a": "Addition polymerisation",
+      "entry": "SCI-1677",
+      "definition": "A reaction in which many unsaturated monomers join to form a polymer, with no other product formed.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-030",
+      "q": "In addition polymerisation, what happens to the atoms from the monomers?",
+      "a": "They are all in the polymer",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reaction, condition or list rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-031",
+      "q": "What type of polymerisation usually forms small molecules such as water as well as the polymer?",
+      "a": "Condensation polymerisation",
+      "entry": "SCI-0191",
+      "definition": "Formation of a polymer with the elimination of a small molecule, often water or HCl.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-032",
+      "q": "How many functional groups do monomers need for condensation polymerisation?",
+      "a": "Two",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reaction, condition or list rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-033",
+      "q": "What natural polymers are formed when amino acids join?",
+      "a": "Polypeptides",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a reaction, condition or list rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-034",
+      "q": "What are the monomers of proteins?",
+      "a": "Amino acids",
+      "entry": "SCI-1642",
+      "definition": "A small molecule that joins with others to make proteins.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-035",
+      "q": "What are the monomers of DNA?",
+      "a": "Nucleotides",
+      "entry": "SCI-1635",
+      "definition": "A unit of DNA made of a sugar, a phosphate group and one base.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
+    },
+    {
+      "course": "gcse",
+      "id": "c7-036",
+      "q": "What are the monomers of starch and cellulose?",
+      "a": "Glucose",
+      "entry": "SCI-1630",
+      "definition": "A simple sugar that cells use in respiration.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
     }
   ]
 }

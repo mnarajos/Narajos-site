@@ -1963,12 +1963,14 @@
       "definition": "An organic compound containing a –COOH group.",
       "subject": "Chemistry",
       "courses": [
+        "gcse",
         "alevel-chemistry"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0123",
@@ -3125,12 +3127,14 @@
       "definition": "Formation of a polymer with the elimination of a small molecule, often water or HCl.",
       "subject": "Chemistry",
       "courses": [
+        "gcse",
         "alevel-chemistry"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0998",
@@ -5471,7 +5475,8 @@
       "definition": "An alcohol that yeast can produce from glucose during fermentation.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -6250,12 +6255,14 @@
       "definition": "The part of an organic molecule mainly responsible for its characteristic reactions.",
       "subject": "Chemistry",
       "courses": [
+        "gcse",
         "alevel-chemistry"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0382",
@@ -7140,12 +7147,14 @@
       "definition": "A family of compounds with the same functional group and general formula, with successive members differing by CH₂.",
       "subject": "Chemistry",
       "courses": [
+        "gcse",
         "alevel-chemistry"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0433",
@@ -24159,6 +24168,154 @@
       "aliases": [
         "hydrogen fuel cell"
       ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1676",
+      "term": "alcohol",
+      "sense": "Chemistry",
+      "definition": "An organic compound with a hydroxyl (–OH) group bonded to a carbon atom that has only single bonds.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1677",
+      "term": "addition polymerisation",
+      "sense": "Chemistry",
+      "definition": "A reaction in which many unsaturated monomers join to form a polymer, with no other product formed.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1678",
+      "term": "ester",
+      "sense": "Chemistry",
+      "definition": "An organic compound that can be formed when a carboxylic acid reacts with an alcohol.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1679",
+      "term": "ethanoic acid",
+      "sense": "Chemistry",
+      "definition": "A carboxylic acid with the formula CH₃COOH.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1680",
+      "term": "methanol",
+      "sense": "Chemistry",
+      "definition": "An alcohol with the formula CH₃OH.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1681",
+      "term": "propanol",
+      "sense": "Chemistry",
+      "definition": "An alcohol with three carbon atoms in each molecule.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1682",
+      "term": "butanol",
+      "sense": "Chemistry",
+      "definition": "An alcohol with four carbon atoms in each molecule.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1683",
+      "term": "propene",
+      "sense": "Chemistry",
+      "definition": "An alkene with the formula C₃H₆.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1684",
+      "term": "butene",
+      "sense": "Chemistry",
+      "definition": "An alkene with the formula C₄H₈.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1685",
+      "term": "pentene",
+      "sense": "Chemistry",
+      "definition": "An alkene with the formula C₅H₁₀.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/organic-chemistry",
+      "aliases": [],
       "links": [],
       "triple": true
     }

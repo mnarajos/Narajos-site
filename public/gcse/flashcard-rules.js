@@ -44,6 +44,19 @@ window.KeystoneGcseFlashRules={
   avoid:[
   ],
   reject:[
+   ["CₙH₂ₙ",["CnH2n+2"]],
+   ["A double bond",["single bond"]],
+   ["Unsaturated",["saturated"]],
+   ["Addition",["substitution"]],
+   ["Alcohol",["carboxylic acid"]],
+   ["–OH",["COOH"]],
+   ["Carboxylic acid",["alcohol"]],
+   ["–COOH",["OH"]],
+   ["Ester",["alcohol"]],
+   ["Addition polymerisation",["condensation polymerisation"]],
+   ["Condensation polymerisation",["addition polymerisation"]],
+   ["Two",["one"]],
+   ["Glucose",["amino acid"]],
    ["Titration",["filtration"]],
    ["Burette",["pipette"]],
    ["Volumetric pipette",["burette"]],
@@ -303,8 +316,16 @@ window.KeystoneGcseFlashRules={
  ],
  FHINT_AUTO:[
  ],
- TYPED:["Final reading minus initial reading","It is oxidised","actual yield÷theoretical yield ×100","desired Mr÷total reactant Mr ×100","High","concentration = moles ÷ volume","Equal volumes","Surface area to volume ratio","It increases tenfold","Possible risks","No mate is needed","Faster","It folds","Taking a cutting","An adult body-cell nucleus","An electric shock","The womb","A, C, G and T","Nerve impulses","They dilate","They constrict","It increases","It is expanding","Its direction changes","Outward force from fusion","Distributed through space","They are coloured","Different charges","They loosen","It becomes thicker","They are pulled tight","It becomes thinner","It gets bigger","Distant objects","More strongly","Bacterial colony","Sterilise them","Zone of inhibition","They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons","Enzymes","Pyramid of biomass","At the bottom","Use larger mesh"],
+ TYPED:["CₙH₂ₙ","A double bond","–OH","–COOH","Two","Final reading minus initial reading","It is oxidised","actual yield÷theoretical yield ×100","desired Mr÷total reactant Mr ×100","High","concentration = moles ÷ volume","Equal volumes","Surface area to volume ratio","It increases tenfold","Possible risks","No mate is needed","Faster","It folds","Taking a cutting","An adult body-cell nucleus","An electric shock","The womb","A, C, G and T","Nerve impulses","They dilate","They constrict","It increases","It is expanding","Its direction changes","Outward force from fusion","Distributed through space","They are coloured","Different charges","They loosen","It becomes thicker","They are pulled tight","It becomes thinner","It gets bigger","Distant objects","More strongly","Bacterial colony","Sterilise them","Zone of inhibition","They repel","Carbon monoxide","They attract","Pressure increases","It decreases","It stays the same","Loss of electrons","Gain of electrons","Enzymes","Pyramid of biomass","At the bottom","Use larger mesh"],
  FLIP:[
+  "Ethene, propene, butene and pentene",
+  "It becomes a single bond",
+  "Methanol, ethanol, propanol and butanol",
+  "Warm conditions without oxygen",
+  "Methanoic, ethanoic, propanoic and butanoic acid",
+  "It only partially ionises in water",
+  "They are all in the polymer",
+
   "Hydrogen and oxygen",
   "To obtain concordant results",
   "The indicator changes colour",
