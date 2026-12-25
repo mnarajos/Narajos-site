@@ -892,6 +892,34 @@ export const gcseLearnQuestionsB3 = {
    ["A hormone carries the information to the muscle in the blood", "Hormones act more slowly. A reflex uses neurones."],
    ["The muscle detects the heat and contracts without any neurones", "A receptor in the skin detects the heat, and neurones carry the impulse."]]
  },
+ "b5-eye": {
+  prior: ["What detects a stimulus, such as light?", "A receptor", "Receptors detect changes in the surroundings.",
+   ["An effector", "An effector is a muscle or gland that carries out a response."],
+   ["A synapse", "A synapse is the gap between two neurones."],
+   ["A hormone", "A hormone is a chemical messenger carried in the blood."]],
+  parts: [
+   ["Which part of the eye contains the receptors that are sensitive to light?", "The retina", "Receptors in the retina are sensitive to light intensity and colour.",
+    ["The cornea", "The cornea is the clear front of the eye. It refracts light."],
+    ["The sclera", "The sclera is the tough outer layer. It does not detect light."],
+    ["The iris", "The iris controls the size of the pupil."]],
+   ["What happens to the pupil when a person walks into bright light?", "It gets smaller, so less light enters", "Muscles in the iris contract and make the pupil smaller.",
+    ["It gets bigger, so more light enters", "This happens in dim light."],
+    ["It gets thicker, so light is refracted", "The lens changes thickness. The pupil is a hole."],
+    ["It stays the same, so the retina adapts", "The size of the pupil changes with light intensity."]],
+   ["What happens to focus on a near object?", "The ciliary muscles contract and the ligaments loosen", "The lens is then thicker and refracts light rays strongly.",
+    ["The ciliary muscles relax and the ligaments tighten", "This is what happens to focus on a distant object."],
+    ["The ciliary muscles contract and the ligaments tighten", "When the ciliary muscles contract, the suspensory ligaments loosen."],
+    ["The ciliary muscles relax and the ligaments loosen", "When the ciliary muscles relax, the suspensory ligaments are pulled tight."]],
+   ["What is the lens like when the eye focuses on a distant object?", "Thin, so it refracts light only slightly", "The suspensory ligaments are tight and pull the lens thin.",
+    ["Thick, so it refracts light strongly", "This is the lens focusing on a near object."],
+    ["Thick, so it refracts light only slightly", "A thicker lens refracts light more strongly."],
+    ["Thin, so it refracts light very strongly", "A thinner lens refracts light less."]]
+  ],
+  apply: ["A student looks up from a book to read a clock across the room. What happens in the eyes?", "The ciliary muscles relax, so each lens gets thinner", "The clock is further away. The ligaments tighten and pull each lens thin.",
+   ["The ciliary muscles contract, so each lens gets thicker", "This would focus on something near, such as the book."],
+   ["The iris muscles relax, so each lens gets thinner", "The iris controls the pupil. The ciliary muscles change the lens."],
+   ["The ciliary muscles relax, so each pupil gets smaller", "The ciliary muscles change the shape of the lens, not the pupil."]]
+ },
  "b5-glucose": {
   prior: ["How are hormones carried around the body?", "In the blood", "A gland secretes a hormone into the blood, which carries it to a target organ.",
    ["Along neurones", "Neurones carry electrical impulses, not hormones."],

@@ -471,6 +471,21 @@ export const gcseLearnTextB3 = {
    "At a synapse, a chemical diffuses across the gap and starts a new electrical impulse."
   ]
  },
+ "b5-eye": {
+  idea: "The lens changes shape to focus on near or distant objects. This is called accommodation.",
+  parts: [
+   ["Parts of the eye", "The eye is a sense organ. It has receptors that are sensitive to light intensity and colour. These receptors are in the retina. The cornea is the clear front of the eye, and it refracts (bends) light. The lens refracts light too, so that it is focused on the retina. The optic nerve carries impulses from the retina to the brain. The sclera is the tough white outer layer. The diagram below shows these parts."],
+   ["The iris and the pupil", "The pupil is the hole that light passes through. The iris is the coloured ring around it. Muscles in the iris control the size of the pupil, and so how much light reaches the retina. In bright light, they make the pupil smaller, so less light enters the eye. In dim light, the pupil gets bigger, so more light enters."],
+   ["Focusing on a near object", "To focus on a near object, the ciliary muscles contract. The suspensory ligaments loosen. The lens is then thicker, so it refracts light rays strongly."],
+   ["Focusing on a distant object", "To focus on a distant object, the ciliary muscles relax. The suspensory ligaments are pulled tight. The lens is then pulled thin, so it only slightly refracts light rays. The diagram below compares near and distant focusing."]
+  ],
+  watch: "The ciliary muscles change the shape of the lens. Muscles in the iris change the size of the pupil. Do not swap them. Say the lens becomes thicker or thinner, not bigger or smaller.",
+  take: [
+   "Light is refracted by the cornea and the lens, and focused on the retina.",
+   "Near object: ciliary muscles contract, suspensory ligaments loosen, lens thicker.",
+   "Distant object: ciliary muscles relax, suspensory ligaments tighten, lens thinner."
+  ]
+ },
  "b5-glucose": {
   idea: "The pancreas monitors the blood glucose concentration and controls it with hormones.",
   parts: [

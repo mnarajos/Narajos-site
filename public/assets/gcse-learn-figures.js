@@ -1703,6 +1703,10 @@ export function outputOverTwoDays() {
 }
 
 export const gcseLearnFigures = {
+  "b5-eye": [
+    {after: 0, build: eyeSection},
+    {after: 3, build: eyeAccommodation}
+  ],
   "b1-diffusion": {after: 0, build: diffusionSpreading},
   "c5-bonds": {after: 2, build: bondEnergyLevels},
   "b2-digestion": [
@@ -1710,3 +1714,47 @@ export const gcseLearnFigures = {
     {after: 3, build: bileDroplets}
   ]
 };
+
+// The eye, cut through from front to back. 4.5.2.3 (Triple only).
+export function eyeSection() {
+  const EDGE = "#8a949e", MUSCLE = "#d9786c", NERVE = "#e2b93b";
+  return picture("Parts of the eye",
+    diagram("A side view of an eye cut in half, with the front on the left. The clear cornea bulges at the front. Behind it is the coloured iris with a gap in the middle, the pupil. The lens sits behind the pupil. Suspensory ligaments join the lens to the ciliary muscles above and below. The tough white sclera surrounds the eye, with the retina lining the inside at the back. The optic nerve leaves from the back of the eye.", `
+      <path d="M243 176L314 196L306 224L232 204Z" fill="#f6dfae" stroke="${NERVE}" stroke-width="2"/>
+      <circle cx="170" cy="150" r="88" fill="#ffffff" stroke="${EDGE}" stroke-width="6"/>
+      <path d="M97 101C50 116 50 184 97 199" fill="#e3f1fb" stroke="#4f86b5" stroke-width="3"/>
+      <path d="M170 68A82 82 0 1 1 170 232" fill="none" stroke="#c4643f" stroke-width="5"/>
+      <path d="M94 105V137M94 163V195" stroke="#5b7fb8" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <ellipse cx="112" cy="150" rx="12" ry="29" fill="#cfe6f7" stroke="#2f5f96" stroke-width="2"/>
+      <ellipse cx="116" cy="92" rx="13" ry="9" fill="${MUSCLE}"/><ellipse cx="116" cy="208" rx="13" ry="9" fill="${MUSCLE}"/>
+      <path d="M113 100L108 123M119 100L116 123M113 200L108 177M119 200L116 177" stroke="#59636f" stroke-width="1.6" fill="none"/>
+      ${lab(6, 22, "ciliary muscle", "start")}${lead(104, 30, 117, 86)}
+      ${lab(314, 22, "retina", "end")}${lead(284, 30, 235, 103)}
+      ${lab(6, 62, "suspensory", "start")}${lab(6, 81, "ligament", "start")}${lead(64, 84, 109.5, 116)}
+      ${lab(6, 130, "cornea", "start")}${lead(46, 132, 62, 134)}
+      ${lab(6, 232, "iris", "start")}${lead(30, 220, 93, 188)}
+      ${lab(6, 174, "pupil", "start")}${lead(48, 169, 94, 151)}
+      ${lab(132, 272, "lens")}${lead(132, 256, 115, 170)}
+      ${lab(214, 272, "sclera")}${lead(214, 256, 207, 232)}
+      ${lab(314, 250, "optic nerve", "end")}${lead(286, 236, 284, 204)}
+      `, 320, 282),
+    "Light enters from the left. There are ciliary muscles and suspensory ligaments above and below the lens.");
+}
+
+// Accommodation: the same eye focusing on a near object and on a distant one.
+export function eyeAccommodation() {
+  const RAY = "#b4540a", LENS = 'fill="#cfe6f7" stroke="#2f5f96" stroke-width="2"';
+  const eye = y => `<circle cx="196" cy="${y}" r="62" fill="#ffffff" stroke="#8a949e" stroke-width="3"/>`;
+  const ray = d => `<path d="${d}" fill="none" stroke="${RAY}" stroke-width="2"/>`;
+  return picture("Focusing on near and distant objects",
+    diagram("Two diagrams of rays of light entering an eye. Top, a near object: the rays spread out from a point close to the eye, pass through a thick lens and are bent strongly to meet on the retina. Bottom, a distant object: the rays arrive parallel, pass through a thin lens and are bent only slightly to meet on the retina.", `
+      ${large(8, 20, "Near object: thick lens", "start")}
+      ${eye(98)}<ellipse cx="148" cy="98" rx="14" ry="30" ${LENS}/>
+      ${ray("M40 98L148 76L258 98")}${ray("M40 98L148 120L258 98")}
+      <circle cx="40" cy="98" r="5" fill="#000"/>
+      ${large(8, 196, "Distant object: thin lens", "start")}
+      ${eye(274)}<ellipse cx="148" cy="274" rx="6" ry="32" ${LENS}/>
+      ${ray("M10 252H148L258 274")}${ray("M10 296H148L258 274")}
+      `, 320, 342),
+    "In both, the rays meet on the retina at the back of the eye. The drawing is simpler than a real eye: the cornea, which also bends light, is left out.");
+}
