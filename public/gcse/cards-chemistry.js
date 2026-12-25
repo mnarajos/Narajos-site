@@ -87,7 +87,7 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What apparatus accurately transfers a fixed volume of solution into the flask?","Volumetric pipette",["pipette","a pipette"],"F","triple"],
  ["What substance changes colour to show the end point of a titration?","Indicator",["an indicator"],"F","triple"],
  ["What is the point in a titration where the indicator changes colour called?","End point",["endpoint","titration end point"],"F","triple"],
- ["What colour change tells you that a titration has reached its end point?","The indicator changes colour",[],"F","triple"],
+ ["What observation shows that a titration has reached its end point?","The indicator changes colour",[],"F","triple"],
  ["Why is a white tile placed beneath the flask in a titration?","To see the indicator colour change more easily",[],"F","triple"],
  ["Why are repeat titrations carried out?","To obtain concordant results",[],"F","triple"],
  ["How is the volume delivered from a burette calculated?","Final reading minus initial reading",["final reading - initial reading","final minus initial"],"F","triple"],
