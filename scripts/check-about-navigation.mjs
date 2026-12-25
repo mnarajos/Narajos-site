@@ -75,7 +75,8 @@ export async function checkAboutNavigation(browser, base) {
   for(const [route,course,front,dictionary] of [
    ["/ks3/","KS3 Science","/ks3/",true],["/ks3/lesson/?topic=states-of-matter&guided=1","KS3 Science","/ks3/",true],["/ks3/cells/","KS3 Science","/ks3/",true],
    ["/science-catch-up/lesson/?topic=osmosis&from=gcse","GCSE Science","/gcse/",false],["/science-catch-up/?year=9","GCSE Science","/gcse/",false],
-   ["/science-catch-up/?year=8","KS3 Science","/ks3/",false],["/science-catch-up/","Science by year","/science-catch-up/",false]]){
+   ["/science-catch-up/?year=8","KS3 Science","/ks3/",false],["/science-catch-up/","Science by year","/science-catch-up/",false],
+   ["/alevel/independent-practice/hiv-evidence/","AQA A-level Biology","/alevel/",false],["/alevel/haemoglobin-evidence/","AQA A-level Biology","/alevel/",false],["/gcse/practicals/","GCSE Science","/gcse/",false]]){
    const where=route+" at "+width+" px";
    await page.goto(base+route);
    const bar=page.getByRole("banner");

@@ -236,16 +236,30 @@
     return i > 0 && !finished(questions[i - 1]) && !qState(q).open &&
       !(linked && (q.el.contains(linked) || (!linked.closest('.ip-q') && q.card === linked.closest('.practice-card') && questions[i - 1].card !== q.card)));
   }
+  function padlock() {
+    var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'ip-padlock');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    [['rect', { x: 4, y: 10.5, width: 16, height: 11, rx: 2 }], ['path', { d: 'M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5' }]].forEach(function (part) {
+      var node = document.createElementNS(ns, part[0]);
+      Object.keys(part[1]).forEach(function (k) { node.setAttribute(k, part[1][k]); });
+      svg.appendChild(node);
+    });
+    return svg;
+  }
   function renderAll() {
     var shut = questions.map(function (_, i) { return locked(i); });
     Array.prototype.forEach.call(document.querySelectorAll('.ip-lock-note'), function (n) { n.remove(); });
     questions.forEach(function (q, i) {
       q.el.classList.toggle('ip-q-locked', shut[i]);
       renderReview(q, i);
-      if (!shut[i] || shut[i - 1]) return;
-      // One note, at each point where the page currently stops.
+      // One note in each section that is still shut, and one where a part-open section stops.
+      if (!shut[i] || (shut[i - 1] && questions[i - 1].card === q.card)) return;
       var before = questions[i - 1], sameCard = before.card === q.card;
-      q.card.insertBefore(el('p', { cls: 'ip-lock-note ip-noprint', text: (sameCard ? 'Q' + q.n + ' opens' : 'Opens') + ' after you have marked Q' + before.n + '.' }),
+      q.card.insertBefore(el('p', { cls: 'ip-lock-note ip-noprint' }, [padlock(),
+        el('span', { text: (sameCard ? 'Q' + q.n + ' unlocks' : 'Unlocks') + ' after you have marked Q' + before.n + '.' })]),
         sameCard ? q.el : q.card.querySelector('h2').nextSibling);
     });
     cards.forEach(function (card) {

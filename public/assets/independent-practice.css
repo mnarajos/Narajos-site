@@ -19,7 +19,8 @@
 .ip-secondary{display:inline-flex;align-items:center;background:transparent;color:var(--skin-accent,#1f6f68);border:2px solid var(--skin-accent,#1f6f68);text-decoration:none}
 .ip-primary:focus-visible,.ip-secondary:focus-visible,.ip-link-btn:focus-visible,.ip-pen:focus-visible,.ip-summary:focus-visible{outline:3px solid #2469ad;outline-offset:3px}
 .ip-ready .practice-card.ip-locked > :not(h2):not(.ip-lock-note):not(.ip-keep),.ip-ready .ip-q-locked{display:none}
-.ip-lock-note{font-style:italic;color:var(--ip-quiet,#4a5a66)}
+.ip-lock-note{display:flex;align-items:flex-start;gap:.5rem;font-style:italic;color:var(--ip-quiet,#4a5a66)}
+.ip-padlock{flex:none;width:1.15em;height:1.15em;margin-top:.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ip-q{margin:1.75rem 0 0}
 .ip-q h3{margin:1.25rem 0 .35rem;font-size:1.15rem}
 .ip-q .ip-marks{font-weight:400;font-size:1rem;letter-spacing:normal}
