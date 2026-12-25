@@ -173,5 +173,250 @@
     "reference": "OCR H420 specification 4.2.2(h); June 2025 H420/02 Q19(b)(iii) mark scheme",
     "ocr_paraphrase": "Genetic variation, selection pressure and differences in reproductive success change how common advantageous traits are over generations.",
     "reason": "The AQA definition keeps inherited features, differential offspring and generational change."
+  },
+  "SCI-1175": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.2(b), 2.1.3(a); June 2024 H420/01 Q16(a)",
+    "ocr_paraphrase": "OCR refers to monomers joining to make polymers and identifies a nucleotide as a monomer.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-1168": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.2(b); June 2024 H420/01 Q16(a)",
+    "ocr_paraphrase": "OCR includes polymers and their formation from monomers.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-1003": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 2.1.2(d), PDF p20",
+    "ocr_paraphrase": "OCR identifies glucose as a hexose monosaccharide and ribose as a pentose monosaccharide.",
+    "reason": "The AQA definition is compatible with OCR’s specified examples."
+  },
+  "SCI-0999": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 2.1.2(b,e), PDF p20",
+    "ocr_paraphrase": "OCR describes synthesis of a disaccharide through glycosidic-bond formation and includes condensation reactions.",
+    "reason": "The existing definition retains the two monosaccharides and condensation."
+  },
+  "SCI-1007": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.2(e–g), PDF p20",
+    "ocr_paraphrase": "OCR includes synthesis of polysaccharides and the structures of starch, glycogen and cellulose.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-1098": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.2(f–g), PDF p20",
+    "ocr_paraphrase": "OCR requires starch structure and the relationship between properties and function.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-0400": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.2(f–g), PDF p20",
+    "ocr_paraphrase": "OCR requires glycogen structure and the relationship between properties and function.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-1099": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.2(f–g), PDF p20",
+    "ocr_paraphrase": "OCR requires cellulose structure and the relationship between properties and function.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-1013": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.2(h–i), PDF p21",
+    "ocr_paraphrase": "OCR requires triglyceride structure and formation and breakage of bonds between fatty acids and glycerol.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-1006": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 2.1.2(h,j), PDF p21",
+    "ocr_paraphrase": "OCR requires phospholipid structure and the role of water-attracting and water-repelling regions.",
+    "reason": "The site’s head-and-tail description uses compatible biological detail."
+  },
+  "SCI-1005": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 2.1.2(b,l), PDF pp20–21",
+    "ocr_paraphrase": "OCR includes condensation reactions and formation of peptide bonds when amino acids join.",
+    "reason": "The AQA definition retains amino acids and the condensation reaction."
+  },
+  "SCI-1008": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 2.1.2(l,m) and 2.1.3(f), PDF pp21,23",
+    "ocr_paraphrase": "OCR identifies primary structure as the amino acid sequence of a polypeptide and requires peptide-bond formation.",
+    "reason": "The AQA wording keeps the sequence and peptide links."
+  },
+  "SCI-1010": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.2(m), PDF p21",
+    "ocr_paraphrase": "OCR requires the levels of protein structure and hydrogen bonding.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-1012": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.2(m), PDF p21; June 2025 H420/01 Q17(a)(ii)",
+    "ocr_paraphrase": "OCR requires tertiary structure; the marked inhibition example connects a shape change to enzyme function.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-1009": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.2(m), PDF p21",
+    "ocr_paraphrase": "OCR includes quaternary structure among protein structure levels.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-0323": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.4(a,c), PDF p24",
+    "ocr_paraphrase": "OCR describes enzymes as catalysts and requires mechanisms that lower activation energy.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-0253": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.5(d), PDF p25",
+    "ocr_paraphrase": "OCR identifies diffusion as a passive membrane transport method.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-0992": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.5(d), PDF p25",
+    "ocr_paraphrase": "OCR identifies facilitated diffusion as a passive transport method and specifies membrane proteins.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-1116": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.3(e), PDF p23",
+    "ocr_paraphrase": "OCR requires the role of DNA polymerase in semi-conservative replication.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-1112": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.3(b), PDF p23",
+    "ocr_paraphrase": "OCR names phosphodiester-bond formation in polynucleotide synthesis.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-1002": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.2(b), PDF p20",
+    "ocr_paraphrase": "OCR requires hydrolysis in the context of biological molecules.",
+    "reason": "OCR names the concept; the cited passage does not itself state the complete dictionary definition. No conflicting wording was identified in that passage."
+  },
+  "SCI-1128": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.3(f); June 2024 H420/02 Q6 and examiner report",
+    "ocr_paraphrase": "The genetic code is degenerate; a DNA change can leave the protein’s primary structure unchanged.",
+    "reason": "The marked example is consistent with synonymous codons, but the cited passage does not itself state the complete dictionary definition."
+  },
+  "SCI-1127": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.3(f)",
+    "ocr_paraphrase": "OCR requires the genetic code to be non-overlapping.",
+    "reason": "The requirement names the concept but does not give the full per-base definition in the cited text."
+  },
+  "SCI-1126": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.3(f)",
+    "ocr_paraphrase": "OCR requires the genetic code to be universal.",
+    "reason": "The cited requirement does not spell out the almost-all-organisms qualifier."
+  },
+  "SCI-1093": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.3(f–g)",
+    "ocr_paraphrase": "OCR requires the triplet genetic code and the relationship between genes and amino-acid order in a polypeptide.",
+    "reason": "The cited outcome supports the correspondence but does not explicitly describe stop signals."
+  },
+  "SCI-1036": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.3(f–g)",
+    "ocr_paraphrase": "OCR specifies a triplet genetic code and the roles of mRNA and tRNA.",
+    "reason": "The cited outcome does not define codon or specify a stop signal."
+  },
+  "SCI-1035": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.3(g)",
+    "ocr_paraphrase": "OCR requires the role of tRNA in translation.",
+    "reason": "The cited outcome does not define anticodon or spell out complementary pairing."
+  },
+  "SCI-1082": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.2(e)",
+    "ocr_paraphrase": "OCR names genetic drift as a factor affecting evolution, but does not define it in this passage.",
+    "reason": "Provisionally compatible; cited passage alone does not confirm every detail of the wording."
+  },
+  "SCI-1083": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.2(f)",
+    "ocr_paraphrase": "OCR requires use of Hardy–Weinberg equations for population allele frequencies, without defining the assumptions in this passage.",
+    "reason": "Provisionally compatible; cited passage alone does not confirm every detail of the wording."
+  },
+  "SCI-1001": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(b),(e)",
+    "ocr_paraphrase": "OCR links condensation and hydrolysis with building and breaking disaccharides and glycosidic bonds; this passage does not give a complete definition of the bond.",
+    "reason": "Provisionally compatible; cited passage alone does not confirm every detail of the wording."
+  },
+  "SCI-1096": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.2.3",
+    "ocr_paraphrase": "OCR describes lactase breaking lactose down into glucose and galactose; the cited passage supports composition but does not explicitly define lactose as a disaccharide.",
+    "reason": "Provisionally compatible; cited passage alone does not confirm every detail of the wording."
+  },
+  "SCI-1097": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(e)",
+    "ocr_paraphrase": "OCR includes maltose among disaccharides but does not specify its component sugars in this passage.",
+    "reason": "Provisionally compatible; cited passage alone does not confirm every detail of the wording."
+  },
+  "SCI-1040": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.1(b)",
+    "ocr_paraphrase": "OCR specifies removal of introns from primary mRNA; this passage does not establish all details of the dictionary definition.",
+    "reason": "Provisionally compatible; cited passage alone does not confirm every detail of the wording."
+  },
+  "SCI-1059": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.2.2(e)",
+    "ocr_paraphrase": "OCR requires a cycle including decarboxylation, dehydrogenation and reduction of NAD and FAD, but the passage is not an explicit mark-scheme definition.",
+    "reason": "Provisionally compatible; cited passage alone does not confirm every detail of the wording."
+  },
+  "SCI-1060": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.2.1(d)",
+    "ocr_paraphrase": "OCR requires the light-dependent stage, its ATP and reduced NADP products and role of water, without explicitly defining photolysis in this passage.",
+    "reason": "Provisionally compatible; cited passage alone does not confirm every detail of the wording."
   }
 }
