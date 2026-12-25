@@ -884,7 +884,7 @@
     {
       "course": "alevel",
       "id": "tracheole",
-      "q": "In this insect, the wide tube has rings of chitin. The thinnest branches have none, and gases diffuse between them and the cells. What are they called?",
+      "q": "The narrow, smooth branches lying over this wide insect trachea have no rings of chitin. Gases diffuse between them and the cells. What are they called?",
       "a": "tracheoles",
       "entry": "SCI-1553",
       "definition": "A fine branch of an insect’s air tubes. Gases can diffuse between it and nearby cells.",
@@ -894,14 +894,14 @@
     },
     {
       "course": "alevel",
-      "id": "lignin",
-      "q": "These are xylem vessels. The spiral bands are made of a waterproof substance that strengthens the walls. What is this substance called?",
-      "a": "lignin",
-      "entry": "SCI-1554",
-      "definition": "A waterproof substance that strengthens xylem vessel walls.",
-      "reason": "The entry covers lignin in this course; the search accepts the displayed answer.",
+      "id": "algachlor",
+      "q": "These filaments are made of cells of an alga called Spirogyra. The spiral structures in the cells absorb light for photosynthesis. What are they called?",
+      "a": "chloroplasts",
+      "entry": "SCI-1191",
+      "definition": "A structure in plants and algae where photosynthesis takes place.",
+      "reason": "The existing A-level entry covers chloroplasts in algae; the search accepts the displayed answer.",
       "courseSource": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
-      "courseSection": "a3"
+      "courseSection": "a2"
     },
     {
       "course": "alevel",
