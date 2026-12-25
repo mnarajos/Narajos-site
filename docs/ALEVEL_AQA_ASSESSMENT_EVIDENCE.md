@@ -52,6 +52,16 @@ Used for "Essay checks and sentence drills", "Building a paragraph", "Planning t
 - [AQA essay teacher guide](https://filestore.aqa.org.uk/resources/biology/AQA-74023-ESSAY-TEACHER-GUIDE.PDF): linked paragraphs, planning practice, marking sample essays.
 - Writing instruction: EEF guidance on worked examples (weak and strong versions side by side, then fading support).
 
+## Photo questions in Revise (24 December 2026)
+
+One question about a photograph or micrograph was added to each of 70 Revise lessons: 5 in Topic 1, 9 in Topic 2, 9 in Topic 3, 6 in Topic 4, 11 in Topic 5, 12 in Topic 6, 11 in Topic 7 and 7 in Topic 8. They are in `public/alevel/photo-questions.js`. Before this, 150 of the 181 Revise lessons had fewer than 20 questions. The other 80 did not get one, because no photograph on the site would help to test their content.
+
+- They follow the photo-stimulus question standard: the scene is in one paragraph, the question is in its own last paragraph, and the wrong answers come from common mistakes.
+- The text says what the photograph shows. No question relies on recognising something from the photograph alone (Dr Narajos, 24 December 2026). For example, the text says that the cell in the blood film is a lymphocyte, and the question asks what would show that it is a helper T cell.
+- The terms follow the specification and the mark schemes that this file and the exam traps pages already use: impulses, water potential, tertiary structure, hydrolyse, directional selection, intraspecific competition and pioneer species. No further paper was read for them, and no teacher has reviewed them yet.
+- Twelve of the 70 are Stretch questions, because they use the topic in a new context, such as coeliac disease, pig insulin or a drug that has a similar shape to oestrogen.
+- A photograph's credit is closed at first, because its title can give the answer.
+
 ## Exam traps in Learn: sources (22 December 2026)
 
 Pilot lessons: Prokaryotic cells and viruses, Genetic diversity and natural selection, Speciation and genetic drift. Questions are written for this site; the errors come from:
