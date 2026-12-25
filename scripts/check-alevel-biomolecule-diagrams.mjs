@@ -44,7 +44,7 @@ try {
     await page.getByRole('button',{name:'Middle fatty acid chain'}).click();
     await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     svg = await load('proteins','dipeptide');
-    assert.match(await svg.getAttribute('aria-label'), /Positions 1 to 4 mark the four successive bonds/);
+    assert.match(await svg.getAttribute('aria-label'), /Numbered circles 1 to 4 sit beside, in turn above and below, the four successive bonds/);
     await page.getByRole('button',{name:'Bond between the C=O carbon and the N'}).click();
     await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     svg = await load('nucleic','nucleotide');
@@ -94,7 +94,7 @@ try {
     }
     await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     svg = await load('atp','atpS');
-    assert.match(await svg.getAttribute('aria-label'), /Positions 1, 2 and 3 mark/);
+    assert.match(await svg.getAttribute('aria-label'), /Numbered circles 1, 2 and 3 sit beside/);
     await page.getByRole('button',{name:'Bond between the second and third phosphates'}).click();
     await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     for (const index of [0,1,2]) {
