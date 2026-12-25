@@ -3499,7 +3499,7 @@
       "q": "Tube carrying an oocyte from ovary towards the uterus",
       "a": "Oviduct",
       "entry": "SCI-1514",
-      "definition": "A tube connecting an ovary region to the uterus.",
+      "definition": "A tube that carries an egg from the ovary to the uterus.",
       "result": "agrees",
       "reason": "The Human Biology entry covers the technical term tested in this card.",
       "dictionaryAddition": "flashcard-key-term-human-2026-12"
@@ -8817,6 +8817,829 @@
       "a": "precise",
       "entry": "SCI-0698",
       "definition": "How close repeated results are to each other.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-012",
+      "q": "With enough nutrients and a suitable temperature, bacteria can divide as often as once every how many minutes?",
+      "a": "20 minutes",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This asks for a time or temperature, not a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b1-013",
+      "q": "What must bacteria have enough of, as well as a suitable temperature, to divide rapidly?",
+      "a": "Nutrients",
+      "entry": "SCI-0604",
+      "definition": "A substance an organism needs for growth, repair or normal functioning.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-014",
+      "q": "What is the name of simple cell division in bacteria?",
+      "a": "Binary fission",
+      "entry": "SCI-1534",
+      "definition": "Asexual bacterial reproduction by division into two cells.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-015",
+      "q": "What liquid can bacteria be grown in?",
+      "a": "Nutrient broth",
+      "entry": "SCI-1574",
+      "definition": "A liquid containing nutrients in which microorganisms can grow.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-016",
+      "q": "What is a visible group of bacteria growing on an agar plate called?",
+      "a": "Bacterial colony",
+      "entry": "SCI-1575",
+      "definition": "A visible group of bacteria growing together on a surface.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-017",
+      "q": "What technique helps prevent unwanted microorganisms contaminating a culture?",
+      "a": "Aseptic technique",
+      "entry": "SCI-0065",
+      "definition": "Methods used to prevent unwanted microorganisms contaminating materials or samples.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-018",
+      "q": "What must be done to Petri dishes and culture media before use?",
+      "a": "Sterilise them",
+      "entry": "SCI-0872",
+      "definition": "A process that removes or destroys all viable microorganisms, including resistant forms.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-019",
+      "q": "What instrument is sterilised in a flame before it is used to transfer microorganisms?",
+      "a": "Inoculating loop",
+      "entry": "SCI-1576",
+      "definition": "A small wire loop used to transfer microorganisms.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-020",
+      "q": "What is the maximum incubation temperature for cultures in school and college laboratories?",
+      "a": "25°C",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This asks for a time or temperature, not a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b1-021",
+      "q": "What is the clear area around an antibiotic disc where bacteria have not grown called?",
+      "a": "Zone of inhibition",
+      "entry": "SCI-0988",
+      "definition": "An area around an antimicrobial source where microbial growth has been prevented on agar.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-022",
+      "q": "What equation gives the cross-sectional area of a circular bacterial colony?",
+      "a": "πr²",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This asks for a geometry equation, not a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b1-023",
+      "q": "Why are Petri dishes and culture media sterilised before use?",
+      "a": "To kill unwanted microorganisms",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card explains a culture procedure rather than asking for a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b1-024",
+      "q": "Why is the lid secured with adhesive tape when culturing bacteria?",
+      "a": "So that microorganisms from the air do not get in",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card explains a culture procedure rather than asking for a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b1-025",
+      "q": "Why is a Petri dish stored upside down when culturing bacteria?",
+      "a": "So that condensation does not drip onto the agar",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card explains a culture procedure rather than asking for a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b1-026",
+      "q": "Why are cultures in schools incubated at no more than 25°C?",
+      "a": "To reduce the growth of bacteria that harm humans",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card explains a culture procedure rather than asking for a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-011",
+      "q": "Which light-sensitive layer of the eye contains receptors?",
+      "a": "Retina",
+      "entry": "SCI-1577",
+      "definition": "The layer at the back of the eye that contains light receptors.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-012",
+      "q": "Which clear front layer of the eye refracts light?",
+      "a": "Cornea",
+      "entry": "SCI-1580",
+      "definition": "The clear front layer of the eye that refracts light.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-013",
+      "q": "Which part of the eye carries impulses from the retina to the brain?",
+      "a": "Optic nerve",
+      "entry": "SCI-1581",
+      "definition": "The nerve that carries impulses from the retina to the brain.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-014",
+      "q": "What is the tough white outer layer of the eye called?",
+      "a": "Sclera",
+      "entry": "SCI-1582",
+      "definition": "The tough white outer layer of the eye.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-015",
+      "q": "Which coloured part of the eye controls the size of the pupil?",
+      "a": "Iris",
+      "entry": "SCI-1583",
+      "definition": "The coloured part of the eye whose muscles control the size of the pupil.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-016",
+      "q": "What opening allows light to enter the eye?",
+      "a": "Pupil",
+      "entry": "SCI-1584",
+      "definition": "The opening in the iris through which light enters the eye.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-017",
+      "q": "Which muscles change the shape of the lens?",
+      "a": "Ciliary muscles",
+      "entry": "SCI-1585",
+      "definition": "Muscles in the eye that change the shape of the lens.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-018",
+      "q": "What connects the lens to the ciliary muscles?",
+      "a": "Suspensory ligaments",
+      "entry": "SCI-1586",
+      "definition": "Fibres that connect the lens to the ciliary muscles.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-019",
+      "q": "What is changing the shape of the lens to focus on near or distant objects called?",
+      "a": "Accommodation",
+      "entry": "SCI-1578",
+      "definition": "Changing the shape of the lens to focus on near or distant objects.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-020",
+      "q": "When focusing on a near object, what do the ciliary muscles do?",
+      "a": "Contract",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-021",
+      "q": "When focusing on a near object, what happens to the suspensory ligaments?",
+      "a": "They loosen",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-022",
+      "q": "When focusing on a near object, what happens to the lens?",
+      "a": "It becomes thicker",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-023",
+      "q": "When focusing on a distant object, what do the ciliary muscles do?",
+      "a": "Relax",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-024",
+      "q": "When focusing on a distant object, what happens to the suspensory ligaments?",
+      "a": "They are pulled tight",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-025",
+      "q": "When focusing on a distant object, what happens to the lens?",
+      "a": "It becomes thinner",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-026",
+      "q": "What happens to the pupil in dim light?",
+      "a": "It gets bigger",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-027",
+      "q": "What is another name for short-sightedness?",
+      "a": "Myopia",
+      "entry": "SCI-1587",
+      "definition": "Short sight: a focusing defect in which light from distant objects is not focused on the retina.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-028",
+      "q": "What is another name for long-sightedness?",
+      "a": "Hyperopia",
+      "entry": "SCI-1588",
+      "definition": "Long sight: a focusing defect in which light from near objects is not focused on the retina.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-029",
+      "q": "In dim light, what do the circular muscles of the iris do?",
+      "a": "Relax",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-030",
+      "q": "In dim light, what do the radial muscles of the iris do?",
+      "a": "Contract",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-031",
+      "q": "In myopia, which objects are difficult to see clearly?",
+      "a": "Distant objects",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-032",
+      "q": "Which structure changes shape to focus light on the retina?",
+      "a": "Lens",
+      "entry": "SCI-1579",
+      "definition": "A transparent structure in the eye that changes shape to focus light on the retina.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-033",
+      "q": "When the eye focuses on a near object, how does the lens refract light compared with focusing on a distant object?",
+      "a": "More strongly",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a change or relative direction rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-034",
+      "q": "Which type of spectacle lens is used to correct short-sightedness?",
+      "a": "Diverging lens",
+      "entry": "SCI-1589",
+      "definition": "A lens that makes parallel light rays spread out.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-035",
+      "q": "Which type of spectacle lens is used to correct long-sightedness?",
+      "a": "Converging lens",
+      "entry": "SCI-1590",
+      "definition": "A lens that brings parallel light rays together to a focus.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c1-011",
+      "q": "What are the metals in the central block of the periodic table commonly called?",
+      "a": "Transition metals",
+      "entry": "SCI-0923",
+      "definition": "An element in the central block of the periodic table; these metals often have high melting points and form coloured compounds.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c1-012",
+      "q": "Compared with Group 1 metals, what are the melting points of transition metals usually like?",
+      "a": "Higher",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-013",
+      "q": "Compared with Group 1 metals, what are the densities of transition metals usually like?",
+      "a": "Higher density",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-014",
+      "q": "Compared with Group 1 metals, how does the hardness of transition metals generally differ?",
+      "a": "Harder",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-015",
+      "q": "Compared with Group 1 metals, how does the strength of transition metals generally differ?",
+      "a": "Stronger",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-016",
+      "q": "Compared with Group 1 metals, how reactive are transition metals generally with oxygen, water and halogens?",
+      "a": "Less reactive",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-017",
+      "q": "What visual feature do many transition metal compounds have?",
+      "a": "They are coloured",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-018",
+      "q": "What role can many transition metals play in chemical reactions?",
+      "a": "Catalysts",
+      "entry": "SCI-0127",
+      "definition": "A substance that increases the rate of a reaction without being used up.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c1-019",
+      "q": "What can the ions of one transition element have that differs between compounds?",
+      "a": "Different charges",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c1-020",
+      "q": "Give one example of a transition metal.",
+      "a": "For example, chromium, manganese, iron, cobalt, nickel or copper",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a property, comparison or open example rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p8-001",
+      "q": "Which star is at the centre of our solar system?",
+      "a": "Sun",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, observation, property or named example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p8-002",
+      "q": "How many planets orbit the Sun?",
+      "a": "Eight",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, observation, property or named example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p8-003",
+      "q": "What name is given to a moon that orbits a planet?",
+      "a": "Natural satellite",
+      "entry": "SCI-1605",
+      "definition": "A naturally occurring object that orbits a planet or another larger body.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-004",
+      "q": "Which galaxy contains our solar system?",
+      "a": "Milky Way",
+      "entry": "SCI-1602",
+      "definition": "The galaxy that contains our solar system.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-005",
+      "q": "What is the cloud of dust and gas from which a star forms called?",
+      "a": "Nebula",
+      "entry": "SCI-1591",
+      "definition": "A cloud of gas and dust from which stars can form.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-006",
+      "q": "What force pulls together the dust and gas from which a star forms?",
+      "a": "Gravity",
+      "entry": "SCI-1246",
+      "definition": "The force of attraction between objects that have mass.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-007",
+      "q": "What process in a star joins light nuclei and releases energy?",
+      "a": "Nuclear fusion",
+      "entry": "SCI-0597",
+      "definition": "Joining light nuclei into a heavier nucleus, releasing energy in suitable reactions.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-008",
+      "q": "What determines the stages in a star's life cycle?",
+      "a": "Its mass",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, observation, property or named example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p8-009",
+      "q": "What is the explosion of a massive star called?",
+      "a": "Supernova",
+      "entry": "SCI-1598",
+      "definition": "The explosion of a massive star at the end of its life.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-010",
+      "q": "Where are elements heavier than iron produced?",
+      "a": "In a supernova",
+      "entry": "SCI-1598",
+      "definition": "The explosion of a massive star at the end of its life.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-011",
+      "q": "What force keeps a planet moving in a circular orbit?",
+      "a": "Gravity",
+      "entry": "SCI-1246",
+      "definition": "The force of attraction between objects that have mass.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-012",
+      "q": "What happens to the wavelength of light from most distant galaxies?",
+      "a": "It increases",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, observation, property or named example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p8-013",
+      "q": "What is the increase in the wavelength of light from distant receding galaxies called?",
+      "a": "Red-shift",
+      "entry": "SCI-1603",
+      "definition": "An increase in the observed wavelength of light from a source moving away.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-014",
+      "q": "What does observed red-shift suggest about the universe?",
+      "a": "It is expanding",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, observation, property or named example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p8-015",
+      "q": "What happens to the observed red-shift as a galaxy's distance increases?",
+      "a": "It increases",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, observation, property or named example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p8-016",
+      "q": "According to the Big Bang theory, how hot was the very early universe?",
+      "a": "Extremely hot",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, observation, property or named example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p8-017",
+      "q": "According to the Big Bang theory, how dense was the very early universe?",
+      "a": "Extremely dense",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, observation, property or named example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p8-018",
+      "q": "According to the Big Bang theory, how large was the early region from which the universe began?",
+      "a": "Very small",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, observation, property or named example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p8-019",
+      "q": "In a stable circular orbit, what happens to velocity even if speed stays constant?",
+      "a": "Its direction changes",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, observation, property or named example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p8-020",
+      "q": "In a stable circular orbit, what must change if the orbital speed changes?",
+      "a": "The radius",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, observation, property or named example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p8-021",
+      "q": "What forms when a nebula is pulled together by gravity?",
+      "a": "Protostar",
+      "entry": "SCI-1592",
+      "definition": "A young star forming as gravity pulls gas and dust together, before sustained hydrogen fusion begins.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-022",
+      "q": "In which stage does a star spend most of its life?",
+      "a": "Main sequence",
+      "entry": "SCI-1593",
+      "definition": "A stable star in which gravity is balanced by an outward force associated with fusion.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-023",
+      "q": "Which stage follows the main sequence in a star like the Sun?",
+      "a": "Red giant",
+      "entry": "SCI-1594",
+      "definition": "An expanded late stage of a star like the Sun.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-024",
+      "q": "Which compact remnant forms after a Sun-sized red giant?",
+      "a": "White dwarf",
+      "entry": "SCI-1595",
+      "definition": "The hot, dense remnant left by a star like the Sun.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-025",
+      "q": "Which type of object forms when a white dwarf cools?",
+      "a": "Black dwarf",
+      "entry": "SCI-1596",
+      "definition": "A cooled white dwarf.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-026",
+      "q": "Which stage follows the main sequence for a star much more massive than the Sun?",
+      "a": "Red supergiant",
+      "entry": "SCI-1597",
+      "definition": "An expanded late stage of a star much more massive than the Sun.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-027",
+      "q": "What dense remnant made mainly of neutrons can be left after a supernova?",
+      "a": "Neutron star",
+      "entry": "SCI-1599",
+      "definition": "A very dense remnant made mainly of neutrons, left after some massive stars explode.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-028",
+      "q": "What remnant can be left after a supernova when gravity prevents even light from escaping?",
+      "a": "Black hole",
+      "entry": "SCI-1600",
+      "definition": "A region where gravity is so strong that light cannot escape.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-029",
+      "q": "What balances gravity in a stable main sequence star?",
+      "a": "Outward force from fusion",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, observation, property or named example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p8-030",
+      "q": "How does the recession speed of galaxies generally change as their distance increases?",
+      "a": "It increases",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, observation, property or named example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p8-031",
+      "q": "What happens to the elements from a massive star when it explodes?",
+      "a": "Distributed through space",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, observation, property or named example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p8-032",
+      "q": "Which theory suggests the universe began from an extremely hot, dense, very small region?",
+      "a": "Big Bang theory",
+      "entry": "SCI-1604",
+      "definition": "The theory that the universe began from an extremely hot, dense, very small region.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-033",
+      "q": "What is the Sun and the collection of objects held in orbit around it called?",
+      "a": "Solar system",
+      "entry": "SCI-0836",
+      "definition": "The Sun and the planets, moons and smaller objects held in orbit around it.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-034",
+      "q": "What is a large collection of stars, gas and dust held together by gravity called?",
+      "a": "Galaxy",
+      "entry": "SCI-1601",
+      "definition": "A large collection of stars, gas and dust held together by gravity.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-035",
+      "q": "What is a human-made object that travels around Earth or another body called?",
+      "a": "Artificial satellite",
+      "entry": "SCI-1606",
+      "definition": "A human-made object that orbits Earth or another body.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-036",
+      "q": "What is the curved path of a planet moving around a star called?",
+      "a": "Orbit",
+      "entry": "SCI-0613",
+      "definition": "The curved path of an object moving around another object due to gravity.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p8-037",
+      "q": "What type of object is the Sun?",
+      "a": "Star",
+      "entry": "SCI-0862",
+      "definition": "A massive glowing sphere of hot gas or plasma that releases energy through nuclear fusion.",
       "result": "agrees"
     }
   ]

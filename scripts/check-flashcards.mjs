@@ -26,13 +26,15 @@ load("gcse/flashcards-app.js");
 load("assets/flashcard-runner.js");
 const decks=box.window.KeystoneGcseDecks;
 const topics=["b1","b2","b3","b4","b5","b6","b7","c1","c2","c3","c4","c5","c6","c7","c8","c9","c10","p1","p2","p3","p4","p5","p6","p7"];
-assert.deepEqual(Object.keys(decks).sort(),topics.slice().sort(),"All 24 Trilogy topics must have cards");
-const count=topics.reduce((sum,topic)=>{
+const allTopics=[...topics,"p8"];
+assert.deepEqual(Object.keys(decks).sort(),allTopics.slice().sort(),"All Combined topics and Triple Space physics must have cards");
+const count=allTopics.reduce((sum,topic)=>{
  const rows=decks[topic];assert(rows.length>=9,"Too few cards for "+topic);
  rows.forEach((row,i)=>{
   assert(typeof row[0]==="string"&&row[0].length>7&&row[0].length<175,"Invalid prompt "+topic+" "+i);
   assert(typeof row[1]==="string"&&row[1].length>0&&row[1].length<175,"Invalid answer "+topic+" "+i);
-  if(row[3])assert(row[3]==="H","Unrecognised tier");
+  if(row[3])assert(row[3]==="F"||row[3]==="H","Unrecognised tier");
+  if(row[4])assert(row[4]==="triple","Unrecognised course scope");
   if(row[2])assert(Array.isArray(row[2]),"Alternatives must be array");
  });
  return sum+rows.length;
@@ -79,7 +81,7 @@ let last="",guards=0,renders=0;
 const display=(html)=>{last=html;renders++;};
 const GCSE=box.window.KeystoneGcseFlash.create({
  SCI,PAPERS,render:display,esc:s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;"),
- getTier:()=>"FH"
+ getTier:()=>"FH",isTriple:()=>false
 });
 assert.equal(GCSE.count(),count);
 GCSE.route("flashcards");
@@ -215,4 +217,4 @@ assert.match(last,/data-learning-feedback="complete"[^>]*>.*Review complete/);
 data.delete("narajos-alevel-review-mode-v1");
 // The report button may only be switched on while the privacy page says so.
 if(/var ANSWER_REPORTS_URL="\/api\/answer-reports"/.test(read("alevel/index.html")))assert(read("privacy/index.html").includes("My answer was right too"),"Privacy page must describe the answer report before the button is switched on");
-console.log("Flashcard checks passed:",count,"GCSE cards across",topics.length,"topics; scheduler, aliases and review controls verified.");
+console.log("Flashcard checks passed:",count,"GCSE cards across",allTopics.length,"topics; scheduler, aliases and review controls verified.");

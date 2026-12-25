@@ -429,12 +429,14 @@
       "definition": "A shallow dish containing nutrient gel used to grow microorganisms.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0029",
@@ -1032,12 +1034,14 @@
       "definition": "Methods used to prevent unwanted microorganisms contaminating materials or samples.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0066",
@@ -2061,7 +2065,9 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
-      "aliases": [],
+      "aliases": [
+        "catalysts"
+      ],
       "links": []
     },
     {
@@ -9870,7 +9876,8 @@
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0598",
@@ -9982,11 +9989,14 @@
       "definition": "A substance an organism needs for growth, repair or normal functioning.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
-      "aliases": [],
+      "aliases": [
+        "nutrients"
+      ],
       "links": []
     },
     {
@@ -10113,7 +10123,8 @@
       "definition": "The curved path of an object moving around another object due to gravity.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -11178,7 +11189,8 @@
       "definition": "A large body orbiting a star that does not produce its own light by nuclear fusion.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -13452,7 +13464,8 @@
       "definition": "An object that travels in orbit around a larger object; it can be natural or artificial.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -13931,12 +13944,14 @@
       "definition": "The Sun and the planets, moons and smaller objects held in orbit around it.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0837",
@@ -14367,7 +14382,8 @@
       "definition": "A massive glowing sphere of hot gas or plasma that releases energy through nuclear fusion.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -14522,6 +14538,7 @@
       "definition": "A process that removes or destroys all viable microorganisms, including resistant forms.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
@@ -15378,9 +15395,14 @@
         "alevel-chemistry"
       ],
       "note": "GCSE descriptions emphasise the central metals and properties; AQA A-level uses an incomplete-d-subshell ion criterion.",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
-      "aliases": [],
-      "links": []
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/atomic-structure-and-the-periodic-table",
+      "aliases": [
+        "transition metals",
+        "transition element",
+        "transition elements"
+      ],
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0924",
@@ -15753,7 +15775,8 @@
       "definition": "All of space, time, matter and energy.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -16470,13 +16493,15 @@
       "definition": "An area around an antimicrobial source where microbial growth has been prevented on agar.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "alevel-biology",
         "aaq"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0989",
@@ -21554,10 +21579,11 @@
     {
       "id": "SCI-1514",
       "term": "Oviduct",
-      "sense": "OCR Cambridge Advanced National Human Biology",
-      "definition": "A tube connecting an ovary region to the uterus.",
+      "sense": "General",
+      "definition": "A tube that carries an egg from the ovary to the uterus.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
@@ -21853,16 +21879,18 @@
     {
       "id": "SCI-1534",
       "term": "Binary fission",
-      "sense": "OCR Cambridge Advanced National Human Biology",
+      "sense": "General",
       "definition": "Asexual bacterial reproduction by division into two cells.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-1535",
@@ -22457,6 +22485,533 @@
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
       "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1574",
+      "term": "nutrient broth",
+      "sense": "General",
+      "definition": "A liquid containing nutrients in which microorganisms can grow.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/cell-biology",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1575",
+      "term": "bacterial colony",
+      "sense": "General",
+      "definition": "A visible group of bacteria growing together on a surface.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/cell-biology",
+      "aliases": [
+        "colonies",
+        "bacterial colonies"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1576",
+      "term": "inoculating loop",
+      "sense": "General",
+      "definition": "A small wire loop used to transfer microorganisms.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/cell-biology",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1577",
+      "term": "retina",
+      "sense": "The eye",
+      "definition": "The layer at the back of the eye that contains light receptors.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1578",
+      "term": "accommodation",
+      "sense": "The eye",
+      "definition": "Changing the shape of the lens to focus on near or distant objects.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1579",
+      "term": "lens",
+      "sense": "The eye",
+      "definition": "A transparent structure in the eye that changes shape to focus light on the retina.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1580",
+      "term": "cornea",
+      "sense": "The eye",
+      "definition": "The clear front layer of the eye that refracts light.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1581",
+      "term": "optic nerve",
+      "sense": "The eye",
+      "definition": "The nerve that carries impulses from the retina to the brain.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1582",
+      "term": "sclera",
+      "sense": "The eye",
+      "definition": "The tough white outer layer of the eye.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1583",
+      "term": "iris",
+      "sense": "The eye",
+      "definition": "The coloured part of the eye whose muscles control the size of the pupil.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1584",
+      "term": "pupil",
+      "sense": "The eye",
+      "definition": "The opening in the iris through which light enters the eye.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1585",
+      "term": "ciliary muscles",
+      "sense": "The eye",
+      "definition": "Muscles in the eye that change the shape of the lens.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "ciliary muscle"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1586",
+      "term": "suspensory ligaments",
+      "sense": "The eye",
+      "definition": "Fibres that connect the lens to the ciliary muscles.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "suspensory ligament"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1587",
+      "term": "myopia",
+      "sense": "The eye",
+      "definition": "Short sight: a focusing defect in which light from distant objects is not focused on the retina.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "short sightedness",
+        "short-sightedness"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1588",
+      "term": "hyperopia",
+      "sense": "The eye",
+      "definition": "Long sight: a focusing defect in which light from near objects is not focused on the retina.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "long sightedness",
+        "long-sightedness",
+        "hypermetropia"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1589",
+      "term": "diverging lens",
+      "sense": "Optics",
+      "definition": "A lens that makes parallel light rays spread out.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [
+        "concave lens"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1590",
+      "term": "converging lens",
+      "sense": "Optics",
+      "definition": "A lens that brings parallel light rays together to a focus.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [
+        "convex lens"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1591",
+      "term": "nebula",
+      "sense": "Space physics",
+      "definition": "A cloud of gas and dust from which stars can form.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1592",
+      "term": "protostar",
+      "sense": "Space physics",
+      "definition": "A young star forming as gravity pulls gas and dust together, before sustained hydrogen fusion begins.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1593",
+      "term": "main sequence star",
+      "sense": "Space physics",
+      "definition": "A stable star in which gravity is balanced by an outward force associated with fusion.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [
+        "main sequence"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1594",
+      "term": "red giant",
+      "sense": "Space physics",
+      "definition": "An expanded late stage of a star like the Sun.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1595",
+      "term": "white dwarf",
+      "sense": "Space physics",
+      "definition": "The hot, dense remnant left by a star like the Sun.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1596",
+      "term": "black dwarf",
+      "sense": "Space physics",
+      "definition": "A cooled white dwarf.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1597",
+      "term": "red supergiant",
+      "sense": "Space physics",
+      "definition": "An expanded late stage of a star much more massive than the Sun.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [
+        "red super giant"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1598",
+      "term": "supernova",
+      "sense": "Space physics",
+      "definition": "The explosion of a massive star at the end of its life.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [
+        "supernovae"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1599",
+      "term": "neutron star",
+      "sense": "Space physics",
+      "definition": "A very dense remnant made mainly of neutrons, left after some massive stars explode.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1600",
+      "term": "black hole",
+      "sense": "Space physics",
+      "definition": "A region where gravity is so strong that light cannot escape.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1601",
+      "term": "galaxy",
+      "sense": "Space physics",
+      "definition": "A large collection of stars, gas and dust held together by gravity.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1602",
+      "term": "Milky Way",
+      "sense": "Space physics",
+      "definition": "The galaxy that contains our solar system.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1603",
+      "term": "red-shift",
+      "sense": "Space physics",
+      "definition": "An increase in the observed wavelength of light from a source moving away.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [
+        "redshift",
+        "red shift"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1604",
+      "term": "Big Bang theory",
+      "sense": "Space physics",
+      "definition": "The theory that the universe began from an extremely hot, dense, very small region.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [
+        "Big Bang"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1605",
+      "term": "natural satellite",
+      "sense": "Space physics",
+      "definition": "A naturally occurring object that orbits a planet or another larger body.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [
+        "natural satellites"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1606",
+      "term": "artificial satellite",
+      "sense": "Space physics",
+      "definition": "A human-made object that orbits Earth or another body.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics-physics-only",
+      "aliases": [
+        "artificial satellites"
+      ],
       "links": []
     }
   ]

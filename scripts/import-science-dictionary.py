@@ -19,6 +19,10 @@ for key, values in {"SCI-0023": ["Antidiuretic hormone", "Vasopressin"], "SCI-03
 aliases.update({"SCI-1543": ["H2", "H₂"], "SCI-1544": ["O2", "O₂"], "SCI-1545": ["CO2", "CO₂"], "SCI-1546": ["SO2", "SO₂"]})
 for key, values in {"SCI-0078": ["Bacteria"], "SCI-0160": ["Chromosomes"], "SCI-0368": ["Fossils"], "SCI-0711": ["Producers"], "SCI-0758": ["Red blood cells"], "SCI-0805": ["Root hair cells"], "SCI-1161": ["Decomposers"], "SCI-1191": ["Chloroplasts"], "SCI-1214": ["Chromosomes"], "SCI-1238": ["Noble gases"], "SCI-1537": ["Bacteriophages"], "SCI-1547": ["telophase of mitosis"], "SCI-1549": ["microvilli"], "SCI-1550": ["guard cells"], "SCI-1551": ["gills"], "SCI-1552": ["positive phototropic response"], "SCI-1553": ["tracheoles"], "SCI-1558": ["nerve cell", "neuron"], "SCI-1559": ["sickle cell anaemia", "sickle cell anemia"], "SCI-1562": ["mammograms"], "SCI-1563": ["villi"], "SCI-1569": ["oral contraceptive pill"], "SCI-1570": ["halogens"]}.items():
     aliases[key] = list(dict.fromkeys([*aliases.get(key, []), *values]))
+aliases.update({'SCI-0604': ['nutrients'], 'SCI-1575': ['colonies', 'bacterial colonies']})
+aliases.update({'SCI-1585': ['ciliary muscle'], 'SCI-1586': ['suspensory ligament'], 'SCI-1587': ['short sightedness', 'short-sightedness'], 'SCI-1588': ['long sightedness', 'long-sightedness', 'hypermetropia'], 'SCI-1589': ['concave lens'], 'SCI-1590': ['convex lens']})
+aliases.update({'SCI-0923': ['transition metals', 'transition element', 'transition elements'], 'SCI-0127': ['catalysts']})
+aliases.update({'SCI-1593': ['main sequence'], 'SCI-1597': ['red super giant'], 'SCI-1603': ['redshift', 'red shift'], 'SCI-1604': ['Big Bang'], 'SCI-1598': ['supernovae'], 'SCI-1605': ['natural satellites'], 'SCI-1606': ['artificial satellites']})
 links = {'SCI-0253':[{'label':'Learn about diffusion', 'href':'/gcse/#lesson-b1-diffusion', 'course':'gcse'}],
          'SCI-1177':[{'label':'Learn about osmosis', 'href':'/science-catch-up/lesson/?topic=osmosis', 'course':'gcse'}],
          'SCI-0323':[{'label':'Learn about enzymes', 'href':'/science-catch-up/lesson/?topic=enzymes', 'course':'gcse'}]}
