@@ -613,6 +613,10 @@ jobs:
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support
         run: node scripts/check-pedagogical-pilots.mjs
+      - name: Test the quick start of the A-level course
+        run: node scripts/check-alevel-start.mjs
+      - name: Check the A-level start page is up to date
+        run: node scripts/alevel-start-page.mjs --check
       - name: Test A-level polysaccharide hints
         run: |
           node scripts/check-alevel-polysaccharide-choice-hints.mjs
