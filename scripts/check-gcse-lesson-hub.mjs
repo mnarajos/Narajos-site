@@ -28,6 +28,14 @@ try{
   await page.goto(app+'#subject-biology');await page.locator('main a.topic').first().waitFor();
   assert.equal(await page.locator('main a.topic[href="#topic-b1"] .code').innerText(),'Topic B1');
   assert.doesNotMatch(await page.locator('main').innerText(),/\d+ concepts?/);
+  // Buttons and boxes in one group are the same height; on a phone the resource buttons are also one width.
+  const spread=async(selector,side)=>page.locator(selector).evaluateAll((all,side)=>{const v=all.map(e=>e.getBoundingClientRect()[side]);return v.length>1?Math.max(...v)-Math.min(...v):-1;},side);
+  const even=async(selector,side,what)=>{const gap=await spread(selector,side);assert(gap>=0&&gap<=1.5,`${what} at ${width}px: ${gap}`);};
+  await even('main ul.topics a.topic','height','topic buttons');
+  if(width<600)await even('main nav.gcse-study-shortcuts[aria-label="Study resources"] a','width','resource buttons');
+  await page.goto(app+'#topic-b1');await page.locator('main li.hub-row').first().waitFor();
+  const lists=await page.locator('main ul.concepts:has(> li.hub-row)').evaluateAll(all=>all.map(ul=>{const v=[...ul.children].filter(e=>e.matches('li.hub-row')).map(e=>e.getBoundingClientRect().height);return [v.length,Math.max(...v)-Math.min(...v)];}));
+  assert(lists.some(l=>l[0]>1),'a list of lesson boxes was measured');assert(lists.every(l=>l[1]<=1.5),`lesson boxes in one list have one height at ${width}px: ${JSON.stringify(lists)}`);
   await page.goto(app+'#topic-p2');
   const rows=page.locator('main li.hub-row');await rows.first().waitFor();
   assert.equal(await page.locator('main p.spec').first().innerText(),'Physics Paper 1');
