@@ -16,6 +16,7 @@ const norm=s=>String(s||'').normalize('NFKC').toLocaleLowerCase('en-GB').replace
 for(const [course,rows] of Object.entries(cards))for(const c of rows){
  const r=byKey.get(key(course,c.key));assert(r,`${course}/${c.key} needs a review`);
  assert.equal(r.q,c.clue,`${course}/${c.key} changed clue needs review`);assert.equal(r.a,c.answer,`${course}/${c.key} changed answer needs review`);
+ assert.equal(r.courseSection,c.deck,`${course}/${c.key} changed topic needs review`);
  const e=entries.get(r.entry);assert(e?.courses.includes(courses[course]),`${course}/${c.key} needs an entry for its course`);
  assert.equal(r.definition,e.definition,`${course}/${c.key} changed meaning needs review`);
  assert([e.term,...e.aliases].some(t=>norm(t).includes(norm(c.answer))),`${course}/${c.key} must be searchable by its displayed answer`);
