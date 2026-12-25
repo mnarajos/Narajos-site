@@ -2348,9 +2348,10 @@
         "gcse"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/atomic-structure",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0144",
@@ -3171,10 +3172,11 @@
       "definition": "Transfer of thermal energy through matter by interactions between particles.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
-      "source": "https://lfatq.org.uk/curriculum-copy/",
+      "source": "https://lfatq.org.uk/curriculum-copy/; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/physics-subject-content",
       "aliases": [],
       "links": []
     },
@@ -7679,10 +7681,11 @@
       "definition": "A material that reduces the transfer of thermal energy or electric charge, depending on context.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
-      "source": "https://lfatq.org.uk/curriculum-copy/",
+      "source": "https://lfatq.org.uk/curriculum-copy/; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/physics-subject-content",
       "aliases": [],
       "links": []
     },
@@ -9885,9 +9888,10 @@
         "gcse"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/atomic-structure",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0597",
@@ -12233,6 +12237,7 @@
       "definition": "Using ionising radiation to damage or destroy targeted abnormal cells.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
@@ -24766,6 +24771,670 @@
       ],
       "links": [],
       "triple": true
+    },
+    {
+      "id": "SCI-1707",
+      "term": "static electricity",
+      "sense": "Physics",
+      "definition": "The build-up of electric charge on an object, often caused by transfer of electrons.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/electricity",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1708",
+      "term": "electric field",
+      "sense": "Physics",
+      "definition": "A region where an electric charge experiences a force.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/electricity",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1709",
+      "term": "electrostatic attraction",
+      "sense": "Physics",
+      "definition": "A force pulling oppositely charged objects towards each other.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/electricity",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1710",
+      "term": "electrostatic repulsion",
+      "sense": "Physics",
+      "definition": "A force pushing similarly charged objects away from each other.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/electricity",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1711",
+      "term": "electrostatic spark",
+      "sense": "Physics",
+      "definition": "A sudden movement of charge through the air between objects at different electric potentials.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/electricity",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1712",
+      "term": "gas pressure",
+      "sense": "Physics",
+      "definition": "The force per unit area exerted by gas particles colliding with a surface.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/particle-model-of-matter",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1713",
+      "term": "radioactive tracer",
+      "sense": "Physics",
+      "definition": "A radioactive substance used to follow the movement of material through a system, for example inside the body.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/atomic-structure",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1714",
+      "term": "nuclear reactor",
+      "sense": "Physics",
+      "definition": "A device in which a controlled nuclear chain reaction releases energy.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/atomic-structure",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1715",
+      "term": "control rod",
+      "sense": "Physics",
+      "definition": "A rod in a nuclear reactor that absorbs neutrons to help control the chain reaction.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/atomic-structure",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1716",
+      "term": "moment of a force",
+      "sense": "Physics",
+      "definition": "The turning effect of a force about a pivot, equal to force multiplied by perpendicular distance from the pivot to the force's line of action.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [
+        "moment",
+        "turning moment"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1717",
+      "term": "pivot",
+      "sense": "Physics",
+      "definition": "The point about which an object turns.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [
+        "fulcrum"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1718",
+      "term": "lever",
+      "sense": "Physics",
+      "definition": "A rigid object that turns about a pivot and can transmit the turning effect of a force.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1719",
+      "term": "gear",
+      "sense": "Physics",
+      "definition": "A toothed wheel that can transmit a turning effect to another gear.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1720",
+      "term": "fluid",
+      "sense": "Physics",
+      "definition": "A substance that can flow, such as a liquid or a gas.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1721",
+      "term": "upthrust",
+      "sense": "Physics",
+      "definition": "The resultant upward force on an object caused by pressure differences in a fluid.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1722",
+      "term": "atmospheric pressure",
+      "sense": "Physics",
+      "definition": "The pressure caused by particles of air colliding with a surface.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [
+        "air pressure"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1723",
+      "term": "braking force",
+      "sense": "Physics",
+      "definition": "A force that opposes a vehicle's motion when its brakes are applied.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1724",
+      "term": "ultrasound",
+      "sense": "Physics",
+      "definition": "Sound waves with frequencies above the upper limit of human hearing.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [
+        "ultrasonic waves"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1725",
+      "term": "seismic wave",
+      "sense": "Physics",
+      "definition": "A wave that travels through the Earth, often produced by an earthquake.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1726",
+      "term": "P-wave",
+      "sense": "Physics",
+      "definition": "A longitudinal seismic wave that can travel through solids and liquids.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [
+        "P wave",
+        "primary wave"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1727",
+      "term": "S-wave",
+      "sense": "Physics",
+      "definition": "A transverse seismic wave that can travel through solids but not liquids.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [
+        "S wave",
+        "secondary wave"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1728",
+      "term": "principal focus",
+      "sense": "Physics",
+      "definition": "The point where rays parallel to the principal axis converge after passing through a converging lens, or appear to diverge from after a diverging lens.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1729",
+      "term": "focal length",
+      "sense": "Physics",
+      "definition": "The distance from a lens to its principal focus.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1730",
+      "term": "real image",
+      "sense": "Physics",
+      "definition": "An image formed where light rays actually meet.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1731",
+      "term": "virtual image",
+      "sense": "Physics",
+      "definition": "An image formed where light rays appear to meet but do not actually meet.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1732",
+      "term": "specular reflection",
+      "sense": "Physics",
+      "definition": "Reflection from a smooth surface in which parallel incoming rays are reflected in one direction.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1733",
+      "term": "diffuse reflection",
+      "sense": "Physics",
+      "definition": "Reflection from a rough surface in which parallel incoming rays are scattered in different directions.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1734",
+      "term": "opaque",
+      "sense": "Physics",
+      "definition": "Describes a material that does not transmit light.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1735",
+      "term": "transparent",
+      "sense": "Physics",
+      "definition": "Describes a material that transmits light so objects can be seen clearly through it.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1736",
+      "term": "translucent",
+      "sense": "Physics",
+      "definition": "Describes a material that transmits light but scatters it so objects cannot be seen clearly through it.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1737",
+      "term": "black body",
+      "sense": "Physics",
+      "definition": "An ideal object that absorbs all radiation incident on it and reflects or transmits none.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [
+        "perfect black body"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1738",
+      "term": "colour filter",
+      "sense": "Physics",
+      "definition": "A material that transmits some wavelengths of visible light and absorbs others.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1739",
+      "term": "generator effect",
+      "sense": "Physics",
+      "definition": "The induction of a potential difference when a conductor moves relative to a magnetic field or the magnetic field around it changes.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1740",
+      "term": "electromagnetic induction",
+      "sense": "Physics",
+      "definition": "The production of a potential difference by a changing magnetic field or movement of a conductor relative to a magnetic field.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1741",
+      "term": "alternator",
+      "sense": "Physics",
+      "definition": "A generator that produces alternating current.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1742",
+      "term": "dynamo",
+      "sense": "Physics",
+      "definition": "A generator that produces direct current.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1743",
+      "term": "transformer",
+      "sense": "Physics",
+      "definition": "A device that changes an alternating potential difference using coils and a changing magnetic field.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1744",
+      "term": "step-up transformer",
+      "sense": "Physics",
+      "definition": "A transformer that increases alternating potential difference.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1745",
+      "term": "step-down transformer",
+      "sense": "Physics",
+      "definition": "A transformer that decreases alternating potential difference.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1746",
+      "term": "primary coil",
+      "sense": "Physics",
+      "definition": "The input coil of a transformer, connected to the alternating supply.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1747",
+      "term": "secondary coil",
+      "sense": "Physics",
+      "definition": "The output coil of a transformer, in which a potential difference is induced.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1748",
+      "term": "moving-coil loudspeaker",
+      "sense": "Physics",
+      "definition": "A device that uses the motor effect to convert changing current into sound vibrations.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1749",
+      "term": "moving-coil microphone",
+      "sense": "Physics",
+      "definition": "A device that uses the generator effect to convert sound vibrations into changing current.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/magnetism-and-electromagnetism",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1768",
+      "term": "thermal insulation",
+      "sense": "Physics",
+      "definition": "The use of materials to reduce the rate of thermal energy transfer.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/energy; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
     }
   ]
 }
