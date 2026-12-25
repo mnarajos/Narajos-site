@@ -1,10 +1,11 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 import {findQuestion} from './alevel-pairs-route-checks.mjs';
 
-const source = readFileSync('public/alevel/index.html', 'utf8');
+const source = alevelSource();
 function questions(start, end) {
   const begin = source.indexOf(`{id:"${start}"`), finish = source.indexOf(`{id:"${end}"`, begin);
   assert(begin >= 0 && finish > begin, `${start}: source section`);

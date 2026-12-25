@@ -1,5 +1,6 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
-import {existsSync, readFileSync} from 'node:fs';
+import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 import {findQuestion} from './alevel-pairs-route-checks.mjs';
@@ -7,7 +8,7 @@ import {findQuestion} from './alevel-pairs-route-checks.mjs';
 // The answer families retain their two fixed variants and exact keys. The
 // interactive lesson chooses between alternatives, so inspect both source
 // variants and also answer a selected variant of each family in the real app.
-const html=readFileSync('public/alevel/index.html','utf8');
+const html=alevelSource();
 const section=html.slice(html.indexOf('{id:"mitindex"'),html.indexOf('{id:"membrane"'));
 const fixed=section.split('\n').filter(line=>/"alt":"a2-mitindex-(?:7|11)"/.test(line)).map(line=>JSON.parse(line.trim().replace(/,$/,'')));
 assert.equal(fixed.length,4,'both variants of each fixed family remain');

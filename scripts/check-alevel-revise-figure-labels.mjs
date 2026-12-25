@@ -1,11 +1,11 @@
 // Labels in A-level Revise question figures: readable on a phone, inside the drawing and not on top of each other.
 // Figures are drawn 296px wide, as in a question on a small phone. Sizes come from growLabels() in public/alevel/index.html.
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
-const source = readFileSync(new URL('../public/alevel/index.html', import.meta.url), 'utf8');
+const source = alevelSource();
 const names = [...new Set([...source.matchAll(/"fig":"([A-Za-z0-9_]+)"/g)].map(match => match[1]))];
 const { server, base } = await servePublic();
 const browser = await chromium.launch();

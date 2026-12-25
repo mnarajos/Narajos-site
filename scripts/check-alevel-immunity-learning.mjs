@@ -1,3 +1,4 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -6,7 +7,7 @@ import {servePublic} from './browser-test-site.mjs';
 import {readPracticeContent} from './independent-practice-content.mjs';
 import {findQuestion} from './alevel-pairs-route-checks.mjs';
 
-const questionRows=readFileSync('public/alevel/index.html','utf8').split('\n').map(x=>x.trim()).filter(x=>x.startsWith('{"t":')).map(x=>JSON.parse(x.replace(/,$/,'')));
+const questionRows=alevelSource().split('\n').map(x=>x.trim()).filter(x=>x.startsWith('{"t":')).map(x=>JSON.parse(x.replace(/,$/,'')));
 const helper=questionRows.find(q=>q.q==='Why can a helper T cell bind to a presented antigen?');
 assert.equal(helper.opts[helper.a],'Its receptor is complementary to that antigen');
 assert.match(helper.why,/More than one cell with an appropriate receptor can respond/);

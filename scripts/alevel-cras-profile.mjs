@@ -3,10 +3,11 @@
 // moderated judgement: CRAS is qualitative, so teachers should re-rate a sample (see the question audit checklist).
 // Usage: node scripts/alevel-cras-profile.mjs          writes docs/ALEVEL_CRAS_PROFILE.md
 //        node scripts/alevel-cras-profile.mjs --check  fails if that file is out of date
+import {alevelSource} from './alevel-source.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import vm from 'node:vm';
 
-const L=readFileSync('public/alevel/index.html','utf8').split('\n');
+const L=alevelSource().split('\n');
 const s=L.findIndex(l=>l.startsWith('var DATA={};')),last=L.findIndex(l=>l.startsWith('DATA.p3w={'));
 let e=last+1;while(e<L.length&&!/^(function|var |const |let |\/\*|\(function|window|document)/.test(L[e]))e++;
 const ctx={console};vm.createContext(ctx);vm.runInContext(L.slice(s,e).join('\n'),ctx);const DATA=ctx.DATA;

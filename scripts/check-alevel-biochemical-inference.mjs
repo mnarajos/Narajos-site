@@ -1,10 +1,11 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {servePublic} from './browser-test-site.mjs';
 import {findQuestion} from './alevel-pairs-route-checks.mjs';
-const source=readFileSync('public/alevel/index.html','utf8');
+const source=alevelSource();
 function questions(start,end){const a=source.indexOf(`{id:"${start}"`),b=source.indexOf(`{id:"${end}"`,a);return source.slice(a,b).split('\n').map(l=>l.trim()).filter(l=>l.startsWith('{"t":')).map(l=>JSON.parse(l.replace(/,$/,'')));}
 const tests=questions('tests','lipids'),passage=questions('pass1','pass1b');assert.equal(tests.length,18);assert.equal(passage.length,12);
 const inference=tests[10],semi=tests[11],clinical=passage[3];

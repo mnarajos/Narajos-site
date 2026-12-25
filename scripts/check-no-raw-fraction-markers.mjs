@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 
-const files = ['public/alevel/index.html', ...readdirSync('public/alevel').filter((f) => f.endsWith('.js')).map((f) => 'public/alevel/' + f)];
+const files = ['public/alevel/index.html', ...readdirSync('public/alevel').filter((f) => f.endsWith('.js')).map((f) => 'public/alevel/' + f), ...readdirSync('public/alevel/questions').map((f) => 'public/alevel/questions/' + f)];
 const routes = new Set();
 for (const f of files) for (const m of readFileSync(f, 'utf8').matchAll(/catchup-[a-z0-9]+(?:-[a-z0-9]+)*/g)) routes.add(m[0]);
 assert(routes.size > 50, 'expected the catch-up routes to be found');

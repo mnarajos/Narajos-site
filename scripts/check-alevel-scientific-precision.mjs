@@ -1,3 +1,4 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
@@ -36,8 +37,7 @@ export function checkALevelScientificPrecision() {
   assert.match(collectingDuct.stimulus, /difference is the same/i);
   assert.match(collectingDuct.options[collectingDuct.answer], /faster net osmosis out of the duct/i);
 
-  const topicPage = new URL("../public/alevel/index.html", import.meta.url);
-  const lines = readFileSync(topicPage, "utf8").split("\n");
+  const lines = alevelSource().split("\n");
   function topicQuestion(phrase) {
     const line = lines.find(text => text.trimStart().startsWith('{"t":') && text.includes(phrase));
     assert.ok(line, `Missing topic question containing ${phrase}`);

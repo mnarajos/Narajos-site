@@ -1,3 +1,4 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -6,7 +7,7 @@ import {findQuestion} from './alevel-pairs-route-checks.mjs';
 
 // Test the actual keyed items and their positions, including the mixed-practice
 // alternate that may not be selected in any one visit.
-const source = readFileSync('public/alevel/index.html', 'utf8');
+const source = alevelSource();
 function questions(start, end) {
   const begin = source.indexOf(`{id:"${start}"`), finish = source.indexOf(`{id:"${end}"`, begin);
   assert(begin >= 0 && finish > begin, `${start}: source section`);

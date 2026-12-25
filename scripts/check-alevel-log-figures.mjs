@@ -29,7 +29,7 @@ try {
       await route.fulfill({response,body});
     });
     await page.addInitScript(()=>{window.name='kstest';});
-    await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});
+    await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ALevelStart?.stage===3);
     async function checkAntibodyHeadings(){
       const values=await page.locator('#qf > figure svg').first().locator(':scope > text').evaluateAll(es=>es.map(e=>{const b=e.getBBox();return {text:e.textContent,left:b.x,right:b.x+b.width,bottom:b.y+b.height}}));
       assert.equal(values.length,2);assert.ok(values[0].text.includes('day 0'));assert.ok(values[1].text.includes('day 30'));

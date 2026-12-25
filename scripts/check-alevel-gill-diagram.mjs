@@ -16,7 +16,7 @@ try {
       body=body.replace(marker,`if(window.name==="kstest")window.__auditScience=()=>({fish:DATA.a3.byId.fish,haemo:DATA.a3.byId.haemo,context:DATA.a3.byId.ctx3});if(window.name==="kstest")window.__auditGill=(i)=>{let found=[];Object.keys(DATA).forEach(t=>(DATA[t].concepts||[]).forEach(c=>(c.qs||[]).forEach(q=>{if(q.fig==='gillFlow')found.push([t,c,q])})));let [t,c,q]=found[i];startLesson(t,c);L.queue=[q,DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();return L.cur.q};${marker}`);
       await route.fulfill({response,body});
     });
-    await page.addInitScript(()=>{window.name='kstest';});await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});
+    await page.addInitScript(()=>{window.name='kstest';});await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ALevelStart?.stage===3);
     const science=await page.evaluate(()=>window.__auditScience());
     assert.match(science.fish.key.join(' '),/may reach equilibrium/);
     assert.doesNotMatch(science.fish.key.join(' '),/would reach equilibrium/);
