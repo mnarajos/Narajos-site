@@ -2223,7 +2223,7 @@ window.SiteVocabularyData.push({
 
   group(["f175"], [
     {id:"aaq-oviduct", term:"Oviduct", variants:["oviducts","Fallopian tube","Fallopian tubes","uterine tube","uterine tubes"], synonyms:["Fallopian tube","uterine tube"], support:"selective",
-      meaning:"A tube connecting an ovary region to the uterus.", here:"Fertilisation usually occurs in an oviduct."},
+      meaning:"A tube that carries an egg from the ovary to the uterus.", here:"Fertilisation usually occurs in an oviduct."},
     {id:"aaq-zygote", term:"Zygote", variants:["zygotes"], support:"selective",
       meaning:"The cell formed when the nuclei of sperm and egg fuse."},
     {id:"aaq-cleavage", term:"Cleavage (embryo)", variants:["cleavage"],

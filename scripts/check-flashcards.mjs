@@ -32,7 +32,8 @@ const count=topics.reduce((sum,topic)=>{
  rows.forEach((row,i)=>{
   assert(typeof row[0]==="string"&&row[0].length>7&&row[0].length<175,"Invalid prompt "+topic+" "+i);
   assert(typeof row[1]==="string"&&row[1].length>0&&row[1].length<175,"Invalid answer "+topic+" "+i);
-  if(row[3])assert(row[3]==="H","Unrecognised tier");
+  if(row[3])assert(row[3]==="F"||row[3]==="H","Unrecognised tier");
+  if(row[4])assert(row[4]==="triple","Unrecognised course scope");
   if(row[2])assert(Array.isArray(row[2]),"Alternatives must be array");
  });
  return sum+rows.length;
@@ -79,7 +80,7 @@ let last="",guards=0,renders=0;
 const display=(html)=>{last=html;renders++;};
 const GCSE=box.window.KeystoneGcseFlash.create({
  SCI,PAPERS,render:display,esc:s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;"),
- getTier:()=>"FH"
+ getTier:()=>"FH",isTriple:()=>false
 });
 assert.equal(GCSE.count(),count);
 GCSE.route("flashcards");

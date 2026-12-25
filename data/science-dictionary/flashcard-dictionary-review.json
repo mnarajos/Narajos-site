@@ -3499,7 +3499,7 @@
       "q": "Tube carrying an oocyte from ovary towards the uterus",
       "a": "Oviduct",
       "entry": "SCI-1514",
-      "definition": "A tube connecting an ovary region to the uterus.",
+      "definition": "A tube that carries an egg from the ovary to the uterus.",
       "result": "agrees",
       "reason": "The Human Biology entry covers the technical term tested in this card.",
       "dictionaryAddition": "flashcard-key-term-human-2026-12"
@@ -8818,6 +8818,148 @@
       "entry": "SCI-0698",
       "definition": "How close repeated results are to each other.",
       "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-012",
+      "q": "With enough nutrients and a suitable temperature, bacteria can divide as often as once every how many minutes?",
+      "a": "20 minutes",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This asks for a time or temperature, not a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b1-013",
+      "q": "What must bacteria have enough of, as well as a suitable temperature, to divide rapidly?",
+      "a": "Nutrients",
+      "entry": "SCI-0604",
+      "definition": "A substance an organism needs for growth, repair or normal functioning.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-014",
+      "q": "What is the name of simple cell division in bacteria?",
+      "a": "Binary fission",
+      "entry": "SCI-1534",
+      "definition": "Asexual bacterial reproduction by division into two cells.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-015",
+      "q": "What liquid can bacteria be grown in?",
+      "a": "Nutrient broth",
+      "entry": "SCI-1574",
+      "definition": "A liquid containing nutrients in which microorganisms can grow.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-016",
+      "q": "What do groups of bacteria growing on an agar plate form?",
+      "a": "Colonies",
+      "entry": "SCI-1575",
+      "definition": "A visible group of bacteria growing together on a surface.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-017",
+      "q": "What technique helps prevent unwanted microorganisms contaminating a culture?",
+      "a": "Aseptic technique",
+      "entry": "SCI-0065",
+      "definition": "Methods used to prevent unwanted microorganisms contaminating materials or samples.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-018",
+      "q": "What must be done to Petri dishes and culture media before use?",
+      "a": "Sterilise them",
+      "entry": "SCI-0872",
+      "definition": "A process that removes or destroys all viable microorganisms, including resistant forms.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-019",
+      "q": "What instrument is sterilised in a flame before it is used to transfer microorganisms?",
+      "a": "Inoculating loop",
+      "entry": "SCI-1576",
+      "definition": "A small wire loop used to transfer microorganisms.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-020",
+      "q": "What is the maximum incubation temperature for cultures in school and college laboratories?",
+      "a": "25°C",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This asks for a time or temperature, not a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b1-021",
+      "q": "What is the clear area around an antibiotic disc where bacteria have not grown called?",
+      "a": "Zone of inhibition",
+      "entry": "SCI-0988",
+      "definition": "An area around an antimicrobial source where microbial growth has been prevented on agar.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b1-022",
+      "q": "What equation gives the cross-sectional area of a circular bacterial colony?",
+      "a": "πr²",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This asks for a geometry equation, not a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b1-023",
+      "q": "Why are Petri dishes and culture media sterilised before use?",
+      "a": "To kill unwanted microorganisms",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card explains a culture procedure rather than asking for a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b1-024",
+      "q": "Why is the lid secured with adhesive tape when culturing bacteria?",
+      "a": "So that microorganisms from the air do not get in",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card explains a culture procedure rather than asking for a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b1-025",
+      "q": "Why is a Petri dish stored upside down when culturing bacteria?",
+      "a": "So that condensation does not drip onto the agar",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card explains a culture procedure rather than asking for a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b1-026",
+      "q": "Why are cultures in schools incubated at no more than 25°C?",
+      "a": "To reduce the growth of bacteria that harm humans",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card explains a culture procedure rather than asking for a dictionary term."
     }
   ]
 }

@@ -429,12 +429,14 @@
       "definition": "A shallow dish containing nutrient gel used to grow microorganisms.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0029",
@@ -1032,12 +1034,14 @@
       "definition": "Methods used to prevent unwanted microorganisms contaminating materials or samples.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0066",
@@ -9982,11 +9986,14 @@
       "definition": "A substance an organism needs for growth, repair or normal functioning.",
       "subject": "Biology",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
-      "aliases": [],
+      "aliases": [
+        "nutrients"
+      ],
       "links": []
     },
     {
@@ -14522,6 +14529,7 @@
       "definition": "A process that removes or destroys all viable microorganisms, including resistant forms.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
@@ -16470,13 +16478,15 @@
       "definition": "An area around an antimicrobial source where microbial growth has been prevented on agar.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "alevel-biology",
         "aaq"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0989",
@@ -21554,10 +21564,11 @@
     {
       "id": "SCI-1514",
       "term": "Oviduct",
-      "sense": "OCR Cambridge Advanced National Human Biology",
-      "definition": "A tube connecting an ovary region to the uterus.",
+      "sense": "General",
+      "definition": "A tube that carries an egg from the ovary to the uterus.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
@@ -21853,16 +21864,18 @@
     {
       "id": "SCI-1534",
       "term": "Binary fission",
-      "sense": "OCR Cambridge Advanced National Human Biology",
+      "sense": "General",
       "definition": "Asexual bacterial reproduction by division into two cells.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-1535",
@@ -22458,6 +22471,54 @@
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
       "aliases": [],
       "links": []
+    },
+    {
+      "id": "SCI-1574",
+      "term": "nutrient broth",
+      "sense": "General",
+      "definition": "A liquid containing nutrients in which microorganisms can grow.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/cell-biology",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1575",
+      "term": "bacterial colony",
+      "sense": "General",
+      "definition": "A visible group of bacteria growing together on a surface.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/cell-biology",
+      "aliases": [
+        "colonies",
+        "bacterial colonies"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1576",
+      "term": "inoculating loop",
+      "sense": "General",
+      "definition": "A small wire loop used to transfer microorganisms.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/cell-biology",
+      "aliases": [],
+      "links": [],
+      "triple": true
     }
   ]
 }

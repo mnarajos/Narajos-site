@@ -12,7 +12,22 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What is the calculation for magnification?","Image size ÷ real size",["image size / real size"]],
  ["Which part of a bacterial cell contains most of its genetic material?","A single circular loop of DNA",["circular DNA loop"]],
  ["What is a stem cell?","An undifferentiated cell that can divide and differentiate",[]],
- ["What happens to an animal cell placed in a very dilute solution?","It gains water by osmosis and may burst"]
+ ["What happens to an animal cell placed in a very dilute solution?","It gains water by osmosis and may burst"],
+ ["With enough nutrients and a suitable temperature, bacteria can divide as often as once every how many minutes?","20 minutes",["20","twenty minutes","twenty"],"F","triple"],
+ ["What must bacteria have enough of, as well as a suitable temperature, to divide rapidly?","Nutrients",["nutrient"],"F","triple"],
+ ["What is the name of simple cell division in bacteria?","Binary fission",["fission"],"F","triple"],
+ ["What liquid can bacteria be grown in?","Nutrient broth",["broth"],"F","triple"],
+ ["What do groups of bacteria growing on an agar plate form?","Colonies",["colony","bacterial colonies"],"F","triple"],
+ ["What technique helps prevent unwanted microorganisms contaminating a culture?","Aseptic technique",["aseptic methods"],"F","triple"],
+ ["What must be done to Petri dishes and culture media before use?","Sterilise them",["sterilise","sterilize","sterilised","sterilized","sterilisation","sterilization"],"F","triple"],
+ ["What instrument is sterilised in a flame before it is used to transfer microorganisms?","Inoculating loop",["loop"],"F","triple"],
+ ["What is the maximum incubation temperature for cultures in school and college laboratories?","25°C",["25","25 C","25 degrees Celsius"],"F","triple"],
+ ["What is the clear area around an antibiotic disc where bacteria have not grown called?","Zone of inhibition",["inhibition zone","clear zone"],"F","triple"],
+ ["What equation gives the cross-sectional area of a circular bacterial colony?","πr²",["pi r squared","pi r2","πr2"],"F","triple"],
+ ["Why are Petri dishes and culture media sterilised before use?","To kill unwanted microorganisms",[],"F","triple"],
+ ["Why is the lid secured with adhesive tape when culturing bacteria?","So that microorganisms from the air do not get in",[],"F","triple"],
+ ["Why is a Petri dish stored upside down when culturing bacteria?","So that condensation does not drip onto the agar",[],"F","triple"],
+ ["Why are cultures in schools incubated at no more than 25°C?","To reduce the growth of bacteria that harm humans",[],"F","triple"]
  ],
  b2:[
  ["Which enzyme digests starch into sugars?","Amylase"],
