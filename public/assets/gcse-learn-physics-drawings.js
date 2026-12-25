@@ -367,24 +367,32 @@ export function rulerDrop() {
     <path d="M36 -6C52 2 58 20 55 36M24 6q5 4 4 12" fill="none" stroke="${EDGE}" stroke-width="1.2"/>`;
   const thumb = lift => `<g transform="rotate(${lift} 48 -14)"><path d="M54 -27L1 -23Q-10 -15 0 -7L44 -2Z" fill="${SKIN}"/><path d="M40 -26L1 -23Q-10 -15 0 -7L36 -3" fill="none" stroke="${EDGE}" stroke-width="1.8"/>
     <rect x="-5" y="-20" width="11" height="10" rx="3.5" fill="${NAIL}" stroke="${EDGE}" stroke-width="1"/><path d="M22 -21v5M24 -9v4" stroke="${EDGE}" stroke-width="1"/></g>`;
-  const ruler = (x, zero) => `${box(x - 10, zero - 150, 20, 160, "#fbeea8", BRASS_EDGE, 1.5, 2)}${Array.from({length: 15}, (_, n) => line(x - 10, zero - n * 10, x - (n % 5 ? 5 : 1), zero - n * 10, K, 1)).join("")}${[0, 10, 20].map(v => `<text x="${x + 3}" y="${zero - v * 5 + 4}" fill="${K}" font-size="10" text-anchor="middle" font-weight="600">${v}</text>`).join("")}`;
+  // A 30 cm ruler, 4 units to 1 cm, with a mark every 2 cm.
+  const ruler = (x, zero) => `${box(x - 10, zero - 126, 20, 134, "#fbeea8", BRASS_EDGE, 1.5, 2)}${Array.from({length: 16}, (_, n) => line(x - 10, zero - n * 8, x - (n % 5 ? 5 : 1), zero - n * 8, K, 1)).join("")}${[0, 10, 20, 30].map(v => `<text x="${x + 3}" y="${zero - v * 4 + 4}" fill="${K}" font-size="10" text-anchor="middle" font-weight="600">${v}</text>`).join("")}`;
   const A = ["#6d4aa0", "#3f2a63"], B = ["#2f7fc1", "#1c4f7c"];
   // One picture: the dropper's arm from the left at the top, the catcher's arm from the right, resting on a bench.
-  const scene = (x, zero, released) => `${place(x, 80, true, fingers)}${place(x, 216, false, fingers)}${ruler(x, zero)}
-    ${place(x, 80, true, palm(...A) + thumb(released ? 30 : 0))}
-    ${box(x + 56, 252, 44, 9, WOOD, BRASS_EDGE)}${line(x + 90, 261, x + 90, 286, STEEL, 5)}
-    ${place(x, 216, false, palm(...B) + thumb(released ? 0 : 30))}`;
+  // top is the y of the picture's top edge. The top of the catcher's index finger is at top + 174.
+  // After the catch the dropper's hand is left out: it no longer matters.
+  const scene = (top, zero, released) => `${released ? "" : place(150, top + 74, true, fingers)}${place(150, top + 186, false, fingers)}${ruler(150, top + zero)}
+    ${released ? "" : place(150, top + 74, true, palm(...A) + thumb(0))}
+    ${box(206, top + 222, 44, 9, WOOD, BRASS_EDGE)}${line(240, top + 231, 240, top + 256, STEEL, 5)}
+    ${place(150, top + 186, false, palm(...B) + thumb(released ? 0 : 30))}`;
+  const T = 226;
   return picture("The ruler drop test",
-    diagram("Two pictures, seen from the side with the palms facing us. Before: the dropper holds the top of a vertical ruler between thumb and fingers. The catcher rests an arm on a bench with the thumb lifted away from the fingers, and the zero mark at the bottom of the ruler is between the thumb and the index finger. Caught: the dropper has let go, the ruler has fallen and the catcher's thumb has closed on it. The distance from the zero mark up to the top of the catcher's thumb is the distance the ruler fell.", `
-      ${lab(160, 18, "before")}${lab(326, 18, "caught")}
-      ${scene(100, 206, false)}${scene(264, 262, true)}
-      ${dashed("M204 193H258M204 262H254", F)}${arrow(211, 193, 211, 262, F, 2.4, true)}
-      ${lab(44, 144, "dropper", "middle", 15)}${lead(44, 128, 44, 121)}
-      ${lab(164, 166, "catcher", "middle", 15)}${lead(164, 170, 164, 192)}
-      ${lab(90, 310, "zero between", "middle", 15)}${lab(90, 329, "thumb and finger", "middle", 15)}
-      ${lab(228, 310, "distance", "middle", 15)}${lab(228, 329, "fallen", "middle", 15)}
-      `, 368, 338),
-    "Rest your arm on the bench. Do not warn the person when you let go. Repeat and take a mean. A bigger distance means a longer reaction time.");
+    diagram("Two pictures, one above the other, seen from the side with the palms facing us. Before: the dropper holds the top of a vertical ruler between thumb and fingers. The catcher rests an arm on a bench with the thumb lifted away from the fingers, and the zero mark at the bottom of the ruler is level with the top of the catcher's index finger. Caught: the ruler has fallen and the catcher's thumb has closed on it. The distance from the zero mark up to the top of the catcher's index finger is the distance the ruler fell.", `
+      ${lab(10, 22, "1 before", "start")}
+      ${scene(0, 174, false)}
+      ${dashed("M84 174H140", F)}
+      ${lab(204, 79, "dropper", "start", 15)}${lead(200, 74, 193, 74)}
+      ${lab(96, 216, "catcher", "end", 15)}${lead(99, 211, 107, 211)}
+      ${lab(84, 252, "zero level with", "middle", 15)}${lab(84, 270, "top of index finger", "middle", 15)}
+      ${line(0, 284, 300, 284, GRID, 2)}
+      ${lab(10, 308, "2 caught", "start")}
+      ${scene(T, 226, true)}
+      ${dashed(`M84 ${T + 174}H113M84 ${T + 226}H140`, F)}${arrow(92, T + 174, 92, T + 226, F, 2.4, true)}
+      ${lab(78, T + 197, "distance", "end", 15)}${lab(78, T + 215, "fallen", "end", 15)}
+      `, 300, T + 262),
+    "Rest your arm on the bench. Do not warn the person when you let go. Read the ruler level with the top of the index finger. Repeat and take a mean. A bigger distance means a longer reaction time.");
 }
 
 export function vectorArrows() {
