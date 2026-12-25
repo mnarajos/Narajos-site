@@ -23,7 +23,7 @@
       }));
     });
   };
-  const docs = "https://github.com/mnarajos/Narajos-site/blob/main/docs/catchup-visual-asset-sources.md";
+  const docs = "/terms/";
   // kind: "drawn" (original figure), "own" (the author's own photograph) or "image" (generated image). Defaults: .svg is drawn, other files are images.
   window.KeystoneGapFigure = (src, width, height, alt, caption, kind) => {
     const k = kind || (/\.svg$/.test(src) ? "drawn" : "image");
