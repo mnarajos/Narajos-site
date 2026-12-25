@@ -22519,6 +22519,231 @@
       "aliases": [],
       "links": [],
       "triple": true
+    },
+    {
+      "id": "SCI-1577",
+      "term": "retina",
+      "sense": "The eye",
+      "definition": "The layer at the back of the eye that contains light receptors.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1578",
+      "term": "accommodation",
+      "sense": "The eye",
+      "definition": "Changing the shape of the lens to focus on near or distant objects.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1579",
+      "term": "lens",
+      "sense": "The eye",
+      "definition": "A transparent structure in the eye that changes shape to focus light on the retina.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1580",
+      "term": "cornea",
+      "sense": "The eye",
+      "definition": "The clear front layer of the eye that refracts light.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1581",
+      "term": "optic nerve",
+      "sense": "The eye",
+      "definition": "The nerve that carries impulses from the retina to the brain.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1582",
+      "term": "sclera",
+      "sense": "The eye",
+      "definition": "The tough white outer layer of the eye.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1583",
+      "term": "iris",
+      "sense": "The eye",
+      "definition": "The coloured part of the eye whose muscles control the size of the pupil.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1584",
+      "term": "pupil",
+      "sense": "The eye",
+      "definition": "The opening in the iris through which light enters the eye.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1585",
+      "term": "ciliary muscles",
+      "sense": "The eye",
+      "definition": "Muscles in the eye that change the shape of the lens.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "ciliary muscle"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1586",
+      "term": "suspensory ligaments",
+      "sense": "The eye",
+      "definition": "Fibres that connect the lens to the ciliary muscles.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "suspensory ligament"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1587",
+      "term": "myopia",
+      "sense": "The eye",
+      "definition": "A focusing defect in which light from distant objects is not focused on the retina.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "short sightedness",
+        "short-sightedness"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1588",
+      "term": "hyperopia",
+      "sense": "The eye",
+      "definition": "A focusing defect in which light from near objects is not focused on the retina.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "long sightedness",
+        "long-sightedness",
+        "hypermetropia"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1589",
+      "term": "diverging lens",
+      "sense": "Optics",
+      "definition": "A lens that makes parallel light rays spread out.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [
+        "concave lens"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1590",
+      "term": "converging lens",
+      "sense": "Optics",
+      "definition": "A lens that brings parallel light rays together to a focus.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [
+        "convex lens"
+      ],
+      "links": [],
+      "triple": true
     }
   ]
 }
