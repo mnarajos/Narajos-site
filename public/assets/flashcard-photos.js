@@ -177,7 +177,11 @@ var PHOTOS={
  longspines:["/assets/flashcard-photos/pad-with-long-spines.webp",900,833,"Close view of a thick, green, flat stem with groups of long, sharp spines.","own"],
  chambers:["/assets/flashcard-photos/spiral-with-chambers.webp",515,530,"A flat piece of dark rock with a large spiral shell shape in it, divided into small chambers.","own"],
  spread:["/assets/flashcard-photos/spread-purple-rods.webp",900,640,"Light micrograph of many separate, short, purple rods of different lengths, spread out on a pale background.","own"],
- darkpatch:["/assets/flashcard-photos/leaf-blue-black-patch.webp",800,800,"A yellow-green leaf on a white tile. One large area near its edge is blue-black.","own"]
+ darkpatch:["/assets/flashcard-photos/leaf-blue-black-patch.webp",800,800,"A yellow-green leaf on a white tile. One large area near its edge is blue-black.","own"],
+ mixedplants:["/assets/flashcard-photos/nettles-and-brambles.webp",900,804,"Many plants growing close together: some with toothed, pointed leaves, some with red and black berries, and some with white flowers.","own"],
+ drooping:["/assets/flashcard-photos/drooping-leaves.webp",900,643,"Large green leaves of a plant in a pot hang limply over the edge of a shelf.","own"],
+ fivehens:["/assets/flashcard-photos/five-different-hens.webp",900,521,"Five hens on grass. One is speckled brown and white, one is white and three are orange-brown.","own"],
+ yellowpatch:["/assets/flashcard-photos/yellow-patches-on-rock.webp",900,727,"Bright yellow-green and pale grey crusts cover parts of a bare, dark rock.","own"]
 };
 var CARDS={
  gcse:[
@@ -275,7 +279,10 @@ var CARDS={
   {key:"ultraviolet",deck:"p6",clue:"Electromagnetic waves from the Sun damaged this skin where the socks did not cover it. They can also cause skin cancer. Which waves are they?",answer:"Ultraviolet",also:["UV", "ultraviolet waves", "ultraviolet radiation", "ultraviolet light"],photos:["redlegs"]},
   {key:"microwaves",deck:"p6",clue:"This dish exchanges signals with spacecraft. It uses electromagnetic waves that are also used to cook food. Which waves are they?",answer:"Microwaves",also:["microwave", "microwave radiation"],photos:["dish"]},
   {key:"nucleus",deck:"b1",clue:"This cell has been stained. The large, dark purple part contains the genetic material and controls the activities of the cell. What is it called?",answer:"Nucleus",also:["the nucleus", "a nucleus"],photos:["purplepart"]},
-  {key:"asexual",deck:"b6",clue:"Tiny new plants are growing on the edges of these leaves. They have only one parent, and no gametes are involved. What type of reproduction is this?",answer:"Asexual",also:["asexual reproduction"],photos:["leafedge", "leafrows"]}
+  {key:"asexual",deck:"b6",clue:"Tiny new plants are growing on the edges of these leaves. They have only one parent, and no gametes are involved. What type of reproduction is this?",answer:"Asexual",also:["asexual reproduction"],photos:["leafedge", "leafrows"]},
+  {key:"osmosis",deck:"b1",clue:"These leaves droop because their cells have lost water. Water can move back into the cells across partially permeable membranes. What is this movement of water called?",answer:"Osmosis",also:[],photos:["drooping"]},
+  {key:"selective",deck:"b6",clue:"These hens look different because humans chose which birds to breed together, over many generations, for useful characteristics. What is this process called?",answer:"Selective breeding",also:["artificial selection"],photos:["fivehens"]},
+  {key:"competition",deck:"b7",clue:"Nettles, brambles and other plants are growing close together here. They all need light, space, water and mineral ions from the soil. What is this interaction called?",answer:"Competition",also:["interspecific competition", "competing"],photos:["mixedplants"]}
  ],
  alevel:[
   {key:"mitochond",deck:"a2",clue:"The long organelle across the centre has a folded inner membrane and is the site of aerobic respiration. What is it called?",answer:"mitochondrion",also:["mitochondria"],photos:["folds"]},
@@ -309,7 +316,7 @@ var CARDS={
   {key:"eutrophic",deck:"a5",clue:"Fertilisers can leach into a lake and cause algae to grow rapidly. Saprobionts then use up the oxygen. What is this process called?",answer:"eutrophication",also:[],photos:["greenlake"]},
   {key:"saprobiont",deck:"a5",clue:"This fungus secretes enzymes onto dead material and absorbs the products of digestion. What type of organism is it?",answer:"saprobiont",also:["saprobionts", "saprobiotic organism"],photos:["treebase"]},
   {key:"sarcomere",deck:"a6",clue:"The thin, dark lines across these myofibrils are Z lines. What is the unit between one Z line and the next called?",answer:"sarcomere",also:["sarcomeres", "a sarcomere"],photos:["stripes"]},
-  {key:"pioneer",deck:"a7",clue:"Lichens like this are among the first organisms to colonise bare rock. What are the first species to colonise called?",answer:"pioneer species",also:["pioneer", "pioneers"],photos:["rockface"]},
+  {key:"pioneer",deck:"a7",clue:"Lichens like this are among the first organisms to colonise bare rock. What are the first species to colonise called?",answer:"pioneer species",also:["pioneer", "pioneers"],photos:["rockface", "yellowpatch"]},
   {key:"intraspec",deck:"a7",clue:"These two coots are the same species, and they are competing for a resource. What type of competition is this?",answer:"intraspecific competition",also:["intraspecific"],photos:["twobirds"]},
   {key:"interspec",deck:"a7",clue:"Swans, gulls and ducks are competing for the same food here. What type of competition is this?",answer:"interspecific competition",also:["interspecific"],photos:["manybirds"]},
   {key:"helix",deck:"a1",clue:"Two polynucleotide chains are held together by hydrogen bonds between complementary base pairs. What is the shape of the DNA molecule called?",answer:"double helix",also:["a double helix", "helix"],photos:["twist"]},

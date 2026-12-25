@@ -608,6 +608,10 @@ Non-commercial licences are allowed by the owner's decision of 22 December 2026 
 | `flashcard-photos/cell-large-purple-part.webp` (900 x 883) | Photo bank `own-311` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE nucleus |
 | `flashcard-photos/spread-purple-rods.webp` (900 x 640) | Photo bank `own-347` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE and Human Biology chromosomes, second photo |
 | `flashcard-photos/leaf-blue-black-patch.webp` (800 x 800) | Photo bank `own-394` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE starch, second photo |
+| `flashcard-photos/nettles-and-brambles.webp` (900 x 804) | Photo bank `own-403` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE competition |
+| `flashcard-photos/drooping-leaves.webp` (900 x 643) | Photo bank `own-410` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE osmosis |
+| `flashcard-photos/five-different-hens.webp` (900 x 521) | Photo bank `own-417` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE selective breeding |
+| `flashcard-photos/yellow-patches-on-rock.webp` (900 x 727) | Photo bank `own-415` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: A-level pioneer species, second photo |
 | `flashcard-photos/leaf-edge-small-plants.webp` (900 x 833) | Photo bank `own-324` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE asexual reproduction |
 | `flashcard-photos/leaf-rows-of-small-plants.webp` (888 x 900) | Photo bank `own-325` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: GCSE asexual reproduction, second photo |
 | `flashcard-photos/pad-with-long-spines.webp` (900 x 833) | Photo bank `own-348` | Dr Narajos | Author's own photograph | Cropped, WebP | Photo flashcards: A-level xerophyte, second photo |
