@@ -171,7 +171,7 @@ export const gcseLearnTextB3 = {
   idea: "This is Higher tier content. In negative feedback, the body responds to a change by returning the conditions to the set point.",
   parts: [
    ["The idea", "This is Higher tier content. The body keeps conditions inside it within narrow limits. If a level rises above the set point, a response lowers it. If it falls below the set point, a response raises it. The response always works against the change, which is why this is called negative feedback."],
-   ["Thyroxine", "The thyroid gland releases the hormone thyroxine. Thyroxine increases the metabolic rate, and it is important for growth and development. When the level of thyroxine in the blood is too high, the body releases less. When the level is too low, the body releases more. This keeps the level near the set point."],
+   ["Thyroxine", "The thyroid gland releases the hormone thyroxine. Thyroxine increases the metabolic rate, and it is important for growth and development. When the level of thyroxine in the blood is too high, the body releases less. When the level is too low, the body releases more. This keeps the level near the set point, as the diagram below shows."],
    ["Adrenaline", "The adrenal glands release adrenaline in times of fear or stress. Adrenaline increases the heart rate. This delivers more oxygen and glucose to the brain and muscles, which prepares the body for 'fight or flight'. The photo below shows animals using their muscles at full speed."]
   ],
   watch: "Negative does not mean bad. It means that the response reverses the change.",
@@ -229,7 +229,7 @@ export const gcseLearnTextB3 = {
  "b6-meiosis": {
   idea: "Meiosis is cell division that makes gametes, each with half the number of chromosomes of a body cell.",
   parts: [
-   ["Where and what", "Meiosis happens in the reproductive organs, which are the ovaries and testes in humans. A cell with the full set of chromosomes copies its genetic information. It then divides twice to form four gametes. Each gamete has a single set of chromosomes."],
+   ["Where and what", "Meiosis happens in the reproductive organs, which are the ovaries and testes in humans. A cell with the full set of chromosomes copies its genetic information. It then divides twice to form four gametes. Each gamete has a single set of chromosomes. The diagram below shows the stages."],
    ["Different gametes", "The four gametes are genetically different from each other and from the parent cell. This is a source of variation. A human gamete has 23 chromosomes, and a human body cell has 46."],
    ["Fertilisation", "In fertilisation, a sperm and an egg fuse. The new cell has the full set of 46 chromosomes. It divides by mitosis and the number of cells increases. As the embryo develops, the cells differentiate. The photo below shows a human egg soon after fertilisation."]
   ],
@@ -304,7 +304,7 @@ export const gcseLearnTextB3 = {
   idea: "In genetic engineering, a gene from one organism is transferred into the cells of another organism to give it a useful characteristic.",
   parts: [
    ["The process", "A gene is 'cut out' from the chromosome of one organism and transferred to the cells of another organism, often at an early stage of development. The organism then develops with the new characteristic."],
-   ["Higher tier: the details", "Enzymes are used to isolate the gene. The gene is inserted into a vector, which is usually a bacterial plasmid or a virus. The vector carries the gene into the target cells."],
+   ["Higher tier: the details", "Enzymes are used to isolate the gene. The gene is inserted into a vector, which is usually a bacterial plasmid or a virus. The vector carries the gene into the target cells. The diagram below shows how this is done to make human insulin."],
    ["Uses", "Bacterial cells have been engineered to make human insulin for people with diabetes. The photo below shows insulin made in this way. Crops have been engineered to be resistant to insects, to herbicides or to disease, or to produce bigger fruit. These crops are called genetically modified (GM) crops, and they can give a higher yield."],
    ["Concerns", "Some people worry about the effect of GM crops on populations of wild flowers and insects. Some people also think that the effects of eating GM crops on human health have not been fully explored. Scientists test GM crops for these risks. To write about an objection, give the concern with its reason, then give the other view, such as a higher yield to feed more people."]
   ],
@@ -460,7 +460,7 @@ export const gcseLearnTextB3 = {
   parts: [
    ["What the nervous system does", "The nervous system lets humans react to their surroundings and coordinate their behaviour. Receptors detect a stimulus, which is a change in the surroundings. Information passes along neurones as electrical impulses to the central nervous system (CNS). The CNS is the brain and the spinal cord. The scan below shows part of the CNS."],
    ["From stimulus to response", "The CNS coordinates the response. It sends impulses to an effector. An effector is a muscle, which contracts, or a gland, which secretes a hormone. The order is: stimulus → receptor → coordinator → effector → response."],
-   ["Reflex actions", "A reflex action is automatic and rapid. It does not involve the conscious part of the brain. So it protects the body from harm. The pathway is called a reflex arc: receptor → sensory neurone → relay neurone → motor neurone → effector. The flow chart below shows it."],
+   ["Reflex actions", "A reflex action is automatic and rapid. It does not involve the conscious part of the brain. So it protects the body from harm. The pathway is called a reflex arc: receptor → sensory neurone → relay neurone → motor neurone → effector. The diagram below shows it."],
    ["Synapses", "A synapse is the gap between two neurones. An electrical impulse cannot cross the gap. Instead, a chemical is released from the first neurone. It diffuses across the gap. Then it starts a new electrical impulse in the next neurone. The diagram below shows a synapse."],
    ["Measuring reaction time", "In the ruler drop test, one person drops a ruler and another catches it. A shorter distance on the ruler shows a shorter reaction time. Repeat the test several times and calculate a mean. To test a factor such as caffeine, change only that factor and keep everything else the same."]
   ],
