@@ -5953,9 +5953,10 @@
         "gcse"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0362",
@@ -24318,6 +24319,131 @@
       "aliases": [],
       "links": [],
       "triple": true
+    },
+    {
+      "id": "SCI-1686",
+      "term": "halide ion",
+      "sense": "Chemistry",
+      "definition": "A negatively charged ion formed from a halogen atom, such as chloride, bromide or iodide.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1687",
+      "term": "chloride ion",
+      "sense": "Chemistry",
+      "definition": "A chlorine atom that has gained one electron, forming Cl⁻.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [
+        "chloride"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1688",
+      "term": "bromide ion",
+      "sense": "Chemistry",
+      "definition": "A bromine atom that has gained one electron, forming Br⁻.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [
+        "bromide"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1689",
+      "term": "iodide ion",
+      "sense": "Chemistry",
+      "definition": "An iodine atom that has gained one electron, forming I⁻.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [
+        "iodide"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1690",
+      "term": "sulfate ion",
+      "sense": "Chemistry",
+      "definition": "A negatively charged ion with the formula SO₄²⁻.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [
+        "sulfate"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1691",
+      "term": "carbonate ion",
+      "sense": "Chemistry",
+      "definition": "A negatively charged ion with the formula CO₃²⁻.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [
+        "carbonate"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1692",
+      "term": "flame emission spectroscopy",
+      "sense": "Chemistry",
+      "definition": "An instrumental method that analyses light emitted by a sample in a flame to identify metal ions and measure their concentrations.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [
+        "flame spectroscopy"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1693",
+      "term": "line spectrum",
+      "sense": "Chemistry",
+      "definition": "A pattern of separate lines at particular wavelengths of light.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/chemical-analysis",
+      "aliases": [],
+      "links": []
     }
   ]
 }

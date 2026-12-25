@@ -11360,6 +11360,266 @@
       "definition": "A simple sugar that cells use in respiration.",
       "result": "fixed",
       "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-011",
+      "q": "What colour flame do lithium compounds produce?",
+      "a": "Crimson",
+      "entry": "SCI-0361",
+      "definition": "A test where metal ions give characteristic colours when heated in a flame.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-012",
+      "q": "What colour flame do sodium compounds produce?",
+      "a": "Yellow",
+      "entry": "SCI-0361",
+      "definition": "A test where metal ions give characteristic colours when heated in a flame.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-013",
+      "q": "What colour flame do potassium compounds produce?",
+      "a": "Lilac",
+      "entry": "SCI-0361",
+      "definition": "A test where metal ions give characteristic colours when heated in a flame.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-014",
+      "q": "What colour flame do calcium compounds produce?",
+      "a": "Orange-red",
+      "entry": "SCI-0361",
+      "definition": "A test where metal ions give characteristic colours when heated in a flame.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-015",
+      "q": "What colour flame do copper compounds produce?",
+      "a": "Green",
+      "entry": "SCI-0361",
+      "definition": "A test where metal ions give characteristic colours when heated in a flame.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-016",
+      "q": "What can make flame tests difficult to interpret for a mixture of ions?",
+      "a": "One flame colour can mask another",
+      "entry": "SCI-0361",
+      "definition": "A test where metal ions give characteristic colours when heated in a flame.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-017",
+      "q": "What solution is added to test for aluminium, calcium and magnesium ions?",
+      "a": "Sodium hydroxide",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a test result or advantage rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-018",
+      "q": "What colour precipitate do aluminium, calcium and magnesium ions form with sodium hydroxide?",
+      "a": "White",
+      "entry": "SCI-0696",
+      "definition": "An insoluble solid produced when ions in solution react.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-019",
+      "q": "Which of the white precipitates dissolves in excess sodium hydroxide: aluminium, calcium or magnesium hydroxide?",
+      "a": "Aluminium hydroxide",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a test result or advantage rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-020",
+      "q": "What colour precipitate do copper(II) ions form with sodium hydroxide?",
+      "a": "Blue",
+      "entry": "SCI-0696",
+      "definition": "An insoluble solid produced when ions in solution react.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-021",
+      "q": "What colour precipitate do iron(II) ions form with sodium hydroxide?",
+      "a": "Green",
+      "entry": "SCI-0696",
+      "definition": "An insoluble solid produced when ions in solution react.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-022",
+      "q": "What colour precipitate do iron(III) ions form with sodium hydroxide?",
+      "a": "Brown",
+      "entry": "SCI-0696",
+      "definition": "An insoluble solid produced when ions in solution react.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-023",
+      "q": "What gas is released when a carbonate reacts with a dilute acid?",
+      "a": "Carbon dioxide",
+      "entry": "SCI-1691",
+      "definition": "A negatively charged ion with the formula CO₃²⁻.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-024",
+      "q": "What happens to limewater when carbon dioxide is bubbled through it?",
+      "a": "It turns cloudy",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a test result or advantage rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-025",
+      "q": "What reagent is added to acidified solution to test for halide ions?",
+      "a": "Silver nitrate",
+      "entry": "SCI-1686",
+      "definition": "A negatively charged ion formed from a halogen atom, such as chloride, bromide or iodide.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-026",
+      "q": "Which dilute acid is used before adding silver nitrate in a halide test?",
+      "a": "Nitric acid",
+      "entry": "SCI-1686",
+      "definition": "A negatively charged ion formed from a halogen atom, such as chloride, bromide or iodide.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-027",
+      "q": "What colour precipitate is formed in the test for chloride ions?",
+      "a": "White",
+      "entry": "SCI-1687",
+      "definition": "A chlorine atom that has gained one electron, forming Cl⁻.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-028",
+      "q": "What colour precipitate is formed in the test for bromide ions?",
+      "a": "Cream",
+      "entry": "SCI-1688",
+      "definition": "A bromine atom that has gained one electron, forming Br⁻.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-029",
+      "q": "What colour precipitate is formed in the test for iodide ions?",
+      "a": "Yellow",
+      "entry": "SCI-1689",
+      "definition": "An iodine atom that has gained one electron, forming I⁻.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-030",
+      "q": "What solution is added to an acidified solution to test for sulfate ions?",
+      "a": "Barium chloride",
+      "entry": "SCI-1690",
+      "definition": "A negatively charged ion with the formula SO₄²⁻.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-031",
+      "q": "Which dilute acid is used before adding barium chloride in the sulfate test?",
+      "a": "Hydrochloric acid",
+      "entry": "SCI-1690",
+      "definition": "A negatively charged ion with the formula SO₄²⁻.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-032",
+      "q": "What colour precipitate is formed in a positive test for sulfate ions?",
+      "a": "White",
+      "entry": "SCI-1690",
+      "definition": "A negatively charged ion with the formula SO₄²⁻.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-033",
+      "q": "What instrumental method identifies metal ions using light emitted by a sample in a flame?",
+      "a": "Flame emission spectroscopy",
+      "entry": "SCI-1692",
+      "definition": "An instrumental method that analyses light emitted by a sample in a flame to identify metal ions and measure their concentrations.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-034",
+      "q": "Name an advantage of instrumental methods over chemical tests.",
+      "a": "They can be more accurate, sensitive or rapid",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a test result or advantage rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-035",
+      "q": "What pattern of light is analysed in flame emission spectroscopy?",
+      "a": "A line spectrum",
+      "entry": "SCI-1693",
+      "definition": "A pattern of separate lines at particular wavelengths of light.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "c8-036",
+      "q": "What can a flame emission spectrum reveal about metal ions in a solution?",
+      "a": "Their identities and concentrations",
+      "entry": "SCI-1692",
+      "definition": "An instrumental method that analyses light emitted by a sample in a flame to identify metal ions and measure their concentrations.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a test result, reagent or related fact."
     }
   ]
 }
