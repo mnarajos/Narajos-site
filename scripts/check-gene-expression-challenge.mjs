@@ -18,7 +18,7 @@ assert.equal(translate(transcribe('TAC CTT CCG ATT TCC ATT')),'Met–Glu–Gly')
 assert.equal(translate(transcribe('TAC CTT CCG GAA TAC ATT')),'Met–Glu–Gly–Leu–Met');
 assert.equal((30/45).toFixed(2),'0.67');assert.equal((9/20).toFixed(2),'0.45');
 for(const value of ['AUG GCU UUG AAG GUU AA','not every later amino acid must change','does not establish that it does']) assert(challenge.includes(value),value);
-for(const value of ['AUG GAA GGC CUU AGG UAA','Met–Glu–Gly–Leu–Arg','0.67','0.45','does not establish a person\'s phenotype']) assert(assignment.includes(value),value);
+for(const value of ['AUG GAA GGC CUU AGG UAA','Met, Glu, Gly, Leu, Arg','0.67','0.45','is <u>not</u> proven']) assert(assignment.includes(value),value);
 const {server,base}=await servePublic();const browser=readPracticeContent(await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{}));const errors=[];
 try {for(const width of [320,1280]){
  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});page.on('pageerror',e=>errors.push(e.message));
@@ -35,7 +35,7 @@ try {for(const width of [320,1280]){
  if(width===320){await page.getByRole('button',{name: "Show answer", exact: true }).waitFor({timeout:12000});await page.getByRole('button',{name: "Show answer", exact: true }).press('Enter');assert.match(await page.locator('.osm-hints').innerText(),/GCT → GCC/);}
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await page.screenshot({path:`/tmp/gene-challenge-${width}.png`,fullPage:true});
  await page.goto(`${base}/alevel/gene-expression-challenge/#gene-expression-challenge?route=challenge&task=challenge-delete`);await page.getByRole('heading',{name:'A deleted base'}).waitFor();await page.locator('textarea').fill('The reading frame shifts.');await page.getByRole('button',{name:'Review answer'}).press('Enter');assert.match(await page.locator('.osm-feedback').innerText(),/AUG GCU UUG AAG GUU AA/);await page.getByRole('link',{name:/Continue: What does the evidence show/}).press('Enter');await page.getByRole('heading',{name:'What does the evidence show?'}).waitFor();await page.locator('textarea').fill('One sample cannot prove equal function.');await page.getByRole('button',{name:'Review answer'}).press('Enter');assert.match(await page.locator('.osm-feedback').innerText(),/do not prove.*identical function/i);
- await page.goto(`${base}/alevel/independent-practice/gene-expression-evidence/`);await page.getByRole('heading',{name:'From DNA to protein evidence'}).waitFor();
- await page.getByText('Supplied mRNA codon key').press('Enter');assert(await page.getByText('GAA, GAG').isVisible());await page.locator('summary[aria-label="Review answer 1"]').press('Enter');assert.match(await page.locator('#strands').innerText(),/ATG GAA GGC CTT AGG TAA/);
+ await page.goto(`${base}/alevel/independent-practice/gene-expression-evidence/`);await page.getByRole('heading',{name:'DNA to protein',level:1}).waitFor();
+ assert(await page.getByRole('cell',{name:'Glu'}).isVisible());await page.locator('details.answer summary').first().press('Enter');assert.match(await page.locator('#strands').innerText(),/AUG GAA GGC CUU AGG UAA/);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await page.screenshot({path:`/tmp/gene-assignment-${width}.png`,fullPage:true});await page.close();
 }assert.deepEqual(errors,[]);console.log('Topic 4 strand coding, mutation and evidence: sequences, arithmetic, challenge feedback/return and 320/1280px passed.');}finally{await browser.close();await new Promise(r=>server.close(r));}

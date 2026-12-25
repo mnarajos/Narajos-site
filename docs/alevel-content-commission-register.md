@@ -1822,3 +1822,7 @@ The three Topic 2 pages were rewritten for the model in `docs/independent-practi
 ## Topic 1 Independent Practice rewrite (25 December 2026)
 
 The three Topic 1 pages were rewritten for the model in `docs/independent-practice.md`. Addresses are unchanged. `enzyme-rate-evidence` is now "Enzyme rates and inhibitors" (19 marks). `polymer-evidence` is "Polysaccharides and enzymes" (22 marks). `replication-evidence` is "DNA replication" (18 marks, adds the mechanism of replication and base percentages). Earlier descriptions of these three pages in this register are history.
+
+## Topic 4 and Topic 5 Independent Practice rewrite (25 December 2026)
+
+The last four pages were rewritten for the model in `docs/independent-practice.md`. Addresses are unchanged. `diversity-evidence` is now "Species diversity" (21 marks), `gene-expression-evidence` is "DNA to protein" (19 marks, adds transcription and tRNA), `nutrient-cycles` is "Nutrient cycles" (20 marks, adds eutrophication) and `productivity-evidence` is "Productivity and farming" (20 marks). Investigation design, welfare and fertiliser decision questions were removed from these pages. Earlier descriptions of these four pages in this register are history.
