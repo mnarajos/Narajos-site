@@ -8409,6 +8409,10 @@ The 68 labelled figures used in A-level Revise questions were looked at at phone
 - **Tap questions:** every target was checked against its figure. Targets moved in the Krebs cycle and nitrogen cycle questions.
 - **Check:** `scripts/check-alevel-revise-figure-labels.mjs` fails if a label is too small, runs out of the drawing or overlaps another label.
 
+## 25 December 2026: Human Biology lesson drawings checked by eye
+
+341 drawings collected from the Human Biology lessons were looked at, with an added automatic search for lines running through words. Five layout faults were corrected: words overlapping shapes on the lymph-node biopsy drawing; crowded labels on the inflamed joint; the O₂ label lying across the barrier layers; the epithelial lining label crossed by cell borders; and "Synaptic cleft" touching the left edge. No scientific content changed.
+
 ## 25 December 2026: GCSE Chemistry and Physics Learn drawings checked by eye
 
 - Motor coil (P7): the old drawing showed the coil turning about an axis that ran from pole to pole, which those two forces cannot do. Redrawn as a view from one end, with current towards and away from the reader.
