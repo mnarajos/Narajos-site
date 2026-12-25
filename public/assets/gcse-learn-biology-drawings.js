@@ -1,7 +1,7 @@
 // Drawn figures for the written GCSE Biology Learn pages, added or redrawn on 25 December 2026.
 // Rules: docs/diagram-standard.md and the 25 December entry in docs/scientific-diagram-audit.md.
 // Labels are names in lower case. Water is a blue wavy arrow. Other moving substances have thin wavy arrows in another colour.
-import { diagram, picture, waterBlue } from "./catchup-models.js";
+import { diagram, node, picture, waterBlue } from "./catchup-models.js";
 
 const K = "#000", CELL = "#fbeee9", CELL_EDGE = "#b0735f", PLANT = "#e4f1dd", PLANT_EDGE = "#4f7f55";
 const ORANGE = "#b4540a", GREEN = "#2f6f3a", PURPLE = "#6d4a94", BLUE = "#2f6db0", RED = "#b23a2f";
@@ -11,6 +11,15 @@ const lead = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${K
 const path = (d, stroke, width = 2, fill = "none", more = "") => `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
 const dot = (x, y, r, fill, stroke = "none", width = 1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`;
 const number = (x, y, value) => dot(x, y, 11, "#fff", K, 1.2) + lab(x, y + 5.5, value, "middle", K, 16);
+
+// A figure whose caption is a numbered sequence, matching the numbers in the drawing, with an optional closing note.
+function sequence(title, drawing, stages, note) {
+  const figure = picture(title, drawing), list = node("ol");
+  list.style.cssText = "margin:.35rem 0;padding-left:1.4rem";
+  list.append(...stages.map(stage => node("li", stage)));
+  figure.querySelector("figcaption").append(list, ...(note ? [node("span", note)] : []));
+  return figure;
+}
 
 // A wavy arrow in any direction. The head is a clean point at (x2, y2).
 function wavy(x1, y1, x2, y2, colour, width = 2.2) {
@@ -65,7 +74,7 @@ const cross = (x, y, h, colour, tip) => path(`M${x - 6} ${y - h}Q${x + 1} ${y} $
   (tip ? path(`M${x + 3.4} ${y + h * .42}Q${x + 4.5} ${y + h * .7} ${x + 6} ${y + h}`, tip, 5) : "");
 export function meiosisStages() {
   const cell = (x, y, r) => dot(x, y, r, CELL, CELL_EDGE, 2);
-  return picture("How meiosis makes gametes",
+  return sequence("How meiosis makes gametes",
     diagram("Four stages of meiosis. 1: a cell with four chromosomes, a long pair and a short pair. 2: the chromosomes have been copied, so each has two strands. 3: the cell has divided into two cells, each with one long and one short copied chromosome. 4: both cells have divided again, giving four gametes. Each gamete has two single chromosomes, one long and one short, and all four gametes are different.", `
       ${number(16, 46, 1)}${cell(160, 46, 40)}${rod(140, 46, 20, M)}${rod(154, 46, 20, F)}${rod(168, 46, 11, M)}${rod(182, 46, 11, F)}
       ${straight(160, 90, 160, 112)}
@@ -76,13 +85,14 @@ export function meiosisStages() {
       ${number(16, 352, 4)}${[[68, M, null, F], [132, M, F, F], [196, F, null, M], [260, F, M, M]].map(([x, a, t, b]) => cell(x, 352, 28) + rod(x - 7, 352, 17, a, t) + rod(x + 8, 352, 9, b)).join("")}
       ${lab(164, 404, "gametes")}
       `, 320, 412),
-    "1: a cell with two pairs of chromosomes. 2: the chromosomes are copied. 3: the cell divides once. 4: both cells divide again, making four gametes. Each gamete has half the number of chromosomes, and all four are genetically different. Only four chromosomes are shown. A human body cell has 46, so a human gamete has 23.");
+    ["The cell has two pairs of chromosomes.", "The chromosomes are copied.", "The cell divides once.", "Both cells divide again, making four gametes."],
+    "Each gamete has half the number of chromosomes, and all four are genetically different. Only four chromosomes are shown. A human body cell has 46, so a human gamete has 23.");
 }
 
 export function insulinGeneTransfer() {
   const GENE = "#2f8f4e", DNA = "#8a93b8", ring = (x, y, r, gene) => path(`M${n(x + r * Math.sin(.55))} ${n(y - r * Math.cos(.55))}A${r} ${r} 0 1 1 ${n(x - r * Math.sin(.55))} ${n(y - r * Math.cos(.55))}`, ORANGE, 5) +
     (gene ? path(`M${n(x - r * Math.sin(.55))} ${n(y - r * Math.cos(.55))}A${r} ${r} 0 0 1 ${n(x + r * Math.sin(.55))} ${n(y - r * Math.cos(.55))}`, GENE, 6.5) : "");
-  return picture("Putting the human insulin gene into bacteria",
+  return sequence("Putting the human insulin gene into bacteria",
     diagram("Four stages. 1: the insulin gene is part of a length of human DNA and is cut out by enzymes. 2: a plasmid, a ring of DNA from a bacterium, has been cut open, and the gene is beside it. 3: the gene is now part of the plasmid ring. 4: the plasmid is inside a bacterium, which makes insulin.", `
       ${number(14, 44, 1)}${path("M40 44H308", DNA, 8, "none", 'style="stroke-linecap:butt"')}${path("M140 44H200", GENE, 8, "none", 'style="stroke-linecap:butt"')}
       ${path("M140 32V56M200 32V56", K, 1.6, "none", 'stroke-dasharray="4 3"')}
@@ -97,7 +107,8 @@ export function insulinGeneTransfer() {
       ${wavy(222, 324, 284, 324, BLUE)}${[[292, 312], [304, 326], [290, 338]].map(([x, y]) => dot(x, y, 4.5, "#a9c8ea", BLUE, 1.4)).join("")}
       ${lab(284, 366, "insulin", "middle", BLUE)}${lab(150, 398, "bacterium")}
       `, 320, 408),
-    "1: enzymes cut the insulin gene out of human DNA. 2: a plasmid is cut open. 3: the gene is joined into the plasmid, which is the vector. 4: the plasmid is put into a bacterium. The bacterium now makes human insulin. Not to scale.");
+    ["Enzymes cut the insulin gene out of human DNA.", "A plasmid is cut open.", "The gene is joined into the plasmid, which is the vector.", "The plasmid is put into a bacterium. The bacterium now makes human insulin."],
+    "Not to scale.");
 }
 
 export function carbonCycle() {
