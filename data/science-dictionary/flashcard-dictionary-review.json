@@ -13050,6 +13050,26 @@
       "definition": "A bond linking one polymer chain to another.",
       "result": "fixed",
       "reason": "The dictionary defines the term; this card asks for a procedure, reaction or property."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-023",
+      "q": "Name an indicator suitable for a strong acid–strong alkali titration.",
+      "a": "Phenolphthalein",
+      "entry": "SCI-0454",
+      "definition": "A substance that changes colour to give information about a solution, often its pH.",
+      "result": "fixed",
+      "reason": "The dictionary defines the indicator; the card asks about its suitability for titration. AQA 8462 specimen Paper 1 Higher Q08.3 accepts phenolphthalein, methyl orange or litmus and rejects universal indicator."
+    },
+    {
+      "course": "gcse",
+      "id": "c4-024",
+      "q": "Which general pH indicator is unsuitable for identifying a precise titration end point?",
+      "a": "Universal indicator",
+      "entry": "SCI-1571",
+      "definition": "A mixture of indicators that shows different colours across the pH scale.",
+      "result": "fixed",
+      "reason": "The dictionary defines the indicator; the card asks about its suitability for titration. AQA 8462 specimen Paper 1 Higher Q08.3 accepts phenolphthalein, methyl orange or litmus and rejects universal indicator."
     }
   ]
 }

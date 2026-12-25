@@ -93,7 +93,9 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["How is the volume delivered from a burette calculated?","Final reading minus initial reading",["final reading - initial reading","final minus initial"],"F","triple"],
  ["In a titration, what is added to the solution in the flask to show the end point?","Indicator",["an indicator"],"F","triple"],
  ["How should solution be added from the burette close to the end point?","Drop by drop",["dropwise","one drop at a time","slowly dropwise"],"F","triple"],
- ["What word describes repeat titres that are close together?","Concordant",["concordant results","concordant titres"],"F","triple"]
+ ["What word describes repeat titres that are close together?","Concordant",["concordant results","concordant titres"],"F","triple"],
+ ["Name an indicator suitable for a strong acid–strong alkali titration.","Phenolphthalein",["methyl orange","litmus"],"F","triple"],
+ ["Which general pH indicator is unsuitable for identifying a precise titration end point?","Universal indicator",["universal"],"F","triple"]
  ],
  c5:[
  ["What happens to the surroundings in an exothermic reaction?","They gain energy and become warmer"],
