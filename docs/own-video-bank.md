@@ -14,7 +14,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 
 - **Picking up an unplaced clip.** "Possible use" notes are suggestions, not instructions. Check `public/assets/lesson-animation.js` and the lesson files first, watch the clip before captioning, apply the places and blur rules, check AQA wording, and update this file with where it was placed. Clips play muted.
 
-## Files (57)
+## Files (61)
 
 | File | Size (px) | Length | What is shown |
 | --- | --- | --- | --- |
@@ -75,6 +75,10 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 | `own-cockroach-tracheae-wide.mp4` | 720 x 1280 | 32.4 s | the same preparation at lower power: whole tracheae, with side branches and folds. |
 | `own-winged-ants-leaving-nest.mp4` | 720 x 1280 | 4.9 s | winged ants and small orange-brown wingless ants walking over a stone beside a plant. Possible use: social insects; variation within one species (KS3, GCSE b6, b7). Species not identified. No place. |
 | `own-grey-squirrel-foraging.mp4` | 720 x 1280 | 12.0 s | grey squirrel digging in fallen conifer needles in a garden (the parts filmed through a window frame are cut). Possible use: non-native species and competition (GCSE b7, A-level). Garden: no place. |
+| `own-small-water-animals-swimming.mp4` | 720 x 1280 | 14.5 s | several tiny, pale animals swimming in jerks just below the surface of pond-type water; some seem to have thin branches or a forked tail. They look like water fleas or copepods. ASK Dr Narajos before naming them. Possible use: sampling water, food chains, primary consumers (trimmed to the sharper second half). Added 25 December 2026. |
+| `own-small-shrimp-like-animal.mp4` | 720 x 1280 | 7.7 s | one small, see-through, shrimp-like animal with dark eyes on stalks, resting on the bottom of a tank beside green leaves; its insides show through its body. ASK Dr Narajos before naming it. Possible use: arthropods, transparent bodies, aquatic habitats. Added 25 December 2026. |
+| `own-woodlouse-underside-walking.mp4` | 960 x 540 | 16.7 s | a pale woodlouse walking on clear plastic, filmed from below: the jointed legs and the plates of the body show clearly. Possible use: arthropods, jointed legs, gas exchange in a crustacean on land, choice-chamber context. Species not confirmed. Added 25 December 2026. |
+| `own-millipede-walking-into-gap.mp4` | 720 x 1280 | 7.0 s | a black millipede walks over a paving slab and along the dark gap between two slabs. Possible use: response to a stimulus (moving towards dark or cover), arthropod classification. Do not say why it moves there: that is not known (trimmed to leave out a shadow). No place. Added 25 December 2026. |
 
 ## Clips placed on lessons
 

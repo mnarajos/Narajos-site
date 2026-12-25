@@ -176,7 +176,8 @@ var PHOTOS={
  leafrows:["/assets/flashcard-photos/leaf-rows-of-small-plants.webp",888,900,"Thick green leaves with toothed edges. Rows of tiny plants are growing on the edge of the largest leaf.","own"],
  longspines:["/assets/flashcard-photos/pad-with-long-spines.webp",900,833,"Close view of a thick, green, flat stem with groups of long, sharp spines.","own"],
  chambers:["/assets/flashcard-photos/spiral-with-chambers.webp",515,530,"A flat piece of dark rock with a large spiral shell shape in it, divided into small chambers.","own"],
- spread:["/assets/flashcard-photos/spread-purple-rods.webp",900,640,"Light micrograph of many separate, short, purple rods of different lengths, spread out on a pale background.","own"]
+ spread:["/assets/flashcard-photos/spread-purple-rods.webp",900,640,"Light micrograph of many separate, short, purple rods of different lengths, spread out on a pale background.","own"],
+ darkpatch:["/assets/flashcard-photos/leaf-blue-black-patch.webp",800,800,"A yellow-green leaf on a white tile. One large area near its edge is blue-black.","own"]
 };
 var CARDS={
  gcse:[
@@ -193,7 +194,7 @@ var CARDS={
   {key:"alveoli",deck:"b2",clue:"This is lung tissue, seen with an electron microscope. Oxygen diffuses from these air sacs into the blood. What are they called?",answer:"Alveoli",also:["alveolus"],photos:["hollows"]},
   {key:"xylem",deck:"b2",clue:"The large cells with red walls are dead and hollow. They form tubes that carry water and mineral ions to the leaves. What is this tissue called?",answer:"Xylem",also:["xylem tissue","xylem vessels","xylem vessel"],photos:["redwalls","stemwide"]},
   {key:"blackspot",deck:"b3",clue:"This fungal disease causes purple or dark patches on the leaves of roses. The leaves often turn yellow and drop early. Which disease is it?",answer:"Rose black spot",also:["black spot"],photos:["roseleaves"]},
-  {key:"starch",deck:"b4",clue:"Iodine solution was added to this leaf. Some parts turned blue-black. Which substance is in those parts?",answer:"Starch",also:[],photos:["testedleaf"]},
+  {key:"starch",deck:"b4",clue:"Iodine solution was added to this leaf. Some parts turned blue-black. Which substance is in those parts?",answer:"Starch",also:[],photos:["testedleaf", "darkpatch"]},
   {key:"quadrat",deck:"b7",clue:"This square frame is used to count the organisms in a small, known area. What is it called?",answer:"Quadrat",also:["quadrats","a quadrat"],photos:["frame"]},
   {key:"potassium",deck:"c1",clue:"This Group 1 metal reacts with water, and the gas burns with a lilac flame. Which metal is it?",answer:"Potassium",also:[],photos:["lilacflame"]},
   {key:"filtration",deck:"c1",clue:"This method separates an insoluble solid from a liquid. What is it called?",answer:"Filtration",also:["filtering"],photos:["funnel"]},
