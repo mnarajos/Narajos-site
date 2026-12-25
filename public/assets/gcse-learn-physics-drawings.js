@@ -356,18 +356,24 @@ export function distanceTimeGraph() {
 }
 
 export function rulerDrop() {
-  // Finger and thumb of the catcher, seen from the front, either side of the ruler.
-  const catcher = (x, y, gap) => `${box(x - gap - 34, y - 9, 34, 18, SKIN, "#a9714b", 2, 9)}${box(x + gap, y - 9, 34, 18, SKIN, "#a9714b", 2, 9)}`;
-  const ruler = (x, zero) => `${box(x - 12, zero - 150, 24, 160, "#fbeea8", BRASS_EDGE, 1.5, 2)}${Array.from({length: 16}, (_, n) => line(x - 12, zero - n * 9, x - (n % 5 ? 6 : 1), zero - n * 9, K, 1)).join("")}${lab(x + 3, zero + 5, "0", "middle", 13)}`;
+  // A hand seen from the side. The first finger passes behind the ruler and the thumb in front of it.
+  const EDGE = "#8d5a3b";
+  const limb = (d, w) => `<path d="${d}" fill="none" stroke="${EDGE}" stroke-width="${w + 3}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${SKIN}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const behind = (arm) => `${limb(`M46 8L${arm} 10`, 27)}${limb("M40 16q-12 2 -16 10", 9)}${limb("M46 20q-10 4 -13 12", 9)}${limb("M48 2C32 -10 4 -10 -17 -1", 11)}<path d="M28 -6C46 -14 66 -6 66 8C66 22 48 26 34 20Z" fill="${SKIN}" stroke="${EDGE}" stroke-width="1.5"/>`;
+  const thumb = `${limb("M50 17C36 22 14 17 -1 9", 13)}<ellipse cx="1" cy="8" rx="6" ry="3.6" transform="rotate(27 1 8)" fill="#fbe3d5" stroke="${EDGE}" stroke-width="1"/><path d="M36 8q10 -2 16 4" fill="none" stroke="${EDGE}" stroke-width="1.2"/>`;
+  const at = (x, y, part, flip = false) => `<g transform="translate(${x} ${y})${flip ? " scale(-1 1)" : ""}">${part}</g>`;
+  const ruler = (x, zero) => `${box(x - 11, zero - 150, 22, 160, "#fbeea8", BRASS_EDGE, 1.5, 2)}${Array.from({length: 16}, (_, n) => line(x - 11, zero - n * 10, x - (n % 5 ? 6 : 2), zero - n * 10, K, 1)).slice(0, 15).join("")}${[0, 10, 20].map(v => `<text x="${x + 2}" y="${zero - v * 5 + (v ? 4 : -2)}" fill="${K}" font-size="11" text-anchor="middle" font-weight="600">${v}</text>`).join("")}`;
+  const bench = (x, y) => `${box(x, y, 66, 10, WOOD, BRASS_EDGE)}${line(x + 56, y + 10, x + 56, y + 52, STEEL, 5)}`;
   return picture("The ruler drop test",
-    diagram("Left: before the drop, the zero mark of a vertical ruler is level with the finger and thumb, which are open either side of it. Right: after the drop, the finger and thumb have closed on the ruler higher up the scale. The distance from the zero mark to the catch is the distance the ruler fell.", `
-      ${lab(80, 18, "before")}${lab(230, 18, "caught")}
-      ${ruler(80, 188)}${catcher(80, 188, 22)}
-      ${ruler(230, 264)}${catcher(230, 188, 12)}
-      ${dashed("M172 188H218M186 264H218", F)}${arrow(180, 188, 180, 264, F, 2.4, true)}${lab(170, 222, "distance", "end", 15)}${lab(170, 241, "fallen", "end", 15)}
-      ${lab(80, 276, "zero level with")}${lab(80, 296, "finger and thumb")}
-      `, 320, 304),
-    "Do not warn the person when you let go. Repeat and take a mean. A bigger distance means a longer reaction time.");
+    diagram("Left: one person holds the top of a vertical ruler. A second person rests their arm on a bench, with their first finger and thumb open either side of the zero mark at the bottom of the ruler. Right: the ruler has been dropped and the finger and thumb have closed on it higher up the scale. The distance from the zero mark to the catch is the distance the ruler fell.", `
+      ${lab(66, 18, "before")}${lab(246, 18, "caught")}
+      ${bench(104, 235)}${at(66, 210, behind(96))}${at(66, 84, behind(48), true)}${ruler(66, 210)}${at(66, 210, thumb)}${at(66, 84, thumb, true)}
+      ${bench(250, 235)}${at(222, 210, behind(82))}${ruler(222, 282)}${at(222, 210, thumb)}
+      ${dashed("M178 210H202M178 282H211", F)}${arrow(186, 210, 186, 282, F, 2.4, true)}
+      ${lab(196, 314, "distance fallen", "middle", 15)}
+      ${lab(122, 46, "partner", "middle", 14)}${lab(122, 63, "holds", "middle", 14)}${lab(72, 314, "zero level with", "middle", 15)}${lab(72, 333, "finger and thumb", "middle", 15)}
+      `, 320, 342),
+    "Rest your arm on the bench. Do not warn the person when you let go. Repeat and take a mean. A bigger distance means a longer reaction time.");
 }
 
 export function vectorArrows() {
