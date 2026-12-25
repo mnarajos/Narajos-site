@@ -163,5 +163,22 @@ try {
     assert((await cards('triple')).includes(id),'Triple card included in Triple');
     await context.close();
   }
+  // Space physics cards: a p8 deck is offered in Triple only, and a tick on it survives a visit to Combined.
+  {
+    const {context,page,errors}=await open();
+    await page.route('**/gcse/cards-physics.js*',async route=>{const res=await route.fetch();await route.fulfill({response:res,body:await res.text()+'\nwindow.KeystoneGcseDecks.p8=[["Test card about the Sun","star",[],"F","triple"]];'});});
+    await page.goto(base+'/gcse/#flashcards-p');
+    const box=page.locator('input[data-krtopic="p8"]'),deck=page.locator('a.kr-deck[href="#cards-p8"]');
+    await page.locator('#kr-topics').waitFor();
+    assert.equal(await box.count(),0,'No Space physics topic in Combined');assert.equal(await deck.count(),0,'No Space physics deck in Combined');
+    await choose(page,'Triple');await deck.waitFor();
+    await page.locator('input[data-krtopic="p8"]').check();
+    await choose(page,'Combined');assert.equal(await deck.count(),0);assert.equal(await box.count(),0);
+    await page.locator('input[data-krtopic="p1"]').evaluate(e=>e.click());
+    await choose(page,'Triple');assert(await page.locator('input[data-krtopic="p8"]').isChecked(),'Space physics stays ticked');
+    await page.goto(base+'/gcse/#cards-p8');await page.locator('.kr-review-card').waitFor();
+    assert.match(await page.locator('.kr-question').innerText(),/Test card about the Sun/);
+    assert.deepEqual(errors,[]);await context.close();
+  }
   console.log('GCSE course choice passed: Combined by default, the switch on front and list pages, the Triple only tag and box, the lesson button, kept answers, teacher link, and no Triple content in Combined.');
 } finally {await browser?.close();server.close();}

@@ -5,7 +5,7 @@
 "use strict";
 function create(O){
  var key=O.key,groups=O.groups||[],home=O.home||"#flashcards",all=[],unsaved=null;
- groups.forEach(function(g){g.topics.forEach(function(t){all.push(t.id);});});
+ groups.forEach(function(g){(g.all||g.topics).forEach(function(t){all.push(t.id);});});
  function known(ids){return ids.filter(function(id){return all.indexOf(id)>=0;});}
  function stored(){try{var v=JSON.parse(root.localStorage.getItem(key)||"null");return v&&Array.isArray(v.ids)?known(v.ids):null;}catch(_){return null;}}
  function chosen(){var s=unsaved||stored();return s||all.filter(function(id){return !!(O.started&&O.started(id));});}
