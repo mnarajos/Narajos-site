@@ -1706,6 +1706,7 @@ export function outputOverTwoDays() {
 }
 
 export const gcseLearnFigures = {
+  "c10-haber": {after: 1, build: haberLoop},
   "b7-trophic": {after: 2, build: biomassPyramid},
   "b3-monoclonal": {after: 1, build: hybridomaSteps},
   "b1-culture": {after: 1, build: inhibitionPlate},
@@ -1894,4 +1895,18 @@ export function biomassPyramid() {
     diagram("Four horizontal bars, widest at the bottom. From the bottom: level 1, producers; level 2, primary consumers; level 3, secondary consumers; level 4, tertiary consumers.",
       bar(10, 26, "tertiary consumers", "Level 4", "#d9e4f7") + bar(90, 70, "secondary consumers", "Level 3", "#f6d3c4") + bar(170, 150, "primary consumers", "Level 2", "#fbe7b5") + bar(250, 300, "producers", "Level 1", "#dcefd9"), 320, 322),
     "Each bar shows the mass of living material. Not to scale.");
+}
+
+// The Haber process as a flow with a recycling loop. 4.10.4.1.
+export function haberLoop() {
+  const box = (y, a, b, fill) => `<rect x="20" y="${y}" width="230" height="54" rx="10" fill="${fill}" stroke="#59636f"/>${lab(135, y + 23, a)}${lab(135, y + 44, b)}`;
+  const down = y => line(135, y, 135, y + 24, K, 1.8) + `<path d="M130 ${y + 18}L135 ${y + 24}L140 ${y + 18}" fill="none" stroke="${K}" stroke-width="1.8"/>`;
+  return picture("The Haber process",
+    diagram("A flow chart. Nitrogen from air and hydrogen from natural gas go into a reactor with an iron catalyst at about 450 degrees Celsius and 200 atmospheres. The gases are then cooled, and liquid ammonia is removed. Unreacted nitrogen and hydrogen are recycled back to the reactor.",
+      box(4, "Nitrogen (from air) +", "hydrogen (natural gas)", "#e9eef3") + down(58) +
+      box(82, "Reactor: iron catalyst", "450 °C, 200 atm", "#f6d3c4") + down(136) +
+      box(160, "Cooler: ammonia", "turns to liquid", "#d9e4f7") + down(214) +
+      box(238, "Liquid ammonia", "is removed", "#dcefd9") +
+      `<path d="M250 187H292V109H256" fill="none" stroke="${K}" stroke-width="1.8" stroke-dasharray="6 4"/><path d="M264 104L256 109L264 114" fill="none" stroke="${K}" stroke-width="1.8"/>`, 320, 298),
+    "Dashed arrow: unreacted nitrogen and hydrogen go back round.");
 }

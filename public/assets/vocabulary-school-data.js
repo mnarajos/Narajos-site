@@ -2105,6 +2105,42 @@ window.SiteVocabularyData.push({
   group("chemistry", ["c5"], "/science-catch-up/lesson/?generic=1&topic=c5-fuelcells&title=Fuel%20cells&code=C5&from=gcse", [
     {id:"gcse-fuel-cell", term:"Fuel cell", variants:["fuel cells"], meaning:"A device that makes electricity from a fuel supplied to it."}
   ]),
+  group("chemistry", ["c7"], "/science-catch-up/lesson/?generic=1&topic=c7-alcohols&title=Alcohols&code=C7&from=gcse", [
+    {id:"gcse-fermentation", term:"Fermentation", variants:[], meaning:"Using yeast to turn sugar into ethanol and carbon dioxide."}
+  ]),
+  group("chemistry", ["c7"], "/science-catch-up/lesson/?generic=1&topic=c7-acids&title=Carboxylic%20acids&code=C7&from=gcse", [
+    {id:"gcse-ester", term:"Ester", variants:["esters"], meaning:"A compound made from an acid and an alcohol."}
+  ]),
+  group("chemistry", ["c7"], "/science-catch-up/lesson/?generic=1&topic=c7-addpoly&title=Addition%20polymers&code=C7&from=gcse", [
+    {id:"gcse-repeating-unit", term:"Repeating unit", variants:["repeating units"], meaning:"The part of a polymer chain that is repeated many times."}
+  ]),
+  group("chemistry", ["c7"], "/science-catch-up/lesson/?generic=1&topic=c7-condpoly&title=Condensation%20polymers&code=C7&from=gcse", [
+    {id:"gcse-condensation-polymerisation", term:"Condensation polymerisation", variants:[], meaning:"Joining monomers while losing a small molecule."}
+  ]),
+  group("chemistry", ["c7"], "/science-catch-up/lesson/?generic=1&topic=c7-amino&title=Amino%20acids&code=C7&from=gcse", [
+    {id:"gcse-polypeptide", term:"Polypeptide", variants:["polypeptides"], meaning:"A chain of amino acids."}
+  ]),
+  group("chemistry", ["c8"], "/science-catch-up/lesson/?generic=1&topic=c8-ions&title=Identifying%20positive%20ions&code=C8&from=gcse", [
+    {id:"gcse-flame-test", term:"Flame test", variants:["flame tests"], meaning:"A test using the colour a substance gives a flame."}
+  ]),
+  group("chemistry", ["c8"], "/science-catch-up/lesson/?generic=1&topic=c8-anions&title=Identifying%20negative%20ions&code=C8&from=gcse", [
+    {id:"gcse-halide", term:"Halide", variants:["halide","halides"], meaning:"An ion formed from a halogen atom."}
+  ]),
+  group("chemistry", ["c8"], "/science-catch-up/lesson/?generic=1&topic=c8-instrumental&title=Instrumental%20methods&code=C8&from=gcse", [
+    {id:"gcse-flame-emission-spectroscopy", term:"Flame emission spectroscopy", variants:[], meaning:"A method that splits the light from a flame into lines."}
+  ]),
+  group("chemistry", ["c10"], "/science-catch-up/lesson/?generic=1&topic=c10-corrosion&title=Corrosion&code=C10&from=gcse", [
+    {id:"gcse-sacrificial-protection", term:"Sacrificial protection", variants:[], meaning:"Using a more reactive metal to corrode instead."}
+  ]),
+  group("chemistry", ["c10"], "/science-catch-up/lesson/?generic=1&topic=c10-alloys&title=Alloys&code=C10&from=gcse", [
+    {id:"gcse-stainless-steel", term:"Stainless steel", variants:[], meaning:"Steel with chromium and nickel that resists corrosion."}
+  ]),
+  group("chemistry", ["c10"], "/science-catch-up/lesson/?generic=1&topic=c10-materials&title=Materials&code=C10&from=gcse", [
+    {id:"gcse-composite", term:"Composite", variants:["composites"], meaning:"A material made of a binder and a reinforcement."}
+  ]),
+  group("chemistry", ["c10"], "/science-catch-up/lesson/?generic=1&topic=c10-haber&title=The%20Haber%20process&code=C10&from=gcse", [
+    {id:"gcse-haber-process", term:"Haber process", variants:[], meaning:"The industrial method for making ammonia."}
+  ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
     {id:"gcse-magnetic-field", term:"Magnetic field", variants:["magnetic fields"],
       meaning:"A region where magnetic forces can act on magnets, magnetic materials or moving charges."},
