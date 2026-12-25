@@ -9804,6 +9804,302 @@
       "definition": null,
       "result": "no-entry",
       "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-036",
+      "q": "Which region of the brain is involved in consciousness, intelligence, memory and language?",
+      "a": "Cerebral cortex",
+      "entry": "SCI-1616",
+      "definition": "The outer region of the brain involved in consciousness, intelligence, memory and language.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-037",
+      "q": "Which part of the brain coordinates movement and balance?",
+      "a": "Cerebellum",
+      "entry": "SCI-1511",
+      "definition": "A part of the brain involved in coordinating movement and balance.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-038",
+      "q": "Which part of the brain controls unconscious activities such as breathing and heart rate?",
+      "a": "Medulla",
+      "entry": "SCI-1617",
+      "definition": "A region of the brain that controls unconscious activities such as breathing and heart rate.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-039",
+      "q": "Name one way scientists have investigated brain function.",
+      "a": "Studying brain damage, electrically stimulating areas or using MRI scans",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-040",
+      "q": "Why can treating brain damage be difficult?",
+      "a": "The brain is complex and delicate",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-041",
+      "q": "What brain region monitors and controls body temperature?",
+      "a": "Thermoregulatory centre",
+      "entry": "SCI-1618",
+      "definition": "A region of the brain that monitors and controls body temperature.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-042",
+      "q": "What do temperature receptors in the skin send to the brain?",
+      "a": "Nerve impulses",
+      "entry": "SCI-1634",
+      "definition": "A brief electrical change that travels along a neurone.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-043",
+      "q": "What happens to blood vessels supplying the skin when body temperature is too high?",
+      "a": "They dilate",
+      "entry": "SCI-1619",
+      "definition": "The widening of blood vessels.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-044",
+      "q": "What is the widening of blood vessels called?",
+      "a": "Vasodilation",
+      "entry": "SCI-1619",
+      "definition": "The widening of blood vessels.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-045",
+      "q": "What happens to blood vessels supplying the skin when body temperature is too low?",
+      "a": "They constrict",
+      "entry": "SCI-1620",
+      "definition": "The narrowing of blood vessels.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-046",
+      "q": "What is the narrowing of blood vessels called?",
+      "a": "Vasoconstriction",
+      "entry": "SCI-1620",
+      "definition": "The narrowing of blood vessels.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-047",
+      "q": "What fluid do glands in the skin produce when the body is too hot?",
+      "a": "Sweat",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-048",
+      "q": "What is the repeated contraction of skeletal muscles when the body is too cold called?",
+      "a": "Shivering",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-049",
+      "q": "How does sweating help cool the body?",
+      "a": "Evaporation transfers energy from the skin to the environment",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-050",
+      "q": "How does increased blood flow near the skin help cool the body?",
+      "a": "More energy is transferred from the skin to the environment",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-051",
+      "q": "Which organs remove excess water, ions and urea from the blood?",
+      "a": "Kidneys",
+      "entry": "SCI-1632",
+      "definition": "An organ that filters blood and helps control water and ion levels, producing urine.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-052",
+      "q": "What is the return of useful substances from filtered kidney fluid to the blood called?",
+      "a": "Selective reabsorption",
+      "entry": "SCI-1621",
+      "definition": "The return of useful substances to the blood from fluid filtered by the kidneys.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-053",
+      "q": "Which useful sugar is selectively reabsorbed by the kidneys?",
+      "a": "Glucose",
+      "entry": "SCI-1630",
+      "definition": "A simple sugar that cells use in respiration.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-054",
+      "q": "What waste substance is made in the liver and removed in urine?",
+      "a": "Urea",
+      "entry": "SCI-1623",
+      "definition": "A waste substance made in the liver and removed from the body in urine.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-055",
+      "q": "What is the process in which excess amino acids are changed in the liver to produce ammonia?",
+      "a": "Deamination",
+      "entry": "SCI-1622",
+      "definition": "A process in the liver that changes excess amino acids to produce ammonia.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-056",
+      "q": "What toxic substance is produced when excess amino acids are deaminated?",
+      "a": "Ammonia",
+      "entry": "SCI-1633",
+      "definition": "A compound made of nitrogen and hydrogen.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-057",
+      "q": "What hormone increases water reabsorption by the kidneys when blood is too concentrated?",
+      "a": "ADH",
+      "entry": "SCI-0023",
+      "definition": "A hormone that increases water reabsorption by the kidneys.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-058",
+      "q": "Which gland releases ADH?",
+      "a": "Pituitary gland",
+      "entry": "SCI-1631",
+      "definition": "A gland at the base of the brain that releases hormones into the blood.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-059",
+      "q": "What happens to kidney tubule permeability to water when ADH increases?",
+      "a": "It increases",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-060",
+      "q": "What treatment uses a partially permeable membrane to remove wastes from blood when the kidneys fail?",
+      "a": "Dialysis",
+      "entry": "SCI-0250",
+      "definition": "Treatment that removes wastes and excess fluid from blood when kidneys cannot do so adequately.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-061",
+      "q": "What is a plant growth response to light called?",
+      "a": "Phototropism",
+      "entry": "SCI-1625",
+      "definition": "A plant growth response to light.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-062",
+      "q": "What is a plant growth response to gravity called?",
+      "a": "Gravitropism",
+      "entry": "SCI-1626",
+      "definition": "A plant growth response to gravity.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-063",
+      "q": "What plant hormone has an unequal distribution that produces unequal growth in shoots and roots?",
+      "a": "Auxin",
+      "entry": "SCI-1627",
+      "definition": "A plant hormone involved in controlling growth.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-064",
+      "q": "Which plant hormone can be used as a rooting powder?",
+      "a": "Auxin",
+      "entry": "SCI-1627",
+      "definition": "A plant hormone involved in controlling growth.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-065",
+      "q": "Which plant hormone helps control fruit ripening?",
+      "a": "Ethene",
+      "entry": "SCI-1629",
+      "definition": "A plant hormone that helps control fruit ripening.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-066",
+      "q": "Which group of plant hormones can help initiate seed germination?",
+      "a": "Gibberellins",
+      "entry": "SCI-1628",
+      "definition": "A plant hormone that can help start seed germination.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-067",
+      "q": "Name one way gibberellins can be used in horticulture.",
+      "a": "End seed dormancy, promote flowering or increase fruit size",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
     }
   ]
 }

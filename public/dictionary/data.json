@@ -358,12 +358,13 @@
         "aaq"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
       "aliases": [
         "Antidiuretic hormone",
         "Vasopressin"
       ],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0024",
@@ -4060,12 +4061,14 @@
       "definition": "Treatment that removes wastes and excess fluid from blood when kidneys cannot do so adequately.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-0251",
@@ -21539,16 +21542,18 @@
     {
       "id": "SCI-1511",
       "term": "Cerebellum",
-      "sense": "OCR Cambridge Advanced National Human Biology",
+      "sense": "General",
       "definition": "A part of the brain involved in coordinating movement and balance.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
       "aliases": [],
-      "links": []
+      "links": [],
+      "triple": true
     },
     {
       "id": "SCI-1512",
@@ -23169,6 +23174,305 @@
       ],
       "links": [],
       "triple": true
+    },
+    {
+      "id": "SCI-1616",
+      "term": "cerebral cortex",
+      "sense": "General",
+      "definition": "The outer region of the brain involved in consciousness, intelligence, memory and language.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1617",
+      "term": "medulla",
+      "sense": "Brain",
+      "definition": "A region of the brain that controls unconscious activities such as breathing and heart rate.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1618",
+      "term": "thermoregulatory centre",
+      "sense": "General",
+      "definition": "A region of the brain that monitors and controls body temperature.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "temperature control centre"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1619",
+      "term": "vasodilation",
+      "sense": "General",
+      "definition": "The widening of blood vessels.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1620",
+      "term": "vasoconstriction",
+      "sense": "General",
+      "definition": "The narrowing of blood vessels.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1621",
+      "term": "selective reabsorption",
+      "sense": "Kidneys",
+      "definition": "The return of useful substances to the blood from fluid filtered by the kidneys.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1622",
+      "term": "deamination",
+      "sense": "General",
+      "definition": "A process in the liver that changes excess amino acids to produce ammonia.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1623",
+      "term": "urea",
+      "sense": "General",
+      "definition": "A waste substance made in the liver and removed from the body in urine.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1624",
+      "term": "tropism",
+      "sense": "General",
+      "definition": "A growth response towards or away from a stimulus.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1625",
+      "term": "phototropism",
+      "sense": "General",
+      "definition": "A plant growth response to light.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1626",
+      "term": "gravitropism",
+      "sense": "General",
+      "definition": "A plant growth response to gravity.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "geotropism"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1627",
+      "term": "auxin",
+      "sense": "General",
+      "definition": "A plant hormone involved in controlling growth.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "auxins"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1628",
+      "term": "gibberellin",
+      "sense": "General",
+      "definition": "A plant hormone that can help start seed germination.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "gibberellins"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1629",
+      "term": "ethene",
+      "sense": "Plant hormone",
+      "definition": "A plant hormone that helps control fruit ripening.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "ethylene"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1630",
+      "term": "glucose",
+      "sense": "General",
+      "definition": "A simple sugar that cells use in respiration.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1631",
+      "term": "pituitary gland",
+      "sense": "General",
+      "definition": "A gland at the base of the brain that releases hormones into the blood.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "pituitary"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1632",
+      "term": "kidney",
+      "sense": "General",
+      "definition": "An organ that filters blood and helps control water and ion levels, producing urine.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/homeostasis-and-response",
+      "aliases": [
+        "kidneys"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1633",
+      "term": "ammonia",
+      "sense": "General",
+      "definition": "A compound made of nitrogen and hydrogen.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Ammonia formed in deamination is toxic and converted to urea in the liver.",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+      "aliases": [
+        "NH3",
+        "NH₃"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1634",
+      "term": "nerve impulse",
+      "sense": "Nervous system",
+      "definition": "A brief electrical change that travels along a neurone.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [
+        "nerve impulses",
+        "nervous impulse",
+        "nervous impulses"
+      ],
+      "links": []
     }
   ]
 }

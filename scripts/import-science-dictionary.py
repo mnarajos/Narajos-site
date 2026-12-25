@@ -24,6 +24,8 @@ aliases.update({'SCI-1585': ['ciliary muscle'], 'SCI-1586': ['suspensory ligamen
 aliases.update({'SCI-0923': ['transition metals', 'transition element', 'transition elements'], 'SCI-0127': ['catalysts']})
 aliases.update({'SCI-1593': ['main sequence'], 'SCI-1597': ['red super giant'], 'SCI-1603': ['redshift', 'red shift'], 'SCI-1604': ['Big Bang'], 'SCI-1598': ['supernovae'], 'SCI-1605': ['natural satellites'], 'SCI-1606': ['artificial satellites']})
 aliases.update({'SCI-1022': ['monoclonal antibodies'], 'SCI-1607': ['lymphocytes'], 'SCI-1608': ['hybridoma cell', 'hybridoma cells'], 'SCI-1610': ['aphids', 'greenfly'], 'SCI-1612': ['TMV'], 'SCI-1613': ['magnesium ions', 'Mg2+', 'Mg²⁺'], 'SCI-1614': ['nitrate', 'nitrate ion', 'NO3-', 'NO₃⁻'], 'SCI-1615': ['fluorescent label']})
+aliases.update({'SCI-1618': ['temperature control centre'], 'SCI-1626': ['geotropism'], 'SCI-1627': ['auxins'], 'SCI-1628': ['gibberellins'], 'SCI-1629': ['ethylene'], 'SCI-1631': ['pituitary'], 'SCI-1632': ['kidneys'], 'SCI-1633': ['NH3', 'NH₃']})
+aliases.update({'SCI-1634': ['nerve impulses', 'nervous impulse', 'nervous impulses']})
 links = {'SCI-0253':[{'label':'Learn about diffusion', 'href':'/gcse/#lesson-b1-diffusion', 'course':'gcse'}],
          'SCI-1177':[{'label':'Learn about osmosis', 'href':'/science-catch-up/lesson/?topic=osmosis', 'course':'gcse'}],
          'SCI-0323':[{'label':'Learn about enzymes', 'href':'/science-catch-up/lesson/?topic=enzymes', 'course':'gcse'}]}
