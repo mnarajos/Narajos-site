@@ -279,6 +279,10 @@ const STEEL = "#59636f", WOOD = "#d9b98a", BRASS = "#d9c27a", BRASS_EDGE = "#7d6
 const box = (x, y, w, h, fill = FILL, edge = K, width = 2, round = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${round}" fill="${fill}" stroke="${edge}" stroke-width="${width}"/>`;
 const dot = (x, y, r, fill = K, edge = fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${edge}" stroke-width="2"/>`;
 
+const pulley = (x, y) => `${dot(x, y, 12, "#eef1f4", STEEL)}${dot(x, y, 3, STEEL)}`;
+// A slotted mass on a hanger, hanging from (x, y).
+const hanger = (x, y, discs = 3) => `${line(x, y, x, y + 16 + discs * 12, STEEL, 2.5)}${Array.from({length: discs}, (_, n) => box(x - 14, y + 16 + n * 12, 28, 11, BRASS, BRASS_EDGE, 1.5)).join("")}`;
+
 export function accelerationGraph() {
   const X = t => 56 + t * 56, Y = v => 232 - v * 7;
   const ticks = [0, 1, 2, 3, 4].map(t => `${line(X(t), 232, X(t), 237, K, 1.5)}${lab(X(t), 254, t, "middle", 14)}`).join("")
@@ -291,6 +295,29 @@ export function accelerationGraph() {
       ${lab(8, 24, "velocity in m/s", "start", 15)}${lab(176, 276, "time in s", "middle", 15)}
       `, 320, 284),
     ["a = ⟦Δv|t⟧", "a = ⟦25 − 5|4⟧", "a = ⟦20|4⟧", "a = 5 m/s²"]);
+}
+
+export function trolleySetup() {
+  // Labels sit beside the parts, with no label lines.
+  const gate = x => `${line(x, 150, x, 104, STEEL, 4)}${box(x - 9, 66, 18, 42, "#2b2f33", "#111", 1.5, 3)}${dot(x, 92, 3, "#e5483b")}`;
+  return working("Trolley, light gates and hanging masses",
+    diagram("A trolley with an upright card on a runway on a bench. A string goes from the trolley over a pulley clamped at the end of the bench to masses hanging on a hanger. The card passes through two light gates, which are wired to a data logger.", `
+      ${line(24, 166, 24, 270, "#a07c4f", 9)}${line(262, 166, 262, 270, "#a07c4f", 9)}
+      ${box(8, 152, 270, 21, WOOD, BRASS_EDGE)}${box(14, 146, 254, 7, "#c9ced4", STEEL, 1.2, 2)}
+      ${gate(174)}${gate(230)}
+      <path d="M174 150C174 205 130 186 130 212M230 150C230 205 190 188 190 212" fill="none" stroke="#333" stroke-width="1.6"/>
+      ${box(46, 78, 24, 32, "#fff", K, 1.6, 1)}${box(30, 110, 68, 28, "#c94f43", "#7a2a22")}${dot(44, 140, 7, "#333")}${dot(84, 140, 7, "#333")}
+      ${line(98, 128, 284, 128, K, 1.4)}<path d="M284 128a11 11 0 0 1 11 11" fill="none" stroke="${K}" stroke-width="1.4"/>
+      ${line(272, 158, 284, 139, STEEL, 5)}${box(264, 150, 16, 20, STEEL, "#333", 1.2, 2)}${pulley(284, 139)}
+      ${hanger(295, 139, 0)}${line(295, 155, 295, 196, K, 1.4)}${hanger(295, 190, 3)}
+      ${box(112, 212, 96, 46, "#dfe4e9", STEEL, 2, 6)}${box(122, 220, 46, 22, "#cfe8d4", "#4d6b57", 1.2, 2)}${dot(188, 231, 6, "#555")}
+      ${line(47, 71, 69, 71, K, 1.3)}<path d="M46 71l5-3v6zM70 71l-5-3v6z" fill="${K}"/>${lab(58, 62, "card 10 cm")}
+      ${lab(64, 129, "trolley", "middle", 16).replace("<text ", '<text style="fill:#fff" ')}
+      <text x="134" y="133" text-anchor="middle" font-size="16" font-weight="600" fill="${K}" stroke="#f4f8f7" stroke-width="5" paint-order="stroke">string</text>
+      ${lab(202, 56, "light gates")}${lab(296, 119, "pulley")}${lab(72, 168, "runway", "middle", 15)}
+      ${lab(299, 265, "masses")}${lab(160, 278, "data logger")}
+      `, 332, 288),
+    ["The hanging masses pull the trolley.", "Each gate gives a speed:", "speed = ⟦card length|time⟧", "The data logger also times gate to gate:", "acceleration = ⟦speed change|time⟧"]);
 }
 
 export function balancedMotion() {
@@ -383,4 +410,79 @@ export function vectorArrows() {
       ${arrow(50, 222, 80, 222, K, 2, true)}${lab(92, 228, "1 square = 5 N", "start", 15)}
       `, 320, 236),
     "The length of the arrow shows the size. The way it points shows the direction. Twice the force is drawn twice as long.");
+}
+
+const BANDS = [["radio", "broadcasting"], ["microwaves", "satellites, cooking"], ["infrared", "heaters, cameras"], ["visible light", "fibre optics"], ["ultraviolet", "lamps, sun tanning"], ["X-rays", "medical images"], ["gamma rays", "treating cancer"]];
+const bandColours = ["#eef4fa", "#e1ecf6", "#d4e4f2", "#fff3c4", "#e9dcf5", "#f6d9d5", "#f0c4be"];
+
+export function emHarm() {
+  const rows = BANDS.map(([name], n) => `${box(58, 30 + n * 32, 120, 32, bandColours[n], STEEL, 1, 0)}${lab(118, 51 + n * 32, name, "middle", 15)}`).join("");
+  return picture("Which waves can harm us",
+    diagram("The electromagnetic spectrum drawn as a column from radio waves at the top to gamma rays at the bottom. Frequency increases downwards. Ultraviolet is linked to sunburn, ageing skin and skin cancer. X-rays and gamma rays are ionising and can cause mutations and cancer.", `
+      ${rows}
+      ${arrow(34, 34, 34, 250, K, 2.4)}<text transform="translate(22 142) rotate(-90)" fill="${K}" font-size="15" text-anchor="middle" font-weight="600">higher frequency</text>
+      ${lab(190, 170, "sunburn,", "start", 15)}${lab(190, 188, "skin cancer", "start", 15)}
+      <path d="M184 192h8v60h-8" fill="none" stroke="${K}" stroke-width="1.5"/>${lab(200, 208, "ionising:", "start", 15)}${lab(200, 226, "mutations,", "start", 15)}${lab(200, 244, "cancer", "start", 15)}
+      `, 320, 262),
+    "The higher the frequency, the more damage the waves can do. Some high-energy ultraviolet can also ionise.");
+}
+
+export function emUses() {
+  const rows = BANDS.map(([name, use], n) => `${box(36, 12 + n * 36, 112, 36, bandColours[n], STEEL, 1, 0)}${lab(92, 35 + n * 36, name, "middle", 15)}${lab(158, 35 + n * 36, use, "start", 15)}`).join("");
+  return picture("One use for each type of wave",
+    diagram("The electromagnetic spectrum from radio waves to gamma rays with one use beside each: radio for broadcasting, microwaves for satellites and cooking, infrared for heaters and cameras, visible light for fibre optics, ultraviolet for lamps and sun tanning, X-rays for medical images and gamma rays for treating cancer.", `
+      ${rows}
+      ${arrow(18, 16, 18, 260, K, 2.4)}<text transform="translate(11 138) rotate(-90)" fill="${K}" font-size="13" text-anchor="middle" font-weight="600">higher frequency</text>
+      `, 320, 272),
+    "Frequency increases and wavelength decreases going down the list.");
+}
+
+export function rippleTank() {
+  // Drawn at an angle, as the apparatus looks on the bench. Labels sit beside the parts.
+  const front = (n, y0, y1) => { return `M${n} ${y0}L${n + 34} ${y1}`; };
+  const waves = (xs, y0, y1, colour, width) => xs.map(x => `<path d="${front(x, y0, y1)}" fill="none" stroke="${colour}" stroke-width="${width}" stroke-linecap="round"/>`).join("");
+  return picture("A ripple tank",
+    diagram("A shallow tank of water on four legs. A wooden rod carrying a small motor hangs on two elastic bands so that it just touches the water and makes straight waves. A lamp above the tank casts shadows of the waves on to a white card underneath, which has a ruler beside it.", `
+      <path d="M40 318L200 318L246 258L86 258Z" fill="#fff" stroke="${STEEL}" stroke-width="1.6"/>
+      ${waves([70, 96, 122, 148, 174], 308, 268, "#8d949c", 4)}
+      ${box(34, 322, 170, 12, "#f3d27a", BRASS_EDGE, 1.2, 1)}${Array.from({length: 17}, (_, n) => line(38 + n * 9.8, 322, 38 + n * 9.8, n % 5 ? 326 : 329, K, .8)).join("")}
+      ${line(80, 152, 80, 272, "#9aa3ac", 6)}${line(294, 152, 294, 272, "#9aa3ac", 6)}
+      <path d="M20 186L260 186L310 130L70 130Z" fill="#e3e7eb" stroke="${STEEL}" stroke-width="2"/>
+      <path d="M37 180L253 180L293 136L80 136Z" fill="#bfe0f4" stroke="${BLUE}" stroke-width="1.5"/>
+      ${waves([118, 148, 178, 208, 238], 176, 140, "#fff", 3)}
+      <path d="M20 186H260L310 130V150L260 206H20Z" fill="#c9d0d7" stroke="${STEEL}" stroke-width="1.6"/>
+      ${line(26, 200, 26, 300, STEEL, 7)}${line(254, 200, 254, 300, STEEL, 7)}
+      ${line(62, 56, 146, 56, STEEL, 5)}${line(78, 56, 74, 164, "#e08a2c", 2.4)}${line(130, 56, 104, 132, "#e08a2c", 2.4)}
+      <path d="M62 172L104 126L116 130L74 176Z" fill="${WOOD}" stroke="${BRASS_EDGE}" stroke-width="1.8"/>
+      ${box(78, 134, 30, 20, "#4a525b", "#222", 1.5, 8)}
+      ${line(222, 0, 222, 22, STEEL, 4)}<path d="M208 22H236L250 48H194Z" fill="#dfe4e9" stroke="${STEEL}" stroke-width="1.6"/>${dot(222, 54, 8, "#ffe38a", BRASS_EDGE)}
+      ${lab(256, 40, "lamp", "start")}${lab(44, 150, "motor", "end")}
+      ${lab(112, 116, "wooden rod", "start")}${lab(268, 116, "water")}
+      ${lab(150, 250, "wave shadows")}${lab(228, 334, "ruler")}
+      `, 320, 342),
+    "The lamp casts shadows of the waves on to a white card. Measure across ten waves and divide by 10 to find the wavelength. Multiply the wavelength by the frequency to get the wave speed.");
+}
+
+export function stringWaves() {
+  const loops = sign => Array.from({length: 3}, (_, n) => `M${56 + n * 64} 104q32 ${(n % 2 ? 1 : -1) * sign * 36} 64 0`).join("");
+  return picture("Waves on a string",
+    diagram("A signal generator is wired to a vibration generator on a bench. The vibration generator shakes one end of a string. The string passes over a wooden bridge and a pulley clamped to the bench, and is pulled tight by hanging masses. Between the generator and the bridge the string vibrates in three loops. Each loop is half a wavelength.", `
+      ${line(22, 162, 22, 250, "#a07c4f", 9)}${line(262, 162, 262, 250, "#a07c4f", 9)}
+      ${box(6, 150, 278, 13, WOOD, BRASS_EDGE)}
+      ${box(28, 116, 42, 34, "#d9742b", "#7c3f12", 1.8, 5)}${box(24, 112, 50, 8, "#4a525b", "#222", 1.2, 2)}${line(56, 112, 56, 104, STEEL, 5)}
+      <path d="${loops(1)}" fill="none" stroke="${BLUE}" stroke-width="3"/><path d="${loops(-1)}" fill="none" stroke="${BLUE}" stroke-width="1.6" stroke-dasharray="5 4"/>
+      ${line(248, 104, 290, 104, K, 1.6)}<path d="M290 104a11 11 0 0 1 11 11" fill="none" stroke="${K}" stroke-width="1.6"/>
+      <path d="M248 104L260 150H236Z" fill="${WOOD}" stroke="${BRASS_EDGE}" stroke-width="1.8"/>
+      ${line(276, 150, 290, 116, STEEL, 6)}${box(268, 146, 18, 22, STEEL, "#333", 1.2, 2)}${pulley(290, 115)}
+      ${line(301, 115, 301, 190, K, 1.4)}${hanger(301, 184, 3)}
+      ${[120, 184].map(x => dot(x, 104, 4)).join("")}
+      ${dashed("M120 96V60M184 96V60")}${arrow(120, 66, 184, 66, F, 2.4, true)}
+      <path d="M38 150C30 190 66 176 66 200" fill="none" stroke="#b3362a" stroke-width="2"/><path d="M58 150C58 182 92 176 92 200" fill="none" stroke="#222" stroke-width="2"/>
+      ${box(32, 200, 112, 58, "#dfe4e9", STEEL, 2, 6)}${box(42, 210, 54, 26, "#fff", STEEL, 1.2, 2)}<path d="${sine(46, 92, 223, 8, 23)}" fill="none" stroke="${BLUE}" stroke-width="1.8"/>${dot(122, 224, 11, "#4a525b")}${line(122, 224, 129, 217, "#fff", 2)}${dot(66, 247, 4, "#b3362a")}${dot(92, 247, 4, "#222")}
+      ${lab(152, 34, "half a")}${lab(152, 52, "wavelength")}
+      ${lab(48, 62, "vibration")}${lab(48, 80, "generator")}
+      ${lab(232, 184, "bridge")}${lab(294, 92, "pulley")}
+      ${lab(318, 262, "masses", "end")}${lab(88, 276, "signal generator")}
+      `, 320, 284),
+    "The signal generator sets the frequency. Count the loops between the vibration generator and the bridge, and measure that length. Divide by the number of loops, then double it to get the wavelength.");
 }
