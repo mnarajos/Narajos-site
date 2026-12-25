@@ -301,3 +301,30 @@ Appendix D of the specification lists the maths skills and the F170 and F171 sec
 - **Practice.** `public/human-biology/maths-skills-revise.js` has five Revise questions and one Challenge for each lesson, and one question on the volume of a cylinder. The skills area gains two families of generated tasks, "Orders of magnitude" and "Straight-line graphs". "Mean, median and mode" now asks for all three averages.
 - **How the exams ask.** In the papers read, these skills appear as "how many times larger" (January 2026), the uncertainty of a reading (June 2026) and readings from graphs. No paper read so far asks for an intercept, a median or a sketch graph, but the appendix allows them. OCR states that any formula needed is given in the paper.
 - **Limits.** Students do not plot or draw graphs on the site. The lesson on shapes asks them to choose or describe one. **Added on 25 December:** combining uncertainties by multiplying, dividing or squaring (M1.5; three questions, in `f170/1.1.2.uncertainty`) and the volume and surface area of blocks and cylinders (M4.2; two questions, in `f170/1.1.2.units`). Every skill that Appendix D links to F170 or F171 now has teaching and practice.
+
+### Fuller Revise sets (25 December 2026)
+
+After the work above, every applied F170 and F171 lesson had at least four Revise questions of its own, but 52 of the 87 had only four or five. `public/human-biology/fuller-revise-1.js` adds 79 questions, so that 14 of these lessons now have ten each.
+
+**How the lessons were chosen.** The seven papers read (F170: sample, practice, January 2026, June 2026; F171: sample, practice, June 2026) were listed part by part with their marks. A lesson was chosen if its content appears in at least one paper and examiners reported weak answers, or if its content appears in more than one paper.
+
+| Lesson | New | Where the papers ask for it |
+| --- | ---: | --- |
+| `f170/2.2.3.heartchecks` | 5 | Blood pressure readings (practice); heart rate from an ECG (June) |
+| `f170/2.2.3.othertests` | 6 | Peak flow method (sample); ultrasound and FeNO (June) |
+| `f170/3.2.2.cord` | 6 | Parts of the spinal cord and cerebrospinal fluid (June; few candidates identified the parts) |
+| `f170/4.1.1.capsule` | 5 | The missing outer layer (June; often answered as the cell wall) |
+| `f170/3.3.1.male` | 6 | Parts of the testis and side view (practice, January; many did not name the vas deferens) |
+| `f170/1.1.3.evidence` | 6 | The nucleolus, rough and smooth ER, linked functions (sample, January; the nucleolus was less well known) |
+| `f170/2.1.2.airways` | 5 | Rib movement and breathing rate in exercise (June; only some named the intercostal muscles) |
+| `f171/3.1.antibodies` | 6 | Structure (sample); three functions (June; most answers were not clear) |
+| `f171/4.2.1.growth` | 6 | Growth chart (June; the meaning of a fall was rarely explained) |
+| `f171/1.2.1.pkd` | 5 | Evidence for PKD, its effects and why it is not cured (June) |
+| `f171/2.2.therapies` | 6 | Exercise in COPD and therapies for Parkinson's disease (sample) |
+| `f171/4.1.practitioners` | 5 | The consultation and the actions of a doctor (sample, practice) |
+| `f171/5.2.method` | 6 | Strengths and weaknesses of a method (practice, 9 marks) |
+| `f171/3.2.1.cancer` | 6 | Immunodeficiency (June) |
+
+**Forms.** 36 choose one, 4 calculations or readings, 27 match, sort or order, 12 written. Each written question has sentence starters and two hints.
+
+**Limits.** Seven papers cannot show what a later paper will ask. 37 applied lessons still have four or five Revise questions of their own.
