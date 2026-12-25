@@ -387,3 +387,9 @@ Thirteen of the lessons above had a full Revise set but no Challenge of their ow
 | `f171/3.2.1.cancer` | Why immunosuppressants and skin cancer are linked, and a caution |
 | `f171/4.2.1.growth` | What two growth records show that one weight does not |
 | `f171/5.2.method` | Which of three research plans is feasible and answers the question |
+
+### Photographs of tissue in questions (25 December 2026)
+
+Dr Narajos noted that the heart muscle question was very difficult, because students had to recognise fibrous tissue in a stained section. All 46 F170 and F171 questions with a picture were read again. Four asked students to recognise something that most have never seen. The text now says what the picture shows, and the question asks about its meaning: `lp-f170-emphysema-section`, `lp-f170-heart-observe`, `cell-testis-photo-evidence` and `f170-phage-micrograph-evidence`. The heart part of lesson 2.1.3.sections now says which areas are muscle and which are fibrous tissue.
+
+Rule: do not ask students to recognise a tissue in a photograph unless the lesson has taught that appearance. Say in words what each area is, and ask what it means.
