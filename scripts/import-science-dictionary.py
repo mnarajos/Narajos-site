@@ -34,6 +34,7 @@ aliases.update({'SCI-0985': ['actual yield'], 'SCI-1667': ['maximum theoretical 
 aliases.update({'SCI-1672':['pipette'], 'SCI-1673':['end point','endpoint'], 'SCI-1675':['hydrogen fuel cell']})
 aliases.update({'SCI-1687':['chloride'], 'SCI-1688':['bromide'], 'SCI-1689':['iodide'], 'SCI-1690':['sulfate'], 'SCI-1691':['carbonate'], 'SCI-1692':['flame spectroscopy']})
 aliases.update({'SCI-1716':['moment','turning moment'], 'SCI-1717':['fulcrum'], 'SCI-1721':['air pressure']})
+aliases.update({'SCI-1724':['ultrasonic waves'], 'SCI-1726':['P wave','primary wave'], 'SCI-1727':['S wave','secondary wave'], 'SCI-1737':['perfect black body']})
 links = {'SCI-0253':[{'label':'Learn about diffusion', 'href':'/gcse/#lesson-b1-diffusion', 'course':'gcse'}],
          'SCI-1177':[{'label':'Learn about osmosis', 'href':'/science-catch-up/lesson/?topic=osmosis', 'course':'gcse'}],
          'SCI-0323':[{'label':'Learn about enzymes', 'href':'/science-catch-up/lesson/?topic=enzymes', 'course':'gcse'}]}

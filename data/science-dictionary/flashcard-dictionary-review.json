@@ -12430,6 +12430,256 @@
       "definition": "A force that opposes a vehicle's motion when its brakes are applied.",
       "result": "fixed",
       "reason": "The dictionary defines the general term; this card asks for an equation, effect or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-011",
+      "q": "What is a wave returning from a boundary into its original medium called?",
+      "a": "Reflection",
+      "entry": "SCI-0766",
+      "definition": "A wave returning from a boundary into the original medium.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-012",
+      "q": "What is the typical range of human hearing?",
+      "a": "20 Hz to 20 kHz",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a range, equation or effect rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-013",
+      "q": "What is sound with a frequency above the upper limit of human hearing called?",
+      "a": "Ultrasound",
+      "entry": "SCI-1724",
+      "definition": "Sound waves with frequencies above the upper limit of human hearing.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-014",
+      "q": "Why can reflected ultrasound be used to find the depth of a boundary?",
+      "a": "The reflection time indicates the distance to the boundary",
+      "entry": "SCI-1724",
+      "definition": "Sound waves with frequencies above the upper limit of human hearing.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-015",
+      "q": "What waves are produced by earthquakes and travel through the Earth?",
+      "a": "Seismic waves",
+      "entry": "SCI-1725",
+      "definition": "A wave that travels through the Earth, often produced by an earthquake.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-016",
+      "q": "What type of seismic wave is longitudinal and travels through solids and liquids?",
+      "a": "P-wave",
+      "entry": "SCI-1726",
+      "definition": "A longitudinal seismic wave that can travel through solids and liquids.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-017",
+      "q": "What type of seismic wave is transverse and cannot travel through liquids?",
+      "a": "S-wave",
+      "entry": "SCI-1727",
+      "definition": "A transverse seismic wave that can travel through solids but not liquids.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-018",
+      "q": "What does a lens do to light to form an image?",
+      "a": "Refracts it",
+      "entry": "SCI-1262",
+      "definition": "A change in the direction of a wave, caused by a change in its speed.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-019",
+      "q": "What type of lens brings parallel rays to a focus?",
+      "a": "Converging lens",
+      "entry": "SCI-1590",
+      "definition": "A lens that brings parallel light rays together to a focus.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-020",
+      "q": "What type of lens spreads parallel rays apart?",
+      "a": "Diverging lens",
+      "entry": "SCI-1589",
+      "definition": "A lens that makes parallel light rays spread out.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-021",
+      "q": "What is the distance from a lens to its principal focus called?",
+      "a": "Focal length",
+      "entry": "SCI-1729",
+      "definition": "The distance from a lens to its principal focus.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-022",
+      "q": "What type of image forms where light rays actually meet?",
+      "a": "Real image",
+      "entry": "SCI-1730",
+      "definition": "An image formed where light rays actually meet.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-023",
+      "q": "What type of image forms where rays appear to meet but do not actually meet?",
+      "a": "Virtual image",
+      "entry": "SCI-1731",
+      "definition": "An image formed where light rays appear to meet but do not actually meet.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-024",
+      "q": "What type of image does a diverging lens always form?",
+      "a": "Virtual image",
+      "entry": "SCI-1731",
+      "definition": "An image formed where light rays appear to meet but do not actually meet.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-025",
+      "q": "What is the equation for magnification using image height and object height?",
+      "a": "magnification = image height ÷ object height",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a range, equation or effect rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-026",
+      "q": "What is reflection from a smooth surface in one direction called?",
+      "a": "Specular reflection",
+      "entry": "SCI-1732",
+      "definition": "Reflection from a smooth surface in which parallel incoming rays are reflected in one direction.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-027",
+      "q": "What is scattering of reflected light from a rough surface called?",
+      "a": "Diffuse reflection",
+      "entry": "SCI-1733",
+      "definition": "Reflection from a rough surface in which parallel incoming rays are scattered in different directions.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-028",
+      "q": "What happens to wavelengths not transmitted by a colour filter?",
+      "a": "They are absorbed",
+      "entry": "SCI-1738",
+      "definition": "A material that transmits some wavelengths of visible light and absorbs others.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-029",
+      "q": "What determines the colour of an opaque object in white light?",
+      "a": "The wavelengths it reflects most strongly",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a range, equation or effect rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-030",
+      "q": "What does a white object do to the wavelengths of visible light?",
+      "a": "Reflects them all approximately equally",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a range, equation or effect rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-031",
+      "q": "What does a black object do to the wavelengths of visible light?",
+      "a": "Absorbs them",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a range, equation or effect rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-032",
+      "q": "What ideal object absorbs all the radiation incident on it?",
+      "a": "Black body",
+      "entry": "SCI-1737",
+      "definition": "An ideal object that absorbs all radiation incident on it and reflects or transmits none.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-033",
+      "q": "How does heating an object affect the infrared radiation it emits each second?",
+      "a": "It emits more",
+      "entry": "SCI-1737",
+      "definition": "An ideal object that absorbs all radiation incident on it and reflects or transmits none.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-034",
+      "q": "At constant temperature, how do the rates of radiation absorbed and emitted compare?",
+      "a": "They are equal",
+      "entry": "SCI-1737",
+      "definition": "An ideal object that absorbs all radiation incident on it and reflects or transmits none.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
+    },
+    {
+      "course": "gcse",
+      "id": "p6-035",
+      "q": "What happens to an object’s temperature if it absorbs radiation faster than it emits radiation?",
+      "a": "It increases",
+      "entry": "SCI-1737",
+      "definition": "An ideal object that absorbs all radiation incident on it and reflects or transmits none.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card asks for a property, use or related fact."
     }
   ]
 }

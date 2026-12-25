@@ -24892,6 +24892,235 @@
       "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/forces",
       "aliases": [],
       "links": []
+    },
+    {
+      "id": "SCI-1724",
+      "term": "ultrasound",
+      "sense": "Physics",
+      "definition": "Sound waves with frequencies above the upper limit of human hearing.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [
+        "ultrasonic waves"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1725",
+      "term": "seismic wave",
+      "sense": "Physics",
+      "definition": "A wave that travels through the Earth, often produced by an earthquake.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1726",
+      "term": "P-wave",
+      "sense": "Physics",
+      "definition": "A longitudinal seismic wave that can travel through solids and liquids.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [
+        "P wave",
+        "primary wave"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1727",
+      "term": "S-wave",
+      "sense": "Physics",
+      "definition": "A transverse seismic wave that can travel through solids but not liquids.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [
+        "S wave",
+        "secondary wave"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1728",
+      "term": "principal focus",
+      "sense": "Physics",
+      "definition": "The point where rays parallel to the principal axis converge after passing through a converging lens, or appear to diverge from after a diverging lens.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1729",
+      "term": "focal length",
+      "sense": "Physics",
+      "definition": "The distance from a lens to its principal focus.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1730",
+      "term": "real image",
+      "sense": "Physics",
+      "definition": "An image formed where light rays actually meet.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1731",
+      "term": "virtual image",
+      "sense": "Physics",
+      "definition": "An image formed where light rays appear to meet but do not actually meet.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1732",
+      "term": "specular reflection",
+      "sense": "Physics",
+      "definition": "Reflection from a smooth surface in which parallel incoming rays are reflected in one direction.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1733",
+      "term": "diffuse reflection",
+      "sense": "Physics",
+      "definition": "Reflection from a rough surface in which parallel incoming rays are scattered in different directions.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1734",
+      "term": "opaque",
+      "sense": "Physics",
+      "definition": "Describes a material that does not transmit light.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1735",
+      "term": "transparent",
+      "sense": "Physics",
+      "definition": "Describes a material that transmits light so objects can be seen clearly through it.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1736",
+      "term": "translucent",
+      "sense": "Physics",
+      "definition": "Describes a material that transmits light but scatters it so objects cannot be seen clearly through it.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1737",
+      "term": "black body",
+      "sense": "Physics",
+      "definition": "An ideal object that absorbs all radiation incident on it and reflects or transmits none.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [
+        "perfect black body"
+      ],
+      "links": [],
+      "triple": true
+    },
+    {
+      "id": "SCI-1738",
+      "term": "colour filter",
+      "sense": "Physics",
+      "definition": "A material that transmits some wavelengths of visible light and absorbs others.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/waves",
+      "aliases": [],
+      "links": []
     }
   ]
 }
