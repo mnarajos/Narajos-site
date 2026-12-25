@@ -1703,6 +1703,7 @@ export function outputOverTwoDays() {
 }
 
 export const gcseLearnFigures = {
+  "c1-transition": {after: 1, build: transitionCompare},
   "b5-eye": [
     {after: 0, build: eyeSection},
     {after: 3, build: eyeAccommodation}
@@ -1757,4 +1758,17 @@ export function eyeAccommodation() {
       ${ray("M10 252H148L258 274")}${ray("M10 296H148L258 274")}
       `, 320, 342),
     "In both, the rays meet on the retina at the back of the eye. The drawing is simpler than a real eye: the cornea, which also bends light, is left out.");
+}
+
+// Melting point and density: two Group 1 metals beside two transition metals. 4.1.3.1 (Triple only).
+export function transitionCompare() {
+  const rows = [["potassium", 63, 0.86, 0], ["sodium", 98, 0.97, 0], ["iron", 1538, 7.87, 1], ["copper", 1085, 8.96, 1]];
+  const chart = (top, title, index, max, unit) => large(8, top, title, "start") + rows.map((r, i) => {
+    const y = top + 16 + i * 34, w = Math.max(3, 150 * r[index] / max);
+    return `${lab(8, y + 17, r[0], "start")}<rect x="94" y="${y}" width="${w}" height="24" rx="3" fill="${r[3] ? "#c4643f" : "#5b7fb8"}"/>${lab(100 + w, y + 17, r[index] + unit, "start")}`;
+  }).join("");
+  return picture("Group 1 metals and transition metals",
+    diagram("Two bar charts. Melting points: potassium 63 degrees Celsius, sodium 98, iron 1538, copper 1085. Densities in grams per cubic centimetre: potassium 0.86, sodium 0.97, iron 7.87, copper 8.96. The two transition metals are far higher than the two Group 1 metals on both.",
+      chart(22, "Melting point", 1, 1700, " °C") + chart(196, "Density (g/cm³)", 2, 9.8, ""), 320, 346),
+    "Blue: Group 1 metals. Orange: transition metals.");
 }

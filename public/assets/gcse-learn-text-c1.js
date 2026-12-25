@@ -99,6 +99,21 @@ export const gcseLearnTextC1 = {
    "The solutions formed are alkaline. Melting points decrease down the group."
   ]
  },
+ "c1-transition": {
+  idea: "Transition metals are stronger, denser and less reactive than Group 1 metals, and they have some special properties.",
+  parts: [
+   ["Where transition metals are", "The transition metals are in the middle block of the periodic table, between Group 2 and Group 3. Iron, copper and nickel are examples. Chromium, manganese and cobalt are too."],
+   ["Physical properties", "Compared with Group 1 metals, transition metals have higher melting points and higher densities. They are also stronger and harder. Group 1 metals are soft enough to cut with a knife, and lithium, sodium and potassium float on water. The chart below compares two metals from each set."],
+   ["Reactivity", "Transition metals are much less reactive than Group 1 metals with oxygen, water and the halogens. Potassium reacts very quickly with water. Iron only rusts slowly, and copper does not react with water."],
+   ["Special properties", "Many transition metals form ions with different charges, such as Fe²⁺ and Fe³⁺. They often form coloured compounds: copper(II) sulfate crystals are blue. Many transition metals and their compounds are also catalysts. For example, iron is the catalyst in the Haber process, which makes ammonia."]
+  ],
+  watch: "Compare both sets of metals: write 'transition metals have higher melting points than Group 1 metals'. If a question asks for physical properties, do not give reactivity. It is the compounds that are usually coloured, not the metals.",
+  take: [
+   "Higher melting points and densities than Group 1, and stronger and harder.",
+   "Much less reactive than Group 1 with oxygen, water and halogens.",
+   "Ions with different charges, coloured compounds, and catalysts."
+  ]
+ },
  "c1-g7": {
   idea: "The halogens in Group 7 become less reactive down the group, and a more reactive halogen displaces a less reactive one.",
   parts: [
