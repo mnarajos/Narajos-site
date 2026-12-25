@@ -2003,6 +2003,14 @@ window.SiteVocabularyData.push({
       meaning:"A change in the direction of a wave, caused by a change in its speed.", here:"A wave travelling straight across the boundary may change speed without changing direction."}
   ]);
 
+  group("physics", ["p8"], "/science-catch-up/lesson/?generic=1&topic=p8-solar&title=The%20solar%20system&code=P8&from=gcse", [
+    {id:"gcse-nebula", term:"Nebula", variants:["nebulae"], meaning:"A cloud of dust and gas in space."},
+    {id:"gcse-galaxy", term:"Galaxy", variants:["galaxies"], meaning:"A very large group of stars held together by gravity."},
+    {id:"gcse-protostar", term:"Protostar", variants:["protostars"], meaning:"A young star that is still being pulled together, before fusion has started."},
+    {id:"gcse-supernova", term:"Supernova", variants:["supernovae"], meaning:"The explosion of a very massive star."},
+    {id:"gcse-satellite", term:"Satellite", variants:["satellites"], meaning:"An object that orbits a larger object, such as a planet."},
+    {id:"gcse-red-shift", term:"Red-shift", variants:["red-shifted"], meaning:"An increase in the observed wavelength of light from a source that is moving away."}
+  ]),
   group("physics", ["p7"], "/science-catch-up/lesson/?topic=electromagnet-switch", [
     {id:"gcse-magnetic-field", term:"Magnetic field", variants:["magnetic fields"],
       meaning:"A region where magnetic forces can act on magnets, magnetic materials or moving charges."},

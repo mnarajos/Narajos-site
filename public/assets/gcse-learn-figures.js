@@ -1706,6 +1706,11 @@ export function outputOverTwoDays() {
 }
 
 export const gcseLearnFigures = {
+  "p8-solar": {after: 0, build: solarSystem},
+  "p8-stars": {after: 1, build: starLifeCycle},
+  "p8-orbits": {after: 2, build: circularOrbit},
+  "p8-redshift": {after: 1, build: redShiftSpectra},
+  "c1-transition": {after: 1, build: transitionCompare},
   "b5-eye": [
     {after: 0, build: eyeSection},
     {after: 3, build: eyeAccommodation}
@@ -1760,4 +1765,60 @@ export function eyeAccommodation() {
       ${ray("M10 252H148L258 274")}${ray("M10 296H148L258 274")}
       `, 320, 342),
     "In both, the rays meet on the retina at the back of the eye. The drawing is simpler than a real eye: the cornea, which also bends light, is left out.");
+}
+
+// Melting point and density: two Group 1 metals beside two transition metals. 4.1.3.1 (Triple only).
+export function transitionCompare() {
+  const rows = [["potassium", 63, 0.86, 0], ["sodium", 98, 0.97, 0], ["iron", 1538, 7.87, 1], ["copper", 1085, 8.96, 1]];
+  const chart = (top, title, index, max, unit) => large(8, top, title, "start") + rows.map((r, i) => {
+    const y = top + 16 + i * 34, w = Math.max(3, 150 * r[index] / max);
+    return `${lab(8, y + 17, r[0], "start")}<rect x="94" y="${y}" width="${w}" height="24" rx="3" fill="${r[3] ? "#c4643f" : "#5b7fb8"}"/>${lab(100 + w, y + 17, r[index] + unit, "start")}`;
+  }).join("");
+  return picture("Group 1 metals and transition metals",
+    diagram("Two bar charts. Melting points: potassium 63 degrees Celsius, sodium 98, iron 1538, copper 1085. Densities in grams per cubic centimetre: potassium 0.86, sodium 0.97, iron 7.87, copper 8.96. The two transition metals are far higher than the two Group 1 metals on both.",
+      chart(22, "Melting point", 1, 1700, " °C") + chart(196, "Density (g/cm³)", 2, 9.8, ""), 320, 346),
+    "Blue: Group 1 metals. Orange: transition metals.");
+}
+
+// Space physics, 4.8 in GCSE Physics (Triple only).
+export function solarSystem() {
+  const planets = [["Mercury", 4], ["Venus", 7], ["Earth", 7], ["Mars", 5], ["Jupiter", 15], ["Saturn", 13], ["Uranus", 10], ["Neptune", 10]];
+  return picture("The planets in order from the Sun",
+    diagram("The Sun at the top, then the eight planets in order going down: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune.",
+      `<circle cx="70" cy="30" r="26" fill="#f2b632"/>${large(130, 36, "Sun (a star)", "start")}` +
+      planets.map(([name, r], i) => `<circle cx="70" cy="${80 + i * 34}" r="${r}" fill="${name === "Earth" ? "#2f6fb0" : "#a7775a"}"/>${lab(130, 86 + i * 34, name, "start")}`).join(""), 320, 336),
+    "Not to scale.");
+}
+
+export function starLifeCycle() {
+  const box = (x, y, w, value, fill) => `<rect x="${x}" y="${y}" width="${w}" height="34" rx="8" fill="${fill}" stroke="#59636f"/><text x="${x + w / 2}" y="${y + 22}" fill="#14202b" font-size="15" text-anchor="middle" font-weight="600">${value.includes("|") ? value.split("|").map((part, i) => `<tspan x="${x + w / 2}" y="${y + 15 + i * 15}" font-size="13">${part}</tspan>`).join("") : value}</text>`;
+  const arrow = (x1, y1, x2, y2) => line(x1, y1, x2, y2, K, 1.6) + `<path d="M${x2 - 5} ${y2 - 6}L${x2} ${y2}L${x2 + 5} ${y2 - 6}" fill="none" stroke="${K}" stroke-width="1.6"/>`;
+  const column = (x, values, fill) => values.map((value, i) => box(x, 196 + i * 60, 146, value, fill) + (i ? arrow(x + 73, 196 + i * 60 - 26, x + 73, 196 + i * 60) : "")).join("");
+  return picture("The life cycle of a star",
+    diagram("A flow chart. Every star goes from nebula to protostar to main sequence star. A star the size of the Sun then becomes a red giant, a white dwarf and a black dwarf. A much bigger star becomes a red super giant, then a supernova, then a neutron star or black hole.",
+      box(70, 6, 180, "nebula", "#e9eef3") + arrow(160, 40, 160, 66) + box(70, 66, 180, "protostar", "#e9eef3") + arrow(160, 100, 160, 126) + box(70, 126, 180, "main sequence star", "#fbe7b5") +
+      arrow(110, 160, 79, 196) + arrow(210, 160, 241, 196) +
+      column(6, ["red giant", "white dwarf", "black dwarf"], "#f6d3c4") + column(168, ["red super giant", "supernova", "neutron star or|black hole"], "#d9e4f7"), 320, 356),
+    "Left: a star the size of the Sun. Right: a much bigger star, which leaves a neutron star or a black hole.");
+}
+
+export function circularOrbit() {
+  const head = (x, y, angle, colour) => `<path d="M-9 -6L0 0L-9 6" transform="translate(${x} ${y}) rotate(${angle})" fill="none" stroke="${colour}" stroke-width="3"/>`;
+  return picture("A satellite in a circular orbit",
+    diagram("A planet in the middle with a circular orbit around it. A satellite at the top of the orbit has a velocity arrow along the orbit, to the right, and a gravity force arrow downwards, towards the centre of the planet.",
+      `<circle cx="150" cy="150" r="90" fill="none" stroke="#8a949e" stroke-width="2" stroke-dasharray="6 6"/><circle cx="150" cy="150" r="30" fill="#2f6fb0"/>
+      <circle cx="150" cy="60" r="10" fill="#59636f"/>
+      ${line(162, 60, 236, 60, "#b4540a", 3)}${head(238, 60, 0, "#b4540a")}${line(150, 72, 150, 108, "#7a3fb0", 3)}${head(150, 110, 90, "#7a3fb0")}
+      ${lab(236, 46, "velocity")}${lab(158, 97, "gravity", "start")}${lab(150, 205, "planet")}${lab(84, 46, "satellite")}`, 320, 250),
+    "The velocity is along the orbit. Gravity pulls towards the centre.");
+}
+
+export function redShiftSpectra() {
+  const colours = ["#6a3fb5", "#2f6fd0", "#2c9c5a", "#e3c622", "#e8841f", "#cc3b2c"];
+  const bar = (y, lines) => colours.map((c, i) => `<rect x="${10 + i * 50}" y="${y}" width="50" height="46" fill="${c}"/>`).join("") + lines.map(x => `<rect x="${x}" y="${y}" width="5" height="46" fill="#000"/>`).join("");
+  return picture("Red-shift",
+    diagram("Two spectra, each running from violet on the left to red on the right, with three dark lines. In the light from a distant galaxy, all three dark lines are further towards the red end than in light from a source that is not moving.",
+      `${lab(10, 22, "Source that is not moving", "start")}${bar(32, [60, 110, 185])}${lab(10, 112, "Distant galaxy", "start")}${bar(122, [110, 160, 235])}
+      ${lab(10, 196, "shorter wavelength", "start")}${lab(310, 222, "longer wavelength", "end")}`, 320, 232),
+    "The dark lines have moved towards the red end: their wavelengths are longer.");
 }

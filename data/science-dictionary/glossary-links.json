@@ -3749,5 +3749,29 @@
   },
   "eukaryotic-cell": {
     "entry": "SCI-1176"
+  },
+  "gcse-nebula": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry yet for this Triple Space physics word"
+  },
+  "gcse-galaxy": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry yet for this Triple Space physics word"
+  },
+  "gcse-protostar": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry yet for this Triple Space physics word"
+  },
+  "gcse-supernova": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry yet for this Triple Space physics word"
+  },
+  "gcse-satellite": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry yet for this Triple Space physics word"
+  },
+  "gcse-red-shift": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry yet for this Triple Space physics word"
   }
 }

@@ -57,21 +57,27 @@ try {
       await page.goto(base+'/gcse/'+hash);assert.equal(await pressed(page),'Triple',where+' '+hash);await fits(page,where+hash);
     }
     await page.goto(base+'/gcse/#subject-physics');
-    const space=page.locator('.topic-soon');
-    assert.match(await space.innerText(),/Topic P8\s+Space physics\s+Coming soon\s+Triple only/);
-    assert.equal(await space.locator('a').count(),0,'A topic that is not written is not a link');
-    await readable(page,['.topic-soon span','.triple-tag'],where);
+    const space=page.locator('a.topic[href="#topic-p8"]');
+    assert.match(await space.innerText(),/Topic P8\s+Space physics/i);
+    await space.click();
+    const rows=page.locator('.hub-row');
+    await rows.first().waitFor();assert.equal(await rows.count(),4,where+': four Space physics lessons');
+    const tag=rows.first().locator('.triple-tag');
+    await readable(page,['.triple-tag'],where);
     // The tag opens the box; staying changes nothing, switching hides the topic.
-    await space.locator('.triple-tag').click();
+    await tag.click();
     const box=page.getByRole('dialog');
     assert.equal(await box.locator('p').innerText(),'This part is only for Triple Science. Switch to Combined to hide it?');
     await readable(page,['.gcse-course-box p','.gcse-course-box button'],where);
     for(const b of await box.getByRole('button').all())await touchable(b,where+' box');
     await box.getByRole('button',{name:'Stay in Triple',exact:true}).click();
-    assert.equal(await space.count(),1);assert(!await box.isVisible());
-    await space.locator('.triple-tag').press('Enter');await page.keyboard.press('Escape');assert(!await box.isVisible(),'Escape closes the box');
-    await space.locator('.triple-tag').click();await box.getByRole('button',{name:'Switch to Combined',exact:true}).click();
-    assert.equal(await space.count(),0,where+': Space physics is hidden in Combined');assert.equal(await pressed(page),'Combined');
+    assert.equal(await rows.count(),4);assert(!await box.isVisible());
+    await tag.press('Enter');await page.keyboard.press('Escape');assert(!await box.isVisible(),'Escape closes the box');
+    await tag.click();await box.getByRole('button',{name:'Switch to Combined',exact:true}).click();
+    assert.equal(await rows.count(),0,where+': Space physics lessons are hidden in Combined');assert.equal(await pressed(page),'Combined');
+    assert.match(await page.locator('main').innerText(),/only for Triple Science/);
+    await page.goto(base+'/gcse/#subject-physics');
+    assert.equal(await space.count(),0,where+': Space physics is not listed in Combined');
 
     // Lesson page.
     await page.goto(base+LESSON);
@@ -121,9 +127,9 @@ try {
   // A teacher's link sets Triple once and leaves the address, so a later switch holds after a reload.
   {
     const {context,page}=await open({touch:true});
-    await page.goto(base+'/gcse/?course=triple#subject-physics');
-    assert.equal(await pressed(page),'Triple');assert(!page.url().includes('course='));assert(page.url().endsWith('#subject-physics'));
-    await page.locator('.triple-tag').tap();await page.getByRole('dialog').getByRole('button',{name:'Switch to Combined',exact:true}).tap();
+    await page.goto(base+'/gcse/?course=triple#topic-p8');
+    assert.equal(await pressed(page),'Triple');assert(!page.url().includes('course='));assert(page.url().endsWith('#topic-p8'));
+    await page.locator('.triple-tag').first().tap();await page.getByRole('dialog').getByRole('button',{name:'Switch to Combined',exact:true}).tap();
     await page.reload();assert.equal(await pressed(page),'Combined');
     await context.close();
   }
