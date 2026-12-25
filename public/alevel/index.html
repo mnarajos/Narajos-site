@@ -543,7 +543,19 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
  /* A tap in the first moments shows "Opening…" at once. */
  window.addEventListener("hashchange",function(){if(window.ALevelStart.stage<1)show();});
 })();
-window.ALevelStart={stage:0,then:null,late:null,reach:function(n){this.stage=n;if(n===3&&this.late)this.late();if(this.then)this.then();}};
+/* stage: 0 nothing yet, 1 the front page works, 3 every file has loaded. scope says which files an address needs;
+   can says whether they have loaded (written at the end of this page). */
+window.ALevelStart={stage:0,then:null,late:null,can:function(){return false;},scope:function(hash){
+ var m;
+ if(hash===""||hash==="topics")return {home:true};
+ if((m=/^topic-(a[1-8])(?:\?paper=p[12])?$/.exec(hash)))return {topic:m[1],page:true};
+ if(/^[a-z]+-a[1-8]-(?:mitindex|wordp|linkp)/.test(hash))return {}; /* a practical, and pages that draw on several topics */
+ if((m=/^(?:catchup|lesson|challenge|theory)-(a[1-8])-/.exec(hash)))return {topic:m[1]};
+ if(/^immunity-/.test(hash))return {topic:"a2"};
+ if(/^plant-transport\b/.test(hash))return {topic:"a3"};
+ if(/^nutrient-/.test(hash))return {topic:"a5"};
+ return {};
+}};
 </script>
 </head>
 <body class="course-alevel" data-skin-dark>
@@ -9176,12 +9188,12 @@ function suspendedPracticalMatches(saved,hash){
  var match=/^catchup-(a[1-7])-([a-z0-9]+)$/.exec(saved.teaching), practical=match&&practicalFor(match[1],match[2]);
  return !!practical&&new RegExp("^practical-"+practical[0]+"(?:$|[?-])").test(hash);
 }
-/* The page starts in stages, so that the topic list does not wait for every lesson file (see the head of this page).
-   The front page works in stage 1, topic pages in stage 2 and everything else in stage 3. */
-function startStageFor(hash){return hash===""||hash==="topics"?1:/^topic-a[1-8](?:\?paper=p[12])?$/.test(hash)?2:3;}
+/* The page opens before every lesson file has loaded (see ALevelStart in the head of this page and the end of the page).
+   An address whose files are still on their way shows "Opening…" and is opened as soon as they arrive. */
+function startReady(){var start=window.ALevelStart,hash=location.hash.slice(1);return start.stage>0&&(start.scope(hash).home||start.can(hash));}
 function route(focus){
- if(window.ALevelStart.stage<startStageFor(location.hash.slice(1))){
-  window.ALevelStart.then=function(){if(this.stage>=startStageFor(location.hash.slice(1))){this.then=null;route(focus);}};
+ if(!startReady()){
+  window.ALevelStart.then=function(){if(startReady()){this.then=null;route(focus);}};
   if(!main.querySelector(".start-opening")||!document.documentElement.classList.contains("start-other")){main.innerHTML='<p class="start-opening lead" role="status">Opening…</p>';document.documentElement.classList.add("start-other");window.scrollTo(0,0);}
   return;
  }
@@ -9554,202 +9566,230 @@ route(false);
 })();
 </script>
 <!-- Stage 2: what topic pages also need. -->
-<script src="/assets/fractions.js"></script>
-<script src="/alevel/lesson-challenges/engine.js"></script>
-<script src="/alevel/lesson-challenges/topic1.js"></script>
-<script src="/alevel/lesson-challenges/topic2.js"></script>
-<script src="/alevel/lesson-challenges/topic3.js"></script>
-<script src="/alevel/lesson-challenges/topic4.js"></script>
-<script src="/alevel/lesson-challenges/topic5.js"></script>
-<script src="/alevel/lesson-challenges/topic6.js"></script>
-<script src="/alevel/lesson-challenges/topic7.js"></script>
-<script src="/alevel/lesson-challenges/topic8.js"></script>
-<script>ALevelStart.reach(2)</script>
-<!-- Stage 3: teaching, figures and activities, needed only inside a lesson. They are fetched after stage 2, in this order. -->
+<script type="text/plain" data-stage="2" src="/assets/fractions.js"></script>
+<script type="text/plain" data-stage="2" src="/alevel/lesson-challenges/engine.js"></script>
+<script type="text/plain" data-stage="2" data-for="a1" src="/alevel/lesson-challenges/topic1.js"></script>
+<script type="text/plain" data-stage="2" data-for="a2" src="/alevel/lesson-challenges/topic2.js"></script>
+<script type="text/plain" data-stage="2" data-for="a3" src="/alevel/lesson-challenges/topic3.js"></script>
+<script type="text/plain" data-stage="2" data-for="a4" src="/alevel/lesson-challenges/topic4.js"></script>
+<script type="text/plain" data-stage="2" data-for="a5" src="/alevel/lesson-challenges/topic5.js"></script>
+<script type="text/plain" data-stage="2" data-for="a6" src="/alevel/lesson-challenges/topic6.js"></script>
+<script type="text/plain" data-stage="2" data-for="a7" src="/alevel/lesson-challenges/topic7.js"></script>
+<script type="text/plain" data-stage="2" data-for="a8" src="/alevel/lesson-challenges/topic8.js"></script>
+<!-- Stage 3: teaching, figures and activities, needed only inside a lesson. They are fetched in this order.
+     data-for names the topics that use a file ("other": practicals and exam skills only), so that a lesson can open with
+     its own topic's files first. A file without data-for is needed by every topic: leave it out if you are not sure. -->
 <script type="text/plain" data-stage="3" src="/assets/catchup-visuals.js"></script>
 <script type="text/plain" data-stage="3" src="/assets/skill-steps.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/skill-steps.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/catchup-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-molecules-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-cell-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-exchange-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-genetics-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-energy-neural-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-gene-regulation-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-energy-mechanism-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-calvin-supply.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-transcription-access.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-population-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-gene-control-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-response-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-synapse-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/cross-builder.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-guided-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-practicals-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-biomolecule-extra-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-regulation-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-population-processes.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-metabolism-practicals.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-cell-reuse-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-gene-techniques.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-exchange-extra-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-muscle-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-cardiac-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-exchange-disease-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-farming-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-energy-recap-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-risk-surface-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-response-recap-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-practical-extra-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-inheritance-details.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-context-molecules.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-pedigree-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-response-core-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-conservation-details.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-gene-recap-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-chisq-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-population-recap.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-paper2-links.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-genome-context.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-variation-pool.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-antigen-bonds.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-ecology-recap.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-paper1-wording.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-immunity-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-transport-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-transport-details.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-foundation-gene-figures.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-compact-cells.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-compact-lungs.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-selection-frequency.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-enzyme-denaturation.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-cell-organisation.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-protein-detail.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-herd-immunity.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-cellulose-structure.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-mitosis-cancer.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-nucleic-comparison.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-osmosis-chain.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1 a2" src="/alevel/catchup-molecules-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-cell-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2 a3" src="/alevel/catchup-exchange-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a4 a7 a8" src="/alevel/catchup-genetics-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5 a6 a7" src="/alevel/catchup-energy-neural-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a8" src="/alevel/catchup-gene-regulation-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5 a6 a8" src="/alevel/catchup-energy-mechanism-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="other" src="/alevel/catchup-calvin-supply.js"></script>
+<script type="text/plain" data-stage="3" data-for="a8" src="/alevel/catchup-transcription-access.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-population-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a8" src="/alevel/catchup-gene-control-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/catchup-response-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/catchup-synapse-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2 a3 a7" src="/alevel/cross-builder.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2 a3 a7" src="/alevel/catchup-guided-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5 a6" src="/alevel/catchup-practicals-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1" src="/alevel/catchup-biomolecule-extra-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6 a8" src="/alevel/catchup-regulation-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-population-processes.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5 a6" src="/alevel/catchup-metabolism-practicals.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-cell-reuse-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2 a4 a8" src="/alevel/catchup-gene-techniques.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/catchup-exchange-extra-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/catchup-muscle-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/catchup-cardiac-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2 a3" src="/alevel/catchup-exchange-disease-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5" src="/alevel/catchup-farming-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5" src="/alevel/catchup-energy-recap-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/catchup-risk-surface-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/catchup-response-recap-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/catchup-practical-extra-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-inheritance-details.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1 a4" src="/alevel/catchup-context-molecules.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-pedigree-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/catchup-response-core-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-conservation-details.js"></script>
+<script type="text/plain" data-stage="3" data-for="a8" src="/alevel/catchup-gene-recap-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-chisq-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-population-recap.js"></script>
+<script type="text/plain" data-stage="3" data-for="a8" src="/alevel/catchup-paper2-links.js"></script>
+<script type="text/plain" data-stage="3" data-for="a8" src="/alevel/catchup-genome-context.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-variation-pool.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2 a4" src="/alevel/catchup-antigen-bonds.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-ecology-recap.js"></script>
+<script type="text/plain" data-stage="3" data-for="other" src="/alevel/catchup-paper1-wording.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-immunity-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/catchup-transport-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/catchup-transport-details.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1 a4" src="/alevel/catchup-foundation-gene-figures.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-compact-cells.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/catchup-compact-lungs.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-selection-frequency.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1 a6" src="/alevel/catchup-enzyme-denaturation.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-cell-organisation.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1" src="/alevel/catchup-protein-detail.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-herd-immunity.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1" src="/alevel/catchup-cellulose-structure.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-mitosis-cancer.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1" src="/alevel/catchup-nucleic-comparison.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-osmosis-chain.js"></script>
 <script type="text/plain" data-stage="3" src="/assets/lesson-animation.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/lesson-animations.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/lesson-photos.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-antibody-drug.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-xerophyte-roll.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-lipid-storage.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-single-cell-exchange.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-ileum-adaptations.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-plant-fungus.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-microscope-comparison.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-antagonistic-muscles.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-context-reuse.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-ultrafiltration.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-sticky-ends.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-diabetes-treatment.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-quadrat-estimate.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1 a2 a3 a4 a6" src="/alevel/lesson-animations.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2 a3 a4 a5 a6 a7 a8" src="/alevel/lesson-photos.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-antibody-drug.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/catchup-xerophyte-roll.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1" src="/alevel/catchup-lipid-storage.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/catchup-single-cell-exchange.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2 a3" src="/alevel/catchup-ileum-adaptations.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-plant-fungus.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-microscope-comparison.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/catchup-antagonistic-muscles.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2 a3 a7 a8" src="/alevel/catchup-context-reuse.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/catchup-ultrafiltration.js"></script>
+<script type="text/plain" data-stage="3" data-for="a8" src="/alevel/catchup-sticky-ends.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/catchup-diabetes-treatment.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-quadrat-estimate.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/take-home.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/take-home-data-1.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/exam-notes-data.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/exam-traps-data.js"></script>
 <script type="text/plain" data-stage="3" src="/assets/exam-traps.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-abo-dominance.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-promoter-terminator.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-running-mean.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-colorimeter-preparation.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-phosphorus-decomposition.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-predator-prey-cause.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-niche-example.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-plasmid-amplification.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-fertiliser-release.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-adh-receptor.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-chloroplast-preparation.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-phloem-loading.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-vein-valves.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-respirometer-control.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-linked-crossover.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-homeostasis-purpose.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-proton-leak.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-light-electron-flow.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-forced-expiration.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-succession-competition.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-xylem-water-potential.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-gene-synthesis.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-fibre-oxygen.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-segment-changes.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-synaptic-delay.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-antibiotic-targets.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-smooth-lysosome.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-named-vessels.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-phloem-tracer.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-viral-assembly.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-osmosis-practical.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-membrane-fluidity.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-meiosis-ii-nondisjunction.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-aseptic-actions.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-transpiration-air.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-water-solvent.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-solute-water-potential.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-glucose-standards.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-magnification-example.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/catchup-sampling-choice.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-abo-dominance.js"></script>
+<script type="text/plain" data-stage="3" data-for="a8" src="/alevel/catchup-promoter-terminator.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-running-mean.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/catchup-colorimeter-preparation.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5" src="/alevel/catchup-phosphorus-decomposition.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-predator-prey-cause.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-niche-example.js"></script>
+<script type="text/plain" data-stage="3" data-for="a8" src="/alevel/catchup-plasmid-amplification.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5" src="/alevel/catchup-fertiliser-release.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/catchup-adh-receptor.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5" src="/alevel/catchup-chloroplast-preparation.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/catchup-phloem-loading.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/catchup-vein-valves.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5" src="/alevel/catchup-respirometer-control.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-linked-crossover.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/catchup-homeostasis-purpose.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5" src="/alevel/catchup-proton-leak.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5" src="/alevel/catchup-light-electron-flow.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/catchup-forced-expiration.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/catchup-succession-competition.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/catchup-xylem-water-potential.js"></script>
+<script type="text/plain" data-stage="3" data-for="a8" src="/alevel/catchup-gene-synthesis.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/catchup-fibre-oxygen.js"></script>
+<script type="text/plain" data-stage="3" data-for="a8" src="/alevel/catchup-segment-changes.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/catchup-synaptic-delay.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-antibiotic-targets.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-smooth-lysosome.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/catchup-named-vessels.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/catchup-phloem-tracer.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-viral-assembly.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-osmosis-practical.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-membrane-fluidity.js"></script>
+<script type="text/plain" data-stage="3" data-for="a4" src="/alevel/catchup-meiosis-ii-nondisjunction.js"></script>
+<script type="text/plain" data-stage="3" data-for="a4" src="/alevel/catchup-aseptic-actions.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/catchup-transpiration-air.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1" src="/alevel/catchup-water-solvent.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-solute-water-potential.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1" src="/alevel/catchup-glucose-standards.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/catchup-magnification-example.js"></script>
+<script type="text/plain" data-stage="3" data-for="a4" src="/alevel/catchup-sampling-choice.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/teaching-data.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/question-interpretation.js"></script>
+<script type="text/plain" data-stage="3" data-for="other" src="/alevel/question-interpretation.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/passage-practice.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/investigation-practice.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/required-practicals.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3 a4 a5 a6" src="/alevel/required-practicals.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/learning-pilot.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/water-thermal-evidence.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/gene-expression-learn/activity.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/gene-expression-challenge/activity.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/gene-expression-challenge/lessons.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/gene-expression-pilot.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/cancer-evidence/challenge.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/probe-screening-pilot.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/fingerprint-evidence.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/immunity/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/polymer-specificity/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/fractionation-evidence/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/microscopy-evidence/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/lipid-evidence/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/haemoglobin-evidence/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/adh-evidence/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/rp6-antimicrobial-pilot.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/rp5-heart-evidence.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/osmosis-pilot.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/osmosis-theory-pilot.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/mitosis-pilot.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/chromatography-pilot.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/energy-transfers/activities.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/nutrient-cycles/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/productivity-evidence/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/population-evidence/challenge.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/stem-cell-evidence/challenge.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/hardy-challenge/challenge.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/cross-challenge/challenge.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/replication-evidence/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/neural-evidence/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/receptor-evidence/challenge.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/glucose-evidence/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/diversity-evidence/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/hiv-evidence/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/enzyme-rate-evidence/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/auxin-evidence/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/transect-evidence/challenge.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/chloroplast-evidence/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/yeast-evidence/learning.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/membrane-pilot.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/plant-transport/plant-transport.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1" src="/alevel/water-thermal-evidence.js"></script>
+<script type="text/plain" data-stage="3" data-for="a4" src="/alevel/gene-expression-learn/activity.js"></script>
+<script type="text/plain" data-stage="3" data-for="other" src="/alevel/gene-expression-challenge/activity.js"></script>
+<script type="text/plain" data-stage="3" data-for="a4" src="/alevel/gene-expression-challenge/lessons.js"></script>
+<script type="text/plain" data-stage="3" data-for="a4" src="/alevel/gene-expression-pilot.js"></script>
+<script type="text/plain" data-stage="3" data-for="a8" src="/alevel/cancer-evidence/challenge.js"></script>
+<script type="text/plain" data-stage="3" data-for="a8" src="/alevel/probe-screening-pilot.js"></script>
+<script type="text/plain" data-stage="3" data-for="a8" src="/alevel/fingerprint-evidence.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/immunity/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1" src="/alevel/polymer-specificity/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/fractionation-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/microscopy-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/lipid-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/haemoglobin-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/adh-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3 a4 a5" src="/alevel/rp6-antimicrobial-pilot.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3 a4 a5" src="/alevel/rp5-heart-evidence.js"></script>
+<script type="text/plain" data-stage="3" data-for="other" src="/alevel/osmosis-pilot.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/osmosis-theory-pilot.js"></script>
+<script type="text/plain" data-stage="3" data-for="other" src="/alevel/mitosis-pilot.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5" src="/alevel/chromatography-pilot.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5" src="/alevel/energy-transfers/activities.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5" src="/alevel/nutrient-cycles/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a5" src="/alevel/productivity-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/population-evidence/challenge.js"></script>
+<script type="text/plain" data-stage="3" data-for="a8" src="/alevel/stem-cell-evidence/challenge.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/hardy-challenge/challenge.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/cross-challenge/challenge.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1" src="/alevel/replication-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/neural-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/receptor-evidence/challenge.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/glucose-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a4" src="/alevel/diversity-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/hiv-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a1" src="/alevel/enzyme-rate-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a6" src="/alevel/auxin-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a7" src="/alevel/transect-evidence/challenge.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3 a4 a5" src="/alevel/chloroplast-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3 a4 a5" src="/alevel/yeast-evidence/learning.js"></script>
+<script type="text/plain" data-stage="3" data-for="other" src="/alevel/membrane-pilot.js"></script>
+<script type="text/plain" data-stage="3" data-for="a3" src="/alevel/plant-transport/plant-transport.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/essay-practice.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/drawing-bank.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/drawing-worked.js"></script>
+<script type="text/plain" data-stage="3" data-for="other" src="/alevel/drawing-worked.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/plan-investigation-data.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/plan-investigation-progression.js"></script>
-<script type="text/plain" data-stage="3" src="/alevel/plan-investigation.js"></script>
+<script type="text/plain" data-stage="3" data-for="other" src="/alevel/plan-investigation.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/exam-skills.js"></script>
 <script>
+/* Fetches the files above: first what the open page needs, then the rest a topic at a time, so that a student who moves
+   on is never waiting for every file. */
 (function(){
- var files=document.querySelectorAll('script[data-stage="3"]'),left=files.length;
- function settled(){if(!--left)ALevelStart.reach(3);}
- files.forEach(function(tag){var s=document.createElement("script");s.async=false;s.onload=s.onerror=settled;s.src=tag.getAttribute("src");document.body.appendChild(s);});
+ var S=window.ALevelStart,last="";
+ var files=Array.from(document.querySelectorAll("script[data-stage]"),function(tag){return {src:tag.getAttribute("src"),two:tag.dataset.stage==="2",topics:(tag.dataset.for||"").split(" ").filter(Boolean),state:0};});
+ function pick(topic,twoOnly){return files.filter(function(f){return (f.two||!twoOnly)&&(!f.topics.length||f.topics.indexOf(topic)>-1);});}
+ function need(hash){
+  var scope=S.scope(hash);
+  return scope.home?[]:scope.topic?pick(scope.topic,scope.page):files;
+ }
+ function missing(list){return list.some(function(f){return f.state<2;});}
+ S.can=function(hash){return !missing(need(hash));};
+ function fetchAll(list){list.forEach(function(f){
+  if(f.state)return;f.state=1;
+  var s=document.createElement("script");s.async=false;s.onload=s.onerror=function(){f.state=2;changed();};s.src=f.src;document.body.appendChild(s);
+ });}
+ function next(){
+  var hash=location.hash.slice(1),topic=S.scope(hash).topic||last;if(topic)last=topic;
+  var plan=[need(hash)];
+  if(topic)plan.push(pick(topic));
+  plan.push(files.filter(function(f){return f.two;}));
+  ["a1","a2","a3","a4","a5","a6","a7","a8"].forEach(function(t){plan.push(pick(t));});plan.push(files);
+  for(var i=0;i<plan.length;i++)if(missing(plan[i]))return fetchAll(plan[i]);
+ }
+ function changed(){
+  if(!missing(files)&&S.stage<3){S.stage=3;if(S.late)S.late();}
+  if(S.then)S.then();
+  next();
+ }
+ window.addEventListener("hashchange",next);
+ next();
 })();
 </script>
 </body>

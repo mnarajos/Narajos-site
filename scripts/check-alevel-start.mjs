@@ -51,7 +51,7 @@ try{
  // 3. Topic pages work, and search finds lessons, while the lesson files are still held back. Exam skills join later.
  {
   const {page,errors,release}=await open('#topic-a4',/\/alevel\/(teaching-data|catchup-[a-z-]+|exam-skills)\.js$/);
-  await page.locator('main .lesson-row').nth(5).waitFor();assert.equal(await page.evaluate(()=>window.ALevelStart.stage),2);
+  await page.locator('main .lesson-row').nth(5).waitFor();assert.equal(await page.evaluate(()=>window.ALevelStart.stage),1);
   const search=page.locator('main [data-topic-finder] input');await search.fill('valve movements');
   assert.equal(await page.locator('main [data-topic-finder] ul li').count(),0);
   await search.fill('meiosis');assert(await page.locator('main [data-topic-finder] ul li').count()>0);
