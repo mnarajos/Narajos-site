@@ -11167,7 +11167,7 @@
       "q": "What type of organic compound contains the functional group –OH?",
       "a": "Alcohol",
       "entry": "SCI-1676",
-      "definition": "An organic compound with a hydroxyl (–OH) group bonded to a carbon atom that has only single bonds.",
+      "definition": "An organic compound containing the –OH functional group.",
       "result": "fixed",
       "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
     },
@@ -11177,7 +11177,7 @@
       "q": "What functional group is present in alcohols?",
       "a": "–OH",
       "entry": "SCI-1676",
-      "definition": "An organic compound with a hydroxyl (–OH) group bonded to a carbon atom that has only single bonds.",
+      "definition": "An organic compound containing the –OH functional group.",
       "result": "fixed",
       "reason": "The dictionary defines the general term; this card asks for a structure, reaction or example."
     },
@@ -12977,7 +12977,7 @@
       "q": "What type of organic compound forms when water adds to an alkene?",
       "a": "Alcohol",
       "entry": "SCI-1676",
-      "definition": "An organic compound with a hydroxyl (–OH) group bonded to a carbon atom that has only single bonds.",
+      "definition": "An organic compound containing the –OH functional group.",
       "result": "fixed",
       "reason": "The dictionary defines the term; this card asks for a procedure, reaction or property."
     },
@@ -12997,7 +12997,7 @@
       "q": "What products form when an alcohol burns completely in oxygen?",
       "a": "Carbon dioxide and water",
       "entry": "SCI-1676",
-      "definition": "An organic compound with a hydroxyl (–OH) group bonded to a carbon atom that has only single bonds.",
+      "definition": "An organic compound containing the –OH functional group.",
       "result": "fixed",
       "reason": "The dictionary defines the term; this card asks for a procedure, reaction or property."
     },

@@ -24200,7 +24200,7 @@
       "id": "SCI-1676",
       "term": "alcohol",
       "sense": "Chemistry",
-      "definition": "An organic compound with a hydroxyl (–OH) group bonded to a carbon atom that has only single bonds.",
+      "definition": "An organic compound containing the –OH functional group.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
@@ -25335,7 +25335,7 @@
       "id": "SCI-1752",
       "term": "metaphase",
       "sense": "Biology",
-      "definition": "A stage of mitosis when chromosomes line up at the cell equator, attached to spindle fibres.",
+      "definition": "A stage of cell division when chromosomes line up at the cell equator, attached to spindle fibres.",
       "subject": "Biology",
       "courses": [
         "alevel-biology",
@@ -25379,7 +25379,7 @@
       "id": "SCI-1755",
       "term": "prophase",
       "sense": "Biology",
-      "definition": "A stage of mitosis when chromosomes condense and become visible.",
+      "definition": "A stage of cell division when chromosomes condense and become visible.",
       "subject": "Biology",
       "courses": [
         "alevel-biology",
