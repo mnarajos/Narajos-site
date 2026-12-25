@@ -733,3 +733,10 @@ New original figures, drawn by script. All data are examples, with a little scat
 - `public/human-biology/f170-diffusion-line.svg`: concentration of a dye in a model cell over 10 minutes (line of best fit y = 2x + 4).
 - `public/human-biology/f171-urea-line.svg`: blood urea in the three days after dialysis (line of best fit y = 5x + 8).
 - `public/human-biology/f170-four-sketches.svg`: four sketch graphs without numbers.
+
+### Human Biology lesson Challenges: figures added 25 December 2026
+
+New original figures, drawn by script. All data are examples:
+
+- `public/human-biology/f170-sensor-lag.svg`: blood glucose and a sensor reading over one hour.
+- `public/human-biology/f171-two-children-weight.svg`: the weight of two children from birth to 18 months.

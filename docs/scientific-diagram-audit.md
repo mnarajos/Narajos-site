@@ -8616,3 +8616,8 @@ In `public/assets/gcse-learn-figures.js`. They replace `sodiumChlorideTransfer`,
 
 - **`f170-diffusion-line.svg`** (`f170/1.1.4.linegraph`) and **`f171-urea-line.svg`** (`f171/2.2.lines`). One job: read the slope and the intercept of a line of best fit. The line crosses grid lines at whole numbers, so both can be read exactly. The crosses do not all lie on the line.
 - **`f170-four-sketches.svg`** (`f170/2.2.2.sketches`). One job: compare four shapes. Numbers only, so that the drawing can be used in questions.
+
+## 25 December 2026: figures for the Human Biology lesson Challenges
+
+- **`f170-sensor-lag.svg`** (`lp-f170-sensor-lag-graph`). One job: compare two readings at the same time. The sensor line follows the blood line about 10 minutes later. The lines differ in colour and in dash pattern.
+- **`f171-two-children-weight.svg`** (`lp-f171-same-weight-now`). One job: see that two children reach the same weight in different ways. Child B gains almost nothing from 9 to 15 months.
