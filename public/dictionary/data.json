@@ -18919,7 +18919,7 @@
     {
       "id": "SCI-1334",
       "term": "lysosome",
-      "sense": "AQA AS and A-level Biology",
+      "sense": "General",
       "definition": "A membrane-enclosed structure containing enzymes that break down substances inside a cell.",
       "subject": "Biology",
       "courses": [
@@ -20932,7 +20932,7 @@
     {
       "id": "SCI-1468",
       "term": "trachea",
-      "sense": "AQA AS and A-level Biology: mammalian respiratory system",
+      "sense": "Mammalian respiratory system",
       "definition": "The main tube leading from the throat towards the lungs.",
       "subject": "Biology",
       "courses": [
@@ -22219,7 +22219,7 @@
     {
       "id": "SCI-1552",
       "term": "positive phototropism",
-      "sense": "AQA A-level Biology",
+      "sense": "General",
       "definition": "Growth towards light.",
       "subject": "Biology",
       "courses": [
