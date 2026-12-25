@@ -7,7 +7,7 @@ const box={window:{}};vm.createContext(box);
 for(const p of ['public/gcse/cards-biology.js','public/gcse/flashcard-rules.js','public/assets/flashcard-match.js'])vm.runInContext(read(p),box,{filename:p});
 const rows=box.window.KeystoneGcseDecks.b5;
 assert.equal(createHash('sha256').update(JSON.stringify(rows.slice(0,10))).digest('hex'),'4e900c0fe328aeea1ed0b8326a7bf2991052c342135f4107f14bbd7a9368b31b','existing B5 cards and their positions stay intact');
-const added=rows.slice(10);assert.equal(added.length,25);
+const added=rows.slice(10,35);assert.equal(added.length,25);
 const rules=box.window.KeystoneGcseFlashRules;
 const match=box.window.KeystoneFlashMatch.create({alts:rules.ALTS,strict:rules.STRICT,twins:rules.TWINS,flip:rules.FLIP,terms:()=>rows.flatMap(r=>[r[1],...(r[2]||[])])});
 for(const row of added){

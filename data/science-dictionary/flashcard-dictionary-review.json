@@ -3455,7 +3455,7 @@
       "q": "Brain region important in coordinating movement",
       "a": "Cerebellum",
       "entry": "SCI-1511",
-      "definition": "A part of the brain involved in coordinating movement and balance.",
+      "definition": "A part of the brain towards the lower back of the head that coordinates movement and balance.",
       "result": "agrees",
       "reason": "The Human Biology entry covers the technical term tested in this card.",
       "dictionaryAddition": "flashcard-key-term-human-2026-12"
@@ -9641,6 +9641,1109 @@
       "entry": "SCI-0862",
       "definition": "A massive glowing sphere of hot gas or plasma that releases energy through nuclear fusion.",
       "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-011",
+      "q": "What kind of antibodies are produced from a single clone of cells and bind to the same site on an antigen?",
+      "a": "Monoclonal antibodies",
+      "entry": "SCI-1022",
+      "definition": "Identical antibodies produced from one clone of cells and binding the same specific antigen site.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-012",
+      "q": "Which mouse white blood cells are stimulated to make a particular antibody during monoclonal antibody production?",
+      "a": "Lymphocytes",
+      "entry": "SCI-1607",
+      "definition": "A type of white blood cell involved in the immune response.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-013",
+      "q": "What kind of cell is formed when an antibody-producing lymphocyte is combined with a tumour cell?",
+      "a": "Hybridoma",
+      "entry": "SCI-1608",
+      "definition": "A cell made by combining an antibody-producing lymphocyte with a tumour cell; it can divide and produce the same antibody.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-014",
+      "q": "What two useful things can a hybridoma cell do?",
+      "a": "Divide and make the antibody",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-015",
+      "q": "What test can use monoclonal antibodies to help identify pregnancy?",
+      "a": "Pregnancy test",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-016",
+      "q": "What can be attached to a monoclonal antibody to help locate a molecule in a tissue?",
+      "a": "Fluorescent dye",
+      "entry": "SCI-1615",
+      "definition": "A dye that gives out light and can make labelled molecules visible.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-017",
+      "q": "Name one substance that can be attached to a monoclonal antibody to target cancer cells.",
+      "a": "A radioactive substance, a toxic drug or a chemical that stops cell growth",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-018",
+      "q": "Name one sign that may show a plant has a disease.",
+      "a": "Stunted growth, leaf spots, rot, growths, malformed parts, discolouration or pests",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-019",
+      "q": "What small plant pests are also known as greenfly?",
+      "a": "Aphids",
+      "entry": "SCI-1610",
+      "definition": "A small insect that feeds on plants.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-020",
+      "q": "Which mineral ions do plants need to make chlorophyll?",
+      "a": "Magnesium ions",
+      "entry": "SCI-1613",
+      "definition": "A positively charged ion formed when a magnesium atom loses two electrons.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-021",
+      "q": "What is the yellowing of leaves caused by a lack of chlorophyll called?",
+      "a": "Chlorosis",
+      "entry": "SCI-1609",
+      "definition": "Yellowing of leaves caused by too little chlorophyll.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b3-022",
+      "q": "What effect can a shortage of nitrate ions have on plant growth?",
+      "a": "Stunted growth",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-023",
+      "q": "Name one physical plant defence against microorganisms.",
+      "a": "Cellulose cell walls, a waxy cuticle or layers of dead cells",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-024",
+      "q": "Name one chemical defence that plants use against animals or microorganisms.",
+      "a": "Antibacterial chemicals or poisons",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-025",
+      "q": "Name one mechanical adaptation that can deter animals from eating a plant.",
+      "a": "Thorns or hairs",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-026",
+      "q": "Name one method used to identify a plant disease.",
+      "a": "Use a gardening guide, laboratory testing or an antibody test kit",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b3-027",
+      "q": "What kinds of cells are combined to produce a hybridoma?",
+      "a": "An antibody-producing lymphocyte and a tumour cell",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a process, effect or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-036",
+      "q": "Which region of the brain is involved in consciousness, intelligence, memory and language?",
+      "a": "Cerebral cortex",
+      "entry": "SCI-1616",
+      "definition": "The folded outer region of the brain, involved in consciousness, intelligence, memory and language.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-037",
+      "q": "Which part of the brain coordinates movement and balance?",
+      "a": "Cerebellum",
+      "entry": "SCI-1511",
+      "definition": "A part of the brain towards the lower back of the head that coordinates movement and balance.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-038",
+      "q": "Which part of the brain controls unconscious activities such as breathing and heart rate?",
+      "a": "Medulla",
+      "entry": "SCI-1617",
+      "definition": "A region of the brain that controls unconscious activities such as breathing and heart rate.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-039",
+      "q": "Name one way scientists have investigated brain function.",
+      "a": "Studying brain damage, electrically stimulating areas or using MRI scans",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-040",
+      "q": "Why can treating brain damage be difficult?",
+      "a": "The brain is complex and delicate",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-041",
+      "q": "What brain region monitors and controls body temperature?",
+      "a": "Thermoregulatory centre",
+      "entry": "SCI-1618",
+      "definition": "A region of the brain that monitors and controls body temperature.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-042",
+      "q": "What do temperature receptors in the skin send to the brain?",
+      "a": "Nerve impulses",
+      "entry": "SCI-1634",
+      "definition": "A brief electrical change that travels along a neurone.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-043",
+      "q": "What happens to blood vessels supplying the skin when body temperature is too high?",
+      "a": "They dilate",
+      "entry": "SCI-1619",
+      "definition": "The widening of blood vessels.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-044",
+      "q": "What is the widening of blood vessels called?",
+      "a": "Vasodilation",
+      "entry": "SCI-1619",
+      "definition": "The widening of blood vessels.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-045",
+      "q": "What happens to blood vessels supplying the skin when body temperature is too low?",
+      "a": "They constrict",
+      "entry": "SCI-1620",
+      "definition": "The narrowing of blood vessels.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-046",
+      "q": "What is the narrowing of blood vessels called?",
+      "a": "Vasoconstriction",
+      "entry": "SCI-1620",
+      "definition": "The narrowing of blood vessels.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-047",
+      "q": "What fluid do glands in the skin produce when the body is too hot?",
+      "a": "Sweat",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-048",
+      "q": "What is the repeated contraction of skeletal muscles when the body is too cold called?",
+      "a": "Shivering",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-049",
+      "q": "How does sweating help cool the body?",
+      "a": "Evaporation transfers energy from the skin to the environment",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-050",
+      "q": "How does increased blood flow near the skin help cool the body?",
+      "a": "More energy is transferred from the skin to the environment",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-051",
+      "q": "Which organs remove excess water, ions and urea from the blood?",
+      "a": "Kidneys",
+      "entry": "SCI-1632",
+      "definition": "An organ that filters blood and helps control water and ion levels, producing urine.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-052",
+      "q": "What is the return of useful substances from filtered kidney fluid to the blood called?",
+      "a": "Selective reabsorption",
+      "entry": "SCI-1621",
+      "definition": "The return of useful substances to the blood from fluid filtered by the kidneys.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-053",
+      "q": "Which useful sugar is selectively reabsorbed by the kidneys?",
+      "a": "Glucose",
+      "entry": "SCI-1630",
+      "definition": "A simple sugar that cells use in respiration.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-054",
+      "q": "What waste substance is made in the liver and removed in urine?",
+      "a": "Urea",
+      "entry": "SCI-1623",
+      "definition": "A waste substance made in the liver and removed from the body in urine.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-055",
+      "q": "What is the process in which excess amino acids are changed in the liver to produce ammonia?",
+      "a": "Deamination",
+      "entry": "SCI-1622",
+      "definition": "A process in the liver that changes excess amino acids to produce ammonia.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-056",
+      "q": "What toxic substance is produced when excess amino acids are deaminated?",
+      "a": "Ammonia",
+      "entry": "SCI-1633",
+      "definition": "A compound of nitrogen and hydrogen with the formula NH₃.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-057",
+      "q": "What hormone increases water reabsorption by the kidneys when blood is too concentrated?",
+      "a": "ADH",
+      "entry": "SCI-0023",
+      "definition": "A hormone that increases water reabsorption by the kidneys.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-058",
+      "q": "Which gland releases ADH?",
+      "a": "Pituitary gland",
+      "entry": "SCI-1631",
+      "definition": "A gland at the base of the brain that releases hormones into the blood.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-059",
+      "q": "What happens to kidney tubule permeability to water when ADH increases?",
+      "a": "It increases",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-060",
+      "q": "What treatment uses a partially permeable membrane to remove wastes from blood when the kidneys fail?",
+      "a": "Dialysis",
+      "entry": "SCI-0250",
+      "definition": "Treatment that removes wastes and excess fluid from blood when kidneys cannot do so adequately.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-061",
+      "q": "What is a plant growth response to light called?",
+      "a": "Phototropism",
+      "entry": "SCI-1625",
+      "definition": "A plant growth response to light.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-062",
+      "q": "What is a plant growth response to gravity called?",
+      "a": "Gravitropism",
+      "entry": "SCI-1626",
+      "definition": "A plant growth response to gravity.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-063",
+      "q": "What plant hormone has an unequal distribution that produces unequal growth in shoots and roots?",
+      "a": "Auxin",
+      "entry": "SCI-1627",
+      "definition": "A plant hormone involved in controlling growth.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-064",
+      "q": "Which plant hormone can be used as a rooting powder?",
+      "a": "Auxin",
+      "entry": "SCI-1627",
+      "definition": "A plant hormone involved in controlling growth.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-065",
+      "q": "Which plant hormone helps control fruit ripening?",
+      "a": "Ethene",
+      "entry": "SCI-1629",
+      "definition": "A gaseous plant hormone that helps control fruit ripening and cell division.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-066",
+      "q": "Which group of plant hormones can help initiate seed germination?",
+      "a": "Gibberellins",
+      "entry": "SCI-1628",
+      "definition": "A plant hormone that can help start seed germination.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b5-067",
+      "q": "Name one way gibberellins can be used in horticulture.",
+      "a": "End seed dormancy, promote flowering or increase fruit size",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls an ordinary body response, process explanation or open example rather than a separate key term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-011",
+      "q": "What is an advantage of sexual reproduction if the environment changes?",
+      "a": "Variation may give a survival advantage",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-012",
+      "q": "What are the repeating units of DNA called?",
+      "a": "Nucleotides",
+      "entry": "SCI-1635",
+      "definition": "A unit of DNA made of a sugar, a phosphate group and one base.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-013",
+      "q": "Which part of a DNA nucleotide joins the base and phosphate group?",
+      "a": "Sugar",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-014",
+      "q": "Which group is part of a DNA nucleotide alongside a sugar and a base?",
+      "a": "Phosphate group",
+      "entry": "SCI-1644",
+      "definition": "A phosphorus-containing group that forms part of each DNA nucleotide.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-015",
+      "q": "What part of a DNA nucleotide can be labelled A, C, G or T?",
+      "a": "Base",
+      "entry": "SCI-1636",
+      "definition": "A part of a DNA nucleotide that can be A, C, G or T.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-016",
+      "q": "How many different bases occur in DNA?",
+      "a": "Four",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-017",
+      "q": "Which four letters represent the bases found in DNA?",
+      "a": "A, C, G and T",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-018",
+      "q": "How many DNA bases form the code for one amino acid?",
+      "a": "Three",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-019",
+      "q": "What name is given to a sequence of three DNA bases coding for an amino acid?",
+      "a": "Base triplet",
+      "entry": "SCI-1637",
+      "definition": "A sequence of three DNA bases that can code for an amino acid.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-020",
+      "q": "In complementary DNA strands, which base pairs with C?",
+      "a": "G",
+      "entry": "SCI-1636",
+      "definition": "A part of a DNA nucleotide that can be A, C, G or T.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card recalls a specific example or relationship in its own clue."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-021",
+      "q": "In complementary DNA strands, which base pairs with A?",
+      "a": "T",
+      "entry": "SCI-1636",
+      "definition": "A part of a DNA nucleotide that can be A, C, G or T.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card recalls a specific example or relationship in its own clue."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-022",
+      "q": "What brings specific amino acids to the growing protein chain?",
+      "a": "Carrier molecules",
+      "entry": "SCI-1645",
+      "definition": "A molecule that brings a specific amino acid to a growing protein chain.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-023",
+      "q": "What happens to a completed protein chain to give it a unique shape?",
+      "a": "It folds",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-024",
+      "q": "What can some non-coding parts of DNA switch on and off?",
+      "a": "Genes",
+      "entry": "SCI-1188",
+      "definition": "A small section of DNA that codes for a specific protein.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-025",
+      "q": "What might no longer fit an enzyme if a mutation changes its shape?",
+      "a": "The substrate",
+      "entry": "SCI-0886",
+      "definition": "The substance an enzyme binds and acts on in a reaction.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-026",
+      "q": "What method grows identical plants from small groups of plant cells?",
+      "a": "Tissue culture",
+      "entry": "SCI-1638",
+      "definition": "A method of growing identical plants from small groups of cells.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-027",
+      "q": "What plant-cloning method grows a new plant from a piece of a parent?",
+      "a": "Taking a cutting",
+      "entry": "SCI-1639",
+      "definition": "A piece of a parent plant used to grow another plant.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-028",
+      "q": "What is removed from an unfertilised egg cell before an adult body-cell nucleus is inserted?",
+      "a": "The nucleus",
+      "entry": "SCI-1202",
+      "definition": "The part of a plant or animal cell that contains its genetic material.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-029",
+      "q": "What is inserted into the prepared egg cell in adult cell cloning?",
+      "a": "An adult body-cell nucleus",
+      "entry": "SCI-1202",
+      "definition": "The part of a plant or animal cell that contains its genetic material.",
+      "result": "fixed",
+      "reason": "The dictionary defines the general term; this card recalls a specific example or relationship in its own clue."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-030",
+      "q": "What stimulates the prepared egg cell to divide in adult cell cloning?",
+      "a": "An electric shock",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-031",
+      "q": "Where is the cloned embryo inserted to continue its development?",
+      "a": "The womb",
+      "entry": "SCI-1646",
+      "definition": "The organ in which an embryo develops during pregnancy.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-032",
+      "q": "Which scientist developed the theory of evolution by natural selection after a round-the-world expedition?",
+      "a": "Charles Darwin",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-033",
+      "q": "Which scientist independently proposed natural selection and published joint writings with Darwin?",
+      "a": "Alfred Russel Wallace",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-034",
+      "q": "Which scientist suggested that changes acquired during an organism's lifetime could be inherited?",
+      "a": "Lamarck",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-035",
+      "q": "Which scientist's plant-breeding experiments revealed inherited units?",
+      "a": "Gregor Mendel",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-036",
+      "q": "What name is given to Mendel's inherited units today?",
+      "a": "Genes",
+      "entry": "SCI-1188",
+      "definition": "A small section of DNA that codes for a specific protein.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-037",
+      "q": "What is the formation of new species called?",
+      "a": "Speciation",
+      "entry": "SCI-0847",
+      "definition": "The formation of new species, often when populations become reproductively isolated.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-038",
+      "q": "Name one reason Darwin's theory was not immediately accepted.",
+      "a": "It challenged beliefs, evidence was limited, and inheritance was not understood",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a value, common substance, process, historical person or open explanation rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-039",
+      "q": "Why can asexual reproduction be more time-efficient than sexual reproduction?",
+      "a": "No mate is needed",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a comparison or a common host organism rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-040",
+      "q": "When conditions are favourable, how does the speed of asexual reproduction compare with sexual reproduction?",
+      "a": "Faster",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a comparison or a common host organism rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-041",
+      "q": "In which host does the malaria parasite reproduce sexually?",
+      "a": "Mosquito",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a comparison or a common host organism rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b6-042",
+      "q": "In which host does the malaria parasite reproduce asexually?",
+      "a": "Human",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a comparison or a common host organism rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-011",
+      "q": "Which gas can be produced by anaerobic decay?",
+      "a": "Methane",
+      "entry": "SCI-1650",
+      "definition": "A hydrocarbon gas with the formula CH₄.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-012",
+      "q": "What decayed organic material do gardeners use as a natural fertiliser?",
+      "a": "Compost",
+      "entry": "SCI-1648",
+      "definition": "Decayed organic material used as a natural fertiliser.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-013",
+      "q": "What can a biogas generator produce for use as a fuel?",
+      "a": "Methane",
+      "entry": "SCI-1650",
+      "definition": "A hydrocarbon gas with the formula CH₄.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-014",
+      "q": "Name one factor that affects the rate of decay of biological material.",
+      "a": "Temperature, water availability or oxygen availability",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-015",
+      "q": "Name one environmental change that can affect species distribution.",
+      "a": "Temperature, water availability or atmospheric gas composition",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-016",
+      "q": "What is an organism's feeding position in a food chain called?",
+      "a": "Trophic level",
+      "entry": "SCI-0933",
+      "definition": "An organism's feeding position in a food chain or food web.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-017",
+      "q": "Which organisms occupy trophic level 1?",
+      "a": "Producers",
+      "entry": "SCI-0711",
+      "definition": "An organism that makes organic food substances, usually by photosynthesis.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-018",
+      "q": "Which numbered trophic level do primary consumers occupy?",
+      "a": "Level 2",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-019",
+      "q": "Which numbered trophic level do secondary consumers occupy?",
+      "a": "Level 3",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-020",
+      "q": "Which numbered trophic level do tertiary consumers occupy?",
+      "a": "Level 4",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-021",
+      "q": "What is a carnivore with no predators called?",
+      "a": "Apex predator",
+      "entry": "SCI-1653",
+      "definition": "A predator at the top of a food chain, with no natural predators.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-022",
+      "q": "Where is trophic level 1 shown on a pyramid of biomass?",
+      "a": "At the bottom",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-023",
+      "q": "What diagram represents the relative biomass at each trophic level in a food chain?",
+      "a": "Pyramid of biomass",
+      "entry": "SCI-1654",
+      "definition": "A diagram showing the amount of biomass at each trophic level in a food chain.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-024",
+      "q": "Approximately what percentage of incident light energy do producers transfer by photosynthesis?",
+      "a": "1%",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-025",
+      "q": "Approximately what percentage of biomass is transferred from one trophic level to the next?",
+      "a": "10%",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-026",
+      "q": "Name one way biomass is lost between trophic levels.",
+      "a": "Some is not absorbed, or is lost as waste such as carbon dioxide, water or urea",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-027",
+      "q": "What do decomposers secrete outside their cells to break down dead material?",
+      "a": "Enzymes",
+      "entry": "SCI-0323",
+      "definition": "A biological catalyst that speeds up a reaction without being used up.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-028",
+      "q": "What is having enough food to feed a population called?",
+      "a": "Food security",
+      "entry": "SCI-1655",
+      "definition": "Having enough food to feed a population.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-029",
+      "q": "Name one factor that can threaten food security.",
+      "a": "Increasing population, changing diets, new pests or pathogens, environmental change, costs or conflict",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-030",
+      "q": "Give two ways to reduce food animals' energy transfer to the surroundings.",
+      "a": "Limit movement and control the temperature of their surroundings",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-031",
+      "q": "What is a limit on the amount of fish that may be caught called?",
+      "a": "Fishing quota",
+      "entry": "SCI-1657",
+      "definition": "A limit on the amount of fish that may be caught.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-032",
+      "q": "How can nets be changed to let smaller fish escape?",
+      "a": "Use larger mesh",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-033",
+      "q": "What protein-rich food is made using the fungus Fusarium?",
+      "a": "Mycoprotein",
+      "entry": "SCI-1658",
+      "definition": "A protein-rich food made from a fungus.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-034",
+      "q": "Which fungus is grown to produce mycoprotein?",
+      "a": "Fusarium",
+      "entry": "SCI-1659",
+      "definition": "A fungus grown to produce mycoprotein.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-035",
+      "q": "What sugar solution is used to grow Fusarium for mycoprotein?",
+      "a": "Glucose syrup",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card recalls a number, location, procedure, comparison or open example rather than a separate dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b7-036",
+      "q": "What term describes the oxygen-present conditions used to grow Fusarium for mycoprotein?",
+      "a": "Aerobic",
+      "entry": "SCI-0025",
+      "definition": "Describes a process that uses oxygen, such as aerobic respiration.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b7-037",
+      "q": "What equation gives percentage efficiency of biomass transfer using the amount transferred and the amount available?",
+      "a": "transferred ÷ available × 100",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "This card asks for an efficiency equation rather than a dictionary term."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-068",
+      "q": "What can unequal distributions of auxin cause in a growing plant?",
+      "a": "Unequal growth rates",
+      "entry": "SCI-1627",
+      "definition": "A plant hormone involved in controlling growth.",
+      "result": "fixed",
+      "reason": "The dictionary defines the hormone or response; this card asks for a growth effect. AQA 8461/2H June 2024 Q04.6 credits greater auxin on the lower side and slower growth there."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-069",
+      "q": "What is growth towards a light source called?",
+      "a": "Positive phototropism",
+      "entry": "SCI-1552",
+      "definition": "Growth towards light.",
+      "result": "fixed",
+      "reason": "The dictionary defines the hormone or response; this card asks for a growth effect. AQA 8461/2H June 2024 Q04.6 credits greater auxin on the lower side and slower growth there."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-070",
+      "q": "In a root, what effect can a higher auxin concentration have on growth?",
+      "a": "It slows growth",
+      "entry": "SCI-1627",
+      "definition": "A plant hormone involved in controlling growth.",
+      "result": "fixed",
+      "reason": "The dictionary defines the hormone or response; this card asks for a growth effect. AQA 8461/2H June 2024 Q04.6 credits greater auxin on the lower side and slower growth there."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-071",
+      "q": "If auxin slows growth on the lower side of a root, which side grows faster?",
+      "a": "Upper side",
+      "entry": "SCI-1627",
+      "definition": "A plant hormone involved in controlling growth.",
+      "result": "fixed",
+      "reason": "The dictionary defines the hormone or response; this card asks for a growth effect. AQA 8461/2H June 2024 Q04.6 credits greater auxin on the lower side and slower growth there."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-072",
+      "q": "What fluid is separated from blood by a partially permeable membrane during dialysis?",
+      "a": "Dialysis fluid",
+      "entry": "SCI-1775",
+      "definition": "A solution used in dialysis that initially contains no urea and has normal blood concentrations of glucose and useful ions.",
+      "result": "fixed",
+      "reason": "The dictionary gives the term; the card asks how dialysis fluid maintains concentration gradients, following the site lesson and AQA 8461 §4.5.3.3."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-073",
+      "q": "What waste diffuses from blood into fresh dialysis fluid?",
+      "a": "Urea",
+      "entry": "SCI-1623",
+      "definition": "A waste substance made in the liver and removed from the body in urine.",
+      "result": "fixed",
+      "reason": "The dictionary gives the term; the card asks how dialysis fluid maintains concentration gradients, following the site lesson and AQA 8461 §4.5.3.3."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-074",
+      "q": "Why does urea diffuse from blood into fresh dialysis fluid?",
+      "a": "Its concentration is higher in the blood",
+      "entry": "SCI-1775",
+      "definition": "A solution used in dialysis that initially contains no urea and has normal blood concentrations of glucose and useful ions.",
+      "result": "fixed",
+      "reason": "The dictionary gives the term; the card asks how dialysis fluid maintains concentration gradients, following the site lesson and AQA 8461 §4.5.3.3."
+    },
+    {
+      "course": "gcse",
+      "id": "b5-075",
+      "q": "Why does dialysis fluid contain the normal blood concentration of glucose?",
+      "a": "To prevent net loss of glucose",
+      "entry": "SCI-1775",
+      "definition": "A solution used in dialysis that initially contains no urea and has normal blood concentrations of glucose and useful ions.",
+      "result": "fixed",
+      "reason": "The dictionary gives the term; the card asks how dialysis fluid maintains concentration gradients, following the site lesson and AQA 8461 §4.5.3.3."
     }
   ]
 }

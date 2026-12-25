@@ -2012,70 +2012,70 @@ window.SiteVocabularyData.push({
     {id:"gcse-red-shift", term:"Red-shift", variants:["red-shifted"], meaning:"An increase in the observed wavelength of light from a source moving away."}
   ]),
   group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-brain&title=The%20brain&code=B5&from=gcse", [
-    {id:"gcse-cerebral-cortex", term:"Cerebral cortex", variants:[], meaning:"The folded outer part of the brain."},
-    {id:"gcse-cerebellum", term:"Cerebellum", variants:[], meaning:"A part of the brain at the lower back of the head."}
+    {id:"gcse-cerebral-cortex", term:"Cerebral cortex", variants:[], meaning:"The folded outer region of the brain, involved in consciousness, intelligence, memory and language."},
+    {id:"gcse-cerebellum", term:"Cerebellum", variants:[], meaning:"A part of the brain towards the lower back of the head that coordinates movement and balance."}
   ]),
   group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-sight&title=Short%20sight%20and%20long%20sight&code=B5&from=gcse", [
     {id:"gcse-myopia", term:"Myopia", variants:[], meaning:"Short sight: a focusing defect in which light from distant objects is not focused on the retina."},
     {id:"gcse-hyperopia", term:"Hyperopia", variants:[], meaning:"Long sight: a focusing defect in which light from near objects is not focused on the retina."}
   ]),
   group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-bodytemp&title=Control%20of%20body%20temperature&code=B5&from=gcse", [
-    {id:"gcse-thermoregulatory-centre", term:"Thermoregulatory centre", variants:[], meaning:"The part of the brain that monitors and controls body temperature."}
+    {id:"gcse-thermoregulatory-centre", term:"Thermoregulatory centre", variants:[], meaning:"A region of the brain that monitors and controls body temperature."}
   ]),
   group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-water&title=Water%20balance%20and%20the%20kidneys&code=B5&from=gcse", [
-    {id:"gcse-urea", term:"Urea", variants:[], meaning:"A waste substance that leaves the body in urine."},
-    {id:"gcse-selective-reabsorption", term:"Selective reabsorption", variants:["selectively reabsorb"], meaning:"Taking only some substances back into the blood."}
+    {id:"gcse-urea", term:"Urea", variants:[], meaning:"A waste substance made in the liver and removed from the body in urine."},
+    {id:"gcse-selective-reabsorption", term:"Selective reabsorption", variants:["selectively reabsorb"], meaning:"The return of useful substances to the blood from fluid filtered by the kidneys."}
   ]),
   group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-kidneyfail&title=Kidney%20failure%20and%20ADH&code=B5&from=gcse", [
-    {id:"gcse-dialysis", term:"Dialysis", variants:[], meaning:"A treatment that cleans the blood outside the kidneys."},
-    {id:"gcse-dialysis-fluid", term:"Dialysis fluid", variants:[], meaning:"The liquid on the other side of the membrane in a dialysis machine."}
+    {id:"gcse-dialysis", term:"Dialysis", variants:[], meaning:"Treatment that removes wastes and excess fluid from blood when kidneys cannot do so adequately."},
+    {id:"gcse-dialysis-fluid", term:"Dialysis fluid", variants:[], meaning:"A solution used in dialysis that initially contains no urea and has normal blood concentrations of glucose and useful ions."}
   ]),
   group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-plants&title=Plant%20hormones%20and%20tropisms&code=B5&from=gcse", [
-    {id:"gcse-phototropism", term:"Phototropism", variants:[], meaning:"Growth of a plant in response to light."},
-    {id:"gcse-gravitropism", term:"Gravitropism", variants:["geotropism"], meaning:"Growth of a plant in response to gravity."},
-    {id:"gcse-auxin", term:"Auxin", variants:["auxins"], meaning:"A plant hormone that affects growth."}
+    {id:"gcse-phototropism", term:"Phototropism", variants:[], meaning:"A plant growth response to light."},
+    {id:"gcse-gravitropism", term:"Gravitropism", variants:["geotropism"], meaning:"A plant growth response to gravity."},
+    {id:"gcse-auxin", term:"Auxin", variants:["auxins"], meaning:"A plant hormone involved in controlling growth."}
   ]),
   group("biology", ["b5"], "/science-catch-up/lesson/?generic=1&topic=b5-plantuses&title=Uses%20of%20plant%20hormones&code=B5&from=gcse", [
-    {id:"gcse-gibberellin", term:"Gibberellin", variants:["gibberellins"], meaning:"A type of plant hormone."},
-    {id:"gcse-ethene", term:"Ethene", variants:[], meaning:"A gas that acts as a plant hormone."}
+    {id:"gcse-gibberellin", term:"Gibberellin", variants:["gibberellins"], meaning:"A plant hormone that can help start seed germination."},
+    {id:"gcse-ethene", term:"Ethene", variants:[], meaning:"A gaseous plant hormone that helps control fruit ripening and cell division."}
   ]),
   group("biology", ["b1"], "/science-catch-up/lesson/?generic=1&topic=b1-culture&title=Culturing%20microorganisms&code=B1&from=gcse", [
     {id:"gcse-zone-of-inhibition", term:"Zone of inhibition", variants:["clear zone"], meaning:"The clear area around a disc where bacteria have not grown."}
   ]),
   group("biology", ["b3"], "/science-catch-up/lesson/?generic=1&topic=b3-monoclonal&title=Making%20monoclonal%20antibodies&code=B3&from=gcse", [
-    {id:"gcse-hybridoma", term:"Hybridoma", variants:["hybridomas"], meaning:"A cell made by joining two different cells together."}
+    {id:"gcse-hybridoma", term:"Hybridoma", variants:["hybridomas"], meaning:"A cell made by combining an antibody-producing lymphocyte with a tumour cell; it can divide and produce the same antibody."}
   ]),
   group("biology", ["b3"], "/science-catch-up/lesson/?generic=1&topic=b3-mabuses&title=Uses%20of%20monoclonal%20antibodies&code=B3&from=gcse", [
-    {id:"gcse-monoclonal-antibody", term:"Monoclonal antibody", variants:["monoclonal antibodies"], meaning:"An antibody made by clones of one cell."}
+    {id:"gcse-monoclonal-antibody", term:"Monoclonal antibody", variants:["monoclonal antibodies"], meaning:"Identical antibodies produced from one clone of cells and binding the same specific antigen site."}
   ]),
   group("biology", ["b3"], "/science-catch-up/lesson/?generic=1&topic=b3-plantdetect&title=Detecting%20plant%20diseases&code=B3&from=gcse", [
     {id:"gcse-aphid", term:"Aphid", variants:["aphids"], meaning:"A small insect that feeds on plants."}
   ]),
   group("biology", ["b3"], "/science-catch-up/lesson/?generic=1&topic=b3-plantdefence&title=Plant%20defences&code=B3&from=gcse", [
-    {id:"gcse-chlorosis", term:"Chlorosis", variants:[], meaning:"Yellowing of leaves."}
+    {id:"gcse-chlorosis", term:"Chlorosis", variants:[], meaning:"Yellowing of leaves caused by too little chlorophyll."}
   ]),
   group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-dnastructure&title=DNA%20structure&code=B6&from=gcse", [
-    {id:"gcse-nucleotide", term:"Nucleotide", variants:["nucleotides"], meaning:"One of the small units that join to make DNA."}
+    {id:"gcse-nucleotide", term:"Nucleotide", variants:["nucleotides"], meaning:"A unit of DNA made of a sugar, a phosphate group and one base."}
   ]),
   group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-cloning&title=Cloning&code=B6&from=gcse", [
-    {id:"gcse-tissue-culture", term:"Tissue culture", variants:[], meaning:"Growing new plants from small groups of cells."},
-    {id:"gcse-adult-cell-cloning", term:"Adult cell cloning", variants:[], meaning:"Making a clone using the nucleus from a body cell of an adult."}
+    {id:"gcse-tissue-culture", term:"Tissue culture", variants:[], meaning:"A method of growing identical plants from small groups of cells."},
+    {id:"gcse-adult-cell-cloning", term:"Adult cell cloning", variants:[], meaning:"A method of producing an embryo using the nucleus of an adult body cell and an egg cell whose nucleus has been removed."}
   ]),
   group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-sexasex&title=Comparing%20reproduction&code=B6&from=gcse", [
-    {id:"gcse-asexual-reproduction", term:"Asexual reproduction", variants:[], meaning:"Reproduction with only one parent."}
+    {id:"gcse-asexual-reproduction", term:"Asexual reproduction", variants:[], meaning:"Reproduction involving one parent without the joining of gametes."}
   ]),
   group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-speciation&title=Speciation&code=B6&from=gcse", [
-    {id:"gcse-speciation", term:"Speciation", variants:[], meaning:"The formation of a new species."}
+    {id:"gcse-speciation", term:"Speciation", variants:[], meaning:"The formation of new species, often when populations become reproductively isolated."}
   ]),
   group("biology", ["b6"], "/science-catch-up/lesson/?generic=1&topic=b6-mendel&title=Mendel&code=B6&from=gcse", [
     {id:"gcse-mendel", term:"Mendel", variants:[], meaning:"A scientist who studied inheritance by breeding plants."}
   ]),
   group("biology", ["b7"], "/science-catch-up/lesson/?generic=1&topic=b7-decay&title=Decomposition&code=B7&from=gcse", [
-    {id:"gcse-biogas", term:"Biogas", variants:[], meaning:"A fuel gas made by microorganisms."}
+    {id:"gcse-biogas", term:"Biogas", variants:[], meaning:"A mixture of gases produced by anaerobic decay, including methane."}
   ]),
   group("biology", ["b7"], "/science-catch-up/lesson/?generic=1&topic=b7-trophic&title=Trophic%20levels&code=B7&from=gcse", [
-    {id:"gcse-trophic-level", term:"Trophic level", variants:["trophic levels"], meaning:"A step in a food chain."},
-    {id:"gcse-apex-predator", term:"Apex predator", variants:["apex predators"], meaning:"A predator at the top of a food chain."}
+    {id:"gcse-trophic-level", term:"Trophic level", variants:["trophic levels"], meaning:"An organism's feeding position in a food chain or food web."},
+    {id:"gcse-apex-predator", term:"Apex predator", variants:["apex predators"], meaning:"A predator at the top of a food chain, with no natural predators."}
   ]),
   group("biology", ["b7"], "/science-catch-up/lesson/?generic=1&topic=b7-foodsecurity&title=Food%20security&code=B7&from=gcse", [
     {id:"gcse-food-security", term:"Food security", variants:[], meaning:"Having enough food to feed a population."}
@@ -2458,7 +2458,7 @@ window.SiteVocabularyData.push({
     {id:"aaq-neurotransmitter", term:"Neurotransmitter", variants:["neurotransmitters"], support:"selective",
       meaning:"A chemical messenger released by a neurone that carries a signal across a synapse."},
     {id:"aaq-cerebellum", term:"Cerebellum",
-      meaning:"A part of the brain involved in coordinating movement and balance."},
+      meaning:"A part of the brain towards the lower back of the head that coordinates movement and balance."},
     {id:"aaq-cerebrum", term:"Cerebrum",
       meaning:"A large part of the brain involved in functions including conscious thought, sensation and voluntary movement."}
   ]);
@@ -2712,10 +2712,10 @@ window.SiteVocabularyData.push({
   const spec = "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/";
   const refs = { biology: spec + "biology-subject-content", chemistry: spec + "chemistry-subject-content", physics: spec + "physics-subject-content", science: spec };
   const added = [
-    {id:"gcse-amino-acid", term:"Amino acid", variants:["amino acids"], subjects:["biology"], topics:["b4"], meaning:"A small molecule that is a building block of proteins."},
+    {id:"gcse-amino-acid", term:"Amino acid", variants:["amino acids"], subjects:["biology"], topics:["b4"], meaning:"A small molecule that joins with others to make proteins."},
     {id:"gcse-cell-wall", term:"Cell wall", variants:["cell walls"], subjects:["biology"], topics:["b4"], meaning:"A strong outer layer that supports a plant cell or many other kinds of cell."},
     {id:"gcse-cellulose", term:"Cellulose", subjects:["biology"], topics:["b4"], meaning:"A carbohydrate made of glucose that strengthens plant cell walls."},
-    {id:"gcse-protein", term:"Protein", variants:["proteins"], subjects:["biology"], topics:["b4"], meaning:"A large molecule made of amino acids. Proteins are used for growth and repair, and to make enzymes."},
+    {id:"gcse-protein", term:"Protein", variants:["proteins"], subjects:["biology"], topics:["b4"], meaning:"A large molecule made of amino acids joined together. Proteins are used for growth and repair, and to make enzymes."},
     {id:"gcse-starch", term:"Starch", subjects:["biology"], topics:["b4"], meaning:"A carbohydrate made of many glucose molecules. Plants use it to store energy."},
     {id:"gcse-organism", term:"Organism", variants:["organisms"], subjects:["biology"], topics:["b6","b7"], meaning:"An individual living thing."},
     {id:"gcse-adaptation", term:"Adaptation", variants:["adaptations","adapted"], subjects:["biology"], topics:["b7"], meaning:"An inherited feature that improves survival or reproduction in a particular environment."},

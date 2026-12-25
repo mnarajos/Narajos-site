@@ -3208,8 +3208,7 @@
     "entry": "SCI-1565"
   },
   "gcse-amino-acid": {
-    "entry": null,
-    "reason": "The existing dictionary entry names amino and carboxyl groups, beyond the GCSE wording needed here."
+    "entry": "SCI-1642"
   },
   "gcse-thermal-energy": {
     "entry": "SCI-1265"
@@ -3238,8 +3237,7 @@
     "entry": "SCI-0503"
   },
   "gcse-protein": {
-    "entry": null,
-    "reason": "The available entry describes protein as a nutrient; this glossary also covers proteins used as enzymes."
+    "entry": "SCI-1643"
   },
   "gcse-radioactive-decay": {
     "entry": null,
@@ -3769,12 +3767,10 @@
     "entry": "SCI-1603"
   },
   "gcse-cerebral-cortex": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1616"
   },
   "gcse-cerebellum": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1511"
   },
   "gcse-myopia": {
     "entry": "SCI-1587"
@@ -3783,108 +3779,84 @@
     "entry": "SCI-1588"
   },
   "gcse-thermoregulatory-centre": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1618"
   },
   "gcse-urea": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1623"
   },
   "gcse-selective-reabsorption": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1621"
   },
   "gcse-dialysis": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-0250"
   },
   "gcse-dialysis-fluid": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1775"
   },
   "gcse-phototropism": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1625"
   },
   "gcse-gravitropism": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1626"
   },
   "gcse-auxin": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1627"
   },
   "gcse-gibberellin": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1628"
   },
   "gcse-ethene": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1629"
   },
   "gcse-zone-of-inhibition": {
     "entry": null,
     "reason": "no GCSE dictionary entry linked yet for this Triple word"
   },
   "gcse-hybridoma": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1608"
   },
   "gcse-monoclonal-antibody": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1022"
   },
   "gcse-aphid": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1610"
   },
   "gcse-chlorosis": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1609"
   },
   "gcse-nucleotide": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1635"
   },
   "gcse-tissue-culture": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1638"
   },
   "gcse-adult-cell-cloning": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1641"
   },
   "gcse-asexual-reproduction": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-0066"
   },
   "gcse-speciation": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-0847"
   },
   "gcse-mendel": {
     "entry": null,
     "reason": "no GCSE dictionary entry linked yet for this Triple word"
   },
   "gcse-biogas": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1649"
   },
   "gcse-trophic-level": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-0933"
   },
   "gcse-apex-predator": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1653"
   },
   "gcse-food-security": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1655"
   },
   "gcse-mycoprotein": {
-    "entry": null,
-    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+    "entry": "SCI-1658"
   },
   "gcse-nanoparticle": {
     "entry": null,
