@@ -8409,6 +8409,13 @@ The 68 labelled figures used in A-level Revise questions were looked at at phone
 - **Tap questions:** every target was checked against its figure. Targets moved in the Krebs cycle and nitrogen cycle questions.
 - **Check:** `scripts/check-alevel-revise-figure-labels.mjs` fails if a label is too small, runs out of the drawing or overlaps another label.
 
+## 25 December 2026: GCSE Chemistry and Physics Learn drawings checked by eye
+
+- Motor coil (P7): the old drawing showed the coil turning about an axis that ran from pole to pole, which those two forces cannot do. Redrawn as a view from one end, with current towards and away from the reader.
+- Part labels in lower case, as in GCSE Biology (teacher rule of 24 December).
+- Gas molecules (P3): the speed lines now have arrowheads.
+- The other drawings seen were left as they were.
+
 ## 23 December 2026: GCSE figures for the weakest Year 11 topics
 
 The owner chose to redraw all six figures on the shortlist and add the missing osmosis graph. The figures on 28 GCSE Learn pages and 5 by-year lessons (ions and formulae, moles, acids, electrolysis, osmosis practical) were looked at by eye first; most were sound.
