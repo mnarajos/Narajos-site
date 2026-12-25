@@ -232,5 +232,71 @@
     "confirmation": "not confirmed",
     "reference": "OCR H420 2.1.3(g)",
     "note": "OCR requires tRNA; the codon/anticodon distinction needs direct evidence."
+  },
+  "a1-3": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(b),(e)",
+    "note": "OCR requires condensation and glycosidic bond formation; this extract does not explicitly state loss of water."
+  },
+  "a1-5": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(e)",
+    "note": "OCR associates glycosidic bond formation with synthesis of disaccharides; this extract does not explicitly define the two monomers."
+  },
+  "a1-7": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.2.3",
+    "note": "OCR specifies lactose hydrolysis gives glucose and galactose; this passage does not explicitly call lactose a disaccharide."
+  },
+  "a1-8": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(e)",
+    "note": "OCR lists maltose as a disaccharide but does not identify its component sugars in this passage."
+  },
+  "a1-11": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 specification 2.1.2(i)",
+    "note": "OCR specifies ester bonds between glycerol and fatty acids in triglyceride synthesis and breakdown."
+  },
+  "a1-12": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(h)",
+    "note": "OCR requires saturated and unsaturated fatty acid structures; the passage does not define unsaturation."
+  },
+  "a1-15": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(m)",
+    "note": "OCR requires disulfide bonds in protein structure; the passage does not specify which atoms form them."
+  },
+  "a1-32": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(h)",
+    "note": "OCR requires saturated and unsaturated fatty acid structures; the passage does not define saturation."
+  },
+  "a1-34": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(k),(l)",
+    "note": "OCR requires amino acid structure and peptide bond formation in dipeptide synthesis, without defining dipeptide in this extract."
+  },
+  "a1-35": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(k),(l)",
+    "note": "OCR requires amino acid structure and peptide bonds in polypeptide synthesis, without explicitly defining polypeptide here."
+  },
+  "a1-43": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(q)",
+    "note": "OCR requires the biuret protein test, but this passage does not state the colour change."
   }
 }
