@@ -50,8 +50,9 @@ a.lesson-icon:hover,a.lesson-icon:focus-visible{background:var(--acc-soft,transp
 .lesson-next{margin:1.75rem 0 1rem;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .lesson-next h2{margin:0 0 .35rem;font-size:1.15rem}
 .lesson-next p{margin:.35rem 0}
-.lesson-next p.lesson-next-skills{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}
-.lesson-next .btn{max-width:100%;box-sizing:border-box;white-space:normal}
+.lesson-next p.lesson-next-skills{display:grid;grid-auto-rows:1fr;gap:.5rem;margin:.5rem 0 1rem}
+/* Buttons in one group are the same width and height. */
+.lesson-next .btn{width:min(100%,25rem);box-sizing:border-box;white-space:normal;text-align:center}
 .lesson-next-time{display:inline-block;margin-left:.5rem;color:var(--muted);font-size:.95rem}
 .route-has-icon::before{content:"";display:inline-block;width:16px;height:16px;margin-right:.25rem;vertical-align:-.15em;background:var(--route-icon) center/contain no-repeat}
 /* On a narrow phone the tab has no room for the icon beside the word. */

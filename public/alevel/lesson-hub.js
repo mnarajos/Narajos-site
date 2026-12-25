@@ -244,12 +244,18 @@
 
  /* A practical's own simulation opens in the same tab; a model or an outside simulation opens in a new one, as before. */
  function sameTab(href){return /^\/alevel\//.test(href)&&href.split("?")[0]!==MUSCLE;}
+ /* A lesson that moves through its tasks on one page shows "After this lesson" on the last task only. The task says
+    where it is: "Learn · 4 of 4". */
+ function onLastTask(){
+  var task=document.querySelector(".osm-task"),m=task&&/(\d+) of (\d+)/.exec(task.textContent);
+  return !!m&&m[1]===m[2];
+ }
  function lessonFromHash(){
   var h=location.hash.slice(1),m;
   // RP2 keeps its own resource controls; only add its curated video on Learn, and its maths skill at the end.
-  if(/^practical-2\?route=learn(?:&.*)?$/.test(h))return {t:"a2",id:"mitindex",videoOnly:true,bottom:true};
+  if(/^practical-2\?route=learn(?:&.*)?$/.test(h))return {t:"a2",id:"mitindex",videoOnly:true,bottom:onLastTask()};
   if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)(?:-\d+)?(?:\?.*)?$/.exec(h)))return {t:m[1],id:m[2],bottom:!/[-?]/.test(h.slice(("catchup-"+m[1]+"-"+m[2]).length))};
-  if(/^theory-a2-osmosis(\?route=learn.*)?$/.test(h))return {t:"a2",id:"osmosis",bottom:true};
+  if(/^theory-a2-osmosis(\?route=learn.*)?$/.test(h))return {t:"a2",id:"osmosis",bottom:onLastTask()};
   if((m=/^immunity-([a-z0-9]+)(\?route=learn.*)?$/.exec(h)))return {t:"a2",id:m[1]};
   return window.ALevelHubLesson?window.ALevelHubLesson(location.hash):null;
  }
@@ -264,7 +270,7 @@
   if(lesson&&lesson.videoOnly)x={video:x.video,skills:x.skills};
   var nav=main.querySelector("nav.learning-routes,.osm-routes");
   var anchor=nav||(x.video&&x.video.id?main.querySelector("h1"):null);
-  var key=lesson&&anchor&&(x.practice||x.practical||x.skills.length||x.exam||(x.simulation&&!x.inPage)||(x.video&&x.video.id)||x.activity)?lesson.t+"-"+lesson.id:"";
+  var key=lesson&&anchor&&(x.practice||x.practical||x.skills.length||x.exam||(x.simulation&&!x.inPage)||(x.video&&x.video.id)||x.activity)?lesson.t+"-"+lesson.id+(lesson.bottom?"-end":""):"";
   var old=main.querySelector(".lesson-more");
   if(old&&old.dataset.lesson===key&&old.previousElementSibling===anchor)return;
   main.querySelectorAll(".lesson-more,.lesson-next").forEach(function(el){el.remove();});
