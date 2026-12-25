@@ -366,6 +366,7 @@
   });
   run();
  }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watch);else watch();
+ /* Start as soon as the page area exists: lesson files are still loading after the topic pages are ready. */
+ if(document.getElementById("main"))watch();else document.addEventListener("DOMContentLoaded",watch);
  window.ALevelLessonHub={active:active,row:row,place:place,extras:extras,groups:groups,groupIndex:groupIndex};
 })();
