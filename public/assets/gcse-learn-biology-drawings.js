@@ -86,7 +86,7 @@ export function meiosisStages() {
       ${lab(164, 404, "gametes")}
       `, 320, 412),
     ["The cell has two pairs of chromosomes.", "The chromosomes are copied.", "The cell divides once.", "Both cells divide again, making four gametes."],
-    "Each gamete has half the number of chromosomes, and all four are genetically different. Only four chromosomes are shown. A human body cell has 46, so a human gamete has 23.");
+    "Each gamete has half the number of chromosomes, and all four are genetically different. (Beyond GCSE) Chromosomes in a pair can swap pieces, shown by the two-colour tips. Only four chromosomes are shown. A human body cell has 46, so a human gamete has 23.");
 }
 
 export function insulinGeneTransfer() {
