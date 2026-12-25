@@ -470,7 +470,9 @@ jobs:
           node scripts/check-flashcard-journey.mjs
           node scripts/check-flashcard-backup.mjs
       - name: Test reviewed dictionary Word help mappings
-        run: node scripts/check-dictionary-word-mappings.mjs
+        run: |
+          node scripts/check-dictionary-word-mappings.mjs
+          node scripts/check-photo-review-browser.mjs
       - name: Test GCSE answer selection and checking
         run: node scripts/check-gcse-selection.mjs
       - name: Test GCSE question support

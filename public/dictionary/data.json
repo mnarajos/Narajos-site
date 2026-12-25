@@ -1633,7 +1633,8 @@
       "definition": "The change from liquid to gas throughout a liquid at its boiling temperature.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -7415,6 +7416,7 @@
       "definition": "Fertilising an egg outside the body and transferring an embryo into the uterus.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
@@ -11311,11 +11313,14 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "platelets"
+      ],
       "links": []
     },
     {
@@ -14743,7 +14748,8 @@
       "definition": "The direct change from solid to gas without becoming liquid.",
       "subject": "Chemistry",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -15705,7 +15711,8 @@
       "definition": "Imaging that uses echoes of high-frequency sound waves to form pictures of internal structures.",
       "subject": "Physics",
       "courses": [
-        "alevel-physics"
+        "alevel-physics",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/as-a-level/physics-a-h156-h556-from-2015/specification-at-a-glance/",
@@ -16451,11 +16458,14 @@
       "definition": "Electromagnetic radiation used to create images by measuring how differently tissues absorb it.",
       "subject": "Biology",
       "courses": [
+        "gcse",
         "aaq"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
-      "aliases": [],
+      "aliases": [
+        "X-rays"
+      ],
       "links": []
     },
     {
@@ -18403,7 +18413,9 @@
       ],
       "note": "Undifferentiated means it has not yet become a particular type of body cell.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
-      "aliases": [],
+      "aliases": [
+        "stem cells"
+      ],
       "links": []
     },
     {
@@ -18906,15 +18918,18 @@
     {
       "id": "SCI-1334",
       "term": "lysosome",
-      "sense": "AQA AS and A-level Biology",
+      "sense": "General",
       "definition": "A membrane-enclosed structure containing enzymes that break down substances inside a cell.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
-      "aliases": [],
+      "aliases": [
+        "lysosomes"
+      ],
       "links": []
     },
     {
@@ -20916,11 +20931,13 @@
     {
       "id": "SCI-1468",
       "term": "trachea",
-      "sense": "AQA AS and A-level Biology: mammalian respiratory system",
+      "sense": "Mammalian respiratory system",
       "definition": "The main tube leading from the throat towards the lungs.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "gcse",
+        "alevel-biology",
+        "aaq"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
@@ -25433,6 +25450,287 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/energy; https://www.aqa.org.uk/subjects/science/gcse/combined-science-trilogy-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1750",
+      "term": "double helix",
+      "sense": "Biology",
+      "definition": "Two strands coiled around one another, as in the structure of DNA.",
+      "subject": "Biology",
+      "courses": [
+        "gcse",
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content; https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1751",
+      "term": "reducing sugar",
+      "sense": "Biology",
+      "definition": "A sugar that gives a positive result with Benedict’s reagent when heated.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1752",
+      "term": "metaphase",
+      "sense": "Biology",
+      "definition": "A stage of cell division when chromosomes line up at the cell equator, attached to spindle fibres.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology",
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells; https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1753",
+      "term": "myelin sheath",
+      "sense": "Biology",
+      "definition": "An insulating layer around an axon that increases the speed of nerve impulses.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology",
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only; https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1754",
+      "term": "synapse",
+      "sense": "Biology",
+      "definition": "A junction between neurones where a neurotransmitter diffuses across a gap and binds to receptors on the next cell.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1755",
+      "term": "prophase",
+      "sense": "Biology",
+      "definition": "A stage of cell division when chromosomes condense and become visible.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology",
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells; https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1756",
+      "term": "cilium",
+      "sense": "Biology",
+      "definition": "A microscopic hair-like projection on a cell; cilia in the airways move mucus.",
+      "subject": "Biology",
+      "courses": [
+        "gcse",
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content; https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "cilia"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1757",
+      "term": "heart valve",
+      "sense": "Biology",
+      "definition": "A structure that opens and closes to help blood flow in one direction through the heart.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [
+        "heart valves"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1758",
+      "term": "artificial pacemaker",
+      "sense": "Biology",
+      "definition": "An electronic device that sends electrical impulses to the heart to regulate its rhythm.",
+      "subject": "Biology",
+      "courses": [
+        "gcse",
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content; https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1759",
+      "term": "spirometry",
+      "sense": "Biology",
+      "definition": "A lung function test that measures volumes and rates of air breathed in or out.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1760",
+      "term": "blood glucose",
+      "sense": "Biology",
+      "definition": "Glucose present in the blood; its concentration can be measured to help monitor diabetes.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1761",
+      "term": "malaria",
+      "sense": "Biology",
+      "definition": "A disease caused by a protist and spread by mosquito vectors.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1762",
+      "term": "measles",
+      "sense": "Biology",
+      "definition": "A viral disease that can cause fever and a red skin rash.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1763",
+      "term": "penicillin",
+      "sense": "Biology",
+      "definition": "An antibiotic originally discovered from a mould.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1764",
+      "term": "digitalis",
+      "sense": "Biology",
+      "definition": "A drug originally obtained from foxgloves and used to treat some heart conditions.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1765",
+      "term": "National Grid",
+      "sense": "Physics",
+      "definition": "The system of cables and transformers that transfers electricity from power stations to consumers.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1766",
+      "term": "Geiger–Müller tube",
+      "sense": "Physics",
+      "definition": "A detector used to measure ionising radiation count rate.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [
+        "Geiger-Muller tube",
+        "Geiger Muller tube"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1767",
+      "term": "microwave",
+      "sense": "Physics",
+      "definition": "An electromagnetic wave used in communications and cooking.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [
+        "microwaves"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1777",
+      "term": "MRI",
+      "sense": "Human Biology",
+      "definition": "A scan that uses a strong magnetic field and radio waves to produce images inside the body.",
+      "subject": "Biology",
+      "courses": [
+        "aaq"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
       "aliases": [],
       "links": []
     }
