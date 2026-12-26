@@ -37,9 +37,9 @@
   const sperm = figure('f170-sperm-structure',365,
     'A sperm cell has an acrosome and nucleus in its head, mitochondria in its midpiece (the section behind the head) and a long flagellum.',
     'Locate the acrosome at the head and mitochondria in the midpiece, behind the head. The flagellum propels the cell; mitochondria supply some of the ATP.');
-  const oocyte = figure('f170-oocyte-structure',296,
-    'An oocyte has a large cytoplasm and cortical granules just inside the cell membrane, surrounded by the zona pellucida.',
-    'Locate the large cytoplasm and cortical granules. After sperm entry, released material changes the zona pellucida and helps prevent another sperm entering. The diagram is not to scale.');
+  const oocyte = figure('f170-oocyte-structure',302,
+    'A released egg cell (secondary oocyte) has a large cytoplasm, cortical granules inside its cell membrane and a surrounding zona pellucida. Its chromosomes are on a spindle, with no nuclear membrane.',
+    'Locate the large cytoplasm and cortical granules. After sperm entry, released material changes the zona pellucida and helps prevent another sperm entering. There is no nucleus: meiosis has paused at metaphase II. The diagram is not to scale.');
   lesson.photo = null;
   lesson.explainPhotos = {...lesson.explainPhotos,0:[uterine,ovarian,testis]};
   lesson.explainDiagrams = {...lesson.explainDiagrams,1:[patterns]};
