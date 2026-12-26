@@ -153,19 +153,24 @@ const $=id=>document.getElementById(id),still=matchMedia("(prefers-reduced-motio
 const MODES={light:"Light reflex",acc:"Accommodation reflex",sight:"Myopia and hyperopia"};
 /* One state draws both pictures.
    lit: light arriving, 0 dim to 1 bright.  pup: how far the iris has responded.  obj: 0 distant to 1 near.
-   cil, slk, len: ciliary muscles, suspensory ligaments, and lens, each 0 distant to 1 near. They change in that order.
+   cil, slk, len: ciliary muscles, suspensory ligaments, and lens, each 0 distant to 1 near. They start in that order, the first two close together.
    gls: glasses, 0 off to 1 on. */
 const S={mode:"light",light:"bright",dist:"far",eye:"myopia",wear:"off",lit:1,pup:1,obj:0,cil:0,slk:0,len:0,gls:0,anim:null};
 const mixv=(a,b,t)=>a+(b-a)*t,ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x),f=n=>Math.round(n*100)/100;
-const FONT="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px";
+const FONT="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif";
 /* Proportions, in eye radii, shared by both pictures. The front of the eye is at a = -1. Only the light reflex changes the pupil. */
-const G=()=>{const m=S.mode,near=m==="sight"&&S.eye==="hyperopia"?1:0,c=m==="sight"?near:S.cil,k=m==="sight"?near:S.slk,l=m==="sight"?near:S.len;
- return{pupil:m==="light"?mixv(.35,.12,S.pup):.29,iris:.565,aIris:-.76,ciO:.8,ciI:mixv(.67,.55,c),aCil:-.55,cil:c,lensR:mixv(.45,.35,l),lensT:mixv(.065,.235,l),slack:k,aLens:-.52};};
+/* The gaps between the iris, ciliary muscles, ligaments, and lens are wider than in a real eye, to keep the parts easy to tell apart. */
+const G=()=>{const m=S.mode,sit=m==="sight"&&S.eye==="hyperopia"?1:0,v=k=>m==="acc"?S[k]:sit,l=v("len"),c=v("cil");
+ return{pupil:m==="light"?mixv(.35,.12,S.pup):.29,aIris:-.8,aCil:-.38,cil:c,ciI:mixv(.72,.59,c),ciO:.85,lensR:mixv(.43,.33,l),lensT:mixv(.06,.22,l),slack:v("slk"),aLens:-.35};};
 const C={ink:"#1b1b1d",scleraE:"#8a949e",cornea:"#d8ecfa",corneaE:"#4f86b5",iris:"#8fb0dc",irisE:"#41618f",circ:"#b3362f",rad:"#a65a12",mus:"#d9786c",musE:"#8e352b",lens:"#cfe6f7",lensE:"#2f5f96",lig:"#4d4038",ret:"#d8845f",nerve:"#f6dfae",nerveE:"#b98f1d",ray:"#c96a00"};
-/* A label of one or two lines, with a line to the part. x is the edge that the text is set from. */
-function label(t,x,y,anchor,to,fs){const l=t.split("\n"),w=Math.max(...l.map(q=>q.length))*fs*.54,cxx=anchor==="end"?x-w/2:anchor==="middle"?x:x+w/2;
- let from="";if(to){const above=to[1]<y,yy=above?y-fs-1:y+(l.length-1)*(fs+3)+6;from=`<path d="M${f(to[2]!=null?to[2]:cxx)} ${f(yy)}L${f(to[0])} ${f(to[1])}" stroke="${C.ink}" stroke-width="1.2" fill="none"/>`;}
- return from+`<text font-size="${fs}" font-weight="600" fill="${C.ink}" text-anchor="${anchor}" style="${FONT}">${l.map((q,i)=>`<tspan x="${f(x)}" y="${f(y+i*(fs+3))}">${q}</tspan>`).join("")}</text>`;}
+/* A label of one or two lines, with a line to the part. x is the edge that the text is set from. Labels stay on screen while the
+   eye changes, so each has a half-transparent backing that keeps it readable over the drawing. */
+const line=(x,y,X,Y)=>`<path class="lead" d="M${f(x)} ${f(y)}L${f(X)} ${f(Y)}" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M${f(x)} ${f(y)}L${f(X)} ${f(Y)}" stroke="${C.ink}" stroke-width="1.2" fill="none"/>`;
+function label(t,x,y,anchor,to,fs,side){const l=t.split("\n"),w=Math.max(...l.map(q=>q.length))*fs*.53,lh=fs+3,left=anchor==="end"?x-w:anchor==="middle"?x-w/2:x;
+ let from="";if(to){to=to.map(Number);from=side?line(left-5,y-fs*.35,to[0],to[1]):line(to[2]!=null?to[2]:left+w/2,to[3]!=null?to[3]:to[1]<y?y-fs-1:y+(l.length-1)*lh+6,to[0],to[1]);}
+ return`<rect class="plate" x="${f(left-4)}" y="${f(y-fs)}" width="${f(w+8)}" height="${f(l.length*lh+3)}" rx="5" fill="#fff" fill-opacity=".5"/>${from}<text font-size="${fs}" font-weight="600" fill="${C.ink}" text-anchor="${anchor}" style="${FONT}">${l.map((q,i)=>`<tspan x="${f(x)}" y="${f(y+i*lh)}">${q}</tspan>`).join("")}</text>`;}
+/* Which way a part is going: the new state from the moment it starts to change (or from part-way, with late). */
+const going=(k,late=0)=>{const p=S.anim&&S.anim.parts.find(q=>q.k===k);return p?(S.anim.t>p.a+(p.b-p.a)*late?p.to:p.from)>.5:S[k]>.5;};
 
 /* ---------- the layered view ----------
    Light reflex: the whole eye from the front. Accommodation reflex: the front of the eye, turned a little towards you, with the near
@@ -188,35 +193,43 @@ function draw3(){
   /* the outside of the far half, then the hollow inside it */
   o+=`<path d="M${f(cx)} ${Y(-1)}A${f(R)} ${f(R)} 0 0 0 ${f(cx)} ${Y(1)}Z" fill="url(#gs)" stroke="${C.scleraE}" stroke-width="1.6"/>`;
   o+=`<path d="M${e.join(" ")}A${f(R*s)} ${f(R)} 0 1 1 ${e2.join(" ")}Z" fill="url(#gi)"/><path d="M${e.join(" ")}A${f(R*s)} ${f(R)} 0 1 1 ${e2.join(" ")}" fill="none" stroke="#aab2b9" stroke-width="9"/>`;
-  o+=`<path d="${far(g.aIris,.6,0)}" fill="#efc3ab"/><path d="${far(g.aCil,g.ciO,g.ciI)}" fill="#e6a196" stroke="${C.musE}" stroke-width="1.4"/>`;
+  /* The far half of a ring, drawn as a solid: its cut face is carried round the eye at the same angle as every other part. The
+     outline joins the outermost point of the face on each side, so the edges are smooth. */
+  const at2=([a,r],q)=>[cx+R*(a*s+r*Math.cos(q)*c),cy+R*r*Math.sin(q)],slice=(face,q)=>"M"+face.map(v=>at2(v,q).map(f).join(" ")).join("L")+"Z";
+  const solid=(face,col,edge)=>{const mid=face.reduce((m,v)=>[m[0]+v[0]/face.length,m[1]+v[1]/face.length],[0,0]),one=[],two=[];
+   for(let i=0;i<=40;i++){const q=Math.PI*(.5+i/40),u=at2(mid,q-.01),v=at2(mid,q+.01),nx=v[1]-u[1],ny=u[0]-v[0],by=face.map(k=>at2(k,q)).sort((k,l)=>k[0]*nx+k[1]*ny-l[0]*nx-l[1]*ny);one.push(by[0].map(f).join(" "));two.push(by[by.length-1].map(f).join(" "));}
+   return`<path d="M${one.join("L")}L${two.reverse().join("L")}Z" fill="${col}" stroke="${edge}" stroke-width="1.6" stroke-linejoin="round"/>`;};
+  const oval=(a,r,ea,er,p=1)=>Array.from({length:48},(_,i)=>{const u=Math.cos(i*Math.PI/24),v=Math.sin(i*Math.PI/24);return[a+ea*Math.sign(u)*Math.abs(u)**p,r+er*Math.sign(v)*Math.abs(v)**p];});
+  const mus=oval(g.aCil,(g.ciI+g.ciO)/2,mixv(.085,.15,g.cil),(g.ciO-g.ciI)/2+.012),iri=oval(g.aIris,(g.pupil+.6)/2,.038,(.6-g.pupil)/2,.45);
+  const cap=(face,fill,edge,w)=>[1,-1].map(d=>`<path d="${slice(face,d*Math.PI/2)}" fill="${fill}" stroke="${edge}" stroke-width="${w}" stroke-linejoin="round"/>`).join("");
+  o+=`<path d="${far(g.aIris,.6,0)}" fill="#efc3ab"/>`+solid(mus,"#e6a196",C.musE);
   for(let i=1;i<7;i++)o+=lig(Math.PI/2+i/7*Math.PI,1.5);
   o+=`<path d="M${X(g.aLens,0)} ${Y(-g.lensR)}A${f(R*Math.hypot(g.lensT*s,g.lensR*c))} ${f(R*g.lensR)} 0 0 0 ${X(g.aLens,0)} ${Y(g.lensR)}Z" fill="#a9cdea" stroke="${C.lensE}" stroke-width="1.6"/>`;
-  o+=`<path d="${far(g.aIris,.6,g.pupil)}" fill="#b9cdea" stroke="${C.irisE}" stroke-width="1.4"/>`;
-  o+=`<path d="M${e.join(" ")}A${f(R*.55*c)} ${f(R*.55)} 0 0 0 ${e2.join(" ")}Q${X(-1.33,0)} ${cy} ${e.join(" ")}Z" fill="#d8ecfa" fill-opacity=".35"/><path d="M${e.join(" ")}Q${X(-1.33,0)} ${cy} ${e2.join(" ")}" fill="none" stroke="${C.corneaE}" stroke-width="3.4"/>`;
-  for(const d of[-1,1]){o+=lig(d*Math.PI/2,2.8,-.03)+lig(d*Math.PI/2,2.8,.03)
-   +`<ellipse cx="${X(g.aCil,0)}" cy="${Y(d*(g.ciI+.79)/2)}" rx="${f(R*mixv(.085,.15,g.cil))}" ry="${f(R*(.79-g.ciI)/2+2)}" fill="url(#gm)" stroke="${C.musE}" stroke-width="2.2"/>`
-   +`<path d="M${X(g.aIris,0)} ${Y(d*g.pupil)}L${X(g.aIris+.02,0)} ${Y(d*.6)}" stroke="${C.irisE}" stroke-width="12" stroke-linecap="round"/><path d="M${X(g.aIris,0)} ${Y(d*g.pupil)}L${X(g.aIris+.02,0)} ${Y(d*.6)}" stroke="${C.iris}" stroke-width="8.500" stroke-linecap="round"/>`;}
+  o+=solid(iri,"#b9cdea",C.irisE);
+  o+=`<path d="M${e.join(" ")}A${f(R*Math.hypot(.25*s,.55*c))} ${f(R*.55)} 0 0 0 ${e2.join(" ")}Q${X(-1.33,0)} ${cy} ${e.join(" ")}Z" fill="#d8ecfa" fill-opacity=".4" stroke="${C.corneaE}" stroke-width="1.2"/><path d="M${e.join(" ")}Q${X(-1.33,0)} ${cy} ${e2.join(" ")}" fill="none" stroke="${C.corneaE}" stroke-width="3.4"/>`;
+  for(const d of[-1,1])o+=lig(d*Math.PI/2,2.8,-.03)+lig(d*Math.PI/2,2.8,.03);
+  o+=cap(mus,"url(#gm)",C.musE,2.2)+cap(iri,C.iris,C.irisE,2);
   o+=`<ellipse id="lens" cx="${X(g.aLens,0)}" cy="${cy}" rx="${f(R*g.lensT*s)}" ry="${f(R*g.lensR)}" fill="url(#gl)" stroke="${C.lensE}" stroke-width="2.6"/></g>`;
-  if(!S.anim){const n=S.dist==="near";L.push(label("Ciliary muscles\n"+(n?"contract":"relax"),6,18,"start",[X(g.aCil-.06,0),Y(-(g.ciI+.79)/2),92],fs),label("Suspensory\nligaments "+(n?"loose":"taut"),6,H-10-fs-3,"start",[X(g.aLens-.02,0),Y((g.ciI+g.lensR)/2),88],fs));
-   const wl=(n?10:9)*fs*.56;const lx=Math.min(W-8,cx+R*.8);L.push(`<path d="M${f(lx-6-wl)} ${cy}L${X(g.aLens+g.lensT*.55,0)} ${cy}" stroke="${C.ink}" stroke-width="1.2"/><text x="${f(lx)}" y="${f(cy+fs*.35)}" font-size="${fs}" font-weight="600" fill="${C.ink}" text-anchor="end" style="${FONT}">${n?"Thick lens":"Thin lens"}</text>`);}
+  const lx=Math.min(W-8,cx+R*.8);
+  L.push(label("Ciliary muscles\n"+(going("cil")?"contract":"relax"),8,18,"start",[X(g.aCil-.06,0),Y(-(g.ciI+g.ciO)/2),14+fs*4.6,18+fs-2],fs),label("Suspensory\nligaments "+(going("slk")?"loose":"taut"),8,H-10-fs-3,"start",[X(g.aLens-.02,0),Y((g.ciI+g.lensR)/2),88],fs),label(going("len",.5)?"Thick lens":"Thin lens",lx,cy+fs*.35,"end",[X(g.aLens+g.lensT*.55,0),cy],fs,1));
  }else{
-  const p=g.pupil,b=mixv(.07,.105,S.pup),I=.58,a=g.aIris,con=S.pup,bright=S.light==="bright";
+  const p=g.pupil,b=mixv(.07,.105,S.pup),I=.58,a=g.aIris,con=S.pup,bright=going("pup");
   o+=`<circle cx="${f(cx)}" cy="${cy}" r="${f(R)}" fill="url(#gs)" stroke="${C.scleraE}" stroke-width="2"/><path d="${disc(a,I)}" fill="${C.iris}" stroke="${C.irisE}" stroke-width="2"/><path d="${disc(a,p)}" fill="#111"/>`;
   for(let i=0;i<24;i++){const q=(i+.5)/24*6.2832,u=pt(a,p+b+.03,q),v=pt(a,I-.04,q);o+=`<path d="M${u.join(" ")}L${v.join(" ")}" stroke="${C.rad}" stroke-width="${f(mixv(6.5,2,con))}" stroke-linecap="round" stroke-opacity="${f(mixv(1,.6,con))}"/>`;}
   for(let i=0;i<4;i++)o+=`<path d="${disc(a,p+b*(i+.5)/4)}" fill="none" stroke="${C.circ}" stroke-width="${f(mixv(1.3,4.2,con))}" stroke-opacity="${f(mixv(.62,1,con))}"/>`;
   o+="</g>";
-  if(!S.anim){const q=(r,d)=>pt(a,r,d*Math.PI/180);L.push(label("Circular muscles\nof the iris "+(bright?"contract":"relax"),6,18,"start",[...q(p+.05,-125),70],fs),label("Radial muscles\nof the iris "+(bright?"relax":"contract"),W-6,H-10-fs-3,"end",[...q(.46,52),W-70],fs));}
+  {const q=(r,d)=>pt(a,r,d*Math.PI/180);L.push(label("Circular muscles\nof the iris "+(bright?"contract":"relax"),8,18,"start",[...q(p+.05,-125),70],fs),label("Radial muscles\nof the iris "+(bright?"relax":"contract"),W-8,H-10-fs-3,"end",[...q(.46,52),W-70],fs));}
  }
  const el=$("v3");el.setAttribute("viewBox",`0 0 ${W} ${H}`);el.setAttribute("height",H);el.innerHTML=o+L.join("");
  el.setAttribute("aria-label",S.mode==="light"?`The eye from the front. The pupil is ${S.light==="bright"?"small":"large"}.`:`The front of the eye, cut in half and turned slightly. ${STEPS().join(". ")}.`);}
 
 /* ---------- the section, with rays worked out from the same state ---------- */
-const NEAR=1.9,XR=.9,XC=-1.02,LX=-.52,CP=.42,XG=-1.62,D=LX-XC;     /* CP: bending at the cornea, which stays the same */
+const NEAR=1.9,XR=.9,XC=-1.02,LX=-.35,CP=.42,XG=-1.62,D=LX-XC;     /* CP: bending at the cornea, which stays the same */
 const power=m=>{const q=m/NEAR-CP;return q/(1+q*D)+1/(XR-LX);};       /* bending at the lens that focuses an object at m */
 function draw2(){
  const si=S.mode==="sight",my=S.eye==="myopia",lit=S.mode==="light"?S.lit:.6,g=G(),W=W2,H=H2(),R=si?Math.min(W*.198,H*.345):Math.min(W*.214,H*.345),cx=si?W-R*1.95:W-R*1.62,cy=si?H*.52:H*.5,X=a=>f(cx+R*a),Y=y=>f(cy+R*y);
  /* The back of the eye moves out in myopia and in for hyperopia. The front keeps its shape. */
- const back=si?(my?1.28:.6):XR,kx=(back-LX)/(XR-LX),mp=a=>a<LX?a:LX+(a-LX)*kx,obj=si?(my?0:1):S.obj,K=power(si?obj:S.len);
+ const back=si?(my?1.28:.6):XR,kx=(back-LX)/(XR-LX),mp=a=>a<LX?a:LX+(a-LX)*kx,obj=si?(my?0:1):S.mode==="light"?0:S.obj,K=power(si?obj:S.mode==="light"?0:S.len);
  let o="";const arc=(r,a1,a2)=>{const p=[];for(let i=0;i<=60;i++){const t=mixv(a1,a2,i/60);p.push(X(mp(r*Math.cos(t)))+" "+Y(r*Math.sin(t)));}return"M"+p.join("L");};
  const nx=mp(.86);o+=`<path d="M${X(nx)} ${Y(.22)}L${X(nx+.64)} ${Y(.42)}L${X(nx+.56)} ${Y(.7)}L${X(nx-.08)} ${Y(.5)}Z" fill="${C.nerve}" stroke="${C.nerveE}" stroke-width="2"/><path d="${arc(.98,-Math.PI,Math.PI)}Z" fill="#fff"/>`;
  /* slope of a ray at the cornea, for each unit of height. Glasses change it so that the light meets on the retina. */
@@ -232,19 +245,19 @@ function draw2(){
  rays.forEach(r=>{o+=`<path d="M${pts(r).join("L")}" fill="none" stroke="${C.ray}" stroke-width="${f(mixv(1.3,2.1,lit))}" stroke-opacity="${f(mixv(.7,1,lit))}" stroke-linejoin="round"/>`;});
  for(const r of[A,B]){const xa=mixv(xs,r.x1,.5),an=Math.atan2(r.at(xa+.01)-r.at(xa),.01)*57.3;o+=`<path d="M-5 -4.5L4 0L-5 4.5Z" fill="${C.ray}" transform="translate(${X(xa)} ${Y(r.at(xa))}) rotate(${f(an)})"/>`;}
  const t0=Math.atan2(.55,-.835);
- o+=`<path d="${arc(1,-t0,t0)}" fill="none" stroke="${C.scleraE}" stroke-width="6"/><path d="${arc(.93,-2,2)}" fill="none" stroke="${C.ret}" stroke-width="5"/><path d="M${X(-.835)} ${Y(-.55)}Q${X(-1.33)} ${cy} ${X(-.835)} ${Y(.55)}" fill="${C.cornea}" fill-opacity=".45" stroke="${C.corneaE}" stroke-width="3.4"/>`;
+ o+=`<path d="${arc(1,-t0,t0)}" fill="none" stroke="${C.scleraE}" stroke-width="6"/><path d="${arc(.93,-1.72,1.72)}" fill="none" stroke="${C.ret}" stroke-width="5"/><path d="M${X(-.835)} ${Y(-.55)}Q${X(-1.33)} ${cy} ${X(-.835)} ${Y(.55)}" fill="${C.cornea}" fill-opacity=".45" stroke="${C.corneaE}" stroke-width="3.4"/>`;
  for(const s of[-1,1]){
   for(const d of[-.035,.035]){const k=g.slack*.1;o+=`<path d="M${X(g.aCil+d)} ${Y(s*(g.ciI+.02))}C${X(g.aCil+d+k)} ${Y(s*mixv(g.ciI,g.lensR,.33))} ${X(LX+d-k)} ${Y(s*mixv(g.ciI,g.lensR,.66))} ${X(LX+d*.6)} ${Y(s*(g.lensR-.02))}" fill="none" stroke="${C.lig}" stroke-width="1.7"/>`;}
-  o+=`<ellipse cx="${X(g.aCil)}" cy="${Y(s*(g.ciI+.77)/2)}" rx="${f(R*mixv(.1,.135,g.cil))}" ry="${f(R*(.77-g.ciI)/2)}" fill="${C.mus}" stroke="${C.musE}" stroke-width="1.8"/>`;
+  o+=`<ellipse cx="${X(g.aCil)}" cy="${Y(s*(g.ciI+.83)/2)}" rx="${f(R*mixv(.1,.135,g.cil))}" ry="${f(R*(.83-g.ciI)/2)}" fill="${C.mus}" stroke="${C.musE}" stroke-width="1.8"/>`;
   const w=R*mixv(.1,.075,S.pup),d=`M${X(g.aIris)} ${Y(s*g.pupil)}L${X(g.aIris+.02)} ${Y(s*.6)}`;o+=`<path d="${d}" stroke="${C.irisE}" stroke-width="${f(w+2)}" stroke-linecap="round"/><path d="${d}" stroke="${C.iris}" stroke-width="${f(w-1.5)}" stroke-linecap="round"/>`;}
  o+=`<ellipse cx="${X(LX)}" cy="${cy}" rx="${f(R*g.lensT)}" ry="${f(R*g.lensR)}" fill="${C.lens}" fill-opacity=".72" stroke="${C.lensE}" stroke-width="2.2"/>`;
  if(si&&S.gls>0){const h=.62,a=XG,e=my?.12:.03,m1=my?-.03:.15;o+=`<path id="glass" d="M${X(a-e)} ${Y(-h)}L${X(a+e)} ${Y(-h)}Q${X(a+m1)} ${cy} ${X(a+e)} ${Y(h)}L${X(a-e)} ${Y(h)}Q${X(a-m1)} ${cy} ${X(a-e)} ${Y(-h)}Z" fill="${C.lens}" fill-opacity=".8" stroke="${C.lensE}" stroke-width="2.2" opacity="${f(S.gls)}"/>`;}
- if(obj>.97)o+=`<circle id="dot" cx="${X(src)}" cy="${cy}" r="5.5" fill="${C.ink}"/>`;
- const L=[],fs=W>440?16:15,near=obj>.5;
- if(!S.anim){
+ const seen=obj>0&&X(src)>=6;if(seen)o+=`<circle id="dot" cx="${X(src)}" cy="${cy}" r="5.5" fill="${C.ink}"/>`;
+ const L=[],fs=W>440?16:15,near=si?!my:going("obj",.5);
+ {
   if(S.mode==="light")L.push(label("Iris",X(g.aIris)-8,17,"middle",[X(g.aIris),Y(-.45)],fs),label("Pupil",6,H-9,"start",[X(g.aIris),Y(g.pupil*.35),44],fs));
-  else{L.push(label(near?"Near object":"Distant object",4,cy+R*(si?1.08:.95),"start",near?[X(src),cy+7,22]:null,fs),label("Retina",W-6,17,"end",[X(mp(.66)),Y(-.66),W-28],fs));
-   if(si&&S.gls>.5)L.push(label(my?"Concave lens":"Convex lens",X(XG),17,X(XG)<56?"start":"middle",[X(XG),Y(-.62),X(XG)],fs));
+  else{L.push(label(near?"Near object":"Distant object",4,cy+R*(si?1.08:.95),"start",seen?[X(src),cy+7,22]:null,fs),label("Retina",W-6,17,"end",[X(mp(.66)),Y(-.66),W-28],fs));
+   if(si&&S.gls>0)L.push(label(my?"Concave lens":"Convex lens",X(XG),17,X(XG)<56?"start":"middle",[X(XG),Y(-.62),X(XG)],fs));
    else if(!si)L.push(label("Lens",X(LX)-8,17,"middle",[X(LX),Y(-g.lensR*.6)],fs));}}
  const el=$("v2");el.setAttribute("viewBox",`0 0 ${W} ${H}`);el.setAttribute("height",H);el.innerHTML=o+L.join("");
  el.setAttribute("aria-label","Section through the eye with its front on the left, with light rays. "+STEPS().join(". ")+".");
@@ -272,9 +285,10 @@ function controls(){
 function steps(){const at=S.anim?S.anim.step:9;$("steps").innerHTML=STEPS().map((t,i)=>`<li${i>at?' class="wait"':""}>${t}</li>`).join("");}
 function draw(){const one=S.mode==="sight";$("f3").hidden=one;$("f3").parentNode.classList.toggle("one",one);if(one)W2=$("v2").parentNode.clientWidth-13;else draw3();draw2();}
 function render(focus){controls();steps();$("say").textContent=S.anim?"":STEPS().join(". ")+".";draw();if(focus){const b=document.querySelector(focus);if(b)b.focus({preventScroll:true});}}
-/* The light or the object changes first. Then each part changes in turn: in the accommodation reflex, muscles, then ligaments, then lens. */
+/* The light or the object changes first. In the accommodation reflex the ligaments follow
+   the ciliary muscles almost at once, and the lens changes after a clear gap. */
 const PLAN={light:[3600,[["lit",0,.22],["pup",.35,.95]],t=>t<.35?-1:t<.65?1:2],
- dist:[5600,[["obj",0,.18],["cil",.24,.46],["slk",.48,.68],["len",.7,.95]],t=>t<.24?-1:t<.48?0:t<.7?1:2],
+ dist:[5600,[["obj",0,.18],["cil",.22,.44],["slk",.28,.5],["len",.68,.94]],t=>t<.22?-1:t<.28?0:t<.68?1:2],
  wear:[1100,[["gls",0,.9]],()=>1]};
 let raf=0;
 function change(kind,v){

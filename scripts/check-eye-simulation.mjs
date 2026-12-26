@@ -1,6 +1,6 @@
 // Browser check for the eye simulation (/teaching/simulations/eye/), AQA GCSE Biology 4.5.2.3 (Triple).
 // The model: one state draws both pictures. Light changes only the pupil. In the accommodation reflex the ciliary muscles change
-// first, then the suspensory ligaments, then the lens. In myopia and hyperopia the light misses the retina until glasses are on.
+// first, the suspensory ligaments follow closely, and the lens changes after a clear gap. In myopia and hyperopia the light misses the retina until glasses are on.
 // The questions: the same rules as the other simulations (Reteach from the start, Show answer 10 seconds after Hint).
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
@@ -48,6 +48,19 @@ try {
   s = await model(page); assert.ok(s.spot > .02 && s.focus > 0, 'hyperopia: focus is behind the retina');
   await press(page, 'wear', 'on'); s = await model(page); assert.ok(s.spot < 1e-9); assert.match((await list(page))[0], /convex/); await fits(page, 'hyperopia');
   await page.context().close();
+  // Labels and their lines stay while the eye changes, on half-transparent backings, and each word changes as its part starts to move.
+  for (const [m, a, v0, v1, words] of [['acc', 'dist', 'far', 'near', [/relax/, /contract/, /taut/, /loose/, /Thin lens/, /Thick lens/]], ['light', 'light', 'bright', 'dim', [/Circular muscles\s*of the iris contract/, /Circular muscles\s*of the iris relax/]]]) {
+    page = await open(390, false, 'no-preference'); await press(page, 'mode', m);
+    const now = () => page.evaluate(() => ['v3', 'v2'].map(id => [...document.querySelectorAll('#' + id + ' text')].map(t => [...t.children].map(c => c.textContent).join(' '))));
+    const before = await now(); await page.evaluate(() => { window.log = []; const f = () => { if (window.__eye.S.anim) window.log.push({ step: window.__eye.S.anim.step, v3: [...document.querySelectorAll('#v3 text')].map(t => [...t.children].map(c => c.textContent).join(' ')), v2: document.querySelectorAll('#v2 text').length, lines: document.querySelectorAll('#v3 .lead').length, plates: document.querySelectorAll('#v3 .plate[fill-opacity=".5"]').length }); requestAnimationFrame(f); }; f(); });
+    await press(page, a, v1); await page.waitForFunction(() => window.log.length > 5 && !window.__eye.S.anim, null, { timeout: 15000 });
+    const log = await page.evaluate(() => window.log), n = before[0].length;
+    assert.ok(log.every(r => r.v3.length === n && r.lines === n && r.plates === n && r.v2 === before[1].length), m + ': every label and line stays through the change');
+    assert.deepEqual(log[0].v3, before[0], m + ': the words are the old ones until a part starts to change');
+    const all = log.map(r => r.v3.join(' | ')).join('\n'); for (const w of words) assert.match(all, w, m + ': shows both states');
+    if (m === 'acc') assert.ok(log.some(r => /contract/.test(r.v3[0]) && /loose/.test(r.v3[1]) && /Thin/.test(r.v3[2])), 'the lens is still thin once the muscles contract and the ligaments are loose');
+    await page.context().close();
+  }
   // The parts change in order: muscles, then ligaments, then lens.
   for (const v of ['near', 'far']) {
     page = await open(390, false, 'no-preference'); await press(page, 'mode', 'acc');
@@ -55,7 +68,9 @@ try {
     await page.evaluate(() => { window.log = []; const f = () => { const s = window.__eye.S; if (s.anim) window.log.push([s.anim.t, s.cil, s.slk, s.len, document.querySelectorAll('#steps .wait').length]); requestAnimationFrame(f); }; f(); });
     await press(page, 'dist', v); await page.waitForFunction(() => window.log.length > 5 && !window.__eye.S.anim, null, { timeout: 15000 });
     const log = await page.evaluate(() => window.log), from = v === 'near' ? 0 : 1, start = i => log.findIndex(r => Math.abs(r[i] - from) > .001), end = i => log.findIndex(r => Math.abs(r[i] - from) > .999);
-    assert.ok(start(1) > 0 && start(2) >= end(1) && start(3) >= end(2) && end(1) > 0 && end(2) > 0, v + ': each part finishes before the next one starts');
+    const T = i => log[i][0], gap = T(start(2)) - T(start(1)), wait = T(start(3)) - T(start(2));
+    assert.ok(gap > 0 && start(2) < end(1), v + ': the ligaments follow the ciliary muscles closely, but not at the same moment');
+    assert.ok(start(3) > end(2) && end(2) > 0 && wait > gap * 4, v + ': the lens changes later, once the ligaments have finished');
     assert.deepEqual([...new Set(log.map(r => r[4]))], [3, 2, 1, 0], v + ': the steps light up in order'); assert.ok((await model(page)).spot < 1e-9); await page.context().close();
   }
 
