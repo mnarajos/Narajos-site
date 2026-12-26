@@ -30,9 +30,9 @@
     {
       "sourceIndex": 2,
       "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable. Original AQA source figure was exercised with keyboard labels and a descriptive six-position SVG alternative at 390 px.",
       "adaptation": "Retained source wording.",
-      "remaining": "Check the copied labelled figure, its coordinates and accessible alternative in the original Revise engine.",
+      "remaining": "Source figure and keyboard interaction passed; repeat these checks on the adapted OCR question once its shared Revise engine is mounted.",
       "question": {
         "t": "tap",
         "hintPrompt": "Compare boundaries, small particles, DNA loops and projections. Follow each pointer to the feature itself before choosing a label.",

@@ -31,9 +31,9 @@
     {
       "sourceIndex": 2,
       "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(g,h): cellular ultrastructure and interpreting electron micrographs. Source figure still needs separate visual and accessibility review.",
+      "evidence": "OCR H420 v4.1 2.1.1(g,h): cellular ultrastructure and interpreting electron micrographs. Source figure still needs separate visual and accessibility review. Original AQA source figure was exercised with keyboard labels and a descriptive six-position SVG alternative at 390 px.",
       "adaptation": "Retained source wording.",
-      "remaining": "Source figure labelling and accessible equivalent need review.",
+      "remaining": "Source figure and keyboard interaction passed; repeat these checks on the adapted OCR question once its shared Revise engine is mounted.",
       "question": {
         "t": "tap",
         "tier": "F",

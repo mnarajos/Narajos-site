@@ -6,7 +6,7 @@ const directory=mkdtempSync(join(tmpdir(),'ocr-twin-test-'));
 const check=resolve('scripts/check-ocr-cell-twins.mjs');
 const git=(...args)=>execFileSync('git',args,{cwd:directory,stdio:'ignore'});
 const put=(path,body)=>{const file=join(directory,path);mkdirSync(dirname(file),{recursive:true});writeFileSync(file,body);};
-const pair={id:'microscopy',generator:'amag',aqaConcept:'micro',aqaFamily:'a2micro',ocr:'public/ocr-biology-a/cells/microscopy/',snapshot:'data/ocr-biology-a/cells/microscopy-source.json',sources:['public/alevel/source-figure.js']};
+const pair={id:'microscopy',generator:'amag',figure:'cell',aqaConcept:'micro',aqaFamily:'a2micro',ocr:'public/ocr-biology-a/cells/microscopy/',snapshot:'data/ocr-biology-a/cells/microscopy-source.json',sources:['public/alevel/source-figure.js']};
 const manifest={pairs:[pair],exceptions:[]};
 const aqa='  a2micro: {\n    id: "a2micro"\n  },\n';
 const ocr='original lesson';
@@ -14,7 +14,7 @@ const manifestFile='docs/ocr-biology-a/cell-twins.json';
 const checkRun=(expected)=>{const p=spawnSync(process.execPath,[check,'HEAD'],{cwd:directory,encoding:'utf8'});if((p.status===0)!==expected) throw new Error(`Expected ${expected?'pass':'failure'}: ${p.stdout}${p.stderr}`);return p;};
 try {
   git('init','-q');git('config','user.name','Twin test');git('config','user.email','test@example.invalid');
-  const index=' {id:"micro",title:"Microscopy",\n  qs:[]},\nGEN.amag=function(h){\n return 1;\n};\n';
+  const index=' {id:"micro",title:"Microscopy",\n  qs:[]},\nGEN.amag=function(h){\n return 1;\n};\nFIGS.cell=function(){return 1;};\nFIGS.next=function(){};\n';
   put('public/alevel/index.html',index);
   put('public/alevel/teaching-data.js',aqa);put('public/alevel/source-figure.js','source figure');
   put('public/alevel/questions/a2.js',' micro:[\n   {question: 1}\n ],\n other:[\n   {question: 1}\n ],\n');
@@ -30,7 +30,7 @@ try {
   put(pair.ocr+'lesson.js',ocr);checkRun(false);
   put('public/alevel/teaching-data.js',aqa);put('public/ocr-biology-a/cells/trial.js','changed shell');checkRun(false);
   put('public/ocr-biology-a/cells/trial.js','shell');put('public/alevel/source-figure.js','changed source figure');checkRun(false);put('public/alevel/source-figure.js','source figure');
-  put('public/alevel/index.html',index.replace('return 1','return 2'));checkRun(false);put('public/alevel/index.html',index);
+  put('public/alevel/index.html',index.replace('return 1','return 2'));checkRun(false);put('public/alevel/index.html',index.replace('FIGS.cell=function(){return 1','FIGS.cell=function(){return 2'));checkRun(false);put('public/alevel/index.html',index);
   put('public/alevel/questions/a2.js',' micro:[\n   {question: 1}\n ],\n other:[\n   {question: 2}\n ],\n');checkRun(true);
   put('public/alevel/questions/a2.js',' micro:[\n   {question: 2}\n ],\n other:[\n   {question: 1}\n ],\n');checkRun(false);
   put('public/alevel/questions/a2.js',' micro:[\n   {question: 1}\n ],\n other:[\n   {question: 1}\n ],\n');put(manifestFile,JSON.stringify({pairs:[],exceptions:[]}));checkRun(false);
