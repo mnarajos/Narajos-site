@@ -436,6 +436,34 @@
         "noAnswerHints": true,
         "nomnem": true
       }
+    },
+    {
+      "sourceIndex": 16,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(g,i); June 2024 H420/01 Q21(a) concerns the protein secretion pathway. The original AQA photo question is additional to the main bank and its photo/interaction must be tested in the OCR renderer.",
+      "adaptation": "Retained source wording and the original photograph reference.",
+      "remaining": "Check the copied photo, credit, accessible description and question interaction in the OCR Revise engine.",
+      "question": {
+        "t": "mcq",
+        "tier": "H",
+        "fig": "photo:hb-pancreas-tem",
+        "q": "The electron micrograph shows part of a pancreas cell. The nucleus is in the centre. The thin lines close together around it are the membranes of the rough endoplasmic reticulum. A scientist gives cells like this radioactive amino acids.\nWhere does radioactive protein appear first?",
+        "opts": [
+          "On the rough endoplasmic reticulum",
+          "In the nucleus",
+          "In the Golgi apparatus",
+          "In vesicles at the cell-surface membrane"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "The nucleus contains DNA and makes mRNA. Polypeptides are not made there.",
+          "Proteins reach the Golgi apparatus after they have been made. It modifies and packages them.",
+          "These vesicles carry finished proteins, so they become radioactive last."
+        ],
+        "hint": "Which organelles join amino acids together?",
+        "why": "Ribosomes on the rough endoplasmic reticulum join the amino acids to make polypeptides. The protein then moves to the Golgi apparatus and leaves the cell in vesicles."
+      }
     }
   ]
 }

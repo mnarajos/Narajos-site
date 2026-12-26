@@ -939,5 +939,51 @@
     "Each organelle has a job, so link structure to function.",
     "Follow proteins from ribosome to rough ER to Golgi to secretion.",
     "Name the organelle, then state its function; for protein secretion, trace the route ribosome → rough ER → Golgi → vesicle."
-  ]
+  ],
+  "photoQuestions": [
+    {
+      "t": "mcq",
+      "tier": "H",
+      "fig": "photo:hb-pancreas-tem",
+      "q": "The electron micrograph shows part of a pancreas cell. The nucleus is in the centre. The thin lines close together around it are the membranes of the rough endoplasmic reticulum. A scientist gives cells like this radioactive amino acids.\nWhere does radioactive protein appear first?",
+      "opts": [
+        "On the rough endoplasmic reticulum",
+        "In the nucleus",
+        "In the Golgi apparatus",
+        "In vesicles at the cell-surface membrane"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The nucleus contains DNA and makes mRNA. Polypeptides are not made there.",
+        "Proteins reach the Golgi apparatus after they have been made. It modifies and packages them.",
+        "These vesicles carry finished proteins, so they become radioactive last."
+      ],
+      "hint": "Which organelles join amino acids together?",
+      "why": "Ribosomes on the rough endoplasmic reticulum join the amino acids to make polypeptides. The protein then moves to the Golgi apparatus and leaves the cell in vesicles."
+    }
+  ],
+  "photos": {
+    "hb-pancreas-tem": {
+      "src": "/assets/micrographs/hb-pancreas-tem.webp",
+      "w": 640,
+      "h": 480,
+      "alt": "A grey electron micrograph. A large, mottled nucleus fills the centre. Many thin, dark lines run close together beside its edges, with small dark dots along them. The scale bar at the bottom is 500 nm.",
+      "credit": [
+        [
+          "Mammalian pancreatic tissue, nuclear pores and rough endoplasmic reticulum",
+          "https://commons.wikimedia.org/wiki/File:Mammalian_pancreatic_tissue,_nuclear_pores_and_rough_endoplasmic_reticulum.jpg"
+        ],
+        [
+          "Louisa Howard"
+        ],
+        [
+          "Public domain"
+        ],
+        [
+          "converted to WebP"
+        ]
+      ]
+    }
+  }
 }

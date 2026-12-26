@@ -6,7 +6,8 @@ const source=JSON.parse(readFileSync(path+'eukaryotic-source.json','utf8'));
 const review=JSON.parse(readFileSync(path+'eukaryotic-revise-review.json','utf8'));
 assert.equal(review.status,'review-in-progress-not-for-learner-display');
 assert.equal(review.sourceCommit,source.sourceCommit);
-assert.equal(review.items.length,source.revise.length);
+const sourceQuestions=[...source.revise,...source.photoQuestions];
+assert.equal(review.items.length,sourceQuestions.length);
 const allowed={8:['q','q2'],10:['marks'],11:['pairs','why'],12:['why'],15:['marks','hintPrompt']};
 let pending=0;
 for(const [i,item] of review.items.entries()){
@@ -15,7 +16,7 @@ for(const [i,item] of review.items.entries()){
  assert(item.adaptation,'Missing adaptation record for '+(i+1));
  assert(['science-and-scope-reviewed','needs-confirmation'].includes(item.status));
  if(item.status==='needs-confirmation'){pending++;assert(item.remaining,'Missing confirmation note');}
- const expected=structuredClone(source.revise[i]), actual=structuredClone(item.question);
+ const expected=structuredClone(sourceQuestions[i]), actual=structuredClone(item.question);
  for(const field of allowed[i+1]||[]){delete expected[field];delete actual[field];}
  assert.deepEqual(actual,expected,'Unrecorded source change at '+(i+1));
  const q=item.question;
