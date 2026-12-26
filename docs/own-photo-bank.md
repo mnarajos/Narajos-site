@@ -481,17 +481,17 @@ Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as 
 | `own-450.webp` | 960 x 1280 | Low plants with three heart-shaped leaflets growing among moss and pine needles (species not confirmed). Possible use: mosses, plants in shade, classification. Added 26 December 2026. |
 | `own-451.webp` | 960 x 1280 | Tomato plant in gravel with yellow flowers and green fruit. Possible use: flowers to fruit, plant reproduction. Added 26 December 2026. |
 | `own-452.webp` | 960 x 1280 | Three fossils on a bench: a small block with fragments, a sea lily (crinoid) on a slab, and a round sea urchin. Used (cropped to the sea lily): flashcard. Possible use: fossils. Added 26 December 2026. |
-| `own-453.webp` | 960 x 1280 | Glossy, dark, many-segmented small animal with reddish head and antennae on a pale round object (ASK: probably a pill millipede). Added 26 December 2026. |
+| `own-453.webp` | 960 x 1280 | Pill millipede (probably a giant pill millipede) coming out of a hole in a pale round object, thought to be a coconut husk. It has red-brown head and antennae and is not rolled up. Added 26 December 2026. |
 | `own-454.webp` | 960 x 720 | Grey stone held in a hand (ASK what it is). Added 26 December 2026. |
-| `own-455.webp` | 1280 x 960 | Four fossil bones on a bench: three drum-shaped, probably vertebrae, and one small waisted bone (ASK which animal). Added 26 December 2026. |
-| `own-456.webp` | 840 x 575 | Fossil fish on a slab labelled Cheiracanthus microlepidotus. Used: GCSE b6-fossils. Added 26 December 2026. |
-| `own-457.webp` | 960 x 1280 | Rounded brown stone with oval marks, held in a hand (ASK, possibly a fossil coral). Added 26 December 2026. |
+| `own-455.webp` | 1280 x 960 | Four fossil bones on a bench: three disc-shaped vertebrae and one small waisted bone. Owner thinks mammals of some kind; the dished disc shape may instead be a marine reptile (not confirmed, do not name on a live page). Added 26 December 2026. |
+| `own-456.webp` | 840 x 575 | Fossil fish on a slab labelled 'Cheiracanthus microlepidotus, Ag. Tynet Burn'. Ag. is Agassiz, who named it; that species name is now treated as Cheiracanthus murchisoni. Tynet Burn in Moray, Scotland, has Middle Devonian fish beds. Used: GCSE b6-fossils. Added 26 December 2026. |
+| `own-457.webp` | 960 x 1280 | Rounded brown cylinder of rock with evenly spaced ring marks, held in a hand (possibly Stigmaria, the root of an ancient club-moss tree, or a coral; not confirmed). Added 26 December 2026. |
 | `own-458.webp` | 960 x 1280 | Dry-stone wall, sheep in green fields, village and hill behind. Possible use: land use, habitats, farming and biodiversity. Added 26 December 2026. |
 | `own-459.webp` | 1280 x 960 | Brown bull grazing below a dry-stone wall and rocky hill. Used: flashcard (primary consumer). Possible use: food chains, selective breeding. Added 26 December 2026. |
 | `own-460.webp` | 960 x 1280 | Grey speckled stone held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
-| `own-461.webp` | 960 x 1280 | Dark speckled stone with many small shiny flecks, held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
-| `own-462.webp` | 960 x 1280 | Grey-green stone with small needle-like crystals, held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
-| `own-463.webp` | 960 x 1280 | Rock covered in rounded, shiny black bulges, held in a hand (ASK: looks like haematite, an iron ore; if confirmed, could replace the borrowed haematite photograph in GCSE c4-extraction). Room behind blurred. Added 26 December 2026. |
+| `own-461.webp` | 960 x 1280 | Dark speckled stone with many small shiny flecks, held in a hand (probably an igneous rock; not confirmed). Room behind blurred. Added 26 December 2026. |
+| `own-462.webp` | 960 x 1280 | Grey-green stone with small needle-like crystals, held in a hand (possibly dolerite; not confirmed). Room behind blurred. Added 26 December 2026. |
+| `own-463.webp` | 960 x 1280 | Rock covered in rounded, shiny black bulges, held in a hand. Very likely kidney ore haematite; a streak test (red-brown) would confirm it before it replaces or joins the haematite photograph in GCSE c4-extraction. Room behind blurred. Added 26 December 2026. |
 | `own-464.webp` | 960 x 1280 | Grey speckled stone held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
 | `own-465.webp` | 960 x 1280 | Grey speckled stone held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
 | `own-466.webp` | 960 x 1280 | Two pieces of pink, white and dark speckled rock with large crystals, held in a hand: granite. Possible use: igneous rock and crystal size (KS3 Earth structure). Room behind blurred. Added 26 December 2026. |
