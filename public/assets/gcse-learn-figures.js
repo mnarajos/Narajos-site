@@ -2,6 +2,7 @@
 // Cells follow docs/diagram-standard.md: soft colour at GCSE, black labels and straight black label lines.
 import { circle, diagram, line, picture, violet, waterArrow } from "./catchup-models.js";
 import { leafSection } from "./leaf-section.js";
+import { acidFormulae, additionPolymer, alcoholFormulae, aminoAcid, atomEconomySplit, bromineWaterTest, condensationPolymer, flameColours, fuelCell, lineSpectra, nanoCubes, phosphateRock, polymerChains, simpleCell } from "./gcse-learn-chemistry-drawings.js";
 import { biomassLosses, dialysisMembrane, diffusionSpreading, etheneRipening, meshSize, skinTemperature } from "./gcse-learn-biology-drawings.js";
 
 const K = "#000", WALL = "#b0735f", MITO = "#a8693c";
@@ -1706,6 +1707,20 @@ export function outputOverTwoDays() {
 }
 
 export const gcseLearnFigures = {
+  "c2-nano": {after: 1, build: nanoCubes},
+  "c3-atomeconomy": {after: 1, build: atomEconomySplit},
+  "c5-cells": {after: 0, build: simpleCell},
+  "c5-fuelcells": {after: 1, build: fuelCell},
+  "c7-alkenes": {after: 2, build: bromineWaterTest},
+  "c7-alcohols": {after: 0, build: alcoholFormulae},
+  "c7-addpoly": {after: 2, build: additionPolymer},
+  "c7-condpoly": {after: 1, build: condensationPolymer},
+  "c7-amino": {after: 0, build: aminoAcid},
+  "c7-acids": {after: 0, build: acidFormulae},
+  "c8-ions": {after: 0, build: flameColours},
+  "c8-instrumental": {after: 2, build: lineSpectra},
+  "c10-materials": {after: 1, build: polymerChains},
+  "c10-npk": {after: 2, build: phosphateRock},
   "b5-bodytemp": {after: 2, build: skinTemperature},
   "b5-kidneyfail": {after: 0, build: dialysisMembrane},
   "b5-plantuses": {after: 1, build: etheneRipening},
