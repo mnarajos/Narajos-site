@@ -48,6 +48,15 @@ try {
   s = await model(page); assert.ok(s.spot > .02 && s.focus > 0, 'hyperopia: focus is behind the retina');
   await press(page, 'wear', 'on'); s = await model(page); assert.ok(s.spot < 1e-9); assert.match((await list(page))[0], /convex/); await fits(page, 'hyperopia');
   await page.context().close();
+  // Glasses move the focal point onto the retina. It is marked and labelled the whole way, and a ring stays where it was.
+  for (const [eye, way, words] of [['myopia', 1, /Focal point moves back onto the retina/], ['hyperopia', -1, /Focal point moves forward onto the retina/]]) {
+    page = await open(390, false, 'no-preference'); await press(page, 'mode', 'sight'); await press(page, 'eye', eye); assert.match((await list(page))[1], way > 0 ? /in front of/ : /behind/);
+    await page.evaluate(() => { window.log = []; const f = () => { const e = document.querySelector('#focal'); window.log.push([+e.getAttribute('cx'), [...document.querySelectorAll('#v2 text')].some(t => t.textContent === 'Focal point')]); requestAnimationFrame(f); }; f(); });
+    await press(page, 'wear', 'on'); await page.waitForFunction(() => window.__eye.S.gls === 1 && !window.__eye.S.anim, null, { timeout: 15000 });
+    const log = await page.evaluate(() => window.log), xs = log.map(l => l[0]);
+    assert.ok((xs.at(-1) - xs[0]) * way > 20, eye + ': the focal point plainly moves the right way'); assert.ok(xs.every((x, i) => !i || (x - xs[i - 1]) * way >= -.01), 'it moves smoothly in one direction');
+    assert.ok(new Set(xs).size > 20 && log.every(l => l[1]), 'the movement can be seen, with its label'); assert.equal(await page.locator('#moved').count(), 1); assert.match((await list(page))[1], words); await page.context().close();
+  }
   // Labels and their lines stay while the eye changes, on half-transparent backings, and each word changes as its part starts to move.
   for (const [m, a, v0, v1, words] of [['acc', 'dist', 'far', 'near', [/relax/, /contract/, /taut/, /loose/, /Thin lens/, /Thick lens/]], ['light', 'light', 'bright', 'dim', [/Circular muscles\s*of the iris contract/, /Circular muscles\s*of the iris relax/]]]) {
     page = await open(390, false, 'no-preference'); await press(page, 'mode', m);

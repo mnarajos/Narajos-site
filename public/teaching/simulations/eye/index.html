@@ -162,7 +162,7 @@ const FONT="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-ser
 /* The gaps between the iris, ciliary muscles, ligaments, and lens are wider than in a real eye, to keep the parts easy to tell apart. */
 const G=()=>{const m=S.mode,sit=m==="sight"&&S.eye==="hyperopia"?1:0,v=k=>m==="acc"?S[k]:sit,l=v("len"),c=v("cil");
  return{pupil:m==="light"?mixv(.35,.12,S.pup):.29,aIris:-.8,aCil:-.38,cil:c,ciI:mixv(.72,.59,c),ciO:.85,lensR:mixv(.43,.33,l),lensT:mixv(.06,.22,l),slack:v("slk"),aLens:-.35};};
-const C={ink:"#1b1b1d",scleraE:"#8a949e",cornea:"#d8ecfa",corneaE:"#4f86b5",iris:"#8fb0dc",irisE:"#41618f",circ:"#b3362f",rad:"#a65a12",mus:"#d9786c",musE:"#8e352b",lens:"#cfe6f7",lensE:"#2f5f96",lig:"#4d4038",ret:"#d8845f",nerve:"#f6dfae",nerveE:"#b98f1d",ray:"#c96a00"};
+const C={ink:"#1b1b1d",scleraE:"#8a949e",cornea:"#d8ecfa",corneaE:"#4f86b5",iris:"#8fb0dc",irisE:"#41618f",circ:"#b3362f",rad:"#a65a12",mus:"#d9786c",musE:"#8e352b",lens:"#cfe6f7",lensE:"#2f5f96",lig:"#4d4038",ret:"#d8845f",nerve:"#f6dfae",nerveE:"#b98f1d",ray:"#c96a00",fp:"#a3005c"};
 /* A label of one or two lines, with a line to the part. x is the edge that the text is set from. Labels stay on screen while the
    eye changes, so each has a half-transparent backing that keeps it readable over the drawing. */
 const line=(x,y,X,Y)=>`<path class="lead" d="M${f(x)} ${f(y)}L${f(X)} ${f(Y)}" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M${f(x)} ${f(y)}L${f(X)} ${f(Y)}" stroke="${C.ink}" stroke-width="1.2" fill="none"/>`;
@@ -227,11 +227,11 @@ function draw3(){
 const NEAR=1.9,XR=.9,XC=-1.02,LX=-.35,CP=.42,XG=-1.62,D=LX-XC;     /* CP: bending at the cornea, which stays the same */
 const power=m=>{const q=m/NEAR-CP;return q/(1+q*D)+1/(XR-LX);};       /* bending at the lens that focuses an object at m */
 function draw2(){
- const si=S.mode==="sight",my=S.eye==="myopia",lit=S.mode==="light"?S.lit:.6,g=G(),W=W2,H=H2(),R=si?Math.min(W*.198,H*.345):Math.min(W*.214,H*.345),cx=si?W-R*1.95:W-R*1.62,cy=si?H*.52:H*.5,X=a=>f(cx+R*a),Y=y=>f(cy+R*y);
+ const si=S.mode==="sight",my=S.eye==="myopia",lit=S.mode==="light"?S.lit:.6,g=G(),W=W2,H=H2(),R=si?Math.min(W*.216,H*.345):Math.min(W*.214,H*.345),cx=si?W-R*1.6:W-R*1.62,cy=si?H*.52:H*.5,X=a=>f(cx+R*a),Y=y=>f(cy+R*y);
  /* The back of the eye moves out in myopia and in for hyperopia. The front keeps its shape. */
- const back=si?(my?1.28:.6):XR,kx=(back-LX)/(XR-LX),mp=a=>a<LX?a:LX+(a-LX)*kx,obj=si?(my?0:1):S.mode==="light"?0:S.obj,K=power(si?obj:S.mode==="light"?0:S.len);
+ const back=si?(my?1.4:.5):XR,kx=(back-LX)/(XR-LX),mp=a=>a<LX?a:LX+(a-LX)*kx,obj=si?(my?0:1):S.mode==="light"?0:S.obj,K=power(si?obj:S.mode==="light"?0:S.len);
  let o="";const arc=(r,a1,a2)=>{const p=[];for(let i=0;i<=60;i++){const t=mixv(a1,a2,i/60);p.push(X(mp(r*Math.cos(t)))+" "+Y(r*Math.sin(t)));}return"M"+p.join("L");};
- const nx=mp(.86);o+=`<path d="M${X(nx)} ${Y(.22)}L${X(nx+.64)} ${Y(.42)}L${X(nx+.56)} ${Y(.7)}L${X(nx-.08)} ${Y(.5)}Z" fill="${C.nerve}" stroke="${C.nerveE}" stroke-width="2"/><path d="${arc(.98,-Math.PI,Math.PI)}Z" fill="#fff"/>`;
+ const nx=mp(.86);if(!si)o+=`<path d="M${X(nx)} ${Y(.22)}L${X(nx+.64)} ${Y(.42)}L${X(nx+.56)} ${Y(.7)}L${X(nx-.08)} ${Y(.5)}Z" fill="${C.nerve}" stroke="${C.nerveE}" stroke-width="2"/>`;o+=`<path d="${arc(.98,-Math.PI,Math.PI)}Z" fill="#fff"/>`;
  /* slope of a ray at the cornea, for each unit of height. Glasses change it so that the light meets on the retina. */
  const q0=obj/NEAR,m=K-1/(back-LX),fix=m/(1-D*m)+CP,qi=mixv(q0,fix,S.gls),q=qi-CP,on=si&&S.gls>.02;
  const x0=2,src=XC-NEAR/Math.max(obj,1e-6),xs=Math.max(src,(x0-cx)/R),rays=[];
@@ -252,11 +252,19 @@ function draw2(){
   const w=R*mixv(.1,.075,S.pup),d=`M${X(g.aIris)} ${Y(s*g.pupil)}L${X(g.aIris+.02)} ${Y(s*.6)}`;o+=`<path d="${d}" stroke="${C.irisE}" stroke-width="${f(w+2)}" stroke-linecap="round"/><path d="${d}" stroke="${C.iris}" stroke-width="${f(w-1.5)}" stroke-linecap="round"/>`;}
  o+=`<ellipse cx="${X(LX)}" cy="${cy}" rx="${f(R*g.lensT)}" ry="${f(R*g.lensR)}" fill="${C.lens}" fill-opacity=".72" stroke="${C.lensE}" stroke-width="2.2"/>`;
  if(si&&S.gls>0){const h=.62,a=XG,e=my?.12:.03,m1=my?-.03:.15;o+=`<path id="glass" d="M${X(a-e)} ${Y(-h)}L${X(a+e)} ${Y(-h)}Q${X(a+m1)} ${cy} ${X(a+e)} ${Y(h)}L${X(a-e)} ${Y(h)}Q${X(a-m1)} ${cy} ${X(a-e)} ${Y(-h)}Z" fill="${C.lens}" fill-opacity=".8" stroke="${C.lensE}" stroke-width="2.2" opacity="${f(S.gls)}"/>`;}
+ /* Myopia and hyperopia: the focal point is where the rays meet. Glasses move it onto the retina, and a hollow ring marks where it was. */
+ let fp=null;
+ if(si){const at=u=>{const k=mixv(q0,fix,u)-CP,h=1+k*D;return LX-h/(k-K*h);},was=at(0),y=cy-R*.3;fp=S.fp=at(S.gls);
+  if(fp>back+.005)for(const v of[A,B])o+=`<path d="M${X(back)} ${Y(v.p[v.p.length-1][1])}L${X(fp)} ${cy}" stroke="${C.ray}" stroke-width="1.8" stroke-dasharray="4 4" fill="none"/>`;
+  if(S.gls>.02){const e=Math.sign(fp-was);o+=`<circle cx="${X(was)}" cy="${cy}" r="6.5" fill="#fff" fill-opacity=".7" stroke="${C.fp}" stroke-width="2" stroke-dasharray="3 2.4"/>`;
+   if(Math.abs(X(fp)-X(was))>9)o+=`<path id="moved" d="M${X(was)} ${f(y)}L${f(X(fp)-e*4)} ${f(y)}" stroke="${C.fp}" stroke-width="3" fill="none"/><path d="M${f(X(fp)-e*9)} ${f(y-6)}L${X(fp)} ${f(y)}L${f(X(fp)-e*9)} ${f(y+6)}Z" fill="${C.fp}"/>`;}
+  o+=`<circle cx="${X(fp)}" cy="${cy}" r="12" fill="${C.fp}" fill-opacity=".2"/><circle id="focal" cx="${X(fp)}" cy="${cy}" r="6.5" fill="${C.fp}" stroke="#fff" stroke-width="2"/>`;}
  const seen=obj>0&&X(src)>=6;if(seen)o+=`<circle id="dot" cx="${X(src)}" cy="${cy}" r="5.5" fill="${C.ink}"/>`;
  const L=[],fs=W>440?16:15,near=si?!my:going("obj",.5);
  {
   if(S.mode==="light")L.push(label("Iris",X(g.aIris)-8,17,"middle",[X(g.aIris),Y(-.45)],fs),label("Pupil",6,H-9,"start",[X(g.aIris),Y(g.pupil*.35),44],fs));
   else{L.push(label(near?"Near object":"Distant object",4,cy+R*(si?1.08:.95),"start",seen?[X(src),cy+7,22]:null,fs),label("Retina",W-6,17,"end",[X(mp(.66)),Y(-.66),W-28],fs));
+   if(si)L.push(label("Focal point",W-8,H-10,"end",[X(fp),cy+9],fs));
    if(si&&S.gls>0)L.push(label(my?"Concave lens":"Convex lens",X(XG),17,X(XG)<56?"start":"middle",[X(XG),Y(-.62),X(XG)],fs));
    else if(!si)L.push(label("Lens",X(LX)-8,17,"middle",[X(LX),Y(-g.lensR*.6)],fs));}}
  const el=$("v2");el.setAttribute("viewBox",`0 0 ${W} ${H}`);el.setAttribute("height",H);el.innerHTML=o+L.join("");
@@ -269,10 +277,10 @@ const LIST={
  dim:["Circular muscles of the iris relax","Radial muscles of the iris contract","Pupil gets larger, so more light enters"],
  near:["Ciliary muscles contract","Suspensory ligaments become loose","Lens becomes thick"],
  far:["Ciliary muscles relax","Suspensory ligaments become taut","Lens becomes thin"],
- "myopia off":["Often, the eyeball is too long","Light focuses in front of the retina"],
- "myopia on":["A concave lens spreads the light out","The light focuses on the retina"],
- "hyperopia off":["Often, the eyeball is too short","Light would focus behind the retina"],
- "hyperopia on":["A convex lens bends the light inwards","The light focuses on the retina"]};
+ "myopia off":["Often, the eyeball is too long","Focal point is in front of the retina"],
+ "myopia on":["A concave lens spreads the light out","Focal point moves back onto the retina"],
+ "hyperopia off":["Often, the eyeball is too short","Focal point is behind the retina"],
+ "hyperopia on":["A convex lens bends the light inwards","Focal point moves forward onto the retina"]};
 const STEPS=()=>LIST[S.mode==="light"?S.light:S.mode==="acc"?S.dist:S.eye+" "+S.wear];
 
 /* ---------- controls ---------- */
@@ -289,7 +297,7 @@ function render(focus){controls();steps();$("say").textContent=S.anim?"":STEPS()
    the ciliary muscles almost at once, and the lens changes after a clear gap. */
 const PLAN={light:[3600,[["lit",0,.22],["pup",.35,.95]],t=>t<.35?-1:t<.65?1:2],
  dist:[5600,[["obj",0,.18],["cil",.22,.44],["slk",.28,.5],["len",.68,.94]],t=>t<.22?-1:t<.28?0:t<.68?1:2],
- wear:[1100,[["gls",0,.9]],()=>1]};
+ wear:[3000,[["gls",.12,.88]],t=>t<.3?0:1]};
 let raf=0;
 function change(kind,v){
  if(S[kind]===v&&!S.anim)return;stop();S[kind]=v;const sel=`[data-act="${kind}"][data-v="${v}"]`;
