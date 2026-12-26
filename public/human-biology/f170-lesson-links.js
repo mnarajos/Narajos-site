@@ -10,7 +10,7 @@ var byId = {};
 bank.questions.forEach(function (q) { byId[q.id] = q; });
 var taughtBy = {
  "1.1.1.endosymbiosis": ["rx-cell-endosym"],
- "1.1.4.surface": ["xp-f170-membrane-outside"],
+ "1.1.4.surface": ["xp-f170-membrane-chains-job"],
  "1.1.5.meiosis": ["xp-f170-meiosis-evidence", "xp-f170-meiosis-one-not-two", "rx-div-meiosis-count", "rx-div-variation", "var-f170-mitosis-meiosis-sort"],
  "2.1.3.defects": ["phys-vsd", "phys-vsd-v2", "phys-vsd-v3"],
  "2.1.3.sections": ["var2-f170-lung-disease-match", "var2-f170-emphysema-explain"],
