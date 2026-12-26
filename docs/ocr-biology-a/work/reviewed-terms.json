@@ -3218,5 +3218,670 @@
     "reference": "OCR H420 specification 2.1.6(c)",
     "ocr_paraphrase": "OCR requires mitotic stages and chromosome changes but does not define prophase here.",
     "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0053": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.5(l)",
+    "ocr_paraphrase": "OCR requires skeletal-muscle structure and contraction but does not describe antagonistic muscle pairs in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0062": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 1.1.1(a)",
+    "ocr_paraphrase": "OCR requires selection of apparatus and equipment for an experiment but does not define apparatus here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0088": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 1.1.4(a–e)",
+    "ocr_paraphrase": "OCR requires evaluating results and experimental limitations but does not define bias in these outcomes.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0105": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.4(d)",
+    "ocr_paraphrase": "OCR requires investigation of pH effects on enzymes but does not define a buffer solution in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0127": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.4(a–b)",
+    "ocr_paraphrase": "OCR requires enzyme catalysis but does not define catalyst generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0196": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M1.10",
+    "ocr_paraphrase": "OCR requires measures of dispersion, but the cited section does not establish this confidence-interval definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0198": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 1.1.1(b)",
+    "ocr_paraphrase": "OCR requires identification of controlled variables but does not define confounding variables here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0212": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 1.1.1(a–c); Biology Practical Skills Handbook, Health and Safety",
+    "ocr_paraphrase": "OCR requires planning and discusses practical risks but does not give this control-measure definition in these passages.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0223": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.2(b),(e)",
+    "ocr_paraphrase": "OCR requires biological bonds and their formation but does not define covalent bonding in these outcomes.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1049": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR June 2025 H420/02 Q17(a) mark scheme",
+    "ocr_paraphrase": "OCR accepts epigenetics as an example relating to environmental influences in this question, but does not define epigenetic modification in this passage.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0474": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.2(p)",
+    "ocr_paraphrase": "OCR lists key inorganic ions and their symbols but does not define ions generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1021": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.5(e)",
+    "ocr_paraphrase": "OCR requires effects of different water potentials on animal cells but does not define lysis in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0524": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 1.1.4(d)",
+    "ocr_paraphrase": "OCR requires precision, accuracy and margins of error but does not define margin of error in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1084": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.3.1(e)",
+    "ocr_paraphrase": "OCR requires sampling and recording to determine organism distribution and abundance but does not name mark–release–recapture here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0551": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.2(s)",
+    "ocr_paraphrase": "OCR requires chromatography principles but does not define mobile phase here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0581": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.2(p)",
+    "ocr_paraphrase": "OCR requires key ions including hydrogen and hydroxide but does not define neutralisation in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0626": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.2.2(c–h)",
+    "ocr_paraphrase": "OCR requires oxidation, dehydrogenation and electron transport in respiration but does not define oxidation generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0632": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Practical Skills Handbook Appendix 3",
+    "ocr_paraphrase": "OCR discusses measurement uncertainties and analogue scales but does not define parallax error in this section.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0702": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 3.1.2(d)",
+    "ocr_paraphrase": "OCR requires hydrostatic pressure in tissue-fluid formation but does not define pressure generally in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0709": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M1.9",
+    "ocr_paraphrase": "OCR discusses statistical significance levels and probability but does not give the full general definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0722": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.2(p)",
+    "ocr_paraphrase": "OCR lists hydrogen ions but does not define a proton as a nuclear particle in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0762": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.2.2(c–h)",
+    "ocr_paraphrase": "OCR requires NAD reduction and electron carriers but does not give a general definition of reduction here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0783": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 1.1.4(a–e)",
+    "ocr_paraphrase": "OCR requires evaluation of results and limitations but does not define an independent replicate in these outcomes.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0785": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 4.2.1(b)",
+    "ocr_paraphrase": "OCR requires sampling a range of organisms in a habitat but does not define representative sample in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0792": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 1.1.3(d)",
+    "ocr_paraphrase": "OCR requires selection of appropriate graph axes and scales but does not define graph resolution here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0803": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, Health and Safety",
+    "ocr_paraphrase": "OCR discusses practical risk assessment and hazards but does not give this complete general definition in the cited section.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0843": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.2(s)",
+    "ocr_paraphrase": "OCR requires Rf calculations from distance moved by solute and solvent but does not define solvent front here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0860": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M1.10",
+    "ocr_paraphrase": "OCR requires measures of data dispersion but the cited section does not define standard error.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0867": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M1.9",
+    "ocr_paraphrase": "OCR discusses significance levels and null hypotheses but does not give this full general definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0987": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Practical Skills Handbook Appendix 3",
+    "ocr_paraphrase": "OCR discusses uncertainties in apparatus but does not define zero error in this section.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1123": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.1.1(d)",
+    "ocr_paraphrase": "OCR requires mitosis and apoptosis in body-form control but does not define tumour in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1174": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Practical Skills Handbook Appendix 3",
+    "ocr_paraphrase": "OCR discusses systematic errors but does not give the complete dictionary definition in this section.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1309": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.2(s)",
+    "ocr_paraphrase": "OCR requires solute and solvent distance in chromatography but does not define solute here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1317": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.2(s)",
+    "ocr_paraphrase": "OCR requires chromatography principles but does not define stationary phase in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1325": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, colorimetry",
+    "ocr_paraphrase": "OCR discusses colorimetry and absorbance but does not give this full definition in the cited section.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1555": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.1.2(g)",
+    "ocr_paraphrase": "OCR requires isolation mechanisms in speciation but does not name or define courtship in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0063": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 3.1.1(a)",
+    "ocr_paraphrase": "OCR requires surface area and surface-area-to-volume ratio but does not define area generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0107": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5d",
+    "ocr_paraphrase": "OCR requires numerical calculations but does not define the command word calculate in this section.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0180": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.3(b)",
+    "ocr_paraphrase": "OCR requires comparisons of genome sequences but does not define comparison generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0189": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.1.4(a)",
+    "ocr_paraphrase": "OCR requires evaluating results and drawing conclusions but does not give a general definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0210": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR June 2025 H420/02 examiner report",
+    "ocr_paraphrase": "OCR uses contrast in explaining responses, but the cited report does not define the word generally.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0220": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M1.7, M1.9",
+    "ocr_paraphrase": "OCR discusses correlation coefficients, but the cited sections do not directly establish all parts of the numerical definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0231": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.1.3(a)",
+    "ocr_paraphrase": "OCR requires analysis of qualitative and quantitative experimental results but does not define data generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0234": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M0.2",
+    "ocr_paraphrase": "OCR discusses decimal places in measurements but does not give the complete general definition in this section.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0247": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR June 2025 H420/01 question paper",
+    "ocr_paraphrase": "OCR uses describe as a question command, but that use does not establish the complete command definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0316": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.2.2 introduction",
+    "ocr_paraphrase": "OCR describes energy stored in organic molecules being transferred to ATP but does not give a general physics definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0331": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M0.4",
+    "ocr_paraphrase": "OCR discusses making numerical estimates but does not give this complete command definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0333": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.3(g)",
+    "ocr_paraphrase": "OCR requires ethical issues in genetic manipulation but does not define ethical consideration generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0339": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 4.2.2(e)",
+    "ocr_paraphrase": "OCR requires evidence for natural selection but does not define evidence generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0344": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR June 2025 H420/01 question paper",
+    "ocr_paraphrase": "OCR uses explain as a question command but does not provide this complete command definition in the paper.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0403": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.5(e)",
+    "ocr_paraphrase": "OCR requires a water-potential gradient but does not define spatial gradient generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0437": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Practical Skills Handbook Appendix 3",
+    "ocr_paraphrase": "OCR discusses measurement errors but does not define the phrase human error in this section.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0452": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5e",
+    "ocr_paraphrase": "OCR requires consideration of evidence and reproducibility but does not define independent evidence here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0456": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.1.3(a)",
+    "ocr_paraphrase": "OCR requires analysis and interpretation of results but does not define inference here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0472": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.1.3(a)",
+    "ocr_paraphrase": "OCR requires interpretation of qualitative and quantitative results but does not define interpret here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0473": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.1.1(b)",
+    "ocr_paraphrase": "OCR requires identifying variables but does not define interval in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0483": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR June 2025 H420/01 examiner report",
+    "ocr_paraphrase": "OCR uses justify as a command but the cited report does not define it generally.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0533": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M1.6",
+    "ocr_paraphrase": "OCR requires understanding mean, median and mode but the cited section does not directly give this complete median definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0544": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.1.1(c)",
+    "ocr_paraphrase": "OCR requires evaluation of experimental methods but does not define method here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0552": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M1.6",
+    "ocr_paraphrase": "OCR requires understanding mean, median and mode but the cited section does not directly give this complete mode definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0553": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.5(b)",
+    "ocr_paraphrase": "OCR requires the fluid mosaic model but does not define model generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0605": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.1.2(c)",
+    "ocr_paraphrase": "OCR requires presentation of observations but does not give the complete definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0620": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.1(a)",
+    "ocr_paraphrase": "OCR requires ecosystems and organisms but does not define organism here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0641": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.1.3(a)",
+    "ocr_paraphrase": "OCR requires analysis and interpretation of results but does not define a pattern here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0643": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5e",
+    "ocr_paraphrase": "OCR notes the importance of peer review but does not give the complete definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0645": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5d",
+    "ocr_paraphrase": "OCR gives percentage calculations but does not explicitly define percentage in words in the cited section.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0701": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.1.1(a)",
+    "ocr_paraphrase": "OCR requires experimental design but does not define prediction here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0710": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook Appendix 5",
+    "ocr_paraphrase": "OCR gives means, rates and standard deviations as examples of processed data.",
+    "reason": "The cited OCR guidance supports this contextual comparison."
+  },
+  "SCI-0728": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook Appendix 5",
+    "ocr_paraphrase": "OCR contrasts descriptive comments for qualitative observations with physical quantities for quantitative observations.",
+    "reason": "The cited OCR guidance supports this contextual comparison."
+  },
+  "SCI-0729": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Practical Skills Handbook Appendix 5",
+    "ocr_paraphrase": "OCR uses descriptive comments as examples of qualitative observations; the cited passage does not fully define qualitative data.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0730": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook Appendix 5",
+    "ocr_paraphrase": "OCR contrasts physical quantities in quantitative observations with descriptive qualitative comments.",
+    "reason": "The cited OCR guidance supports this contextual comparison."
+  },
+  "SCI-0731": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Practical Skills Handbook Appendix 5",
+    "ocr_paraphrase": "OCR uses physical quantities and units for quantitative observations; the cited passage does not give the full general definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0747": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Practical Skills Handbook Appendix 5",
+    "ocr_paraphrase": "OCR distinguishes recorded raw data from processed quantities but does not give the full general definition in this section.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0764": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.2.1(h–i)",
+    "ocr_paraphrase": "OCR requires research and referencing sources, but does not define a reference generally in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0808": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 4.2.1(b)",
+    "ocr_paraphrase": "OCR requires sampling in habitats but does not define sample generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0809": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M1.2",
+    "ocr_paraphrase": "OCR uses the number of observations in calculations but does not give this complete sample-size definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0819": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 3.1.1(e)",
+    "ocr_paraphrase": "OCR requires analysis of primary and secondary data but does not define secondary data in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0906": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 4.2.2(e)",
+    "ocr_paraphrase": "OCR requires evidence for the theory of evolution but does not define scientific theory here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0916": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.2.2(a)",
+    "ocr_paraphrase": "OCR requires measuring time in practical work but does not define time in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0932": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.1.3(a)",
+    "ocr_paraphrase": "OCR requires analysis of experimental results but does not define trend in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0949": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Practical Skills Handbook Appendix 3",
+    "ocr_paraphrase": "OCR discusses confidence in conclusions and evidence quality but does not give the complete definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0953": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.1.1(b)",
+    "ocr_paraphrase": "OCR requires identifying variables to control but does not define variable generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0967": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 3.1.1(a)",
+    "ocr_paraphrase": "OCR gives surface-area-to-volume ratio but does not define volume generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1187": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR June 2024 H420/02 Q20(b)(i) question paper",
+    "ocr_paraphrase": "OCR asks for a comparison, but the question does not define the command word.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1326": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M0.3",
+    "ocr_paraphrase": "OCR requires proportionality calculations but does not give this complete general definition in the cited section.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1327": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 4.2.1(e)",
+    "ocr_paraphrase": "OCR gives a proportion as polymorphic gene loci divided by total loci, but does not give this complete general definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1328": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M1.1",
+    "ocr_paraphrase": "OCR requires using significant figures but the cited section does not give this complete counting rule.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1329": {
+    "classification": "OCR words it differently",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook Appendix 5",
+    "ocr_paraphrase": "OCR’s graphing guidance specifies error bars plotted at ±1 standard deviation and distinguishes range bars; the dictionary describes error bars more generally.",
+    "reason": "The cited OCR guidance supports this contextual comparison."
+  },
+  "SCI-1330": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M1.7",
+    "ocr_paraphrase": "OCR illustrates positive and negative correlations but the cited passage does not give the complete dictionary definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1331": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.1.4(a)",
+    "ocr_paraphrase": "OCR requires evaluation of results and conclusions but does not define the command word evaluate here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1058": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term gross primary productivity was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1061": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term net primary productivity was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1075": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term RNA interference was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-0848": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term specific heat capacity was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1324": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term genetic counselling was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
   }
 }
