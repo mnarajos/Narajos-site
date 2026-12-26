@@ -131,9 +131,9 @@
     {
       "sourceIndex": 5,
       "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(e): magnification formula; source GEN.amag generates unit conversions and magnification calculations. Actual generated-question rendering remains untested.",
+      "evidence": "OCR H420 v4.1 2.1.1(e): magnification formula; source GEN.amag generates unit conversions and magnification calculations. Actual generated-question rendering remains untested. The original generator has passed an exhaustive 300-case arithmetic test; the OCR interaction is not yet tested.",
       "adaptation": "Retained source wording.",
-      "remaining": "Generated magnification task must be exercised with the shared Revise engine before release.",
+      "remaining": "The original generator arithmetic passes all 300 parameter cases; generated questions still need to be exercised in the OCR Revise engine before release.",
       "question": {
         "t": "gen",
         "tier": "F",
@@ -211,9 +211,9 @@
     {
       "sourceIndex": 9,
       "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(e): magnification formula and scale-bar calculation; source GEN.amag includes nm and scale-bar calculations. Actual generated-question rendering remains untested.",
+      "evidence": "OCR H420 v4.1 2.1.1(e): magnification formula and scale-bar calculation; source GEN.amag includes nm and scale-bar calculations. Actual generated-question rendering remains untested. The original generator has passed an exhaustive 300-case arithmetic test; the OCR interaction is not yet tested.",
       "adaptation": "Retained source wording.",
-      "remaining": "Generated magnification task must be exercised with the shared Revise engine before release.",
+      "remaining": "The original generator arithmetic passes all 300 parameter cases; generated questions still need to be exercised in the OCR Revise engine before release.",
       "question": {
         "t": "gen",
         "tier": "H",
