@@ -28,7 +28,7 @@ export const gcseLearnPhotos = {
   ],
   "c4-titrcalc": [
     {after: 0, id: "pipette-filling-conical-flask", title: "A known volume",
-      note: "This pipette measures 25 cm³ of solution. In the calculation, change cm³ into dm³ by dividing by 1000."}
+      note: "This volumetric pipette measures 25 cm³ of solution. In the calculation, change cm³ into dm³ by dividing by 1000."}
   ],
   "c7-natural": [
     {after: 2, id: "leaf-starch-iodine", title: "Starch in a leaf",
