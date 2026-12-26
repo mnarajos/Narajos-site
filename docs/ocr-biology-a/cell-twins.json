@@ -14,8 +14,12 @@
         "public/assets/micrographs/hb-lung-mitochondrion-tem.webp",
         "public/assets/micrographs/hb-blood-cells-sem.webp",
         "public/assets/micrographs/hb-pancreas-tem.webp",
-        "public/alevel/take-home-data-1.js"
-      ]
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-notes-data.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/microscopy-evidence/learning.js"
+      ],
+      "snapshot": "data/ocr-biology-a/cells/microscopy-source.json"
     },
     {
       "id": "eukaryotic",
@@ -29,8 +33,12 @@
         "public/alevel/catchup-cell-organisation.js",
         "public/alevel/catchup-smooth-lysosome.js",
         "public/assets/micrographs/pancreas-acinar-tem.webp",
-        "public/alevel/take-home-data-1.js"
-      ]
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-notes-data.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-challenges/topic2.js"
+      ],
+      "snapshot": "data/ocr-biology-a/cells/eukaryotic-source.json"
     },
     {
       "id": "prokaryotic",
@@ -42,8 +50,12 @@
         "public/alevel/catchup-cell-figures.js",
         "public/alevel/catchup-cell-reuse-figures.js",
         "public/alevel/catchup-figures.js",
-        "public/alevel/take-home-data-1.js"
-      ]
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-notes-data.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-challenges/topic2.js"
+      ],
+      "snapshot": "data/ocr-biology-a/cells/prokaryotic-source.json"
     }
   ],
   "exceptions": []

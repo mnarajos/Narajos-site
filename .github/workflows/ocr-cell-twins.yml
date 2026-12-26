@@ -17,6 +17,8 @@ jobs:
           node-version: '22'
       - name: Test the twin gate
         run: node scripts/check-ocr-cell-twins-test.mjs
+      - name: Verify the unreviewed source snapshots
+        run: node scripts/check-ocr-cell-source-snapshots.mjs
       - name: Compare both lesson twins with the PR base
         env:
           TWIN_BASE: ${{ github.event.pull_request.base.sha }}

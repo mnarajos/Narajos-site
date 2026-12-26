@@ -6,7 +6,7 @@ const directory=mkdtempSync(join(tmpdir(),'ocr-twin-test-'));
 const check=resolve('scripts/check-ocr-cell-twins.mjs');
 const git=(...args)=>execFileSync('git',args,{cwd:directory,stdio:'ignore'});
 const put=(path,body)=>{const file=join(directory,path);mkdirSync(dirname(file),{recursive:true});writeFileSync(file,body);};
-const pair={id:'microscopy',aqaConcept:'micro',aqaFamily:'a2micro',ocr:'public/ocr-biology-a/cells/microscopy/',sources:['public/alevel/source-figure.js']};
+const pair={id:'microscopy',aqaConcept:'micro',aqaFamily:'a2micro',ocr:'public/ocr-biology-a/cells/microscopy/',snapshot:'data/ocr-biology-a/cells/microscopy-source.json',sources:['public/alevel/source-figure.js']};
 const manifest={pairs:[pair],exceptions:[]};
 const aqa='  a2micro: {\n    id: "a2micro"\n  },\n';
 const ocr='original lesson';
@@ -17,7 +17,7 @@ try {
   put('public/alevel/index.html',' {id:"micro",title:"Microscopy",\n  qs:[]},\n');
   put('public/alevel/teaching-data.js',aqa);put('public/alevel/source-figure.js','source figure');
   put('public/alevel/questions/a2.js',' micro:[\n   {question: 1}\n ],\n other:[\n   {question: 1}\n ],\n');
-  put(pair.ocr+'index.html','index');put(pair.ocr+'lesson.js',ocr);
+  put(pair.ocr+'index.html','index');put(pair.ocr+'lesson.js',ocr);put(pair.snapshot,'snapshot');
   put('public/ocr-biology-a/cells/trial.js','shell');put('public/ocr-biology-a/cells/trial-config.js','config');put('public/ocr-biology-a/cells/trial.css','style');
   put(manifestFile,JSON.stringify(manifest));git('add','.');git('commit','-qm','baseline');
   checkRun(true);
@@ -32,5 +32,6 @@ try {
   put('public/alevel/questions/a2.js',' micro:[\n   {question: 1}\n ],\n other:[\n   {question: 2}\n ],\n');checkRun(true);
   put('public/alevel/questions/a2.js',' micro:[\n   {question: 2}\n ],\n other:[\n   {question: 1}\n ],\n');checkRun(false);
   put('public/alevel/questions/a2.js',' micro:[\n   {question: 1}\n ],\n other:[\n   {question: 1}\n ],\n');put(manifestFile,JSON.stringify({pairs:[],exceptions:[]}));checkRun(false);
-  console.log('OCR twins: unchanged, one-sided, paired, exception, stale exception, shared shell, figure and question-bank changes, unrelated bank changes and removal checks passed.');
+  put(manifestFile,JSON.stringify(manifest));put(pair.snapshot,'changed snapshot');checkRun(false);put(pair.snapshot,'snapshot');
+  console.log('OCR twins: unchanged, one-sided, paired, exception, stale exception, shared shell, figure, source bank, snapshot and removal checks passed.');
 } finally {rmSync(directory,{recursive:true,force:true});}

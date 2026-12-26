@@ -27,10 +27,12 @@ override and standalone entry point; absent that configuration, AQA retains its
 original key and entry points. The OCR adapter provides separate Learn and Revise
 keys. Revise uses the copied teaching-family tasks and added tasks through the
 same engine. **The separate AQA topic-question Revise banks (21 microscopy,
-15 eukaryotic and 24 prokaryotic questions), their specialised interaction
-engine and Challenge activities are not yet copied.** They
-are not represented as complete by the current trial and need further work for a
-fully equivalent copy.
+15 eukaryotic and 24 prokaryotic questions), Challenge tasks, exam notes and
+exam traps have been copied unchanged into non-public source snapshots under
+`data/ocr-biology-a/cells/`.** They have not yet been checked or adapted for OCR
+and are not loaded into the learner-facing lessons. Revise and Challenge are
+labelled In development. The shared question and Challenge engines and the
+content still need adapting before these lessons are complete.
 
 OCR Biology A H420 v4.1, section 2.1.1(a–k), provides the teaching scope. The
 June 2024 H420/02 mark scheme Q17(b)(ii–iii) supports drawing and stage-micrometer
@@ -56,3 +58,7 @@ the pull request base. A one-sided change requires an added exception record
 with a reason and hashes of the exact new twin states; old exceptions cannot
 authorise later changes. Shared OCR shell changes affect all three pairs. The
 gate is a review prompt, not a claim that two courses must use the same words.
+
+The source snapshots record the exact source commit and are checked against it
+in the twin workflow. They are stored outside `public/` to prevent unreviewed
+AQA-specific questions, notes or exam tips appearing on the OCR learner pages.
