@@ -9,14 +9,14 @@
   const lesson = window.KeystoneHumanLessons?.["f170/1.1.3.evidence"];
   if (!lesson) return;
   const figure = (file, height, alt, caption) => ({src: "/human-biology/" + file + ".svg", width: 280, height, compact: true, alt, caption});
-  const assembly = figure("f170-ribosome-assembly", 318,
-    "A nucleus with a nucleolus. Ribosome subunits leave through a nuclear pore, join on messenger RNA as a ribosome, and a polypeptide is made.",
-    "Ribosome subunits are assembled in the nucleolus and leave through a nuclear pore. In the cytoplasm they join on mRNA and make a polypeptide.");
+  const assembly = figure("f170-ribosome-assembly", 354,
+    "Ribosomal subunits made in the nucleolus leave the nucleus through a nuclear pore. They join on messenger RNA to form a ribosome, which makes a polypeptide.",
+    "Each ribosome is made of two ribosomal subunits, one large and one small. They are made in the nucleolus, leave through a nuclear pore, then join on mRNA to make a polypeptide.");
   const types = figure("f170-ribosome-types", 250,
     "A human cell with free ribosomes and ribosomes on rough ER. Both are 80S.",
     "Free ribosomes and ribosomes on rough ER are the same type, 80S. Bacterial ribosomes are smaller, 70S. Mitochondria have their own type.");
-  const er = figure("cell-er-comparison", 312,
-    "Rough ER is a stack of flattened sacs with ribosomes on the outer surface. Smooth ER is a network of tubes without ribosomes.",
+  const er = figure("cell-er-comparison", 330,
+    "Rough ER is flattened sacs with ribosomes on the outer surface. Smooth ER is a network of tubes without ribosomes.",
     "Rough ER has ribosomes on its surface and receives the proteins they make. Smooth ER has none and makes many lipids.");
   const routing = figure("cell-protein-routing", 468,
     "Protein, shown as red dots, is made on rough ER and moves to the Golgi in a vesicle. The Golgi sorts proteins to a lysosome, or to a secretory vesicle that releases them outside the cell. Red dots appear at every stage.",

@@ -7,12 +7,12 @@
  'use strict';
  const lesson=window.KeystoneHumanLessons?.['f171/1.3.1.worms'];if(!lesson)return;
  const fig=(name,height,alt,caption,sensitive=false)=>({src:'/human-biology/'+name+'.svg',width:280,height,compact:true,assessmentSensitive:sensitive,alt,caption});
- const fluke=fig('f171-fluke-ingestion',282,
-  'A flow diagram: fluke larvae on raw watercress, a person eats the watercress, flukes live in the bile ducts of the liver.',
-  'Not all watercress carries flukes. Cooking freshwater plants, or not eating them raw from unsafe water, breaks the route.');
- const hydatid=fig('f171-hydatid-ingestion',380,
-  'A flow diagram: tapeworm eggs in the faeces of an infected dog, eggs get onto hands, eggs are swallowed with food, a cyst grows, often in the liver. Washing hands breaks the route before the eggs are swallowed.',
-  'Not every dog carries the tapeworm. Washing hands before eating reduces the chance of swallowing eggs.',true);
+ const fluke=fig('f171-fluke-ingestion',620,
+  'A life cycle in six stages: egg in water, larva multiplying in a water snail, cysts on watercress, eaten by a person, young fluke migrating through the gut wall and liver, adult fluke in the bile ducts whose eggs leave in faeces. Cooking the watercress kills the cysts.',
+  'Sheep and cattle are the usual animals infected. People join the cycle by eating raw watercress. Cooking kills the cysts, but washing cannot be relied on to remove them.');
+ const hydatid=fig('f171-hydatid-ingestion',650,
+  'A life cycle in six stages: egg in dog faeces, egg swallowed and larva hatching in the small intestine, larva carried in the blood to the liver or lungs, hydatid cyst, dog eating the infected organ, adult tapeworm in the dog. Washing hands and not giving raw offal to dogs break the cycle.',
+  'The animal that swallows the eggs is usually a sheep. A person can swallow them by accident, but the cycle only continues if a dog eats an organ with a cyst in it.',true);
 
  const outside=(src,width,height,alt,caption,who,source)=>({src:'/assets/micrographs/'+src+'.webp',width,height,alt,caption,source,credit:'Case courtesy of '+who+', Radiopaedia.org',licence:'CC BY-NC-SA 3.0 (Radiopaedia licence)',licenceUrl:'https://radiopaedia.org/licence',changes:'Converted to WebP'});
  const ct=outside('radiopaedia-hydatid-liver-spleen-ct',471,365,

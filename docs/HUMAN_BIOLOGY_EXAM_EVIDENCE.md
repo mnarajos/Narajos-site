@@ -422,3 +422,4 @@ Second teacher review (26 December 2026). Route, ribosome, ER and enzyme-sorting
 Second teacher review (26 December 2026). Route, ribosome, ER and enzyme-sorting figures redrawn with less text. The fictional cyst scan drawing removed; the real Radiopaedia CT and specimen remain. A lesson now shows each drawing once.
 
 Third teacher review (26 December 2026). Valve diagram redrawn with the atrium, contracting wall and pressures; circulation diagram with lungs, trachea and an arching aorta; oxygen route with several respiring tissue cells.
+Fluke and hydatid figures redrawn as full life cycles with where each can be broken (stages checked against CDC DPDx); ribosome formation and ER figures simplified.
