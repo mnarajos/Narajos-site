@@ -25,6 +25,8 @@ jobs:
         run: node scripts/check-ocr-cell-challenges.mjs
       - name: Check OCR cell exam tips
         run: node scripts/check-ocr-cell-exam-tips.mjs
+      - name: Check the microscopy Revise review
+        run: node scripts/check-ocr-micro-revise-review.mjs
       - name: Check the eukaryotic Revise review
         run: node scripts/check-ocr-euk-revise-review.mjs
       - name: Compare both lesson twins with the PR base
