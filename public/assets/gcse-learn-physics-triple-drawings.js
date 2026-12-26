@@ -109,7 +109,7 @@ export function stoppingTypicalBars() {
   const speeds = [[20, 6, 6], [30, 9, 14], [50, 15, 38], [70, 21, 75]], m = 2.4;
   const rows = speeds.map(([v, think, brake], i) => {
     const y = 34 + i * 58;
-    return lab(10, y - 8, `${v} mph`, "start") + rect(10, y, think * m, 24, "#8fb7ec", K) + rect(10 + think * m, y, brake * m, 24, "#e8a15a", K) +
+    return lab(10, y - 8, `At ${v} mph`, "start") + rect(10, y, think * m, 24, "#8fb7ec", K) + rect(10 + think * m, y, brake * m, 24, "#e8a15a", K) +
       lab(16 + (think + brake) * m, y + 18, `${think + brake} m`, "start");
   }).join("");
   return picture("Typical stopping distances",
@@ -148,9 +148,10 @@ export function earParts() {
       path("M80 104C100 110 122 111 170 106L167 132C132 130 100 128 82 134C70 126 70 110 80 104Z", line, 1.5, "#f8e3d4") +
       path("M170 103Q180 119 166 136", "#7a4aa0", 4) +
       path("M176 118L186 96q6 -10 12 -2q4 7 -4 10l-6 4l-6 14z", line, 1.2, bone) + path("M194 102q12 -8 17 2q2 8 -6 10l-2 14l-4 -1l0 -13q-8 -4 -5 -12z", line, 1.2, bone) +
-      path("M203 127L222 112M203 127L223 130M222 112V131", "#a58c58", 3) +
+      
       `<circle cx="248" cy="124" r="27" fill="#cfe6cf" stroke="#4f7f55" stroke-width="2"/>` +
       path("M225 122c2 -30 50 -28 48 4c-2 28 -38 30 -38 6c0 -20 28 -20 26 -2c-1 10 -14 10 -13 0", "#4f7f55", 3) +
+      `<path d="M201 126q1 -5 7 -5l13 -10h7v26h-7l-13 -7q-6 2 -7 -4z M210 126l11 -8v13z" fill="${bone}" fill-rule="evenodd" stroke="${line}" stroke-width="1.2" stroke-linejoin="round"/>` +
       path("M262 147q14 28 46 32", "#d9a324", 7) +
       [92, 106, 120].map(x => path(`M${x} 112q7 7 0 14`, BLUE, 2.4)).join("") +
       lab(12, 228, "outer ear", "start") + lead(44, 212, 52, 190) + lab(112, 196, "ear canal") + lead(112, 178, 118, 130) +
@@ -178,28 +179,27 @@ export function relayCircuit() {
       path("M62 81V62H24V168M24 178V206H44M68 206H103V121", K, 2) + path("M13 168H35", K, 1.8) + path("M17 178H31", K, 4) +
       dot(44, 206, 3, K) + dot(68, 206, 3, K) + path("M44 206L63 193", K, 2) +
       path("M150 164L174 82", "#5b6b7a", 9) + dot(150, 164, 5, "#fff", K) + arrow(158, 101, 126, 101, BLUE) +
-      dot(140, 78, 4, K) + path("M140 78V48H306V122M306 158V218H254M232 218H150V169", K, 2) + dot(306, 140, 18, "#fff", K) + lab(306, 146, "M") +
-      path("M232 208V228M254 208V228", K, 1.8) + path("M238 213V223M248 213V223", K, 4) + path("M238 218H248", K, 1.4, "none", 'stroke-dasharray="3 3"') +
+      dot(140, 78, 4, K) + path("M140 78V48H306V122M306 158V218H255M226 218H150V169", K, 2) + dot(306, 140, 18, "#fff", K) + lab(306, 146, "M") +
+      path("M226 208V228M249 208V228", K, 1.8) + path("M232 213V223M255 213V223", K, 4) + path("M232 218H249", K, 1.4, "none", 'stroke-dasharray="3 3"') +
       lab(64, 150, "coil") + lead(68, 134, 72, 123) + lab(44, 178, "cell", "start") + lab(56, 232, "switch") +
       lab(128, 24, "contacts (open)", "end") + lead(116, 30, 138, 74) + lab(186, 118, "iron arm", "start") + lead(182, 113, 167, 110) +
-      lab(280, 188, "motor", "end") + lead(281, 176, 293, 153) + lab(243, 250, "larger supply"), 334, 260),
+      lab(296, 182, "motor", "end") + lab(243, 250, "larger supply"), 334, 260),
     "Close the switch: the coil becomes a magnet, pulls the iron arm and closes the contacts. A small current switches on a much larger one.");
 }
 
 export function loudspeakerParts() {
-  const turns = y => [96, 104, 112, 120].map(x => dot(x, y, 4, COPPER, "#6d3d17")).join("");
+  // The coil: turns of wire wound round the middle pole of the magnet. The far side of each turn is paler.
+  const far = [96, 105, 114, 123].map(x => path(`M${x} 170C${x - 6} 150 ${x - 2} 118 ${x + 4.5} 106`, "#d9a77f", 3)).join("");
+  const near = [96, 105, 114, 123].map(x => path(`M${x + 4.5} 106C${x + 14} 112 ${x + 15} 164 ${x + 9} 170`, COPPER, 4.5)).join("");
   return picture("A moving-coil loudspeaker",
-    diagram("A section through a loudspeaker. A permanent magnet has a south pole around the outside and a north pole in the middle. A coil of wire sits in the gap between them and is fixed to a paper cone. An alternating current makes the coil and cone move in and out, producing sound waves.",
-      path("M34 66H122V100H76V176H122V210H34Z", EDGE, 2, "#8fa0b3") + path("M76 118H122V158H76Z", EDGE, 2, "#c9838a") +
-      lab(100, 90, "S") + lab(100, 198, "S") + lab(92, 144, "N") +
-      path("M92 110H134M92 166H134M134 110V166", "#8a6a3f", 3) + turns(110) + turns(166) +
-      path("M134 110C168 100 200 76 232 40L240 46C212 84 200 110 200 138C200 166 212 192 240 230L232 236C200 200 168 176 134 166Z", "#6d5332", 2, "#d9c29a") +
-      path("M134 112Q152 138 134 164", "#6d5332", 2, "#e8d6b3") +
-      path("M232 40q10 -10 16 2M232 236q10 10 16 -2", "#2b3238", 4) + path("M122 66L244 34M122 210L244 242", EDGE, 2) +
-      path("M120 166H128V252H144M134 166V230H180V252H170", K, 1.6) + lab(157, 258, "~", "middle", 28) +
-      arrow(156, 138, 192, 138, BLUE) + arrow(192, 138, 156, 138, BLUE) + [258, 276, 294].map(x => path(`M${x} 104q14 34 0 68`, BLUE, 2.4)).join("") +
-      lab(10, 282, "permanent magnet", "start") + lead(56, 264, 56, 212) + lab(146, 22, "coil") + lead(140, 28, 123, 104) +
-      lab(224, 22, "paper cone") + lead(220, 30, 218, 62) + lab(148, 298, "alternating current", "start") + lab(286, 206, "sound"), 320, 306),
+    diagram("A section through a loudspeaker. A permanent magnet has a south pole around the outside and a north pole in the middle. A coil of wire is wound round the middle pole, in the gap, and is fixed to a paper cone. It is joined to an alternating current supply, so the coil and cone move in and out and make sound waves.",
+      path("M30 66H122V96H64V180H122V210H30Z", EDGE, 2, "#8fa0b3") + far + path("M64 114H118V162H64Z", EDGE, 2, "#c9838a") + near +
+      lab(92, 87, "S") + lab(92, 201, "S") + lab(80, 144, "N") +
+      path("M135 108L232 42C222 80 222 196 232 234L135 168Z", "#6d5332", 2, "#d9c29a") + `<ellipse cx="232" cy="138" rx="11" ry="96" fill="#eadcbc" stroke="#6d5332" stroke-width="2"/>` +
+      path("M126 108H136M126 168H136", "#6d5332", 3) + path("M132 170V245M148 178V245", K, 1.8) + dot(140, 258, 14, "#fff", K) + lab(140, 264, "~", "middle", 22) +
+      arrow(166, 138, 212, 138, BLUE) + arrow(212, 138, 166, 138, BLUE) + [262, 280, 298].map(x => path(`M${x} 104q14 34 0 68`, BLUE, 2.4)).join("") +
+      lab(10, 258, "permanent", "start") + lab(10, 278, "magnet", "start") + lead(48, 241, 48, 212) + lab(146, 30, "coil") + lead(142, 37, 126, 108) +
+      lab(232, 22, "paper cone") + lead(226, 28, 222, 50) + lab(141.5, 296, "alternating current") + lab(286, 206, "sound"), 320, 304),
     "Current in the coil gives a force (motor effect). Alternating current reverses the force again and again, so the cone vibrates and pushes the air.");
 }
 
