@@ -1,19 +1,19 @@
 row,ocr_term,ocr_module_columns,finding,review_status,equivalent_entry,review_note
-7,adapted,"3.1,4.2",CANDIDATE ONLY — NOT REVIEWED,equivalent concept found,SCI-0021,"The dictionary defines adaptation, the underlying concept."
+7,adapted,"3.1,4.2",MANUALLY CHECKED — see review status,equivalent concept found,SCI-0021,"The dictionary defines adaptation, the underlying concept."
 9,adult/tissue stem cells,"2.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-10,aerobic respiration,5.2,CANDIDATE ONLY — NOT REVIEWED,documented candidate gap,,Aerobic respiration is already recorded in the gap list with an OCR specification reference.
-12,air sac,3.1,CANDIDATE ONLY — NOT REVIEWED,equivalent concept found,SCI-1345,"In the mammalian lung context, alveolus is the named air sac."
+10,aerobic respiration,5.2,MANUALLY CHECKED — see review status,documented candidate gap,,Aerobic respiration is already recorded in the gap list with an OCR specification reference.
+12,air sac,3.1,MANUALLY CHECKED — see review status,equivalent concept found,SCI-1345,"In the mammalian lung context, alveolus is the named air sac."
 19,anaerobic bacteria,5.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-20,anaerobic respiration,"5.2,6.2",CANDIDATE ONLY — NOT REVIEWED,documented candidate gap,,Anaerobic respiration is already recorded in the gap list with an OCR specification reference.
+20,anaerobic respiration,"5.2,6.2",MANUALLY CHECKED — see review status,documented candidate gap,,Anaerobic respiration is already recorded in the gap list with an OCR specification reference.
 21,ancestral wild varieties,4.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-26,antibiotic,4.1,CANDIDATE ONLY — NOT REVIEWED,documented candidate gap,,Antibiotic is already recorded in the gap list with an OCR specification reference.
+26,antibiotic,4.1,MANUALLY CHECKED — see review status,documented candidate gap,,Antibiotic is already recorded in the gap list with an OCR specification reference.
 30,artery,"3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 31,artificial propagation,6.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-32,aseptic techniques,6.2,CANDIDATE ONLY — NOT REVIEWED,equivalent concept found,SCI-1315,Plural variant of aseptic technique.
+32,aseptic techniques,6.2,MANUALLY CHECKED — see review status,equivalent concept found,SCI-1315,Plural variant of aseptic technique.
 35,atmospheric pollution,4.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 38,bacteria,"1.2,4.1,5.1,6.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 39,bacterium,"1.2,4.1,5.1,6.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-42,Benedict's solution,2.1,CANDIDATE ONLY — NOT REVIEWED,equivalent concept found,SCI-1110,Benedict’s solution is named Benedict’s reagent in the A-level dictionary.
+42,Benedict's solution,2.1,MANUALLY CHECKED — see review status,equivalent concept found,SCI-1110,Benedict’s solution is named Benedict’s reagent in the A-level dictionary.
 45,blastocyst,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 46,blood cell,"2.1,3.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 47,blood plasma,3.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
@@ -21,8 +21,8 @@ row,ocr_term,ocr_module_columns,finding,review_status,equivalent_entry,review_no
 51,body fat,"2.1,5.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 53,bone marrow,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 56,brewing beer,6.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-58,bronchi / bronchus,3.1,CANDIDATE ONLY — NOT REVIEWED,documented candidate gap,,Bronchus is already recorded in the gap list with an OCR specification reference.
-59,bronchiole,3.1,CANDIDATE ONLY — NOT REVIEWED,documented candidate gap,,Bronchiole is already recorded in the gap list with an OCR specification reference.
+58,bronchi / bronchus,3.1,MANUALLY CHECKED — see review status,documented candidate gap,,Bronchus is already recorded in the gap list with an OCR specification reference.
+59,bronchiole,3.1,MANUALLY CHECKED — see review status,documented candidate gap,,Bronchiole is already recorded in the gap list with an OCR specification reference.
 61,bulb,6.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 64,camouflage,"3.1,4.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 66,capillary in skin,"3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
@@ -36,15 +36,15 @@ row,ocr_term,ocr_module_columns,finding,review_status,equivalent_entry,review_no
 86,chlorophyll,"2.1,5.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 89,circulatory system,3.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 90,clone,6.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-91,co-dominant,6.1,CANDIDATE ONLY — NOT REVIEWED,equivalent concept found,SCI-1448,Hyphenation variant of codominant.
-97,continuous variation,"4.2,6.1",CANDIDATE ONLY — NOT REVIEWED,documented candidate gap,,Continuous variation is already recorded in the gap list with an OCR specification reference.
+91,co-dominant,6.1,MANUALLY CHECKED — see review status,equivalent concept found,SCI-1448,Hyphenation variant of codominant.
+97,continuous variation,"4.2,6.1",MANUALLY CHECKED — see review status,documented candidate gap,,Continuous variation is already recorded in the gap list with an OCR specification reference.
 99,crossed,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 108,deoxygenated blood,"3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 111,diabetes,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-113,diaphragm,3.1,CANDIDATE ONLY — NOT REVIEWED,documented candidate gap,,Diaphragm is already recorded in the gap list with an OCR specification reference.
-114,differentiation,2.1,CANDIDATE ONLY — NOT REVIEWED,equivalent concept found,SCI-0135,Cell differentiation covers this biological sense.
+113,diaphragm,3.1,MANUALLY CHECKED — see review status,documented candidate gap,,Diaphragm is already recorded in the gap list with an OCR specification reference.
+114,differentiation,2.1,MANUALLY CHECKED — see review status,equivalent concept found,SCI-0135,Cell differentiation covers this biological sense.
 118,digestive enzyme,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-122,discontinuous variation,"4.2,6.1",CANDIDATE ONLY — NOT REVIEWED,documented candidate gap,,Discontinuous variation is already recorded in the gap list with an OCR specification reference.
+122,discontinuous variation,"4.2,6.1",MANUALLY CHECKED — see review status,documented candidate gap,,Discontinuous variation is already recorded in the gap list with an OCR specification reference.
 126,dominant,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 134,embryonic stem cells (es cells),2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 135,endangered,4.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
@@ -95,7 +95,7 @@ row,ocr_term,ocr_module_columns,finding,review_status,equivalent_entry,review_no
 243,lung,"3.1,5.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 244,lung volume,3.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 246,macrophage,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-260,mitochondrion (mitochondria),"2.1,5.2",CANDIDATE ONLY — NOT REVIEWED,equivalent concept found,SCI-1182,The parenthesised form is the plural of mitochondrion.
+260,mitochondrion (mitochondria),"2.1,5.2",MANUALLY CHECKED — see review status,equivalent concept found,SCI-1182,The parenthesised form is the plural of mitochondrion.
 266,multipotent cells,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 267,muscle,"2.1,3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 268,muscle contraction,"3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
@@ -111,15 +111,15 @@ row,ocr_term,ocr_module_columns,finding,review_status,equivalent_entry,review_no
 308,petri dish,"1.2,6.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 316,pitfall,4.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 321,plant propagation,6.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-325,plasmolysed cell,2.1,CANDIDATE ONLY — NOT REVIEWED,equivalent concept found,SCI-1024,The condition is covered by plasmolysis.
-326,pluripotent cells,2.1,CANDIDATE ONLY — NOT REVIEWED,equivalent concept found,SCI-1430,Plural form of pluripotent; the entry describes ability rather than a separate cell entry.
+325,plasmolysed cell,2.1,MANUALLY CHECKED — see review status,equivalent concept found,SCI-1024,The condition is covered by plasmolysis.
+326,pluripotent cells,2.1,MANUALLY CHECKED — see review status,equivalent concept found,SCI-1430,Plural form of pluripotent; the entry describes ability rather than a separate cell entry.
 330,pollution (atmosphere),"4.2,6.3",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 333,predator,6.3,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 334,prey,6.3,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 337,pulse rate,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 339,Punnett square,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 343,receptor protein,"5.1,6.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-344,recessive,6.1,CANDIDATE ONLY — NOT REVIEWED,equivalent concept found,SCI-0756,The recessive-allele entry covers the genetics sense.
+344,recessive,6.1,MANUALLY CHECKED — see review status,equivalent concept found,SCI-0756,The recessive-allele entry covers the genetics sense.
 346,regenerative,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 349,reproduction,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 350,reprogramming,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
@@ -135,17 +135,17 @@ row,ocr_term,ocr_module_columns,finding,review_status,equivalent_entry,review_no
 375,skin cell,"4.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 377,somatic cell,"2.1,6.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 378,specialised cell,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-388,stem cell,"2.1,5.1",CANDIDATE ONLY — NOT REVIEWED,documented candidate gap,,Stem cell is already recorded in the gap list with an OCR specification reference.
-389,stem cell,2.1,CANDIDATE ONLY — NOT REVIEWED,documented candidate gap,,Stem cell is already recorded in the gap list with an OCR specification reference.
+388,stem cell,"2.1,5.1",MANUALLY CHECKED — see review status,documented candidate gap,,Stem cell is already recorded in the gap list with an OCR specification reference.
+389,stem cell,2.1,MANUALLY CHECKED — see review status,documented candidate gap,,Stem cell is already recorded in the gap list with an OCR specification reference.
 390,stem cell line,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 391,stem cell therapy,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 392,sterilise,6.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 399,sugar,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 400,survival,4.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 401,sweat,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-404,tidal volume (lung),3.1,CANDIDATE ONLY — NOT REVIEWED,equivalent concept found,SCI-0915,The A-level tidal-volume entry is the same lung quantity.
-407,totipotent cells,2.1,CANDIDATE ONLY — NOT REVIEWED,equivalent concept found,SCI-1391,Plural form of totipotent.
-408,trachea / windpipe,3.1,CANDIDATE ONLY — NOT REVIEWED,equivalent concept found,SCI-1468,The human trachea entry covers windpipe; insect trachea has a separate sense.
+404,tidal volume (lung),3.1,MANUALLY CHECKED — see review status,equivalent concept found,SCI-0915,The A-level tidal-volume entry is the same lung quantity.
+407,totipotent cells,2.1,MANUALLY CHECKED — see review status,equivalent concept found,SCI-1391,Plural form of totipotent.
+408,trachea / windpipe,3.1,MANUALLY CHECKED — see review status,equivalent concept found,SCI-1468,The human trachea entry covers windpipe; insect trachea has a separate sense.
 409,transmission of disease,4.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 410,transport of oxygen,"3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 411,transport system (plants),3.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
