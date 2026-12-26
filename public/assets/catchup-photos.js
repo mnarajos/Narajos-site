@@ -68,6 +68,8 @@ const photos = {
     "An oval stone plaque on a brick wall. It says that Bob Edwards succeeded in fertilising a human egg in vitro in this building. Below the words is a drawing of a sperm beside an egg."],
   "echidna-skeleton-red-list-label": ["", "", "author", 612, 800,
     "The skeleton of an animal with a long, thin beak and strong clawed feet, in a museum case. The label reads Western long-beaked echidna, Critically Endangered, New Guinea."],
+  "newton-apple-tree": ["", "", "author", 960, 1280,
+    "A small apple tree with a thin trunk and wide crown of green leaves grows on a lawn in front of an old stone building. Fallen leaves lie on the grass."],
   "water-birds-crowding": ["", "", "author", 960, 830,
     "Swans, a brown young swan and many gulls crowd together on dark water. Several gulls have their wings raised, and one is flying."],
   "infrared-camera-and-screen": ["", "", "author", 720, 780,
