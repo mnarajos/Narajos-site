@@ -185,10 +185,23 @@ export function polymerChains() {
 }
 
 export function phosphateRock() {
-  const rows = [["nitric acid", ["calcium nitrate +", "phosphoric acid"]], ["sulfuric acid", ["calcium sulfate +", "calcium phosphate"]], ["phosphoric acid", ["calcium", "phosphate"]]];
-  return picture("Treating phosphate rock",
-    diagram("Phosphate rock is treated with one of three acids. Nitric acid gives calcium nitrate and phosphoric acid. Sulfuric acid gives calcium sulfate and calcium phosphate. Phosphoric acid gives calcium phosphate.",
-      box(60, 4, 200, 40, ["phosphate rock"], "#eee8dc") + path("M160 44V54H10V244", K, 2) +
-      rows.map(([acid, result], i) => { const y = 84 + i * 80; return arrow(10, y, 26, y) + box(28, y - 22, 108, 44, acid.split(" "), "#fdf0c4") + arrow(138, y, 156, y) + box(158, y - 26, 160, 52, result, "#dcefd9"); }).join(""), 320, 274),
-    "With sulfuric acid the mixture is called single superphosphate. With phosphoric acid the product is called triple superphosphate.");
+  // Each card: the acid added to the rock, the salts made, and why they matter.
+  const cards = [
+    ["nitric acid", ["calcium nitrate + phosphoric acid"], ["Calcium nitrate supplies nitrogen.", "Phosphoric acid + ammonia gives", "ammonium phosphate (N and P)."]],
+    ["sulfuric acid", ["calcium phosphate + calcium sulfate"], ["Called single superphosphate.", "A fertiliser that supplies phosphorus."]],
+    ["phosphoric acid", ["calcium phosphate"], ["Called triple superphosphate.", "A fertiliser with more phosphorus."]]
+  ];
+  let top = 74;
+  const drawn = cards.map(([acid, made, uses]) => {
+    const y = top, height = 122 + uses.length * 19;
+    top += height + 10;
+    return `<rect x="6" y="${y}" width="308" height="${height}" rx="10" fill="#fff" stroke="#c5ced6"/>` +
+      box(14, y + 10, 124, 40, ["phosphate rock"], "#eee8dc") + lab(152, y + 37, "+", "middle", 22) + box(166, y + 10, 140, 40, [acid], "#fdf0c4") +
+      arrow(160, y + 54, 160, y + 74) + box(14, y + 76, 292, 34, made, "#dcefd9") +
+      uses.map((words, i) => lab(160, y + 130 + i * 19, words, "middle", 15)).join("");
+  }).join("");
+  return picture("Making fertilisers from phosphate rock",
+    diagram("Acid is added to phosphate rock. Nitric acid makes calcium nitrate and phosphoric acid; the phosphoric acid is reacted with ammonia to make ammonium phosphate. Sulfuric acid makes calcium phosphate and calcium sulfate, called single superphosphate. Phosphoric acid makes calcium phosphate, called triple superphosphate.",
+      lab(160, 22, "Phosphate rock is insoluble, so plants") + lab(160, 44, "cannot use it. Adding acid fixes this.") + drawn, 320, top),
+    "NPK fertilisers need phosphorus in a soluble form that plant roots can take in.");
 }
