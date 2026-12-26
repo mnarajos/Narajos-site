@@ -21,16 +21,16 @@ var diagrams={
   label:"Sliding hiatus hernia",
   caption:"The dashed bands show the diaphragm. Compare the black dots marking the gastro-oesophageal junction. In the sliding example the junction and part of the stomach are above the diaphragm.",
   image:svg("Two simplified side views. In the left view the oesophagus passes through the diaphragm and joins the stomach below it. In the right view the junction and the upper part of the stomach have slid above the diaphragm. The stomach still communicates with the oesophagus.",
-   text(118,22,"Usual position",17,700)+text(356,22,"Sliding hiatus hernia",17,700)+
+   text(118,22,"Usual position",20,700)+text(356,22,"Sliding hiatus hernia",20,700)+
    '<path d="M240 36V222" stroke="#9aabba" stroke-width="1.5"/>'+
-   '<path d="M15 116H87m37 0h99m33 0h60m56 0h92" stroke="#527086" stroke-width="8" stroke-dasharray="12 4"/>'+
+   '<path d="M15 116H99m37 0h87m33 0h60m56 0h92" stroke="#527086" stroke-width="8" stroke-dasharray="12 4"/>'+
    '<g fill="#f7d4c4" stroke="#873d35" stroke-width="3">'+
-   '<path d="M96 42H114V129Q126 133 137 127Q166 111 179 144Q193 174 163 193Q135 213 94 193L67 203L63 190Q101 176 99 148Z"/>'+
+   '<path transform="translate(12 0)" d="M96 42H114V129Q126 133 137 127Q166 111 179 144Q193 174 163 193Q135 213 94 193L67 203L63 190Q101 176 99 148Z"/>'+
    '<path d="M326 42H344V85Q360 77 370 92Q379 105 363 116Q396 135 393 166Q391 197 352 199Q329 201 309 191L286 203L280 190Q321 169 320 145Q316 130 320 111Q317 99 326 85Z"/>'+
-   '</g><g fill="#192f3c"><circle cx="105" cy="131" r="5"/><circle cx="335" cy="87" r="5"/></g>'+
-   text(122,65,"Oesophagus",15,600,null,"start")+text(354,65,"Oesophagus",15,600,null,"start")+
-   text(50,103,"Diaphragm",15,650)+text(468,103,"Diaphragm",15,650,null,"end")+
-   text(144,168,"Stomach",15,650)+text(355,168,"Stomach",15,650),230)
+   '</g><g fill="#192f3c"><circle cx="117" cy="131" r="5"/><circle cx="335" cy="87" r="5"/></g>'+
+   text(134,65,"Oesophagus",19,600,null,"start")+text(354,65,"Oesophagus",19,600,null,"start")+
+   text(4,103,"Diaphragm",19,650,null,"start")+text(478,102,"Diaphragm",18,650,null,"end")+
+   text(146,222,"Stomach",19,650)+text(360,222,"Stomach",19,650),230)
  },
 
  osmosis:{
@@ -172,15 +172,15 @@ var diagrams={
   label:"Heart chambers and septum",
   caption:"The right side of the heart sends blood towards the lungs and the left towards the body. The interventricular septum separates the ventricles; the myocardium is the muscular wall.",
   image:svg("Simplified frontal heart-chamber diagram: the anatomical right side is shown on the left of the image. A right atrium sits above a right ventricle, and a left atrium sits above a left ventricle. Arrows show blood passing from each atrium to its corresponding ventricle, and a vertical septum separates the ventricles.",
-   text(240,24,"Front view (anatomical right appears on left)",15,600)+
+   text(240,24,"Front view (anatomical right appears on left)",19,600)+
    box(23,40,204,65,"#e4f1fc")+box(252,40,204,65,"#fae8eb")+
    box(23,140,204,65,"#dceaf9")+box(252,140,204,65,"#f5dadd")+
-   text(125,76,"Right atrium",17,700)+text(354,76,"Left atrium",17,700)+
-   text(125,176,"Right ventricle",17,700)+text(354,176,"Left ventricle",17,700)+
+   text(125,79,"Right atrium",22,700)+text(354,79,"Left atrium",22,700)+
+   text(125,179,"Right ventricle",22,700)+text(354,179,"Left ventricle",22,700)+
    arrow(125,110,125,136,palettes.blue)+arrow(354,110,354,136,palettes.orange)+
    '<path d="M240 142V211" stroke="#586575" stroke-width="7" stroke-linecap="round"/>'+
-   text(240,232,"Interventricular septum",15,600)+
-   text(125,261,"To lungs",15,700,palettes.blue)+text(354,261,"To body",15,700,palettes.orange),
+   text(240,234,"Interventricular septum",20,600)+
+   text(125,265,"To lungs",20,700,palettes.blue)+text(354,265,"To body",20,700,palettes.orange),
    284)
  },
  systems:{
@@ -246,12 +246,12 @@ var diagrams={
    '<path d="M183 82Q240 51 297 82Q305 114 271 164Q260 180 262 201Q271 227 247 230H233Q209 227 218 201Q220 180 209 164Q175 114 183 82Z" fill="#f2bfd1" stroke="#98476c" stroke-width="3.5"/>'+
    '<path d="M218 176Q240 183 262 176L262 201Q271 227 247 230H233Q209 227 218 201Z" fill="#de96b6" stroke="#aa5b81" stroke-width="2"/>'+
    '<path d="M191 85Q240 79 289 85Q263 110 251 145Q244 168 244 188Q247 203 243 216L248 229H232L237 216Q233 203 236 188Q236 168 229 145Q217 110 191 85Z" fill="#fff9fc" stroke="#ad6080" stroke-width="1.8"/>'+
-   text(45,40,"Ovary",15,650)+arrow(53,46,70,88)+
-   text(381,36,"Oviduct",15,650)+arrow(370,42,350,65)+
-   text(241,32,"Uterus",15,650)+arrow(240,39,240,64)+
-   text(346,190,"Cervix",16,650)+arrow(312,185,262,190)+
-   text(90,209,"Cervical canal",15,650)+arrow(148,204,237,203)+
-   text(345,251,"Vagina",16,650)+arrow(308,246,276,243),
+   text(45,40,"Ovary",20,650)+arrow(53,46,70,88)+
+   text(385,36,"Oviduct",20,650)+arrow(370,42,350,65)+
+   text(241,32,"Uterus",20,650)+arrow(240,39,240,64)+
+   text(350,190,"Cervix",20,650)+arrow(312,185,262,190)+
+   text(82,210,"Cervical canal",20,650)+arrow(156,204,237,203)+
+   text(350,251,"Vagina",20,650)+arrow(308,246,276,243),
    290)
  }
 };
