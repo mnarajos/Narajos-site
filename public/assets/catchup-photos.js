@@ -607,6 +607,9 @@ const photos = {
     "A glass pipette marked 25 cm3 is held with its tip inside an empty-looking conical flask on a bench, with bottles around it."],
   "white-precipitate-in-a-test-tube": ["", "", "meade", 275, 258,
     "A test tube in a wooden rack holds a cloudy white solid that has formed in a colourless liquid."],
+  // Mr Meade's photo for the Triple Physics lessons, 26 December 2026.
+  "insulated-can-and-stop-clock": ["", "", "meade", 750, 1000,
+    "A metal container wrapped in brown wool, with a thermometer standing in it and a digital stop-clock beside it."],
   "bracket-fungus-on-tree-base": ["", "", "author", 720, 960,
     "The base of a large tree trunk with many brown fungi growing out of the bark in overlapping tiers. Green moss grows around the roots at the bottom."],
   "sea-lettuce-in-rocky-gully": ["", "", "author", 540, 960,

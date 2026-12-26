@@ -2,6 +2,7 @@
 // Cells follow docs/diagram-standard.md: soft colour at GCSE, black labels and straight black label lines.
 import { circle, diagram, line, picture, violet, waterArrow } from "./catchup-models.js";
 import { leafSection } from "./leaf-section.js";
+import { atmosphereColumn, chargingByRubbing, earParts, echoSounding, fissionDiagram, gasVolume, inducedPd, leverDiagram, loudspeakerParts, reflectionRays, relayCircuit, skydiverGraph, stoppingGraph, transformerCore, upthrustDiagram } from "./gcse-learn-physics-triple-drawings.js";
 import { acidFormulae, additionPolymer, alcoholFormulae, aminoAcid, atomEconomySplit, bromineWaterTest, condensationPolymer, flameColours, fuelCell, lineSpectra, nanoCubes, phosphateRock, polymerChains, simpleCell } from "./gcse-learn-chemistry-drawings.js";
 import { biomassLosses, dialysisMembrane, diffusionSpreading, etheneRipening, meshSize, skinTemperature } from "./gcse-learn-biology-drawings.js";
 
@@ -1707,6 +1708,21 @@ export function outputOverTwoDays() {
 }
 
 export const gcseLearnFigures = {
+  "p2-static": {after: 0, build: chargingByRubbing},
+  "p3-pressuregas": {after: 1, build: gasVolume},
+  "p4-fission": {after: 0, build: fissionDiagram},
+  "p5-levers": {after: 0, build: leverDiagram},
+  "p5-fluidpressure": {after: 2, build: upthrustDiagram},
+  "p5-atmosphere": {after: 2, build: atmosphereColumn},
+  "p5-terminalgraphs": {after: 2, build: skydiverGraph},
+  "p5-stopgraphs": {after: 2, build: stoppingGraph},
+  "p6-reflection": {after: 1, build: reflectionRays},
+  "p6-sound": {after: 1, build: earParts},
+  "p6-detection": {after: 1, build: echoSounding},
+  "p7-devices": {after: 0, build: relayCircuit},
+  "p7-loudspeakers": {after: 1, build: loudspeakerParts},
+  "p7-generator": {after: 0, build: inducedPd},
+  "p7-transformers": {after: 1, build: transformerCore},
   "c2-nano": {after: 1, build: nanoCubes},
   "c3-atomeconomy": {after: 1, build: atomEconomySplit},
   "c5-cells": {after: 0, build: simpleCell},

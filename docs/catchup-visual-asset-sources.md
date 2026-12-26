@@ -239,6 +239,16 @@ Also used again: `dna-double-helix-model` in GCSE Learn `b6-dnastructure`, after
 
 Also used again: `hydrochloric-acid-bottle-hazards` in `c3-molar`, `leaf-starch-iodine` in `c7-natural`, `rusty-chain-in-rain` in `c10-corrosion`, `bronze-lion-statue` in `c10-alloys`.
 
+### GCSE Learn pictures added 26 December 2026: Triple Physics
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `contributed-photos/insulated-can-and-stop-clock.webp` (750 x 1000) | Photo bank `meade-b2-025.webp` | Mr R Meade | With permission | Re-encoded | GCSE Learn `p1-insulators`, after part 1 |
+
+Also used again: `granite-and-gneiss` in `p4-background`, `crash-test-belt-and-airbag` in `p5-impulse`, `rainbow-in-waterfall-spray` in `p6-colour`, `thermal-image-of-hand` in `p6-blackbody`.
+
+Fifteen original drawings for the same lessons are in `assets/gcse-learn-physics-triple-drawings.js`.
+
 ### GCSE Learn pictures added 23 December 2026: cells and temperature changes
 
 | File | Source | Creator | Licence | Changes | Used in |

@@ -10,6 +10,26 @@ import { addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushW
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
+  "p1-insulators": [
+    {after: 0, id: "insulated-can-and-stop-clock", title: "Testing wool as an insulator",
+      note: "The can is wrapped in wool. A thermometer and a stop-clock show how its temperature changes with time."}
+  ],
+  "p4-background": [
+    {after: 0, id: "granite-and-gneiss", title: "Rocks",
+      note: "Some rocks, such as granite (photo A), are a natural source of background radiation."}
+  ],
+  "p5-impulse": [
+    {after: 1, id: "crash-test-belt-and-airbag", title: "An air bag in a crash test",
+      note: "The air bag makes the change in momentum take longer, so the force on the dummy is smaller."}
+  ],
+  "p6-colour": [
+    {after: 0, id: "rainbow-in-waterfall-spray", title: "A rainbow",
+      note: "A rainbow shows the colours of visible light spread out. Red is at one end and violet at the other."}
+  ],
+  "p6-blackbody": [
+    {after: 0, id: "thermal-image-of-hand", title: "An infrared image",
+      note: "This camera detects infrared radiation. The warmer parts of the hand emit more of it."}
+  ],
   "c3-molar": [
     {after: 0, id: "hydrochloric-acid-bottle-hazards", title: "A labelled concentration",
       note: "The M on this label means mol/dm³, so the label tells you how many moles of acid are in each 1 dm³."}
