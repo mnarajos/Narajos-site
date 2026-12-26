@@ -1834,5 +1834,269 @@
     "confirmation": "not confirmed",
     "reference": "OCR H420 6.3.1(c)",
     "note": "OCR requires microorganisms in nitrogen recycling but does not define denitrification here."
+  },
+  "a1-24": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: ATP hydrolase is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a1-46": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: metabolite is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a1-48": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: surface tension is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a2-6": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: capsid is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a2-25": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: reverse transcriptase is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a3-9": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: exopeptidase is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a3-10": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: endopeptidase is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a3-11": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: micelle is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a3-12": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: chylomicron is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a3-13": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: lacteal is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a4-9": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: proteome is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a5-21": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR June 2024 H420/01 Q19(b) question paper",
+    "note": "OCR describes mycorrhizae as associations of fungi and roots that help take up water and minerals. The passage does not explicitly state the increase in surface area."
+  },
+  "a5-22": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: leaching is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a5-23": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: eutrophication is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a5-24": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: saprobiont is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a6-3": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: taxis is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a6-4": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: kinesis is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a6-7": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: visual acuity is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a7-11": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: disruptive selection is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a8-5": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR June 2025 H420/02 Q17(a) mark scheme",
+    "note": "OCR accepts epigenetics as an example relating to environmental influences in this question; this does not establish the complete definition or its heritability."
+  },
+  "a8-6": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: DNA methylation is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a8-7": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: siRNA is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a8-8": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: proto-oncogene is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a8-9": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: tumour suppressor gene is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a8-10": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: malignant tumour is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "enzymes-4": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: endopeptidase is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "enzymes-5": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: dipeptidase is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "enzymes-16": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: lysozyme is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "hormones-5": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: oestrogen transcription factor is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "confused-32": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: endopeptidase is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "confused-33": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: exopeptidase is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "confused-35": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: taxis is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "confused-36": {
+    "finding": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "note": "Provisional only: kinesis is not explicitly named in the specification or selected paper text searched. This does not prove the concept is excluded or cannot appear in an unfamiliar context; synonyms and related material still need checking."
+  },
+  "a2-7": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 4.1.1(a)",
+    "note": "OCR requires viruses as causes of communicable disease, but does not define them as acellular in this outcome."
+  },
+  "a2-10": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 June 2025 H420/03 Q4(c) mark scheme",
+    "note": "OCR accepts pellet separation leaving DNA in the supernatant; the mark scheme does not explicitly define the word."
+  },
+  "a2-13": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.6(c–d)",
+    "note": "OCR requires mitotic stages and stained plant tissue, but does not define mitotic index in these outcomes."
+  },
+  "a4-14": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.6(f–g)",
+    "note": "OCR requires meiosis stages and chromosomal behaviour but does not define non-disjunction in these outcomes."
+  },
+  "a5-1": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.2.1(d)",
+    "note": "OCR requires light-dependent reactions and electron carriers, but does not name photoionisation in this outcome."
+  },
+  "a8-1": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 6.1.1(a); June 2025 H420/03 Q6(a)(ii) mark scheme",
+    "note": "OCR requires insertion and deletion mutations and mentions frameshift in this question, but does not define it in the cited passages."
+  },
+  "a8-2": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 June 2025 H420/02 Q17(c)(i) mark scheme",
+    "note": "OCR credits totipotent as able to differentiate into any cell type in context; it does not separately mention extra-embryonic supporting tissue here."
+  },
+  "a8-11": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 6.1.3(a–b)",
+    "note": "OCR requires genome sequencing and genome-wide comparisons, but does not define genome fully in these outcomes."
+  },
+  "a8-20": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 6.1.3(c)",
+    "note": "OCR requires DNA profiling but does not define DNA probe in this outcome."
+  },
+  "a8-21": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 6.1.3(c)",
+    "note": "OCR requires DNA profiling but does not define hybridisation in this outcome."
+  },
+  "a8-22": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 June 2024 H420/02 Q16(c)(i) mark scheme",
+    "note": "OCR accepts VNTR length as an alternative way to describe an allele in a DNA-profile question; the passage does not define repeats fully."
   }
 }

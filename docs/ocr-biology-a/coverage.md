@@ -14,7 +14,7 @@
 
 ## Vocabulary review (in progress)
 
-The working [dictionary-meaning table](work/term-review.csv) and [card-clue table](work/card-review.csv) include every item in the snapshot. **“NOT REVIEWED” is unfinished work**, and an OCR word match in a candidate column is a lead to inspect, not evidence that the full definition is accepted. A provisional finding marked “not confirmed” is not an OCR-verified answer. Individual card clues are checked separately from their linked definitions. The [OCR terminology gap list](ocr-term-gaps.md) is also incomplete.
+The working [dictionary-meaning table](work/term-review.csv) and [card-clue table](work/card-review.csv) include every item in the snapshot. **“NOT REVIEWED” is unfinished work**, and an OCR word match in a candidate column is a lead to inspect, not evidence that the full definition is accepted. A provisional finding marked “not confirmed” is not an OCR-verified answer. A provisional “not in OCR A” means the named term was not found in the stated search; it is not a confirmed exclusion from the specification, a complete synonym search or proof that an unfamiliar context cannot be assessed. Individual card clues are checked separately from their linked definitions. The [OCR terminology gap list](ocr-term-gaps.md) is also incomplete.
 
 ## How to read the map
 
