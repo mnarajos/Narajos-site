@@ -2240,8 +2240,8 @@
   "a5-16": {
     "finding": "not in OCR A",
     "confirmation": "not confirmed",
-    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
-    "note": "OCR 6.3.1(b) requires biomass transfer but does not name gross primary production. The card describes an energy store per area or volume and does not state a time interval; check the intended distinction between production and standing biomass before later reuse. Provisional: absence from this search does not prove assessment excludes the concept or related contexts."
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search; AQA 7402 specification v1.6 §3.5.3",
+    "note": "AQA 7402 §3.5.3 uses this chemical-energy-store wording for gross primary production. The term was not found in the stated OCR search, so its OCR assessment status is unconfirmed; do not conflate this definition with the separately named productivity rate."
   },
   "msw-18": {
     "finding": "not in OCR A",

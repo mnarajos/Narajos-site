@@ -2249,8 +2249,8 @@
   "SCI-1443": {
     "classification": "not in OCR A",
     "confirmation": "not confirmed",
-    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
-    "ocr_paraphrase": "The named term gross primary production was not found in the stated search. The entry describes an energy store per area or volume and does not state a time interval; distinguish gross production from standing biomass before reuse.",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search; AQA 7402 specification v1.6 §3.5.3",
+    "ocr_paraphrase": "The named term was not found in the stated OCR search. AQA 7402 §3.5.3 uses this chemical-energy-store wording for gross primary production; the separately named productivity rate should not be conflated.",
     "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
   },
   "SCI-1449": {
