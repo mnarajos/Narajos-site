@@ -30,8 +30,8 @@
   const mitochondrion = figure("cell-mito-protein-import", 300,
     "Nuclear DNA provides instructions via messenger RNA for proteins made by cytoplasmic ribosomes; many such proteins are imported into mitochondria. Mitochondrial DNA encodes some proteins, and mitochondria supply ATP.",
     "Follow instructions from nuclear DNA to a cytoplasmic ribosome and protein import. The mitochondrion also contains its own DNA; only a small fraction of its proteins are encoded there.");
-  const er = figure("cell-er-comparison", 312,
-    "Rough ER is a stack of flattened sacs with ribosomes on the outer surface. Smooth ER is a network of tubes without ribosomes.",
+  const er = figure("cell-er-comparison", 330,
+    "Rough ER is flattened sacs with ribosomes on the outer surface. Smooth ER is a network of tubes without ribosomes.",
     "Rough ER has ribosomes on its surface and receives the proteins they make. Smooth ER has none and makes many lipids.");
   const routing = figure("cell-protein-routing", 468,
     "Ribosomes on the rough ER make protein, shown as red dots. A vesicle carries it to the Golgi, which modifies and sorts proteins. Some protein goes to a lysosome. Other protein goes into a secretory vesicle, which joins the cell surface membrane and releases it outside the cell. Red dots appear at every stage.",
