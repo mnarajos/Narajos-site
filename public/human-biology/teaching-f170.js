@@ -857,7 +857,7 @@ window.KeystoneHumanLessons = {
         ["Compare the outer faces of the membranes, then consider what each product is made of."]),
         illustration: {src:"/human-biology/er-profiles.svg", width:360,height:186,alt:"P shows flattened sacs with small dots along the outside. Q shows branching tubules with no surface dots. Same-scale schematics."}
       },
-      followup: choice("This transmission electron micrograph shows part of a mammalian pancreatic cell. Which conclusion is supported by the closely spaced membranes outside the large central region?", 2,
+      followup: choice("This transmission electron micrograph shows part of a mammalian pancreatic cell. Small dark particles line the closely spaced membranes outside the large central region. They are hard to see at this size. Which conclusion do these membranes support?", 2,
         [["The cell is releasing twice as much digestive enzyme as a resting cell.", "A single section shows structures. To compare release rates, measure product leaving comparable cells over time."], ["The dark particles show that the digestive enzymes are already active in the cytoplasm.", "Small particles along membrane surfaces are consistent with ribosomes. Their appearance cannot establish digestive enzyme activity."], ["Membranes with particles along their surfaces support a capacity to make proteins on rough ER.", ""]],
         "The membrane profiles and attached particles support an interpretation of rough ER in a secretory cell. The image gives structural evidence and cannot measure secretion rate.",
         ["Find the stacks outside the large pale region. What kind of evidence can a still section provide?"], {
