@@ -783,3 +783,5 @@ New original figures, drawn by script. All data are examples:
 ### Museum, plaque and food-jar photographs: added 25 December 2026
 
 Dr Narajos' own photographs (credit "Author's own photograph"), cropped, bank nos. 429 to 432 and 438 to 440: `plaque-nerve-impulses`, `plaque-ivf-first-fertilisation`, `echidna-skeleton-red-list-label`, `hermit-crab-and-empty-shell`, `food-jar-hamburger`, `food-jar-pineapple`, `food-jar-kiwi` (all `.webp` in `public/assets/own-photos/`).
+
+`newton-apple-tree.webp` (bank no. 435, the owner's own photograph, added 26 December 2026) is a tree grown from the one at Woolsthorpe Manor; the owner identified it.

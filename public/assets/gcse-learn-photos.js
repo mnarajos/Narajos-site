@@ -914,7 +914,11 @@ const physicsDrawings = {
   "p6-emprops": [{after: 1, build: refractionBlock}],
   "p6-em": [{after: 0, build: emSpectrum}],
   "p5-resultant": [{after: 0, build: addingForces}],
-  "p5-weight": [{after: 3, build: weightEarthMoon}],
+  "p5-weight": [
+    {after: 0, id: "newton-apple-tree", title: "Newton's apple tree",
+      note: "This tree was grown from the apple tree at Isaac Newton's family home. It is said that a falling apple there made Newton think about gravity. An apple falls because of its weight, the force of gravity on it."},
+    {after: 3, build: weightEarthMoon}
+  ],
   "p5-work": [{after: 2, build: workDoneBox}],
   "p6-infrared": [{after: 2, build: leslieCube}],
   "p6-wavespeed": [{after: 1, build: waveSpeed}],
