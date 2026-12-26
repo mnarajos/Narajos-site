@@ -16,6 +16,7 @@ try {
   git('init','-q');git('config','user.name','Twin test');git('config','user.email','test@example.invalid');
   put('public/alevel/index.html',' {id:"micro",title:"Microscopy",\n  qs:[]},\n');
   put('public/alevel/teaching-data.js',aqa);put('public/alevel/source-figure.js','source figure');
+  put('public/alevel/questions/a2.js',' micro:[\n   {question: 1}\n ],\n other:[\n   {question: 1}\n ],\n');
   put(pair.ocr+'index.html','index');put(pair.ocr+'lesson.js',ocr);
   put('public/ocr-biology-a/cells/trial.js','shell');put('public/ocr-biology-a/cells/trial-config.js','config');put('public/ocr-biology-a/cells/trial.css','style');
   put(manifestFile,JSON.stringify(manifest));git('add','.');git('commit','-qm','baseline');
@@ -27,6 +28,9 @@ try {
   put(manifestFile,JSON.stringify(manifest));put('public/alevel/teaching-data.js',aqa.replace('id:','changed: true, id:'));checkRun(true);
   put(pair.ocr+'lesson.js',ocr);checkRun(false);
   put('public/alevel/teaching-data.js',aqa);put('public/ocr-biology-a/cells/trial.js','changed shell');checkRun(false);
-  put('public/ocr-biology-a/cells/trial.js','shell');put('public/alevel/source-figure.js','changed source figure');checkRun(false);put('public/alevel/source-figure.js','source figure');put(manifestFile,JSON.stringify({pairs:[],exceptions:[]}));checkRun(false);
-  console.log('OCR twins: unchanged, one-sided, paired, exception, stale exception, shared shell, figure change and removal checks passed.');
+  put('public/ocr-biology-a/cells/trial.js','shell');put('public/alevel/source-figure.js','changed source figure');checkRun(false);put('public/alevel/source-figure.js','source figure');
+  put('public/alevel/questions/a2.js',' micro:[\n   {question: 1}\n ],\n other:[\n   {question: 2}\n ],\n');checkRun(true);
+  put('public/alevel/questions/a2.js',' micro:[\n   {question: 2}\n ],\n other:[\n   {question: 1}\n ],\n');checkRun(false);
+  put('public/alevel/questions/a2.js',' micro:[\n   {question: 1}\n ],\n other:[\n   {question: 1}\n ],\n');put(manifestFile,JSON.stringify({pairs:[],exceptions:[]}));checkRun(false);
+  console.log('OCR twins: unchanged, one-sided, paired, exception, stale exception, shared shell, figure and question-bank changes, unrelated bank changes and removal checks passed.');
 } finally {rmSync(directory,{recursive:true,force:true});}

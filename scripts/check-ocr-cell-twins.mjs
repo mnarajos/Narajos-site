@@ -32,6 +32,7 @@ function fragment(path, start, end, rev) {
 function state(pair, rev) {
   const aqa = [fragment('public/alevel/index.html', ` {id:"${pair.aqaConcept}",title:`, '\n  qs:[]},', rev),
     fragment('public/alevel/teaching-data.js', `  ${pair.aqaFamily}: {`, '\n  },', rev),
+    fragment('public/alevel/questions/a2.js', ` ${pair.aqaConcept}:[`, '\n ],', rev),
     ...(pair.sources || []).map(path => `${path}\n${sourceFile(path,rev)}`)].join('\n');
   const paths = [`${pair.ocr}index.html`, `${pair.ocr}lesson.js`, 'public/ocr-biology-a/cells/trial.js', 'public/ocr-biology-a/cells/trial-config.js', 'public/ocr-biology-a/cells/trial.css'];
   const ocr = paths.map(path => {const value=read(path, rev); if (value === null) { if (rev && path.endsWith('/trial-config.js')) return null; throw new Error(`Missing ${path}`); } return `${path}\n${value}`;}).filter(Boolean).join('\n');

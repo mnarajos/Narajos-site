@@ -12,7 +12,7 @@ including its teaching steps, figures, photographs, checks, question tasks and
 misconception. The OCR catch-up section also copies the related concept's key
 notes and uses the same source figures and photos. The source registry files
 remain shared: the twin gate watches the actual source files and image assets as
-well as the teaching-family and AQA concept records. A change to an unrelated
+well as the teaching-family, AQA concept and relevant Revise-bank records. Changes to other Revise-bank concepts do not trigger this pair. A change to an unrelated
 figure in one of those shared files can trigger review of a pair; that is a
 conservative trade-off, and a justified exception is available.
 
