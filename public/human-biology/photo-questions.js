@@ -56,7 +56,7 @@ var additions=[
   "An endoscope is passed into a hollow organ such as the bowel. It lets the clinician see the lining. Ultrasound uses sound waves to show structures and their movement.",
   ["Genes are not visible through an endoscope.","Blood nutrients need a blood test.","Bone is shown better by X-ray or other scans."],
   "Choose the method that matches the evidence needed.","Think about what a camera inside the organ can show."),
- Q("f174-photo-growth-chart","f174","4.2.1","core","A baby’s weight is plotted on a growth chart at each check-up. What does a series of points show best?",null,
+ Q("f174-photo-growth-chart","f174","4.2.1","core","A baby’s weight is plotted on a growth chart at each check-up. What does a series of points show best?","practice-growth-chart",
   "Whether growth is following the expected pattern over time",
   ["Exactly what the baby has eaten between check-ups","Whether the baby has an infection at the time of each check","The baby’s genetic code and the alleles inherited"],
   "A growth chart compares measurements with the pattern for children of the same age.",
