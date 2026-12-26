@@ -114,6 +114,10 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
 @media(max-width:360px){.pick .btn{font-size:.95rem;padding:.45rem .3rem}}
 .opt{flex-wrap:wrap}.opt .otext{flex:1 1 0;min-width:0}.opt .mark{flex:1 0 100%;padding-left:2.05rem}
 .sim-utility-nav{margin:0 0 .6rem;line-height:1.9}
+.more{border-block:1px solid var(--line);margin-top:1.2rem}
+.more summary{min-height:48px;display:flex;align-items:center;gap:.6rem;font-weight:700;cursor:pointer;list-style:none}
+.more summary::-webkit-details-marker{display:none}.more summary::before{content:"+" / "";font-size:1.3rem;width:1rem;color:var(--acc)}.more[open] summary::before{content:"–" / ""}
+.more[open]{padding-bottom:1rem}
 </style>
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
@@ -131,15 +135,14 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
   <nav class="sim-utility-nav" aria-label="Simulation navigation"><a id="back" href="/alevel/#lesson-a2-fract">← Cell fractionation lesson</a> · <a href="/teaching/simulations/">All simulations</a></nav>
   <p class="spec" id="spec">3.2.1.3 · Methods of studying cells</p>
   <h1>Cell fractionation</h1>
-  <p class="lead">Break open cells and separate their organelles.</p>
-  <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
-  <section aria-label="Questions" id="tasks"></section>
-  <h2 id="model">The model</h2>
   <ol class="steps" id="steps" aria-label="Steps"></ol>
   <div class="bench">
     <figure class="stage"><canvas id="cv" role="img"></canvas></figure>
     <section aria-label="Controls"><p class="say" id="say" role="status" aria-live="polite"></p><div id="ctl"></div></section>
   </div>
+  <details class="more" id="ask"><summary>Questions</summary>
+  <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
+  <section aria-label="Questions" id="tasks"></section></details>
   <p class="spec" style="margin-top:1.4rem">A model: sizes and times are not to scale, and the numbers are simulated. Real pellets overlap more, and purer samples need further steps. The speeds are typical values, not ones to learn. Some parts, such as the Golgi apparatus, are left out.</p>
 </main>
 <footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><p>Your answers are saved on this device only.</p></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
@@ -593,6 +596,8 @@ function check(){const t=cur();if(!t||P.res[t.id])return;msg=null;
 const move=n=>{P.at[P.area]=n;msg=null;P.ans={};save();show("qh");if(S.look)render();};
 /* Check becomes the filled button once a sample is on screen. */
 window.fracLook=()=>{const b=document.querySelector('#tasks [data-act="check"]'),t=cur();if(b&&t&&t.type==="control")b.classList.toggle("primary",!!S.look);};
+/* The check button beside the model shows only while the questions are open. */
+$("ask").addEventListener("toggle",()=>{if(!S.anim)render();});
 $("tasks").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.area){P.area=b.dataset.area;if(!cur())P.at[P.area]=0;move(P.at[P.area]||0);return;}
  const a=b.dataset.act,t=cur(),n=P.at[P.area]||0;if(t&&HELP.press(a,t))return;
@@ -602,7 +607,7 @@ $("tasks").addEventListener("change",e=>{const t=cur();if(e.target.name==="o"){P
  else if(e.target.dataset.pt!=null){const s=new Set(P.pts[t.id]||[]),i=+e.target.dataset.pt;e.target.checked?s.add(i):s.delete(i);P.pts[t.id]=[...s];save();}});
 $("tasks").addEventListener("input",e=>{if(e.target.id==="wr"||e.target.id==="num"){P.txt[cur().id]=e.target.value;save();}});
 $("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="num"){e.preventDefault();check();}});
-window.fracCheck=doIt=>{const t=cur(),open=!!t&&t.type==="control"&&!P.res[t.id];if(doIt&&open)check();return open;};
+window.fracCheck=doIt=>{const t=cur(),open=$("ask").open&&!!t&&t.type==="control"&&!P.res[t.id];if(doIt&&open)check();return open;};
 Object.assign(window.__frac,{TASKS,TEACH,get saved(){return P;}});
 show();
 
