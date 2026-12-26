@@ -7,9 +7,31 @@ import { agarCubes, alphaEquation, animalCellLabelled, aqueousRules, atomLithium
 import { antibodyTwoResponses, directAlternating, energyUsefulWasted, enzymeTemperatureCurve, flemingDirections, gasCollisions, glucoseAfterMeal, halfLifeGraph, heartRateExercise, heatingTwoFlats, iodineSpottingTile, leadBromideCell, menstrualHormoneRoles, nationalGridFlow, powerTwoMotors, profileEndothermic, profileExothermic, punnettHeterozygous, threeCoreCable, velocityTimeThree } from "./gcse-learn-figures.js";
 import { alveolusCapillary, bacterialCell, carbonCycle, enzymeDenatured, insulinGeneTransfer, meiosisStages, plantTransport, reflexArc, rootHairIons, synapseChemical, thyroxineFeedback } from "./gcse-learn-biology-drawings.js";
 import { addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushWall, refractionBlock, resolveForce, skydiverGraph, springGraph, stoppingBars, trolleyCollision, waveMeasurements, waveSpeed, waveTypes, weightEarthMoon, workDoneBox, accelerationGraph, balancedMotion, forceAndMass, distanceTimeGraph, rulerDrop, vectorArrows, trolleySetup, emHarm, emUses, rippleTank, stringWaves } from "./gcse-learn-physics-drawings.js";
+import { stoppingGraph, stoppingTypicalBars } from "./gcse-learn-physics-triple-drawings.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
+  "p5-stopgraphs": [{after: 0, build: stoppingTypicalBars}, {after: 2, build: stoppingGraph}],
+  "p1-insulators": [
+    {after: 0, id: "insulated-can-and-stop-clock", title: "Testing wool as an insulator",
+      note: "The can is wrapped in wool. A thermometer and a stop-clock show how its temperature changes with time."}
+  ],
+  "p4-background": [
+    {after: 0, id: "granite-and-gneiss", title: "Rocks",
+      note: "Some rocks, such as granite (photo A), are a natural source of background radiation."}
+  ],
+  "p5-impulse": [
+    {after: 1, id: "crash-test-belt-and-airbag", title: "An air bag in a crash test",
+      note: "The air bag makes the change in momentum take longer, so the force on the dummy is smaller."}
+  ],
+  "p6-colour": [
+    {after: 0, id: "rainbow-in-waterfall-spray", title: "A rainbow",
+      note: "A rainbow shows the colours of visible light spread out. Red is at one end and violet at the other."}
+  ],
+  "p6-blackbody": [
+    {after: 0, id: "infrared-camera-and-screen", title: "Seeing infrared radiation",
+      note: "The camera at the top detects infrared radiation and the screen shows it as colours. The people's faces are hotter than the background, so they emit more infrared."}
+  ],
   "c3-molar": [
     {after: 0, id: "hydrochloric-acid-bottle-hazards", title: "A labelled concentration",
       note: "The M on this label means mol/dm³, so the label tells you how many moles of acid are in each 1 dm³."}
