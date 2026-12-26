@@ -32,3 +32,10 @@ files with the pull request base. A one-sided change requires an added exception
 record with a reason and hashes of the exact new twin states; old exceptions
 cannot authorise later changes. Shared OCR shell changes affect all three pairs.
 The gate is a review prompt, not a claim that two courses must use the same words.
+
+The scanning electron micrograph of blood cells is the existing public-domain
+NCI-Frederick image, converted to WebP; see its
+[provenance](https://commons.wikimedia.org/wiki/File:Red_White_Blood_cells.jpg).
+The pancreatic transmission micrograph is the existing public-domain Louisa
+Howard image, credited in the lesson. The images support surface and internal
+interpretation respectively.
