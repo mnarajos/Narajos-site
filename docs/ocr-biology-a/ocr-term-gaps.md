@@ -10,6 +10,9 @@
 | Operculum | 3.1.1(f) | No matching A-level entry or card answer. OCR specifies its function in bony fish ventilation; reuse and check the fish lesson. |
 | Cytokines and phagosomes | 4.1.1(e) | No matching A-level entries or card answers. OCR names their roles in phagocyte action; existing phagocytosis teaching should be checked for coverage. |
 | Artificial embryo twinning; somatic cell nuclear transfer | 6.2.1(d) | No matching A-level entries or card answers under these names. OCR requires methods of animal cloning and evaluation of their uses. |
+| Diaphragm | 3.1.1(d) | No matching A-level dictionary entry or card answer. OCR specifies its function during mammalian ventilation; existing lung and ventilation teaching is a starting point. |
+| Antibiotic | 4.1.1(n) | No matching A-level dictionary entry or card answer. OCR requires benefits and risks of antibiotic use, including resistance. |
+| Continuous and discontinuous variation | 4.2.2(f), 6.1.2(d) | No matching A-level dictionary entries or card answers under either term. OCR requires examples and the genetic basis of their differences. |
 | Cytoskeleton | 2.1.1(j) | No matching A-level dictionary entry or card; no dedicated concept found. |
 | Keratin; elastin | 2.1.2(o) | No matching A-level entries or cards. OCR asks for properties and functions as fibrous proteins, but not structural detail. |
 | End-product inhibition | 2.1.4(f); June 2025 H420/01 Q17(a)(iv) | No matching A-level entry or card and no A-level lesson mention found. OCR names the mechanism and tests its name in this question. |
