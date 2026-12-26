@@ -1,0 +1,176 @@
+// Drawn figures for the Triple-only GCSE Chemistry Learn pages. Rules: docs/diagram-standard.md.
+import { diagram, picture } from "./catchup-models.js";
+
+const K = "#000", BOND = "#2b3238", BOX = "#f1f4f6", EDGE = "#59636f", ORANGE = "#b4540a", BLUE = "#2f6db0";
+const lab = (x, y, value, anchor = "middle", size = 17) => `<text x="${x}" y="${y}" fill="${K}" font-size="${size}" text-anchor="${anchor}" font-weight="600">${value}</text>`;
+const path = (d, stroke, width = 2, fill = "none", more = "") => `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
+const lead = (x1, y1, x2, y2) => path(`M${x1} ${y1}L${x2} ${y2}`, K, 1.1);
+const dot = (x, y, r, fill, stroke = "none") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
+const box = (x, y, w, h, words, fill = BOX) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${fill}" stroke="${EDGE}"/>` +
+  words.map((word, i) => lab(x + w / 2, y + h / 2 + 6 + (i - (words.length - 1) / 2) * 20, word)).join("");
+const arrow = (x1, y1, x2, y2, colour = K) => {
+  const length = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / length, uy = (y2 - y1) / length, bx = x2 - ux * 9, by = y2 - uy * 9;
+  return path(`M${x1} ${y1}L${bx} ${by}`, colour, 2) + `<path d="M${bx - uy * 5} ${by + ux * 5}L${x2} ${y2}L${bx + uy * 5} ${by - ux * 5}Z" fill="${colour}"/>`;
+};
+
+// Displayed formulae. An atom is a letter; a bond is a line that stops short of both letters.
+const atom = (x, y, symbol) => lab(x, y + 6.5, symbol, "middle", 19);
+const bond = (x1, y1, x2, y2, order = 1) => {
+  const length = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / length, uy = (y2 - y1) / length, gap = 10;
+  return (order === 2 ? [-3, 3] : [0]).map(s => path(`M${x1 + ux * gap - uy * s} ${y1 + uy * gap + ux * s}L${x2 - ux * gap - uy * s} ${y2 - uy * gap + ux * s}`, BOND, 2)).join("");
+};
+// A row of carbon atoms, each with hydrogen above and below, starting at x.
+const chain = (x, y, carbons, step = 34) => Array.from({ length: carbons }, (_, i) => {
+  const cx = x + i * step;
+  return atom(cx, y, "C") + atom(cx, y - 30, "H") + atom(cx, y + 30, "H") + bond(cx, y, cx, y - 30) + bond(cx, y, cx, y + 30) + (i ? bond(cx - step, y, cx, y) : "");
+}).join("");
+
+export function nanoCubes() {
+  const cube = (x, y, s, d) => path(`M${x} ${y}h${s}v${s}h${-s}z`, EDGE, 1.6, "#cfe0ee") + path(`M${x} ${y}l${d} ${-d}h${s}l${-d} ${d}z`, EDGE, 1.6, "#e6f0f8") + path(`M${x + s} ${y}l${d} ${-d}v${s}l${-d} ${d}z`, EDGE, 1.6, "#a9c3da");
+  return picture("Small cubes have more surface for their size",
+    diagram("A large cube of side 10 nanometres has a surface area of 600, a volume of 1000 and a surface area to volume ratio of 0.6. A small cube of side 1 nanometre has a surface area of 6, a volume of 1 and a ratio of 6.",
+      cube(30, 50, 90, 30) + cube(230, 122, 18, 7) + lab(75, 164, "side 10 nm") + lab(242, 164, "side 1 nm") +
+      ["surface area", "volume", "ratio"].map((w, i) => lab(160, 198 + i * 40, w)).join("") +
+      ["600 nm²", "1000 nm³", "0.6"].map((w, i) => lab(56, 198 + i * 40, w)).join("") +
+      ["6 nm²", "1 nm³", "6"].map((w, i) => lab(264, 198 + i * 40, w)).join("") +
+      path("M10 210H310M10 250H310", "#c5ced6", 1), 320, 290),
+    "The side is 10 times smaller, so the surface area to volume ratio is 10 times bigger. Not to scale.");
+}
+
+export function atomEconomySplit() {
+  return picture("Where the mass of the reactant goes",
+    diagram("A bar for 100 units of calcium carbonate splits into two products: 56 units of calcium oxide, which is wanted, and 44 units of carbon dioxide, which is a by-product.",
+      lab(160, 20, "CaCO₃ (100)") + `<rect x="10" y="30" width="300" height="40" fill="#dfe4e8" stroke="${EDGE}"/>` + arrow(160, 76, 160, 108) +
+      `<rect x="10" y="116" width="168" height="40" fill="#b9e0b0" stroke="${EDGE}"/><rect x="178" y="116" width="132" height="40" fill="#eee8dc" stroke="${EDGE}"/>` +
+      lab(94, 142, "CaO (56)") + lab(244, 142, "CO₂ (44)") + lab(94, 180, "wanted product") + lab(244, 180, "by-product"), 320, 192),
+    "Atom economy for making calcium oxide is 56 ÷ 100 × 100% = 56%.");
+}
+
+export function simpleCell() {
+  return picture("A simple cell",
+    diagram("A strip of zinc and a strip of copper stand in a beaker of electrolyte. Wires join the two metals to a voltmeter.",
+      path("M64 110V250q0 14 14 14H242q14 0 14 -14V110", EDGE, 3) + `<rect x="66" y="150" width="188" height="112" fill="#d6eaf6" opacity=".8"/>` +
+      `<rect x="100" y="90" width="26" height="150" fill="#aeb6bd" stroke="${BOND}"/><rect x="194" y="90" width="26" height="150" fill="#d98a55" stroke="${BOND}"/>` +
+      path("M113 90V40H138M182 40H207V90", BOND, 2.4) + dot(160, 40, 22, "#fff", BOND) + lab(160, 47, "V", "middle", 20) + lab(160, 12, "voltmeter") +
+      lab(8, 82, "zinc", "start") + lead(46, 80, 104, 110) + lab(312, 82, "copper", "end") + lead(268, 80, 216, 110) +
+      lab(160, 296, "electrolyte") + lead(160, 280, 160, 222), 320, 306),
+    "The two metals must be different. The further apart they are in the reactivity series, the larger the voltage.");
+}
+
+export function fuelCell() {
+  return picture("A hydrogen fuel cell",
+    diagram("A fuel cell with a negative electrode on the left and a positive electrode on the right, with electrolyte between them. Hydrogen is supplied on the left and oxygen on the right. Water leaves on the right. Electrons flow through the outside circuit from the negative electrode to the positive electrode.",
+      `<rect x="78" y="90" width="26" height="130" fill="#9aa4ad" stroke="${BOND}"/><rect x="216" y="90" width="26" height="130" fill="#9aa4ad" stroke="${BOND}"/><rect x="104" y="90" width="112" height="130" fill="#d6eaf6" stroke="${BOND}"/>` +
+      path("M91 90V46H142M178 46H229V90", BOND, 2.4) + dot(160, 46, 18, "#fdf0c4", BOND) + path("M148 34L172 58M172 34L148 58", BOND, 1.4) + arrow(96, 34, 132, 34) + lab(114, 22, "e⁻") +
+      arrow(10, 122, 76, 122, ORANGE) + lab(8, 108, "H₂", "start") + arrow(310, 122, 244, 122, BLUE) + lab(312, 108, "O₂", "end") +
+      arrow(244, 196, 310, 196, BLUE) + lab(312, 184, "H₂O", "end") +
+      lab(160, 160, "electrolyte") + lab(72, 246, "negative") + lab(72, 266, "electrode") + lab(248, 246, "positive") + lab(248, 266, "electrode"), 320, 276),
+    "Overall: 2H₂ + O₂ → 2H₂O. The lamp stays lit while fuel and oxygen are supplied.");
+}
+
+export function bromineWaterTest() {
+  const tube = (x, liquid) => `<path d="M${x} 80h50v110a25 25 0 0 1 -50 0z" fill="${liquid}"/>` + path(`M${x} 30v160a25 25 0 0 0 50 0V30`, EDGE, 2.4);
+  return picture("The bromine water test",
+    diagram("Two test tubes of bromine water after shaking. With an alkane, the liquid stays orange. With an alkene, the liquid has turned colourless.",
+      tube(52, "#e8892b") + tube(218, "#f1f6f8") + lab(77, 20, "alkane") + lab(243, 20, "alkene") + lab(77, 242, "stays orange") + lab(243, 242, "turns colourless"), 320, 252),
+    "Only the alkene has a C=C bond for the bromine to add across.");
+}
+
+export function alcoholFormulae() {
+  const names = ["methanol", "ethanol", "propanol", "butanol"];
+  return picture("The first four alcohols",
+    diagram("Displayed formulae of methanol, ethanol, propanol and butanol, with one, two, three and four carbon atoms. Each has an O H group on the end carbon.",
+      names.map((name, i) => {
+        const y = 62 + i * 122, end = 46 + i * 34;
+        return lab(312, y + 6, name, "end") + atom(12, y, "H") + bond(12, y, 46, y) + chain(46, y, i + 1) + bond(end, y, end + 34, y) + atom(end + 34, y, "O") + bond(end + 34, y, end + 64, y) + atom(end + 64, y, "H");
+      }).join(""), 320, 470),
+    "Each one has the –OH functional group. Each has one more carbon atom than the one above.");
+}
+
+export function acidFormulae() {
+  const names = ["methanoic acid", "ethanoic acid", "propanoic acid", "butanoic acid"];
+  return picture("The first four carboxylic acids",
+    diagram("Displayed formulae of methanoic, ethanoic, propanoic and butanoic acid. Each ends in a carbon atom with a double bond to one oxygen atom and a single bond to an O H group.",
+      names.map((name, i) => {
+        const y = 66 + i * 134, c = 46 + i * 34;
+        const group = atom(c, y, "C") + atom(c, y - 32, "O") + bond(c, y, c, y - 32, 2) + atom(c + 34, y, "O") + bond(c, y, c + 34, y) + atom(c + 64, y, "H") + bond(c + 34, y, c + 64, y);
+        const rest = i ? atom(12, y, "H") + bond(12, y, 46, y) + chain(46, y, i) + bond(c - 34, y, c, y) : atom(12, y, "H") + bond(12, y, c, y);
+        return lab(8, y + 58, name, "start") + rest + group;
+      }).join(""), 320, 532),
+    "Each one has the –COOH functional group.");
+}
+
+export function additionPolymer() {
+  const unit = (y, order) => atom(128, y, "C") + atom(188, y, "C") + bond(128, y, 188, y, order) +
+    [128, 188].map(x => atom(x, y - 34, "H") + atom(x, y + 34, "H") + bond(x, y, x, y - 34) + bond(x, y, x, y + 34)).join("");
+  return picture("Making poly(ethene)",
+    diagram("Many ethene molecules, each with a carbon to carbon double bond, join to make poly(ethene). The repeating unit has a single bond between its carbons, brackets around it, a bond sticking out through each bracket and a small n.",
+      lab(62, 66, "n", "middle", 22) + unit(60, 2) + lab(160, 118, "ethene (monomer)") + arrow(160, 128, 160, 158) +
+      unit(218, 1) + path("M128 218H66M188 218H250", BOND, 2) + path("M102 162q-18 56 0 112M214 162q18 56 0 112", K, 2.4) + lab(236, 282, "n", "middle", 20) +
+      lab(160, 306, "poly(ethene) repeating unit"), 320, 316),
+    "The double bond opens, so each carbon can bond to the next monomer. No other product is made.");
+}
+
+export function condensationPolymer() {
+  const block = (x, y, fill) => `<rect x="${x}" y="${y - 14}" width="50" height="28" rx="5" fill="${fill}" stroke="${BOND}"/>`;
+  return picture("Making a polyester",
+    diagram("A diol with an O H group at each end reacts with a dicarboxylic acid with a C O O H group at each end. They join by an ester link and a molecule of water is lost.",
+      lab(30, 40, "HO") + block(52, 34, "#f6d79a") + lab(122, 40, "OH") + lab(160, 40, "+", "middle", 22) + lab(200, 40, "HOOC") + block(224, 34, "#b9d4ee") + lab(297, 40, "COOH", "middle", 15) +
+      lab(77, 74, "diol") + lab(238, 74, "dicarboxylic acid") + arrow(160, 90, 160, 126) +
+      lab(22, 168, "HO") + block(42, 162, "#f6d79a") + `<rect x="96" y="146" width="66" height="32" rx="6" fill="#d9f0d3" stroke="${BOND}"/>` + lab(129, 168, "O–CO") + block(166, 162, "#b9d4ee") + lab(244, 168, "COOH") +
+      lab(129, 212, "ester link") + lead(129, 196, 129, 180) + lab(160, 244, "+ H₂O (water)"), 320, 254),
+    "Each end can react again, so the chain keeps growing. The blocks stand for the rest of each molecule.");
+}
+
+export function aminoAcid() {
+  const y = 90;
+  return picture("Glycine, the simplest amino acid",
+    diagram("The displayed formula of glycine. On the left is the amine group, a nitrogen atom with two hydrogen atoms. On the right is the carboxylic acid group, a carbon atom double bonded to oxygen and bonded to O H.",
+      `<rect x="14" y="30" width="92" height="124" rx="10" fill="#e2ecf9"/><rect x="164" y="30" width="142" height="124" rx="10" fill="#fbe8d8"/>` +
+      atom(80, y, "N") + atom(46, y, "H") + atom(80, y + 38, "H") + bond(80, y, 46, y) + bond(80, y, 80, y + 38) +
+      atom(134, y, "C") + atom(134, y - 38, "H") + atom(134, y + 38, "H") + bond(80, y, 134, y) + bond(134, y, 134, y - 38) + bond(134, y, 134, y + 38) +
+      atom(196, y, "C") + atom(196, y - 40, "O") + atom(240, y, "O") + atom(280, y, "H") + bond(134, y, 196, y) + bond(196, y, 196, y - 40, 2) + bond(196, y, 240, y) + bond(240, y, 280, y) +
+      lab(60, 182, "amine group") + lab(235, 182, "carboxylic acid group"), 320, 194),
+    "Both groups are in the same molecule, so one amino acid can join to another at each end.");
+}
+
+export function flameColours() {
+  // A flickering flame with three tips, a blue base and a burner tube, so it reads as a Bunsen flame.
+  const flame = (x, y, colour, ion, word) => path(`M${x - 14} ${y + 24}C${x - 36} ${y + 6} ${x - 22} ${y - 18} ${x - 24} ${y - 42}C${x - 12} ${y - 32} ${x - 10} ${y - 24} ${x - 10} ${y - 18}C${x - 12} ${y - 38} ${x + 4} ${y - 46} ${x + 1} ${y - 66}C${x + 17} ${y - 46} ${x + 8} ${y - 32} ${x + 13} ${y - 22}C${x + 15} ${y - 32} ${x + 18} ${y - 36} ${x + 26} ${y - 44}C${x + 24} ${y - 18} ${x + 36} ${y + 4} ${x + 14} ${y + 24}Z`, colour, 1.5, colour) +
+    path(`M${x - 11} ${y + 24}Q${x} ${y - 18} ${x + 11} ${y + 24}Z`, "#4a7fd0", 1.2, "#8fb7ec") +
+    `<rect x="${x - 15}" y="${y + 24}" width="30" height="7" fill="#8b949d" stroke="${BOND}"/><rect x="${x - 10}" y="${y + 31}" width="20" height="24" fill="#aeb6bd" stroke="${BOND}"/>` +
+    lab(x, y + 76, ion) + lab(x, y + 96, word);
+  return picture("Flame test colours",
+    diagram("Five flames: lithium crimson, sodium yellow, potassium lilac, calcium orange-red and copper green.",
+      flame(56, 70, "#c4123b", "lithium", "crimson") + flame(160, 70, "#f6c515", "sodium", "yellow") + flame(264, 70, "#b58bd6", "potassium", "lilac") +
+      flame(105, 250, "#e8582a", "calcium", "orange-red") + flame(215, 250, "#2f9e5b", "copper", "green"), 320, 354),
+    "The colours on a screen are only a guide to the real flames.");
+}
+
+export function lineSpectra() {
+  const strip = (y, name, lines) => lab(10, y - 8, name, "start") + `<rect x="10" y="${y}" width="300" height="36" fill="#1d1f24"/>` + lines.map(([x, c]) => `<rect x="${x}" y="${y}" width="5" height="36" fill="${c}"/>`).join("");
+  const a = [[52, "#7a6cf0"], [126, "#53c9d8"], [252, "#f08a3c"]], b = [[88, "#4f8df0"], [190, "#e8d94a"]];
+  return picture("Reading line spectra",
+    diagram("Three line spectra. Ion A has three coloured lines. Ion B has two lines in different places. The mixture has all five lines, so it contains both ions.",
+      strip(30, "ion A", a) + strip(102, "ion B", b) + strip(174, "mixture", [...a, ...b]), 320, 218),
+    "The mixture shows every line of ion A and every line of ion B. These are made-up ions, to show the method.");
+}
+
+export function polymerChains() {
+  const wiggle = (y, x = 20) => path(`M${x} ${y}q17 -14 35 0t35 0t35 0t35 0t35 0t35 0t35 0t35 0`, "#5b6b7a", 4);
+  return picture("Two kinds of polymer",
+    diagram("In a thermosoftening polymer the chains are separate, with no links between them. In a thermosetting polymer the chains are joined by short covalent cross-links.",
+      lab(10, 20, "thermosoftening", "start") + wiggle(48) + wiggle(78) + wiggle(108) +
+      lab(10, 152, "thermosetting", "start") + [55, 125, 230].map(x => path(`M${x} 176V210`, ORANGE, 4)).join("") + [90, 195, 265].map(x => path(`M${x} 210V244`, ORANGE, 4)).join("") + wiggle(176) + wiggle(210) + wiggle(244) +
+      lab(160, 286, "cross-link") + lead(150, 270, 90, 232), 320, 296),
+    "Heating separates the chains of a thermosoftening polymer, so it melts. Cross-links hold thermosetting chains together, so it does not melt.");
+}
+
+export function phosphateRock() {
+  const rows = [["nitric acid", ["phosphoric acid +", "calcium nitrate"]], ["sulfuric acid", ["single", "superphosphate"]], ["phosphoric acid", ["triple", "superphosphate"]]];
+  return picture("Treating phosphate rock",
+    diagram("Phosphate rock is treated with one of three acids. Nitric acid gives phosphoric acid and calcium nitrate. Sulfuric acid gives single superphosphate. Phosphoric acid gives triple superphosphate.",
+      box(60, 4, 200, 40, ["phosphate rock"], "#eee8dc") + path("M160 44V54H12V244", K, 2) +
+      rows.map(([acid, result], i) => { const y = 84 + i * 80; return arrow(12, y, 30, y) + box(32, y - 22, 118, 44, acid.split(" "), "#fdf0c4") + arrow(152, y, 172, y) + box(174, y - 26, 144, 52, result, "#dcefd9"); }).join(""), 320, 274),
+    "Phosphate rock is insoluble, so plants cannot take it in until it has been processed.");
+}
