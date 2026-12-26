@@ -49,8 +49,9 @@
     });
   }
   function mount(nextRoute) {
-    if (nextRoute === 'revise' && slug === 'microscopy') {
-      location.assign('../revise/#lesson-a2-micro');
+    if (nextRoute === 'revise' && (slug === 'microscopy' || slug === 'eukaryotic')) {
+      const id = slug === 'microscopy' ? 'micro' : 'euk';
+      location.assign('../revise/?lesson=' + slug + '#lesson-a2-' + id);
       return;
     }
     route = nextRoute;

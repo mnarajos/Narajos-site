@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en-GB">
-<head><meta name="robots" content="noindex,nofollow"><script>const ocrNames={microscopy:"micro"};window.ocrSlug="microscopy";window.ocrId=ocrNames[window.ocrSlug]||"micro";if(!location.hash)history.replaceState(null,"","#lesson-a2-"+window.ocrId);</script><style>body>.top,body>.skip{display:none!important}.ocr-prototype-head{padding:1rem;max-width:60rem;margin:auto}.ocr-prototype-head a{color:inherit}.ocr-prototype-head p{margin:.5rem 0;font-weight:700}</style>
+<head><meta name="robots" content="noindex,nofollow"><script>const ocrNames={microscopy:"micro",eukaryotic:"euk"};const requested=new URLSearchParams(location.search).get("lesson");window.ocrSlug=Object.prototype.hasOwnProperty.call(ocrNames,requested)?requested:"microscopy";window.ocrId=ocrNames[window.ocrSlug]||"micro";if(!location.hash)history.replaceState(null,"","#lesson-a2-"+window.ocrId);</script><style>body>.top,body>.skip{display:none!important}.ocr-prototype-head{padding:1rem;max-width:60rem;margin:auto}.ocr-prototype-head a{color:inherit}.ocr-prototype-head p{margin:.5rem 0;font-weight:700}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Microscopy Revise · OCR Biology A | Narajos</title>
-<meta name="description" content="Practice microscopy and cell measurement for OCR Biology A.">
+<title>Cell structure Revise · OCR Biology A | Narajos</title>
+<meta name="description" content="Practise cell structure for OCR Biology A.">
 <link rel="canonical" href="https://narajos.com/ocr-biology-a/cells/revise/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Narajos">
-<meta property="og:title" content="Microscopy Revise · OCR Biology A">
-<meta property="og:description" content="Practice microscopy and cell measurement for OCR Biology A.">
+<meta property="og:title" content="Cell structure Revise · OCR Biology A">
+<meta property="og:description" content="Practise cell structure for OCR Biology A.">
 <meta property="og:url" content="https://narajos.com/ocr-biology-a/cells/revise/">
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png">
 <meta property="og:image:width" content="1200">
@@ -17,8 +17,8 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="Narajos Biology resources">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Microscopy Revise · OCR Biology A">
-<meta name="twitter:description" content="Practice microscopy and cell measurement for OCR Biology A.">
+<meta name="twitter:title" content="Cell structure Revise · OCR Biology A">
+<meta name="twitter:description" content="Practise cell structure for OCR Biology A.">
 <meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png">
 <meta name="twitter:image:alt" content="Narajos Biology resources">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
@@ -574,7 +574,7 @@ window.ALevelStart={stage:0,then:null,late:null,can:function(){return false;},sc
 }};
 </script>
 </head>
-<body class="course-alevel" data-skin-dark><header class="ocr-prototype-head"><a id="ocr-back" href="../microscopy/">← Back to the OCR lesson</a><p>OCR Biology A · Microscopy · Revise · In development</p></header><script>document.getElementById("ocr-back").href="../"+window.ocrSlug+"/";</script>
+<body class="course-alevel" data-skin-dark><header class="ocr-prototype-head"><a id="ocr-back" href="../microscopy/">← Back to the OCR lesson</a><p>OCR Biology A · Cell structure · Revise · In development</p></header><script>document.getElementById("ocr-back").href="../"+window.ocrSlug+"/";</script>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-inner">
@@ -4104,7 +4104,7 @@ function findNext(){
 
 function showHomeOld(focus){
  L=null;
- var h='<h1 class="sr-only">Microscopy Revise · OCR Biology A</h1>';
+ var h='<h1 class="sr-only">Cell structure Revise · OCR Biology A</h1>';
  h+='<section aria-labelledby="hp"><h2 id="hp">Revise by exam paper</h2><p class="lead">Each paper has its flashcards, required practicals, and skills practice.</p><p class="papers">'+PAPERS.map(function(p){return '<a class="btn big" href="#paper-'+p.id+'">'+esc(p.name)+'</a>';}).join("")+'</p></section>';
  h+='<h2>Topics</h2>';
  SCI.forEach(function(sci){
@@ -5066,7 +5066,7 @@ function reteachTarget(q){if(window.ocrId)return {href:"../"+window.ocrSlug+"/",
  if(L.t&&PAPER3_TEACHING[L.t])return {href:PAPER3_TEACHING[L.t],label:RETEACH_LABEL,fallback:true};
  return null;
 }
-function goBack(){if(!L)return;if(window.ocrId&&L.i===0&&L.phase!=="rt"){if(siteWorkSaved())location.href="../microscopy/";else askLeave({leave:function(){location.href="../microscopy/";}});return;}var wasReteach=L.phase==="rt",view=L.questionViews&&L.questionViews[L.i];
+function goBack(){if(!L)return;if(window.ocrId&&L.i===0&&L.phase!=="rt"){if(siteWorkSaved())location.href="../"+window.ocrSlug+"/";else askLeave({leave:function(){location.href="../"+window.ocrSlug+"/";}});return;}var wasReteach=L.phase==="rt",view=L.questionViews&&L.questionViews[L.i];
  // The two added lessons return from quick reteach only to their own cached wrong answer.
  var cachedReteach=wasReteach&&topic6AnswerReturn(L)&&view&&view.phase==="fb"&&view.q0===L.queue[L.i]&&view.cur&&view.reteachQ===view.cur.q;
  saveTopicOneQuestion();L.reteachQ=null;if(wasReteach&&(topicLessonRestorable(L)||cachedReteach)){if(!restoreTopicOneQuestion())showQ();}else if(L.i>0){L.i--;L.phase="q";L.rev=L.i;if(!restoreTopicOneQuestion())showQ();}else if(!L.slop){var target="#"+(L.fromRP12?"practical-12":backTo(L.t).h);if(siteWorkSaved())location.hash=target;else askLeave({leave:function(){location.hash=target;}});}}

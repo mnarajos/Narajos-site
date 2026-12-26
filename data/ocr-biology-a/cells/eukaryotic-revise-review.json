@@ -126,29 +126,28 @@
     },
     {
       "sourceIndex": 4,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 4.2.2(c): classification into five kingdoms; the cited passage does not explicitly name chitin, so this recall demand remains unconfirmed.",
-      "adaptation": "Retained source wording.",
-      "remaining": "Chitin recall demand not confirmed in the cited OCR source.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 4.2.2(c) includes features used in classifying organisms into five kingdoms. Chitin is supplied in the question rather than claimed as explicit required recall.",
+      "adaptation": "Supplied the chitin fact and adapted the copied question to apply it, rather than implying OCR explicitly requires chitin recall.",
       "question": {
         "t": "mcq",
         "tier": "F",
-        "q": "What is the cell wall of a fungus made of?",
+        "q": "A reference says that fungal cell walls contain chitin. A cell has a chitin wall. Which group is consistent with this observation?",
         "opts": [
-          "Chitin",
-          "Cellulose",
-          "Murein",
-          "Glycogen"
+          "Fungi",
+          "Plants",
+          "Bacteria",
+          "Animals"
         ],
         "a": 0,
         "fb": [
           null,
-          "Cellulose makes the cell walls of plants and algae.",
-          "Murein makes the cell walls of bacteria.",
-          "Glycogen is a storage polysaccharide, not a wall material."
+          "Plant cell walls contain cellulose.",
+          "Most bacterial cell walls contain murein.",
+          "Animal cells do not have cell walls."
         ],
-        "why": "Plants and algae: cellulose. Fungi: chitin. Bacteria: murein.",
-        "hintPrompt": "Fungal walls contain a structural polysaccharide. Which options describe a bacterial wall material or a storage carbohydrate instead?"
+        "why": "The information supplied links chitin cell walls with fungi. Plant walls contain cellulose and most bacterial walls contain murein.",
+        "hintPrompt": "Use the information given about chitin, then compare the other cell types."
       }
     },
     {
@@ -224,7 +223,7 @@
       "sourceIndex": 8,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(g), 5.2.2; June 2024 H420/03 Q4(b) scheme does not allow “produces energy”. The question is an original adapted comparison, not an OCR question.",
-      "adaptation": "Reframed the AQA-style mark comparison as an original scientific comparison; OCR rejects “produces energy”.",
+      "adaptation": "Reframed the AQA-style mark comparison as an original scientific comparison; OCR rejects “produces energy”. Removed the remaining mark-comparison language and kept the complete three-way choice.",
       "question": {
         "t": "two",
         "tier": "F",
@@ -236,8 +235,9 @@
         "opts": [
           "Answer A",
           "Answer B",
-          "They would score the same"
+          "Both are scientifically accurate"
         ],
+        "setOk": true,
         "fixed": true,
         "a": 1,
         "q2": "Which is the best reason?",
@@ -245,18 +245,18 @@
           "A says energy is produced, but energy is released; B names ATP",
           "A does not mention aerobic respiration",
           "B says the heart contracts continuously, which A leaves out",
-          "Both mention respiration, so only the length decides the mark"
+          "Both mention respiration, so they must both be scientifically accurate"
         ],
         "a2": 0,
         "why": "Energy from respiration is used to synthesise ATP, which supplies energy for muscle contraction.",
-        "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        "hint": "Compare what each explanation says about energy and ATP in respiration."
       }
     },
     {
       "sourceIndex": 9,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(i); June 2024 H420/01 Q21(a) scheme: RER, Golgi and vesicles in secretion.",
-      "adaptation": "Retained source wording.",
+      "adaptation": "Added a fourth option based on confusing secretory animal cells with cells that have large vacuoles.",
       "question": {
         "t": "two",
         "tier": "H",
@@ -264,7 +264,8 @@
         "opts": [
           "Rough endoplasmic reticulum and Golgi apparatus",
           "Smooth endoplasmic reticulum and many lysosomes",
-          "Chloroplasts and cell vacuoles"
+          "Chloroplasts and cell vacuoles",
+          "Many lysosomes and a large central vacuole"
         ],
         "a": 0,
         "q2": "Which is the best reason?",
@@ -391,16 +392,15 @@
     },
     {
       "sourceIndex": 14,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(g,i), 2.1.5(b): Golgi, protein secretion and glycoproteins. The specification does not explicitly require recall of this exact Golgi modification.",
-      "adaptation": "Retained source wording.",
-      "remaining": "Exact requirement to recall Golgi glycosylation is not explicit in the cited OCR source.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(g,i); June 2024 H420/01 Q21(a) places the Golgi and transport or secretory vesicles in the secretion pathway.",
+      "adaptation": "Supplied the glycosylation example and tested vesicle packaging instead of implying that the detailed modification is explicit OCR recall.",
       "question": {
         "t": "mcq",
         "tier": "H",
-        "q": "A student says the Golgi apparatus makes ribosomes. Which statement about the Golgi apparatus is correct?",
+        "q": "The Golgi apparatus can add carbohydrate to proteins. Which other role does it have in the secretion pathway?",
         "opts": [
-          "It adds carbohydrate to proteins to make glycoproteins",
+          "It packages modified proteins into vesicles for transport",
           "It makes the ribosomal subunits that leave through nuclear pores",
           "It makes the proteins that are carried to the cell surface",
           "It is the site where mRNA is translated into polypeptides"
@@ -412,26 +412,24 @@
           "Proteins are made on ribosomes; the Golgi apparatus modifies and packages them.",
           "Translation happens on ribosomes, not in the Golgi apparatus."
         ],
-        "why": "The Golgi apparatus modifies proteins and lipids, for example by adding carbohydrate to make glycoproteins and glycolipids, and packages them into vesicles. It does not make ribosomes or proteins.",
+        "why": "The Golgi apparatus modifies and packages proteins into vesicles for transport. It does not make ribosomes or proteins.",
         "hintPrompt": "Decide where ribosomes and proteins are made, then what the Golgi apparatus does to them afterwards.",
         "nomnem": true
       }
     },
     {
       "sourceIndex": 15,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(g,i); June 2024 H420/01 Q21(a) scheme distinguishes Golgi processing and vesicle transport. Exact mark allocation for this different question is unconfirmed.",
-      "adaptation": "Removed an AQA-specific mark-allocation claim; stated two distinguishable roles.",
-      "remaining": "Exact marking allocation for the two roles is not confirmed.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(g,i); June 2024 H420/01 Q21(a) includes the Golgi and transport or secretory vesicles in the secretion pathway.",
+      "adaptation": "Asked for one secretion role with one self-review point, avoiding an unsupported allocation for two separately worded roles.",
       "question": {
         "t": "short",
         "tier": "H",
-        "q": "Describe two functions of the Golgi apparatus.",
+        "q": "State one role of the Golgi apparatus in the secretion of proteins.",
         "marks": [
-          "Modifies proteins or lipids, for example by adding carbohydrate",
-          "Sorts and packages molecules into vesicles for transport"
+          "Modifies proteins or packages them into vesicles for transport or secretion"
         ],
-        "hintPrompt": "Give two distinct roles in processing and transport.",
+        "hintPrompt": "Think about what happens to proteins after they leave the rough endoplasmic reticulum.",
         "noAnswerHints": true,
         "nomnem": true
       }
