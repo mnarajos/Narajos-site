@@ -116,7 +116,7 @@ as a copied OCR examination question.
 The first-pass records for the 21 microscopy and 24 prokaryotic questions are
 `data/ocr-biology-a/cells/microscopy-revise-review.json` and
 `data/ocr-biology-a/cells/prokaryotic-revise-review.json`. They preserve each
-source position and record the scope evidence and proposed changes. Four
+source position and record the scope evidence and proposed changes. Two
 microscopy and fifteen prokaryotic items still need confirmation, including
 original-engine interactions and whether detailed viral claims are required
 recall. All remain non-public until reviewed and mounted using the original

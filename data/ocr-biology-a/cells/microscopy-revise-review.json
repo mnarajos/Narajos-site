@@ -142,31 +142,30 @@
     },
     {
       "sourceIndex": 6,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(f): comparative resolution. The cited specification does not explicitly require recall of electron wavelength as the explanation.",
-      "adaptation": "Retained source wording.",
-      "remaining": "Electron wavelength as a required explanation is not explicit in the cited OCR specification.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(f); June 2025 H420/02 Q16(a)(i) credits the difference in resolution and does not credit magnification alone. The question supplies the wavelength fact.",
+      "adaptation": "Supplied the wavelength comparison and changed both choices to apply the OCR resolution requirement.",
       "question": {
         "t": "two",
         "tier": "F",
-        "q": "Why does an electron microscope have a higher resolution than an optical microscope?",
+        "q": "An electron beam has a shorter wavelength than visible light. How does this affect the resolution of an electron microscope?",
         "opts": [
-          "Electrons have a shorter wavelength than light",
-          "Electrons have a longer wavelength than light",
-          "Electrons are smaller than the specimen"
+          "It can distinguish points that are closer together",
+          "It can only make an image larger",
+          "It makes the specimen itself smaller"
         ],
         "a": 0,
-        "q2": "Which is the best reason?",
+        "q2": "Why does higher resolution help when viewing a cell?",
         "opts2": [
-          "Shorter wavelength resolves closer points",
-          "It uses stronger magnetic lenses, which magnify the image many more times than glass lenses",
-          "The vacuum removes air that would blur the image",
-          "Electrons can pass through thicker specimens than light can"
+          "It allows finer details that are close together to be distinguished",
+          "It always produces a coloured image",
+          "It means that no preparation of a specimen is needed",
+          "It makes all structures larger in the real cell"
         ],
         "a2": 0,
-        "why": "Resolution depends on wavelength. The beam of electrons has a much shorter wavelength than light.",
+        "why": "A shorter wavelength can resolve points that are closer together. Higher resolution allows finer detail to be distinguished; magnification alone enlarges an image.",
         "fixed": true,
-        "hintPrompt": "Imagine distinguishing very close points using waves of different wavelengths. How could the wavelength affect the spacing you can distinguish?",
+        "hintPrompt": "Think about two points that are close together. What does resolution tell you about whether they can be distinguished?",
         "nomnem": true
       }
     },
@@ -535,19 +534,17 @@
     },
     {
       "sourceIndex": 21,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(f,h): comparative resolution and interpreting electron images. The specification does not explicitly require recall of the wavelength explanation.",
-      "adaptation": "Retained source wording.",
-      "remaining": "Electron wavelength as a required explanation is not explicit in the cited OCR specification.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(f,h); June 2025 H420/02 Q16(a)(i) credits lower resolution when identifying an optical image. This question supplies the wavelength comparison and asks pupils to apply resolution.",
+      "adaptation": "Supplied the wavelength comparison and used one self-review point for the OCR-supported resolution explanation, without claiming an extra mark.",
       "question": {
         "t": "short",
         "tier": "H",
-        "q": "Explain why a transmission electron microscope can show the internal structure of a mitochondrion but an optical microscope cannot.",
+        "q": "Electrons in a transmission electron microscope have a shorter wavelength than visible light. Explain why a transmission electron microscope can show internal mitochondrial details that an optical microscope may not distinguish.",
         "marks": [
-          "Electrons have a shorter wavelength than light",
-          "So the electron microscope has a higher resolution"
+          "The transmission electron microscope has higher resolution, so can distinguish details that are closer together"
         ],
-        "why": "The answer is about resolution, not magnification."
+        "why": "The answer is about distinguishing fine detail by higher resolution, not magnification alone."
       }
     }
   ]
