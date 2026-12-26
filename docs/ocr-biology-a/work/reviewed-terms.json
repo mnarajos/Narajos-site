@@ -1419,5 +1419,187 @@
     "reference": "OCR 5.1.3(d)",
     "ocr_paraphrase": "OCR requires synaptic summation but does not distinguish spatial summation in this outcome.",
     "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1057": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.1(c)",
+    "ocr_paraphrase": "OCR requires nitrogen recycling by microorganisms, but does not define denitrification in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1068": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.3(f)",
+    "ocr_paraphrase": "OCR requires DNA ligase in recombinant DNA formation but does not describe its bonds in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-0278": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.1(a)",
+    "ocr_paraphrase": "OCR requires ecosystems and biotic and abiotic factors but does not define ecosystem in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1070": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.3(e)",
+    "ocr_paraphrase": "OCR requires electrophoresis to separate nucleic-acid fragments or proteins but does not state the complete method here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1062": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.1(c)",
+    "ocr_paraphrase": "OCR names Nitrosomonas and Nitrobacter in nitrogen recycling but does not define nitrification in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1063": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.1(c)",
+    "ocr_paraphrase": "OCR requires nitrogen recycling by microorganisms but does not define nitrogen fixation here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1073": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.3(d)",
+    "ocr_paraphrase": "OCR requires PCR principles but does not define primer in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1074": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.3(f)",
+    "ocr_paraphrase": "OCR requires restriction enzymes in genetic engineering but does not define the sequence specificity here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-0847": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.2(g)",
+    "ocr_paraphrase": "OCR requires isolating mechanisms in the evolution of new species but does not define speciation fully here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1087": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.1(d)",
+    "ocr_paraphrase": "OCR requires primary and deflected succession but does not define the full ecological mechanism here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1076": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.1(b)",
+    "ocr_paraphrase": "OCR requires the general role of transcription factors but does not give the full definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-0920": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.1(e)",
+    "ocr_paraphrase": "OCR requires ecosystem sampling and recording methods but does not define transect in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1077": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.3(f)",
+    "ocr_paraphrase": "OCR requires vectors and plasmids for gene transfer but does not define vector generally in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1131": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.2(b)",
+    "ocr_paraphrase": "OCR requires autosomal linkage but does not give this complete description here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1144": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.2(f)",
+    "ocr_paraphrase": "OCR requires population allele-frequency calculations but does not define gene pool in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1363": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.1(c)",
+    "ocr_paraphrase": "OCR requires decomposers and microorganisms in nitrogen recycling but does not define ammonification here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1383": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.2(b)",
+    "ocr_paraphrase": "OCR requires epistasis in inheritance but does not define it here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1384": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.2(c)",
+    "ocr_paraphrase": "OCR requires chi-squared tests of differences between observed and expected results but does not state the full definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1385": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 specification 6.1.2(g)",
+    "ocr_paraphrase": "OCR associates geographical isolation with allopatric speciation and evolution of new species.",
+    "reason": "OCR supports this meaning in the cited context."
+  },
+  "SCI-1386": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.2(b)",
+    "ocr_paraphrase": "OCR requires intraspecific competition but does not define the participants here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1387": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.2(b)",
+    "ocr_paraphrase": "OCR requires interspecific competition but does not define the participants here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1388": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.1(d)",
+    "ocr_paraphrase": "OCR requires primary succession from pioneer species but does not define pioneer species in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1389": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.1(d)",
+    "ocr_paraphrase": "OCR requires succession to a climax community but does not define the term here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1394": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.3(f)",
+    "ocr_paraphrase": "OCR requires restriction enzymes and recombinant DNA but does not define sticky ends here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1395": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.3(f)",
+    "ocr_paraphrase": "OCR requires plasmids, vectors and electroporation but does not define transformation here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1396": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.3(f)",
+    "ocr_paraphrase": "OCR requires genetic-engineering techniques but does not define marker genes here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
   }
 }
