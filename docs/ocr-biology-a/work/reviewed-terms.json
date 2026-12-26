@@ -992,5 +992,187 @@
     "reference": "OCR June 2025 H420/01 Q21(a)(i) mark scheme",
     "ocr_paraphrase": "The scheme credits countercurrent flow and accepts water and blood flowing in different directions in fish gills.",
     "reason": "The accepted description is consistent with this entry."
+  },
+  "SCI-1080": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 6.1.2(e)",
+    "ocr_paraphrase": "OCR names directional selection as an evolutionary factor but does not define the distribution here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0503": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.2.1(g)",
+    "ocr_paraphrase": "OCR requires limiting factors in photosynthesis but does not give the general definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1050": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.2.2(g–h)",
+    "ocr_paraphrase": "OCR requires oxidative phosphorylation, electron carriers and mitochondrial cristae; it does not fully define the process in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1067": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.2.1(e)",
+    "ocr_paraphrase": "OCR requires carbon fixation, RuBP and RuBisCO in the Calvin cycle but does not describe the reaction in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1086": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 6.1.2(e)",
+    "ocr_paraphrase": "OCR names stabilising selection as an evolutionary factor but does not define the distribution here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1044": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.3(g)",
+    "ocr_paraphrase": "OCR requires transcription and RNA polymerase but does not define the process in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1045": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.3(g)",
+    "ocr_paraphrase": "OCR requires translation into polypeptides and messenger and ribosomal RNA, but does not give the full definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0926": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 3.1.3(f)",
+    "ocr_paraphrase": "OCR describes transport of assimilates, especially sucrose, in phloem from sources to sinks.",
+    "reason": "OCR supports this meaning in the cited context."
+  },
+  "SCI-0928": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 3.1.3(c–d)",
+    "ocr_paraphrase": "OCR requires transpiration and water transport from plants to air but does not define transpiration completely here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1125": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 4.2.1(e)",
+    "ocr_paraphrase": "OCR uses gene loci for genetic-diversity calculations but does not define locus in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1153": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.3(f–g)",
+    "ocr_paraphrase": "OCR links genes to polypeptide sequence and specifies types of RNA; the cited outcome does not establish the complete definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1167": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 6.1.1(a)",
+    "ocr_paraphrase": "OCR gives nucleotide substitutions, insertions and deletions as gene mutations, but does not define mutation generally.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1350": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 3.1.3(d)",
+    "ocr_paraphrase": "OCR requires cohesion in plant water transport but does not define cohesion in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1351": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.1(g)",
+    "ocr_paraphrase": "OCR requires eukaryotic cell ultrastructure but does not define histones here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1352": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 June 2025 H420/03 Q4(b) mark scheme",
+    "ocr_paraphrase": "OCR credits removing introns and joining or rearranging exons during RNA processing.",
+    "reason": "OCR supports this meaning in the cited context."
+  },
+  "SCI-1354": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.6(f)",
+    "ocr_paraphrase": "OCR requires the production of haploid cells by meiosis but does not define haploid here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1355": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.6(f–g)",
+    "ocr_paraphrase": "OCR requires independent assortment and meiosis stages but does not describe the complete mechanism here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1357": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.2.1(e)",
+    "ocr_paraphrase": "OCR requires carbon fixation and RuBP in the Calvin cycle but does not give the carbon count or reaction here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1358": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.2.1(e)",
+    "ocr_paraphrase": "OCR requires glycerate 3-phosphate in the Calvin cycle but does not give the complete definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1359": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.2.2(c)",
+    "ocr_paraphrase": "OCR requires glycolysis from glucose through triose phosphate to pyruvate but does not state the carbon counts here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1360": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.2.2(i)",
+    "ocr_paraphrase": "OCR requires anaerobic respiration in mammals and yeast but does not name lactate or pyruvate in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1361": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.2.2(c–e)",
+    "ocr_paraphrase": "OCR specifies conversion of pyruvate into acetyl CoA in the link reaction and requires the surrounding stages, but this outcome does not explicitly define its order.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1362": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.2.2(g–h)",
+    "ocr_paraphrase": "OCR requires electron carriers in oxidative phosphorylation but does not define electron acceptor generally.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1439": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 3.1.3(f)",
+    "ocr_paraphrase": "OCR requires translocation mechanisms but does not define mass flow in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1440": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 3.1.3(c)",
+    "ocr_paraphrase": "OCR specifies using a potometer to estimate transpiration rate but does not explain water uptake here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1441": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.6(f–g)",
+    "ocr_paraphrase": "OCR requires crossing over and meiosis stages but does not define a chiasma here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
   }
 }
