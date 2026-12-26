@@ -2,7 +2,7 @@
 
 Checked against OCR **Biology A (H420)**, not Biology B (H422). OCR’s official qualification page names the course and links the current [H420 specification, v4.1, April 2026](https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf). The AQA comparison uses [AQA 7401/7402 specification, v1.6, July 2026](https://cdn.sanity.io/files/p28bar15/green/975bc7a717dc208919a154cb346c82e4e3618871.pdf); recheck both boards for later amendments before teaching.
 
-OCR’s own [past-paper finder](https://www.ocr.org.uk/qualifications/past-paper-finder/) listed the following. All 18 linked PDFs downloaded and had machine-readable text extracted; the comparisons use identified questions, schemes and report passages, not an assertion that a word absent from these papers is absent from the specification. No unavailable OCR material is treated as evidence.
+OCR’s own [past-paper finder](https://www.ocr.org.uk/qualifications/past-paper-finder/) listed the following. All 18 linked PDFs downloaded and had machine-readable text extracted; the comparisons use identified questions, schemes and report passages, not an assertion that a word absent from these papers is absent from the specification. None of these 18 selected public OCR PDFs remained inaccessible; no other unavailable OCR material is treated as evidence.
 
 ## June 2025
 

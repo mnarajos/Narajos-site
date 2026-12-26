@@ -1,6 +1,6 @@
 # AQA Biology to OCR Biology A: coverage crosswalk
 
-**Working comparison for planning; no OCR teaching course has been built.** OCR qualification: **Biology A H420**, specification version 4.1 (April 2026), not Biology B H422. Site snapshot: main `e0ae66d0`. AQA reference: 7402 specification version 1.6 (July 2026); check both boards for later amendments before teaching. A qualification may assess application in unfamiliar contexts, so “not named” is not proof that it cannot be used in a question.
+**Working comparison for planning; no OCR teaching course has been built.** OCR qualification: **Biology A H420**, specification version 4.1 (April 2026), not Biology B H422. Vocabulary and lesson inventory snapshot: main `e0ae66d0`, rechecked against main `717ac515`: dictionary and card inputs were unchanged and A-level changes were to diagrams, practice or photos. AQA reference: 7402 specification version 1.6 (July 2026); check both boards for later amendments before teaching. A qualification may assess application in unfamiliar contexts, so “not named” is not proof that it cannot be used in a question.
 
 ## One-page teacher summary
 
@@ -12,9 +12,9 @@
 - **Maths:** both assess data, statistics and practical skills. Check formula conventions and permitted support against the specific paper. OCR names Simpson’s Index of Diversity and provides its formula when needed; the AQA site teaches the AQA index formulation. They must not be interchanged by name alone. OCR 2025 examiner reports highlight ECG interpretation, choosing statistical tests, Simpson's index, units and unfamiliar practical contexts.
 - **Vocabulary:** the separate terms audit records what is supported by OCR evidence and what remains unconfirmed. Occurrence of a word in a specification or mark scheme is not, by itself, proof that a site's definition is the OCR credited answer.
 
-## Vocabulary review (in progress)
+## Vocabulary review and evidence limits
 
-The working [dictionary-meaning table](work/term-review.csv) and [card-clue table](work/card-review.csv) include every item in the snapshot. **“NOT REVIEWED” is unfinished work**, and an OCR word match in a candidate column is a lead to inspect, not evidence that the full definition is accepted. A provisional finding marked “not confirmed” is not an OCR-verified answer. A provisional “not in OCR A” means the named term was not found in the stated search; it is not a confirmed exclusion from the specification, a complete synonym search or proof that an unfamiliar context cannot be assessed. Individual card clues are checked separately from their linked definitions. The [OCR terminology gap list](ocr-term-gaps.md) is also incomplete.
+The [dictionary-meaning table](tables/dictionary-terms.csv) and [card-clue table](tables/flashcard-clues.csv) include a first-pass finding for every item in the snapshot. An OCR word match in a candidate column is a lead to inspect, not evidence that the full definition is accepted. A provisional finding marked “not confirmed” is not an OCR-verified answer. A provisional “not in OCR A” means the named term was not found in the stated search; it is not a confirmed exclusion from the specification, a complete synonym search or proof that an unfamiliar context cannot be assessed. Individual card clues are checked separately from their linked definitions. The [OCR terminology inventory](ocr-term-gaps.md) distinguishes source-named terms, other-course matches and workbook-only leads.
 
 ## How to read the map
 
