@@ -1,6 +1,8 @@
 # OCR A terminology absent from the A-level dictionary and flashcard answers
 
-**Working list, not yet exhaustive.** The test is exact term and known spelling aliases in the 555 A-level Biology dictionary entries and the 381 recorded card clues/answers on main `e0ae66d0`; it is not a claim that a concept never appears elsewhere on the website. Each term below is explicitly named in [OCR H420 specification v4.1](https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf); citations are OCR section/learning-outcome references. OCR's named wording and source support the *need to cover the concept*, not necessarily a particular definition. Do not add the terms to the student dictionary until their meaning and evidence have been reviewed.
+**Working list; specification-outcome sweep still in progress.** The test is exact term and known spelling aliases in the 555 A-level Biology dictionary entries and the 381 recorded card clues/answers on main `e0ae66d0`; it is not a claim that a concept never appears elsewhere on the website. Each term below is named in the [OCR H420 specification v4.1](https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf) or an identified OCR paper; citations distinguish specification requirements from paper contexts. A term supplied in a question is not necessarily required to be recalled, and a named source does not by itself establish a particular definition. Do not add the terms to the student dictionary until their meaning and evidence have been reviewed.
+
+**Site-wide distinction:** a gap in the A-level-filtered vocabulary is not necessarily a missing word everywhere. The [site-wide exact-name check](work/site-wide-gap-check.csv) checks the named terms below against the whole dictionary and other courses’ recorded card answers. Of 82 checked names, 32 have a matching dictionary name or listed alias in another course, and four have a matching card answer in another course. These counts can overlap. For example, cell wall and virus have GCSE entries, and apoptosis has a Human Biology entry. This check uses names, aliases and simple plurals; it does not establish that an existing definition fits OCR A or find every scientific synonym.
 
 | OCR term/concept | OCR evidence | Current A-level material and implication |
 |---|---|---|
@@ -10,6 +12,14 @@
 | Bone marrow | 2.1.6(k) | No matching A-level entry or card answer. OCR specifies blood-cell differentiation from a common stem cell in bone marrow. |
 | Circulatory system; artery; arteriole; vein; venule | 3.1.2(b–c) | No general A-level entries or card answers under these names. Capillary and coronary arteries have entries, and the AQA heart and vessels lessons provide related teaching. |
 | Heart valve | 3.1.2(f) | No general A-level entry or card answer; the site has an atrioventricular-valve entry and card. OCR requires valve roles in the cardiac cycle. |
+| Chlorophyll | 5.2.1(c); June 2024 H420/01 Q17(b) question paper | No general A-level entry or card answer. OCR requires photosynthetic pigments and names chlorophyll a in this question; the question provides that context. |
+| Food chain | 6.3.1(b); June 2024 H420/02 Q1–2 question paper | No matching A-level entry or card answer. OCR requires biomass transfers through trophic levels and uses food chains in these questions. |
+| Herbivory; herbivore | 5.1.5(a); OCR H420 BSL glossary | No general A-level entries or card answers. OCR specifies plant responses to herbivory; the support glossary also lists the related term herbivore. |
+| Disease transmission | 4.1.1(b) | No general A-level entry or card answer; OCR requires methods of transmission in plant and animal disease. |
+| Rooting powder | 5.1.5(f) | No matching A-level entry or card answer; OCR names its commercial use as a plant-hormone application. |
+| Gas exchange | 3.1.1(b),(f) | No general A-level entry or card answer; several AQA exchange-surface lessons already address the process. |
+| Muscle; muscular contraction | 5.1.5(l) | No general A-level entry or card answer for either term; the AQA muscle and sliding-filament lessons and entries for individual proteins provide related material. |
+| Variation | 4.2.2(f), 6.1.2(d) | No general A-level entry or card answer; continuous and discontinuous variation are listed separately below. |
 | Blood vessel | 3.1.2(c), 5.1.2(c) | No general A-level entry or card answer; capillary and coronary arteries are covered as particular types. |
 | Fungus | 4.1.1(a), 4.2.2(c) | No general A-level entry or card answer; OCR names fungi as pathogens and as a kingdom. |
 | Predator; prey | 6.3.2(b) | No general A-level entries or card answers; the existing population-interactions lesson gives related teaching. |
@@ -59,6 +69,45 @@
 | Batch and continuous fermentation | 6.2.1(g) | No matching A-level entries or cards under these names; a dedicated biotechnology unit is needed. |
 | Sustainable use of a resource | 6.3.2(d); June 2025 H420/02 Q15 and mark scheme | No matching A-level dictionary entry or card; the existing conservation lesson covers related management. OCR credits use that does not exhaust the resource in this question. |
 | Immobilised enzymes | 6.2.1(i) | No matching **dictionary entry or flashcard**. The A-level lesson vocabulary and a lactase passage already mention immobilisation; extend rather than treating it as entirely absent from the website. |
+
+## Additional vocabulary leads from OCR’s support glossary
+
+The following support-glossary terms have no equivalent general A-level dictionary entry or card answer identified in this pass. Their module labels are OCR’s workbook labels, not individual specification citations. **The workbook alone does not establish that each term must be recalled**; some are ordinary vocabulary or examples. Other courses and AQA lessons may already cover them; the linked queue includes exact matches in other courses where found. The [review queue](work/ocr-bsl-unmatched-candidates.csv) also records related concepts that are not exact equivalents, contextual phrases and matched synonyms.
+
+| Workbook term | OCR workbook module label |
+|---|---|
+| atmospheric pollution | 4.2 |
+| blastocyst | 6.1 |
+| camouflage | 3.1,4.2 |
+| deoxygenated blood | 3.1,5.1 |
+| endangered | 4.2 |
+| exhalation | 3.1 |
+| fermentation vessel | 6.2 |
+| fermenter | 6.2 |
+| fertiliser | 4.2 |
+| flaccid | 2.1 |
+| food web | 6.3 |
+| heart attack | 3.1 |
+| heart chamber | 3.1 |
+| high blood pressure | 3.1 |
+| hypertonic | 2.1 |
+| hypothermic | 5.1 |
+| hypotonic | 2.1 |
+| inhalation | 3.1 |
+| invertebrate | 4.2 |
+| isotonic | 2.1 |
+| leukaemia | 6.1 |
+| lung | 3.1,5.2 |
+| muscle fatigue | 5.1 |
+| peat | 6.3 |
+| pesticide | 4.2,6.3 |
+| pollution (atmosphere) | 4.2,6.3 |
+| Punnett square | 6.1 |
+| sex determination | 6.1 |
+| stem cell line | 2.1 |
+| sterilise | 6.2 |
+| sweat | 5.1 |
+| vertebrate | 4.2 |
 
 The 2025 H420/01 report discusses interpreting ECGs and gibberellin evidence; the 2025 H420/02 report discusses calculating/interpreting Simpson's index and apoptosis. See [official sources](sources.md). This initial list must be extended by a systematic pass through all OCR learning outcomes before the audit is called complete.
 
