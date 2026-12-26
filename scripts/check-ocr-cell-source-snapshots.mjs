@@ -20,6 +20,7 @@ for(const [slug,id,family] of rows){
  const challenge=id==='micro'?{teaching:microscopy.targetedTeaching(),tasks:microscopy.tasks,first:microscopy.routeInfo.challenge.first}:c.window.ALevelLessonChallenges.set('a2',id);
  for(const [field,expected] of Object.entries({concept,teachingFamily:c.window.ALevelTeachingFamilies[family],revise:c.banks[id],challenge,examNotes:c.window.ALevelExamNotes['a2-'+id]||[],examTraps:c.window.ALevelExamTraps['a2-'+id]||[],takeHome:c.window.ALevelTakeHomeData['a2-'+id]||[]}))assert.deepEqual(snapshot[field],clone(expected),slug+': '+field+' differs from source snapshot');
  const page=readFileSync('public/ocr-biology-a/cells/'+slug+'/index.html','utf8');
- assert(page.includes('noindex, nofollow')&&page.includes('Revise · In development')&&page.includes('Challenge · In development'),slug+': incomplete activities must be labelled');
- console.log(slug+': source snapshot verified; '+snapshot.revise.length+' Revise questions and '+Object.keys(snapshot.challenge.tasks).length+' Challenge tasks remain in development.');
+ assert(page.includes('noindex, nofollow')&&page.includes('Revise · In development'),slug+': incomplete Revise must be labelled');
+ assert(page.includes('data-route="challenge"'),slug+': checked Challenge route missing');
+ console.log(slug+': source snapshot verified; '+snapshot.revise.length+' Revise questions and '+Object.keys(snapshot.challenge.tasks).length+' source Challenge tasks recorded.');
 }

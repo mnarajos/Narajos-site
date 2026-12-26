@@ -33,5 +33,11 @@ try {
   put('public/alevel/questions/a2.js',' micro:[\n   {question: 2}\n ],\n other:[\n   {question: 1}\n ],\n');checkRun(false);
   put('public/alevel/questions/a2.js',' micro:[\n   {question: 1}\n ],\n other:[\n   {question: 1}\n ],\n');put(manifestFile,JSON.stringify({pairs:[],exceptions:[]}));checkRun(false);
   put(manifestFile,JSON.stringify(manifest));put(pair.snapshot,'changed snapshot');checkRun(false);put(pair.snapshot,'snapshot');
+  const challengeFile=pair.ocr+'challenge.js';put(challengeFile,'checked challenge');
+  const expanded={...pair,challengeFile};put(manifestFile,JSON.stringify({pairs:[expanded],exceptions:[]}));
+  const addedFailure=checkRun(false);
+  const addedException=JSON.parse(addedFailure.stderr.split('current hashes: ')[1]);
+  addedException.reason='The AQA challenge already covers this OCR activity.';
+  put(manifestFile,JSON.stringify({pairs:[expanded],exceptions:[addedException]}));checkRun(true);
   console.log('OCR twins: unchanged, one-sided, paired, exception, stale exception, shared shell, figure, source bank, snapshot and removal checks passed.');
 } finally {rmSync(directory,{recursive:true,force:true});}

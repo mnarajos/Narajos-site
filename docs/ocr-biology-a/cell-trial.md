@@ -18,9 +18,9 @@ conservative trade-off, and a justified exception is available.
 
 | AQA source | Kept | Changed or removed | Added |
 | --- | --- | --- | --- |
-| `a2micro`, `#catchup-a2-micro` | All 7 steps and checks, 3 tasks, existing figures, two step photos 7 catch-up notes and the take-home messages. | OCR 2.1.1 reference; SEM described as having a three-dimensional appearance rather than being a 3-D measurement. | Slide preparation and drawing, graticule calibration, a credited SEM image and five original practice tasks. |
-| `a2euk`, `#catchup-a2-euk` | All 7 steps and checks, 8 tasks, microscopy questions, existing figures 6 catch-up notes and the take-home messages. | OCR reference; clarify nucleolar subunit assembly, later stages of respiration and lysosomal hydrolytic enzymes. The AQA link to a different lesson was removed to keep the trial unlinked. | Cytoskeleton, centrioles, cilia and flagella; five original practice tasks. |
-| `a2prok`, `#catchup-a2-prok` | All 5 steps and checks, 3 tasks, existing figures 5 catch-up notes and the take-home messages, including related virus material. | OCR reference; bacterial claims are restricted to bacteria and optional structures described as optional. | Three original comparison tasks. |
+| `a2micro`, `#catchup-a2-micro` | All 7 steps and checks, 3 tasks, existing figures, two step photos, 7 catch-up notes, take-home messages and the 7 Challenge activities. | OCR 2.1.1 reference; SEM described as having a three-dimensional appearance rather than being a 3-D measurement. | Slide preparation and drawing, graticule calibration, a credited SEM image and five original practice tasks. |
+| `a2euk`, `#catchup-a2-euk` | All 7 steps and checks, 8 tasks, microscopy questions, existing figures, 6 catch-up notes, take-home messages and 7 Challenge activities. | OCR reference; clarify nucleolar subunit assembly, later stages of respiration and lysosomal hydrolytic enzymes. Clarify ER processing and the limits of the micrograph conclusion. The AQA link to a different lesson was removed to keep the trial unlinked. | Cytoskeleton, centrioles, cilia and flagella; five original practice tasks. |
+| `a2prok`, `#catchup-a2-prok` | All 5 steps and checks, 3 tasks, existing figures, 5 catch-up notes, take-home messages and 7 Challenge activities, including related virus material. | OCR reference; qualify bacterial and optional structures. Correct the antibiotics activities so selectivity does not imply an absence of side effects, and resistance is selected rather than created. | Three original comparison tasks. |
 
 The AQA Learn engine `exam-skills.js` is reused. It gains an optional storage-key
 override and standalone entry point; absent that configuration, AQA retains its
@@ -29,10 +29,32 @@ keys. Revise uses the copied teaching-family tasks and added tasks through the
 same engine. **The separate AQA topic-question Revise banks (21 microscopy,
 15 eukaryotic and 24 prokaryotic questions), Challenge tasks, exam notes and
 exam traps have been copied unchanged into non-public source snapshots under
-`data/ocr-biology-a/cells/`.** They have not yet been checked or adapted for OCR
-and are not loaded into the learner-facing lessons. Revise and Challenge are
-labelled In development. The shared question and Challenge engines and the
-content still need adapting before these lessons are complete.
+`data/ocr-biology-a/cells/`.** All three Challenge sets have since been checked
+and copied into their OCR pages using the existing learning-pilot engine and
+separate session keys. The other source material is not yet checked for OCR and
+is not loaded into the learner-facing lessons. Revise remains labelled In
+development. The shared Revise renderer and remaining content still need
+adapting before these lessons are complete.
+
+The microscopy Challenge was reviewed task by task: microscope choice and
+resolution against OCR 2.1.1(a,f,h) and June 2025 H420/02 Q16(a); magnification
+and scale bars against 2.1.1(e) and June 2025 Q16(a)(ii); graticule calibration
+and changing objective against 2.1.1(b) and June 2024 H420/02 Q17(b)(iii); and
+the micrograph evaluation against 2.1.1(h) and OCR's practical analysis skills.
+The questions give any numerical resolution values required for their answers;
+OCR does not require students to memorise microscope resolution figures. The
+questions are the site's existing original questions, not copied OCR questions.
+
+The eukaryotic Challenge was checked against OCR 2.1.1(g–i), with microscopy
+interpretation against 2.1.1(h) and June 2025 H420/02 Q16(a). The original
+seven tasks remain; the ER explanation and micrograph evaluation were made
+more precise. The prokaryotic Challenge was checked against 2.1.1(k), with its
+virus and antibiotic applications also relating to 4.1.1(a,n). The original
+seven tasks remain; the questions supply the antibiotic mechanisms, so they
+test application rather than demand recall of extra drug detail. The penicillin
+and tetracycline explanations now distinguish a selective target from a claim
+that the drug cannot affect a patient, and the resistance explanation uses
+selection. No Challenge task was removed.
 
 OCR Biology A H420 v4.1, section 2.1.1(a–k), provides the teaching scope. The
 June 2024 H420/02 mark scheme Q17(b)(ii–iii) supports drawing and stage-micrometer

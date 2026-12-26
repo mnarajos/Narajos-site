@@ -34,7 +34,7 @@ function state(pair, rev) {
     fragment('public/alevel/teaching-data.js', `  ${pair.aqaFamily}: {`, '\n  },', rev),
     fragment('public/alevel/questions/a2.js', ` ${pair.aqaConcept}:[`, '\n ],', rev),
     ...(pair.sources || []).map(path => `${path}\n${sourceFile(path,rev)}`)].join('\n');
-  const paths = [`${pair.ocr}index.html`, `${pair.ocr}lesson.js`, ...(pair.snapshot ? [pair.snapshot] : []), 'public/ocr-biology-a/cells/trial.js', 'public/ocr-biology-a/cells/trial-config.js', 'public/ocr-biology-a/cells/trial.css'];
+  const paths = [`${pair.ocr}index.html`, `${pair.ocr}lesson.js`, ...(pair.snapshot ? [pair.snapshot] : []), ...(pair.challengeFile ? [pair.challengeFile] : []), 'public/ocr-biology-a/cells/trial.js', 'public/ocr-biology-a/cells/trial-config.js', 'public/ocr-biology-a/cells/trial.css'];
   const ocr = paths.map(path => {const value=read(path, rev); if (value === null) { if (rev && path.endsWith('/trial-config.js')) return null; throw new Error(`Missing ${path}`); } return `${path}\n${value}`;}).filter(Boolean).join('\n');
   return {aqa:hash(aqa), ocr:hash(ocr)};
 }
@@ -47,7 +47,8 @@ try {
     const now = state(pair);
     const beforePair = original.pairs.find(p => p.id === pair.id);
     if (!beforePair) continue;
-    if (['id','aqaConcept','aqaFamily','ocr','snapshot'].some(key => pair[key] !== beforePair[key])) throw new Error(`${pair.id}: mapping changed; preserve the established twin`);
+    if (['id','aqaConcept','aqaFamily','ocr'].some(key => pair[key] !== beforePair[key])) throw new Error(`${pair.id}: mapping changed; preserve the established twin`);
+    if (['snapshot','challengeFile'].some(key => beforePair[key] && pair[key] !== beforePair[key])) throw new Error(`${pair.id}: established copy file removed or changed`);
     if ((beforePair.sources || []).some(path => !(pair.sources || []).includes(path))) throw new Error(`${pair.id}: source dependency removed`);
     const before=state(beforePair, base);
     const aqaChanged=before.aqa!==now.aqa, ocrChanged=before.ocr!==now.ocr;
