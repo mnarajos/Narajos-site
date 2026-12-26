@@ -1051,9 +1051,9 @@
   },
   "a7-3": {
     "finding": "same wording works",
-    "confirmation": "not confirmed",
-    "reference": "OCR H420 6.1.2(b)",
-    "note": "OCR requires monogenic and dihybrid inheritance but does not define homozygous in this outcome."
+    "confirmation": "confirmed",
+    "reference": "OCR June 2024 H420/02 Q16(c)(i) mark scheme",
+    "note": "OCR associates a homozygous result with the same allele in its DNA-profile example."
   },
   "a7-4": {
     "finding": "same wording works",

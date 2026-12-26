@@ -1174,5 +1174,250 @@
     "reference": "OCR H420 2.1.6(f–g)",
     "ocr_paraphrase": "OCR requires crossing over and meiosis stages but does not define a chiasma here.",
     "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0242": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.3(c)",
+    "ocr_paraphrase": "OCR requires action-potential generation but does not define depolarisation in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-0433": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR June 2024 H420/02 Q16(c)(i) mark scheme",
+    "ocr_paraphrase": "OCR associates a homozygous result with the same allele in its DNA-profile example.",
+    "reason": "OCR supports this meaning in the cited context."
+  },
+  "SCI-1053": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.3(c)",
+    "ocr_paraphrase": "OCR requires action-potential generation and transmission but does not define refractory period here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1054": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.3(c)",
+    "ocr_paraphrase": "OCR requires transmission in myelinated neurones but does not define saltatory conduction here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1055": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.5(j)",
+    "ocr_paraphrase": "OCR names cyclic AMP as a second messenger following receptor-mediated signalling, but this outcome does not give a full general definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1094": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 4.2.2(a)",
+    "ocr_paraphrase": "OCR requires biological classification of species but does not give a biological species definition in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-0855": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M1.10",
+    "ocr_paraphrase": "OCR describes standard deviation as a quantitative measure of how data are spread about the mean.",
+    "reason": "OCR supports this meaning in the cited context."
+  },
+  "SCI-1132": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.3(c)",
+    "ocr_paraphrase": "OCR requires action-potential generation but does not state the all-or-nothing rule in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1148": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 4.2.1(e)",
+    "ocr_paraphrase": "OCR requires genetic biodiversity and allele calculations but does not state this short definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1154": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.4(c–d)",
+    "ocr_paraphrase": "OCR requires pancreatic endocrine tissue and glucagon in blood-glucose regulation but does not state the direction of its effect here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1170": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.1(c)",
+    "ocr_paraphrase": "OCR requires the principles of homeostasis, receptors, effectors and feedback but does not define homeostasis fully in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1171": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.1.2(a–b)",
+    "ocr_paraphrase": "OCR requires genetic contributions and inheritance diagrams but does not define genotype in these outcomes.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1172": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.1.2(a)",
+    "ocr_paraphrase": "OCR requires genetic and environmental contributions to phenotype but does not give the complete definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1349": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 3.1.2(d)",
+    "ocr_paraphrase": "OCR requires formation and composition of tissue fluid but does not fully define its location here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1368": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.5(b–c)",
+    "ocr_paraphrase": "OCR requires plant hormone roles and auxins in apical dominance but does not name IAA or its cell-length effect here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1371": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.3(a)",
+    "ocr_paraphrase": "OCR names the Pacinian corpuscle as an example receptor but does not state its structure or pressure stimulus here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1372": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.3(a)",
+    "ocr_paraphrase": "OCR requires receptors as transducers but does not define generator potential here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1374": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 3.1.2(g)",
+    "ocr_paraphrase": "OCR requires the myogenic nature of cardiac muscle but does not define myogenic in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1375": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 3.1.2(g)",
+    "ocr_paraphrase": "OCR requires the sinoatrial node in heart initiation but does not state its exact location here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1376": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 3.1.2(g)",
+    "ocr_paraphrase": "OCR requires the atrioventricular node in heart coordination but does not specify the delay here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1377": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.5(l)",
+    "ocr_paraphrase": "OCR requires muscle structure and contraction but does not define the sarcoplasmic reticulum here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1378": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.4(d)",
+    "ocr_paraphrase": "OCR requires glucose regulation and the role of the liver but does not define glycogenolysis here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1379": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.4(d)",
+    "ocr_paraphrase": "OCR requires glucose regulation but does not define glycogenesis here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1380": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.4(d)",
+    "ocr_paraphrase": "OCR requires glucose regulation and the liver but does not define gluconeogenesis here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1381": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.2(c)",
+    "ocr_paraphrase": "OCR requires nephron structure and ultrafiltration but does not define glomerulus here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1382": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.1.2(b)",
+    "ocr_paraphrase": "OCR requires sex linkage but does not define it in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1436": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 3.1.2(i–j)",
+    "ocr_paraphrase": "OCR requires haemoglobin’s reversible oxygen binding and affinity but does not define affinity here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1437": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 3.1.2(e–f)",
+    "ocr_paraphrase": "OCR requires mammalian heart structure and function but does not specify coronary artery function here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1438": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 3.1.2(f)",
+    "ocr_paraphrase": "OCR requires valves in the cardiac cycle but does not identify the atrioventricular valve in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1444": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.3(d)",
+    "ocr_paraphrase": "OCR requires cholinergic synapses and neurotransmitter action but does not name acetylcholinesterase in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1445": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.5(l)",
+    "ocr_paraphrase": "OCR requires skeletal-muscle structure and contraction but does not define sarcolemma here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1446": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.5(l)",
+    "ocr_paraphrase": "OCR requires the sliding-filament model but does not define tropomyosin here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1447": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.2(d)",
+    "ocr_paraphrase": "OCR requires ADH action on collecting-duct walls but does not state its water-permeability effect here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1448": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.1.2(b)",
+    "ocr_paraphrase": "OCR requires codominance but does not define it in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1479": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.3(d)",
+    "ocr_paraphrase": "OCR requires synaptic summation but does not distinguish spatial summation in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
   }
 }
