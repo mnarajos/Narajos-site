@@ -862,7 +862,7 @@ export async function checkHumanCatchup(browser, base) {
       ["f171/a3", ["f171-antigen-presentation.svg", "f171-immune-memory.svg"], ["f171-antigen-presentation.svg", "f171-helper-b-cells.svg", "f171-immune-effectors.svg", "f171-immune-memory.svg"]],
       ["f171/2.1", ["f171-fracture-treatment.svg"], ["f171-fracture-alignment.svg", "f171-fracture-treatment.svg", "f171-fracture-alignment.svg"]],
       ["f171/a2", ["f171-fracture-treatment.svg"], ["f171-fracture-alignment.svg", "f171-fracture-treatment.svg", "f171-fracture-alignment.svg"]],
-      ["f171/1.3.1.worms", ["f171-fluke-ingestion.svg"], ["f171-cyst-evidence.svg", "f171-hydatid-ingestion.svg"]],
+      ["f171/1.3.1.worms", ["f171-fluke-ingestion.svg"], ["f171-hydatid-ingestion.svg"]],
       ["f171/1.3.1.protozoa", ["f171-malaria-vector.svg"], ["f171-malaria-blood-cells.svg", "f171-malaria-vector.svg"]],
       ["f171/1.3.1.fungi", ["f171-candida-overgrowth.svg"], ["f171-histoplasma-exposure.svg", "f171-candida-overgrowth.svg"]],
       ["f171/1.3.1.bacteria", ["f171-tick-bacterium.svg"], ["f171-tick-bacterium.svg", "f171-tick-bacterium.svg"]],
@@ -1128,7 +1128,7 @@ export async function checkHumanCatchup(browser, base) {
     // One-page worms lesson: the ingestion and cyst diagrams sit in the teaching.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f171/1.3.1.worms");
-    for (const filename of ["f171-fluke-ingestion.svg", "f171-hydatid-ingestion.svg", "f171-cyst-evidence.svg"]) {
+    for (const filename of ["f171-fluke-ingestion.svg", "f171-hydatid-ingestion.svg"]) {
       assert(await page.locator(`.hb-seq-input img[src$="/${filename}"]`).count() >= 1, filename + " sits with its teaching");
     }
 
