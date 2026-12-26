@@ -1,0 +1,8 @@
+{
+  "pairs": [
+    {"id":"microscopy","aqaConcept":"micro","aqaFamily":"a2micro","ocr":"public/ocr-biology-a/cells/microscopy/"},
+    {"id":"eukaryotic","aqaConcept":"euk","aqaFamily":"a2euk","ocr":"public/ocr-biology-a/cells/eukaryotic/"},
+    {"id":"prokaryotic","aqaConcept":"prok","aqaFamily":"a2prok","ocr":"public/ocr-biology-a/cells/prokaryotic/"}
+  ],
+  "exceptions": []
+}

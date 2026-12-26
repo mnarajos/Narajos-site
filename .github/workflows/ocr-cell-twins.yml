@@ -1,0 +1,23 @@
+name: OCR cell twin check
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+permissions:
+  contents: read
+jobs:
+  twins:
+    name: OCR cell twins
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test the twin gate
+        run: node scripts/check-ocr-cell-twins-test.mjs
+      - name: Compare both lesson twins with the PR base
+        env:
+          TWIN_BASE: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/check-ocr-cell-twins.mjs
