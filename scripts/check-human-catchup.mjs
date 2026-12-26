@@ -575,7 +575,7 @@ export async function checkHumanCatchup(browser, base) {
     }
     await page.setViewportSize({ width: 640, height: 900 });
     await open("catchup/f170/3.1.2");
-    const glucoseGraph = page.getByRole("img", { name: /Glucose.*Time/ });
+    const glucoseGraph = page.getByRole("img", { name: /glucose.*Time/i });
     assert(await glucoseGraph.isVisible());
     await page.getByText("Graph values in a table", { exact: true }).press("Enter");
     assert(await page.getByRole("table", { name: "Fictional glucose data" }).isVisible());
