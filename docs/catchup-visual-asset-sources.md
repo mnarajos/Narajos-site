@@ -797,3 +797,7 @@ New original figures, drawn by script. All data are examples:
 Dr Narajos' own photographs (credit "Author's own photograph"), cropped, bank nos. 429 to 432 and 438 to 440: `plaque-nerve-impulses`, `plaque-ivf-first-fertilisation`, `echidna-skeleton-red-list-label`, `hermit-crab-and-empty-shell`, `food-jar-hamburger`, `food-jar-pineapple`, `food-jar-kiwi` (all `.webp` in `public/assets/own-photos/`).
 
 `newton-apple-tree.webp` (bank no. 435, the owner's own photograph, added 26 December 2026) is a tree grown from the one at Woolsthorpe Manor; the owner identified it.
+
+### Tardigrade clip, fossil fish and shore and field photographs: added 26 December 2026
+
+Dr Narajos' own material, bank nos. 446, 452, 456 and 459: `fossil-fish-on-slab` (cropped to leave out the person holding it, turned so the label reads), `sea-lily-fossil-in-rock`, `barnacles-covering-rocks`, `bull-grazing-hillside` (credit "Author's own photograph"), and the clip `own-tardigrade-under-microscope` (credit "Author's own video", no sound). The fish is named as on its printed label.

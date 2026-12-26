@@ -16,7 +16,7 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 - **Picking up an unplaced photo.** Notes marked "Possible use" are suggestions for a later chat, not instructions. Not every bank photo that is live was detected: automatic matching misses panels in composite figures and heavy crops, so before using one, search `public/assets/catchup-photos.js`, `public/assets/gcse-learn-photos.js`, `public/alevel/lesson-photos.js`, `public/assets/ks3-catalogue.js` and the project docs for its number or look. Then: credit "Author's own photograph"; follow the Places and blur rules above; confirm any species before naming it; check AQA papers and mark schemes for the wording of the lesson sentence; do not reuse it near another use in the same course; describe only what is visible and do not state a cause that the picture cannot show; and update this file with where it was placed.
 - **Not in the bank.** Videos are in a separate bank, listed in [own-video-bank.md](own-video-bank.md). Nos. 136 to 146, 149, 151 to 159 and 167 are photographs taken through a school microscope (no stain or magnification is recorded; the descriptions say only what is visible). Photographs already on a page as a single file (`public/assets/own-photos/`, nine files plus the eight added in the batch 2 pull request and ten used in GCSE Biology lessons: bracket fungus, sea lettuce, meadow beside new houses, cattle field with hedgerows, moth on pebbledash, stained cells, xylem cells, plant section, antibiotic capsule label and painkiller box) are not duplicated here.
 
-## Files (440 numbers)
+## Files (468 numbers)
 
 | File | Size (px) | What is visible |
 | --- | --- | --- |
@@ -469,3 +469,31 @@ Nos. 234 to 268 were added on 20 December 2026 (allotment leeks, perlite compost
 Nos. 208 to 233 were added on 20 December 2026 (plants and one frog). The plant notes come from web research the same day, not from AQA; species were identified from the photos by Claude, so confirm before naming one on a page. No faces, plates or text needed blurring. Plant notes on flowering season and light, temperature and day length are for choosing lesson uses; nos. 217 and 225 are placed as panels A and B of `insect-and-wind-pollination.webp` (GCSE Biology sexual reproduction, after the first part), and no. 232 as `frog-on-hand.webp` (GCSE Biology variation, after the first part), both on 20 December 2026 with the credit "Author's own photograph". The rest are not placed yet.
 
 Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as panels A and B of `steel-and-cast-iron-pans.webp` (GCSE Chemistry alloys); nos. 193 and 194 as panels A and B of `seedling-conditions-packet-and-bottle.webp` (GCSE Biology abiotic factors); no. 195 as `broccoli-and-peppers.webp` (KS3 health and lifestyle). Nos. 199 to 203 were placed on 20 December 2026 on GCSE Chemistry recycling and life cycle assessment and GCSE Physics braking distance. Nos. 204 and 205 (fairground) are banked unplaced; the riders agreed to appear.
+| `own-441.webp` | 960 x 1280 | Moon with a coloured ring (corona) seen through thin cloud, above roofs and lamps. Possible use: light (diffraction by water droplets, beyond GCSE), KS3 space or light. Added 26 December 2026. |
+| `own-442.webp` | 960 x 844 | Wider view of the same moon and corona; cropped to sky and roofs. Small spots in the sky are camera reflections, not stars. Added 26 December 2026. |
+| `own-443.webp` | 720 x 1280 | Desk fan with a wire guard. Possible use: appliances and energy transfer (GCSE p2-power already has a toaster), motors, KS3 electricity. Added 26 December 2026. |
+| `own-444.webp` | 1280 x 960 | Moon with a pale halo against a black sky. Possible use: KS3 space. Added 26 December 2026. |
+| `own-445.webp` | 1280 x 960 | Rocky shore with many hollows holding water, waves behind. Possible use: weathering and erosion, rock pool habitats, sampling on a shore. Added 26 December 2026. |
+| `own-446.webp` | 1280 x 960 | Rocks covered in barnacles. Used: flashcard (competition for space). Possible use: zonation, quadrat sampling. Added 26 December 2026. |
+| `own-447.webp` | 960 x 1280 | Show cave with a large hanging stalactite, stalagmites and lit steps; a small figure blurred. Possible use: limestone and calcium carbonate (KS3 rocks, chemistry). Added 26 December 2026. |
+| `own-448.webp` | 1280 x 960 | Cliff with white mineral bands above a sandy cove (mineral not identified). Possible use: rocks and the rock cycle (KS3). Added 26 December 2026. |
+| `own-449.webp` | 960 x 1280 | Three sheep grazing a rocky hillside with bracken. Possible use: food chains, grazing and land use. Added 26 December 2026. |
+| `own-450.webp` | 960 x 1280 | Low plants with three heart-shaped leaflets growing among moss and pine needles (species not confirmed). Possible use: mosses, plants in shade, classification. Added 26 December 2026. |
+| `own-451.webp` | 960 x 1280 | Tomato plant in gravel with yellow flowers and green fruit. Possible use: flowers to fruit, plant reproduction. Added 26 December 2026. |
+| `own-452.webp` | 960 x 1280 | Three fossils on a bench: a small block with fragments, a sea lily (crinoid) on a slab, and a round sea urchin. Used (cropped to the sea lily): flashcard. Possible use: fossils. Added 26 December 2026. |
+| `own-453.webp` | 960 x 1280 | Glossy, dark, many-segmented small animal with reddish head and antennae on a pale round object (ASK: probably a pill millipede). Added 26 December 2026. |
+| `own-454.webp` | 960 x 720 | Grey stone held in a hand (ASK what it is). Added 26 December 2026. |
+| `own-455.webp` | 1280 x 960 | Four fossil bones on a bench: three drum-shaped, probably vertebrae, and one small waisted bone (ASK which animal). Added 26 December 2026. |
+| `own-456.webp` | 840 x 575 | Fossil fish on a slab labelled Cheiracanthus microlepidotus. Used: GCSE b6-fossils. Added 26 December 2026. |
+| `own-457.webp` | 960 x 1280 | Rounded brown stone with oval marks, held in a hand (ASK, possibly a fossil coral). Added 26 December 2026. |
+| `own-458.webp` | 960 x 1280 | Dry-stone wall, sheep in green fields, village and hill behind. Possible use: land use, habitats, farming and biodiversity. Added 26 December 2026. |
+| `own-459.webp` | 1280 x 960 | Brown bull grazing below a dry-stone wall and rocky hill. Used: flashcard (primary consumer). Possible use: food chains, selective breeding. Added 26 December 2026. |
+| `own-460.webp` | 960 x 1280 | Grey speckled stone held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
+| `own-461.webp` | 960 x 1280 | Dark speckled stone with many small shiny flecks, held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
+| `own-462.webp` | 960 x 1280 | Grey-green stone with small needle-like crystals, held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
+| `own-463.webp` | 960 x 1280 | Rock covered in rounded, shiny black bulges, held in a hand (ASK: looks like haematite, an iron ore; if confirmed, could replace the borrowed haematite photograph in GCSE c4-extraction). Room behind blurred. Added 26 December 2026. |
+| `own-464.webp` | 960 x 1280 | Grey speckled stone held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
+| `own-465.webp` | 960 x 1280 | Grey speckled stone held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
+| `own-466.webp` | 960 x 1280 | Two pieces of pink, white and dark speckled rock with large crystals, held in a hand: granite. Possible use: igneous rock and crystal size (KS3 Earth structure). Room behind blurred. Added 26 December 2026. |
+| `own-467.webp` | 960 x 1280 | Another view of the two pieces of granite. Possible use: as above. Room behind blurred. Added 26 December 2026. |
+| `own-468.webp` | 960 x 1280 | Back of the rock with black bulges: rough brown-grey surface with a small patch of shiny crystals (ASK, with no. 463). Room behind blurred. Added 26 December 2026. |
