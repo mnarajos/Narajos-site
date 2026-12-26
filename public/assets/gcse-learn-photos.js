@@ -795,8 +795,8 @@ export const gcseLearnPhotos = {
   "p6-waverp": {after: 2, id: "ripple-tank-and-string-waves", title: "Two ways to measure wave speed",
     note: "A: a motor fixed to a bar makes waves in a shallow tank of water. B: a vibration generator at the left end of a stretched string makes it vibrate in loops. A rule lies along the bench so that distances can be measured."},
   "c4-extraction": [
-    {after: 0, id: "haematite-from-cumbria", title: "Haematite, an ore of iron",
-      note: "This piece of haematite is from Cumbria in England and is about 9 cm long. Haematite is a form of iron oxide. It contains enough iron to make the metal worth extracting."},
+    {after: 0, id: "haematite-kidney-ore-in-hand", title: "Haematite, an ore of iron",
+      note: "This piece of haematite has rounded bulges on its surface. It looks almost black, but it leaves a reddish-brown mark when scraped on unglazed china. Haematite is a form of iron oxide. It contains enough iron to make the metal worth extracting."},
     {after: 3, build: extractionByReactivity}
   ],
   "p4-atom": [
