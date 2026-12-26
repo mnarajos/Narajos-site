@@ -13,12 +13,12 @@ for (let i=0; i<points.length; i++) {
   const [time,value,x,y] = points[i];
   assert.equal(time, expected.times[i], `time ${i}`);
   assert.equal(value, expected.values[i], `value ${i}`);
-  assert.equal(x, 56 + time * 29, `x coordinate ${i}`);
+  assert.equal(x, 56 + time * 14.5, `x coordinate ${i}`);
   assert.equal(y, 185 - value * 15, `y coordinate ${i}`);
 }
 const polyline = svg.match(/<polyline points="([^"]+)"/);
 assert.ok(polyline, 'plotted line is required');
 assert.equal(polyline[1], points.map(([, ,x,y]) => `${x},${y}`).join(' '));
 assert.match(svg, /Log₁₀ viable count/);
-assert.match(svg, /Time \(intervals\)/);
+assert.match(svg, /Time \(hours\)/);
 console.log('F170 growth graph matches authored log values, axes and plotted coordinates.');
