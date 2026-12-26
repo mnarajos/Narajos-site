@@ -20,7 +20,8 @@
         "public/alevel/microscopy-evidence/learning.js"
       ],
       "snapshot": "data/ocr-biology-a/cells/microscopy-source.json",
-      "challengeFile": "public/ocr-biology-a/cells/microscopy/challenge.js"
+      "challengeFile": "public/ocr-biology-a/cells/microscopy/challenge.js",
+      "examTipsFile": "public/ocr-biology-a/cells/microscopy/exam-tips.js"
     },
     {
       "id": "eukaryotic",
@@ -40,7 +41,8 @@
         "public/alevel/lesson-challenges/topic2.js"
       ],
       "snapshot": "data/ocr-biology-a/cells/eukaryotic-source.json",
-      "challengeFile": "public/ocr-biology-a/cells/eukaryotic/challenge.js"
+      "challengeFile": "public/ocr-biology-a/cells/eukaryotic/challenge.js",
+      "examTipsFile": "public/ocr-biology-a/cells/eukaryotic/exam-tips.js"
     },
     {
       "id": "prokaryotic",
@@ -58,7 +60,8 @@
         "public/alevel/lesson-challenges/topic2.js"
       ],
       "snapshot": "data/ocr-biology-a/cells/prokaryotic-source.json",
-      "challengeFile": "public/ocr-biology-a/cells/prokaryotic/challenge.js"
+      "challengeFile": "public/ocr-biology-a/cells/prokaryotic/challenge.js",
+      "examTipsFile": "public/ocr-biology-a/cells/prokaryotic/exam-tips.js"
     }
   ],
   "exceptions": []

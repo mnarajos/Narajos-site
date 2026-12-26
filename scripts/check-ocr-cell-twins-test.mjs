@@ -39,5 +39,11 @@ try {
   const addedException=JSON.parse(addedFailure.stderr.split('current hashes: ')[1]);
   addedException.reason='The AQA challenge already covers this OCR activity.';
   put(manifestFile,JSON.stringify({pairs:[expanded],exceptions:[addedException]}));checkRun(true);
+  const examTipsFile=pair.ocr+'exam-tips.js';put(examTipsFile,'checked OCR tip');
+  const withTip={...expanded,examTipsFile};put(manifestFile,JSON.stringify({pairs:[withTip],exceptions:[]}));
+  const tipFailure=checkRun(false);
+  const tipException=JSON.parse(tipFailure.stderr.split('current hashes: ')[1]);
+  tipException.reason='The AQA tip is already covered in its own lesson.';
+  put(manifestFile,JSON.stringify({pairs:[withTip],exceptions:[tipException]}));checkRun(true);
   console.log('OCR twins: unchanged, one-sided, paired, exception, stale exception, shared shell, figure, source bank, snapshot and removal checks passed.');
 } finally {rmSync(directory,{recursive:true,force:true});}

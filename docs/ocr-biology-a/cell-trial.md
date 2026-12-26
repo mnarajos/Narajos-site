@@ -31,10 +31,11 @@ same engine. **The separate AQA topic-question Revise banks (21 microscopy,
 exam traps have been copied unchanged into non-public source snapshots under
 `data/ocr-biology-a/cells/`.** All three Challenge sets have since been checked
 and copied into their OCR pages using the existing learning-pilot engine and
-separate session keys. The other source material is not yet checked for OCR and
-is not loaded into the learner-facing lessons. Revise remains labelled In
-development. The shared Revise renderer and remaining content still need
-adapting before these lessons are complete.
+separate session keys. The AQA exam tips have been replaced with the OCR-based
+activities described below. The Revise banks remain unchecked and are not loaded
+into the learner-facing lessons, where Revise is labelled In development. The
+shared Revise renderer and remaining content still need adapting before these
+lessons are complete.
 
 The microscopy Challenge was reviewed task by task: microscope choice and
 resolution against OCR 2.1.1(a,f,h) and June 2025 H420/02 Q16(a); magnification
@@ -55,6 +56,20 @@ test application rather than demand recall of extra drug detail. The penicillin
 and tetracycline explanations now distinguish a selective target from a claim
 that the drug cannot affect a patient, and the resistance explanation uses
 selection. No Challenge task was removed.
+
+The original AQA exam-trap panel is reused through an optional OCR data source;
+its AQA, GCSE and Human Biology defaults remain unchanged. The new questions
+are written for this site and reference OCR evidence. The microscopy tip
+distinguishes resolution from magnification, using June 2025 H420/02 Q16(a)(i)
+and its examiner report. The eukaryotic tip checks vesicles in secretion using
+June 2024 H420/01 Q21(a). The bacterial tip makes clear that 70S ribosomes are
+also present in mitochondria and chloroplasts, using June 2025 H420/01
+Q16(a)(ii). The source AQA trap asserting that every prokaryote has murein was
+not carried across: that does not hold for archaea. The two source virus traps
+were not carried across as OCR marking advice; OCR 4.1.1(a) names viral disease
+examples but the cited specification passage does not require those detailed
+universal structure and replication claims. This is a statement about the cited
+scope, not proof OCR cannot assess virus material in an unfamiliar context.
 
 OCR Biology A H420 v4.1, section 2.1.1(a–k), provides the teaching scope. The
 June 2024 H420/02 mark scheme Q17(b)(ii–iii) supports drawing and stage-micrometer

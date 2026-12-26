@@ -4,11 +4,12 @@
    Step-by-step lessons show it once the learner reaches the questions, or opens it from Contents. */
 (function () {
   "use strict";
-  var gcse = window.GcseExamTraps, human = window.HumanExamTraps, B = human ? "button" : "btn", S = human ? " secondary" : "", data = gcse || human || (window.ALevelExamTraps = window.ALevelExamTraps || {}), state = {}, wanted = null;
+  var gcse = window.GcseExamTraps, human = window.HumanExamTraps, ocr = window.OcrExamTraps, B = human ? "button" : "btn", S = human ? " secondary" : "", data = gcse || human || ocr || (window.ALevelExamTraps = window.ALevelExamTraps || {}), state = {}, wanted = null;
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function key() {
     if (gcse) { var q = new URLSearchParams(location.search), t = q.get("topic"); return Object.prototype.hasOwnProperty.call(data, t) && /^(learn)?$/.test(q.get("route") || "") && q.get("returnToQuestion") !== "1" ? t : null; }
     if (human) { var u = /^#catchup\/(f17\d\/[a-z0-9.]+)$/.exec(location.hash || ""); return u && Object.prototype.hasOwnProperty.call(data, u[1]) ? u[1] : null; }
+    if (ocr) return Object.prototype.hasOwnProperty.call(data, window.OcrExamTrapKey) ? window.OcrExamTrapKey : null;
     var m = /^#catchup-([a-z0-9]+-[a-z0-9]+)/.exec(location.hash || ""); return m && data[m[1]] ? m[1] : null; }
   function shuffled(q) {
     var o = q.opts.map(function (_, i) { return i; });
@@ -21,7 +22,7 @@
   function body(k) {
     var s = saved(k), q = data[k][s.at], r = s.q[s.at], n = data[k].length;
     var h = '<div class="et-head"><h2 id="et-h">Exam traps</h2>' + (human ? "" : '<p class="et-count">Question ' + (s.at + 1) + " of " + n + "</p>") + "</div>"; /* Human Biology lessons show no question counters. */
-    if (s.at === 0) h += '<p class="et-intro">' + (n > 1 ? "Each one" : "This question") + ' is based on an error that ' + (human ? "OCR examiners have described" : "AQA examiners have reported") + '. Decide what gains the marks.</p>';
+    if (s.at === 0) h += '<p class="et-intro">' + (ocr ? 'Use the OCR marking points to decide what gains the mark.' : (n > 1 ? "Each one" : "This question") + ' is based on an error that ' + (human ? "OCR examiners have described" : "AQA examiners have reported") + '. Decide what gains the marks.') + '</p>';
     h += '<p class="et-exam" id="et-q" tabindex="-1"><strong>Exam-style question:</strong> ' + esc(q.exam) + ' <span class="et-marks">(' + q.marks + (q.marks === 1 ? " mark" : " marks") + (q.higher ? ',</span> <span class="et-marks">Higher tier' : "") + ")</span></p>";
     if (q.table) h += '<div class="et-table"><table><thead><tr>' + q.table.head.map(function (c) { return '<th scope="col">' + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       q.table.rows.map(function (row) { return "<tr>" + row.map(function (c, i) { return i ? "<td>" + esc(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
@@ -44,6 +45,7 @@
   }
   function ready(k) {
     var journey = document.querySelector("main .al-catchup-journey");
+    if (ocr) return wanted === k || !!document.querySelector('main .al-practice');
     return !journey || wanted === k || !!journey.querySelector(".al-practice") || !!journey.querySelector(".al-scroll-finish:not([hidden])");
   }
   function placeGcse() {
