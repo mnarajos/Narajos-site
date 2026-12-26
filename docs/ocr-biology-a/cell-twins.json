@@ -29,7 +29,7 @@
         "public/ocr-biology-a/cells/revise/questions.js",
         "public/ocr-biology-a/cells/revise/photos.js",
         "scripts/ocr-revise-prototype.mjs",
-        "scripts/build-ocr-microscopy-revise.mjs"
+        "scripts/build-ocr-cells-revise.mjs"
       ]
     },
     {
@@ -55,7 +55,14 @@
       "examTipsFile": "public/ocr-biology-a/cells/eukaryotic/exam-tips.js",
       "reviseReviewFile": "data/ocr-biology-a/cells/eukaryotic-revise-review.json",
       "figure": "eukCell",
-      "photoFigure": "hb-pancreas-tem"
+      "photoFigure": "hb-pancreas-tem",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-cells-revise.mjs"
+      ]
     },
     {
       "id": "prokaryotic",

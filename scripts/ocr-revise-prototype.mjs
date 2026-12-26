@@ -4,11 +4,11 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 // The default fixture includes unchecked questions and is test-only. The
-// generated microscopy route opts in to reviewed material only.
-export function buildOcrRevisePrototype({microscopyOnly=false}={}){
-const files=microscopyOnly?[['micro','microscopy']]:[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']];
+// generated cells route opts in to reviewed material only.
+export function buildOcrRevisePrototype({cellsReviewed=false}={}){
+const files=cellsReviewed?[['micro','microscopy'],['euk','eukaryotic']]:[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']];
 let copies={},banks={},photos={};
-for(const [id,slug] of files){let c={window:{}};vm.runInNewContext(fs.readFileSync(`public/ocr-biology-a/cells/${slug}/lesson.js`,'utf8'),c);copies[id]=c.window.OcrCellCopy.catchup;let review=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-revise-review.json`));if(microscopyOnly&&review.items.some(x=>x.status!=='science-and-scope-reviewed'))throw Error('Microscopy review contains an unconfirmed question');banks[id]=review.items.map(x=>x.question);let source=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-source.json`));Object.assign(photos,source.photos||{});}
+for(const [id,slug] of files){let c={window:{}};vm.runInNewContext(fs.readFileSync(`public/ocr-biology-a/cells/${slug}/lesson.js`,'utf8'),c);copies[id]=c.window.OcrCellCopy.catchup;let review=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-revise-review.json`));if(cellsReviewed&&review.items.some(x=>x.status!=='science-and-scope-reviewed'))throw Error(slug+' review contains an unconfirmed question');banks[id]=review.items.map(x=>x.question);let source=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-source.json`));Object.assign(photos,source.photos||{});}
 const questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n';
 const photoScript='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify({photos,questions:[]})+';\n';
 let s=fs.readFileSync('public/alevel/index.html','utf8');
@@ -26,14 +26,14 @@ replace('function finish(){','function finish(){\n if(window.ocrId){releaseNeste
 replace('main.innerHTML=h;wirePilotChecks(main);','main.innerHTML=h;if(window.ocrId){var ex=main.querySelector("a.exit");if(ex)ex.href="../cells/"+window.ocrSlug+"/";}wirePilotChecks(main);');
 replace('window.ALevelVocabulary.mount(main);','if(!window.ocrId)window.ALevelVocabulary.mount(main);');
 replace('function questionWordHelp(form){','function questionWordHelp(form){if(window.ocrId)return;');
-if(microscopyOnly){
- s=s.replace('OCR Biology A · Revise · In development','OCR Biology A · Microscopy · Revise · In development');
+if(cellsReviewed){
+ s=s.replace('OCR Biology A · Revise · In development','OCR Biology A · Cell structure · Revise · In development');
  s=s.replaceAll('/ocr-biology-a/engine-prototype/','/ocr-biology-a/cells/revise/').replaceAll('../cells/','../').replaceAll('narajos-ocr-prototype-','narajos-ocr-microscopy-revise-');
- replace('const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};window.ocrSlug=new URLSearchParams(location.search).get("lesson")||"microscopy";', 'const ocrNames={microscopy:"micro"};window.ocrSlug="microscopy";');
- replace('<title>AQA A-level Biology | Narajos Keystone</title>','<title>Microscopy Revise · OCR Biology A | Narajos</title>');
- replace('content="Free AQA A-level Biology revision lessons, flashcards, and practice questions."','content="Practice microscopy and cell measurement for OCR Biology A."');
- s=s.replaceAll('https://narajos.com/alevel/','https://narajos.com/ocr-biology-a/cells/revise/').replaceAll('AQA A-level Biology – Narajos Keystone','Microscopy Revise · OCR Biology A').replaceAll('Free AQA A-level Biology revision lessons, flashcards, and practice questions.','Practice microscopy and cell measurement for OCR Biology A.').replaceAll('Narajos Keystone logo with AQA A-level Biology','Narajos Biology resources');
- replace('function goBack(){if(!L)return;', 'function goBack(){if(!L)return;if(window.ocrId&&L.i===0&&L.phase!=="rt"){if(siteWorkSaved())location.href="../microscopy/";else askLeave({leave:function(){location.href="../microscopy/";}});return;}');
+ replace('const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};window.ocrSlug=new URLSearchParams(location.search).get("lesson")||"microscopy";', 'const ocrNames={microscopy:"micro",eukaryotic:"euk"};const requested=new URLSearchParams(location.search).get("lesson");window.ocrSlug=Object.prototype.hasOwnProperty.call(ocrNames,requested)?requested:"microscopy";');
+ replace('<title>AQA A-level Biology | Narajos Keystone</title>','<title>Cell structure Revise · OCR Biology A | Narajos</title>');
+ replace('content="Free AQA A-level Biology revision lessons, flashcards, and practice questions."','content="Practise cell structure for OCR Biology A."');
+ s=s.replaceAll('https://narajos.com/alevel/','https://narajos.com/ocr-biology-a/cells/revise/').replaceAll('AQA A-level Biology – Narajos Keystone','Cell structure Revise · OCR Biology A').replaceAll('Free AQA A-level Biology revision lessons, flashcards, and practice questions.','Practise cell structure for OCR Biology A.').replaceAll('Narajos Keystone logo with AQA A-level Biology','Narajos Biology resources');
+ replace('function goBack(){if(!L)return;', 'function goBack(){if(!L)return;if(window.ocrId&&L.i===0&&L.phase!=="rt"){if(siteWorkSaved())location.href="../"+window.ocrSlug+"/";else askLeave({leave:function(){location.href="../"+window.ocrSlug+"/";}});return;}');
  replace('function pick(topic,twoOnly,tag){return files.filter', 'files=files.filter(function(f){return !/^\\/alevel\\/questions\\//.test(f.src);});\n function pick(topic,twoOnly,tag){return files.filter');
 }
 return {html:s,questions,photoScript};

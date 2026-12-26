@@ -5,15 +5,15 @@ import {servePublic} from './browser-test-site.mjs';
 const {server,base}=await servePublic();let browser;
 try {
  browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
- for(const width of [390,1280]){
+ for(const width of [390,1280])for(const [slug,id] of [["microscopy","micro"],["eukaryotic","euk"]]){
   const page=await browser.newPage({viewport:{width,height:844}}),errors=[],requests=[];
   page.on('pageerror',error=>errors.push(error.message));
   page.on('request',req=>requests.push(new URL(req.url()).pathname));
   await page.addInitScript(()=>{window.name='kstest';window.__ksNoSupportWait=true;});
-  await page.goto(base+'/ocr-biology-a/cells/microscopy/');
+  await page.goto(base+'/ocr-biology-a/cells/'+slug+'/');
   await page.evaluate(()=>{localStorage.setItem('keystone-aqa-alevel-biology-v1','{"sentinel":true}');localStorage.setItem('keystone-aqa-alevel-paused-lessons-v1','{"sentinel":true}');});
   await page.locator('[data-route="revise"]').click();
-  await page.waitForURL('**/ocr-biology-a/cells/revise/#lesson-a2-micro');
+  await page.waitForURL(url=>url.pathname==='/ocr-biology-a/cells/revise/'&&url.searchParams.get('lesson')===slug&&url.hash==='#lesson-a2-'+id);
   await page.waitForSelector('#qf',{timeout:45000});
   assert.match(await page.locator('.ocr-prototype-head').innerText(),/OCR Biology A/);
   assert(!/AQA/.test(await page.locator('body').innerText()));
@@ -34,7 +34,7 @@ try {
   const aqa=await page.evaluate(()=>[localStorage.getItem('keystone-aqa-alevel-biology-v1'),localStorage.getItem('keystone-aqa-alevel-paused-lessons-v1')]);
   assert.deepEqual(aqa,['{"sentinel":true}','{"sentinel":true}']);
   assert.deepEqual(errors,[]);
-  console.log(`OCR microscopy Revise at ${width}px: navigation, wrong/correct feedback, reteach and AQA key isolation passed.`);
+  console.log(`OCR ${slug} Revise at ${width}px: navigation, wrong/correct feedback, reteach and AQA key isolation passed.`);
   await page.close();
  }
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

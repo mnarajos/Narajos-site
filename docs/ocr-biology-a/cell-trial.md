@@ -24,20 +24,19 @@ conservative trade-off, and a justified exception is available.
 
 The AQA Learn engine `exam-skills.js` is reused. It gains an optional storage-key
 override and standalone entry point; absent that configuration, AQA retains its
-original key and entry points. The OCR adapter uses separate Learn keys. The
-eukaryotic and prokaryotic provisional Revise routes use the copied
-teaching-family tasks and added tasks through the same engine. **The separate AQA topic-question Revise banks (21 microscopy,
+original key and entry points. The OCR adapter uses separate Learn keys. The prokaryotic provisional
+Revise route uses the copied teaching-family tasks and added tasks through
+the same engine. **The separate AQA topic-question Revise banks (21 microscopy,
 15 eukaryotic and 24 prokaryotic questions, plus one separately loaded
 eukaryotic photo question), Challenge tasks, exam notes and
 exam traps have been copied unchanged into non-public source snapshots under
 `data/ocr-biology-a/cells/`.** All three Challenge sets have since been checked
 and copied into their OCR pages using the existing learning-pilot engine and
 separate session keys. The AQA exam tips have been replaced with the OCR-based
-activities described below. The reviewed microscopy Revise bank is now
-accessible from its lesson using a generated standalone copy of the original
-question engine, with separate OCR storage. The eukaryotic and prokaryotic
-question banks remain under review and are not loaded into learner-facing
-lessons. All three Revise routes remain labelled In development while their
+activities described below. The reviewed microscopy and eukaryotic Revise banks are now
+accessible from their lessons using a generated standalone copy of the original
+question engine, with separate OCR storage. The prokaryotic question bank
+remains under review and is not loaded into learner-facing lessons. All three Revise routes remain labelled In development while their
 remaining content, interactions and accessibility are checked.
 
 The microscopy Challenge was reviewed task by task: microscope choice and
@@ -106,11 +105,14 @@ AQA-specific questions, notes or exam tips appearing on the OCR learner pages.
 The first pass through the 16 eukaryotic Revise questions, including the
 separately loaded photo question, is recorded in
 `data/ocr-biology-a/cells/eukaryotic-revise-review.json`, with OCR evidence and
-any changes beside each source position. Three still need confirmation: whether OCR expects chitin and the specific
-Golgi glycosylation detail as recall, and the exact mark allocation for a
-two-role Golgi question. The figure and photograph passed initial checks in a
-non-public prototype and still need checking on the eventual learner page. They remain off the learner
-page. The adapted scientific comparison about mitochondria cites the June 2024
+any changes beside each source position. The copied items have been checked
+against OCR scope, including its separately loaded photo question. The chitin
+and Golgi questions now supply the facts that OCR does not explicitly list as
+required recall; the Golgi self-review asks for one role without inventing a
+two-mark allocation. The labelled figure and photo have passed initial browser
+checks, including their descriptions and photo credit. They remain labelled
+In development while the full route is reviewed.
+The adapted scientific comparison about mitochondria cites the June 2024
 H420/03 Q4(b) scheme, which does not allow “produces energy”; it is not presented
 as a copied OCR examination question.
 
@@ -131,12 +133,12 @@ prototype keys. This is not yet the production integration: navigation,
 storage, AQA-specific content, accessibility, wrong answers and reteaching
 still require complete checks on the final OCR routes.
 
-The draft microscopy Revise route is generated with
-`node scripts/build-ocr-microscopy-revise.mjs`; `--verify` checks that it
-matches the current original AQA engine and the reviewed OCR question copy.
-The generator refuses to emit a bank containing an unconfirmed microscopy
-question. The standalone route uses its own score and pause keys and does not
+The draft microscopy and eukaryotic Revise routes are generated with
+`node scripts/build-ocr-cells-revise.mjs`; `--verify` checks that it
+matches the current original AQA engine and the two reviewed OCR question copies.
+The generator refuses to emit a bank containing an unconfirmed question in either bank. The standalone route uses its own score and pause keys and does not
 load AQA topic question banks. Browser checks cover mobile and desktop entry,
-wrong and corrected answers, quick reteaching, one complete session and resume.
+wrong and corrected answers, quick reteaching, complete sessions and independent
+resume for the two lessons.
 The generated page is a draft: OCR vocabulary integration and a wider range of
 accessibility and storage interactions still need review.
