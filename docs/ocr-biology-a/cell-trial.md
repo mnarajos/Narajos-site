@@ -99,3 +99,13 @@ gate is a review prompt, not a claim that two courses must use the same words.
 The source snapshots record the exact source commit and are checked against it
 in the twin workflow. They are stored outside `public/` to prevent unreviewed
 AQA-specific questions, notes or exam tips appearing on the OCR learner pages.
+
+The first pass through the 15 eukaryotic Revise questions is recorded in
+`data/ocr-biology-a/cells/eukaryotic-revise-review.json`, with OCR evidence and
+any changes beside each source position. Four still need confirmation: the
+labelled source figure and its accessible equivalent; whether OCR expects
+chitin and the specific Golgi glycosylation detail as recall; and the exact
+mark allocation for a two-role Golgi question. They remain off the learner
+page. The adapted scientific comparison about mitochondria cites the June 2024
+H420/03 Q4(b) scheme, which does not allow “produces energy”; it is not presented
+as a copied OCR examination question.

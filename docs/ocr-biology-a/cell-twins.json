@@ -42,7 +42,8 @@
       ],
       "snapshot": "data/ocr-biology-a/cells/eukaryotic-source.json",
       "challengeFile": "public/ocr-biology-a/cells/eukaryotic/challenge.js",
-      "examTipsFile": "public/ocr-biology-a/cells/eukaryotic/exam-tips.js"
+      "examTipsFile": "public/ocr-biology-a/cells/eukaryotic/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/cells/eukaryotic-revise-review.json"
     },
     {
       "id": "prokaryotic",

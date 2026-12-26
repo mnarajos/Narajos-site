@@ -45,5 +45,11 @@ try {
   const tipException=JSON.parse(tipFailure.stderr.split('current hashes: ')[1]);
   tipException.reason='The AQA tip is already covered in its own lesson.';
   put(manifestFile,JSON.stringify({pairs:[withTip],exceptions:[tipException]}));checkRun(true);
+  const reviseReviewFile='data/ocr-biology-a/cells/microscopy-revise-review.json';put(reviseReviewFile,'reviewed question');
+  const withReview={...withTip,reviseReviewFile};put(manifestFile,JSON.stringify({pairs:[withReview],exceptions:[]}));
+  const reviewFailure=checkRun(false);
+  const reviewException=JSON.parse(reviewFailure.stderr.split('current hashes: ')[1]);
+  reviewException.reason='This OCR-specific review leaves the AQA source unchanged.';
+  put(manifestFile,JSON.stringify({pairs:[withReview],exceptions:[reviewException]}));checkRun(true);
   console.log('OCR twins: unchanged, one-sided, paired, exception, stale exception, shared shell, figure, source bank, snapshot and removal checks passed.');
 } finally {rmSync(directory,{recursive:true,force:true});}
