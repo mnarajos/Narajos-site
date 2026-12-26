@@ -10,6 +10,42 @@ import { addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushW
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
+  "c3-molar": [
+    {after: 0, id: "hydrochloric-acid-bottle-hazards", title: "A labelled concentration",
+      note: "The M on this label means mol/dm³, so the label tells you how many moles of acid are in each 1 dm³."}
+  ],
+  "c3-gasvol": [
+    {after: 0, id: "gas-syringe-and-stop-clock", title: "Measuring a volume of gas",
+      note: "A gas syringe measures the volume of gas made in a reaction. Here a stop-clock is used to time it too."}
+  ],
+  "c3-yield": [
+    {after: 0, id: "filtering-under-reduced-pressure", title: "Filtering a product",
+      note: "Some of a product can be left behind in a flask or on filter paper, so the yield is lower than the maximum."}
+  ],
+  "c4-titration": [
+    {after: 1, id: "titration-flask-swirled-under-burette", title: "Swirling during a titration",
+      note: "The flask is swirled over a white tile as liquid is added from the burette, so a colour change is easy to see."}
+  ],
+  "c4-titrcalc": [
+    {after: 0, id: "pipette-filling-conical-flask", title: "A known volume",
+      note: "This volumetric pipette measures 25 cm³ of solution. In the calculation, change cm³ into dm³ by dividing by 1000."}
+  ],
+  "c7-natural": [
+    {after: 2, id: "leaf-starch-iodine", title: "Starch in a leaf",
+      note: "Iodine has turned parts of this leaf blue-black. Those parts contain starch, a natural polymer of glucose."}
+  ],
+  "c8-anions": [
+    {after: 1, id: "white-precipitate-in-a-test-tube", title: "A precipitate",
+      note: "A precipitate is a solid that forms in a solution. This one is white. Its colour, and the reagents added, help you to name the ion."}
+  ],
+  "c10-corrosion": [
+    {after: 0, id: "rusty-chain-in-rain", title: "A rusty chain",
+      note: "This iron chain has been left wet in the air. Both water and oxygen are needed for it to rust."}
+  ],
+  "c10-alloys": [
+    {after: 0, id: "bronze-lion-statue", title: "A bronze statue",
+      note: "This statue is made of bronze, an alloy of copper and tin. Its green surface has formed by reaction with substances in the air."}
+  ],
   "b5-plants": [
     {after: 0, id: "succulent-leaning-to-window", title: "Growing towards the light",
       note: "This plant's stem has bent towards the window. Growth towards light is called phototropism."}

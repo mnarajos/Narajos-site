@@ -227,6 +227,18 @@ Also used again: `chlorine-bromine-iodine-bulbs` in `c2-covalent`, `potassium-wa
 
 Also used again: `dna-double-helix-model` in GCSE Learn `b6-dnastructure`, after part 1.
 
+### GCSE Learn pictures added 25 December 2026: Triple Chemistry
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `contributed-photos/gas-syringe-and-stop-clock.webp` | Photo bank `meade-b1-047.webp` | Mr R Meade | With permission | Cropped or resized | GCSE Learn `c3-gasvol`, after part 1 |
+| `contributed-photos/filtering-under-reduced-pressure.webp` | Photo bank `meade-b1-040.webp` | Mr R Meade | With permission | One panel cropped from a set of four | GCSE Learn `c3-yield`, after part 1 |
+| `contributed-photos/titration-flask-swirled-under-burette.webp` | Photo bank `meade-b1-037.webp` | Mr R Meade | With permission | Cropped and resized | GCSE Learn `c4-titration`, after part 2 |
+| `contributed-photos/pipette-filling-conical-flask.webp` | Photo bank `meade-b1-107.webp` | Mr R Meade | With permission | Resized | GCSE Learn `c4-titrcalc`, after part 1 |
+| `contributed-photos/white-precipitate-in-a-test-tube.webp` | Photo bank `meade-b1-032.webp` | Mr R Meade | With permission | One panel cropped from a set of four | GCSE Learn `c8-anions`, after part 2 |
+
+Also used again: `hydrochloric-acid-bottle-hazards` in `c3-molar`, `leaf-starch-iodine` in `c7-natural`, `rusty-chain-in-rain` in `c10-corrosion`, `bronze-lion-statue` in `c10-alloys`.
+
 ### GCSE Learn pictures added 23 December 2026: cells and temperature changes
 
 | File | Source | Creator | Licence | Changes | Used in |
