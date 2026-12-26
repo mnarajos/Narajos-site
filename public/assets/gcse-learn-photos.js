@@ -916,7 +916,7 @@ const physicsDrawings = {
   "p5-resultant": [{after: 0, build: addingForces}],
   "p5-weight": [
     {after: 0, id: "newton-apple-tree", title: "Newton's apple tree",
-      note: "This tree stands outside a college in Cambridge. It was grown from the apple tree at Isaac Newton's family home. It is said that a falling apple there made Newton think about gravity. An apple falls because of its weight, the force of gravity on it."},
+      note: "This tree stands outside Trinity College, Cambridge, where Newton studied. It was grown from the apple tree at Isaac Newton's family home. It is said that a falling apple there made Newton think about gravity. An apple falls because of its weight, the force of gravity on it."},
     {after: 3, build: weightEarthMoon}
   ],
   "p5-work": [{after: 2, build: workDoneBox}],
