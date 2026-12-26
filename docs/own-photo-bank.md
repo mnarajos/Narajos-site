@@ -491,7 +491,7 @@ Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as 
 | `own-460.webp` | 960 x 1280 | Grey speckled stone held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
 | `own-461.webp` | 960 x 1280 | Dark speckled stone with many small shiny flecks, held in a hand (probably an igneous rock; not confirmed). Room behind blurred. Added 26 December 2026. |
 | `own-462.webp` | 960 x 1280 | Grey-green stone with small needle-like crystals, held in a hand (possibly dolerite; not confirmed). Room behind blurred. Added 26 December 2026. |
-| `own-463.webp` | 960 x 1280 | Rock covered in rounded, shiny black bulges, held in a hand. Very likely kidney ore haematite; a streak test (red-brown) would confirm it before it replaces or joins the haematite photograph in GCSE c4-extraction. Room behind blurred. Added 26 December 2026. |
+| `own-463.webp` | 960 x 1280 | Rock covered in rounded, shiny black bulges, held in a hand. Kidney ore haematite, confirmed by the owner's streak test (reddish-brown). Used: GCSE c4-extraction Learn lesson. Room behind blurred. Added 26 December 2026. |
 | `own-464.webp` | 960 x 1280 | Grey speckled stone held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
 | `own-465.webp` | 960 x 1280 | Grey speckled stone held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
 | `own-466.webp` | 960 x 1280 | Two pieces of pink, white and dark speckled rock with large crystals, held in a hand: granite. Possible use: igneous rock and crystal size (KS3 Earth structure). Room behind blurred. Added 26 December 2026. |
