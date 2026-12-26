@@ -19,6 +19,8 @@ jobs:
         run: node scripts/check-ocr-cell-twins-test.mjs
       - name: Verify the unreviewed source snapshots
         run: node scripts/check-ocr-cell-source-snapshots.mjs
+      - name: Verify Module 2 original lesson copies
+        run: node scripts/ocr-module2-source-copy.mjs --verify
       - name: Check the OCR microscopy Challenge
         run: node scripts/check-ocr-microscopy-challenge.mjs
       - name: Check the OCR cell Challenges
