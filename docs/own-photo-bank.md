@@ -488,12 +488,12 @@ Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as 
 | `own-457.webp` | 960 x 1280 | Rounded brown stone with oval marks, held in a hand (ASK, possibly a fossil coral). Added 26 December 2026. |
 | `own-458.webp` | 960 x 1280 | Dry-stone wall, sheep in green fields, village and hill behind. Possible use: land use, habitats, farming and biodiversity. Added 26 December 2026. |
 | `own-459.webp` | 1280 x 960 | Brown bull grazing below a dry-stone wall and rocky hill. Used: flashcard (primary consumer). Possible use: food chains, selective breeding. Added 26 December 2026. |
-| `own-460.webp` | 1280 x 1127 | Grey speckled stone held in a hand (ASK what rock it is). Added 26 December 2026. |
-| `own-461.webp` | 1280 x 939 | Dark speckled stone with many small shiny flecks, held in a hand (ASK what rock it is). Added 26 December 2026. |
-| `own-462.webp` | 1280 x 1007 | Grey-green stone with small needle-like crystals, held in a hand (ASK what rock it is). Added 26 December 2026. |
-| `own-463.webp` | 1280 x 1246 | Rock covered in rounded, shiny black bulges, held in a hand (ASK: looks like haematite, an iron ore; if confirmed, could replace the borrowed haematite photograph in GCSE c4-extraction). Added 26 December 2026. |
-| `own-464.webp` | 1280 x 956 | Grey speckled stone held in a hand (ASK what rock it is). Added 26 December 2026. |
-| `own-465.webp` | 1280 x 1127 | Grey speckled stone held in a hand (ASK what rock it is). Added 26 December 2026. |
-| `own-466.webp` | 1280 x 904 | Two pieces of pink, white and dark speckled rock with large crystals, held in a hand: granite. Possible use: igneous rock and crystal size (KS3 Earth structure). Added 26 December 2026. |
-| `own-467.webp` | 1280 x 1229 | Another view of the two pieces of granite. Possible use: as above. Added 26 December 2026. |
-| `own-468.webp` | 1247 x 1280 | Back of the rock with black bulges: rough brown-grey surface with a small patch of shiny crystals (ASK, with no. 463). Added 26 December 2026. |
+| `own-460.webp` | 960 x 1280 | Grey speckled stone held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
+| `own-461.webp` | 960 x 1280 | Dark speckled stone with many small shiny flecks, held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
+| `own-462.webp` | 960 x 1280 | Grey-green stone with small needle-like crystals, held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
+| `own-463.webp` | 960 x 1280 | Rock covered in rounded, shiny black bulges, held in a hand (ASK: looks like haematite, an iron ore; if confirmed, could replace the borrowed haematite photograph in GCSE c4-extraction). Room behind blurred. Added 26 December 2026. |
+| `own-464.webp` | 960 x 1280 | Grey speckled stone held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
+| `own-465.webp` | 960 x 1280 | Grey speckled stone held in a hand (ASK what rock it is). Room behind blurred. Added 26 December 2026. |
+| `own-466.webp` | 960 x 1280 | Two pieces of pink, white and dark speckled rock with large crystals, held in a hand: granite. Possible use: igneous rock and crystal size (KS3 Earth structure). Room behind blurred. Added 26 December 2026. |
+| `own-467.webp` | 960 x 1280 | Another view of the two pieces of granite. Possible use: as above. Room behind blurred. Added 26 December 2026. |
+| `own-468.webp` | 960 x 1280 | Back of the rock with black bulges: rough brown-grey surface with a small patch of shiny crystals (ASK, with no. 463). Room behind blurred. Added 26 December 2026. |
