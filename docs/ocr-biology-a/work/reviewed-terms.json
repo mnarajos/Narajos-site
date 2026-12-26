@@ -1762,5 +1762,124 @@
     "reference": "OCR H420 5.1.5(j)",
     "ocr_paraphrase": "OCR requires adenylyl cyclase and cyclic AMP in signalling but does not state conversion from ATP here.",
     "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0108": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, calibration examples",
+    "ocr_paraphrase": "OCR describes adjusting a pH meter to a buffer of known pH and comparing an eyepiece graticule with a stage micrometer.",
+    "reason": "The source supports this comparison."
+  },
+  "SCI-0128": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook, graph types",
+    "ocr_paraphrase": "OCR gives eye colour as data with named, discrete categories; it does not separately define categoric variable in this passage.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0131": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M1.7",
+    "ocr_paraphrase": "OCR distinguishes correlation from causation but does not directly define causation in the cited passage.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0207": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook, histograms",
+    "ocr_paraphrase": "OCR describes continuous data such as height, weight and age as values measurable across a range.",
+    "reason": "The source supports this comparison."
+  },
+  "SCI-0257": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook, bar charts",
+    "ocr_paraphrase": "OCR explains that discrete numerical data such as offspring counts have specific permitted values with no intermediate values.",
+    "reason": "The source supports this comparison."
+  },
+  "SCI-0241": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, line graphs; Biology Drawing Skills Handbook, graph axes",
+    "ocr_paraphrase": "OCR identifies the dependent variable as the quantity measured in an investigation.",
+    "reason": "The source supports this comparison."
+  },
+  "SCI-0453": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, line graphs",
+    "ocr_paraphrase": "OCR says the independent variable is usually manipulated but may instead be time; this passage does not state the full definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0532": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, Appendix 3 Useful terms",
+    "ocr_paraphrase": "OCR defines measurement error as the difference between an individual measurement and the true or accepted reference value.",
+    "reason": "The source supports this comparison."
+  },
+  "SCI-0623": {
+    "classification": "OCR words it differently",
+    "confirmation": "confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, Appendix 3 Useful terms",
+    "ocr_paraphrase": "OCR describes an anomaly or outlier as a value judged outside the inherent variation of the set; the dictionary highlights distance from most results and investigation.",
+    "reason": "The source supports this comparison."
+  },
+  "SCI-0440": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.1.1(a)",
+    "ocr_paraphrase": "OCR requires experimental design but does not define hypothesis in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0349": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.1.1(a–c)",
+    "ocr_paraphrase": "OCR requires experimental design, identification of variables and control of factors; these outcomes do not use a complete definition of fair test.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0214": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 1.1.1(b–c)",
+    "ocr_paraphrase": "OCR requires identifying variables and controls in experimental design, but the cited passage does not define control variable fully.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0211": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, Appendix 3 Useful terms",
+    "ocr_paraphrase": "OCR uses a negative control as an example in evaluating validity; the passage does not define control group generally.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0423": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Practical Skills Handbook, Health and Safety",
+    "ocr_paraphrase": "OCR discusses assessing risks and hazards in laboratory work but does not give this general definition in the cited section.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0471": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M3.2",
+    "ocr_paraphrase": "OCR illustrates interpolation on a graph, but the cited example does not directly state the complete general definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0348": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M3.2",
+    "ocr_paraphrase": "OCR discusses extending a graph to estimate an intercept; the cited text does not state the full general definition or comparative certainty.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0505": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR Biology Mathematical Skills Handbook M3.2",
+    "ocr_paraphrase": "OCR describes constructing a best-fit line to identify trends; the cited passage does not establish every detail of the dictionary definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
   }
 }
