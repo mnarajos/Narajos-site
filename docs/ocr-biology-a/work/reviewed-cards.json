@@ -1450,5 +1450,197 @@
     "confirmation": "not confirmed",
     "reference": "OCR H420 5.1.2(d)",
     "note": "OCR requires ADH action on collecting ducts but does not give the full reabsorption mechanism here."
+  },
+  "hormones-3": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.1.5(j)",
+    "note": "OCR requires the fight-or-flight response and adrenaline signalling but does not state its blood-glucose effect in this outcome."
+  },
+  "hormones-6": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.1.5(b–c)",
+    "note": "OCR requires auxin roles but does not name IAA or this elongation effect in these outcomes."
+  },
+  "hormones-7": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.1.5(j)",
+    "note": "OCR names cyclic AMP as a second messenger in adrenaline signalling but does not specify the liver in this outcome."
+  },
+  "hormones-8": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.1.3(d)",
+    "note": "OCR requires cholinergic synapses but does not name acetylcholine in this outcome."
+  },
+  "where-1": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.2.2(c)",
+    "note": "OCR requires the site of glycolysis but does not identify the cytoplasm in this outcome."
+  },
+  "where-2": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.2.2(d)",
+    "note": "OCR requires the site of the link reaction but does not name the mitochondrial matrix in this outcome."
+  },
+  "where-4": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.2.2(g)",
+    "note": "OCR requires the site of oxidative phosphorylation and roles of mitochondrial cristae but does not explicitly name the inner membrane here."
+  },
+  "where-5": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.2.2(i)",
+    "note": "OCR requires anaerobic respiration in mammals but does not name the site or lactate in this outcome."
+  },
+  "where-8": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.3(g)",
+    "note": "OCR requires transcription but does not name its eukaryotic location in this outcome."
+  },
+  "where-10": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.3(g)",
+    "note": "OCR requires translation and ribosomal RNA but does not explicitly state the location in this outcome."
+  },
+  "where-11": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.1(g),(i)",
+    "note": "OCR requires Golgi apparatus function and protein secretion but does not state the whole clue in this outcome."
+  },
+  "where-12": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.1(g)",
+    "note": "OCR requires the structure and function of smooth ER but does not name lipid synthesis in this outcome."
+  },
+  "where-13": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 3.1.1(b–c)",
+    "note": "OCR names alveoli as mammalian gas-exchange surfaces."
+  },
+  "where-14": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 3.1.1(f)",
+    "note": "OCR requires the functions of gill lamellae in bony-fish ventilation and gas exchange but does not state the full clue here."
+  },
+  "where-16": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.1.2(c)",
+    "note": "OCR requires nephron structure and ultrafiltration but does not name the glomerulus in this outcome."
+  },
+  "where-17": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.1.2(c)",
+    "note": "OCR requires selective reabsorption in nephrons but does not specify the proximal tubule or all glucose and amino acids here."
+  },
+  "where-18": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 June 2024 H420/01 Q18(d) mark scheme",
+    "note": "OCR credits ADH action on collecting-duct cells and increased collecting-duct permeability."
+  },
+  "where-19": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 June 2024 H420/01 Q18(d) mark scheme",
+    "note": "OCR identifies hypothalamic osmoreceptors detecting blood water-potential changes."
+  },
+  "where-20": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 June 2024 H420/01 Q18(d) mark scheme",
+    "note": "OCR credits ADH travelling to and release from the posterior pituitary."
+  },
+  "where-21": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 3.1.2(g)",
+    "note": "OCR requires the sinoatrial node in cardiac initiation but does not state the answer explicitly here."
+  },
+  "where-22": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.1.3(c)",
+    "note": "OCR requires myelinated action-potential transmission but does not name the nodes of Ranvier here."
+  },
+  "where-23": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.1.5(l)",
+    "note": "OCR requires skeletal-muscle structure and contraction but does not describe sarcoplasmic-reticulum calcium storage here."
+  },
+  "where-24": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.1.3(d)",
+    "note": "OCR requires cholinergic synapses but does not state where acetylcholine is hydrolysed in this outcome."
+  },
+  "where-25": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.1.4(d)",
+    "note": "OCR requires blood-glucose regulation and the liver but does not state the glycogen-breakdown mechanism in this outcome."
+  },
+  "where-27": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.1.5(b–c)",
+    "note": "OCR requires auxin and apical dominance but does not name IAA production in shoot tips here."
+  },
+  "where-28": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 6.3.1(c)",
+    "note": "OCR requires Rhizobium in nitrogen recycling but does not describe its location in legume root nodules here."
+  },
+  "where-29": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 3.1.3(b),(d)",
+    "note": "OCR requires xylem in plant vascular systems and water transport but does not directly state the full location clue here."
+  },
+  "where-30": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 3.1.3(f)",
+    "note": "OCR specifies transport of assimilates, especially sucrose, in phloem."
+  },
+  "ions-8": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.3(a–c)",
+    "note": "OCR requires nucleotide structures and specifically includes inorganic phosphate in ATP and ADP; the outcome does not explicitly state all listed molecules."
+  },
+  "ions-10": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.1.3(d)",
+    "note": "OCR requires cholinergic synapses and neurotransmitter action but does not describe calcium-triggered vesicle fusion here."
+  },
+  "ions-11": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 5.1.5(l)",
+    "note": "OCR requires muscle contraction and sliding filaments but does not identify calcium or tropomyosin in this outcome."
+  },
+  "ions-15": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 2.1.2(p)",
+    "note": "OCR requires nitrate ions in biological processes but does not specify uptake and conversion to amino acids in this outcome."
   }
 }
