@@ -423,3 +423,5 @@ Second teacher review (26 December 2026). Route, ribosome, ER and enzyme-sorting
 
 Third teacher review (26 December 2026). Valve diagram redrawn with the atrium, contracting wall and pressures; circulation diagram with lungs, trachea and an arching aorta; oxygen route with several respiring tissue cells.
 Fluke and hydatid figures redrawn as full life cycles with where each can be broken (stages checked against CDC DPDx); ribosome formation and ER figures simplified.
+
+- 2026-12-26: redrew eight F170/F171 diagrams for a clear single point (inflamed joint, oocyte, alveolar barrier, Toxoplasma routes, activity and breathlessness, curative and supportive care, starting movement, risk prevention); removed stick figures from these.
