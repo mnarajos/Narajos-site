@@ -647,6 +647,12 @@ jobs:
         run: |
           node scripts/check-alevel-sugar-choice-hints.mjs
           node scripts/check-alevel-sugar-format-hints.mjs
+      - name: Test OCR microscopy Revise
+        run: |
+          node scripts/check-ocr-microscopy-revise-browser.mjs
+          node scripts/check-ocr-microscopy-revise-bank-browser.mjs
+          node scripts/check-ocr-microscopy-revise-session.mjs
+          node scripts/check-ocr-microscopy-revise-resume.mjs
       - name: Test genetic crosses practice
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support

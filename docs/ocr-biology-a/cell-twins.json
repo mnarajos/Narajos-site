@@ -23,7 +23,14 @@
       "challengeFile": "public/ocr-biology-a/cells/microscopy/challenge.js",
       "examTipsFile": "public/ocr-biology-a/cells/microscopy/exam-tips.js",
       "reviseReviewFile": "data/ocr-biology-a/cells/microscopy-revise-review.json",
-      "generator": "amag"
+      "generator": "amag",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-microscopy-revise.mjs"
+      ]
     },
     {
       "id": "eukaryotic",
