@@ -1693,9 +1693,9 @@
   },
   "confused-13": {
     "finding": "same wording works",
-    "confirmation": "confirmed",
+    "confirmation": "not confirmed",
     "reference": "OCR H420 June 2025 H420/03 Q4(b) mark scheme",
-    "note": "OCR credits joining exons or coding mRNA after removal of introns in RNA processing; the clue is compatible with that context."
+    "note": "OCR credits joining exons or coding mRNA in this question; the cited passage does not establish that every exon codes amino acids."
   },
   "confused-14": {
     "finding": "same wording works",
