@@ -14,16 +14,16 @@ const arrow = (x1, y1, x2, y2, colour = K) => {
 };
 
 // Displayed formulae. An atom is a letter; a bond is a line that stops short of both letters.
-const atom = (x, y, symbol) => lab(x, y + 6.5, symbol, "middle", 19);
-const bond = (x1, y1, x2, y2, order = 1) => {
+const atom = (x, y, symbol, colour = K) => lab(x, y + 6.5, symbol, "middle", 19).replace(`fill="${K}"`, `fill="${colour}"`);
+const bond = (x1, y1, x2, y2, order = 1, colour = BOND) => {
   const length = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / length, uy = (y2 - y1) / length, gap = 10;
-  return (order === 2 ? [-3, 3] : [0]).map(s => path(`M${x1 + ux * gap - uy * s} ${y1 + uy * gap + ux * s}L${x2 - ux * gap - uy * s} ${y2 - uy * gap + ux * s}`, BOND, 2)).join("");
+  return (order === 2 ? [-3, 3] : [0]).map(s => path(`M${x1 + ux * gap - uy * s} ${y1 + uy * gap + ux * s}L${x2 - ux * gap - uy * s} ${y2 - uy * gap + ux * s}`, colour, 2)).join("");
 };
-// A row of carbon atoms, each with hydrogen above and below, starting at x.
-const chain = (x, y, carbons, step = 34) => Array.from({ length: carbons }, (_, i) => {
-  const cx = x + i * step;
-  return atom(cx, y, "C") + atom(cx, y - 30, "H") + atom(cx, y + 30, "H") + bond(cx, y, cx, y - 30) + bond(cx, y, cx, y + 30) + (i ? bond(cx - step, y, cx, y) : "");
-}).join("");
+// Homologous series: the functional group keeps one colour; each added CH2 gets a new one and keeps it.
+const GROUP = "#c02626", ADDED = ["#1d63c4", "#1d7a3a", "#7b35a8"];
+// One CH2 (or the first carbon), with the bond joining it to the atom on its right.
+const link = (x, y, colour, lineColour) => atom(x, y, "C", colour) + atom(x, y - 30, "H", colour) + atom(x, y + 30, "H", colour) +
+  bond(x, y, x, y - 30, 1, lineColour) + bond(x, y, x, y + 30, 1, lineColour) + bond(x, y, x + 34, y, 1, lineColour);
 
 export function nanoCubes() {
   const cube = (x, y, s, d) => path(`M${x} ${y}h${s}v${s}h${-s}z`, EDGE, 1.6, "#cfe0ee") + path(`M${x} ${y}l${d} ${-d}h${s}l${-d} ${d}z`, EDGE, 1.6, "#e6f0f8") + path(`M${x + s} ${y}l${d} ${-d}v${s}l${-d} ${d}z`, EDGE, 1.6, "#a9c3da");
@@ -49,11 +49,11 @@ export function atomEconomySplit() {
 export function simpleCell() {
   return picture("A simple cell",
     diagram("A strip of zinc and a strip of copper stand in a beaker of electrolyte. Wires join the two metals to a voltmeter.",
-      path("M64 110V250q0 14 14 14H242q14 0 14 -14V110", EDGE, 3) + `<rect x="66" y="150" width="188" height="112" fill="#d6eaf6" opacity=".8"/>` +
-      `<rect x="100" y="90" width="26" height="150" fill="#aeb6bd" stroke="${BOND}"/><rect x="194" y="90" width="26" height="150" fill="#d98a55" stroke="${BOND}"/>` +
-      path("M113 90V40H138M182 40H207V90", BOND, 2.4) + dot(160, 40, 22, "#fff", BOND) + lab(160, 47, "V", "middle", 20) + lab(160, 12, "voltmeter") +
-      lab(8, 82, "zinc", "start") + lead(46, 80, 104, 110) + lab(312, 82, "copper", "end") + lead(268, 80, 216, 110) +
-      lab(160, 296, "electrolyte") + lead(160, 280, 160, 222), 320, 306),
+      path("M62 146V264q0 14 14 14H244q14 0 14 -14V146", EDGE, 3) + `<rect x="64" y="168" width="192" height="108" fill="#d6eaf6" opacity=".8"/>` +
+      `<rect x="80" y="90" width="26" height="164" fill="#aeb6bd" stroke="${BOND}"/><rect x="214" y="90" width="26" height="164" fill="#d98a55" stroke="${BOND}"/>` +
+      path("M93 90V40H138M182 40H227V90", BOND, 2.4) + dot(160, 40, 22, "#fff", BOND) + lab(160, 47, "V", "middle", 20) + lab(160, 12, "voltmeter") +
+      lab(8, 116, "zinc", "start") + lead(44, 111, 82, 111) + lab(312, 116, "copper", "end") + lead(258, 111, 238, 111) +
+      lab(160, 226, "electrolyte"), 320, 288),
     "The two metals must be different. The further apart they are in the reactivity series, the larger the voltage.");
 }
 
@@ -77,27 +77,33 @@ export function bromineWaterTest() {
 }
 
 export function alcoholFormulae() {
-  const names = ["methanol", "ethanol", "propanol", "butanol"];
+  const names = ["methanol", "ethanol", "propanol", "butanol"], o = 182;
   return picture("The first four alcohols",
-    diagram("Displayed formulae of methanol, ethanol, propanol and butanol, with one, two, three and four carbon atoms. Each has an O H group on the end carbon.",
+    diagram("Displayed formulae of methanol, ethanol, propanol and butanol, lined up by the O H group, which is in red. Each time the chain grows, the added C H 2 group has a new colour.",
       names.map((name, i) => {
-        const y = 62 + i * 122, end = 46 + i * 34;
-        return lab(312, y + 6, name, "end") + atom(12, y, "H") + bond(12, y, 46, y) + chain(46, y, i + 1) + bond(end, y, end + 34, y) + atom(end + 34, y, "O") + bond(end + 34, y, end + 64, y) + atom(end + 64, y, "H");
+        const y = 62 + i * 122, left = o - (i + 2) * 34;
+        const chainParts = Array.from({ length: i + 1 }, (_, k) => {
+          const colour = k ? ADDED[k - 1] : K;
+          return link(o - (k + 1) * 34, y, colour, k ? colour : BOND);
+        }).join("");
+        return lab(312, y + 6, name, "end") + atom(left, y, "H") + bond(left, y, left + 34, y) + chainParts +
+          atom(o, y, "O", GROUP) + atom(o + 30, y, "H", GROUP) + bond(o, y, o + 30, y, 1, GROUP);
       }).join(""), 320, 470),
-    "Each one has the –OH functional group. Each has one more carbon atom than the one above.");
+    "The red –OH functional group stays the same. Each new colour is one more CH₂ group.");
 }
 
 export function acidFormulae() {
-  const names = ["methanoic acid", "ethanoic acid", "propanoic acid", "butanoic acid"];
+  const names = ["methanoic acid", "ethanoic acid", "propanoic acid", "butanoic acid"], c = 148;
   return picture("The first four carboxylic acids",
-    diagram("Displayed formulae of methanoic, ethanoic, propanoic and butanoic acid. Each ends in a carbon atom with a double bond to one oxygen atom and a single bond to an O H group.",
+    diagram("Displayed formulae of methanoic, ethanoic, propanoic and butanoic acid, lined up by the C O O H group, which is in red. Each time the chain grows, the added C H 2 group has a new colour.",
       names.map((name, i) => {
-        const y = 66 + i * 134, c = 46 + i * 34;
-        const group = atom(c, y, "C") + atom(c, y - 32, "O") + bond(c, y, c, y - 32, 2) + atom(c + 34, y, "O") + bond(c, y, c + 34, y) + atom(c + 64, y, "H") + bond(c + 34, y, c + 64, y);
-        const rest = i ? atom(12, y, "H") + bond(12, y, 46, y) + chain(46, y, i) + bond(c - 34, y, c, y) : atom(12, y, "H") + bond(12, y, c, y);
-        return lab(8, y + 58, name, "start") + rest + group;
+        const y = 66 + i * 134, left = c - (i + 1) * 34;
+        const group = atom(c, y, "C", GROUP) + atom(c, y - 32, "O", GROUP) + bond(c, y, c, y - 32, 2, GROUP) + atom(c + 34, y, "O", GROUP) +
+          bond(c, y, c + 34, y, 1, GROUP) + atom(c + 64, y, "H", GROUP) + bond(c + 34, y, c + 64, y, 1, GROUP);
+        const chainParts = Array.from({ length: i }, (_, k) => link(c - (k + 1) * 34, y, ADDED[k], ADDED[k])).join("");
+        return lab(8, y + 58, name, "start") + atom(left, y, "H") + bond(left, y, left + 34, y) + chainParts + group;
       }).join(""), 320, 532),
-    "Each one has the –COOH functional group.");
+    "The red –COOH functional group stays the same. Each new colour is one more CH₂ group.");
 }
 
 export function additionPolymer() {
@@ -106,20 +112,32 @@ export function additionPolymer() {
   return picture("Making poly(ethene)",
     diagram("Many ethene molecules, each with a carbon to carbon double bond, join to make poly(ethene). The repeating unit has a single bond between its carbons, brackets around it, a bond sticking out through each bracket and a small n.",
       lab(62, 66, "n", "middle", 22) + unit(60, 2) + lab(160, 118, "ethene (monomer)") + arrow(160, 128, 160, 158) +
-      unit(218, 1) + path("M128 218H66M188 218H250", BOND, 2) + path("M102 162q-18 56 0 112M214 162q18 56 0 112", K, 2.4) + lab(236, 282, "n", "middle", 20) +
+      unit(218, 1) + bond(128, 218, 60, 218) + bond(188, 218, 256, 218) + path("M102 162q-18 56 0 112M214 162q18 56 0 112", K, 2.4) + lab(236, 282, "n", "middle", 20) +
       lab(160, 306, "poly(ethene) repeating unit"), 320, 316),
     "The double bond opens, so each carbon can bond to the next monomer. No other product is made.");
 }
 
 export function condensationPolymer() {
-  const block = (x, y, fill) => `<rect x="${x}" y="${y - 14}" width="50" height="28" rx="5" fill="${fill}" stroke="${BOND}"/>`;
+  const slab = (x, y, fill) => `<rect x="${x}" y="${y - 13}" width="38" height="26" rx="4" fill="${fill}" stroke="${BOND}"/>`;
+  const leaves = (x, y, w) => `<rect x="${x}" y="${y - 14}" width="${w}" height="28" rx="13" fill="#bfe0f7"/>`;
+  const diolFill = "#f6d79a", acidFill = "#d9c4ee";
+  // C with a double-bonded O above it.
+  const carbonyl = (x, y) => atom(x, y, "C") + atom(x, y - 32, "O") + bond(x, y, x, y - 32, 2);
+  const join = (x1, x2, y) => path(`M${x1} ${y}H${x2}`, BOND, 2);
+  const diol = y => leaves(69, y, 22) + leaves(229, y, 22) + atom(80, y, "H") + bond(80, y, 110, y) + atom(110, y, "O") + join(120, 141, y) +
+    slab(141, y, diolFill) + join(179, 200, y) + atom(210, y, "O") + bond(210, y, 240, y) + atom(240, y, "H");
+  const acid = y => leaves(36, y, 52) + leaves(232, y, 52) + atom(48, y, "H") + atom(76, y, "O") + bond(48, y, 76, y) + bond(76, y, 110, y) +
+    carbonyl(110, y) + join(120, 141, y) + slab(141, y, acidFill) + join(179, 200, y) + carbonyl(210, y) + bond(210, y, 244, y) + atom(244, y, "O") + atom(272, y, "H") + bond(244, y, 272, y);
+  const y = 250;
+  const product = `<rect x="90" y="${y - 48}" width="62" height="68" rx="9" fill="#d5f0cd"/>` +
+    join(8, 29, y) + atom(38, y, "O") + join(47, 52, y) + slab(52, y, diolFill) + join(90, 97, y) + atom(107, y, "O") + bond(107, y, 139, y) + carbonyl(139, y) +
+    join(149, 166, y) + slab(166, y, acidFill) + join(204, 221, y) + carbonyl(231, y) + join(241, 274, y) +
+    path(`M30 ${y - 50}q-14 34 0 68M258 ${y - 50}q14 34 0 68`, K, 2.4) + lab(282, y + 26, "n", "middle", 20);
   return picture("Making a polyester",
-    diagram("A diol with an O H group at each end reacts with a dicarboxylic acid with a C O O H group at each end. They join by an ester link and a molecule of water is lost.",
-      lab(30, 40, "HO") + block(52, 34, "#f6d79a") + lab(122, 40, "OH") + lab(160, 40, "+", "middle", 22) + lab(200, 40, "HOOC") + block(224, 34, "#b9d4ee") + lab(297, 40, "COOH", "middle", 15) +
-      lab(77, 74, "diol") + lab(238, 74, "dicarboxylic acid") + arrow(160, 90, 160, 126) +
-      lab(22, 168, "HO") + block(42, 162, "#f6d79a") + `<rect x="96" y="146" width="66" height="32" rx="6" fill="#d9f0d3" stroke="${BOND}"/>` + lab(129, 168, "O–CO") + block(166, 162, "#b9d4ee") + lab(244, 168, "COOH") +
-      lab(129, 212, "ester link") + lead(129, 196, 129, 180) + lab(160, 244, "+ H₂O (water)"), 320, 254),
-    "Each end can react again, so the chain keeps growing. The blocks stand for the rest of each molecule.");
+    diagram("Displayed end groups. n molecules of a diol, with an O H group at each end, react with n molecules of a dicarboxylic acid, with a C O O H group at each end. The H atoms from the diol and the O H groups from the acid, shaded, leave as water. The repeating unit of the polyester contains ester links, and 2n molecules of water are made.",
+      lab(16, 36, "n", "middle", 20) + diol(30) + lab(160, 64, "diol") + lab(160, 90, "+", "middle", 22) + lab(16, 134, "n", "middle", 20) + acid(128) + lab(160, 166, "dicarboxylic acid") +
+      arrow(160, 174, 160, 198) + product + lab(121, y + 40, "ester link") + lab(160, y + 74, "polyester repeating unit") + lab(160, y + 102, "+ 2n H₂O"), 320, 362),
+    "The shaded H and OH leave as water. Each block stands for the rest of that molecule.");
 }
 
 export function aminoAcid() {
@@ -144,7 +162,7 @@ export function flameColours() {
     diagram("Five flames: lithium crimson, sodium yellow, potassium lilac, calcium orange-red and copper green.",
       flame(56, 70, "#c4123b", "lithium", "crimson") + flame(160, 70, "#f6c515", "sodium", "yellow") + flame(264, 70, "#b58bd6", "potassium", "lilac") +
       flame(105, 250, "#e8582a", "calcium", "orange-red") + flame(215, 250, "#2f9e5b", "copper", "green"), 320, 354),
-    "The colours on a screen are only a guide to the real flames.");
+    "Learn these exact colour words for the exam.");
 }
 
 export function lineSpectra() {
@@ -167,10 +185,23 @@ export function polymerChains() {
 }
 
 export function phosphateRock() {
-  const rows = [["nitric acid", ["phosphoric acid +", "calcium nitrate"]], ["sulfuric acid", ["single", "superphosphate"]], ["phosphoric acid", ["triple", "superphosphate"]]];
-  return picture("Treating phosphate rock",
-    diagram("Phosphate rock is treated with one of three acids. Nitric acid gives phosphoric acid and calcium nitrate. Sulfuric acid gives single superphosphate. Phosphoric acid gives triple superphosphate.",
-      box(60, 4, 200, 40, ["phosphate rock"], "#eee8dc") + path("M160 44V54H12V244", K, 2) +
-      rows.map(([acid, result], i) => { const y = 84 + i * 80; return arrow(12, y, 30, y) + box(32, y - 22, 118, 44, acid.split(" "), "#fdf0c4") + arrow(152, y, 172, y) + box(174, y - 26, 144, 52, result, "#dcefd9"); }).join(""), 320, 274),
-    "Phosphate rock is insoluble, so plants cannot take it in until it has been processed.");
+  // Each card: the acid added to the rock, the salts made, and why they matter.
+  const cards = [
+    ["nitric acid", ["calcium nitrate + phosphoric acid"], ["Calcium nitrate supplies nitrogen.", "Phosphoric acid + ammonia gives", "ammonium phosphate (N and P)."]],
+    ["sulfuric acid", ["calcium phosphate + calcium sulfate"], ["Called single superphosphate.", "A fertiliser that supplies phosphorus."]],
+    ["phosphoric acid", ["calcium phosphate"], ["Called triple superphosphate.", "A fertiliser with more phosphorus."]]
+  ];
+  let top = 74;
+  const drawn = cards.map(([acid, made, uses]) => {
+    const y = top, height = 122 + uses.length * 19;
+    top += height + 10;
+    return `<rect x="6" y="${y}" width="308" height="${height}" rx="10" fill="#fff" stroke="#c5ced6"/>` +
+      box(14, y + 10, 124, 40, ["phosphate rock"], "#eee8dc") + lab(152, y + 37, "+", "middle", 22) + box(166, y + 10, 140, 40, [acid], "#fdf0c4") +
+      arrow(160, y + 54, 160, y + 74) + box(14, y + 76, 292, 34, made, "#dcefd9") +
+      uses.map((words, i) => lab(160, y + 130 + i * 19, words, "middle", 15)).join("");
+  }).join("");
+  return picture("Making fertilisers from phosphate rock",
+    diagram("Acid is added to phosphate rock. Nitric acid makes calcium nitrate and phosphoric acid; the phosphoric acid is reacted with ammonia to make ammonium phosphate. Sulfuric acid makes calcium phosphate and calcium sulfate, called single superphosphate. Phosphoric acid makes calcium phosphate, called triple superphosphate.",
+      lab(160, 22, "Phosphate rock is insoluble, so plants") + lab(160, 44, "cannot use it. Adding acid fixes this.") + drawn, 320, top),
+    "NPK fertilisers need phosphorus in a soluble form that plant roots can take in.");
 }

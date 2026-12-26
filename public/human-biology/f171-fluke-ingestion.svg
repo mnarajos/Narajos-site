@@ -1,10 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="280" height="305" viewBox="0 0 280 305" role="img">
- <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0v6l6-3Z" fill="#344958"/></marker></defs><rect width="280" height="305" rx="12" fill="#f4f8f7"/><g font-family="system-ui,sans-serif" fill="#233e4c" text-anchor="middle">
- <text x="140" y="24" font-size="17" font-weight="700">Fasciola: a possible route</text><text x="140" y="51" font-size="14">Freshwater plant · schematic</text>
- <path d="M22 170q20-8 40 0t40 0v28H22Z" fill="#d9eef4" stroke="#537a94" stroke-width="2"/>
- <path d="M62 169v-62m0 27q-28-1-29-27q27 0 29 27m0-13q27-1 29-27q-27 0-29 27" fill="#a6d3ab" stroke="#4b8361" stroke-width="3"/>
- <g fill="#a76125"><circle cx="43" cy="118" r="4"/><circle cx="80" cy="108" r="4"/></g><text x="62" y="226" font-size="14">Contaminated</text><text x="62" y="246" font-size="14">raw plant</text>
- <circle cx="218" cy="128" r="27" fill="#efc8b7" stroke="#a65f5b" stroke-width="2"/><path d="M203 141h14" stroke="#a65f5b" stroke-width="2"/>
- <path d="M105 127h77" stroke="#344958" stroke-width="2" marker-end="url(#a)"/><text x="218" y="190" font-size="14">Swallowed</text>
- <text x="140" y="278" font-size="14">Not every plant is contaminated.</text></g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="282" viewBox="0 0 280 282" role="img" aria-labelledby="title desc">
+<title id="title">How a liver fluke gets into a person</title><desc id="desc">Liver fluke larvae on raw watercress are eaten, and adult flukes then live in the bile ducts of the liver.</desc>
+<defs><marker id="k" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#111"/></marker></defs>
+<rect width="280" height="282" rx="12" fill="#f5faf9"/>
+<g font-family="system-ui,sans-serif"><rect x="30" y="14" width="220" height="58" rx="12" fill="#e3f1e4" stroke="#5b7480" stroke-width="2"/><text x="140" y="39" font-size="15" font-weight="600" text-anchor="middle" fill="#203c49">fluke larvae on</text><text x="140" y="59" font-size="15" font-weight="600" text-anchor="middle" fill="#203c49">raw watercress</text><path d="M140 74V106" stroke="#111" stroke-width="2.5" fill="none" marker-end="url(#k)"/><rect x="30" y="112" width="220" height="58" rx="12" fill="#fbeee7" stroke="#5b7480" stroke-width="2"/><text x="140" y="137" font-size="15" font-weight="600" text-anchor="middle" fill="#203c49">a person eats</text><text x="140" y="157" font-size="15" font-weight="600" text-anchor="middle" fill="#203c49">the watercress</text><path d="M140 172V204" stroke="#111" stroke-width="2.5" fill="none" marker-end="url(#k)"/><rect x="30" y="210" width="220" height="58" rx="12" fill="#f3e2d8" stroke="#5b7480" stroke-width="2"/><text x="140" y="235" font-size="15" font-weight="600" text-anchor="middle" fill="#203c49">flukes live in the</text><text x="140" y="255" font-size="15" font-weight="600" text-anchor="middle" fill="#203c49">bile ducts of the liver</text></g></svg>

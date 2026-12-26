@@ -239,6 +239,16 @@ Also used again: `dna-double-helix-model` in GCSE Learn `b6-dnastructure`, after
 
 Also used again: `hydrochloric-acid-bottle-hazards` in `c3-molar`, `leaf-starch-iodine` in `c7-natural`, `rusty-chain-in-rain` in `c10-corrosion`, `bronze-lion-statue` in `c10-alloys`.
 
+### GCSE Learn pictures added 26 December 2026: Triple Physics
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `contributed-photos/insulated-can-and-stop-clock.webp` (750 x 1000) | Photo bank `meade-b2-025.webp` | Mr R Meade | With permission | Re-encoded | GCSE Learn `p1-insulators`, after part 1 |
+
+Also used again: `granite-and-gneiss` in `p4-background`, `crash-test-belt-and-airbag` in `p5-impulse`, `rainbow-in-waterfall-spray` in `p6-colour`, `infrared-camera-and-screen` in `p6-blackbody`.
+
+Sixteen original drawings for the same lessons are in `assets/gcse-learn-physics-triple-drawings.js`.
+
 ### GCSE Learn pictures added 23 December 2026: cells and temperature changes
 
 | File | Source | Creator | Licence | Changes | Used in |
@@ -797,3 +807,7 @@ New original figures, drawn by script. All data are examples:
 Dr Narajos' own photographs (credit "Author's own photograph"), cropped, bank nos. 429 to 432 and 438 to 440: `plaque-nerve-impulses`, `plaque-ivf-first-fertilisation`, `echidna-skeleton-red-list-label`, `hermit-crab-and-empty-shell`, `food-jar-hamburger`, `food-jar-pineapple`, `food-jar-kiwi` (all `.webp` in `public/assets/own-photos/`).
 
 `newton-apple-tree.webp` (bank no. 435, the owner's own photograph, added 26 December 2026) is a tree grown from the one at Woolsthorpe Manor; the owner identified it.
+
+### Tardigrade clip, fossil fish and shore and field photographs: added 26 December 2026
+
+Dr Narajos' own material, bank nos. 446, 452, 456 and 459: `fossil-fish-on-slab` (cropped to leave out the person holding it, turned so the label reads), `sea-lily-fossil-in-rock`, `barnacles-covering-rocks`, `bull-grazing-hillside` (credit "Author's own photograph"), and the clip `own-tardigrade-under-microscope` (credit "Author's own video", no sound). The fish is named as on its printed label.

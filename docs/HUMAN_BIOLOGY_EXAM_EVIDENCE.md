@@ -414,3 +414,9 @@ Photograph readability and direct links (25 December 2026). Fifteen picture ques
 Drawn question figures at phone size (25 December 2026). The 37 drawn figures used by F170 and F171 questions were viewed at 390 px. Two were changed: the blood-pressure reading on the cuff monitor was enlarged, and two thin fibres that stopped short of the chromosomes were removed from the anaphase cell, with the remaining fibres darkened. Question ids, answers and scopes are unchanged.
 
 Lesson figures at phone size (26 December 2026). The 309 photographs and diagrams shown in the F170 and F171 lessons were viewed at 390 px. Labels were enlarged in the heart chambers, female reproductive system, hiatus hernia and teaching line graphs, and on the generated watercress image. The pancreas electron micrograph question now says that particles line the membranes, because they cannot be seen at phone width.
+
+Teacher review of lesson diagrams (26 December 2026). Redrawn: heart chambers (whole septum shown), female reproductive system (label lines, not arrows), hiatus hernia (shared labels, junction marked, type explained), pulmonary valve (open and closed), double circulation (heart, lungs and body), oxygen route (alveolus, capillary, cell). Line graphs have tick marks, fuller axis titles, and the growth graph uses hours.
+
+Second teacher review (26 December 2026). Route, ribosome, ER and enzyme-sorting figures redrawn with less text. The fictional cyst scan drawing removed; the real Radiopaedia CT and specimen remain. A lesson now shows each drawing once.
+
+Second teacher review (26 December 2026). Route, ribosome, ER and enzyme-sorting figures redrawn with less text. The fictional cyst scan drawing removed; the real Radiopaedia CT and specimen remain. A lesson now shows each drawing once.

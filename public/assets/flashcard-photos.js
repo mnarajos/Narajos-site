@@ -182,6 +182,9 @@ var PHOTOS={
  chambers:["/assets/flashcard-photos/spiral-with-chambers.webp",515,530,"A flat piece of dark rock with a large spiral shell shape in it, divided into small chambers.","own"],
  spread:["/assets/flashcard-photos/spread-purple-rods.webp",900,640,"Light micrograph of many separate, short, purple rods of different lengths, spread out on a pale background.","own"],
  darkpatch:["/assets/flashcard-photos/leaf-blue-black-patch.webp",800,800,"A yellow-green leaf on a white tile. One large area near its edge is blue-black.","own"],
+ sealily:["/assets/own-photos/sea-lily-fossil-in-rock.webp",499,488,"A slab of dark brown rock with the shape of a feathery head on a long, ridged stalk.","own"],
+ barnacles:["/assets/own-photos/barnacles-covering-rocks.webp",960,720,"Rocks on a shore that are covered almost completely in small, closely packed barnacles.","own"],
+ bull:["/assets/own-photos/bull-grazing-hillside.webp",960,720,"A brown bull eating grass in a field below a rocky hill.","own"],
  mixedplants:["/assets/flashcard-photos/nettles-and-brambles.webp",900,804,"Many plants growing close together: some with toothed, pointed leaves, some with red and black berries, and some with white flowers.","own"],
  drooping:["/assets/flashcard-photos/drooping-leaves.webp",900,643,"Large green leaves of a plant in a pot hang limply over the edge of a shelf.","own"],
  fivehens:["/assets/flashcard-photos/five-different-hens.webp",900,521,"Five hens on grass. One is speckled brown and white, one is white and three are orange-brown.","own"],
@@ -227,7 +230,7 @@ var CARDS={
   {key:"heart",deck:"b2",clue:"This organ is mostly muscle. It pumps blood to the lungs and to the rest of the body. What is it called?",answer:"Heart",also:["the heart"],photos:["pumping"]},
   {key:"vaccine",deck:"b3",clue:"A small amount of a dead or inactive pathogen is injected, so that white blood cells produce antibodies. What is this called?",answer:"Vaccination",also:["vaccine", "a vaccine", "vaccinating", "immunisation", "immunization"],photos:["injection"]},
   {key:"pill",deck:"b5",clue:"These tablets contain hormones that inhibit FSH, so that no eggs mature. What type of tablet are they?",answer:"Contraceptive pill",also:["oral contraceptive", "oral contraceptives", "contraceptive pills", "contraceptive", "the pill"],photos:["pills"]},
-  {key:"fossil",deck:"b6",clue:"These are the preserved remains of an animal that lived millions of years ago. They were found in rock. What are remains like this called?",answer:"Fossils",also:["a fossil", "fossil"],photos:["coiledshell", "chambers"]},
+  {key:"fossil",deck:"b6",clue:"These are the preserved remains of an animal that lived millions of years ago. They were found in rock. What are remains like this called?",answer:"Fossils",also:["a fossil", "fossil"],photos:["coiledshell", "chambers", "sealily"]},
   {key:"natselect",deck:"b6",clue:"On this pale surface, the pale moth is less likely to be eaten, so it is more likely to pass on its alleles. What is this process called?",answer:"Natural selection",also:[],photos:["mothpair"]},
   {key:"decomposer",deck:"b7",clue:"This fungus breaks down dead material and returns mineral ions to the soil. What name is given to organisms that do this?",answer:"Decomposers",also:["decomposer"],photos:["treebase"]},
   {key:"producer",deck:"b7",clue:"This green alga makes its own glucose by photosynthesis, so it can start a food chain. What name is given to organisms like this?",answer:"Producers",also:["producer"],photos:["greenalga"]},
@@ -294,6 +297,8 @@ var CARDS={
   {key:"decayjar",deck:"b7",clue:"This food has been shut in a jar for a long time, and bacteria and fungi are breaking it down. What is this process called?",answer:"decay",also:["decomposition","rotting","decaying","decomposing"],photos:["burgerjar","kiwijar","pineapplejar"]},
   {key:"shellfight",deck:"b7",clue:"Hermit crabs live in empty sea snail shells and often fight each other for one. What is this struggle for a resource called?",answer:"competition",also:["intraspecific competition"],photos:["hermit"]},
   {key:"competition",deck:"b7",clue:"Nettles, brambles and other plants are growing close together here. They all need light, space, water and mineral ions from the soil. What is this interaction called?",answer:"Competition",also:["interspecific competition", "competing"],photos:["mixedplants"]},
+  {key:"space",deck:"b7",clue:"These small animals, called barnacles, cover almost every part of the rocks. Each one needs a place to attach itself. What resource are they competing with each other for?",answer:"Space",also:["a space", "space to attach", "room"],photos:["barnacles"]},
+  {key:"primcons",deck:"b7",clue:"This bull is eating grass, which is a producer. In a food chain, what name is given to an animal that eats producers?",answer:"Primary consumer",also:["a primary consumer", "primary consumers", "herbivore"],photos:["bull"]},
   {key:"trachea",deck:"b2",clue:"Air passes through this wide tube on its way to the bronchi. The curved, blue-grey band is a ring of cartilage, which keeps the tube open. What is the tube called?",answer:"Trachea",also:["the trachea", "windpipe"],photos:["paleband"]}
  ],
  alevel:[

@@ -14,7 +14,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 
 - **Picking up an unplaced clip.** "Possible use" notes are suggestions, not instructions. Check `public/assets/lesson-animation.js` and the lesson files first, watch the clip before captioning, apply the places and blur rules, check AQA wording, and update this file with where it was placed. Clips play muted.
 
-## Files (63)
+## Files (65)
 
 | File | Size (px) | Length | What is shown |
 | --- | --- | --- | --- |
@@ -87,6 +87,8 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 Also placed 20 December 2026: paper recycling bin (GCSE Chemistry recycling) and snow falling on a road at dusk (GCSE Physics stopping distance).
 
 Added 20 December 2026, credit "Author's own video": zip wire ride and rope swing into a net (GCSE Physics energy transfers between gravitational potential and kinetic stores), UV torch fluorescence (GCSE Physics uses of ultraviolet), crowd shadows and fish tank surface reflection (KS3 light and sound). The people in the zip wire and rope clips are the site owner and a friend, who agreed to appear; they are not blurred. Snibston Discovery Park (a local heritage site, a former colliery museum) may be named in a caption: Dr Narajos asked for this on 20 December 2026 for his colliery clip, which is not banked yet. Other museums, buildings, homes and gardens still get no place.
+| `own-tardigrade-under-microscope.mp4` | 720 x 960 | 10.7 s | a tardigrade (water bear) seen through a light microscope, cropped from the longer clip. Placed: GCSE `b1-micro`. Added 26 December 2026. |
+| `own-tardigrade-full-length.mp4` | 480 x 854 | 101.4 s | the whole recording of the same tardigrade at a smaller size. Not placed. Added 26 December 2026. |
 
 Placed with the credit "Author's own video" (linking to /terms/): seedlings turning in a time-lapse (A-level tropisms), fallow deer in the rut (A-level species and courtship), thermal imaging camera (A-level homeostasis; a still from it is in GCSE Physics `p6-uses` as `infrared-camera-and-screen.webp`), locust on glass (A-level insect gas exchange). Drawn model animations carry no credit.
 

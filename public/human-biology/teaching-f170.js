@@ -310,16 +310,16 @@ window.KeystoneHumanLessons = {
       explain: ["Binary fission produces two daughter cells. It is asexual, so the daughter cells are identical to the parent unless a mutation occurs. A population increases when more cells are added than lost. A constant viable count can conceal simultaneous division and death.",
         "Natality is the rate at which new cells are formed. Mortality is the rate at which cells die. In exponential growth, natality is higher than mortality. In the stationary phase, they are about equal. In the death phase, mortality is higher.",
         "Some bacteria also have sex pili. A sex pilus is a thin tube that joins two bacterial cells so that DNA can pass from one to the other. This is not reproduction, because no new cell is made."],
-      graph: {times: [0, 1, 2, 3, 4, 5, 6], values: [2, 2, 4, 6, 6, 6, 5], scaleMax: 8,
-        xLabel: "Time (intervals)", yLabel: "Log₁₀ viable count", caption: "Illustrative microbial population graph"},
+      graph: {times: [0, 2, 4, 6, 8, 10, 12], values: [2, 2, 4, 6, 6, 6, 5], scaleMax: 8,
+        xLabel: "Time (hours)", yLabel: "Log₁₀ viable count of bacteria", yLines: ["Log₁₀ viable count", "of bacteria"], caption: "Illustrative microbial population graph"},
       nodes: ["Read the axes", "Identify each phase", "Explain the balance"],
       model: [
         "This teaching graph uses a logarithmic vertical axis. A rise from 2 to 4 means a rise from 100 to 10,000, not an increase of two cells.",
         "The first period shows little net increase (lag). The straight rising part represents exponential growth on a logarithmic scale. The later plateau is stationary phase. Then the viable count falls.",
-        "From intervals 3 to 5 the viable count remains about the same. Division could be continuing at roughly the same rate as cell death. Between 5 and 6 the net loss exceeds any new additions."
+        "From 6 to 10 hours the viable count remains about the same. Division could be continuing at roughly the same rate as cell death. Between 10 and 12 hours the net loss exceeds any new additions."
       ],
       skills: ["growth", "graph"],
-      guided: choice("At interval 5, a pupil says every cell stopped dividing when the graph first flattened. What can the graph establish?", 1,
+      guided: choice("At 10 hours, a pupil says every cell stopped dividing when the graph first flattened. What can the graph establish?", 1,
         [["No new cells were produced.", "Net count does not measure division separately from death."], ["The viable count stayed roughly constant over the plateau.", ""], ["No cells died during the plateau.", "Cells may be lost even if the total remains steady."]],
         "A horizontal line establishes little net change. It gives no separate count of divisions and deaths.", ["What does the vertical axis measure?"]),
       apply: {...written("A second dataset shows a fall from 7 to 5 on the log scale and then a plateau at 5. Explain what happened to the viable count and what the plateau cannot establish.",
@@ -592,7 +592,7 @@ window.KeystoneHumanLessons = {
       ],
       prior: ["f170/3.1.1", "Review the insulin feedback loop"],
       graph: { times: [0, 30, 60, 90, 120], values: [5, 8.8, 7.6, 6.1, 5.3], scaleMax: 12,
-        xLabel: "Time (min)", yLabel: "Glucose (mmol/L)", caption: "Fictional glucose data" },
+        xLabel: "Time (min)", yLabel: "Blood glucose (mmol/L)", caption: "Fictional glucose data" },
       nodes: ["Read the baseline", "Locate the highest reading", "Compare the late value with the baseline"],
       model: [
         "The x-axis shows time from the glucose load. The y-axis is blood glucose concentration in mmol/L. At time 0 the reading is 5.0 mmol/L.",

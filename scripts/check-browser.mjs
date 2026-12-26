@@ -671,8 +671,8 @@ try{
  assert.equal(await synapseVideo.locator("iframe").count(),0);
  await desktop.goto(base+"/human-biology/#catchup/f170/3.3.1",{waitUntil:"load"});
  const reproductiveOverview=desktop.locator(".kc-visual-art svg");
- await reproductiveOverview.getByText("Cervical canal",{exact:true}).waitFor();
- assert(await reproductiveOverview.getByText("Vagina",{exact:true}).isVisible());
+ await reproductiveOverview.getByText("cervical canal",{exact:true}).waitFor();
+ assert(await reproductiveOverview.getByText("vagina",{exact:true}).isVisible());
  await desktop.emulateMedia({reducedMotion:"reduce"});
  await desktop.goto(base+"/human-biology/#catchup/f175/a1/2",{waitUntil:"load"});
  await desktop.locator("#krp-model").waitFor({state:"visible",timeout:10000});

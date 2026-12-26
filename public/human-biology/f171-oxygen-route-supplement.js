@@ -6,7 +6,7 @@
   'use strict';
   const lesson = window.KeystoneHumanLessons?.['f171/1.2.1.oxygen'];
   if (!lesson) return;
-  const route = {src:'/human-biology/f170-oxygen-delivery.svg',width:280,height:380,compact:true,
+  const route = {src:'/human-biology/f170-oxygen-delivery.svg',width:280,height:408,compact:true,
     alt:'Oxygen in alveolar air diffuses into blood, is carried on haemoglobin in red cells and leaves the blood for a respiring tissue cell. Ventilation moves air in and out of the alveolus.',
     caption:'Follow oxygen from alveolar air into the blood and on haemoglobin to tissue. Ventilation, gas exchange and blood transport are different stages.'};
   lesson.explainDiagrams = {...lesson.explainDiagrams,0:[route]};

@@ -7,9 +7,31 @@ import { agarCubes, alphaEquation, animalCellLabelled, aqueousRules, atomLithium
 import { antibodyTwoResponses, directAlternating, energyUsefulWasted, enzymeTemperatureCurve, flemingDirections, gasCollisions, glucoseAfterMeal, halfLifeGraph, heartRateExercise, heatingTwoFlats, iodineSpottingTile, leadBromideCell, menstrualHormoneRoles, nationalGridFlow, powerTwoMotors, profileEndothermic, profileExothermic, punnettHeterozygous, threeCoreCable, velocityTimeThree } from "./gcse-learn-figures.js";
 import { alveolusCapillary, bacterialCell, carbonCycle, enzymeDenatured, insulinGeneTransfer, meiosisStages, plantTransport, reflexArc, rootHairIons, synapseChemical, thyroxineFeedback } from "./gcse-learn-biology-drawings.js";
 import { addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushWall, refractionBlock, resolveForce, skydiverGraph, springGraph, stoppingBars, trolleyCollision, waveMeasurements, waveSpeed, waveTypes, weightEarthMoon, workDoneBox, accelerationGraph, balancedMotion, forceAndMass, distanceTimeGraph, rulerDrop, vectorArrows, trolleySetup, emHarm, emUses, rippleTank, stringWaves } from "./gcse-learn-physics-drawings.js";
+import { stoppingGraph, stoppingTypicalBars } from "./gcse-learn-physics-triple-drawings.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
+  "p5-stopgraphs": [{after: 0, build: stoppingTypicalBars}, {after: 2, build: stoppingGraph}],
+  "p1-insulators": [
+    {after: 0, id: "insulated-can-and-stop-clock", title: "Testing wool as an insulator",
+      note: "The can is wrapped in wool. A thermometer and a stop-clock show how its temperature changes with time."}
+  ],
+  "p4-background": [
+    {after: 0, id: "granite-and-gneiss", title: "Rocks",
+      note: "Some rocks, such as granite (photo A), are a natural source of background radiation."}
+  ],
+  "p5-impulse": [
+    {after: 1, id: "crash-test-belt-and-airbag", title: "An air bag in a crash test",
+      note: "The air bag makes the change in momentum take longer, so the force on the dummy is smaller."}
+  ],
+  "p6-colour": [
+    {after: 0, id: "rainbow-in-waterfall-spray", title: "A rainbow",
+      note: "A rainbow shows the colours of visible light spread out. Red is at one end and violet at the other."}
+  ],
+  "p6-blackbody": [
+    {after: 0, id: "infrared-camera-and-screen", title: "Seeing infrared radiation",
+      note: "The camera at the top detects infrared radiation and the screen shows it as colours. The people's faces are hotter than the background, so they emit more infrared."}
+  ],
   "c3-molar": [
     {after: 0, id: "hydrochloric-acid-bottle-hazards", title: "A labelled concentration",
       note: "The M on this label means mol/dm³, so the label tells you how many moles of acid are in each 1 dm³."}
@@ -283,7 +305,9 @@ export const gcseLearnPhotos = {
     {after: 0, id: "ammonite", title: "A fossil ammonite",
     note: "A coiled ammonite shell from Yorkshire. The hard shell was buried and preserved in rock, so its ribbed spiral shape can still be seen millions of years later."},
     {after: 0, id: "dinosaur-footprints-colorado", title: "Dinosaur footprints",
-      note: "Footprints in rock in Colorado, USA. The ground was soft when the dinosaurs walked on it, and later it became rock. No part of a dinosaur is preserved here, only the marks that its feet made."}
+      note: "Footprints in rock in Colorado, USA. The ground was soft when the dinosaurs walked on it, and later it became rock. No part of a dinosaur is preserved here, only the marks that its feet made."},
+    {after: 1, id: "fossil-fish-on-slab", title: "A fossil fish",
+      note: "The dark shape in this rock is the outline of a fish, Cheiracanthus, which is now extinct. To leave a trace like this, a body has to be covered by mud or sand before it is eaten or rots away. That does not happen often, which is one reason the fossil record has gaps."}
   ],
   "c2-giantcov": [
     {after: 0, build: diamondStructure},
@@ -793,8 +817,8 @@ export const gcseLearnPhotos = {
   "p6-waverp": {after: 2, id: "ripple-tank-and-string-waves", title: "Two ways to measure wave speed",
     note: "A: a motor fixed to a bar makes waves in a shallow tank of water. B: a vibration generator at the left end of a stretched string makes it vibrate in loops. A rule lies along the bench so that distances can be measured."},
   "c4-extraction": [
-    {after: 0, id: "haematite-from-cumbria", title: "Haematite, an ore of iron",
-      note: "This piece of haematite is from Cumbria in England and is about 9 cm long. Haematite is a form of iron oxide. It contains enough iron to make the metal worth extracting."},
+    {after: 0, id: "haematite-kidney-ore-in-hand", title: "Haematite, an ore of iron",
+      note: "This piece of haematite has rounded bulges on its surface. It looks almost black, but it leaves a reddish-brown mark when scraped on unglazed china. Haematite is a form of iron oxide. It contains enough iron to make the metal worth extracting."},
     {after: 3, build: extractionByReactivity}
   ],
   "p4-atom": [
@@ -926,7 +950,8 @@ export const gcseLearnPhotos = {
     {after: 3, id: "toluidine-blue-drop-on-slide", title: "A drop of stain on a slide",
     note: "A drop of blue stain on a glass slide, with the bottle of stain behind and a mounted needle in front. The bottle carries hazard symbols, so wear eye protection."},
     {after: 4, id: "microscope-and-slide-on-stage", title: "The microscope and a slide on the stage",
-    note: "A: a light microscope. B: a slide with a cover slip resting on the stage under an objective lens."}
+    note: "A: a light microscope. B: a slide with a cover slip resting on the stage under an objective lens."},
+    {after: 4, animation: "own-tardigrade-under-microscope"}
   ],
   "b1-diff": {after: 1, id: "xylem-cells-thick-red-walls", title: "Specialised plant cells",
     note: "The large cells with thick, red-stained walls and empty centres are xylem cells. Smaller cells beside them have a dark nucleus."},

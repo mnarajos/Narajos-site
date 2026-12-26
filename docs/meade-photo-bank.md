@@ -171,7 +171,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b2-022.webp` | 1000 x 750 | rheostat, two meters, power supply and leads on a bench |
 | `meade-b2-023.webp` | 1000 x 719 | spring with masses beside a rule, two panels |
 | `meade-b2-024.webp` | 750 x 1000 | stop-clock beside an insulated block |
-| `meade-b2-025.webp` | 750 x 1000 | stop-clock beside an insulated block |
+| `meade-b2-025.webp` | 750 x 1000 | stop-clock beside an insulated block PLACED: GCSE Learn `p1-insulators` (`insulated-can-and-stop-clock`), 26 December 2026. |
 | `meade-b2-026.webp` | 694 x 435 | circuit diagram: cell, variable resistor, ammeter, resistor, voltmeter |
 | `meade-b2-027.webp` | 1000 x 688 | spring with masses beside a rule, two panels |
 | `meade-b2-028.webp` | 1000 x 750 | prism on a lab jack with a string above |

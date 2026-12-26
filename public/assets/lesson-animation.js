@@ -17,6 +17,13 @@
       caption: "A time-lapse of a pot of seedlings. The shoots change direction as they grow, which is a growth response to a directional stimulus.",
       description: "A pot of young seedlings with thin green stems and small leaves, filmed from the side against a white wall. In the sped-up video the shoots lean in one direction and then straighten, and the leaves lift, over about eleven seconds."
     },
+    "own-tardigrade-under-microscope": {
+      own: true, file: "/assets/own-photos/video-bank/own-tardigrade-under-microscope.mp4", poster: "/assets/own-photos/video-bank/own-tardigrade-under-microscope-poster.webp",
+      width: 720, height: 960,
+      title: "A tardigrade under a light microscope",
+      caption: "A living tardigrade, or water bear, seen through a light microscope. This tiny animal has short, stubby legs with claws. A light microscope can be used to watch living things move. The dark pointed line is not part of the animal.",
+      description: "A see-through animal with a rounded, plump body and short legs moves across a bright circle of light. Part of its body is yellow-green. It bends and turns over about eleven seconds, and goes in and out of focus."
+    },
     "own-thermal-imaging-camera": {
       own: true, file: "/assets/own-photos/video-bank/own-thermal-imaging-camera.mp4", poster: "/assets/own-photos/video-bank/own-thermal-imaging-camera-poster.webp",
       width: 720, height: 1280,
