@@ -245,9 +245,9 @@ Also used again: `hydrochloric-acid-bottle-hazards` in `c3-molar`, `leaf-starch-
 | --- | --- | --- | --- | --- | --- |
 | `contributed-photos/insulated-can-and-stop-clock.webp` (750 x 1000) | Photo bank `meade-b2-025.webp` | Mr R Meade | With permission | Re-encoded | GCSE Learn `p1-insulators`, after part 1 |
 
-Also used again: `granite-and-gneiss` in `p4-background`, `crash-test-belt-and-airbag` in `p5-impulse`, `rainbow-in-waterfall-spray` in `p6-colour`, `thermal-image-of-hand` in `p6-blackbody`.
+Also used again: `granite-and-gneiss` in `p4-background`, `crash-test-belt-and-airbag` in `p5-impulse`, `rainbow-in-waterfall-spray` in `p6-colour`, `infrared-camera-and-screen` in `p6-blackbody`.
 
-Fifteen original drawings for the same lessons are in `assets/gcse-learn-physics-triple-drawings.js`.
+Sixteen original drawings for the same lessons are in `assets/gcse-learn-physics-triple-drawings.js`.
 
 ### GCSE Learn pictures added 23 December 2026: cells and temperature changes
 

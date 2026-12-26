@@ -7,9 +7,11 @@ import { agarCubes, alphaEquation, animalCellLabelled, aqueousRules, atomLithium
 import { antibodyTwoResponses, directAlternating, energyUsefulWasted, enzymeTemperatureCurve, flemingDirections, gasCollisions, glucoseAfterMeal, halfLifeGraph, heartRateExercise, heatingTwoFlats, iodineSpottingTile, leadBromideCell, menstrualHormoneRoles, nationalGridFlow, powerTwoMotors, profileEndothermic, profileExothermic, punnettHeterozygous, threeCoreCable, velocityTimeThree } from "./gcse-learn-figures.js";
 import { alveolusCapillary, bacterialCell, carbonCycle, enzymeDenatured, insulinGeneTransfer, meiosisStages, plantTransport, reflexArc, rootHairIons, synapseChemical, thyroxineFeedback } from "./gcse-learn-biology-drawings.js";
 import { addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushWall, refractionBlock, resolveForce, skydiverGraph, springGraph, stoppingBars, trolleyCollision, waveMeasurements, waveSpeed, waveTypes, weightEarthMoon, workDoneBox, accelerationGraph, balancedMotion, forceAndMass, distanceTimeGraph, rulerDrop, vectorArrows, trolleySetup, emHarm, emUses, rippleTank, stringWaves } from "./gcse-learn-physics-drawings.js";
+import { stoppingGraph, stoppingTypicalBars } from "./gcse-learn-physics-triple-drawings.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
+  "p5-stopgraphs": [{after: 0, build: stoppingTypicalBars}, {after: 2, build: stoppingGraph}],
   "p1-insulators": [
     {after: 0, id: "insulated-can-and-stop-clock", title: "Testing wool as an insulator",
       note: "The can is wrapped in wool. A thermometer and a stop-clock show how its temperature changes with time."}
@@ -27,8 +29,8 @@ export const gcseLearnPhotos = {
       note: "A rainbow shows the colours of visible light spread out. Red is at one end and violet at the other."}
   ],
   "p6-blackbody": [
-    {after: 0, id: "thermal-image-of-hand", title: "An infrared image",
-      note: "This camera detects infrared radiation. The warmer parts of the hand emit more of it."}
+    {after: 0, id: "infrared-camera-and-screen", title: "Seeing infrared radiation",
+      note: "The camera at the top detects infrared radiation and the screen shows it as colours. The people's faces are hotter than the background, so they emit more infrared."}
   ],
   "c3-molar": [
     {after: 0, id: "hydrochloric-acid-bottle-hazards", title: "A labelled concentration",
