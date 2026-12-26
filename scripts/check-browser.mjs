@@ -367,14 +367,16 @@ try{
  assert.equal(await desktop.title(),"Learning & Teaching in Science | Narajos");
  assert(await desktop.getByRole("heading",{name:"Learning & Teaching in Science",exact:true}).isVisible());
  assert(await desktop.getByRole("heading",{name:"Choose your course",exact:true}).isVisible());
- const courseRoutes=[["KS3 Science","/ks3/"],["AQA GCSE Combined Science","/gcse/"],["AQA A-level Biology","/alevel/"],["Cambridge OCR AAQ Human Biology","/human-biology/"]];
+ const courseRoutes=[["KS3 Science","/ks3/"],["Combined Science","/gcse/?course=combined"],["Triple Science","/gcse/?course=triple"],["AQA A-level Biology","/alevel/"],["Cambridge OCR AAQ Human Biology","/human-biology/"]];
  assert.equal(await desktop.locator(".home-courses a").count(),courseRoutes.length);
  for(const [name,route] of courseRoutes){
   const card=desktop.locator(".home-courses").getByRole("link",{name,exact:true});
   assert.equal(await card.count(),1,`Missing ${name} course entrance`);
   assert.equal(await card.getAttribute("href"),route);
   await card.click();
-  await desktop.waitForURL(base+route);
+  // The GCSE page reads ?course= once, saves it and then drops it from the address.
+  await desktop.waitForURL(base+route.split("?")[0]);
+  if(route.includes("?course=")) assert.equal(await desktop.evaluate(()=>document.documentElement.dataset.gcseCourse),route.split("=")[1]);
   assert(await desktop.locator("main h1").first().isVisible(),`${name} destination did not render`);
   if(route==="/ks3/") {
    assert(await desktop.locator("#year-7 summary").isVisible());
@@ -452,7 +454,7 @@ try{
   "/alevel/muscle-contraction/", "/alevel/water-potential/", "/alevel/species-distribution/", "/teaching/simulations/cardiac-cycle/",
   "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
   "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
-  "/alevel/glucose-calibration/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/eye/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
+  "/alevel/glucose-calibration/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
   "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
  ];
  assert.equal(await desktop.locator('.simulation-list .sim-card').count(),await simulationCards.count(),"Each simulation card must be a link");

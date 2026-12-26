@@ -33,7 +33,7 @@ try {
   const errors=[];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(base+'/');
-  await page.locator('main a[href="/gcse/"]').tap();
+  await page.locator('main a[href="/gcse/?course=combined"]').tap();
   const subjects=page.getByRole('navigation',{name:'GCSE Science subjects'});
   for(const [subject,count,lastTopic] of [
     ['Biology',7,'Ecology'],['Chemistry',10,'Using resources'],['Physics',7,'Magnetism and electromagnetism']
