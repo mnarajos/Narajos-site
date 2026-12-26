@@ -1,0 +1,32 @@
+import {mkdtempSync, mkdirSync, writeFileSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join, dirname, resolve} from 'node:path';
+import {spawnSync, execFileSync} from 'node:child_process';
+const directory=mkdtempSync(join(tmpdir(),'ocr-twin-test-'));
+const check=resolve('scripts/check-ocr-cell-twins.mjs');
+const git=(...args)=>execFileSync('git',args,{cwd:directory,stdio:'ignore'});
+const put=(path,body)=>{const file=join(directory,path);mkdirSync(dirname(file),{recursive:true});writeFileSync(file,body);};
+const pair={id:'microscopy',aqaConcept:'micro',aqaFamily:'a2micro',ocr:'public/ocr-biology-a/cells/microscopy/'};
+const manifest={pairs:[pair],exceptions:[]};
+const aqa='  a2micro: {\n    id: "a2micro"\n  },\n';
+const ocr='original lesson';
+const manifestFile='docs/ocr-biology-a/cell-twins.json';
+const checkRun=(expected)=>{const p=spawnSync(process.execPath,[check,'HEAD'],{cwd:directory,encoding:'utf8'});if((p.status===0)!==expected) throw new Error(`Expected ${expected?'pass':'failure'}: ${p.stdout}${p.stderr}`);return p;};
+try {
+  git('init','-q');git('config','user.name','Twin test');git('config','user.email','test@example.invalid');
+  put('public/alevel/index.html',' {id:"micro",title:"Microscopy",\n  qs:[]},\n');
+  put('public/alevel/teaching-data.js',aqa);
+  put(pair.ocr+'index.html','index');put(pair.ocr+'lesson.js',ocr);
+  put('public/ocr-biology-a/cells/trial.js','shell');put('public/ocr-biology-a/cells/trial.css','style');
+  put(manifestFile,JSON.stringify(manifest));git('add','.');git('commit','-qm','baseline');
+  checkRun(true);
+  put(pair.ocr+'lesson.js','changed lesson');let failure=checkRun(false);
+  const exception=JSON.parse(failure.stderr.split('current hashes: ')[1]);exception.reason='This OCR-only wording does not affect the AQA lesson.';
+  put(manifestFile,JSON.stringify({...manifest,exceptions:[exception]}));checkRun(true);
+  put(pair.ocr+'lesson.js','different change');checkRun(false);
+  put(manifestFile,JSON.stringify(manifest));put('public/alevel/teaching-data.js',aqa.replace('id:','changed: true, id:'));checkRun(true);
+  put(pair.ocr+'lesson.js',ocr);checkRun(false);
+  put('public/alevel/teaching-data.js',aqa);put('public/ocr-biology-a/cells/trial.js','changed shell');checkRun(false);
+  put('public/ocr-biology-a/cells/trial.js','shell');put(manifestFile,JSON.stringify({pairs:[],exceptions:[]}));checkRun(false);
+  console.log('OCR twins: unchanged, one-sided, paired, exception, stale exception, shared shell and removal checks passed.');
+} finally {rmSync(directory,{recursive:true,force:true});}
