@@ -1,23 +1,36 @@
 (() => {
-  "use strict";
-  const lesson = window.OcrCellLesson;
-  const tasks = lesson.tasks;
-  const ids = Object.keys(tasks);
-  const previousTask = {};
-  ids.forEach((id, i) => { if (i) previousTask[id] = ids[i - 1]; });
-  const pilot = window.NarajosLearningPilot.create({
-    tasks, previousTask, practicalId: "cells", pageHeadingId: "lesson-heading",
-    showTopicLink: false, topicHref: location.pathname,
-    storagePrefix: `narajos.ocr-a.cells.${lesson.id}.v1.`,
-    routeInfo: {learn: {title: "Learn", description: lesson.description, first: ids[0]}},
-    teaching: lesson.reteach, reteachTarget: () => ids[0], singleReteach: true
-  });
-  let unmount = () => {};
-  function render() {
-    unmount();
-    const params = new URLSearchParams(location.hash.split("?")[1] || "");
-    unmount = pilot.mount(document.getElementById("lesson"), {route: "learn", task: params.get("task")});
+  'use strict';
+  const {family, catchup} = window.OcrCellCopy;
+  const lesson = document.getElementById('lesson');
+  const notes = document.getElementById('catchup');
+  const concept = {a2micro:'micro', a2euk:'euk', a2prok:'prok'}[family.id];
+  for (let i = 0; i < catchup.key.length; i += 2) {
+    const section = document.createElement('section');
+    for (const text of catchup.key.slice(i,i+2)) {
+      const paragraph = document.createElement('p');
+      paragraph.innerHTML = text;
+      section.append(paragraph);
+    }
+    const group = i / 2;
+    const visual = document.createElement('div');
+    visual.innerHTML = (window.ALevelLessonPhotos?.render('a2',concept,group) || '') +
+      (window.ALevelCompactCells?.render('a2',concept,group) || window.ALevelCatchupFigures?.render('a2',concept,group) || '') +
+      ['ALevelCellOrganisation','ALevelPlantFungus','ALevelSmoothLysosome','ALevelMagnificationExample','ALevelMicroscopeComparison','ALevelCellReuseFigures'].map(name => window[name]?.render('a2',concept,group) || '').join('');
+    section.append(visual);
+    notes.append(section);
   }
-  window.addEventListener("hashchange", render);
-  render();
+  const purpose=document.createElement('p');
+  purpose.textContent=catchup.gate;
+  notes.prepend(purpose);
+  const misconception=document.createElement('p');
+  misconception.textContent='Check your thinking: '+catchup.misconception;
+  notes.append(misconception);
+  function mount(route) {
+    lesson.replaceChildren();
+    window.ALevelExamSkillsConfig.storageKey = `narajos.ocr-a.biology.cells.${route}.v1`;
+    document.querySelectorAll('[data-route]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.route===route)));
+    window.ALevelExamSkills.mountCourseLesson(lesson, family, {revise:route==='revise'});
+  }
+  document.querySelectorAll('[data-route]').forEach(button=>button.addEventListener('click',()=>mount(button.dataset.route)));
+  mount('learn');
 })();

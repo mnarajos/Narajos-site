@@ -15,6 +15,11 @@ const current = parse(read(manifestPath), 'current');
 const originalText = read(manifestPath, base);
 const original = originalText ? parse(originalText, 'base') : {pairs:[],exceptions:[]};
 const hash = value => createHash('sha256').update(value).digest('hex');
+function sourceFile(path, rev) {
+  if (!rev) { if (!existsSync(path)) throw new Error(`Missing ${path}`); return readFileSync(path).toString('base64'); }
+  try { return execFileSync('git',['show',`${rev}:${path}`],{stdio:['ignore','pipe','ignore']}).toString('base64'); }
+  catch { throw new Error(`Missing ${path} in ${rev}`); }
+}
 function fragment(path, start, end, rev) {
   const source = read(path, rev);
   if (source === null) throw new Error(`Missing ${path} in ${rev || 'working tree'}`);
@@ -26,9 +31,10 @@ function fragment(path, start, end, rev) {
 }
 function state(pair, rev) {
   const aqa = [fragment('public/alevel/index.html', ` {id:"${pair.aqaConcept}",title:`, '\n  qs:[]},', rev),
-    fragment('public/alevel/teaching-data.js', `  ${pair.aqaFamily}: {`, '\n  },', rev)].join('\n');
-  const paths = [`${pair.ocr}index.html`, `${pair.ocr}lesson.js`, 'public/ocr-biology-a/cells/trial.js', 'public/ocr-biology-a/cells/trial.css'];
-  const ocr = paths.map(path => {const value=read(path, rev); if (value === null) throw new Error(`Missing ${path}`); return `${path}\n${value}`;}).join('\n');
+    fragment('public/alevel/teaching-data.js', `  ${pair.aqaFamily}: {`, '\n  },', rev),
+    ...(pair.sources || []).map(path => `${path}\n${sourceFile(path,rev)}`)].join('\n');
+  const paths = [`${pair.ocr}index.html`, `${pair.ocr}lesson.js`, 'public/ocr-biology-a/cells/trial.js', 'public/ocr-biology-a/cells/trial-config.js', 'public/ocr-biology-a/cells/trial.css'];
+  const ocr = paths.map(path => {const value=read(path, rev); if (value === null) { if (rev && path.endsWith('/trial-config.js')) return null; throw new Error(`Missing ${path}`); } return `${path}\n${value}`;}).filter(Boolean).join('\n');
   return {aqa:hash(aqa), ocr:hash(ocr)};
 }
 try {
@@ -40,7 +46,8 @@ try {
     const now = state(pair);
     const beforePair = original.pairs.find(p => p.id === pair.id);
     if (!beforePair) continue;
-    if (JSON.stringify(pair)!==JSON.stringify(beforePair)) throw new Error(`${pair.id}: mapping changed; preserve the established twin`);
+    if (['id','aqaConcept','aqaFamily','ocr'].some(key => pair[key] !== beforePair[key])) throw new Error(`${pair.id}: mapping changed; preserve the established twin`);
+    if ((beforePair.sources || []).some(path => !(pair.sources || []).includes(path))) throw new Error(`${pair.id}: source dependency removed`);
     const before=state(beforePair, base);
     const aqaChanged=before.aqa!==now.aqa, ocrChanged=before.ocr!==now.ocr;
     if (aqaChanged === ocrChanged) continue;
