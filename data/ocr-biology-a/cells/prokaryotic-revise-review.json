@@ -171,15 +171,14 @@
     },
     {
       "sourceIndex": 6,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
-      "adaptation": "Retained source wording.",
-      "remaining": "OCR 4.1.1(a) names viruses as pathogens but does not itself require this detailed model or establish attachment proteins as universal; verify or adapt the premise.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k) covers prokaryotic cells and 4.1.1(a) names viral pathogens. Detailed virus terms are supplied or labelled extension; their occurrence here is not a claim that OCR explicitly requires their recall.",
+      "adaptation": "Supplied the virus model and qualified attachment proteins as present on some viruses.",
       "question": {
         "t": "match",
         "hintPrompt": "For each description, decide whether it concerns information, protection or recognition. Then match the structure that can perform that role.",
         "tier": "F",
-        "q": "Match each part of a virus particle to its description.",
+        "q": "A model virus particle contains genetic material and a capsid. Some viruses have attachment proteins that bind to host-cell receptors. Match each part to its description.",
         "pairs": [
           [
             "Genetic material",
@@ -194,15 +193,14 @@
             "Bind to receptors on a host cell"
           ]
         ],
-        "why": "A virus particle = genetic material + capsid + attachment proteins."
+        "why": "In this model, genetic material is surrounded by a capsid. Attachment proteins on some viruses bind to host-cell receptors."
       }
     },
     {
       "sourceIndex": 7,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
-      "adaptation": "Retained source wording.",
-      "remaining": "OCR 4.1.1(a) names viruses as pathogens but detailed virus organisation and universal claims need checking.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k) covers prokaryotic cells and 4.1.1(a) names viral pathogens. Detailed virus terms are supplied or labelled extension; their occurrence here is not a claim that OCR explicitly requires their recall.",
+      "adaptation": "Clarified that some viruses have an envelope while remaining acellular.",
       "question": {
         "t": "mcq",
         "hintPrompt": "Separate the prefix a- from cellular. Is the word describing how a virus particle is organised, or which cells it can infect?",
@@ -221,15 +219,14 @@
           "Cells without a nucleus are prokaryotic cells.",
           "This is true, but it is not what ‘acellular’ means."
         ],
-        "why": "Acellular means ‘not made of cells’. Viruses have no cytoplasm, ribosomes, or cell-surface membrane."
+        "why": "Acellular means not made of cells. Viruses do not have cytoplasm or ribosomes; some have a lipid envelope, but this does not make them cells."
       }
     },
     {
       "sourceIndex": 8,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
-      "adaptation": "Retained source wording.",
-      "remaining": "OCR 4.1.1(a) names viruses as pathogens but detailed virus organisation needs checking.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k) covers prokaryotic cells and 4.1.1(a) names viral pathogens. Detailed virus terms are supplied or labelled extension; their occurrence here is not a claim that OCR explicitly requires their recall.",
+      "adaptation": "Retained the original comparison: a virus is not a cell, unlike the three named examples.",
       "question": {
         "t": "two",
         "hintPrompt": "Which structures would you expect in an intact cell? Compare that expectation with each example, then use the same feature to justify your choice.",
@@ -257,7 +254,7 @@
       "sourceIndex": 9,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
-      "adaptation": "Reframed the AQA-style mark comparison as an original comparison of scientific descriptions.",
+      "adaptation": "Reframed the AQA-style mark comparison as an original comparison of scientific descriptions. Added a fourth option for neither comparison being correct.",
       "question": {
         "t": "two",
         "tier": "F",
@@ -269,7 +266,8 @@
         "opts": [
           "Only A gives two correct structural differences",
           "Only B gives two correct structural differences",
-          "Both give two correct structural differences"
+          "Both give two correct structural differences",
+          "Neither description gives two correct structural differences"
         ],
         "fixed": true,
         "a": 2,
@@ -287,10 +285,9 @@
     },
     {
       "sourceIndex": 10,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
-      "adaptation": "Retained source wording.",
-      "remaining": "OCR 4.1.1(n) includes antibiotics, but this mechanistic selectivity question needs confirmation against course evidence.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(g,k) covers eukaryotic and prokaryotic cell structures; 4.1.1(n) includes antibiotic benefits and risks. June 2025 H420/01 Q16(a)(ii) credits 70S ribosomes in mitochondria and chloroplasts. Antibiotic mechanisms are presented as application contexts.",
+      "adaptation": "Kept the supplied antibiotic-selectivity context and added a fourth distractor.",
       "question": {
         "t": "two",
         "tier": "H",
@@ -298,7 +295,8 @@
         "opts": [
           "Human ribosomes are larger",
           "Human ribosomes are smaller",
-          "Human ribosomes are inside the nucleus"
+          "Human ribosomes are inside the nucleus",
+          "Bacterial and human cytoplasmic ribosomes are structurally identical"
         ],
         "a": 0,
         "q2": "Which is the best reason?",
@@ -316,18 +314,17 @@
     },
     {
       "sourceIndex": 11,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
-      "adaptation": "Retained source wording.",
-      "remaining": "OCR 2.1.1(k) specifies prokaryotic structure; additional viral terminology is not explicitly listed and needs checking.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k) covers prokaryotic cells and 4.1.1(a) names viral pathogens. Detailed virus terms are supplied or labelled extension; their occurrence here is not a claim that OCR explicitly requires their recall.",
+      "adaptation": "Marked the terminology as extension and avoided implying every prokaryote has circular DNA.",
       "question": {
         "t": "pairs",
         "tier": "H",
-        "q": "Additional terminology: match each term to its meaning.",
+        "q": "Extension: match each additional term to its meaning.",
         "pairs": [
           [
             "Nucleoid",
-            "Region of a prokaryotic cell where the circular DNA is found"
+            "Region of a prokaryotic cell where its main DNA is found"
           ],
           [
             "Capsomere",
@@ -352,14 +349,13 @@
     },
     {
       "sourceIndex": 12,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
-      "adaptation": "Retained source wording.",
-      "remaining": "OCR 2.1.1(k) specifies prokaryotic structure; the viral capsid term is not explicitly listed and needs checking.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k) covers prokaryotic cells and 4.1.1(a) names viral pathogens. Detailed virus terms are supplied or labelled extension; their occurrence here is not a claim that OCR explicitly requires their recall.",
+      "adaptation": "Supplied the capsid term in the question instead of presenting it as explicit OCR recall.",
       "question": {
         "t": "pairs",
         "tier": "H",
-        "q": "Match each term to its description.",
+        "q": "A viral capsid is its protein coat. Match each term to its description.",
         "pairs": [
           [
             "70S ribosome",
@@ -392,15 +388,14 @@
     },
     {
       "sourceIndex": 13,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
-      "adaptation": "Retained source wording.",
-      "remaining": "OCR 4.1.1(a) names viruses as pathogens but does not establish that this model and attachment proteins are required recall; verify the premise.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k) covers prokaryotic cells and 4.1.1(a) names viral pathogens. Detailed virus terms are supplied or labelled extension; their occurrence here is not a claim that OCR explicitly requires their recall.",
+      "adaptation": "Supplied the simplified model in the question rather than treating its detailed parts as explicit OCR recall. Marked the intentional option set as complete.",
       "question": {
         "t": "multi",
         "hintPrompt": "Separate the components of a basic virus particle from features of particular viruses. Compare examples with different genomes and outer coverings.",
         "tier": "H",
-        "q": "Which three components belong to the basic virus-particle model taught in this lesson?",
+        "q": "A simplified virus model contains genetic material, a capsid and attachment proteins. Which three components make up this model?",
         "n": 3,
         "opts": [
           "Genetic material",
@@ -410,12 +405,13 @@
           "Reverse transcriptase",
           "Ribosomes"
         ],
+        "setOk": true,
         "a": [
           0,
           1,
           2
         ],
-        "why": "The basic model includes genetic material (DNA or RNA), a capsid and attachment proteins. A lipid envelope and reverse transcriptase are features of particular viruses. Virus particles do not have their own ribosomes."
+        "why": "This supplied model contains genetic material, a capsid and attachment proteins. Lipid envelopes and reverse transcriptase occur in particular viruses, and virus particles do not have their own ribosomes."
       }
     },
     {
@@ -441,10 +437,9 @@
     },
     {
       "sourceIndex": 15,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
-      "adaptation": "Retained source wording.",
-      "remaining": "OCR 4.1.1(n) includes antibiotics; this mitochondrial effect is an application, not established required recall.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(g,k) covers eukaryotic and prokaryotic cell structures; 4.1.1(n) includes antibiotic benefits and risks. June 2025 H420/01 Q16(a)(ii) credits 70S ribosomes in mitochondria and chloroplasts. Antibiotic mechanisms are presented as application contexts.",
+      "adaptation": "Retained the application question, which supplies the antibiotic binding premise.",
       "question": {
         "t": "mcq",
         "tier": "H",
@@ -522,10 +517,9 @@
     },
     {
       "sourceIndex": 17,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
-      "adaptation": "Retained source wording.",
-      "remaining": "Check the histone and cell-wall comparisons against OCR material and the copied table interaction in the original engine.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(g,k) covers eukaryotic and prokaryotic cell structures; 4.1.1(n) includes antibiotic benefits and risks. June 2025 H420/01 Q16(a)(ii) credits 70S ribosomes in mitochondria and chloroplasts. Antibiotic mechanisms are presented as application contexts.",
+      "adaptation": "Replaced the unconfirmed histone comparison with circular versus nuclear linear DNA and specified cytoplasmic 80S ribosomes.",
       "question": {
         "t": "table",
         "alt": "ft-prok-1",
@@ -544,13 +538,13 @@
           ],
           [
             "DNA",
-            "{Circular, not associated with histones}",
-            "{Linear, associated with histones}"
+            "{Circular}",
+            "{Linear (nuclear)}"
           ],
           [
             "Ribosomes",
             "{70S}",
-            "{80S}"
+            "{80S in cytoplasm}"
           ],
           [
             "Cell wall, if present",
@@ -574,7 +568,7 @@
             "No"
           ]
         ],
-        "why": "Bacteria may also have plasmids and a capsule. Eukaryotic mitochondria and chloroplasts contain 70S ribosomes and circular DNA. The bacterial comparison does not describe all archaea.",
+        "why": "Bacteria may also have plasmids and a capsule. Eukaryotic mitochondria and chloroplasts contain 70S ribosomes and circular DNA. These comparisons describe the typical bacterial and eukaryotic cells named in the question.",
         "hintPrompt": "Compare where DNA is kept and how it is organised. Then consider which structures carry out the same jobs in both cell types."
       }
     },
@@ -603,14 +597,13 @@
     },
     {
       "sourceIndex": 19,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
-      "adaptation": "Retained source wording.",
-      "remaining": "OCR 4.1.1(a) names viruses as pathogens but does not establish all detailed universal claims; verify or adapt them.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k) covers prokaryotic cells and 4.1.1(a) names viral pathogens. Detailed virus terms are supplied or labelled extension; their occurrence here is not a claim that OCR explicitly requires their recall.",
+      "adaptation": "Supplied the capsid fact and clarified virus replication in host cells.",
       "question": {
         "t": "sort",
         "tier": "H",
-        "q": "Sort each statement about viruses: correct, or a common mistake?",
+        "q": "A virus particle contains genetic material inside a protein capsid. Sort the statements about viruses: correct, or a common mistake?",
         "cats": [
           "Correct",
           "Common mistake"
@@ -641,7 +634,7 @@
             1
           ]
         ],
-        "why": "Viruses have no organelles and cannot divide. They contain DNA or RNA, and are replicated by the host cell.",
+        "why": "Virus particles contain DNA or RNA in a capsid. They do not have ribosomes or divide by binary fission, and use host-cell machinery to replicate.",
         "alt": "a2-traps2-1",
         "hintPrompt": "Distinguish structures a virus carries from machinery supplied by its host. Is the described reproduction consistent with that organisation?",
         "nomnem": true
@@ -649,22 +642,22 @@
     },
     {
       "sourceIndex": 20,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
-      "adaptation": "Reframed the AQA-style mark comparison as an original comparison of scientific descriptions.",
-      "remaining": "OCR 4.1.1(a) names viruses as pathogens but detailed virus organisation needs checking.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k) covers prokaryotic cells and 4.1.1(a) names viral pathogens. Detailed virus terms are supplied or labelled extension; their occurrence here is not a claim that OCR explicitly requires their recall.",
+      "adaptation": "Kept the scientific comparison and removed a potentially universal attachment-protein claim. Added a fourth option for neither description being accurate.",
       "question": {
         "t": "two",
         "tier": "H",
         "q": "Which answer gives a more accurate description of a virus?",
         "cards": [
           "A virus is a very small cell with a cell wall, a capsule and DNA in its cytoplasm. It is much smaller than a bacterium and can only be seen with an electron microscope.",
-          "A virus is acellular. It has genetic material, which is DNA or RNA, surrounded by a protein coat called a capsid, with attachment proteins on the outside."
+          "A virus is acellular. Its genetic material, which is DNA or RNA, is surrounded by a protein coat called a capsid."
         ],
         "opts": [
           "Answer A",
           "Answer B",
-          "Both are equally accurate"
+          "Both are equally accurate",
+          "Neither description is accurate"
         ],
         "fixed": true,
         "a": 1,
@@ -676,16 +669,15 @@
           "Both mention genetic material, so they would score the same"
         ],
         "a2": 0,
-        "why": "B describes genetic material surrounded by a capsid, with attachment proteins. A incorrectly describes a virus as a cell with a cell wall and cytoplasm. Mentioning DNA alone does not make A’s description of viral organisation correct.",
+        "why": "B describes genetic material surrounded by a capsid. A incorrectly describes a virus as a cell with a cell wall and cytoplasm.",
         "hint": "Compare each description with the organisation of a virus and a cell."
       }
     },
     {
       "sourceIndex": 21,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
-      "adaptation": "Retained source wording.",
-      "remaining": "OCR 4.1.1(a) names viruses as pathogens but detailed universal claims need checking; distinguish a viral envelope from a cell-surface membrane.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k) covers prokaryotic cells and 4.1.1(a) names viral pathogens. Detailed virus terms are supplied or labelled extension; their occurrence here is not a claim that OCR explicitly requires their recall.",
+      "adaptation": "Qualified attachment proteins and clarified viral envelopes and antibiotic targets.",
       "question": {
         "t": "sort",
         "tier": "H",
@@ -704,11 +696,11 @@
             0
           ],
           [
-            "Attachment proteins bind to receptors on host cells",
+            "Some viral attachment proteins bind to receptors on host cells",
             0
           ],
           [
-            "Viruses have a cell-surface membrane",
+            "All virus particles have a cell-surface membrane",
             1
           ],
           [
@@ -720,7 +712,7 @@
             1
           ]
         ],
-        "why": "Viruses are acellular: genetic material in a capsid, with attachment proteins. They use host ribosomes. Antibiotics act on bacterial structures, which viruses do not have.",
+        "why": "Viruses are acellular and use host ribosomes. Some have a lipid envelope derived from the host, which does not make them cells. Antibiotics act on bacterial targets and do not treat viral infections.",
         "alt": "a2-traps2-1",
         "hintPrompt": "Distinguish structures a virus carries from machinery supplied by its host. Is the described reproduction consistent with that organisation?",
         "nomnem": true
@@ -730,7 +722,7 @@
       "sourceIndex": 22,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
-      "adaptation": "Retained source wording.",
+      "adaptation": "Retained source wording. Marked the intentional option set as complete. Added a fourth incorrect explanation.",
       "question": {
         "t": "two",
         "tier": "H",
@@ -739,12 +731,14 @@
           "This is not certain: many bacteria have plasmids, but not all of them do",
           "This is certain: every prokaryotic cell has plasmids as well as circular DNA"
         ],
+        "setOk": true,
         "a": 0,
         "q2": "What makes it the right explanation?",
         "opts2": [
           "Plasmids, capsules and flagella are found in some prokaryotes, not in every one",
           "Plasmids are the only DNA in a prokaryotic cell, so every single cell must have them",
-          "All bacteria have plasmids, but archaea and some viruses do not have them"
+          "All bacteria have plasmids, but archaea and some viruses do not have them",
+          "Every bacterium loses all plasmids before cell division"
         ],
         "a2": 0,
         "why": "Plasmids, capsules and flagella occur in some bacteria, but they are not present in every bacterial cell. A familiar diagram does not establish that every member has all the features shown.",
@@ -755,14 +749,13 @@
     },
     {
       "sourceIndex": 23,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
-      "adaptation": "Removed the AQA examiner-report claim.",
-      "remaining": "OCR 4.1.1(a) names viruses as pathogens but does not itself establish recall of capsid terminology.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k) covers prokaryotic cells and 4.1.1(a) names viral pathogens. Detailed virus terms are supplied or labelled extension; their occurrence here is not a claim that OCR explicitly requires their recall.",
+      "adaptation": "Supplied the capsule and capsid distinction instead of presenting the terminology as explicit OCR recall.",
       "question": {
         "t": "mcq",
         "tier": "H",
-        "q": "Students often mix up a bacterial capsule and a viral capsid. Which statement is correct?",
+        "q": "Some bacteria have a capsule outside their cell wall. A virus has a protein coat called a capsid. Which statement describes a capsid?",
         "opts": [
           "A capsid is a protein coat around a virus's genetic material",
           "A capsule is a protein coat around a virus's genetic material",
@@ -783,19 +776,18 @@
     },
     {
       "sourceIndex": 24,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
-      "adaptation": "Specified typical bacteria, removed the overgeneralised length comparison and asked for two supported distinctions.",
-      "remaining": "Check bacterial histone comparison against OCR wording and test the written-answer review in the original engine.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(g,k) covers eukaryotic and prokaryotic cell structures; 4.1.1(n) includes antibiotic benefits and risks. June 2025 H420/01 Q16(a)(ii) credits 70S ribosomes in mitochondria and chloroplasts. Antibiotic mechanisms are presented as application contexts.",
+      "adaptation": "Asked for two structural comparisons, using nucleus and DNA shape instead of an unconfirmed histone distinction.",
       "question": {
         "t": "short",
         "tier": "H",
-        "q": "Give two ways in which the DNA of a typical bacterial cell differs from the nuclear DNA of a eukaryotic cell.",
+        "q": "Give two structural differences between a typical bacterial cell and a typical eukaryotic cell.",
         "marks": [
-          "The main bacterial DNA molecule is usually circular, whereas nuclear DNA is linear",
-          "Bacterial DNA is not associated with histones, whereas nuclear DNA is"
+          "Bacterial cells do not have a nucleus, whereas eukaryotic cells have a nucleus",
+          "The main bacterial DNA is usually circular, whereas nuclear DNA is linear"
         ],
-        "why": "Compare the DNA, not the cells. These comparisons refer to typical bacteria and nuclear DNA; they do not describe every prokaryote."
+        "why": "Compare the structures in the bacterial and eukaryotic cells described. The circular DNA comparison refers to typical bacteria."
       }
     }
   ]

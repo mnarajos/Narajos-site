@@ -5,7 +5,7 @@ import {servePublic} from './browser-test-site.mjs';
 const {server,base}=await servePublic();let browser;
 try {
  browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
- for(const width of [390,1280])for(const [slug,id] of [["microscopy","micro"],["eukaryotic","euk"]]){
+ for(const width of [390,1280])for(const [slug,id] of [["microscopy","micro"],["eukaryotic","euk"],["prokaryotic","prok"]]){
   const page=await browser.newPage({viewport:{width,height:844}}),errors=[],requests=[];
   page.on('pageerror',error=>errors.push(error.message));
   page.on('request',req=>requests.push(new URL(req.url()).pathname));

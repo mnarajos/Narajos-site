@@ -649,11 +649,12 @@ jobs:
           node scripts/check-alevel-sugar-format-hints.mjs
       - name: Test OCR cells Revise
         run: |
-          node scripts/check-ocr-microscopy-revise-browser.mjs
-          node scripts/check-ocr-microscopy-revise-bank-browser.mjs
+          node scripts/check-ocr-cells-revise-browser.mjs
+          node scripts/check-ocr-cells-revise-bank-browser.mjs
           node scripts/check-ocr-microscopy-revise-session.mjs
           node scripts/check-ocr-microscopy-revise-resume.mjs
           node scripts/check-ocr-eukaryotic-revise-session.mjs
+          node scripts/check-ocr-prokaryotic-revise-session.mjs
           node scripts/check-ocr-cells-revise-isolation.mjs
       - name: Test genetic crosses practice
         run: node scripts/check-genetic-crosses.mjs

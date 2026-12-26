@@ -83,7 +83,14 @@
       "challengeFile": "public/ocr-biology-a/cells/prokaryotic/challenge.js",
       "examTipsFile": "public/ocr-biology-a/cells/prokaryotic/exam-tips.js",
       "reviseReviewFile": "data/ocr-biology-a/cells/prokaryotic-revise-review.json",
-      "figure": "prokA"
+      "figure": "prokA",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-cells-revise.mjs"
+      ]
     }
   ],
   "exceptions": []

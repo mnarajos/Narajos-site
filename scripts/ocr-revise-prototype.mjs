@@ -6,7 +6,7 @@ import vm from 'node:vm';
 // The default fixture includes unchecked questions and is test-only. The
 // generated cells route opts in to reviewed material only.
 export function buildOcrRevisePrototype({cellsReviewed=false}={}){
-const files=cellsReviewed?[['micro','microscopy'],['euk','eukaryotic']]:[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']];
+const files=cellsReviewed?[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']]:[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']];
 let copies={},banks={},photos={};
 for(const [id,slug] of files){let c={window:{}};vm.runInNewContext(fs.readFileSync(`public/ocr-biology-a/cells/${slug}/lesson.js`,'utf8'),c);copies[id]=c.window.OcrCellCopy.catchup;let review=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-revise-review.json`));if(cellsReviewed&&review.items.some(x=>x.status!=='science-and-scope-reviewed'))throw Error(slug+' review contains an unconfirmed question');banks[id]=review.items.map(x=>x.question);let source=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-source.json`));Object.assign(photos,source.photos||{});}
 const questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n';
@@ -27,9 +27,10 @@ replace('main.innerHTML=h;wirePilotChecks(main);','main.innerHTML=h;if(window.oc
 replace('window.ALevelVocabulary.mount(main);','if(!window.ocrId)window.ALevelVocabulary.mount(main);');
 replace('function questionWordHelp(form){','function questionWordHelp(form){if(window.ocrId)return;');
 if(cellsReviewed){
- s=s.replace('OCR Biology A · Revise · In development','OCR Biology A · Cell structure · Revise · In development');
+ s=s.replace('<p>OCR Biology A · Revise · In development</p>','<p id="ocr-course-label">OCR Biology A · Revise · In development</p>');
+ replace('document.getElementById("ocr-back").href="../cells/"+window.ocrSlug+"/";', 'document.getElementById("ocr-back").href="../cells/"+window.ocrSlug+"/";document.getElementById("ocr-course-label").textContent="OCR Biology A · "+({microscopy:"Microscopy",eukaryotic:"Eukaryotic cells",prokaryotic:"Prokaryotic cells"})[window.ocrSlug]+" · Revise · In development";');
  s=s.replaceAll('/ocr-biology-a/engine-prototype/','/ocr-biology-a/cells/revise/').replaceAll('../cells/','../').replaceAll('narajos-ocr-prototype-','narajos-ocr-microscopy-revise-');
- replace('const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};window.ocrSlug=new URLSearchParams(location.search).get("lesson")||"microscopy";', 'const ocrNames={microscopy:"micro",eukaryotic:"euk"};const requested=new URLSearchParams(location.search).get("lesson");window.ocrSlug=Object.prototype.hasOwnProperty.call(ocrNames,requested)?requested:"microscopy";');
+ replace('const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};window.ocrSlug=new URLSearchParams(location.search).get("lesson")||"microscopy";', 'const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};const requested=new URLSearchParams(location.search).get("lesson");window.ocrSlug=Object.prototype.hasOwnProperty.call(ocrNames,requested)?requested:"microscopy";');
  replace('<title>AQA A-level Biology | Narajos Keystone</title>','<title>Cell structure Revise · OCR Biology A | Narajos</title>');
  replace('content="Free AQA A-level Biology revision lessons, flashcards, and practice questions."','content="Practise cell structure for OCR Biology A."');
  s=s.replaceAll('https://narajos.com/alevel/','https://narajos.com/ocr-biology-a/cells/revise/').replaceAll('AQA A-level Biology – Narajos Keystone','Cell structure Revise · OCR Biology A').replaceAll('Free AQA A-level Biology revision lessons, flashcards, and practice questions.','Practise cell structure for OCR Biology A.').replaceAll('Narajos Keystone logo with AQA A-level Biology','Narajos Biology resources');

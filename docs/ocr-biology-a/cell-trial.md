@@ -24,19 +24,16 @@ conservative trade-off, and a justified exception is available.
 
 The AQA Learn engine `exam-skills.js` is reused. It gains an optional storage-key
 override and standalone entry point; absent that configuration, AQA retains its
-original key and entry points. The OCR adapter uses separate Learn keys. The prokaryotic provisional
-Revise route uses the copied teaching-family tasks and added tasks through
-the same engine. **The separate AQA topic-question Revise banks (21 microscopy,
+original key and entry points. The OCR adapter uses separate Learn keys and preserves the copied teaching-family tasks and added tasks. **The separate AQA topic-question Revise banks (21 microscopy,
 15 eukaryotic and 24 prokaryotic questions, plus one separately loaded
 eukaryotic photo question), Challenge tasks, exam notes and
 exam traps have been copied unchanged into non-public source snapshots under
 `data/ocr-biology-a/cells/`.** All three Challenge sets have since been checked
 and copied into their OCR pages using the existing learning-pilot engine and
 separate session keys. The AQA exam tips have been replaced with the OCR-based
-activities described below. The reviewed microscopy and eukaryotic Revise banks are now
-accessible from their lessons using a generated standalone copy of the original
-question engine, with separate OCR storage. The prokaryotic question bank
-remains under review and is not loaded into learner-facing lessons. All three Revise routes remain labelled In development while their
+activities described below. All three reviewed Revise banks are now accessible from their lessons using a
+generated standalone copy of the original question engine, with separate OCR
+storage. All three Revise routes remain labelled In development while their
 remaining content, interactions and accessibility are checked.
 
 The microscopy Challenge was reviewed task by task: microscope choice and
@@ -120,9 +117,9 @@ The first-pass records for the 21 microscopy and 24 prokaryotic questions are
 `data/ocr-biology-a/cells/microscopy-revise-review.json` and
 `data/ocr-biology-a/cells/prokaryotic-revise-review.json`. They preserve each
 source position and record the scope evidence and proposed changes. The
-microscopy source review is complete; fourteen prokaryotic items still need
-confirmation, including whether detailed viral claims are required recall. The
-prokaryotic bank remains non-public while that review continues. The twin gate also watches the source magnification generator.
+microscopy and prokaryotic source reviews are complete. Virus details that
+OCR does not explicitly list are either supplied in a question or labelled as
+an extension; the questions do not claim those details are compulsory recall. The twin gate also watches the source magnification generator.
 
 A test-only prototype (`scripts/ocr-revise-prototype.mjs`) exercises the
 original AQA topic-question engine with the copied banks in a browser fixture.
@@ -133,12 +130,12 @@ prototype keys. This is not yet the production integration: navigation,
 storage, AQA-specific content, accessibility, wrong answers and reteaching
 still require complete checks on the final OCR routes.
 
-The draft microscopy and eukaryotic Revise routes are generated with
+The three draft Revise routes are generated with
 `node scripts/build-ocr-cells-revise.mjs`; `--verify` checks that it
-matches the current original AQA engine and the two reviewed OCR question copies.
-The generator refuses to emit a bank containing an unconfirmed question in either bank. The standalone route uses its own score and pause keys and does not
+matches the current original AQA engine and the three reviewed OCR question copies.
+The generator refuses to emit a bank containing an unconfirmed question in any bank. The standalone route uses its own score and pause keys and does not
 load AQA topic question banks. Browser checks cover mobile and desktop entry,
 wrong and corrected answers, quick reteaching, complete sessions and independent
-resume for the two lessons.
+resume for all three lessons.
 The generated page is a draft: OCR vocabulary integration and a wider range of
 accessibility and storage interactions still need review.
