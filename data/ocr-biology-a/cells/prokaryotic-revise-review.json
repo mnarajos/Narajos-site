@@ -1,0 +1,803 @@
+{
+  "status": "review-in-progress-not-for-learner-display",
+  "course": "OCR Biology A H420",
+  "sourceCommit": "31724eb4688b1b2989067345651a523e92edc119",
+  "sourceSnapshot": "data/ocr-biology-a/cells/prokaryotic-source.json",
+  "notes": "OCR H420 v4.1 2.1.1(k) covers prokaryotic cell structure and 4.1.1(a,n) names viruses and includes antibiotics. These scope references do not establish every detailed claim as required recall. All items remain non-public while pending points and the original renderer are checked.",
+  "items": [
+    {
+      "sourceIndex": 1,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "mcq",
+        "hintPrompt": "Which structure encloses DNA in a eukaryotic cell? Compare whether a bacterial cell has that structure before deciding where its DNA is found.",
+        "tier": "F",
+        "warm": true,
+        "alt": "prok-warmup",
+        "q": "From GCSE: where is the DNA in a bacterial cell?",
+        "opts": [
+          "Free in the cytoplasm",
+          "Inside a nucleus",
+          "In the cell wall",
+          "In the cell membrane"
+        ],
+        "a": 0,
+        "why": "Bacteria are prokaryotic cells: their DNA is not enclosed in a nucleus."
+      }
+    },
+    {
+      "sourceIndex": 2,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
+      "adaptation": "Retained source wording.",
+      "remaining": "Check the copied labelled figure, its coordinates and accessible alternative in the original Revise engine.",
+      "question": {
+        "t": "tap",
+        "hintPrompt": "Compare boundaries, small particles, DNA loops and projections. Follow each pointer to the feature itself before choosing a label.",
+        "tier": "F",
+        "mode": "label",
+        "fig": "prokA",
+        "q": "Label this prokaryotic cell.",
+        "pts": [
+          [
+            20,
+            30
+          ],
+          [
+            380,
+            30
+          ],
+          [
+            380,
+            320
+          ],
+          [
+            380,
+            430
+          ],
+          [
+            20,
+            320
+          ],
+          [
+            20,
+            430
+          ]
+        ],
+        "labels": [
+          "capsule",
+          "cell wall",
+          "flagellum",
+          "plasmid",
+          "circular DNA",
+          "ribosome"
+        ],
+        "why": "The capsule is outside the wall. The flagellum is the tail. Plasmids are small extra loops of DNA; the main DNA is one large circular molecule.",
+        "extra": [
+          "nucleus"
+        ]
+      }
+    },
+    {
+      "sourceIndex": 3,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "sort",
+        "tier": "F",
+        "q": "Sort each feature: prokaryotic cells, eukaryotic cells, or both?",
+        "cats": [
+          "Prokaryotic only",
+          "Eukaryotic only",
+          "Both"
+        ],
+        "items": [
+          [
+            "Cell wall containing murein",
+            0
+          ],
+          [
+            "No membrane-bound nucleus",
+            0
+          ],
+          [
+            "Nucleus",
+            1
+          ],
+          [
+            "Mitochondria",
+            1
+          ],
+          [
+            "Ribosomes",
+            2
+          ],
+          [
+            "Cell-surface membrane",
+            2
+          ]
+        ],
+        "why": "Both cell types have ribosomes and a cell-surface membrane. Only eukaryotic cells have a nucleus and membrane-bound organelles. Murein is a bacterial wall material; archaea do not have murein.",
+        "alt": "a2-prok-2",
+        "hintPrompt": "Compare DNA enclosure, membrane-bound organelles and wall composition. Then consider the structures that both cell types need."
+      }
+    },
+    {
+      "sourceIndex": 4,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
+      "adaptation": "Removed the AQA paper-specific marking reference.",
+      "question": {
+        "t": "mcq",
+        "hintPrompt": "Bacterial walls have sugar chains linked by short peptides. Which option matches that type of material?",
+        "alt": "ft-prok-1",
+        "tier": "F",
+        "q": "What is a characteristic structural component of most bacterial cell walls?",
+        "opts": [
+          "Murein",
+          "Cellulose",
+          "Chitin",
+          "Phospholipid"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Cellulose is in the walls of plants and algae.",
+          "Chitin is in the walls of fungi.",
+          "Phospholipids form membranes, not walls."
+        ],
+        "why": "Murein and peptidoglycan are two names for the same material in most bacterial cell walls."
+      }
+    },
+    {
+      "sourceIndex": 5,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "cloze",
+        "hintPrompt": "Work through cell compartments, protein-making structures and DNA organisation separately. Distinguish the main genetic material from additional DNA loops.",
+        "tier": "F",
+        "q": "Complete the sentences about prokaryotic cells.",
+        "text": "Prokaryotic cells have no nucleus and no {membrane-bound} organelles. Their {ribosomes} are smaller than in eukaryotic cells. Their main DNA is usually a single {circular} molecule free in the {cytoplasm}. Some also have small loops of DNA called {plasmids}.",
+        "extra": [
+          "linear",
+          "chromosomes"
+        ],
+        "why": "Bacteria have no nucleus or membrane-bound organelles, smaller (70S) ribosomes, usually circular DNA in the cytoplasm, and often plasmids."
+      }
+    },
+    {
+      "sourceIndex": 6,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
+      "adaptation": "Retained source wording.",
+      "remaining": "OCR 4.1.1(a) names viruses as pathogens but does not itself require this detailed model or establish attachment proteins as universal; verify or adapt the premise.",
+      "question": {
+        "t": "match",
+        "hintPrompt": "For each description, decide whether it concerns information, protection or recognition. Then match the structure that can perform that role.",
+        "tier": "F",
+        "q": "Match each part of a virus particle to its description.",
+        "pairs": [
+          [
+            "Genetic material",
+            "DNA or RNA"
+          ],
+          [
+            "Capsid",
+            "Protein coat around the genetic material"
+          ],
+          [
+            "Attachment proteins",
+            "Bind to receptors on a host cell"
+          ]
+        ],
+        "why": "A virus particle = genetic material + capsid + attachment proteins."
+      }
+    },
+    {
+      "sourceIndex": 7,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
+      "adaptation": "Retained source wording.",
+      "remaining": "OCR 4.1.1(a) names viruses as pathogens but detailed virus organisation and universal claims need checking.",
+      "question": {
+        "t": "mcq",
+        "hintPrompt": "Separate the prefix a- from cellular. Is the word describing how a virus particle is organised, or which cells it can infect?",
+        "tier": "F",
+        "q": "Why are viruses described as acellular?",
+        "opts": [
+          "They are not made of cells",
+          "They are made of a single cell",
+          "They have cells without a nucleus",
+          "They can only infect other cells"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Bacteria are single cells; viruses are not cells at all.",
+          "Cells without a nucleus are prokaryotic cells.",
+          "This is true, but it is not what ‘acellular’ means."
+        ],
+        "why": "Acellular means ‘not made of cells’. Viruses have no cytoplasm, ribosomes, or cell-surface membrane."
+      }
+    },
+    {
+      "sourceIndex": 8,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
+      "adaptation": "Retained source wording.",
+      "remaining": "OCR 4.1.1(a) names viruses as pathogens but detailed virus organisation needs checking.",
+      "question": {
+        "t": "two",
+        "hintPrompt": "Which structures would you expect in an intact cell? Compare that expectation with each example, then use the same feature to justify your choice.",
+        "tier": "F",
+        "q": "Which is the odd one out?",
+        "opts": [
+          "Virus",
+          "Human cheek cell",
+          "Yeast cell",
+          "Algal cell"
+        ],
+        "a": 0,
+        "q2": "Why is it the odd one out?",
+        "opts2": [
+          "It is the only one that is not made of cells",
+          "It is the only one that contains protein",
+          "It is the only one that can cause disease",
+          "It is the only one that contains DNA"
+        ],
+        "a2": 0,
+        "why": "Cheek cells, yeast and algae are all cells. A virus is a particle, not a cell."
+      }
+    },
+    {
+      "sourceIndex": 9,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
+      "adaptation": "Reframed the AQA-style mark comparison as an original comparison of scientific descriptions.",
+      "question": {
+        "t": "two",
+        "tier": "F",
+        "q": "Which conclusion about these two descriptions of typical bacterial and plant cells is correct?",
+        "cards": [
+          "A bacterial cell has no nucleus, whereas a typical plant cell does. Its main DNA molecule is circular, whereas nuclear DNA in the plant cell is linear.",
+          "A typical bacterial cell has smaller ribosomes than those in the plant cell’s cytoplasm. Its wall contains murein, whereas the plant cell wall contains cellulose."
+        ],
+        "opts": [
+          "Only A gives two correct structural differences",
+          "Only B gives two correct structural differences",
+          "Both give two correct structural differences"
+        ],
+        "fixed": true,
+        "a": 2,
+        "q2": "What is the best reason?",
+        "opts2": [
+          "Each gives two correct structural differences",
+          "Neither mentions size, so both lose a mark",
+          "Both are about the same length, so they score the same",
+          "Both mention DNA, so they score the same"
+        ],
+        "a2": 0,
+        "why": "Each answer makes two valid structural comparisons for the bacterial and plant cells specified.",
+        "hint": "Check each description against the cells specified, looking for two correct comparisons."
+      }
+    },
+    {
+      "sourceIndex": 10,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
+      "adaptation": "Retained source wording.",
+      "remaining": "OCR 4.1.1(n) includes antibiotics, but this mechanistic selectivity question needs confirmation against course evidence.",
+      "question": {
+        "t": "two",
+        "tier": "H",
+        "q": "Some antibiotics inhibit bacterial ribosomes. Why can they inhibit bacterial protein synthesis more than protein synthesis on human cytoplasmic ribosomes?",
+        "opts": [
+          "Human ribosomes are larger",
+          "Human ribosomes are smaller",
+          "Human ribosomes are inside the nucleus"
+        ],
+        "a": 0,
+        "q2": "Which is the best reason?",
+        "opts2": [
+          "The antibiotic binds to sites on bacterial ribosomes that differ from those on human ribosomes",
+          "Human cells have a nuclear envelope that keeps the antibiotic away from them",
+          "The antibiotic cannot cross the cell wall of a human cell",
+          "Human enzymes break the antibiotic down before it reaches the ribosomes"
+        ],
+        "a2": 0,
+        "why": "Bacterial 70S and human cytoplasmic 80S ribosomes differ in structure, so some antibiotics bind bacterial ribosomes more readily. Human cells can still be affected, including through mitochondrial ribosomes.",
+        "fixed": true,
+        "hintPrompt": "How could a structural difference affect how readily an antibiotic binds to a ribosome?"
+      }
+    },
+    {
+      "sourceIndex": 11,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
+      "adaptation": "Retained source wording.",
+      "remaining": "OCR 2.1.1(k) specifies prokaryotic structure; additional viral terminology is not explicitly listed and needs checking.",
+      "question": {
+        "t": "pairs",
+        "tier": "H",
+        "q": "Additional terminology: match each term to its meaning.",
+        "pairs": [
+          [
+            "Nucleoid",
+            "Region of a prokaryotic cell where the circular DNA is found"
+          ],
+          [
+            "Capsomere",
+            "One protein subunit of a virus capsid"
+          ],
+          [
+            "Nucleocapsid",
+            "A virus capsid together with the nucleic acid inside it"
+          ],
+          [
+            "Peptidoglycan",
+            "Another name for murein"
+          ]
+        ],
+        "decoys": [
+          "A membrane fold that is a real prokaryotic organelle"
+        ],
+        "why": "These are additional descriptive terms, not interchangeable synonyms. A capsid is built from protein subunits; the nucleocapsid includes the capsid and its nucleic acid. The extra description does not match any listed term.",
+        "nomnem": true,
+        "hintPrompt": "Consider whether each term names a DNA region, a subunit, a larger assembly or a wall material."
+      }
+    },
+    {
+      "sourceIndex": 12,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
+      "adaptation": "Retained source wording.",
+      "remaining": "OCR 2.1.1(k) specifies prokaryotic structure; the viral capsid term is not explicitly listed and needs checking.",
+      "question": {
+        "t": "pairs",
+        "tier": "H",
+        "q": "Match each term to its description.",
+        "pairs": [
+          [
+            "70S ribosome",
+            "Smaller ribosome found in prokaryotic cells"
+          ],
+          [
+            "80S ribosome",
+            "Larger ribosome found in the cytoplasm of eukaryotic cells"
+          ],
+          [
+            "Murein",
+            "Peptidoglycan in bacterial cell walls"
+          ],
+          [
+            "Plasmid",
+            "Small loop of DNA found in some prokaryotic cells"
+          ],
+          [
+            "Capsid",
+            "Protein coat of a virus"
+          ]
+        ],
+        "decoys": [
+          "Polysaccharide in fungal cell walls"
+        ],
+        "why": "Murein, or peptidoglycan, gives bacterial cell walls strength. Fungal walls contain chitin. Plasmids, capsules and flagella are found in some bacteria.",
+        "nomnem": true,
+        "hintPrompt": "Group the terms by function, then distinguish size and location where two terms share a role."
+      }
+    },
+    {
+      "sourceIndex": 13,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
+      "adaptation": "Retained source wording.",
+      "remaining": "OCR 4.1.1(a) names viruses as pathogens but does not establish that this model and attachment proteins are required recall; verify the premise.",
+      "question": {
+        "t": "multi",
+        "hintPrompt": "Separate the components of a basic virus particle from features of particular viruses. Compare examples with different genomes and outer coverings.",
+        "tier": "H",
+        "q": "Which three components belong to the basic virus-particle model taught in this lesson?",
+        "n": 3,
+        "opts": [
+          "Genetic material",
+          "Capsid",
+          "Attachment proteins",
+          "Lipid envelope",
+          "Reverse transcriptase",
+          "Ribosomes"
+        ],
+        "a": [
+          0,
+          1,
+          2
+        ],
+        "why": "The basic model includes genetic material (DNA or RNA), a capsid and attachment proteins. A lipid envelope and reverse transcriptase are features of particular viruses. Virus particles do not have their own ribosomes."
+      }
+    },
+    {
+      "sourceIndex": 14,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "pick",
+        "hintPrompt": "Which listed features are essential for the cell to function, and which can vary between cells? Use that distinction to check the sentence.",
+        "err": true,
+        "tier": "H",
+        "q": "A student wrote this about prokaryotic cells. Tap the word that is wrong.",
+        "text": "All prokaryotic cells contain plasmids. Their main DNA is usually circular and is free in the cytoplasm.",
+        "asks": [
+          [
+            "Tap the word that is wrong.",
+            "All"
+          ]
+        ],
+        "why": "Only some prokaryotic cells have plasmids, a capsule or flagella. Their main DNA is usually circular and is not enclosed in a nucleus."
+      }
+    },
+    {
+      "sourceIndex": 15,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
+      "adaptation": "Retained source wording.",
+      "remaining": "OCR 4.1.1(n) includes antibiotics; this mitochondrial effect is an application, not established required recall.",
+      "question": {
+        "t": "mcq",
+        "tier": "H",
+        "q": "Mitochondria contain ribosomes that share features with bacterial ribosomes. An antibiotic inhibits bacterial ribosomes and can also bind mitochondrial ribosomes. How might it harm human cells?",
+        "opts": [
+          "It could stop protein synthesis inside the mitochondria",
+          "It could bind to the cell walls of the human cells",
+          "It could stop the 80S ribosomes in the cytoplasm working",
+          "It could make human DNA circular, like bacterial DNA"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Human cells have no cell wall.",
+          "The question says the antibiotic also binds mitochondrial ribosomes; cytoplasmic ribosomes differ from bacterial ribosomes.",
+          "An antibiotic that binds ribosomes does not change DNA."
+        ],
+        "why": "Inhibiting mitochondrial ribosomes can reduce synthesis of proteins needed for aerobic respiration.",
+        "nomnem": true,
+        "hintPrompt": "Trace what the bound structure normally makes. Which mitochondrial activities depend on those products?"
+      }
+    },
+    {
+      "sourceIndex": 16,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "sort",
+        "tier": "F",
+        "q": "Compare the bacterial-cell and animal-cell models used in these lessons. Where can each feature occur in these models?",
+        "venn": [
+          "Bacterial cell",
+          "Animal cell"
+        ],
+        "cats": [
+          "Bacterial model only",
+          "Both models",
+          "Animal model only"
+        ],
+        "items": [
+          [
+            "Plasmids",
+            0
+          ],
+          [
+            "Capsule",
+            0
+          ],
+          [
+            "Murein cell wall",
+            0
+          ],
+          [
+            "Ribosomes",
+            1
+          ],
+          [
+            "Cell-surface membrane",
+            1
+          ],
+          [
+            "Nucleus",
+            2
+          ],
+          [
+            "Mitochondria",
+            2
+          ]
+        ],
+        "why": "Some bacteria have plasmids and capsules. The animal-cell model used here has neither. Both models have ribosomes and a cell-surface membrane; the animal-cell model has a nucleus and mitochondria. These placements describe the named models, not every prokaryotic or eukaryotic cell.",
+        "alt": "a2-prok-2",
+        "hintPrompt": "Compare DNA organisation, membrane-bound compartments and the outer coverings in the two models. Which structures do both cells need?"
+      }
+    },
+    {
+      "sourceIndex": 17,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
+      "adaptation": "Retained source wording.",
+      "remaining": "Check the histone and cell-wall comparisons against OCR material and the copied table interaction in the original engine.",
+      "question": {
+        "t": "table",
+        "alt": "ft-prok-1",
+        "tier": "F",
+        "q": "Complete the table comparing a typical bacterial cell and a typical eukaryotic cell.",
+        "cols": [
+          "Feature",
+          "Bacterial cell",
+          "Eukaryotic cell"
+        ],
+        "rows": [
+          [
+            "Nucleus",
+            "{Absent}",
+            "{Present}"
+          ],
+          [
+            "DNA",
+            "{Circular, not associated with histones}",
+            "{Linear, associated with histones}"
+          ],
+          [
+            "Ribosomes",
+            "{70S}",
+            "{80S}"
+          ],
+          [
+            "Cell wall, if present",
+            "{Murein}",
+            "{Cellulose (plants) or chitin (fungi)}"
+          ],
+          [
+            "Membrane-bound organelles",
+            "{No}",
+            "{Yes}"
+          ]
+        ],
+        "extra": [
+          [],
+          [
+            "80S",
+            "Yes"
+          ],
+          [
+            "70S",
+            "No"
+          ]
+        ],
+        "why": "Bacteria may also have plasmids and a capsule. Eukaryotic mitochondria and chloroplasts contain 70S ribosomes and circular DNA. The bacterial comparison does not describe all archaea.",
+        "hintPrompt": "Compare where DNA is kept and how it is organised. Then consider which structures carry out the same jobs in both cell types."
+      }
+    },
+    {
+      "sourceIndex": 18,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "mcq",
+        "tier": "F",
+        "warm": true,
+        "alt": "prok-warmup",
+        "q": "Which of these is a living cell?",
+        "opts": [
+          "A bacterium",
+          "A virus",
+          "A protein",
+          "A DNA molecule"
+        ],
+        "a": 0,
+        "why": "Bacteria are cells. Viruses are not cells: they are acellular.",
+        "hintPrompt": "Distinguish a complete cell from a particle or molecule. Which option has the organisation needed to carry out cellular processes?",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 19,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
+      "adaptation": "Retained source wording.",
+      "remaining": "OCR 4.1.1(a) names viruses as pathogens but does not establish all detailed universal claims; verify or adapt them.",
+      "question": {
+        "t": "sort",
+        "tier": "H",
+        "q": "Sort each statement about viruses: correct, or a common mistake?",
+        "cats": [
+          "Correct",
+          "Common mistake"
+        ],
+        "items": [
+          [
+            "Viruses are acellular",
+            0
+          ],
+          [
+            "Viruses have ribosomes",
+            1
+          ],
+          [
+            "All viruses have a capsid",
+            0
+          ],
+          [
+            "Viruses divide by binary fission",
+            1
+          ],
+          [
+            "Viruses replicate inside host cells",
+            0
+          ],
+          [
+            "All viruses contain DNA",
+            1
+          ]
+        ],
+        "why": "Viruses have no organelles and cannot divide. They contain DNA or RNA, and are replicated by the host cell.",
+        "alt": "a2-traps2-1",
+        "hintPrompt": "Distinguish structures a virus carries from machinery supplied by its host. Is the described reproduction consistent with that organisation?",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 20,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
+      "adaptation": "Reframed the AQA-style mark comparison as an original comparison of scientific descriptions.",
+      "remaining": "OCR 4.1.1(a) names viruses as pathogens but detailed virus organisation needs checking.",
+      "question": {
+        "t": "two",
+        "tier": "H",
+        "q": "Which answer gives a more accurate description of a virus?",
+        "cards": [
+          "A virus is a very small cell with a cell wall, a capsule and DNA in its cytoplasm. It is much smaller than a bacterium and can only be seen with an electron microscope.",
+          "A virus is acellular. It has genetic material, which is DNA or RNA, surrounded by a protein coat called a capsid, with attachment proteins on the outside."
+        ],
+        "opts": [
+          "Answer A",
+          "Answer B",
+          "Both are equally accurate"
+        ],
+        "fixed": true,
+        "a": 1,
+        "q2": "What is the best reason?",
+        "opts2": [
+          "B describes viral organisation; A incorrectly treats a virus as a cell",
+          "A gives four structures, so it would score more than B, which gives three",
+          "A compares the virus with a bacterium, which adds a marking point",
+          "Both mention genetic material, so they would score the same"
+        ],
+        "a2": 0,
+        "why": "B describes genetic material surrounded by a capsid, with attachment proteins. A incorrectly describes a virus as a cell with a cell wall and cytoplasm. Mentioning DNA alone does not make A’s description of viral organisation correct.",
+        "hint": "Compare each description with the organisation of a virus and a cell."
+      }
+    },
+    {
+      "sourceIndex": 21,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
+      "adaptation": "Retained source wording.",
+      "remaining": "OCR 4.1.1(a) names viruses as pathogens but detailed universal claims need checking; distinguish a viral envelope from a cell-surface membrane.",
+      "question": {
+        "t": "sort",
+        "tier": "H",
+        "q": "Sort each statement about viruses: correct, or a common mistake?",
+        "cats": [
+          "Correct",
+          "Common mistake"
+        ],
+        "items": [
+          [
+            "Viruses contain either DNA or RNA",
+            0
+          ],
+          [
+            "Viruses use the host cell’s ribosomes to make proteins",
+            0
+          ],
+          [
+            "Attachment proteins bind to receptors on host cells",
+            0
+          ],
+          [
+            "Viruses have a cell-surface membrane",
+            1
+          ],
+          [
+            "Antibiotics kill viruses",
+            1
+          ],
+          [
+            "Viruses are prokaryotic cells",
+            1
+          ]
+        ],
+        "why": "Viruses are acellular: genetic material in a capsid, with attachment proteins. They use host ribosomes. Antibiotics act on bacterial structures, which viruses do not have.",
+        "alt": "a2-traps2-1",
+        "hintPrompt": "Distinguish structures a virus carries from machinery supplied by its host. Is the described reproduction consistent with that organisation?",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 22,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "two",
+        "tier": "H",
+        "q": "A student says a newly discovered bacterium must contain plasmids. Which explanation fits?",
+        "opts": [
+          "This is not certain: many bacteria have plasmids, but not all of them do",
+          "This is certain: every prokaryotic cell has plasmids as well as circular DNA"
+        ],
+        "a": 0,
+        "q2": "What makes it the right explanation?",
+        "opts2": [
+          "Plasmids, capsules and flagella are found in some prokaryotes, not in every one",
+          "Plasmids are the only DNA in a prokaryotic cell, so every single cell must have them",
+          "All bacteria have plasmids, but archaea and some viruses do not have them"
+        ],
+        "a2": 0,
+        "why": "Plasmids, capsules and flagella occur in some bacteria, but they are not present in every bacterial cell. A familiar diagram does not establish that every member has all the features shown.",
+        "fit": true,
+        "nomnem": true,
+        "hintPrompt": "Distinguish a feature that some members of a group have from one that every member must have. What evidence would justify “must”?"
+      }
+    },
+    {
+      "sourceIndex": 23,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(k), 4.1.1(a): prokaryotic cells and virus pathogens; the latter does not explicitly specify all virus detail.",
+      "adaptation": "Removed the AQA examiner-report claim.",
+      "remaining": "OCR 4.1.1(a) names viruses as pathogens but does not itself establish recall of capsid terminology.",
+      "question": {
+        "t": "mcq",
+        "tier": "H",
+        "q": "Students often mix up a bacterial capsule and a viral capsid. Which statement is correct?",
+        "opts": [
+          "A capsid is a protein coat around a virus's genetic material",
+          "A capsule is a protein coat around a virus's genetic material",
+          "A capsid is a layer outside the cell wall of every bacterium",
+          "A capsule is made of protein subunits called capsomeres"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "A capsule belongs to a bacterial cell; the protein coat of a virus is the capsid.",
+          "A capsid belongs to a virus, which has no cell wall. A capsule is the layer some bacteria have outside the wall.",
+          "Capsomeres are the protein subunits of a capsid, not of a bacterial capsule."
+        ],
+        "why": "A capsid is the protein coat of a virus. A capsule is a layer outside the cell wall that only some bacteria have.",
+        "hintPrompt": "One word belongs to a virus and the other to a bacterial cell. Decide which structure sits outside a cell wall, and which surrounds genetic material.",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 24,
+      "status": "needs-confirmation",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
+      "adaptation": "Specified typical bacteria, removed the overgeneralised length comparison and asked for two supported distinctions.",
+      "remaining": "Check bacterial histone comparison against OCR wording and test the written-answer review in the original engine.",
+      "question": {
+        "t": "short",
+        "tier": "H",
+        "q": "Give two ways in which the DNA of a typical bacterial cell differs from the nuclear DNA of a eukaryotic cell.",
+        "marks": [
+          "The main bacterial DNA molecule is usually circular, whereas nuclear DNA is linear",
+          "Bacterial DNA is not associated with histones, whereas nuclear DNA is"
+        ],
+        "why": "Compare the DNA, not the cells. These comparisons refer to typical bacteria and nuclear DNA; they do not describe every prokaryote."
+      }
+    }
+  ]
+}

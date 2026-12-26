@@ -29,6 +29,8 @@ jobs:
         run: node scripts/check-ocr-micro-revise-review.mjs
       - name: Check the eukaryotic Revise review
         run: node scripts/check-ocr-euk-revise-review.mjs
+      - name: Check the prokaryotic Revise review
+        run: node scripts/check-ocr-prok-revise-review.mjs
       - name: Compare both lesson twins with the PR base
         env:
           TWIN_BASE: ${{ github.event.pull_request.base.sha }}

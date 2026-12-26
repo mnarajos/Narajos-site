@@ -32,7 +32,7 @@ exam traps have been copied unchanged into non-public source snapshots under
 `data/ocr-biology-a/cells/`.** All three Challenge sets have since been checked
 and copied into their OCR pages using the existing learning-pilot engine and
 separate session keys. The AQA exam tips have been replaced with the OCR-based
-activities described below. The Revise banks remain unchecked and are not loaded
+activities described below. The Revise banks remain under review and are not loaded
 into the learner-facing lessons, where Revise is labelled In development. The
 shared Revise renderer and remaining content still need adapting before these
 lessons are complete.
@@ -109,3 +109,12 @@ mark allocation for a two-role Golgi question. They remain off the learner
 page. The adapted scientific comparison about mitochondria cites the June 2024
 H420/03 Q4(b) scheme, which does not allow “produces energy”; it is not presented
 as a copied OCR examination question.
+
+The first-pass records for the 21 microscopy and 24 prokaryotic questions are
+`data/ocr-biology-a/cells/microscopy-revise-review.json` and
+`data/ocr-biology-a/cells/prokaryotic-revise-review.json`. They preserve each
+source position and record the scope evidence and proposed changes. Four
+microscopy and fifteen prokaryotic items still need confirmation, including
+original-engine interactions and whether detailed viral claims are required
+recall. All remain non-public until reviewed and mounted using the original
+question engine. The twin gate also watches the source magnification generator.
