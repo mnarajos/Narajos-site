@@ -104,11 +104,10 @@ AQA-specific questions, notes or exam tips appearing on the OCR learner pages.
 The first pass through the 16 eukaryotic Revise questions, including the
 separately loaded photo question, is recorded in
 `data/ocr-biology-a/cells/eukaryotic-revise-review.json`, with OCR evidence and
-any changes beside each source position. Five still need confirmation: the
-labelled source figure and its accessible equivalent; whether OCR expects
-chitin and the specific Golgi glycosylation detail as recall; and the exact
-mark allocation for a two-role Golgi question; and the photo question in the
-OCR engine. They remain off the learner
+any changes beside each source position. Three still need confirmation: whether OCR expects chitin and the specific
+Golgi glycosylation detail as recall, and the exact mark allocation for a
+two-role Golgi question. The figure and photograph passed initial checks in a
+non-public prototype and still need checking on the eventual learner page. They remain off the learner
 page. The adapted scientific comparison about mitochondria cites the June 2024
 H420/03 Q4(b) scheme, which does not allow “produces energy”; it is not presented
 as a copied OCR examination question.
@@ -116,8 +115,16 @@ as a copied OCR examination question.
 The first-pass records for the 21 microscopy and 24 prokaryotic questions are
 `data/ocr-biology-a/cells/microscopy-revise-review.json` and
 `data/ocr-biology-a/cells/prokaryotic-revise-review.json`. They preserve each
-source position and record the scope evidence and proposed changes. Two
-microscopy and fifteen prokaryotic items still need confirmation, including
+source position and record the scope evidence and proposed changes. No microscopy and fourteen prokaryotic items still need source confirmation, including
 original-engine interactions and whether detailed viral claims are required
 recall. All remain non-public until reviewed and mounted using the original
 question engine. The twin gate also watches the source magnification generator.
+
+A test-only prototype (`scripts/ocr-revise-prototype.mjs`) exercises the
+original AQA topic-question engine with the copied banks in a browser fixture.
+It is not served from `public/` and includes material that is still under
+review. Initial tests cover all 61 source positions, the original generated
+magnification variants, and a microscopy session and resume using separate
+prototype keys. This is not yet the production integration: navigation,
+storage, AQA-specific content, accessibility, wrong answers and reteaching
+still require complete checks on the final OCR routes.

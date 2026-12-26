@@ -30,10 +30,9 @@
     },
     {
       "sourceIndex": 2,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(g,h): cellular ultrastructure and interpreting electron micrographs. Source figure still needs separate visual and accessibility review. Original AQA source figure was exercised with keyboard labels and a descriptive six-position SVG alternative at 390 px.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(g,h): cellular ultrastructure and interpreting electron micrographs. Source figure still needs separate visual and accessibility review. Original AQA source figure was exercised with keyboard labels and a descriptive six-position SVG alternative at 390 px. The copied question passed an initial interaction check in the non-public OCR engine prototype; repeat it on the eventual learner page.",
       "adaptation": "Retained source wording.",
-      "remaining": "Source figure and keyboard interaction passed; repeat these checks on the adapted OCR question once its shared Revise engine is mounted.",
       "question": {
         "t": "tap",
         "tier": "F",
@@ -439,10 +438,9 @@
     },
     {
       "sourceIndex": 16,
-      "status": "needs-confirmation",
-      "evidence": "OCR H420 v4.1 2.1.1(g,i); June 2024 H420/01 Q21(a) concerns the protein secretion pathway. The original AQA photo question is additional to the main bank and its photo/interaction must be tested in the OCR renderer.",
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(g,i); June 2024 H420/01 Q21(a) concerns the protein secretion pathway. The original AQA photo question is additional to the main bank and its photo/interaction must be tested in the OCR renderer. The copied question passed an initial interaction check in the non-public OCR engine prototype; repeat it on the eventual learner page.",
       "adaptation": "Retained source wording and the original photograph reference.",
-      "remaining": "Check the copied photo, credit, accessible description and question interaction in the OCR Revise engine.",
       "question": {
         "t": "mcq",
         "tier": "H",
