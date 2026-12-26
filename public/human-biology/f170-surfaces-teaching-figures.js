@@ -28,7 +28,7 @@
   const cilia = figure('f170-cilia-movement', 330,
     'Cilia on the tracheal lining move mucus and trapped particles towards the throat. Cilia in the oviduct help move an oocyte towards the uterus.',
     'Follow the arrows along each lining. Oviduct muscle contractions also help move the oocyte; the views are simplified.');
-  const alveolus = figure('f170-alveolar-barrier', 295,
+  const alveolus = figure('f170-alveolar-barrier', 288,
     'Oxygen diffuses from alveolar air across a thin alveolar cell and capillary wall into blood; carbon dioxide diffuses the other way.',
     'Follow oxygen to blood and carbon dioxide to the air. The layers are enlarged and separated for clarity.');
   lesson.explainDiagrams = {...lesson.explainDiagrams, 0: [surfaces]};

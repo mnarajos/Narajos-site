@@ -15,7 +15,7 @@
   const valve = figure('f170-pulmonary-valve',544,
     'The right side of the heart drawn twice. When the ventricle contracts the pulmonary valve is open and the valve to the atrium is shut. When the ventricle relaxes the pulmonary valve is shut and blood flows in from the atrium.',
     'When the ventricle wall contracts, it squeezes the blood, so pressure rises and pushes the pulmonary valve open. When the ventricle relaxes, its pressure falls. Higher pressure in the artery then shuts the valve, so blood cannot flow back.');
-  const alveolus = figure('f170-alveolar-barrier',295,
+  const alveolus = figure('f170-alveolar-barrier',288,
     'Oxygen diffuses from alveolar air across a thin alveolar cell and capillary wall into blood; carbon dioxide diffuses in the opposite direction.',
     'Follow oxygen across the barrier into blood. The layers are enlarged and separated for clarity.');
   const delivery = figure('f170-oxygen-delivery',454,
