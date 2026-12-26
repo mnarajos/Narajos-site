@@ -1,6 +1,6 @@
 # AQA Biology to OCR Biology A: coverage crosswalk
 
-**Working comparison for planning; no OCR teaching course has been built.** OCR qualification: **Biology A H420**, specification version 4.1 (April 2026), not Biology B H422. Vocabulary and lesson inventory snapshot: main `e0ae66d0`, rechecked against main `717ac515`: dictionary and card inputs were unchanged and A-level changes were to diagrams, practice or photos. AQA reference: 7402 specification version 1.6 (July 2026); check both boards for later amendments before teaching. A qualification may assess application in unfamiliar contexts, so “not named” is not proof that it cannot be used in a question.
+**Working comparison for planning; no OCR teaching course has been built.** OCR qualification: **Biology A H420**, specification version 4.1 (April 2026), not Biology B H422. Vocabulary and lesson inventory snapshot: main `e0ae66d0`, rechecked against main `774526b1`: dictionary and card inputs were unchanged and A-level changes were to diagrams, practice or photos. AQA reference: 7402 specification version 1.6 (July 2026); check both boards for later amendments before teaching. A qualification may assess application in unfamiliar contexts, so “not named” is not proof that it cannot be used in a question.
 
 ## One-page teacher summary
 

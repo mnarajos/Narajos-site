@@ -1,6 +1,6 @@
 # Reading the comparison tables
 
-These tables describe the AQA A-level Biology inventory at main `e0ae66d0`; the dictionary and flashcard inputs were unchanged when rechecked against main `717ac515`. They are evidence for planning an OCR Biology A course, not a change to student material.
+These tables describe the AQA A-level Biology inventory at main `e0ae66d0`; the dictionary and flashcard inputs were unchanged when rechecked against main `774526b1`. They are evidence for planning an OCR Biology A course, not a change to student material.
 
 - [Dictionary meanings](dictionary-terms.csv): one row per A-level dictionary sense, including its existing wording, the provisional comparison, OCR paraphrase, confirmation status and source. The card IDs show links, not identical clues.
 - [Flashcard clues](flashcard-clues.csv): one row per card, with the original clue and answer and a separate finding for that clue. Two cards have no linked A-level dictionary entry.
