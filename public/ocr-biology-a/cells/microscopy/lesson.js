@@ -138,7 +138,7 @@ window.OcrCellCopy = {
       {
         "label": "Quick check",
         "kind": "choice",
-        "prompt": "Which microscope gives a 3D image of a cell's surface?",
+        "prompt": "Which microscope gives a surface image with a three-dimensional appearance?",
         "options": [
           [
             "TEM",
@@ -150,11 +150,11 @@ window.OcrCellCopy = {
           ],
           [
             "Light microscope",
-            "Light microscopes do not give 3D surface images at this detail."
+            "A scanning electron microscope shows surface detail with a three-dimensional appearance."
           ]
         ],
         "answer": 1,
-        "why": "SEM scans the surface to give a 3D image.",
+        "why": "SEM scans the surface to give an image with a three-dimensional appearance.",
         "hints": [
           "Compare how the electron microscopes examine a specimen."
         ]
@@ -386,9 +386,9 @@ window.OcrCellCopy = {
     "key": [
       "<b>Magnification</b> = ⟦size of image|size of real object⟧.",
       "<b>Resolution</b> is the minimum distance apart two objects can be for them to be seen as separate.",
-      "Optical microscopes use light. Light has a long wavelength, so resolution is low: you cannot see ribosomes or the inside of mitochondria.",
+      "Optical microscopes use light. Light has a long wavelength, so resolution is low: you cannot resolve ribosomes or fine internal details of mitochondria.",
       "Electron microscopes use a beam of electrons, which has a much shorter wavelength, so resolution is much higher.",
-      "A <b>transmission electron microscope</b> passes electrons through a thin specimen: very high resolution, 2-D image. A <b>scanning electron microscope</b> scans electrons across the surface: 3-D image, lower resolution than a transmission electron microscope.",
+      "A <b>transmission electron microscope</b> passes electrons through a thin specimen: very high resolution, 2-D image. A <b>scanning electron microscope</b> scans electrons across the surface: an image with a three-dimensional appearance, generally at lower resolution than a transmission electron microscope.",
       "Electron microscopes need a vacuum, so specimens must be dead. Preparation can create <b>artefacts</b>.",
       "An <b>eyepiece graticule</b> is calibrated with a <b>stage micrometer</b> so that cells can be measured."
     ],

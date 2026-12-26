@@ -143,7 +143,7 @@
       "sourceIndex": 6,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(f); June 2025 H420/02 Q16(a)(i) credits the difference in resolution and does not credit magnification alone. The question supplies the wavelength fact.",
-      "adaptation": "Supplied the wavelength comparison and changed both choices to apply the OCR resolution requirement.",
+      "adaptation": "Supplied the wavelength comparison and changed both choices to apply the OCR resolution requirement. Added a colour misconception as a fourth option.",
       "question": {
         "t": "two",
         "tier": "F",
@@ -151,7 +151,8 @@
         "opts": [
           "It can distinguish points that are closer together",
           "It can only make an image larger",
-          "It makes the specimen itself smaller"
+          "It makes the specimen itself smaller",
+          "It always makes the image display natural colours"
         ],
         "a": 0,
         "q2": "Why does higher resolution help when viewing a cell?",
@@ -222,28 +223,29 @@
       "sourceIndex": 10,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(a,h): interpretation of micrographs. Reframed the source AQA-style mark comparison as an original explanation comparison without asserting an OCR mark allocation.",
-      "adaptation": "Reframed the AQA-style mark comparison as an original scientific comparison.",
+      "adaptation": "Reframed the AQA-style mark comparison as a scientific comparison, made the incorrect explanation unambiguous, and kept the complete three-way choice.",
       "question": {
         "t": "two",
         "tier": "H",
         "q": "Which explanation best describes why a feature in a transmission electron micrograph might be absent from the living cell?",
         "cards": [
           "The specimen was prepared by fixing, staining, and cutting it into thin sections. This preparation can create artefacts, which look like structures but were not in the living cell.",
-          "The specimen must be dead to go in the microscope, so some organelles may have broken down after the cell died. This changes how they look, so they may not look as they did in the living cell."
+          "The specimen is not alive in the microscope, so every feature in the image must also have been present in the living cell."
         ],
         "opts": [
           "Answer A",
           "Answer B",
-          "They would score the same"
+          "Both explanations are equally convincing"
         ],
+        "setOk": true,
         "fixed": true,
         "a": 0,
         "q2": "What is the best reason?",
         "opts2": [
           "A links preparation to artefacts",
-          "B does not mention that the cell is dead",
-          "B is longer, so it must contain both marks",
-          "B names organelles, so it must explain the feature"
+          "B explains how preparation creates a new feature",
+          "B is longer, so it must be more convincing",
+          "B shows that magnification alone creates features"
         ],
         "a2": 0,
         "why": "Artefacts are features produced by fixing, staining, or cutting the specimen.",
@@ -282,7 +284,7 @@
       "sourceIndex": 12,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(f): comparison of microscope resolution. The question supplies numerical values; OCR does not require their recall.",
-      "adaptation": "Retained source wording.",
+      "adaptation": "Marked the two instruments and equal-resolution option as a complete three-way choice.",
       "question": {
         "t": "two",
         "tier": "H",
@@ -292,6 +294,7 @@
           "The optical microscope",
           "They are the same"
         ],
+        "setOk": true,
         "a": 0,
         "q2": "Which is the best reason?",
         "opts2": [

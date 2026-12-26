@@ -3,16 +3,17 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-// Experimental test fixture only: this does not create files under public/.
-export function buildOcrRevisePrototype(){
-const files=[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']];
+// The default fixture includes unchecked questions and is test-only. The
+// generated microscopy route opts in to reviewed material only.
+export function buildOcrRevisePrototype({microscopyOnly=false}={}){
+const files=microscopyOnly?[['micro','microscopy']]:[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']];
 let copies={},banks={},photos={};
-for(const [id,slug] of files){let c={window:{}};vm.runInNewContext(fs.readFileSync(`public/ocr-biology-a/cells/${slug}/lesson.js`,'utf8'),c);copies[id]=c.window.OcrCellCopy.catchup;let review=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-revise-review.json`));banks[id]=review.items.map(x=>x.question);let source=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-source.json`));Object.assign(photos,source.photos||{});}
+for(const [id,slug] of files){let c={window:{}};vm.runInNewContext(fs.readFileSync(`public/ocr-biology-a/cells/${slug}/lesson.js`,'utf8'),c);copies[id]=c.window.OcrCellCopy.catchup;let review=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-revise-review.json`));if(microscopyOnly&&review.items.some(x=>x.status!=='science-and-scope-reviewed'))throw Error('Microscopy review contains an unconfirmed question');banks[id]=review.items.map(x=>x.question);let source=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-source.json`));Object.assign(photos,source.photos||{});}
 const questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n';
 const photoScript='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify({photos,questions:[]})+';\n';
 let s=fs.readFileSync('public/alevel/index.html','utf8');
 function replace(a,b){if(!s.includes(a))throw Error('Missing source anchor: '+a);s=s.replace(a,b);}
-replace('<head>','<head><meta name="robots" content="noindex,nofollow"><script>const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};window.ocrSlug=new URLSearchParams(location.search).get("lesson")||"microscopy";window.ocrId=ocrNames[window.ocrSlug]||"micro";if(!location.hash)history.replaceState(null,"","#lesson-a2-"+window.ocrId);</script><style>body>.top,body>footer,.skip{display:none!important}.ocr-prototype-head{padding:1rem;max-width:60rem;margin:auto}.ocr-prototype-head a{color:inherit}.ocr-prototype-head p{margin:.5rem 0;font-weight:700}</style>');
+replace('<head>','<head><meta name="robots" content="noindex,nofollow"><script>const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};window.ocrSlug=new URLSearchParams(location.search).get("lesson")||"microscopy";window.ocrId=ocrNames[window.ocrSlug]||"micro";if(!location.hash)history.replaceState(null,"","#lesson-a2-"+window.ocrId);</script><style>body>.top,body>.skip{display:none!important}.ocr-prototype-head{padding:1rem;max-width:60rem;margin:auto}.ocr-prototype-head a{color:inherit}.ocr-prototype-head p{margin:.5rem 0;font-weight:700}</style>');
 replace('<body class="course-alevel" data-skin-dark>','<body class="course-alevel" data-skin-dark><header class="ocr-prototype-head"><a id="ocr-back" href="../cells/microscopy/">← Back to the OCR lesson</a><p>OCR Biology A · Revise · In development</p></header><script>document.getElementById("ocr-back").href="../cells/"+window.ocrSlug+"/";</script>');
 for(const [a,b] of [['keystone-aqa-alevel-biology-v1','narajos-ocr-prototype-v1'],['keystone-aqa-alevel-paused-lessons-v1','narajos-ocr-prototype-paused-v1'],['keystone-aqa-alevel-paused-activities-v1','narajos-ocr-prototype-activities-v1'],['src="/alevel/questions/a2.js"','src="/ocr-biology-a/engine-prototype/questions.js"'],['src="/alevel/photo-questions.js"','src="/ocr-biology-a/engine-prototype/photos.js"']])replace(a,b);
 replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a2"&&window.OcrPrototypeConcepts){Object.keys(window.OcrPrototypeConcepts).forEach(function(id){var c=DATA.a2.byId[id],copy=window.OcrPrototypeConcepts[id];c.key=copy.key;c.gate=copy.gate;});}');
@@ -25,5 +26,15 @@ replace('function finish(){','function finish(){\n if(window.ocrId){releaseNeste
 replace('main.innerHTML=h;wirePilotChecks(main);','main.innerHTML=h;if(window.ocrId){var ex=main.querySelector("a.exit");if(ex)ex.href="../cells/"+window.ocrSlug+"/";}wirePilotChecks(main);');
 replace('window.ALevelVocabulary.mount(main);','if(!window.ocrId)window.ALevelVocabulary.mount(main);');
 replace('function questionWordHelp(form){','function questionWordHelp(form){if(window.ocrId)return;');
+if(microscopyOnly){
+ s=s.replace('OCR Biology A · Revise · In development','OCR Biology A · Microscopy · Revise · In development');
+ s=s.replaceAll('/ocr-biology-a/engine-prototype/','/ocr-biology-a/cells/revise/').replaceAll('../cells/','../').replaceAll('narajos-ocr-prototype-','narajos-ocr-microscopy-revise-');
+ replace('const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};window.ocrSlug=new URLSearchParams(location.search).get("lesson")||"microscopy";', 'const ocrNames={microscopy:"micro"};window.ocrSlug="microscopy";');
+ replace('<title>AQA A-level Biology | Narajos Keystone</title>','<title>Microscopy Revise · OCR Biology A | Narajos</title>');
+ replace('content="Free AQA A-level Biology revision lessons, flashcards, and practice questions."','content="Practice microscopy and cell measurement for OCR Biology A."');
+ s=s.replaceAll('https://narajos.com/alevel/','https://narajos.com/ocr-biology-a/cells/revise/').replaceAll('AQA A-level Biology – Narajos Keystone','Microscopy Revise · OCR Biology A').replaceAll('Free AQA A-level Biology revision lessons, flashcards, and practice questions.','Practice microscopy and cell measurement for OCR Biology A.').replaceAll('Narajos Keystone logo with AQA A-level Biology','Narajos Biology resources');
+ replace('function goBack(){if(!L)return;', 'function goBack(){if(!L)return;if(window.ocrId&&L.i===0&&L.phase!=="rt"){if(siteWorkSaved())location.href="../microscopy/";else askLeave({leave:function(){location.href="../microscopy/";}});return;}');
+ replace('function pick(topic,twoOnly,tag){return files.filter', 'files=files.filter(function(f){return !/^\\/alevel\\/questions\\//.test(f.src);});\n function pick(topic,twoOnly,tag){return files.filter');
+}
 return {html:s,questions,photoScript};
 }

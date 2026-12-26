@@ -49,6 +49,10 @@
     });
   }
   function mount(nextRoute) {
+    if (nextRoute === 'revise' && slug === 'microscopy') {
+      location.assign('../revise/#lesson-a2-micro');
+      return;
+    }
     route = nextRoute;
     unmount();
     unmount = () => {};

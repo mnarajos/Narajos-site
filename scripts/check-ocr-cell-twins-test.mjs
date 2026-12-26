@@ -56,5 +56,10 @@ try {
   const reviewException=JSON.parse(reviewFailure.stderr.split('current hashes: ')[1]);
   reviewException.reason='This OCR-specific review leaves the AQA source unchanged.';
   put(manifestFile,JSON.stringify({pairs:[withReview],exceptions:[reviewException]}));checkRun(true);
-  console.log('OCR twins: unchanged, one-sided, paired, exception, stale exception, shared shell, figure, source bank, snapshot and removal checks passed.');
+  const runtimeFile='public/ocr-biology-a/cells/revise/questions.js';put(runtimeFile,'reviewed OCR bank');
+  const withRuntime={...withReview,reviseFiles:[runtimeFile]};put(manifestFile,JSON.stringify({pairs:[withRuntime],exceptions:[]}));
+  const runtimeFailure=checkRun(false);const runtimeException=JSON.parse(runtimeFailure.stderr.split('current hashes: ')[1]);
+  runtimeException.reason='The reviewed OCR bank is derived from the existing AQA question set.';
+  put(manifestFile,JSON.stringify({pairs:[withRuntime],exceptions:[runtimeException]}));checkRun(true);
+  console.log('OCR twins: unchanged, one-sided, paired, exception, stale exception, shared shell, figure, source bank, snapshot, runtime and removal checks passed.');
 } finally {rmSync(directory,{recursive:true,force:true});}

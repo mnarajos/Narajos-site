@@ -37,7 +37,7 @@ function state(pair, rev) {
     ...(pair.figure ? [fragment('public/alevel/index.html', `FIGS.${pair.figure}=function(){`, '\nFIGS.', rev)] : []),
     ...(pair.photoFigure ? [fragment('public/alevel/photo-questions.js', ` "${pair.photoFigure}":{`, '\n', rev), fragment('public/alevel/photo-questions.js', ` ["a2-${pair.aqaConcept}",{`, '\n', rev)] : []),
     ...(pair.sources || []).map(path => `${path}\n${sourceFile(path,rev)}`)].join('\n');
-  const paths = [`${pair.ocr}index.html`, `${pair.ocr}lesson.js`, ...(pair.snapshot ? [pair.snapshot] : []), ...(pair.challengeFile ? [pair.challengeFile] : []), ...(pair.examTipsFile ? [pair.examTipsFile] : []), ...(pair.reviseReviewFile ? [pair.reviseReviewFile] : []), 'public/ocr-biology-a/cells/trial.js', 'public/ocr-biology-a/cells/trial-config.js', 'public/ocr-biology-a/cells/trial.css'];
+  const paths = [`${pair.ocr}index.html`, `${pair.ocr}lesson.js`, ...(pair.snapshot ? [pair.snapshot] : []), ...(pair.challengeFile ? [pair.challengeFile] : []), ...(pair.examTipsFile ? [pair.examTipsFile] : []), ...(pair.reviseReviewFile ? [pair.reviseReviewFile] : []), ...(pair.reviseFiles || []), 'public/ocr-biology-a/cells/trial.js', 'public/ocr-biology-a/cells/trial-config.js', 'public/ocr-biology-a/cells/trial.css'];
   const ocr = paths.map(path => {const value=read(path, rev); if (value === null) { if (rev && path.endsWith('/trial-config.js')) return null; throw new Error(`Missing ${path}`); } return `${path}\n${value}`;}).filter(Boolean).join('\n');
   return {aqa:hash(aqa), ocr:hash(ocr)};
 }
@@ -52,6 +52,7 @@ try {
     if (!beforePair) continue;
     if (['id','aqaConcept','aqaFamily','ocr'].some(key => pair[key] !== beforePair[key])) throw new Error(`${pair.id}: mapping changed; preserve the established twin`);
     if (['snapshot','challengeFile','examTipsFile','reviseReviewFile','generator','figure','photoFigure'].some(key => beforePair[key] && pair[key] !== beforePair[key])) throw new Error(`${pair.id}: established copy file removed or changed`);
+    if ((beforePair.reviseFiles || []).some(path => !(pair.reviseFiles || []).includes(path))) throw new Error(`${pair.id}: established Revise file removed`);
     if ((beforePair.sources || []).some(path => !(pair.sources || []).includes(path))) throw new Error(`${pair.id}: source dependency removed`);
     const before=state(beforePair, base);
     const aqaChanged=before.aqa!==now.aqa, ocrChanged=before.ocr!==now.ocr;
