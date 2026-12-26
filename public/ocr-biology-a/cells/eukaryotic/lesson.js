@@ -473,5 +473,10 @@ window.OcrCellCopy = {
     ],
     "gate": "Every later topic – transport, the immune system, protein synthesis – assumes you can link an organelle to its job.",
     "misconception": "Saying ribosomes make lipids, or that the Golgi makes proteins rather than modifying them."
-  }
+  },
+  "takeHome": [
+    "Each organelle has a job, so link structure to function.",
+    "Follow proteins from ribosome to rough ER to Golgi to secretion.",
+    "Name the organelle, then state its function; for protein secretion, trace the route ribosome → rough ER → Golgi → vesicle."
+  ]
 };

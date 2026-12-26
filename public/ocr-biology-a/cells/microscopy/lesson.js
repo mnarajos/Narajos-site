@@ -394,5 +394,10 @@ window.OcrCellCopy = {
     ],
     "gate": "Use consistent units when calculating magnification.",
     "misconception": "Forgetting to convert units before dividing, or confusing magnification with resolution."
-  }
+  },
+  "takeHome": [
+    "Magnification = ⟦image size|actual size⟧, with both in the same unit; rearranged, A = I ÷ M and I = A × M.",
+    "Resolution is how close two objects can be and still be seen as separate; making an image bigger does not add detail.",
+    "Convert both measurements to the same unit before calculating magnification."
+  ]
 };

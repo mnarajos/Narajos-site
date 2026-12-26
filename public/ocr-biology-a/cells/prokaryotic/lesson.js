@@ -256,5 +256,10 @@ window.OcrCellCopy = {
     ],
     "gate": "Differences in ribosomes and walls help antibiotics target bacteria selectively; side effects can still occur. Antibiotics do not work on viruses.",
     "misconception": "Saying bacteria have no ribosomes, or that viruses are cells."
-  }
+  },
+  "takeHome": [
+    "Bacteria are prokaryotic cells with no membrane-bound nucleus or organelles.",
+    "Typical bacterial walls contain murein. Bacteria usually have circular DNA; some have plasmids or flagella.",
+    "Viruses are not cells."
+  ]
 };

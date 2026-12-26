@@ -18,9 +18,9 @@ conservative trade-off, and a justified exception is available.
 
 | AQA source | Kept | Changed or removed | Added |
 | --- | --- | --- | --- |
-| `a2micro`, `#catchup-a2-micro` | All 7 steps and checks, 3 tasks, existing figures, two step photos and 7 catch-up notes. | OCR 2.1.1 reference; SEM described as having a three-dimensional appearance rather than being a 3-D measurement. | Slide preparation and drawing, graticule calibration, a credited SEM image and five original practice tasks. |
-| `a2euk`, `#catchup-a2-euk` | All 7 steps and checks, 8 tasks, microscopy questions, existing figures and 6 catch-up notes. | OCR reference; clarify nucleolar subunit assembly, later stages of respiration and lysosomal hydrolytic enzymes. The AQA link to a different lesson was removed to keep the trial unlinked. | Cytoskeleton, centrioles, cilia and flagella; five original practice tasks. |
-| `a2prok`, `#catchup-a2-prok` | All 5 steps and checks, 3 tasks, existing figures and 5 catch-up notes, including the related virus material. | OCR reference; bacterial claims are restricted to bacteria and optional structures described as optional. | Three original comparison tasks. |
+| `a2micro`, `#catchup-a2-micro` | All 7 steps and checks, 3 tasks, existing figures, two step photos 7 catch-up notes and the take-home messages. | OCR 2.1.1 reference; SEM described as having a three-dimensional appearance rather than being a 3-D measurement. | Slide preparation and drawing, graticule calibration, a credited SEM image and five original practice tasks. |
+| `a2euk`, `#catchup-a2-euk` | All 7 steps and checks, 8 tasks, microscopy questions, existing figures 6 catch-up notes and the take-home messages. | OCR reference; clarify nucleolar subunit assembly, later stages of respiration and lysosomal hydrolytic enzymes. The AQA link to a different lesson was removed to keep the trial unlinked. | Cytoskeleton, centrioles, cilia and flagella; five original practice tasks. |
+| `a2prok`, `#catchup-a2-prok` | All 5 steps and checks, 3 tasks, existing figures 5 catch-up notes and the take-home messages, including related virus material. | OCR reference; bacterial claims are restricted to bacteria and optional structures described as optional. | Three original comparison tasks. |
 
 The AQA Learn engine `exam-skills.js` is reused. It gains an optional storage-key
 override and standalone entry point; absent that configuration, AQA retains its
@@ -28,7 +28,7 @@ original key and entry points. The OCR adapter provides separate Learn and Revis
 keys. Revise uses the copied teaching-family tasks and added tasks through the
 same engine. **The separate AQA topic-question Revise banks (21 microscopy,
 15 eukaryotic and 24 prokaryotic questions), their specialised interaction
-engine, Take home messages and Challenge activities are not yet copied.** They
+engine and Challenge activities are not yet copied.** They
 are not represented as complete by the current trial and need further work for a
 fully equivalent copy.
 

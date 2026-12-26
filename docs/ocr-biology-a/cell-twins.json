@@ -1,16 +1,49 @@
 {
   "pairs": [
     {
-      "id": "microscopy", "aqaConcept": "micro", "aqaFamily": "a2micro", "ocr": "public/ocr-biology-a/cells/microscopy/",
-      "sources": ["public/alevel/catchup-guided-figures.js", "public/alevel/catchup-cell-figures.js", "public/alevel/catchup-magnification-example.js", "public/alevel/catchup-microscope-comparison.js", "public/alevel/lesson-photos.js", "public/assets/micrographs/hb-lung-mitochondrion-tem.webp", "public/assets/micrographs/hb-blood-cells-sem.webp", "public/assets/micrographs/hb-pancreas-tem.webp"]
+      "id": "microscopy",
+      "aqaConcept": "micro",
+      "aqaFamily": "a2micro",
+      "ocr": "public/ocr-biology-a/cells/microscopy/",
+      "sources": [
+        "public/alevel/catchup-guided-figures.js",
+        "public/alevel/catchup-cell-figures.js",
+        "public/alevel/catchup-magnification-example.js",
+        "public/alevel/catchup-microscope-comparison.js",
+        "public/alevel/lesson-photos.js",
+        "public/assets/micrographs/hb-lung-mitochondrion-tem.webp",
+        "public/assets/micrographs/hb-blood-cells-sem.webp",
+        "public/assets/micrographs/hb-pancreas-tem.webp",
+        "public/alevel/take-home-data-1.js"
+      ]
     },
     {
-      "id": "eukaryotic", "aqaConcept": "euk", "aqaFamily": "a2euk", "ocr": "public/ocr-biology-a/cells/eukaryotic/",
-      "sources": ["public/alevel/catchup-compact-cells.js", "public/alevel/catchup-figures.js", "public/alevel/catchup-plant-fungus.js", "public/alevel/catchup-cell-organisation.js", "public/alevel/catchup-smooth-lysosome.js", "public/assets/micrographs/pancreas-acinar-tem.webp"]
+      "id": "eukaryotic",
+      "aqaConcept": "euk",
+      "aqaFamily": "a2euk",
+      "ocr": "public/ocr-biology-a/cells/eukaryotic/",
+      "sources": [
+        "public/alevel/catchup-compact-cells.js",
+        "public/alevel/catchup-figures.js",
+        "public/alevel/catchup-plant-fungus.js",
+        "public/alevel/catchup-cell-organisation.js",
+        "public/alevel/catchup-smooth-lysosome.js",
+        "public/assets/micrographs/pancreas-acinar-tem.webp",
+        "public/alevel/take-home-data-1.js"
+      ]
     },
     {
-      "id": "prokaryotic", "aqaConcept": "prok", "aqaFamily": "a2prok", "ocr": "public/ocr-biology-a/cells/prokaryotic/",
-      "sources": ["public/alevel/catchup-compact-cells.js", "public/alevel/catchup-cell-figures.js", "public/alevel/catchup-cell-reuse-figures.js", "public/alevel/catchup-figures.js"]
+      "id": "prokaryotic",
+      "aqaConcept": "prok",
+      "aqaFamily": "a2prok",
+      "ocr": "public/ocr-biology-a/cells/prokaryotic/",
+      "sources": [
+        "public/alevel/catchup-compact-cells.js",
+        "public/alevel/catchup-cell-figures.js",
+        "public/alevel/catchup-cell-reuse-figures.js",
+        "public/alevel/catchup-figures.js",
+        "public/alevel/take-home-data-1.js"
+      ]
     }
   ],
   "exceptions": []

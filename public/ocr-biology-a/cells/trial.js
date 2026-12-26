@@ -1,8 +1,10 @@
 (() => {
   'use strict';
-  const {family, catchup} = window.OcrCellCopy;
+  const {family, catchup, takeHome} = window.OcrCellCopy;
   const lesson = document.getElementById('lesson');
   const notes = document.getElementById('catchup');
+  const take = document.getElementById('take-home');
+  for (const text of takeHome) { const item=document.createElement('li'); item.textContent=text; take.append(item); }
   const concept = {a2micro:'micro', a2euk:'euk', a2prok:'prok'}[family.id];
   for (let i = 0; i < catchup.key.length; i += 2) {
     const section = document.createElement('section');
