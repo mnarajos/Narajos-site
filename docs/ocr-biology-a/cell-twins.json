@@ -40,13 +40,15 @@
         "public/alevel/take-home-data-1.js",
         "public/alevel/exam-notes-data.js",
         "public/alevel/exam-traps-data.js",
-        "public/alevel/lesson-challenges/topic2.js"
+        "public/alevel/lesson-challenges/topic2.js",
+        "public/assets/micrographs/hb-pancreas-tem.webp"
       ],
       "snapshot": "data/ocr-biology-a/cells/eukaryotic-source.json",
       "challengeFile": "public/ocr-biology-a/cells/eukaryotic/challenge.js",
       "examTipsFile": "public/ocr-biology-a/cells/eukaryotic/exam-tips.js",
       "reviseReviewFile": "data/ocr-biology-a/cells/eukaryotic-revise-review.json",
-      "figure": "eukCell"
+      "figure": "eukCell",
+      "photoFigure": "hb-pancreas-tem"
     },
     {
       "id": "prokaryotic",

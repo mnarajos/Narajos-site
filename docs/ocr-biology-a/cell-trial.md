@@ -27,7 +27,8 @@ override and standalone entry point; absent that configuration, AQA retains its
 original key and entry points. The OCR adapter provides separate Learn and Revise
 keys. Revise uses the copied teaching-family tasks and added tasks through the
 same engine. **The separate AQA topic-question Revise banks (21 microscopy,
-15 eukaryotic and 24 prokaryotic questions), Challenge tasks, exam notes and
+15 eukaryotic and 24 prokaryotic questions, plus one separately loaded
+eukaryotic photo question), Challenge tasks, exam notes and
 exam traps have been copied unchanged into non-public source snapshots under
 `data/ocr-biology-a/cells/`.** All three Challenge sets have since been checked
 and copied into their OCR pages using the existing learning-pilot engine and
@@ -100,12 +101,14 @@ The source snapshots record the exact source commit and are checked against it
 in the twin workflow. They are stored outside `public/` to prevent unreviewed
 AQA-specific questions, notes or exam tips appearing on the OCR learner pages.
 
-The first pass through the 15 eukaryotic Revise questions is recorded in
+The first pass through the 16 eukaryotic Revise questions, including the
+separately loaded photo question, is recorded in
 `data/ocr-biology-a/cells/eukaryotic-revise-review.json`, with OCR evidence and
-any changes beside each source position. Four still need confirmation: the
+any changes beside each source position. Five still need confirmation: the
 labelled source figure and its accessible equivalent; whether OCR expects
 chitin and the specific Golgi glycosylation detail as recall; and the exact
-mark allocation for a two-role Golgi question. They remain off the learner
+mark allocation for a two-role Golgi question; and the photo question in the
+OCR engine. They remain off the learner
 page. The adapted scientific comparison about mitochondria cites the June 2024
 H420/03 Q4(b) scheme, which does not allow “produces energy”; it is not presented
 as a copied OCR examination question.
