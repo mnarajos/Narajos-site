@@ -420,3 +420,5 @@ Teacher review of lesson diagrams (26 December 2026). Redrawn: heart chambers (w
 Second teacher review (26 December 2026). Route, ribosome, ER and enzyme-sorting figures redrawn with less text. The fictional cyst scan drawing removed; the real Radiopaedia CT and specimen remain. A lesson now shows each drawing once.
 
 Second teacher review (26 December 2026). Route, ribosome, ER and enzyme-sorting figures redrawn with less text. The fictional cyst scan drawing removed; the real Radiopaedia CT and specimen remain. A lesson now shows each drawing once.
+
+Third teacher review (26 December 2026). Valve diagram redrawn with the atrium, contracting wall and pressures; circulation diagram with lungs, trachea and an arching aorta; oxygen route with several respiring tissue cells.
