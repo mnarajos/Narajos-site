@@ -2798,5 +2798,425 @@
     "reference": "OCR H420 specification 2.1.2(k–m)",
     "ocr_paraphrase": "OCR requires amino acids, polypeptides and protein structure but does not give this complete general definition here.",
     "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1014": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 4.1.1(f)",
+    "ocr_paraphrase": "OCR requires B-lymphocyte and plasma-cell roles but does not give the full definition in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0133": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.1 introduction",
+    "ocr_paraphrase": "OCR says living organisms consist of one or more cells, but does not state this complete definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0160": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.6(c),(g)",
+    "ocr_paraphrase": "OCR requires chromosome behaviour in mitosis and meiosis but does not define chromosome here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1027": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 3.1.3(d)",
+    "ocr_paraphrase": "OCR requires cohesion and the transpiration stream but does not describe the full cohesion-tension theory in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0188": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.5(d)",
+    "ocr_paraphrase": "OCR requires diffusion across membranes but does not define concentration gradient in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0270": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.3(a)",
+    "ocr_paraphrase": "OCR requires principles of DNA sequencing but does not define it in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0271": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.2(b)",
+    "ocr_paraphrase": "OCR requires monogenic inheritance but does not define dominant allele here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0280": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.1.1(c)",
+    "ocr_paraphrase": "OCR requires the distinction between receptors and effectors but does not define effector in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0991": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.2.2(h)",
+    "ocr_paraphrase": "OCR requires proton gradients and chemiosmosis but does not define electrochemical gradient here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0383": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.6(f)",
+    "ocr_paraphrase": "OCR requires meiosis and production of haploid cells but does not define gamete in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1038": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.1(a)",
+    "ocr_paraphrase": "OCR requires substitution, insertion and deletion mutations but does not give this complete gene-mutation definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1071": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.3(c)",
+    "ocr_paraphrase": "OCR requires DNA profiling and its uses but does not directly define genetic fingerprinting in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0417": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 4.2.1(b–c)",
+    "ocr_paraphrase": "OCR requires species distribution in habitats but does not define habitat in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1029": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 3.1.2(f)",
+    "ocr_paraphrase": "OCR uses heart rate in the cardiac output formula but does not define it in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0445": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 4.1.1(j)",
+    "ocr_paraphrase": "OCR requires active and passive immunity but does not give the general definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0993": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.1.3(c)",
+    "ocr_paraphrase": "OCR requires resting and action potentials but does not define membrane potential here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0546": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.1(a)",
+    "ocr_paraphrase": "OCR requires microscopy and recognises different microscope images but does not define microscope here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1022": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.1.2(f)",
+    "ocr_paraphrase": "OCR requires diagnostic uses of monoclonal antibodies but does not give their complete definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1089": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.3(g)",
+    "ocr_paraphrase": "OCR requires transcription, translation and mRNA but does not define mRNA fully here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0619": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.1(g)",
+    "ocr_paraphrase": "OCR requires eukaryotic cellular components and functions but does not define organelle generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1031": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 3.1.2(j)",
+    "ocr_paraphrase": "OCR requires oxygen dissociation curves but does not define partial pressure in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0670": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.2.1(d–f)",
+    "ocr_paraphrase": "OCR requires light-dependent and carbon-fixation stages but does not state this overall photosynthesis definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1024": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.5(e)",
+    "ocr_paraphrase": "OCR requires effects of water-potential differences on plant cells but does not define plasmolysis here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1085": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 4.2.2(h)",
+    "ocr_paraphrase": "OCR requires selection pressure in natural selection but does not give the full definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0874": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.1.3(a)",
+    "ocr_paraphrase": "OCR requires sensory receptors responding to stimuli but does not define stimulus generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0875": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.1.5(b)",
+    "ocr_paraphrase": "OCR requires hormonal control of stomatal closure but does not define stomata here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0898": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.1(e)",
+    "ocr_paraphrase": "OCR requires ecosystem sampling methods but does not define systematic sampling here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0917": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.6(i)",
+    "ocr_paraphrase": "OCR requires organisation of cells into tissues but does not give this full definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0933": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.1(b)",
+    "ocr_paraphrase": "OCR requires biomass transfers between trophic levels but does not define trophic level here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-0988": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.2.1(g)",
+    "ocr_paraphrase": "OCR requires microbial culturing and aseptic techniques but does not define zone of inhibition in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1124": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.1(a)",
+    "ocr_paraphrase": "OCR requires mutation types and effects but does not define mutagenic agent here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1145": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.1(b); June 2025 H420/03 Q4(b) mark scheme",
+    "ocr_paraphrase": "OCR credits intron removal and non-coding mRNA in an RNA-processing context but does not define non-coding DNA generally.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1165": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.2(e–g)",
+    "ocr_paraphrase": "OCR requires factors affecting evolution and speciation but does not define evolution in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1173": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.2(a)",
+    "ocr_paraphrase": "OCR requires population size and limiting factors but does not give this complete definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1184": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.3(d),(f)",
+    "ocr_paraphrase": "OCR requires DNA structure and the genetic code but does not provide this complete general definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1191": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.1(g), 5.2.1",
+    "ocr_paraphrase": "OCR requires chloroplast functions and photosynthesis but does not state this whole definition in these outcomes.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1196": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 4.1.1(f)",
+    "ocr_paraphrase": "OCR requires B and T lymphocytes in specific immunity but does not define lymphocyte generally here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1197": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.4(d)",
+    "ocr_paraphrase": "OCR identifies an opportunity for serial dilutions but does not define the procedure in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1308": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.4(a)",
+    "ocr_paraphrase": "OCR requires enzyme action in metabolism but does not give the full definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1312": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 3.1.2(c–d)",
+    "ocr_paraphrase": "OCR requires capillary structure and function and tissue-fluid formation but does not give the full definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1315": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.2.1(g)",
+    "ocr_paraphrase": "OCR requires aseptic techniques in microbial culture but does not define them in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1316": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(s)",
+    "ocr_paraphrase": "OCR requires paper and thin-layer chromatography to separate substances but does not give the complete general definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1318": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.1.3(a)",
+    "ocr_paraphrase": "OCR requires sensory receptors as transducers but does not give the complete general definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1323": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.3.2(c)",
+    "ocr_paraphrase": "OCR requires reasons for and differences between conservation and preservation but does not give the full definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1468": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 3.1.1(c)",
+    "ocr_paraphrase": "OCR requires tracheal structure and function in mammalian exchange but does not define the tube here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1547": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.6(c)",
+    "ocr_paraphrase": "OCR requires main stages of mitosis and nuclear-envelope and chromosome changes but does not define telophase here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1548": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 4.1.1(e)",
+    "ocr_paraphrase": "OCR requires the structure and action of phagocytes but does not give this whole definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1549": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.1(g)",
+    "ocr_paraphrase": "OCR requires eukaryotic cell ultrastructure but does not define microvillus in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1550": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.6(h)",
+    "ocr_paraphrase": "OCR names guard cells as specialised cells but does not define their action in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1551": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 3.1.1(b),(f)",
+    "ocr_paraphrase": "OCR requires gills in animal gas exchange but does not give this complete definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1552": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.1.5(a)",
+    "ocr_paraphrase": "OCR requires phototropism investigations but does not directly define positive phototropism here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1553": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 3.1.1(f)",
+    "ocr_paraphrase": "OCR requires insect tracheae and gas exchange but does not define tracheoles in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1554": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 3.1.3(b)",
+    "ocr_paraphrase": "OCR requires xylem structure and function but does not define lignin in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1556": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.1.5(l)",
+    "ocr_paraphrase": "OCR requires skeletal-muscle structure and sliding filaments but does not define sarcomere here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1750": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR H420 specification 2.1.3(d)",
+    "ocr_paraphrase": "OCR requires antiparallel DNA polynucleotides forming a twisted double helix.",
+    "reason": "OCR explicitly describes the paired strands and helix."
+  },
+  "SCI-1751": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(q)",
+    "ocr_paraphrase": "OCR requires Benedict’s test for reducing sugars but does not give this definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1752": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.6(c)",
+    "ocr_paraphrase": "OCR requires mitotic stages and chromosome and spindle changes but does not define metaphase here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1753": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.1.3(b–c)",
+    "ocr_paraphrase": "OCR requires myelinated neurones and impulse transmission but does not define myelin sheath here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1754": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.1.3(d)",
+    "ocr_paraphrase": "OCR requires cholinergic synapse structure and neurotransmission but does not give the full general definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
+  },
+  "SCI-1755": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.6(c)",
+    "ocr_paraphrase": "OCR requires mitotic stages and chromosome changes but does not define prophase here.",
+    "reason": "Provisionally compatible; the cited source does not establish the complete wording."
   }
 }
