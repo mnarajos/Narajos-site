@@ -298,5 +298,179 @@
     "confirmation": "not confirmed",
     "reference": "OCR H420 specification 2.1.2(q)",
     "note": "OCR requires the biuret protein test, but this passage does not state the colour change."
+  },
+  "a1-33": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.2(k–l)",
+    "note": "OCR requires amino acid structure and the synthesis of polypeptides; the excerpt does not explicitly define amino acid as the monomer."
+  },
+  "a1-39": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.4(c)",
+    "note": "OCR requires enzymes lowering activation energy but the passage does not define the energy threshold."
+  },
+  "a1-40": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.4(c)",
+    "note": "OCR names the active site and enzyme–substrate complex but does not define the complex in this outcome."
+  },
+  "a1-45": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR 2.1.3(d)",
+    "note": "OCR specifies A–T and G–C base pairs linked by hydrogen bonds between DNA polynucleotide strands."
+  },
+  "a2-14": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.5(b)",
+    "note": "OCR requires the fluid mosaic model, phospholipids and proteins but does not explain their movement in this outcome."
+  },
+  "a3-8": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.4(b)",
+    "note": "OCR names amylase as an extracellular enzyme but does not identify starch and maltose in this passage."
+  },
+  "a3-15": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 3.1.2(j)",
+    "note": "OCR connects the Bohr effect to carbon dioxide and the oxygen dissociation curve, without stating the direction of the affinity change here."
+  },
+  "a3-17": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR 3.1.2(f)",
+    "note": "OCR gives cardiac output as heart rate multiplied by stroke volume."
+  },
+  "a4-2": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.1.2(a),(f)",
+    "note": "OCR requires multiple alleles and allele frequency calculations but does not directly define allele in these outcomes."
+  },
+  "a4-6": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR June 2025 H420/03 Q4(b) mark scheme",
+    "note": "The mark scheme credits removal of introns or non-coding mRNA during processing."
+  },
+  "a5-3": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.2.2(h)",
+    "note": "OCR requires chemiosmosis, proton gradients and ATP synthase; this outcome does not define their relationship fully."
+  },
+  "a5-7": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR 5.2.1(e)",
+    "note": "OCR identifies the light-independent stage with the Calvin cycle."
+  },
+  "a5-14": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.3.1(b)",
+    "note": "OCR requires biomass transfers but this outcome does not define biomass; the clue names living material rather than setting the full scope."
+  },
+  "a7-10": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.1.2(f)",
+    "note": "OCR requires allele-frequency calculation but does not directly define frequency in the cited outcome."
+  },
+  "a7-14": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.1.2(e)",
+    "note": "OCR names genetic drift as a factor in evolution but does not define it here."
+  },
+  "a7-15": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.3.1(c–e)",
+    "note": "OCR discusses communities in succession but does not define community in these outcomes."
+  },
+  "a7-17": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.3.2(a)",
+    "note": "OCR relates carrying capacity to limiting factors and population size but does not define it here."
+  },
+  "msw-14": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.4(d)",
+    "note": "The insulin-related mechanism must be verified separately: the cited membrane outcome does not establish this card’s muscle-cell clue."
+  },
+  "proteins-8": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.5(b),(d)",
+    "note": "OCR requires membrane proteins and facilitated diffusion but does not define the channel pore here."
+  },
+  "proteins-9": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.5(b),(d)",
+    "note": "OCR requires membrane proteins and membrane transport but does not describe this carrier mechanism in the cited outcome."
+  },
+  "enzymes-1": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.4(b)",
+    "note": "OCR names amylase as an extracellular enzyme but does not identify starch and maltose in this passage."
+  },
+  "where-3": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.2.2(e)",
+    "note": "OCR requires the site of the Krebs cycle but does not name the site in the cited outcome."
+  },
+  "where-6": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.2.1(d)",
+    "note": "OCR requires the light-dependent stage; the cited passage does not name the thylakoid membrane."
+  },
+  "where-7": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.2.1(e)",
+    "note": "OCR requires the light-independent stage; the cited passage does not name the stroma."
+  },
+  "ions-12": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.2.2(h)",
+    "note": "OCR requires chemiosmosis, proton gradients and ATP synthase; the cited outcome does not describe this clue in full."
+  },
+  "ions-14": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 3.1.2(j)",
+    "note": "OCR connects carbon dioxide and the Bohr effect to oxygen dissociation curves; the cited outcome does not describe the hydrogen-ion mechanism."
+  },
+  "confused-12": {
+    "finding": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR June 2025 H420/03 Q4(b) mark scheme",
+    "note": "OCR credits removal of introns or non-coding mRNA during processing."
+  },
+  "confused-15": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.1.2(a),(f)",
+    "note": "OCR requires multiple alleles and allele-frequency calculations but does not directly define allele in these outcomes."
+  },
+  "confused-18": {
+    "finding": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.2(e)",
+    "note": "OCR lists maltose as a disaccharide but does not identify its component sugars in this passage."
   }
 }

@@ -467,5 +467,187 @@
     "reference": "OCR H420 specification 2.1.2(q)",
     "ocr_paraphrase": "OCR requires biuret testing for protein but the cited outcome does not state the colour change.",
     "reason": "Provisional: this source establishes the topic but does not confirm the complete wording."
+  },
+  "SCI-0013": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.1.3(c)",
+    "ocr_paraphrase": "OCR requires generation and transmission of action potentials in neurones; the cited outcome is not a complete definition.",
+    "reason": "Provisionally compatible; the cited source does not itself establish every detail of the definition."
+  },
+  "SCI-0021": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 4.2.2(g–h)",
+    "ocr_paraphrase": "OCR requires anatomical, physiological and behavioural adaptations and relates natural selection to reproductive success; this passage does not define all adaptations as inherited.",
+    "reason": "Provisionally compatible; the cited source does not itself establish every detail of the definition."
+  },
+  "SCI-0035": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.1.2(a),(f)",
+    "ocr_paraphrase": "OCR requires multiple alleles and allele-frequency calculations, but the cited outcome does not define allele.",
+    "reason": "Provisionally compatible; the cited source does not itself establish every detail of the definition."
+  },
+  "SCI-1078": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.1.2(f)",
+    "ocr_paraphrase": "OCR requires calculation of allele frequencies using Hardy–Weinberg equations; the cited passage does not explicitly define frequency.",
+    "reason": "Provisionally compatible; the cited source does not itself establish every detail of the definition."
+  },
+  "SCI-1047": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR June 2025 H420/01 Q17(a)(ii–iii), mark scheme",
+    "ocr_paraphrase": "In this example, a regulator binds away from an enzyme active site, changing shape and preventing substrate binding.",
+    "reason": "OCR mark scheme supports this context."
+  },
+  "SCI-0995": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.2(k–l)",
+    "ocr_paraphrase": "OCR requires amino acid structure and formation of polypeptides; this passage does not detail both functional groups.",
+    "reason": "Provisionally compatible; the cited source does not itself establish every detail of the definition."
+  },
+  "SCI-0996": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.3(c)",
+    "ocr_paraphrase": "OCR requires ATP structure and functions, without defining it in the cited heading.",
+    "reason": "Provisionally compatible; the cited source does not itself establish every detail of the definition."
+  },
+  "SCI-1026": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 3.1.2(j)",
+    "ocr_paraphrase": "OCR names the Bohr effect in relation to changes in carbon dioxide and the oxygen dissociation curve, without defining all stated details.",
+    "reason": "Provisionally compatible; the cited source does not itself establish every detail of the definition."
+  },
+  "SCI-0123": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 3.1.2(f)",
+    "ocr_paraphrase": "OCR provides cardiac output as heart rate multiplied by stroke volume; the cited passage does not explicitly state the one-ventricle definition.",
+    "reason": "Provisionally compatible; the cited source does not itself establish every detail of the definition."
+  },
+  "SCI-1079": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.3.2(a)",
+    "ocr_paraphrase": "OCR requires limiting factors in determining carrying capacity and final population size, but does not give the full definition in the cited outcome.",
+    "reason": "Provisionally compatible; the cited source does not itself establish every detail of the definition."
+  },
+  "SCI-0134": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.6(a)",
+    "ocr_paraphrase": "OCR requires interphase, mitosis and cytokinesis leading to genetically identical cells; the cited text does not spell out every stage of the site definition.",
+    "reason": "Provisionally compatible; the cited source does not itself establish every detail of the definition."
+  },
+  "SCI-0135": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.6(h–k)",
+    "ocr_paraphrase": "OCR requires specialised cells and differentiation from stem cells; this passage does not define differentiation directly.",
+    "reason": "Provisionally compatible; the cited source does not itself establish every detail of the definition."
+  },
+  "SCI-0177": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 6.3.1(c–e)",
+    "ocr_paraphrase": "OCR discusses succession and climax communities but does not define community in the cited outcome.",
+    "reason": "Provisionally compatible; the cited source does not itself establish every detail of the definition."
+  },
+  "SCI-1107": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.4(c)",
+    "ocr_paraphrase": "OCR requires the active site and enzyme–substrate complex, but does not define the complex in this passage.",
+    "reason": "Provisionally compatible; the cited source does not itself establish every detail of the definition."
+  },
+  "SCI-1101": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.2(b),(i)",
+    "ocr_paraphrase": "OCR links condensation and ester bond formation between fatty acids and glycerol, but does not explicitly call the bond covalent in these passages.",
+    "reason": "Provisionally compatible; the cited source does not itself establish every detail of the definition."
+  },
+  "SCI-0137": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.5(a)",
+    "ocr_paraphrase": "OCR describes the cell-surface membrane as a partially permeable boundary; the cited passage does not spell out the full site definition.",
+    "reason": "Provisionally compatible; the cited passage does not explicitly establish every detail."
+  },
+  "SCI-1020": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.5(b)",
+    "ocr_paraphrase": "OCR requires the fluid mosaic model and its phospholipid, cholesterol, glycolipid, protein and glycoprotein components; its outcome does not explain mobility in full.",
+    "reason": "Provisionally compatible; the cited passage does not explicitly establish every detail."
+  },
+  "SCI-1018": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.5(d)",
+    "ocr_paraphrase": "OCR names endocytosis as an ATP-requiring membrane transport process, without defining vesicle uptake here.",
+    "reason": "Provisionally compatible; the cited passage does not explicitly establish every detail."
+  },
+  "SCI-1019": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.5(d)",
+    "ocr_paraphrase": "OCR names exocytosis as an ATP-requiring membrane transport process, without defining vesicle fusion here.",
+    "reason": "Provisionally compatible; the cited passage does not explicitly establish every detail."
+  },
+  "SCI-1015": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.5(b),(d)",
+    "ocr_paraphrase": "OCR requires membrane proteins, facilitated diffusion and active transport; these outcomes do not define the carrier-protein mechanism.",
+    "reason": "Provisionally compatible; the cited passage does not explicitly establish every detail."
+  },
+  "SCI-1017": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.5(b),(d)",
+    "ocr_paraphrase": "OCR requires membrane proteins and facilitated diffusion; these outcomes do not directly define a channel protein.",
+    "reason": "Provisionally compatible; the cited passage does not explicitly establish every detail."
+  },
+  "SCI-1016": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.5(a–b)",
+    "ocr_paraphrase": "OCR specifies cell signalling and membrane glycoproteins but does not directly define cell recognition in the cited outcome.",
+    "reason": "Provisionally compatible; the cited passage does not explicitly establish every detail."
+  },
+  "SCI-1115": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.3(d)",
+    "ocr_paraphrase": "OCR specifies A–T and G–C complementary pairs between DNA strands; the cited outcome does not state RNA pairing.",
+    "reason": "Provisionally compatible; the cited passage does not explicitly establish every detail."
+  },
+  "SCI-1000": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.3(e)",
+    "ocr_paraphrase": "OCR requires semi-conservative replication, but the outcome does not describe old and new strands explicitly.",
+    "reason": "Provisionally compatible; the cited passage does not explicitly establish every detail."
+  },
+  "SCI-1104": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(b),(l)",
+    "ocr_paraphrase": "OCR requires condensation and peptide bond formation in dipeptide synthesis; the text does not directly define dipeptide.",
+    "reason": "Provisionally compatible; the cited passage does not explicitly establish every detail."
+  },
+  "SCI-1048": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.2.2(h)",
+    "ocr_paraphrase": "OCR requires chemiosmosis, proton gradients and ATP synthase; the outcome does not give a full definition.",
+    "reason": "Provisionally compatible; the cited passage does not explicitly establish every detail."
   }
 }
