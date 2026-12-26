@@ -7,7 +7,7 @@ const review=JSON.parse(readFileSync(path+'microscopy-revise-review.json','utf8'
 assert.equal(review.status,'review-in-progress-not-for-learner-display');
 assert.equal(review.sourceCommit,source.sourceCommit);
 assert.equal(review.items.length,source.revise.length);
-const allowed={4:['q','items','why'],10:['q','opts2','hint'],11:['fb','why'],15:['text'],16:['rows','why'],19:['opts'],20:['q']};
+const allowed={6:['q','opts','q2','opts2','why','hintPrompt'],21:['q','marks','why'],4:['q','items','why'],10:['q','opts2','hint'],11:['fb','why'],15:['text'],16:['rows','why'],19:['opts'],20:['q']};
 let pending=0;
 for(const [i,item] of review.items.entries()){
  assert.equal(item.sourceIndex,i+1,'Source position');
