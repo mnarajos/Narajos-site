@@ -7,45 +7,45 @@ row,ocr_term,ocr_module_columns,finding,review_status,equivalent_entry,review_no
 20,anaerobic respiration,"5.2,6.2",MANUALLY CHECKED — see review status,documented candidate gap,,Anaerobic respiration is already recorded in the gap list with an OCR specification reference.
 21,ancestral wild varieties,4.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 26,antibiotic,4.1,MANUALLY CHECKED — see review status,documented candidate gap,,Antibiotic is already recorded in the gap list with an OCR specification reference.
-30,artery,"3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+30,artery,"3.1,5.1",MANUALLY CHECKED — see review status,documented candidate gap,,Artery is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 31,artificial propagation,6.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 32,aseptic techniques,6.2,MANUALLY CHECKED — see review status,equivalent concept found,SCI-1315,Plural variant of aseptic technique.
 35,atmospheric pollution,4.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-38,bacteria,"1.2,4.1,5.1,6.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-39,bacterium,"1.2,4.1,5.1,6.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+38,bacteria,"1.2,4.1,5.1,6.2",MANUALLY CHECKED — see review status,documented candidate gap,,Bacterium is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
+39,bacterium,"1.2,4.1,5.1,6.2",MANUALLY CHECKED — see review status,documented candidate gap,,Bacterium is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 42,Benedict's solution,2.1,MANUALLY CHECKED — see review status,equivalent concept found,SCI-1110,Benedict’s solution is named Benedict’s reagent in the A-level dictionary.
 45,blastocyst,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 46,blood cell,"2.1,3.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-47,blood plasma,3.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-49,blood vessel,"3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+47,blood plasma,3.1,MANUALLY CHECKED — see review status,documented candidate gap,,Blood plasma is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
+49,blood vessel,"3.1,5.1",MANUALLY CHECKED — see review status,documented candidate gap,,Blood vessel is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 51,body fat,"2.1,5.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-53,bone marrow,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+53,bone marrow,2.1,MANUALLY CHECKED — see review status,documented candidate gap,,Bone marrow is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 56,brewing beer,6.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 58,bronchi / bronchus,3.1,MANUALLY CHECKED — see review status,documented candidate gap,,Bronchus is already recorded in the gap list with an OCR specification reference.
 59,bronchiole,3.1,MANUALLY CHECKED — see review status,documented candidate gap,,Bronchiole is already recorded in the gap list with an OCR specification reference.
 61,bulb,6.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 64,camouflage,"3.1,4.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-66,capillary in skin,"3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-67,capillary network,"3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-68,carbohydrate,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+66,capillary in skin,"3.1,5.1",MANUALLY CHECKED — see review status,related concept found,SCI-1312,A capillary in skin is a tissue-specific context for capillary; thermoregulation needs a separate teaching check.
+67,capillary network,"3.1,5.1",MANUALLY CHECKED — see review status,related concept found,SCI-1312,"A capillary network consists of capillaries; the dictionary covers the base term, not the full network context."
+68,carbohydrate,2.1,MANUALLY CHECKED — see review status,documented candidate gap,,Carbohydrate is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 71,carrier,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-72,catalase,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+72,catalase,2.1,MANUALLY CHECKED — see review status,documented candidate gap,,Catalase is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 76,cell division / cleavage,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 79,cell replacement therapy,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-81,cell wall,"2.1,3.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+81,cell wall,"2.1,3.1",MANUALLY CHECKED — see review status,documented candidate gap,,Cell wall is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 86,chlorophyll,"2.1,5.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-89,circulatory system,3.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-90,clone,6.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+89,circulatory system,3.1,MANUALLY CHECKED — see review status,documented candidate gap,,Circulatory system is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
+90,clone,6.2,MANUALLY CHECKED — see review status,documented candidate gap,,Clone is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 91,co-dominant,6.1,MANUALLY CHECKED — see review status,equivalent concept found,SCI-1448,Hyphenation variant of codominant.
 97,continuous variation,"4.2,6.1",MANUALLY CHECKED — see review status,documented candidate gap,,Continuous variation is already recorded in the gap list with an OCR specification reference.
 99,crossed,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 108,deoxygenated blood,"3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-111,diabetes,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+111,diabetes,5.1,MANUALLY CHECKED — see review status,documented candidate gap,,Diabetes mellitus is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 113,diaphragm,3.1,MANUALLY CHECKED — see review status,documented candidate gap,,Diaphragm is already recorded in the gap list with an OCR specification reference.
 114,differentiation,2.1,MANUALLY CHECKED — see review status,equivalent concept found,SCI-0135,Cell differentiation covers this biological sense.
 118,digestive enzyme,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 122,discontinuous variation,"4.2,6.1",MANUALLY CHECKED — see review status,documented candidate gap,,Discontinuous variation is already recorded in the gap list with an OCR specification reference.
-126,dominant,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+126,dominant,6.1,MANUALLY CHECKED — see review status,related concept found,SCI-0271,Dominant allele covers the genetics sense of dominant.
 134,embryonic stem cells (es cells),2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 135,endangered,4.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 138,energy for growth,5.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
@@ -55,11 +55,11 @@ row,ocr_term,ocr_module_columns,finding,review_status,equivalent_entry,review_no
 148,extinct,6,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 150,fat,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 151,fat molecule,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-152,fermentation,6.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+152,fermentation,6.2,MANUALLY CHECKED — see review status,documented candidate gap,,Fermentation is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 153,fermentation vessel,6.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 154,fermenter,6.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 155,fertile offspring,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-156,fertilisation,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+156,fertilisation,6.1,MANUALLY CHECKED — see review status,documented candidate gap,,Fertilisation is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 157,fertiliser,4.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 158,fibre,"2.1,3.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 162,flaccid,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
@@ -67,29 +67,29 @@ row,ocr_term,ocr_module_columns,finding,review_status,equivalent_entry,review_no
 169,food web,6.3,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 172,fructose,"2.1,6.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 173,fungal cell,"2.1,4,6.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-175,fungus,"2.1,4,6.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+175,fungus,"2.1,4,6.1",MANUALLY CHECKED — see review status,documented candidate gap,,Fungus is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 177,gas exchange,3.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-182,genetic engineering,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-183,genetic modification,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+182,genetic engineering,6.1,MANUALLY CHECKED — see review status,documented candidate gap,,Genetic engineering is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
+183,genetic modification,6.1,MANUALLY CHECKED — see review status,documented candidate gap,,Genetic engineering / genetic modification is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 187,germinating pea,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-188,germination,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+188,germination,5.1,MANUALLY CHECKED — see review status,documented candidate gap,,Germination is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 195,heart attack,3.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 196,heart chamber,3.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 197,heart rate monitor,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-198,heart valve,3.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+198,heart valve,3.1,MANUALLY CHECKED — see review status,documented candidate gap,,Heart valve is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 200,herbivore,"4.2,5.1,6.3",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 202,high blood pressure,3.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-204,hormone,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+204,hormone,5.1,MANUALLY CHECKED — see review status,documented candidate gap,,Hormone is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 206,hypertonic,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 207,hypothermic,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 209,hypotonic,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 210,identical genetic material,"2.1,6.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-213,inflammation,4.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+213,inflammation,4.1,MANUALLY CHECKED — see review status,documented candidate gap,,Inflammation is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 214,inhalation,3.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 215,inherited,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 223,invertebrate,4.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 224,isotonic,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-227,kidney nephron,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+227,kidney nephron,5.1,MANUALLY CHECKED — see review status,documented candidate gap,,Nephron is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 230,lactic acid,5.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 235,leukaemia,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 243,lung,"3.1,5.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
@@ -100,7 +100,7 @@ row,ocr_term,ocr_module_columns,finding,review_status,equivalent_entry,review_no
 267,muscle,"2.1,3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 268,muscle contraction,"3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 269,muscle fatigue,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-274,nephron,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+274,nephron,5.1,MANUALLY CHECKED — see review status,documented candidate gap,,Nephron is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 281,objective lens,"1.2,2.1,3.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 286,organic waste,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 295,oxygenated blood,"3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
@@ -109,13 +109,13 @@ row,ocr_term,ocr_module_columns,finding,review_status,equivalent_entry,review_no
 305,peptide,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 307,pesticide,"4.2,6.3",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 308,petri dish,"1.2,6.2",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-316,pitfall,4.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+316,pitfall,4.2,MANUALLY CHECKED — see review status,documented candidate gap,,Pitfall trap is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 321,plant propagation,6.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 325,plasmolysed cell,2.1,MANUALLY CHECKED — see review status,equivalent concept found,SCI-1024,The condition is covered by plasmolysis.
 326,pluripotent cells,2.1,MANUALLY CHECKED — see review status,equivalent concept found,SCI-1430,Plural form of pluripotent; the entry describes ability rather than a separate cell entry.
 330,pollution (atmosphere),"4.2,6.3",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-333,predator,6.3,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-334,prey,6.3,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+333,predator,6.3,MANUALLY CHECKED — see review status,documented candidate gap,,Predator is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
+334,prey,6.3,MANUALLY CHECKED — see review status,documented candidate gap,,Prey is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 337,pulse rate,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 339,Punnett square,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 343,receptor protein,"5.1,6.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
@@ -133,7 +133,7 @@ row,ocr_term,ocr_module_columns,finding,review_status,equivalent_entry,review_no
 371,sex,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 372,sex determination,6.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 375,skin cell,"4.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-377,somatic cell,"2.1,6.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+377,somatic cell,"2.1,6.1",MANUALLY CHECKED — see review status,documented candidate gap,,Somatic cell is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 378,specialised cell,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 388,stem cell,"2.1,5.1",MANUALLY CHECKED — see review status,documented candidate gap,,Stem cell is already recorded in the gap list with an OCR specification reference.
 389,stem cell,2.1,MANUALLY CHECKED — see review status,documented candidate gap,,Stem cell is already recorded in the gap list with an OCR specification reference.
@@ -149,12 +149,12 @@ row,ocr_term,ocr_module_columns,finding,review_status,equivalent_entry,review_no
 409,transmission of disease,4.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 410,transport of oxygen,"3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
 411,transport system (plants),3.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-413,ultrastructure,2.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-417,unicellular,"2.1,4.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-419,urine,5.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-424,valve,3.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+413,ultrastructure,2.1,MANUALLY CHECKED — see review status,documented candidate gap,,Ultrastructure is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
+417,unicellular,"2.1,4.1",MANUALLY CHECKED — see review status,documented candidate gap,,Unicellular is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
+419,urine,5.1,MANUALLY CHECKED — see review status,documented candidate gap,,Urine is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
+424,valve,3.1,MANUALLY CHECKED — see review status,documented candidate gap,,Heart valve is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 425,variation,"4.2,6.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-426,vein,"3.1,5.1",CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+426,vein,"3.1,5.1",MANUALLY CHECKED — see review status,documented candidate gap,,Vein is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
 427,vertebrate,4.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-428,virus,4.1,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
-435,yeast,5.2,CANDIDATE ONLY — NOT REVIEWED,unreviewed,,
+428,virus,4.1,MANUALLY CHECKED — see review status,documented candidate gap,,Virus is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.
+435,yeast,5.2,MANUALLY CHECKED — see review status,documented candidate gap,,Yeast is recorded in the gap list with OCR specification evidence; related AQA lessons may exist.

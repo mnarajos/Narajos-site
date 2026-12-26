@@ -4,6 +4,29 @@
 
 | OCR term/concept | OCR evidence | Current A-level material and implication |
 |---|---|---|
+| Cell wall | 2.1.1(g) | No A-level entry or card answer for the general structure; it is taught in existing cell material. |
+| Carbohydrate | 2.1.2(c–e) | No general A-level entry or card answer under this name, although the site covers named sugars and bonds. |
+| Catalase | 2.1.4(b) | No matching A-level entry or card answer. OCR names it as an intracellular enzyme example. |
+| Bone marrow | 2.1.6(k) | No matching A-level entry or card answer. OCR specifies blood-cell differentiation from a common stem cell in bone marrow. |
+| Circulatory system; artery; arteriole; vein; venule | 3.1.2(b–c) | No general A-level entries or card answers under these names. Capillary and coronary arteries have entries, and the AQA heart and vessels lessons provide related teaching. |
+| Heart valve | 3.1.2(f) | No general A-level entry or card answer; the site has an atrioventricular-valve entry and card. OCR requires valve roles in the cardiac cycle. |
+| Blood vessel | 3.1.2(c), 5.1.2(c) | No general A-level entry or card answer; capillary and coronary arteries are covered as particular types. |
+| Fungus | 4.1.1(a), 4.2.2(c) | No general A-level entry or card answer; OCR names fungi as pathogens and as a kingdom. |
+| Predator; prey | 6.3.2(b) | No general A-level entries or card answers; the existing population-interactions lesson gives related teaching. |
+| Somatic cell | 6.1.3(h), 6.2.1(d) | No general A-level entry or card answer; OCR requires somatic gene therapy and somatic-cell nuclear transfer as contexts. |
+| Ultrastructure | 2.1.1(g–k) | No general A-level entry or card answer; OCR requires interpretation and comparison of cell ultrastructure. |
+| Unicellular | 3.1.1(a) | No general A-level entry or card answer under this term; OCR requires the distinction involving single-celled organisms. |
+| Blood plasma | 3.1.2(d) | No A-level entry or card answer for blood plasma. Plasma cell is a different existing term. |
+| Bacterium; virus | 4.1.1(a) | No general A-level entries or card answers for these pathogen types, although the site contains related lessons and other courses may have entries. |
+| Inflammation | 4.1.1(d) | No matching A-level entry or card answer. OCR explicitly includes it among non-specific animal defences. |
+| Pitfall trap | 4.2.1(b) | No matching A-level entry or card answer under this name; OCR includes it among sampling techniques. |
+| Hormone; diabetes mellitus | 5.1.4(a),(e–f) | No general A-level entries or card answers for either term; named hormones and the AQA diabetes lesson already exist. OCR requires the endocrine mechanism and diabetes comparisons. |
+| Nephron; urine | 5.1.2(c),(f) | No general A-level entries or card answers under these names. The kidney lessons and entries for individual nephron structures provide related material. |
+| Fertilisation | 6.1.2(a)(ii) | No matching A-level entry or card answer. OCR specifies random gamete fusion when explaining genetic variation. |
+| Genetic engineering | 6.1.3(f) | No general A-level entry or card answer under this name. Existing lessons and cards cover several individual engineering techniques. |
+| Cloning; clone | 6.2.1(a–d) | No general A-level entry or card answer under either name. OCR specifies natural and artificial plant and animal cloning. |
+| Yeast | 5.2.2(i) | No matching A-level entry or card answer. OCR specifically names yeast in anaerobic respiration. |
+| Germination | 5.1.5(d) | No matching A-level entry or card answer. OCR specifies gibberellin evidence for seed germination. |
 | Bronchus and bronchiole | 3.1.1(c) | No A-level dictionary entry or card answer under either name or their plurals. The AQA lung lesson already covers the structures; OCR also specifies the distribution and function of their tissues. |
 | Goblet cells | 3.1.1(c) | No matching A-level entry or card answer. OCR requires their distribution and function in the respiratory system. |
 | Vital capacity | 3.1.1(e) | No matching A-level entry or card answer; tidal volume has both. OCR requires the relationships among vital capacity, tidal volume, breathing rate and oxygen uptake. |
@@ -39,4 +62,4 @@
 
 The 2025 H420/01 report discusses interpreting ECGs and gibberellin evidence; the 2025 H420/02 report discusses calculating/interpreting Simpson's index and apoptosis. See [official sources](sources.md). This initial list must be extended by a systematic pass through all OCR learning outcomes before the audit is called complete.
 
-OCR’s H420 BSL terminology workbook provides another search aid. The 159 module-associated terms without an exact A-level dictionary or card-answer match are recorded in [the candidate queue](work/ocr-bsl-unmatched-candidates.csv). **They are not established gaps:** plurals, aliases, alternate spellings and equivalent concepts need checking individually, and the workbook is not an exhaustive statement of syllabus requirements.
+OCR’s H420 BSL terminology workbook provides another search aid. The 159 module-associated terms without an exact A-level dictionary or card-answer match are recorded in [the candidate queue](work/ocr-bsl-unmatched-candidates.csv). The queue records which rows have been matched to an equivalent, linked to a source-checked gap, or remain unreviewed. **Unreviewed rows are not established gaps:** plurals, aliases, alternate spellings and equivalent concepts need individual checks, and the workbook is not an exhaustive statement of syllabus requirements.
