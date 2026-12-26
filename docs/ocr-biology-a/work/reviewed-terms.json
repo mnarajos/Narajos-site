@@ -649,5 +649,117 @@
     "reference": "OCR H420 specification 5.2.2(h)",
     "ocr_paraphrase": "OCR requires chemiosmosis, proton gradients and ATP synthase; the outcome does not give a full definition.",
     "reason": "Provisionally compatible; the cited passage does not explicitly establish every detail."
+  },
+  "SCI-0466": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.4(d)",
+    "ocr_paraphrase": "OCR requires insulin in blood-glucose regulation and its secretion by pancreatic beta cells; this outcome does not spell out the direction of its effect.",
+    "reason": "Provisionally compatible; the cited passage does not establish the full wording."
+  },
+  "SCI-0519": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR 2.1.1(e)",
+    "ocr_paraphrase": "OCR supplies magnification as image size divided by real object size.",
+    "reason": "OCR supports this meaning or example."
+  },
+  "SCI-0603": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR June 2025 H420/01 Q18(b) mark scheme",
+    "ocr_paraphrase": "OCR credits a hypothesis that gibberellin has no effect or that mean lengths do not differ in this experiment.",
+    "reason": "OCR supports this meaning or example."
+  },
+  "SCI-0574": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.4(d)",
+    "ocr_paraphrase": "OCR gives insulin and glucagon regulation as negative feedback; it does not define feedback in the cited outcome.",
+    "reason": "Provisionally compatible; the cited passage does not establish the full wording."
+  },
+  "SCI-1091": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.3(a),(c)",
+    "ocr_paraphrase": "OCR requires nucleotide structure and identifies pentose, a base and phosphate in ATP and ADP; it does not explicitly define every nucleotide by this list here.",
+    "reason": "Provisionally compatible; the cited passage does not establish the full wording."
+  },
+  "SCI-0563": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.3(b)",
+    "ocr_paraphrase": "OCR requires structure and function of motor neurones; the outcome does not explicitly give their direction of impulse conduction.",
+    "reason": "Provisionally compatible; the cited passage does not establish the full wording."
+  },
+  "SCI-0578": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.3(d)",
+    "ocr_paraphrase": "OCR requires the action of neurotransmitters at synapses, without a full definition here.",
+    "reason": "Provisionally compatible; the cited passage does not establish the full wording."
+  },
+  "SCI-1051": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.1.5(l)",
+    "ocr_paraphrase": "OCR specifies neuromuscular junctions and muscle contraction; the cited outcome does not give the complete definition.",
+    "reason": "Provisionally compatible; the cited passage does not establish the full wording."
+  },
+  "SCI-1030": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 3.1.2(j)",
+    "ocr_paraphrase": "OCR requires oxygen dissociation curves and changes in carbon dioxide, without explicitly defining graph axes in this outcome.",
+    "reason": "Provisionally compatible; the cited passage does not establish the full wording."
+  },
+  "SCI-0677": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 4.1.1(f)",
+    "ocr_paraphrase": "OCR requires the role of plasma cells in specific immunity, without explicitly defining the cell here.",
+    "reason": "Provisionally compatible; the cited passage does not establish the full wording."
+  },
+  "SCI-1041": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 4.2.2(d)",
+    "ocr_paraphrase": "OCR requires the relationship between classification and phylogeny but does not define phylogeny in the cited outcome.",
+    "reason": "Provisionally compatible; the cited passage does not establish the full wording."
+  },
+  "SCI-1064": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.2.1(d)",
+    "ocr_paraphrase": "OCR requires the role of water in the light-dependent stage, without explicitly naming photolysis in this passage.",
+    "reason": "Provisionally compatible; the cited passage does not establish the full wording."
+  },
+  "SCI-1065": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 5.2.1(d)",
+    "ocr_paraphrase": "OCR requires cyclic and non-cyclic photophosphorylation and production of ATP using light; it does not directly define the term.",
+    "reason": "Provisionally compatible; the cited passage does not establish the full wording."
+  },
+  "SCI-1023": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.5(b)",
+    "ocr_paraphrase": "OCR requires the fluid mosaic model and phospholipid components; the cited outcome does not describe the orientation of heads and tails.",
+    "reason": "Provisionally compatible; the cited passage does not establish the full wording."
+  },
+  "SCI-0602": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.1(g)",
+    "ocr_paraphrase": "OCR requires structure and function of the nucleus but does not define the whole structure in the cited outcome.",
+    "reason": "Provisionally compatible; the cited passage does not establish the full wording."
+  },
+  "SCI-0617": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR 2.1.6(i)",
+    "ocr_paraphrase": "OCR requires organisation of cells into tissues, organs and organ systems without defining organ explicitly.",
+    "reason": "Provisionally compatible; the cited passage does not establish the full wording."
   }
 }
