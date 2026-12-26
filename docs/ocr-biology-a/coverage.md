@@ -12,6 +12,10 @@
 - **Maths:** both assess data, statistics and practical skills. Check formula conventions and permitted support against the specific paper. OCR names Simpson’s Index of Diversity and provides its formula when needed; the AQA site teaches the AQA index formulation. They must not be interchanged by name alone. OCR 2025 examiner reports highlight ECG interpretation, choosing statistical tests, Simpson's index, units and unfamiliar practical contexts.
 - **Vocabulary:** the separate terms audit records what is supported by OCR evidence and what remains unconfirmed. Occurrence of a word in a specification or mark scheme is not, by itself, proof that a site's definition is the OCR credited answer.
 
+## Vocabulary review (in progress)
+
+The working [dictionary-meaning table](work/term-review.csv) and [card-clue table](work/card-review.csv) include every item in the snapshot. **“NOT REVIEWED” is unfinished work**, and an OCR word match in a candidate column is a lead to inspect, not evidence that the full definition is accepted. A provisional finding marked “not confirmed” is not an OCR-verified answer. Individual card clues are checked separately from their linked definitions. The [OCR terminology gap list](ocr-term-gaps.md) is also incomplete.
+
 ## How to read the map
 
 `Substantial` means a named lesson covers the main shared principle; it does not certify every OCR bullet or examination demand. `Partial` means the site is useful but a listed OCR requirement needs additional material. `Gap` means no dedicated A-level lesson was identified in the 168 course concepts inspected; an isolated mention, question or a resource in a different course may still exist. Lesson IDs link to the existing AQA route. The OCR subsection and letter references point to [H420 specification v4.1](https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf); brackets are not proof of a lesson's complete coverage.

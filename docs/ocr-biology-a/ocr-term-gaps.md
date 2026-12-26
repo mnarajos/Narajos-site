@@ -13,6 +13,8 @@
 | Diaphragm | 3.1.1(d) | No matching A-level dictionary entry or card answer. OCR specifies its function during mammalian ventilation; existing lung and ventilation teaching is a starting point. |
 | Antibiotic | 4.1.1(n) | No matching A-level dictionary entry or card answer. OCR requires benefits and risks of antibiotic use, including resistance. |
 | Continuous and discontinuous variation | 4.2.2(f), 6.1.2(d) | No matching A-level dictionary entries or card answers under either term. OCR requires examples and the genetic basis of their differences. |
+| Stem cell | 2.1.6(j–m) | No general A-level dictionary entry or card answer under this name; induced pluripotent stem cells have an entry and a card. OCR requires stem-cell features, differentiation and applications. |
+| Aerobic respiration; anaerobic respiration | 5.2.2(i) | No separate A-level dictionary entries or card answers under either name. The existing general respiration entry and respiration lessons provide related material; OCR requires comparison of the pathways and ATP yields. |
 | Cytoskeleton | 2.1.1(j) | No matching A-level dictionary entry or card; no dedicated concept found. |
 | Keratin; elastin | 2.1.2(o) | No matching A-level entries or cards. OCR asks for properties and functions as fibrous proteins, but not structural detail. |
 | End-product inhibition | 2.1.4(f); June 2025 H420/01 Q17(a)(iv) | No matching A-level entry or card and no A-level lesson mention found. OCR names the mechanism and tests its name in this question. |
