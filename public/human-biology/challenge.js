@@ -705,7 +705,7 @@ const practiceFigures={
  "practice-breath-in":["breath-in","Chest cavity in inspiration with a flattened diaphragm, expanded lungs, and outward rib movement."],
  "practice-cuff":["cuff","A cuff is wrapped around the upper arm, connected to a display reading 124 over 78."],
  "practice-cast":["cast","Forearm cutaway showing the cast shell and a break in the bone."],
- "practice-mitosis":["mitosis-cell","A cell in the middle of dividing. Fine fibres run from a point at each end of the cell towards the middle. Two V-shaped chromosomes lie near each end, with their pointed ends towards the nearer end of the cell. The middle of the cell holds no chromosomes and the cell has not started to pinch in two."],
+ "practice-mitosis":["mitosis-cell","A cell in the middle of dividing. Fine fibres run from a point at each end of the cell to the chromosomes nearer that end. Two V-shaped chromosomes lie near each end, with their pointed ends towards the nearer end of the cell. The middle of the cell holds no chromosomes and the cell has not started to pinch in two."],
  "practice-septal-openings":["septal-openings","Two heart cross-sections with four chambers each. In diagram P a gap between the left and right sides is level with the two upper chambers. In diagram Q that gap is level with the two lower chambers."],
  "practice-antibody":["antibody","A Y-shaped antibody with matching antigen fragments near its two tips."],
  "practice-breath-out":["breath-out","Chest cavity in expiration with a domed diaphragm, smaller lungs, and the ribs moved back down."],
@@ -1323,7 +1323,7 @@ function route(r,renderer){
  var revise=/^revise\/f170\/(1\.2\.[123]|2\.1\.[1234]|2\.2\.[123]|3\.1\.[12]|3\.2\.[12]|3\.3\.[123])(?:\?from=(catchup\/f170\/(?:1\.2\.[123]|2\.1\.[1234]|2\.2\.[123]|3\.1\.[12]|3\.2\.[12]|3\.3\.[123])(?:\/\d+)?))?$/.exec(r);
  if(revise&&revise[2]&&revise[2].split("/")[2]!==revise[1])return intro("f170");
  var entry=revise&&ladders?.tissueRoutes?.[revise[1]];
- var m=entry?[r,"f170",entry.scope,revise[2]||("catchup/f170/"+revise[1])]:/^challenge\/(f17[0-7])(?:\/([a-z0-9.-]+))?(?:\?from=(catchup\/f17[0-7]\/[a-z0-9.]+(?:\/\d+)?))?$/.exec(r);
+ var m=entry?[r,"f170",entry.scope,revise[2]||("catchup/f170/"+revise[1])]:/^challenge\/(f17[0-7])(?:\/([A-Za-z0-9.-]+))?(?:\?from=(catchup\/f17[0-7]\/[a-z0-9.]+(?:\/\d+)?))?$/.exec(r);
  if(!m)return landing();
  var unit=m[1],scope=m[2]||null,origin=m[3];
  if(!scope){visible=false;return intro(unit);}

@@ -22,6 +22,11 @@
    alt: "An animal kidney cut in half lengthways and laid open on paper. Labels point to the capsule, the thin outer skin; the cortex, the outer band of tissue; the medulla, the darker inner tissue around the pelvis; and the pale renal pelvis in the centre.",
    caption: "A kidney cut open lengthways. The nephrons lie in the cortex and medulla; urine drains into the pale renal pelvis."
   },
+   "plaque-nerve-impulses": {
+   dir: "own-photos", file: "plaque-nerve-impulses", width: 960, height: 536, own: true,
+   alt: "A pale stone plaque on a brick wall. It says that E. D. Adrian first recorded impulses from single nerve fibres in this building, and that A. L. Hodgkin and A. F. Huxley determined the mechanism and principles of their conduction. Below the words is a line that rises to one sharp peak and falls again.",
+   caption: "Adrian recorded impulses from single nerve fibres. Hodgkin and Huxley then worked out how they are conducted. The line at the bottom is a simple sketch of an action potential."
+  },
    "lateral-flow": {
    dir: "own-photos", file: "lateral-flow-test-control-line-only", width: 960, height: 1280, own: true,
    alt: "A white plastic rapid test cassette lying on a wooden surface. Near the top is a small window with a single dark line beside the letter C. The space beside the letter T is empty. At the bottom is a round well marked S.",
@@ -203,6 +208,7 @@
   "a4/aseptic/0": ["streak-plate"],
   "a2/hiv/2": ["lateral-flow"],
   "a6/kidney/0": ["kidney-cut"],
+  "a6/actionpot/0": ["plaque-nerve-impulses"],
   "a2/mitindex/1": ["root-tip-mitosis"],
   "a3/leafgas/0": ["stomata-guard-cells"],
   "a2/vaccines/0": ["vaccination-injection", "oral-polio"],

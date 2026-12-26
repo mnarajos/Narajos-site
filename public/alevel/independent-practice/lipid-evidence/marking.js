@@ -55,7 +55,7 @@
         'A higher concentration of lipase would form **more enzyme–substrate complexes** and increase the rate.',
         'With the same concentration in both, any difference in rate is **due to the size of the droplets**.',
         'Hydrolysis of triglycerides produces **fatty acids**, which **decrease the pH**.',
-        'The buffer keeps the pH the same. A change in pH would **change the rate**, because it affects the shape of the active site of lipase.'
+        'The buffer keeps the pH constant. A change in pH would **change the rate**, because it affects the shape of the active site of lipase.'
       ], parts: [
         { id: '2a', marks: 2, points: [
           { short: '{small} − {large} = {diff}', small: 'Also tick this for a correct answer with no working.' },
@@ -66,8 +66,8 @@
           'So any difference in rate is due to the size of the droplets'
         ] },
         { id: '2c', marks: 2, points: [
-          'Hydrolysis produces fatty acids, which decrease the pH',
-          'A change in pH would change the rate (or denature lipase)'
+          'To keep the pH constant, even though fatty acids are produced',
+          'A change in pH would change the shape of the active site, and so the rate'
         ] }
       ] },
       { n: 3, model: [

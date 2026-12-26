@@ -6,10 +6,102 @@ import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureC
 import { agarCubes, alphaEquation, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
 import { antibodyTwoResponses, directAlternating, energyUsefulWasted, enzymeTemperatureCurve, flemingDirections, gasCollisions, glucoseAfterMeal, halfLifeGraph, heartRateExercise, heatingTwoFlats, iodineSpottingTile, leadBromideCell, menstrualHormoneRoles, nationalGridFlow, powerTwoMotors, profileEndothermic, profileExothermic, punnettHeterozygous, threeCoreCable, velocityTimeThree } from "./gcse-learn-figures.js";
 import { alveolusCapillary, bacterialCell, carbonCycle, enzymeDenatured, insulinGeneTransfer, meiosisStages, plantTransport, reflexArc, rootHairIons, synapseChemical, thyroxineFeedback } from "./gcse-learn-biology-drawings.js";
-import { addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushWall, refractionBlock, resolveForce, skydiverGraph, springGraph, stoppingBars, trolleyCollision, waveMeasurements, waveSpeed, waveTypes, weightEarthMoon, workDoneBox, accelerationGraph, balancedMotion, forceAndMass, distanceTimeGraph, rulerDrop, vectorArrows } from "./gcse-learn-physics-drawings.js";
+import { addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushWall, refractionBlock, resolveForce, skydiverGraph, springGraph, stoppingBars, trolleyCollision, waveMeasurements, waveSpeed, waveTypes, weightEarthMoon, workDoneBox, accelerationGraph, balancedMotion, forceAndMass, distanceTimeGraph, rulerDrop, vectorArrows, trolleySetup, emHarm, emUses, rippleTank, stringWaves } from "./gcse-learn-physics-drawings.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
+  "c3-molar": [
+    {after: 0, id: "hydrochloric-acid-bottle-hazards", title: "A labelled concentration",
+      note: "The M on this label means mol/dm³, so the label tells you how many moles of acid are in each 1 dm³."}
+  ],
+  "c3-gasvol": [
+    {after: 0, id: "gas-syringe-and-stop-clock", title: "Measuring a volume of gas",
+      note: "A gas syringe measures the volume of gas made in a reaction. Here a stop-clock is used to time it too."}
+  ],
+  "c3-yield": [
+    {after: 0, id: "filtering-under-reduced-pressure", title: "Filtering a product",
+      note: "Some of a product can be left behind in a flask or on filter paper, so the yield is lower than the maximum."}
+  ],
+  "c4-titration": [
+    {after: 1, id: "titration-flask-swirled-under-burette", title: "Swirling during a titration",
+      note: "The flask is swirled over a white tile as liquid is added from the burette, so a colour change is easy to see."}
+  ],
+  "c4-titrcalc": [
+    {after: 0, id: "pipette-filling-conical-flask", title: "A known volume",
+      note: "This volumetric pipette measures 25 cm³ of solution. In the calculation, change cm³ into dm³ by dividing by 1000."}
+  ],
+  "c7-natural": [
+    {after: 2, id: "leaf-starch-iodine", title: "Starch in a leaf",
+      note: "Iodine has turned parts of this leaf blue-black. Those parts contain starch, a natural polymer of glucose."}
+  ],
+  "c8-anions": [
+    {after: 1, id: "white-precipitate-in-a-test-tube", title: "A precipitate",
+      note: "A precipitate is a solid that forms in a solution. This one is white. Its colour, and the reagents added, help you to name the ion."}
+  ],
+  "c10-corrosion": [
+    {after: 0, id: "rusty-chain-in-rain", title: "A rusty chain",
+      note: "This iron chain has been left wet in the air. Both water and oxygen are needed for it to rust."}
+  ],
+  "c10-alloys": [
+    {after: 0, id: "bronze-lion-statue", title: "A bronze statue",
+      note: "This statue is made of bronze, an alloy of copper and tin. Its green surface has formed by reaction with substances in the air."}
+  ],
+  "b5-plants": [
+    {after: 0, id: "succulent-leaning-to-window", title: "Growing towards the light",
+      note: "This plant's stem has bent towards the window. Growth towards light is called phototropism."}
+  ],
+  "b6-darwin": [
+    {after: 0, id: "darwin-portrait-barraud", title: "Charles Darwin",
+      note: "Darwin developed the idea of natural selection and published it in 1859."}
+  ],
+  "b6-speciation": [
+    {after: 1, id: "darwin-finches-gould", title: "Finches from the Galápagos Islands",
+      note: "These finches, collected on Darwin's voyage, have very different beaks. Populations living apart can change in different ways."}
+  ],
+  "b6-mendel": [
+    {after: 0, id: "gregor-mendel-portrait", title: "Gregor Mendel",
+      note: "Mendel was a monk who carried out breeding experiments with plants."}
+  ],
+  "b6-dnastructure": [
+    {after: 0, id: "dna-double-helix-model", title: "A model of DNA",
+      note: "A computer model of a short piece of DNA. Its two long strands twist round each other to form a double helix."}
+  ],
+  "b7-envchange": [
+    {after: 1, id: "barn-swallow-in-flight", title: "A swallow",
+      note: "Swallows spend the British summer here and fly to Africa before winter, so where they are found changes with the season."}
+  ],
+  "b6-sexasex": [
+    {after: 1, id: "plantlets-on-leaf-edge", title: "Small plants on a leaf",
+      note: "Tiny new plants are growing along the edge of this leaf. Only one parent is involved, so this is asexual reproduction."}
+  ],
+  "b6-cloning": [
+    {after: 0, id: "plant-cuttings-in-water", title: "Cuttings standing in water",
+      note: "Pieces cut from plants are standing in water, where they can grow roots before they are planted."}
+  ],
+  "b3-mabuses": [
+    {after: 0, id: "lateral-flow-test-control-line-only", title: "A test strip with antibodies",
+      note: "Pregnancy tests use a strip like this, with monoclonal antibodies on it. This is a different rapid test: only the control line (C) shows."}
+  ],
+  "b3-plantdetect": [
+    {after: 0, id: "leaf-miner-tracks", title: "Damage on a leaf",
+      note: "Pale patches and tracks show where leaf tissue has been eaten from inside. A small larva, an insect pest, can be seen beside one patch."}
+  ],
+  "b3-plantdefence": [
+    {after: 1, id: "gorse-spines-close", title: "Gorse spines",
+      note: "This gorse shoot is covered in sharp spines, which help to stop animals eating it."}
+  ],
+  "b7-foodsecurity": [
+    {after: 0, id: "barley-ears-in-field", title: "A barley field",
+      note: "Food security depends on harvests like this barley. Failed rains, new pests and new pathogens can all make a harvest smaller."}
+  ],
+  "b7-decay": [
+    {after: 0, id: "banana-with-mould", title: "A banana starting to decay",
+      note: "The fuzzy growth on the black tip looks like mould. Mould is a fungus, one of the decomposers."}
+  ],
+  "b5-water": [
+    {after: 1, id: "kidney-cut-open-labelled", title: "A kidney cut in half",
+      note: "An animal kidney cut lengthways. The kidneys filter the blood, and urine collects in the renal pelvis before it leaves."}
+  ],
   "b1-active": [
     {after: 2, build: rootHairIons},
     {after: 2, id: "lettuce-roots-hydroponics", title: "Lettuce roots",
@@ -601,8 +693,12 @@ export const gcseLearnPhotos = {
     note: "Each pill contains hormones. The days printed on the blue pack help the user to take one pill every day."},
     {after: 2, build: contraceptionSites}
   ],
-  "b5-fertility": {after: 1, id: "ivf-embryo-eight-cells", title: "A human embryo made by IVF",
-    note: "Seen through a light microscope. The embryo has eight cells inside a clear outer layer."},
+  "b5-fertility": [
+    {after: 1, id: "ivf-embryo-eight-cells", title: "A human embryo made by IVF",
+      note: "Seen through a light microscope. The embryo has eight cells inside a clear outer layer."},
+    {after: 1, id: "plaque-ivf-first-fertilisation", title: "Where it began",
+      note: "This plaque records that Bob Edwards fertilised a human egg in vitro, which means outside the body. The drawing of a sperm and an egg is not to scale."}
+  ],
   "b6-disorders": [
     {after: 2, id: "human-male-chromosomes-in-pairs", title: "The chromosomes from a human male",
     note: "The chromosomes from one body cell, arranged in pairs. Pairs 1 to 22 are numbered. The last pair is the sex chromosomes: a long X and a short Y."},
@@ -810,8 +906,12 @@ export const gcseLearnPhotos = {
     {after: 1, id: "landfill-compactor-on-waste", title: "A landfill site",
       note: "Waste is dumped and buried at a landfill site. This machine pushes the waste and squashes it down."}
   ],
-  "b7-maintain": {after: 0, id: "cattle-field-with-hedgerows", title: "Hedgerows between fields",
+  "b7-maintain": [
+    {after: 0, id: "cattle-field-with-hedgerows", title: "Hedgerows between fields",
     note: "Cattle graze in a field. The fields beyond are separated by hedgerows and lines of trees."},
+    {after: 0, id: "echidna-skeleton-red-list-label", title: "An endangered species",
+      note: "This skeleton is from a western long-beaked echidna, an egg-laying mammal from New Guinea. The label says that it is Critically Endangered, which means it is at extremely high risk of dying out."}
+  ],
   "b6-variation": [
     {after: 0, id: "frog-on-hand", title: "A yellow-orange frog",
     note: "A small frog with yellow-orange skin and dark markings. Frogs of the same species can differ in colour, partly because of the genes they inherit. A frog can also lighten or darken its skin to match its background."},
@@ -850,7 +950,11 @@ const physicsDrawings = {
   "p6-emprops": [{after: 1, build: refractionBlock}],
   "p6-em": [{after: 0, build: emSpectrum}],
   "p5-resultant": [{after: 0, build: addingForces}],
-  "p5-weight": [{after: 3, build: weightEarthMoon}],
+  "p5-weight": [
+    {after: 0, id: "newton-apple-tree", title: "Newton's apple tree",
+      note: "This tree was grown from the apple tree at Isaac Newton's family home. It is said that a falling apple there made Newton think about gravity. An apple falls because of its weight, the force of gravity on it."},
+    {after: 3, build: weightEarthMoon}
+  ],
   "p5-work": [{after: 2, build: workDoneBox}],
   "p6-infrared": [{after: 2, build: leslieCube}],
   "p6-wavespeed": [{after: 1, build: waveSpeed}],
@@ -859,6 +963,10 @@ const physicsDrawings = {
   "p5-newton": [{after: 2, build: forceAndMass}],
   "p5-speed": [{after: 3, build: distanceTimeGraph}],
   "p5-stopping": [{after: 2, build: rulerDrop}],
-  "p5-vectors": [{after: 0, build: vectorArrows}]
+  "p5-vectors": [{after: 0, build: vectorArrows}],
+  "p5-accelrp": [{after: 0, build: trolleySetup}],
+  "p6-hazards": [{after: 1, build: emHarm}],
+  "p6-uses": [{after: 0, build: emUses}],
+  "p6-waverp": [{after: 0, build: rippleTank}, {after: 2, build: stringWaves}]
 };
 for (const [lesson, drawings] of Object.entries(physicsDrawings)) gcseLearnPhotos[lesson] = [...drawings, ...[].concat(gcseLearnPhotos[lesson] || [])];

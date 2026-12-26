@@ -17,6 +17,10 @@ var BY4="https://creativecommons.org/licenses/by/4.0/",SA4="https://creativecomm
 var PHOTOS={
  lettuce:["/assets/micrographs/wellcome-lettuce-stoma-sem.webp",640,431,"Electron micrograph of a leaf surface. An oval opening lies between two curved cells.",["Open stoma on a lettuce leaf, Wellcome Collection","https://wellcomecollection.org/works/fdcy7brg","Debbie Marshall","CC BY 4.0",BY4,"resized, WebP"]],
  leafsurface:["/assets/own-photos/stomata-two-on-leaf-surface.webp",960,508,"Light microscope view of a leaf surface. Two small ovals, each with a thin slit in the middle, lie between dark bands.","own"],
+ hermit:["/assets/own-photos/hermit-crab-and-empty-shell.webp",270,270,"A small dried crab next to an empty, coiled sea snail shell.","own"],
+ burgerjar:["/assets/own-photos/food-jar-hamburger.webp",533,640,"A closed glass jar. Inside is a dark burger with pale patches on it.","own"],
+ pineapplejar:["/assets/own-photos/food-jar-pineapple.webp",530,462,"A closed glass jar with droplets inside. A brown, shrivelled pineapple sits in brown liquid.","own"],
+ kiwijar:["/assets/own-photos/food-jar-kiwi.webp",509,640,"A closed glass jar with droplets inside. Fruits lie in a white, fluffy growth.","own"],
  frame:["/assets/contributed-photos/quadrat-counting-on-grass.webp",792,393,"A person points into a square frame, divided by a grid, that lies on grass.","meade"],
  pondweed:["/assets/micrographs/elodea-leaf.webp",1074,800,"Light micrograph of rectangular plant cells with many small green ovals inside them.",["Chloroplasts, microscopic view of Elodea canadensis",COMMONS+"Chloroplasts_-_Microscopic_view_of_Elodea_canadensis.jpg","Juan Carlos Fonseca Mata","CC BY-SA 4.0",SA4,"cropped, WebP"]],
  discs:["/assets/catchup-photos/red-blood-cells-sem-close-up.webp",960,666,"Electron micrograph of disc-shaped cells with a shallow dip in the middle.",["Wellcome Collection","https://wellcomecollection.org/works/dzxq46ey","David Gregory and Debbie Marshall","CC BY 4.0",BY4,"resized, WebP"]],
@@ -287,6 +291,8 @@ var CARDS={
   {key:"asexual",deck:"b6",clue:"Tiny new plants are growing on the edges of these leaves. They have only one parent, and no gametes are involved. What type of reproduction is this?",answer:"Asexual",also:["asexual reproduction"],photos:["leafedge", "leafrows"]},
   {key:"osmosis",deck:"b1",clue:"These leaves droop because their cells have lost water. Water can move back into the cells across partially permeable membranes. What is this movement of water called?",answer:"Osmosis",also:[],photos:["drooping"]},
   {key:"selective",deck:"b6",clue:"These hens look different because humans chose which birds to breed together, over many generations, for useful characteristics. What is this process called?",answer:"Selective breeding",also:["artificial selection"],photos:["fivehens"]},
+  {key:"decayjar",deck:"b7",clue:"This food has been shut in a jar for a long time, and bacteria and fungi are breaking it down. What is this process called?",answer:"decay",also:["decomposition","rotting","decaying","decomposing"],photos:["burgerjar","kiwijar","pineapplejar"]},
+  {key:"shellfight",deck:"b7",clue:"Hermit crabs live in empty sea snail shells and often fight each other for one. What is this struggle for a resource called?",answer:"competition",also:["intraspecific competition"],photos:["hermit"]},
   {key:"competition",deck:"b7",clue:"Nettles, brambles and other plants are growing close together here. They all need light, space, water and mineral ions from the soil. What is this interaction called?",answer:"Competition",also:["interspecific competition", "competing"],photos:["mixedplants"]},
   {key:"trachea",deck:"b2",clue:"Air passes through this wide tube on its way to the bronchi. The curved, blue-grey band is a ring of cartilage, which keeps the tube open. What is the tube called?",answer:"Trachea",also:["the trachea", "windpipe"],photos:["paleband"]}
  ],

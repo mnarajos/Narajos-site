@@ -225,6 +225,17 @@ details.sci .sprog{font-weight:400;font-size:.9rem;color:var(--muted)}details.sc
 .tapwrap{position:relative;max-width:28rem;margin:0 auto}.tapwrap svg{max-width:none!important}
 .tgt{position:absolute;transform:translate(-50%,-50%);min-width:32px;height:32px;padding:0 .45rem;border-radius:99px;border:2px solid var(--acc);background:var(--card);color:var(--ink,inherit);font:inherit;font-size:.85rem;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25);white-space:nowrap;max-width:9.5rem;overflow:hidden;text-overflow:ellipsis}
 .tgt.full{background:var(--acc);color:var(--acc-ink)}.tgt.full.al{transform:translate(-16px,-50%)}.tgt.full.ar{transform:translate(calc(16px - 100%),-50%)}.tgt.spot{background:transparent;box-shadow:none;border-style:dashed;width:34px;min-width:34px;height:34px;padding:0}.tgt.spot.sel{background:var(--acc);opacity:.75;border-style:solid}
+/* Small coloured number circles beside a bond. The button stays 32px so that it is easy to tap. */
+.tapwrap:has(> svg[data-bond-circles]) .tgt.spot{width:32px;min-width:32px;height:32px;border:0;background:transparent;opacity:1;isolation:isolate}
+/* Each circle's point is on its bond; the circle sits just clear of it, above and below in turn, at any screen width. */
+.tapwrap:has(> svg[data-bond-circles]) .tgt.spot:is([data-k="0"],[data-k="2"]){transform:translate(-50%,calc(-50% - 15px))}
+.tapwrap:has(> svg[data-bond-circles]) .tgt.spot:is([data-k="1"],[data-k="3"]){transform:translate(-50%,calc(-50% + 15px))}
+.tapwrap:has(> svg[data-bond-circles]) .tgt.spot.sel:not(:focus-visible){outline:0}
+.tapwrap:has(> svg[data-bond-circles]) .tgt.spot::before{content:"";position:absolute;left:5px;top:5px;width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--card));z-index:-1}
+.tapwrap:has(> svg[data-bond-circles]) .tgt.spot.sel::before{background:var(--acc);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.tapwrap:has(> svg[data-bond-circles]) .tgt.spot.sel{color:var(--acc-ink)}
+.tapwrap:has(> svg[data-bond-circles]) .tgt.spot.right{color:#fff}.tapwrap:has(> svg[data-bond-circles]) .tgt.spot.right::before{background:var(--good);border-color:var(--good)}
+.tapwrap:has(> svg[data-bond-circles]) .tgt.spot.wrong{color:#fff}.tapwrap:has(> svg[data-bond-circles]) .tgt.spot.wrong::before{background:var(--bad);border-color:var(--bad)}
 .pedigree-tap .tgt.spot:not(.sel):not(.right):not(.wrong){paint-order:stroke fill;-webkit-text-stroke:3px var(--card)}
 .pedigree-tap .tgt.spot.sel:not(.right):not(.wrong){color:var(--acc-ink);paint-order:stroke fill;-webkit-text-stroke:3px var(--ink)}
 .tgt.right{border-color:var(--good);background:var(--good);color:#fff;opacity:1}.tgt.wrong{border-color:var(--bad);background:var(--bad);color:#fff;opacity:1}.tgt:disabled{cursor:default}
@@ -1613,15 +1624,15 @@ FIGS.aminoAcid=function(nl){var g=T_(105,105,"N")+Ln(95,95,78,80)+Ln(95,108,78,1
  Ln(238,93,262,72)+Ln(232,90,256,69)+T_(268,66,"O")+Ln(242,103,270,118)+T_(290,128,"OH");
  if(nl)g+=Ln(60,105,30,150,"f-thin")+Ln(285,135,300,170,"f-thin")+Ln(178,50,230,24,"f-thin");
  return svg("0 0 340 200","Structural formula of an amino acid. A central carbon atom is bonded to an H, to an R above it, to an N bonded to two H atoms on the left, and to a C on the right that is double bonded to an O and bonded to an OH."+(nl?" Numbered leaders 1, 2 and 3 point respectively towards the N with H atoms, the C with O and OH, and the R above the central carbon.":""),g);};
-FIGS.dipeptide=function(){var y=110,xs=[30,85,140,195,250,305],g="";
- g+=T_(30,y+5,"H₂N")+Ln(48,y,73,y)+T_(85,y+5,"C")+Ln(97,y,128,y)+T_(140,y+5,"C")+Ln(152,y,183,y)+T_(195,y+5,"N")+Ln(207,y,238,y)+T_(250,y+5,"C")+Ln(262,y,293,y)+T_(305,y+5,"C")+Ln(317,y,330,y)+T_(345,y+5,"OH",{s:14});
- g+=Ln(85,y-10,85,y-38)+T_(85,y-44,"R₁")+Ln(85,y+10,85,y+38)+T_(85,y+54,"H",{s:14});
- g+=Ln(136,y+10,136,y+36)+Ln(144,y+10,144,y+36)+T_(140,y+52,"O");
- g+=Ln(195,y-10,195,y-38)+T_(195,y-44,"H",{s:14});
- g+=Ln(250,y-10,250,y-38)+T_(250,y-44,"R₂")+Ln(250,y+10,250,y+38)+T_(250,y+54,"H",{s:14});
- g+=Ln(301,y+10,301,y+36)+Ln(309,y+10,309,y+36)+T_(305,y+52,"O");
- g+=Ln(112,110,112,220,"f-thin")+Ln(167,110,167,220,"f-thin")+Ln(222,110,222,220,"f-thin")+Ln(277,110,277,220,"f-thin");
- return svg("0 0 370 280","Structural formula of a dipeptide, from left to right: H2N, a carbon with R1 above and H below, a carbon double bonded to O below it, an N with H above it, a carbon with R2 above and H below, and a carbon double bonded to O below it, ending in OH. Leaders from positions 1 to 4 mark the four successive bonds from the first central carbon to the C double bonded to O, then to N, then to the second central carbon, then to the final C.",g);};
+FIGS.dipeptide=function(){var y=75,g="";
+ /* The four bonds between the atoms in the middle are drawn longer, so that each has room for its number beside it. */
+ g+=T_(24,y+5,"H₂N")+Ln(43,y,65,y)+T_(77,y+5,"C")+Ln(89,y,125,y)+T_(137,y+5,"C")+Ln(149,y,185,y)+T_(197,y+5,"N")+Ln(209,y,245,y)+T_(257,y+5,"C")+Ln(269,y,305,y)+T_(317,y+5,"C")+Ln(329,y,343,y)+T_(358,y+5,"OH",{s:14});
+ g+=Ln(77,y-10,77,y-42)+T_(77,y-48,"R₁")+Ln(77,y+10,77,y+38)+T_(77,y+54,"H",{s:14});
+ g+=Ln(133,y+10,133,y+36)+Ln(141,y+10,141,y+36)+T_(137,y+52,"O");
+ g+=Ln(197,y-10,197,y-42)+T_(197,y-48,"H",{s:14});
+ g+=Ln(257,y-10,257,y-42)+T_(257,y-48,"R₂")+Ln(257,y+10,257,y+38)+T_(257,y+54,"H",{s:14});
+ g+=Ln(313,y+10,313,y+36)+Ln(321,y+10,321,y+36)+T_(317,y+52,"O");
+ return svg("0 0 372 150","Structural formula of a dipeptide, from left to right: H2N, a carbon with R1 above and H below, a carbon double bonded to O below it, an N with H above it, a carbon with R2 above and H below, and a carbon double bonded to O below it, ending in OH. Numbered circles 1 to 4 sit beside, in turn above and below, the four successive bonds from the first central carbon to the C double bonded to O, then to N, then to the second central carbon, then to the final C.",g).replace("<svg ",'<svg data-bond-circles ');};
 FIGS.triglyc=function(nl,spot){var g="";[50,110,170].forEach(function(y,i){g+=T_(42,y+5,i===1?"CH":"CH₂")+Ln(62,y,86,y)+T_(97,y+5,"O")+Ln(108,y,130,y)+T_(140,y+5,"C")+Ln(136,y-9,136,y-26)+Ln(144,y-9,144,y-26)+T_(140,y-30,"O",{s:13});
   var d="M152 "+y;for(var k=0;k<9;k++){d+=" L"+(170+k*18)+" "+(y+(k%2?-8:8));}g+='<path class="f-ink" style="fill:none" d="'+d+'"/>';
   if(i===1){var x1=170+3*18,y1=y-8,dx=18,dy=16;g+='<line class="f-ink" x1="'+(x1+0.2*dx-4.5)+'" y1="'+(y1+0.2*dy+5)+'" x2="'+(x1+0.8*dx-4.5)+'" y2="'+(y1+0.8*dy+5)+'"/>';}});
@@ -1646,7 +1657,10 @@ FIGS.dnaLadder=function(){var g="",P=[["A","T",2],["G","C",3],["C","G",3]];
    g+=Ln(274,y+56,300,y+35)+'<circle class="f-p" cx="300" cy="'+(y+35)+'" r="9"/>'+Ln(300,y+26,276,y+12);}});
  g+='<line class="f-thin" x1="123" y1="204" x2="123" y2="250"/><line class="f-thin" x1="270" y1="204" x2="270" y2="250"/>';
  return svg("0 0 340 300","Diagram of a short section of DNA. Two sides made of alternating pentagons and circles are joined by three pairs of rectangles: A with T joined by two dashes, G with C joined by three, and C with G joined by three. Position 1 marks the link between a circle and a pentagon on the left; position 2 marks the dashes between G and C; position 3 has a leader to the lower left rectangle; position 4 has a leader to the lower right pentagon.",g);};
-FIGS.atpS=function(){return FIGS.atpFig(false).replace("Positions 1, 2 and 3 mark, respectively,","Leaders from positions 1, 2 and 3 mark, respectively,").replace('viewBox="0 0 340 200"','viewBox="0 0 340 240"').replace("</svg>",Ln(176,110,176,190,"f-thin")+Ln(225,110,225,190,"f-thin")+Ln(275,110,275,190,"f-thin")+"</svg>");};
+/* The bonds to tap are drawn longer than in atpFig, so that each has room for its number beside it. */
+FIGS.atpS=function(){var y=60,g='<rect class="f-n" x="14" y="38" width="76" height="44" rx="6"/>'+Ln(90,y,108,y)+'<polygon class="f-cyto" points="130,34 156,53 146,84 114,84 104,53"/>'+'<circle cx="130" cy="34" r="7" style="fill:var(--card)"/>'+T_(130,38,"O",{s:11})+T_(52,y+4,"Adenine",{s:13})+T_(130,103,"Ribose",{s:13})+Ln(156,y,207,y);
+ [220,294,368].forEach(function(x,i){if(i)g+=Ln(x-61,y,x-13,y);g+='<circle class="f-p" cx="'+x+'" cy="'+y+'" r="13"/>'+T_(x,y+4,"P",{s:12});});
+ return svg("0 0 390 112","Diagram of ATP: adenine (rectangle) joined to ribose (a five-sided ring containing an oxygen atom), joined to a chain of three phosphate groups (circles labelled P). Numbered circles 1, 2 and 3 sit beside, in turn above and below, the links from ribose to the first phosphate, from the first to the second phosphate, and from the second to the third phosphate.",g).replace("<svg ",'<svg data-bond-circles ');};
 FIGS.atpFig=function(nl){var g='<rect class="f-n" x="20" y="88" width="76" height="44" rx="6"/>'+Ln(96,110,118,110)+'<polygon class="f-cyto" points="140,84 166,103 156,134 124,134 114,103"/>'+'<circle cx="140" cy="84" r="7" style="fill:var(--card)"/>'+T_(140,88,"O",{s:11})+Ln(166,110,187,110)+
  '<circle class="f-p" cx="200" cy="110" r="13"/>'+Ln(213,110,237,110)+'<circle class="f-p" cx="250" cy="110" r="13"/>'+Ln(263,110,287,110)+'<circle class="f-p" cx="300" cy="110" r="13"/>';
  if(!nl)g+=T_(58,114,"Adenine",{s:13})+T_(140,153,"Ribose",{s:13})+T_(200,114,"P",{s:12})+T_(250,114,"P",{s:12})+T_(300,114,"P",{s:12});

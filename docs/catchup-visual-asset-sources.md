@@ -207,6 +207,38 @@ Also used again: `chlorine-bromine-iodine-bulbs` in `c2-covalent`, `potassium-wa
 
 `salt-crystals-cubes.webp` is reused in GCSE Learn `c2-ioniccmp`, after part 2. `magnesium-ribbon-burning.webp` is reused in GCSE Learn `c3-gasmass`, after part 2.
 
+### GCSE Learn pictures added 25 December 2026: Triple Biology
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `own-photos/plantlets-on-leaf-edge.webp` (800 x 800) | Photo bank `own-031.webp` | Dr Narajos | Author's own photograph | Cropped and resized | GCSE Learn `b6-sexasex`, after part 2 |
+| `own-photos/plant-cuttings-in-water.webp` (620 x 860) | Photo bank `own-041.webp` | Dr Narajos | Author's own photograph | Cropped | GCSE Learn `b6-cloning`, after part 1 |
+| `own-photos/lateral-flow-test-control-line-only.webp` (960 x 1280) | Photo bank `own-184.webp` | Dr Narajos | Author's own photograph | Existing site copy used again | GCSE Learn `b3-mabuses`, after part 1 |
+| `own-photos/leaf-miner-tracks.webp` (800 x 800) | Photo bank `own-181.webp` | Dr Narajos | Author's own photograph | Resized | GCSE Learn `b3-plantdetect`, after part 1 |
+| `own-photos/gorse-spines-close.webp` (800 x 800) | Photo bank `own-125.webp` | Dr Narajos | Author's own photograph | Cropped and resized | GCSE Learn `b3-plantdefence`, after part 2 |
+| `own-photos/barley-ears-in-field.webp` (800 x 733) | Photo bank `own-133.webp` | Dr Narajos | Author's own photograph | Cropped and resized | GCSE Learn `b7-foodsecurity`, after part 1 |
+| `own-photos/banana-with-mould.webp` (800 x 875) | Photo bank `own-249.webp` | Dr Narajos | Author's own photograph | Cropped and resized | GCSE Learn `b7-decay`, after part 1 |
+| `own-photos/kidney-cut-open-labelled.webp` (830 x 790) | Photo bank `own-183.webp` | Dr Narajos | Author's own photograph | Existing site copy used again | GCSE Learn `b5-water`, after part 2 |
+| `own-photos/succulent-leaning-to-window.webp` (800 x 950) | Photo bank `own-258.webp` | Dr Narajos | Author's own photograph | Cropped and resized | GCSE Learn `b5-plants`, after part 1 |
+| `catchup-photos/darwin-portrait-barraud.webp` | [Wellcome Collection V0028477](https://wellcomecollection.org/search/images?query=V0028477) | Barraud | Public Domain Mark | Cropped, resized, WebP | GCSE Learn `b6-darwin`, after part 1 |
+| `catchup-photos/darwin-finches-gould.webp` | [Darwin's finches by Gould, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Darwin%27s_finches_by_Gould.jpg) | John Gould | Public domain | Resized, WebP | GCSE Learn `b6-speciation`, after part 2 |
+| `catchup-photos/gregor-mendel-portrait.webp` | [Gregor Mendel oval, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gregor_Mendel_oval.jpg) | Unknown photographer | Public domain | Resized, WebP | GCSE Learn `b6-mendel`, after part 1 |
+| `catchup-photos/barn-swallow-in-flight.webp` | [iNaturalist observation 206750369](https://www.inaturalist.org/observations/206750369) | Not named | CC0 1.0 | Cropped, resized, WebP | GCSE Learn `b7-envchange`, after part 2 |
+
+Also used again: `dna-double-helix-model` in GCSE Learn `b6-dnastructure`, after part 1.
+
+### GCSE Learn pictures added 25 December 2026: Triple Chemistry
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `contributed-photos/gas-syringe-and-stop-clock.webp` | Photo bank `meade-b1-047.webp` | Mr R Meade | With permission | Cropped or resized | GCSE Learn `c3-gasvol`, after part 1 |
+| `contributed-photos/filtering-under-reduced-pressure.webp` | Photo bank `meade-b1-040.webp` | Mr R Meade | With permission | One panel cropped from a set of four | GCSE Learn `c3-yield`, after part 1 |
+| `contributed-photos/titration-flask-swirled-under-burette.webp` | Photo bank `meade-b1-037.webp` | Mr R Meade | With permission | Cropped and resized | GCSE Learn `c4-titration`, after part 2 |
+| `contributed-photos/pipette-filling-conical-flask.webp` | Photo bank `meade-b1-107.webp` | Mr R Meade | With permission | Resized | GCSE Learn `c4-titrcalc`, after part 1 |
+| `contributed-photos/white-precipitate-in-a-test-tube.webp` | Photo bank `meade-b1-032.webp` | Mr R Meade | With permission | One panel cropped from a set of four | GCSE Learn `c8-anions`, after part 2 |
+
+Also used again: `hydrochloric-acid-bottle-hazards` in `c3-molar`, `leaf-starch-iodine` in `c7-natural`, `rusty-chain-in-rain` in `c10-corrosion`, `bronze-lion-statue` in `c10-alloys`.
+
 ### GCSE Learn pictures added 23 December 2026: cells and temperature changes
 
 | File | Source | Creator | Licence | Changes | Used in |
@@ -759,3 +791,9 @@ New original figures, drawn by script. All data are examples:
 
 - `public/human-biology/f170-sensor-lag.svg`: blood glucose and a sensor reading over one hour.
 - `public/human-biology/f171-two-children-weight.svg`: the weight of two children from birth to 18 months.
+
+### Museum, plaque and food-jar photographs: added 25 December 2026
+
+Dr Narajos' own photographs (credit "Author's own photograph"), cropped, bank nos. 429 to 432 and 438 to 440: `plaque-nerve-impulses`, `plaque-ivf-first-fertilisation`, `echidna-skeleton-red-list-label`, `hermit-crab-and-empty-shell`, `food-jar-hamburger`, `food-jar-pineapple`, `food-jar-kiwi` (all `.webp` in `public/assets/own-photos/`).
+
+`newton-apple-tree.webp` (bank no. 435, the owner's own photograph, added 26 December 2026) is a tree grown from the one at Woolsthorpe Manor; the owner identified it.
