@@ -70,6 +70,8 @@ const photos = {
     "The skeleton of an animal with a long, thin beak and strong clawed feet, in a museum case. The label reads Western long-beaked echidna, Critically Endangered, New Guinea."],
   "newton-apple-tree": ["", "", "author", 960, 1280,
     "A small apple tree with a thin trunk and wide crown of green leaves grows on a lawn in front of an old stone building. Fallen leaves lie on the grass."],
+  "fossil-fish-on-slab": ["", "", "author", 840, 575,
+    "An oval slab of grey rock with the dark reddish outline of a fish across it. A crack runs through the slab, and a printed label reads Cheiracanthus microlepidotus."],
   "water-birds-crowding": ["", "", "author", 960, 830,
     "Swans, a brown young swan and many gulls crowd together on dark water. Several gulls have their wings raised, and one is flying."],
   "infrared-camera-and-screen": ["", "", "author", 720, 780,

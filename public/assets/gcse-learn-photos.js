@@ -283,7 +283,9 @@ export const gcseLearnPhotos = {
     {after: 0, id: "ammonite", title: "A fossil ammonite",
     note: "A coiled ammonite shell from Yorkshire. The hard shell was buried and preserved in rock, so its ribbed spiral shape can still be seen millions of years later."},
     {after: 0, id: "dinosaur-footprints-colorado", title: "Dinosaur footprints",
-      note: "Footprints in rock in Colorado, USA. The ground was soft when the dinosaurs walked on it, and later it became rock. No part of a dinosaur is preserved here, only the marks that its feet made."}
+      note: "Footprints in rock in Colorado, USA. The ground was soft when the dinosaurs walked on it, and later it became rock. No part of a dinosaur is preserved here, only the marks that its feet made."},
+    {after: 1, id: "fossil-fish-on-slab", title: "A fossil fish",
+      note: "The dark shape in this rock is the outline of a fish, Cheiracanthus, which is now extinct. To leave a trace like this, a body has to be covered by mud or sand before it is eaten or rots away. That does not happen often, which is one reason the fossil record has gaps."}
   ],
   "c2-giantcov": [
     {after: 0, build: diamondStructure},
@@ -926,7 +928,8 @@ export const gcseLearnPhotos = {
     {after: 3, id: "toluidine-blue-drop-on-slide", title: "A drop of stain on a slide",
     note: "A drop of blue stain on a glass slide, with the bottle of stain behind and a mounted needle in front. The bottle carries hazard symbols, so wear eye protection."},
     {after: 4, id: "microscope-and-slide-on-stage", title: "The microscope and a slide on the stage",
-    note: "A: a light microscope. B: a slide with a cover slip resting on the stage under an objective lens."}
+    note: "A: a light microscope. B: a slide with a cover slip resting on the stage under an objective lens."},
+    {after: 4, animation: "own-tardigrade-under-microscope"}
   ],
   "b1-diff": {after: 1, id: "xylem-cells-thick-red-walls", title: "Specialised plant cells",
     note: "The large cells with thick, red-stained walls and empty centres are xylem cells. Smaller cells beside them have a dark nucleus."},
