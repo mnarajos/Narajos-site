@@ -2077,5 +2077,411 @@
     "reference": "OCR H420 specification 5.1.3(d)",
     "ocr_paraphrase": "OCR requires synaptic summation but does not distinguish temporal summation here.",
     "reason": "Provisionally compatible within the cited context; the source does not establish every detail."
+  },
+  "SCI-1117": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term ATP hydrolase was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1081": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term disruptive selection was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-0335": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term eutrophication was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-0521": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term malignant tumour was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1119": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term metabolite was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1120": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term surface tension was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1129": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term proteome was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1335": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term capsid was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1341": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term reverse transcriptase was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1346": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term exopeptidase was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1347": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term micelle was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1348": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term lacteal was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1365": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term leaching was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1366": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term saprobiont was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1369": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term taxis was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1370": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term kinesis was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1373": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term visual acuity was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1393": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term siRNA was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1410": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term dipeptidase was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1414": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term lysozyme was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1418": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term ileum was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1434": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term endopeptidase was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1435": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term chylomicron was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1442": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term net primary production was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1443": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term gross primary production was not found in the stated search. The entry describes an energy store per area or volume and does not state a time interval; distinguish gross production from standing biomass before reuse.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1449": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term DNA methylation was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1450": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term proto-oncogene was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1451": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term tumour suppressor gene was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1458": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term capsomere was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1459": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term trisomy was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1461": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term viral attachment protein was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1464": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term oestrogen was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1478": {
+    "classification": "not in OCR A",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification v4.1; June 2024 and June 2025 H420/01–03 public materials, term search",
+    "ocr_paraphrase": "The named term retina was not found in the stated search.",
+    "reason": "Provisional search result only: related ideas, synonyms or unfamiliar contexts may still be assessed; not a confirmed exclusion."
+  },
+  "SCI-1069": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR June 2025 H420/02 Q17(a) mark scheme",
+    "ocr_paraphrase": "OCR accepts epigenetics as an example relating to environmental influences in this question; it does not define heritability or DNA sequence change.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-0393": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.3(a–b)",
+    "ocr_paraphrase": "OCR requires genome sequencing and comparisons but does not define genome in full here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-0796": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.1.3(c)",
+    "ocr_paraphrase": "OCR requires how resting potential is established and maintained but does not define it here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1130": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.3(c)",
+    "ocr_paraphrase": "OCR requires DNA profiling but does not define DNA probes in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1198": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(i)",
+    "ocr_paraphrase": "OCR requires triglyceride breakdown by breaking ester bonds but does not name lipase or the full products here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1336": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 4.1.1(a)",
+    "ocr_paraphrase": "OCR requires viruses as causes of communicable disease but does not define them as acellular here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1337": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR June 2025 H420/03 Q4(c) mark scheme",
+    "ocr_paraphrase": "OCR accepts pellet separation leaving DNA in the supernatant; the passage does not explicitly define supernatant.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1338": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.6(c–d)",
+    "ocr_paraphrase": "OCR requires mitotic stages and examination of stained tissue but does not define mitotic index here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1353": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.6(f–g)",
+    "ocr_paraphrase": "OCR requires meiosis stages and chromosome behaviour but does not define non-disjunction here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1356": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.2.1(d)",
+    "ocr_paraphrase": "OCR requires light-dependent reactions and electron carriers but does not name photoionisation here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1364": {
+    "classification": "same wording works",
+    "confirmation": "confirmed",
+    "reference": "OCR June 2024 H420/01 Q19(b) question paper",
+    "ocr_paraphrase": "OCR describes mycorrhizae as associations between fungi and plant roots.",
+    "reason": "OCR directly describes this association."
+  },
+  "SCI-1390": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.1(a); June 2025 H420/03 Q6(a)(ii) mark scheme",
+    "ocr_paraphrase": "OCR requires insertion and deletion mutations and mentions frameshift in a question context; the passages do not define it.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1391": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR June 2025 H420/02 Q17(c)(i) mark scheme",
+    "ocr_paraphrase": "OCR credits totipotent as able to differentiate into any cell type in context but does not separately mention supporting tissues.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1392": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.6(j–m)",
+    "ocr_paraphrase": "OCR requires stem-cell differentiation and applications but does not define induced pluripotent stem cells in these outcomes.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1397": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 6.1.3(c)",
+    "ocr_paraphrase": "OCR requires DNA profiling but does not define hybridisation in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1398": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR June 2024 H420/02 Q16(c)(i) mark scheme",
+    "ocr_paraphrase": "OCR accepts VNTR length as an alternative to allele in a profiling question but does not give the full definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1427": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.1.5(g),(k)",
+    "ocr_paraphrase": "OCR requires autonomic organisation and nervous effects on heart rate but does not define the sympathetic branch here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1428": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 5.1.5(g),(k)",
+    "ocr_paraphrase": "OCR requires autonomic organisation and nervous effects on heart rate but does not define the parasympathetic branch here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1430": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR June 2024 H420/03 Q5(f)(i) mark scheme",
+    "ocr_paraphrase": "OCR accepts pluripotent in a stem-cell context, but the passage does not give a complete definition.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1462": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 3.1.1(e)",
+    "ocr_paraphrase": "OCR requires tidal-volume and breathing-rate relationships but does not define pulmonary ventilation rate in this outcome.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1465": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR June 2024 H420/01 Q16(c) question paper and mark scheme",
+    "ocr_paraphrase": "OCR states maltase converts maltose to glucose and credits glycosidic-bond hydrolysis; the question does not explicitly specify both α-glucose products.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1469": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(p)",
+    "ocr_paraphrase": "OCR lists hydrogen ions among key ions but does not state the complete chemical and pH description here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1470": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(n), 3.1.2(i)",
+    "ocr_paraphrase": "OCR requires haemoglobin structure and oxygen binding but does not give the full iron-ion description here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1471": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(p)",
+    "ocr_paraphrase": "OCR lists sodium ions as Na⁺ but does not state the full particle definition here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
+  },
+  "SCI-1474": {
+    "classification": "same wording works",
+    "confirmation": "not confirmed",
+    "reference": "OCR H420 specification 2.1.2(p), 6.3.1(c)",
+    "ocr_paraphrase": "OCR lists ammonium ions and requires microbial nitrogen recycling but does not state the full entry here.",
+    "reason": "Provisionally compatible; the cited source does not establish the full wording."
   }
 }
