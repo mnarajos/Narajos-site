@@ -46,6 +46,7 @@ h1{font-size:19px;margin:0 0 2px;letter-spacing:.2px}
 @media(max-width:1080px){.main{grid-template-columns:1fr}}
 .stage{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px}
 canvas{width:100%;display:block;border-radius:9px}
+@media(max-width:600px){ #step-cue{min-height:3.3em} }   /* a longer instruction must not push the model down */
 .side{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 13px}
 .card h3{margin:0 0 8px;font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:var(--dim)}
@@ -171,7 +172,9 @@ function size(){
   PORT = !!D; if(D){ PW=D.w; PH=D.h; PTOP=D.top; PSHIFT=D.shift; }
   const LW = PORT?PW:CW, LH = PORT?PH:CH;
   const h=Math.round(w*LH/LW);
-  cv.style.height=h+"px"; cv.width=Math.round(w*DPR); cv.height=Math.round(h*DPR);
+  // resizing a canvas clears and reallocates it, so only do it when the size really changes
+  const bw=Math.round(w*DPR), bh=Math.round(h*DPR);
+  if(cv.width!==bw||cv.height!==bh){ cv.style.height=h+"px"; cv.width=bw; cv.height=bh; }
   VS=w/LW; OX=0; OY=0;
   RP.dx = PORT?40:52;
 }
