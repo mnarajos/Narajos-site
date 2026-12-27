@@ -25,6 +25,7 @@ assert.equal(parse("×400", "", "Calculate the magnification.").value,400);
 assert.equal(parse("400×", "", "Calculate the magnification.").value,400);
 assert.match(parse("400 mm", "", "Calculate the magnification.").message,/no units/i);
 assert.equal(context.NarajosAssessment.quantityInfo("times (×)","magnification").hint,"Magnification has no units. Type the number.");
+assert.equal(context.NarajosAssessment.quantityInfo("times (×)","magnification").notation,"times (×)");
 assert.equal(context.NarajosAssessment.quantityInfo("µm", "length").hint,"Type the number. The unit is given.");
 assert.equal(context.NarajosAssessment.quantityInfo("times", "How many times higher?").hint,"This ratio has no units. Type the number.");
 assert.equal(context.NarajosAssessment.quantityInfo("cells", "How many cells?").hint,"Type the number.");

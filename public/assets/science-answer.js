@@ -73,7 +73,7 @@
   function quantityInfo(unit = "", question = "") {
     const key = unitKey(unit), dimension = units.get(key)?.dimension;
     if ((dimension === "magnification" && /magnification/i.test(question)) || (!key && /(?:what is|calculate|find|determine|work out|give) (?:the )?magnification/i.test(question)))
-      return {prefix:"×", unit:"", hint:"Magnification has no units. Type the number."};
+      return {prefix:"", unit:"", notation:"times (×)", hint:"Magnification has no units. Type the number."};
     if (dimension === "magnification") return {prefix:"", unit:"", hint:"This ratio has no units. Type the number."};
     if (!key && /(?:calculate|find|what is|determine|give).{0,35}\bRf\b/i.test(question)) return {prefix:"",unit:"",hint:"Rf has no units. Type the number."};
     if (!key && /(?:calculate|find|what is|determine|give).{0,35}\bmitotic index\b/i.test(question)) return {prefix:"",unit:"",hint:"Mitotic index has no units. Type the number."};

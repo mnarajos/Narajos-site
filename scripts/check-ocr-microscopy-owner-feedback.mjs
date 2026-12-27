@@ -22,6 +22,7 @@ try {
     const challenge=page.locator('#lesson .osm-task');await challenge.waitFor();
     assert.match(await challenge.innerText(),/Magnification has no units\. Type the number/);
     assert.equal(await challenge.locator('#osm-answer-unit').count(),0);
+    assert.equal(await challenge.locator('#osm-answer-notation').innerText(),'times (×)');
     await challenge.locator('#osmosis-answer').fill('400 mm');await challenge.getByRole('button',{name:'Check answer'}).click();
     assert.match(await challenge.locator('.osm-feedback').innerText(),/magnification has no units/i);
     assert.doesNotMatch(await page.locator('main').innerText(),/magnification triangle|cover.*triangle|H420\/02/i);
