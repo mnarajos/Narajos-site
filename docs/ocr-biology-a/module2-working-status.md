@@ -70,3 +70,7 @@ OCR work merely because an initial coverage addition exists.
   distinguish a single gene's template from whole-DNA replication, and account
   for other RNA-processing steps when comparing lengths. Source figures and
   attached practice still need their individual scientific review.
+- Translation: compared the 16 working Revise positions with OCR 2.1.3(g).
+  Corrected an odd-one-out explanation that overlooked ATP's use in other
+  processes, and qualified the ribosome-stall and splicing examples. The
+  source figures, exam support and attached activities still need review.

@@ -24,7 +24,7 @@
       "t": "mcq",
       "tier": "F",
       "warm": true,
-      "q": "From GCSE: what are joined together at a ribosome to make a protein?",
+      "q": "At a ribosome, what is joined together to make a polypeptide?",
       "opts": [
         "Amino acids",
         "Glucose molecules",
@@ -88,7 +88,7 @@
     {
       "t": "match",
       "tier": "F",
-      "q": "Match each molecule to its role in translation.",
+      "q": "Match each component or molecule to its role in translation.",
       "pairs": [
         [
           "mRNA",
@@ -104,10 +104,10 @@
         ],
         [
           "ATP",
-          "Provides the energy needed"
+          "Is used when amino acids are attached to their tRNAs"
         ]
       ],
-      "why": "The spec requires the roles of ATP, tRNA, and ribosomes."
+      "why": "ATP is used when amino acids are attached to tRNAs. Ribosomes hold mRNA and tRNAs; tRNAs bring amino acids."
     },
     {
       "t": "two",
@@ -159,7 +159,7 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "Which is the odd one out?",
+      "q": "Which component directly joins RNA nucleotides during transcription rather than serving as part of the translation machinery?",
       "opts": [
         "RNA polymerase",
         "Transfer RNA (tRNA)",
@@ -167,36 +167,36 @@
         "ATP"
       ],
       "a": 0,
-      "q2": "Why is it the odd one out?",
+      "q2": "Which is the best reason?",
       "opts2": [
-        "It is the only one used in transcription",
+        "It catalyses joining of RNA nucleotides during transcription",
         "It is the only one made of nucleotides",
         "It is the only one found in the cytoplasm of the cell",
         "It is the only one that contains a base"
       ],
       "a2": 0,
-      "why": "tRNA, ribosomes and ATP are all needed for translation. RNA polymerase is used in transcription."
+      "why": "RNA polymerase joins RNA nucleotides during transcription. Ribosomes and tRNA act in translation, and ATP is used in several processes."
     },
     {
       "t": "two",
       "tier": "H",
-      "q": "A drug stops the ribosome moving along mRNA. What happens to the length of the polypeptides made?",
+      "q": "After the current peptide bond forms, a drug prevents an elongating ribosome from moving to the next codon. What happens to further elongation?",
       "opts": [
-        "It increases",
-        "It decreases",
-        "It stays the same"
+        "It speeds up",
+        "It stops at this stage",
+        "It continues at the same rate"
       ],
       "setOk": true,
       "a": 1,
       "q2": "Which is the best reason?",
       "opts2": [
-        "No new codons can be read",
+        "The ribosome cannot advance to read the next codon",
         "More amino acids are added, because each codon is now read many times over",
         "The drug makes the code degenerate",
         "Transcription speeds up to compensate"
       ],
       "a2": 0,
-      "why": "If the ribosome cannot move on, no new codons are exposed and no more amino acids are added.",
+      "why": "The ribosome cannot proceed through the subsequent codons in the usual elongation cycle.",
       "fixed": true
     },
     {
@@ -235,7 +235,7 @@
         "tRNA anticodon binds to a complementary codon on mRNA",
         "Each tRNA carries a specific amino acid",
         "Two amino acids join by a peptide bond (condensation)",
-        "ATP provides energy",
+        "ATP is used when amino acids are attached to their tRNAs",
         "Ribosome moves along the mRNA to the next codon or continues until a stop codon"
       ]
     },
@@ -253,7 +253,7 @@
       "fb": [
         null,
         "Transcription makes mRNA from DNA.",
-        "Transformation is a cell taking up a plasmid.",
+        "Transformation is uptake of DNA by a cell.",
         "Translation is the whole process of making the polypeptide."
       ],
       "why": "Ribosomal translocation: the ribosome moves along the mRNA one codon at a time. Do not confuse it with translocation in the phloem."
@@ -263,7 +263,7 @@
       "err": true,
       "tier": "H",
       "q": "A student wrote this about translation. Tap the word that is wrong.",
-      "text": "The ribosome moves along the mRNA. ATP provides the energy to form hydrogen bonds between the amino acids.",
+      "text": "The ribosome moves along the mRNA. Amino acids are joined together by hydrogen bonds to form a polypeptide.",
       "asks": [
         [
           "Tap the word that is wrong.",
@@ -275,7 +275,7 @@
     {
       "t": "flow",
       "tier": "H",
-      "q": "Complete the flow diagram of protein synthesis in a eukaryotic cell.",
+      "q": "Complete the flow diagram of protein synthesis from a eukaryotic gene containing introns.",
       "steps": [
         "RNA polymerase joins {RNA nucleotides} complementary to the template strand of DNA",
         "Pre-mRNA is {spliced} to remove introns",
@@ -290,7 +290,7 @@
         "codons",
         "Hydrogen bonds"
       ],
-      "why": "Transcription happens in the nucleus and translation at ribosomes in the cytoplasm. Prokaryotic mRNA is not spliced."
+      "why": "Transcription happens in the nucleus and translation at ribosomes in the cytoplasm. Most prokaryotic protein-coding mRNA does not need eukaryotic pre-mRNA splicing."
     }
   ],
   "photos": {},
@@ -298,7 +298,7 @@
     {
       "position": 1,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g): clarified the copied components, energy use, ribosome movement or splicing assumptions; wider review remains open."
     },
     {
       "position": 2,
@@ -323,7 +323,7 @@
     {
       "position": 6,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g): clarified the copied components, energy use, ribosome movement or splicing assumptions; wider review remains open."
     },
     {
       "position": 7,
@@ -343,12 +343,12 @@
     {
       "position": 10,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g): clarified the copied components, energy use, ribosome movement or splicing assumptions; wider review remains open."
     },
     {
       "position": 11,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g): clarified the copied components, energy use, ribosome movement or splicing assumptions; wider review remains open."
     },
     {
       "position": 12,
@@ -358,22 +358,22 @@
     {
       "position": 13,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g): clarified the copied components, energy use, ribosome movement or splicing assumptions; wider review remains open."
     },
     {
       "position": 14,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g): clarified the copied components, energy use, ribosome movement or splicing assumptions; wider review remains open."
     },
     {
       "position": 15,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g): clarified the copied components, energy use, ribosome movement or splicing assumptions; wider review remains open."
     },
     {
       "position": 16,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g): clarified the copied components, energy use, ribosome movement or splicing assumptions; wider review remains open."
     }
   ]
 }
