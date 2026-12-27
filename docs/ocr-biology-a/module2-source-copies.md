@@ -40,6 +40,13 @@ a hidden working route marked In development.
 The AQA membrane lesson also links to a beetroot simulation and an associated
 five-task practical pilot. Their complete original source is now preserved in
 `beetroot-practical-source.json` and `source-code/beetroot.html` and
-`beetroot.css`, with source dependencies checked. These linked activities still
-need OCR-specific adaptation and testing before the membrane lesson can be
-considered complete; the current working route remains In development.
+`beetroot.css`, with source dependencies checked. The copied simulation and five-task pilot now run on hidden OCR routes with
+separate progress and are labelled In development. Published AQA handbook data
+are explicitly credited as reference data, not presented as an OCR
+requirement. The linked activities and full lesson still need final scientific
+review before the In development label can be removed.
+
+The complete linked co-transport independent practice has also been copied to a
+hidden OCR working route, retaining its questions, diagrams and self-marking.
+Its marking guidance identifies the relevant OCR 2025 mark-scheme allowance.
+The activity remains in development pending final scientific review.

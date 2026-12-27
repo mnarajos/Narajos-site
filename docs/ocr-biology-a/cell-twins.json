@@ -148,7 +148,14 @@
         "data/ocr-biology-a/module2/beetroot-practical-source.json",
         "data/ocr-biology-a/module2/source-code/beetroot.html",
         "data/ocr-biology-a/module2/source-code/beetroot.css",
-        "scripts/ocr-beetroot-source-copy.mjs"
+        "scripts/ocr-beetroot-source-copy.mjs",
+        "public/ocr-biology-a/module2/membranes/practical/index.html",
+        "public/ocr-biology-a/module2/membranes/practical/investigation.css",
+        "public/ocr-biology-a/module2/membranes/practical/learn/index.html",
+        "public/ocr-biology-a/module2/membranes/practical/learn/pilot.js",
+        "public/ocr-biology-a/module2/membranes/practical/learn/trial.js",
+        "scripts/build-ocr-beetroot-simulation.mjs",
+        "scripts/build-ocr-beetroot-practical-pilot.mjs"
       ]
     },
     {
@@ -249,7 +256,18 @@
         "data/ocr-biology-a/module2/source-code/co-transport/diagrams/pump.svg",
         "data/ocr-biology-a/module2/source-code/co-transport/index.html",
         "data/ocr-biology-a/module2/source-code/co-transport/marking.js",
-        "data/ocr-biology-a/module2/source-code/co-transport/refresher.js"
+        "data/ocr-biology-a/module2/source-code/co-transport/refresher.js",
+        "scripts/build-ocr-cotransport-practice.mjs",
+        "public/ocr-biology-a/module2/active/practice/diagrams/ileum-answer.svg",
+        "public/ocr-biology-a/module2/active/practice/diagrams/ileum.svg",
+        "public/ocr-biology-a/module2/active/practice/diagrams/kidney-answer.svg",
+        "public/ocr-biology-a/module2/active/practice/diagrams/kidney.svg",
+        "public/ocr-biology-a/module2/active/practice/diagrams/plant-answer.svg",
+        "public/ocr-biology-a/module2/active/practice/diagrams/plant.svg",
+        "public/ocr-biology-a/module2/active/practice/diagrams/pump.svg",
+        "public/ocr-biology-a/module2/active/practice/index.html",
+        "public/ocr-biology-a/module2/active/practice/marking.js",
+        "public/ocr-biology-a/module2/active/practice/refresher.js"
       ]
     },
     {

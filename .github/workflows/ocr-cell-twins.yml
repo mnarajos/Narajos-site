@@ -28,9 +28,14 @@ jobs:
           node scripts/check-ocr-monomers-working-copy.mjs
           node scripts/build-ocr-monomers-vocabulary.mjs --verify
       - name: Verify copied co-transport independent practice
-        run: node scripts/ocr-cotransport-source-copy.mjs --verify
+        run: |
+          node scripts/ocr-cotransport-source-copy.mjs --verify
+          node scripts/build-ocr-cotransport-practice.mjs --verify
       - name: Verify copied beetroot practical support
-        run: node scripts/ocr-beetroot-source-copy.mjs --verify
+        run: |
+          node scripts/ocr-beetroot-source-copy.mjs --verify
+          node scripts/build-ocr-beetroot-simulation.mjs --verify
+          node scripts/build-ocr-beetroot-practical-pilot.mjs --verify
       - name: Verify copied root-tip support
         run: |
           node scripts/ocr-root-tip-source-copy.mjs --verify

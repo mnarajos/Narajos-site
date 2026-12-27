@@ -662,6 +662,10 @@ jobs:
         run: |
           node scripts/check-ocr-membrane-browser.mjs
           node scripts/check-ocr-membrane-practice.mjs
+          node scripts/check-ocr-cotransport-practice.mjs
+          node scripts/check-ocr-beetroot-simulation.mjs
+          node scripts/check-ocr-beetroot-practical-pilot.mjs
+          node scripts/check-ocr-beetroot-practical-accessibility.mjs
           node scripts/check-ocr-membrane-challenge-browser.mjs
           node scripts/check-ocr-membrane-revise-session.mjs
           node scripts/check-ocr-membrane-vocabulary.mjs
