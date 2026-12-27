@@ -70,3 +70,6 @@ and polymer pilots, independent practices and common support files are now
 preserved in `enzyme-support-source.json` and its source-code folder. They
 remain unchecked source copies: adapt the full activities and separate their
 progress for OCR before using them in a working enzyme lesson.
+The AQA DNA-replication evidence pilot, independent practice and their common
+support files are preserved in `replication-support-source.json`. They are source
+copies only, awaiting OCR adaptation and review.
