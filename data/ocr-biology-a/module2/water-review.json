@@ -27,7 +27,7 @@
       "t": "mcq",
       "tier": "F",
       "warm": true,
-      "q": "Which of these makes up most of the mass of a living cell?",
+      "q": "Which of these makes up most of the mass of a typical living cell?",
       "opts": [
         "Water",
         "Protein",
@@ -35,7 +35,7 @@
         "Fat"
       ],
       "a": 0,
-      "why": "Most of a cell is water, which is why its properties matter so much in biology."
+      "why": "Most of a typical cell is water, which is why its properties matter in biology."
     },
     {
       "t": "match",
@@ -59,7 +59,7 @@
           "Metabolic reactions occur in solution"
         ]
       ],
-      "why": "These are the four properties listed in the specification."
+      "why": "Water can buffer temperature changes, cool through evaporation, form cohesive columns and act as a solvent."
     },
     {
       "t": "match",
@@ -83,7 +83,7 @@
           "Component of DNA and ATP"
         ]
       ],
-      "why": "These four ions and roles are named in the specification."
+      "why": "Hydrogen ions affect pH, iron is part of haemoglobin, sodium ions are used in co-transport and phosphate is part of DNA and ATP."
     },
     {
       "t": "mcq",
@@ -143,7 +143,7 @@
           "cohesion"
         ]
       ],
-      "why": "Metabolite, solvent and cohesion are all spec terms."
+      "why": "A metabolite takes part in a metabolic reaction; a solvent dissolves substances; cohesion is attraction between water molecules."
     },
     {
       "t": "cloze",
@@ -154,7 +154,7 @@
         "chlorophyll",
         "Sodium"
       ],
-      "why": "Spec: heat capacity, cohesion; iron ions in haemoglobin; phosphate ions in DNA and ATP."
+      "why": "Water’s heat capacity helps buffer temperature changes; cohesion produces surface tension. Iron is part of haemoglobin, and phosphate is part of DNA and ATP."
     },
     {
       "t": "two",
@@ -432,17 +432,17 @@
     {
       "position": 1,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson"
+      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list; individual scientific review remains open."
     },
     {
       "position": 2,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson"
+      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list; individual scientific review remains open."
     },
     {
       "position": 3,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson"
+      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list; individual scientific review remains open."
     },
     {
       "position": 4,
@@ -457,12 +457,12 @@
     {
       "position": 6,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson"
+      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list; individual scientific review remains open."
     },
     {
       "position": 7,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson"
+      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list; individual scientific review remains open."
     },
     {
       "position": 8,
