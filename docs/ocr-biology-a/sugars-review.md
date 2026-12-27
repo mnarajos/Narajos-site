@@ -26,3 +26,10 @@ all feedback and seven Challenge tasks, linked activities and attribution;
 adapt the full lesson, Revise, word help and Challenge from the copied originals;
 add OCR-specific pentose coverage, verify all routes and accessibility, and only
 then decide whether the In development label can be removed.
+
+A hidden working route now contains the copied key ideas and figure modules,
+13 original question positions and seven original Challenge activities, with
+one additional pentose question. The maltose and isomer feedback above has
+been adapted, and the exam tip is original practice based on the cited OCR mark
+scheme. Learn, Revise, Challenge and word help remain labelled In development;
+the outstanding review and ribose-structure coverage have not been completed.

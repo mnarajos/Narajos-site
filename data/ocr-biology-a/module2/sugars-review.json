@@ -97,7 +97,8 @@
       "opts": [
         "Molecule X",
         "Molecule Y",
-        "Both are α-glucose"
+        "Both are α-glucose",
+        "Neither molecule is α-glucose"
       ],
       "a": 0,
       "q2": "Which is the best reason?",
@@ -275,7 +276,8 @@
       "opts": [
         "The solution stays blue",
         "A brick-red precipitate forms",
-        "The solution turns purple"
+        "The solution turns purple",
+        "The solution turns blue-black"
       ],
       "a": 0,
       "q2": "Which is the best reason?",
@@ -526,7 +528,8 @@
     "Clarified that glucose and galactose differ in structure before asking pupils to identify them as isomers, and that hydrolysed sucrose is neutralised before retesting with Benedict’s reagent.",
     "Added α-glucose and α-1,4 linkage to feedback on maltose formation, following the OCR June 2024 mark scheme.",
     "Added an initial OCR pentose/hexose comparison; a checked ribose structure and practice still need adding.",
-    "Added one original practice question on the OCR pentose requirement; its structure still needs teaching and assessment."
+    "Added one original practice question on the OCR pentose requirement; its structure still needs teaching and assessment.",
+    "Added plausible fourth choices to two copied multiple-choice stages while retaining all original choices and answers."
   ],
   "questionEvidence": [
     {
