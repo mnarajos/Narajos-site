@@ -658,6 +658,10 @@ jobs:
           node scripts/check-ocr-cells-revise-isolation.mjs
           node scripts/check-ocr-cell-vocabulary.mjs
           node scripts/check-ocr-cell-accessibility.mjs
+      - name: Test OCR membrane working copy
+        run: |
+          node scripts/check-ocr-membrane-browser.mjs
+          node scripts/check-ocr-membrane-challenge-browser.mjs
       - name: Test genetic crosses practice
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support

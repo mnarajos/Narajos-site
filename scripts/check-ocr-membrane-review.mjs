@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
 const path='data/ocr-biology-a/module2/';
 const source=JSON.parse(readFileSync(path+'membrane-source.json','utf8'));
 const review=JSON.parse(readFileSync(path+'membrane-review.json','utf8'));
@@ -11,10 +12,11 @@ function unchangedExcept(original,adapted,fields,label){
  for(const field of fields){delete a[field];delete b[field];}
  assert.deepEqual(b,a,label);
 }
-unchangedExcept(source.teachingFamily,review.family,['specification','papers','model','tasks','misconception'],'Teaching family lost source fields');
+unchangedExcept(source.teachingFamily,review.family,['specification','papers','model','checks','tasks','misconception'],'Teaching family lost source fields');
 unchangedExcept(source.concept,review.concept,['title','spec','key'],'Concept lost source fields');
-const originals=[...source.revise,...source.photoQuestions];assert.equal(review.questions.length,originals.length);
-const changed={4:['pairs'],6:['q','setOk'],9:['q','opts','opts2','hint'],10:['pairs','why'],12:['q','fb','why'],13:['q'],14:['q','opts','fb','why'],15:['q'],16:['q']};
+const originals=[...source.revise,...source.photoQuestions];assert.equal(review.questions.length,originals.length);assert.equal(review.questionEvidence.length,originals.length);
+review.questionEvidence.forEach((item,i)=>{assert.equal(item.sourceIndex,i+1);assert.match(item.evidence,/OCR H420/);});
+const changed={4:['pairs'],6:['q','setOk'],9:['q','cards','opts','opts2','hint','why'],10:['pairs','why'],12:['q','fb','why'],13:['q'],14:['q','opts','fb','why'],15:['q'],16:['q']};
 for(let i=0;i<originals.length;i++){
  const q=review.questions[i];unchangedExcept(originals[i],q,changed[i+1]||[],`Question ${i+1} lost source fields`);
  if(['mcq','two'].includes(q.t))assert(Number.isInteger(q.a)&&q.a>=0&&q.a<q.opts.length,`Question ${i+1} answer`);
@@ -25,4 +27,9 @@ unchangedExcept(source.challenge,review.challenge,['teaching','tasks'],'Challeng
 assert.deepEqual(Object.keys(review.challenge.tasks),Object.keys(source.challenge.tasks));
 const taskChanges={'me-percent':['title'],'me-explain':['prompt','criteria','model'],'me-cholesterol':['prompt','criteria','model'],'me-evaluate':['prompt','criteria','model']};
 for(const [id,task] of Object.entries(source.challenge.tasks))unchangedExcept(task,review.challenge.tasks[id],taskChanges[id]||[],`Challenge ${id} lost source fields`);
-console.log('Membrane copy: 18 question positions, seven Challenge tasks, source fields and adaptations checked; review is not public.');
+const context={window:{}};for(const file of ['public/ocr-biology-a/module2/membranes/lesson.js','public/ocr-biology-a/module2/membranes/challenge.js'])vm.runInNewContext(readFileSync(file,'utf8'),context,{filename:file});
+const copy=JSON.parse(JSON.stringify(context.window.OcrCellCopy)),challenge=JSON.parse(JSON.stringify(context.window.OcrCellChallenge));
+assert.deepEqual(copy.family,review.family);assert.deepEqual(copy.catchup.key,review.concept.key);assert.deepEqual(copy.takeHome,review.takeHome);
+assert.deepEqual(challenge.tasks,review.challenge.tasks);assert.equal(challenge.first,review.challenge.ids[0]);
+const page=readFileSync('public/ocr-biology-a/module2/membranes/index.html','utf8');assert(page.includes('noindex, nofollow')&&page.includes('Revise · In development'));
+console.log('Membrane copy: 18 question positions, seven Challenge tasks, source fields and adaptations checked; route remains In development.');

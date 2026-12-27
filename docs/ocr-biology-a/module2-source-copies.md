@@ -24,10 +24,9 @@ the adaptation and tested with the original lesson engines.
 These copies do not establish coverage of all of OCR 2.1.5: the specified
 membrane investigation and all source material still need checking and adaptation.
 
-The non-public membrane review is recorded in
+The membrane review is recorded in
 `data/ocr-biology-a/module2/membrane-review.json`. It keeps all 18 source
 question positions and seven Challenge activities and records the proposed
 OCR adaptations, including avoiding AQA practical numbering and unsupported
 claims about membrane destruction, a universal temperature threshold or a
-percentage change in pigment concentration. It still needs item-by-item source
-and interaction checks before any of it is presented as a finished lesson.
+percentage change in pigment concentration. The first-pass review records OCR scope for each question, including the June 2024 H420/01 Q22 marking points. Its copied Learn and Challenge activities now have a hidden working route with an In development label; both were exercised at mobile and desktop widths. The original topic-question Revise bank and exam trap still need adapting and mounting before the lesson can be presented as finished.

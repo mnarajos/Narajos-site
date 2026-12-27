@@ -2,12 +2,15 @@
   "status": "review-in-progress-not-for-learner-display",
   "course": "OCR Biology A H420",
   "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
-  "scope": "OCR H420 v4.1 2.1.5(a–c): membrane roles and components, receptors, and temperature/solvent investigations. This is not a claim that each activity is an OCR examination question.",
+  "scope": "OCR H420 v4.1 2.1.5(a–c): membrane roles and components, receptors, and temperature/solvent investigations. OCR June 2024 H420/01 Q22(a,b)(i) credits sample dimensions, time and solvent volume as controls and disruption of the phospholipid bilayer leading to pigment leakage. The copied activities are not official OCR questions.",
   "changes": [
     "Retained the original AQA teaching family, questions, figures, photo and seven Challenge activities before adaptation.",
     "Replaced the AQA required-practical number with the investigation context; added membrane reaction sites, signalling and drug receptors.",
     "Qualified cholesterol effects, removed an unsupported temperature threshold and avoided inferring complete destruction or a percentage concentration change from absorbance alone.",
-    "Reframed the ethanol mark-comparison question as a scientific comparison and corrected a control-variable distractor."
+    "Reframed the ethanol mark-comparison question as a scientific comparison and corrected a control-variable distractor.",
+    "Adapted the source take-home practical reference and added OCR membrane roles.",
+    "Added a fourth misconception-based option to each copied three-choice teaching check or practice question.",
+    "Aligned the ethanol explanation and investigation controls with OCR H420/01 June 2024 Q22(a,b)(i)."
   ],
   "family": {
     "id": "a2membrane",
@@ -65,6 +68,10 @@
           [
             "Both parts",
             "The head is hydrophilic."
+          ],
+          [
+            "The whole molecule, including its head",
+            "The phosphate-containing head is hydrophilic."
           ]
         ],
         "answer": 0,
@@ -89,6 +96,10 @@
           [
             "Ions are too large",
             "Ions are small; their charge is the problem."
+          ],
+          [
+            "They need light energy to move",
+            "The barrier is the hydrophobic core, not a need for light."
           ]
         ],
         "answer": 0,
@@ -113,6 +124,10 @@
           [
             "It has two layers",
             "That is the bilayer."
+          ],
+          [
+            "Its components form one fixed row",
+            "The membrane is a mixed arrangement, not a fixed row."
           ]
         ],
         "answer": 0,
@@ -137,6 +152,10 @@
           [
             "Carries ions across",
             "Carrier and channel proteins do that."
+          ],
+          [
+            "Produces ATP for membrane transport",
+            "ATP is produced by metabolic processes, not by cholesterol."
           ]
         ],
         "answer": 0,
@@ -161,6 +180,10 @@
           [
             "Heat makes the water evaporate",
             "The colour comes from leaked pigment."
+          ],
+          [
+            "The water itself produces a red dye",
+            "The colour comes from pigment released by the beetroot."
           ]
         ],
         "answer": 0,
@@ -185,6 +208,10 @@
           [
             "To make the membranes more permeable",
             "Rinsing removes surface pigment only."
+          ],
+          [
+            "To dissolve the cell membranes before testing",
+            "That would disrupt the membranes rather than remove surface pigment."
           ]
         ],
         "answer": 0,
@@ -230,6 +257,7 @@
         "options": [
           "Glycoproteins",
           "Cholesterol",
+          "Phospholipid tails",
           "Phospholipid tails"
         ],
         "answer": 0,
@@ -244,7 +272,8 @@
         "options": [
           "The highest absorbance",
           "The lowest absorbance",
-          "An absorbance of zero"
+          "An absorbance of zero",
+          "The same absorbance in every sample"
         ],
         "answer": 0,
         "hints": [
@@ -497,7 +526,7 @@
       "q": "Which explanation more clearly links ethanol to pigment release from beetroot cells?",
       "cards": [
         "Ethanol is toxic and kills the beetroot cells, so the membrane breaks down and more of the red pigment leaks out into the liquid.",
-        "Ethanol dissolves the phospholipids in the membrane, so it becomes more permeable and more pigment leaks out."
+        "Ethanol disrupts the phospholipid bilayer, increasing membrane permeability so more pigment leaks into the liquid."
       ],
       "opts": [
         "Answer A",
@@ -515,7 +544,7 @@
         "The shorter explanation must always be less accurate"
       ],
       "a2": 0,
-      "why": "Ethanol is a solvent that dissolves lipids in the membrane.",
+      "why": "Ethanol can disrupt the phospholipid bilayer and increase membrane permeability.",
       "hint": "Compare how each explanation links ethanol to changes in the membrane."
     },
     {
@@ -920,11 +949,86 @@
   "takeHome": [
     "A membrane is a phospholipid bilayer with proteins scattered through it (fluid-mosaic model); the carbohydrate chains project outside.",
     "Heat and solvents damage the membrane and make it more permeable.",
-    "Required practical 4: beetroot pigment leaking out can be measured to compare permeability."
+    "In a beetroot membrane investigation, pigment in the surrounding solution can be measured to compare permeability.",
+    "Membranes can be partially permeable barriers, sites of reactions and sites of cell signalling."
   ],
   "remaining": [
     "Check every question and feedback against OCR evidence and the original question engine.",
     "Review the revised written self-review points and experimental assumptions.",
     "Adapt and mount all copied activities and visuals before removing In development."
+  ],
+  "questionEvidence": [
+    {
+      "sourceIndex": 1,
+      "evidence": "OCR H420 v4.1 2.1.5(a): membrane as a partially permeable barrier."
+    },
+    {
+      "sourceIndex": 2,
+      "evidence": "OCR H420 v4.1 2.1.5(b): phospholipids, cholesterol, glycolipids, proteins and glycoproteins."
+    },
+    {
+      "sourceIndex": 3,
+      "evidence": "OCR H420 v4.1 2.1.5(b): fluid-mosaic model."
+    },
+    {
+      "sourceIndex": 4,
+      "evidence": "OCR H420 v4.1 2.1.5(b): roles of membrane components."
+    },
+    {
+      "sourceIndex": 5,
+      "evidence": "OCR H420 v4.1 2.1.5(c); OCR June 2024 H420/01 Q22(a): sample dimensions, timing and solvent volume can be controls."
+    },
+    {
+      "sourceIndex": 6,
+      "evidence": "OCR H420 v4.1 2.1.5(c): interpreting a controlled permeability investigation."
+    },
+    {
+      "sourceIndex": 7,
+      "evidence": "OCR H420 v4.1 2.1.5(c); OCR June 2024 H420/01 Q22(a): exposure time is a control."
+    },
+    {
+      "sourceIndex": 8,
+      "evidence": "OCR H420 v4.1 2.1.5(b): phospholipid bilayer and cholesterol."
+    },
+    {
+      "sourceIndex": 9,
+      "evidence": "OCR H420 v4.1 2.1.5(c); OCR June 2024 H420/01 Q22(b)(i): ethanol disrupts the phospholipid bilayer, allowing pigment leakage."
+    },
+    {
+      "sourceIndex": 10,
+      "evidence": "OCR H420 v4.1 2.1.5(b): membrane components and fluid-mosaic model."
+    },
+    {
+      "sourceIndex": 11,
+      "evidence": "OCR H420 v4.1 2.1.5(b): hydrophilic heads and hydrophobic tails."
+    },
+    {
+      "sourceIndex": 12,
+      "evidence": "OCR H420 v4.1 2.1.5(b,d): membrane structure, drug context and diffusion."
+    },
+    {
+      "sourceIndex": 13,
+      "evidence": "OCR H420 v4.1 2.1.5(c): sample preparation in membrane-permeability investigations."
+    },
+    {
+      "sourceIndex": 14,
+      "evidence": "OCR H420 v4.1 2.1.5(c); OCR June 2024 H420/01 Q22(a): dimensions and surface area are control variables."
+    },
+    {
+      "sourceIndex": 15,
+      "evidence": "OCR H420 v4.1 2.1.5(c); OCR June 2024 H420/01 Q22(a): exposure time is a control."
+    },
+    {
+      "sourceIndex": 16,
+      "evidence": "OCR H420 v4.1 2.1.5(c); OCR June 2024 H420/01 Q22(b)(i): temperature and solvents affect permeability."
+    },
+    {
+      "sourceIndex": 17,
+      "evidence": "OCR H420 v4.1 2.1.5(c): temperature and permeability; interpretation of the supplied graph."
+    },
+    {
+      "sourceIndex": 18,
+      "evidence": "OCR H420 v4.1 2.1.5(c): colorimeter interpretation within a membrane-permeability investigation."
+    }
   ]
 }
