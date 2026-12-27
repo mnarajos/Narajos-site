@@ -6,6 +6,9 @@ import axe from "axe-core";
 // accessible graph data before feedback is displayed.
 export async function checkPilotTransfer(browser, base) {
   const page = await browser.newPage({ viewport: { width: 320, height: 760 }, reducedMotion: "reduce" });
+  // Keep third-party embeds and fonts from delaying these local lesson checks.
+  await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin
+    ? route.continue() : route.fulfill({ status: 200, contentType: 'text/plain', body: '' }));
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   const app = base + "/alevel/";
