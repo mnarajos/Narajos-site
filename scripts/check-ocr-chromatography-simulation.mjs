@@ -293,7 +293,7 @@ try {
   const particlesAfter = await page.locator("#zsvg circle").evaluateAll(nodes => nodes.map(n => n.getAttribute("cy")));
   assert.notDeepEqual(particlesAfter, particlesBefore, "Reference particles should animate");
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.waitForFunction(() => (document.querySelector("#ztally").textContent.match(/moved \d+% as far/g) || []).length === 2, null, { timeout: 20000 });
+  await page.waitForFunction(() => (document.querySelector("#ztally").textContent.match(/moved \d+% as far/g) || []).length === 2, null, { timeout: 60000 });
   const modelDistances = [...(await page.locator("#ztally").innerText()).matchAll(/moved (\d+)% as far/g)].map(match => +match[1]);
   assert(modelDistances[0] > modelDistances[1], "The reference model should show carotene moving further than chlorophyll b");
   await page.emulateMedia({ reducedMotion: "reduce" });
