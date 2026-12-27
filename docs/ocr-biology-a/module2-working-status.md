@@ -59,3 +59,9 @@ OCR work merely because an initial coverage addition exists.
   bond breakage as unrelated consecutive events; the helicase-inhibitor
   question states its simplified starting conditions. The teaching, figures
   and linked evidence activities still need individual review.
+- Genetic code: compared the 17 working Revise positions with OCR 2.1.3(f–g)
+  and the June 2025 H420/03 splicing mark scheme. Corrected the overlapping-code
+  error-spotting item, qualified universality and coding-region assumptions,
+  and aligned the exon, intron and non-protein-coding wording with the copied
+  figure. The linked activities and individual mark-scheme coverage still need
+  further review.

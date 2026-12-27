@@ -8,19 +8,19 @@ window.OcrGeneCopy = {
       "dnachrom"
     ],
     "key": [
-      "A sequence of three DNA bases, called a <b>triplet</b>, codes for a specific amino acid.",
+      "A sequence of three DNA bases, called a <b>triplet</b>, can code for a specific amino acid. Some triplets specify stop signals.",
       "The genetic code is <b>nearly universal</b>: almost all organisms use the same triplet assignments. The code is also <b>non-overlapping</b> (each base is part of only one triplet in a reading frame) and <b>degenerate</b> (more than one triplet codes for most amino acids).",
-      "In eukaryotes, much of the nuclear DNA is <b>non-coding</b>: it does not code for polypeptides (or for functional RNA such as tRNA and rRNA). There are <b>multiple repeats</b> of base sequences <b>between</b> genes.",
-      "Within a gene, only some sequences, called <b>exons</b>, code for amino acids. These are separated by non-coding sequences called <b>introns</b>. Introns are non-coding, but they lie inside genes, so they are not the repeats between genes."
+      "In eukaryotes, much nuclear DNA does not code for polypeptides. Some non-protein-coding sequences encode functional RNA, such as tRNA or rRNA. Repeated non-coding sequences can occur between genes.",
+      "In many protein-coding genes, <b>exons</b> are retained in mature mRNA and can include coding and untranslated regions. Intervening <b>introns</b> are removed during splicing."
     ],
     "gate": "Degenerate explains silent mutations; non-overlapping explains frameshifts. These words do real work later in the topic.",
     "st": 1,
     "qs": []
   },
   "takeHome": [
-    "A triplet of three DNA bases codes for one amino acid. The genetic code is universal, non-overlapping (each base is in only one triplet) and degenerate (most amino acids have more than one triplet).",
-    "In eukaryotes much nuclear DNA is non-coding (it does not code for polypeptides or functional RNA), with multiple repeats of base sequences between genes.",
-    "Within a gene, exons code for amino acids and are separated by non-coding introns.",
+    "Most triplets specify an amino acid; some specify stop signals. The code is nearly universal, non-overlapping within a reading frame and degenerate.",
+    "Much nuclear DNA does not code for polypeptides. Some non-protein-coding sequences encode functional RNA; repeated non-coding sequences can occur between genes.",
+    "In many protein-coding genes, exons remain in mature mRNA and introns are removed by splicing; exons can include untranslated regions.",
     "The code is degenerate, so a change of one base may still give the same amino acid."
   ]
 };

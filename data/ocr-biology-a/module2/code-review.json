@@ -8,10 +8,10 @@
       "dnachrom"
     ],
     "key": [
-      "A sequence of three DNA bases, called a <b>triplet</b>, codes for a specific amino acid.",
+      "A sequence of three DNA bases, called a <b>triplet</b>, can code for a specific amino acid. Some triplets specify stop signals.",
       "The genetic code is <b>nearly universal</b>: almost all organisms use the same triplet assignments. The code is also <b>non-overlapping</b> (each base is part of only one triplet in a reading frame) and <b>degenerate</b> (more than one triplet codes for most amino acids).",
-      "In eukaryotes, much of the nuclear DNA is <b>non-coding</b>: it does not code for polypeptides (or for functional RNA such as tRNA and rRNA). There are <b>multiple repeats</b> of base sequences <b>between</b> genes.",
-      "Within a gene, only some sequences, called <b>exons</b>, code for amino acids. These are separated by non-coding sequences called <b>introns</b>. Introns are non-coding, but they lie inside genes, so they are not the repeats between genes."
+      "In eukaryotes, much nuclear DNA does not code for polypeptides. Some non-protein-coding sequences encode functional RNA, such as tRNA or rRNA. Repeated non-coding sequences can occur between genes.",
+      "In many protein-coding genes, <b>exons</b> are retained in mature mRNA and can include coding and untranslated regions. Intervening <b>introns</b> are removed during splicing."
     ],
     "gate": "Degenerate explains silent mutations; non-overlapping explains frameshifts. These words do real work later in the topic.",
     "st": 1,
@@ -22,15 +22,15 @@
       "t": "mcq",
       "tier": "F",
       "warm": true,
-      "q": "From GCSE: a gene is a section of DNA that codes for…",
+      "q": "A protein-coding gene specifies the sequence of amino acids in…",
       "opts": [
-        "a protein",
+        "a polypeptide",
         "a carbohydrate",
         "a lipid",
         "a vitamin"
       ],
       "a": 0,
-      "why": "A gene codes for a sequence of amino acids, which makes a protein."
+      "why": "A protein-coding gene specifies the amino acid sequence of a polypeptide."
     },
     {
       "t": "match",
@@ -39,7 +39,7 @@
       "pairs": [
         [
           "Universal",
-          "The same triplet codes for the same amino acid in all organisms"
+          "The same triplet generally codes for the same amino acid across organisms"
         ],
         [
           "Non-overlapping",
@@ -55,7 +55,7 @@
     {
       "t": "num",
       "tier": "F",
-      "q": "A gene has 900 bases in its coding sequence (exons), including a stop triplet. How many amino acids are coded for?",
+      "q": "A gene has 900 bases in its protein-coding region, including a stop triplet. How many amino acids are coded for?",
       "a": 299,
       "unit": "amino acids",
       "why": "⟦900|3⟧ = 300 triplets. One is a stop triplet, which does not code for an amino acid, so 299.",
@@ -99,7 +99,7 @@
         null,
         "Degenerate means several triplets code for one amino acid.",
         "Non-overlapping means each base is read once.",
-        "Bacteria cannot remove introns, so they are a problem, not the reason."
+        "Bacteria generally cannot splice introns from eukaryotic pre-mRNA, so an appropriate intron-free sequence is needed."
       ],
       "why": "Because the code is universal, the bacterium reads the human gene’s triplets as the same amino acids."
     },
@@ -109,10 +109,10 @@
       "q": "A human gene is inserted into a bacterial cell, and the bacterial cell makes the human protein. Explain why the bacterial cell can do this. (2 marks)",
       "marks": [
         "The genetic code is universal: the same triplets code for the same amino acids in bacteria and humans",
-        "Transcription and translation work in the same way in both (for example, the bacterial ribosomes can translate human mRNA)",
-        "Or, if neither of those is stated: protein synthesis is universal"
+        "Both bacteria and humans use ribosomes and tRNA to translate mRNA",
+        "Both use transcription and translation to express the gene"
       ],
-      "why": "“DNA is universal” on its own does not earn the mark. Say that the same triplets code for the same amino acids in all species, or that transcription and translation are the same in humans and bacteria."
+      "why": "Explain that the same triplets specify the same amino acids in bacteria and humans. Both also use transcription and translation; their processes are not identical in every detail."
     },
     {
       "t": "sort",
@@ -124,7 +124,7 @@
       ],
       "items": [
         [
-          "Codes for amino acids",
+          "Can contain a sequence coding for amino acids",
           0
         ],
         [
@@ -140,25 +140,25 @@
           1
         ]
       ],
-      "why": "Exons are expressed; introns are in between and are removed."
+      "why": "Exons are retained in mature mRNA and can include coding and untranslated regions; introns are removed by splicing."
     },
     {
       "t": "cloze",
       "tier": "F",
       "q": "Complete the sentences about non-coding DNA.",
-      "text": "In eukaryotes, much of the nuclear DNA does not code for {polypeptides}. Between genes there are multiple {repeats} of base sequences. Within genes, the coding sequences are called {exons} and the non-coding sequences are called {introns}.",
+      "text": "In eukaryotes, much of the nuclear DNA does not code for {polypeptides}. Between genes there can be multiple {repeats} of base sequences. In many protein-coding genes, sections called {exons} remain in mature mRNA and intervening {introns} are removed by splicing.",
       "extra": [
         "proteins only",
         "codons"
       ],
-      "why": "Non-coding DNA: repeats between genes, introns within genes."
+      "why": "Non-protein-coding DNA includes repeats between genes. In many genes introns are removed and exons retained during mRNA splicing."
     },
     {
       "t": "pick",
       "err": true,
       "tier": "F",
       "q": "A student wrote this about the genetic code.",
-      "text": "The genetic code is overlapping, so each base is read as part of three different triplets.",
+      "text": "The genetic code is overlapping, so each base is read as part of only one triplet.",
       "asks": [
         [
           "Tap the word that is wrong.",
@@ -253,15 +253,15 @@
         ],
         [
           "Universal",
-          "The same triplet codes for the same amino acid in all organisms"
+          "The same triplet generally codes for the same amino acid across organisms"
         ],
         [
           "Intron",
-          "Non-coding base sequence within a gene"
+          "Intervening sequence removed from an initial RNA transcript"
         ],
         [
           "Exon",
-          "Coding base sequence within a gene"
+          "Sequence retained in mature RNA after splicing"
         ]
       ],
       "decoys": [
@@ -272,7 +272,7 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "A gene has 900 bases in its exons. Ignoring the stop triplet, what is the maximum number of amino acids in the polypeptide it codes for?",
+      "q": "A gene has 900 coding bases. Assuming all 900 specify amino acids and excluding any stop triplet, what is the maximum number of amino acids in the polypeptide?",
       "opts": [
         "300",
         "900",
@@ -286,12 +286,12 @@
         "The code is a triplet code, not a doublet code.",
         "Divide by three; do not multiply."
       ],
-      "why": "The code is a triplet code and non-overlapping: ⟦900|3⟧ = 300. (In practice a stop triplet makes it 299.)"
+      "why": "The code is read in triplets: 900 ÷ 3 = 300 amino acids under the stated assumption. If 900 bases instead included one stop triplet, 299 would specify amino acids."
     },
     {
       "t": "num",
       "tier": "F",
-      "q": "A gene has 600 bases in its coding sequence (exons), including a stop triplet. How many amino acids are coded for?",
+      "q": "A gene has 600 bases in its protein-coding region, including a stop triplet. How many amino acids are coded for?",
       "a": 199,
       "unit": "amino acids",
       "why": "⟦600|3⟧ = 200 triplets. One is a stop triplet, which does not code for an amino acid, so 199.",
@@ -300,23 +300,23 @@
     {
       "t": "short",
       "tier": "H",
-      "q": "Define non-coding base sequences of DNA and describe where the multiple repeats of base sequences are positioned in the genome.",
+      "q": "Define non-protein-coding DNA and give one location where non-coding repeated sequences can occur.",
       "marks": [
-        "Non-coding sequences are DNA that does not code for polypeptides (or for functional RNA)",
-        "The multiple repeats are positioned between genes"
+        "Non-protein-coding DNA does not code for a polypeptide",
+        "Non-coding repeated sequences can occur between genes"
       ],
-      "why": "Refer to DNA and say what it does not code for: “base sequences that code for nothing” is not enough. Introns lie inside genes, so they are not where the repeats are."
+      "why": "Some non-protein-coding DNA encodes functional RNA. Repeated sequences can occur between genes, as well as in other regions."
     },
     {
       "t": "short",
       "tier": "H",
       "q": "The genetic code is universal, non-overlapping and degenerate. Describe what each of these terms means.",
       "marks": [
-        "Universal: the same triplet always codes for the same amino acid",
+        "Universal: the same triplet generally codes for the same amino acid across organisms",
         "Non-overlapping: each base is part of only one triplet",
         "Degenerate: more than one triplet codes for most amino acids"
       ],
-      "why": "Say triplet or codon, not “the code is the same”. “Bases are only read once” is accepted for non-overlapping."
+      "why": "State what triplets specify. The code is nearly universal, with rare exceptions; non-overlapping refers to each base in a reading frame."
     }
   ],
   "photos": {},
@@ -324,12 +324,12 @@
     {
       "position": 1,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(f–g), H420/03 June 2025 Q4(b), and AQA 7402 3.4.1: clarified the copied code, splicing or non-coding DNA wording; further review remains open."
     },
     {
       "position": 2,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(f–g), H420/03 June 2025 Q4(b), and AQA 7402 3.4.1: clarified the copied code, splicing or non-coding DNA wording; further review remains open."
     },
     {
       "position": 3,
@@ -344,27 +344,27 @@
     {
       "position": 5,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(f–g), H420/03 June 2025 Q4(b), and AQA 7402 3.4.1: clarified the copied code, splicing or non-coding DNA wording; further review remains open."
     },
     {
       "position": 6,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(f–g), H420/03 June 2025 Q4(b), and AQA 7402 3.4.1: clarified the copied code, splicing or non-coding DNA wording; further review remains open."
     },
     {
       "position": 7,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(f–g), H420/03 June 2025 Q4(b), and AQA 7402 3.4.1: clarified the copied code, splicing or non-coding DNA wording; further review remains open."
     },
     {
       "position": 8,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(f–g), H420/03 June 2025 Q4(b), and AQA 7402 3.4.1: clarified the copied code, splicing or non-coding DNA wording; further review remains open."
     },
     {
       "position": 9,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(f–g), H420/03 June 2025 Q4(b), and AQA 7402 3.4.1: clarified the copied code, splicing or non-coding DNA wording; further review remains open."
     },
     {
       "position": 10,
@@ -384,12 +384,12 @@
     {
       "position": 13,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(f–g), H420/03 June 2025 Q4(b), and AQA 7402 3.4.1: clarified the copied code, splicing or non-coding DNA wording; further review remains open."
     },
     {
       "position": 14,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(f–g), H420/03 June 2025 Q4(b), and AQA 7402 3.4.1: clarified the copied code, splicing or non-coding DNA wording; further review remains open."
     },
     {
       "position": 15,
@@ -399,12 +399,12 @@
     {
       "position": 16,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(f–g), H420/03 June 2025 Q4(b), and AQA 7402 3.4.1: clarified the copied code, splicing or non-coding DNA wording; further review remains open."
     },
     {
       "position": 17,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(f–g), H420/03 June 2025 Q4(b), and AQA 7402 3.4.1: clarified the copied code, splicing or non-coding DNA wording; further review remains open."
     }
   ]
 }
