@@ -22,6 +22,7 @@ try {
   await page.evaluate(()=>window.testPilot.mount(document.querySelector('#host'),{route:'learn',task:'mag'}));
   assert.match(await host.innerText(),/Magnification has no units\. Type the number/);
   assert.equal(await host.locator('#osm-answer-unit').count(),0);
+  assert.equal(await host.locator('#osm-answer-notation').innerText(),'times (×)');
   await host.locator('#osmosis-answer').fill('400 mm');await host.getByRole('button',{name:'Check answer'}).click();
   assert.match(await host.locator('.osm-feedback').innerText(),/magnification has no units/i);
   await host.locator('#osmosis-answer').fill('×400');await host.getByRole('button',{name:'Check answer'}).click();
