@@ -787,7 +787,9 @@ export async function checkHumanCatchup(browser, base) {
       }
       const groups = page.locator(".k-recap-group");
       assert.equal(await groups.count(), figures.length);
-      assert.equal((await groups.locator(".k-catchup-text").allTextContents()).join(" "), text);
+      // Equation layout omits a sentence-final full stop beside the equation; keep decimal points.
+      const recapText = value => value.replace(/\.(?=\s|$)/g, "");
+      assert.equal(recapText((await groups.locator(".k-catchup-text").allTextContents()).join(" ")), recapText(text));
       for (let i = 0; i < figures.length; i++) assert(await groups.nth(i).locator(`img[src$="/${figures[i]}"]`).isVisible());
     }
     await open("catchup/f170/1.1.1/1");
