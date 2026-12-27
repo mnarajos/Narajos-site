@@ -13,7 +13,8 @@ window.OcrSugarsCopy = {
       "<b>Maltose</b> contains two α-glucose units; <b>sucrose</b> contains glucose and fructose; <b>lactose</b> contains glucose and galactose.",
       "D-glucose can form two cyclic isomers, <b>α-glucose</b> and <b>β-glucose</b>. In the standard orientation, the OH group on carbon 1 is below the ring in α and above it in β.",
       "A <b>hexose</b> monosaccharide contains six carbon atoms; glucose is a hexose. A <b>pentose</b> monosaccharide contains five carbon atoms; ribose is a pentose (C₅H₁₀O₅) found in RNA and ATP.",
-      "Ribose can be represented as an open chain of five carbon atoms, with the structure shown below. Ribose can also form a ring."
+      "Ribose can be represented as an open chain of five carbon atoms, with the structure shown below. Ribose can also form a ring.",
+      "Hydrolysis uses water to break a glycosidic bond. For example, lactose is hydrolysed into glucose and galactose."
     ],
     "gate": "Starch and glycogen contain α-glucose; cellulose contains β-glucose.",
     "st": 1,
@@ -24,7 +25,8 @@ window.OcrSugarsCopy = {
     "Maltose contains two α-glucose units joined by an α-1,4 glycosidic bond; sucrose contains glucose and fructose, and lactose contains glucose and galactose.",
     "D-glucose can form α- and β-glucose. In the standard orientation, the OH on carbon 1 is below the ring in α and above it in β.",
     "A disaccharide forms when two monosaccharides join by a glycosidic bond in a condensation reaction.",
-    "Glucose is a six-carbon hexose; ribose is a five-carbon pentose."
+    "Glucose is a six-carbon hexose; ribose is a five-carbon pentose.",
+    "Hydrolysis uses water to break glycosidic bonds in carbohydrates."
   ],
   "challenge": {
     "teaching": "<p>Monosaccharides include glucose, galactose and fructose. Two monosaccharides join by condensation, forming a glycosidic bond and releasing water. Maltose = glucose + glucose; sucrose = glucose + fructose; lactose = glucose + galactose. In the standard orientation, α-glucose and β-glucose differ in the position of the OH on carbon 1: below the ring in α, above it in β.</p>",
