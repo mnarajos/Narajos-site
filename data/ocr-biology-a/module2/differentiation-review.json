@@ -8,7 +8,7 @@
     "needs": [],
     "key": [
       "<b>Differentiation</b> is the process by which a cell becomes specialised. As it differentiates, it acquires the sub-cellular structures it needs to carry out a certain function.",
-      "Most animal cells differentiate at an <b>early stage</b> of development.",
+      "Many animal cells become specialised during development. Adult stem cells can also produce new specialised cells throughout life.",
       "Many plant cells keep the ability to differentiate <b>throughout life</b>.",
       "In mature animals, cell division is mainly for <b>repair and replacement</b>.",
       "A <b>tissue</b> is a group of similar cells working together, often with extracellular material. Tissues form organs; organs work together in organ systems. Examples of tissues include squamous and ciliated epithelia, cartilage, muscle, xylem and phloem.",
@@ -27,7 +27,7 @@
       ],
       [
         "Animals and plants differ",
-        "Most types of animal cell differentiate early in life. Many of them then lose the ability to change. In mature animals, cell division is mainly to repair and to replace cells. In plants, many types of cell can differentiate throughout life, because some plant cells can develop into any type of plant cell. The photo below shows plant tissue: the large cells with thick, red-stained walls are xylem cells, which are specialised to carry water."
+        "Many animal cells become specialised during development. In adults, some stem cells continue to divide and produce specialised cells for repair and replacement. Plants retain meristems containing cells that can divide and produce cells that differentiate throughout life. The photo below shows plant tissue: the large cells with thick, red-stained walls are xylem cells, which are specialised to carry water."
       ],
       [
         "Why it matters",
@@ -42,10 +42,10 @@
         "Bone marrow stem cells can produce erythrocytes and neutrophils. Meristem cells in plants can produce cells that form xylem vessels and phloem sieve tubes."
       ]
     ],
-    "watch": "Specialised cells in most animals usually cannot change into another type. Plant cells can keep differentiating through life.",
+    "watch": "A differentiated animal cell usually cannot simply change into another type. Adult stem cells and plant meristem cells can produce new specialised cells.",
     "take": [
       "Differentiation is the process by which a cell becomes specialised for a particular job.",
-      "Most animal cells differentiate early in life. Many plant cells can differentiate throughout life.",
+      "Many animal cells specialise during development. Adult stem cells and plant meristem cells can produce new specialised cells throughout life.",
       "In mature animals, cell division is mainly for repair and replacement."
     ]
   },
@@ -90,8 +90,8 @@
         "Many plant cells can keep differentiating throughout life",
         "Plants retain meristems containing cells that can divide and produce cells that differentiate throughout the plant’s life.",
         [
-          "Most animal cells keep differentiating throughout life",
-          "Most animal cells differentiate early in life and then lose the ability to change."
+          "All animal cells can change into any cell type throughout life",
+          "Most differentiated animal cells cannot simply change into any other cell type; adult stem cells can produce some specialised cells."
         ],
         [
           "Plant cells stop differentiating early in their life",
@@ -122,15 +122,15 @@
     ],
     "apply": [
       "A mature muscle cell in an adult cannot become a nerve cell. Which statement explains this best?",
-      "Most animal cells cannot change once differentiated",
-      "Most types of animal cell differentiate early in life, and then many lose the ability to change.",
+      "Most differentiated animal cells do not become another cell type",
+      "Most differentiated animal cells do not simply change into another specialised cell type. Adult stem cells can produce certain specialised cells.",
       [
         "Muscle cells have no nucleus to give them instructions",
         "Muscle cells have a nucleus. They have lost the ability to change type, not their nucleus."
       ],
       [
         "Only plant cells are able to differentiate at any time",
-        "Animal cells differentiate too. Many do so early in life."
+        "Animal stem cells can produce specialised cells throughout life; plant meristem cells can too."
       ],
       [
         "Nerve cells can only be made from existing muscle cells",
@@ -181,51 +181,51 @@
       "t": "cloze",
       "tier": "F",
       "q": "Complete the sentences about differentiation.",
-      "text": "When a cell {differentiates}, it becomes specialised and gains the sub-cellular structures it needs. Most animal cells do this at a/an {early} stage of development, but many {plant} cells can do it throughout life. In mature animals, cell division is mainly for {repair} and replacement.",
+      "text": "When a cell {differentiates}, it becomes specialised and gains structures suited to its function. Many animal cells specialise at an {early} stage of development. Adult {stem} cells and plant meristem cells can produce specialised cells throughout life. Cell division in adults supports {repair} and replacement.",
       "extra": [
         "late",
-        "animal",
-        "divides"
+        "divides",
+        "nerve"
       ],
-      "why": "Early in animals; throughout life in many plant cells."
+      "why": "Differentiation happens during development and can also continue from stem cells throughout life."
     },
     {
       "t": "mcq",
       "tier": "F",
-      "q": "When do most animal cells differentiate?",
+      "q": "When do many animal cells become specialised?",
       "opts": [
-        "Early in development",
-        "Mainly during puberty",
-        "Throughout the whole of life",
-        "After an injury"
+        "During early development",
+        "Only during puberty",
+        "Only after development is complete",
+        "Only after an injury"
       ],
       "a": 0,
       "fb": [
         null,
-        "Puberty changes the body, but most cells were specialised long before.",
-        "Many plant cells can do this throughout life, but most animal cells can’t.",
-        "Injury triggers repair by cell division, but most cells were already specialised."
+        "Many cells become specialised before puberty.",
+        "Many cells become specialised during development; adult stem cells also produce specialised cells.",
+        "Injury can stimulate replacement, but many cells specialise during development."
       ],
-      "why": "Most animal cells become specialised early and stay that way."
+      "why": "Many cells specialise during development; adult stem cells continue to produce some specialised cells."
     },
     {
       "t": "mcq",
       "tier": "F",
-      "q": "Which cells keep the ability to differentiate throughout life?",
+      "q": "Which cells can divide and produce specialised plant cells throughout life?",
       "opts": [
-        "Many plant cells",
-        "Most animal cells",
-        "Nerve cells",
-        "Muscle cells"
+        "Cells in a plant meristem",
+        "Mature nerve cells",
+        "Mature muscle cells",
+        "Mature red blood cells"
       ],
       "a": 0,
       "fb": [
         null,
-        "Most animal cells differentiate early and then cannot change.",
-        "Nerve cells are already specialised animal cells.",
-        "Muscle cells are already specialised animal cells."
+        "A mature nerve cell is already specialised.",
+        "A mature muscle cell is already specialised.",
+        "A mature human red blood cell is already specialised."
       ],
-      "why": "Many plant cells can differentiate throughout the plant’s life."
+      "why": "Meristems contain cells that can divide and give rise to specialised plant cells throughout life."
     },
     {
       "t": "mcq",
@@ -270,21 +270,21 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "A gardener can grow a new plant from a small cutting. A lost human finger cannot regrow. What is the best explanation?",
+      "q": "A gardener grows a new plant from a small cutting. Which feature helps the cutting form new roots and shoots?",
       "opts": [
-        "Many plant cells can still differentiate; most animal cells can’t",
-        "Plant cells can divide by mitosis; animal cells can’t divide",
-        "Plant cells contain chloroplasts; animal cells don’t have them",
-        "Plant cells have a cellulose cell wall; animal cells don’t have one"
+        "Some plant cells can divide and give rise to specialised cells",
+        "Only plant cells can divide by mitosis",
+        "Chloroplasts turn directly into roots",
+        "The cell wall makes all plant cells permanently specialised"
       ],
       "a": 0,
       "fb": [
         null,
-        "Animal cells divide by mitosis too – for example, to repair skin.",
-        "True, but chloroplasts are not what lets a cutting grow roots.",
-        "True, but the cell wall is not what lets a cutting grow new tissues."
+        "Animal cells can also divide by mitosis.",
+        "Roots and shoots develop from cells; chloroplasts do not become roots.",
+        "Plant cell walls do not prevent all cell differentiation."
       ],
-      "why": "Cells in the cutting can still differentiate into roots, stems, and leaves. Most human cells cannot."
+      "why": "Cells in suitable plant tissue can divide and give rise to specialised cells for new roots and shoots."
     },
     {
       "t": "short",
@@ -373,7 +373,7 @@
       "q": "Which statement about differentiation is correct?",
       "opts": [
         "Many plant cells can keep differentiating throughout life",
-        "Most animal cells keep differentiating throughout life",
+        "All animal cells can change into any cell type throughout life",
         "Plant cells stop differentiating early in their life",
         "Mature animal cells divide mainly to grow new organs"
       ],
@@ -381,7 +381,7 @@
       "why": "Plants retain meristems containing cells that can divide and produce cells that differentiate throughout the plant’s life.",
       "fb": [
         null,
-        "Most animal cells differentiate early in life and then lose the ability to change.",
+        "Most differentiated animal cells cannot simply change into any other cell type; adult stem cells can produce some specialised cells.",
         "Many plant cells can keep differentiating throughout life.",
         "In mature animals, cell division is mainly for repair and to replace cells."
       ]
@@ -410,17 +410,17 @@
       "tier": "F",
       "q": "A mature muscle cell in an adult cannot become a nerve cell. Which statement explains this best?",
       "opts": [
-        "Most animal cells cannot change once differentiated",
+        "Most differentiated animal cells do not become another cell type",
         "Muscle cells have no nucleus to give them instructions",
         "Only plant cells are able to differentiate at any time",
         "Nerve cells can only be made from existing muscle cells"
       ],
       "a": 0,
-      "why": "Most types of animal cell differentiate early in life, and then many lose the ability to change.",
+      "why": "Most differentiated animal cells do not simply change into another specialised cell type. Adult stem cells can produce certain specialised cells.",
       "fb": [
         null,
         "Muscle cells have a nucleus. They have lost the ability to change type, not their nucleus.",
-        "Animal cells differentiate too. Many do so early in life.",
+        "Animal stem cells can produce specialised cells throughout life; plant meristem cells can too.",
         "Nerve cells and muscle cells both differentiate from other cells. One does not turn into the other."
       ]
     },
