@@ -1,0 +1,1 @@
+(() => {const host=document.getElementById('gene-expression-pilot');let leave=()=>{};function mount(){leave();const p=new URLSearchParams(location.hash.split('?')[1]||'');leave=window.OcrGeneExpressionPilot.mount(host,{concept:'transcription',route:p.get('route')==='challenge'?'challenge':'learn',task:p.get('task')});}window.addEventListener('hashchange',mount);mount();})();

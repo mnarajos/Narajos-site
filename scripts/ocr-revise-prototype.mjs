@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 // The default fixture includes unchecked questions and is test-only. The
 // generated cells route opts in to reviewed material only.
-export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false,includeDiffusion=false,includeActive=false,includeOsmosis=false,includeMonomers=false,includeSugars=false,includePolysaccharides=false,includeLipids=false,includeNucleic=false,includeAtp=false,includeTests=false,includeMitosis=false,includeMitindex=false,includeMeiosis=false,includeMeiosisVariation=false,includeProteins=false,includeEnzymes=false,includeEnzymeFactors=false,includeWater=false,includeReplication=false}={}){
+export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false,includeDiffusion=false,includeActive=false,includeOsmosis=false,includeMonomers=false,includeSugars=false,includePolysaccharides=false,includeLipids=false,includeNucleic=false,includeAtp=false,includeTests=false,includeMitosis=false,includeMitindex=false,includeMeiosis=false,includeMeiosisVariation=false,includeProteins=false,includeEnzymes=false,includeEnzymeFactors=false,includeWater=false,includeReplication=false,includeGeneExpression=false}={}){
 const files=cellsReviewed?[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']]:[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']];
 let copies={},banks={},photos={};
 for(const [id,slug] of files){let c={window:{}};vm.runInNewContext(fs.readFileSync(`public/ocr-biology-a/cells/${slug}/lesson.js`,'utf8'),c);copies[id]=c.window.OcrCellCopy.catchup;let review=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-revise-review.json`));if(cellsReviewed&&review.items.some(x=>x.status!=='science-and-scope-reviewed'))throw Error(slug+' review contains an unconfirmed question');banks[id]=review.items.map(x=>x.question);let source=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-source.json`));Object.assign(photos,source.photos||{});}
@@ -152,6 +152,12 @@ if(includeReplication){
  if(replication.status!=='working-copy-not-for-learner-display'||replication.questionEvidence.length!==replication.questions.length)throw Error('Replication working bank requires scope records');
  Object.assign(photos,replication.photos||{});
 }
+let geneCode=null,geneTranscription=null,geneTranslation=null;
+if(includeGeneExpression){
+ if(!includeReplication)throw Error('Gene expression requires the Module 2 shell');
+ [geneCode,geneTranscription,geneTranslation]=['code','transcription','translation'].map(id=>JSON.parse(fs.readFileSync(`data/ocr-biology-a/module2/${id}-review.json`)));
+ for(const r of [geneCode,geneTranscription,geneTranslation])if(r.status!=='working-copy-not-for-learner-display'||r.questionEvidence.length!==r.questions.length)throw Error('Gene-expression working banks require scope records');
+}
 let questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n'+(monomers?'window.OcrMonomerConcept='+JSON.stringify(monomers.concept)+';\nwindow.ALevelAddQuestions("a1",'+JSON.stringify({monopoly:monomers.questions,...(sugars?{sugars:sugars.questions}:{}),...(polysaccharides?{polysac:polysaccharides.questions}:{}),...(lipids?{lipids:lipids.questions}:{}),...(nucleic?{nucleic:nucleic.questions}:{}),...(atp?{atp:atp.questions}:{}),...(tests?{tests:tests.questions}:{}),...(proteins?{proteins:proteins.questions,pass1b:spiderSilk.questions}:{}),...(enzymes?{enzymes:enzymes.questions,pass1:lactose.questions}:{}),...(enzymeFactors?{enzfactors:enzymeFactors.questions,enzfactors2:enzymeInhibitors.questions}:{}),...(water?{water:water.questions}:{}),...(replication?{replication:replication.questions}:{})})+');\n':'');
 if(sugars)questions = 'window.OcrSugarConcept='+JSON.stringify(sugars.concept)+';\n'+questions;
 if(polysaccharides)questions = 'window.OcrPolysacConcept='+JSON.stringify(polysaccharides.concept)+';\n'+questions;
@@ -159,13 +165,14 @@ if(lipids)questions = 'window.OcrLipidsConcept='+JSON.stringify(lipids.concept)+
 if(nucleic)questions = 'window.OcrNucleicConcept='+JSON.stringify(nucleic.concept)+';\n'+questions;
 if(atp)questions = 'window.OcrAtpConcept='+JSON.stringify(atp.concept)+';\n'+questions;
 if(tests)questions = 'window.OcrTestsConcept='+JSON.stringify(tests.concept)+';\n'+questions;
-if(meiosis)questions = 'window.OcrMeiosisConcept='+JSON.stringify(meiosis.concept)+';\n'+questions+'window.ALevelAddQuestions("a4",'+JSON.stringify({meiosis:meiosis.questions,...(meiosisVariation?{meiosisvar:meiosisVariation.questions}:{})})+');\n';
+if(meiosis)questions = 'window.OcrMeiosisConcept='+JSON.stringify(meiosis.concept)+';\n'+questions+'window.ALevelAddQuestions("a4",'+JSON.stringify({meiosis:meiosis.questions,...(meiosisVariation?{meiosisvar:meiosisVariation.questions}:{}),...(geneCode?{code:geneCode.questions,transcription:geneTranscription.questions,translation:geneTranslation.questions}:{})})+');\n';
 if(meiosisVariation)questions = 'window.OcrMeiosisVariationConcept='+JSON.stringify(meiosisVariation.concept)+';\n'+questions;
 if(proteins)questions = 'window.OcrProteinConcept='+JSON.stringify(proteins.concept)+';\nwindow.OcrSpiderSilkConcept='+JSON.stringify(spiderSilk.concept)+';\n'+questions;
 if(enzymes)questions = 'window.OcrEnzymeConcept='+JSON.stringify(enzymes.concept)+';\nwindow.OcrLactoseConcept='+JSON.stringify(lactose.concept)+';\n'+questions;
 if(enzymeFactors)questions = 'window.OcrEnzymeFactorsConcept='+JSON.stringify(enzymeFactors.concept)+';\nwindow.OcrEnzymeInhibitorsConcept='+JSON.stringify(enzymeInhibitors.concept)+';\n'+questions;
 if(water)questions = 'window.OcrWaterConcept='+JSON.stringify(water.concept)+';\n'+questions;
 if(replication)questions = 'window.OcrReplicationConcept='+JSON.stringify(replication.concept)+';\n'+questions;
+if(geneCode)questions = 'window.OcrGeneConcepts='+JSON.stringify({code:geneCode.concept,transcription:geneTranscription.concept,translation:geneTranslation.concept})+';\n'+questions;
 const photoScript='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify({photos,questions:[]})+';\n';
 let s=fs.readFileSync('public/alevel/index.html','utf8');
 function replace(a,b){if(!s.includes(a))throw Error('Missing source anchor: '+a);s=s.replace(a,b);}
@@ -351,6 +358,14 @@ if(includeReplication){
  replace('water:"Water and ions (In development)"})','water:"Water and ions (In development)",replication:"DNA replication (In development)"})');
  replace('window.ocrSlug==="water")?"a1":"a2"','window.ocrSlug==="water"||window.ocrSlug==="replication")?"a1":"a2"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrReplicationConcept){var rp=DATA.a1.byId.replication;rp.key=window.OcrReplicationConcept.key;rp.gate=window.OcrReplicationConcept.gate;rp.title=window.OcrReplicationConcept.title;rp.spec=window.OcrReplicationConcept.spec;}');
+}
+if(includeGeneExpression){
+ replace('src="/ocr-biology-a/module2/replication-vocabulary.js"></script>','src="/ocr-biology-a/module2/replication-vocabulary.js"></script><script src="/ocr-biology-a/module2/gene-code-vocabulary.js"></script><script src="/ocr-biology-a/module2/gene-transcription-vocabulary.js"></script><script src="/ocr-biology-a/module2/gene-translation-vocabulary.js"></script>');
+ replace('water:"water",replication:"replication"','water:"water",replication:"replication","gene-code":"code","gene-transcription":"transcription","gene-translation":"translation"');
+ replace('window.ocrReturn=window.ocrSlug==="replication"?', 'window.ocrReturn=window.ocrSlug.startsWith("gene-")?"/ocr-biology-a/module2/"+window.ocrSlug+"/":window.ocrSlug==="replication"?');
+ replace('replication:"DNA replication (In development)"})','replication:"DNA replication (In development)","gene-code":"Genetic code (In development)","gene-transcription":"Transcription (In development)","gene-translation":"Translation (In development)"})');
+ replace('window.ocrSlug==="meiosis-variation")?"a4"','window.ocrSlug==="meiosis-variation"||window.ocrSlug.startsWith("gene-"))?"a4"');
+ replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a4"&&window.OcrGeneConcepts){for(var id of ["code","transcription","translation"]){var gc=window.OcrGeneConcepts[id],gd=DATA.a4.byId[id];gd.key=gc.key;gd.gate=gc.gate;gd.title=gc.title;gd.spec=gc.spec;}}');
 }
 return {html:s,questions,photoScript};
 }

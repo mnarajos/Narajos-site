@@ -30,6 +30,18 @@
       "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/independent-practice/gene-expression-evidence/marking.js",
       "sha256": "a3a47e628b0be33aa601c4664a3d97eed77fc71e9eb113a10e224af4ce437a16"
     },
+    "public/alevel/catchup-figures.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/catchup-figures.js",
+      "sha256": "435227df7796e4d4578cb04e4a1f166293f3812236d0538f9de7d2d22838cf66"
+    },
+    "public/alevel/lesson-animations.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/lesson-animations.js",
+      "sha256": "0d9d10a057729c7b5623c4e2b1597644c36d99a1f9ddf789a72a492a8d16ffc4"
+    },
+    "public/assets/lesson-animation.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/assets/lesson-animation.js",
+      "sha256": "3920ae296c64e9f18540c3d4be9749bc07052e98627bcdc3895f89e6051fa8c7"
+    },
     "public/alevel/catchup-genetics-figures.js": {
       "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/catchup-genetics-figures.js",
       "sha256": "4b4b1bd1122a89bcfd9a5a622af0424cf438b5870cf6035a315e8f91afb4d55e"

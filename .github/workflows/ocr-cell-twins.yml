@@ -29,6 +29,10 @@ jobs:
           node scripts/ocr-diversity-lessons-source-copy.mjs --verify
           node scripts/ocr-gene-expression-lessons-source-copy.mjs --verify
           node scripts/ocr-gene-expression-support-source-copy.mjs --verify
+          node scripts/build-ocr-gene-expression-pilot.mjs --verify
+          node scripts/build-ocr-gene-expression-practice.mjs --verify
+          node scripts/build-ocr-gene-expression-vocabulary.mjs --verify
+          node scripts/check-ocr-gene-expression-working-copy.mjs
           node scripts/ocr-glucose-calibration-source-copy.mjs --verify
           node scripts/build-ocr-glucose-calibration.mjs --verify
           node scripts/ocr-enzyme-support-source-copy.mjs --verify
