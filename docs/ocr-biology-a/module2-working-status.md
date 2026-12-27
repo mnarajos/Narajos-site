@@ -212,6 +212,7 @@ OCR work merely because an initial coverage addition exists.
   that binding can strain substrate bonds, rather than presenting that as the
   mechanism for every enzyme. The take-home message now carries the same qualification. The separate lysozyme example retains its
   specific bond-straining explanation.
+- Enzyme factors Challenge: began reviewing the copied temperature and inhibitor tasks. The simulated dairy comparison now treats denaturation as a possible explanation rather than a conclusion from the graph, and limits its recommendation to the two tested temperatures. The lead-ion item identifies its no-binding assumption as a simplified model. The copied AQA source is preserved; remaining tasks and practicals still need individual review.
 - Enzyme factors and inhibition: compared all 42 working Revise positions with
   OCR 2.1.4(d,f). Qualified the reversible-inhibition models, temperature
   and saturation assumptions, experimental controls and endpoint precision;
