@@ -152,3 +152,8 @@ OCR work merely because an initial coverage addition exists.
   osmosis, lignin, plant meristems and tissues. The original photos, teaching
   positions and questions remain; their broader visual and teaching review is
   still open.
+- Stem-cell Learn: checked the copied potency diagrams, teaching text and
+  take-home points against OCR 2.1.6(j–m), with the AQA source preserved.
+  Qualified the cardiomyocyte example so it does not suggest that every
+  unipotent cell forms heart muscle. The vocabulary and remaining teaching
+  presentation still need their individual review.
