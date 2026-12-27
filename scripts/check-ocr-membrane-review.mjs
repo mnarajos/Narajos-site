@@ -14,9 +14,15 @@ function unchangedExcept(original,adapted,fields,label){
 }
 unchangedExcept(source.teachingFamily,review.family,['title','stepHeadings','specification','papers','model','checks','tasks','misconception'],'Teaching family lost source fields');
 unchangedExcept(source.concept,review.concept,['title','spec','key'],'Concept lost source fields');
+assert.equal(review.family.model.length,source.teachingFamily.model.length);assert.equal(review.family.checks.length,source.teachingFamily.checks.length);
+for(let i=0;i<source.teachingFamily.checks.length;i++)unchangedExcept(source.teachingFamily.checks[i],review.family.checks[i],(i===6?['options','prompt']:['options']),`Learn check ${i+1} lost source fields`);
+assert.equal(review.family.tasks.length,source.teachingFamily.tasks.length+1);
+for(const check of review.family.checks){const options=(check.options||[]).map(o=>Array.isArray(o)?o[0]:o);assert.equal(new Set(options).size,options.length,'Duplicate Learn-check options');}
+for(const task of review.family.tasks){if(task.options)assert.equal(new Set(task.options).size,task.options.length,'Duplicate practice options');}
+const taskFields=[['options'],['prompt','options'],['prompt','points']];for(let i=0;i<source.teachingFamily.tasks.length;i++)unchangedExcept(source.teachingFamily.tasks[i],review.family.tasks[i],taskFields[i],`Practice task ${i+1} lost source fields`);
 const originals=[...source.revise,...source.photoQuestions];assert.equal(review.questions.length,originals.length);assert.equal(review.questionEvidence.length,originals.length);
 review.questionEvidence.forEach((item,i)=>{assert.equal(item.sourceIndex,i+1);assert.match(item.evidence,/OCR H420/);});
-const changed={4:['pairs'],6:['q','setOk'],9:['q','cards','opts','opts2','hint','why'],10:['pairs','why'],12:['q','fb','why'],13:['q'],14:['q','opts','fb','why'],15:['q'],16:['q']};
+const changed={4:['pairs'],6:['q','setOk','opts2'],9:['q','cards','opts','opts2','hint','why'],10:['pairs','why'],12:['q','fb','why'],13:['q'],14:['q','opts','fb','why'],15:['q'],16:['q'],17:['marks'],18:['q','why']};
 for(let i=0;i<originals.length;i++){
  const q=review.questions[i];unchangedExcept(originals[i],q,changed[i+1]||[],`Question ${i+1} lost source fields`);
  if(['mcq','two'].includes(q.t))assert(Number.isInteger(q.a)&&q.a>=0&&q.a<q.opts.length,`Question ${i+1} answer`);

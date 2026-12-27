@@ -74,3 +74,9 @@ The OCR copy makes the passage's scrollable text keyboard-focusable. This is a
 change to the generated OCR page; the AQA page is unchanged. The overlapping
 source files, copied data, question engine, passage and supporting materials are
 included in the twin gate. Neither OCR pull request has been merged.
+
+The source lesson also links to a separate co-transport independent-practice
+activity. Its complete HTML, marking and refresher scripts, and all seven
+original diagrams have now been copied under `source-code/co-transport/` and
+are checked against the pinned source. They still need OCR-specific adaptation
+and testing before this working lesson can be considered complete.

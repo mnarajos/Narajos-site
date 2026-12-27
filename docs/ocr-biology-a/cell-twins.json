@@ -121,7 +121,14 @@
         "public/alevel/lesson-photos.js",
         "public/alevel/take-home-data-1.js",
         "public/alevel/exam-traps-data.js",
-        "public/assets/own-photos/colorimeter-red-and-green-readings.webp"
+        "public/assets/own-photos/colorimeter-red-and-green-readings.webp",
+        "public/alevel/beetroot/index.html",
+        "public/alevel/beetroot/investigation.css",
+        "public/alevel/membrane-pilot.js",
+        "public/alevel/learning-pilot.js",
+        "public/alevel/practical-route-shell.css",
+        "public/assets/sim-help.js",
+        "public/assets/sim-help.css"
       ],
       "snapshot": "data/ocr-biology-a/module2/membrane-source.json",
       "challengeFile": "public/ocr-biology-a/module2/membranes/challenge.js",
@@ -137,7 +144,11 @@
         "public/ocr-biology-a/module2/trial.js",
         "public/ocr-biology-a/module2/vocabulary.js",
         "data/ocr-biology-a/module2/membrane-vocabulary-source.json",
-        "scripts/build-ocr-membrane-vocabulary.mjs"
+        "scripts/build-ocr-membrane-vocabulary.mjs",
+        "data/ocr-biology-a/module2/beetroot-practical-source.json",
+        "data/ocr-biology-a/module2/source-code/beetroot.html",
+        "data/ocr-biology-a/module2/source-code/beetroot.css",
+        "scripts/ocr-beetroot-source-copy.mjs"
       ]
     },
     {
@@ -197,7 +208,17 @@
         "public/alevel/take-home-data-1.js",
         "public/alevel/exam-traps-data.js",
         "public/assets/micrographs/ileum-villi-and-microvilli.webp",
-        "public/assets/catchup-photos/phagocytosis-tem.webp"
+        "public/assets/catchup-photos/phagocytosis-tem.webp",
+        "public/alevel/independent-practice/co-transport/diagrams/ileum-answer.svg",
+        "public/alevel/independent-practice/co-transport/diagrams/ileum.svg",
+        "public/alevel/independent-practice/co-transport/diagrams/kidney-answer.svg",
+        "public/alevel/independent-practice/co-transport/diagrams/kidney.svg",
+        "public/alevel/independent-practice/co-transport/diagrams/plant-answer.svg",
+        "public/alevel/independent-practice/co-transport/diagrams/plant.svg",
+        "public/alevel/independent-practice/co-transport/diagrams/pump.svg",
+        "public/alevel/independent-practice/co-transport/index.html",
+        "public/alevel/independent-practice/co-transport/marking.js",
+        "public/alevel/independent-practice/co-transport/refresher.js"
       ],
       "snapshot": "data/ocr-biology-a/module2/active-source.json",
       "challengeFile": "public/ocr-biology-a/module2/active/passage.js",
@@ -216,7 +237,19 @@
         "data/ocr-biology-a/module2/active-vocabulary-source.json",
         "scripts/build-ocr-active-vocabulary.mjs",
         "data/ocr-biology-a/module2/phago-source.json",
-        "data/ocr-biology-a/cells/eukaryotic-source.json"
+        "data/ocr-biology-a/cells/eukaryotic-source.json",
+        "data/ocr-biology-a/module2/cotransport-practice-source.json",
+        "scripts/ocr-cotransport-source-copy.mjs",
+        "data/ocr-biology-a/module2/source-code/co-transport/diagrams/ileum-answer.svg",
+        "data/ocr-biology-a/module2/source-code/co-transport/diagrams/ileum.svg",
+        "data/ocr-biology-a/module2/source-code/co-transport/diagrams/kidney-answer.svg",
+        "data/ocr-biology-a/module2/source-code/co-transport/diagrams/kidney.svg",
+        "data/ocr-biology-a/module2/source-code/co-transport/diagrams/plant-answer.svg",
+        "data/ocr-biology-a/module2/source-code/co-transport/diagrams/plant.svg",
+        "data/ocr-biology-a/module2/source-code/co-transport/diagrams/pump.svg",
+        "data/ocr-biology-a/module2/source-code/co-transport/index.html",
+        "data/ocr-biology-a/module2/source-code/co-transport/marking.js",
+        "data/ocr-biology-a/module2/source-code/co-transport/refresher.js"
       ]
     },
     {
@@ -232,7 +265,13 @@
         "public/assets/lesson-animation.css",
         "public/alevel/catchup-guided-figures.js",
         "public/alevel/take-home-data-1.js",
-        "public/alevel/exam-traps-data.js"
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/water-potential/index.html",
+        "public/alevel/osmosis-pilot.js",
+        "public/alevel/learning-pilot.js",
+        "public/alevel/lesson-challenges/engine.js",
+        "public/assets/sim-help.js",
+        "public/assets/sim-help.css"
       ],
       "snapshot": "data/ocr-biology-a/module2/osmosis-source.json",
       "examTipsFile": "public/ocr-biology-a/module2/osmosis/exam-tips.js",
@@ -247,7 +286,44 @@
         "public/ocr-biology-a/module2/osmosis/trial.js",
         "public/ocr-biology-a/module2/osmosis-vocabulary.js",
         "data/ocr-biology-a/module2/osmosis-support-source.json",
-        "scripts/build-ocr-osmosis-vocabulary.mjs"
+        "scripts/build-ocr-osmosis-vocabulary.mjs",
+        "data/ocr-biology-a/module2/water-practical-source.json",
+        "data/ocr-biology-a/module2/source-code/water-potential.html",
+        "scripts/ocr-water-practical-source-copy.mjs"
+      ]
+    },
+    {
+      "id": "module2-monomers",
+      "aqaTopic": "a1",
+      "aqaConcept": "monopoly",
+      "aqaLearnSource": "public/alevel/index.html",
+      "ocr": "public/ocr-biology-a/module2/monomers/",
+      "sources": [
+        "public/alevel/catchup-figures.js",
+        "public/alevel/catchup-molecules-figures.js",
+        "public/alevel/catchup-biomolecule-extra-figures.js",
+        "public/alevel/lesson-challenges/topic1.js",
+        "public/alevel/lesson-challenges/engine.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/exam-notes-data.js",
+        "public/alevel/photo-questions.js",
+        "public/assets/catchup-visuals.js"
+      ],
+      "snapshot": "data/ocr-biology-a/module2/monomers-source.json",
+      "examTipsFile": "public/ocr-biology-a/module2/monomers/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module2/monomers-review.json",
+      "vocabularyGroup": "monopoly",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-cells-revise.mjs",
+        "public/ocr-biology-a/module2/monomers/trial.js",
+        "public/ocr-biology-a/module2/monomers-vocabulary.js",
+        "scripts/build-ocr-monomers-vocabulary.mjs",
+        "data/ocr-biology-a/module2/source-code/alevel-index.html"
       ]
     }
   ],
@@ -255,19 +331,19 @@
     {
       "id": "microscopy",
       "aqa": "4dd75dca502d588b52227956a86012bae65f06888c24d01aaa62f8736b093bab",
-      "ocr": "a0aec1f032236b8ca8140c3971b880af27d5c5f7c185e445fd6f1d30df827492",
+      "ocr": "6a561f43049504a398afe958e0bb52569ba48ff02f91b640ed8b834873b924a8",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "a657e2347f3acc4a6b9cf295bf04ab6ebd0aec3a7532736f677bd89687063323",
+      "ocr": "8bd03a11500896da9faaff7fe211c85f7b59af26e6ac21915214e39e53fb163c",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "d9009693523f69d956a97f37ced77ad40d0402a490d011b85bfd191732f5d51d",
+      "ocr": "d8a7a485d224a204d84b3ee0ef8a0fa04ec1b0b007ed29f52c228dcbf22dc952",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     }
   ]

@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 // The default fixture includes unchecked questions and is test-only. The
 // generated cells route opts in to reviewed material only.
-export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false,includeDiffusion=false,includeActive=false,includeOsmosis=false}={}){
+export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false,includeDiffusion=false,includeActive=false,includeOsmosis=false,includeMonomers=false}={}){
 const files=cellsReviewed?[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']]:[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']];
 let copies={},banks={},photos={};
 for(const [id,slug] of files){let c={window:{}};vm.runInNewContext(fs.readFileSync(`public/ocr-biology-a/cells/${slug}/lesson.js`,'utf8'),c);copies[id]=c.window.OcrCellCopy.catchup;let review=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-revise-review.json`));if(cellsReviewed&&review.items.some(x=>x.status!=='science-and-scope-reviewed'))throw Error(slug+' review contains an unconfirmed question');banks[id]=review.items.map(x=>x.question);let source=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-source.json`));Object.assign(photos,source.photos||{});}
@@ -42,7 +42,13 @@ if(includeOsmosis){
  if(review.questionEvidence.length!==review.questions.length)throw Error('Osmosis working bank needs scope records for every copied question');
  copies.osmosis={key:review.concept.key,gate:review.concept.gate,title:review.concept.title,spec:review.concept.spec};banks.osmosis=review.questions;
 }
-const questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n';
+let monomers=null;
+if(includeMonomers){
+ if(!includeOsmosis)throw Error('Monomers require the Module 2 shell');
+ monomers=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/monomers-review.json'));
+ if(monomers.status!=='working-copy-not-for-learner-display'||monomers.questionEvidence.length!==monomers.questions.length)throw Error('Monomers working bank requires scope records');
+}
+const questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n'+(monomers?'window.OcrMonomerConcept='+JSON.stringify(monomers.concept)+';\nwindow.ALevelAddQuestions("a1",'+JSON.stringify({monopoly:monomers.questions})+');\n':'');
 const photoScript='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify({photos,questions:[]})+';\n';
 let s=fs.readFileSync('public/alevel/index.html','utf8');
 function replace(a,b){if(!s.includes(a))throw Error('Missing source anchor: '+a);s=s.replace(a,b);}
@@ -70,9 +76,9 @@ if(cellsReviewed){
  s=s.replace('<p id="ocr-course-label">OCR Biology A · Revise · In development</p>','<p id="ocr-course-label">OCR Biology A · Revise</p>');
  s=s.replaceAll('/ocr-biology-a/engine-prototype/','/ocr-biology-a/cells/revise/').replaceAll('../cells/','../').replaceAll('narajos-ocr-prototype-','narajos-ocr-microscopy-revise-');
  replace('const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};window.ocrSlug=new URLSearchParams(location.search).get("lesson")||"microscopy";', 'const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};const requested=new URLSearchParams(location.search).get("lesson");window.ocrSlug=Object.prototype.hasOwnProperty.call(ocrNames,requested)?requested:"microscopy";');
- replace('<title>AQA A-level Biology | Narajos Keystone</title>','<title>Cell structure Revise · OCR Biology A | Narajos</title>');
- replace('content="Free AQA A-level Biology revision lessons, flashcards, and practice questions."','content="Practise cell structure for OCR Biology A."');
- s=s.replaceAll('https://narajos.com/alevel/','https://narajos.com/ocr-biology-a/cells/revise/').replaceAll('AQA A-level Biology – Narajos Keystone','Cell structure Revise · OCR Biology A').replaceAll('Free AQA A-level Biology revision lessons, flashcards, and practice questions.','Practise cell structure for OCR Biology A.').replaceAll('Narajos Keystone logo with AQA A-level Biology','Narajos Biology resources');
+ replace('<title>AQA A-level Biology | Narajos Keystone</title>','<title>OCR Biology A · Revision | Narajos</title>');
+ replace('content="Free AQA A-level Biology revision lessons, flashcards, and practice questions."','content="Practise OCR Biology A topics."');
+ s=s.replaceAll('https://narajos.com/alevel/','https://narajos.com/ocr-biology-a/cells/revise/').replaceAll('AQA A-level Biology – Narajos Keystone','OCR Biology A · Revision').replaceAll('Free AQA A-level Biology revision lessons, flashcards, and practice questions.','Practise OCR Biology A topics.').replaceAll('Narajos Keystone logo with AQA A-level Biology','Narajos Biology resources');
  replace('function goBack(){if(!L)return;', 'function goBack(){if(!L)return;if(window.ocrId&&L.i===0&&L.phase!=="rt"){if(siteWorkSaved())location.href="../"+window.ocrSlug+"/";else askLeave({leave:function(){location.href="../"+window.ocrSlug+"/";}});return;}');
  replace('function pick(topic,twoOnly,tag){return files.filter', 'files=files.filter(function(f){return !/^\\/alevel\\/questions\\//.test(f.src);});\n function pick(topic,twoOnly,tag){return files.filter');
 }
@@ -101,6 +107,16 @@ if(includeOsmosis){
  replace('active:"active","active-challenge":"pass2"','active:"active","active-challenge":"pass2",osmosis:"osmosis"');
  replace('window.ocrReturn=(window.ocrSlug===','window.ocrReturn=window.ocrSlug==="osmosis"?"/ocr-biology-a/module2/osmosis/":(window.ocrSlug===');
  replace('"active-challenge":"Active transport challenge (In development)"})','"active-challenge":"Active transport challenge (In development)",osmosis:"Osmosis (In development)"})');
+}
+if(includeMonomers){
+ replace('data-for="a2" src="/ocr-biology-a/cells/revise/questions.js"','data-for="a1 a2" src="/ocr-biology-a/cells/revise/questions.js"');
+ replace('src="/ocr-biology-a/module2/osmosis-vocabulary.js"></script>','src="/ocr-biology-a/module2/osmosis-vocabulary.js"></script><script src="/ocr-biology-a/module2/monomers-vocabulary.js"></script>');
+ replace('"active-challenge":"pass2",osmosis:"osmosis"','"active-challenge":"pass2",osmosis:"osmosis",monomers:"monopoly"');
+ replace('window.ocrReturn=window.ocrSlug==="osmosis"?', 'window.ocrReturn=window.ocrSlug==="monomers"?"/ocr-biology-a/module2/monomers/":window.ocrSlug==="osmosis"?');
+ replace('osmosis:"Osmosis (In development)"})','osmosis:"Osmosis (In development)",monomers:"Monomers and polymers (In development)"})');
+ replace('if(!location.hash)history.replaceState', 'window.ocrTopic=window.ocrSlug==="monomers"?"a1":"a2";if(!location.hash)history.replaceState');
+ s=s.replaceAll('#lesson-a2-"+window.ocrId','#lesson-"+window.ocrTopic+"-"+window.ocrId');
+ replace('window.ALevelAddQuestions=function(t,sets){', 'window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrMonomerConcept){var m=DATA.a1.byId.monopoly;m.key=window.OcrMonomerConcept.key;m.gate=window.OcrMonomerConcept.gate;m.title=window.OcrMonomerConcept.title;m.spec=window.OcrMonomerConcept.spec;}');
 }
 return {html:s,questions,photoScript};
 }

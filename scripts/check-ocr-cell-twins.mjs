@@ -30,13 +30,15 @@ function fragment(path, start, end, rev) {
   return source.slice(startAt, endAt + end.length);
 }
 function state(pair, rev) {
+  const topic = pair.aqaTopic || 'a2';
+  if (!/^a[1-8]$/.test(topic)) throw new Error(`Invalid source topic ${topic}`);
   const aqa = [fragment('public/alevel/index.html', ` {id:"${pair.aqaConcept}",title:`, '\n  qs:[]},', rev),
-    ...(pair.aqaFamily ? [fragment('public/alevel/teaching-data.js', `  ${pair.aqaFamily}: {`, '\n  },', rev)] : [sourceFile(pair.aqaPilot, rev)]),
-    fragment('public/alevel/questions/a2.js', ` ${pair.aqaConcept}:[`, '\n ],', rev),
-    ...(pair.vocabularyGroup ? [fragment('public/alevel/vocabulary-topics-1-4.js', `  group(2, "${pair.vocabularyGroup}",`, '\n  ]);', rev)] : []),
+    ...(pair.aqaFamily ? [fragment('public/alevel/teaching-data.js', `  ${pair.aqaFamily}: {`, '\n  },', rev)] : [sourceFile(pair.aqaPilot || pair.aqaLearnSource, rev)]),
+    fragment(`public/alevel/questions/${topic}.js`, ` ${pair.aqaConcept}:[`, '\n ],', rev),
+    ...(pair.vocabularyGroup ? [fragment('public/alevel/vocabulary-topics-1-4.js', `  group(${topic.slice(1)}, "${pair.vocabularyGroup}",`, '\n  ]);', rev)] : []),
     ...(pair.generator ? [fragment('public/alevel/index.html', `GEN.${pair.generator}=function(h){`, '\n};', rev)] : []),
     ...(pair.figure ? [fragment('public/alevel/index.html', `FIGS.${pair.figure}=function(){`, '\nFIGS.', rev)] : []),
-    ...(pair.photoFigure ? [fragment('public/alevel/photo-questions.js', ` "${pair.photoFigure}":{`, '\n', rev), fragment('public/alevel/photo-questions.js', ` ["a2-${pair.aqaConcept}",{`, '\n', rev)] : []),
+    ...(pair.photoFigure ? [fragment('public/alevel/photo-questions.js', ` "${pair.photoFigure}":{`, '\n', rev), fragment('public/alevel/photo-questions.js', ` ["${topic}-${pair.aqaConcept}",{`, '\n', rev)] : []),
     ...(pair.sources || []).map(path => `${path}\n${sourceFile(path,rev)}`)].join('\n');
   const paths = [`${pair.ocr}index.html`, pair.lessonFile || `${pair.ocr}lesson.js`, ...(pair.snapshot ? [pair.snapshot] : []), ...(pair.challengeFile ? [pair.challengeFile] : []), ...(pair.examTipsFile ? [pair.examTipsFile] : []), ...(pair.reviseReviewFile ? [pair.reviseReviewFile] : []), ...(pair.reviseFiles || []), 'public/ocr-biology-a/cells/trial.js', 'public/ocr-biology-a/cells/trial-config.js', 'public/ocr-biology-a/cells/trial.css'];
   const ocr = paths.map(path => {const value=read(path, rev); if (value === null) { if (rev && path.endsWith('/trial-config.js')) return null; throw new Error(`Missing ${path}`); } return `${path}\n${value}`;}).filter(Boolean).join('\n');
@@ -51,7 +53,7 @@ try {
     const now = state(pair);
     const beforePair = original.pairs.find(p => p.id === pair.id);
     if (!beforePair) continue;
-    if (['id','aqaConcept','aqaFamily','aqaPilot','lessonFile','ocr'].some(key => pair[key] !== beforePair[key])) throw new Error(`${pair.id}: mapping changed; preserve the established twin`);
+    if (['id','aqaConcept','aqaFamily','aqaPilot','aqaLearnSource','aqaTopic','lessonFile','ocr'].some(key => pair[key] !== beforePair[key])) throw new Error(`${pair.id}: mapping changed; preserve the established twin`);
     if (['snapshot','challengeFile','examTipsFile','reviseReviewFile','generator','figure','photoFigure','vocabularyGroup'].some(key => beforePair[key] && pair[key] !== beforePair[key])) throw new Error(`${pair.id}: established copy file removed or changed`);
     if ((beforePair.reviseFiles || []).some(path => !(pair.reviseFiles || []).includes(path))) throw new Error(`${pair.id}: established Revise file removed`);
     if ((beforePair.sources || []).some(path => !(pair.sources || []).includes(path))) throw new Error(`${pair.id}: source dependency removed`);

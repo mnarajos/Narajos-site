@@ -32,12 +32,12 @@ window.OcrCellCopy = {
     ],
     "model": [
       "",
-      "Phospholipids form two layers. The hydrophilic heads face the water on each side, and the hydrophobic tails face inwards. Water-soluble substances cannot easily cross the middle.",
+      "Phospholipids form two layers. The hydrophilic heads face the water on each side, and the hydrophobic tails face inwards. Water-soluble substances cannot easily cross the middle. Membranes at the cell surface, around organelles and within organelles can act as partially permeable barriers.",
       "It is fluid because the phospholipids move around. It is a mosaic because proteins are scattered through it, like tiles.",
-      "Glycoproteins and glycolipids can act in cell recognition. Membrane receptors bind specific signalling molecules; some drugs bind to membrane-bound receptors. Cholesterol helps stabilise animal cell membranes and can restrict phospholipid movement.",
+      "Glycoproteins and glycolipids can act in cell recognition. Membrane receptors bind specific signalling molecules; some drugs bind to membrane-bound receptors. Cholesterol helps stabilise animal cell membranes and can restrict phospholipid movement. Some membrane proteins act as enzymes, providing sites for chemical reactions.",
       "Beetroot cells contain a red pigment. If the membranes are damaged, more pigment leaks into the water. A colorimeter measures how much: more absorbance means more leakage.",
       "Control the other variables by keeping them the same: disc size and number, volume of water, time and the source of the beetroot. Rinse the discs first to remove pigment from cut cells.",
-      "Beetroot pigment is red: it lets most red light through and absorbs more green light. So use green light (a green filter). The reading then changes more as more pigment leaks out."
+      "Beetroot pigment is red: it lets most red light through and absorbs more green light. So use green light (a green filter). The reading then changes more as more pigment leaks out. This comparison assumes measurements stay within the colorimeter’s linear range."
     ],
     "checks": [
       {
@@ -58,8 +58,8 @@ window.OcrCellCopy = {
             "The head is hydrophilic."
           ],
           [
-            "The whole molecule, including its head",
-            "The phosphate-containing head is hydrophilic."
+            "The glycerol backbone",
+            "The fatty acid tails form the hydrophobic region."
           ]
         ],
         "answer": 0,
@@ -135,7 +135,7 @@ window.OcrCellCopy = {
           ],
           [
             "Acts as a receptor",
-            "Glycoproteins act as receptors."
+            "Some glycoproteins can act as receptors; that is not cholesterol’s role."
           ],
           [
             "Carries ions across",
@@ -211,7 +211,7 @@ window.OcrCellCopy = {
       {
         "label": "Quick check",
         "kind": "choice",
-        "prompt": "The same sample of beetroot pigment let 97.5% of red light and 74.0% of green light through. Which colour of light is better for comparing how much pigment is in different samples?",
+        "prompt": "The same sample of beetroot pigment let 97.5% of red light and 74.0% of green light through. Assuming readings stay within the linear range, which colour is better for comparing pigment concentrations?",
         "options": [
           [
             "Green, because the sample absorbs more of it",
@@ -246,7 +246,7 @@ window.OcrCellCopy = {
           "Glycoproteins",
           "Cholesterol",
           "Phospholipid tails",
-          "Phospholipid tails"
+          "Phosphate heads"
         ],
         "answer": 0,
         "hints": [
@@ -271,16 +271,31 @@ window.OcrCellCopy = {
       },
       {
         "kind": "writing",
-        "prompt": "Explain why increasing temperature increases the permeability of beetroot cell membranes.",
+        "prompt": "Explain why beetroot membranes can become more permeable when heated from 20 °C to 60 °C.",
         "hints": [
           "How might temperature affect phospholipid movement and protein structure, and what could that mean for pigment escape?"
         ],
         "points": [
           "Phospholipids gain kinetic energy and move more, so the bilayer becomes more fluid.",
-          "Gaps form, so pigment can leak out.",
-          "At high temperatures, membrane proteins denature.",
+          "The bilayer can become disrupted, so pigment can leak out.",
+          "At high temperatures, membrane proteins can denature.",
           "This can increase membrane permeability, so more pigment leaks out."
         ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "A hormone binds to a membrane-bound receptor. Which statement describes the receptor’s role?",
+        "options": [
+          "It binds a specific signalling molecule and helps the cell respond",
+          "It makes every substance pass freely through the membrane",
+          "It hydrolyses ATP to transport all hormones into the nucleus",
+          "It provides the fatty acid tails of every phospholipid"
+        ],
+        "answer": 0,
+        "hints": [
+          "What does a receptor bind, and what does that allow the cell to do?"
+        ],
+        "why": "A membrane-bound receptor binds a specific signalling molecule, contributing to cell communication."
       }
     ],
     "catchup": "a2-membrane",
@@ -294,7 +309,7 @@ window.OcrCellCopy = {
       "It is <b>fluid</b> because the phospholipids can move; it is a <b>mosaic</b> because the proteins are scattered like tiles.",
       "Membranes also contain <b>glycoproteins</b>, <b>glycolipids</b> and <b>cholesterol</b>. Some membrane proteins act as receptors where hormones or drugs bind; membrane components also contribute to cell recognition.",
       "Investigate how a named variable affects membrane permeability, for example using beetroot. Pigment released into the solution can be measured with a colorimeter.",
-      "Membranes act as partially permeable barriers, provide sites for reactions, and enable cell communication."
+      "Membranes act as partially permeable barriers at the cell surface, around organelles and within organelles; they also provide sites for reactions and enable cell communication."
     ],
     "gate": "The structure of the membrane explains every method of transport in the rest of topic 2.",
     "misconception": "Confusing cell walls with membranes, or assuming cholesterol has the same effect on fluidity at every temperature."

@@ -2,10 +2,10 @@ import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {buildOcrRevisePrototype} from './ocr-revise-prototype.mjs';
 
 // The standalone page is generated from the existing AQA question engine and
-// the reviewed OCR cells and membrane copies. The diffusion, active transport and osmosis working banks are
+// the reviewed OCR cells and membrane copies. The diffusion, active transport, osmosis and monomers working banks are
 // explicitly labelled In development until its scientific review is complete.
 const dir='public/ocr-biology-a/cells/revise/';
-const result=buildOcrRevisePrototype({cellsReviewed:true,includeMembrane:true,includeDiffusion:true,includeActive:true,includeOsmosis:true});
+const result=buildOcrRevisePrototype({cellsReviewed:true,includeMembrane:true,includeDiffusion:true,includeActive:true,includeOsmosis:true,includeMonomers:true});
 const files={'index.html':result.html,'questions.js':result.questions,'photos.js':result.photoScript};
 if(process.argv.includes('--verify')){
  for(const [name,contents] of Object.entries(files))if(readFileSync(dir+name,'utf8')!==contents)throw Error(`${dir+name} is stale; rebuild and review its changes`);

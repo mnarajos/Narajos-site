@@ -24,8 +24,13 @@ jobs:
       - name: Verify copied biological-molecule source
         run: |
           node scripts/ocr-molecules-source-copy.mjs --verify
+          node scripts/ocr-molecules-expansion-copy.mjs --verify
           node scripts/check-ocr-monomers-working-copy.mjs
           node scripts/build-ocr-monomers-vocabulary.mjs --verify
+      - name: Verify copied co-transport independent practice
+        run: node scripts/ocr-cotransport-source-copy.mjs --verify
+      - name: Verify copied beetroot practical support
+        run: node scripts/ocr-beetroot-source-copy.mjs --verify
       - name: Verify copied root-tip support
         run: |
           node scripts/ocr-root-tip-source-copy.mjs --verify
@@ -40,6 +45,7 @@ jobs:
         run: |
           node scripts/check-ocr-osmosis-working-copy.mjs
           node scripts/ocr-osmosis-support-copy.mjs --verify
+          node scripts/ocr-water-practical-source-copy.mjs --verify
           node scripts/check-ocr-osmosis-generator.mjs
           node scripts/build-ocr-osmosis-vocabulary.mjs --verify
       - name: Verify OCR active transport word help

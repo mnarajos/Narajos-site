@@ -67,5 +67,8 @@ try {
   const pilotSource='public/alevel/original-pilot.js',pilotCopy=pair.ocr+'pilot.js';put(pilotSource,'original pilot');put(pilotCopy,'copied pilot');
   const pilotPair={...pair,aqaFamily:undefined,aqaPilot:pilotSource,lessonFile:pilotCopy};put(manifestFile,JSON.stringify({pairs:[pilotPair],exceptions:[]}));git('add','.');git('commit','-qm','pilot baseline');checkRun(true);
   put(pilotSource,'changed pilot');checkRun(false);put(pilotCopy,'updated pilot');checkRun(true);
+  const a1questions='public/alevel/questions/a1.js',a1learn='public/alevel/original-a1-learn.js';put(a1questions,' micro:[\n   {question: 1}\n ],\n');put(a1learn,'original A1 teaching');put('public/alevel/photo-questions.js',photos.replace('a2-micro','a1-micro'));put('public/alevel/vocabulary-topics-1-4.js',vocabulary.replace('group(2,','group(1,'));
+  const a1Pair={...pair,aqaFamily:undefined,aqaTopic:'a1',aqaLearnSource:a1learn};put(manifestFile,JSON.stringify({pairs:[a1Pair],exceptions:[]}));git('add','.');git('commit','-qm','a1 baseline');checkRun(true);
+  put(a1questions,' micro:[\n   {question: 2}\n ],\n');checkRun(false);put(pair.ocr+'lesson.js','updated A1 copy');checkRun(true);
   console.log('OCR twins: unchanged, one-sided, paired, exception, stale exception, shared shell, figure, source bank, snapshot, runtime and removal checks passed.');
 } finally {rmSync(directory,{recursive:true,force:true});}

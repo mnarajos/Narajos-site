@@ -36,3 +36,10 @@ with the checked cell entries for this lesson. The partially permeable example
 now explains that a cell membrane lets water pass more readily than charged
 ions, making the example’s connection to the definition explicit. This remains
 a hidden working route marked In development.
+
+The AQA membrane lesson also links to a beetroot simulation and an associated
+five-task practical pilot. Their complete original source is now preserved in
+`beetroot-practical-source.json` and `source-code/beetroot.html` and
+`beetroot.css`, with source dependencies checked. These linked activities still
+need OCR-specific adaptation and testing before the membrane lesson can be
+considered complete; the current working route remains In development.

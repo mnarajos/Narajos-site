@@ -661,6 +661,7 @@ jobs:
       - name: Test OCR membrane working copy
         run: |
           node scripts/check-ocr-membrane-browser.mjs
+          node scripts/check-ocr-membrane-practice.mjs
           node scripts/check-ocr-membrane-challenge-browser.mjs
           node scripts/check-ocr-membrane-revise-session.mjs
           node scripts/check-ocr-membrane-vocabulary.mjs
@@ -689,6 +690,13 @@ jobs:
           node scripts/check-ocr-osmosis-exam-tips.mjs
           node scripts/check-ocr-osmosis-accessibility.mjs
           node scripts/check-ocr-osmosis-vocabulary.mjs
+      - name: Test OCR monomers working copy
+        run: |
+          node scripts/check-ocr-monomers-browser.mjs
+          node scripts/check-ocr-monomers-revise-session.mjs
+          node scripts/check-ocr-monomers-exam-tips.mjs
+          node scripts/check-ocr-monomers-accessibility.mjs
+          node scripts/check-ocr-monomers-vocabulary.mjs
       - name: Test genetic crosses practice
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support

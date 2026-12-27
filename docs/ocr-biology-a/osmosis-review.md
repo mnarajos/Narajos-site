@@ -55,3 +55,10 @@ snapshot; the displayed working tip is original practice tied to the OCR
 specification and a named marking point. Source, pilot, animations, questions,
 generator and word help are included in the paired-source gate. No OCR work
 has been merged.
+
+The original lesson also links to a separate plant-tissue water-potential
+simulation and a ten-task practical pilot. Their complete source is now copied
+to `water-practical-source.json` and `source-code/water-potential.html`, with
+its dependencies recorded. They still need OCR-specific adaptation and testing;
+the existing osmosis route remains In development until that related work and
+its scientific review are finished.

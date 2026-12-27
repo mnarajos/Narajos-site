@@ -1,0 +1,228 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.5(c)",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "pilot": {
+    "practicalId": "practical-4",
+    "pageHeadingId": "membrane-page-heading",
+    "topicHref": "#topic-a2",
+    "storagePrefix": "narajos.membrane-rp4.pilot.v1.",
+    "tasks": {
+      "revise-barriers": {
+        "route": "revise",
+        "title": "Trace the pigment",
+        "intro": "<p>In a temperature investigation, pigment leaves the vacuole of a beetroot cell and enters the surrounding water.</p>",
+        "prompt": "Which membranes does pigment cross on its way out of an intact cell?",
+        "kind": "choice",
+        "choices": [
+          [
+            "both",
+            "The tonoplast, then the cell-surface membrane"
+          ],
+          [
+            "surface",
+            "The cell-surface membrane only"
+          ],
+          [
+            "wall",
+            "The cell wall only"
+          ]
+        ],
+        "answer": "both",
+        "hints": [
+          "Start with the pigment in the vacuole and trace its path out of the cell."
+        ],
+        "correct": "The vacuole is surrounded by the tonoplast. Pigment leaving the cell also crosses its cell-surface membrane; the cell wall lies outside it.",
+        "retry": "Start at the vacuole, then consider the boundary of the whole cell. Try again.",
+        "model": "Pigment crosses the tonoplast and then the cell-surface membrane on its way from the vacuole into the surrounding solution.",
+        "next": "revise-method"
+      },
+      "revise-method": {
+        "route": "revise",
+        "title": "Compare temperature treatments",
+        "intro": "<p>Equal-sized beetroot discs are treated for 10 minutes in equal volumes of distilled water. These simulated results use the same wavelength and clean matched cuvettes. Assume comparable pigment stability and no interfering absorbers.</p><div class=\"osm-table-wrap\" role=\"region\" tabindex=\"0\" aria-label=\"Temperature and disc preparation\"><table><caption>Temperature and disc preparation</caption><thead><tr><th scope=\"col\">Tube</th><th scope=\"col\">Water bath / °C</th><th scope=\"col\">Disc</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><td>P</td><td>25</td><td>Rinsed</td><td>0.10</td></tr><tr><td>Q</td><td>55</td><td>Unrinsed</td><td>0.69</td></tr><tr><td>R</td><td>55</td><td>Rinsed</td><td>0.44</td></tr></tbody></table></div>",
+        "prompt": "Which pair gives the fairest comparison of temperature?",
+        "kind": "choice",
+        "choices": [
+          [
+            "pq",
+            "P and Q"
+          ],
+          [
+            "pr",
+            "P and R"
+          ],
+          [
+            "qr",
+            "Q and R"
+          ]
+        ],
+        "answer": "pr",
+        "hints": [
+          "The cuvettes are matched. What should change, and what else could affect the pigment readings?"
+        ],
+        "correct": "P and R differ in temperature but both discs were rinsed. Rinsing removes pigment already released by cutting, which could otherwise add to the reading.",
+        "retry": "Choose different temperatures while keeping rinsing the same. Pigment released by cutting can affect an unrinsed disc's result.",
+        "model": "P and R: both discs were rinsed and their temperatures differ. P and Q also differ in rinsing, while Q and R have the same temperature.",
+        "next": "revise-evidence"
+      },
+      "revise-evidence": {
+        "route": "revise",
+        "title": "Interpret the reading",
+        "intro": "<p>In the matched-volume comparison, the rinsed 55 °C disc gives an absorbance of 0.44 and the rinsed 25 °C disc gives 0.10. Assume appropriate blanks, matched optical conditions, comparable pigment stability and no interfering absorbers.</p>",
+        "prompt": "What can these readings support?",
+        "kind": "choice",
+        "choices": [
+          [
+            "release",
+            "The reading supports greater pigment release at 55 °C; it does not identify which membrane changed first"
+          ],
+          [
+            "tonoplast",
+            "Only the tonoplast became permeable at 55 °C"
+          ],
+          [
+            "surface",
+            "The cell-surface membrane failed before the tonoplast"
+          ]
+        ],
+        "answer": "release",
+        "hints": [
+          "Consider what the colorimeter measures in the surrounding solution and what it cannot observe inside cells."
+        ],
+        "correct": "Greater absorbance is evidence of more pigment in the water under these conditions. Equal volumes allow a comparison of pigment released, but the reading does not identify which membrane changed first.",
+        "retry": "Absorbance measures light absorbed by the solution, not individual membranes. Consider the matched volumes too.",
+        "model": "The reading supports greater pigment release into the equal volume of water at the warmer temperature under the stated assumptions. Absorbance cannot distinguish which membrane changed or failed first.",
+        "next": "revise-transfer"
+      },
+      "revise-transfer": {
+        "route": "revise",
+        "title": "Apply the method to ethanol",
+        "intro": "<p>A second investigation varies the concentration of ethanol in water around equal-sized rinsed beetroot discs. It is separate from the temperature investigation.</p>",
+        "prompt": "Which design best isolates the effect of ethanol concentration?",
+        "kind": "choice",
+        "choices": [
+          [
+            "matched",
+            "Keep temperature and exposure time constant, use equal solution volumes and appropriate matched blanks"
+          ],
+          [
+            "both",
+            "Increase temperature as ethanol concentration increases"
+          ],
+          [
+            "unrinsed",
+            "Use unrinsed discs and vary exposure time with concentration"
+          ]
+        ],
+        "answer": "matched",
+        "hints": [
+          "When comparing pigment release, change one named variable and consider exposure conditions and the solution used to zero the instrument."
+        ],
+        "correct": "Changing ethanol concentration while controlling temperature, time and volume makes a fairer comparison. Appropriate blanks matched to the solutions account for their optical contribution.",
+        "retry": "Do not change temperature or time along with ethanol concentration. Consider the blank as well as the treatment.",
+        "model": "Vary ethanol concentration in water while controlling temperature, exposure time, disc size and solution volume; use appropriate matched blanks. This is a separate investigation from varying temperature in water.",
+        "next": null
+      },
+      "learn-reteach": {
+        "route": "learn",
+        "title": "Revisit membrane permeability",
+        "intro": "<p class=\"osm-eyebrow\">Reteach</p><p>Beetroot betalain is stored in the vacuole. Pigment escaping an intact cell crosses the vacuolar membrane (tonoplast) and then the cell-surface membrane before entering the surrounding solution. The cell wall is outside the cell-surface membrane.</p><p>Rinse equal-sized pieces after cutting to remove pigment already released from damaged cells. Place them in equal volumes of distilled water for the same time at different water-bath temperatures. Remove the pieces, bring liquids to the same measurement temperature and use clean matched cuvettes. Zero the colorimeter with distilled water and measure absorbance at the same wavelength.</p><p>Under matched optical conditions, greater absorbance is evidence of greater pigment concentration, provided pigment stability is comparable and other absorbers do not interfere. With equal volumes this supports a comparison of pigment released; the reading alone cannot identify which membrane changed or failed first. High temperatures can disrupt membrane structure, increasing leakage.</p><p>For an ethanol concentration investigation, vary ethanol concentration instead and keep temperature and exposure time controlled. Use appropriate blanks matched to each solution and optical conditions; this is a different method from the water-bath comparison.</p>",
+        "prompt": "A rinsed disc releases pigment into water. Which two membranes did pigment from its vacuoles cross to leave intact cells?",
+        "kind": "choice",
+        "choices": [
+          [
+            "both",
+            "Tonoplast and cell-surface membrane"
+          ],
+          [
+            "one",
+            "Cell-surface membrane only"
+          ],
+          [
+            "wall",
+            "Cell wall only"
+          ]
+        ],
+        "answer": "both",
+        "hints": [
+          "Trace the pigment from the vacuole through the boundary of the cell."
+        ],
+        "correct": "Pigment crosses the tonoplast and the cell-surface membrane before entering the surrounding water.",
+        "retry": "The vacuole has its own membrane as well as the membrane around the cell.",
+        "model": "The tonoplast around the vacuole and the cell-surface membrane around the cell.",
+        "next": null
+      }
+    },
+    "routeInfo": {
+      "learn": {
+        "title": "Reteach",
+        "description": "Revisit pigment leakage and fair comparisons.",
+        "first": "learn-reteach"
+      },
+      "revise": {
+        "title": "Revise",
+        "description": "Retrieve and apply the beetroot permeability practical.",
+        "first": "revise-barriers"
+      }
+    },
+    "teaching": "<p>Beetroot betalain is stored in the vacuole. Pigment escaping an intact cell crosses the vacuolar membrane (tonoplast) and then the cell-surface membrane before entering the surrounding solution. The cell wall is outside the cell-surface membrane.</p><p>Rinse equal-sized pieces after cutting to remove pigment already released from damaged cells. Place them in equal volumes of distilled water for the same time at different water-bath temperatures. Remove the pieces, bring liquids to the same measurement temperature and use clean matched cuvettes. Zero the colorimeter with distilled water and measure absorbance at the same wavelength.</p><p>Under matched optical conditions, greater absorbance is evidence of greater pigment concentration, provided pigment stability is comparable and other absorbers do not interfere. With equal volumes this supports a comparison of pigment released; the reading alone cannot identify which membrane changed or failed first. High temperatures can disrupt membrane structure, increasing leakage.</p><p>For an ethanol concentration investigation, vary ethanol concentration instead and keep temperature and exposure time controlled. Use appropriate blanks matched to each solution and optical conditions; this is a different method from the water-bath comparison.</p>",
+    "preserveReturnWhenCurrent": true,
+    "hintTerms": {
+      "revise-barriers": [
+        "pigment",
+        "pigment"
+      ],
+      "revise-method": [
+        "cuvette",
+        "cuvettes"
+      ],
+      "revise-evidence": [
+        "colorimeter",
+        "colorimeter"
+      ],
+      "revise-transfer": [
+        "pigment",
+        "pigment"
+      ]
+    },
+    "wordHelpTargets": {
+      "revise-barriers": [
+        "tonoplast"
+      ],
+      "revise-evidence": [
+        "absorbance"
+      ],
+      "revise-transfer": [
+        "colorimeter-blank"
+      ],
+      "learn-reteach": [
+        "tonoplast"
+      ]
+    },
+    "incidentalTerms": [
+      "pigment",
+      "cuvette",
+      "colorimeter"
+    ],
+    "previousTask": {
+      "revise-method": "revise-barriers",
+      "revise-evidence": "revise-method",
+      "revise-transfer": "revise-evidence"
+    },
+    "targetedTeaching": "<p>Beetroot betalain is stored in the vacuole. Pigment escaping an intact cell crosses the vacuolar membrane (tonoplast) and then the cell-surface membrane before entering the surrounding solution. The cell wall is outside the cell-surface membrane.</p><p>Rinse equal-sized pieces after cutting to remove pigment already released from damaged cells. Place them in equal volumes of distilled water for the same time at different water-bath temperatures. Remove the pieces, bring liquids to the same measurement temperature and use clean matched cuvettes. Zero the colorimeter with distilled water and measure absorbance at the same wavelength.</p><p>Under matched optical conditions, greater absorbance is evidence of greater pigment concentration, provided pigment stability is comparable and other absorbers do not interfere. With equal volumes this supports a comparison of pigment released; the reading alone cannot identify which membrane changed or failed first. High temperatures can disrupt membrane structure, increasing leakage.</p><p>For an ethanol concentration investigation, vary ethanol concentration instead and keep temperature and exposure time controlled. Use appropriate blanks matched to each solution and optical conditions; this is a different method from the water-bath comparison.</p>",
+    "pilotSource": "(function () {\n  \"use strict\";\n\n  // Temperature in water is the existing site's colorimeter method. Ethanol\n  // concentration is a separate investigation with its own matched blanks.\n  const teaching = `<p>Beetroot betalain is stored in the vacuole. Pigment escaping an intact cell crosses the vacuolar membrane (tonoplast) and then the cell-surface membrane before entering the surrounding solution. The cell wall is outside the cell-surface membrane.</p><p>Rinse equal-sized pieces after cutting to remove pigment already released from damaged cells. Place them in equal volumes of distilled water for the same time at different water-bath temperatures. Remove the pieces, bring liquids to the same measurement temperature and use clean matched cuvettes. Zero the colorimeter with distilled water and measure absorbance at the same wavelength.</p><p>Under matched optical conditions, greater absorbance is evidence of greater pigment concentration, provided pigment stability is comparable and other absorbers do not interfere. With equal volumes this supports a comparison of pigment released; the reading alone cannot identify which membrane changed or failed first. High temperatures can disrupt membrane structure, increasing leakage.</p><p>For an ethanol concentration investigation, vary ethanol concentration instead and keep temperature and exposure time controlled. Use appropriate blanks matched to each solution and optical conditions; this is a different method from the water-bath comparison.</p>`;\n  const tasks = {\n    \"revise-barriers\": {\n      route: \"revise\", title: \"Trace the pigment\", intro: `<p>In a temperature investigation, pigment leaves the vacuole of a beetroot cell and enters the surrounding water.</p>`,\n      prompt: \"Which membranes does pigment cross on its way out of an intact cell?\", kind: \"choice\",\n      choices: [[\"both\", \"The tonoplast, then the cell-surface membrane\"], [\"surface\", \"The cell-surface membrane only\"], [\"wall\", \"The cell wall only\"]], answer: \"both\",\n      hints: [\"Start with the pigment in the vacuole and trace its path out of the cell.\"],\n      correct: \"The vacuole is surrounded by the tonoplast. Pigment leaving the cell also crosses its cell-surface membrane; the cell wall lies outside it.\",\n      retry: \"Start at the vacuole, then consider the boundary of the whole cell. Try again.\",\n      model: \"Pigment crosses the tonoplast and then the cell-surface membrane on its way from the vacuole into the surrounding solution.\", next: \"revise-method\"\n    },\n    \"revise-method\": {\n      route: \"revise\", title: \"Compare temperature treatments\", intro: `<p>Equal-sized beetroot discs are treated for 10 minutes in equal volumes of distilled water. These simulated results use the same wavelength and clean matched cuvettes. Assume comparable pigment stability and no interfering absorbers.</p><div class=\"osm-table-wrap\" role=\"region\" tabindex=\"0\" aria-label=\"Temperature and disc preparation\"><table><caption>Temperature and disc preparation</caption><thead><tr><th scope=\"col\">Tube</th><th scope=\"col\">Water bath / °C</th><th scope=\"col\">Disc</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><td>P</td><td>25</td><td>Rinsed</td><td>0.10</td></tr><tr><td>Q</td><td>55</td><td>Unrinsed</td><td>0.69</td></tr><tr><td>R</td><td>55</td><td>Rinsed</td><td>0.44</td></tr></tbody></table></div>`,\n      prompt: \"Which pair gives the fairest comparison of temperature?\", kind: \"choice\",\n      choices: [[\"pq\", \"P and Q\"], [\"pr\", \"P and R\"], [\"qr\", \"Q and R\"]], answer: \"pr\",\n      hints: [\"The cuvettes are matched. What should change, and what else could affect the pigment readings?\"],\n      correct: \"P and R differ in temperature but both discs were rinsed. Rinsing removes pigment already released by cutting, which could otherwise add to the reading.\",\n      retry: \"Choose different temperatures while keeping rinsing the same. Pigment released by cutting can affect an unrinsed disc's result.\",\n      model: \"P and R: both discs were rinsed and their temperatures differ. P and Q also differ in rinsing, while Q and R have the same temperature.\", next: \"revise-evidence\"\n    },\n    \"revise-evidence\": {\n      route: \"revise\", title: \"Interpret the reading\", intro: `<p>In the matched-volume comparison, the rinsed 55 °C disc gives an absorbance of 0.44 and the rinsed 25 °C disc gives 0.10. Assume appropriate blanks, matched optical conditions, comparable pigment stability and no interfering absorbers.</p>`,\n      prompt: \"What can these readings support?\", kind: \"choice\",\n      choices: [[\"release\", \"The reading supports greater pigment release at 55 °C; it does not identify which membrane changed first\"], [\"tonoplast\", \"Only the tonoplast became permeable at 55 °C\"], [\"surface\", \"The cell-surface membrane failed before the tonoplast\"]], answer: \"release\",\n      hints: [\"Consider what the colorimeter measures in the surrounding solution and what it cannot observe inside cells.\"],\n      correct: \"Greater absorbance is evidence of more pigment in the water under these conditions. Equal volumes allow a comparison of pigment released, but the reading does not identify which membrane changed first.\",\n      retry: \"Absorbance measures light absorbed by the solution, not individual membranes. Consider the matched volumes too.\",\n      model: \"The reading supports greater pigment release into the equal volume of water at the warmer temperature under the stated assumptions. Absorbance cannot distinguish which membrane changed or failed first.\", next: \"revise-transfer\"\n    },\n    \"revise-transfer\": {\n      route: \"revise\", title: \"Apply the method to ethanol\", intro: `<p>A second investigation varies the concentration of ethanol in water around equal-sized rinsed beetroot discs. It is separate from the temperature investigation.</p>`,\n      prompt: \"Which design best isolates the effect of ethanol concentration?\", kind: \"choice\",\n      choices: [[\"matched\", \"Keep temperature and exposure time constant, use equal solution volumes and appropriate matched blanks\"], [\"both\", \"Increase temperature as ethanol concentration increases\"], [\"unrinsed\", \"Use unrinsed discs and vary exposure time with concentration\"]], answer: \"matched\",\n      hints: [\"When comparing pigment release, change one named variable and consider exposure conditions and the solution used to zero the instrument.\"],\n      correct: \"Changing ethanol concentration while controlling temperature, time and volume makes a fairer comparison. Appropriate blanks matched to the solutions account for their optical contribution.\",\n      retry: \"Do not change temperature or time along with ethanol concentration. Consider the blank as well as the treatment.\",\n      model: \"Vary ethanol concentration in water while controlling temperature, exposure time, disc size and solution volume; use appropriate matched blanks. This is a separate investigation from varying temperature in water.\", next: null\n    },\n    \"learn-reteach\": {\n      route: \"learn\", title: \"Revisit membrane permeability\", intro: `<p class=\"osm-eyebrow\">Reteach</p>${teaching}`,\n      prompt: \"A rinsed disc releases pigment into water. Which two membranes did pigment from its vacuoles cross to leave intact cells?\", kind: \"choice\",\n      choices: [[\"both\", \"Tonoplast and cell-surface membrane\"], [\"one\", \"Cell-surface membrane only\"], [\"wall\", \"Cell wall only\"]], answer: \"both\",\n      hints: [\"Trace the pigment from the vacuole through the boundary of the cell.\"],\n      correct: \"Pigment crosses the tonoplast and the cell-surface membrane before entering the surrounding water.\",\n      retry: \"The vacuole has its own membrane as well as the membrane around the cell.\",\n      model: \"The tonoplast around the vacuole and the cell-surface membrane around the cell.\", next: null\n    }\n  };\n  // Hint links explain incidental vocabulary only. The definitions of the\n  // assessed barriers, reading and blank remain unavailable before Help.\n  const hintTerms = {\n    \"revise-barriers\": [\"pigment\", \"pigment\"],\n    \"revise-method\": [\"cuvette\", \"cuvettes\"],\n    \"revise-evidence\": [\"colorimeter\", \"colorimeter\"],\n    \"revise-transfer\": [\"pigment\", \"pigment\"]\n  };\n  const wordHelpTargets = {\n    \"revise-barriers\": [\"tonoplast\"],\n    \"revise-evidence\": [\"absorbance\"],\n    \"revise-transfer\": [\"colorimeter-blank\"],\n    \"learn-reteach\": [\"tonoplast\"]\n  };\n  const routeInfo = {\n    learn: { title: \"Reteach\", description: \"Revisit pigment leakage and fair comparisons.\", first: \"learn-reteach\" },\n    revise: { title: \"Revise\", description: \"Retrieve and apply the beetroot permeability practical.\", first: \"revise-barriers\" }\n  };\n  window.MembranePilot = window.NarajosLearningPilot.create({\n    practicalId: \"practical-4\", pageHeadingId: \"membrane-page-heading\", topicHref: \"#topic-a2\",\n    storagePrefix: \"narajos.membrane-rp4.pilot.v1.\", tasks, routeInfo, teaching,\n    preserveReturnWhenCurrent: true,\n    hintTerms, wordHelpTargets, incidentalTerms: [\"pigment\", \"cuvette\", \"colorimeter\"],\n    previousTask: { \"revise-method\": \"revise-barriers\", \"revise-evidence\": \"revise-method\", \"revise-transfer\": \"revise-evidence\" },\n    reteachTarget: () => \"learn-reteach\",\n    targetedTeaching: () => teaching\n  });\n})();\n"
+  },
+  "sourceFileHashes": {
+    "public/alevel/beetroot/index.html": "d5fee266daa91b8f5c95d416b308e935f8593ecab0e2716edfe14ff7bf05be21",
+    "public/alevel/beetroot/investigation.css": "f15f34e0de1d6bb809cc83207965ddbf222f352f41c47be450366cb02de89151",
+    "public/alevel/membrane-pilot.js": "c1efd5b8be7ff8c08352d72e9dcf2566e755eb7516e49415ac528274c816c098",
+    "public/alevel/learning-pilot.js": "10ec539b3b0f93f55be45538e62dc8a04b7d56af5d10986409dc0a7430c78204",
+    "public/alevel/practical-route-shell.css": "c084d38d8251859ab200b109e687044fe436306651dc5af2a21e2a3545a5f034",
+    "public/assets/sim-help.js": "5821ea45930928475db9fc165fa7b20a06e047a6f0ab847cbc89fa182b866caf",
+    "public/assets/sim-help.css": "00af4048bd4343eda78480ff1628fc9462913b721d78839c94727956e36eacfd",
+    "public/assets/learning-feedback.js": "fb65644fb4cb92701ca77f8fc552ba3217ecbe6452de25e53e21f33ccda610a7",
+    "public/assets/learning-feedback.css": "5a6030e7ae52256376ed91020859f4a39780c1bc123b08b60cd31e8c2d6d8013"
+  }
+}
