@@ -1,0 +1,25 @@
+# Polysaccharides: OCR working review
+
+The full AQA source lesson has been preserved in
+`data/ocr-biology-a/module2/polysac-source.json`: its teaching, 17 original
+Revise questions, an additional photo question and the photo's attribution,
+figures, exam support and seven word-help entries. The captured source has no
+separate Challenge set; do not describe one as copied or silently omit a
+Challenge when building the OCR lesson.
+
+OCR H420 specification v4.1 2.1.2(e–g) requires glycosidic-bond synthesis and
+breakdown; the structures of amylose, amylopectin, glycogen and cellulose; and
+how their structures and properties relate to their functions. Review each
+original question and feedback, including the photo, against that scope.
+
+In the source, question 10 says starch is “coiled and branched” without
+distinguishing its components. When adapting, make clear that amylose is
+unbranched and coiled, while amylopectin is branched. The source's question 17
+claims that two separate lists always score nothing; remove that blanket marking
+claim unless supported by the specific OCR question and mark scheme. These are
+identified for adaptation, not yet approved changes.
+
+A complete OCR working lesson still needs the copied Learn and Revise material,
+word help, figure and photo, any linked activities, an appropriate Challenge,
+individual science review and evidence, and mobile, accessibility and progress
+checks. It remains In development until that work is complete.
