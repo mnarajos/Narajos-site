@@ -8,4 +8,17 @@ rep('  if(t.fmt)h+=`<p class="spec">', '  if(!res)h+=`<p class="spec">${t.unit==
 rep('ST.wr[key]="Type a number. Standard form such as 7.8 × 10^-3 or 7.8e-3 is fine.";', 'ST.wr[key]=t.unit==="(no units)"?"Rf has no units. Type the number.":"Check the unit: the answer is in "+t.unit+". Type the number.";');
 rep('J.feedback="Enter a number for Rf.";', 'J.feedback="Rf has no units. Type the number.";');
 rep('<label class="numlab" for="rf-answer">Rf (to 2 decimal places)</label>', '<label class="numlab" for="rf-answer">Rf (to 2 decimal places)</label><p class="spec">Rf has no units. Type the number.</p>');
+// Distinguish this simulated setup from what every real ink or tube must do.
+rep("The ink runs and separates into coloured bands that mix with the pigment spots","In this model, the ink runs and separates into coloured bands that mix with the pigment spots");
+rep("Ink is a mixture of dyes. Do dyes dissolve in this solvent?","Some inks contain dyes that dissolve in this solvent. What does the model show?");
+rep("Ink dyes dissolve in the solvent and are separated too; pencil (graphite) does not dissolve","Soluble ink dyes can dissolve in the solvent and separate too; pencil graphite does not dissolve");
+rep("Ink dyes dissolve and separate, contaminating the chromatogram.","Soluble ink dyes can dissolve and separate, contaminating the chromatogram.");
+rep("Ink dissolves and contaminates the chromatogram.","Soluble ink dyes can dissolve and contaminate the chromatogram.");
+rep("ink contains dyes that would dissolve and separate, contaminating the chromatogram.","some ink dyes can dissolve and separate, contaminating the chromatogram.");
+rep("Keep the bung on so the air in the tube stays saturated with solvent vapour.","Keeping the bung on helps maintain solvent vapour in the tube and reduces evaporation.");
+rep("Petroleum ether and propanone evaporate fast, and the pigments break down in light.","Petroleum ether and propanone evaporate fast, and pigments can fade or break down in light.");
+rep("Ink would dissolve and separate, contaminating the chromatogram","Soluble ink dyes can dissolve and separate, contaminating the chromatogram");
+rep("The amount affects how dark a spot is, not how far it travels.","In this simplified model, amount affects spot darkness rather than its Rf; overloaded samples can distort real spots.");
+rep("The amount affects how dark the spots are, not their Rf.","In this simplified model, amount affects spot darkness rather than Rf; avoid overloading real samples.");
+rep("Rf is a ratio, so time and amount do not need to match. Solvent, paper, technique and measuring point all do.","Exact run times and sample masses need not match for Rf. Use comparable conditions and avoid overloading the spot; solvent, paper, technique and measuring points matter.");
 const dir='public/ocr-biology-a/module2/chromatography/practical/',path=dir+'index.html';if(process.argv.includes('--verify'))assert.equal(readFileSync(path,'utf8'),html);else{mkdirSync(dir,{recursive:true});writeFileSync(path,html);}console.log('OCR chromatography simulation '+(process.argv.includes('--verify')?'verified':'copied')+'.');
