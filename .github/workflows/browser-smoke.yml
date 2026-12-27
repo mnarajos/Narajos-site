@@ -777,6 +777,7 @@ jobs:
           node scripts/check-ocr-water-lesson-revise-bank.mjs
           node scripts/check-ocr-replication-browser.mjs
           node scripts/check-ocr-replication-exam-tips.mjs
+          node scripts/check-ocr-restored-exam-traps.mjs
           node scripts/check-ocr-replication-revise-bank.mjs
           node scripts/check-ocr-gene-expression-browser.mjs
           node scripts/check-ocr-gene-expression-revise-bank.mjs

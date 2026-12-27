@@ -76,6 +76,7 @@ jobs:
           node scripts/build-ocr-replication-vocabulary.mjs --verify
           node scripts/check-ocr-replication-working-copy.mjs
           node scripts/check-ocr-source-exam-notes.mjs
+          node scripts/check-ocr-source-exam-traps.mjs
           node scripts/check-ocr-water-lesson-working-copy.mjs
           node scripts/build-ocr-enzyme-factors-vocabulary.mjs --verify
           node scripts/check-ocr-enzyme-factors-working-copy.mjs
@@ -118,7 +119,9 @@ jobs:
           node scripts/ocr-root-tip-source-copy.mjs --verify
           node scripts/ocr-mitosis-support-copy.mjs --verify
       - name: Verify copied model-cell source lesson
-        run: node scripts/ocr-model-cell-source-copy.mjs --verify
+        run: |
+          node scripts/ocr-model-cell-source-copy.mjs --verify
+          node scripts/build-ocr-model-cell-lesson.mjs --verify
       - name: Check diffusion working-copy completeness
         run: node scripts/check-ocr-diffusion-working-copy.mjs
       - name: Check active transport working-copy completeness

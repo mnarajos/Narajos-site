@@ -23,6 +23,29 @@ window.OcrExamTraps = {
       "why": "The ATP-driven pump establishes the proton gradient; movement of protons down it drives sucrose co-transport.",
       "write": "The proton pump uses ATP directly; protons moving down their gradient drive sucrose co-transport against its gradient.",
       "from": "OCR H420/03 June 2025 Q1(c) credits pumping protons and co-transport and does not credit “active transport of sucrose” for that marking point. This is original practice."
+    },
+    {
+      "exam": "Describe how ions are moved across a cell-surface membrane by active transport.",
+      "marks": 2,
+      "pupil": "Ions move from a lower to a higher concentration through channel proteins, using ATP.",
+      "ask": "Which change is needed?",
+      "opts": [
+        "Change ‘ATP’ to ‘kinetic energy’",
+        "Change ‘channel’ to ‘carrier’",
+        "Change ‘lower to a higher’ to ‘higher to a lower’",
+        "Change ‘ions’ to ‘water molecules’"
+      ],
+      "a": 1,
+      "fb": [
+        "Active transport uses energy from the hydrolysis of ATP.",
+        null,
+        "Active transport moves substances against the concentration gradient.",
+        "Water moves by osmosis, not by active transport."
+      ],
+      "hint": "Which type of protein changes shape when ATP is hydrolysed?",
+      "why": "Channel proteins provide pathways for facilitated diffusion; active transport in this example uses carrier proteins to move ions against their gradient.",
+      "write": "Ions are moved against the concentration gradient by carrier proteins, using ATP.",
+      "from": "AQA report and mark scheme, June 2024, Paper 1: ‘channel protein’ was rejected for active transport."
     }
   ]
 };

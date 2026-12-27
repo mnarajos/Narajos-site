@@ -20,6 +20,13 @@ OCR work merely because an initial coverage addition exists.
 
 ## Review notes
 
+- Source exam-practice audit: restored 16 original exercises across 15 lessons
+  alongside the OCR-specific questions, adapting wording where board-specific
+  marking claims or scientific assumptions needed qualification. All 28 source
+  exam-practice items are now present with their underlying source metadata.
+  The restored exercises passed question navigation, correct feedback, source
+  privacy and layout checks at 390/1280 px. The pinned originals are unchanged.
+
 - Source exam-note audit: restored the copied note points in the collapsed take-home
   sections for osmosis, nucleic acids, active transport, ATP, mitosis, enzymes
   and transcription, with OCR-appropriate scientific wording. The meiosis note
