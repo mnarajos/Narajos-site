@@ -58,3 +58,9 @@ have linked practical or independent-practice material (including the enzyme
 investigation), which must also be copied in full before adaptation. A missing
 `challenge` set in a snapshot means no set was registered in that challenge
 engine; it does not prove there is no separate linked activity.
+
+The AQA glucose-calibration investigation and its eight supporting files are
+also preserved in `glucose-calibration-source.json` and its source-code folder.
+This is an unchecked source copy, including its original data attribution, not
+yet an OCR activity. Its route, wording, storage and science must be adapted and
+tested before it can be used in the OCR working lesson.
