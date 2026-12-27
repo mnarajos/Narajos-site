@@ -16,6 +16,7 @@ replace('<h1>Glucose calibration curve</h1>','<h1>Glucose calibration curve</h1>
 html=html.replaceAll('/alevel/#catchup-a6-glucal','/ocr-biology-a/module2/tests/').replaceAll('/alevel/#practical-11-practice','/ocr-biology-a/module2/tests/');
 html=html.replaceAll('href="/ocr-biology-a/module2/tests/">Worked practice</a>','href="/ocr-biology-a/module2/tests/">Biochemical tests lesson</a>');
 replace('const SKEY="kst-rp11-v3";','const SKEY="narajos.ocr-a.biology.tests.calibration.v1";');
+replace("Qualitative (ordinary) Benedict's gives a brick-red precipitate: this is the result to expect in most questions.","Qualitative (ordinary) Benedict's can give a coloured precipitate ranging from green to brick-red, depending on concentration and conditions.");
 // Preserve the complete multi-select sets; the source's five-option single-choice
 // task is reduced to four, with the fifth option's teaching retained in feedback.
 for(const tail of [

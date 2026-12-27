@@ -6,9 +6,17 @@ const draft=JSON.parse(readFileSync('data/ocr-biology-a/module2/tests-review.jso
 assert.equal(draft.status,'working-copy-not-for-learner-display');
 assert.equal(draft.sourceCommit,source.sourceCommit);
 assert.deepEqual(draft.questions.slice(0,source.revise.length).map(q=>q.t),source.revise.map(q=>q.t));
-const photoQuestions=structuredClone(draft.questions.slice(source.revise.length));photoQuestions[0].fb=source.photoQuestions[0].fb;photoQuestions[0].why=source.photoQuestions[0].why;assert.deepEqual(photoQuestions,source.photoQuestions);
+const photoQuestions=structuredClone(draft.questions.slice(source.revise.length));photoQuestions[0].q=source.photoQuestions[0].q;photoQuestions[0].fb=source.photoQuestions[0].fb;photoQuestions[0].why=source.photoQuestions[0].why;assert.deepEqual(photoQuestions,source.photoQuestions);
+assert.match(draft.questions[source.revise.length].q,/instrument-based numerical estimate/);
 assert.deepEqual(draft.photos,source.photos);
-const comparable=structuredClone(draft.challenge);comparable.tasks['te-read'].correct=source.challenge.tasks['te-read'].correct;assert.deepEqual(comparable,source.challenge);assert.doesNotMatch(JSON.stringify(draft.challenge),/required practical/i);
+const comparable=structuredClone(draft.challenge);
+comparable.teaching=source.challenge.teaching;
+for(const field of ['prompt','correct','model'])comparable.tasks['te-sucrose'][field]=source.challenge.tasks['te-sucrose'][field];
+for(const field of ['intro','correct'])comparable.tasks['te-read'][field]=source.challenge.tasks['te-read'][field];
+assert.deepEqual(comparable,source.challenge);
+assert.match(draft.challenge.tasks['te-sucrose'].correct,/does not identify sucrose specifically/);
+assert.match(draft.challenge.tasks['te-read'].intro,/simulated example/);
+assert.doesNotMatch(JSON.stringify(draft.challenge),/required practical/i);
 assert.equal(draft.questionEvidence.length,draft.questions.length);
 
 assert.ok(draft.remaining.length);

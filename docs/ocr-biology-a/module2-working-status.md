@@ -41,6 +41,19 @@ OCR work merely because an initial coverage addition exists.
   about detectable amounts and comparable tests, and distinguished visual
   colour estimates from calibrated numerical estimates. The dilution
   generator, source figures and linked practicals need further review.
+- Biochemical-tests Challenge: reviewed all seven copied tasks and their
+  calculations. Corrected the implication that the non-reducing-sugar test
+  identifies sucrose specifically, included the range of positive Benedict's
+  colours, and stated the mixing and calibration assumptions for the simulated
+  suspension readings. The linked calibration practical still needs review.
+- Biochemical-tests photograph: checked the contributed glucose-series image
+  against its description. Clarified that its question asks for an
+  instrument-based numerical estimate, because comparing with known standards
+  visually can also give an approximate estimate.
+- Glucose-calibration simulation: corrected the general explanation of a
+  positive qualitative Benedict's test to allow the colour range, while
+  retaining the original method comparison and credited handbook example.
+  The rest of this linked simulation still needs individual review.
 - Diffusion: compared the 15 working Revise positions with OCR 2.1.5(d),
   qualifying direct ATP use, membrane transport routes and the conditions
   needed for increasing membrane area to increase facilitated diffusion.

@@ -33,5 +33,8 @@ is labelled In development.
 The copied simulated graph uses quantitative Benedict's reagent and reports
 absorbance of the liquid above the precipitate; its plotted values give 5 mmol
 dm⁻³ at 0.55 and 8 mmol dm⁻³ at 0.37. This is distinct from the separately
-illustrated qualitative Benedict's suspension in Challenge, whose procedure
-still needs individual scientific review.
+illustrated qualitative Benedict's suspension in Challenge. Its simulated
+readings now state the mixing and measurement assumptions; the seven Challenge
+tasks and contributed glucose-series photograph have had an initial review.
+The remaining calibration simulation and its linked activities still need
+individual review.
