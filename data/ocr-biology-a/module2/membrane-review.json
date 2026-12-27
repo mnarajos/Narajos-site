@@ -794,7 +794,7 @@
     }
   },
   "challenge": {
-    "teaching": "<p>Membranes follow the fluid-mosaic model: a phospholipid bilayer (fluid, because phospholipids move) with proteins scattered through it (a mosaic). Glycoproteins and glycolipids act as receptors and in recognition; cholesterol restricts phospholipid movement, making the membrane more stable. In a beetroot membrane investigation, damaged membranes let more red pigment leak from beetroot, measured with a colorimeter.</p>",
+    "teaching": "<p>Membranes follow the fluid-mosaic model: a phospholipid bilayer (fluid, because phospholipids move) with proteins scattered through it (a mosaic). Some glycoproteins and glycolipids act as receptors or in cell recognition; cholesterol can restrict phospholipid movement and help stabilise the membrane. In a beetroot membrane investigation, damaged membranes let more red pigment leak from beetroot, measured with a colorimeter.</p>",
     "tasks": {
       "me-fluid": {
         "route": "challenge",
@@ -888,7 +888,7 @@
         "hints": [
           "What happens to phospholipids and to proteins as temperature rises?"
         ],
-        "criteria": "<p>Review points:</p><ul><li>Phospholipids gain kinetic energy and move more, so the membrane becomes more permeable / fluid.</li><li>Membrane proteins denature (at high temperature), leaving gaps.</li><li>So pigment (from the vacuole) leaks out more easily, giving higher absorbance.</li></ul>",
+        "criteria": "<p>Review points:</p><ul><li>Phospholipids gain kinetic energy and move more, so the membrane becomes more permeable / fluid.</li><li>At high temperatures, membrane proteins may denature, disrupting membrane structure and increasing permeability.</li><li>Pigment from the vacuole passes through the vacuolar and cell-surface membranes more easily, giving higher absorbance.</li></ul>",
         "model": "At higher temperature, phospholipids move more, so membranes can become more permeable. High temperatures can denature membrane proteins and increase permeability. More red pigment leaks out, so absorbance is higher.",
         "next": "me-control"
       },

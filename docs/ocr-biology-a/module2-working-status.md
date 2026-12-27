@@ -20,6 +20,8 @@ OCR work merely because an initial coverage addition exists.
 
 ## Review notes
 
+- Membrane Challenge: reviewed the seven copied tasks and the simulated beetroot calculations. Qualified the roles of glycoproteins, glycolipids and cholesterol; explained that pigment crosses both the vacuolar and cell-surface membranes, and replaced the unsupported claim that denatured proteins necessarily leave gaps. Source task structure remains intact. Broader lesson and practical review remains open.
+
 - Source exam-practice audit: restored 16 original exercises across 15 lessons
   alongside the OCR-specific questions, adapting wording where board-specific
   marking claims or scientific assumptions needed qualification. All 28 source
