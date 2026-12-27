@@ -16,7 +16,7 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 - **Picking up an unplaced photo.** Notes marked "Possible use" are suggestions for a later chat, not instructions. Not every bank photo that is live was detected: automatic matching misses panels in composite figures and heavy crops, so before using one, search `public/assets/catchup-photos.js`, `public/assets/gcse-learn-photos.js`, `public/alevel/lesson-photos.js`, `public/assets/ks3-catalogue.js` and the project docs for its number or look. Then: credit "Author's own photograph"; follow the Places and blur rules above; confirm any species before naming it; check AQA papers and mark schemes for the wording of the lesson sentence; do not reuse it near another use in the same course; describe only what is visible and do not state a cause that the picture cannot show; and update this file with where it was placed.
 - **Not in the bank.** Videos are in a separate bank, listed in [own-video-bank.md](own-video-bank.md). Nos. 136 to 146, 149, 151 to 159 and 167 are photographs taken through a school microscope (no stain or magnification is recorded; the descriptions say only what is visible). Photographs already on a page as a single file (`public/assets/own-photos/`, nine files plus the eight added in the batch 2 pull request and ten used in GCSE Biology lessons: bracket fungus, sea lettuce, meadow beside new houses, cattle field with hedgerows, moth on pebbledash, stained cells, xylem cells, plant section, antibiotic capsule label and painkiller box) are not duplicated here.
 
-## Files (468 numbers)
+## Files (471 numbers)
 
 | File | Size (px) | What is visible |
 | --- | --- | --- |
@@ -497,3 +497,6 @@ Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as 
 | `own-466.webp` | 960 x 1280 | Two pieces of pink, white and dark speckled rock with large crystals, held in a hand: granite. Possible use: igneous rock and crystal size (KS3 Earth structure). Room behind blurred. Added 26 December 2026. |
 | `own-467.webp` | 960 x 1280 | Another view of the two pieces of granite. Possible use: as above. Room behind blurred. Added 26 December 2026. |
 | `own-468.webp` | 960 x 1280 | Back of the rock with black bulges: rough brown-grey surface with a small patch of shiny crystals (ASK, with no. 463). Room behind blurred. Added 26 December 2026. |
+| `own-469.webp` | 1255 x 1169 | Evening sky with stars, including Orion rising and two bright stars side by side high up (Castor and Pollux), above a dark tree line. A roof edge is cropped out. No place recorded. Added 27 December 2026. |
+| `own-470.webp` | 960 x 1280 | Evening sky full of stars above winter trees: Orion's Belt low left, the Pleiades right, and Jupiter as the brightest point (Jupiter in Taurus dates it to about winter 2024 to 2025). No place recorded. Used: GCSE p8-solar. Added 27 December 2026. |
+| `own-471.webp` | 1280 x 519 | Extension lead with four UK sockets, three in use, red indicator light. Used: GCSE p2-series. Added 27 December 2026. |
