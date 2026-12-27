@@ -187,7 +187,7 @@
     <button class="tab" data-scene="mech" aria-pressed="true">🫀 Cardiac cycle</button>
     <button class="tab" data-scene="elec" aria-pressed="false">⚡ Electrical conduction <span class="yr">Y13</span></button>
   </div>
-  <button type="button" class="ecg-toggle" id="btn-ecg" aria-expanded="false" aria-controls="ecg-panel">Show ECG · optional</button>
+  <button type="button" class="ecg-toggle" id="btn-ecg" aria-expanded="false" aria-controls="ecg-panel">Show ECG</button>
   <div class="level-group">
     <span>Detail</span>
     <div class="level-seg" role="group" aria-label="Complexity level">
@@ -210,7 +210,7 @@
         <canvas id="graph" role="img" aria-label="Cardiac pressure and volume traces. Each line has a distinct pattern and a label."></canvas>
       </div>
       <section class="graphbox" id="ecg-panel" aria-labelledby="ecg-title" hidden>
-        <div class="ghead"><h2 class="t" id="ecg-title">ECG · Optional extension</h2><button type="button" class="ecg-close" id="hide-ecg" aria-label="Hide ECG">Hide</button></div>
+        <div class="ghead"><h2 class="t" id="ecg-title">ECG · Investigate further</h2><button type="button" class="ecg-close" id="hide-ecg" aria-label="Hide ECG">Hide</button></div>
         <p class="ecg-note">Beyond the named AQA Biology requirements. The trace shares the heart's clock; it is a simplified teaching model.</p>
         <canvas id="ecg" role="img" aria-label="Schematic electrocardiogram showing P, QRS and T waves with a time cursor synchronised to the heart animation."></canvas>
       </section>
@@ -544,11 +544,13 @@ function drawValve(c,cx,cy,open01,flowDown,w){
   }
   c.restore();
 }
+/* Grow labels when the heart is scaled down, so they stay readable on phones. */
+function labelScale(){return Math.min(1.45,Math.max(1,1/HVS));}
 function valveBadge(c,x,y,open){
   const txt=open?"OPEN":"SHUT", col=open?OPENCOL:SHUTCOL;
-  c.save();c.font="800 11px system-ui,sans-serif";
+  c.save();const k=labelScale();c.font="800 "+11*k+"px system-ui,sans-serif";
   const w=c.measureText(txt).width+15;
-  c.fillStyle=col;c.beginPath();c.roundRect(x-w/2,y-9.5,w,19,7);c.fill();
+  c.fillStyle=col;c.beginPath();c.roundRect(x-w/2,y-9.5*k,w,19*k,7);c.fill();
   c.fillStyle="#fff";c.textAlign="center";c.textBaseline="middle";
   c.fillText(txt,x,y+0.5);c.restore();
 }
@@ -574,10 +576,10 @@ function chamberFill(kind){
   return clamp(f,0.1,0.95);
 }
 function heartLabel(c,x,y,txt,sz){
-  c.save();c.font="700 "+(sz||12)+"px system-ui,sans-serif";
+  c.save();const k=labelScale();c.font="700 "+(sz||12)*k+"px system-ui,sans-serif";
   const w=c.measureText(txt).width+10;
   c.fillStyle="rgba(9,20,30,.72)";
-  c.beginPath();c.roundRect(x-w/2,y-9,w,17,5);c.fill();
+  c.beginPath();c.roundRect(x-w/2,y-9*k,w,17*k,5);c.fill();
   c.fillStyle="#eaf4ff";c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y);
   c.restore();
 }
@@ -693,13 +695,15 @@ function drawMechOverlay(m){
     heartLabel(hx,166,164,"RA");heartLabel(hx,354,164,"LA");
     heartLabel(hx,172,352,"RV");heartLabel(hx,344,362,"LV");
     // vessel labels sit in clear gaps, not over the vessels or chambers
-    heartLabel(hx,96,34,"vena cava",10);
-    heartLabel(hx,412,34,"pulmonary vein",9);
+    const k=labelScale(), gap=(k-1)*18;
+    heartLabel(hx,96,34-gap,"vena cava",10);
+    heartLabel(hx,412,34-gap,"pulmonary vein",9);
     heartLabel(hx,314,42,"aorta",10);
-    heartLabel(hx,150,54,"pulmonary artery",9);
+    heartLabel(hx,150,54+gap,"pulmonary artery",9);
     // clear colour-coded state badges beside each valve set
-    valveBadge(hx,436,254,m.avOpen); heartLabel(hx,436,235,"AV valves",9);
-    valveBadge(hx,436,204,m.slOpen); heartLabel(hx,436,185,"SL valves",9);
+    const bx=436-(k-1)*20, step=19*k+4;
+    valveBadge(hx,bx,254,m.avOpen); heartLabel(hx,bx,254-step,"AV valves",9);
+    valveBadge(hx,bx,254-2*step,m.slOpen); heartLabel(hx,bx,254-3*step,"SL valves",9);
   }
   if(S.pressOnHeart){
     heartLabel(hx,354,172,Math.round(m.pa)+" mmHg",11);
@@ -1167,7 +1171,7 @@ function setScene(sc){
 function setECG(on){
   S.ecg=!!on;document.body.dataset.ecg=String(S.ecg);
   document.getElementById("ecg-panel").hidden=!S.ecg;
-  const b=document.getElementById("btn-ecg");b.setAttribute("aria-expanded",String(S.ecg));b.textContent=S.ecg?"Hide ECG":"Show ECG · optional";
+  const b=document.getElementById("btn-ecg");b.setAttribute("aria-expanded",String(S.ecg));b.textContent=S.ecg?"Hide ECG":"Show ECG";
   buildLegend();sizeCanvas();updatePanels();
 }
 document.getElementById("btn-ecg").addEventListener("click",()=>setECG(!S.ecg));
