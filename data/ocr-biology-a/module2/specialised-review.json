@@ -10,8 +10,8 @@
       "Cells <b>specialise</b> to carry out a particular job. Their <b>structure is related to their function</b>.",
       "Animal examples: <b>sperm cells</b> (a tail and many mitochondria to swim to the egg), <b>nerve cells</b> (long, with branched connections, to carry electrical impulses), <b>muscle cells</b> (contract; many mitochondria).",
       "Plant examples: <b>root hair cells</b> (large surface area to absorb water and mineral ions), <b>xylem</b> (hollow tubes that carry water and mineral ions), <b>phloem</b> (carry dissolved sugars).",
-      "<b>Erythrocytes</b> transport oxygen using haemoglobin; their biconcave shape gives a large surface area and mature human erythrocytes lack a nucleus. <b>Neutrophils</b> engulf and digest pathogens by phagocytosis.",
-      "<b>Squamous epithelial cells</b> are thin, supporting rapid diffusion. <b>Ciliated epithelial cells</b> move mucus along airways.",
+      "<b>Erythrocytes</b> transport oxygen using haemoglobin; their biconcave shape gives a large surface-area-to-volume ratio, and mature human erythrocytes lack a nucleus, leaving more space for haemoglobin. <b>Neutrophils</b> engulf pathogens by phagocytosis; enzymes in their granules help digest engulfed material.",
+      "<b>Squamous epithelial cells</b> are thin, providing a short diffusion distance. Cilia on <b>ciliated epithelial cells</b> beat to move mucus along airways.",
       "<b>Palisade cells</b> contain many chloroplasts for photosynthesis. <b>Guard cells</b> change shape as their turgor changes, controlling stomatal opening."
     ],
     "gate": "Relate cell structures to their functions and explain how differentiation contributes to tissues.",
@@ -35,7 +35,7 @@
       ],
       [
         "Additional animal cells",
-        "Erythrocytes transport oxygen using haemoglobin; their biconcave shape increases surface area, and mature human erythrocytes lack a nucleus. Neutrophils engulf and digest pathogens by phagocytosis. Thin squamous epithelial cells shorten the diffusion distance, while ciliated epithelial cells move mucus."
+        "Erythrocytes transport oxygen using haemoglobin. Their biconcave shape gives a large surface-area-to-volume ratio for diffusion, and mature human erythrocytes lack a nucleus, leaving more space for haemoglobin. Neutrophils engulf pathogens by phagocytosis; their granules contain enzymes that help digest engulfed material. Thin squamous epithelial cells shorten the diffusion distance, while cilia on ciliated epithelial cells beat to move mucus."
       ],
       [
         "Additional plant cells",
@@ -504,6 +504,44 @@
       "a": 0,
       "why": "Many chloroplasts absorb light for photosynthesis.",
       "hint": "Connect the named cell or level of organisation with its function."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "How does the lack of a nucleus in a mature human erythrocyte help it transport oxygen?",
+      "opts": [
+        "It leaves more space for haemoglobin",
+        "It lets the cell perform photosynthesis",
+        "It allows the cell to engulf bacteria",
+        "It makes the cell produce more DNA"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Erythrocytes do not photosynthesise.",
+        "Engulfing bacteria is a role of phagocytes such as neutrophils.",
+        "Mature human erythrocytes lack a nucleus and do not make more nuclear DNA."
+      ],
+      "why": "Lacking a nucleus leaves more space for haemoglobin, which binds oxygen."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "How do granules in a neutrophil help it destroy engulfed pathogens?",
+      "opts": [
+        "They contain enzymes that help digest the engulfed material",
+        "They contain haemoglobin that binds oxygen",
+        "They make a cellulose cell wall",
+        "They make the neutrophil carry out photosynthesis"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Haemoglobin in erythrocytes transports oxygen.",
+        "Neutrophils are animal cells and have no cellulose cell wall.",
+        "Neutrophils do not photosynthesise."
+      ],
+      "why": "Neutrophil granules contain enzymes that help digest material after it has been engulfed."
     }
   ],
   "photos": {
@@ -657,6 +695,16 @@
       "position": 21,
       "status": "scope-review-in-progress",
       "evidence": "Original OCR-specific practice; H420 v4.1 2.1.6(h–l). Individual review remains open."
+    },
+    {
+      "position": 22,
+      "status": "scope-review-in-progress",
+      "evidence": "Original OCR-specific practice; OCR Biology A H420 v4.1 2.1.6(h), with phagocytosis in 4.1.1. Individual review remains open."
+    },
+    {
+      "position": 23,
+      "status": "scope-review-in-progress",
+      "evidence": "Original OCR-specific practice; OCR Biology A H420 v4.1 2.1.6(h), with phagocytosis in 4.1.1. Individual review remains open."
     }
   ]
 }

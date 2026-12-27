@@ -350,6 +350,12 @@ OCR work merely because an initial coverage addition exists.
 - Specialised-cell photo feedback: replaced the unqualified statement that
   respiration uses oxygen with an explanation that applies to both aerobic
   and anaerobic respiration. The root-hair question and its answer remain.
+- OCR specialised-cell coverage: expanded the copied teaching to explain how
+  erythrocyte shape and absence of a nucleus support oxygen transport, how
+  neutrophil granule enzymes help digest engulfed material, and how cilia move
+  mucus. Added two original practice questions on erythrocytes and neutrophils
+  after all existing question positions. OCR H420 v4.1 2.1.6(h) names these
+  cells; 4.1.1 includes phagocytosis. The lesson remains In development.
 - Differentiation examples: identified the xylem vessels in the credited
   photograph as vessel elements, and scoped the copied repair-and-replacement
   example to adult humans rather than assuming every animal stops growing.
