@@ -208,6 +208,13 @@ OCR work merely because an initial coverage addition exists.
   feedback presents a possible reason for a slower reaction as a suggestion
   and no longer displays an AQA examiner-report reference. Other linked
   activities and the wider lesson review remain open.
+- Polymer pilot enzyme explanations: removed an unsupported blanket claim
+  that an abbreviation is never accepted and changed the comparison task to
+  ask which explanation is more complete, rather than predicting marks without
+  a question-specific scheme. OCR H420/01 June 2024 Q16(c)(ii) credits a
+  complementary active site for its particular question. The copied induced-fit
+  question now describes bond strain as a possible contribution, consistent
+  with its Reteach. Original source and task positions remain unchanged.
 - Polymer independent practice: checked the three copied sections, worked
   calculations and the three generated data sets. Reworded the buffer-control
   comparison as an additional decrease relative to the control, avoiding a

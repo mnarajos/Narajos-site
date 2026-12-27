@@ -195,15 +195,15 @@
   const polysacReteach = id => ({'poly-challenge-compare': 'poly-learn-compare', 'poly-challenge-store': 'poly-learn-compare', 'poly-challenge-branch': 'poly-learn-branch', 'poly-challenge-rate': 'poly-learn-branch', 'poly-challenge-evaluate': 'poly-learn-branch', 'poly-learn-branch': 'poly-learn-branch', 'poly-learn-compare': 'poly-learn-compare'})[id] || 'poly-learn-read';
 
   /* ---------- How enzymes work lesson: enzyme specificity ---------- */
-  const enzymesTeaching = `<p>An enzyme’s <b>tertiary structure</b> determines the shape of its <b>active site</b>. Only a substrate that is <b>complementary</b> to the active site can bind and form an <b>enzyme–substrate complex</b>. A different substrate, even one made of the same monomers, may not be complementary, so no enzyme–substrate complexes form and it is not hydrolysed.</p><p>In the exam, name the active site, link its shape to tertiary structure, and say whether enzyme–substrate complexes form. “The enzyme is not complementary” is too vague, and “E-S” on its own is not accepted.</p><p>Induced fit: the active site changes shape slightly as the substrate binds. This can strain bonds in the substrate, helping to lower the activation energy. Some enzymes act on more than one related substrate, where part of each substrate is similar.</p>`;
+  const enzymesTeaching = `<p>An enzyme’s <b>tertiary structure</b> determines the shape of its <b>active site</b>. Only a substrate that is <b>complementary</b> to the active site can bind and form an <b>enzyme–substrate complex</b>. A different substrate, even one made of the same monomers, may not be complementary, so no enzyme–substrate complexes form and it is not hydrolysed.</p><p>For a clear explanation, name the active site, link its shape to the enzyme’s tertiary structure, and say whether enzyme–substrate complexes form. Writing enzyme–substrate complex in full makes the meaning clear.</p><p>Induced fit: the active site changes shape slightly as the substrate binds. This can strain bonds in the substrate, helping to lower the activation energy. Some enzymes act on more than one related substrate, where part of each substrate is similar.</p>`;
   const enzymeTasks = {
     'enz-learn-wording': {
       route: 'learn', title: 'Explain specificity in exam wording',
       intro: `${figSucLac}<p>Sucrase hydrolyses sucrose but not lactose.</p><p><strong>Worked answer:</strong> The tertiary structure of sucrase gives its active site a specific shape. Sucrose is complementary to the active site, so enzyme–substrate complexes form and sucrose is hydrolysed. Lactose is not complementary to the active site, so no enzyme–substrate complexes form.</p>`,
-      prompt: 'Maltase hydrolyses maltose but not sucrose. Which explanation would score the marks?', kind: 'choice',
-      choices: [['full', 'The active site of maltase has a specific shape due to its tertiary structure; sucrose is not complementary to it, so no enzyme–substrate complexes form'], ['vague', 'Maltase is not complementary to sucrose, so it cannot break it down'], ['same', 'Sucrose is the same shape as maltose, so it blocks the enzyme'], ['used', 'Maltase is used up hydrolysing maltose, so none is left for sucrose']],
+      prompt: 'Maltase hydrolyses maltose but not sucrose. Which explanation is most complete?', kind: 'choice',
+      choices: [['full', 'The tertiary structure of maltase gives its active site a specific shape; sucrose is not complementary to it, so no enzyme–substrate complexes form'], ['vague', 'Maltase is not complementary to sucrose, so it cannot break it down'], ['same', 'Sucrose is the same shape as maltose, so it blocks the enzyme'], ['used', 'Maltase is used up hydrolysing maltose, so none is left for sucrose']],
       answer: 'full', hints: ['Which answer names the active site and links its shape to tertiary structure?'],
-      correct: 'It names the active site, links its shape to tertiary structure and says that no enzyme–substrate complexes form.', retry: 'Look for the answer that names the active site, its tertiary structure and enzyme–substrate complexes.',
+      correct: 'It names the active site, links its shape to tertiary structure and says that no enzyme–substrate complexes form.', retry: 'Look for the answer that links the enzyme’s tertiary structure to its active site and mentions enzyme–substrate complexes.',
       model: 'The active site of maltase has a specific shape due to its tertiary structure; sucrose is not complementary to it, so no enzyme–substrate complexes form.', next: 'enz-learn-related'
     },
     'enz-learn-related': {
@@ -242,13 +242,13 @@
       model: 'Sucrose is a non-reducing sugar, so the brick-red result with enzyme C shows it was hydrolysed into reducing sugars.', next: 'enz-challenge-score'
     },
     'enz-challenge-score': {
-      route: 'challenge', title: 'Which answer scores more?',
-      intro: `${specificityTable}<p>Two students explained why enzyme A did not hydrolyse cellulose.</p><p><strong>Answer 1:</strong> “Enzyme A is not complementary to cellulose.”</p><p><strong>Answer 2:</strong> “The active site of A has a specific tertiary structure. Cellulose is not complementary to the active site, so no enzyme–substrate complexes form.”</p>`,
+      route: 'challenge', title: 'Compare the explanations',
+      intro: `${specificityTable}<p>Two students explained why enzyme A did not hydrolyse cellulose.</p><p><strong>Answer 1:</strong> “Enzyme A is not complementary to cellulose.”</p><p><strong>Answer 2:</strong> “The tertiary structure of enzyme A gives its active site a specific shape. Cellulose is not complementary to the active site, so no enzyme–substrate complexes form.”</p>`,
       prompt: 'Which is the best judgement?', kind: 'choice',
-      choices: [['two', 'Answer 2 scores more, because it names the active site, links it to tertiary structure and says no enzyme–substrate complexes form'], ['same', 'They score the same, because both say “not complementary”'], ['one', 'Answer 1 scores more, because it is more concise'], ['twolong', 'Answer 2 scores more, because it is longer']],
+      choices: [['two', 'Answer 2 is more complete, because it names the active site, links its shape to the enzyme’s tertiary structure and says no enzyme–substrate complexes form'], ['same', 'Both explanations are equally complete, because both say “not complementary”'], ['one', 'Answer 1 is more complete, because it is more concise'], ['twolong', 'Answer 2 is more complete simply because it is longer']],
       answer: 'two', hints: ['Which answer says where on the enzyme cellulose would need to bind?'],
       correct: 'Answer 1 does not name the active site, so it misses the key part of the explanation.', retry: 'Check each answer for the active site, tertiary structure and enzyme–substrate complexes.',
-      model: 'Answer 2 scores more: it names the active site, links its shape to tertiary structure and says no enzyme–substrate complexes form.', next: 'enz-challenge-explain'
+      model: 'Answer 2 is more complete: it names the active site, links its shape to the enzyme’s tertiary structure and says no enzyme–substrate complexes form.', next: 'enz-challenge-explain'
     },
     'enz-challenge-explain': {
       route: 'challenge', title: 'Explain the specificity',
@@ -262,10 +262,10 @@
       route: 'challenge', title: 'How the enzyme speeds the reaction',
       intro: '<p>Enzyme B is a cellulase. It speeds up the hydrolysis of glycosidic bonds in cellulose.</p>',
       prompt: 'Which statement uses the induced-fit model to explain how B lowers the activation energy?', kind: 'choice',
-      choices: [['induced', 'The active site changes shape slightly as cellulose binds, putting strain on the glycosidic bonds'], ['lock', 'Cellulose changes shape to fit a rigid active site'], ['heat', 'The enzyme supplies heat energy to break the glycosidic bonds'], ['water', 'The enzyme removes water from the glycosidic bonds']],
+      choices: [['induced', 'The active site changes shape slightly as cellulose binds, which can put strain on glycosidic bonds'], ['lock', 'Cellulose changes shape to fit a rigid active site'], ['heat', 'The enzyme supplies heat energy to break the glycosidic bonds'], ['water', 'The enzyme removes water from the glycosidic bonds']],
       answer: 'induced', hints: ['In induced fit, which part changes shape, and what happens to bonds in the substrate?'],
-      correct: 'As the substrate binds, the active site changes shape slightly; this puts strain on bonds in the substrate and lowers the activation energy.', retry: 'In induced fit, the active site changes shape slightly as the substrate binds.',
-      model: 'The active site changes shape slightly as cellulose binds, putting strain on the glycosidic bonds, so less activation energy is needed.', next: 'enz-challenge-related'
+      correct: 'As the substrate binds, the active site changes shape slightly; this can put strain on bonds in the substrate, helping to lower the activation energy.', retry: 'In induced fit, the active site changes shape slightly as the substrate binds.',
+      model: 'The active site changes shape slightly as cellulose binds, which can put strain on glycosidic bonds and help lower the activation energy.', next: 'enz-challenge-related'
     },
     'enz-challenge-related': {
       route: 'challenge', title: 'One enzyme, two substrates',
