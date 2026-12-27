@@ -41,7 +41,7 @@
       { n: 1, model: [
         'Group A: ⟦{aN}|{aAll}⟧ × 100% = **{aPct}%**',
         'Group B: ⟦{bN}|{bAll}⟧ × 100% = **{bPct}%**',
-        'Group B had **more living cells in total**. Group A had the **higher percentage** of cells with protein N.',
+        'Group B had **more living cells in total**. Group A had the **higher percentage** of cells with protein N. Protein N alone does not establish that a cell is a nerve cell or when it changed.',
         'Group A may have had **more cells with protein N at the start**.',
         'Cells with protein N may have **divided more** in group A.',
         'The scientists could **count the cells with protein N at the start** as well.'
@@ -63,12 +63,12 @@
       ] },
       { n: 2, model: [
         'All the cells have **the gene for protein N**.',
-        'The gene is **transcribed to mRNA only in some cells**.',
+        'For example, the gene may be **transcribed to mRNA only in some cells**.',
         'In these cells, the **mRNA is translated** to make protein N.'
       ], parts: [
-        { id: '2', marks: 3, ask: 'The first sentence rules out one answer: the cells do not have different genes. Explain what happens to the same gene in different cells.', points: [
+        { id: '2', marks: 3, ask: 'The first sentence rules out one answer: the cells do not have different genes. Suggest how expression of the same gene could differ between cells.', points: [
           'All the cells have the gene for protein N',
-          { short: 'The gene is transcribed (to mRNA) only in some cells', small: 'Ignore “the gene is switched on” on its own.' },
+          { short: 'The gene may be transcribed (to mRNA) only in some cells', small: 'This is one possible explanation; regulation can also occur at other stages.' },
           'The mRNA is translated to make protein N'
         ] }
       ] },

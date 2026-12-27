@@ -140,3 +140,9 @@ OCR work merely because an initial coverage addition exists.
   proposed explanation for weaker fibres, and used the owner's peptide-bond
   wording for primary structure. These passage checks do not complete the
   separate enzyme and protein lesson reviews.
+- Stem-cell evidence and independent practice: compared the three Challenge
+  tasks and four practice questions with their answer guidance. Clarified that
+  a protein marker does not alone prove nerve-cell identity or when a change
+  occurred, and that differential transcription is one possible explanation
+  rather than the only mechanism. Checked the Challenge at mobile and desktop
+  widths and exercised all practice questions and accessibility checks.
