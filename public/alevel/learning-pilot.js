@@ -285,7 +285,7 @@
           feedback.dataset.outcome = "notice";
           const unit = task.unitLabel || (config.acceptsPercent?.(id, route) ? "%" : "");
           const reading = window.NarajosAssessment?.parse(value, unit, task.prompt);
-          feedback.textContent = reading?.message || config.invalidNumberMessage?.(id, route) || "Type the number.";
+          feedback.textContent = (reading?.incompatibleUnit && unit ? reading.message : config.invalidNumberMessage?.(id, route)) || reading?.message || "Type the number.";
           return;
         }
         const previousOutcome = state.feedbackOutcome;

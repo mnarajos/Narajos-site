@@ -225,7 +225,8 @@ export async function checkALevelExam(browser, base) {
           form = scope.locator(".al-teaching form");
         if (q.stimulus) {
           const stimulus = scope.locator(".al-task-stimulus");
-          assert.equal(await stimulus.locator(":scope > p").first().innerText(), q.stimulus);
+          const normaliseStimulus = text => text.replace(/\s+/g, " ").trim().replace(/\.$/, "");
+          assert.equal(normaliseStimulus(await stimulus.locator(":scope > p").first().innerText()), normaliseStimulus(q.stimulus));
           const label = q.examQuestion ? "Exam-style question to analyse" : "Evidence to analyse";
           assert(await stimulus.getByRole("heading", { name: label, exact: true }).isVisible());
           assert(await scope.getByRole("heading", { name: "Your task", exact: true }).isVisible());

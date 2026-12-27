@@ -27,6 +27,8 @@ try {
     page.on('pageerror', e => errors.push(`${key} at ${width}px: ${e.stack || e.message}`));
     page.on('requestfailed', request => failedRequests.push(`${request.url()}: ${request.failure()?.errorText || 'failed'}`));
     await page.route(/^https:\/\/fonts\./, route => route.abort());
+    // Exam-trap tests exercise our lesson UI, not the independently hosted video player.
+    await page.route(/^https:\/\/www\.youtube-nocookie\.com\/embed\//, route => route.fulfill({status: 200, contentType: 'text/html', body: '<!doctype html><title>Video placeholder</title>'}));
     await page.goto(`${base}/alevel/#catchup-${key}`, {waitUntil:"domcontentloaded",timeout:60000});
     const box = page.locator('.exam-traps'), skip = page.getByRole('button', { name: 'Go straight to questions', exact: true });
     await box.waitFor({ state: 'attached' }); 
