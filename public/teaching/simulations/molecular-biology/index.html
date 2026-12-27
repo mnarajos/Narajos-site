@@ -167,7 +167,8 @@ function size(){
   const w=cv.parentElement.clientWidth; DPR=window.devicePixelRatio||1;
   // Phones: DNA replication is drawn turned a quarter turn, so the strands run down
   // the screen and the whole molecule fits without sideways scrolling.
-  PORT = S.sub==="replication" && w<560;
+  const D = w<560 ? PDIM[S.sub] : null;
+  PORT = !!D; if(D){ PW=D.w; PH=D.h; PTOP=D.top; PSHIFT=D.shift; }
   const LW = PORT?PW:CW, LH = PORT?PH:CH;
   const h=Math.round(w*LH/LW);
   cv.style.height=h+"px"; cv.width=Math.round(w*DPR); cv.height=Math.round(h*DPR);
@@ -175,8 +176,10 @@ function size(){
   RP.dx = PORT?40:52;
 }
 let PORT=false;
-const PW=456, PH=712;                       // portrait drawing size
-const PTOP=522, PSHIFT=-152;                // (x,y) is drawn at (PTOP-y, x+PSHIFT)
+// Portrait drawing size for each model that has one; (x,y) is drawn at (top-y, x+shift).
+const PDIM={ replication:{w:456,h:712,top:522,shift:-152},
+             transcription:{w:522,h:940,top:546,shift:-60} };
+let PW=456, PH=712, PTOP=522, PSHIFT=-152;
 /* Draw upright at a point of the drawing, whichever way the canvas is turned. */
 function up(x,y,fn){ ctx.save(); ctx.translate(x,y); if(PORT) ctx.rotate(-Math.PI/2); fn(); ctx.restore(); }
 /* Draw in screen terms (portrait only): for captions that must read across. */
@@ -666,7 +669,7 @@ function bracket(x0,x1,y,txt,col,dir){
   dir=dir||1;                                  // dir -1 puts the bracket above the strand
   ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=1.6; ctx.lineCap="round";
   ctx.beginPath(); ctx.moveTo(x0,y-6*dir); ctx.lineTo(x0,y); ctx.lineTo(x1,y); ctx.lineTo(x1,y-6*dir);
-  ctx.stroke(); ctx.restore(); label((x0+x1)/2,y+16*dir,txt,col,11);
+  ctx.stroke(); ctx.restore(); up((x0+x1)/2,y+16*dir,()=>label(0,0,txt,col,PORT?14:11));
 }
 function drawTR(){
   const R=tr(), A=TS(), st=R.step, ph=A[st].p, f=Math.min(1,R.t/A[st].d), t=trElapsed();
@@ -676,15 +679,16 @@ function drawTR(){
   const done=!growing;
   const rew = finish ? ez(f) : (done?1:0);
   const wind = Math.max(0,(rew-0.42)/0.58);
-  if(!S.bare) title("Transcription","Nucleus \u00b7 DNA \u2192 pre-mRNA");
+  if(!S.bare&&!PORT) title("Transcription","Nucleus \u00b7 DNA \u2192 pre-mRNA");
 
   // free RNA nucleotides, cleared away once transcription has finished
   const poolAl = done ? Math.max(0,1-rew*1.8) : 1;
   if(poolAl>0.02){ const letters="AUCGUACG";
     for(let k=0;k<5;k++){ const q=wander(k,t,[286,TR.poolY[0],664,TR.poolY[1]],5);
-      drawFreeNuc(q[0],q[1],letters[k],0.70,0.85*poolAl,true); }
+      drawFreeNuc(q[0],q[1],letters[k],PORT?0.95:0.70,0.85*poolAl,true); }
     ctx.save(); ctx.globalAlpha=poolAl;
-    if(!S.bare) label(TR.lblX,92,"free RNA nucleotides","#7f97a8",10.5,"right"); ctx.restore(); }
+    if(!S.bare){ if(PORT) screenLines(PW/2,PH-58,"loose shapes: free RNA nucleotides","#9fb4c4",17,PW-24);
+      else label(TR.lblX,92,"free RNA nucleotides","#7f97a8",10.5,"right"); } ctx.restore(); }
 
   // ---- zones trailing the polymerase ----
   const run0 = Math.max(2,46*open+2);     // a long shoulder, so a base descends gently
@@ -731,12 +735,15 @@ function drawTR(){
     if(hbAl>0.02) drawHBonds(x,TR.yTmplBase[1],TR.yPairBase[0],hbonds(GENE.tmpl[i]),hbAl); }
 
   // ---- labels, in the margin to the left of the strands ----
-  if(!S.bare){ label(TR.lblX,TR.yTmplBB,"template strand","#a8cfe4",11,"right");
-    label(TR.lblX,TR.yPairBB,"coding strand","#8fa8b8",11,"right"); }
+  // strand names: beside each strand when wide, above it on two lines on phones
+  const name=(y,txt,col,fs)=>{ if(!PORT){ label(TR.lblX,y,txt,col,fs,"right"); return; }
+    const words=txt.split(" ");
+    up(84,y,()=>words.forEach((word,i)=>label(0,(i-(words.length-1)/2)*18,word,col,17))); };
+  if(!S.bare){ name(TR.yTmplBB,"template strand","#a8cfe4",11); name(TR.yPairBB,"coding strand","#8fa8b8",11); }
 
   // ---- RNA polymerase, in the bubble right beside the growing strand ----
   if(pol>-1&&growing&&pol<TR.n+2){ const px=TR.X(Math.max(0,Math.min(pol,TR.n-1)));
-    enzyme(px,TR.polY,138,32,"#c07ad8","RNA polymerase",11); }
+    enzyme(px-(PORT?16:0),TR.polY+(PORT?40:0),138,32,"#c07ad8","RNA polymerase",11); }
 
   // ---- the next RNA nucleotide arriving from the pool and base-pairing ----
   if(ph==="grow" && pol>=-0.5 && pol<TR.n-0.5){
@@ -765,18 +772,19 @@ function drawTR(){
       drawBase(x,y-8,24,GENE.pre[i],-1,1,true,y);
       if(sep(i)) drawHBonds(x,TR.yTmplBase[1],y-32,hbonds(GENE.tmpl[i]));   // paired inside the bubble
     }
-    if((done||pol>=5.5)&&!S.bare) label(TR.lblX,TR.yTrailBB,"pre-mRNA",RNAC,11.5,"right");
+    if((done||pol>=5.5)&&!S.bare) name(TR.yTrailBB,"pre-mRNA",RNAC,11.5);
   }
   if(done&&!S.bare) for(const r of GENE.regions)
     bracket(TR.X(r.a)-11,TR.X(r.b)+11,TR.yBracket,r.ex?"exon":"intron",r.ex?"#9fe8bd":"#ff9d95");
 
 
-  if(finish&&f>0.5&&!S.bare) label(470,530,"the pre-mRNA is fully separate, and the DNA is a double helix again","#ffd98a",12);
+  if(finish&&f>0.5&&!S.bare) { const txt="the pre-mRNA is fully separate, and the DNA is a double helix again";
+    if(PORT) screenLines(PW/2,PH-42,txt,"#ffd98a",18,PW-24); else label(470,530,txt,"#ffd98a",12); }
 
   for(const c of R.curls) curl(c.x,c.y,c.age);
   ctx.save(); ctx.textAlign="left"; ctx.textBaseline="middle"; ctx.font="700 11px system-ui";
   ctx.fillStyle="#c3d4e0";
-  ctx.fillText("RNA nucleotides base-paired "+Math.max(0,Math.min(TR.n,Math.floor(pol)+1))+
+  if(!PORT) ctx.fillText("RNA nucleotides base-paired "+Math.max(0,Math.min(TR.n,Math.floor(pol)+1))+
     "    joined "+jN+"    pre-mRNA made "+R.cum.pre, 76, 550);
   ctx.restore();
 }
