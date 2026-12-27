@@ -7,7 +7,7 @@ window.OcrCellCopy = {
       "a2"
     ],
     "papers": [],
-    "principle": "Magnification = ⟦image size|actual size⟧, with both in the same unit. Resolution is how close two objects can be and still be seen as separate.",
+    "principle": "Use the same unit for image size and actual size.\nmagnification = ⟦image size|actual size⟧\nResolution is how close two objects can be and still be seen as separate.",
     "figureFamily": "micro",
     "keyFigure": 0,
     "stepFigures": [
@@ -43,7 +43,7 @@ window.OcrCellCopy = {
     ],
     "model": [
       "",
-      "Magnification is how many times bigger the image is than the real object: magnification = ⟦image size|actual size⟧.",
+      "Magnification compares image size with actual size.\nmagnification = ⟦image size|actual size⟧",
       "Both sizes must be in the same unit. To change to a smaller unit, multiply by 1000: mm to µm, or µm to nm.",
       "Resolution is the smallest distance apart two objects can be and still be seen as separate. Electron microscopes have a much higher resolution than light microscopes, because electrons have a shorter wavelength than light.",
       "A transmission electron microscope (TEM) gives 2D images of thin sections with the highest resolution. A scanning electron microscope (SEM) gives images of surfaces with a three-dimensional appearance. Both need a vacuum, so the specimens are dead.",
@@ -66,7 +66,8 @@ window.OcrCellCopy = {
         "numberFeedback": {
           "10": "1 mm = 1000 µm.",
           "100": "1 mm = 1000 µm."
-        }
+        },
+        "unit": "µm"
       },
       {
         "label": "Quick check",
@@ -83,7 +84,7 @@ window.OcrCellCopy = {
           ],
           [
             "magnification ÷ image size",
-            "Cover A in the triangle: I over M."
+            "Rearrange the equation: actual size is image size divided by magnification."
           ]
         ],
         "answer": 1,
@@ -396,7 +397,7 @@ window.OcrCellCopy = {
     "misconception": "Forgetting to convert units before dividing, or confusing magnification with resolution."
   },
   "takeHome": [
-    "Magnification = ⟦image size|actual size⟧, with both in the same unit; rearranged, A = I ÷ M and I = A × M.",
+    "Use the same unit for both lengths.\nmagnification = ⟦image size|actual size⟧\nactual size = ⟦image size|magnification⟧\nimage size = actual size × magnification",
     "Resolution is how close two objects can be and still be seen as separate; making an image bigger does not add detail.",
     "Convert both measurements to the same unit before calculating magnification."
   ]

@@ -257,7 +257,7 @@
       "sourceIndex": 11,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(f); June 2025 H420/02 Q16(a)(i) scheme credits lower resolution and ignores magnification as sole evidence.",
-      "adaptation": "Removed generic AQA-style marking claims and cited the relevant OCR marking point.",
+      "adaptation": "Removed a past-paper reference from the learner-facing feedback; the marking evidence is retained in this review.",
       "question": {
         "t": "mcq",
         "tier": "H",
@@ -275,7 +275,7 @@
           "Its resolution limit (minimum distance) is smaller, not larger.",
           "A bigger image without higher resolution is just a bigger blur."
         ],
-        "why": "Higher resolution means distinguishing points that are closer together. In OCR H420/02 June 2025 Q16(a)(i), lower resolution was credited as evidence and magnification alone was not.",
+        "why": "Higher resolution means distinguishing points that are closer together. Magnification alone does not show that more detail is resolved.",
         "hintPrompt": "Distinguish detail present when an image forms from enlargement of that image afterwards. What can enlargement alone change?",
         "nomnem": true
       }
