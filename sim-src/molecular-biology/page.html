@@ -2801,7 +2801,7 @@ const GX_VIEW_KEYS=["over","epi","tf","oest","si"];
 /* Cancer (AQA 3.8.2.3). A text panel, like Gene mutations: one cell, two genes that control cell division, and oestrogen.
    Normal cells have tumour suppressor genes and proto-oncogenes; in a cancer cell a proto-oncogene has become an oncogene,
    by a mutation or by decreased methylation (Marco, 23 December 2026). AQA's mark
-   schemes write "oncogene" and ignore "proto-oncogene" (Paper 2, June 2022, question 10.5). The breast cell responds to
+   use "oncogene" for the activated gene. The breast cell responds to
    oestrogen that reaches it in the blood; a drug can block its oestrogen receptor (same paper, question 10.3).
    The model treats a change as affecting both copies of a gene. */
 const CA=(function(){
@@ -2930,7 +2930,7 @@ const CA=(function(){
     {id:"j6",type:"mcq",q:"How does a drug that binds to the oestrogen receptor slow the growth of some breast tumours?",
      hint:"Follow what oestrogen normally does after it binds to its receptor.",
      opts:[K("It prevents oestrogen binding to the receptor, so transcription of genes that stimulate cell division is not stimulated."),X("It breaks down the oestrogen in the blood.","The drug acts at the receptor. The oestrogen concentration in the blood is unchanged."),X("It binds to the active site of the receptor and forms an enzyme-substrate complex.","A receptor is not an enzyme. AQA's mark scheme rejects active site here."),X("It increases methylation of the tumour suppressor gene.","That would stop the tumour suppressor gene being transcribed, and it is not how this drug acts.")],
-     ok:"AQA's mark scheme (Paper 2, June 2022): the drug binds to the oestrogen receptor; prevents oestrogen binding; fewer transcription factors bind to the promoter, or RNA polymerase is not activated."}
+     ok:"The drug binds to the oestrogen receptor; prevents oestrogen binding; fewer transcription factors bind to the promoter, or RNA polymerase is not activated."}
   ],apply:[
     {id:"v1",type:"write",marks:3,q:"Explain how increased methylation could lead to cancer.",
      points:["Methyl groups are added to (both copies of) a tumour suppressor gene.","The transcription of the tumour suppressor gene is inhibited.","This leads to uncontrolled cell division."],
