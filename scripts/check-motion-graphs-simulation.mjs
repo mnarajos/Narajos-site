@@ -97,6 +97,12 @@ try {
     else await phone.click(`[data-pick="${await phone.evaluate(m => window.__motion.STAGES[m][0].steps[0].opts.findIndex(o => o[1]), stage)}"]`);
     await inView(stage + ' after a wrong answer');
   }
+  // After a journey, the ticks and both graphs are on screen together.
+  await phone.click('[data-mode="drive"]'); await phone.click('[data-task="0"]');
+  await phone.click('[data-shape="v"][data-key="up"]'); await phone.click('[data-shape="d"][data-key="line"]'); await phone.click('[data-go]');
+  await phone.evaluate(() => window.__motion.step(7));
+  assert.ok(await phone.evaluate(() => ['#verdict', '#gv', '#gd'].every(q => { const r = document.querySelector(q).getBoundingClientRect(); return r.top >= -1 && r.bottom <= innerHeight + 1; })), 'verdict and both graphs in view');
+  assert.match(await phone.locator('#verdict').innerText(), /✓ Velocity–time\s*✗ Distance–time/);
   await phone.context().close();
   // The way in from the list of simulations.
   const list = await browser.newPage(); await list.goto(site.base + '/teaching/simulations/'); assert.equal(await list.locator(`a.sim-card[href="${PAGE}"]`).count(), 1);
