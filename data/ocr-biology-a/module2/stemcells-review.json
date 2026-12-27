@@ -155,7 +155,7 @@
       ],
       "items": [
         [
-          "They can divide in unlimited numbers",
+          "They can self-renew for long periods in suitable conditions",
           0
         ],
         [
@@ -195,7 +195,7 @@
         "The cells did express new genes to form leaves and stems.",
         "No mutation is needed."
       ],
-      "why": "Many mature plant tissues keep totipotent cells, which is why plants can be grown by tissue culture."
+      "why": "Some cells from mature plant tissue can give rise to all the cell types needed for a whole plant when grown in suitable tissue-culture conditions."
     },
     {
       "t": "tick",
@@ -241,7 +241,7 @@
           ]
         ],
         [
-          "Example: cardiomyocytes are made from these",
+          "Example: a cell that can form only cardiomyocytes",
           [
             2
           ]
@@ -255,7 +255,7 @@
       "q": "Mature heart muscle cells rarely divide. Suggest how stem cells could be used to repair damaged heart tissue, and give one risk of this treatment.",
       "marks": [
         "Stem cells are undifferentiated and can divide by mitosis",
-        "They are pluripotent or multipotent, so can become heart muscle cells",
+        "The selected stem cells can differentiate into heart muscle cells",
         "Differentiation happens when specific genes are expressed (switched on)",
         "The new cells could replace the damaged heart muscle cells",
         "A risk: donor cells may be rejected by the immune system, or uncontrolled division could form a tumour"

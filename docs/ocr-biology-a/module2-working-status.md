@@ -128,3 +128,9 @@ OCR work merely because an initial coverage addition exists.
   and PAG1. Qualified sampling, staining, mature-root comparisons and the
   inference from a zero count. All 432 source-generator combinations were
   checked; the copied root-tip simulation and practical pilot need full review.
+- Specialised cells, differentiation and stem cells: compared all 53 working
+  Revise positions with OCR 2.1.6(h–m). Corrected feedback on mitochondrial
+  DNA, osmosis, DNA copying, xylem lignin and stem-cell potency; qualified the
+  tissue-culture and tissue-organisation examples. Corrected the lesson
+  headings to identify their OCR topic. Their teaching, figures, Challenges,
+  exam support and linked activities still need individual review.
