@@ -531,8 +531,8 @@
   },
   "takeHome": [
     "Proteins are chains of amino acids joined by peptide bonds (formed by condensation); the 20 common amino acids share a general structure but have different R groups.",
-    "Primary structure is the amino acid sequence; secondary is the α-helix or β-pleated sheet held by hydrogen bonds; tertiary is further folding held by hydrogen bonds, ionic bonds, disulfide bridges and hydrophobic and hydrophilic interactions; quaternary is more than one polypeptide.",
-    "The primary structure determines where the bonds form, so it determines the tertiary structure and therefore the protein's function.",
+    "Primary structure is the sequence of amino acids in a polypeptide joined together by peptide bonds; secondary is the α-helix or β-pleated sheet held by hydrogen bonds; tertiary is further folding held by hydrogen bonds, ionic bonds, disulfide bridges and hydrophobic and hydrophilic interactions; quaternary is more than one polypeptide.",
+    "Primary structure influences how a polypeptide folds. A change in the amino acid sequence can alter the protein’s structure and function.",
     "Globular proteins include haemoglobin, insulin and amylase. Fibrous proteins include collagen, keratin and elastin. Haemoglobin is conjugated because it has non-protein haem groups."
   ],
   "sourceExamNotes": [],

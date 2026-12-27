@@ -198,7 +198,7 @@ OCR work merely because an initial coverage addition exists.
 - Protein Learn: clarified that a change in primary structure can affect
   folding and function, rather than implying every change must do so, and
   separated disulfide bonds from hydrophobic interactions in the list.
-  The full copied teaching and its additional OCR examples remain in place.
+  The take-home message now uses the owner’s primary-structure wording and also says a change can alter folding and function. The full copied teaching and its additional OCR examples remain in place.
 - Protein illustrations: checked the copied amino-acid and dipeptide
   structural formulae, peptide-bond and protein-structure diagrams, and the
   credited egg-white photograph against their descriptions. Other linked
