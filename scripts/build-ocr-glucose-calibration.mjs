@@ -19,6 +19,7 @@ replace('const SKEY="kst-rp11-v3";','const SKEY="narajos.ocr-a.biology.tests.cal
 replace("Qualitative (ordinary) Benedict's gives a brick-red precipitate: this is the result to expect in most questions.","Qualitative (ordinary) Benedict's can give a coloured precipitate ranging from green to brick-red, depending on concentration and conditions.");
 replace('When hot glucose touches a Cu²⁺ ion, the ion is reduced to copper(I); copper(I) ions join into precipitate that sinks.', 'In this simplified model, heated glucose reduces Cu²⁺ to copper(I), which joins into precipitate that sinks. No reaction is shown at room temperature.');
 replace('What it does show: a Cu²⁺ ion is reduced only when glucose touches it, and only when hot; copper(I) joins into precipitate; when the Cu²⁺ is used up, extra glucose changes nothing.', 'In this model, heated glucose reduces Cu²⁺ to copper(I), which joins into precipitate. No reaction is shown at room temperature during the animation; in reality, the reaction can proceed slowly without heating. When the Cu²⁺ is used up in the model, extra glucose changes nothing.');
+replace("qualitative (ordinary) Benedict\\'s gives a brick-red precipitate, not a white one.", "qualitative (ordinary) Benedict\\'s can give a coloured precipitate from green to brick-red, rather than the white precipitate of quantitative Benedict\\'s.");
 // Preserve the complete multi-select sets; the source's five-option single-choice
 // task is reduced to four, with the fifth option's teaching retained in feedback.
 for(const tail of [
@@ -26,6 +27,7 @@ for(const tail of [
   `{t:"Using a 600 nm filter",ok:false,fb:"The handbook's filter for qualitative Benedict's."}],`,
   `{t:"Read the undiluted sample by extending the curve",ok:false,fb:"That is extrapolating beyond the standards."}],`
 ]){assert(html.includes(tail));html=html.replace(tail,tail+'setOk:true,');}
+replace('The colour is what you are measuring.', 'The measured outcome in this method is absorbance.');
 const fifth=',O("0, 0.25, 0.5, 0.75, 1.0, 1.25","Too narrow: the estimate of 1.3 is beyond the top standard of 1.25.")';
 assert(html.includes(fifth));html=html.replace(fifth,'');
 html=html.replace('Several standards around Y can better define the local curve', 'A range ending at 1.25 mmol dm⁻³ would be too narrow for an estimate of 1.3. Several standards around Y can better define the local curve');
