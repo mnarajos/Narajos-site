@@ -63,7 +63,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a1-proteins": [
 "Proteins are chains of amino acids joined by peptide bonds (formed by condensation); the 20 common amino acids share a general structure but have different R groups.",
-"Primary structure is the amino acid sequence; secondary is the α-helix or β-pleated sheet held by hydrogen bonds; tertiary is further folding held by hydrogen bonds, ionic bonds and disulfide bridges; quaternary is more than one polypeptide.",
+"Primary structure is the sequence of amino acids in a polypeptide joined together by peptide bonds; secondary is the α-helix or β-pleated sheet held by hydrogen bonds; tertiary is further folding held by hydrogen bonds, ionic bonds and disulfide bridges; quaternary is more than one polypeptide.",
 "The amino-acid sequence influences folding; a change can alter the protein's tertiary structure and function."
 ],
 "a1-replication": [
