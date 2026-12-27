@@ -99,7 +99,7 @@ export const gcseLearnQuestionsB1 = {
     ["Copy its DNA to make a new cell", "Copying DNA to make new cells is mitosis, not differentiation."],
     ["Change into any other type of cell later", "Most animal cells lose the ability to change once they have differentiated."],
     ["Take in water by the process of osmosis", "Any cell can take in water by osmosis. This is not what differentiation does."]],
-   ["What does the acrosome of a sperm cell contain?", "Enzymes that digest the egg cell membrane", "The acrosome has enzymes. They digest the membrane of the egg cell so the sperm can get in.",
+   ["What does the acrosome of a sperm cell contain?", "Enzymes that digest proteins around the egg cell", "The acrosome has enzymes. They digest proteins around the egg cell so the sperm can get to it.",
     ["Mitochondria that release energy for swimming", "The mitochondria are in the middle part of the sperm cell, not in the acrosome."],
     ["Protein filaments that slide to make a cell contract", "Those filaments are part of muscle cells, not the sperm acrosome."],
     ["DNA that makes the tail of the sperm cell", "The DNA is in the nucleus. The acrosome holds enzymes."]],
@@ -110,7 +110,7 @@ export const gcseLearnQuestionsB1 = {
   ],
   apply: ["A muscle cell has many mitochondria. Which explanation is best?", "They release energy for the cell to contract", "Muscle cells need a lot of energy to contract. Mitochondria release this energy.",
    ["They build the protein filaments", "Ribosomes make proteins; mitochondria release energy for contraction."],
-   ["They digest the membrane of other cells", "That is the job of the enzymes in the acrosome of a sperm cell."],
+   ["They digest proteins around an egg cell", "That is the job of the enzymes in the acrosome of a sperm cell."],
    ["They give the cell a long shape for impulses", "A long shape with branched endings suits a nerve cell, not mitochondria."]]
  },
  "b1-diff": {

@@ -44,7 +44,7 @@ try {
     // Text written after the page loaded (as hints and feedback are) is converted too.
     await page.evaluate(() => {
       const d = document.createElement('div'); d.id = 'frac-test';
-      d.innerHTML = '<p id="a">Percentage change in mass = (final mass − initial mass) ÷ initial mass × 100</p><p id="b">Hint: 9.0 ÷ 1.5.</p><p id="c" data-no-frac>keep 6 ÷ 3 and 1/4 = 0.25</p><p id="eqlong">Simple dilution: C₁V₁ = C₂V₂. Volume of stock = ⟦final volume|dilution factor⟧; the rest is water.</p><p id="eqshort">So x = ⟦1|2⟧ here.</p><p id="eqkeep">Clue: Initial rate = the gradient of the tangent: ⟦change in volume|change in time⟧.</p><p id="e">Chance = 1/4 and m/s stays</p><p id="reaction">Example: 2H2 + O2 → 2H2O. The water forms.</p><p id="plain-eq">Then image size = actual size × magnification. Convert the units first.</p><p id="tight-eq">Use x=2. Continue.</p><p id="ratio-eq">Ratio = 54 : 27 = 2 : 1.</p>';
+      d.innerHTML = '<p id="a">Percentage change in mass = (final mass − initial mass) ÷ initial mass × 100</p><p id="b">Hint: 9.0 ÷ 1.5.</p><p id="c" data-no-frac>keep 6 ÷ 3 and 1/4 = 0.25</p><p id="eqlong">Simple dilution: C₁V₁ = C₂V₂. Volume of stock = ⟦final volume|dilution factor⟧; the rest is water.</p><p id="eqshort">So x = ⟦1|2⟧ here.</p><p id="eqkeep">Clue: Initial rate = the gradient of the tangent: ⟦change in volume|change in time⟧.</p><p id="e">Chance = 1/4 and m/s stays</p><p id="reaction">Example: 2H2 + O2 → 2H2O. The water forms.</p><p id="plain-eq">Then image size = actual size × magnification. Convert the units first.</p><p id="tight-eq">Use x=2. Continue.</p><p id="ratio-eq">Ratio = 54 : 27 = 2 : 1.</p><p id="mid-eq">Force: the weight of the hanging masses (W = m × g)</p><p id="mid-eq2">When the rate = zero the reaction has stopped.</p>';
       document.body.prepend(d);
     });
     await page.waitForSelector('#a .frac');
@@ -58,6 +58,7 @@ try {
     assert.equal(await page.locator('#plain-eq .frac-eq').count(),1, 'a plain equation has its own line');
     assert(!/[.,;:]$/.test((await page.locator('#plain-eq .frac-eq').innerText()).trim()), 'a plain equation has no attached punctuation');
     assert.equal(await page.locator('#tight-eq .frac-eq').innerText(),'x=2', 'an equation without surrounding spaces is also separated');
+    assert.equal(await page.locator('#mid-eq .frac-eq, #mid-eq2 .frac-eq').count(), 0, 'an equals sign inside a sentence does not break the sentence');
     assert.equal((await page.locator('#ratio-eq').innerText()).replace(/\s/g,''),'Ratio=54:27=2:1','ratio colons survive equation layout');
     const row = await page.evaluate(() => {
       const eq = document.querySelector('#eqlong .frac-eq:has(.frac)'), f = eq.querySelector('.frac'), r = f.getBoundingClientRect();
