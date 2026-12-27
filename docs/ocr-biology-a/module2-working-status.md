@@ -180,6 +180,7 @@ OCR work merely because an initial coverage addition exists.
   ATP synthase as one resynthesis route, clarified phosphate transfer and
   specified a nucleotide unit within DNA. The copied Challenge and figures
   still need their full individual review.
+- DNA extraction: reviewed all three added OCR practice tasks against the H420/03 June 2025 Q4(c) evidence recorded in the activity, including membrane disruption, ethanol precipitation and enzyme treatment. The questions describe the method rather than supplying a complete laboratory protocol.
 - Nucleic-acid Challenge: reviewed all seven copied tasks and their base-pairing, strand-direction and hydrogen-bond calculations. Clarified the RNA length comparison and stated the measurement and fully paired-strand assumptions needed for the viral base-composition inference. Figures and the linked extraction practical still need review.
 - Nucleic acids: compared the 25 working Revise positions with OCR 2.1.3(a–d)
   and the June 2025 H420/03 extraction mark scheme. Qualified the DNA/mRNA
