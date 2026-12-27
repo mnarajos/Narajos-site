@@ -179,26 +179,65 @@
         "scripts/build-ocr-diffusion-vocabulary.mjs",
         "data/ocr-biology-a/module2/model-cell-aqa-source.json"
       ]
+    },
+    {
+      "id": "module2-active",
+      "aqaConcept": "active",
+      "aqaFamily": "a2active",
+      "ocr": "public/ocr-biology-a/module2/active/",
+      "sources": [
+        "public/alevel/index.html",
+        "public/alevel/questions/a2.js",
+        "public/alevel/catchup-guided-figures.js",
+        "public/alevel/catchup-cell-reuse-figures.js",
+        "public/alevel/catchup-context-reuse.js",
+        "public/alevel/catchup-immunity-figures.js",
+        "public/alevel/lesson-challenges/topic2.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/assets/micrographs/ileum-villi-and-microvilli.webp",
+        "public/assets/catchup-photos/phagocytosis-tem.webp"
+      ],
+      "snapshot": "data/ocr-biology-a/module2/active-source.json",
+      "challengeFile": "public/ocr-biology-a/module2/active/passage.js",
+      "examTipsFile": "public/ocr-biology-a/module2/active/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module2/active-review.json",
+      "vocabularyGroup": "active",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-cells-revise.mjs",
+        "public/ocr-biology-a/module2/active/trial.js",
+        "public/ocr-biology-a/module2/active/config.js",
+        "public/ocr-biology-a/module2/active-vocabulary.js",
+        "data/ocr-biology-a/module2/active-vocabulary-source.json",
+        "scripts/build-ocr-active-vocabulary.mjs",
+        "data/ocr-biology-a/module2/phago-source.json",
+        "data/ocr-biology-a/cells/eukaryotic-source.json"
+      ]
     }
   ],
   "exceptions": [
     {
       "id": "microscopy",
       "aqa": "4dd75dca502d588b52227956a86012bae65f06888c24d01aaa62f8736b093bab",
-      "ocr": "dea4e8016e730c2eb99b3d02e27cba6176ab52ed855fb7e052003fe1d0a300bc",
-      "reason": "The hidden OCR membrane and diffusion working banks, their return routes and conditional word help extend the shared OCR shell; the AQA cell source is unaffected."
+      "ocr": "d6d0e689e2e72bbc2bc9a1de61bf7054076309c19c90e3c54700921a42c7c85c",
+      "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "7aa23a32c1175c6dabd46e0f78e4c11c77a8f5eb8cefeb03d77e8ca0d54c7b6e",
-      "reason": "The hidden OCR membrane and diffusion working banks, their return routes and conditional word help extend the shared OCR shell; the AQA cell source is unaffected."
+      "ocr": "ca104378e470c34c0e58f5b0545d6cdda35cecfdeb5f79195ff0ea59970b4717",
+      "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "942a49df4af3442bc4cb4638e14a0e6ba71847aa212d1ae35ee76fae98e5f743",
-      "reason": "The hidden OCR membrane and diffusion working banks, their return routes and conditional word help extend the shared OCR shell; the AQA cell source is unaffected."
+      "ocr": "42d5b9cb7e1d205f16abfab25f4a5a2a3fabacdaceba0d584fbac6fae70bba6e",
+      "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     }
   ]
 }

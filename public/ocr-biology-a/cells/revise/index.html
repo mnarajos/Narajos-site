@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB">
-<head><meta name="robots" content="noindex,nofollow"><script>const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok",membranes:"membrane",diffusion:"diffusion"};const requested=new URLSearchParams(location.search).get("lesson");window.ocrSlug=Object.prototype.hasOwnProperty.call(ocrNames,requested)?requested:"microscopy";window.ocrId=ocrNames[window.ocrSlug]||"micro";window.ocrReturn=window.ocrSlug==="diffusion"?"/ocr-biology-a/module2/diffusion/":window.ocrSlug==="membranes"?"/ocr-biology-a/module2/membranes/":"/ocr-biology-a/cells/"+window.ocrSlug+"/";if(!location.hash)history.replaceState(null,"","#lesson-a2-"+window.ocrId);</script><style>body>.top,body>.skip{display:none!important}.ocr-prototype-head{padding:1rem;max-width:60rem;margin:auto}.ocr-prototype-head a{color:inherit}.ocr-prototype-head p{margin:.5rem 0;font-weight:700}</style>
+<head><meta name="robots" content="noindex,nofollow"><script>const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok",membranes:"membrane",diffusion:"diffusion",active:"active","active-challenge":"pass2"};const requested=new URLSearchParams(location.search).get("lesson");window.ocrSlug=Object.prototype.hasOwnProperty.call(ocrNames,requested)?requested:"microscopy";window.ocrId=ocrNames[window.ocrSlug]||"micro";window.ocrReturn=(window.ocrSlug==="active"||window.ocrSlug==="active-challenge")?"/ocr-biology-a/module2/active/":window.ocrSlug==="diffusion"?"/ocr-biology-a/module2/diffusion/":window.ocrSlug==="membranes"?"/ocr-biology-a/module2/membranes/":"/ocr-biology-a/cells/"+window.ocrSlug+"/";if(!location.hash)history.replaceState(null,"","#lesson-a2-"+window.ocrId);</script><style>body>.top,body>.skip{display:none!important}.ocr-prototype-head{padding:1rem;max-width:60rem;margin:auto}.ocr-prototype-head a{color:inherit}.ocr-prototype-head p{margin:.5rem 0;font-weight:700}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cell structure Revise · OCR Biology A | Narajos</title>
@@ -574,7 +574,7 @@ window.ALevelStart={stage:0,then:null,late:null,can:function(){return false;},sc
 }};
 </script>
 </head>
-<body class="course-alevel" data-skin-dark><header class="ocr-prototype-head"><a id="ocr-back" href="../microscopy/">← Back to the OCR lesson</a><p id="ocr-course-label">OCR Biology A · Revise</p></header><script>document.getElementById("ocr-back").href=""+window.ocrReturn+"";document.getElementById("ocr-course-label").textContent="OCR Biology A · "+({microscopy:"Microscopy",eukaryotic:"Eukaryotic cells",prokaryotic:"Prokaryotic cells",membranes:"Cell membranes",diffusion:"Diffusion (In development)"})[window.ocrSlug]+" · Revise";</script>
+<body class="course-alevel" data-skin-dark><header class="ocr-prototype-head"><a id="ocr-back" href="../microscopy/">← Back to the OCR lesson</a><p id="ocr-course-label">OCR Biology A · Revise</p></header><script>document.getElementById("ocr-back").href=""+window.ocrReturn+"";document.getElementById("ocr-course-label").textContent="OCR Biology A · "+({microscopy:"Microscopy",eukaryotic:"Eukaryotic cells",prokaryotic:"Prokaryotic cells",membranes:"Cell membranes",diffusion:"Diffusion (In development)",active:"Active transport (In development)","active-challenge":"Active transport challenge (In development)"})[window.ocrSlug]+" · Revise";</script>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-inner">
@@ -628,7 +628,7 @@ window.ALevelStart={stage:0,then:null,late:null,can:function(){return false;},sc
 <script src="/alevel/vocabulary-topics-5-8.js"></script>
 <script src="/alevel/vocabulary-skills.js"></script>
 <script src="/assets/vocabulary-engine.js"></script>
-<script src="/ocr-biology-a/cells/vocabulary.js"></script><script src="/ocr-biology-a/module2/vocabulary.js"></script><script src="/ocr-biology-a/module2/diffusion-vocabulary.js"></script>
+<script src="/ocr-biology-a/cells/vocabulary.js"></script><script src="/ocr-biology-a/module2/vocabulary.js"></script><script src="/ocr-biology-a/module2/diffusion-vocabulary.js"></script><script src="/ocr-biology-a/module2/active-vocabulary.js"></script>
 <script src="/assets/option-order.js"></script>
 <script src="/alevel/lesson-hub.js"></script>
 <script src="/alevel/topic-navigation.js"></script>
@@ -2599,7 +2599,7 @@ function addPhotoFigures(){
 }
 /* Called by each file in /alevel/questions/: written questions first, then grouped Paper 3 lessons, then photo questions. */
 window.ALevelAddQuestions=function(t,sets){
- if(t==="a2"&&window.OcrPrototypeConcepts){Object.keys(window.OcrPrototypeConcepts).forEach(function(id){var c=DATA.a2.byId[id],copy=window.OcrPrototypeConcepts[id];c.key=copy.key;c.gate=copy.gate;});}
+ if(t==="a2"&&window.OcrPrototypeConcepts){Object.keys(window.OcrPrototypeConcepts).forEach(function(id){var c=DATA.a2.byId[id],copy=window.OcrPrototypeConcepts[id];c.key=copy.key;c.gate=copy.gate;if(copy.passage)c.passage=copy.passage;if(copy.title)c.title=copy.title;});}
  if(!RAW[t]||RAW[t].loaded)return;RAW[t].loaded=true;
  Object.keys(sets).forEach(function(id){Array.prototype.push.apply(RAW[t][id].qs,sets[id]);});
  GROUPED.forEach(function(g){if(g.t===t)g.members.forEach(function(m){m.qs.forEach(function(q){if(q.warm&&!q.alt)q.alt=g.id+"-warmup";g.into.push(q);});});});
@@ -5077,7 +5077,7 @@ function introCues(c){if(typeof MNEM==="undefined"||c.passage)return "";var txt=
  return seen.length?'<h3 class="mnemh"><span aria-hidden="true">🧠</span> Memory cues</h3><ul class="mnemlist">'+seen.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>':"";}
 // Former Key ideas intermediary retired. Authored c.key remains in Learn and review summaries.
 /* Comprehension passage: numbered lines, kept above every question; open or closed as the pupil last left it */
-function passageHTML(p,open){return '<details class="passage" id="psg"'+(open?' open':'')+'><summary>Passage: '+esc(p.title)+'</summary><p class="psh">'+p.lines.length+' numbered lines – scroll inside the box. Tap the title to hide it.</p><ol>'+p.lines.map(function(l){return '<li>'+fmt(l)+'</li>';}).join("")+'</ol>'+(p.src?'<p class="psrc">'+esc(p.src)+'</p>':'')+'</details>';}
+function passageHTML(p,open){return '<details class="passage" id="psg"'+(open?' open':'')+'><summary>Passage: '+esc(p.title)+'</summary><p class="psh">'+p.lines.length+' numbered lines – scroll inside the box. Tap the title to hide it.</p><ol tabindex="0" aria-label="Passage text">'+p.lines.map(function(l){return '<li>'+fmt(l)+'</li>';}).join("")+'</ol>'+(p.src?'<p class="psrc">'+esc(p.src)+'</p>':'')+'</details>';}
 /* Enter = Check (or Continue). Text boxes already submit on Enter; in a long answer box use Ctrl/Cmd + Enter.
    Other buttons (Hint, I don’t know, links) keep their own Enter behaviour. */
 document.addEventListener("keydown",function(e){

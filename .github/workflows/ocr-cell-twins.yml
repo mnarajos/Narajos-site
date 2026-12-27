@@ -27,6 +27,12 @@ jobs:
         run: node scripts/check-ocr-diffusion-working-copy.mjs
       - name: Check active transport working-copy completeness
         run: node scripts/check-ocr-active-working-copy.mjs
+      - name: Check osmosis working-copy completeness
+        run: |
+          node scripts/check-ocr-osmosis-working-copy.mjs
+          node scripts/ocr-osmosis-support-copy.mjs --verify
+      - name: Verify OCR active transport word help
+        run: node scripts/build-ocr-active-vocabulary.mjs --verify
       - name: Verify OCR diffusion word help
         run: node scripts/build-ocr-diffusion-vocabulary.mjs --verify
       - name: Verify OCR membrane word help

@@ -57,3 +57,20 @@ fusion and secretion, an exocytosis example. These are source copies, not a
 finished bulk-transport lesson. In particular, the phagocytosis photograph
 feedback uses “lysozymes” where the broader term “hydrolytic enzymes” is
 needed; correct that if the source photograph question is adapted.
+
+## Hidden working route
+
+The copied Learn lesson, topic Revise bank and linked passage Challenge now run
+at the hidden `/ocr-biology-a/module2/active/` route. Every route is marked
+**In development**: the individual question scope records, bulk-transport
+additions and supplied contexts still need final scientific review. Two new
+Learn steps and two original topic questions cover endocytosis and exocytosis.
+The copied ileum photograph remains with its source credit, and the original
+AQA exam trap remains in the source snapshot; the working route instead has an
+original practice tip tied to OCR H420/03 June 2025 Q1(c). The copied passage
+keeps all 11 question positions, with its context supplied to learners.
+
+The OCR copy makes the passage's scrollable text keyboard-focusable. This is a
+change to the generated OCR page; the AQA page is unchanged. The overlapping
+source files, copied data, question engine, passage and supporting materials are
+included in the twin gate. Neither OCR pull request has been merged.

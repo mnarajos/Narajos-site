@@ -434,7 +434,7 @@
       "warm": true,
       "q": "Recall: compared with diffusion, what extra does an ATP-driven active transport pump need?",
       "opts": [
-        "Energy from respiration",
+        "Energy from ATP hydrolysis",
         "A higher temperature",
         "Light",
         "A cell wall"
@@ -486,8 +486,8 @@
       "items": [
         "Sodium ions are actively transported out of the epithelial cell into the blood",
         "The sodium ion concentration in the epithelial cell becomes lower than in the lumen",
-        "Sodium ions diffuse into the cell through a co-transporter protein",
-        "Glucose is carried into the cell with them, against its concentration gradient",
+        "Sodium ions and glucose bind to the co-transporter on the lumen side",
+        "The co-transporter changes shape and moves sodium ions and glucose into the cell together",
         "Glucose moves into the blood by facilitated diffusion"
       ],
       "why": "The sodium gradient made by active transport drives glucose uptake. This is co-transport.",
@@ -559,12 +559,12 @@
       "opts2": [
         "B says the co-transporter uses ATP directly",
         "B does not mention sodium ions",
-        "A mentions a concentration gradient, which is the only mark",
+        "A says that the sodium gradient is made without energy",
         "A is longer, so it has more marks"
       ],
       "a2": 0,
       "why": "ATP is used by the sodium–potassium pump, which creates the sodium gradient. Glucose then moves against its gradient.",
-      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+      "hint": "Compare whether ATP is used by the sodium pump or directly by the co-transporter."
     },
     {
       "t": "cloze",
@@ -830,7 +830,7 @@
         "tier": "F",
         "warm": true,
         "prerequisiteOnly": true,
-        "q": "From GCSE: which process moves water across a partially permeable membrane?",
+        "q": "Recall: which process moves water across a partially permeable membrane?",
         "opts": [
           "Osmosis",
           "Active transport",
@@ -947,16 +947,16 @@
           "The passage gives a reason linked to water, not to the bacteria.",
           "Glucose does not denature proteins."
         ],
-        "why": "Not all of the glucose can be absorbed. What stays in the lumen makes its water potential more negative, so water moves out of the cells by osmosis.",
+        "why": "If glucose remains unabsorbed in the lumen, it makes the water potential there more negative, so water movement towards the lumen can increase.",
         "hintPrompt": "Compare the water potentials of the drink and the cells. How could extra dissolved glucose change that comparison?",
         "nomnem": true
       },
       {
         "t": "mcq",
         "tier": "H",
-        "q": "Lines 6–10: why does drinking water alone rehydrate a person with cholera less well than the solution?",
+        "q": "According to lines 6–10, how can the stated rehydration solution help water absorption?",
         "opts": [
-          "Without glucose and sodium, co-transport cannot make the cells’ water potential more negative",
+          "It supplies glucose and sodium for co-transport, helping water follow by osmosis",
           "Water alone cannot pass through the cell-surface membranes of the epithelial cells lining the ileum",
           "Water alone washes the cholera toxin out of the small intestine more slowly than the solution does",
           "Water alone has a more negative water potential, so it stays in the lumen"
@@ -968,7 +968,7 @@
           "The passage does not say the solution removes the toxin.",
           "Pure water has the least negative water potential possible: zero."
         ],
-        "why": "The solution works because co-transported glucose and sodium ions make the water potential inside the cells more negative, so water follows them by osmosis.",
+        "why": "The passage describes sodium and glucose entering cells together and water following by osmosis.",
         "hintPrompt": "Distinguish supplying water from helping its uptake. Which coupled process in lines 7–10 would not get all its inputs from water alone?",
         "nomnem": true
       },
@@ -977,7 +977,7 @@
         "tier": "H",
         "q": "A sports drink contains glucose and sodium, but five times as much glucose as the rehydration solution. A website says it would work just as well for cholera. Which is the best evaluation?",
         "opts": [
-          "Line 11 suggests it could make diarrhoea worse, as so much glucose is not absorbed",
+          "If excess glucose remains in the lumen it could make diarrhoea worse, as suggested by line 11",
           "It contains glucose and sodium, so it must work in exactly the same way as the solution",
           "More glucose means more co-transport, so more water is absorbed and it would work even better",
           "No evaluation is possible, because sports drinks have never been tested"
@@ -986,10 +986,10 @@
         "fb": [
           null,
           "The amount matters as well as the ingredients (line 11).",
-          "The co-transporters can only absorb so much; the rest stays in the lumen.",
+          "In this context, unabsorbed glucose could remain in the lumen and affect water movement.",
           "The passage gives evidence that can be used: line 11."
         ],
-        "why": "Use the passage: too much glucose makes the water potential of the lumen more negative, so more water could be lost.",
+        "why": "The passage warns that excess glucose can make the lumen water potential more negative and increase water loss.",
         "hintPrompt": "Identify which difference between the drinks could affect water movement. Is sharing two ingredients enough to establish equal effects?",
         "nomnem": true
       },
@@ -1061,7 +1061,7 @@
   ],
   "remaining": [
     "Check each topic and linked-passage question against OCR scope and science.",
-    "Add OCR endocytosis and exocytosis, word help and OCR-evidenced exam support.",
+    "Review the endocytosis and exocytosis additions, word help and OCR-evidenced exam support.",
     "Check all copied figures, photograph credits, routes, progress and accessibility before considering complete."
   ],
   "changes": [
@@ -1071,7 +1071,9 @@
     "All material remains a preliminary working copy pending full scientific and OCR scope review.",
     "Also preserved the full overlapping phagocytosis source before considering it for endocytosis; the eukaryotic source already includes vesicle fusion and secretion.",
     "Added two explicitly OCR-specified bulk-transport teaching steps, an original comparison task and two original practice questions, using the previously copied phagocytosis and eukaryotic-vesicle sources as background.",
-    "Qualified the passive-gradient assumption and the photo question’s transporter-density inference; identified ATP as the direct energy source for the pump."
+    "Qualified the passive-gradient assumption and the photo question’s transporter-density inference; identified ATP as the direct energy source for the pump.",
+    "Made oral-rehydration conclusions conditional on the supplied passage and prepared an original OCR-mark-scheme-based distinction between ATP-driven pumping and sucrose co-transport.",
+    "Used ATP hydrolysis as the explicit immediate energy source and corrected the sequence so sodium ions and glucose enter together, rather than one after the other."
   ],
   "additionalQuestions": [
     {
@@ -1102,5 +1104,161 @@
       "why": "In exocytosis, the vesicle fuses with the cell-surface membrane and releases its contents.",
       "hintPrompt": "Does the vesicle form at the surface to bring material in, or fuse with the surface to release material?"
     }
-  ]
+  ],
+  "questionEvidence": [
+    {
+      "sourceIndex": 1,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+    },
+    {
+      "sourceIndex": 2,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+    },
+    {
+      "sourceIndex": 3,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+    },
+    {
+      "sourceIndex": 4,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+    },
+    {
+      "sourceIndex": 5,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+    },
+    {
+      "sourceIndex": 6,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+    },
+    {
+      "sourceIndex": 7,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+    },
+    {
+      "sourceIndex": 8,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+    },
+    {
+      "sourceIndex": 9,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+    },
+    {
+      "sourceIndex": 10,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+    },
+    {
+      "sourceIndex": 11,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+    },
+    {
+      "sourceIndex": 12,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+    },
+    {
+      "sourceIndex": 13,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+    },
+    {
+      "sourceIndex": 14,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+    },
+    {
+      "sourceIndex": 15,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+    }
+  ],
+  "passageEvidence": [
+    {
+      "sourceIndex": 1,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d,e): movement across membranes and water potential. Cholera and oral rehydration are supplied passage contexts, not assumed OCR-required recall."
+    },
+    {
+      "sourceIndex": 2,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d,e): movement across membranes and water potential. Cholera and oral rehydration are supplied passage contexts, not assumed OCR-required recall."
+    },
+    {
+      "sourceIndex": 3,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d,e): movement across membranes and water potential. Cholera and oral rehydration are supplied passage contexts, not assumed OCR-required recall."
+    },
+    {
+      "sourceIndex": 4,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d,e): movement across membranes and water potential. Cholera and oral rehydration are supplied passage contexts, not assumed OCR-required recall."
+    },
+    {
+      "sourceIndex": 5,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d,e): movement across membranes and water potential. Cholera and oral rehydration are supplied passage contexts, not assumed OCR-required recall."
+    },
+    {
+      "sourceIndex": 6,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d,e): movement across membranes and water potential. Cholera and oral rehydration are supplied passage contexts, not assumed OCR-required recall."
+    },
+    {
+      "sourceIndex": 7,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d,e): movement across membranes and water potential. Cholera and oral rehydration are supplied passage contexts, not assumed OCR-required recall."
+    },
+    {
+      "sourceIndex": 8,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d,e): movement across membranes and water potential. Cholera and oral rehydration are supplied passage contexts, not assumed OCR-required recall."
+    },
+    {
+      "sourceIndex": 9,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d,e): movement across membranes and water potential. Cholera and oral rehydration are supplied passage contexts, not assumed OCR-required recall."
+    },
+    {
+      "sourceIndex": 10,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d,e): movement across membranes and water potential. Cholera and oral rehydration are supplied passage contexts, not assumed OCR-required recall."
+    },
+    {
+      "sourceIndex": 11,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.5(d,e): movement across membranes and water potential. Cholera and oral rehydration are supplied passage contexts, not assumed OCR-required recall."
+    }
+  ],
+  "examTrap": {
+    "exam": "A proton pump maintains a gradient. Protons then move down that gradient with sucrose into a companion cell, moving sucrose against its gradient.",
+    "marks": 2,
+    "ask": "Which statement best distinguishes the two steps?",
+    "opts": [
+      "The pump uses ATP directly; the proton gradient drives sucrose co-transport",
+      "The sucrose co-transporter hydrolyses ATP directly to move both substances",
+      "The proton pump works by osmosis and needs no ATP",
+      "Sucrose moves down its own concentration gradient by simple diffusion"
+    ],
+    "a": 0,
+    "fb": [
+      null,
+      "The given proton gradient drives co-transport; ATP is used directly by the pump.",
+      "Osmosis refers to water movement.",
+      "The question states that sucrose moves against its gradient with protons."
+    ],
+    "hint": "Which protein makes the gradient, and what drives sucrose movement?",
+    "why": "The ATP-driven pump establishes the proton gradient; movement of protons down it drives sucrose co-transport.",
+    "write": "The proton pump uses ATP directly; protons moving down their gradient drive sucrose co-transport against its gradient.",
+    "from": "OCR H420/03 June 2025 Q1(c) credits pumping protons and co-transport and does not credit “active transport of sucrose” for that marking point. This is original practice."
+  }
 }
