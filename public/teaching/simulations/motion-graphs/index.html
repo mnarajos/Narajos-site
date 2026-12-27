@@ -84,7 +84,7 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
 #modes button{min-height:52px;padding:.3rem .25rem;line-height:1.2;background:none;border:0;border-bottom:4px solid transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.875rem;cursor:pointer}
 #modes button span{display:block;font-size:.875rem;font-weight:400}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.4rem 0 .6rem}.enter{display:flex;align-items:center;gap:.5rem;margin:.4rem 0 .6rem;flex-wrap:wrap}.enter input{font:inherit;width:6rem;min-height:44px;padding:.4rem .6rem;border:2px solid var(--muted);border-radius:10px;background:var(--card);color:var(--ink)}
-#work .task{margin:.4rem 0 .6rem}#work .done-list{list-style:none;padding:0;font-size:.875rem}#work .done-list div{white-space:nowrap}#work .done-list li{margin-bottom:.45rem}#work .task{padding-left:.75rem;padding-right:.75rem}
+#work .task{margin:.3rem 0 .4rem;padding-top:.5rem;padding-bottom:.6rem}#work .task h2{margin:0;font-size:1rem}#work .task .n{margin:0}#work .fb{padding-top:.35rem;padding-bottom:.35rem;margin:.3rem 0}#work .fb p{margin:.1rem 0}#work .done-list{list-style:none;padding:0;font-size:.875rem}#work .done-list div{white-space:nowrap}#work .done-list li{margin-bottom:.45rem}#work .task{padding-left:.75rem;padding-right:.75rem}
 #modes [aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
 .pic{margin:0 0 .6rem;background:#fff;color:#1f2937;border:1px solid var(--line);border-radius:14px;padding:.4rem;box-shadow:var(--shadow);min-width:0;max-width:46rem}
 .pic svg{display:block;max-width:100%;height:auto}#scene{width:100%}
@@ -214,8 +214,8 @@ function readout(){const a=S.run?((S.act==="up"&&S.v<VMAX)?2:(S.act==="brake"&&S
  $("readout").innerHTML=`<span>velocity <b>${num(S.v)} m/s</b></span><span>distance <b>${Math.round(S.d)} m</b></span>`;scene(S.d,a,S.v);}
 const AX=()=>free()?{tmax:20,tstep:5,d:[400,100],v:[20,5]}:{tmax:6,tstep:1,tminor:2,d:[80,20],v:[20,5]};
 function drawLive(){readout();const x=AX();
- graph($("gd"),{kind:"d",tmax:x.tmax,tstep:x.tstep,tminor:x.tminor,h:172,ymax:x.d[0],ystep:x.d[1],lines:[S.d_]});
- graph($("gv"),{kind:"v",tmax:x.tmax,tstep:x.tstep,tminor:x.tminor,h:172,ymax:x.v[0],ystep:x.v[1],lines:[S.v_]});
+ graph($("gd"),{kind:"d",tmax:x.tmax,tstep:x.tstep,tminor:x.tminor,h:160,ymax:x.d[0],ystep:x.d[1],lines:[S.d_]});
+ graph($("gv"),{kind:"v",tmax:x.tmax,tstep:x.tstep,tminor:x.tminor,h:160,ymax:x.v[0],ystep:x.v[1],lines:[S.v_]});
  $("gd").setAttribute("aria-label",`Distance–time graph. At ${num(S.t)} seconds the distance is ${Math.round(S.d)} metres.`);
  $("gv").setAttribute("aria-label",`Velocity–time graph. At ${num(S.t)} seconds the velocity is ${num(S.v)} metres per second.`);}
 function finish(){if(!free()){S.done=true;controls();predict();say("Journey finished.");$("pfb").scrollIntoView({block:"nearest"});}else{controls();say("The journey has finished at 20 seconds.");}}
@@ -274,7 +274,7 @@ const describe=(kind,answers,why)=>{const g={...(kind==="v"?G("v",jline("v"),20,
 
 const grad=(o)=>{const g=o.graph,[a,b]=o.pts,dy=Math.abs(b[1]-a[1]),dt=b[0]-a[0],ans=Math.round(dy/dt*100)/100,q=o.q,unit=o.unit;
  return{graph:g,title:o.title,steps:[
-  N(o.first,dy,v=>v===b[1]||v===a[1]?`${v} ${o.yu} is one value. Find the difference between the two values.`:`Read the ${q} at ${a[0]} s and at ${b[0]} s, then subtract.`,`${o.change} = ${Math.max(a[1],b[1])} − ${Math.min(a[1],b[1])} = ${dy} ${o.yu}`,{unit:o.yu,show:cursor(a[0]),done:tri(a,b)}),
+  N(o.first,dy,v=>v===b[1]||v===a[1]?`${v} ${o.yu} is one value. Find the difference between the two values.`:`Read the ${q} at ${a[0]} s and at ${b[0]} s, then subtract.`,`${o.change} = ${Math.max(a[1],b[1])} − ${Math.min(a[1],b[1])} = ${dy} ${o.yu}`,{unit:o.yu,show:(X,Y,g)=>cursor(a[0])(X,Y,g)+cursor(b[0])(X,Y,g),done:tri(a,b)}),
   N("What is the time taken for that change?",dt,v=>v===b[0]?`${b[0]} s is the time at the end. Take away the time at the start.`:`Subtract ${a[0]} s from ${b[0]} s.`,`time taken = ${b[0]} − ${a[0]} = ${dt} s`,{unit:"s"}),
   N(`Now calculate the ${o.what}.`,ans,v=>Math.abs(v-dt/dy)<.05?"You divided the time by the change. Divide the change by the time.":`Divide the change in ${q} by the time taken.`,`<div>${o.what} = ${frac(o.change,"time taken")}</div><div>${o.what} = ${frac(dy,dt)} = ${ans}</div>`,{abs:o.abs}),
   M(`Which unit does ${o.what} have?`,["m/s","m/s²","m","s"].map(u=>[u,u===unit?"":u==="m/s"?"m/s is the unit of speed and velocity.":u==="m/s²"?"m/s² is the unit of acceleration.":u==="m"?"m is the unit of distance.":"s is the unit of time."]),`${o.what} = ${ans} ${unit}`)]};};
@@ -310,7 +310,7 @@ const W={}; /* where the student is in each stage */
 const at=()=>W[S.mode]||(W[S.mode]={item:0,step:0,fb:null,misses:0});
 const item=()=>STAGES[S.mode][at().item];
 function drawWork(){const el=$("gw");if(!el)return;const w=at(),it=item(),g=it.graph,done=it.steps.slice(0,w.step),now=it.steps[w.step];
- graph(el,{kind:g.kind,tmax:g.tmax,tstep:g.tstep,tminor:g.tminor,ymax:g.ymax,ystep:g.ystep,yminor:g.yminor,h:236,lines:[g.pts],
+ graph(el,{kind:g.kind,tmax:g.tmax,tstep:g.tstep,tminor:g.tminor,ymax:g.ymax,ystep:g.ystep,yminor:g.yminor,h:204,lines:[g.pts],
   under:(X,Y)=>{let s=it.under?it.under(X,Y):"";if(g.letters){if(now&&now.band!==undefined){const p=J[now.band];s+=`<rect class="band" x="${X(p.t0)}" y="${Y(g.ymax)}" width="${X(p.t1)-X(p.t0)}" height="${Y(0)-Y(g.ymax)}"/>`;}s+=J.map(q=>`<text class="sec" x="${X((q.t0+q.t1)/2)}" y="${Y(g.ymax)+14}" text-anchor="middle">${q.k}</text>`).join("");}return s;},
   over:(X,Y)=>(it.over?it.over(X,Y):"")+(now&&now.show?now.show(X,Y,g):"")+done.map(s=>s.done?s.done(X,Y,g):"").join("")});
  el.setAttribute("aria-label",g.alt);}
@@ -328,7 +328,7 @@ function work(){const el=$("work"),list=STAGES[S.mode];if(!list){el.innerHTML=""
  el.innerHTML=`<div class="task">${h}</div><figure class="pic"><figcaption>${g.kind==="d"?"Distance from the start against time.":"Velocity against time."}</figcaption><svg id="gw" role="img"></svg></figure><div class="task">${lines?`<ul class="done-list">${lines}</ul>`:""}${fb}${q}${show}${nav}</div>`;
  drawWork();if(window.narajosFractions)window.narajosFractions(el);}
 function answer(ok,text){const w=at();if(ok){w.fb={ok:true};w.step++;w.misses=0;}else{w.fb={ok:false,text};w.misses++;}
- work();say(ok?"Correct.":"Not yet. "+text);const f=$("wfb");if(f)f.focus({preventScroll:true});}
+ work();say(ok?"Correct.":"Not yet. "+text);const f=$("wfb");if(f)f.focus({preventScroll:true});fit();}
 function checkStep(){const st=item().steps[at().step],raw=$("wn").value.trim().replace(",",".").replace("−","-");if(!raw||isNaN(+raw)){$("wn").focus();return;}
  const v=+raw,x=st.abs?Math.abs(v):v,ok=st.lo!==undefined?x>=st.lo&&x<=st.hi:Math.abs(x-st.ans)<.05;answer(ok,ok?"":st.fb(v));}
 
@@ -337,25 +337,28 @@ function controls(){
  $("modes").innerHTML=[["drive","Drive"],["read","Read"],["describe","Describe"],["calc","Calculate"],["higher","Higher"]].map(([k,l],i)=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}"><span aria-hidden="true">${i+1}</span>${l}</button>`).join("");
  const c=$("ctl");if(S.mode!=="drive"||!free()){c.innerHTML="";return;}
  const over=S.t>=TMAX-1e-9;
- c.innerHTML=`<div class="drive" role="group" aria-label="Drive the car">${[["up","Speed up"],["hold","Hold speed"],["brake","Brake"]].map(([k,l])=>`<button type="button" class="btn" data-act="${k}" aria-pressed="${S.run&&S.act===k}"${over?" disabled":""}>${l}</button>`).join("")}</div><div class="row"><button type="button" class="btn" data-run="pause"${S.t&&!over?"":" disabled"}>${S.run||!S.t?"Pause":"Carry on"}</button><button type="button" class="btn" data-run="again">Start again</button></div>`;}
+ c.innerHTML=`<div class="drive" role="group" aria-label="Drive the car">${[["up","Speed up"],["hold","Hold speed"],["brake","Brake"]].map(([k,l])=>`<button type="button" class="btn" data-act="${k}" aria-pressed="${S.run&&S.act===k}"${over?" disabled":""}>${l}</button>`).join("")}</div><div class="row"><button type="button" class="btn" data-run="pause"${(S.run||S.t)&&!over?"":" disabled"}>${S.run||!S.t?"Pause":"Carry on"}</button><button type="button" class="btn" data-run="again">Start again</button></div>`;}
 function mode(m){halt();S.mode=m;const d=m==="drive";$("scenefig").hidden=!d;$("readout").hidden=!d;$("graphs").hidden=!d;
  const t=d&&!free()?PT[S.task]:null;S.stop=t?6:TMAX;reset(t?t.v:0,t?t.d0:0);S.act="hold";S.pd=S.pv=null;controls();predict();if(STAGES[m])at().fb=null;work();if(d)drawLive();}
+/* puts the stage at the top of the screen, then moves down only as far as needed to show the answer buttons */
+function fit(top){const from=$(top||"work");from.scrollIntoView({block:"start",behavior:"auto"});
+ const need=document.querySelector("#work .enter, #work .choices, #work .row");if(need){const over=need.getBoundingClientRect().bottom-innerHeight+8;if(over>0)scrollBy({top:over,behavior:"auto"});}}
 const keep=q=>{const n=document.querySelector(q);if(n)n.focus({preventScroll:true});};
 document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest("#tasks"))return;const d=b.dataset;
- if(d.mode){mode(d.mode);keep(`[data-mode="${d.mode}"]`);}
- else if(d.task){S.task=+d.task;mode("drive");keep(`[data-task="${d.task}"]`);}
+ if(d.mode){mode(d.mode);keep(`[data-mode="${d.mode}"]`);if(STAGES[d.mode])fit("modes");}
+ else if(d.task){S.task=+d.task;mode("drive");keep(`[data-task="${d.task}"]`);if(free())$("scenefig").scrollIntoView({block:"start"});}
  else if(d.shape){S[d.shape==="d"?"pd":"pv"]=d.key;predict();keep("#predict .shape, #predict [data-go]");}
  else if(d.change){S.pv=S.pd=null;predict();keep("#predict .shape");}
  else if(d.go){drivePrediction();}
- else if(d.act){if(S.t>=TMAX)return;S.act=d.act;start();controls();keep(`#ctl [data-act="${d.act}"]`);readout();say(b.textContent);}
+ else if(d.act){if(S.t>=TMAX)return;if(!S.t)$("scenefig").scrollIntoView({block:"start"});S.act=d.act;start();controls();keep(`#ctl [data-act="${d.act}"]`);readout();say(b.textContent);}
  else if(d.run==="pause"){if(S.run)halt();else start();controls();keep('[data-run="pause"]');readout();}
  else if(d.run==="again"){mode("drive");keep('[data-run="again"]');}
  else if(d.pick){const o=item().steps[at().step].opts[+d.pick];answer(!o[1],o[1]);}
  else if(d.check){checkStep();}
- else if(d.reveal){const w=at();w.step++;w.misses=0;w.fb=null;work();keep("#wn, #work .choices button, #work [data-item='1'], #wh");}
- else if(d.item){const w=at();w.item+=+d.item;w.step=0;w.misses=0;w.fb=null;work();keep("#wh");$("work").scrollIntoView({block:"start"});}
- else if(d.redo){const w=at();w.step=0;w.misses=0;w.fb=null;work();keep("#wh");}
- else if(d.next){const n=["read","describe","calc","higher"];mode(n[n.indexOf(S.mode)+1]);keep(`[data-mode="${S.mode}"]`);$("modes").scrollIntoView({block:"start"});}});
+ else if(d.reveal){const w=at();w.step++;w.misses=0;w.fb=null;work();keep("#wn, #work .choices button, #work [data-item='1'], #wh");fit();}
+ else if(d.item){const w=at();w.item+=+d.item;w.step=0;w.misses=0;w.fb=null;work();keep("#wh");fit();}
+ else if(d.redo){const w=at();w.step=0;w.misses=0;w.fb=null;work();keep("#wh");fit();}
+ else if(d.next){const n=["read","describe","calc","higher"];mode(n[n.indexOf(S.mode)+1]);keep(`[data-mode="${S.mode}"]`);fit("modes");}});
 $("work").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="wn"){e.preventDefault();checkStep();}});
 let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.mode==="drive")drawLive();else drawWork();if($("ask").open)show();},120);});
 window.__motion={S,step,halt,J,jd,PT,STAGES};
