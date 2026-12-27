@@ -3,7 +3,7 @@ import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {checkQuestionReturns} from './alevel-pairs-route-checks.mjs';
 import {servePublic} from './browser-test-site.mjs';
-const {server,base}=await servePublic();const browser=await chromium.launch();
+const {server,base}=await servePublic();const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
 try{for(const width of [320,1280]){
 const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
 await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
@@ -13,7 +13,7 @@ await go('calibrate');const host=page.locator('#microscopy-evidence');
 await page.clock.fastForward(10001);await host.getByRole('button',{name:'Hint',exact:true}).click();await page.clock.fastForward(10001);await host.getByRole('button',{name:/Show answer/}).click();assert.match(await host.innerText(),/50\s*(?:÷\s*)?20/);await host.getByRole('textbox').fill('900');await host.getByRole('button',{name:'Check answer'}).click();assert.match(await host.locator('.osm-feedback').innerText(),/calibration/);
 await host.getByRole('button',{name:'Try again'}).click();assert.equal(await host.getByRole('textbox').inputValue(),'900');await host.getByRole('textbox').fill('45');await host.getByRole('button',{name:'Check answer'}).click();assert.match(await host.locator('.osm-feedback').innerText(),/2.5 µm/);
 await page.reload();await host.locator('.osm-feedback').waitFor();assert.equal(await host.getByRole('textbox').inputValue(),'45');
-await go('objective');await host.getByRole('textbox').fill('20/25 = 0.8 micrometres per division; 56 divisions is 44.8 micrometres.');await host.getByRole('button',{name:'Review answer'}).click();assert.match(await host.locator('.osm-criteria').innerText(),/0\.8 µm per division/);
+await go('objective');await host.getByRole('textbox').fill('20/25 = 0.8 micrometres per division; 56 divisions is 44.8 micrometres.');await host.getByRole('button',{name:'Review answer'}).click();assert.match(await host.locator('.osm-criteria').innerText(),/division represents 0\.8 µm/);
 await go('scale');assert.equal(await host.getByRole('img',{name:'Cell image and scale bar'}).count(),1);await host.getByRole('textbox').fill('27');await host.getByRole('button',{name:'Check answer'}).click();assert.match(await host.locator('.osm-feedback').innerText(),/450\s*(?:÷\s*)?200/);
 await page.screenshot({path:`/tmp/microscopy-scale-${width}.png`,fullPage:true});
 await go('resolution');await host.locator('input[type=radio][value="both"]').check();await host.getByRole('button',{name:'Check answer'}).click();assert.match(await host.locator('.osm-feedback').innerText(),/smaller limit/);await host.getByRole('button',{name:'Try again'}).click();await host.locator('input[type=radio][value="e"]').check();await host.getByRole('button',{name:'Check answer'}).click();assert.match(await host.locator('.osm-feedback').innerText(),/0.08 µm/);
