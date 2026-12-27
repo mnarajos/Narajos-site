@@ -23,8 +23,8 @@
         "In most mammals, less lactase is made after the young stop feeding on milk.",
         "In some human populations, a mutation keeps lactase production high in adults.",
         "In people who make little lactase, much of the lactose they drink is not hydrolysed.",
-        "It passes to the large intestine, where bacteria use it as a respiratory substrate.",
-        "Their anaerobic respiration releases gases, such as carbon dioxide and hydrogen,",
+        "It passes to the large intestine, where bacteria ferment it without oxygen.",
+        "Fermentation releases gases, such as carbon dioxide and hydrogen,",
         "which cause bloating. The lactose also makes the water potential of the gut contents",
         "more negative, so water moves into the large intestine by osmosis, causing diarrhoea.",
         "Lactose-free milk is made by passing milk over lactase that is immobilised on beads.",
@@ -112,21 +112,21 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "Lines 6–7: what does ‘respiratory substrate’ mean here?",
+      "q": "Lines 6–7: what happens to lactose in the large intestine in this example?",
       "opts": [
-        "A molecule that bacteria break down to release energy",
-        "A product of respiration that the bacteria give out",
-        "An enzyme that the bacteria use to respire lactose",
-        "A gas, such as hydrogen, made in respiration"
+        "Bacteria ferment it, releasing energy and gases",
+        "It is absorbed directly as blood glucose",
+        "Lactase turns it into a protein",
+        "It becomes an enzyme used in respiration"
       ],
       "a": 0,
       "fb": [
         null,
-        "That is a product, not a substrate.",
-        "A substrate is the molecule an enzyme acts on, not the enzyme.",
-        "Hydrogen is a product of the bacteria’s respiration."
+        "Lactose that is not hydrolysed in the small intestine passes into the large intestine.",
+        "Lactase hydrolyses lactose into sugars, not protein.",
+        "Lactose is a sugar, not an enzyme."
       ],
-      "why": "A respiratory substrate is the molecule that is respired – here, lactose."
+      "why": "Bacteria ferment the lactose; the passage states that gases are released."
     },
     {
       "t": "two",
@@ -147,7 +147,7 @@
         "Sucrose denatures lactase, so the enzyme stops working"
       ],
       "a2": 0,
-      "why": "Enzymes are specific: the shape of lactase’s active site is complementary only to lactose."
+      "why": "Lactase is specific: its active site is complementary to lactose, allowing it to catalyse lactose hydrolysis, unlike sucrose in this example."
     },
     {
       "t": "num",
@@ -233,7 +233,7 @@
       "marks": [
         "Little lactase, so most lactose is not hydrolysed in the small intestine",
         "Lactose is a disaccharide, so it is not absorbed",
-        "The lactose reaches the large intestine, where bacteria respire it anaerobically",
+        "The lactose reaches the large intestine, where bacteria ferment it",
         "Gases such as carbon dioxide and hydrogen are released, causing bloating"
       ]
     }

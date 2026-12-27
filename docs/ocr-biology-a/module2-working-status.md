@@ -134,3 +134,9 @@ OCR work merely because an initial coverage addition exists.
   tissue-culture and tissue-organisation examples. Corrected the lesson
   headings to identify their OCR topic. Their teaching, figures, Challenges,
   exam support and linked activities still need individual review.
+- The copied lactose and spider-silk passages: compared all 23 Challenge
+  questions with the source passages and OCR enzyme/protein scope. Changed the
+  lactose example to bacterial fermentation; qualified silk structure and the
+  proposed explanation for weaker fibres, and used the owner's peptide-bond
+  wording for primary structure. These passage checks do not complete the
+  separate enzyme and protein lesson reviews.

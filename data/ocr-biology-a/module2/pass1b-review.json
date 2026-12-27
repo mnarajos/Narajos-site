@@ -24,7 +24,7 @@
         "Much of its primary structure is made of short sequences of amino acids repeated many times.",
         "One type of repeat is a run of the amino acid alanine. Another type is rich in glycine.",
         "The alanine-rich regions fold into β-pleated sheets, held by hydrogen bonds between neighbouring parts of the chains.",
-        "These sheets make the silk strong. The glycine-rich regions do not form sheets, so they can stretch.",
+        "These sheets contribute to silk strength. Glycine-rich regions can form less ordered, stretchy parts.",
         "Before it is spun, the silk is a concentrated solution of spidroins stored in a gland.",
         "As it leaves the spider, the pH falls from about 7.6 to 5.7 and water is removed, so the chains line up and the β-pleated sheets form.",
         "By mass, the strongest spider silk is stronger than steel.",
@@ -54,7 +54,7 @@
       "tier": "F",
       "q": "Line 2: what is meant by the primary structure of a spidroin?",
       "opts": [
-        "The sequence of amino acids in the polypeptide",
+        "The sequence of amino acids in a polypeptide joined together by peptide bonds",
         "The folding of the chain into β-pleated sheets",
         "The overall three-dimensional shape of the protein",
         "The number of polypeptides joined in one protein"
@@ -66,7 +66,7 @@
         "That is the tertiary structure.",
         "That is the quaternary structure."
       ],
-      "why": "The primary structure is the sequence of amino acids in a polypeptide."
+      "why": "The primary structure is the sequence of amino acids in a polypeptide joined together by peptide bonds."
     },
     {
       "t": "two",
@@ -81,13 +81,13 @@
       "a": 0,
       "q2": "Which is the best reason?",
       "opts2": [
-        "Hydrogen bonds between nearby parts of the chain form sheets",
+        "Hydrogen bonds between parts of polypeptide chains hold the sheets",
         "Ionic bonds and disulfide bridges hold the final 3D shape",
         "Peptide bonds join the amino acids in a particular order",
         "The sheets form when two separate polypeptides join together"
       ],
       "a2": 0,
-      "why": "Secondary structure: hydrogen bonds between nearby amino acids fold the chain into an α-helix or a β-pleated sheet."
+      "why": "β-pleated sheets are a form of secondary structure, held by hydrogen bonds between sections of polypeptide chains."
     },
     {
       "t": "num",
@@ -131,7 +131,7 @@
       "tier": "H",
       "q": "Line 9: suggest why fibres made from shorter spidroins are weaker.",
       "opts": [
-        "Shorter chains form fewer bonds and sheets linking them to other chains",
+        "Shorter chains could form fewer bonds and sheets linking them to other chains",
         "Shorter chains contain no peptide bonds, so they break apart easily",
         "Shorter chains are made of different amino acids from the spider’s",
         "Bacteria cannot make proteins, so the fibres contain no protein at all"
@@ -143,7 +143,7 @@
         "The passage says the genes are the spider’s genes, so the amino acids are the same.",
         "Bacteria do make the proteins; they are just shorter."
       ],
-      "why": "Strength comes from hydrogen bonds in β-pleated sheets linking chains. Shorter chains have fewer repeats, so fewer sheets and fewer bonds hold the fibre together."
+      "why": "Hydrogen bonds help stabilise β-pleated sheets. Shorter chains may have fewer repeats and form fewer interactions, providing a possible explanation for weaker fibres."
     },
     {
       "t": "mcq",
@@ -172,7 +172,7 @@
         "The primary structure has repeated sequences of amino acids",
         "Alanine-rich regions fold into β-pleated sheets (secondary structure)",
         "Many hydrogen bonds hold the sheets together, so the silk is strong",
-        "Glycine-rich regions do not form sheets, so they can stretch"
+        "Glycine-rich regions can form less ordered parts that contribute to stretchiness"
       ]
     },
     {
