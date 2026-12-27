@@ -91,6 +91,12 @@ OCR work merely because an initial coverage addition exists.
   2.1.2(b–c), including the added elements questions. Corrected feedback that
   wrongly implied condensation or hydrolysis cannot involve other bonds
   breaking or forming. Figures and the linked activities still need review.
+- Monomers Challenge: reviewed the seven copied tasks and calculations.
+  Described the unbranched starch example as an amylose chain, preserving the
+  2,999-bond hydrolysis calculation. Figures and other support remain open.
+- Monomers support: checked the schematic monomer, condensation and
+  hydrolysis figures, the generated word help and the glucose/amylopectin/
+  sucrose exam guidance against the recorded OCR mark-scheme evidence.
 - Sugars: compared all 15 working Revise positions with OCR 2.1.2(d–e,q)
   and the 2024 H420/01 maltose mark scheme. Qualified diagram orientation,
   a glucose-residue explanation and the non-reducing disaccharide context.

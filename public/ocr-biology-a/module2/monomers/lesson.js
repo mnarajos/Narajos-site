@@ -111,7 +111,7 @@ window.OcrMonomersCopy = {
       "mp-hydrolyse": {
         "route": "challenge",
         "title": "Water needed for hydrolysis",
-        "intro": "<p>A starch molecule in a seed contains 3,000 glucose monomers in one unbranched chain. It is completely hydrolysed to glucose.</p>",
+        "intro": "<p>An unbranched amylose chain in starch contains 3,000 glucose units. It is completely hydrolysed to glucose.</p>",
         "prompt": "How many water molecules are used?",
         "kind": "number",
         "answer": 2999,
