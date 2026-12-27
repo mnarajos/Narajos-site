@@ -36,6 +36,8 @@ while retaining the distinction between overall oxidation and bond breaking.
 A hidden working route now contains the complete copied lesson, including the
 original lipid-storage illustration, all 18 question positions plus the photo
 and its credit, the seven original Challenge tasks and word help. It has an
-original exam tip grounded in OCR's June 2024 question 15. Some wording has
-been adapted as recorded above; all routes remain In development pending the
-full scientific review and cholesterol coverage.
+original exam tip grounded in OCR's June 2024 question 15. The working teaching
+now introduces cholesterol's effects on membrane stability and fluidity. The
+seven Challenge tasks, core lipid diagrams, photo and word help have had an
+initial review; all routes remain In development while linked activities and
+the wider membrane coverage are checked.
