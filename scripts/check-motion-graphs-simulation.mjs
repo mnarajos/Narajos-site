@@ -37,6 +37,8 @@ try {
     await page.click('#ctl [data-act="brake"]'); s = await run(page, 4); assert.ok(near(s.v, 0) && near(s.d, 77.5), JSON.stringify(s));
     s = await run(page, 20); assert.ok(near(s.t, 20) && near(s.d, 77.5), 'stops at 20 s'); assert.equal(await page.locator('#ctl [data-act="up"]').isDisabled(), true);
     await fits(page, 'free drive ' + width);
+    // Pause works as soon as the car is moving.
+    await page.click('[data-run="again"]'); await page.click('#ctl [data-act="up"]'); assert.equal(await page.locator('[data-run="pause"]').isDisabled(), false);
     // Stages 2 to 5: every step of every graph, with one graph on screen and a wrong answer first.
     for (const stage of ['read', 'describe', 'calc', 'higher']) {
       await page.click(`[data-mode="${stage}"]`);
@@ -86,6 +88,16 @@ try {
     }
   }
   await page.context().close();
+  // On a short phone screen the question and its answer buttons are in view, when a stage opens and after a wrong answer.
+  const phone = await open(390); await phone.setViewportSize({ width: 390, height: 700 });
+  const inView = what => phone.evaluate(() => [...document.querySelectorAll('#work .q, #work .enter, #work .choices')].every(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1; })).then(ok => assert.ok(ok, what + ': question in view'));
+  for (const stage of ['read', 'describe', 'calc', 'higher']) {
+    await phone.click(`[data-mode="${stage}"]`); await inView(stage);
+    if (await phone.locator('#wn').count()) { await phone.fill('#wn', '999'); await phone.click('[data-check]'); }
+    else await phone.click(`[data-pick="${await phone.evaluate(m => window.__motion.STAGES[m][0].steps[0].opts.findIndex(o => o[1]), stage)}"]`);
+    await inView(stage + ' after a wrong answer');
+  }
+  await phone.context().close();
   // The way in from the list of simulations.
   const list = await browser.newPage(); await list.goto(site.base + '/teaching/simulations/'); assert.equal(await list.locator(`a.sim-card[href="${PAGE}"]`).count(), 1);
   // And from both motion graph lessons.
