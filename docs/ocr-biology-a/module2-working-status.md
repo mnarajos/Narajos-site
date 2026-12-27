@@ -83,6 +83,7 @@ OCR work merely because an initial coverage addition exists.
   implying that a polymerase inhibitor instantly prevents every tumour cell
   from dividing. The pinned source is unchanged; all practice questions and
   accessibility checks passed in the browser.
+- Gene-expression word help: checked the copied code, transcription and translation entries. The OCR exon definition now agrees with its existing note that an exon can contain untranslated bases; the copied source remains intact.
 - Gene-expression exam support: reviewed the three copied correction tasks. The genetic-code item no longer presents an AQA-specific rejection as an OCR marking rule, and the translation explanation specifies ATP use in charging tRNA. The AQA evidence remains recorded in the source field.
 - Genetic-code and transcription worked examples: checked the copied lesson-scoped tasks and the base calculations. The wording now distinguishes exons from the translated coding region, qualifies bacterial splicing, and states when other RNA processing changes are excluded. Translation worked examples were also checked against their supplied codon key. Figures and lesson-level exam support still need review.
 - Gene-expression independent practice: checked the transcription and mutation sequences, three generated activity-per-protein data sets and marking points. A change in amino acid is now presented as potentially changing bonds and tertiary structure, and the Challenge link stays within the OCR copy. The sequence orientation is explicit. The source is preserved.
