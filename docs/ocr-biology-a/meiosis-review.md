@@ -18,3 +18,9 @@ linked activities and attribution, then test the complete hidden Learn, Revise
 and Challenge routes, the question engine, accessibility and separate progress.
 Keep the lesson In development until the individual scientific review and OCR
 scope are complete.
+
+The copied introductory lesson now has a hidden working route with its original
+23 question positions, seven original Challenge tasks, original figures and word
+help. Initial teaching of the eight named stages has been added for OCR. The
+separate variation lesson and the full scientific review remain outstanding, so
+all routes are labelled In development.
