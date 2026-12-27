@@ -7,7 +7,7 @@ window.OcrCellCopy = {
       "a2"
     ],
     "papers": [],
-    "principle": "A membrane is a phospholipid bilayer with proteins scattered through it. Heat and solvents damage it and make it more permeable, which beetroot pigment leakage can measure.",
+    "principle": "A membrane is a phospholipid bilayer with proteins scattered through it. Heat or solvents can disrupt membranes and increase their permeability; beetroot pigment leakage can be used to investigate this.",
     "keyFigure": "ALevelCatchupFigures:membrane/0",
     "stepFigures": [
       null,
@@ -35,7 +35,7 @@ window.OcrCellCopy = {
       "Phospholipids form two layers. The hydrophilic heads face the water on each side, and the hydrophobic tails face inwards. Water-soluble substances cannot easily cross the middle. Membranes at the cell surface, around organelles and within organelles can act as partially permeable barriers.",
       "It is fluid because the phospholipids move around. It is a mosaic because proteins are scattered through it, like tiles.",
       "Glycoproteins and glycolipids can act in cell recognition. Membrane receptors bind specific signalling molecules; some drugs bind to membrane-bound receptors. Cholesterol helps stabilise animal cell membranes. At higher temperatures it can restrict phospholipid movement; at lower temperatures it helps prevent phospholipids packing too closely. Some membrane proteins act as enzymes, providing sites for chemical reactions.",
-      "Beetroot cells contain a red pigment. If the membranes are damaged, more pigment leaks into the water. A colorimeter measures how much: more absorbance means more leakage.",
+      "Beetroot cells contain a red pigment. When membranes become more permeable, more pigment can leak into the water. Under matched conditions, greater absorbance indicates more pigment in the solution.",
       "Control the other variables by keeping them the same: disc size and number, volume of water, time and the source of the beetroot. Rinse the discs first to remove pigment from cut cells.",
       "Beetroot pigment is red: it lets most red light through and absorbs more green light. So use green light (a green filter). The reading then changes more as more pigment leaks out. This comparison assumes measurements stay within the colorimeter’s linear range."
     ],
@@ -91,7 +91,7 @@ window.OcrCellCopy = {
           ]
         ],
         "answer": 0,
-        "why": "Charged ions cannot cross the hydrophobic tails.",
+        "why": "Charged ions pass through the hydrophobic core very slowly without a suitable transport protein.",
         "hints": [
           "Ions are charged."
         ]
@@ -307,7 +307,7 @@ window.OcrCellCopy = {
     "key": [
       "The basic structure of all cell membranes is the <b>fluid-mosaic model</b>: a <b>phospholipid bilayer</b> with proteins scattered through it.",
       "It is <b>fluid</b> because the phospholipids can move; it is a <b>mosaic</b> because the proteins are scattered like tiles.",
-      "Membranes also contain <b>glycoproteins</b>, <b>glycolipids</b> and <b>cholesterol</b>. Some membrane proteins act as receptors where hormones or drugs bind; membrane components also contribute to cell recognition.",
+      "Membranes can contain <b>glycoproteins</b> and <b>glycolipids</b>; animal cell membranes also contain <b>cholesterol</b>. Some membrane proteins act as receptors where hormones or drugs bind; membrane components also contribute to cell recognition.",
       "Investigate how a named variable affects membrane permeability, for example using beetroot. Pigment released into the solution can be measured with a colorimeter.",
       "Membranes act as partially permeable barriers at the cell surface, around organelles and within organelles; they also provide sites for reactions and enable cell communication."
     ],
@@ -316,7 +316,7 @@ window.OcrCellCopy = {
   },
   "takeHome": [
     "A membrane is a phospholipid bilayer with proteins scattered through it (fluid-mosaic model); the carbohydrate chains project outside.",
-    "Heat and solvents damage the membrane and make it more permeable.",
+    "Heat or solvents can disrupt membranes and increase their permeability.",
     "In a beetroot membrane investigation, pigment in the surrounding solution can be measured to compare permeability.",
     "Membranes can be partially permeable barriers, sites of reactions and sites of cell signalling."
   ]

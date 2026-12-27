@@ -12,10 +12,10 @@ function unchangedExcept(original,adapted,fields,label){
  for(const field of fields){delete a[field];delete b[field];}
  assert.deepEqual(b,a,label);
 }
-unchangedExcept(source.teachingFamily,review.family,['title','stepHeadings','specification','papers','model','checks','tasks','misconception'],'Teaching family lost source fields');
+unchangedExcept(source.teachingFamily,review.family,['title','principle','stepHeadings','specification','papers','model','checks','tasks','misconception'],'Teaching family lost source fields');
 unchangedExcept(source.concept,review.concept,['title','spec','key','gate'],'Concept lost source fields');
 assert.equal(review.family.model.length,source.teachingFamily.model.length);assert.equal(review.family.checks.length,source.teachingFamily.checks.length);
-for(let i=0;i<source.teachingFamily.checks.length;i++)unchangedExcept(source.teachingFamily.checks[i],review.family.checks[i],(i===6?['options','prompt']:i===3?['options','why']:['options']),`Learn check ${i+1} lost source fields`);
+for(let i=0;i<source.teachingFamily.checks.length;i++)unchangedExcept(source.teachingFamily.checks[i],review.family.checks[i],(i===6?['options','prompt']:(i===1||i===3)?['options','why']:['options']),`Learn check ${i+1} lost source fields`);
 assert.equal(review.family.tasks.length,source.teachingFamily.tasks.length+1);
 for(const check of review.family.checks){const options=(check.options||[]).map(o=>Array.isArray(o)?o[0]:o);assert.equal(new Set(options).size,options.length,'Duplicate Learn-check options');}
 for(const task of review.family.tasks){if(task.options)assert.equal(new Set(task.options).size,task.options.length,'Duplicate practice options');}

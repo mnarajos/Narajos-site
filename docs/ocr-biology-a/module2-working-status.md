@@ -20,6 +20,7 @@ OCR work merely because an initial coverage addition exists.
 
 ## Review notes
 
+- Membrane Learn and word help: qualified permeability, the colorimeter comparison and the presence of cholesterol in animal membranes. The six source vocabulary entries were reviewed, including the partially permeable membrane example; word-help and source checks passed. Broader visual and practical review remains open.
 - Membrane Challenge: reviewed the seven copied tasks and the simulated beetroot calculations. Qualified the roles of glycoproteins, glycolipids and cholesterol; explained that pigment crosses both the vacuolar and cell-surface membranes, and replaced the unsupported claim that denatured proteins necessarily leave gaps. Source task structure remains intact. Broader lesson and practical review remains open.
 
 - Source exam-practice audit: restored 16 original exercises across 15 lessons
