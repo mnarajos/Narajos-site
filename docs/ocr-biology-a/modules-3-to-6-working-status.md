@@ -43,3 +43,15 @@ and the simulated Challenge data do not claim to prove causation. Added two
 original working questions on the named OCR opsonin and cytokine roles, with
 OCR 2025 and 2024 evidence recorded. The source remains untouched. Rendering,
 linked activities, figures and the rest of the scientific review remain open.
+
+The hidden phagocytosis working route now renders the copied guided Learn,
+all copied and original OCR Revise positions, the seven copied Challenge
+activities, source figures and word help. It adds OCR's neutrophil, opsonin,
+cytokine and blood-film observation/drawing points; the blood-film image is
+credited and its licence linked. A dedicated Revise shell keeps these changes
+separate from the Module 2 shared engine. At 390/1280 px all eight Learn steps,
+all seven Challenge activities and the Revise entry passed; all 14 Revise
+positions passed at phone width. The phagocytosis schematic was visually
+checked. The full linked immune-response worked example and independent
+practice have not yet been adapted, so this is not a complete lesson or a
+course-navigation link and remains In development.

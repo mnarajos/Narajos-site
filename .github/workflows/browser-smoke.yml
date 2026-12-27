@@ -720,6 +720,12 @@ jobs:
           node scripts/check-ocr-membrane-vocabulary.mjs
           node scripts/check-ocr-membrane-accessibility.mjs
           node scripts/check-ocr-membrane-exam-tips.mjs
+      - name: Test OCR phagocytosis working copy
+        run: |
+          node scripts/check-ocr-phagocytosis-browser.mjs
+          node scripts/check-ocr-phagocytosis-learn.mjs
+          node scripts/check-ocr-phagocytosis-challenge.mjs
+          node scripts/check-ocr-phagocytosis-revise-bank.mjs
       - name: Test OCR diffusion working copy
         run: |
           node scripts/check-ocr-diffusion-browser.mjs

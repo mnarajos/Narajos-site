@@ -17,7 +17,8 @@
       "<b>Antigen variability</b>: if pathogen antigens change enough, existing memory cells may recognise them less effectively.",
       "<b>Phagocytosis</b>: a phagocyte engulfs a pathogen in a <b>phagosome</b>. A <b>lysosome</b> fuses with it and supplies enzymes that break down the pathogen.",
       "<b>Neutrophils</b> are phagocytes. Some phagocytes, including macrophages, can present antigen fragments to helper T cells.",
-      "<b>Opsonins</b> coat pathogens and make them easier for phagocytes to recognise and engulf. <b>Cytokines</b> are signalling molecules; some help attract or activate phagocytes."
+      "<b>Opsonins</b> coat pathogens and make them easier for phagocytes to recognise and engulf. <b>Cytokines</b> are signalling molecules; some help attract or activate phagocytes.",
+      "A stained blood film can be examined to identify cells such as neutrophils. Record visible structures in a clear, proportionate biological drawing with labels."
     ],
     "gate": "‘Complementary shape’ links enzymes, receptors, and antibodies: the same idea, in a new context.",
     "st": 2,
@@ -29,10 +30,7 @@
     "topics": [
       "a2"
     ],
-    "papers": [
-      "p1",
-      "p3"
-    ],
+    "papers": [],
     "principle": "Antigens let the immune system recognise pathogens, foreign cells, abnormal cells and toxins. A phagocyte engulfs a pathogen and lysosome enzymes break it down.",
     "keyFigure": "ALevelImmunityFigures:phago/1",
     "stepFigures": [
@@ -41,7 +39,9 @@
       null,
       "ALevelContextReuse:phago/1",
       "ALevelImmunityFigures:phago/1",
-      null
+      null,
+      null,
+      "OcrPhagoBloodFigure:blood/0"
     ],
     "stepHeadings": [
       "",
@@ -49,7 +49,9 @@
       "What is recognised",
       "Antigen variability",
       "Phagocytosis",
-      "After phagocytosis"
+      "After phagocytosis",
+      "Opsonins and cytokine signals",
+      "Examine a blood film"
     ],
     "model": [
       "",
@@ -57,7 +59,9 @@
       "The immune system can recognise pathogens, cells from other people (such as transplants), abnormal body cells such as cancer cells, and toxins.",
       "If a pathogen's antigens change, for example by mutation, existing memory cells may recognise it less effectively. A person can therefore catch a new strain of flu.",
       "A phagocyte recognises a pathogen and engulfs it in a vesicle called a phagosome. A lysosome fuses with the phagosome, and its hydrolytic enzymes break the pathogen down.",
-      "Some phagocytes, such as macrophages, display fragments of pathogen antigens on their surface. As antigen-presenting cells, they can activate helper T cells involved in a specific immune response."
+      "Some phagocytes, such as macrophages, display fragments of pathogen antigens on their surface. As antigen-presenting cells, they can activate helper T cells involved in a specific immune response.",
+      "Neutrophils are phagocytes. Opsonins coat pathogens and make them easier for phagocytes to recognise and engulf. Cytokines are signalling molecules; some attract or activate phagocytes.",
+      "A stained blood film can show different blood cells. In this example, the neutrophil has a lobed nucleus and is surrounded by red blood cells. When drawing an observed cell, use clear single lines, preserve its proportions, label visible structures and do not shade."
     ],
     "checks": [
       {
@@ -119,7 +123,7 @@
           ],
           [
             "It has no antigens",
-            "All cells have surface antigens."
+            "Donor cells can have surface antigens."
           ],
           [
             "It is a pathogen",
@@ -143,7 +147,7 @@
           ],
           [
             "Flu has no antigens",
-            "All viruses have antigens."
+            "Viral components can be recognised as antigens."
           ],
           [
             "Memory cells die after one year",
@@ -203,6 +207,62 @@
         "hints": [
           "How could other immune cells encounter evidence of the engulfed pathogen?"
         ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "How can opsonins help a phagocyte?",
+        "options": [
+          [
+            "They coat a pathogen and help the phagocyte recognise and engulf it",
+            ""
+          ],
+          [
+            "They replace the phagocyte’s nucleus",
+            "Opsonins act on recognition, not nuclear replacement."
+          ],
+          [
+            "They prevent the phagocyte binding the pathogen",
+            "Opsonins can help recognition rather than block it."
+          ],
+          [
+            "They are phagosomes",
+            "A phagosome is a membrane-bound compartment."
+          ]
+        ],
+        "answer": 0,
+        "why": "Opsonins coat a pathogen and can promote its recognition and engulfment.",
+        "hints": [
+          "Think about what a coating on the pathogen can do."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which visible feature helps identify the neutrophil in this blood film?",
+        "options": [
+          [
+            "Its lobed nucleus",
+            ""
+          ],
+          [
+            "A large chloroplast",
+            "Animal blood cells have no chloroplasts."
+          ],
+          [
+            "A cellulose cell wall",
+            "Animal blood cells do not have cellulose cell walls."
+          ],
+          [
+            "A flagellum",
+            "A flagellum is not visible in this image."
+          ]
+        ],
+        "answer": 0,
+        "why": "The stained neutrophil in the image has a lobed nucleus.",
+        "hints": [
+          "Compare the central cell with the surrounding red blood cells."
+        ]
       }
     ],
     "tasks": [
@@ -233,7 +293,7 @@
         "hints": [
           "Whose antigens are they?"
         ],
-        "why": "Another person's cells have different antigens."
+        "why": "Another person’s cells can carry antigens that are recognised as foreign."
       },
       {
         "kind": "writing",
@@ -245,8 +305,8 @@
           "The phagocyte recognises the pathogen's antigens.",
           "It engulfs the pathogen, forming a phagosome.",
           "A lysosome fuses with the phagosome.",
-          "Hydrolytic enzymes (lysozymes) break down the pathogen.",
-          "The phagocyte presents the pathogen's antigens on its surface."
+          "Hydrolytic enzymes from the lysosome digest the pathogen.",
+          "Some phagocytes can present fragments of the pathogen’s antigens on their surface."
         ]
       }
     ],
@@ -533,7 +593,7 @@
     }
   },
   "challenge": {
-    "teaching": "<p>Surface molecules, especially proteins, let the immune system recognise pathogens, cells from other organisms of the same species, abnormal body cells and toxins. An antigen is a molecule, often a protein, that the immune system recognises as foreign and that stimulates an immune response. If a pathogen’s antigens change, existing memory cells may recognise it less well (antigen variability). In phagocytosis, a phagocyte engulfs a pathogen into a phagosome; a lysosome fuses with it and its enzymes break the pathogen down.</p>",
+    "teaching": "<p>Surface molecules can help the immune system recognise pathogens, foreign cells, abnormal cells and toxins. An antigen is a molecule, often a protein on a cell surface, that is recognised by the immune system and can trigger a specific immune response. If a pathogen’s antigens change, existing memory cells may recognise it less well. In phagocytosis, a phagocyte engulfs a pathogen into a phagosome; a lysosome fuses with it and its enzymes digest the pathogen.</p>",
     "tasks": {
       "ph-antigen": {
         "route": "challenge",
@@ -712,7 +772,9 @@
   "takeHome": [
     "Antigens let the immune system recognise pathogens, foreign cells, abnormal cells and toxins.",
     "A phagocyte engulfs a pathogen into a phagosome, a lysosome fuses with it, and lysosome enzymes break the pathogen down.",
-    "The phagosome fuses with a lysosome and the lysosomal enzymes digest the pathogen."
+    "The phagosome fuses with a lysosome and the lysosomal enzymes digest the pathogen.",
+    "Neutrophils are phagocytes. Opsonins coat pathogens and help phagocytes recognise and engulf them; some cytokines attract or activate phagocytes.",
+    "In a stained blood film, identify observable cells and draw visible structures using clear single lines, proportions and labels."
   ],
   "questionEvidence": [
     {
