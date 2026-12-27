@@ -13,7 +13,7 @@ function unchangedExcept(original,adapted,fields,label){
  assert.deepEqual(b,a,label);
 }
 unchangedExcept(source.teachingFamily,review.family,['title','stepHeadings','specification','papers','model','checks','tasks','misconception'],'Teaching family lost source fields');
-unchangedExcept(source.concept,review.concept,['title','spec','key'],'Concept lost source fields');
+unchangedExcept(source.concept,review.concept,['title','spec','key','gate'],'Concept lost source fields');
 assert.equal(review.family.model.length,source.teachingFamily.model.length);assert.equal(review.family.checks.length,source.teachingFamily.checks.length);
 for(let i=0;i<source.teachingFamily.checks.length;i++)unchangedExcept(source.teachingFamily.checks[i],review.family.checks[i],(i===6?['options','prompt']:i===3?['options','why']:['options']),`Learn check ${i+1} lost source fields`);
 assert.equal(review.family.tasks.length,source.teachingFamily.tasks.length+1);

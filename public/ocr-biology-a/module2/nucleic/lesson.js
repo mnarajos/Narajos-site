@@ -15,7 +15,7 @@ window.OcrNucleicCopy = {
       "The bases <b>adenine and guanine</b> are purines, with two rings. <b>Cytosine, thymine and uracil</b> are pyrimidines, with one ring. Thymine is found in DNA and uracil in RNA.",
       "In a <b>DNA extraction</b>, detergent disrupts cell membranes, salt can help DNA precipitate, and ethanol is added to precipitate the DNA so it can be spooled onto a glass rod. Protease can break down proteins associated with DNA. Animal cells have no cell walls, so grinding to break cell walls is unnecessary. <a href=\"/ocr-biology-a/module2/nucleic/extraction/\">Practise explaining DNA extraction · In development</a>."
     ],
-    "gate": "Base pairing underpins replication, protein synthesis (topic 4) and gene expression (topic 8).",
+    "gate": "Base pairing underpins DNA replication, protein synthesis and gene expression.",
     "st": 1,
     "qs": []
   },

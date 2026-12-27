@@ -17,7 +17,7 @@ window.OcrMitosisCopy = {
       "Cell-cycle <b>checkpoints</b> regulate whether the cell proceeds. They can check for DNA damage, completion of DNA replication and attachment of chromosomes to the spindle before separation.",
       "In animal cells, centrosomes containing <b>centrioles</b> move apart and help organise the spindle. During cytokinesis the cell surface membrane pinches in. Most plant cells organise the spindle without centrioles; a cell plate forms between the daughter nuclei and develops into a new cell wall."
     ],
-    "gate": "The behaviour of chromosomes in mitosis is the baseline you compare with meiosis in topic 4.",
+    "gate": "Compare the behaviour of chromosomes in mitosis with their behaviour in meiosis.",
     "st": 2,
     "qs": []
   },

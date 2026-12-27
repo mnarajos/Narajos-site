@@ -311,7 +311,7 @@ window.OcrCellCopy = {
       "Investigate how a named variable affects membrane permeability, for example using beetroot. Pigment released into the solution can be measured with a colorimeter.",
       "Membranes act as partially permeable barriers at the cell surface, around organelles and within organelles; they also provide sites for reactions and enable cell communication."
     ],
-    "gate": "The structure of the membrane explains every method of transport in the rest of topic 2.",
+    "gate": "Membrane structure helps explain how substances move into and out of cells.",
     "misconception": "Confusing cell walls with membranes, or assuming cholesterol has the same effect on fluidity at every temperature."
   },
   "takeHome": [

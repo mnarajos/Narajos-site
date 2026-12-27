@@ -15,7 +15,7 @@ window.OcrLipidsCopy = {
       "Hydrolysis uses water to break the ester bonds of a triglyceride, producing glycerol and fatty acids.",
       "<b>Cholesterol</b> has a small hydrophilic region and a largely hydrophobic region. It fits between phospholipids in animal cell membranes and helps regulate membrane fluidity and stability. At higher temperatures it restricts phospholipid movement; at lower temperatures it helps prevent phospholipids packing too closely."
     ],
-    "gate": "Phospholipid structure explains the cell-surface membrane in topic 2 and transport across it.",
+    "gate": "Phospholipid structure helps explain cell-surface membranes and transport across them.",
     "st": 1,
     "qs": []
   },

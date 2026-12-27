@@ -29,7 +29,7 @@
     problemSets: ['A', 'B', 'C'],
     derive: derive,
     learn: main,
-    back: { href: '/ocr-biology-a/module2/polysaccharides/', label: 'Return to Topic 1: Biological molecules' },
+    back: { href: '/ocr-biology-a/module2/polysaccharides/', label: 'Return to polysaccharides' },
     next: { practice: { href: '/ocr-biology-a/module2/polysaccharides/polymer/#polymer-polysac?route=challenge', label: 'Challenge: polymers' } },
     questions: [
       { n: 1, model: [

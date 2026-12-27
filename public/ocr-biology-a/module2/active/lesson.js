@@ -414,7 +414,7 @@ window.OcrCellCopy = {
       "Cells adapted for rapid transport have <b>microvilli</b> (larger surface area), many <b>carrier proteins</b> and many <b>mitochondria</b>.",
       "<b>Endocytosis</b> brings material into a cell in a vesicle; <b>exocytosis</b> releases vesicle contents when the vesicle fuses with the cell-surface membrane. Both require energy from ATP."
     ],
-    "gate": "Co-transport is the standard example of indirect active transport; it reappears in topic 3 (absorption in the ileum).",
+    "gate": "Co-transport is an example of indirect active transport, including absorption in the ileum.",
     "misconception": "Saying co-transport uses ATP directly, or that glucose is pumped into the blood."
   },
   "takeHome": [
