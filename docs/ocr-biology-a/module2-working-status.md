@@ -123,7 +123,12 @@ OCR work merely because an initial coverage addition exists.
   G1 before DNA replication in the DNA-content calculation and qualified
   genetic identity in the introductory teaching. Checked the credited
   three-stage fluorescence micrograph and root-tip micrograph against their
-  captions and prompts. The linked root-tip practical still needs review.
+  captions and prompts.
+- Root-tip practical pilot: reviewed the copied teaching and eleven tasks,
+  including sampling assumptions, mitotic-index calculations, size and
+  magnification examples, and the credited field-A micrograph. Verified the
+  generated pilot and word help against their sources. The separate root-tip
+  simulation and the remaining mitosis materials still need individual review.
 - Meiosis and variation: compared all 39 working Revise positions with OCR
   2.1.6(f–g). Qualified animal gamete formation, chromosome identity and the
   possible outcomes of independent assortment across many meioses. The
