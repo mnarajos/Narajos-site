@@ -28,7 +28,7 @@ window.OcrMitosisCopy = {
     "Uncontrolled division can lead to tumours; prokaryotic cells divide by binary fission and viruses are assembled in host cells, not by mitosis."
   ],
   "challenge": {
-    "teaching": "<p>DNA replicates in interphase, so each chromosome has two identical sister chromatids. Prophase: chromosomes condense, the nuclear envelope breaks down and the spindle forms. Metaphase: chromosomes line up at the equator on spindle fibres. Anaphase: centromeres divide and chromatids are pulled to opposite poles. Telophase: nuclear envelopes reform. Cytokinesis divides the cytoplasm, giving two genetically identical cells. Prokaryotes divide by binary fission.</p>",
+    "teaching": "<p>DNA replicates in interphase, so each chromosome normally has two identical sister chromatids. Prophase: chromosomes condense, the nuclear envelope breaks down and the spindle forms. Metaphase: chromosomes line up at the equator on spindle fibres. Anaphase: centromeres divide and chromatids are pulled to opposite poles. Telophase: nuclear envelopes reform. Cytokinesis divides the cytoplasm, normally giving two genetically identical cells. Prokaryotes divide by binary fission.</p>",
     "tasks": {
       "mi-stage": {
         "route": "challenge",
@@ -99,7 +99,7 @@ window.OcrMitosisCopy = {
       "mi-dna": {
         "route": "challenge",
         "title": "DNA content",
-        "intro": "<p>A cell in early interphase contains 12 pg of DNA.</p>",
+        "intro": "<p>A cell in G1, before DNA replication, contains 12 pg of DNA.</p>",
         "prompt": "How much DNA does it contain at metaphase?",
         "kind": "number",
         "answer": 24,

@@ -118,6 +118,11 @@ OCR work merely because an initial coverage addition exists.
   Distinguished mitosis from cytokinesis, qualified genetic identity and the
   bacterial example, and corrected the homologous-chromosome explanation.
   The root-tip practical, figures and Challenges still need individual review.
+- Mitosis Challenge: reviewed the seven copied prompts, model answers and
+  calculation against the copied teaching and OCR cell-cycle scope. Specified
+  G1 before DNA replication in the DNA-content calculation and qualified
+  genetic identity in the introductory teaching. The credited photographs and
+  linked root-tip practical still need their individual review.
 - Meiosis and variation: compared all 39 working Revise positions with OCR
   2.1.6(f–g). Qualified animal gamete formation, chromosome identity and the
   possible outcomes of independent assortment across many meioses. The
