@@ -1,0 +1,27 @@
+# Enzymes: OCR working review
+
+The pinned AQA source snapshots `enzymes-source.json`, `enzfactors-source.json`
+and `enzfactors2-source.json` retain respectively 18, 21 and 17 original Revise
+positions, Learn, take-home messages, notes, exam traps, vocabulary and original
+figures/generators. Do not treat these snapshots as a learner-ready lesson.
+Copy each whole overlapping lesson and its attached activities before editing.
+
+The original AQA lesson renderer also links the enzyme lesson to the separate
+polymer-specificity Challenge and independent practice. The enzyme-rate practical
+has its own simulation, colorimeter, Learn/Revise/Challenge evidence pilot and
+independent practice. Their original files are pinned in
+`enzyme-support-source.json`; include and adapt them, not just the general
+Challenge engine (which has no enzyme entries). The linked lactose passage is
+pinned separately in `pass1-source.json`; establish which source lessons link it
+and preserve the full passage and its questions where applicable.
+
+OCR Biology A H420 v4.1 section 2.1.4 requires catalase as an intracellular
+example and amylase as an extracellular example; tertiary structure, specificity,
+active site, lock-and-key and induced-fit hypotheses, enzyme–substrate and
+enzyme–product complexes, product formation and lowered activation energy;
+pH, temperature, enzyme and substrate concentration including Q10 and practical
+investigation; chloride ion as amylase cofactor and vitamins as sources of
+coenzymes; competitive and non-competitive, reversible and irreversible
+inhibition and end-product inhibition. Check each against the copied material and
+OCR mark schemes, retaining original AQA material where useful and clearly
+identifying any AQA handbook method as an example rather than an OCR requirement.

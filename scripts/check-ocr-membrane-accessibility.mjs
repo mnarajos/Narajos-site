@@ -12,6 +12,8 @@ try{
   for(const route of ['learn','challenge','revise']){
    if(route==='challenge')await page.locator('[data-route="challenge"]').click();
    if(route==='revise'){await page.locator('[data-route="revise"]').click();await page.waitForSelector('#qf',{timeout:45000});}
+   // Audit the settled route, rather than a partially transparent navigation animation.
+   await page.locator('main').evaluate(async main=>Promise.all(main.getAnimations().map(animation=>animation.finished.catch(()=>{}))));
    await page.addScriptTag({content:axe.source});
    const violations=await page.evaluate(async()=>(await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}})).violations.map(({id,nodes})=>({id,targets:nodes.map(n=>n.target)})));
    assert.deepEqual(violations,[],`${slug} ${route} accessibility`);
