@@ -274,6 +274,35 @@
     var rest = text.slice(end); if (rest) frag.appendChild(document.createTextNode(rest.replace(/^\s+/, "")));
     tn.parentNode.replaceChild(frag, tn);
   }
+  /* Put plain equals-sign equations on their own line too. Stop at prose
+     connectors and punctuation; interactive controls retain their own layout. */
+  function plainEquation(tn) {
+    if (!tn.parentNode || !/\s=\s/.test(tn.nodeValue) || rxnSkip(tn) || tn.parentNode.closest?.('.frac-eq,.frac-nb')) return;
+    var text = tn.nodeValue, toks = [], re = /\S+/g, m;
+    while ((m = re.exec(text))) toks.push({s:m[0],i:m.index,e:m.index+m[0].length});
+    var eq = toks.findIndex(function(t) { return t.s === '='; });
+    if (eq < 1 || eq === toks.length - 1) return;
+    var left = eq, right = eq;
+    while (left > 0 && eq - left < 6) {
+      var a = toks[left-1];
+      if (STOP.has(bare(a.s)) || /[.,;:!?]$/.test(a.s)) break;
+      left--;
+    }
+    while (right < toks.length - 1 && right - eq < 12) {
+      var b = toks[right+1];
+      if (STOP.has(bare(b.s))) break;
+      right++;
+      if (/[.,;:!?]$/.test(b.s)) break;
+    }
+    if (left === eq || right === eq) return;
+    var start=toks[left].i, end=toks[right].e, core=text.slice(start,end).replace(/[.,;:!?]+$/, '');
+    if (!core.trim() || core.indexOf('=') < 0) return;
+    var frag=document.createDocumentFragment();
+    if (start) frag.appendChild(document.createTextNode(text.slice(0,start)));
+    var block=document.createElement('span');block.className='frac-eq';block.textContent=core;frag.appendChild(block);
+    var rest=text.slice(end).replace(/^\s+/, '');if(rest)frag.appendChild(document.createTextNode(rest));
+    tn.parentNode.replaceChild(frag,tn);
+  }
   var NOAUTO = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE|SVG|TITLE|NOSCRIPT)$/;
   function autoSkip(n) {
     for (var p = n.parentNode; p && p.nodeType === 1; p = p.parentNode) {
@@ -376,7 +405,7 @@
     if (!root || root.nodeType === 8) return;
     if (root.nodeType === 3) {
       if (root.nodeValue.indexOf('⟦') > -1 && root.parentNode && !SKIP.test(root.parentNode.nodeName)) convert(root);
-      else { autoOne(root); rxnOne(root); }
+      else { autoOne(root); rxnOne(root); plainEquation(root); }
       return;
     }
     if (root.nodeType !== 1 || SKIP.test(root.nodeName)) return;
@@ -392,6 +421,9 @@
     var rxnHits = []; walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     while ((n = walker.nextNode())) if (/[→⇌]/.test(n.nodeValue)) rxnHits.push(n);
     rxnHits.forEach(rxnOne);
+    var equationHits = []; walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    while ((n = walker.nextNode())) if (/\s=\s/.test(n.nodeValue)) equationHits.push(n);
+    equationHits.forEach(plainEquation);
     /* Names and tooltips cannot hold a stacked fraction, so they get the plain division sign. */
     var named = root.querySelectorAll('[aria-label*="⟦"],[title*="⟦"],[alt*="⟦"],[placeholder*="⟦"]');
     for (var i = 0; i < named.length; i++) ATTRS.forEach(function (a) {
