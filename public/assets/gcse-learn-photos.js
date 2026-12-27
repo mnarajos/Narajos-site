@@ -253,8 +253,8 @@ export const gcseLearnPhotos = {
   ],
   "p2-series": [
     {after: 2, build: seriesParallelCompare},
-    {after: 2, id: "extension-lead-four-sockets", title: "Sockets in parallel",
-      note: "The four sockets in this extension lead are connected in parallel. So each appliance that you plug in gets the full potential difference of the supply."},
+    {after: 2, id: "extension-lead-three-plugs", title: "Sockets in parallel",
+      note: "The four sockets in this extension lead are connected in parallel. Three are in use. Each appliance that you plug in gets the full potential difference of the supply."},
     {after: 3, build: resistorsTwoWays}
   ],
   "p4-decay": [
@@ -812,6 +812,8 @@ export const gcseLearnPhotos = {
     {after: 3, id: "specific-heat-capacity-block-and-heater", title: "Apparatus for the specific heat capacity practical",
       note: "A: the metal block stands on a balance. B: a dropper is held over the smaller hole. C: the block stands in thick insulation, with a rod in the larger hole and a thermometer in the smaller one. A voltmeter, an ammeter and a stop-clock are beside it."}
   ],
+  "p8-solar": {after: 1, id: "night-sky-orion-jupiter", title: "The night sky",
+    note: "Almost every point of light here is a star in our galaxy, the Milky Way. The three in a short row, low on the left, are Orion’s Belt. The brightest point, right of centre, is not a star. It is the planet Jupiter, which we see because it reflects light from the Sun."},
   "p5-springs": {after: 4, id: "spring-extension-apparatus-and-masses", title: "Measuring the extension of a spring",
     note: "A: the spring hangs from a stand next to an upright rule, with the masses on the bench. B: with a stack of masses hanging from the spring, the pointer on the spring shows its position on the rule."},
   "p6-waverp": {after: 2, id: "ripple-tank-and-string-waves", title: "Two ways to measure wave speed",
