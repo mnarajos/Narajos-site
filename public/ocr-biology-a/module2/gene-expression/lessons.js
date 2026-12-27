@@ -22,7 +22,7 @@
     mutation: '<p>A <b>gene mutation</b> is a change in the base sequence of DNA. A <b>substitution</b> may not change the amino acid, because the code is degenerate. An <b>addition or deletion</b> of a base causes a <b>frame shift</b>, changing how later bases are grouped into triplets, so many amino acids may change.</p><p>A change in the amino acid sequence (primary structure) can change the hydrogen, ionic and disulfide bonds that hold the <b>tertiary structure</b>, changing the protein’s shape and function. <b>Mutagenic agents</b>, such as ionising radiation and some chemicals, increase the mutation rate.</p>'
   };
 
-  const genesTable = table('Two genes from the same organism', ['Gene', 'Length of gene / base pairs', 'Total length of exons / base pairs'], [['A', '3000', '900'], ['B', '1500', '1200']]);
+  const genesTable = table('Two genes from the same organism', ['Gene', 'Length of gene / base pairs', 'Length of protein-coding sequence in exons / base pairs'], [['A', '3000', '900'], ['B', '1500', '1200']]);
   const amanitinTable = table('Simulated results: labelled uracil built into RNA in isolated nuclei in 30 minutes / arbitrary units', ['Nuclei', 'Labelled RNA'], [['Without α-amanitin', '100'], ['With α-amanitin', '12']]);
   const tetracyclineTable = table('Simulated results: protein synthesis with tetracycline, as a percentage of the rate without it', ['Cells', 'Protein synthesis / %'], [['Bacterial cells', '10'], ['Human cells', '95']]);
   const mutagenTable = table('Simulated results: mutant colonies of bacteria on each plate', ['Plate', 'Mutant colonies'], [['No chemical', '20'], ['Chemical X', '180']]);
@@ -31,7 +31,7 @@
     code: {
       'code-read': {
         route: 'challenge', title: 'Read the key',
-        intro: `<p>Use the key to read part of a gene. Read the bases in triplets from the left.</p>${dnaKey}<p class="sequence">DNA: ATG TTT AAG</p>`,
+        intro: `<p>Use the key to read part of a gene. For this simplified example, read the coding DNA strand 5′ to 3′ in triplets from the left.</p>${dnaKey}<p class="sequence">DNA: ATG TTT AAG</p>`,
         prompt: 'Which amino acid sequence does this DNA code for?', kind: 'choice',
         choices: [['right', 'Met–Phe–Lys'], ['order', 'Met–Lys–Phe'], ['start', 'Phe–Met–Lys'], ['four', 'Met–Phe–Phe–Lys']],
         answer: 'right', hints: ['Split the bases into triplets, then find each triplet in the key.'],
@@ -40,7 +40,7 @@
       },
       'code-insulin': {
         route: 'challenge', title: 'How many bases?',
-        intro: '<p>Human insulin is made of two polypeptide chains containing 51 amino acids in total.</p>',
+        intro: '<p>Mature human insulin has two polypeptide chains containing 51 amino acids in total. For this calculation, count only the coding triplets for those 51 amino acids, not other parts of the precursor or stop codons.</p>',
         prompt: 'What is the minimum number of DNA bases needed to code for these 51 amino acids?', kind: 'number', answer: 153, tolerance: 0,
         hints: ['How many bases code for one amino acid?'],
         correct: 'Each amino acid is coded for by a triplet of three bases: 51 × 3 = 153.', retry: 'Each amino acid needs one triplet of bases.',
@@ -74,19 +74,19 @@
       },
       'code-exons': {
         route: 'challenge', title: 'Count the coding bases',
-        intro: '<p>A eukaryotic gene is 1800 base pairs long. Its exons have a total length of 450 base pairs; the rest of the gene is introns.</p>',
+        intro: '<p>In a simplified eukaryotic gene, 450 base pairs of exon sequence code for amino acids. Assume all 450 are translated and ignore other sequences and stop codons.</p>',
         prompt: 'How many amino acids does this gene code for? Ignore any triplet that does not code for an amino acid.', kind: 'number', answer: 150, tolerance: 0,
-        hints: ['Only the exons code for amino acids.'],
-        correct: 'Only exons code for amino acids: ⟦450|3⟧ = 150.', retry: 'Introns do not code for amino acids. Use only the exons.',
+        hints: ['Use the stated protein-coding part of the exons.'],
+        correct: 'The stated coding sequence contains 450 bases: ⟦450|3⟧ = 150 amino acids.', retry: 'Introns do not code for amino acids. Use only the stated protein-coding sequence.',
         model: '150 (⟦450|3⟧).', next: 'code-evaluate'
       },
       'code-evaluate': {
         route: 'challenge', title: 'Evaluate the claim',
-        intro: `${genesTable}<p>A student says: “A longer gene always codes for a longer polypeptide.”</p>`,
+        intro: `${genesTable}<p>Assume all the protein-coding sequence shown is translated, with no other coding bases. A student says: “A longer gene always codes for a longer polypeptide.”</p>`,
         prompt: 'Use the data to evaluate this claim. (3 marks)', kind: 'written',
         hints: ['Work out how many amino acids each gene codes for.'],
-        criteria: marks(['Gene A is longer but codes for 300 amino acids; gene B is shorter but codes for 400 amino acids.', 'Introns do not code for amino acids / only exons code for amino acids.', 'So the length of the polypeptide depends on the length of the exons, not of the whole gene.']),
-        model: 'The data do not support the claim. Gene A is longer (3000 base pairs) but its exons code for only 300 amino acids, while gene B (1500 base pairs) codes for 400. Introns do not code for amino acids, so polypeptide length depends on the total length of the exons.', next: null
+        criteria: marks(['Gene A is longer but codes for 300 amino acids; gene B is shorter but codes for 400 amino acids.', 'Introns are removed; not all bases in a gene code for amino acids.', 'Polypeptide length depends on the translated coding sequence, not the whole-gene length.']),
+        model: 'The data do not support the claim. Gene A is longer (3000 base pairs) but its coding sequence specifies 300 amino acids, while gene B (1500 base pairs) specifies 400. Polypeptide length depends on the translated coding sequence, not the whole-gene length.', next: null
       }
     },
     transcription: {
