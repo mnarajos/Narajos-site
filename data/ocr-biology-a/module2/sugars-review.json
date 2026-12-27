@@ -527,5 +527,114 @@
     "Added α-glucose and α-1,4 linkage to feedback on maltose formation, following the OCR June 2024 mark scheme.",
     "Added an initial OCR pentose/hexose comparison; a checked ribose structure and practice still need adding.",
     "Added one original practice question on the OCR pentose requirement; its structure still needs teaching and assessment."
+  ],
+  "questionEvidence": [
+    {
+      "position": 1,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Glucose is a monosaccharide (OCR 2.1.2(d))."
+    },
+    {
+      "position": 2,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Sucrose, lactose and maltose are named in OCR 2.1.2(e)."
+    },
+    {
+      "position": 3,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Formation and breakage of glycosidic bonds: OCR 2.1.2(e)."
+    },
+    {
+      "position": 4,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "The source diagram uses the stated Haworth orientation; OCR 2.1.2(d) requires the alpha/beta distinction."
+    },
+    {
+      "position": 5,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Sucrose and glycosidic bonding: OCR 2.1.2(e)."
+    },
+    {
+      "position": 6,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Maltose bond is alpha-1,4: OCR H420/01 June 2024 Q16(b) mark scheme."
+    },
+    {
+      "position": 7,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Lactose and sucrose are named disaccharides, OCR 2.1.2(e)."
+    },
+    {
+      "position": 8,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Disaccharide formation releases water, OCR 2.1.2(e); atom totals are original calculation practice."
+    },
+    {
+      "position": 9,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Glycosidic-bond hydrolysis, OCR 2.1.2(e)."
+    },
+    {
+      "position": 10,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "The stem now explicitly supplies different structures; OCR 2.1.2(d) requires glucose structure."
+    },
+    {
+      "position": 11,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR 2.1.2(d,e,q) covers alpha/beta glucose and biochemical sugar tests; practical sequencing needs full review."
+    },
+    {
+      "position": 12,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR 2.1.2(q) tests reducing and non-reducing sugars; trehalose is an explicitly supplied unfamiliar context."
+    },
+    {
+      "position": 13,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Maltose alpha-1,4 bond, OCR H420/01 June 2024 Q16(b) mark scheme; original question also asks for condensation."
+    },
+    {
+      "position": 14,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Ribose as pentose and hexose/pentose difference: OCR 2.1.2(d)."
+    }
+  ],
+  "challengeEvidence": [
+    {
+      "sourceId": "su-lactose",
+      "status": "source-copy-review-in-progress",
+      "evidence": "Original source task retained; scientific review and OCR scope check remain open."
+    },
+    {
+      "sourceId": "su-isomer",
+      "status": "source-copy-review-in-progress",
+      "evidence": "Original source task retained; scientific review and OCR scope check remain open."
+    },
+    {
+      "sourceId": "su-bond",
+      "status": "source-copy-review-in-progress",
+      "evidence": "Original source task retained; scientific review and OCR scope check remain open."
+    },
+    {
+      "sourceId": "su-formula",
+      "status": "source-copy-review-in-progress",
+      "evidence": "Original source task retained; scientific review and OCR scope check remain open."
+    },
+    {
+      "sourceId": "su-lactase",
+      "status": "source-copy-review-in-progress",
+      "evidence": "Original source task retained; scientific review and OCR scope check remain open."
+    },
+    {
+      "sourceId": "su-percent",
+      "status": "source-copy-review-in-progress",
+      "evidence": "Original source task retained; scientific review and OCR scope check remain open."
+    },
+    {
+      "sourceId": "su-evaluate",
+      "status": "source-copy-review-in-progress",
+      "evidence": "Original source task retained; scientific review and OCR scope check remain open."
+    }
   ]
 }
