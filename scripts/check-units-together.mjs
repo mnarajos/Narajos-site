@@ -34,7 +34,7 @@ try{
   ['Left alone: 10 men, 3 samples, 2 groups, version 2 of the form, room 12, 5 mgs, 3 Unit tests, Level 3 and H2O.',[]]
  ];
  const joined=await page.evaluate(async cases=>{
-  const boxes=cases.map(([text])=>{const p=document.createElement('p');p.textContent=text;document.body.append(p);return p;});
+  const boxes=cases.map(([text])=>{const p=document.createElement('p');p.setAttribute('data-no-frac','');p.textContent=text;document.body.append(p);return p;});
   const skipped=document.createElement('div');
   skipped.innerHTML='<textarea>190 µmol/L</textarea><code>190 µmol/L</code><div data-units-together="off">190 µmol/L</div><svg width="10" height="10"><text>190 µmol/L</text></svg>';
   document.body.append(skipped);
@@ -72,7 +72,7 @@ try{
   ['<label style="display:flex">Mass 10 mmol dm<sup>−3</sup> end</label>',['10 mmol']]
  ];
  const supRows=await page.evaluate(async sups=>{
-  const boxes=sups.map(([html])=>{const d=document.createElement('div');d.innerHTML=html;document.body.append(d);return d;});
+  const boxes=sups.map(([html])=>{const d=document.createElement('div');d.setAttribute('data-no-frac','');d.innerHTML=html;document.body.append(d);return d;});
   await new Promise(done=>setTimeout(done,150));
   return boxes.map(d=>({text:d.textContent,spans:[...d.querySelectorAll('span.units-together')].map(s=>s.textContent)}));
  },sups);
