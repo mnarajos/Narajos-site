@@ -13,10 +13,10 @@
     "key": [
       "<b>Water potential</b> (ψ) is a measure of the tendency of water to move. It is measured in kPa.",
       "At atmospheric pressure, pure water has a water potential of <b>0 kPa</b>. Adding solutes makes the water potential more negative.",
-      "<b>Osmosis</b> is the net movement of water from a higher (less negative) water potential to a lower (more negative) water potential, across a partially permeable membrane.",
+      "<b>Osmosis</b> is the net movement of water from a higher water potential to a lower water potential, across a partially permeable membrane.",
       "Investigate water potential using a dilution series and plant tissue. A graph can identify the solution concentration at which there is no net change in mass; a suitable calibration relates concentration to water potential."
     ],
-    "gate": "Water potential runs through topic 3 (absorption), topic 4 and topic 6 (kidney). The sign convention is the threshold idea.",
+    "gate": "Water potential helps explain water uptake, movement in plants and osmoregulation.",
     "st": 2,
     "qs": []
   },
@@ -953,9 +953,9 @@
     "targetedTeaching": "<p>Water potential describes the tendency of water to move. At atmospheric pressure, pure water has a water potential of 0 kPa. Of two negative values, the one closer to zero is higher.</p><p>Across a partially permeable membrane, water moves in both directions. If the water potentials differ, net movement by osmosis is from the higher water potential to the lower one.</p>"
   },
   "takeHome": [
-    "Water moves by osmosis from a higher (less negative) water potential to a lower (more negative) one across a partially permeable membrane.",
+    "Water moves by osmosis from a higher water potential to a lower water potential across a partially permeable membrane.",
     "Water molecules move both ways, but initially more move from the higher to the lower water potential across the partially permeable membrane.",
-    "Net movement of water is from the solution with the less negative water potential to the one with the more negative water potential."
+    "The net movement of water is from the solution with the higher water potential to the one with the lower water potential."
   ],
   "sourceExamTraps": [
     {
@@ -993,7 +993,8 @@
     "Qualified the initial direction, cell-wall effects and graph-calibration assumptions; made the original comparison an explicitly described practice rubric.",
     "Kept complete three-way direction choices; added plausible fourth alternatives to the other copied pilot choices and prepared an original OCR-evidenced directional-language exam tip.",
     "Removed the overgeneralisation that all solute particles are too large to cross a partially permeable membrane.",
-    "Clarified sample range, net movement, atmospheric pressure and experimental assumptions in the copied osmosis questions."
+    "Clarified sample range, net movement, atmospheric pressure and experimental assumptions in the copied osmosis questions.",
+    "Reviewed the Learn summary: use higher and lower water potential without implying all water potentials are negative, and removed AQA-specific topic numbering from the course link."
   ],
   "examTrap": {
     "exam": "A partially permeable bag contains a sucrose solution and is placed in pure water. Initially the water potential inside the bag is lower than outside. Explain the initial movement of water.",

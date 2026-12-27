@@ -441,16 +441,16 @@ window.OcrOsmosisCopy = {
     "key": [
       "<b>Water potential</b> (ψ) is a measure of the tendency of water to move. It is measured in kPa.",
       "At atmospheric pressure, pure water has a water potential of <b>0 kPa</b>. Adding solutes makes the water potential more negative.",
-      "<b>Osmosis</b> is the net movement of water from a higher (less negative) water potential to a lower (more negative) water potential, across a partially permeable membrane.",
+      "<b>Osmosis</b> is the net movement of water from a higher water potential to a lower water potential, across a partially permeable membrane.",
       "Investigate water potential using a dilution series and plant tissue. A graph can identify the solution concentration at which there is no net change in mass; a suitable calibration relates concentration to water potential."
     ],
-    "gate": "Water potential runs through topic 3 (absorption), topic 4 and topic 6 (kidney). The sign convention is the threshold idea.",
+    "gate": "Water potential helps explain water uptake, movement in plants and osmoregulation.",
     "st": 2,
     "qs": []
   },
   "takeHome": [
-    "Water moves by osmosis from a higher (less negative) water potential to a lower (more negative) one across a partially permeable membrane.",
+    "Water moves by osmosis from a higher water potential to a lower water potential across a partially permeable membrane.",
     "Water molecules move both ways, but initially more move from the higher to the lower water potential across the partially permeable membrane.",
-    "Net movement of water is from the solution with the less negative water potential to the one with the more negative water potential."
+    "The net movement of water is from the solution with the higher water potential to the one with the lower water potential."
   ]
 };
