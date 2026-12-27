@@ -17,7 +17,7 @@
       "Mitotic index = ⟦number of cells in mitosis|total number of cells counted⟧.",
       "For a representative sample of cycling cells with similar cycle lengths and approximately uniformly distributed positions in the cycle, the fraction in mitosis can estimate the fraction of the cycle spent in mitosis. This estimate depends on those assumptions."
     ],
-    "gate": "This links the practical skills (staining, sampling) to a quantitative skill (proportions and rates).",
+    "gate": "This links practical skills such as staining and sampling to calculating proportions and interpreting estimates.",
     "st": 4,
     "qs": []
   },
