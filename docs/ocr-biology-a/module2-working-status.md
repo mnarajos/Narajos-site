@@ -85,6 +85,7 @@ OCR work merely because an initial coverage addition exists.
   bond breakage as unrelated consecutive events; the helicase-inhibitor
   question states its simplified starting conditions. The teaching, figures
   and linked evidence activities still need individual review.
+- Replication Learn and exam support: checked the five teaching points and two source-based correction tasks against OCR H420 2.1.3(e). The exam support now asks about scientific correctness rather than presenting an AQA mark-scheme rejection as an OCR marking rule; the source evidence remains recorded. The figure and remaining lesson checks remain open.
 - Replication evidence: reviewed the seven copied model-comparison tasks and
   calculations. The setup now states the equal-mixing assumption used for its
   idealised dispersive-model prediction; the complete copied source remains
