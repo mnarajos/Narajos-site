@@ -14,7 +14,7 @@ assert.equal(draft.family.model.length,source.teachingFamily.model.length+2);
 assert.equal(draft.family.checks.length,source.teachingFamily.checks.length+2);
 assert.equal(draft.family.tasks.length,source.teachingFamily.tasks.length+1);
 assert.deepEqual(draft.family.stepFigures.slice(0,source.teachingFamily.stepFigures.length),source.teachingFamily.stepFigures);
-assert.equal(draft.additionalQuestions.length,2);
+assert.equal(draft.additionalQuestions.length,3);
 assert.deepEqual(draft.sourceExamTraps,source.examTraps);
 assert(draft.remaining.some(x=>x.includes('endocytosis')));
 const vocab=JSON.parse(readFileSync(base+'active-vocabulary-source.json','utf8'));

@@ -83,3 +83,6 @@ all seven practice questions and separates its return link and progress from
 AQA. The pump and co-transporter explanations distinguish direct ATP use from
 the gradient's indirect ATP dependence. All seven questions have had an initial
 scientific review and browser checks; the broader lesson review remains open.
+The three working Learn diagrams and seven independent-practice SVGs have also
+been visually checked against their labels, gradients and arrow directions at
+phone-sized widths. They are simplified teaching models, not micrographs.

@@ -43,8 +43,8 @@ window.OcrCellCopy = {
       "Na⁺ diffuses from the lumen into the cell through a co-transporter, down its concentration gradient. It brings glucose with it, so glucose builds up in the cell.",
       "Glucose is now more concentrated in the cell than in the blood. It moves into the blood by facilitated diffusion through a carrier protein.",
       "The co-transporter does not use ATP directly. ATP is used by the sodium–potassium pump to make the Na⁺ gradient, so co-transport depends on ATP indirectly.",
-      "In endocytosis, the cell-surface membrane encloses material and a vesicle forms inside the cell. Phagocytosis, in which a phagocyte engulfs a particle, is one example. This is a bulk-transport process that requires energy from ATP.",
-      "In exocytosis, a vesicle inside the cell fuses with the cell-surface membrane and releases its contents outside the cell. This is a bulk-transport process that requires energy from ATP."
+      "In endocytosis, the cell-surface membrane encloses material and a vesicle forms inside the cell. Phagocytosis, in which a phagocyte engulfs a particle, is one example. This bulk-transport process uses ATP as an immediate source of energy.",
+      "In exocytosis, a vesicle inside the cell fuses with the cell-surface membrane and releases its contents outside the cell. This bulk-transport process uses ATP as an immediate source of energy."
     ],
     "checks": [
       {
@@ -412,7 +412,7 @@ window.OcrCellCopy = {
       "<b>Co-transport</b>: a carrier protein moves two substances together. The movement of one down its gradient drives the other against its gradient.",
       "Absorption of glucose in the ileum: the sodium–potassium pump uses ATP directly to move sodium ions out of epithelial cells, keeping their sodium concentration low. Sodium ions move into the cell down their electrochemical gradient through a co-transporter, carrying glucose with them. The co-transporter does not use ATP directly. Glucose then moves into the blood by facilitated diffusion.",
       "Ileum epithelial cells adapted for rapid absorption have <b>microvilli</b> (larger surface area), many <b>carrier proteins</b> and many <b>mitochondria</b>.",
-      "<b>Endocytosis</b> brings material into a cell in a vesicle; <b>exocytosis</b> releases vesicle contents when the vesicle fuses with the cell-surface membrane. Both require energy from ATP."
+      "<b>Endocytosis</b> brings material into a cell in a vesicle; <b>exocytosis</b> releases vesicle contents when the vesicle fuses with the cell-surface membrane. Both use ATP as an immediate source of energy."
     ],
     "gate": "Co-transport is an example of indirect active transport, including absorption in the ileum.",
     "misconception": "Saying co-transport uses ATP directly, or that glucose is pumped into the blood."
@@ -422,6 +422,6 @@ window.OcrCellCopy = {
     "Active transport moves a substance against its concentration gradient using carrier proteins and ATP.",
     "In co-transport, sodium ions moving down their gradient carry glucose into the cell against its gradient.",
     "Active transport uses ATP and a carrier protein to move a substance against its concentration gradient.",
-    "Endocytosis brings materials into a cell in vesicles; exocytosis releases vesicle contents outside the cell. Both require ATP."
+    "Endocytosis brings materials into a cell in vesicles; exocytosis releases vesicle contents outside the cell. Both use ATP as an immediate source of energy."
   ]
 };
