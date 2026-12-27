@@ -133,7 +133,7 @@
           "Joins adjacent DNA nucleotides"
         ]
       ],
-      "why": "Hydrolase = splits using water; synthase = builds by condensation."
+      "why": "ATP hydrolase catalyses ATP hydrolysis; ATP synthase catalyses ATP formation from ADP and phosphate."
     },
     {
       "t": "cloze",

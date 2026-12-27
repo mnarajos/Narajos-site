@@ -1512,19 +1512,19 @@
     {
       "id": "microscopy",
       "aqa": "7b95cb92c8c6d53e24f91f44a9697b80718cd530c614145d923457576074ee2b",
-      "ocr": "51f04a94007f1b2aacb773a122e067e1433738b4be76682dc801587bfd213de7",
+      "ocr": "e88967a849a601580937fab7c9a788c6918aaecaa371e9544a055a09f4886f1d",
       "reason": "OCR-only Module 2 banks, return routes and word help extend the shared OCR shell; the AQA cell lessons do not require changes."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "56b75cea180a15fac684495c164c7f1ea504facdfaa18531ff8f7e38f2711747",
+      "ocr": "d2797750c5e2dd31c22bc0eac4bb1891fcaf80e43eab44bcbe06204226787c05",
       "reason": "OCR-only Module 2 banks, return routes and word help extend the shared OCR shell; the AQA cell lessons do not require changes."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "4318f1bfe7d50c36177beabf3e6394c1ad270ccd711587cb8350da4bbb68aa7b",
+      "ocr": "4114c6a8ef9538b98d18394352a3d56e5dc531cefa7f1490bf38abc6743db571",
       "reason": "OCR-only Module 2 banks, return routes and word help extend the shared OCR shell; the AQA cell lessons do not require changes."
     }
   ]
