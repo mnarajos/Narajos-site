@@ -29,3 +29,5 @@ questions, the source photo question and its credit, and copied word help. It
 adds an original four-task Challenge and an original practice tip grounded in
 OCR's June 2024 mark scheme. The route remains In development: the original
 and new activities still need full individual scientific review.
+The copied original cellulose-chain illustration is also included explicitly;
+the source module is preserved and checked alongside the OCR working copy.
