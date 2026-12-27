@@ -1,4 +1,4 @@
-/* OCR Biology A working copy; see the non-public membrane review. */
+/* Hidden copied AQA lesson; OCR review in progress. */
 window.OcrCellCopy = {
   "family": {
     "id": "a2membrane",
@@ -34,7 +34,7 @@ window.OcrCellCopy = {
       "",
       "Phospholipids form two layers. The hydrophilic heads face the water on each side, and the hydrophobic tails face inwards. Water-soluble substances cannot easily cross the middle. Membranes at the cell surface, around organelles and within organelles can act as partially permeable barriers.",
       "It is fluid because the phospholipids move around. It is a mosaic because proteins are scattered through it, like tiles.",
-      "Glycoproteins and glycolipids can act in cell recognition. Membrane receptors bind specific signalling molecules; some drugs bind to membrane-bound receptors. Cholesterol helps stabilise animal cell membranes and can restrict phospholipid movement. Some membrane proteins act as enzymes, providing sites for chemical reactions.",
+      "Glycoproteins and glycolipids can act in cell recognition. Membrane receptors bind specific signalling molecules; some drugs bind to membrane-bound receptors. Cholesterol helps stabilise animal cell membranes. At higher temperatures it can restrict phospholipid movement; at lower temperatures it helps prevent phospholipids packing too closely. Some membrane proteins act as enzymes, providing sites for chemical reactions.",
       "Beetroot cells contain a red pigment. If the membranes are damaged, more pigment leaks into the water. A colorimeter measures how much: more absorbance means more leakage.",
       "Control the other variables by keeping them the same: disc size and number, volume of water, time and the source of the beetroot. Rinse the discs first to remove pigment from cut cells.",
       "Beetroot pigment is red: it lets most red light through and absorbs more green light. So use green light (a green filter). The reading then changes more as more pigment leaks out. This comparison assumes measurements stay within the colorimeter’s linear range."
@@ -130,7 +130,7 @@ window.OcrCellCopy = {
         "prompt": "What does cholesterol do in a membrane?",
         "options": [
           [
-            "Restricts phospholipid movement, making it more stable",
+            "Helps stabilise the phospholipid bilayer",
             ""
           ],
           [
@@ -147,7 +147,7 @@ window.OcrCellCopy = {
           ]
         ],
         "answer": 0,
-        "why": "Cholesterol reduces fluidity and stabilises the membrane.",
+        "why": "Cholesterol helps stabilise membranes; its effect on fluidity depends on temperature.",
         "hints": [
           "How might a molecule between phospholipids affect their movement?"
         ]
