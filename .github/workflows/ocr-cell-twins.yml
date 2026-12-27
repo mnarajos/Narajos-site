@@ -21,6 +21,11 @@ jobs:
         run: node scripts/check-ocr-cell-source-snapshots.mjs
       - name: Verify Module 2 original lesson copies
         run: node scripts/ocr-module2-source-copy.mjs --verify
+      - name: Verify copied biological-molecule source
+        run: |
+          node scripts/ocr-molecules-source-copy.mjs --verify
+          node scripts/check-ocr-monomers-working-copy.mjs
+          node scripts/build-ocr-monomers-vocabulary.mjs --verify
       - name: Verify copied root-tip support
         run: |
           node scripts/ocr-root-tip-source-copy.mjs --verify
