@@ -27,7 +27,7 @@
       "t": "mcq",
       "tier": "F",
       "warm": true,
-      "q": "From GCSE: lipids (fats and oils) are made from fatty acids and which other molecule?",
+      "q": "Fats and oils contain triglycerides. These are made from fatty acids and which other molecule?",
       "opts": [
         "Glycerol",
         "Glucose",
@@ -129,12 +129,12 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "What is a phospholipid?",
+      "q": "In a typical glycerol-based phospholipid, how does the structure differ from a triglyceride?",
       "opts": [
-        "A triglyceride in which one fatty acid is substituted by a phosphate-containing group",
-        "A triglyceride in which the glycerol molecule is replaced by three phosphate-containing groups",
-        "A fatty acid joined to a phosphate group by a peptide bond",
-        "A polymer of glycerol molecules joined by phosphate groups"
+        "It has two fatty acid tails and a phosphate-containing group on glycerol",
+        "Its glycerol is replaced by three phosphate groups",
+        "Its fatty acid is joined to phosphate by a peptide bond",
+        "It is a polymer of glycerol linked by phosphate"
       ],
       "a": 0,
       "fb": [
@@ -143,7 +143,7 @@
         "Peptide bonds join amino acids.",
         "Phospholipids are not polymers."
       ],
-      "why": "Spec wording: in phospholipids, one of the fatty acids of a triglyceride is substituted by a phosphate-containing group.",
+      "why": "In this glycerol-based model, a phospholipid has two fatty acid tails and a phosphate-containing group instead of a third fatty acid.",
       "hintPrompt": "Compare the parts attached to glycerol in the two lipid types. Check which part changes and which parts remain.",
       "nomnem": true
     },
@@ -169,7 +169,7 @@
           1
         ],
         [
-          "Main role is energy storage",
+          "A major role is energy storage",
           0
         ],
         [
@@ -216,7 +216,7 @@
         "saturated",
         "peptide"
       ],
-      "why": "Spec wording: condensation of glycerol and three fatty acids; ester bonds; saturated or unsaturated R-groups.",
+      "why": "Triglycerides form by condensation; the links are ester bonds, and unsaturated fatty acid tails contain C=C bonds.",
       "hintPrompt": "Separate the reaction name, the building molecule, the linkage and the type of fatty acid. Use each gap's role in the sentence to choose the term.",
       "nomnem": true
     },
@@ -250,7 +250,7 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "Which molecule is the odd one out?",
+      "q": "Which molecule is the odd one out when comparing the monomers of starch, proteins and DNA?",
       "opts": [
         "fatty acid",
         "glucose",
@@ -260,7 +260,7 @@
       "a": 0,
       "q2": "Why is it the odd one out?",
       "opts2": [
-        "It is the only one that is not a monomer of a biological polymer",
+        "It is not a monomer of any of these three biological polymers",
         "It is the only one that contains carbon atoms",
         "It is the only one that can take part in condensation reactions in cells",
         "It is the only one found inside living cells"
@@ -389,7 +389,7 @@
       "fb": [
         null,
         "Glycerol has OH groups; the COOH group belongs to the fatty acid.",
-        "The R-group is the hydrocarbon chain; it does not react.",
+        "The hydrocarbon R-group is not the group that forms this ester bond.",
         "Glycerol molecules are not joined to each other in a triglyceride."
       ],
       "why": "Condensation between an OH group of glycerol and the COOH group of a fatty acid forms an ester bond and releases water.",
@@ -414,7 +414,7 @@
           1
         ],
         [
-          "The hydrocarbon tail is straight",
+          "The hydrocarbon tail is relatively straight",
           0
         ],
         [
@@ -462,8 +462,8 @@
         "The biuret test detects protein. A purple colour shows that protein is present.",
         "Ethanol mixes with water. No gas is made."
       ],
-      "hint": "Which type of molecule dissolves in ethanol but does not dissolve in water?",
-      "why": "This is the emulsion test for lipids. Lipids dissolve in ethanol but not in water. When water is added, the lipid forms an emulsion of tiny droplets, which looks cloudy white."
+      "hint": "What forms tiny droplets when lipid in ethanol is mixed with water?",
+      "why": "In this emulsion test, lipid dissolves in ethanol and forms an emulsion of tiny droplets when water is added; the mixture looks cloudy white."
     },
     {
       "t": "mcq",
@@ -477,7 +477,7 @@
       ],
       "a": 0,
       "why": "Hydrolysis uses water to break ester bonds, producing glycerol and fatty acids.",
-      "hintPrompt": "Recall the structure and behaviour of membrane components."
+      "hintPrompt": "Recall what hydrolysis uses to split a bond."
     },
     {
       "t": "mcq",
@@ -721,7 +721,7 @@
     {
       "position": 1,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
     },
     {
       "position": 2,
@@ -741,12 +741,12 @@
     {
       "position": 5,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
     },
     {
       "position": 6,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
     },
     {
       "position": 7,
@@ -756,7 +756,7 @@
     {
       "position": 8,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
     },
     {
       "position": 9,
@@ -766,7 +766,7 @@
     {
       "position": 10,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
     },
     {
       "position": 11,
@@ -796,12 +796,12 @@
     {
       "position": 16,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
     },
     {
       "position": 17,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
     },
     {
       "position": 18,
@@ -811,12 +811,12 @@
     {
       "position": 19,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
     },
     {
       "position": 20,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(i–j) and 2.1.5; individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
     },
     {
       "position": 21,
@@ -835,6 +835,7 @@
     "Qualified source kink and packing examples to cis-unsaturated fatty acids rather than all unsaturated fatty acids; detailed figure review remains open.",
     "Kept the source diagram question as identification of an unsaturated chain: its bond drawing alone does not specify cis geometry.",
     "Reframed the copied bilayer comparison as scientific reasoning rather than claiming a specific mark total without a cited OCR mark scheme.",
-    "Added OCR cholesterol properties and hydrolysis of triglycerides, with three questions."
+    "Added OCR cholesterol properties and hydrolysis of triglycerides, with three questions.",
+    "Qualified glycerol-based phospholipid, fatty-acid monomer, membrane packing and emulsion-test wording."
   ]
 }

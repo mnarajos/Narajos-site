@@ -82,3 +82,7 @@ OCR work merely because an initial coverage addition exists.
   and the 2024 H420/01 maltose mark scheme. Qualified diagram orientation,
   a glucose-residue explanation and the non-reducing disaccharide context.
   Figures and attached activities still need individual review.
+- Lipids: compared all 22 working Revise positions with OCR 2.1.2(h–j,q),
+  including the credited photo question. Qualified the glycerol-based model,
+  polymer comparison, tail packing and emulsion-test context. Figures and
+  linked activities still need individual review.

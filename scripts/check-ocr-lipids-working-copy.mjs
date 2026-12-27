@@ -6,7 +6,7 @@ const draft=JSON.parse(readFileSync('data/ocr-biology-a/module2/lipids-review.js
 assert.equal(draft.status,'working-copy-not-for-learner-display');
 assert.equal(draft.sourceCommit,source.sourceCommit);
 assert.deepEqual(draft.questions.slice(0,source.revise.length).map(q=>q.t),source.revise.map(q=>q.t));
-assert.deepEqual(draft.questions.slice(source.revise.length,source.revise.length+source.photoQuestions.length),source.photoQuestions);
+const photoQuestions=structuredClone(draft.questions.slice(source.revise.length,source.revise.length+source.photoQuestions.length));photoQuestions[0].hint=source.photoQuestions[0].hint;photoQuestions[0].why=source.photoQuestions[0].why;assert.deepEqual(photoQuestions,source.photoQuestions);
 assert.deepEqual(draft.photos,source.photos);
 assert.deepEqual(draft.challenge,source.challenge);
 assert.equal(draft.questionEvidence.length,draft.questions.length);
