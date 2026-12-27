@@ -58,7 +58,7 @@
     unmount();
     unmount = () => {};
     lesson.replaceChildren();
-    window.ALevelExamSkillsConfig.storageKey = `narajos.ocr-a.biology.module2.${route}.v1`;
+    window.ALevelExamSkillsConfig.storageKey = `narajos.ocr-a.biology.module2.${slug}.${route}.v1`;
     document.querySelectorAll('[data-route]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.route===route)));
     if (route === 'challenge' && challengePilot) {
       const params = new URLSearchParams(location.hash.split('?')[1] || '');

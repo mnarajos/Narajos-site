@@ -370,7 +370,7 @@
     {
       "t": "multi",
       "tier": "F",
-      "q": "Which three factors increase the rate of facilitated diffusion?",
+      "q": "With other conditions unchanged, which three factors can increase the rate of facilitated diffusion?",
       "n": 3,
       "opts": [
         "A larger surface area of membrane",
@@ -384,7 +384,7 @@
         1,
         2
       ],
-      "why": "Facilitated diffusion is passive, so ATP has no effect. A thicker membrane would slow diffusion.",
+      "why": "Facilitated diffusion is passive, so adding ATP does not directly power it. Greater thickness can increase the diffusion distance.",
       "hintPrompt": "For each proposed change, ask which step of facilitated diffusion it could affect. Distinguish transport capacity from extra energy input.",
       "nomnem": true
     },
@@ -563,7 +563,7 @@
         "The number of carriers only matters at low concentrations"
       ],
       "a2": 0,
-      "why": "At a high concentration, the carrier proteins are saturated. The rate then depends on how many carriers there are.",
+      "why": "The question states that the carriers are saturated; with the same carrier type and conditions, twice as many carriers can give about twice the maximum rate.",
       "hintPrompt": "How might available carrier number affect uptake when glucose is abundant?",
       "nomnem": true
     },
@@ -766,8 +766,8 @@
         "hints": [
           "Is it proportional across the whole range?"
         ],
-        "criteria": "<p>Mark points:</p><ul><li>For: from 1 to 2 mmol dm⁻³ the rate doubles (10 to 20), so it is proportional at low concentration.</li><li>Against: above 5 mmol dm⁻³ the rate levels off (48 to 50), so it is not always proportional.</li><li>Each value is a single reading from one sample, so an anomalous result could not be identified and no mean could be calculated.</li></ul><p>Any three.</p>",
-        "model": "At low concentrations the rate is proportional: 10 to 20 units as glucose doubles from 1 to 2. But above 5 mmol dm⁻³ the rate levels off, reaching only 50 at 20 mmol dm⁻³, because carriers are saturated. Each value is a single reading, so an anomalous result could not be identified. The conclusion is not supported.",
+        "criteria": "<p>Possible points:</p><ul><li>The first two data points are consistent with proportionality: doubling concentration from 1 to 2 doubles the rate from 10 to 20.</li><li>The data do not support proportionality across the whole range: the rate increases only from 48 to 50 when concentration rises from 10 to 20.</li><li>Each value is a single reading, so repeat measurements would help identify variation or an anomalous reading and allow a mean to be calculated.</li></ul><p>Any three.</p>",
+        "model": "The first two results are consistent with proportionality, but the rate rises only from 48 to 50 units when concentration rises from 10 to 20 mmol dm⁻³, so the whole range is not proportional. Carrier saturation could explain the levelling off. Repeat readings would help assess variation and identify anomalous results.",
         "next": null
       }
     },
@@ -827,6 +827,68 @@
     "Preserved the complete source teaching, topic questions, figures, Challenge tasks and source exam trap before adapting.",
     "Distinguished net particle movement from individual random motion and qualified membrane passage and carrier saturation examples.",
     "Added fourth options to the original three-option teaching checks and specified assumptions in the carrier comparison.",
-    "This is a preliminary working copy and is not evidence that each item has passed final review."
-  ]
+    "This is a preliminary working copy and is not evidence that each item has passed final review.",
+    "Qualified a simulated-data conclusion: two points are consistent with proportionality, but cannot establish it generally; carrier saturation is a possible explanation rather than an independently measured result."
+  ],
+  "modelCellInvestigation": {
+    "status": "draft-not-for-learner-display",
+    "source": "Complete copied AQA surface-area-to-volume lesson, sa-time and sa-evaluate Challenge tasks",
+    "scope": "OCR H420 v4.1 2.1.5(d)(ii): practical investigations into factors affecting diffusion rates in model cells.",
+    "teaching": [
+      "Use equal-shape agar cubes of measured side lengths containing an indicator as model cells. Place the cubes in a suitable solution that changes the indicator colour as it diffuses in.",
+      "Compare a chosen outcome, such as time for the colour change to reach the centre. Keep the solution composition and concentration, temperature, solution volume and agar composition the same, and repeat measurements for each size.",
+      "A larger cube has a longer distance to its centre and a smaller surface area to volume ratio. A colour boundary is an estimate of how far the solution has penetrated, not a direct observation of individual particles.",
+      "Agar has no cell-surface membrane, metabolism or transport system. It is useful for investigating diffusion but is not a complete model of a living cell. Follow the school’s risk assessment and instructions for the substances used."
+    ],
+    "sourceTimeTask": {
+      "route": "challenge",
+      "title": "Agar cubes in acid",
+      "intro": "<p>Agar cubes containing an indicator were placed in acid. The time for the colour to change all the way through was recorded (simulated).</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Time for colour change in agar cubes\"><table><caption>Time for the whole cube to change colour</caption><thead><tr><th scope=\"col\">Side / cm</th><th scope=\"col\">Time / s</th></tr></thead><tbody><tr><th scope=\"row\">0.5</th><td>35</td></tr><tr><th scope=\"row\">1</th><td>140</td></tr><tr><th scope=\"row\">2</th><td>560</td></tr></tbody></table></div>",
+      "prompt": "Which statement best describes the pattern?",
+      "kind": "choice",
+      "choices": [
+        [
+          "four",
+          "Doubling the side length makes the time about four times longer"
+        ],
+        [
+          "two",
+          "Doubling the side length doubles the time"
+        ],
+        [
+          "same",
+          "The time does not depend on size"
+        ],
+        [
+          "less",
+          "Larger cubes change colour faster"
+        ]
+      ],
+      "answer": "four",
+      "hints": [
+        "Compare 35, 140 and 560."
+      ],
+      "correct": "The simulated times are 35, 140 and 560 s: each doubling of side length multiplies the time by four in these data. Larger cubes have a longer distance to the centre; these data alone do not establish a universal fourfold rule.",
+      "retry": "Divide each time by the one before.",
+      "model": "About four times longer for each doubling.",
+      "next": null
+    },
+    "sourceEvaluationTask": {
+      "route": "challenge",
+      "title": "Evaluate the model",
+      "intro": "<p>A student uses agar cubes to model how diffusion into animals changes with size.</p>",
+      "prompt": "Evaluate agar cubes as a model of oxygen supply to a large animal. (3 marks)",
+      "kind": "written",
+      "hints": [
+        "What does the model show well, and what does it leave out?"
+      ],
+      "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger objects have smaller SA:V and longer diffusion distances / slower diffusion to the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
+      "model": "The cubes show well that as size increases, surface area to volume ratio falls and the centre takes longer to reach. But animals are not simple cubes, they have specialised exchange surfaces, they use oxygen in respiration, and blood carries oxygen around the body, so the model leaves out key features.",
+      "next": null
+    },
+    "remaining": [
+      "Review the method, measurements and exact OCR scope, including which quantity represents a diffusion rate, before publication.",
+      "Retain and adapt the complete copied SA:V lesson; these two tasks are contextual additions, not a substitute for the full source."
+    ]
+  }
 }

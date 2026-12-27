@@ -28,6 +28,7 @@ try{
   assert.match(await page.locator('.ocr-prototype-head').innerText(),/Cell membranes/);assert.equal(await page.locator('#ocr-back').getAttribute('href'),'/ocr-biology-a/module2/membranes/');
   assert.doesNotMatch(await page.locator('body').innerText(),/\b(?:RP4|AQA)\b/);
   assert.equal(await page.evaluate(()=>localStorage.getItem('keystone.alevel.exam-skills.v1')),'{"sentinel":true}');
+  assert(await page.evaluate(()=>localStorage.getItem('narajos.ocr-a.biology.module2.membranes.learn.v1')),'Membrane Learn progress should have its own lesson-specific key');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.deepEqual(errors,[]);
   console.log(`OCR membrane working copy at ${width}px: ${family.model.length} steps, figures, photo and Challenge entry passed.`);
   await page.close();
